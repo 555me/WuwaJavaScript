@@ -28,11 +28,11 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(25041, TransportNetworkController.nhm), Net_1.Net.Register(26641, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
+        return Net_1.Net.Register(18972, TransportNetworkController.nhm), Net_1.Net.Register(29415, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(25041), Net_1.Net.UnRegister(26641), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
+        return Net_1.Net.UnRegister(18972), Net_1.Net.UnRegister(29415), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
     }
     static OnLeaveLevel()
     {

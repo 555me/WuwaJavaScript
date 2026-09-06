@@ -7,6 +7,7 @@ exports.NetworkDetectionLogUploadHandle = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 LauncherLogUpload_1 = require("./LauncherLogUpload");
+LauncherUploadDefine_1 = require("./LauncherUploadDefine");
 class NetworkDetectionLogUploadHandle
 {
     constructor()
@@ -16,9 +17,9 @@ class NetworkDetectionLogUploadHandle
         this.dBi = 0;
         this.UploadDelegate = void 0;
         this.LogUploadFinishCallBack = void 0;
-        this.UploadEventCallBack = (t, s) =>
+        this.UploadEventCallBack = (t, e) =>
         {
-            1 === this.SBi && (this.pBi = t; 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === s || 1 !== this.pBi && 2 !== this.pBi || (this.dBi = s))
+            1 === this.SBi && (this.pBi = t; 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === e || 1 !== this.pBi && 2 !== this.pBi || (this.dBi = e))
         }
     }
     get SBi()
@@ -67,7 +68,10 @@ class NetworkDetectionLogUploadHandle
     {
         this.dBi = 0;
         this.DBi();
-        this.UploadDelegate || (this.UploadDelegate = (0, puerts_1.toManualReleaseDelegate)(this.UploadEventCallBack)), LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate)
+        this.UploadDelegate || (this.UploadDelegate = (0, puerts_1.toManualReleaseDelegate)(this.UploadEventCallBack)), LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+        {
+            Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.Manual
+        })
     }
 }
 exports.NetworkDetectionLogUploadHandle = NetworkDetectionLogUploadHandle;

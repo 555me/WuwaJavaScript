@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EGiantResponseType = exports.EGiantStableValueBoundary = exports.EGiantEcoType = exports.EGiantStableValueType = exports.EGiantRoleState = exports.EGiantTriggerType = exports.EGiantIdleType = exports.EGiantAnimationType = exports.countNameMap = exports.elementalTypeNameByValue = exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
+exports.avgSolarSchoolExpressionAnimationKeys = exports.EGiantResponseType = exports.EGiantStableValueBoundary = exports.EGiantEcoType = exports.EGiantStableValueType = exports.EGiantRoleState = exports.EGiantTriggerType = exports.EGiantIdleType = exports.EGiantAnimationType = exports.countNameMap = exports.elementalTypeNameByValue = exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
 exports.npcPerformStateConfig = {
     "幽灵态": ["常态", "幽灵"],
     "禁锢态": ["常态", "禁锢"],
@@ -136,4 +136,5 @@ exports.countNameMap = {
         e.PlayAnimation = "PlayAnimation";
         e.PlayFlow = "PlayFlow"
     }(EGiantResponseType = exports.EGiantResponseType || (exports.EGiantResponseType = {}));
+exports.avgSolarSchoolExpressionAnimationKeys = ["BodyAnimation", "MouthAnimation", "MouthOpenSmallAnimation", "MouthOpenLargeAnimation", "EyeAnimation", "BlinkAnimation"];
 //# sourceMappingURL=ICommon.js.map

@@ -39,9 +39,9 @@ this.Bke]]
     {
         this.UnBindRedDot()
     }
-    ShowTeamBattleTips()
+    ShowTeamBattleTips(t = !0)
     {
-        this.GetItem(4).SetUIActive(!0)
+        this.GetItem(4).SetUIActive(t)
     }
     OnRefresh(t, e, s)
     {

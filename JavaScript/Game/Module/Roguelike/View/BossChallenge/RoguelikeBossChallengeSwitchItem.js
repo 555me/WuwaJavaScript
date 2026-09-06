@@ -15,18 +15,18 @@ class RoguelikeBossChallengeSwitchItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.I80 = void 0;
+        this.V80 = void 0;
         this.Of0 = void 0;
         this.Ff0 = [];
         this.NOe = 0;
         this.Nf0 = () => new RoguelikeBossChallengePagePointItem;
         this.Vf0 = () =>
         {
-            this.Ff0.length <= 1 || (this.NOe = (this.NOe - 1 + this.Ff0.length) % this.Ff0.length; this.Of0?.SelectGridProxy(this.NOe, !0); this.Dst(); this.I80?.(0))
+            this.Ff0.length <= 1 || (this.NOe = (this.NOe - 1 + this.Ff0.length) % this.Ff0.length; this.Of0?.SelectGridProxy(this.NOe, !0); this.Dst(); this.V80?.(0))
         };
         this.Hf0 = () =>
         {
-            this.Ff0.length <= 1 || (this.NOe = (this.NOe + 1) % this.Ff0.length; this.Of0?.SelectGridProxy(this.NOe, !0); this.Dst(); this.I80?.(1))
+            this.Ff0.length <= 1 || (this.NOe = (this.NOe + 1) % this.Ff0.length; this.Of0?.SelectGridProxy(this.NOe, !0); this.Dst(); this.V80?.(1))
         }
     }
     OnRegisterComponent()
@@ -42,13 +42,13 @@ this.Hf0]]
     }
     OnBeforeDestroy()
     {
-        this.I80 = void 0;
+        this.V80 = void 0;
         this.Of0 = void 0;
         this.Ff0 = []
     }
     SetOnBossChangedCallback(t)
     {
-        this.I80 = t
+        this.V80 = t
     }
     RefreshBossList(t)
     {

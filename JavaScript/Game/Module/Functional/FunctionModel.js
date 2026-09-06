@@ -179,7 +179,7 @@ class FunctionModel extends ModelBase_1.ModelBase
     }
     GetFunctionItemRedDotName(e)
     {
-        switch (e)
+        if (!ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()) switch (e)
         {
             case 10001:
                 return "FunctionRole";

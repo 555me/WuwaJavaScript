@@ -11,6 +11,7 @@ CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamByI
 Net_1 = require("../../../../Core/Net/Net");
 MathCommon_1 = require("../../../../Core/Utils/Math/MathCommon");
 LauncherLogUpload_1 = require("../../../../Launcher/LogUpload/LauncherLogUpload");
+LauncherUploadDefine_1 = require("../../../../Launcher/LogUpload/LauncherUploadDefine");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 LocalStorage_1 = require("../../../Common/LocalStorage");
@@ -30,6 +31,8 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         this.cBi = !1;
         this.mBi = 0;
         this.dBi = 0;
+        this.m8y = !1;
+        this.qJy = void 0;
         this.CBi = void 0;
         this.gBi = void 0;
         this.fBi = void 0;
@@ -44,7 +47,7 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         };
         this.MBi = t =>
         {
-            this.cBi = 1 === t
+            this.m8y || (this.cBi = 1 === t)
         };
         this.EBi = () =>
         {
@@ -97,7 +100,8 @@ this.MBi]]
     }
     OnStart()
     {
-        this.OpenParam && (this.vBi = this.OpenParam);
+        var t;
+        this.OpenParam && (t = this.OpenParam; this.vBi = t.OpenSourceType; this.m8y = t.AutoStartUpload; this.qJy = t.ErrorCode);
         this.CBi = this.GetText(0);
         this.gBi = this.GetSprite(2);
         this.fBi = new ButtonItem_1.ButtonItem(this.GetItem(3));
@@ -107,11 +111,11 @@ this.MBi]]
         this.RefreshRedDot();
         this.ZAt = new ButtonItem_1.ButtonItem(this.GetItem(4));
         this.ZAt.SetFunction(this.Mke);
-        this.SBi = 0;
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
             this.m2e()
-        })
+        });
+        this.m8y && (this.cBi = !0; this.yBi()) ? (this.SBi = 1; this.IBi()) : this.SBi = 0
     }
     OnBeforeDestroy()
     {
@@ -142,33 +146,33 @@ this.MBi]]
                 this.ZAt.SetShowText("Text_LogUpload_Text");
                 this.CBi.ShowTextNew("Text_LogUploadConfirm_Text");
                 this.CBi.SetUIActive(!0);
-                var r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState1");
-                this.SetSpriteByPath(r, o, !1), e.RootUIComp.SetUIActive(!0);
+                var s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState1");
+                this.SetSpriteByPath(s, o, !1), e.RootUIComp.SetUIActive(!this.m8y);
                 i.SetUIActive(!1);
                 break;
             case 1:
                 this.RBi(!1);
                 this.ZAt.SetShowText("Text_LogUploadCancel_Text");
                 this.CBi.SetText("");
-                r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState2");
-                this.SetSpriteByPath(r, o, !1), e.RootUIComp.SetUIActive(!1);
+                s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState2");
+                this.SetSpriteByPath(s, o, !1), e.RootUIComp.SetUIActive(!1);
                 i.SetUIActive(!0);
                 break;
             case 2:
                 this.RBi(!0);
                 this.ZAt.SetShowText("Text_LogUploadYes_Text");
                 this.CBi.ShowTextNew("Text_LogUploadSuccess_Text");
-                r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState3");
-                this.SetSpriteByPath(r, o, !1), e.RootUIComp.SetUIActive(!1);
+                s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState3");
+                this.SetSpriteByPath(s, o, !1), e.RootUIComp.SetUIActive(!1);
                 i.SetUIActive(!1);
                 break;
             case 3:
                 this.RBi(!0);
                 this.ZAt.SetShowText("Text_LogUploadRetry_Text");
-                var r = UE.KuroTencentCOSLibrary.GetAllFileNumNeedToSend();
-                s = r - UE.KuroTencentCOSLibrary.GetSendedFileNum();
-                s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.CBi, "Text_LogUploadFail_Text", s, r), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState1"));
-                this.SetSpriteByPath(s, o, !1), e.RootUIComp.SetUIActive(!1);
+                var s = UE.KuroTencentCOSLibrary.GetAllFileNumNeedToSend();
+                r = s - UE.KuroTencentCOSLibrary.GetSendedFileNum();
+                r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.CBi, "Text_LogUploadFail_Text", r, s), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState1"));
+                this.SetSpriteByPath(r, o, !1), e.RootUIComp.SetUIActive(!1);
                 i.SetUIActive(!1)
         }
     }
@@ -189,7 +193,17 @@ this.MBi]]
         this.gBi.SetFillAmount(0);
         this.DBi();
         this.UploadDelegate || (this.UploadDelegate = (0, puerts_1.toManualReleaseDelegate)(this.UploadEventCallBack));
-        2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate)
+        2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), void 0 !== this.qJy ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+        {
+            Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode,
+            Info: this.qJy.toString()
+        }) : this.m8y ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+        {
+            Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopup
+        }) : LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+        {
+            Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.Manual
+        })
     }
     TBi()
     {

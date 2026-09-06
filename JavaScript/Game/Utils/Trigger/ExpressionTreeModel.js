@@ -10,14 +10,14 @@ DAMAGE_EXPRESSION_CACHE = 100;
 builtinFunc = {
     EntityTagContainer: (t, e) =>
     {
-        var r = e?.GetComponent(222);
+        var r = e?.GetComponent(225);
         if (r) return r.TagContainer;
         t.ErrorMsg?.push("获取实体TagContainer失败 实体ID" + e?.Id)
     },
     GetAttr: (t, e, r) =>
     {
         var a;
-        return e?.GetComponent ? (a = Number(r), isNaN(a) || a <= CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None || a >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX ? (t.ErrorMsg?.push("GetAttr函数执行失败: attrId不合法 " + r), 0) : (r = e.GetComponent(187)) ? Math.floor(r.GetCurrentValue(a) ?? 0) : (t.ErrorMsg?.push("GetAttr函数执行失败: 获取实体属性组件失败 实体ID" + e.Id), 0)) : (t.ErrorMsg?.push("GetAttr函数执行失败: entity为空或不是有效实体"), 0)
+        return e?.GetComponent ? (a = Number(r), isNaN(a) || a <= CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None || a >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX ? (t.ErrorMsg?.push("GetAttr函数执行失败: attrId不合法 " + r), 0) : (r = e.GetComponent(190)) ? Math.floor(r.GetCurrentValue(a) ?? 0) : (t.ErrorMsg?.push("GetAttr函数执行失败: 获取实体属性组件失败 实体ID" + e.Id), 0)) : (t.ErrorMsg?.push("GetAttr函数执行失败: entity为空或不是有效实体"), 0)
     },
     HasAnyTag: (t, e, r) => e && r ? e.HasAnyTag(r) : (t.ErrorMsg?.push("HasAnyTag函数执行失败: tagContainerA为空"), !1),
     HasAllTag: (t, e, r) => e && r ? e.HasAllTag(r) : (t.ErrorMsg?.push("HasAllTag函数执行失败: tagContainerA为空"), !1),

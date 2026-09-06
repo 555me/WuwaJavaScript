@@ -17,6 +17,7 @@ LogReportDefine_1 = require("../../LogReport/LogReportDefine");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 LguiUtil_1 = require("../../Util/LguiUtil");
 InventoryDefine_1 = require("../InventoryDefine");
+PhantomStackUtil_1 = require("../PhantomStackUtil");
 HELP_ID = 532;
 class PhantomSmartDiscardPopupView extends UiViewBase_1.UiViewBase
 {
@@ -85,8 +86,9 @@ this.L3e]]
     {
         this.S_C = this.L_C();
         var e = this.S_C.length;
-        t = this.GetText(5);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "PrefabTextItem_1413403477_Text"; this.S_C.length);
+        t = PhantomStackUtil_1.PhantomStackUtil.GetStackUnitCountByDataList(this.S_C);
+        i = this.GetText(5);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(i, "PrefabTextItem_1413403477_Text", t);
         this.GetButton(6).SetSelfInteractive(0 < e)
     }
     SSC()

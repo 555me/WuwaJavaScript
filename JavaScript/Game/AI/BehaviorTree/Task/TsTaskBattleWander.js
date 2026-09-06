@@ -71,7 +71,7 @@ class TsTaskBattleWander extends TsTaskAbortImmediatelyBase_1.default
     ReceiveExecuteAI(t, i)
     {
         this.InitTsVariables();
-        this.DistanceIndex = MAX_DISTANCE_INDEX, t instanceof TsAiController_1.default && (t = t.AiController; this.TsWalkOff || t.CharActorComp.Entity.GetComponent(193)?.SetWalkOffLedgeRecord(!1), t.AiWanderInfos?.AiBattleWanderGroups?.length ? (this.EndTime = Time_1.Time.WorldTime + t.AiWanderInfos.RandomBattleWanderEndTime(); t.AiWanderInfos.BattleWanderAddTime = 0; this.NextPickDirectTime = 0; this.NextTriggerTime = 0; this.NavigationInterval = NAV_INTERVAL_TIME; this.DistanceIndex = -1; this.DirectIndex = 4) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "没有配置战斗游荡", ["AiBaseId", t.AiBase.Id]))
+        this.DistanceIndex = MAX_DISTANCE_INDEX, t instanceof TsAiController_1.default && (t = t.AiController; this.TsWalkOff || t.CharActorComp.Entity.GetComponent(196)?.SetWalkOffLedgeRecord(!1), t.AiWanderInfos?.AiBattleWanderGroups?.length ? (this.EndTime = Time_1.Time.WorldTime + t.AiWanderInfos.RandomBattleWanderEndTime(); t.AiWanderInfos.BattleWanderAddTime = 0; this.NextPickDirectTime = 0; this.NextTriggerTime = 0; this.NavigationInterval = NAV_INTERVAL_TIME; this.DistanceIndex = -1; this.DirectIndex = 4) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "没有配置战斗游荡", ["AiBaseId", t.AiBase.Id]))
     }
     ReceiveTickAI(t, i, s)
     {
@@ -97,7 +97,7 @@ t.GetClass().GetName()]); this.Finish(!1))
         if (!s) return !1;
         s.ActorLocationProxy.Subtraction(e.ActorLocationProxy; this.TmpOffset), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(e; this.TmpOffset);
         var e = this.TmpOffset.Size() - e.ScaledRadius - s.ScaledRadius;
-        h = (this.DistanceIndex = this.FindDistanceIndexByDistance(i, e); this.FindDirectByWeights(i); this.CheckNavigationAndAllyBlock(t; this.TmpOffset, e), t.CharAiDesignComp.Entity.GetComponent(190));
+        h = (this.DistanceIndex = this.FindDistanceIndexByDistance(i, e); this.FindDirectByWeights(i); this.CheckNavigationAndAllyBlock(t; this.TmpOffset, e), t.CharAiDesignComp.Entity.GetComponent(193));
         if (h.Valid) switch (this.TsMoveState)
         {
             case 1:
@@ -155,7 +155,7 @@ t.GetClass().GetName()]); this.Finish(!1))
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "BattleWander 寻路失败", ["EntityId", t.Entity.Id]);
             this.StopMoveToLocation(t)
         }
-        4 !== this.DirectIndex && AiContollerLibrary_1.AiControllerLibrary.NavigationBlockDirectionE(this.AIOwner, t.ActorLocationProxy, t.ActorForwardProxy; this.DirectIndex) ? (this.DirectIndex = 4, t.ClearInput()) : (i = t.Entity.GetComponent(50)) && i.MoveController.IsMovingToLocation() || (t.Entity.GetComponent(115)?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.TmpOffset, s); t.SetInputDirect(t.ActorForwardProxy)) : AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(t; this.TmpOffset; this.TmpQuat; this.TmpVector2, s, !0; this.TmpDirection))
+        4 !== this.DirectIndex && AiContollerLibrary_1.AiControllerLibrary.NavigationBlockDirectionE(this.AIOwner, t.ActorLocationProxy, t.ActorForwardProxy; this.DirectIndex) ? (this.DirectIndex = 4, t.ClearInput()) : (i = t.Entity.GetComponent(50)) && i.MoveController.IsMovingToLocation() || (t.Entity.GetComponent(117)?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.TmpOffset, s); t.SetInputDirect(t.ActorForwardProxy)) : AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(t; this.TmpOffset; this.TmpQuat; this.TmpVector2, s, !0; this.TmpDirection))
     }
     StopMoveToLocation(t)
     {

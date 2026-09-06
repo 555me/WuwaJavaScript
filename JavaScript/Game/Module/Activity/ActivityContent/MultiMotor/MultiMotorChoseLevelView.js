@@ -57,7 +57,7 @@ class MultiMotorChoseLevelView extends UiTickViewBase_1.UiTickViewBase
         {
             var e;
             t = this.NUe;
-            t && ControllerHolder_1.ControllerHolder.OnlineController.ShowTipsWhenOnlineDisabled() && (e = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorMultiParkourLevelById(this.Wft), (ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e?.InstId ?? 0)?.SubPackageIdList ?? []).every(e => ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckSubPackageDownLoadBySubPackageId(e))) && (ModelManager_1.ModelManager.GameModeModel.IsMulti ? (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.StartMatchRequest(t, !1, !1) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? (InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(t, !0, !1); this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState())) : (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(t), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(t, !0)) : (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.StartMatchRequest(t, !1, !1); this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState())))
+            t && ControllerHolder_1.ControllerHolder.OnlineController.ShowTipsWhenOnlineDisabled() && (e = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorMultiParkourLevelById(this.Wft), (ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e?.InstId ?? 0)?.SubPackageIdList ?? []).every(e => ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckSubPackageDownLoadBySubPackageId(e))) && (ModelManager_1.ModelManager.GameModeModel.IsMulti ? (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.StartMatchRequest(t, !1, !1) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? (InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(t, !0, !1); this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState())) : (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(t), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(t, !0)) : (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.StartMatchRequest(t, !1, !1); this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState())))
         };
         this.Jvt = () =>
         {
@@ -86,8 +86,7 @@ class MultiMotorChoseLevelView extends UiTickViewBase_1.UiTickViewBase
                     this.Vli();
                     break;
                 case 4:
-                    this.Fli(!1);
-                    ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0, UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
+                    this.Fli(!1), ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0), UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
             }
         };
         this.YYe = () =>
@@ -128,7 +127,7 @@ this.tNm]]
         this.Bi0();
         this.Zke();
         this.sSt();
-        this.fO0()
+        this.fF0()
     }
     OnBeforeShow()
     {
@@ -182,7 +181,7 @@ this.tNm]]
         var e = ModelManager_1.ModelManager.MultiMotorModel.ActivityData;
         this.GetItem(8).SetUIActive(e?.HasAnyRewardRedDot ?? !1)
     }
-    fO0()
+    fF0()
     {
         var e = ModelManager_1.ModelManager.MultiMotorModel.ActivityData?.TaskDataMap;
         let t = 0;
@@ -193,7 +192,7 @@ this.tNm]]
     }
     OnTick(e)
     {
-        this.u3e > REFRESH_TIME && (this.sSt(); this.CO0(); this.u3e = 0);
+        this.u3e > REFRESH_TIME && (this.sSt(); this.CF0(); this.u3e = 0);
         this.u3e += e
     }
     sSt()
@@ -221,9 +220,9 @@ this.tNm]]
         this.GetTexture(10).SetUIActive(!e);
         this.GetItem(13).SetUIActive(!e);
         this.GetItem(11).SetUIActive(e);
-        this.GetText(12).SetUIActive(e), e && this.CO0()
+        this.GetText(12).SetUIActive(e), e && this.CF0()
     }
-    CO0()
+    CF0()
     {
         if (!(this.Wft <= 0))
         {

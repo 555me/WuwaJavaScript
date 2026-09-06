@@ -22,8 +22,8 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.sOn = void 0;
         this.qe0 = [];
-        this.auv = 0;
-        this.huv = "";
+        this.Idv = 0;
+        this.Tdv = "";
         this.bOe = void 0;
         this.uuf = void 0;
         this.JGe = () =>
@@ -38,7 +38,7 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Tu1 = () =>
         {
-            if (0 < this.auv && !(ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData())?.IsFunctionUnlocked(this.auv)) return void(this.huv && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.huv));
+            if (0 < this.Idv && !(ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData())?.IsFunctionUnlocked(this.Idv)) return void(this.Tdv && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.Tdv));
             var t = parseInt(this.qe0[0], 10);
             t <= 0 || (t = ConfigManager_1.ConfigManager.SkipInterfaceConfig?.GetAccessPathConfig(t)) && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.Id, t.Val1)
         }
@@ -60,7 +60,7 @@ this.Tu1]]
     {
         this.sOn = t;
         var i = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerRewardConfigById(t.Id);
-        i && (this.qe0 = i.SkipParam ?? []; this.auv = i.SkipCondition ?? 0; this.huv = i.HintText ?? ""; this.bOe?.RefreshByData(t.RewardList); this.T2e(t); this._Oe(t.Status, i.SkipType))
+        i && (this.qe0 = i.SkipParam ?? []; this.Idv = i.SkipCondition ?? 0; this.Tdv = i.HintText ?? ""; this.bOe?.RefreshByData(t.RewardList); this.T2e(t); this._Oe(t.Status, i.SkipType))
     }
     GetKey(t, e)
     {

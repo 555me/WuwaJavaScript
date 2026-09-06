@@ -43,6 +43,6 @@ let EffectAreaComponent = class EffectAreaComponent extends EntityComponent_1.En
         this.Zhn && this.eln(!1), !0
     }
 };
-EffectAreaComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(238)], EffectAreaComponent);
+EffectAreaComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], EffectAreaComponent);
 exports.EffectAreaComponent = EffectAreaComponent;
 //# sourceMappingURL=EffectAreaComponent.js.map

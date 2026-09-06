@@ -19,12 +19,12 @@ class MultiTemplateComponent
         this.uyf = new Map;
         this.cyf = [];
         this.cGo = void 0;
-        this.voy = void 0;
+        this.MLy = void 0;
         this.xTt = t;
         for (var [i, n] of this.lyf = e) this._yf.set(i, []);
         n.SetUIActive(!1);
         e = t.GetOwner();
-        e && (this.voy = e.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
+        e && (this.MLy = e.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
         this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this);
         this.cGo.RegisterAnimController()
     }
@@ -35,8 +35,8 @@ class MultiTemplateComponent
     AddItem(t)
     {
         var e, i;
-        n = this.IOv(t);
-        return !!n && (e = this.TOv(n, t); n.SetUIActive(!0); i = this.ypt.length; this.ypt.push(t); this.cyf.push(n); n.SetHierarchyIndex(i); e.GridIndex = i, e.Refresh(t.Data), !0)
+        n = this.mWv(t);
+        return !!n && (e = this.gWv(n, t); n.SetUIActive(!0); i = this.ypt.length; this.ypt.push(t); this.cyf.push(n); n.SetHierarchyIndex(i); e.GridIndex = i, e.Refresh(t.Data), !0)
     }
     RemoveLastItem()
     {
@@ -62,17 +62,17 @@ this.ypt.length]);
         for (let t = 0; t < this.ypt.length; t++)
         {
             var e = this.ypt[t];
-            i = this.IOv(e);
-            i && (e = this.TOv(i, e); i.SetUIActive(!0); i.SetHierarchyIndex(t); e.GridIndex = t; this.cyf.push(i))
+            i = this.mWv(e);
+            i && (e = this.gWv(i, e); i.SetUIActive(!0); i.SetHierarchyIndex(t); e.GridIndex = t; this.cyf.push(i))
         }
     }
-    IOv(t)
+    mWv(t)
     {
         var t = t.GetTemplateIndex();
         e = this.fyf(t);
         return e || this.gyf(t) || void(Log_1.Log.CheckError() && Log_1.Log.Error("MultiTemplateComponent", 44, "[MultiTemplateComponent] [AcquireItem] Failed to create item by template index", ["templateIndex", t]))
     }
-    TOv(t, e)
+    gWv(t, e)
     {
         let i = this.uyf.get(t);
         return i || (i = e.CreateProxy(); this.uyf.set(t, i), i.CreateByActor(t.GetOwner())), i
@@ -166,7 +166,7 @@ this.ypt.length]), -1) : this.ypt[t].GetTemplateIndex()
     {}
     GetUiAnimController()
     {
-        return this.voy
+        return this.MLy
     }
 }
 exports.MultiTemplateComponent = MultiTemplateComponent;

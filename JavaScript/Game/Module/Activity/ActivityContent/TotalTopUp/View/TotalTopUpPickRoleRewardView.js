@@ -22,6 +22,7 @@ class TotalTopUpPickRoleRewardView extends UiViewBase_1.UiViewBase
         this.CBg = void 0;
         this.vwc = void 0;
         this.ykg = void 0;
+        this.Yja = -1;
         this.Vgt = () =>
         {
             this.CloseMe()
@@ -35,8 +36,10 @@ class TotalTopUpPickRoleRewardView extends UiViewBase_1.UiViewBase
         };
         this.pBg = i =>
         {
+            var t = 0 <= this.Yja && this.Yja !== i.Index;
+            this.Yja = i.Index;
             this.yil?.SelectItem(i.Index);
-            this.bl()
+            this.bl(), t && this.PlayOrReplaySequence(TotalTopUpPickRoleRewardView.rXS)
         }
     }
     OnRegisterComponent()
@@ -47,8 +50,8 @@ this.sOt]]
     }
     async OnBeforeStartAsync()
     {
-        var i, e;
-        this.OpenParam instanceof TotalTopUpViewModel_1.TotalTopUpPickRoleViewModel ? (this.yil = this.OpenParam; i = []; this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(this.Vgt); this.CBg = new TotalTopUpPickRoleChoicePanel_1.TotalTopUpPickRoleChoicePanel(this.yil.ItemDataList); this.CBg.SetSelectCallback(this.pBg); e = this.CBg.CreateByActorAsync(this.GetItem(3).GetOwner()), i.push(e); this.vwc = new TotalTopUpPickRoleRolePanel_1.TotalTopUpPickRoleRolePanel; e = this.vwc.CreateByActorAsync(this.GetItem(1).GetOwner()), i.push(e); this.ykg = new TotalTopUpPickRoleItemPanel_1.TotalTopUpPickRoleItemPanel; e = this.ykg.CreateByActorAsync(this.GetItem(2).GetOwner()), i.push(e), await Promise.all(i); this.CBg.SetUiActive(!0); this.vwc.SetUiActive(!0); this.ykg.SetUiActive(!0)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("角色选择界面参数错误")
+        var i, t;
+        this.OpenParam instanceof TotalTopUpViewModel_1.TotalTopUpPickRoleViewModel ? (this.yil = this.OpenParam; i = []; this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(this.Vgt); this.CBg = new TotalTopUpPickRoleChoicePanel_1.TotalTopUpPickRoleChoicePanel(this.yil.ItemDataList); this.CBg.SetSelectCallback(this.pBg); t = this.CBg.CreateByActorAsync(this.GetItem(3).GetOwner()), i.push(t); this.vwc = new TotalTopUpPickRoleRolePanel_1.TotalTopUpPickRoleRolePanel; t = this.vwc.CreateByActorAsync(this.GetItem(1).GetOwner()), i.push(t); this.ykg = new TotalTopUpPickRoleItemPanel_1.TotalTopUpPickRoleItemPanel; t = this.ykg.CreateByActorAsync(this.GetItem(2).GetOwner()), i.push(t), await Promise.all(i); this.CBg.SetUiActive(!0); this.vwc.SetUiActive(!0); this.ykg.SetUiActive(!0)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("角色选择界面参数错误")
     }
     OnStart()
     {
@@ -59,6 +62,5 @@ this.sOt]]
         var i;
         this.yil && (i = this.yil.CanClaim; this.GetItem(4).SetUIActive(!i); this.GetButton(5).RootUIComp.SetUIActive(i); this.GetItem(1).SetUIActive(this.yil.IsRole); this.GetItem(2).SetUIActive(!this.yil.IsRole); this.vwc?.Refresh(this.yil); this.ykg?.Refresh(this.yil))
     }
-}
-exports.TotalTopUpPickRoleRewardView = TotalTopUpPickRoleRewardView;
+}(exports.TotalTopUpPickRoleRewardView = TotalTopUpPickRoleRewardView).rXS = "Switch";
 //# sourceMappingURL=TotalTopUpPickRoleRewardView.js.map

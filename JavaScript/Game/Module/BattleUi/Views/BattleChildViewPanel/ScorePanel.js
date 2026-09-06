@@ -11,7 +11,7 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-FarmGoldController_1 = require("../../../Activity/ActivityContent/FarmGold/FarmGoldController");
+ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder");
 BossPilingScoreItem_1 = require("../ScoreItem/BossPilingScoreItem");
 DreamLinkScoreItem_1 = require("../ScoreItem/DreamLinkScoreItem");
 FarmGoldScoreItem_1 = require("../ScoreItem/FarmGoldScoreItem");
@@ -40,7 +40,7 @@ class ScorePanel extends BattleChildViewPanel_1.BattleChildViewPanel
     async InitializeAsync()
     {
         var e, t;
-        ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (await this.I1l(), await this.iel()) : ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() || 1 === ModelManager_1.ModelManager.CreatureModel.GetInstanceId() || ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower() || ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance() ? await this.ZRl(!0) : FarmGoldController_1.FarmGoldController.CheckInFarmGold() ? await this.Z3l() : ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower() && ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle() ? await this.CZc() : 55 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType && await this.jWC();
+        ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (await this.I1l(), await this.iel()) : ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() || 1 === ModelManager_1.ModelManager.CreatureModel.GetInstanceId() || ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower() || ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance() ? await this.ZRl(!0) : ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.CheckInFarmGold() ? await this.Z3l() : ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower() && ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle() ? await this.CZc() : 55 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType && await this.jWC();
         for ([e, t] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreEnableMap()) t && this.JRl(e)
     }
     Reset()

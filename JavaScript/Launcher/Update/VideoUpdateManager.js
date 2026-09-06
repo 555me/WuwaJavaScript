@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.VideoUpdateManager = exports.VideoUpdater = exports.VideoUpdateUiEvent = void 0;
 const UE = require("ue");
-ResPackageInfo_1 = require("../DiffPatch/Data/ResPackageInfo");
 DiffUpdate_1 = require("../DiffPatch/Update/DiffUpdate");
 UpdateEvent_1 = require("../DiffPatch/Update/UpdateEvent");
 VideoResUpdate_1 = require("../DiffPatch/Update/VideoResUpdate");
@@ -138,7 +137,7 @@ this.UpdateView.HasShowNotEnoughSpace]
         this.DiffUpdater?.Stop();
         let e = [];
         e = 6 === this.TodoResSizeType ? this.ToDoList : VideoResUpdate_1.VideoResUpdate.GetAllSpecialVideoResPak(this.TodoResSizeType);
-        const t = ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/Paks/";
+        const t = VideoResUpdate_1.VideoResUpdate.GetVideoLocalSavePath() + "/";
         e.forEach(e =>
         {
             e = t + e;

@@ -14,14 +14,14 @@ class LevelConditionCheckGameplayClosedSegment extends LevelGeneralBase_1.LevelC
     Check(e, o)
     {
         var r;
-        return !!this.nMy(e) || !!(r = this.sMy()) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelCondition", 88, "[CheckGameplayClosedSegment]条件满足: 行为树计时器运行中", ["条件Id", e.Id], ["行为树配置Id", r.TreeConfigId], ["行为树Id", r.TreeIncId]), !0)
+        return !!this.fIS(e) || !!(r = this.CIS()) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelCondition", 88, "[CheckGameplayClosedSegment]条件满足: 行为树计时器运行中", ["条件Id", e.Id], ["行为树配置Id", r.TreeConfigId], ["行为树Id", r.TreeIncId]), !0)
     }
-    nMy(e)
+    fIS(e)
     {
         var o = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         return (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(o))?.InstType === Protocol_1.Aki.Protocol.i4s.Proto_NormalInstance && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelCondition", 88, "[CheckGameplayClosedSegment]条件满足: 处于普通副本", ["条件Id", e.Id], ["副本Id", o]), !0)
     }
-    sMy()
+    CIS()
     {
         var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetAllBehaviorTrees();
         if (e)

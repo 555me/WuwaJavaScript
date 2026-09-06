@@ -102,7 +102,7 @@ class SpecialEnergyBarLinNai extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         {
             this.$Jf(i);
             var h = this.AttributeComponent.GetCurrentValue(ENERGY_MAX_ATTR_ID);
-            .3 < Math.abs(i - s) / h ? (this.tZf.ForceTo(i / h); this.Eig = !0) : (1 === this._ii && .2 < Math.abs(this.tZf.Get() - i / h) || 2 === this._ii && .1 < Math.abs(this.tZf.Get() - i / h)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "琳奈能量条 速度值修正", ["n", i], ["c";
+            .3 < Math.abs(i - s) / h ? (this.tZf.ForceTo(i / h); this.Eig = !0) : (1 === this._ii && .2 < Math.abs(this.tZf.Get() - i / h) || 2 === this._ii && .1 < Math.abs(this.tZf.Get() - i / h)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "琳奈能量条 速度值修正", ["n", i], ["c";
 this.tZf.Get()]); this.tZf.ForceTo(i / h); this.Eig = !0)
         };
         this.WJf = (t, i, s) =>
@@ -222,7 +222,7 @@ this.tZf.Get()]); this.tZf.ForceTo(i / h); this.Eig = !0)
             var s = this._ii;
             h = (this._ii = t; this.ZJf = 0; this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ID));
             e = this.AttributeComponent.GetCurrentValue(ENERGY_MAX_ATTR_ID);
-            i = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "琳奈能量条改变状态", ["new", t], ["old", s], ["a64";
+            i = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "琳奈能量条改变状态", ["new", t], ["old", s], ["a64";
 this.AttributeComponent.GetCurrentValue(PAINT_ATTR_ID)], ["a62", h], ["a66";
 this.AttributeComponent.GetCurrentValue(JUMP_ATTR_ID)]); this.TweenAnimPlayer?.StopAll(); 0 === t);
             switch (this.GetArtText(2).SetUIActive(!i), t)

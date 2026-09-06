@@ -28,12 +28,12 @@ class BuffController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return BuffController.Ebv(), Info_1.Info.IsPlayInEditor && (BuffController.Ibv = () =>
+        return BuffController.q2v(), Info_1.Info.IsPlayInEditor && (BuffController.O2v = () =>
         {
             BuffController.OnConfigReload()
-        }, ConfigReloadHub_1.ConfigReloadHub.RegisterReloadCallback(BuffController.Tbv, BuffController.Ibv)), super.OnInit()
+        }, ConfigReloadHub_1.ConfigReloadHub.RegisterReloadCallback(BuffController.F2v, BuffController.O2v)), super.OnInit()
     }
-    static Ebv()
+    static q2v()
     {
         if (BuffController.uoh && !UE.KuroStaticLibrary.IsLowMemoryDevice())
         {
@@ -41,19 +41,19 @@ class BuffController extends ControllerBase_1.ControllerBase
             if (e)
             {
                 for (const f of e) BuffController.AddBuffRef(f);
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 103, `[热更][${BuffController.Tbv}] 全量预热完成`, ["预热条数", e.length])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 104, `[热更][${BuffController.F2v}] 全量预热完成`, ["预热条数", e.length])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 103, "[Buff] 预热全表失败：GetConfigList 返回空，解析后缓存未重建，将依赖运行时懒加载")
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 104, "[Buff] 预热全表失败：GetConfigList 返回空，解析后缓存未重建，将依赖运行时懒加载")
         }
     }
     static OnConfigReload()
     {
         var e = ModelManager_1.ModelManager.BuffModel;
-        e ? (e.ClearAllDefs(), BuffController.Ebv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 103, `[热更][${BuffController.Tbv}] 配置热更回调：已清空并重建解析后缓存`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CombatInfo", 103, `[热更][${BuffController.Tbv}] 配置热更回调：BuffModel 不存在，已跳过重建`)
+        e ? (e.ClearAllDefs(), BuffController.q2v(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 104, `[热更][${BuffController.F2v}] 配置热更回调：已清空并重建解析后缓存`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CombatInfo", 104, `[热更][${BuffController.F2v}] 配置热更回调：BuffModel 不存在，已跳过重建`)
     }
     static OnClear()
     {
-        return this.C8g.clear(), BuffController.Ibv && (ConfigReloadHub_1.ConfigReloadHub.UnregisterReloadCallback(BuffController.Tbv, BuffController.Ibv); BuffController.Ibv = void 0), super.OnClear()
+        return this.C8g.clear(), BuffController.O2v && (ConfigReloadHub_1.ConfigReloadHub.UnregisterReloadCallback(BuffController.F2v, BuffController.O2v); BuffController.O2v = void 0), super.OnClear()
     }
     static RegisterBuffComponent(e)
     {
@@ -324,8 +324,8 @@ class BuffController extends ControllerBase_1.ControllerBase
 BuffController.uoh = !0;
 BuffController.C8g = new Set;
 BuffController.CueTimeLimit = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND);
-BuffController.Tbv = "db_buff.db";
-BuffController.Ibv = void 0;
+BuffController.F2v = "db_buff.db";
+BuffController.O2v = void 0;
 BuffController.MQo = Stats_1.Stat.Create("BuffController.AddBuffRef");
 exports.default = BuffController;
 //# sourceMappingURL=CharacterBuffController.js.map

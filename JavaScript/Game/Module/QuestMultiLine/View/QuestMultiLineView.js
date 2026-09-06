@@ -38,38 +38,38 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         this.wwp = void 0;
         this.mof = void 0;
         this.WXl = void 0;
-        this.ZY0 = void 0;
-        this.ez0 = Promise.resolve();
-        this.tz0 = Promise.resolve();
-        this.iz0 = void 0;
-        this.Ghy = !1;
-        this.qhy = void 0;
+        this.oZ0 = void 0;
+        this.nZ0 = Promise.resolve();
+        this.sZ0 = Promise.resolve();
+        this.aZ0 = void 0;
+        this.Zxy = !1;
+        this.eBy = void 0;
         this.dpt = () =>
         {
-            this.ZY0?.IsPlaying || HelpController_1.HelpController.OpenHelpById(QuestMultiLineDefine_1.HELP_ID)
+            this.oZ0?.IsPlaying || HelpController_1.HelpController.OpenHelpById(QuestMultiLineDefine_1.HELP_ID)
         };
         this.AMo = () =>
         {
-            this.ZY0?.Stop();
+            this.oZ0?.Stop();
             this.YVm?.StopComponentMoveAlongPath();
             this.CloseMe()
         };
         this.Pwp = i =>
         {
-            this.ZY0?.IsPlaying || i.Id !== this.Lwp && (this.bwp = !1; this.Lwp = i.Id; this.fZu())
+            this.oZ0?.IsPlaying || i.Id !== this.Lwp && (this.bwp = !1; this.Lwp = i.Id; this.fZu())
         };
         this.Awp = (i, t) =>
         {
             var e = this.Uwp().BranchPageData.BranchData;
             s = e.find(i => i.BranchId === t);
-            s && this.YVm && (e = t === e[0].BranchId; this.PlaySequenceAsync(e ? "Select_L" : "Select_R"); this.ez0 = this.rz0(s.Components, [...s.FightingAreas]))
+            s && this.YVm && (e = t === e[0].BranchId; this.PlaySequenceAsync(e ? "Select_L" : "Select_R"); this.nZ0 = this.hZ0(s.Components, [...s.FightingAreas]))
         };
         this.xwp = async (i, t) =>
         {
-            this.mof?.SetUiActive(!1), await this.ez0, await this.cnv();
+            this.mof?.SetUiActive(!1), await this.nZ0, await this.Mhv();
             let e = void 0;
             var s;
-            this.YVm && (s = this.oz0(t)) && (await this.YVm.PanMapToCenterOnComponentAsync(s, !1); e = this.YVm.ApplyZoomPivotOnComponent(s));
+            this.YVm && (s = this.lZ0(t)) && (await this.YVm.PanMapToCenterOnComponentAsync(s, !1); e = this.YVm.ApplyZoomPivotOnComponent(s));
             try
             {
                 await this.PlaySequenceAsync("Camera_In")
@@ -84,18 +84,18 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         this.Bwp = i =>
         {
             this.Rwp = i;
-            this.ZY0?.IsPlaying || this.Og()
+            this.oZ0?.IsPlaying || this.Og()
         };
         this.Obp = i =>
         {
             var t;
-            this.ZY0?.IsPlaying || (t = this.Uwp()) && QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(t) || this.kwp(i)
+            this.oZ0?.IsPlaying || (t = this.Uwp()) && QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(t) || this.kwp(i)
         };
-        this.AV0 = () =>
+        this.DV0 = () =>
         {
             this.YVm?.ClearAllComponentSelection()
         };
-        this.dnv = () => this.YVm?.TryClickComponentAtMousePosition() ?? !1
+        this.Ehv = () => this.YVm?.TryClickComponentAtMousePosition() ?? !1
     }
     OnRegisterComponent()
     {
@@ -106,49 +106,49 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         this.Rwp = this.OpenParam.TimePoints;
         this.Lwp = this.OpenParam.ShowTimePointId;
         this.bwp = !1 !== this.OpenParam.PlayTimePointComponentAnim;
-        this.tz0 = new Promise(i =>
+        this.sZ0 = new Promise(i =>
         {
-            this.iz0 = i
+            this.aZ0 = i
         });
         var i = [];
         this.wwp = new QuestMultiLineTimeLinePanel_1.QuestMultiLineTimeLinePanel, i.push(this.wwp.CreateByActorAsync(this.GetItem(2).GetOwner()));
         this.YVm = new QuestMultiLineMapPanel_1.QuestMultiLineMapPanel, i.push(this.YVm.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
         this.WXl = new QuestMultiLineTipsPanel_1.QuestMultiLineTipsPanel, i.push(this.WXl.CreateByActorAsync(this.GetItem(4).GetOwner()));
         this.mof = new QuestMultiLineSelectPanel_1.QuestMultiLineSelectPanel, i.push(this.mof.CreateByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(i);
-        this.Ghy = this.qwp()?.Id === EARLY_PREPARE_TIME_POINT_ID;
-        this.Ghy && await this.Ohy()
+        this.Zxy = this.qwp()?.Id === EARLY_PREPARE_TIME_POINT_ID;
+        this.Zxy && await this.tBy()
     }
-    async Ohy()
+    async tBy()
     {
         var i = this.qwp();
-        i && (this.qhy = i, QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(i) ? this.Gwp(i) : await this.Fhy(i); this.wwp.SelectTimePoint(i), ModelManager_1.ModelManager.QuestMultiLineModel.ClearTimePointRedDot(i.Id), QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(i) || this.wwp.ScrollTimePointToViewportCenter(i); this.mof.SetClickFunction(this.Awp); this.mof.SetEnsureFunction((i, t) =>
+        i && (this.eBy = i, QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(i) ? this.Gwp(i) : await this.iBy(i); this.wwp.SelectTimePoint(i), ModelManager_1.ModelManager.QuestMultiLineModel.ClearTimePointRedDot(i.Id), QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(i) || this.wwp.ScrollTimePointToViewportCenter(i); this.mof.SetClickFunction(this.Awp); this.mof.SetEnsureFunction((i, t) =>
         {
             this.xwp(i, t)
         }); this.oh0(i, !1))
     }
-    async Fhy(i)
+    async iBy(i)
     {
         this.wwp?.SetUiActive(!0);
         this.mof?.SetUiActive(!1), await this.Hwp(this.Rwp ?? []);
         var t = i.UnlockComponents ?? [];
         await this.YVm.RefreshComponents(t);
         this.YVm.SetComponentFunction(this.Obp);
-        this.bwp ? (this.ZY0 || (this.ZY0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer), await this.YVm.DrawComponentMovePath(t); this.YVm.HideAllForSequencer(); this.YVm.SetComponentsClickable(!1); this.wwp.SetUiActive(!1)) : (this.Vwp(new Map); this.YVm.RefreshFullScreenNiagara(!!i.ScreenEffect, i.ScreenEffect))
+        this.bwp ? (this.oZ0 || (this.oZ0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer), await this.YVm.DrawComponentMovePath(t); this.YVm.HideAllForSequencer(); this.YVm.SetComponentsClickable(!1); this.wwp.SetUiActive(!1)) : (this.Vwp(new Map); this.YVm.RefreshFullScreenNiagara(!!i.ScreenEffect, i.ScreenEffect))
     }
-    Nhy()
+    rBy()
     {
         var i;
-        t = this.qhy;
-        this.qhy = void 0, t && !QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(t) && (this.bwp ? this.Vhy(t) : (this.PlaySequenceAsync("TimeLine_In"); this.YVm.PlayAllComponentsAppearStart(); i = t?.FightingAreaMap ?? new Map; this.Vwp(i); this.sz0(i) && this.PlayFightLightAsync(); i = t.Title; t = t.Desc, i && t && this.PlaySequenceAsync("Tips_In")))
+        t = this.eBy;
+        this.eBy = void 0, t && !QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(t) && (this.bwp ? this.oBy(t) : (this.PlaySequenceAsync("TimeLine_In"); this.YVm.PlayAllComponentsAppearStart(); i = t?.FightingAreaMap ?? new Map; this.Vwp(i); this.uZ0(i) && this.PlayFightLightAsync(); i = t.Title; t = t.Desc, i && t && this.PlaySequenceAsync("Tips_In")))
     }
-    async Vhy(i)
+    async oBy(i)
     {
-        if (this.YVm && this.wwp && this.ZY0)
+        if (this.YVm && this.wwp && this.oZ0)
         {
             var t = this.YVm;
             try
             {
-                await this.ZY0.PlayAsync(i,
+                await this.oZ0.PlayAsync(i,
                 {
                     MapPanel: t,
                     TimeLinePanel: this.wwp,
@@ -167,16 +167,16 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRemoveEventListener()
     {
-        this.ZY0?.Stop();
-        this.iz0?.();
-        this.iz0 = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QuestMultiLineTimePointChange; this.Bwp)
+        this.oZ0?.Stop();
+        this.aZ0?.();
+        this.aZ0 = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QuestMultiLineTimePointChange; this.Bwp)
     }
     OnAfterPlayStartSequence()
     {
         super.OnAfterPlayStartSequence();
-        this.iz0?.();
-        this.iz0 = void 0;
-        this.Ghy && this.Nhy()
+        this.aZ0?.();
+        this.aZ0 = void 0;
+        this.Zxy && this.rBy()
     }
     OnStart()
     {
@@ -185,9 +185,9 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         i.SetHelpCallBack(this.dpt), i.CreateHomeBtn("QuestMultiLineView", void 0, !0);
         this.wwp?.SetTimePointFunction(this.Pwp);
         this.WXl?.SetUiActive(!1);
-        this.WXl?.SetHideCallback(this.AV0);
-        this.WXl?.SetHideSelfBtnInterceptor(this.dnv);
-        this.Ghy || this.Og()
+        this.WXl?.SetHideCallback(this.DV0);
+        this.WXl?.SetHideSelfBtnInterceptor(this.Ehv);
+        this.Zxy || this.Og()
     }
     OnAfterShow()
     {
@@ -212,7 +212,7 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
     qwp()
     {
         var i = this.Uwp();
-        return i || (Log_1.Log.CheckError() && Log_1.Log.Error("QuestMultiLine", 107, "没有解锁的时间点"); this.Rwp?.[0])
+        return i || (Log_1.Log.CheckError() && Log_1.Log.Error("QuestMultiLine", 108, "没有解锁的时间点"); this.Rwp?.[0])
     }
     Gwp(i)
     {
@@ -229,18 +229,18 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         this.wwp?.SetUiActive(!0);
         this.mof?.SetUiActive(!1);
         this.PlaySequenceAsync("TimeLine_In"), await this.Hwp(this.Rwp ?? []);
-        this.bwp ? this.nz0(i) : (await this.YVm.RefreshComponents(i.UnlockComponents ?? []); this.YVm.SetComponentFunction(this.Obp); this.YVm.PlayAllComponentsAppearStart(); t = i.FightingAreaMap ?? new Map; this.Vwp(t); this.sz0(t) && this.PlayFightLightAsync(); this.YVm.RefreshFullScreenNiagara(!!i.ScreenEffect, i.ScreenEffect))
+        this.bwp ? this._Z0(i) : (await this.YVm.RefreshComponents(i.UnlockComponents ?? []); this.YVm.SetComponentFunction(this.Obp); this.YVm.PlayAllComponentsAppearStart(); t = i.FightingAreaMap ?? new Map; this.Vwp(t); this.uZ0(t) && this.PlayFightLightAsync(); this.YVm.RefreshFullScreenNiagara(!!i.ScreenEffect, i.ScreenEffect))
     }
-    async nz0(i)
+    async _Z0(i)
     {
         if (this.YVm && this.wwp)
         {
             var t = this.YVm;
             e = this.wwp;
-            s = (this.ZY0 || (this.ZY0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer), i.UnlockComponents ?? []);
-            if (await t.RefreshComponents(s), await t.DrawComponentMovePath(s), t.HideAllForSequencer(); t.SetComponentFunction(this.Obp); t.SetComponentsClickable(!1); e.SetUiActive(!1), await this.tz0; this.ZY0) try
+            s = (this.oZ0 || (this.oZ0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer), i.UnlockComponents ?? []);
+            if (await t.RefreshComponents(s), await t.DrawComponentMovePath(s), t.HideAllForSequencer(); t.SetComponentFunction(this.Obp); t.SetComponentsClickable(!1); e.SetUiActive(!1), await this.sZ0; this.oZ0) try
             {
-                await this.ZY0.PlayAsync(i,
+                await this.oZ0.PlayAsync(i,
                 {
                     MapPanel: t,
                     TimeLinePanel: e,
@@ -259,10 +259,10 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         s = this.GetItem(5);
         s && (!QuestMultiLineUtils_1.QuestMultiLineUtils.IsBranchSelectTimePoint(i) && (e = i.Title; i = i.Desc, e) && i ? (s.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i), t && this.PlaySequenceAsync("Tips_In")) : s.SetUIActive(!1))
     }
-    async rz0(i, t)
+    async hZ0(i, t)
     {
         var e, s;
-        this.YVm && this.wwp && (e = this.YVm; s = this.wwp; this.ZY0 || (this.ZY0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer); this.ZY0.Stop(), await e.RefreshComponents(i); e.SetComponentsClickable(!1), await e.DrawComponentMovePath(i), e.HideAllForSequencer(); e.SetComponentFunction(this.Obp), await this.ZY0.PlayBranchSelectAsync(i, t,
+        this.YVm && this.wwp && (e = this.YVm; s = this.wwp; this.oZ0 || (this.oZ0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer); this.oZ0.Stop(), await e.RefreshComponents(i); e.SetComponentsClickable(!1), await e.DrawComponentMovePath(i), e.HideAllForSequencer(); e.SetComponentFunction(this.Obp), await this.oZ0.PlayBranchSelectAsync(i, t,
         {
             MapPanel: e,
             TimeLinePanel: s,
@@ -275,7 +275,7 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
         t = i?.UnlockComponents ?? [];
         t = (await this.YVm.RefreshComponents(t); this.YVm.SetComponentFunction(this.Obp); this.YVm.PlayAllComponentsAppearStart(), i?.FightingAreaMap ?? new Map);
         this.Vwp(t);
-        this.sz0(t) && this.PlayFightLightAsync();
+        this.uZ0(t) && this.PlayFightLightAsync();
         this.YVm.RefreshFullScreenNiagara(!!i.ScreenEffect, i.ScreenEffect), i && this.oh0(i)
     }
     async Hwp(i)
@@ -291,7 +291,7 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
     {
         this.YVm.RefreshFightArea(i)
     }
-    sz0(i)
+    uZ0(i)
     {
         for (const t of i.values())
             if (t) return !0;
@@ -316,7 +316,7 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
             if (t && t.IsUnLock) return this.Lwp = t.Id, t
         }
     }
-    oz0(t)
+    lZ0(t)
     {
         var i = (this.Uwp()?.BranchPageData?.BranchData)?.find(i => i.BranchId === t);
         if (i) return i.Components.find(i => 1 === i.Type)
@@ -325,7 +325,7 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
     {
         await this.PlaySequenceAsync("Fight_Light")
     }
-    async cnv()
+    async Mhv()
     {
         await this.PlaySequenceAsync("UI_Out")
     }
@@ -333,13 +333,13 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
     {}
     DebugPlayBranchConfirmAnim(i)
     {}
-    async qrv(t)
+    async Ksv(t)
     {
         if (this.YVm)
         {
-            await this.cnv();
+            await this.Mhv();
             let i = void 0;
-            void 0 !== t && (t = this.oz0(t)) && (await this.YVm.PanMapToCenterOnComponentAsync(t, !1); i = this.YVm.ApplyZoomPivotOnComponent(t));
+            void 0 !== t && (t = this.lZ0(t)) && (await this.YVm.PanMapToCenterOnComponentAsync(t, !1); i = this.YVm.ApplyZoomPivotOnComponent(t));
             try
             {
                 await this.PlaySequenceAsync("Camera_In")

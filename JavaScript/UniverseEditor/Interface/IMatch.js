@@ -57,7 +57,8 @@ exports.controlMatchConfig = {
         "关卡.Common.被控物.污染核心": !1,
         "关卡.Common.被控物.油画": !0,
         "关卡.Common.被控物.钥石": !0,
-        "关卡.Common.被控物.彩窗": !0
+        "关卡.Common.被控物.彩窗": !0,
+        "关卡.Common.被控物.收音机": !0
     },
     function (e)
     {

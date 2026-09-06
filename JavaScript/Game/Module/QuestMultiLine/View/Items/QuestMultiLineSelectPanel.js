@@ -45,9 +45,9 @@ class QuestMultiLineSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.Grv()
+        this.Wsv()
     }
-    Grv()
+    Wsv()
     {
         var t = this.GetItem(0);
         i = this.GetItem(6);
@@ -70,7 +70,7 @@ class QuestMultiLineSelectPanel extends UiPanelBase_1.UiPanelBase
         this.Ocf();
         var i;
         t = t.BranchPageData;
-        t && (2 !== (i = (this.fwp = t).BranchData ?? []).length && Log_1.Log.CheckError() && Log_1.Log.Error("QuestMultiLine", 107, "QuestMultiLineSelectPanel: 分线数据数量异常，应为2条", ["pageId", t.Id], ["count", i.length]); t = i[0]; i = i[1]; this.Cwp.RefreshItem(t); this.Cwp.SetClickFunction(this.jbe); this.vwp.RefreshItem(t); this.vwp.SetClickFunction(this.Swp); this.pwp.RefreshItem(i); this.pwp.SetClickFunction(this.jbe); this.ywp.RefreshItem(i); this.ywp.SetClickFunction(this.Swp))
+        t && (2 !== (i = (this.fwp = t).BranchData ?? []).length && Log_1.Log.CheckError() && Log_1.Log.Error("QuestMultiLine", 108, "QuestMultiLineSelectPanel: 分线数据数量异常，应为2条", ["pageId", t.Id], ["count", i.length]); t = i[0]; i = i[1]; this.Cwp.RefreshItem(t); this.Cwp.SetClickFunction(this.jbe); this.vwp.RefreshItem(t); this.vwp.SetClickFunction(this.Swp); this.pwp.RefreshItem(i); this.pwp.SetClickFunction(this.jbe); this.ywp.RefreshItem(i); this.ywp.SetClickFunction(this.Swp))
     }
     RefreshButton(t)
     {

@@ -8,8 +8,8 @@ const UE = require("ue");
 MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
-UiManager_1 = require("../../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewRoadBook extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -22,7 +22,7 @@ class ActivitySubViewRoadBook extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ExpComponent = void 0;
         this.eje = () =>
         {
-            UiManager_1.UiManager.OpenView("RoadBookMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "RoadBookMainView")
         }
     }
     OnRegisterComponent()
@@ -31,11 +31,11 @@ class ActivitySubViewRoadBook extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async OnBeforeStartAsync()
     {
-        var e = [];
-        e = (this.GeneralActivityInfo = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.GeneralActivityInfo.SetData(this.ActivityBaseData); this.GeneralActivityInfo.SetClickFunc(this.eje), e.push(this.GeneralActivityInfo.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.ExpComponent = new RoadBookExpComponent, e.push(this.ExpComponent.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e); this.GeneralActivityInfo.SetBtnText("RoadBookEnterName_Text"), ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender());
-        e = 0 === e;
-        this.GetItem(2).SetUIActive(!e);
-        this.GetItem(3).SetUIActive(e)
+        var i = [];
+        i = (this.GeneralActivityInfo = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.GeneralActivityInfo.SetData(this.ActivityBaseData); this.GeneralActivityInfo.SetClickFunc(this.eje), i.push(this.GeneralActivityInfo.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.ExpComponent = new RoadBookExpComponent, i.push(this.ExpComponent.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(i); this.GeneralActivityInfo.SetBtnText("RoadBookEnterName_Text"), ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender());
+        i = 0 === i;
+        this.GetItem(2).SetUIActive(!i);
+        this.GetItem(3).SetUIActive(i)
     }
     OnRefreshView()
     {
@@ -63,13 +63,13 @@ class RoadBookExpComponent extends UiPanelBase_1.UiPanelBase
     {
         this.GetText(3)?.ShowTextNew("RoadBookCurrentLevelExp_Text")
     }
-    SetProgress(e, i, t)
+    SetProgress(i, e, t)
     {
-        t ? (this.GetSprite(1).SetFillAmount(1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoadBookLevelMax_Text")) : (this.GetSprite(1).SetFillAmount(MathUtils_1.MathUtils.Clamp(e / i, 0, 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoadBookExp_Text", e, i))
+        t ? (this.GetSprite(1).SetFillAmount(1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoadBookLevelMax_Text")) : (this.GetSprite(1).SetFillAmount(MathUtils_1.MathUtils.Clamp(i / e, 0, 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoadBookExp_Text", i, e))
     }
-    SetLevel(e)
+    SetLevel(i)
     {
-        this.GetArtText(0).SetText(e.toString())
+        this.GetArtText(0).SetText(i.toString())
     }
 }
 //# sourceMappingURL=ActivitySubViewRoadBook.js.map

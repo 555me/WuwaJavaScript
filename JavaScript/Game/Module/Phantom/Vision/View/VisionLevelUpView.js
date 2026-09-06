@@ -29,6 +29,7 @@ CommonIntensifyPropExpData_1 = require("../../../Common/Model/CommonIntensifyPro
 SelectableComponent_1 = require("../../../Common/PropItem/SelectablePropItem/SelectableComponent");
 SelectableExpData_1 = require("../../../Common/PropItem/SelectablePropItem/SelectableExpData");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
+PhantomStackUtil_1 = require("../../../Inventory/PhantomStackUtil");
 ItemDefines_1 = require("../../../Item/Data/ItemDefines");
 ItemHintDefines_1 = require("../../../ItemHint/Data/ItemHintDefines");
 ItemHintViewNew_1 = require("../../../ItemHint/Views/ItemHintViewNew");
@@ -114,7 +115,7 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
             });
             let r = !1;
             for (const n of e)
-                if (0 < n.w5n && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionListIfInGroup([n.w5n]))
+                if (0 < n.w5n && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionConsumeBreakGroup(n.w5n, PhantomStackUtil_1.PhantomStackUtil.GetUnitCount(n.m9n)))
                 {
                     r = !0;
                     break

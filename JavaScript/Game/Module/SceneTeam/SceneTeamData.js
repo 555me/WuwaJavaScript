@@ -93,7 +93,7 @@ class SceneTeamPlayer
             {
                 var f, v;
                 p = ModelManager_1.ModelManager.CreatureModel.GetEntity(_);
-                p?.Valid ? (p = p.Entity, s || (f = p.GetComponent(0); v = p.GetComponent(17), p.IsInit ? v.IsDead() : f.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead) ? this.wvl(p, !1) : i ? f.IsAutoRole() ? (v = c?.HasRole(_) ?? !1; this.wvl(p, v)) : (f = t.has(_); v = _ === u || _ === l && !h || f; this.wvl(p, v), f && p.GetComponent(104)?.OutOfControl()) : (v = _ === l && !n; this.wvl(p, v))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 49, "更新编队实体时无法获取", ["CreatureDataId", _])
+                p?.Valid ? (p = p.Entity, s || (f = p.GetComponent(0); v = p.GetComponent(17), p.IsInit ? v.IsDead() : f.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead) ? this.wvl(p, !1) : i ? f.IsAutoRole() ? (v = c?.HasRole(_) ?? !1; this.wvl(p, v)) : (f = t.has(_); v = _ === u || _ === l && !h || f; this.wvl(p, v), f && p.GetComponent(105)?.OutOfControl()) : (v = _ === l && !n; this.wvl(p, v))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 49, "更新编队实体时无法获取", ["CreatureDataId", _])
             }
         }
     }
@@ -108,7 +108,7 @@ class SceneTeamPlayer
     }
     wvl(t, e)
     {
-        e ? (t.GetComponent(0).SetVisible(!0), t.EnableByKey(1, !0)) : (t.DisableByKey(1, !0); t.GetComponent(104)?.SetTeamTag(2))
+        e ? (t.GetComponent(0).SetVisible(!0), t.EnableByKey(1, !0)) : (t.DisableByKey(1, !0); t.GetComponent(105)?.SetTeamTag(2))
     }
 }
 exports.SceneTeamPlayer = SceneTeamPlayer;

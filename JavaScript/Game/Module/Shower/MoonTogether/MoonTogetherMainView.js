@@ -85,14 +85,14 @@ this.dV1]]
             this.az1()
         });
         this.oz1.SetPressCallback(this.hz1);
-        ((Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(222))?.AddTag(-364969802);
+        ((Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(225))?.AddTag(-364969802);
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("MoonTogetherCameraRotation");
         ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(Rotator_1.Rotator.ZeroRotator), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(Rotator_1.Rotator.Create(e?.[0] ?? 0, e?.[1] ?? 0, e?.[2] ?? 0).ToUeRotator());
         ModelManager_1.ModelManager.MoonTogetherModel.IsInMoonTogether = !0
     }
     OnBeforeDestroy()
     {
-        var e = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(222);
+        var e = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(225);
         e?.RemoveTag(85955131), e?.RemoveTag(-364969802)
     }
     OnBeforeShow()

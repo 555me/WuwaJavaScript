@@ -97,7 +97,7 @@ class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
                     {
                         const n = r.Entity;
                         if (n)
-                            if (this.MoveComp = n.GetComponent(193); this.MoveComp)
+                            if (this.MoveComp = n.GetComponent(196); this.MoveComp)
                             {
                                 5 === this.MoveComp.CharacterMovement.MovementMode && (this.IsFlying = !0);
                                 var r = r.ActorLocationProxy;
@@ -114,7 +114,7 @@ class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
                                 this.IsFlying ? (l = Vector_1.Vector.Create(r); this.FoundPath = !0; this.NavigationPath.splice(0; this.NavigationPath.length); this.NavigationPath.push(l); this.NavigationPath.push(Vector_1.Vector.Create(h))) : this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), h; this.NavigationPath);
                                 this.TsForceNavigation || this.FoundPath || (o = Vector_1.Vector.Create(r); this.FoundPath = !0; this.NavigationPath.splice(0; this.NavigationPath.length); this.NavigationPath.push(o); this.NavigationPath.push(Vector_1.Vector.Create(h)));
                                 this.FoundPath || (a = (0, puerts_1.$ref)(void 0), UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, h, a, void 0, void 0, new UE.VectorDouble(_, _, EDGE_Z)) && (this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), (0, puerts_1.$unref)(a); this.NavigationPath)));
-                                this.FoundPath ? (this.CurrentNavigationIndex = 1; this.NavigationEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds, (l = s.CharAiDesignComp.Entity.GetComponent(115))?.Valid && l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Finish(!0)
+                                this.FoundPath ? (this.CurrentNavigationIndex = 1; this.NavigationEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds, (l = s.CharAiDesignComp.Entity.GetComponent(117))?.Valid && l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Finish(!0)
                             }
                         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "CharacterMoveComponent Invalid", ["Type";
 e.GetClass().GetName()]);

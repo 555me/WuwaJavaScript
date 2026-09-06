@@ -34,7 +34,7 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
         this.TDe = void 0;
         this.Un_ = () =>
         {
-            this.r80();
+            this._80();
             this.DwC()
         };
         this.wNe = t =>
@@ -46,7 +46,7 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
             var t, e;
             this.dqp?.RefreshView();
             this.sKd?.RefreshView();
-            this.ActivityBaseData && ([t, e] = this.ActivityBaseData.GetNormalRewardProgress(), [t, e] = (this.uqp?.SetProgressNumText(t, e); this.ActivityBaseData.GetLimitedTimeRewardProgress()); this.cqp?.SetProgressNumText(t, e); this.r80())
+            this.ActivityBaseData && ([t, e] = this.ActivityBaseData.GetNormalRewardProgress(), [t, e] = (this.uqp?.SetProgressNumText(t, e); this.ActivityBaseData.GetLimitedTimeRewardProgress()); this.cqp?.SetProgressNumText(t, e); this._80())
         };
         this.lqp = () =>
         {
@@ -125,7 +125,7 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
     {
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
-    r80()
+    _80()
     {
         var t = this.ActivityBaseData.IsStageEntranceUnLock(3);
         this.GetItem(2).SetUIActive(t);

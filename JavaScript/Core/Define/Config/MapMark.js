@@ -194,6 +194,14 @@ class MapMark
     {
         return this.reward()
     }
+    get MarkFuncType()
+    {
+        return this.markfunctype()
+    }
+    get TreasureChestCountTarget()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.treasurechestcounttargetLength(); this.treasurechestcounttarget, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -483,6 +491,30 @@ class MapMark
     {
         var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    markfunctype()
+    {
+        var t = this.J7.__offset(this.z7, 90);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetTreasurechestcounttargetAt(t)
+    {
+        return this.treasurechestcounttarget(t)
+    }
+    treasurechestcounttarget(t)
+    {
+        var i = this.J7.__offset(this.z7, 92);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    treasurechestcounttargetLength()
+    {
+        var t = this.J7.__offset(this.z7, 92);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    treasurechestcounttargetArray()
+    {
+        var t = this.J7.__offset(this.z7, 92);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.MapMark = MapMark;

@@ -24,8 +24,7 @@ UiModel_1 = require("../../Ui/UiModel");
 ActivityShipTowerController_1 = require("../Activity/ActivityContent/ShipTower/ActivityShipTowerController");
 ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder");
 ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
-EditFormationData_1 = require("../EditFormation/EditFormationData");
-EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+FormationData_1 = require("../Formation/Model/Data/FormationData");
 ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController");
 ShipTowerBuffData_1 = require("./ShipTowerBuffData");
 ShipTowerDefine_1 = require("./ShipTowerDefine");
@@ -461,7 +460,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     SlashAndTowerInfoResponse(e)
     {
-        this.ls_(e, 18229, !1) || (this.es_.clear(); this.Zn_.length = 0, e?.BL_.forEach(e =>
+        this.ls_(e, 22143, !1) || (this.es_.clear(); this.Zn_.length = 0, e?.BL_.forEach(e =>
         {
             this.as_(e.s5n)
         }); this.cA_ = this.Zn_[this.Zn_.length - 1]?.BelongToSeason ?? 1; this.l5_(); this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.dG_); this.DG_ = !!e.fG_; this.BG_ = !!e.mG_; this.CheckOldSeasonBuffQualityList(); this._5_(this.CurSeason), e?.BL_.forEach(e =>
@@ -474,14 +473,14 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     SlashAndTowerScoreRewardResponse(e)
     {
-        this.ls_(e, 26863) || (e.cOl.forEach(e =>
+        this.ls_(e, 18008) || (e.cOl.forEach(e =>
         {
             this.dA_.add(e)
         }); this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerRewardReceive; this.mA_))
     }
     EndLessHistoryResponse(e)
     {
-        this.ls_(e, 24490) || (this.RecordList.length = 0; this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_); this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
+        this.ls_(e, 22456) || (this.RecordList.length = 0; this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_); this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
     }
     nq_(e, t)
     {
@@ -523,19 +522,19 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     SlashAndTowerSaveRecordResponse(e, t)
     {
-        this.ls_(t, 17792) || (this.GetStageDataById(e)?.CoverChallenge(); this.CA_(); this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
+        this.ls_(t, 18715) || (this.GetStageDataById(e)?.CoverChallenge(); this.CA_(); this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
     }
     SlashAndTowerResetResponse(e, t)
     {
-        this.ls_(t, 23172) || (this.GetStageDataById(e)?.ResetStage(); this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
+        this.ls_(t, 18583) || (this.GetStageDataById(e)?.ResetStage(); this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
     }
     SlashAndTowerRecommendResponse(e, t)
     {
-        this.ls_(t, 22574) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
+        this.ls_(t, 15984) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
     }
     SlashAndTowerReviewResponse(e)
     {
-        this.ls_(e, 25679) || (this.ReviewList.length = 0, e?.CG_.forEach(e =>
+        this.ls_(e, 15485) || (this.ReviewList.length = 0, e?.CG_.forEach(e =>
         {
             var t = e.gG_;
             i = e.SMs;
@@ -552,10 +551,11 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     GetPlayerTeamList()
     {
         var t = [];
-        for (let e = 1; e <= EditFormationDefine_1.MAX_FORMATION_ID; e++)
+        i = ConfigManager_1.ConfigManager.FormationConfig.GetMaxFormationId();
+        for (let e = 1; e <= i; e++)
         {
-            var i = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(e);
-            t.push(i || new EditFormationData_1.EditFormationData(e))
+            var r = ModelManager_1.ModelManager.FormationModel.GetFormationData(e);
+            t.push(r || new FormationData_1.FormationData(e))
         }
         return t
     }

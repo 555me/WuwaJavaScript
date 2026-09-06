@@ -39,7 +39,7 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase
         };
         this._a_ = (e, t) =>
         {
-            this.Piv();
+            this.Fnv();
             this.krf?.RefreshTeamList();
             e = e.GetDataId();
             t ? this.Brf?.RefreshRoleGridProxy(e) : (this.Brf?.RefreshRoleGridProxy(e); this.Brf?.RefreshSelectedRoleGridProxies());
@@ -98,8 +98,8 @@ this.XTt]]
             switch (this.Ivt?.SelectGridProxy(e, !1); this.Brf?.SetUiActive(0 === e); this.krf?.SetUiActive(1 === e), e)
             {
                 case 0:
-                    this.Uiv();
-                    this.Brf?.RefreshWithSelectedState(this.xiv());
+                    this.Vnv();
+                    this.Brf?.RefreshWithSelectedState(this.Hnv());
                     break;
                 case 1:
                     this.krf?.RefreshTeamList()
@@ -107,14 +107,14 @@ this.XTt]]
             this.OnSelectModeChange?.(e)
         }
     }
-    xiv()
+    Hnv()
     {
         var e = [...ModelManager_1.ModelManager.RoleModel.GetRoleList()];
         if (this.PGd)
         {
             var t = this.PGd.InstanceId;
             t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.FightFormationId;
-            t = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(t);
+            t = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(t);
             if (t)
                 for (const s of t.TrialRole ?? [])
                 {
@@ -132,7 +132,7 @@ this.XTt]]
     {
         this.I9a()
     }
-    Uiv()
+    Vnv()
     {
         if (this.PGd)
         {
@@ -143,7 +143,7 @@ this.XTt]]
             for (const s of this.PGd.RoleList) s <= 0 || (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s)) && (i.SelectedRoleSet.add(s), i.RoleIndexMap.set(e, t), e++)
         }
     }
-    Piv()
+    Fnv()
     {
         this.PGd && (this.PGd.RoleList = [...ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet])
     }
@@ -153,7 +153,7 @@ this.XTt]]
         if (!(e < 0)) switch (e)
         {
             case 0:
-                this.Uiv();
+                this.Vnv();
                 this.Brf?.RefreshSelectedRoleGridProxies();
                 break;
             case 1:

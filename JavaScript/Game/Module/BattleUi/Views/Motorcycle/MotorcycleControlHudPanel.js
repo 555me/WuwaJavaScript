@@ -127,7 +127,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         {
             this.i3f?.SetNumTextGlowColor(t)
         };
-        this.krv = t =>
+        this.$sv = t =>
         {
             this.SZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World; this.SZf, FNameUtil_1.FNameUtil.GetDynamicFName("DecoColor"), t)
         }
@@ -225,7 +225,7 @@ e.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)
                 var s, o, h;
                 e = i.MotorAccelConfig.MaxSpeed;
                 this.i3f.SetSpeed(t, e);
-                this.EbC ? (o = this.SbC; h = MathUtils_1.MathUtils.Clamp(this.Ggm.ActorRotationProxy.Pitch, -o, o); this.r3f.SetSpeed(s = (h + o) / (2 * o) * o, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 97, "MotorcycleControlHud Soar", ["speed", t], ["mSpeed", e], ["pitch", h], ["value", s])) : (o = i.MotorAccelConfig.PowerAccel.ToMax; h = i.GetCurrentMotorPower(); this.r3f.SetSpeed(h, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud", ["speed", t], ["mSpeed", e], ["acc", h], ["mAcc", o]))
+                this.EbC ? (o = this.SbC; h = MathUtils_1.MathUtils.Clamp(this.Ggm.ActorRotationProxy.Pitch, -o, o); this.r3f.SetSpeed(s = (h + o) / (2 * o) * o, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 98, "MotorcycleControlHud Soar", ["speed", t], ["mSpeed", e], ["pitch", h], ["value", s])) : (o = i.MotorAccelConfig.PowerAccel.ToMax; h = i.GetCurrentMotorPower(); this.r3f.SetSpeed(h, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud", ["speed", t], ["mSpeed", e], ["acc", h], ["mAcc", o]))
             }
         }
     }
@@ -233,7 +233,7 @@ e.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
         this.rtf = t.MotorcycleEntityHandle;
-        this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(252); this.IbC(); t = this.rtf.Entity.GetComponent(222); this.MbC = t.ListenForTagAddOrRemove(-1809415382, (t, i) =>
+        this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(255); this.IbC(); t = this.rtf.Entity.GetComponent(225); this.MbC = t.ListenForTagAddOrRemove(-1809415382, (t, i) =>
         {
             this.EbC = i;
             this.r3f?.SetSoarMode(i)
@@ -301,7 +301,7 @@ this.bZf;
 this.g5g;
 this.C5g;
 this.p5g;
-this.krv];
+this.$sv];
         for (let t = 0; t < i.length; t++)
         {
             var s = new SpeedColorObj;

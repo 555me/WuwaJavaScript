@@ -3,14 +3,22 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.BattleView = exports.BattleSequenceQteView = exports.AttributeView = exports.AreaView = exports.AdviceWordSelectView = exports.AdviceView = exports.AdviceSortWordSelectView = exports.AdviceMutiSentenceSelectView = exports.AdviceInfoView = exports.AdviceExpressionView = exports.AdviceAllView = exports.AdventureGuideView = exports.CommonActivityView = exports.ActivityUnlockTipView = exports.ActivityRewardPopUpView = exports.ActivityTurntableRewardView = exports.ActivityRunView = exports.ActivityRunSuccessView = exports.ActivityRunFailView = exports.RoleIntroductionView = exports.LongShanView = exports.LongShanUnlockView = exports.BossRushMainView = exports.AcquireView = exports.AchievementRewardItemView = exports.AchievementMainView = exports.AchievementFinishView = exports.AchievementDetailView = exports.AchievementCompleteTipsView = exports.TurntableControlView = exports.TimeTrackControlView = exports.SundialControlView = exports.SignalDeviceView = exports.SignalDeviceGuideView = exports.CipherView = void 0;
+exports.BattleView = exports.BattleSequenceQteView = exports.AttributeView = exports.AreaView = exports.AdviceWordSelectView = exports.AdviceView = exports.AdviceSortWordSelectView = exports.AdviceMutiSentenceSelectView = exports.AdviceInfoView = exports.AdviceExpressionView = exports.AdviceAllView = exports.AdventureGuideView = exports.CommonActivityView = exports.ActivityUnlockTipView = exports.ActivityRewardPopUpView = exports.ActivityTurntableRewardView = exports.ActivityRunView = exports.ActivityRunSuccessView = exports.ActivityRunFailView = exports.RoleIntroductionView = exports.LongShanView = exports.LongShanUnlockView = exports.BossRushMainView = exports.AcquireView = exports.AchievementRewardItemView = exports.AchievementMainView = exports.AchievementFinishView = exports.AchievementDetailView = exports.AchievementCompleteTipsView = exports.TurntableControlView = exports.TimeTrackControlView = exports.SundialControlView = exports.SignalDeviceView = exports.SignalDeviceGuideView = exports.FoxFailureTipsView = exports.CipherView = void 0;
 var CipherView_1 = require("../LevelGamePlay/Cipher/CipherView");
-SignalDeviceGuideView_1 = (Object.defineProperty(exports, "CipherView",
+FoxFailureTipsView_1 = (Object.defineProperty(exports, "CipherView",
 {
     enumerable: !0,
     get: function ()
     {
         return CipherView_1.CipherView
+    }
+}), require("../LevelGamePlay/FoxGamePlay/FoxFailureTipsView"));
+SignalDeviceGuideView_1 = (Object.defineProperty(exports, "FoxFailureTipsView",
+{
+    enumerable: !0,
+    get: function ()
+    {
+        return FoxFailureTipsView_1.FoxFailureTipsView
     }
 }), require("../LevelGamePlay/SignalDeviceControl/SignalDeviceGuideView"));
 SignalDeviceView_1 = (Object.defineProperty(exports, "SignalDeviceGuideView",

@@ -54,8 +54,8 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     constructor(t)
     {
         super();
-        this.Ynv = [];
-        this.znv = 0;
+        this.nlv = [];
+        this.slv = 0;
         this._ro = void 0;
         this.uro = void 0;
         this.UYt = [];
@@ -77,7 +77,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
         };
         this.$Ct = t =>
         {
-            this.Ynv.includes(t) && (this.znv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(); this.CheckCanShowGuideLine()) && this.yro()
+            this.nlv.includes(t) && (this.slv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(); this.CheckCanShowGuideLine()) && this.yro()
         };
         this.DQt = (t, e, i) =>
         {
@@ -104,8 +104,8 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
             this.UYt.shift();
             this.QZe = void 0
         };
-        this.Ynv = t;
-        this.znv = this.Ynv[0] ?? 0
+        this.nlv = t;
+        this.slv = this.nlv[0] ?? 0
     }
     OnInit()
     {}
@@ -253,7 +253,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     {
         return this.Ero !== t && (this.Ero = t, !0)
     }
-    lzs(t = this.znv)
+    lzs(t = this.slv)
     {
         let e = void 0;
         switch (t)

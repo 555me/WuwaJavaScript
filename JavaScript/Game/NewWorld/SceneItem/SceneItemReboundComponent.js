@@ -62,8 +62,8 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219);
-        this.Lie = this.Entity.GetComponent(213);
+        return this.Hte = this.Entity.GetComponent(222);
+        this.Lie = this.Entity.GetComponent(216);
         this.Ovn = Vector_1.Vector.Create();
         this.kvn = Vector_1.Vector.Create();
         this.u9r = Vector_1.Vector.Create();
@@ -92,7 +92,7 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     p9r()
     {
         this.l9r || (this.l9r = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.l9r.bIsSingle = !1; this.l9r.bIgnoreSelf = !0; this.l9r.Radius = 75; this.l9r.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible));
-        this.l9r.WorldContextObject = this.Entity.GetComponent(219)?.Owner
+        this.l9r.WorldContextObject = this.Entity.GetComponent(222)?.Owner
     }
     CalculateReflectDir(t, e; i = void 0; s = !0)
     {
@@ -127,6 +127,6 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
         return t && (i = t), !(!this.CalculateReflectDir(this.Ovn; this.kvn, i, !1) || (MathUtils_1.MathUtils.LookRotationForwardFirst(this.kvn, Vector_1.Vector.UpVectorProxy, e.MoveInfo.BeginSpeedRotator); this.Wvn ? ((i ? (this.Ovn.DeepCopy(i.D_K2_GetActorLocation()); this.cie.FromUeRotator(i.K2_GetActorRotation()); this.cie) : (this.Ovn.DeepCopy(this.Hte.ActorLocationProxy); this.Hte.ActorRotationProxy)).Quaternion(this.e7o); this.kvn.Multiply(REFLECT_START_OFFSET; this.kvn)) : (this.kvn.Multiply(REFLECT_START_OFFSET; this.kvn); this.Ovn.DeepCopy(this.cz)); this.Ovn.Addition(this.kvn; this.Ovn); this.e7o.RotateVector(this.Kvn; this.cz); this.Ovn.Addition(this.cz; this.Ovn), e.ActorComponent.SetActorLocation(this.Ovn.ToUeVector()), e.ActorComponent.SetActorRotation(e.MoveInfo.BeginSpeedRotator.ToUeRotator()); e.LiveTimeAddDelta = 0; e.LiveTime = 0))
     }
 };
-SceneItemReboundComponent = SceneItemReboundComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(177)], SceneItemReboundComponent);
+SceneItemReboundComponent = SceneItemReboundComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(180)], SceneItemReboundComponent);
 exports.SceneItemReboundComponent = SceneItemReboundComponent;
 //# sourceMappingURL=SceneItemReboundComponent.js.map

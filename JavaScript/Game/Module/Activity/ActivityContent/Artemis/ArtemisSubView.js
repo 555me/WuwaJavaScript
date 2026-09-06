@@ -11,6 +11,7 @@ LocalStorage_1 = require("../../../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../../../Common/LocalStorageDefine");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class ArtemisSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -27,12 +28,15 @@ class ArtemisSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.Jk_ = () =>
         {
-            var e = this.ActivityBaseData.GetArtemisDefaultOpenIndex();
-            e = {
-                Data: this.ActivityBaseData,
-                DefaultIndex: e
-            };
-            UiManager_1.UiManager.OpenView("ArtemisActivityRoleChatView", e)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e = this.ActivityBaseData.GetArtemisDefaultOpenIndex();
+                e = {
+                    Data: this.ActivityBaseData,
+                    DefaultIndex: e
+                };
+                UiManager_1.UiManager.OpenView("ArtemisActivityRoleChatView", e)
+            })
         };
         this.wef = () =>
         {

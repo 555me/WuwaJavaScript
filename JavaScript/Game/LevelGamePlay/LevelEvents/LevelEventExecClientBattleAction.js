@@ -112,10 +112,20 @@ this.ActionGuid])
         {
             var l = e.Option.Tags;
             if (l && 0 < l.length)
-                for (const i of l)
+                for (const a of l)
                 {
-                    var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i);
+                    var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupAiSyncTagAdded, e.GroupEntityId, o)
+                }
+        }
+        else if ("RemoveTag" === e.Option.Type)
+        {
+            l = e.Option.Tags;
+            if (l && 0 < l.length)
+                for (const v of l)
+                {
+                    var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(v);
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved, e.GroupEntityId, i)
                 }
         }
         t?.()
@@ -153,7 +163,7 @@ this.ActionGuid])
         if ("ChangeAnimalEmotionBubble" === e.Type && e.AnimalEntityIds)
             for (const o of e.AnimalEntityIds)
             {
-                var l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity?.GetComponent(349);
+                var l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity?.GetComponent(353);
                 l && l.UpdateAnimalEmotionPair(e.MontagePath, e.EmotionName)
             }
         t?.()
@@ -203,7 +213,7 @@ this.ActionGuid])
     {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent"), !1;
-        t = t.Entity.GetComponent(247);
+        t = t.Entity.GetComponent(250);
         if (!t || !t.VehicleEntity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体"), !1;
         if ("Motorcycle" !== t.VehicleType) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType${t.VehicleType}不是Motorcycle`), !1;
         var n = t.VehicleEntity.GetComponent(44);

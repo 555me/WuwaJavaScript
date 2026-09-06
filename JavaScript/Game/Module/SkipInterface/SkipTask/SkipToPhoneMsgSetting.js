@@ -12,11 +12,11 @@ class SkipToPhoneMsgSetting extends SkipTask_1.SkipTask
 {
     OnRun(e)
     {
-        this.Finish(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) ? this.ZCv(e) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MessageSystemUnlockTip")
+        this.Finish(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) ? this.fMv(e) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MessageSystemUnlockTip")
     }
-    async ZCv(e)
+    async fMv(e)
     {
-        UiManager_1.UiManager.IsViewShow("ItemTipsView") && await UiManager_1.UiManager.CloseViewAsync("ItemTipsView"), UiManager_1.UiManager.OpenView("PhoneMsgSettingView", e)
+        if (UiManager_1.UiManager.IsViewShow("ItemTipsView") && await UiManager_1.UiManager.CloseViewAsync("ItemTipsView"), !UiManager_1.UiManager.IsViewShow("PhoneMsgSettingView")) return UiManager_1.UiManager.IsViewShow("PayShopRootView") ? UiManager_1.UiManager.IsViewHide("PhoneMsgSettingView") ? void await UiManager_1.UiManager.CloseViewAsync("PayShopRootView") : void UiManager_1.UiManager.CloseAndOpenView("PayShopRootView", "PhoneMsgSettingView", e) : void UiManager_1.UiManager.OpenView("PhoneMsgSettingView", e)
     }
 }
 exports.SkipToPhoneMsgSetting = SkipToPhoneMsgSetting;

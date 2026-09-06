@@ -31,13 +31,13 @@ let RoleInheritComponent = class RoleInheritComponent extends EntityComponent_1.
     OnStart()
     {
         return this.u1t = this.Entity.GetComponent(0);
-        this.m1t = this.Entity.CheckGetComponent(189), !0
+        this.m1t = this.Entity.CheckGetComponent(192), !0
     }
     static StateInherit(e, t, o, n)
     {
         e && t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "换人进入StateInherit"), e.u1t.GetRemoveState() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 49, "换人StateInherit时Last已在销毁流程") : (e.m1t.TriggerEvents(5, t.m1t,
         {}), t.m1t.TriggerEvents(4, e.m1t,
-        {}); this.non(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "换人进入RoleOnStateInherit"), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.RoleOnStateInherit, e.Entity; 1 === o || n || (t.Entity.GetComponent(222)?.HasAnyTag([-1388400236, 1144073280]) ?? !1)))
+        {}); this.non(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "换人进入RoleOnStateInherit"), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.RoleOnStateInherit, e.Entity; 1 === o || n || (t.Entity.GetComponent(225)?.HasAnyTag([-1388400236, 1144073280]) ?? !1)))
     }
     static non(t, o)
     {
@@ -69,6 +69,6 @@ let RoleInheritComponent = class RoleInheritComponent extends EntityComponent_1.
         }
     }
 };
-RoleInheritComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(107)], RoleInheritComponent);
+RoleInheritComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(108)], RoleInheritComponent);
 exports.RoleInheritComponent = RoleInheritComponent;
 //# sourceMappingURL=RoleInheritComponent.js.map

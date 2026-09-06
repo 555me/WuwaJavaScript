@@ -23,7 +23,7 @@ CommonCurrencyItem_1 = require("../../../Common/CommonCurrencyItem");
 CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid");
 ConfirmBoxController_1 = require("../../../ConfirmBox/ConfirmBoxController");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
-EditBattleTeamController_1 = require("../../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../../Formation/Controller/FormationController");
 InstanceDungeonEntranceController_1 = require("../../../InstanceDungeon/InstanceDungeonEntranceController");
 InstanceDungeonMatchingCountDown_1 = require("../../../InstanceDungeon/InstanceDungeonMatchingCountDown");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
@@ -77,8 +77,7 @@ class DangoAbyssInsSelectView extends UiViewBase_1.UiViewBase
                 var e = this.C0t.AbyssDataList[this.Yja].GetConfig();
                 const t = e.InstId;
                 var e = e.InstEntranceId;
-                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = e;
-                ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0;
+                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = e, ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0);
                 this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(t) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(t) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(327)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
                 {
                     InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(t, !0)
@@ -90,7 +89,7 @@ class DangoAbyssInsSelectView extends UiViewBase_1.UiViewBase
         };
         this.mwc = () =>
         {
-            ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1;
+            ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!1);
             var e = this.C0t.AbyssDataList[this.Yja].GetConfig().Id;
             ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectEntranceId = this.C0t.AbyssDataList[this.Yja].GetConfig().InstEntranceId;
             ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId = e, ControllerHolder_1.ControllerHolder.DangoAbyssController.StartAbyssChallenge(e)
@@ -100,7 +99,7 @@ class DangoAbyssInsSelectView extends UiViewBase_1.UiViewBase
             var e = this.C0t.AbyssDataList[this.Yja].GetConfig();
             const t = e.InstId;
             var e = e.InstEntranceId;
-            ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = e, ModelManager_1.ModelManager.GameModeModel.IsMulti ? (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(t), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(t, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
+            ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = e, ModelManager_1.ModelManager.GameModeModel.IsMulti ? (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(t), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(t, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(t, !0)
             }), e.FunctionMap.set(1, () =>
@@ -151,8 +150,7 @@ class DangoAbyssInsSelectView extends UiViewBase_1.UiViewBase
                     this.Vli();
                     break;
                 case 4:
-                    this.Fli(!1);
-                    ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0, UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
+                    this.Fli(!1), ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0), UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), FormationController_1.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
             }
         };
         this.py1 = () =>

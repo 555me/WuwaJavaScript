@@ -8,6 +8,7 @@ const UE = require("ue");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
@@ -24,8 +25,11 @@ class ActivitySubViewTrapDefense extends ActivitySubViewBase_1.ActivitySubViewBa
         this.PanelRougeModeTips = void 0;
         this.Jk_ = () =>
         {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ModelManager_1.ModelManager.TrapDefenseModel?.OpenMainEntryView(), ModelManager_1.ModelManager.TrapDefenseModel?.RougeModeData.CheckModeOpenSubState() && this.UpdateRougeModeTips()) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ModelManager_1.ModelManager.TrapDefenseModel?.OpenMainEntryView(), ModelManager_1.ModelManager.TrapDefenseModel?.RougeModeData.CheckModeOpenSubState() && this.UpdateRougeModeTips()) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            })
         };
         this.OnClickBtnFixedReward = () =>
         {

@@ -61,7 +61,7 @@ class UnopenedAreaPullback
     vBe()
     {
         this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "开始执行拉回移动操作,禁用玩家输入");
-        var e = this.dBe?.Entity?.GetComponent(248)?.IsOnVehicle ?? !1;
+        var e = this.dBe?.Entity?.GetComponent(251)?.IsOnVehicle ?? !1;
         this.SBe(!0, e);
         this.yBe(!1);
         this.IBe(), e || this.fBe(this.dBe)
@@ -93,12 +93,12 @@ this._Be]), !0)
     OnChangeRole(e, t)
     {
         this.CBe(e);
-        this.sBe && (t?.Valid && (t.Entity.GetComponent(193).StopMoveToLocation("UnopenedAreaPullback.OnChangeRole"); this.gBe(t, !1)); this.gBe(e, !0); this.fBe(e))
+        this.sBe && (t?.Valid && (t.Entity.GetComponent(196).StopMoveToLocation("UnopenedAreaPullback.OnChangeRole"); this.gBe(t, !1)); this.gBe(e, !0); this.fBe(e))
     }
     fBe(e)
     {
         this.DBe(e);
-        var e = e.Entity.GetComponent(193);
+        var e = e.Entity.GetComponent(196);
         t = {
             Index: 0,
             Position: this._Be
@@ -120,7 +120,7 @@ this._Be]), !0)
     }
     DBe(e)
     {
-        (e.Entity?.CheckGetComponent(190))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (e.Entity?.GetComponent(38))?.ClimbPress(!0)
+        (e.Entity?.CheckGetComponent(193))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (e.Entity?.GetComponent(38))?.ClimbPress(!0)
     }
     RBe()
     {
@@ -128,14 +128,14 @@ this._Be]), !0)
     }
     UBe()
     {
-        Net_1.Net.Call(15466, Protocol_1.Aki.Protocol.ECs.create(); e =>
+        Net_1.Net.Call(22608, Protocol_1.Aki.Protocol.ECs.create(); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21402)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16235)
         })
     }
     TBe(e)
     {
-        var t = e.Entity.GetComponent(193);
+        var t = e.Entity.GetComponent(196);
         t = (t.StopMove(!1, "UnopenedAreaPullback.OnChangeRole"), t.StopMoveWithCallback(1, "UnopenedAreaPullback.OnChangeRole"), e.Entity.GetComponent(70));
         t.ClearMoveVectorCache();
         t.SetActive(!0);
@@ -157,11 +157,11 @@ this._Be]), !0)
         e && e.Valid ? this.dBe = e : this.dBe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId);
         this.Hte = this.dBe.Entity.GetComponent(3);
         this.cBe = this.dBe.Entity.GetComponent(45);
-        this.mBe = this.dBe.Entity.GetComponent(190)
+        this.mBe = this.dBe.Entity.GetComponent(193)
     }
     ABe(e, t)
     {
-        var i = this.Hte.Entity.GetComponent(222);
+        var i = this.Hte.Entity.GetComponent(225);
         0 === e || i?.HasTag(-2100129479) ? this.Hte.Actor.KuroSetMovementMode(
         {
             Mode: 1,
@@ -197,7 +197,7 @@ this._Be]), !0)
     gBe(e, t)
     {
         var i;
-        e && e.Valid && (t && ((i = e.Entity.GetComponent(222))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), t || ((i = e.Entity.GetComponent(222))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
+        e && e.Valid && (t && ((i = e.Entity.GetComponent(225))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), t || ((i = e.Entity.GetComponent(225))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
     }
     get GetInPullback()
     {

@@ -15,6 +15,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiSequencePlayer_1 = require("../../../../Ui/Base/UiSequencePlayer");
 ExploreProgressController_1 = require("../../../ExploreProgress/ExploreProgressController");
+MapDefine_1 = require("../../../Map/MapDefine");
 MapUtil_1 = require("../../../Map/MapUtil");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 DynScrollView_1 = require("../../../Util/ScrollView/DynScrollView");
@@ -40,6 +41,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
         this.WNl = void 0;
         this.sma = void 0;
         this.xec = !1;
+        this.UiM = new MapDefine_1.WorldMapNavigateBundle;
         this.cHe = () =>
         {
             return new QuickNavigateLoopScrollAreaGridItem_1.QuickNavigateLoopScrollAreaGridItem
@@ -136,10 +138,11 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
             ExpandCountry: !0,
             StateId: 0,
             AreaId: 0
-        }; e = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId(); e = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateAreaMap.get(e)) && (this.xYa.CountryId = e.CountryId; this.xYa.StateId = e.StateId ?? 0; this.xYa.AreaId = e.AreaId)
+        }; e = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId(); e = this.UiM.AreaMap.get(e)) && (this.xYa.CountryId = e.CountryId; this.xYa.StateId = e.StateId ?? 0; this.xYa.AreaId = e.AreaId)
     }
     OnShowWorldMapSecondaryUi()
     {
+        ModelManager_1.ModelManager.RecallQuestModel?.IsInRecallInstance() ? this.UiM = ConfigManager_1.ConfigManager.MapConfig.BuildRecallFilteredNavigateBundle(ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallDungeonIdSet()) : this.UiM = ConfigManager_1.ConfigManager.MapConfig.GetFullNavigateBundle();
         this.JJa();
         this.Cth(4)
     }
@@ -171,75 +174,79 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
         }
         if (4 === t || 1 === t || 2 === t)
         {
-            const a = this.kYa(t);
-            this.PYa.RefreshByData(a, void 0, () =>
+            const s = this.kYa(t);
+            this.PYa.RefreshByData(s, void 0, () =>
             {
                 var e;
-                4 === t ? (e = a.findIndex(e => e.IsSelected); this.PYa?.ScrollToGridIndex(e, !1)) : this.xec && (this.PYa?.ScrollToGridIndex(0, !1); this.xec = !1)
+                4 === t ? (e = s.findIndex(e => e.IsSelected); this.PYa?.ScrollToGridIndex(e, !1)) : this.xec && (this.PYa?.ScrollToGridIndex(0, !1); this.xec = !1)
             })
         }
     }
     GYa(n)
     {
-        var e = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateCountryList;
-        const o = [];
+        var e = this.UiM.CountryList;
+        const h = [];
         return e.forEach(e =>
         {
             var t = e.CountryId;
             i = e.NavigateCountry;
             r = new QuickNavigateDynamicData_1.QuickNavigateDynamicData;
-            if (r.ItemType = 0; r.CountryId = t; r.Index = o.length; r.IsSelected = this.xYa.CountryId === t; r.RefreshType = n; r.HasState = void 0 !== i.StateMap; r.IsExpand = this.xYa.CountryId === t && this.xYa.ExpandCountry, o.push(r), void 0 !== i.StateMap)
+            if (r.ItemType = 0; r.CountryId = t; r.Index = h.length; r.IsSelected = this.xYa.CountryId === t; r.RefreshType = n; r.HasState = void 0 !== i.StateMap; r.IsExpand = this.xYa.CountryId === t && this.xYa.ExpandCountry, h.push(r), void 0 !== i.StateMap)
                 for (const e of [...i.StateMap.values()].sort((e, t) => e.SortIndex - t.SortIndex))
                 {
                     0 === this.xYa.CountryId && (this.xYa.CountryId = t; this.xYa.ExpandCountry = !0; this.xYa.StateId = e.StateId ?? 0; this.xYa.AreaId = e.AreaNavigateList[0].AreaId; r.IsSelected = this.xYa.CountryId === t; r.IsExpand = !0);
                     r.StateId = e.StateId;
-                    var a = this.xYa.CountryId === t;
-                    s = this.xYa.ExpandCountry;
-                    a && s && (this.xYa.FirstIndex = o.length - 1, (a = new QuickNavigateDynamicData_1.QuickNavigateDynamicData).ItemType = 1; a.CountryId = t; a.StateId = e.StateId; a.Index = o.length; a.IsSelected = this.xYa.StateId === e.StateId; a.RefreshType = n, o.push(a); this.xYa.StateId === e.StateId) && (this.xYa.FirstIndex = o.length - 1)
+                    var s = this.xYa.CountryId === t;
+                    a = this.xYa.ExpandCountry;
+                    s && a && (this.xYa.FirstIndex = h.length - 1, (s = new QuickNavigateDynamicData_1.QuickNavigateDynamicData).ItemType = 1; s.CountryId = t; s.StateId = e.StateId; s.Index = h.length; s.IsSelected = this.xYa.StateId === e.StateId; s.RefreshType = n, h.push(s); this.xYa.StateId === e.StateId) && (this.xYa.FirstIndex = h.length - 1)
                 }
             else 0 === this.xYa.CountryId && (this.xYa.CountryId = t; this.xYa.ExpandCountry = !1; this.xYa.StateId = 0; this.xYa.AreaId = i.AreaNavigateList[0].AreaId; r.IsSelected = this.xYa.CountryId === t)
-        }), o
+        }), h
     }
     kYa(r)
     {
-        const a = [];
-        var e = this.xYa.CountryId;
-        t = this.xYa.StateId;
-        e = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateCountryMap.get(e);
-        let i = e.AreaNavigateList;
-        return (i = e.StateMap ? e.StateMap.get(t).AreaNavigateList : i).forEach(e =>
+        const s = [];
+        var t = this.xYa.CountryId;
+        i = this.xYa.StateId;
+        t = this.UiM.CountryMap.get(t);
+        if (t)
         {
-            var t = new QuickNavigateLoopScrollAreaGridItemData_1.QuickNavigateLoopScrollAreaGridItemData;
-            i = (t.AreaNavigateInfo = e; t.Index = a.length; t.RefreshType = r, a.push(t); 0 === this.xYa.AreaId && (this.xYa.AreaId = e.AreaId); this.xYa.AreaId === e.AreaId);
-            i && (this.xYa.FirstIndex = a.length - 1);
-            t.IsSelected = this.xYa.AreaId === e.AreaId
-        }), a
+            let e = t.AreaNavigateList;
+            (e = t.StateMap ? t.StateMap.get(i).AreaNavigateList : e).forEach(e =>
+            {
+                var t = new QuickNavigateLoopScrollAreaGridItemData_1.QuickNavigateLoopScrollAreaGridItemData;
+                i = (t.AreaNavigateInfo = e; t.Index = s.length; t.RefreshType = r, s.push(t); 0 === this.xYa.AreaId && (this.xYa.AreaId = e.AreaId); this.xYa.AreaId === e.AreaId);
+                i && (this.xYa.FirstIndex = s.length - 1);
+                t.IsSelected = this.xYa.AreaId === e.AreaId
+            })
+        }
+        return s
     }
     Fp(e)
     {
-        var t = void 0 !== ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateCountryMap.get(e.CountryId)?.StateMap;
+        var t = void 0 !== this.UiM.CountryMap.get(e.CountryId)?.StateMap;
         i = e.StateId !== this.xYa?.StateId;
         t = t && e.ExpandCountry !== this.xYa?.ExpandCountry;
         r = e.CountryId !== this.xYa?.CountryId;
-        a = t || r;
+        s = t || r;
         this.xYa = e;
-        let s = 0;
-        i || a ? i && !a ? (s = 2; this.Cth(s); this.ZJa()) : r ? (s = 4; this.Cth(s); this.ZJa()) : t && (s = 3; this.Cth(s)) : (s = 1; this.Cth(s); this.ZJa())
+        let a = 0;
+        i || s ? i && !s ? (a = 2; this.Cth(a); this.ZJa()) : r ? (a = 4; this.Cth(a); this.ZJa()) : t && (a = 3; this.Cth(a)) : (a = 1; this.Cth(a); this.ZJa())
     }
     BYa(e, t)
     {
-        var i = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateCountryMap.get(e);
+        var i = this.UiM.CountryMap.get(e);
         let r = !this.xYa.ExpandCountry;
-        var a, s;
+        var s, a;
         n = e !== this.xYa.CountryId;
-        void 0 !== i.StateMap ? (n && (r = !0); s = (a = [...i.StateMap.values()].sort((e, t) => e.SortIndex - t.SortIndex)[0]).AreaNavigateList[0]; this.xec = e === this.xYa?.CountryId; this.Fp(
+        void 0 !== i.StateMap ? (n && (r = !0); a = (s = [...i.StateMap.values()].sort((e, t) => e.SortIndex - t.SortIndex)[0]).AreaNavigateList[0]; this.xec = e === this.xYa?.CountryId; this.Fp(
         {
             FirstIndex: t,
             SecondIndex: 0,
             CountryId: e,
             ExpandCountry: r,
-            StateId: (this.xec ? this.xYa : a).StateId,
-            AreaId: s.AreaId
+            StateId: (this.xec ? this.xYa : s).StateId,
+            AreaId: a.AreaId
         })) : (this.xec = e === this.xYa?.CountryId; this.Fp(
         {
             FirstIndex: t,
@@ -253,7 +260,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     lkn(e, t)
     {
         var i = e !== this.xYa.StateId;
-        r = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateCountryMap.get(this.xYa.CountryId).StateMap.get(e);
+        r = this.UiM.CountryMap.get(this.xYa.CountryId).StateMap.get(e);
         this.Fp(
         {
             FirstIndex: t,
@@ -279,7 +286,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     ZJa(e = !1)
     {
         e && this.Close();
-        e = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateAreaMap.get(this.xYa.AreaId);
+        e = this.UiM.AreaMap.get(this.xYa.AreaId);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
         {
             MarkId: e.MarkId,

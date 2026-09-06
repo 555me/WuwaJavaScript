@@ -9,7 +9,6 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiTickViewBase_1 = require("../../Ui/Base/UiTickViewBase");
 PopupCaptionItem_1 = require("../../Ui/Common/PopupCaptionItem");
-BlackScreenGlobalData_1 = require("../BlackScreen/BlackScreenGlobalData");
 UiSceneManager_1 = require("../UiComponent/UiSceneManager");
 LguiUtil_1 = require("../Util/LguiUtil");
 LoopScrollView_1 = require("../Util/ScrollView/LoopScrollView");
@@ -31,26 +30,26 @@ class WeaponSkinShowView extends UiTickViewBase_1.UiTickViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.k1y = void 0;
-        this.G1y = [];
+        this.dGy = void 0;
+        this.mGy = [];
         this.N2i = void 0;
         this.O2i = void 0;
         this.xhd = new WeaponTrialData_1.WeaponTrialData;
         this.dh_ = 0;
-        this.q1y = () =>
+        this.gGy = () =>
         {
-            var e = new WeaponSkinPreviewGridItem_1.WeaponSkinPreviewGridItem;
-            return e.BindOnExtendToggleStateChanged(this.O1y), e
+            var i = new WeaponSkinPreviewGridItem_1.WeaponSkinPreviewGridItem;
+            return i.BindOnExtendToggleStateChanged(this.fGy), i
         };
-        this.O1y = e =>
+        this.fGy = i =>
         {
-            e = e.Data;
-            this.F1y(e.SkinId)
+            i = i.Data;
+            this.CGy(i.SkinId)
         };
         this.mbu = () =>
         {
-            var e = this.GetItem(1);
-            e.SetUIActive(!e.bIsUIActive)
+            var i = this.GetItem(1);
+            i.SetUIActive(!i.bIsUIActive)
         };
         this.$Ge = () =>
         {
@@ -70,21 +69,17 @@ this.mbu]]
         this.lqe.SetCloseCallBack(this.$Ge);
         this.lqe.SetHelpBtnActive(!1);
         this.lqe.SetTitleLocalText("WeaponSkin_Preview");
-        var e = this.OpenParam?.SkinIdList ?? [];
-        this.G1y = e.map(e =>
+        var i = this.OpenParam?.SkinIdList ?? [];
+        this.mGy = i.map(i =>
         {
-            var i = ModelManager_1.ModelManager.WeaponSkinModel?.GetRoleIdBySkinId(e) ?? 0;
-            return new WeaponSkinGridData_1.WeaponSkinData(e, i)
+            var e = ModelManager_1.ModelManager.WeaponSkinModel?.GetRoleIdBySkinId(i) ?? 0;
+            return new WeaponSkinGridData_1.WeaponSkinData(i, e)
         });
-        this.k1y = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetItem(6).GetOwner(); this.q1y)
+        this.dGy = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetItem(6).GetOwner(); this.gGy)
     }
-    async OnHandlePostLoadSceneAsync(e)
+    async OnHandlePostLoadSceneAsync(i)
     {
-        this.N2i || (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(); this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver(), await this.k1y?.RefreshByDataAsync(this.G1y), 0 < this.G1y.length && this.N1y(0))
-    }
-    async OnHandlePreReleaseSceneAsync(e)
-    {
-        e && await BlackScreenGlobalData_1.BlackScreenGlobalData.ShowPromise?.Promise
+        this.N2i || (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(); this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver(), await this.dGy?.RefreshByDataAsync(this.mGy), 0 < this.mGy.length && this.pGy(0))
     }
     OnBeforeDestroy()
     {
@@ -92,25 +87,25 @@ this.mbu]]
         this.N2i && (UiSceneManager_1.UiSceneManager.DestroyWeaponObserver(this.N2i); this.N2i = void 0);
         this.O2i && (UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.O2i); this.O2i = void 0)
     }
-    N1y(e)
+    pGy(i)
     {
-        this.k1y?.DeselectCurrentGridProxy();
-        this.k1y?.SelectGridProxy(e, !0);
-        this.F1y(this.G1y[e].SkinId)
+        this.dGy?.DeselectCurrentGridProxy();
+        this.dGy?.SelectGridProxy(i, !0);
+        this.CGy(this.mGy[i].SkinId)
     }
-    F1y(e)
+    CGy(i)
     {
-        this.dh_ !== e && (this.dh_ = e; this.V1y(e); this.T2e(e))
+        this.dh_ !== i && (this.dh_ = i; this.vGy(i); this.T2e(i))
     }
-    V1y(e)
+    vGy(i)
     {
-        var i;
-        this.N2i && this.O2i && (i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(e)) && (this.xhd.SetTrialId(i.HandBookTrialId), WeaponController_1.WeaponController.OnSelectedWeaponChange(this.xhd; this.N2i; this.O2i, e))
+        var e;
+        this.N2i && this.O2i && (e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(i)) && (this.xhd.SetTrialId(e.HandBookTrialId), WeaponController_1.WeaponController.OnSelectedWeaponChange(this.xhd; this.N2i; this.O2i, i))
     }
-    T2e(e)
+    T2e(i)
     {
-        e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BgDescription))
+        i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(i);
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.BgDescription))
     }
 }
 exports.WeaponSkinShowView = WeaponSkinShowView;

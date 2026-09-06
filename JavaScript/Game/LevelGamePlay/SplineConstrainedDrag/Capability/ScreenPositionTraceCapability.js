@@ -29,8 +29,8 @@ class ScreenPositionTraceCapability extends Capability_1.Capability
         this.uoe = void 0;
         this.PBa = Vector_1.Vector.Create();
         this.TraceOffset = 5e4;
-        this._tv = new UE.KuroHitResult;
-        this.utv = Vector_1.Vector.Create()
+        this.$rv = new UE.KuroHitResult;
+        this.Wrv = Vector_1.Vector.Create()
     }
     Setup()
     {}
@@ -40,7 +40,7 @@ class ScreenPositionTraceCapability extends Capability_1.Capability
     {
         var t, i, r, o;
         a = this.OwnerGameObject?.GetCapabilityData(DraggableHoverStateData_1.DraggableHoverStateData);
-        a && ((t = ModelManager_1.ModelManager.SplineConstrainedDragModel) && (r = Global_1.Global.CharacterController) && (i = (0, puerts_1.$ref)(0); o = (0, puerts_1.$ref)(0); r.GetMousePosition(i, o)) ? (this.utv.X = (0, puerts_1.$unref)(i); this.utv.Y = (0, puerts_1.$unref)(o); r = (this.utv.Z = 0, puerts_1.$ref)(this._tv); i = this.GetHitResultAtScreenPosition(this.utv, r, "ScreenPositionTraceCapability.TickActiveHover"); a.HasResult = !0, i && 0 !== (o = (0, puerts_1.$unref)(r)).Actors.Num() && (i = o.Actors.Get(0), !((r = UE.KismetSystemLibrary.GetPathName(i).split(".")).length < CommonDefine_1.PATH_SPLIT_LENGTH)) && (o = r[1] + "." + r[2]; t.GetKuroSplineConstrainedDrag(o)) ? a.HoveredActorKey = o : a.HoveredActorKey = void 0) : (a.HasResult = !1; a.HoveredActorKey = void 0))
+        a && ((t = ModelManager_1.ModelManager.SplineConstrainedDragModel) && (r = Global_1.Global.CharacterController) && (i = (0, puerts_1.$ref)(0); o = (0, puerts_1.$ref)(0); r.GetMousePosition(i, o)) ? (this.Wrv.X = (0, puerts_1.$unref)(i); this.Wrv.Y = (0, puerts_1.$unref)(o); r = (this.Wrv.Z = 0, puerts_1.$ref)(this.$rv); i = this.GetHitResultAtScreenPosition(this.Wrv, r, "ScreenPositionTraceCapability.TickActiveHover"); a.HasResult = !0, i && 0 !== (o = (0, puerts_1.$unref)(r)).Actors.Num() && (i = o.Actors.Get(0), !((r = UE.KismetSystemLibrary.GetPathName(i).split(".")).length < CommonDefine_1.PATH_SPLIT_LENGTH)) && (o = r[1] + "." + r[2]; t.GetKuroSplineConstrainedDrag(o)) ? a.HoveredActorKey = o : a.HoveredActorKey = void 0) : (a.HasResult = !1; a.HoveredActorKey = void 0))
     }
     ShouldActivate()
     {

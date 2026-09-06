@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.VideoVersionInfo = exports.LanguageVersionInfo = exports.RoleVoiceItemVersionInfo = exports.AggregatedManifestVersionInfo = exports.OptionalDownloadVersionInfo = exports.ResourceVersionInfo = exports.LauncherVersionInfo = exports.ResVersionInfo = void 0;
+exports.TierOptionalDownloadVersionInfo = exports.TierLanguageVersionInfo = exports.TierResourceVersionInfo = exports.VideoVersionInfo = exports.LanguageVersionInfo = exports.RoleVoiceItemVersionInfo = exports.AggregatedManifestVersionInfo = exports.OptionalDownloadVersionInfo = exports.ResourceVersionInfo = exports.LauncherVersionInfo = exports.ResVersionInfo = void 0;
 const BaseDefine_1 = require("../../BaseConfig/BaseDefine");
 Platform_1 = require("../../Platform/Platform");
 LauncherLanguageLib_1 = require("../../Util/LauncherLanguageLib");
@@ -201,12 +201,12 @@ class LanguageVersionInfo extends ResVersionInfo
     constructor(e, r, t, s)
     {
         super(e, r, t);
-        this.IRn = "";
-        this.IRn = s
+        this.LanguageCode = "";
+        this.LanguageCode = s
     }
     GetResType()
     {
-        return "Lang_" + this.IRn
+        return "Lang_" + this.LanguageCode
     }
     IsLangRes()
     {
@@ -215,7 +215,7 @@ class LanguageVersionInfo extends ResVersionInfo
     SkipUpdate()
     {
         var e;
-        return !Platform_1.Platform.IsCloudGame() && this.IRn !== LauncherLanguageLib_1.LauncherLanguageLib.GetPackageAudioLanguage() && (void 0 === (e = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(this.Lnh(), "").trim()) || e.length <= 0)
+        return !Platform_1.Platform.IsCloudGame() && this.LanguageCode !== LauncherLanguageLib_1.LauncherLanguageLib.GetPackageAudioLanguage() && (void 0 === (e = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(this.Lnh(), "").trim()) || e.length <= 0)
     }
     RecordUse(e)
     {
@@ -228,7 +228,7 @@ class LanguageVersionInfo extends ResVersionInfo
     }
     Lnh()
     {
-        return "UseLanguage_" + this.IRn
+        return "UseLanguage_" + this.LanguageCode
     }
 }
 exports.LanguageVersionInfo = LanguageVersionInfo;
@@ -237,7 +237,7 @@ class VideoVersionInfo extends ResVersionInfo
     constructor(e)
     {
         super("video", "video", new Map);
-        this.Asv = e
+        this.Wlv = e
     }
     Init()
     {}
@@ -247,7 +247,7 @@ class VideoVersionInfo extends ResVersionInfo
     }
     HasContentOnRemote()
     {
-        return this.Asv
+        return this.Wlv
     }
     get ManifestHash()
     {
@@ -263,4 +263,47 @@ class VideoVersionInfo extends ResVersionInfo
     }
 }
 exports.VideoVersionInfo = VideoVersionInfo;
+class TierResourceVersionInfo extends ResourceVersionInfo
+{
+    constructor(e, r, t, s)
+    {
+        super(e, r, t);
+        this.UvS = s
+    }
+    GetResType()
+    {
+        return "Resource_" + this.UvS
+    }
+}
+exports.TierResourceVersionInfo = TierResourceVersionInfo;
+class TierLanguageVersionInfo extends LanguageVersionInfo
+{
+    constructor(e, r, t, s, n)
+    {
+        super(e, r, t, s);
+        this.UvS = n
+    }
+    GetResType()
+    {
+        return `Lang_${this.LanguageCode}_` + this.UvS
+    }
+    ClearUseRecord()
+    {
+        return !0
+    }
+}
+exports.TierLanguageVersionInfo = TierLanguageVersionInfo;
+class TierOptionalDownloadVersionInfo extends OptionalDownloadVersionInfo
+{
+    constructor(e, r, t, s, n)
+    {
+        super(e, r, t, s);
+        this.UvS = n
+    }
+    GetResType()
+    {
+        return `Option_${this.PackKey}_` + this.UvS
+    }
+}
+exports.TierOptionalDownloadVersionInfo = TierOptionalDownloadVersionInfo;
 //# sourceMappingURL=ResVersionInfo.js.map

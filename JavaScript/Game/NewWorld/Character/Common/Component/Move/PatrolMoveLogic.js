@@ -45,8 +45,8 @@ class PatrolMoveLogic
     {
         this.Entity = t;
         this.Hte = t.CheckGetComponent(3);
-        this.oRe = t.CheckGetComponent(192);
-        this.mBe = t.GetComponent(115)
+        this.oRe = t.CheckGetComponent(195);
+        this.mBe = t.GetComponent(117)
     }
     GetMovePoint(t)
     {

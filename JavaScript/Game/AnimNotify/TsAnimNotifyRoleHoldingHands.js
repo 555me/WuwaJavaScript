@@ -24,7 +24,7 @@ class TsAnimNotifyRoleHoldingHands extends TsAnimNotifyBase_1.default
         {
             s = s?.CharacterActorComponent?.Entity;
             if (!s?.Valid) return !1;
-            s = s.GetComponent(334);
+            s = s.GetComponent(337);
             this.InvitationAccept && s?.FollowerAccept();
             this.StartBinding && s?.InvitationToBinding()
         }

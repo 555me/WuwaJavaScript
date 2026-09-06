@@ -32,23 +32,23 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
             var e = new NewbieMainRewardItem_1.NewbieMainRewardItem;
             return e.SetClickCallback(e =>
             {
-                this.r40(e)
+                this.n40(e)
             }), e
         };
         this.Hwn = () =>
         {
             var e = new NewbieMainTabItem_1.NewbieMainTabItem;
-            return e.OnClickTab = this.o40, e
+            return e.OnClickTab = this.s40, e
         };
-        this.mnv = () =>
+        this.Ihv = () =>
         {
             this.OnRefreshView()
         };
-        this.o40 = e =>
+        this.s40 = e =>
         {
-            1 === e.TabConfig.Type ? this.n40(e) : 2 === e.TabConfig.Type && this.s40(e)
+            1 === e.TabConfig.Type ? this.a40(e) : 2 === e.TabConfig.Type && this.h40(e)
         };
-        this.iuv = () =>
+        this.Cdv = () =>
         {
             var e = this.avt.findIndex(e => 1 === e.State);
             0 <= e && this.bOe.LateScrollToLeft(e)
@@ -62,16 +62,16 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     {
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.rOe);
         this.Ny1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5); this.Hwn);
-        this.yvt = this.a40();
-        this.avt = this.h40(), await this.Ny1?.RefreshByDataAsync(this.yvt)
+        this.yvt = this.l40();
+        this.avt = this._40(), await this.Ny1?.RefreshByDataAsync(this.yvt)
     }
     OnAddEventListener()
     {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNewbieMainTaskUpdate; this.mnv)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNewbieMainTaskUpdate; this.Ihv)
     }
     OnRemoveEventListener()
     {
-        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNewbieMainTaskUpdate; this.mnv)
+        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNewbieMainTaskUpdate; this.Ihv)
     }
     OnSequenceStart(e)
     {
@@ -83,14 +83,14 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRefreshView()
     {
-        this.ActivityBaseData && (this.Nft(); this.f90(); this.FNe(); this.l40(); this._40(); this.u40(); this.KGt(); this.c40())
+        this.ActivityBaseData && (this.Nft(); this.U90(); this.FNe(); this.u40(); this.c40(); this.d40(); this.KGt(); this.m40())
     }
     Nft()
     {
         var e = this.ActivityBaseData?.LocalConfig?.Title;
         e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
     }
-    f90()
+    U90()
     {
         var e = this.ActivityBaseData?.LocalConfig?.Desc;
         e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
@@ -100,11 +100,11 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         var [e, i] = this.GetTimeVisibleAndRemainTime();
         this.GetText(7).SetUIActive(e), e && this.GetText(7).SetText(i)
     }
-    u40()
+    d40()
     {
         this.Ny1?.RefreshByData(this.yvt)
     }
-    a40()
+    l40()
     {
         if (!this.ActivityBaseData) return [];
         var e, i;
@@ -126,7 +126,7 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         var a = t.find(e => 1 === e.TabConfig.Type);
         return a && (a.IsNew = !0), t
     }
-    l40()
+    u40()
     {
         if (this.ActivityBaseData)
         {
@@ -138,7 +138,7 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
             }
         }
     }
-    _40()
+    c40()
     {
         if (this.ActivityBaseData)
         {
@@ -147,7 +147,7 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
             for (const t of this.avt) this.ActivityBaseData.IsScoreRewardTaken(t.Id) ? (t.State = 2; t.Progress = 1) : i >= t.Score ? (t.State = 1; t.Progress = 1) : (t.State = 0; e = t.Score - t.SrcScore; t.Progress = 0 < e ? Math.max(0, (i - t.SrcScore) / e) : 0)
         }
     }
-    n40(e)
+    a40(e)
     {
         if (3 === e.State) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NewPlayer_TaskAwards_012");
         else
@@ -157,11 +157,11 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NewPlayer_TaskAwards_013")
         }
     }
-    s40(e)
+    h40(e)
     {
         3 === e.State ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NewPlayer_TaskAwards_015") : 2 === e.State ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NewPlayer_TaskAwards_014") : (e = ModelManager_1.ModelManager.ActivityRegressModel.GetFirstShowRoleQuest()) ? UiManager_1.UiManager.OpenView("QuestView", e.Id) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NewPlayer_TaskAwards_011")
     }
-    h40()
+    _40()
     {
         if (!this.ActivityBaseData) return [];
         var e = ConfigManager_1.ConfigManager.NewbieMainConfig.GetRewardListByActivityId(this.ActivityBaseData.Id);
@@ -173,26 +173,26 @@ class NewbieMainSubView extends ActivitySubViewBase_1.ActivitySubViewBase
             Score: e.Score,
             Progress: 0,
             State: 0,
-            PreviewReward: this.d40(e.DropId)
+            PreviewReward: this.g40(e.DropId)
         }));
         i.sort((e, i) => e.Score - i.Score);
         for (let e = 0; e < i.length; e++) i[e].SrcScore = 0 < e ? i[e - 1].Score : 0;
         return i
     }
-    d40(e)
+    g40(e)
     {
         if (!(e <= 0)) return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e)?.[0]
     }
     KGt()
     {
-        this.bOe && this.bOe.RefreshByData(this.avt; this.iuv)
+        this.bOe && this.bOe.RefreshByData(this.avt; this.Cdv)
     }
-    async r40(e)
+    async n40(e)
     {
         var i;
         if (this.ActivityBaseData) return 1 === e.State ? (i = this.avt.filter(e => 1 === e.State).map(e => e.Id)).length <= 0 ? void 0 : void(await NewbieMainController_1.NewbieMainController.RequestFetchScoreRewardAsync(this.ActivityBaseData.Id, i) && this.OnRefreshView()) : void(e.PreviewReward && ([i] = e.PreviewReward, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(i.ItemId)))
     }
-    c40()
+    m40()
     {
         var e;
         this.ActivityBaseData && (e = this.ActivityBaseData.ProgressScore; this.GetText(2).SetText(e.toString()))

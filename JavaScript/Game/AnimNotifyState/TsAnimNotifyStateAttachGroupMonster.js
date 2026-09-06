@@ -79,13 +79,13 @@ class TsAnimNotifyStateAttachGroupMonster extends TsAnimNotifyStateBase_1.defaul
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var a = t.CharacterActorComponent;
         if (!a?.Valid || !a?.IsAutonomousProxy) return !1;
-        var s = a.Entity.GetComponent(346)?.GetEcologyAttachTarget();
+        var s = a.Entity.GetComponent(349)?.GetEcologyAttachTarget();
         e = s?.Entity;
         if (!s?.Valid || !e?.Valid) return !1;
         var o = e.GetComponent(3);
         if (!o?.Valid) return !1;
-        if (!e.GetComponent(195)?.Valid) return !1;
-        var h = t.GetEntityNoBlueprint()?.GetComponent(195);
+        if (!e.GetComponent(198)?.Valid) return !1;
+        var h = t.GetEntityNoBlueprint()?.GetComponent(198);
         if (!h?.Valid) return !1;
         e = e.GetComponent(77);
         if (!e?.Valid) return !1;
@@ -99,13 +99,13 @@ this.AttachSocketName]), !1)
     {
         var a, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !a.Entity.GetComponent(192)?.Valid || !(s = a.Entity.GetComponent(346)?.GetEcologyAttachTarget()?.Entity)?.Valid || !s.GetComponent(195)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (t.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(t.StepFrameLocationOffset(a, r).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !a.Entity.GetComponent(195)?.Valid || !(s = a.Entity.GetComponent(349)?.GetEcologyAttachTarget()?.Entity)?.Valid || !s.GetComponent(198)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (t.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(t.StepFrameLocationOffset(a, r).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), 0))
     }
     K2_NotifyEnd(t, i)
     {
         var r, a, s, e, o;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || !r.IsAutonomousProxy || !(a = r.Entity.GetComponent(346)?.GetEcologyAttachTarget()?.Entity)?.Valid || !a.GetComponent(195)?.Valid || !(s = a.GetComponent(3))?.Valid || !(e = t.GetEntityNoBlueprint()?.GetComponent(195))?.Valid || !(o = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (i = r.Entity.GetComponent(227).CreateAnimNotifyContent(i.GetName(); this.exportIndex), o.UpdateAttachLocation(r; this.GetAttachTargetLocation(s)), r.AddActorWorldOffset(o.StepFrameLocationOffset(r, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), e.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a), i, !0), TsAnimNotifyStateAttachGroupMonster.CacheMap?.delete(t), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || !r.IsAutonomousProxy || !(a = r.Entity.GetComponent(349)?.GetEcologyAttachTarget()?.Entity)?.Valid || !a.GetComponent(198)?.Valid || !(s = a.GetComponent(3))?.Valid || !(e = t.GetEntityNoBlueprint()?.GetComponent(198))?.Valid || !(o = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (i = r.Entity.GetComponent(230).CreateAnimNotifyContent(i.GetName(); this.exportIndex), o.UpdateAttachLocation(r; this.GetAttachTargetLocation(s)), r.AddActorWorldOffset(o.StepFrameLocationOffset(r, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), e.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a), i, !0), TsAnimNotifyStateAttachGroupMonster.CacheMap?.delete(t), 0))
     }
     GetAttachSocketName()
     {

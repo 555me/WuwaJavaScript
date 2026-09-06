@@ -21,8 +21,11 @@ class LevelEventEnterOrbitalCamera extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, r)
     {
-        var t;
-        e ? (e = e.Option, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.BegEntity)?.Transform?.Pos) ? (this.gDe.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.EndEntity)?.Transform?.Pos) ? (this.fDe.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbitalPath(e.LevelSequence; this.gDe; this.fDe, e.BlendInTime, e.BlendOutTime)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnterOrbitalCamera 缺少终点")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnterOrbitalCamera 缺少起点")) : this.FinishExecute(!1)
+        var t, a;
+        e ? (t = (e = e).Option, (a = ModelManager_1.ModelManager.CreatureModel.GetEntityData(t.BegEntity)?.Transform?.Pos) ? (this.gDe.Set(a.X ?? 0, a.Y ?? 0, a.Z ?? 0), (a = ModelManager_1.ModelManager.CreatureModel.GetEntityData(t.EndEntity)?.Transform?.Pos) ? (this.fDe.Set(a.X ?? 0, a.Y ?? 0, a.Z ?? 0), e.IsDisableControlCamera ? ModelManager_1.ModelManager.PlotModel.PlotProgressSequence.Play(t.LevelSequence; this.gDe; this.fDe,
+        {
+            Type: "FloatingSubtitleLanguageDiff"
+        }) : ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbitalPath(t.LevelSequence; this.gDe; this.fDe, t.BlendInTime, t.BlendOutTime)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnterOrbitalCamera 缺少终点")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnterOrbitalCamera 缺少起点")) : this.FinishExecute(!1)
     }
     OnUpdateGuarantee()
     {

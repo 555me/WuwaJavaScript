@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.mapLoadDirectlyConfigMarkSet = exports.addMarkFilterInTeamModeSet = exports.serverMarkIgnoreReadConfigSet = exports.Circle = exports.FishingPointMarkCreateInfo = exports.FishingShipMarkCreateInfo = exports.FISHING_SHIP_MARK_ID = exports.PlayerMarkCreateInfo = exports.QuestMarkCreateInfo = exports.DynamicMarkCreateInfo = exports.ConfigMarkCreateInfo = exports.MarkCreateInfo = exports.canDisableGameplayFinishMarkType = exports.hasSingleComponentMarkType = exports.HONAMI_MAP_ID = exports.WORLD_MAP_MAX_SCALE = exports.DEFAULT_MAP_BORDER_ID = exports.DETAIL_TILE_SPACE = exports.HHA_BIG_WORLD_MAP_ID = exports.BIG_WORLD_MAP_ID = exports.MARK_WORLD_TO_HASH_SCALE = exports.MARK_HASH_XY_PANDING = exports.MARK_SCOPE = exports.UNIT = exports.MINI_MAP_DEFAULT_SCALE = exports.MINI_MAP_UPDATE_GAP = exports.MINI_MAP_RADIUS = exports.DETAIL_TILE_REALSIZE = exports.worldToScreenScale = exports.world2UiUnit = exports.FLOAT_0_01 = void 0;
+exports.treasureChestIconResourceId = exports.treasureChestTitleTextId = exports.treasureChestStatTypeDisplayOrder = exports.mapLoadDirectlyConfigMarkSet = exports.addMarkFilterInTeamModeSet = exports.serverMarkIgnoreReadConfigSet = exports.WorldMapNavigateBundle = exports.Circle = exports.FishingPointMarkCreateInfo = exports.FishingShipMarkCreateInfo = exports.FISHING_SHIP_MARK_ID = exports.PlayerMarkCreateInfo = exports.QuestMarkCreateInfo = exports.DynamicMarkCreateInfo = exports.ConfigMarkCreateInfo = exports.MarkCreateInfo = exports.canDisableGameplayFinishMarkType = exports.hasSingleComponentMarkType = exports.HONAMI_MAP_ID = exports.WORLD_MAP_MAX_SCALE = exports.DEFAULT_MAP_BORDER_ID = exports.DETAIL_TILE_SPACE = exports.HHA_BIG_WORLD_MAP_ID = exports.BIG_WORLD_MAP_ID = exports.MARK_WORLD_TO_HASH_SCALE = exports.MARK_HASH_XY_PANDING = exports.MARK_SCOPE = exports.UNIT = exports.MINI_MAP_DEFAULT_SCALE = exports.MINI_MAP_UPDATE_GAP = exports.MINI_MAP_RADIUS = exports.DETAIL_TILE_REALSIZE = exports.worldToScreenScale = exports.world2UiUnit = exports.FLOAT_0_01 = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
@@ -164,14 +164,14 @@ class QuestMarkCreateInfo extends(exports.DynamicMarkCreateInfo = DynamicMarkCre
 exports.QuestMarkCreateInfo = QuestMarkCreateInfo;
 class PlayerMarkCreateInfo extends MarkCreateInfo
 {
-    constructor(t, e, r, s; o = 1)
+    constructor(t, e, r, o; s = 1)
     {
         super(2);
         this.PlayerId = t;
         this.PlayerIndex = e;
         this.Position = r;
-        this.MapId = s;
-        this.Gravity = o
+        this.MapId = o;
+        this.Gravity = s
     }
 }
 exports.PlayerMarkCreateInfo = PlayerMarkCreateInfo;
@@ -206,7 +206,20 @@ class Circle
     }
 }
 exports.Circle = Circle;
+class WorldMapNavigateBundle
+{
+    constructor()
+    {
+        this.CountryList = [];
+        this.CountryMap = new Map;
+        this.AreaMap = new Map
+    }
+}
+exports.WorldMapNavigateBundle = WorldMapNavigateBundle;
 exports.serverMarkIgnoreReadConfigSet = new Set([12, 9, 22, 23]);
 exports.addMarkFilterInTeamModeSet = new Set([Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_TreasureBoxPoint, Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_SoundBox, Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_HookLockSoundBox, Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_CalmingWindBell]);
 exports.mapLoadDirectlyConfigMarkSet = new Set([46]);
+exports.treasureChestStatTypeDisplayOrder = [Protocol_1.Aki.Protocol.YtS.Proto_HsinToken, Protocol_1.Aki.Protocol.YtS.Proto_OneTime];
+exports.treasureChestTitleTextId = new Map([[Protocol_1.Aki.Protocol.YtS.Proto_OneTime, "DungeonRewardBox_Text"], [Protocol_1.Aki.Protocol.YtS.Proto_HsinToken, "DungeonRewardHsinToken_Text"]]);
+exports.treasureChestIconResourceId = new Map([[Protocol_1.Aki.Protocol.YtS.Proto_OneTime, "SP_IconMapBox"], [Protocol_1.Aki.Protocol.YtS.Proto_HsinToken, "SP_IconMapFlower"]]);
 //# sourceMappingURL=MapDefine.js.map

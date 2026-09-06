@@ -27,13 +27,13 @@ class LetterPanel extends UiPanelBase_1.UiPanelBase
         this.YC0 = void 0;
         this.zC0 = !1;
         this.JC0 = void 0;
-        this.ukv = void 0;
-        this.ckv = !1;
+        this.$8v = void 0;
+        this.W8v = !1;
         this.ZC0 = () => new LetterContentItem_1.LetterContentItem;
         this.QOe = () =>
         {
             var t;
-            this.zC0 ? this.zC0 = !1 : this.QC0?.IsInProtectTime() ? this.ep0() : 0 < (this.KC0?.Options?.length ?? 0) ? (this.tp0(this.KC0); this.ep0()) : (t = this.RB0(this.KC0)) ? (this.QC0?.ForceComplete(); this.rp0(t)) : (this.QC0?.ForceComplete(); this.dkv(); this.ep0())
+            this.zC0 ? this.zC0 = !1 : this.QC0?.IsInProtectTime() ? this.ep0() : 0 < (this.KC0?.Options?.length ?? 0) ? (this.tp0(this.KC0); this.ep0()) : (t = this.RB0(this.KC0)) ? (this.QC0?.ForceComplete(); this.rp0(t)) : (this.QC0?.ForceComplete(); this.K8v(); this.ep0())
         };
         this.op0 = t =>
         {
@@ -74,7 +74,7 @@ this.QOe]]
     }
     SetOnLastShowTalkFinished(t)
     {
-        this.ukv = t
+        this.$8v = t
     }
     SetNextButtonVisible(t)
     {
@@ -92,7 +92,7 @@ this.QOe]]
         this.$C0.clear();
         this.KC0 = void 0;
         this.QC0 = void 0;
-        this.ckv = !1;
+        this.W8v = !1;
         this.WC0?.RefreshByData(this.jC0), 0 < this.VC0.length ? this.rp0(this.VC0[0]) : this.tp0(void 0)
     }
     RevealTalkById(i)
@@ -116,10 +116,10 @@ this.QOe]]
         this.QC0 = void 0;
         this.WC0?.RefreshByData(this.jC0, () =>
         {
-            this.jSv()
+            this.iwv()
         })
     }
-    jSv()
+    iwv()
     {
         var t = this.WC0?.GetScrollItemList();
         if (t)
@@ -186,26 +186,26 @@ this.QOe]]
     }
     cp0(t)
     {
-        this.WC0 && this.KC0?.Id === t && (this.QC0 = this.WC0.GetScrollItemByKey(t); this.mkv(); this.ep0(); t = this.WC0.GetItemByKey(t)) && this.WC0.LateScrollTo(t)
+        this.WC0 && this.KC0?.Id === t && (this.QC0 = this.WC0.GetScrollItemByKey(t); this.Q8v(); this.ep0(); t = this.WC0.GetItemByKey(t)) && this.WC0.LateScrollTo(t)
     }
-    mkv()
+    Q8v()
     {
-        if (!this.ckv && this.IsLastShowTalkCompleted())
+        if (!this.W8v && this.IsLastShowTalkCompleted())
         {
             const t = this.QC0;
             t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel.BindLastFinishedIfNeeded 末句注册", ["TalkId";
 this.KC0?.Id]); t.SetOnFinished(() =>
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel SetOnFinished callback fired", ["AlreadyFired";
-this.ckv], ["ContentItemMatch";
+this.W8v], ["ContentItemMatch";
 this.QC0 === t]);
-                this.ckv || this.QC0 === t && (this.ckv = !0; this.ukv?.())
+                this.W8v || this.QC0 === t && (this.W8v = !0; this.$8v?.())
             }))
         }
     }
-    dkv()
+    K8v()
     {
-        this.ckv || this.IsLastShowTalkCompleted() && this.QC0?.IsFinished() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel.TryFireLastFinished 末句兜底触发"); this.ckv = !0; this.ukv?.())
+        this.W8v || this.IsLastShowTalkCompleted() && this.QC0?.IsFinished() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel.TryFireLastFinished 末句兜底触发"); this.W8v = !0; this.$8v?.())
     }
     tp0(t)
     {

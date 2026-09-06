@@ -27,11 +27,11 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26719; this.HandleItemRewardNotify)
+        Net_1.Net.Register(21938; this.HandleItemRewardNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26719)
+        Net_1.Net.UnRegister(21938)
     }
     static qgi(e)
     {
@@ -48,8 +48,8 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
     }
     static CombineAllShowItems(e, t)
     {
-        const n = new Array;
-        var o = new Map;
+        const o = new Array;
+        var n = new Map;
         r = e.gws;
         if (r)
         {
@@ -59,27 +59,27 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
                 _ = r[s];
                 if (_)
                 {
-                    const n = _.O9n;
-                    if (n)
-                        for (const I of n) I.m9n && ((i = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(I.W9n)) ? 0 !== i.ShowBg && (o.has(I.L8n) ? o.get(I.L8n).ItemCount += I.m9n : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(I.L8n), (a = new ItemHintDefines_1.ItemRewardInfo).ItemId = I.L8n; a.ItemCount = I.m9n; a.Quality = i.QualityId, o.set(a.ItemId, a))) : Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少ShowPlan配置", ["showPlanId", I.W9n]))
+                    const o = _.O9n;
+                    if (o)
+                        for (const I of o) I.m9n && ((i = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(I.W9n)) ? 0 !== i.ShowBg && (n.has(I.L8n) ? n.get(I.L8n).ItemCount += I.m9n : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(I.L8n), (a = new ItemHintDefines_1.ItemRewardInfo).ItemId = I.L8n; a.ItemCount = I.m9n; a.Quality = i.QualityId, n.set(a.ItemId, a))) : Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少ShowPlan配置", ["showPlanId", I.W9n]))
                 }
             }
-            for (const m of o.values()) n.push(m);
-            t && n.sort((e, t) => e.Quality !== t.Quality ? e.Quality - t.Quality : e.ItemId - t.ItemId)
+            for (const l of n.values()) o.push(l);
+            t && o.sort((e, t) => e.Quality !== t.Quality ? e.Quality - t.Quality : e.ItemId - t.ItemId)
         }
-        return n
+        return o
     }
     static ConvertRewardListToItem(e)
     {
         var t = [];
-        for (const o of e)
+        for (const n of e)
         {
-            var n = [
+            var o = [
             {
                 IncId: 0,
-                ItemId: o.ItemId
-            }, o.ItemCount];
-            t.push(n)
+                ItemId: n.ItemId
+            }, n.ItemCount];
+            t.push(o)
         }
         return t
     }
@@ -89,18 +89,18 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
         if (t)
             for (const r of Object.keys(t))
             {
-                var n = t[r];
-                if (n)
+                var o = t[r];
+                if (o)
                 {
-                    n = n.O9n;
-                    if (n)
-                        for (const i of n)
+                    o = o.O9n;
+                    if (o)
+                        for (const i of o)
                         {
-                            var o = i.W9n;
-                            o = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(o);
-                            if (o)
+                            var n = i.W9n;
+                            n = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(n);
+                            if (n)
                             {
-                                if (0 !== o.ShowBg) return o
+                                if (0 !== n.ShowBg) return n
                             }
                             else Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少ShowPlan配置", ["showPlanId", i.W9n])
                         }
@@ -118,25 +118,25 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
     static AddCommonItemList(e)
     {
         var t = [];
-        n = ModelManager_1.ModelManager.InventoryModel;
+        o = ModelManager_1.ModelManager.InventoryModel;
         for (const i of e)
         {
-            var o = i.s5n;
-            if (o !== ItemHintDefine_1.EXP_ITEM_ID)
+            var n = i.s5n;
+            if (n !== ItemHintDefine_1.EXP_ITEM_ID)
             {
-                o = n.GetCommonItemData(o);
-                if (o)
+                n = o.GetCommonItemData(n);
+                if (n)
                 {
-                    var o = o.GetLastCount();
+                    var n = n.GetLastCount();
                     r = i.m9n;
-                    o = o ? r - o : r;
-                    if (!(o < 0))
+                    n = n ? r - n : r;
+                    if (!(n < 0))
                     {
                         let e = 0;
                         i instanceof Protocol_1.Aki.Protocol.s5s && (e = i.b9n);
                         r = {
                             s5n: i.s5n,
-                            m9n: o,
+                            m9n: n,
                             b9n: e
                         };
                         t.push(r)
@@ -148,15 +148,15 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
     }
     static AddRecallItemList(e)
     {
-        var t, n;
-        o = [];
-        for ([t, n] of e) t === ItemHintDefine_1.EXP_ITEM_ID || n <= 0 || o.push(
+        var t, o;
+        n = [];
+        for ([t, o] of e) t === ItemHintDefine_1.EXP_ITEM_ID || o <= 0 || n.push(
         {
             s5n: t,
-            m9n: n,
+            m9n: o,
             b9n: 0
         });
-        ItemHintController.qgi(o)
+        ItemHintController.qgi(n)
     }
     static AddRoguelikeItemList(e, t)
     {
@@ -169,18 +169,18 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
     }
     static AddAbyssItemList(e)
     {
-        var t, n;
-        o = [];
-        for ([t, n] of e)
+        var t, o;
+        n = [];
+        for ([t, o] of e)
         {
             var r = {
                 s5n: t,
-                m9n: n,
+                m9n: o,
                 b9n: 0
             };
-            o.push(r)
+            n.push(r)
         }
-        ModelManager_1.ModelManager.ItemHintModel.MainInterfaceInsertItemRewardInfo(o)
+        ModelManager_1.ModelManager.ItemHintModel.MainInterfaceInsertItemRewardInfo(n)
     }
     static AddItemRewardInfoList(e)
     {
@@ -213,15 +213,15 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
                 let e = void 0;
                 for (const i of Object.keys(t))
                 {
-                    var n = t[i];
-                    if (n)
+                    var o = t[i];
+                    if (o)
                     {
-                        n = n.O9n;
-                        if (n)
-                            for (const a of n)
+                        o = o.O9n;
+                        if (o)
+                            for (const a of o)
                             {
-                                var o = a.W9n;
-                                r = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(o);
+                                var n = a.W9n;
+                                r = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(n);
                                 if (r)
                                 {
                                     if (0 !== r.ShowBg && a.m9n && void 0 === e)
@@ -230,7 +230,7 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
                                         break
                                     }
                                 }
-                                else Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少showPlan配置", ["showPlanId", o])
+                                else Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少showPlan配置", ["showPlanId", n])
                             }
                     }
                 }
@@ -258,15 +258,15 @@ exports.ItemHintController = ItemHintController, (_a = ItemHintController).IsTic
 ItemHintController.IsPrintNoRewardReason = !1;
 ItemHintController.HandleItemRewardNotify = t =>
 {
-    var n = t.gws;
-    if (n)
+    var o = t.gws;
+    if (o)
     {
-        var o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.P6n);
+        var n = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.P6n);
         let e = void 0;
-        if (o.ShowBg)
-            for (const _ of Object.keys(n))
+        if (n.ShowBg)
+            for (const _ of Object.keys(o))
             {
-                var r = n[_];
+                var r = o[_];
                 if (r)
                 {
                     r = r.O9n;
@@ -293,7 +293,25 @@ ItemHintController.HandleItemRewardNotify = t =>
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemRewardNotify, t)
     }
 };
-ItemHintController.x2e = (e, t, n, o, r, i, a) =>
+ItemHintController.HandleRecallItemRewardNotify = e =>
+{
+    e = Protocol_1.Aki.Protocol.cns.create(
+    {
+        P6n: e.P6n,
+        x9n: e.x9n,
+        B9n: 0,
+        J1m: 0,
+        gws:
+        {
+            0: Protocol_1.Aki.Protocol.wR_.create(
+            {
+                O9n: e.gws
+            })
+        }
+    });
+    ItemHintController.HandleItemRewardNotify(e)
+};
+ItemHintController.x2e = (e, t, o, n, r, i, a) =>
 {
     var _ = [];
     r = {
@@ -303,21 +321,21 @@ ItemHintController.x2e = (e, t, n, o, r, i, a) =>
     };
     _.push(r), ItemHintController.qgi(_)
 };
-ItemHintController.Ngi = (e, t, n) =>
+ItemHintController.Ngi = (e, t, o) =>
 {
-    var o = [];
+    var n = [];
     e = {
         s5n: ItemHintDefine_1.EXP_ITEM_ID,
         m9n: e - t,
         b9n: 0
     };
-    o.push(e), ItemHintController.qgi(o)
+    n.push(e), ItemHintController.qgi(n)
 };
-ItemHintController.wdi = (e, t, n) =>
+ItemHintController.wdi = (e, t, o) =>
 {
-    if (!t && n)
+    if (!t && o)
     {
-        var o = [];
+        var n = [];
         for (const i of e)
         {
             var r = {
@@ -325,15 +343,15 @@ ItemHintController.wdi = (e, t, n) =>
                 m9n: 1,
                 b9n: 0
             };
-            o.push(r)
+            n.push(r)
         }
-        ItemHintController.qgi(o)
+        ItemHintController.qgi(n)
     }
 };
 ItemHintController.bdi = (e, t) =>
 {
     if (t)
-        for (const n of e) ModelManager_1.ModelManager.ItemModel.PushWaitPhantomItem(n.b9n)
+        for (const o of e) ModelManager_1.ModelManager.ItemModel.PushWaitPhantomItem(o.b9n)
 };
 ItemHintController.kgi = e =>
 {
@@ -347,10 +365,10 @@ ItemHintController.kgi = e =>
 ItemHintController.Wmp = e =>
 {
     var t = [];
-    for (const n of e) t.push(
+    for (const o of e) t.push(
     {
-        s5n: n[0].ItemId,
-        m9n: n[1],
+        s5n: o[0].ItemId,
+        m9n: o[1],
         b9n: 0
     });
     ModelManager_1.ModelManager.ItemHintModel.MainInterfaceInsertItemRewardInfo(t)
@@ -359,9 +377,9 @@ ItemHintController.Ogi = () =>
 {
     var e = ModelManager_1.ModelManager.ItemHintModel.Visibility;
     let t = !1;
-    var n = ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot();
-    o = ModelManager_1.ModelManager.LoadingModel.IsLoadingView;
+    var o = ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot();
+    n = ModelManager_1.ModelManager.LoadingModel.IsLoadingView;
     r = _a.KT1();
-    (t = !(n || !r || o)) !== e && (ModelManager_1.ModelManager.ItemHintModel.Visibility = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("ItemHint", 10, "奖励可视化状态改变", ["Visibility", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ItemHintVisibilityChange, t))
+    (t = !(o || !r || n)) !== e && (ModelManager_1.ModelManager.ItemHintModel.Visibility = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("ItemHint", 10, "奖励可视化状态改变", ["Visibility", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ItemHintVisibilityChange, t))
 };
 //# sourceMappingURL=ItemHintController.js.map

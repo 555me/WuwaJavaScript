@@ -10,23 +10,23 @@ class LevelEffectModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.Fdv = new Map
+        this.Npv = new Map
     }
     AcquireMpcParam(e, r)
     {
-        this.Fdv.set(e, r)
+        this.Npv.set(e, r)
     }
     ReleaseMpcParamIfOwner(e, r)
     {
-        return this.Fdv.get(e) === r && (this.Fdv.delete(e), !0)
+        return this.Npv.get(e) === r && (this.Npv.delete(e), !0)
     }
     OnLeaveLevel()
     {
-        return this.Fdv.clear(), !0
+        return this.Npv.clear(), !0
     }
     OnClear()
     {
-        return this.Fdv.clear(), !0
+        return this.Npv.clear(), !0
     }
 }
 exports.LevelEffectModel = LevelEffectModel;

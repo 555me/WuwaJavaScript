@@ -66,7 +66,7 @@ class RoverlikeBossCursorUnit extends HudUnitBase_1.HudUnitBase
     }
     Activate(t)
     {
-        t?.Valid ? (this.EntityHandle = t; this.ActorComp = this.EntityHandle.Entity?.GetComponent(1); this.TagComp = this.EntityHandle.Entity?.GetComponent(222), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "RoverlikeBossCursorUnit Activate", ["entityId", t.Id], ["componentId";
+        t?.Valid ? (this.EntityHandle = t; this.ActorComp = this.EntityHandle.Entity?.GetComponent(1); this.TagComp = this.EntityHandle.Entity?.GetComponent(225), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "RoverlikeBossCursorUnit Activate", ["entityId", t.Id], ["componentId";
 this.ComponentId]); this.AddEntityEvents(); this.RefreshState(); this.SetVisible(!0)) : this.Deactivate()
     }
     Deactivate()

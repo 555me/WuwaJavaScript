@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, n)
 {
-    var o;
-    s = arguments.length;
-    h = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
+    var s;
+    o = arguments.length;
+    h = o < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, n);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(o = e[r]) && (h = (s < 3 ? o(h) : 3 < s ? o(t, i, h) : o(t, i)) || h);
-    return 3 < s && h && Object.defineProperty(t, i, h), h
+        for (var r = e.length - 1; 0 <= r; r--)(s = e[r]) && (h = (o < 3 ? s(h) : 3 < o ? s(t, i, h) : s(t, i)) || h);
+    return 3 < o && h && Object.defineProperty(t, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -30,9 +30,11 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
         this.vBr = !1;
         this.MBr = !1;
         this.EBr = !1;
+        this.a6y = !1;
         this.OnRoleMeshLoadComplete = () =>
         {
             this.SBr();
+            this.h6y();
             this.m8()
         }
     }
@@ -57,10 +59,20 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
         this.MBr = n;
         this.m8()
     }
+    SetInstantAttributeBlend(e)
+    {
+        this.a6y = e;
+        this.h6y()
+    }
     m8()
     {
         var e;
         2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent; this.n$t.GetAnimInstanceFromSkeletalMesh(e)?.SetState(this.Ndo; this.vBr; this.EBr; this.MBr))
+    }
+    h6y()
+    {
+        var e;
+        2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent; this.n$t.GetAnimInstanceFromSkeletalMesh(e)?.SetInstantAttributeBlend(this.a6y))
     }
     SBr()
     {

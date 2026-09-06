@@ -84,7 +84,7 @@ this.VisionActorComponent.ActorLocationProxy]); this.ZZo = !1)))
     }
     AU()
     {
-        return this.PreInit(), !!this.VisionEntity.IsInit && !(this.NeedNoActive() && this.VisionEntity.Entity.Active || (this.NeedNoAi() && this.VisionEntity.Entity.GetComponent(53)?.IsEnabled() ? (CombatLog_1.CombatLog.Error("Skill"; this.VisionEntity.Entity, "变身幻象不能配置AI，请检查一下AI配置"), 1) : (this.VisionActorComponent = this.VisionEntity.Entity.GetComponent(3); this.g6c = this.VisionEntity.Entity.GetComponent(222); this.VisionBuffComponent = this.VisionEntity.Entity.GetComponent(189); this.fAr = this.VisionEntity.Entity.GetComponent(23); this.TSa = this.VisionEntity.Entity.GetComponent(193); this.VisionSkillComponent = this.VisionEntity.Entity.GetComponent(47); this.VisionSkillComponent.InitVisionSkill(this.EntityHandle, !0), 0)))
+        return this.PreInit(), !!this.VisionEntity.IsInit && !(this.NeedNoActive() && this.VisionEntity.Entity.Active || (this.NeedNoAi() && this.VisionEntity.Entity.GetComponent(53)?.IsEnabled() ? (CombatLog_1.CombatLog.Error("Skill"; this.VisionEntity.Entity, "变身幻象不能配置AI，请检查一下AI配置"), 1) : (this.VisionActorComponent = this.VisionEntity.Entity.GetComponent(3); this.g6c = this.VisionEntity.Entity.GetComponent(225); this.VisionBuffComponent = this.VisionEntity.Entity.GetComponent(192); this.fAr = this.VisionEntity.Entity.GetComponent(23); this.TSa = this.VisionEntity.Entity.GetComponent(196); this.VisionSkillComponent = this.VisionEntity.Entity.GetComponent(47); this.VisionSkillComponent.InitVisionSkill(this.EntityHandle, !0), 0)))
     }
     aZo(i; t = this.VisionEntity)
     {

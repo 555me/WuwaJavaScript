@@ -68,7 +68,7 @@ class GameSettingsUtils
                 t.SetGameQualitySettingLevel(e)
             }
             else t.SetGameQualitySettingLevel(a), Info_1.Info.IsMacPlatform() && (2 < a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 70") : 2 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 65") : 1 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 60") : 0 === a && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 55")), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "优先应用的画质等级[done]@[Pc或手柄平台]", ["quality level", a]);
-            t.ApplySettings(!0), Info_1.Info.IsWindowsPlatform() && (e = this.WSy[a] ?? 60, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.RTRCCycleFrameCount " + e))
+            t.ApplySettings(!0)
         }
         else r && (t.SetMobileGameQualitySettingLevel(a), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 65, "优先应用的画质等级[done]@[移动端平台]", ["quality level", a]);
         return this.ReApplyMaterialQualityLevel(a);
@@ -95,6 +95,10 @@ class GameSettingsUtils
         e = a[MathUtils_1.MathUtils.Clamp(e, 0, a.length - 1)];
         a = UE.GameUserSettings.GetGameUserSettings();
         return a.SetFullscreenMode(e), a.ApplySettings(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetDisplayMode), !0
+    }
+    static ApplyResourceStandard(e)
+    {
+        return !0
     }
     static ApplyResolution(a)
     {
@@ -318,6 +322,15 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     static ApplySuperResolution(e)
     {
         return !1
+    }
+    static ApplyHarmonySuperResolution(e)
+    {
+        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HmsXegSpatialUpscale.Enabled 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HmsXegSpatialUpscale.Method 1")) : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HmsXegSpatialUpscale.Enabled 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "鸿蒙智能超级分辨率", ["value", e]), !0
+    }
+    static ApplyHarmonyRayTracingBoost(e)
+    {
+        var a;
+        return e <= 0 ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ohosrt.enabled 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.RTReflection 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.CharacterPlanarReflection 0")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ohosrt.enabled 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.RTReflection 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.CharacterPlanarReflection 1"); a = 2 <= e ? 1 : .75, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.GenRayBufferPass.ResolutionScale " + a)), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "鸿蒙光线追踪", ["value", e]), !0
     }
     static ApplyHorizontalViewSensitivity(e)
     {
@@ -649,21 +662,21 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     }
     static ApplyGamepadLeftStickDeadZone(e)
     {
-        this.q90(e, ["Gamepad_LeftX", "Gamepad_LeftY"])
+        this.Z90(e, ["Gamepad_LeftX", "Gamepad_LeftY"])
     }
     static ApplyGamepadRightStickDeadZone(e)
     {
-        this.q90(e, ["Gamepad_RightX", "Gamepad_RightY"])
+        this.Z90(e, ["Gamepad_RightX", "Gamepad_RightY"])
     }
     static ApplyGamepadLeftTriggerDeadZone(e)
     {
-        this.q90(e, ["Gamepad_LeftTriggerAxis"])
+        this.Z90(e, ["Gamepad_LeftTriggerAxis"])
     }
     static ApplyGamepadRightTriggerDeadZone(e)
     {
-        this.q90(e, ["Gamepad_RightTriggerAxis"])
+        this.Z90(e, ["Gamepad_RightTriggerAxis"])
     }
-    static q90(e, a)
+    static Z90(e, a)
     {
         var t = this.MapGamepadDeadZoneUiToEngine(e);
         for (const r of a) UE.KuroStaticLibrary.SetInputKeyDeadZone(Global_1.Global.CharacterController, 0, new UE.Key(new UE.FName(r)), t)
@@ -725,8 +738,7 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
         r = ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
         return void 0 !== r && !!(r = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(r)) && (a = ((r = r.LoadingRangeScale) - 100) / 2; a = MathUtils_1.MathUtils.Clamp(100 + a * e, 100, r) / 100, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScaleExtra " + a), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.LoadingRangeScaleExtra " + a), void 0 !== this.yxC && void 0 !== this.SxC && void 0 !== this.MxC && (Info_1.Info.IsPcOrGamepadPlatform() ? (r = this.yxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.GrassCullDistanceMax", r); t = this.MxC + .3 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t])) : (r = this.SxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.MobileGrassCullDistanceMax", r); t = this.MxC + .15 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t]))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingRangeScaleChanged, a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(838, e.toString()), !0)
     }
-}(exports.GameSettingsUtils = GameSettingsUtils).WSy = [720, 600, 480, 240, 120, 60];
-GameSettingsUtils.kYc = void 0;
+}(exports.GameSettingsUtils = GameSettingsUtils).kYc = void 0;
 GameSettingsUtils.OYc = void 0;
 GameSettingsUtils.bWd = !1;
 GameSettingsUtils.g6d = !1;

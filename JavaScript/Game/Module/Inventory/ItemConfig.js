@@ -100,16 +100,16 @@ class ItemConfig
             case 20:
                 this.N6m(i);
                 break;
-            case 25:
+            case 27:
                 this.q9g(i);
                 break;
             case 21:
                 this.y3f(i);
                 break;
-            case 26:
+            case 28:
                 this.O9g(i);
                 break;
-            case 27:
+            case 29:
                 this.G9g(i);
                 break;
             case 22:
@@ -119,19 +119,28 @@ class ItemConfig
                 this.YXf(i);
                 break;
             case 24:
+                this.p1M(i);
+                break;
+            case 25:
+                this.v1M(i);
+                break;
+            case 26:
                 this.E1g(i);
                 break;
-            case 28:
+            case 30:
                 this._FC(i);
                 break;
-            case 31:
-                this.yqv(i);
+            case 33:
+                this.Vjv(i);
                 break;
-            case 29:
+            case 31:
                 this.EUp(i);
                 break;
-            case 30:
-                this.IUp(i)
+            case 32:
+                this.IUp(i);
+                break;
+            case 34:
+                this.Bxv(i)
         }
     }
     Cmi(i)
@@ -215,9 +224,9 @@ class ItemConfig
         this.ShowInBag = i.ShowInBag;
         this.ObtainedShowDescription = i.ObtainedShowDescription
     }
-    yqv(i)
+    Vjv(i)
     {
-        this.ItemDataType = 31;
+        this.ItemDataType = 33;
         this.QualityId = i.QualityId;
         this.ItemType = 15;
         this.MainTypeId = 1;
@@ -502,7 +511,7 @@ class ItemConfig
     }
     q9g(i)
     {
-        this.ItemDataType = 25;
+        this.ItemDataType = 27;
         this.ItemType = 32;
         this.MainTypeId = 1;
         this.Name = i.Title;
@@ -533,7 +542,7 @@ class ItemConfig
     }
     O9g(i)
     {
-        this.ItemDataType = 26;
+        this.ItemDataType = 28;
         this.ItemType = 31;
         this.MainTypeId = 1;
         this.Name = i.Title;
@@ -548,7 +557,7 @@ class ItemConfig
     }
     G9g(i)
     {
-        this.ItemDataType = 27;
+        this.ItemDataType = 29;
         this.ItemType = 33;
         this.MainTypeId = 1;
         this.Name = i.Name;
@@ -604,9 +613,51 @@ class ItemConfig
         this.ObtainedShowDescription = "";
         this.ShowPreview = !0
     }
+    p1M(i)
+    {
+        this.ItemDataType = 24;
+        this.ItemType = 60020;
+        this.MainTypeId = 1;
+        this.PreviewType = 48;
+        this.Name = i.Name;
+        this.Icon = i.Icon;
+        this.IconMiddle = i.IconMiddle;
+        this.IconSmall = i.IconSmall;
+        this.TypeDescription = i.TypeDescription;
+        this.AttributesDescription = i.AttributesDescription;
+        this.BgDescription = i.BgDescription;
+        this.ItemAccess = i.ItemAccess;
+        this.Parameters.clear();
+        this.SortIndex = 0;
+        this.RedDotDisableRule = 0;
+        this.ShowInBag = !0;
+        this.ObtainedShowDescription = "";
+        this.ShowPreview = !0
+    }
+    v1M(i)
+    {
+        this.ItemDataType = 25;
+        this.ItemType = 60021;
+        this.MainTypeId = 1;
+        this.PreviewType = 48;
+        this.Name = i.Name;
+        this.Icon = i.Icon;
+        this.IconMiddle = i.IconMiddle;
+        this.IconSmall = i.IconSmall;
+        this.TypeDescription = i.TypeDescription;
+        this.AttributesDescription = i.AttributesDescription;
+        this.BgDescription = i.BgDescription;
+        this.ItemAccess = i.ItemAccess;
+        this.Parameters.clear();
+        this.SortIndex = 0;
+        this.RedDotDisableRule = 0;
+        this.ShowInBag = !0;
+        this.ObtainedShowDescription = "";
+        this.ShowPreview = !0
+    }
     _FC(i)
     {
-        this.ItemDataType = 28;
+        this.ItemDataType = 30;
         this.ItemType = 35;
         this.MainTypeId = 1;
         this.PreviewType = 46;
@@ -625,7 +676,7 @@ class ItemConfig
     }
     E1g(i)
     {
-        this.ItemDataType = 24;
+        this.ItemDataType = 26;
         this.ItemType = 60019;
         this.MainTypeId = 1;
         this.Name = i.Name;
@@ -640,17 +691,25 @@ class ItemConfig
     }
     EUp(i)
     {
-        this.ItemDataType = 29;
+        this.ItemDataType = 31;
         this.ItemType = 37;
         this.MainTypeId = 1;
         this.Name = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.RoleId)?.Name ?? ""
     }
     IUp(i)
     {
-        this.ItemDataType = 30;
+        this.ItemDataType = 32;
         this.ItemType = 36;
         this.MainTypeId = 1;
         this.Name = i.Name
+    }
+    Bxv(i)
+    {
+        this.ItemDataType = 34;
+        this.ItemType = 43;
+        this.MainTypeId = 1;
+        this.Name = i.Name;
+        this.Icon = i.Icon
     }
 }
 exports.ItemConfig = ItemConfig;

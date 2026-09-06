@@ -137,7 +137,8 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
             }
             this.Ujt();
             this.IsIgnoreOpenViewMask(e) || this.OpenViewMask.SetMask(e.MaskTag, !0), e.OnOpenAfterPreOpened();
-            this.Hcr(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewAfterPreOpenedAsync 入栈", ["ViewName", e.Info.Name]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, e.Info.Name; e.GetViewId()), await e.StartAsync(), i?.Hide(), await e.ShowAsync(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.StackOpenView; e.GetViewId(), i?.Info);
+            this.Hcr(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewAfterPreOpenedAsync 入栈", ["ViewName", e.Info.Name]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, e.Info.Name; e.GetViewId()), await e.StartAsync();
+            this.LDc(e), i?.Hide(), await e.ShowAsync(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.StackOpenView; e.GetViewId(), i?.Info);
             this.IsIgnoreOpenViewMask(e) || this.OpenViewMask.SetMask(e.MaskTag, !1);
             this.Jft()
         }
@@ -147,8 +148,8 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "OpenViewImplement 界面打开开始", ["ViewName", e.Info?.Name], ["path", e.Info.UiPath]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, e.Info.Name; e.GetViewId());
         var t = i?.Info.SceneId;
         t = (t && e.Info.SceneId === t && (e.SkipLoadScene = !0; e.SceneLoaded = !0; i.SkipReleaseScene = !0), e.WillLoadScene());
-        o = (t && (o = e.GetBlackScreenTypeOnOpenViewLoadScene(), await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o, e.Info.Name)), ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(e.Info.Name));
-        o.StartBlackScreen && !StringUtils_1.StringUtils.IsBlank(o.StartBlackScreen.ShowAnimName) && await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o.StartBlackScreen.ShowAnimName, e.Info.Name), await e.CreateAsync() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Start", ["ViewName", e.Info?.Name]), await e.StartAsync(), o.StartBlackScreen && !StringUtils_1.StringUtils.IsBlank(o.StartBlackScreen.HideAnimName) && BlackScreenController_1.BlackScreenController.RemoveBlackScreen(o.StartBlackScreen.HideAnimName, e.Info.Name), i?.WillReleaseScene() || t ? (o = e.GetBlackScreenTypeOnShowViewLoadScene(), await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o, e.Info.Name), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 上个界面Hide", ["LastViewName", i?.Info?.Name]), await i.HideAsync(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name); this.LDc(e, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Show", ["ViewName", e.Info?.Name]), await e.ShowAsync()) : (this.LDc(e, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Show,上个界面Hide", ["ViewName", e.Info?.Name], ["LastViewName", i?.Info?.Name]), await Promise.all([i?.HideAsync();
+        o = (t && (o = e.GetBlackScreenTypeOnOpenViewLoadScene(), await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o, e.Info.Name, "Black"; e.GetBlackScreenStyleOnOpen())), ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(e.Info.Name));
+        o.StartBlackScreen && !StringUtils_1.StringUtils.IsBlank(o.StartBlackScreen.ShowAnimName) && await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o.StartBlackScreen.ShowAnimName, e.Info.Name, "Black"; e.GetBlackScreenStyleOnOpen()), await e.CreateAsync() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Start", ["ViewName", e.Info?.Name]), await e.StartAsync(), o.StartBlackScreen && !StringUtils_1.StringUtils.IsBlank(o.StartBlackScreen.HideAnimName) && BlackScreenController_1.BlackScreenController.RemoveBlackScreen(o.StartBlackScreen.HideAnimName, e.Info.Name; e.GetBlackScreenStyleOnOpen()), i?.WillReleaseScene() || t ? (o = e.GetBlackScreenTypeOnShowViewLoadScene(), await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o, e.Info.Name, "Black"; e.GetBlackScreenStyleOnOpen()), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 上个界面Hide", ["LastViewName", i?.Info?.Name]), await i.HideAsync(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name; e.GetBlackScreenStyleOnOpen()); this.LDc(e, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Show", ["ViewName", e.Info?.Name]), await e.ShowAsync()) : (this.LDc(e, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Show,上个界面Hide", ["ViewName", e.Info?.Name], ["LastViewName", i?.Info?.Name]), await Promise.all([i?.HideAsync();
 e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面打开完成", ["path", e.Info.UiPath])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 10, "[OpenStackViewAsync] CreateAsync failed", ["ViewName", e.Info.Name])
     }
     async CloseViewAsync(i)
@@ -239,7 +240,8 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
             r = e?.WillLoadScene();
             n = i.WillReleaseScene();
             _ = s.CloseBlackScreen && !StringUtils_1.StringUtils.IsBlank(s.CloseBlackScreen.ShowAnimName);
-            const h = async () =>
+            h = r ? e.GetBlackScreenStyleOnOpen() : i.GetBlackScreenStyleOnClose();
+            const l = async () =>
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面Destroy", ["ViewName", i.Info?.Name]), await i.DestroyAsync()
             };
@@ -249,7 +251,7 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
             };
             var o = async () =>
             {
-                await w(), await h()
+                await w(), await l()
             };
             a = async () =>
             {
@@ -257,8 +259,8 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
             };
             r || n || _ ? (await Promise.all([(async () =>
             {
-                _ ? await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(s.CloseBlackScreen.ShowAnimName, i.Info.Name) : n ? await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", i.Info.Name) : r && await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", e.Info.Name)
-            })(), o()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######黑屏+销毁", ["ViewName", i.Info.Name]), t ? (this.wDc(i, void 0); this.LDc(e, !1)) : this.wDc(i, void 0), e && (e.ShowPromise = new CustomPromise_1.CustomPromise, r && (e.LoadScenePromise = new CustomPromise_1.CustomPromise; e.SkipRemoveBlackScreen = !0), a(), await e?.LoadScenePromise?.Promise; e.SkipRemoveBlackScreen = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######加载场景", ["ViewName", i.Info.Name]), _ ? BlackScreenController_1.BlackScreenController.RemoveBlackScreen(s.CloseBlackScreen.HideAnimName, i.Info.Name) : n ? BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", i.Info.Name) : r && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######黑屏移除", ["ViewName", i.Info.Name]), await e.ShowPromise?.Promise; e.ShowPromise = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiCore", 16, "#######界面显示", ["ViewName", e?.Info.Name])) : (t ? (this.wDc(i, e?.Info); this.LDc(e)) : this.wDc(i, e?.Info), await Promise.all([o(), a()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面关闭完成", ["ViewName", i.Info?.Name], ["path", i.Info.UiPath], ["NextViewName", e.Info?.Name])
+                _ ? await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(s.CloseBlackScreen.ShowAnimName, i.Info.Name, "Black", h) : n ? await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", i.Info.Name, "Black", h) : r && await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", e.Info.Name, "Black", h)
+            })(), o()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######黑屏+销毁", ["ViewName", i.Info.Name]), t ? (this.wDc(i, void 0); this.LDc(e, !1)) : this.wDc(i, void 0), e && (e.ShowPromise = new CustomPromise_1.CustomPromise, r && (e.LoadScenePromise = new CustomPromise_1.CustomPromise; e.SkipRemoveBlackScreen = !0), a(), await e?.LoadScenePromise?.Promise; e.SkipRemoveBlackScreen = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######加载场景", ["ViewName", i.Info.Name]), _ ? BlackScreenController_1.BlackScreenController.RemoveBlackScreen(s.CloseBlackScreen.HideAnimName, i.Info.Name, h) : n ? BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", i.Info.Name, h) : r && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name, h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######黑屏移除", ["ViewName", i.Info.Name]), await e.ShowPromise?.Promise; e.ShowPromise = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiCore", 16, "#######界面显示", ["ViewName", e?.Info.Name])) : (t ? (this.wDc(i, e?.Info); this.LDc(e)) : this.wDc(i, e?.Info), await Promise.all([o(), a()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面关闭完成", ["ViewName", i.Info?.Name], ["path", i.Info.UiPath], ["NextViewName", e.Info?.Name])
         }
         else
         {
@@ -328,12 +330,12 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
             return e ? void await this.Wcr(e, 7).ExecutePromise?.Promise : void 0
         }
         const e = this.v9.Peek();
-        e && (this.Ujt(), e.WillReleaseScene() ? (await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", e.Info.Name), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "隐藏界面", ["ViewName", e.Info.Name]), await e.HideAsync(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "隐藏界面", ["ViewName", e.Info.Name]), await e.HideAsync()))
+        e && (this.Ujt(), e.WillReleaseScene() ? (await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", e.Info.Name, "Black"; e.GetBlackScreenStyleOnClose()), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "隐藏界面", ["ViewName", e.Info.Name]), await e.HideAsync(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name; e.GetBlackScreenStyleOnClose())) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "隐藏界面", ["ViewName", e.Info.Name]), await e.HideAsync()))
     }
     async ShowViewByPlot(e)
     {
         var i = this.v9.Peek();
-        i && (i?.WillLoadScene() ? (await Promise.all([BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("None", i.Info.Name), e?.()]); i.ShowPromise = new CustomPromise_1.CustomPromise; i.LoadScenePromise = new CustomPromise_1.CustomPromise; i.SkipRemoveBlackScreen = !0; i.ShowAsync(); this.LDc(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "#######加载场景", ["ViewName", i.Info.Name]), await i.LoadScenePromise.Promise; i.SkipRemoveBlackScreen = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "#######黑屏移除", ["ViewName", i.Info.Name]), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", i.Info.Name), await i.ShowPromise.Promise; i.ShowPromise = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######界面显示", ["ViewName", i?.Info.Name])) : (this.LDc(i), await Promise.all([e?.();
+        i && (i?.WillLoadScene() ? (await Promise.all([BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("None", i.Info.Name, "Black"; i.GetBlackScreenStyleOnOpen()), e?.()]); i.ShowPromise = new CustomPromise_1.CustomPromise; i.LoadScenePromise = new CustomPromise_1.CustomPromise; i.SkipRemoveBlackScreen = !0; i.ShowAsync(); this.LDc(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "#######加载场景", ["ViewName", i.Info.Name]), await i.LoadScenePromise.Promise; i.SkipRemoveBlackScreen = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "#######黑屏移除", ["ViewName", i.Info.Name]), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", i.Info.Name; i.GetBlackScreenStyleOnOpen()), await i.ShowPromise.Promise; i.ShowPromise = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######界面显示", ["ViewName", i?.Info.Name])) : (this.LDc(i), await Promise.all([e?.();
 i.ShowAsync()])); this.Jft())
     }
     async WaitSwitchToPlotPending()

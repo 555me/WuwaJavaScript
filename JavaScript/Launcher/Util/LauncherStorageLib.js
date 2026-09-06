@@ -59,7 +59,9 @@ function (e)
     e[e.GameLoadCompleteFlag = 21] = "GameLoadCompleteFlag";
     e[e.SelectedMaxOrMinPackType = 22] = "SelectedMaxOrMinPackType";
     e[e.SplashRegionBlockRegion = 23] = "SplashRegionBlockRegion";
-    e[e.SplashRegionBlockTimestampSecs = 24] = "SplashRegionBlockTimestampSecs"
+    e[e.SplashRegionBlockTimestampSecs = 24] = "SplashRegionBlockTimestampSecs";
+    e[e.ResourceQualityTier = 25] = "ResourceQualityTier";
+    e[e.TargetResourceQualityTier = 26] = "TargetResourceQualityTier"
 }(ELauncherStorageDeviceKey = exports.ELauncherStorageDeviceKey || (exports.ELauncherStorageDeviceKey = {}));
 const DBPATH = "LocalStorage/LocalStorage";
 DEVICEDBPATH = "DeviceSaved/DeviceStorage";

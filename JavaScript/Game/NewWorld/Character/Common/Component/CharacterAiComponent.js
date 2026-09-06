@@ -2,13 +2,13 @@
 var CharacterAiComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-    var s;
-    r = arguments.length;
-    h = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    var r;
+    s = arguments.length;
+    h = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, o);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(e, i, h) : s(e, i)) || h);
-    return 3 < r && h && Object.defineProperty(e, i, h), h
+        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (h = (s < 3 ? r(h) : 3 < s ? r(e, i, h) : r(e, i)) || h);
+    return 3 < s && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -34,6 +34,7 @@ EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 GlobalData_1 = require("../../../../GlobalData");
 BehaviorTreeDefines_1 = require("../../../../LevelGamePlay/LevelAi/BehaviorTree/BehaviorTreeDefines");
+CommonBtRuntimeHelper_1 = require("../../../../LevelGamePlay/LevelAi/BehaviorTree/CommonBtRuntimeHelper");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 CombatMessage_1 = require("../../../../Module/CombatMessage/CombatMessage");
@@ -111,6 +112,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
             this.MFr?.OnSkillEnd()
         };
         this.CurrentAiBehaviorTree = void 0;
+        this.VmS = void 0;
         this.UFr = void 0;
         this.Nza = (t, e) =>
         {
@@ -211,7 +213,7 @@ this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
         var e;
         i = this.Hte.CreatureData;
         o = i.GetPbEntityInitData();
-        i.IsAutoRole() ? (e = i.GetAutoRoleConfig(); t = e ? e.AiId : 0) : o?.ComponentsData && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"))?.AiId && !e.Disabled && (t = e.AiId, e.InitBlackBoard) && i.SetBlackboardsByConfig(e.InitBlackBoard), t ? this.LoadAiConfigs(t) : BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) ? (o = BehaviorTreeDefines_1.BehaviorTreeDefines.GetLevelAiBehaviorTreeAssetPath(this.Entity); this.Ica(); this.ChangeAiBehaviorTree(o); this.TrySetLevelAiController()) : this.DisableAi("Ai Config")
+        i.IsAutoRole() ? (e = i.GetAutoRoleConfig(); t = e ? e.AiId : 0) : o?.ComponentsData && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"))?.AiId && !e.Disabled && (t = e.AiId, e.InitBlackBoard) && i.SetBlackboardsByConfig(e.InitBlackBoard), t ? this.LoadAiConfigs(t) : this.TryInitAndSetLevelAiBehaviorTree() || this.DisableAi("Ai Config")
     }
     OnTick(t)
     {
@@ -349,6 +351,11 @@ this.Mne], ["Key", t]) : (e = this.DisableAiHandle.Disable(t; this.constructor.n
     {
         this.mRa = t
     }
+    HmS(t)
+    {
+        var e;
+        this.CurrentAiBehaviorTree === t && (e = this.VmS; this.VmS = void 0, e) && BehaviorTreeDefines_1.BehaviorTreeDefines.TryGetBtPathFromOverrideConfig(e) === t && CommonBtRuntimeHelper_1.CommonBtRuntimeHelper.TryInitCommonBehaviorTree(this.Entity, e)
+    }
     OFr(i)
     {
         i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 30, "准备加载行为树AI", ["Id";
@@ -357,8 +364,12 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", i]), ResourceSyst
             var e;
             this.vFr && (t?.IsValid() ? (this.vFr.SetupBehaviorTree(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 30, "开始运行行为树AI", ["Id";
 this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["TreeName";
-t.GetName()]); this.TFr = this.vFr.BrainComponent; this.TFr?.SetComponentTickEnabled(!1), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree), GlobalData_1.GlobalData.IsPlayInEditor && (e = this.MFr.CharActorComp.Actor.TsCharacterDebugComponent) && (e.BehaviorTree = t); this.jht) && this.wFr(); this.dbd.clear()) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 51, "加载行为树AI资源失败", ["PbDataId";
-this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]))
+t.GetName()]); this.TFr = this.vFr.BrainComponent; this.TFr?.SetComponentTickEnabled(!1); this.HmS(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 118, "[OnRunBehaviorTree链路] CharacterAiComponent派发事件", ["EntityName";
+this.Hte?.Actor?.GetName()], ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()], ["BehaviorTree";
+t.GetName()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree), GlobalData_1.GlobalData.IsPlayInEditor && (e = this.MFr.CharActorComp.Actor.TsCharacterDebugComponent) && (e.BehaviorTree = t); this.jht) && this.wFr(); this.dbd.clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 51, "加载行为树AI资源失败", ["PbDataId";
+this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]); this.VmS = void 0))
         }))
     }
     wFr()
@@ -381,13 +392,13 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]))
             o && t.ChangeHatred(o.Id, 0, h.Z8n)
         }
         for (const n of e.tVn.TSs) this.MFr.SetCoolDownTime(n.j4n, MathUtils_1.MathUtils.LongToNumber(n.W4n), !1, "切换控制权");
-        var s = this.Entity.GetComponent(3);
-        if (s.IsAutonomousProxy !== i)
+        var r = this.Entity.GetComponent(3);
+        if (r.IsAutonomousProxy !== i)
         {
             let t = i;
-            var r = this.Entity.GetComponent(63);
-            !r || 2 !== r.CurrentState && 4 !== r.CurrentState || (t = s.IsMoveAutonomousProxy);
-            s.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时();
+            var s = this.Entity.GetComponent(63);
+            !s || 2 !== s.CurrentState && 4 !== s.CurrentState || (t = r.IsMoveAutonomousProxy);
+            r.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时();
             this.MFr.OnSwitchControl(i, e.W5n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, i), i && this.SFr.OnControl()
         }
         else this.MFr.SetControllerPlayerId(e.W5n)
@@ -400,11 +411,11 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]))
     static AiHateNotify(t, e)
     {
         var i = t.GetComponent(53).MFr.AiHateList;
-        for (const s of e.ISs)
+        for (const r of e.ISs)
         {
-            var o = MathUtils_1.MathUtils.LongToNumber(s.F4n);
+            var o = MathUtils_1.MathUtils.LongToNumber(r.F4n);
             o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-            o && i.ChangeHatred(o.Id, 0, s.Z8n)
+            o && i.ChangeHatred(o.Id, 0, r.Z8n)
         }
     }
     TrySetLevelAiController()
@@ -466,17 +477,31 @@ this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]))
                 if (i)
                 {
                     var o = (0, IVar_1.getVarTypeByIndex)(e.iTs);
-                    for (const s of i.Vars)
-                        if (t === s.Name) return !!s.IsClient && s.Type === o
+                    for (const r of i.Vars)
+                        if (t === r.Name) return !!r.IsClient && r.Type === o
                 }
             }
         }
         return !1
     }
+    TrySetLevelAIBehaviorTree()
+    {
+        var t;
+        return !!BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) && (t = (t = this.Hte.CreatureData.GetPbEntityInitData())?.ComponentsData ? (0, IComponent_1.getComponent)(t.ComponentsData, "LevelAiComponent") : void 0; this.ChangeAiBehaviorTreeByCommonBt(t?.CommonBtOverride) || (t = BehaviorTreeDefines_1.BehaviorTreeDefines.GetLevelAiBehaviorTreeAssetPath(this.Entity); this.ChangeAiBehaviorTree(t)); this.TrySetLevelAiController(), !0)
+    }
+    TryInitAndSetLevelAiBehaviorTree()
+    {
+        return !!this.TrySetLevelAIBehaviorTree() && (this.Ica(), !0)
+    }
     ChangeAiBehaviorTree(t)
     {
         t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "切换AI行为树", ["Id";
 this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", t]); this.CurrentAiBehaviorTree = t; this.TsAiController) && this.OFr(t)
+    }
+    ChangeAiBehaviorTreeByCommonBt(t)
+    {
+        var e = BehaviorTreeDefines_1.BehaviorTreeDefines.TryGetBtPathFromOverrideConfig(t);
+        return !!e && (this.VmS = t; this.ChangeAiBehaviorTree(e), !0)
     }
     ResetAiBehaviorTree()
     {
@@ -490,18 +515,18 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]);
         var o = this.TFr;
         if (o && o instanceof UE.BehaviorTreeComponent)
         {
-            var s = UE.KuroAILibrary.GetCurrentRootNode(o);
-            if (s)
+            var r = UE.KuroAILibrary.GetCurrentRootNode(o);
+            if (r)
             {
-                let t = this.dbd.get(s);
-                if (t || (t = new Map; this.dbd.set(s, t); this.mbd(s, t)), void 0 === e)
-                    for (const r of t.values())
-                        for (const h of r) UE.KuroAILibrary.ResetRandomNode(o, h, i);
+                let t = this.dbd.get(r);
+                if (t || (t = new Map; this.dbd.set(r, t); this.mbd(r, t)), void 0 === e)
+                    for (const s of t.values())
+                        for (const h of s) UE.KuroAILibrary.ResetRandomNode(o, h, i);
                 else
                 {
-                    s = t.get(e);
-                    if (s)
-                        for (const n of s) UE.KuroAILibrary.ResetRandomNode(o, n, i)
+                    r = t.get(e);
+                    if (r)
+                        for (const n of r) UE.KuroAILibrary.ResetRandomNode(o, n, i)
                 }
             }
         }
@@ -517,8 +542,8 @@ this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]);
         if (e instanceof UE.BTCompositeNode)
             for (let t = 0; t < e.Children.Num(); t++)
             {
-                var s = e.Children.Get(t);
-                s.ChildComposite && this.mbd(s.ChildComposite, i)
+                var r = e.Children.Get(t);
+                r.ChildComposite && this.mbd(r.ChildComposite, i)
             }
     }
     InitPathMovePoints(i)

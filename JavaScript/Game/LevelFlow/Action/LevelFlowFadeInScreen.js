@@ -28,21 +28,23 @@ class LevelFlowFadeInScreen extends LevelFlowActionBase_1.LevelFlowActionBase
     OnExecute()
     {
         if (this.jwu)
-            if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== this.jwu.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType)
+            if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1); this.jwu.FadeBackground) ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, ControllerHolder_1.ControllerHolder.FadeBackgroundController.OpenFadeBackground(this.jwu.FadeBackground);
+        this.FinishExecute(!0);
+        else if ("LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== this.jwu.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType)
+        {
+            switch (this.jwu.ScreenType)
             {
-                switch (this.jwu.ScreenType)
-                {
-                    case IAction_1.EFadeInScreenShowType.White:
-                        ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2;
-                        break;
-                    case IAction_1.EFadeInScreenShowType.Black:
-                        ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1
-                }
-                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "LevelFlowFadeInScreen", () =>
-                {
-                    this.FinishExecute(!0)
-                }; this.jwu.Ease?.Duration; this.jwu.ScreenType, !0, !0, void 0)
+                case IAction_1.EFadeInScreenShowType.White:
+                    ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2;
+                    break;
+                case IAction_1.EFadeInScreenShowType.Black:
+                    ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1
             }
+            ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "LevelFlowFadeInScreen", () =>
+            {
+                this.FinishExecute(!0)
+            }; this.jwu.Ease?.Duration; this.jwu.ScreenType, !0, !0, void 0)
+        }
         else EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0; this.yDe)
     }
 }

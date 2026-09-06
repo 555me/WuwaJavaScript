@@ -64,7 +64,8 @@ class VisionAssembleView extends UiViewBase_1.UiViewBase
             this.fl_();
             this.vl_();
             this.yl_();
-            this.bqe(!0)
+            this.bqe(!0);
+            this.Ml_()
         };
         this.CU_ = () =>
         {
@@ -80,6 +81,12 @@ class VisionAssembleView extends UiViewBase_1.UiViewBase
             this.fl_();
             this.vl_();
             this.Ul_()
+        };
+        this.Sl_ = () =>
+        {
+            var t = ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionEquipGroupList().length;
+            this.Yja !== EMPTYSELECTINDEX && this.Yja !== STATICINDEX && this.Yja >= t && (this.Yja = 0 < t ? 0 : STATICINDEX);
+            this.vU_()
         };
         this.pU_ = () =>
         {
@@ -214,11 +221,11 @@ this.qHe]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataAdd; this.CU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataDelete; this.pU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataToTop; this.yU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataChangeName; this.SU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquip; this.WCo)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataUpdate; this.Sl_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataAdd; this.CU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataDelete; this.pU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataToTop; this.yU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionGroupDataChangeName; this.SU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquip; this.WCo)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataAdd; this.CU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataDelete; this.pU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataToTop; this.yU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataChangeName; this.SU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquip; this.WCo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataUpdate; this.Sl_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataAdd; this.CU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataDelete; this.pU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataToTop; this.yU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionGroupDataChangeName; this.SU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquip; this.WCo)
     }
     async OnBeforeStartAsync()
     {
@@ -361,13 +368,13 @@ this.qHe]]
         r = new Array;
         const n = 0 < this.Z9i ? this.i7i[this.Z9i] : 0;
         var t = s.length;
-        o = this.Q7_();
+        h = this.Q7_();
         for (let i = 0; i < t; i++)
         {
-            var h = s[i];
+            var o = s[i];
             let t = !1;
-            e = (0 < n && !ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionFetterDataByIncIdList(h.GetVisionUniqueIdList()).find(t => t.FetterGroupId === n) || (t = !0), !o);
-            0 < this.ll_.length ? e = this.ll_.includes(h.GetIndex()) : o || (e = !0), t && e && r.push(h)
+            e = (0 < n && !ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionFetterDataByIncIdList(o.GetVisionUniqueIdList()).find(t => t.FetterGroupId === n) || (t = !0), !h);
+            0 < this.ll_.length ? e = this.ll_.includes(o.GetIndex()) : h || (e = !0), t && e && r.push(o)
         }
         return r
     }
@@ -377,20 +384,20 @@ this.qHe]]
         s = this.Bl_();
         r = s.length;
         n = (ModelManager_1.ModelManager.VisionEquipGroupModel.FilterDataLength = r, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomEquipGroupCountMax());
-        o = new Array;
+        h = new Array;
         n = i ? s.length : n;
         for (let t = 0; t < n; t++)
         {
-            var h = new VisionAssembleScrollItem_1.VisionAssembleScrollItemData;
+            var o = new VisionAssembleScrollItem_1.VisionAssembleScrollItemData;
             a = t < r ? s[t] : void 0;
-            h.GroupIndex = t;
-            h.ClickCallback = this.wl_;
-            h.CurrentSelectState = a?.GetIndex() === this.Yja;
-            h.VisionEquipGroupData = a;
-            h.CheckIfCanSelect = this.Qq_, o.push(h)
+            o.GroupIndex = t;
+            o.ClickCallback = this.wl_;
+            o.CurrentSelectState = a?.GetIndex() === this.Yja;
+            o.VisionEquipGroupData = a;
+            o.CheckIfCanSelect = this.Qq_, h.push(o)
         }
-        this.dY_ = o;
-        this.dl_?.RefreshByData(o, t, () =>
+        this.dY_ = h;
+        this.dl_?.RefreshByData(h, t, () =>
         {
             t ? e && this.dl_?.GetUiAnimController()?.Play() : this.gY_(e)
         })
@@ -547,17 +554,17 @@ this.qHe]]
             i.Index = this.Yja === STATICINDEX ? STATICINDEX : this.Yja;
             let e = 0;
             var s = this.CP_(ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionFetterDataByIncIdList(t));
-            for (const h of t)
+            for (const o of t)
             {
-                var r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(h);
+                var r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(o);
                 r && (e += r.GetCost())
             }
             i.Cost = e;
             var n = new Array;
             for (const a of s)
             {
-                var o = new VisionAssembleSuitItem_1.VisionAssembleSuitItemData;
-                o.Phrase(a), n.push(o)
+                var h = new VisionAssembleSuitItem_1.VisionAssembleSuitItemData;
+                h.Phrase(a), n.push(h)
             }
             return i.SuitList = n, i
         }
@@ -580,10 +587,10 @@ this.qHe]]
         var t = t.GetPhantomData().GetIncrIdList();
         t = this.CP_(ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionFetterDataByIncIdList(Array.from(t)));
         n = new Array;
-        for (const h of t)
+        for (const o of t)
         {
-            var o = new VisionAssembleSuitItem_1.VisionAssembleSuitItemData;
-            o.Phrase(h), n.push(o)
+            var h = new VisionAssembleSuitItem_1.VisionAssembleSuitItemData;
+            h.Phrase(o), n.push(h)
         }
         return e.SuitList = n, e
     }

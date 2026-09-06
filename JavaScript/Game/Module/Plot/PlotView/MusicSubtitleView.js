@@ -20,7 +20,7 @@ UiLayerType_1 = require("../../../Ui/Define/UiLayerType");
 UiLayer_1 = require("../../../Ui/UiLayer");
 UiManager_1 = require("../../../Ui/UiManager");
 MusicSubtitleManager_1 = require("../MusicSubtitleManager");
-HIDE_TRANSLATION_LABEL = "{KeepOrigin}";
+HIDE_ORIGIN_LABEL = "{KeepOrigin}";
 AUDIO_SYNC_TIME = 1e3;
 LAG_TIME = 100;
 class SubtitleConfigProxy
@@ -31,7 +31,7 @@ class SubtitleConfigProxy
         this.EndTime = 0;
         this.OriginSubtitleId = "";
         this.TranslationSubtitleId = "";
-        this.HideTranslation = !1
+        this.HideOrigin = !1
     }
 }
 class MusicSubtitleView extends UiTickViewBase_1.UiTickViewBase
@@ -47,12 +47,12 @@ class MusicSubtitleView extends UiTickViewBase_1.UiTickViewBase
         this.zyt = 0;
         this.Svo = -1;
         this.MIC = !1;
-        this.eMy = {
+        this.nIS = {
             OnAudioStart: (i, t) =>
             {
                 this.Cce = i;
                 this.sye = !0;
-                this.tMy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent", t], ["StartTime";
+                this.sIS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent", t], ["StartTime";
 this.Svo], ["StartPosition", i])
             },
             OnAudioEnd: i =>
@@ -92,7 +92,7 @@ this.Svo])))
         };
         this.ResetAudioStartTime = () =>
         {
-            this.sye && (this.TIC(); this.tMy())
+            this.sye && (this.TIC(); this.sIS())
         }
     }
     OnRegisterComponent()
@@ -113,8 +113,8 @@ this.Svo])))
                 for (const n of t)
                 {
                     var e = new SubtitleConfigProxy;
-                    s = (e.StartTime = n.AppearTime * CommonDefine_1.MILLIONSECOND_PER_SECOND; e.EndTime = n.EndTime * CommonDefine_1.MILLIONSECOND_PER_SECOND; e.OriginSubtitleId = PublicUtil_1.PublicUtil.GetConfigIdByTable(5, n.Id), PublicUtil_1.PublicUtil.GetConfigTextByKey(e.OriginSubtitleId));
-                    e.HideTranslation = s.includes(HIDE_TRANSLATION_LABEL), e.HideTranslation ? e.OriginSubtitleId = PublicUtil_1.PublicUtil.GetConfigIdByTable(6, n.Id) : e.TranslationSubtitleId = PublicUtil_1.PublicUtil.GetConfigIdByTable(6, n.Id);
+                    s = (e.StartTime = n.AppearTime * CommonDefine_1.MILLIONSECOND_PER_SECOND; e.EndTime = n.EndTime * CommonDefine_1.MILLIONSECOND_PER_SECOND; e.OriginSubtitleId = PublicUtil_1.PublicUtil.GetConfigIdByTable(5, n.Id); e.TranslationSubtitleId = PublicUtil_1.PublicUtil.GetConfigIdByTable(6, n.Id), PublicUtil_1.PublicUtil.GetConfigTextByKey(e.OriginSubtitleId));
+                    e.HideOrigin = s.includes(HIDE_ORIGIN_LABEL);
                     this.Cdg.push(e)
                 }
                 this.Cdg.sort((i, t) => i.StartTime - t.StartTime)
@@ -128,21 +128,21 @@ this.zyt]), MusicSubtitleManager_1.MusicSubtitleManager.Stop(this.zyt);
     }
     OnAfterShow()
     {
-        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.AddApplicationHandler(1; this.EIC), Application_1.Application.AddApplicationHandler(0; this.IIC), MusicSubtitleManager_1.MusicSubtitleManager.AttachView(this.zyt; this.eMy) || this.CloseMe()
+        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.AddApplicationHandler(1; this.EIC), Application_1.Application.AddApplicationHandler(0; this.IIC), MusicSubtitleManager_1.MusicSubtitleManager.AttachView(this.zyt; this.nIS) || this.CloseMe()
     }
     OnAfterHide()
     {
         this.MIC && (this.GetOriginalItem().SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)); this.MIC = !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.RemoveApplicationHandler(1; this.EIC), Application_1.Application.RemoveApplicationHandler(0; this.IIC);
-        this.sye = !1, MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.eMy)
+        this.sye = !1, MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.nIS)
     }
     OnBeforeDestroy()
     {
-        MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.eMy)
+        MusicSubtitleManager_1.MusicSubtitleManager.DetachView(this.zyt; this.nIS)
     }
     OnTick(i)
     {
         var t, e;
-        this.sye && (this.Cce += i; this.vdg += i, (this.vdg > AUDIO_SYNC_TIME || i > LAG_TIME) && (this.vdg = 0; this.TIC()); i = this.GetText(0); t = this.GetText(1); e = this.Edg(this.Cce); this.pdg !== e && e && (this.pdg = e; i.SetUIActive(!0); i.ShowTextNew(e.OriginSubtitleId), e.HideTranslation ? t.SetUIActive(!1) : (t.SetUIActive(!0); t.ShowTextNew(e.TranslationSubtitleId)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] 显示字幕", ["CurrentTime";
+        this.sye && (this.Cce += i; this.vdg += i, (this.vdg > AUDIO_SYNC_TIME || i > LAG_TIME) && (this.vdg = 0; this.TIC()); i = this.GetText(0); t = this.GetText(1); e = this.Edg(this.Cce); this.pdg !== e && e && (this.pdg = e; t.SetUIActive(!0); t.ShowTextNew(e.TranslationSubtitleId), e.HideOrigin ? i.SetUIActive(!1) : (i.SetUIActive(!0); i.ShowTextNew(e.OriginSubtitleId)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] 显示字幕", ["CurrentTime";
 this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND], ["text";
 i.GetText()]), !e) && this.pdg && (i.SetUIActive(!1); t.SetUIActive(!1); this.pdg = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] 隐藏字幕", ["CurrentTime";
 this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND])
@@ -157,7 +157,7 @@ this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND])
         var i;
         this.sye && void 0 !== (i = MusicSubtitleManager_1.MusicSubtitleManager.GetSourcePlayPosition(this.zyt)) && (this.Cce = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] SyncAudioTimeToSubtitle", ["audioTime", i])
     }
-    tMy()
+    sIS()
     {
         this.Svo = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Cce, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 重置音频开始时间", ["AudioStartTime";
 this.Svo])

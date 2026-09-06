@@ -99,9 +99,9 @@ this.Ud_]]
         this.vVt?.RefreshByData(this.rfc);
         this.GetText(1).SetText(o + "/" + r.NormalLevelDataMap.size);
         this.GetLoopScrollViewComponent(8).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play();
-        this.H60()
+        this.$60()
     }
-    H60()
+    $60()
     {
         var [e, r] = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNormalQuestCount();
         this.GetText(6).SetText("/" + r);

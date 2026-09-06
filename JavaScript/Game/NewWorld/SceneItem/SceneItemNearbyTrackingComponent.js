@@ -128,7 +128,7 @@ t.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(213), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n));
+        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(216), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n));
         this.Lo?.IsEnbaleWhileHoming && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset; this.Avn), !0
     }
     OnEnd()
@@ -150,6 +150,6 @@ t.GetPbDataId()]), !1)
         this.EnableTracking = !e
     }
 };
-SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(175)], SceneItemNearbyTrackingComponent);
+SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], SceneItemNearbyTrackingComponent);
 exports.SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent;
 //# sourceMappingURL=SceneItemNearbyTrackingComponent.js.map

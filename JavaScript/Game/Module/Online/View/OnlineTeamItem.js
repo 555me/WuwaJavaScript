@@ -16,7 +16,7 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
 PlayerTitleItem_1 = require("../../Common/PlayerTitleItem");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 FriendController_1 = require("../../Friend/FriendController");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
@@ -92,15 +92,15 @@ this.DSi]]
         this.gLt?.Destroy();
         this.gLt = void 0
     }
-    Refresh(e, i, t)
+    Refresh(e, i, r)
     {
         this.GetButton(22).RootUIComp.SetRaycastTarget(e.PlayerId !== ModelManager_1.ModelManager.FunctionModel.PlayerId);
-        let r = !1;
+        let t = !1;
         n = !1;
         o = !1;
         s = !1;
-        (this.dOi = e).IsSelf ? o = !0 : ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId) ? this.COi ? r = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() : (r = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(); s = !0) : (r = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(); n = !0);
-        this.GetButton(16).RootUIComp.SetUIActive(r);
+        (this.dOi = e).IsSelf ? o = !0 : ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId) ? this.COi ? t = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() : (t = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(); s = !0) : (t = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(); n = !0);
+        this.GetButton(16).RootUIComp.SetUIActive(t);
         this.GetButton(14).RootUIComp.SetUIActive(n);
         this.GetButton(15).RootUIComp.SetUIActive(o);
         this.GetText(1).SetUIActive(s);
@@ -111,7 +111,7 @@ this.DSi]]
         e.Signature && "" !== e.Signature ? a.SetText(e.Signature) : LguiUtil_1.LguiUtil.SetLocalText(a, "DefaultSign");
         this.GetItem(20).SetUIActive(!0);
         let _ = void 0;
-        _ = e.PlayerId === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+        _ = e.PlayerId === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? FormationDefine_1.SELF_ONLINE_INDEX_SPRITE : FormationDefine_1.OTHER_ONLINE_INDEX_SPRITE;
         var l = this.GetSprite(17);
         a = StringUtils_1.StringUtils.Format(_; this.dOi.PlayerNumber.toString());
         a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a);
@@ -133,9 +133,9 @@ this.DSi]]
     pOi(e)
     {
         var i;
-        t = this.GetSprite(19);
-        t.SetUIActive(!0);
-        e === Protocol_1.Aki.Protocol.r7s.Proto_UNKNOWN ? (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalUnknown"); this.SetSpriteByPath(i, t, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_GREAT ? (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalGreat"); this.SetSpriteByPath(i, t, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_GOOD ? (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalGood"); this.SetSpriteByPath(i, t, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_POOR && (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalPoor"); this.SetSpriteByPath(i, t, !1))
+        r = this.GetSprite(19);
+        r.SetUIActive(!0);
+        e === Protocol_1.Aki.Protocol.r7s.Proto_UNKNOWN ? (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalUnknown"); this.SetSpriteByPath(i, r, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_GREAT ? (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalGreat"); this.SetSpriteByPath(i, r, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_GOOD ? (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalGood"); this.SetSpriteByPath(i, r, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_POOR && (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalPoor"); this.SetSpriteByPath(i, r, !1))
     }
 }
 exports.OnlineTeamItem = OnlineTeamItem;

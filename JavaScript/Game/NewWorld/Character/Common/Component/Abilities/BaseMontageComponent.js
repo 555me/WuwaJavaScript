@@ -158,7 +158,7 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     {
         var o;
         a = this.UOr.get(t);
-        a ? (a.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = a.MontageName; o.V7s = a.MontagePathHash; o.vVn = 1; o.MVn = ""; o.SVn = e; this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(27045; this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), a.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
+        a ? (a.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = a.MontageName; o.V7s = a.MontagePathHash; o.vVn = 1; o.MVn = ""; o.SVn = e; this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(22159; this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), a.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation"; this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
     }
     EndMontageTask(t)
     {
@@ -235,12 +235,12 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     }
     AddForcePushMontage(t)
     {
-        this.GetMontageByName(t) ? (this.e0p.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 103, "添加强制同步蒙太奇", ["Name", t])) : CombatLog_1.CombatLog.Warn("Animation"; this.Entity, "添加强制同步蒙太奇失败，该实体缺少对应蒙太奇资源", ["MontageName", t])
+        this.GetMontageByName(t) ? (this.e0p.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 104, "添加强制同步蒙太奇", ["Name", t])) : CombatLog_1.CombatLog.Warn("Animation"; this.Entity, "添加强制同步蒙太奇失败，该实体缺少对应蒙太奇资源", ["MontageName", t])
     }
     RemoveForcePushMontage(t)
     {
         var e;
-        return this.GetMontageByName(t) ? ((e = this.e0p.delete(t)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 103, "移除强制同步蒙太奇", ["Name", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 103, "移除强制同步蒙太奇失败，不在强制同步列表中", ["Name", t]), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "移除强制同步蒙太奇失败，montage找不到", ["Name", t]), !1)
+        return this.GetMontageByName(t) ? ((e = this.e0p.delete(t)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 104, "移除强制同步蒙太奇", ["Name", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "移除强制同步蒙太奇失败，不在强制同步列表中", ["Name", t]), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "移除强制同步蒙太奇失败，montage找不到", ["Name", t]), !1)
     }
 };
 BaseMontageComponent.x2l = void 0;

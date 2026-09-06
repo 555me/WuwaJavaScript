@@ -45,7 +45,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                 this.t6g(t);
                 break;
             case 6:
-                this.FinishExecute(this.sVv(t))
+                this.FinishExecute(this.jZv(t))
         }
     }
     ExecuteWhenEntitiesReady()
@@ -65,7 +65,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                     this.f7u(t, t.GroupPerformMark) || this.FinishExecute(!1);
                     break;
                 case 6:
-                    o = this.aVv(e, r);
+                    o = this.$Zv(e, r);
                     this.FinishExecute(o)
             }
         }
@@ -113,7 +113,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
         this.jye.Set(t.RelativeOffset[0], t.RelativeOffset[1], t.RelativeOffset[2]);
         const o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.Target);
         a = o?.Entity?.GetComponent(1);
-        var i = o?.Entity?.GetComponent(214);
+        var i = o?.Entity?.GetComponent(217);
         return !!(o && a && i) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32))?.AddCustomSetCollision(a, !0), i.AddWaitNpcTurnCompleteCallback(() =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]);
@@ -208,11 +208,11 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                 return
         }
     }
-    sVv(e)
+    jZv(e)
     {
         return !(!e || !e.Target || (this.CreateWaitEntityTask(e.Target), 0))
     }
-    aVv(e, r)
+    $Zv(e, r)
     {
         var t = e.PerformType;
         if (t.Initiator.Type === IAction_1.ENpcGroupPerformInitiatorType.Player)

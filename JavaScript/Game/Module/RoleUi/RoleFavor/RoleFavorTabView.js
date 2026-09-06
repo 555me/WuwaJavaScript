@@ -27,7 +27,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
         super(...arguments);
         this.d1o = void 0;
         this.Ll0 = void 0;
-        this.Lsv = void 0;
+        this.Vlv = void 0;
         this.bl = () =>
         {
             var e = this.d1o.GetCurSelectRoleId();
@@ -53,11 +53,11 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             this.GetItem(9).SetUIActive(e.IsFavorItemCanUnlock(3));
             this.GetItem(10).SetUIActive(e.IsFavorItemCanUnlock(4))
         };
-        this.wsv = () =>
+        this.Hlv = () =>
         {
-            this.Lsv && AudioSystem_1.AudioSystem.ExecuteAction(this.Lsv, 0);
+            this.Vlv && AudioSystem_1.AudioSystem.ExecuteAction(this.Vlv, 0);
             var e = this.d1o.GetCurSelectRoleId();
-            this.Lsv = ModelManager_1.ModelManager.RoleLangCustomModel.PlayVoiceOnSetVoice(e)
+            this.Vlv = ModelManager_1.ModelManager.RoleLangCustomModel.PlayVoiceOnSetVoice(e)
         };
         this.OnClickExperienceButton = () =>
         {
@@ -131,7 +131,7 @@ this.OnClickPreciousItemButton]]
     async OnBeforeStartAsync()
     {
         this.Ll0 = new RoleLangCustomItem_1.RoleLangCustomItem, await this.Ll0.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
-        this.Ll0.OnSetPlayerVoice = this.wsv, await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(), await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
+        this.Ll0.OnSetPlayerVoice = this.Hlv, await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(), await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
     }
     OnStart()
     {
@@ -147,7 +147,7 @@ this.OnClickPreciousItemButton]]
     }
     OnHideUiTabViewBase(e)
     {
-        this.Lsv && (AudioSystem_1.AudioSystem.ExecuteAction(this.Lsv, 0); this.Lsv = void 0);
+        this.Vlv && (AudioSystem_1.AudioSystem.ExecuteAction(this.Vlv, 0); this.Vlv = void 0);
         this.Ll0?.OnTabViewHide()
     }
     PlayMontageStart()

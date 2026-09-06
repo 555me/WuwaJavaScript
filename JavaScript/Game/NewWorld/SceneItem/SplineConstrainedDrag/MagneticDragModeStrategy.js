@@ -46,7 +46,7 @@ class MagneticDragModeStrategy extends BaseDragModeStrategy_1.BaseDragModeStrate
     {
         super.OnActivate(e);
         var e = e.GetConstraintSpline();
-        e?.IsValid() && (e = MagneticDragModeStrategy.ndv(e.GetSplineLength()); this.Nm0(e))
+        e?.IsValid() && (e = MagneticDragModeStrategy.tpv(e.GetSplineLength()); this.Nm0(e))
     }
     OnDeactivate()
     {
@@ -62,7 +62,7 @@ class MagneticDragModeStrategy extends BaseDragModeStrategy_1.BaseDragModeStrate
     {
         var e;
         super.BeginDrag();
-        this.Host && (this.bm0 = 0; this.Dm0 = !1; this.xm0 = this.Host.GetCurrentDistanceAlongSpline(); this.Bm0 = !1; this.km0 = 0; this.Am0 = !1; this.Pm0.Set(0, 0); this.qm0.Set(0, 0), (e = this.Host.GetConstraintSpline())?.IsValid() && (e = MagneticDragModeStrategy.ndv(e.GetSplineLength()); this.Nm0(e)); this.Hm0())
+        this.Host && (this.bm0 = 0; this.Dm0 = !1; this.xm0 = this.Host.GetCurrentDistanceAlongSpline(); this.Bm0 = !1; this.km0 = 0; this.Am0 = !1; this.Pm0.Set(0, 0); this.qm0.Set(0, 0), (e = this.Host.GetConstraintSpline())?.IsValid() && (e = MagneticDragModeStrategy.tpv(e.GetSplineLength()); this.Nm0(e)); this.Hm0())
     }
     SetCurrentScreenPosition(e)
     {
@@ -111,7 +111,7 @@ class MagneticDragModeStrategy extends BaseDragModeStrategy_1.BaseDragModeStrate
             Converged: s
         }
     }
-    static ndv(e)
+    static tpv(e)
     {
         let i = SplineConstrainedCommonDefine_1.magneticCoarseSampleCountByQuality[GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel];
         return 0 < e && 0 < SplineConstrainedCommonDefine_1.MAGNETIC_COARSE_SAMPLE_MIN_DISTANCE && (e = Math.floor(e / SplineConstrainedCommonDefine_1.MAGNETIC_COARSE_SAMPLE_MIN_DISTANCE) + 1; i = Math.min(i, e));
@@ -162,7 +162,7 @@ this.Host]);
         var s = t.GetSplineLength();
         if (s <= 0) return -1;
         var n;
-        a = MagneticDragModeStrategy.ndv(s);
+        a = MagneticDragModeStrategy.tpv(s);
         this.Nm0(a);
         let o = -1;
         h = Number.POSITIVE_INFINITY;

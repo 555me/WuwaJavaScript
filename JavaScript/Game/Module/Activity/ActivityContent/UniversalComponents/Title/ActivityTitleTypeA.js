@@ -109,6 +109,12 @@ this.kqe]]
     {
         this.GetExtendToggle(5).RootUIComp.SetUIActive(t)
     }
+    SetTogActPlayTypeInteractive(t)
+    {
+        var i = this.GetExtendToggle(5);
+        i.SetSelfInteractive(t);
+        i.SetToggleState(t ? 0 : 2)
+    }
 }
 exports.ActivityTitleTypeA = ActivityTitleTypeA;
 //# sourceMappingURL=ActivityTitleTypeA.js.map

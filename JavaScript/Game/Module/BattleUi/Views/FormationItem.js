@@ -33,6 +33,7 @@ REFRESH_COOLDOWN_INTERVAL = 100;
 CURE_DELAY = 1e3;
 LOW_HP_PERCENT = .2;
 LEVE_UP_TIME = 5e3;
+QteTypeNiagaraMap = new Map([[0, 5], [1, 23]]);
 class FormationItem extends BattleChildView_1.BattleChildView
 {
     constructor()
@@ -65,6 +66,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
         this.xat = void 0;
         this.wat = !1;
         this.Bat = !1;
+        this.cuS = 0;
         this.bat = !1;
         this.yoh = !1;
         this.rxl = !1;
@@ -132,7 +134,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIItem], [5, UE.UINiagara], [9, UE.UITexture], [12, UE.UISprite], [17, UE.UISprite], [13, UE.UISprite], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UISprite], [6, UE.UIItem], [10, UE.UIItem], [7, UE.UINiagara], [8, UE.UIText], [11, UE.UISprite], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UINiagara], [22, UE.UINiagara], [23, UE.UIItem]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([24, UE.UIItem])
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIItem], [5, UE.UINiagara], [9, UE.UITexture], [12, UE.UISprite], [17, UE.UISprite], [13, UE.UISprite], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UISprite], [6, UE.UIItem], [10, UE.UIItem], [7, UE.UINiagara], [8, UE.UIText], [11, UE.UISprite], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UINiagara], [22, UE.UINiagara], [23, UE.UINiagara], [24, UE.UIItem]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([25, UE.UIItem])
     }
     Initialize(t)
     {
@@ -145,7 +147,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     async InitializeAsync(t)
     {
         var i;
-        Info_1.Info.IsInTouch() || (this.Est(18); this.Est(19); i = this.GetItem(24); this.Qtt = new CombineKeyItem_1.CombineKeyItem, await this.Qtt.CreateByActorAsync(i.GetOwner())), await this.D$f()
+        Info_1.Info.IsInTouch() || (this.Est(18); this.Est(19); i = this.GetItem(25); this.Qtt = new CombineKeyItem_1.CombineKeyItem, await this.Qtt.CreateByActorAsync(i.GetOwner())), await this.D$f()
     }
     async D$f()
     {
@@ -191,7 +193,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     {
         var i;
         EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.qat);
-        this.IsMyRole ? (i = t.GetComponent(222); this.d$e(i, 1414093614; this.jat); this.d$e(i, -2107968822; this.f51)) : (i = t.GetComponent(222); this.d$e(i, 166024319; this.Vat))
+        this.IsMyRole ? (i = t.GetComponent(225); this.d$e(i, 1414093614; this.jat); this.d$e(i, -2107968822; this.f51)) : (i = t.GetComponent(225); this.d$e(i, 166024319; this.Vat))
     }
     d$e(t, i, e)
     {
@@ -240,9 +242,10 @@ class FormationItem extends BattleChildView_1.BattleChildView
         if (this.RoleData)
         {
             let t = !1;
-            var i;
-            this.Dat && (i = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle) && this.RoleData.EntityHandle !== i && (t = this.RoleData.RoleQteComponent?.IsQteReady(i) ?? !1);
-            this.hht(t, !1)
+            i = 0;
+            var e, s;
+            this.Dat && (e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle) && this.RoleData.EntityHandle !== e && (s = this.RoleData.RoleQteComponent; t = s?.IsQteReady(e) ?? !1) && (i = s.GetRoleQteType(e));
+            this.hht(t, !1, i)
         }
         else this.JPl()
     }
@@ -252,21 +255,32 @@ class FormationItem extends BattleChildView_1.BattleChildView
         else
         {
             let t = !1;
-            var i = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle;
-            e = this.RoleData.EntityHandle;
-            i && e?.IsInit && (t = i.Entity.GetComponent(109).IsQteReady(e));
-            this.hht(t, !1)
+            i = 0;
+            var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle;
+            s = this.RoleData.EntityHandle;
+            e && s?.IsInit && (e = e.Entity.GetComponent(110); t = e.IsQteReady(s)) && (i = e.GetMultiRoleQteType());
+            this.hht(t, !1, i)
         }
     }
-    hht(t, i)
+    hht(t, i; e = 0)
     {
-        var e;
-        this.Bat !== t && (this.Bat = t, (e = this.GetUiNiagara(5)).SetUIActive(t), t ? (e.ActivateSystem(!0), i || (t = this.wat ? 1 : 0; i = Info_1.Info.IsInGamepad() ? 8 : 7, ModelManager_1.ModelManager.BattleUiModel.AudioData.PlayAudio(t, i))) : e.Deactivate());
+        if (this.Bat !== t || this.cuS !== e)
+        {
+            this.Bat = t;
+            this.cuS = e;
+            for (var [s, h] of QteTypeNiagaraMap)
+            {
+                h = this.GetUiNiagara(h);
+                h && (t && s === e ? (h.SetUIActive(!0), h.ActivateSystem(!0)) : (h.Deactivate(); h.SetUIActive(!1)))
+            }
+            var o;
+            t && !i && (i = this.wat ? 1 : 0; o = Info_1.Info.IsInGamepad() ? 8 : 7, ModelManager_1.ModelManager.BattleUiModel.AudioData.PlayAudio(i, o))
+        }
         this._ht()
     }
     tht()
     {
-        var t = this.RoleData?.EntityHandle?.Entity?.GetComponent(104);
+        var t = this.RoleData?.EntityHandle?.Entity?.GetComponent(105);
         !t || (t = t.GetChangeRoleCoolDown()) <= 0 || this.Gat(t, t)
     }
     uht(t)
@@ -435,7 +449,7 @@ class FormationItem extends BattleChildView_1.BattleChildView
     }
     GetExtraContainer()
     {
-        return this.GetItem(23)
+        return this.GetItem(24)
     }
     RefreshRoleHealthPercent()
     {

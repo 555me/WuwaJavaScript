@@ -135,7 +135,7 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
         t = [];
         s = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.LevelId);
         s = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s.InstIds[0]).FightFormationId;
-        o = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(s);
+        o = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(s);
         for (const h of i) 0 !== h.GetRoleId() && (e = MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(h, !1, o.RecommendFormation.includes(h.GetRoleId())), t.push(e));
         var s = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         r = [];

@@ -76,7 +76,7 @@ class CharacterDitherEffectController
                 {
                     if (this.Ane) return;
                     this.Ane = s.DisableActor("[CharacterDitherEffectController.SetHiddenInGame]");
-                    this.Jh.GetComponent(203)?.IsNpcOutShowRange || (this.Pne = s.DisableCollision("[CharacterDitherEffectController.SetHiddenInGame]"))
+                    this.Jh.GetComponent(206)?.IsNpcOutShowRange || (this.Pne = s.DisableCollision("[CharacterDitherEffectController.SetHiddenInGame]"))
                 }
                 else this.Ane && (s.EnableActor(this.Ane); this.Ane = void 0);
                 this.Pne && (s.EnableCollision(this.Pne); this.Pne = void 0)

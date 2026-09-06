@@ -51,6 +51,10 @@ class HudUnitController extends UiControllerBase_1.UiControllerBase
     {
         this.fZg.delete(e) || (e = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.Destroy(e)
     }
+    static GetIsInitHud()
+    {
+        return HudUnitManager_1.HudUnitManager.GetIsInitHud()
+    }
 }
 exports.HudUnitController = HudUnitController, (_a = HudUnitController).fZg = new Set;
 HudUnitController.iJe = () =>

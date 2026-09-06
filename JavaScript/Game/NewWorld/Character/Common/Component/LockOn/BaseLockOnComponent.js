@@ -233,7 +233,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     OnStart()
     {
         return this.dBf = this.Entity.GetComponent(1);
-        this.TagComponent = this.Entity.GetComponent(222), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.ZXr), !0
+        this.TagComponent = this.Entity.GetComponent(225), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.ZXr), !0
     }
     OnEnd()
     {
@@ -302,7 +302,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     }
     FindTheBest(t, e, i, s, o)
     {
-        if (this.zfa.Start(); this.Zfa.Start(); 8 === e) switch (GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.SkillLockEnemyMode))
+        if (this.zfa.Start(); this.Zfa.Start(); 8 === e) switch (GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.SkillLockEnemyMode))
         {
             case 0:
                 e = 0;
@@ -428,7 +428,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
                     r = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(u);
                     if (r?.IsValid())
                     {
-                        var n = u.Entity.GetComponent(132)?.LockControl;
+                        var n = u.Entity.GetComponent(134)?.LockControl;
                         if (!n || n.EnableCondition && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(n.EnableCondition, r) || !n.DisableCondition || !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(n.DisableCondition, r))
                         {
                             var h;
@@ -465,7 +465,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
                                     this.jfa.Stop();
                                     continue
                                 }
-                                n = u.Entity.GetComponent(132)?.LockRange;
+                                n = u.Entity.GetComponent(134)?.LockRange;
                                 if (!n || n <= 0)
                                 {
                                     this.jfa.Stop();
@@ -558,22 +558,22 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     }
     GetVipList(t, e)
     {
-        var i = t.filter(t => t.EntityHandle?.Entity?.GetComponent(222)?.HasTag(1659143519));
+        var i = t.filter(t => t.EntityHandle?.Entity?.GetComponent(225)?.HasTag(1659143519));
         return e ? i.every(t => BaseLockOnComponent_1.mBf.Has(t)) ? t : i : i.length ? i : t
     }
     IsEntityContainsDisableHardLockTag(t)
     {
-        t = t.Entity?.GetComponent(222);
+        t = t.Entity?.GetComponent(225);
         return !!t?.Valid && (t.HasAnyTag([-1243968098, -620990172]) || this.TagComponent.HasAnyTag([-620990172, 63495198]))
     }
     IsEntityContainsDisableSoftLockTag(t)
     {
-        t = t.Entity?.GetComponent(222);
+        t = t.Entity?.GetComponent(225);
         return !!t?.Valid && (t.HasAnyTag([-1243968098, -1092371289]) || this.TagComponent.HasAnyTag([-1092371289, 63495198]))
     }
     IsEntityDetectableByMe(t)
     {
-        var e = (t.Entity?.GetComponent(222)).HasTag(-504316709);
+        var e = (t.Entity?.GetComponent(225)).HasTag(-504316709);
         t = t.Entity?.GetComponent(0);
         return !e || t.GetSummonerId() === this.CreatureComp.GetCreatureDataId()
     }
@@ -600,7 +600,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     A$r(t, e, i)
     {
         var s;
-        return !!(t.Entity?.GetComponent(222))?.HasAnyTag(exports.lockOnEnhancedTags) && !!(t = t.Entity.GetComponent(3))?.LockOnConfig && !((s = e.Z - i.Z) < -t.LockOnConfig.UpDistance || s > t.LockOnConfig.DownDistance || Vector_1.Vector.DistSquared(e, i) > t.LockOnConfig.Distance * t.LockOnConfig.Distance)
+        return !!(t.Entity?.GetComponent(225))?.HasAnyTag(exports.lockOnEnhancedTags) && !!(t = t.Entity.GetComponent(3))?.LockOnConfig && !((s = e.Z - i.Z) < -t.LockOnConfig.UpDistance || s > t.LockOnConfig.DownDistance || Vector_1.Vector.DistSquared(e, i) > t.LockOnConfig.Distance * t.LockOnConfig.Distance)
     }
     get IsHardLock()
     {

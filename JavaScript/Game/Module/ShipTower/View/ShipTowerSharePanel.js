@@ -52,7 +52,7 @@ class ShipTowerSharePanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.OpenParam = void 0;
-        this.hzv = void 0
+        this.Mpy = void 0
     }
     OnRegisterComponent()
     {
@@ -62,7 +62,7 @@ class ShipTowerSharePanel extends UiPanelBase_1.UiPanelBase
     {
         var e, i;
         r = this.OpenParam;
-        r && (this.GetText(0)?.SetText(r.TotalScore.toString()); this.GetText(1)?.SetText(r.TotalWave.toString()); this.GetText(5)?.SetText(r.DateText), (e = this.GetTexture(2)) && (i = void 0 !== r.GradeResId; e.SetUIActive(i), i) && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r.GradeResId); this.SetTextureByPath(i, e)); i = this.GetItem(4)?.GetOwner(); this.hzv = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), () => new ShipTowerShareLineupItem, i); this.hzv.RefreshByData(r.RecordList))
+        r && (this.GetText(0)?.SetText(r.TotalScore.toString()); this.GetText(1)?.SetText(r.TotalWave.toString()); this.GetText(5)?.SetText(r.DateText), (e = this.GetTexture(2)) && (i = void 0 !== r.GradeResId; e.SetUIActive(i), i) && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r.GradeResId); this.SetTextureByPath(i, e)); i = this.GetItem(4)?.GetOwner(); this.Mpy = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), () => new ShipTowerShareLineupItem, i); this.Mpy.RefreshByData(r.RecordList))
     }
     GetBlurOverrideActor()
     {

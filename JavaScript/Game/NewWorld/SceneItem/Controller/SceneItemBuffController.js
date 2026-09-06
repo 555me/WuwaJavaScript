@@ -16,7 +16,7 @@ class SceneItemBuffController extends ControllerBase_1.ControllerBase
         var e = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e);
         o = Protocol_1.Aki.Protocol.ces.create();
         o.oKn = MathUtils_1.MathUtils.NumberToLong(e);
-        o.nKn = r, Net_1.Net.Call(22175, o; e =>
+        o.nKn = r, Net_1.Net.Call(26503, o; e =>
         {
             let r = !1;
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (r = !0);

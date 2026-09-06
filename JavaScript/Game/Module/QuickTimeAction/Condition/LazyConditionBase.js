@@ -60,7 +60,7 @@ class LazyConditionBase
         {
             e === CameraModel_1.MAIN_CAMERA && void 0 !== (e = this.ph0.get(2)) && this.ConditionCheckEvent(e)
         };
-        this.BooleanListSolver = void 0, t ? this.Q8e = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 缺少回调参数")
+        this.BooleanListSolver = void 0, t ? this.Q8e = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 缺少回调参数")
     }
     SetParam(t, i)
     {
@@ -69,7 +69,7 @@ class LazyConditionBase
     }
     SetParamWithEntity(t)
     {
-        t && (this.Entity = t; this.TagComp = t.GetComponent(222); this.AttributeComp = t.GetComponent(187))
+        t && (this.Entity = t; this.TagComp = t.GetComponent(225); this.AttributeComp = t.GetComponent(190))
     }
     SetCondition(i; t = !0)
     {
@@ -102,19 +102,19 @@ class LazyConditionBase
                                 this.ldt.push(o)
                             }
                         }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 缺少TagComp");
-                    else 2 === h.ConditionType ? this.AttributeComp ? 0 === h.AttributeId1 ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 属性1的id不能配0") : (e = (t, i, e) =>
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 缺少TagComp");
+                    else 2 === h.ConditionType ? this.AttributeComp ? 0 === h.AttributeId1 ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 属性1的id不能配0") : (e = (t, i, e) =>
                     {
                         this.ConditionAttribute(s, h)
-                    }; this.AttributeComp.AddListener(h.AttributeId1, e); this.R7g.push(new AttributeListenerHandle(h.AttributeId1, e)), 0 < h.AttributeId2 && (this.AttributeComp.AddListener(h.AttributeId2, e); this.R7g.push(new AttributeListenerHandle(h.AttributeId2, e)))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 缺少AttributeComp") : 3 === h.ConditionType ? h.ActionName ? (e = (t, i) =>
+                    }; this.AttributeComp.AddListener(h.AttributeId1, e); this.R7g.push(new AttributeListenerHandle(h.AttributeId1, e)), 0 < h.AttributeId2 && (this.AttributeComp.AddListener(h.AttributeId2, e); this.R7g.push(new AttributeListenerHandle(h.AttributeId2, e)))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 缺少AttributeComp") : 3 === h.ConditionType ? h.ActionName ? (e = (t, i) =>
                     {
                         this.ConditionInput(s, h, i)
-                    }, InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(h.ActionName, e); this.yOC.push(new InputListenerHandle(h.ActionName, e))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 缺少ActionName") : 4 === h.ConditionType && (this.Entity ? this.ph0.has(h.EventName) || (this.ph0.set(h.EventName, s); 0 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze) : 1 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene) : 2 === h.EventName && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged; this.vh0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 缺少Entity"))
+                    }, InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(h.ActionName, e); this.yOC.push(new InputListenerHandle(h.ActionName, e))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 缺少ActionName") : 4 === h.ConditionType && (this.Entity ? this.ph0.has(h.EventName) || (this.ph0.set(h.EventName, s); 0 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze) : 1 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene) : 2 === h.EventName && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged; this.vh0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 缺少Entity"))
                 }
                 t && this.ForceCheckOnce()
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "LazyCondition 缺少回调")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "LazyCondition 缺少回调")
     }
     ForceCheckOnce()
     {

@@ -212,7 +212,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(e)
     {
-        0 !== ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId && (ModelManager_1.ModelManager.ComboTeachingModel.UseSkillTime += e), ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime -= e, ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime < 0 && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = 0), Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(193)).IsJump) && 0 === ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = BEFORE_JUMP_TIME);
+        0 !== ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId && (ModelManager_1.ModelManager.ComboTeachingModel.UseSkillTime += e), ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime -= e, ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime < 0 && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = 0), Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(196)).IsJump) && 0 === ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = BEFORE_JUMP_TIME);
         var t = this.ELo.GetItemByShowIndex(ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex);
         t && t.OnTick(e)
     }

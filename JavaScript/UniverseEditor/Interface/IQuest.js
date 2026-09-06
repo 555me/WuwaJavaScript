@@ -4,13 +4,13 @@ function getTipsByNodeType(e)
 {
     return exports.nodeTips[e]
 }
-var EInformationViewType, EInformationBoardType, ESpecialGamePlayConfigType, EEnableSystemType, EGradingSystemVarType, ETrapDefenseSystemVarType, ESurvivorsRougeSystemVarType, EKurotatoSystemVarType, EMotorFightSystemVar, EFlagChallengeSystemVarType, EFlipperSystemVar, ERogueTowerTrialSystemVarType, ELogicProgramSpecialProcess, ESystemPromptType, EQuestScheduleUiType, EQuestScheduleType, EProgressBarLeftType, EBindingProgressType, EStatisticsEventType, EPlayerHitStatisticsType, EPlayerDamageInfoType, EChildQuest, EPhoneMessageProgressType, ESkillType, ESkillCategory, EUseSkillCheckType, ETargetBattleAttribute, EAttributeToTarget, ETakePhoto2TargetType, EOperation, ESpecialProcess, ETrapDefenseConditionStep, ECheckTrapDefenseEvent, ESurvivorsRougeConditionStep, EKurotatoConditionStep, ERhythmSpaceshipConditionStep, EFlipperConditionStep, ERollBlockInteractType, ERollBlockLaunchMethod, EAtomicProcess, EUseWeatherSwitchCheckType, ERecallConditionType, ERecallOperation, ETetrisDirection, ETetrisLogicType, EArcadeGameplayType;
+var EInformationViewType, EInformationBoardType, ESpecialGamePlayConfigType, EEnableSystemType, EGradingSystemVarType, ETrapDefenseSystemVarType, ESurvivorsRougeSystemVarType, EKurotatoSystemVarType, ERoleTowerSystemVarType, EMotorFightSystemVar, EFlagChallengeSystemVarType, EFlipperSystemVar, ERogueTowerTrialSystemVarType, ELogicProgramSpecialProcess, ESystemPromptType, EQuestScheduleUiType, EQuestScheduleType, ERoleTowerChallengeTitleType, EProgressBarLeftType, EBindingProgressType, EStatisticsEventType, EPlayerHitStatisticsType, EPlayerDamageInfoType, EMechaTrackScoreDetectionType, EChildQuest, EPhoneMessageProgressType, ESkillType, ESkillCategory, EUseSkillCheckType, ETargetBattleAttribute, EAttributeToTarget, ETakePhoto2TargetType, EOperation, ESpecialProcess, ETrapDefenseConditionStep, ECheckTrapDefenseEvent, ESurvivorsRougeConditionStep, EKurotatoConditionStep, ERoleTowerConditionStep, ERhythmSpaceshipConditionStep, EFlipperConditionStep, ERollBlockInteractType, ERollBlockLaunchMethod, EAtomicProcess, EUseWeatherSwitchCheckType, ERecallConditionType, ERecallOperation, ETetrisDirection, ETetrisLogicType, EArcadeGameplayType;
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EAtomicProcess = exports.ERollBlockLaunchMethod = exports.ERollBlockInteractType = exports.EFlipperConditionStep = exports.ERhythmSpaceshipConditionStep = exports.EKurotatoConditionStep = exports.ESurvivorsRougeConditionStep = exports.ECheckTrapDefenseEvent = exports.ETrapDefenseConditionStep = exports.ESpecialProcess = exports.EOperation = exports.ETakePhoto2TargetType = exports.EAttributeToTarget = exports.ETargetBattleAttribute = exports.combatStateConfig = exports.EUseSkillCheckType = exports.elementGenreCnMap = exports.skillTypeCnMap = exports.skillGenreCnMap = exports.ESkillCategory = exports.ESkillType = exports.EPhoneMessageProgressType = exports.childQuestsForTest = exports.childQuestConfigs = exports.childQuestForLevelPlay = exports.childQuestForQuest = exports.EChildQuest = exports.EPlayerDamageInfoType = exports.EPlayerHitStatisticsType = exports.EStatisticsEventType = exports.EBindingProgressType = exports.EProgressBarLeftType = exports.EQuestScheduleType = exports.EQuestScheduleUiType = exports.ESystemPromptType = exports.ELogicProgramSpecialProcess = exports.ERogueTowerTrialSystemVarType = exports.EFlipperSystemVar = exports.EFlagChallengeSystemVarType = exports.EMotorFightSystemVar = exports.EKurotatoSystemVarType = exports.ESurvivorsRougeSystemVarType = exports.ETrapDefenseSystemVarType = exports.EGradingSystemVarType = exports.EEnableSystemType = exports.ESpecialGamePlayConfigType = exports.EInformationBoardType = exports.EInformationViewType = exports.getTipsByNodeType = exports.nodeTips = void 0;
-exports.EArcadeGameplayType = exports.ETetrisLogicType = exports.ETetrisDirection = exports.repeatBanList = exports.getSkillTypeFromCnName = exports.getSkillTypesCn = exports.flatBehaviorTree = exports.ERecallOperation = exports.ERecallConditionType = exports.questRegionToCnName = exports.questCnNameToRegion = exports.questRegionCNMapper = exports.defaultQuestRegion = exports.questTypeToCnName = exports.questCnNameToType = exports.questTypeCNMapper = exports.defaultQuestType = exports.questSubTypeBinding = exports.questSubTypeCnMapper = exports.questFailedConfigs = exports.EUseWeatherSwitchCheckType = void 0;
+exports.ERhythmSpaceshipConditionStep = exports.ERoleTowerConditionStep = exports.EKurotatoConditionStep = exports.ESurvivorsRougeConditionStep = exports.ECheckTrapDefenseEvent = exports.ETrapDefenseConditionStep = exports.ESpecialProcess = exports.EOperation = exports.ETakePhoto2TargetType = exports.EAttributeToTarget = exports.ETargetBattleAttribute = exports.combatStateConfig = exports.EUseSkillCheckType = exports.elementGenreCnMap = exports.skillTypeCnMap = exports.skillGenreCnMap = exports.ESkillCategory = exports.ESkillType = exports.EPhoneMessageProgressType = exports.childQuestsForTest = exports.childQuestConfigs = exports.childQuestForLevelPlay = exports.childQuestForQuest = exports.EChildQuest = exports.EMechaTrackScoreDetectionType = exports.EPlayerDamageInfoType = exports.EPlayerHitStatisticsType = exports.EStatisticsEventType = exports.EBindingProgressType = exports.EProgressBarLeftType = exports.ERoleTowerChallengeTitleType = exports.EQuestScheduleType = exports.EQuestScheduleUiType = exports.ESystemPromptType = exports.ELogicProgramSpecialProcess = exports.ERogueTowerTrialSystemVarType = exports.EFlipperSystemVar = exports.EFlagChallengeSystemVarType = exports.EMotorFightSystemVar = exports.ERoleTowerSystemVarType = exports.EKurotatoSystemVarType = exports.ESurvivorsRougeSystemVarType = exports.ETrapDefenseSystemVarType = exports.EGradingSystemVarType = exports.EEnableSystemType = exports.ESpecialGamePlayConfigType = exports.EInformationBoardType = exports.EInformationViewType = exports.getTipsByNodeType = exports.nodeTips = void 0;
+exports.EArcadeGameplayType = exports.ETetrisLogicType = exports.ETetrisDirection = exports.repeatBanList = exports.getSkillTypeFromCnName = exports.getSkillTypesCn = exports.flatBehaviorTree = exports.ERecallOperation = exports.ERecallConditionType = exports.questRegionToCnName = exports.questCnNameToRegion = exports.questRegionCNMapper = exports.defaultQuestRegion = exports.questTypeToCnName = exports.questCnNameToType = exports.questTypeCNMapper = exports.defaultQuestType = exports.questSubTypeBinding = exports.questSubTypeCnMapper = exports.questFailedConfigs = exports.EUseWeatherSwitchCheckType = exports.EAtomicProcess = exports.ERollBlockLaunchMethod = exports.ERollBlockInteractType = exports.EFlipperConditionStep = void 0;
 exports.nodeTips = {
     Start: "",
     QuestSucceed: "任务完成，终止行为树",
@@ -38,7 +38,8 @@ exports.getTipsByNodeType = getTipsByNodeType,
     {
         e.Stalking = "Stalking";
         e.FreezeOnSight = "FreezeOnSight";
-        e.FirstPersonTurret = "FirstPersonTurret"
+        e.FirstPersonTurret = "FirstPersonTurret";
+        e.Eavesdrop = "Eavesdrop"
     }(ESpecialGamePlayConfigType = exports.ESpecialGamePlayConfigType || (exports.ESpecialGamePlayConfigType = {})),
     function (e)
     {
@@ -54,7 +55,8 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.FlagChallenge = "FlagChallenge";
         e.Flipper = "Flipper";
         e.RogueTowerTrial = "RogueTowerTrial";
-        e.KuroSimpleCombatKillMonster = "KuroSimpleCombatKillMonster"
+        e.KuroSimpleCombatKillMonster = "KuroSimpleCombatKillMonster";
+        e.RoleTower = "RoleTower"
     }(EEnableSystemType = exports.EEnableSystemType || (exports.EEnableSystemType = {})),
     function (e)
     {
@@ -106,6 +108,11 @@ exports.getTipsByNodeType = getTipsByNodeType,
     }(EKurotatoSystemVarType = exports.EKurotatoSystemVarType || (exports.EKurotatoSystemVarType = {})),
     function (e)
     {
+        e.Batch = "Batch";
+        e.MaxBatch = "MaxBatch"
+    }(ERoleTowerSystemVarType = exports.ERoleTowerSystemVarType || (exports.ERoleTowerSystemVarType = {})),
+    function (e)
+    {
         e.LevelProgress = "LevelProgress";
         e.SubLevel = "SubLevel";
         e.OpenCollectionSelectViewCount = "OpenCollectionSelectViewCount";
@@ -138,6 +145,7 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.Score = "Score";
         e.ChildQuestCompletedCount = "ChildQuestCompletedCount";
         e.TowerChallengeTitle = "TowerChallengeTitle";
+        e.RoleTowerChallengeTitle = "RoleTowerChallengeTitle";
         e.Var = "Var";
         e.MultiVar = "MultiVar";
         e.TimeLeft = "TimeLeft";
@@ -145,6 +153,12 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.ProgressValue = "ProgressValue";
         e.DistanceValue = "DistanceValue"
     }(EQuestScheduleType = exports.EQuestScheduleType || (exports.EQuestScheduleType = {})),
+    function (e)
+    {
+        e.KillProgress = "KillProgress";
+        e.PhantomExp = "PhantomExp";
+        e.CurrentFloor = "CurrentFloor"
+    }(ERoleTowerChallengeTitleType = exports.ERoleTowerChallengeTitleType || (exports.ERoleTowerChallengeTitleType = {})),
     function (e)
     {
         e.UseCount = "UseCount";
@@ -160,7 +174,8 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.MonsterPoint = "MonsterPoint";
         e.MonsterRemainingHealth = "MonsterRemainingHealth";
         e.MonsterHealthScore = "MonsterHealthScore";
-        e.PlayerHit = "PlayerHit"
+        e.PlayerHit = "PlayerHit";
+        e.MechaTrackScore = "MechaTrackScore"
     }(EStatisticsEventType = exports.EStatisticsEventType || (exports.EStatisticsEventType = {})),
     function (e)
     {
@@ -172,6 +187,12 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.DamagePoint = "DamagePoint";
         e.DamagePercentage = "DamagePercentage"
     }(EPlayerDamageInfoType = exports.EPlayerDamageInfoType || (exports.EPlayerDamageInfoType = {})),
+    function (e)
+    {
+        e.StuntAction = "StuntAction";
+        e.MechanismState = "MechanismState";
+        e.TagDetection = "TagDetection"
+    }(EMechaTrackScoreDetectionType = exports.EMechaTrackScoreDetectionType || (exports.EMechaTrackScoreDetectionType = {})),
     function (e)
     {
         e.DoInteract = "DoInteract";
@@ -231,12 +252,14 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.FinishRhythmSpaceship = "FinishRhythmSpaceship";
         e.FinishFlipper = "FinishFlipper";
         e.FinishKurotato = "FinishKurotato";
+        e.FinishRoleTower = "FinishRoleTower";
         e.CheckSpringFestivalGameplayCompleted = "CheckSpringFestivalGameplayCompleted";
         e.FinishTetris = "FinishTetris";
         e.FinishArcadeGameplay = "FinishArcadeGameplay";
         e.FinishKuroSimpleCombatKillMonster = "FinishKuroSimpleCombatKillMonster";
         e.CrossSceneSyncKillMonster = "CrossSceneSyncKillMonster";
-        e.PlaybackShowTimeline = "PlaybackShowTimeline"
+        e.PlaybackShowTimeline = "PlaybackShowTimeline";
+        e.FinishJellyfishReturn = "FinishJellyfishReturn"
     }(EChildQuest = exports.EChildQuest || (exports.EChildQuest = {}));
 const childQuestAll = Object.values(EChildQuest);
 
@@ -367,6 +390,8 @@ exports.childQuestConfigs = {
     {},
     FinishKurotato:
     {},
+    FinishRoleTower:
+    {},
     FinishRhythmSpaceship:
     {},
     CheckSpringFestivalGameplayCompleted:
@@ -384,6 +409,8 @@ exports.childQuestConfigs = {
     CheckClientConditionGroup:
     {},
     PlaybackShowTimeline:
+    {},
+    FinishJellyfishReturn:
     {}
 };
 exports.childQuestsForTest = [], (EPhoneMessageProgressType = exports.EPhoneMessageProgressType || (exports.EPhoneMessageProgressType = {})).CompleteMessage = "CompleteMessage",
@@ -518,7 +545,15 @@ exports.combatStateConfig = {
         e.UpgradeReward = "UpgradeReward";
         e.Shopping = "Shopping";
         e.UpdateBatch = "UpdateBatch"
-    }(EKurotatoConditionStep = exports.EKurotatoConditionStep || (exports.EKurotatoConditionStep = {})), (ERhythmSpaceshipConditionStep = exports.ERhythmSpaceshipConditionStep || (exports.ERhythmSpaceshipConditionStep = {})).Interact = "Interact", (EFlipperConditionStep = exports.EFlipperConditionStep || (exports.EFlipperConditionStep = {})).Fight = "Fight",
+    }(EKurotatoConditionStep = exports.EKurotatoConditionStep || (exports.EKurotatoConditionStep = {})),
+    function (e)
+    {
+        e.Prepare = "Prepare";
+        e.Battle = "Battle";
+        e.Settle = "Settle";
+        e.TeamUpgrade = "TeamUpgrade";
+        e.LoadSubLevel = "LoadSubLevel"
+    }(ERoleTowerConditionStep = exports.ERoleTowerConditionStep || (exports.ERoleTowerConditionStep = {})), (ERhythmSpaceshipConditionStep = exports.ERhythmSpaceshipConditionStep || (exports.ERhythmSpaceshipConditionStep = {})).Interact = "Interact", (EFlipperConditionStep = exports.EFlipperConditionStep || (exports.EFlipperConditionStep = {})).Fight = "Fight",
     function (e)
     {
         e.Normal = "Normal";
@@ -611,7 +646,8 @@ exports.questTypeCNMapper = {
     12: "2.3团子活动",
     14: "3.1春节邀约",
     15: "回顾",
-    16: "联动任务"
+    16: "联动任务",
+    17: "新POI任务"
 };
 const questTypeCnNameMap = createQuestTypeCnNameMap();
 

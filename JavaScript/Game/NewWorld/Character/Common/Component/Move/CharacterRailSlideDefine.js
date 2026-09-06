@@ -105,6 +105,10 @@ class RailSlideParams
         this.IsControlState = !0;
         this.ControlData.InitSplinePoints(t, i, s)
     }
+    ClearControlState()
+    {
+        this.IsControlState = !1
+    }
     IsCurrentFreeJump()
     {
         return this.__g
@@ -289,6 +293,7 @@ class RailControlData
     }
     InitSplinePoints(t, i, s)
     {
+        this.MGl = 0;
         this.uAp = [];
         this.cAp = [];
         this.dAp = [];
@@ -317,6 +322,7 @@ this.wDe]);
             e = i.GetDistanceAlongSplineAtSplinePoint(h);
             if (t - 1 <= h) this.Radius = this.uAp[t - 1];
             this.MaxAngle = this.cAp[t - 1] * MathUtils_1.MathUtils.DegToRad;
+            this.rAp.DeepCopy(this.dAp[t - 1]);
             else
             {
                 var a = h + 1;

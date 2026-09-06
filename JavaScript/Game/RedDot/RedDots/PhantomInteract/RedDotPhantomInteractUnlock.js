@@ -5,13 +5,13 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.RedDotPhantomInteractUnlock = void 0;
 const EventDefine_1 = require("../../../Common/Event/EventDefine");
-PhantomInteractModel_1 = require("../../../Module/Phantom/PhantomInteract/PhantomInteractModel");
+ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotPhantomInteractUnlock extends RedDotBase_1.RedDotBase
 {
     OnCheck(e)
     {
-        return PhantomInteractModel_1.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e)
+        return ModelManager_1.ModelManager.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e)
     }
     OnGetEvents()
     {

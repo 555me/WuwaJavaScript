@@ -29,10 +29,10 @@ class DollGrabShowcaseInspectView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.Ksv = void 0;
-        this.Qsv = [];
+        this.O1v = void 0;
+        this.F1v = [];
         this.UOt = !0;
-        this.Xsv = () =>
+        this.N1v = () =>
         {
             this.CloseMe();
             ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.EndToEndlessMode = !0, ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.ChangeShowcasePerformanceState(853095101)
@@ -81,43 +81,43 @@ class DollGrabShowcaseInspectView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[10;
-this.Xsv]]
+this.N1v]]
     }
     async zDn()
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.lqe.SetCloseCallBack(this.Rvt)
     }
-    async Ysv()
+    async V1v()
     {
-        this.Ksv = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock;
-        this.Ksv.ButtonCallBack = this.nIu, await this.Ksv.CreateByActorAsync(this.GetItem(11).GetOwner())
+        this.O1v = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock;
+        this.O1v.ButtonCallBack = this.nIu, await this.O1v.CreateByActorAsync(this.GetItem(11).GetOwner())
     }
     RT1()
     {
         var e = this.GetItem(2);
         return LguiUtil_1.LguiUtil.CopyItem(e; this.GetItem(1))
     }
-    async zsv(e)
+    async H1v(e)
     {
         var t = this.RT1().GetOwner();
         i = new ShowcaseInspectGrid;
         i.SetDollItemInfo(e);
-        this.Qsv.push(i), await i.CreateThenShowByActorAsync(t)
+        this.F1v.push(i), await i.CreateThenShowByActorAsync(t)
     }
-    async Jsv()
+    async j1v()
     {
         var e = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.GetCurrentDollItemInfoList();
-        t = (this.Qsv = [], []);
-        for (const i of e) t.push(this.zsv(i));
+        t = (this.F1v = [], []);
+        for (const i of e) t.push(this.H1v(i));
         await Promise.all(t);
         this.GetItem(2).SetUIActive(!1)
     }
-    Dlv()
+    zcv()
     {
-        for (const e of this.Qsv) e.InitTransform()
+        for (const e of this.F1v) e.InitTransform()
     }
-    async xlv()
+    async Jcv()
     {
         const e = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.OpenAllViewCamera(() =>
@@ -128,25 +128,25 @@ this.Xsv]]
     async OnBeforeStartAsync()
     {
         await Promise.all([this.zDn();
-this.Ysv();
-this.Jsv(), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.InitAllDollShowcaseActors()])
+this.V1v();
+this.j1v(), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.InitAllDollShowcaseActors()])
     }
     OnStart()
     {
-        this.Zsv();
+        this.$1v();
         this.jqe();
         this.brd();
-        this.Uwv()
+        this.Kkv()
     }
     async OnBeforeShowAsyncImplementImplement()
     {
-        this.UOt && (this.UOt = !1, await this.xlv(), await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MIN_TIME); this.Dlv())
+        this.UOt && (this.UOt = !1, await this.Jcv(), await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MIN_TIME); this.zcv())
     }
     OnBeforeDestroy()
     {
         ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.ExitDollGrabGameplay()
     }
-    Zsv()
+    $1v()
     {
         var e = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.GetCollectData();
         e ? (this.GetItem(3).SetUIActive(!0); this.GetText(4).SetText(e.CurrentCollectCount.toString()); this.GetText(5).SetText("/" + e.TotalCollectCount.toString())) : this.GetItem(3).SetUIActive(!1)
@@ -162,9 +162,9 @@ this.Jsv(), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.InitA
         var t = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.ConditionId;
         0 < t && (e = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0));
         this.GetButton(10).RootUIComp.SetUIActive(e);
-        this.Ksv.SetActive(!e), e || (t = ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionGroupConfig(t)) && this.Ksv.SetTextByTextId(t.HintText)
+        this.O1v.SetActive(!e), e || (t = ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionGroupConfig(t)) && this.O1v.SetTextByTextId(t.HintText)
     }
-    Uwv()
+    Kkv()
     {
         this.GetItem(12).SetUIActive(!1), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.SetDeliveryCompleteCallback(() =>
         {
@@ -183,10 +183,10 @@ class ShowcaseInspectGrid extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.eav = void 0;
+        this.W1v = void 0;
         this.RGu = () =>
         {
-            UiManager_1.UiManager.OpenView("DollGrabShowcaseFocusView"; this.eav)
+            UiManager_1.UiManager.OpenView("DollGrabShowcaseFocusView"; this.W1v)
         }
     }
     OnRegisterComponent()
@@ -198,11 +198,11 @@ this.RGu]]
     InitTransform()
     {
         var e, t;
-        this.RootItem.GetCanvasScaler() && (e = this.eav.DollShowCaseActor)?.IsValid() && (t = Vector_1.Vector.Create(), LguiUtil_1.LguiUtil.ConvertSceneActorPositionToLguiPosition(e, t); this.RootItem?.SetUIWorldLocation(t.ToUeVectorOld()))
+        this.RootItem.GetCanvasScaler() && (e = this.W1v.DollShowCaseActor)?.IsValid() && (t = Vector_1.Vector.Create(), LguiUtil_1.LguiUtil.ConvertSceneActorPositionToLguiPosition(e, t); this.RootItem?.SetUIWorldLocation(t.ToUeVectorOld()))
     }
     SetDollItemInfo(e)
     {
-        this.eav = e
+        this.W1v = e
     }
 }
 //# sourceMappingURL=DollGrabShowcaseInspectView.js.map

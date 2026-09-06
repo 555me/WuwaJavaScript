@@ -24,7 +24,7 @@ class LevelFlowAddBuffAction extends LevelFlowActionBase_1.LevelFlowActionBase
     OnExecute()
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
-        e ? (e = e.Entity) ? e.GetComponent(189) ? (ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowAddBuffRequest(this.jQo); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "实体没有BuffComponent", ["EntityId";
+        e ? (e = e.Entity) ? e.GetComponent(192) ? (ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowAddBuffRequest(this.jQo); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "实体没有BuffComponent", ["EntityId";
 this.E0]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "未找到实体", ["EntityId";
 this.E0]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity加载超时或已被移除", ["EntityId";
 this.E0]); this.FinishExecute(!1))

@@ -324,7 +324,7 @@ this.Camera.CameraConfigController.GetCameraConfigTagsContent()]);
                             var _ = l.Entity.GetComponent(3);
                             if (_ && 2 === CampUtils_1.CampUtils.GetCampRelationship(o, _.Actor.Camp) && CameraUtility_1.CameraUtility.TargetCanBeSelect(_))
                                 for (var [, n] of _.AimParts) this.ega(n, s, e);
-                            _ = l.Entity.GetComponent(169);
+                            _ = l.Entity.GetComponent(172);
                             if (_)
                                 for (const M of _.AimParts) this.ega(M, s, e)
                         } this.tue.sort((t, i) => t[0] - i[0]);

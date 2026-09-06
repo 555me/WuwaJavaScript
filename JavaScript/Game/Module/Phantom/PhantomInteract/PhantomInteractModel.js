@@ -19,7 +19,6 @@ GlobalData_1 = require("../../../GlobalData");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
-PhantomInteractController_1 = require("./PhantomInteractController");
 PhantomInteractDefine_1 = require("./PhantomInteractDefine");
 PhantomInteractViewModel_1 = require("./PhantomInteractViewModel");
 phantomInteractExploreIdSet = new Set([1007, 6008]);
@@ -42,10 +41,10 @@ class PhantomInteractModel extends ModelBase_1.ModelBase
         {
             var t = e.SelectedGridData;
             let o = 0;
-            var n = e.SelectedItemData?.MonsterId ?? 0;
-            t = (o = t && t.MonsterId !== n ? t.MonsterId : o) <= 0 ? -1 : this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === o);
-            0 < n && 0 <= t && this.SetEquippedPhantom(t, n);
-            this.SetEquippedPhantom(e.SelectedItemIndex, o), e.SelectItem(e.SelectedItemIndex), PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantom()
+            var i = e.SelectedItemData?.MonsterId ?? 0;
+            t = (o = t && t.MonsterId !== i ? t.MonsterId : o) <= 0 ? -1 : this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === o);
+            0 < i && 0 <= t && this.SetEquippedPhantom(t, i);
+            this.SetEquippedPhantom(e.SelectedItemIndex, o), e.SelectItem(e.SelectedItemIndex), ControllerHolder_1.ControllerHolder.PhantomInteractController.UpdateEquippedPhantom()
         };
         this.Kbf = e =>
         {
@@ -53,13 +52,13 @@ class PhantomInteractModel extends ModelBase_1.ModelBase
             var o;
             0 !== t.length && ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(424)).FunctionMap.set(2, () =>
             {
-                this.FullReplaceEquippedPhantoms(t), e.SelectItem(0), e.EquipRecommendCallback(), PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantom()
+                this.FullReplaceEquippedPhantoms(t), e.SelectItem(0), e.EquipRecommendCallback(), ControllerHolder_1.ControllerHolder.PhantomInteractController.UpdateEquippedPhantom()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o))
         };
         this.Xbf = e =>
         {
             var t;
-            e.SelectedGridData && (1 < (e.SelectedGridData?.SkinIds.length ?? 0) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceChanged"), [e, t] = this.GridMoveToNextSkin(e.SelectedGridData.MonsterId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸皮肤切换", ["MonsterId", e], ["NewSkinId", t]), e < 0 || t < 0 || PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantomSkin(e, t)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceLocked"))
+            e.SelectedGridData && (1 < (e.SelectedGridData?.SkinIds.length ?? 0) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceChanged"), [e, t] = this.GridMoveToNextSkin(e.SelectedGridData.MonsterId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸皮肤切换", ["MonsterId", e], ["NewSkinId", t]), e < 0 || t < 0 || ControllerHolder_1.ControllerHolder.PhantomInteractController.UpdateEquippedPhantomSkin(e, t)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceLocked"))
         }
     }
     get SummonMonsterId()
@@ -105,15 +104,15 @@ this.CGf]
     {
         var t = this.InteractInfoData.EquippedVisionData[e];
         o = t.MonsterId;
-        n = (this.InteractInfoData.EquippedMonsterIdMap.delete(o); this.InteractInfoData.GridItemDataMap.get(o));
-        n && (n.InSlotIndex = -1);
+        i = (this.InteractInfoData.EquippedMonsterIdMap.delete(o); this.InteractInfoData.GridItemDataMap.get(o));
+        i && (i.InSlotIndex = -1);
         this.InteractInfoData.EquippedMonsterIdMap.delete(o), t.LoadEmpty(e)
     }
     zbf(e, t)
     {
         var o = this.InteractInfoData.EquippedVisionData[e];
-        n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t);
-        n && n[0] && (o.LoadData(e, t); this.InteractInfoData.EquippedMonsterIdMap.set(t, e); n = this.InteractInfoData.GridItemDataMap.get(t)) && (n.InSlotIndex = e)
+        i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t);
+        i && i[0] && (o.LoadData(e, t); this.InteractInfoData.EquippedMonsterIdMap.set(t, e); i = this.InteractInfoData.GridItemDataMap.get(t)) && (i.InSlotIndex = e)
     }
     SetEquippedPhantom(e, t)
     {
@@ -122,22 +121,22 @@ this.CGf]
     }
     FullReplaceEquippedPhantoms(o)
     {
-        let n = 0;
+        let i = 0;
         for (let t = 0; t < this.InteractInfoData.EquippedVisionData.length; t++)
         {
             let e = 0;
-            for (; n < o.length; n++)
+            for (; i < o.length; i++)
             {
-                if (e = o[n]; this.InteractInfoData.GridItemDataMap.get(e))
+                if (e = o[i]; this.InteractInfoData.GridItemDataMap.get(e))
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸装配推荐替换", ["input id", o[n]]);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸装配推荐替换", ["input id", o[i]]);
                     break
                 }
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomInteraction", 96, "声骸装配推荐替换-未解锁", ["input id", e]);
                 e = 0
             }
-            this.SetEquippedPhantom(t, e), n++;
-            PhantomInteractModel.SetPhantomInteractUnlockRedDot(e, !1)
+            this.SetEquippedPhantom(t, e), i++;
+            this.SetPhantomInteractUnlockRedDot(e, !1)
         }
     }
     GridMoveToNextSkin(e)
@@ -146,22 +145,22 @@ this.CGf]
         var o;
         return !t || t.SkinIds.length <= 1 || (o = t.SkinIds.findIndex(e => e === t.EquippedSkin)) < 0 ? [-1, -1] : (o = (o + 1) % t.SkinIds.length; o = t.SkinIds[o], t.LoadSkinId(o), [e, o])
     }
-    static CheckPhantomInteractUnlockRedDot(e)
+    CheckPhantomInteractUnlockRedDot(e)
     {
         return !(e <= 0) && ((LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock) ?? new Map).get(e) ?? !1)
     }
     CheckAnyPhantomInteractUnlockRedDot()
     {
         for (const e of this.InteractInfoData.GridItemDataList)
-            if (PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e.MonsterId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "存在声骸交互解锁红点", ["id", e.MonsterId]), !0;
+            if (this.CheckPhantomInteractUnlockRedDot(e.MonsterId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "存在声骸交互解锁红点", ["id", e.MonsterId]), !0;
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "没有存在声骸交互解锁红点"), !1
     }
-    static SetPhantomInteractUnlockRedDot(e, t)
+    SetPhantomInteractUnlockRedDot(e, t)
     {
         var o;
         e <= 0 || ((o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock) ?? new Map).set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "设置声骸交互解锁红点", ["id", e], ["value", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomInteractNewUnlock, e))
     }
-    static CheckIsPhantomInteractExploreTool(e)
+    CheckIsPhantomInteractExploreTool(e)
     {
         return phantomInteractExploreIdSet.has(e)
     }
@@ -187,10 +186,10 @@ this.CGf]
         var e = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy;
         let t = void 0;
         o = 0;
-        for (const i of this.rLg.values())
+        for (const n of this.rLg.values())
         {
-            var n = MathUtils_1.MathUtils.VectorDistance(e, i);
-            (void 0 === t || n < o) && (t = i; o = n)
+            var i = MathUtils_1.MathUtils.VectorDistance(e, n);
+            (void 0 === t || i < o) && (t = n; o = i)
         }
         return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 94, "获取最近挂点", ["playerLocation", e], ["point", t], ["distance", o]), t
     }

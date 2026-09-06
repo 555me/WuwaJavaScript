@@ -9,6 +9,7 @@ CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById")
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -26,6 +27,7 @@ OrnamentItemData_1 = require("./ItemData/OrnamentItemData");
 PhantomItemData_1 = require("./ItemData/PhantomItemData");
 WeaponItemData_1 = require("./ItemData/WeaponItemData");
 ItemMainTypeMapping_1 = require("./ItemMainTypeMapping");
+PhantomStackUtil_1 = require("./PhantomStackUtil");
 PhantomManageConfigData_1 = require("./Views/PhantomManageConfigData");
 CD_TIME_REASON = "限时物品主动添加倒计时 [ConfigId:{0}, UniqueId:{1}]";
 class InventoryModel extends ModelBase_1.ModelBase
@@ -49,12 +51,12 @@ class InventoryModel extends ModelBase_1.ModelBase
         this.emi = new Set;
         this.tmi = new Map;
         this.IsConfirmDestruction = !1;
-        this.Qnv = new InventoryDataProxy_1.NormalInventoryDataProxy(this);
-        this.Xnv = this.Qnv;
+        this.rlv = new InventoryDataProxy_1.NormalInventoryDataProxy(this);
+        this.olv = this.rlv;
         this.Yfm = void 0;
         this.Uqu = new Map;
         this.ySd = void 0;
-        this.Yey = !0
+        this.lIy = !0
     }
     SetItemNeedCount(e)
     {
@@ -115,7 +117,7 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetOpenIdMainTypeConfig()
     {
-        return this.Xnv.GetOpenIdMainTypeConfig()
+        return this.olv.GetOpenIdMainTypeConfig()
     }
     GetCurrentMainTypeId()
     {
@@ -270,6 +272,10 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetCommonItemCount(e; t = 0)
     {
+        return this.olv.GetCommonItemCount(e, t)
+    }
+    GetCommonItemCountBase(e; t = 0)
+    {
         e = this.GetCommonItemData(e, t);
         return e ? e.GetCount() : 0
     }
@@ -294,17 +300,19 @@ class InventoryModel extends ModelBase_1.ModelBase
     {
         return this.dWt.get(e)
     }
-    NewPhantomItemData(e, t, r)
+    NewPhantomItemData(e, t, r; a = 0; n = 0)
     {
-        this.$ci.get(t) || (e = new PhantomItemData_1.PhantomItemData(e, t, r, 3); this.$ci.set(t, e); this.imi(e); this.nmi(e))
+        this.$ci.get(t) || (e = new PhantomItemData_1.PhantomItemData(e, t, r, 3), 0 < a && e.SetStackCount(a), 0 < n && e.SetAddTime(n); this.$ci.set(t, e); this.imi(e); this.nmi(e))
     }
-    UpdatePhantomItemData(e)
+    UpdatePhantomItemData(e; t = "")
     {
-        var t = e.s5n;
-        r = e.b9n;
-        e = e.Vws;
-        this.RemovePhantomItemData(r);
-        this.NewPhantomItemData(t, r, e)
+        var r;
+        a = e.s5n;
+        n = e.b9n;
+        o = e.Vws;
+        i = e.Bjn;
+        s = MathUtils_1.MathUtils.LongToNumber(e.Xtm);
+        PhantomStackUtil_1.PhantomStackUtil.IsUpdateInfoRemoved(e) ? this.RemovePhantomItemDataAndNotify([n], t ? "UpdateWithZeroStackCount:" + t : "UpdateWithZeroStackCount") : (e = this.$ci.get(n)) && e.GetConfigId() === a ? ((r = e.GetStackCount()) !== i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 声骸数量更新", ["reason", t], ["uniqueId", n], ["oldCount", r], ["newCount", i]); e.SetFunctionValue(o); e.SetStackCount(i), 0 < s && e.SetAddTime(s)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 更新重建声骸记录", ["reason", t], ["uniqueId", n], ["oldConfigId", e?.GetConfigId() ?? 0], ["newConfigId", a], ["newCount", i]); this.RemovePhantomItemData(n); this.NewPhantomItemData(a, n, o, i, s))
     }
     RemovePhantomItemData(e)
     {
@@ -319,6 +327,11 @@ class InventoryModel extends ModelBase_1.ModelBase
         this.SaveNewAttributeItemUniqueIdList();
         this.SaveRedDotAttributeItemUniqueIdList()
     }
+    RemovePhantomItemDataAndNotify(e; t = "")
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 移除声骸记录", ["reason", t], ["uniqueIdList", e]);
+        this.RemovePhantomItemDataAndSaveNewList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemovePhantomItem, e)
+    }
     GetPhantomItemData(e)
     {
         return this.$ci.get(e)
@@ -331,7 +344,7 @@ class InventoryModel extends ModelBase_1.ModelBase
     NewOrnamentItemData(e)
     {
         var t;
-        this.XPp.get(e) || (t = new OrnamentItemData_1.OrnamentItemData(e, 1, 28); this.XPp.set(e, t); this.imi(t); this.nmi(t))
+        this.XPp.get(e) || (t = new OrnamentItemData_1.OrnamentItemData(e, 1, 30); this.XPp.set(e, t); this.imi(t); this.nmi(t))
     }
     ClearCommonItemData()
     {
@@ -498,11 +511,11 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetItemDataBaseByMainType(e)
     {
-        return this.Xnv.GetItemDataBaseByMainType(e)
+        return this.olv.GetItemDataBaseByMainType(e)
     }
     GetInventoryItemGridCountByMainType(e)
     {
-        return this.Xnv.GetInventoryItemGridCountByMainType(e)
+        return this.olv.GetInventoryItemGridCountByMainType(e)
     }
     GetItemDataBaseByItemType(e)
     {
@@ -538,11 +551,11 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     SetSelectedTypeIndex(e)
     {
-        this.Xnv.SetSelectedTypeIndex(e)
+        this.olv.SetSelectedTypeIndex(e)
     }
     GetSelectedTypeIndex()
     {
-        return this.Xnv.GetSelectedTypeIndex()
+        return this.olv.GetSelectedTypeIndex()
     }
     SetOutsideUniqueId(e)
     {
@@ -558,7 +571,7 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetItemCountByConfigId(e; t = 0)
     {
-        return this.Xnv.GetItemCountByConfigId(e, t)
+        return this.olv.GetItemCountByConfigId(e, t)
     }
     GetItemCountByConfigIdBase(e; t = 0)
     {
@@ -575,8 +588,8 @@ class InventoryModel extends ModelBase_1.ModelBase
                 return this.dmi(e);
             case 9:
                 return this.ee1(e);
-            case 31:
-                return this.USv(e);
+            case 33:
+                return this.ULv(e);
             case 10:
                 return this.Qtl(e);
             case 11:
@@ -591,15 +604,15 @@ class InventoryModel extends ModelBase_1.ModelBase
                 return this.bBd(e);
             case 21:
                 return this.v3f(e);
-            case 27:
-                return this.vsy(e);
-            case 24:
-                return this.M1g(e);
-            case 28:
-                return this.lFC(e);
             case 29:
-                return this.SUp(e);
+                return this.sAy(e);
+            case 26:
+                return this.M1g(e);
             case 30:
+                return this.lFC(e);
+            case 31:
+                return this.SUp(e);
+            case 32:
                 return this.MUp(e);
             default:
                 return this.GetCommonItemCount(e, t)
@@ -645,7 +658,7 @@ class InventoryModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.ActivityPermanentRogueModel?.GetCurrency(e) ?? 0
     }
-    USv(e)
+    ULv(e)
     {
         return ModelManager_1.ModelManager.RoverlikeModel?.GetCurrency(e) ?? 0
     }
@@ -666,7 +679,7 @@ class InventoryModel extends ModelBase_1.ModelBase
         e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e);
         return 1 === e || 2 === e ? 1 : 0
     }
-    vsy(e)
+    sAy(e)
     {
         return ModelManager_1.ModelManager.MotorcycleDiyModel.HasSkin(e) ? 1 : 0
     }
@@ -942,11 +955,11 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     SetInventoryDataProxy(e)
     {
-        this.Xnv = e
+        this.olv = e
     }
     ResetInventoryDataProxy()
     {
-        this.Xnv = this.Qnv
+        this.olv = this.rlv
     }
     GetOpenIdMainTypeConfigBase()
     {
@@ -975,16 +988,16 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     SupportInventoryViewShowCurrency()
     {
-        return this.Xnv.SupportShowCurrency()
+        return this.olv.SupportShowCurrency()
     }
     GetInteractiveItemsFunctionEnable()
     {
-        return this.Yey
+        return this.lIy
     }
     SetInteractiveItemsFunctionEnable(e)
     {
-        var t = this.Yey !== e;
-        this.Yey = e, t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractiveItemsFunctionEnableChanged, e)
+        var t = this.lIy !== e;
+        this.lIy = e, t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractiveItemsFunctionEnableChanged, e)
     }
 }
 exports.InventoryModel = InventoryModel;

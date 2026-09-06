@@ -17,7 +17,7 @@ class ShowUiBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
         super(...arguments);
         this.I$t = void 0;
         this.T$t = !1;
-        this.mzv = [];
+        this.Lpy = [];
         this.bZe = () =>
         {
             this.SubmitNode()
@@ -27,14 +27,14 @@ class ShowUiBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
             var i = this.I$t.EndingId ?? 0;
             t !== i && 0 !== i || this.SubmitNode()
         };
-        this.gzv = () =>
+        this.bpy = () =>
         {
             var e = (ModelManager_1.ModelManager.ItemRewardModel?.GetCurrentRewardData())?.GetItemList() ?? [];
-            this.mzv = e.map(e => e.ConfigId)
+            this.Lpy = e.map(e => e.ConfigId)
         };
-        this.VYv = (e, t) =>
+        this.Z0y = (e, t) =>
         {
-            "QuestRewardView" !== e || (e = this.I$t).ItemIds && 0 < e.ItemIds.length && !e.ItemIds.every(e => this.mzv.includes(e)) || this.SubmitNode()
+            "QuestRewardView" !== e || (e = this.I$t).ItemIds && 0 < e.ItemIds.length && !e.ItemIds.every(e => this.Lpy.includes(e)) || this.SubmitNode()
         }
     }
     get CorrelativeEntities()
@@ -56,11 +56,11 @@ class ShowUiBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     AddEventsOnChildQuestStart()
     {
-        super.AddEventsOnChildQuestStart(), "All" === this.I$t.Type && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.bZe), "CiacconaAvgBoard" === this.I$t.Type && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyBtCiacconaChapterFinish; this.QVc), "ItemObtain" === this.I$t.Type && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowRewardView; this.gzv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.VYv))
+        super.AddEventsOnChildQuestStart(), "All" === this.I$t.Type && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.bZe), "CiacconaAvgBoard" === this.I$t.Type && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyBtCiacconaChapterFinish; this.QVc), "ItemObtain" === this.I$t.Type && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowRewardView; this.bpy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.Z0y))
     }
     RemoveEventsOnChildQuestEnd()
     {
-        super.RemoveEventsOnChildQuestEnd(), "All" === this.I$t.Type && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.bZe), "CiacconaAvgBoard" === this.I$t.Type && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtCiacconaChapterFinish; this.QVc), "ItemObtain" === this.I$t.Type && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowRewardView; this.gzv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.VYv); this.mzv = [])
+        super.RemoveEventsOnChildQuestEnd(), "All" === this.I$t.Type && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.bZe), "CiacconaAvgBoard" === this.I$t.Type && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtCiacconaChapterFinish; this.QVc), "ItemObtain" === this.I$t.Type && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowRewardView; this.bpy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Z0y); this.Lpy = [])
     }
 }
 exports.ShowUiBehaviorNode = ShowUiBehaviorNode;

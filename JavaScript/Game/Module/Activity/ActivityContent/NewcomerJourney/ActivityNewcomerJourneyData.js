@@ -16,7 +16,7 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData
     {
         super(...arguments);
         this.QMd = new Map;
-        this.SO0 = void 0;
+        this.qF0 = void 0;
         this.ChooseRoleChapterId = -1
     }
     PhraseEx(t)
@@ -69,18 +69,18 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData
     }
     GetPreviewCharacterList()
     {
-        if (!this.SO0 || this.SO0.length <= 0)
+        if (!this.qF0 || this.qF0.length <= 0)
         {
-            this.SO0 = [];
+            this.qF0 = [];
             var t = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId);
             if (t && 0 < t.Roles.length)
                 for (const r of t.Roles)
                 {
                     var e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetRoleById(r);
-                    this.SO0.push(e.TrialRoleId)
+                    this.qF0.push(e.TrialRoleId)
                 }
         }
-        return this.SO0
+        return this.qF0
     }
     GetCanGetCharacter()
     {

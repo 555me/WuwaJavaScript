@@ -81,9 +81,9 @@ class SnapModifyBuffEffect extends ExtraEffectBase_1.BuffEffect
         switch (s)
         {
             case 1:
-                return this.OwnerEntity?.CheckGetComponent(187);
+                return this.OwnerEntity?.CheckGetComponent(190);
             case 0:
-                return this.InstigatorEntity?.Entity?.CheckGetComponent(187);
+                return this.InstigatorEntity?.Entity?.CheckGetComponent(190);
             case 2:
                 return t.AttackerSnapshot;
             case 3:

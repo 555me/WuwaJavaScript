@@ -81,13 +81,13 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     }
     static async jgf(t, e)
     {
-        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(125);
+        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(127);
         if (!o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航失败,获取不到MotorcycleSplineMoveComponent"), !1;
         ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp = o;
         var i = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-        i = (i ? (ModelManager_1.ModelManager.AutoPilotModel?.SetAutoPilotState(1), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航", ["目标点位置", i.TargetPoint])) : (ModelManager_1.ModelManager.AutoPilotModel?.SetAutoPilotState(2), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航", ["环线Id", ModelManager_1.ModelManager.AutoPilotModel?.GetCirclePathResult()?.CircleId])), await this.OpenAutoPilotView(), o.StartSplineMoveWithAutoPilotRoute(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航成功", ["EnterLocation", ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.ActorLocationProxy]), e && this.vuC(!0); this.AddTick(this.vvg); this.AddTick(this.u8m); this.Vnv = 0, ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1));
-        return this.Hnv.DeepCopy(i.ActorLocationProxy);
-        this.AddTick(this.jnv), !0
+        i = (i ? (ModelManager_1.ModelManager.AutoPilotModel?.SetAutoPilotState(1), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航", ["目标点位置", i.TargetPoint])) : (ModelManager_1.ModelManager.AutoPilotModel?.SetAutoPilotState(2), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航", ["环线Id", ModelManager_1.ModelManager.AutoPilotModel?.GetCirclePathResult()?.CircleId])), await this.OpenAutoPilotView(), o.StartSplineMoveWithAutoPilotRoute(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航成功", ["EnterLocation", ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.ActorLocationProxy]), e && this.vuC(!0); this.AddTick(this.vvg); this.AddTick(this.u8m); this.zhv = 0, ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1));
+        return this.Jhv.DeepCopy(i.ActorLocationProxy);
+        this.AddTick(this.Zhv), !0
     }
     static C3f(t)
     {
@@ -95,7 +95,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     }
     static async ExitAutoPilot(t; e = !1)
     {
-        ModelManager_1.ModelManager.AutoPilotModel?.GetIsInAutoPilot() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "退出自动巡航", ["reason", t], ["ExitLocation", ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.ActorLocationProxy]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoPilot_QuitTips"); this.C3f(!0), ModelManager_1.ModelManager.AutoPilotModel?.ClearCirclePathResult(), ModelManager_1.ModelManager.AutoPilotModel?.ResetAutoPilotTime(), ModelManager_1.ModelManager.AutoPilotModel?.SetAutoPilotState(0); this.RemoveTick(this.vvg); this.RemoveTick(this.u8m); this.RemoveTick(this.jnv); this.Vnv = 0, e && ModelManager_1.ModelManager.AutoPilotModel?.SetTrackingMarkItem(void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "关闭自动巡航界面,开始退出电影模式"), await this.s8m?.ExitMovieMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "关闭自动巡航界面,退出电影模式完成"); this.Ngf(); this.RefreshHighLightExploreSkill())
+        ModelManager_1.ModelManager.AutoPilotModel?.GetIsInAutoPilot() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "退出自动巡航", ["reason", t], ["ExitLocation", ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.ActorLocationProxy]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoPilot_QuitTips"); this.C3f(!0), ModelManager_1.ModelManager.AutoPilotModel?.ClearCirclePathResult(), ModelManager_1.ModelManager.AutoPilotModel?.ResetAutoPilotTime(), ModelManager_1.ModelManager.AutoPilotModel?.SetAutoPilotState(0); this.RemoveTick(this.vvg); this.RemoveTick(this.u8m); this.RemoveTick(this.Zhv); this.zhv = 0, e && ModelManager_1.ModelManager.AutoPilotModel?.SetTrackingMarkItem(void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "关闭自动巡航界面,开始退出电影模式"), await this.s8m?.ExitMovieMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "关闭自动巡航界面,退出电影模式完成"); this.Ngf(); this.RefreshHighLightExploreSkill())
     }
     static async OpenAutoPilotView()
     {
@@ -175,9 +175,9 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     static vuC(t)
     {
         var e = new Protocol_1.Aki.Protocol.PnC;
-        e.g9n = t, Net_1.Net.Send(23948, e)
+        e.g9n = t, Net_1.Net.Send(28153, e)
     }
-    static async $nv()
+    static async elv()
     {
         var t = ModelManager_1.ModelManager.AutoPilotModel;
         e = t.SplineMoveComp.CurrentSplineMoveParams.Spline;
@@ -197,7 +197,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
                 for (let t = 0; t < BLOCK_DETECT_MAXTIMES; t++)
                 {
                     if (_ > i) return Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "卡死恢复,超过切出点,退出巡航"), void this.ExitAutoPilot("StuckRecovery_OverExitPoint");
-                    if (a = e.D_GetLocationAtDistanceAlongSpline(_, 1); l = e.D_GetLocationAtDistanceAlongSpline(Math.min(_ + BLOCK_DETECT_DIS, i), 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "卡死恢复,检测位置", ["尝试次数", t + 1]), !this.Wnv(a, l))
+                    if (a = e.D_GetLocationAtDistanceAlongSpline(_, 1); l = e.D_GetLocationAtDistanceAlongSpline(Math.min(_ + BLOCK_DETECT_DIS, i), 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "卡死恢复,检测位置", ["尝试次数", t + 1]), !this.tlv(a, l))
                     {
                         n = !0;
                         break
@@ -225,7 +225,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
                         a = e.D_GetLocationAtDistanceAlongSpline(_, 1);
                         l = e.D_GetLocationAtDistanceAlongSpline(Math.min(_ + BLOCK_DETECT_DIS, i), 1)
                     }
-                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "卡死恢复,检测位置", ["尝试次数", t + 1]), !this.Wnv(a, l))
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "卡死恢复,检测位置", ["尝试次数", t + 1]), !this.tlv(a, l))
                     {
                         n = !0;
                         break
@@ -238,9 +238,9 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
         }
         n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "卡死恢复,传送到前方位置"); o = e.GetRotationAtDistanceAlongSpline(_, 1); this.C3f(!1), await AutoPilotUtil_1.AutoPilotUtil.TeleportToTarget("AutoPilot_StuckRecovery", a, o), (o = this.Hgf()) ? this.jgf(o, !1) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 88, "卡死恢复，获取样条数据为空")) : this.ExitAutoPilot("StuckRecovery_NoForwardPosition")
     }
-    static Wnv(t, e)
+    static tlv(t, e)
     {
-        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(252);
+        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(255);
         i = o.MoveComp?.GravityDirect ?? Vector_1.Vector.DownVectorProxy;
         t = (MathUtils_1.MathUtils.CommonTempVector.FromUeVector(t), GravityUtils_1.GravityUtils.AddZnInGravity(i, MathUtils_1.MathUtils.CommonTempVector, BLOCK_DETECT_HEIGHT), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Ljo(), MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector2.FromUeVector(e), GravityUtils_1.GravityUtils.AddZnInGravity(i, MathUtils_1.MathUtils.CommonTempVector2, BLOCK_DETECT_HEIGHT), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Ljo(), MathUtils_1.MathUtils.CommonTempVector2), o.VehicleOwner.CapsuleComponent);
         return TraceElementCommon_1.TraceElementCommon.ShapeTrace(t; this.mWi, PROFILE_KEY, PROFILE_KEY)
@@ -248,7 +248,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     static Ljo()
     {
         var t;
-        return !this.mWi?.IsValid() && (this.mWi = new UE.TraceSphereElement; this.mWi.bIgnoreSelf = !1; this.mWi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1); this.mWi.WorldContextObject = t.Owner; this.mWi.Radius = BLOCK_DETECT_RADIUS; this.mWi.ActorsToIgnore.Empty(); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(274)?.Driver?.GetComponent(1)?.Owner) && this.mWi.ActorsToIgnore.Add(t);
+        return !this.mWi?.IsValid() && (this.mWi = new UE.TraceSphereElement; this.mWi.bIgnoreSelf = !1; this.mWi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1); this.mWi.WorldContextObject = t.Owner; this.mWi.Radius = BLOCK_DETECT_RADIUS; this.mWi.ActorsToIgnore.Empty(); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(277)?.Driver?.GetComponent(1)?.Owner) && this.mWi.ActorsToIgnore.Add(t);
         this.mWi
     }
 }
@@ -261,9 +261,9 @@ AutoPilotController.PYi = new Set;
 AutoPilotController.iDg = void 0;
 AutoPilotController.Prg = !1;
 AutoPilotController.NhC = void 0;
-AutoPilotController.Vnv = 0;
-AutoPilotController.Hnv = Vector_1.Vector.Create();
-AutoPilotController.Knv = !1;
+AutoPilotController.zhv = 0;
+AutoPilotController.Jhv = Vector_1.Vector.Create();
+AutoPilotController.ilv = !1;
 AutoPilotController.mWi = void 0;
 AutoPilotController.nye = () =>
 {
@@ -308,29 +308,29 @@ AutoPilotController.E6l = t =>
 AutoPilotController.vvg = () =>
 {
     var t, e, o, i;
-    ModelManager_1.ModelManager.AutoPilotModel.GetIsInAutoPilot() && !(ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(364))?.GetIsOnNearestRoadway() && (t = ModelManager_1.ModelManager.AutoPilotModel.ActorComp) && (e = ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp) && e.CurrentSplineMoveParams && (t.ActorLocationProxy.Subtraction(e.SplineLocation, _a.Aae), e.SplineDirection.Multiply(_a.Aae.DotProduct(e.SplineDirection), _a.kSg), _a.Aae.Subtraction(_a.kSg, _a.qSg); t = _a.qSg.SizeSquared(); e = Math.abs(_a.Aae.Z); o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitHorizontalDistThreshold; i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitVerticalDistThreshold, o < t || i < e) && _a.ExitAutoPilot("UnValidDistance")
+    ModelManager_1.ModelManager.AutoPilotModel.GetIsInAutoPilot() && !(ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(368))?.GetIsOnNearestRoadway() && (t = ModelManager_1.ModelManager.AutoPilotModel.ActorComp) && (e = ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp) && e.CurrentSplineMoveParams && (t.ActorLocationProxy.Subtraction(e.SplineLocation, _a.Aae), e.SplineDirection.Multiply(_a.Aae.DotProduct(e.SplineDirection), _a.kSg), _a.Aae.Subtraction(_a.kSg, _a.qSg); t = _a.qSg.SizeSquared(); e = Math.abs(_a.Aae.Z); o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitHorizontalDistThreshold; i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitVerticalDistThreshold, o < t || i < e) && _a.ExitAutoPilot("UnValidDistance")
 };
 AutoPilotController.iRf = () =>
 {
     ModelManager_1.ModelManager.AutoPilotModel?.UpdateCirclePathData()
 };
-AutoPilotController.jnv = t =>
+AutoPilotController.Zhv = t =>
 {
-    if (!_a.Knv)
+    if (!_a.ilv)
         if (200 < t)
         {
             const i = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1);
-            void _a.Hnv.DeepCopy(i.ActorLocationProxy)
+            void _a.Jhv.DeepCopy(i.ActorLocationProxy)
         }
     else
     {
         const i = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1);
         var e = i.ActorLocationProxy;
-        o = Vector_1.Vector.DistSquared(e, _a.Hnv);
-        e = (_a.Hnv.DeepCopy(e), t * CommonDefine_1.SECOND_PER_MILLIONSECOND);
-        ModelManager_1.ModelManager.AutoPilotModel.AutoPilotStuckSpeedThreshold * e * e <= o ? _a.Vnv = Math.max(0, _a.Vnv - t) : (_a.Vnv += t; e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotStuckTimeThreshold, _a.Vnv < e || (_a.Vnv = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "自动巡航卡住检测触发恢复"); _a.Knv = !0, _a.$nv().finally(() =>
+        o = Vector_1.Vector.DistSquared(e, _a.Jhv);
+        e = (_a.Jhv.DeepCopy(e), t * CommonDefine_1.SECOND_PER_MILLIONSECOND);
+        ModelManager_1.ModelManager.AutoPilotModel.AutoPilotStuckSpeedThreshold * e * e <= o ? _a.zhv = Math.max(0, _a.zhv - t) : (_a.zhv += t; e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotStuckTimeThreshold, _a.zhv < e || (_a.zhv = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "自动巡航卡住检测触发恢复"); _a.ilv = !0, _a.elv().finally(() =>
         {
-            _a.Knv = !1
+            _a.ilv = !1
         })))
     }
 };

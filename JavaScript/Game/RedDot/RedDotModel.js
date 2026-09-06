@@ -139,7 +139,11 @@ RedDotFunctionPhotograph_1 = require("./RedDots/FunctionMenu/RedDotFunctionPhoto
 RedDotFunctionRole_1 = require("./RedDots/FunctionMenu/RedDotFunctionRole");
 RedDotFunctionSetting_1 = require("./RedDots/FunctionMenu/RedDotFunctionSetting");
 RedDotFunctionTutorial_1 = require("./RedDots/FunctionMenu/RedDotFunctionTutorial");
-RedDotPhotoSetup_1 = require("./RedDots/FunctionMenu/RedDotPhotoSetup");
+RedDotGiantAccessNew_1 = require("./RedDots/Giant/RedDotGiantAccessNew");
+RedDotGiantCommission_1 = require("./RedDots/Giant/RedDotGiantCommission");
+RedDotGiantDeliverable_1 = require("./RedDots/Giant/RedDotGiantDeliverable");
+RedDotGiantInteract_1 = require("./RedDots/Giant/RedDotGiantInteract");
+RedDotGiantMindsetEntry_1 = require("./RedDots/Giant/RedDotGiantMindsetEntry");
 RedDotInfluenceReputation_1 = require("./RedDots/Influence/RedDotInfluenceReputation");
 RedDotInfluenceReward_1 = require("./RedDots/Influence/RedDotInfluenceReward");
 RedDotInfrArchive_1 = require("./RedDots/Infrastructure/RedDotInfrArchive");
@@ -179,6 +183,7 @@ RedDotMoraleScoreBox_1 = require("./RedDots/Morale/RedDotMoraleScoreBox");
 RedDotMotorcycleDevelop_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleDevelop");
 RedDotMotorcycleDiyTab_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleDiyTab");
 RedDotMotorcycleLevelTab_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleLevelTab");
+RedDotMotorcycleSceneButtonRedDot_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleSceneButtonRedDot");
 RedDotMotorcycleTaskTab_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleTaskTab");
 RedDotMotorcycleTechTreeTab_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleTechTreeTab");
 RedDotMotorcycleTreeTypeTaskTab_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleTreeTypeTaskTab");
@@ -302,7 +307,6 @@ VisionOneKeyEquipRedDot_1 = require("./RedDots/Vision/VisionOneKeyEquipRedDot");
 VisionTabRedDot_1 = require("./RedDots/Vision/VisionTabRedDot");
 RedDotWeaponResonanceTab_1 = require("./RedDots/Weapon/RedDotWeaponResonanceTab");
 RedDotWeatherCentral_1 = require("./RedDots/WeatherCentral/RedDotWeatherCentral");
-RedDotMotorcycleSceneButtonRedDot_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleSceneButtonRedDot");
 class RedDotModel extends ModelBase_1.ModelBase
 {
     constructor()
@@ -344,7 +348,6 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("FunctionPayShop", new RedDotFunctionPayShop_1.RedDotFunctionPayShop);
         this.qp("FunctionPhantomExploreSet", new RedDotFunctionPhantomExploreSet_1.RedDotFunctionPhantomExploreSet);
         this.qp("FunctionPhotograph", new RedDotFunctionPhotograph_1.RedDotFunctionPhotograph);
-        this.qp("RedDotPhotoSetup", new RedDotPhotoSetup_1.RedDotPhotoSetup);
         this.qp("FunctionSetting", new RedDotFunctionSetting_1.RedDotFunctionSetting);
         this.qp("AdventureManual", new RedDotAdventureManual_1.RedDotAdventureManual);
         this.qp("AdventureBattleButton", new RedDotAdventureBattleButton_1.RedDotAdventureBattleButtonItem);
@@ -483,6 +486,11 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("BabelTowerQuestRedDot", new BabelTowerQuestRedDot_1.BabelTowerQuestRedDot);
         this.qp("BabelTowerNewLevelDifficulty", new BabelTowerDifficultyRedDot_1.BabelTowerDifficultyRedDot);
         this.qp("BabelTowerNewLevel", new BabelTowerLevelRedDot_1.BabelTowerLevelRedDot);
+        this.qp("GiantMindsetEntry", new RedDotGiantMindsetEntry_1.RedDotGiantMindsetEntry);
+        this.qp("GiantDeliverable", new RedDotGiantDeliverable_1.RedDotGiantDeliverable);
+        this.qp("GiantAccessNew", new RedDotGiantAccessNew_1.RedDotGiantAccessNew);
+        this.qp("GiantInteract", new RedDotGiantInteract_1.RedDotGiantInteract);
+        this.qp("GiantCommission", new RedDotGiantCommission_1.RedDotGiantCommission);
         this.qp("CiacconaProgressReward", new RedDotCiacconaActivity_1.RedDotCiacconaProgressReward);
         this.qp("CiacconaEndingReward", new RedDotCiacconaActivity_1.RedDotCiacconaEndingReward);
         this.qp("CiacconaSubEndingReward", new RedDotCiacconaActivity_1.RedDotCiacconaSubEndingReward);
@@ -627,8 +635,8 @@ class RedDotModel extends ModelBase_1.ModelBase
         o = ConfigManager_1.ConfigManager.RedDotConfig.GetRelativeNameMap();
         for ([e, t] of this.jar)
         {
-            var r = t.Element.GetParentName() ?? o.get(e);
-            void 0 === r || StringUtils_1.StringUtils.IsEmpty(r) || (r = this.jar.get(r)) && r.AddChild(t)
+            var i = t.Element.GetParentName() ?? o.get(e);
+            void 0 === i || StringUtils_1.StringUtils.IsEmpty(i) || (i = this.jar.get(i)) && i.AddChild(t)
         }
     }
     Kar(e, t)
@@ -661,7 +669,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         {
             var t = new Set;
             o = (this.Qar(e, t), new StringBuilder_1.StringBuilder);
-            for (const r of t) o.Append(r.ToRedDotString());
+            for (const i of t) o.Append(i.ToRedDotString());
             Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 10, o.ToString())
         }
     }
@@ -672,7 +680,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         {
             var o = new Set;
             this.Qar(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "===========开始打印红点状态===========", ["Name", e]);
-            for (const r of o) r.PrintStateDebugString();
+            for (const i of o) i.PrintStateDebugString();
             Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "===========结束打印红点状态===========", ["Name", e])
         }
     }
@@ -680,12 +688,12 @@ class RedDotModel extends ModelBase_1.ModelBase
     {
         RedDotBase_1.RedDotData.StateByGm = e;
         var t = new Set;
-        for (const r of this.jar.values())
+        for (const i of this.jar.values())
         {
-            var o = r.Element;
+            var o = i.Element;
             t.add(o)
         }
-        for (const i of t) i.SetRedDotActiveByGm(e)
+        for (const n of t) n.SetRedDotActiveByGm(e)
     }
 }
 exports.RedDotModel = RedDotModel;

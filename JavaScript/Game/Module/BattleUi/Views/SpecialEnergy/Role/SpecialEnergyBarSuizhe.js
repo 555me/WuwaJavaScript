@@ -54,7 +54,7 @@ class SpecialEnergyBarSuizhe extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     {
         this.GetItem(1).SetUIActive(1 === t);
         this.L0C.SetUiActive(0 === t);
-        this.b0C.SetUiActive(1 === t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "燧者能量条 改变状态", ["new", t])
+        this.b0C.SetUiActive(1 === t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "燧者能量条 改变状态", ["new", t])
     }
     Tick(t)
     {

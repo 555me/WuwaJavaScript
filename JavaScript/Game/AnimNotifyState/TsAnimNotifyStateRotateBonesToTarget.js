@@ -37,13 +37,13 @@ class TsAnimNotifyStateRotateBonesToTarget extends TsAnimNotifyStateBase_1.defau
         this.Init();
         var i, r;
         t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(192)?.RotateBonesToTargetMgr) && (this.PauseRotate ? ((r = this.PauseHandleMap.get(t)) && i.ClearPause(r, .1); this.PauseHandleMap.set(t, i.PauseByNames(this.BoneNames; this.StartLerpTime))) : ((r = this.HandleMap.get(t)) && i.StopBoneToTarget(r, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight; i.SetDefaultTarget(tmpVector; this.LerpSpeed; this.TargetUpdateThreshold); this.HandleMap.set(t; i.SetBoneToTarget(this.BoneNames; this.StartLerpTime))), !0)
+        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(195)?.RotateBonesToTargetMgr) && (this.PauseRotate ? ((r = this.PauseHandleMap.get(t)) && i.ClearPause(r, .1); this.PauseHandleMap.set(t, i.PauseByNames(this.BoneNames; this.StartLerpTime))) : ((r = this.HandleMap.get(t)) && i.StopBoneToTarget(r, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight; i.SetDefaultTarget(tmpVector; this.LerpSpeed; this.TargetUpdateThreshold); this.HandleMap.set(t; i.SetBoneToTarget(this.BoneNames; this.StartLerpTime))), !0)
     }
     K2_NotifyEnd(t, s)
     {
         var e, i;
         t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(e = t.GetEntityNoBlueprint()?.GetComponent(192)?.RotateBonesToTargetMgr) && ((i = this.HandleMap.get(t)) && (e.StopBoneToTarget(i; this.EndLerpTime); this.HandleMap.delete(t)), (i = this.PauseHandleMap.get(t)) && (e.ClearPause(i; this.EndLerpTime); this.PauseHandleMap.delete(t)), !0)
+        return !!t.CharacterActorComponent && !!(e = t.GetEntityNoBlueprint()?.GetComponent(195)?.RotateBonesToTargetMgr) && ((i = this.HandleMap.get(t)) && (e.StopBoneToTarget(i; this.EndLerpTime); this.HandleMap.delete(t)), (i = this.PauseHandleMap.get(t)) && (e.ClearPause(i; this.EndLerpTime); this.PauseHandleMap.delete(t)), !0)
     }
     GetNotifyName()
     {

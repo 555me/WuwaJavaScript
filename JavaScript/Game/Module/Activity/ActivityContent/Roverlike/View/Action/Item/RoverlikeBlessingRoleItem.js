@@ -14,7 +14,7 @@ class RoverlikeBlessingRoleItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.$8i = void 0;
         this.sa_ = void 0;
-        this.dRv = e =>
+        this.eUv = e =>
         {
             1 === e && this.$8i && this.sa_?.(this.$8i)
         }
@@ -39,7 +39,7 @@ class RoverlikeBlessingRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture]];
         this.BtnBindInfo = [[0;
-this.dRv]]
+this.eUv]]
     }
     Refresh(e, t, i)
     {

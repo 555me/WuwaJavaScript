@@ -44,11 +44,11 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27830; this.mMa)
+        Net_1.Net.Register(25181; this.mMa)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27830)
+        Net_1.Net.UnRegister(25181)
     }
     static OnAddEvents()
     {
@@ -67,7 +67,7 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
         }
         return this.RewardViewReasonArray
     }
-    static dY0(e, r, t)
+    static pJ0(e, r, t)
     {
         if (e === ItemRewardDefine_1.DAILY_ACTIVITY_REWARD_REASON && ModelManager_1.ModelManager.DailyActivityModel.TryGetActiveLivenessUnionExpBonusSplitRule())
         {
@@ -146,7 +146,7 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
         e = ModelManager_1.ModelManager.ItemRewardModel.CreateCommonRewardDataFromConfig(e, "PayRewardView", r, t);
         e && (ModelManager_1.ModelManager.ItemRewardModel.CacheCommonRewardDataList.push(e), ModelManager_1.ModelManager.GameModeModel.WorldDone) && this.Open(e)
     }
-    static CDv(e, r)
+    static b4v(e, r)
     {
         var t;
         o = ModelManager_1.ModelManager.PayShopModel;
@@ -386,7 +386,7 @@ ItemRewardController.b0i = r =>
                     }
                 }
             }
-            ItemRewardController.dY0(a, t, n), ItemRewardDefine_1.fillRoleDevelopStateTagReasonIdList.includes(a) && ItemRewardRoleDevelopStateTagUtil_1.ItemRewardRoleDevelopStateTagUtil.FillRewardRoleDevelopStateTagType(n);
+            ItemRewardController.pJ0(a, t, n), ItemRewardDefine_1.fillRoleDevelopStateTagReasonIdList.includes(a) && ItemRewardRoleDevelopStateTagUtil_1.ItemRewardRoleDevelopStateTagUtil.FillRewardRoleDevelopStateTagType(n);
             o = ModelManager_1.ModelManager.ItemRewardModel;
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 38, "[ItemRewardController]当掉落协议通知时", ["reasonId", a]), o.CurrentReasonId !== a && o.ClearCurrentRewardData(); o.CurrentReasonId = a, !ItemRewardDefine_1.blockReasonIdList.includes(a))
                 if (a === ItemRewardDefine_1.EXPLORE_LEVEL_RESON) ItemRewardController.OpenExploreLevelRewardView(n);
@@ -438,7 +438,7 @@ ItemRewardController.mMa = e =>
 ItemRewardController.OnItemObtainNotify = (r, t) =>
 {
     var o = r.Rb_;
-    if (!(o.length <= 0 || _a.CDv(r.x9n, () =>
+    if (!(o.length <= 0 || _a.b4v(r.x9n, () =>
         {
             _a.OnItemObtainNotify(r, t)
         })))
@@ -454,10 +454,10 @@ ItemRewardController.OnItemObtainNotify = (r, t) =>
         {
             var s, m;
             w = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(C.wb_.s5n);
-            1 === w ? _.push(C) : 11 === w ? (s = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), i.push(s)) : 14 === w ? (s = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), (FlySkinConfigById_1.configFlySkinConfigById.GetConfig(C.wb_.s5n).IsSpecialViewAfterObtain ? n : a).push(s)) : 25 === w || 21 === w || 26 === w || 27 === w ? (m = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), l.push(m), a.push(m)) : 28 === w ? (m = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), d.push(m), a.push(m)) : (w = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n); C.wb_.s5n === _a.qKl && (e += C.wb_.m9n), a.push(w))
+            1 === w ? _.push(C) : 11 === w ? (s = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), i.push(s)) : 14 === w ? (s = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), (FlySkinConfigById_1.configFlySkinConfigById.GetConfig(C.wb_.s5n).IsSpecialViewAfterObtain ? n : a).push(s)) : 27 === w || 21 === w || 28 === w || 29 === w ? (m = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), l.push(m), a.push(m)) : 30 === w ? (m = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), d.push(m), a.push(m)) : (w = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n); C.wb_.s5n === _a.qKl && (e += C.wb_.m9n), a.push(w))
         }
         o = r.x9n;
-        ItemRewardController.dY0(o, void 0, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 38, "[ItemRewardController]当服务端通知奖励获得时", ["reasonId", o]), ItemRewardController.DispatchPackagedReward(o, a, _, i, n, l, d, e, t, r)
+        ItemRewardController.pJ0(o, void 0, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 38, "[ItemRewardController]当服务端通知奖励获得时", ["reasonId", o]), ItemRewardController.DispatchPackagedReward(o, a, _, i, n, l, d, e, t, r)
     }
 };
 ItemRewardController.F8u = () =>

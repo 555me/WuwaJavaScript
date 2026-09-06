@@ -64,7 +64,7 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect
     {}
     OnCreated()
     {
-        var t = this.ExactOwnerEntity.CheckGetComponent(227);
+        var t = this.ExactOwnerEntity.CheckGetComponent(230);
         for (const e of t?.GetTargetComponents(83) ?? []) this.ojg(e.Entity);
         t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.yvi)
     }
@@ -84,7 +84,7 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect
         if (s)
         {
             var s = s.CheckGetComponent(83);
-            r = i?.CheckGetComponent(187);
+            r = i?.CheckGetComponent(190);
             s = s?.GetShieldValue(this.AXo) ?? 0;
             let t = s >= this.xXo;
             e = s;
@@ -101,11 +101,11 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect
     qXo(t)
     {
         var e = this.ijg.get(t);
-        e && t && (t.CheckGetComponent(187)?.RemoveModifier(this.ine ?? 0, e); this.ijg.delete(t))
+        e && t && (t.CheckGetComponent(190)?.RemoveModifier(this.ine ?? 0, e); this.ijg.delete(t))
     }
     OnRemoved()
     {
-        var t = this.ExactOwnerEntity.CheckGetComponent(227);
+        var t = this.ExactOwnerEntity.CheckGetComponent(230);
         for (const h of t?.GetTargetComponents(83) ?? [])
         {
             var e = h.Entity;

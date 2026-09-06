@@ -36,7 +36,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(259); this.VehicleMoveComp = this.Entity.GetComponent(254); this.PerformComp = this.Entity.GetComponent(251); this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(262); this.VehicleMoveComp = this.Entity.GetComponent(257); this.PerformComp = this.Entity.GetComponent(254); this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
     }
     DefaultEnableMovementSync()
     {
@@ -66,7 +66,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
             X: this.ActorComp.ActorLocationProxy.X,
             Y: this.ActorComp.ActorLocationProxy.Y,
             Z: this.ActorComp.ActorLocationProxy.Z
-        }, CombatLog_1.CombatLog.Info("Move"; this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]); this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(21343, t, () =>
+        }, CombatLog_1.CombatLog.Info("Move"; this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]); this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(16693, t, () =>
         {})) : this.ActorComp?.CreatureData.IsVehicle() && super.CustomAfterTickInternal(e)
     }
     CollectSampleAndSend(e)
@@ -87,6 +87,6 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
     }
 };
 VehicleMovementSyncComponent.VehiclePathRatioSyncInterval = 2;
-VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(262)], VehicleMovementSyncComponent);
+VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(265)], VehicleMovementSyncComponent);
 exports.VehicleMovementSyncComponent = VehicleMovementSyncComponent;
 //# sourceMappingURL=VehicleMovementSyncComponent.js.map

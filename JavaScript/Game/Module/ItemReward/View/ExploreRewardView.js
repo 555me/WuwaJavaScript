@@ -112,23 +112,10 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase
         this.G0i = this.$Tt.GetRewardInfo();
         this.N0i = this.$Tt.GetExtendRewardInfo();
         this.GetItem(5).SetUIActive(!1);
-        this.G0i.IsBagFull && await this.$5_();
-        this.G0i.IsRecordVisible && this.N0i.ExploreRecordInfo && (this.H5_ && this.H5_.SetAdjustPanelVisible(!0), await this.tfi());
-        this.G0i.IsDescription && !StringUtils_1.StringUtils.IsEmpty(this.G0i.Description) && await this.ifi();
-        this.G0i.IsItemVisible && (this.N0i.ItemList && 0 < this.N0i.ItemList?.length ? await this.ofi() : void 0 === this.G0i.IsBagFull && await this.$5_());
-        this.G0i.IsShowOnlineChallengePlayer && await this.CWs();
-        this.G0i.IsExploreProgressVisible && this.N0i.ExploreBarDataList && await this.rfi();
-        this.N0i.TargetReached && 0 < this.N0i.TargetReached?.length && await this.nfi();
-        this.N0i.ScoreHalfArea && await this.LUl();
-        this.N0i.StateToggle && await this.sfi();
-        this.N0i.ScoreReached && await this.Tyn();
-        this.N0i.AccumulatedScoreData && await this.lD_();
-        this.N0i.ExploreFriendDataList && await this.Zzs();
-        this.N0i.BabelTowerSuccessData && await this.x_c();
-        this.N0i.DangoAbyssSuccessData && await this.ov1();
-        this.N0i.HonamiTowerSuccessData && await this.Tlm();
-        this.N0i.RoguelikeBossChallengeData && await this._g0();
-        var t = this.N0i.ButtonInfoList;
+        var t = this.N0i.ItemList;
+        t = void 0 !== t && 0 < t.length;
+        t = this.G0i.IsItemVisible && t;
+        t = (!0 === this.G0i.IsBagFull && !t && await this.$5_(); this.G0i.IsRecordVisible && this.N0i.ExploreRecordInfo && (this.H5_ && this.H5_.SetAdjustPanelVisible(!0), await this.tfi()); this.G0i.IsDescription && !StringUtils_1.StringUtils.IsEmpty(this.G0i.Description) && await this.ifi(), t && await this.ofi(); this.G0i.IsShowOnlineChallengePlayer && await this.CWs(); this.G0i.IsExploreProgressVisible && this.N0i.ExploreBarDataList && await this.rfi(); this.N0i.TargetReached && 0 < this.N0i.TargetReached?.length && await this.nfi(); this.N0i.ScoreHalfArea && await this.LUl(); this.N0i.StateToggle && await this.sfi(); this.N0i.ScoreReached && await this.Tyn(); this.N0i.AccumulatedScoreData && await this.lD_(); this.N0i.ExploreFriendDataList && await this.Zzs(); this.N0i.BabelTowerSuccessData && await this.x_c(); this.N0i.DangoAbyssSuccessData && await this.ov1(); this.N0i.HonamiTowerSuccessData && await this.Tlm(); this.N0i.RoguelikeBossChallengeData && await this._g0(); this.N0i.ButtonInfoList);
         if (t && 0 < t?.length)
         {
             let e = 0;

@@ -33,11 +33,11 @@ class RoverlikeEntryGridItem extends MediumItemGrid_1.MediumItemGrid
     Refresh(t)
     {
         this.CollectData = t;
-        this.GHv(t) ? (this.YZv(e = {
+        this.Nsy(t) ? (this.cMy(e = {
             Type: 4,
             Data: t,
             IsQualityHidden: !0
-        }); this.Apply(e)) : (this.qHv(e = {
+        }); this.Apply(e)) : (this.Vsy(e = {
             Type: 4,
             Data: t
         }, t); this.Apply(e));
@@ -53,29 +53,29 @@ class RoverlikeEntryGridItem extends MediumItemGrid_1.MediumItemGrid
         t = t ? 1 : 0;
         this.GetItemGridExtendToggle().SetToggleState(t, !1)
     }
-    GHv(t)
+    Nsy(t)
     {
         return t.ConfigId <= 0
     }
-    YZv(t)
+    cMy(t)
     {
         var e;
         i = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.GetParamConfig();
         i && (e = this.GetSlotId?.(this.GridIndex) ?? 0) && (t.BottomTextId = i.SlotName.get(e); i = i.SlotEmptyIcon.get(e)) && (i.includes("Atlas") ? t.SpriteIconPath = i : t.IconPath = i)
     }
-    qHv(t, e)
+    Vsy(t, e)
     {
         switch (e.Type)
         {
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainBless:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainBless:
                 var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.ConfigId);
                 i && (r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(i.Quality)) && (t.SpriteIconPath = i.Icon; t.BottomTextId = i.Name; t.QualityIcon = r.ItemGridSprite);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance:
                 i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoleEnhanceConfig(e.ConfigId);
                 i && (t.SpriteIconPath = i.Icon; t.BottomTextId = i.Name; t.IsQualityHidden = !0);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem:
                 var r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(e.ConfigId);
                 r && (i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(r.Quality)) && (t.BottomTextId = r.Name; t.IconPath = r.Icon; t.QualityIcon = i.ItemGridSprite; t.RoundCount = e.ItemRemainingRooms; t.IsDisable = 0 === e.ItemRemainingRooms)
         }

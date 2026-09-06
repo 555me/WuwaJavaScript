@@ -35,7 +35,7 @@ let RoleEnergyComponent = class RoleEnergyComponent extends EntityComponent_1.En
     OnStart()
     {
         return this.n$t = this.Entity.CheckGetComponent(3);
-        this.$te = this.Entity.CheckGetComponent(187);
+        this.$te = this.Entity.CheckGetComponent(190);
         this.$te.AddListeners(energyAttrIds; this.Qin, "RoleEnergyComponent");
         this.Qin(), !0
     }
@@ -53,6 +53,6 @@ let RoleEnergyComponent = class RoleEnergyComponent extends EntityComponent_1.En
         this.Rud = t
     }
 };
-RoleEnergyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(103)], RoleEnergyComponent);
+RoleEnergyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(104)], RoleEnergyComponent);
 exports.RoleEnergyComponent = RoleEnergyComponent;
 //# sourceMappingURL=RoleEnergyComponent.js.map

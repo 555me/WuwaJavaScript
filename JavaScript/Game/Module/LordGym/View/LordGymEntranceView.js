@@ -79,7 +79,7 @@ class LordGymEntranceView extends UiViewBase_1.UiViewBase
             var r = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(this.KSi);
             r = (void 0 !== r ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), "BestPassTime", TimeUtil_1.TimeUtil.GetTimeString(r.Qxs)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), "NoPassRecord"), i.HelpId ? (this.GetButton(10).RootUIComp.SetUIActive(!0); this.t5e = i.HelpId) : this.GetButton(10).RootUIComp.SetUIActive(!1), !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.KSi));
             o = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.KSi);
-            h = i.MonsterLevel > ModelManager_1.ModelManager.EditFormationModel.GetFormationAverageLevel();
+            h = i.MonsterLevel > ModelManager_1.ModelManager.FormationModel.GetFormationAverageLevel();
             this.GetItem(20).SetUIActive(r || !o);
             this.GetItem(25).SetUIActive(h && !r && o);
             this.GetButton(19).RootUIComp.SetUIActive(!(r || !o)), r ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), i.LockDescription) : o ? h && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "LordGymLowLevel") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "LordGymLockTips");

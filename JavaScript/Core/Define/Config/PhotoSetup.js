@@ -53,6 +53,10 @@ class PhotoSetup
     {
         return this.suboptions(t)?.value()
     }
+    get SubOptionBanType()
+    {
+        return this.suboptionbantype()
+    }
     get ValueRange()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.valuerangeLength(); this.valuerange, this)
@@ -154,59 +158,64 @@ class PhotoSetup
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
+    suboptionbantype()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
+    }
     GetValuerangeAt(t)
     {
         return this.valuerange(t)
     }
     valuerange(t)
     {
-        var s = this.J7.__offset(this.z7, 20);
+        var s = this.J7.__offset(this.z7, 22);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     valuerangeLength()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     valuerangeArray()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     isreverseset()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     changevalue()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readFloat32(this.z7 + t) : .1
     }
     isshowreddot()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     islocalstorage()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     digits()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     unit(t)
     {
-        var s = this.J7.__offset(this.z7, 32);
+        var s = this.J7.__offset(this.z7, 34);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     isshowinps5()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
 }

@@ -27,6 +27,7 @@ TickSystem_1 = require("../../../Core/Tick/TickSystem");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 FNameUtil_1 = require("../../../Core/Utils/FNameUtil");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
 Platform_1 = require("../../../Launcher/Platform/Platform");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -36,6 +37,7 @@ GlobalData_1 = require("../../GlobalData");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 FormationDataController_1 = require("../../Module/Abilities/FormationDataController");
+CombatMessage_1 = require("../../Module/CombatMessage/CombatMessage");
 PhantomUtil_1 = require("../../Module/Phantom/PhantomUtil");
 UiManager_1 = require("../../Ui/UiManager");
 ActorUtils_1 = require("../../Utils/ActorUtils");
@@ -62,13 +64,13 @@ class WorldController extends ControllerBase_1.ControllerBase
     {
         var e;
         return ModelManager_1.ModelManager.WorldModel.CurrentSchedulerDelta = MAX_DELTA, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetMaximumFrameRate(e));
-        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(17307, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
+        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(24775, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
         this.qpr = TimerSystem_1.GameplayTimerSystem.Forever(this.Gpr, 18e5, 1, void 0, "WorldController.OnInit.MemoryGcCheck", !1);
         this.LTl = TimerSystem_1.GameplayTimerSystem.Forever(this.RTl, 5e3), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(17307);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(24775);
         ModelManager_1.ModelManager.WorldModel.ControlPlayerLastLocation = void 0;
         this.LTl && (TimerSystem_1.GameplayTimerSystem.Remove(this.LTl); this.LTl = void 0), !0
     }
@@ -121,10 +123,10 @@ class WorldController extends ControllerBase_1.ControllerBase
             {
                 ++e.CurrentSchedulerDelta;
                 e.ChangeSchedulerDeltaFrameCount = 0;
-                for (const r of ModelManager_1.ModelManager.WorldModel.TickIntervalSchedulers) r.SetCountDelta(e.CurrentSchedulerDelta);
+                for (const o of ModelManager_1.ModelManager.WorldModel.TickIntervalSchedulers) o.SetCountDelta(e.CurrentSchedulerDelta);
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 6, "Increase max tick count", ["Delta", e.CurrentSchedulerDelta])
             }
-            for (const o of ModelManager_1.ModelManager.WorldModel.TickIntervalSchedulers) o.Schedule()
+            for (const r of ModelManager_1.ModelManager.WorldModel.TickIntervalSchedulers) r.Schedule()
         }
         if (this.Kr_())
         {
@@ -156,8 +158,8 @@ class WorldController extends ControllerBase_1.ControllerBase
     }
     static kpr(e)
     {
-        var t, r, o, i, l;
-        e ? Global_1.Global.WorldEntityHelper ? e.Valid ? (t = AttachToActorController_1.AttachToActorController.DetachActorsBeforeDestroyEntity(e); r = e.Entity.GetComponent(1)?.Owner; o = e.Entity.GetComponent(0).GetCreatureDataId(); i = Global_1.Global.WorldEntityHelper.Destroy(e); l = AttachToActorController_1.AttachToActorController.DetachActorsAfterDestroyEntity(e.Id), i ? ModelManager_1.ModelManager.WorldModel.AddDestroyActor(o, e.Id, r) : this.DestroyEntityActor(o, e.Id, r, !1), ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] DestroyEntity结束", ["CreatureDataId", o], ["EntityId", e.Id], ["EntitySystem.DestroyEntity结果", i], ["BeforDetachActors", t], ["AfterDetachActors", l])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "[WorldController.DestroyEntity] 重复删除Entity", ["CreatureDataId", e.CreatureDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[WorldController.DestroyEntity] WorldEntityHelper无效") : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[WorldController.DestroyEntity] handle参数无效")
+        var t, o, r, i, l;
+        e ? Global_1.Global.WorldEntityHelper ? e.Valid ? (t = AttachToActorController_1.AttachToActorController.DetachActorsBeforeDestroyEntity(e); o = e.Entity.GetComponent(1)?.Owner; r = e.Entity.GetComponent(0).GetCreatureDataId(); i = Global_1.Global.WorldEntityHelper.Destroy(e); l = AttachToActorController_1.AttachToActorController.DetachActorsAfterDestroyEntity(e.Id), i ? ModelManager_1.ModelManager.WorldModel.AddDestroyActor(r, e.Id, o) : this.DestroyEntityActor(r, e.Id, o, !1), ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] DestroyEntity结束", ["CreatureDataId", r], ["EntityId", e.Id], ["EntitySystem.DestroyEntity结果", i], ["BeforDetachActors", t], ["AfterDetachActors", l])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "[WorldController.DestroyEntity] 重复删除Entity", ["CreatureDataId", e.CreatureDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[WorldController.DestroyEntity] WorldEntityHelper无效") : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[WorldController.DestroyEntity] handle参数无效")
     }
     static Opr()
     {
@@ -171,8 +173,8 @@ class WorldController extends ControllerBase_1.ControllerBase
             for (var e = ModelManager_1.ModelManager.CreatureModel; e.PendingRemoveEntitySize();) this.kpr(e.PopPendingRemoveEntity());
             for (var t = ModelManager_1.ModelManager.WorldModel; t.DestroyActorQueue.Size;)
             {
-                var r = t.PopDestroyActor();
-                this.DestroyEntityActor(r[0], r[1], r[2])
+                var o = t.PopDestroyActor();
+                this.DestroyEntityActor(o[0], o[1], o[2])
             }
             t.ClearIgnore()
         }
@@ -187,18 +189,18 @@ class WorldController extends ControllerBase_1.ControllerBase
     static Fpr(e)
     {
         var t = e.Entity;
-        r = e.GetEntityType();
-        (r !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(240)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || r === Protocol_1.Aki.Protocol.kks.Proto_Npc; r = (r = t.GetComponent(173)) ? r.HasMoveAuthority() : e; t.GetComponent(1).SetAutonomous(e, r))
+        o = e.GetEntityType();
+        (o !== Protocol_1.Aki.Protocol.kks.Proto_Monster && o !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(243)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || o === Protocol_1.Aki.Protocol.kks.Proto_Npc; o = (o = t.GetComponent(176)) ? o.HasMoveAuthority() : e; t.GetComponent(1).SetAutonomous(e, o))
     }
     static SetActorGravityDirection(e, t)
     {
-        var r;
-        t && (e = e.GetInitGravityDirection()) && ((r = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(255)) ? r.SetGravityDirectForVehicle(0, e) : (t?.GetComponent(51))?.SetGravityByPriority(0, e))
+        var o;
+        t && (e = e.GetInitGravityDirection()) && ((o = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(258)) ? o.SetGravityDirectForVehicle(0, e) : (t?.GetComponent(51))?.SetGravityByPriority(0, e))
     }
     static SetActorLocationAndRotation(e, t)
     {
-        var r;
-        t && (r = e.GetLocation(); e = e.GetRotation(), t.D_K2_SetActorLocationAndRotation(r, e, !1, void 0, !0); r = UE.KismetMathLibrary.Conv_VectorDoubleToVector(r), ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity?.GetComponent(193)?.CharacterMovement) && ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(193).CharacterMovement.AddReplayData((0, puerts_1.$ref)(r), (0, puerts_1.$ref)(e), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), 0, 0)
+        var o;
+        t && (o = e.GetLocation(); e = e.GetRotation(), t.D_K2_SetActorLocationAndRotation(o, e, !1, void 0, !0); o = UE.KismetMathLibrary.Conv_VectorDoubleToVector(o), ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity?.GetComponent(196)?.CharacterMovement) && ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(196).CharacterMovement.AddReplayData((0, puerts_1.$ref)(o), (0, puerts_1.$ref)(e), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), 0, 0)
     }
     static Vpr(e, t)
     {
@@ -206,94 +208,94 @@ class WorldController extends ControllerBase_1.ControllerBase
         {
             e = e.GetPublicTags();
             if (void 0 !== e)
-                for (const o of e)
+                for (const r of e)
                 {
-                    var r = FNameUtil_1.FNameUtil.GetDynamicFName(o);
-                    t.Tags.Add(r)
+                    var o = FNameUtil_1.FNameUtil.GetDynamicFName(r);
+                    t.Tags.Add(o)
                 }
         }
     }
-    static DestroyEntityActor(e, t, r; o = !0)
+    static DestroyEntityActor(e, t, o; r = !0)
     {
-        r = this.DestroyActor(r, e, t, o);
-        return ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && (o = AttachToActorController_1.AttachToActorController.CheckAttachError(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] 删除实体Actor", ["CreatureDataId", e], ["EntityId", t], ["Result", r], ["AttachSuccess", o]), r
+        o = this.DestroyActor(o, e, t, r);
+        return ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && (r = AttachToActorController_1.AttachToActorController.CheckAttachError(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] 删除实体Actor", ["CreatureDataId", e], ["EntityId", t], ["Result", o], ["AttachSuccess", r]), o
     }
-    static DestroyActor(t, o, i; e = !0)
+    static DestroyActor(t, r, i; e = !0)
     {
         if (!t?.IsValid()) return !1;
         if (!t.GetWorld()?.IsValid()) return !1;
-        let r = void 0;
-        for (t.IsA(UE.Pawn.StaticClass()) && (r = t.Controller); this.Hpr.length = 0; this.jpr(t; this.Hpr, !0); this.Hpr.length;)
+        let o = void 0;
+        for (t.IsA(UE.Pawn.StaticClass()) && (o = t.Controller); this.Hpr.length = 0; this.jpr(t; this.Hpr, !0); this.Hpr.length;)
         {
-            const n = this.Hpr.pop();
-            if (n?.IsValid())
-                if (n.GetWorld()?.IsValid())
-                    if (n !== r)
-                        if (!ModelManager_1.ModelManager.AttachToActorModel.GetEntityIdByActor(n))
-                            if (n.K2_DetachFromActor(1, 1, 1), n.IsA(UE.TsEffectActor_C.StaticClass())) n.StopEffect("[WorldController.DestroyActor] 销毁entity的actor前先停止所有附加的特效", !0);
-                            else if (n.IsA(UE.EffectSystemActor.StaticClass()))
+            const a = this.Hpr.pop();
+            if (a?.IsValid())
+                if (a.GetWorld()?.IsValid())
+                    if (a !== o)
+                        if (!ModelManager_1.ModelManager.AttachToActorModel.GetEntityIdByActor(a))
+                            if (a.K2_DetachFromActor(1, 1, 1), a.IsA(UE.TsEffectActor_C.StaticClass())) a.StopEffect("[WorldController.DestroyActor] 销毁entity的actor前先停止所有附加的特效", !0);
+                            else if (a.IsA(UE.EffectSystemActor.StaticClass()))
             {
-                var l = n;
+                var l = a;
                 l && l.StopEffect(FNameUtil_1.FNameUtil.GetDynamicFName("[WorldController.DestroyActor] 销毁entity的actor前先停止所有附加的特效"), !0, !1)
             }
-            else if (!n.IsA(UE.KuroEntityActor.StaticClass()))
+            else if (!a.IsA(UE.KuroEntityActor.StaticClass()))
             {
-                let r = !1;
-                const a = (e, t) =>
+                let o = !1;
+                const n = (e, t) =>
                 {
-                    r = !0
+                    o = !0
                 };
-                n.OnEndPlay.Add(a), TimerSystem_1.TimerSystem.Next(e =>
+                a.OnEndPlay.Add(n), TimerSystem_1.TimerSystem.Next(e =>
                 {
-                    r || (n.OnEndPlay.Remove(a), Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 3, "存在未Detach的Actor", ["CreatureDataId", o], ["EntityId", i], ["父Actor";
+                    o || (a.OnEndPlay.Remove(n), Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 3, "存在未Detach的Actor", ["CreatureDataId", r], ["EntityId", i], ["父Actor";
 t.GetName()], ["子Actor";
-n.GetName()]))
+a.GetName()]))
                 })
             }
         }
-        return e ? ActorSystem_1.ActorSystem.Put("WorldController.DestroyActor " + o, t) : t.K2_DestroyActor(), !0
+        return e ? ActorSystem_1.ActorSystem.Put("WorldController.DestroyActor " + r, t) : t.K2_DestroyActor(), !0
     }
-    static jpr(e, t, r)
+    static jpr(e, t, o)
     {
         if (e?.IsValid())
         {
-            r || t.push(e);
-            var r = (0, puerts_1.$ref)(UE.NewArray(UE.Actor));
-            o = (e.GetAttachedActors(r, !0), (0, puerts_1.$unref)(r));
-            for (let e = 0; e < o.Num();
-                ++e) this.jpr(o.Get(e), t, !1)
+            o || t.push(e);
+            var o = (0, puerts_1.$ref)(UE.NewArray(UE.Actor));
+            r = (e.GetAttachedActors(o, !0), (0, puerts_1.$unref)(o));
+            for (let e = 0; e < r.Num();
+                ++e) this.jpr(r.Get(e), t, !1)
         }
     }
-    static EnvironmentInfoUpdate(e, t; r = !1)
+    static EnvironmentInfoUpdate(e, t; o = !1)
     {
         if (ModelManager_1.ModelManager.WorldModel.IsEnableEnvironmentDetecting && t && ModelManager_1.ModelManager.GameModeModel.UseWorldPartition)
         {
-            var o;
+            var r;
             t = GlobalData_1.GlobalData.World;
-            if (t?.IsValid()) return o = (0, puerts_1.$ref)(void 0), VoxelUtils_1.VoxelUtils.TryGetVoxelInfo(t, e, o);
-            o = (0, puerts_1.$unref)(o);
-            o = ModelManager_1.ModelManager.WorldModel.HandleEnvironmentUpdate(o), r || o ? this.Nd_(t, e, r) : void 0
+            if (t?.IsValid()) return r = (0, puerts_1.$ref)(void 0), VoxelUtils_1.VoxelUtils.TryGetVoxelInfo(t, e, r);
+            r = (0, puerts_1.$unref)(r);
+            r = ModelManager_1.ModelManager.WorldModel.HandleEnvironmentUpdate(r), o || r ? this.Nd_(t, e, o) : void 0
         }
     }
-    static ChangeCaveOrRoomDatalayer(e, t, r, o)
+    static ChangeCaveOrRoomDatalayer(e, t, o, r)
     {
-        o ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, t, !0), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, r, !1)) : (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, t, !1), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, r, !0))
+        r ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, t, !0), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, o, !1)) : (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, t, !1), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState(e, o, !0))
     }
-    static Nd_(e, t, r)
+    static Nd_(e, t, o)
     {
-        var o = ModelManager_1.ModelManager.WorldModel.ApplyEnvironmentUpdate();
-        if (0 !== o)
+        var r = ModelManager_1.ModelManager.WorldModel.ApplyEnvironmentUpdate();
+        if (0 !== r)
         {
             var i = FNameUtil_1.FNameUtil.GetDynamicFName(ModelManager_1.ModelManager.WorldModel.CurEnvironmentInfo.DataLayerType);
             l = FNameUtil_1.FNameUtil.GetDynamicFName(ModelManager_1.ModelManager.WorldModel.CurEnvironmentInfo.SubDataLayerType);
-            switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEncloseSpaceTypeChange, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 61, "[WorldController]Streaming:体素参数", ["DataLayer", i], ["SubDatalayer", l]), o)
+            switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEncloseSpaceTypeChange, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 61, "[WorldController]Streaming:体素参数", ["DataLayer", i], ["SubDatalayer", l]), r)
             {
                 case 5:
-                    return this.ChangeCaveOrRoomDatalayer(e, i, l, !0), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(e, !0, WorldModel_1.MOBILE_CSM_DISTANCE_INCAVE, WorldModel_1.MOBILE_CSM_DISTANCE_OUTCAVE), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapEncloseSpace, !0), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(2), r ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:进入封闭空间[传送]") : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[WorldController]Streaming:非传送下,无过渡区域进入封闭空间", ["Location", t]); this.RequestToNearestTeleport()), i;
+                    return this.ChangeCaveOrRoomDatalayer(e, i, l, !0), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(e, !0, WorldModel_1.MOBILE_CSM_DISTANCE_INCAVE, WorldModel_1.MOBILE_CSM_DISTANCE_OUTCAVE), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapEncloseSpace, !0), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(2), o ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:进入封闭空间[传送]") : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[WorldController]Streaming:非传送下,无过渡区域进入封闭空间", ["Location", t]); this.RequestToNearestTeleport()), i;
                 case 1:
                     return this.ChangeCaveOrRoomDatalayer(e, i, l, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:进入封闭空间"), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(3), i;
                 case 6:
-                    this.ChangeCaveOrRoomDatalayer(e, i, l, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapEncloseSpace, !1), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(1), r ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:退出封闭空间[传送]") : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[WorldController]Streaming:非传送下,无过渡区域退出封闭空间", ["Location", t]); this.RequestToNearestTeleport()), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(e, !1, WorldModel_1.MOBILE_CSM_DISTANCE_INCAVE, WorldModel_1.MOBILE_CSM_DISTANCE_OUTCAVE);
+                    this.ChangeCaveOrRoomDatalayer(e, i, l, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapEncloseSpace, !1), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(1), o ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:退出封闭空间[传送]") : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[WorldController]Streaming:非传送下,无过渡区域退出封闭空间", ["Location", t]); this.RequestToNearestTeleport()), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(e, !1, WorldModel_1.MOBILE_CSM_DISTANCE_INCAVE, WorldModel_1.MOBILE_CSM_DISTANCE_OUTCAVE);
                     break;
                 case 2:
                     UE.KuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(e, !1, WorldModel_1.MOBILE_CSM_DISTANCE_INCAVE, WorldModel_1.MOBILE_CSM_DISTANCE_OUTCAVE), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(3), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapEncloseSpace, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:退出封闭空间");
@@ -307,14 +309,14 @@ n.GetName()]))
             }
         }
     }
-    static IsEncloseSpace(e, t, r, o; i = !1)
+    static IsEncloseSpace(e, t, o, r; i = !1)
     {
         if (!ModelManager_1.ModelManager.GameModeModel.UseWorldPartition || !e) return !1;
         var l = GlobalData_1.GlobalData.World;
         if (!l?.IsValid()) return !1;
-        if (r === Protocol_1.Aki.Protocol.kks.Proto_Player || r === Protocol_1.Aki.Protocol.kks.Proto_Vision || i) return !1;
-        let n = void 0;
-        if (!(n = o === Protocol_1.Aki.Protocol.rLs.F6n ? EntityVoxelInfoByMapIdAndEntityId_1.configEntityVoxelInfoByMapIdAndEntityId.GetConfig(ModelManager_1.ModelManager.GameModeModel.MapId, e) : n)) switch (VoxelUtils_1.VoxelUtils.GetVoxelInfo(l, t).EnvType)
+        if (o === Protocol_1.Aki.Protocol.kks.Proto_Player || o === Protocol_1.Aki.Protocol.kks.Proto_Vision || i) return !1;
+        let a = void 0;
+        if (!(a = r === Protocol_1.Aki.Protocol.rLs.F6n ? EntityVoxelInfoByMapIdAndEntityId_1.configEntityVoxelInfoByMapIdAndEntityId.GetConfig(ModelManager_1.ModelManager.GameModeModel.MapId, e) : a)) switch (VoxelUtils_1.VoxelUtils.GetVoxelInfo(l, t).EnvType)
         {
             case 0:
             case 1:
@@ -323,7 +325,7 @@ n.GetName()]))
                 DEFAULT_ENVIRONMENTTYPE;
                 return !1
         }
-        switch (n.EnvType)
+        switch (a.EnvType)
         {
             case 0:
             case 1:
@@ -335,34 +337,34 @@ n.GetName()]))
     }
     static RequestToNearestTeleport()
     {
-        Net_1.Net.Call(15466, Protocol_1.Aki.Protocol.ECs.create(); e =>
+        Net_1.Net.Call(22608, Protocol_1.Aki.Protocol.ECs.create(); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21402)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16235)
         })
     }
-    static GetEntitiesInRangeWithLocation(t, r, o, i, e)
+    static GetEntitiesInRangeWithLocation(t, o, r, i, e)
     {
         var l = i instanceof Set;
-        n = (e && (l ? i.clear() : i.length = 0), []);
+        a = (e && (l ? i.clear() : i.length = 0), []);
         for (let e = 0; e < 9; e++)
-            if (o & 1 << e)
+            if (r & 1 << e)
             {
-                cpp_1.FKuroGameBudgetAllocatorInterface.GetEntitiesInRangeWithLocation(t, r, FNameUtil_1.FNameUtil.GetDynamicFName(EntityHelper_1.globalEntityTypeQueryName[e]), n);
-                for (const _ of n)
+                cpp_1.FKuroGameBudgetAllocatorInterface.GetEntitiesInRangeWithLocation(t, o, FNameUtil_1.FNameUtil.GetDynamicFName(EntityHelper_1.globalEntityTypeQueryName[e]), a);
+                for (const _ of a)
                 {
-                    var a = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(_);
-                    a && (l ? i.add(a) : i.push(a))
+                    var n = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(_);
+                    n && (l ? i.add(n) : i.push(n))
                 }
-                n.length = 0
+                a.length = 0
             }
     }
-    static GetEntitiesInRange(e, t, r, o, i)
+    static GetEntitiesInRange(e, t, o, r, i)
     {
         var l;
-        n = r instanceof Set;
-        o = (o && (n ? r.clear() : r.length = 0), []);
-        let a = 0;
-        for (let e = 0; e < 9; e++) t & 1 << e && 4 !== (l = CreatureModel_1.globalEntityTypePerceptionType[e]) && (a |= l);
+        a = o instanceof Set;
+        r = (r && (a ? o.clear() : o.length = 0), []);
+        let n = 0;
+        for (let e = 0; e < 9; e++) t & 1 << e && 4 !== (l = CreatureModel_1.globalEntityTypePerceptionType[e]) && (n |= l);
         if (256 & t && i)
         {
             i = [];
@@ -370,26 +372,35 @@ n.GetName()]))
             for (const d of i)
             {
                 var _ = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(d);
-                _ && (n ? r.add(_) : r.push(_))
+                _ && (a ? o.add(_) : o.push(_))
             }
         }
-        cpp_1.FKuroPerceptionInterface.GetEntitiesInRange(e, a, o);
-        for (const E of o)
+        cpp_1.FKuroPerceptionInterface.GetEntitiesInRange(e, n, r);
+        for (const E of r)
         {
             var s = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(E);
-            s && (n ? r.add(s) : r.push(s))
+            s && (a ? o.add(s) : o.push(s))
         }
     }
     static GetCustomEntityId(e, t)
     {
-        var r = EntitySystem_1.EntitySystem.Get(e);
-        if (r)
+        var o = EntitySystem_1.EntitySystem.Get(e);
+        if (o)
         {
-            r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(r, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t);
-            if (r) return r.Id
+            o = PhantomUtil_1.PhantomUtil.GetSummonedEntity(o, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t);
+            if (o) return o.Id
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到伴生物拥有者实体", ["ownerEntityId", e]);
         return 0
+    }
+    static ChangeCustomEntityState(e, t, o, r)
+    {
+        var i, l;
+        a = EntitySystem_1.EntitySystem.Get(e);
+        a ? (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(a, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t)) ? (o = a.GetComponent(44)?.GetSkill(o)?.MNc, (l = new Protocol_1.Aki.Protocol.IW0).RKn = MathUtils_1.MathUtils.NumberToLong(i.CreatureDataId); l.m5n = r, CombatMessage_1.CombatNet.Call(26759, a, l; e =>
+        {
+            e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "请求切换机关伴生物状态失败", ["ErrorCode", e?.Q4n])
+        }, o)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法找到伴生物", ["ownerEntityId", e], ["pos", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法找到伴生物拥有者实体", ["ownerEntityId", e])
     }
     static async StartWorldOriginInUiMode()
     {
@@ -451,24 +462,24 @@ n.GetName()]))
     }
     static Fbl(e)
     {
-        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(222))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
+        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(225))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
     }
     static SetEnableZAxisOffset(e, t)
     {
-        var r;
-        this.kHg !== e && (r = Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()) && (this.kHg = e; this.kbl(t, r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 62, "SetEnableZAxisOffset", ["enable", e], ["reason", t])
+        var o;
+        this.kHg !== e && (o = Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()) && (this.kHg = e; this.kbl(t, o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 62, "SetEnableZAxisOffset", ["enable", e], ["reason", t])
     }
     static kbl(e, t)
     {
         this.mTl !== Time_1.Time.Frame && (this.Obl.DeepCopy(this.Gbl); this.mTl = Time_1.Time.Frame);
-        var r = new UE.VectorDouble;
-        r.X = Math.trunc(t.X);
-        r.Y = Math.trunc(t.Y);
-        r.Z = this.kHg ? Math.trunc(t.Z) : 0;
-        this.Gbl.X = r.X;
-        this.Gbl.Y = r.Y;
-        this.Gbl.Z = r.Z;
-        this.EnableWorldOrigin ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin(GlobalData_1.GlobalData.World, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "SetWorldOrigin", ["Origin", r], ["reason", e]), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        var o = new UE.VectorDouble;
+        o.X = Math.trunc(t.X);
+        o.Y = Math.trunc(t.Y);
+        o.Z = this.kHg ? Math.trunc(t.Z) : 0;
+        this.Gbl.X = o.X;
+        this.Gbl.Y = o.Y;
+        this.Gbl.Z = o.Z;
+        this.EnableWorldOrigin ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin(GlobalData_1.GlobalData.World, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "SetWorldOrigin", ["Origin", o], ["reason", e]), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1")
         })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "SetWorldOriginIgnore")
@@ -509,8 +520,8 @@ WorldController.nye = () =>
 WorldController.Zfi = (e, t) =>
 {
     _a.AK = e, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetPerformanceLimitMode(e && !t);
-    var r = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld()).GetKuroGlobalGIActor();
-    r.EnableImposterUpdate = !(e && !t)
+    var o = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld()).GetKuroGlobalGIActor();
+    o.EnableImposterUpdate = !(e && !t)
 };
 WorldController.Zpe = e =>
 {

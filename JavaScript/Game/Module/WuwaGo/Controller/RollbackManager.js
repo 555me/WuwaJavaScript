@@ -14,28 +14,28 @@ class RollbackManager
 {
     constructor(t, s)
     {
-        this.BW0 = t;
-        this.B50 = s;
+        this.nK0 = t;
+        this.q50 = s;
         this.v9 = [];
-        this.jrv = void 0;
-        this.$rv = !1;
-        this.kW0 = !1;
-        this.uW0 = !1;
-        this.Wrv = void 0;
+        this.Zsv = void 0;
+        this.eav = !1;
+        this.sK0 = !1;
+        this.BW0 = !1;
+        this.tav = void 0;
         this.SetAcceptingInput = t =>
         {
-            this.uW0 !== t && (this.uW0 = t; this.RefreshAvailable())
+            this.BW0 !== t && (this.BW0 = t; this.RefreshAvailable())
         };
         this.RefreshAvailable = () =>
         {
             var t = this.IsAvailable;
-            t !== this.kW0 && (this.kW0 = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable, t))
+            t !== this.sK0 && (this.sK0 = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable, t))
         };
-        this.Xz0 = t =>
+        this.tev = t =>
         {
-            0 !== t.size && (t = WuWaGoRollbackSnapshot_1.WuWaGoRollbackSnapshot.CreateFromCaptures(this.B50.Round, t); this.v9.push(t); t = this.qW0(); this.v9.length > t && (this.v9.shift(); this.$rv = !0); this.RefreshAvailable())
+            0 !== t.size && (t = WuWaGoRollbackSnapshot_1.WuWaGoRollbackSnapshot.CreateFromCaptures(this.q50.Round, t); this.v9.push(t); t = this.hK0(); this.v9.length > t && (this.v9.shift(); this.eav = !0); this.RefreshAvailable())
         };
-        this.B50.RollbackPreStates.RegisterCommitHandler(this.Xz0)
+        this.q50.RollbackPreStates.RegisterCommitHandler(this.tev)
     }
     get Count()
     {
@@ -43,48 +43,48 @@ class RollbackManager
     }
     get IsAvailable()
     {
-        return !this.IsRestoring && this.uW0 && (0 < this.v9.length || this.$rv)
+        return !this.IsRestoring && this.BW0 && (0 < this.v9.length || this.eav)
     }
     get IsRestoring()
     {
-        return void 0 !== this.Wrv
+        return void 0 !== this.tav
     }
     BeginPlayerActionTracking()
     {
-        this.qW0() <= 0 || this.B50.RollbackPreStates.Begin()
+        this.hK0() <= 0 || this.q50.RollbackPreStates.Begin()
     }
     FlushPendingPlayerActionTracking()
     {
-        this.B50.RollbackPreStates.FlushPendingCommit()
+        this.q50.RollbackPreStates.FlushPendingCommit()
     }
     ResetPlayerActionCaptures()
     {
-        this.B50.RollbackPreStates.ResetCaptures()
+        this.q50.RollbackPreStates.ResetCaptures()
     }
     ResetForSavePoint()
     {
-        this.B50.RollbackPreStates.Discard();
+        this.q50.RollbackPreStates.Discard();
         this.v9.length = 0;
-        this.$rv = !1;
+        this.eav = !1;
         this.CaptureSavePointSnapshot();
         this.RefreshAvailable()
     }
     CaptureSavePointSnapshot()
     {
-        this.jrv = RollbackManager.CaptureAllUnits(this.B50)
+        this.Zsv = RollbackManager.CaptureAllUnits(this.q50)
     }
     GetSavePointSnapshot()
     {
-        return this.jrv
+        return this.Zsv
     }
     async RollbackToLastStepAsync()
     {
         var t;
-        return this.IsRestoring ? Promise.resolve() : (t = this.v9.pop()) ? (this.BW0.OnRollbackTriggered(); this.B50.Round = t.Round; this.RestoreCapturesAsync(t.GetCaptures())) : this.$rv ? this.Krv() : Promise.resolve()
+        return this.IsRestoring ? Promise.resolve() : (t = this.v9.pop()) ? (this.nK0.OnRollbackTriggered(); this.q50.Round = t.Round; this.RestoreCapturesAsync(t.GetCaptures())) : this.eav ? this.iav() : Promise.resolve()
     }
     async RollbackToSavePointAsync()
     {
-        return this.IsRestoring ? Promise.resolve() : (this.B50.RollbackPreStates.Discard(); this.v9.length = 0; this.Krv())
+        return this.IsRestoring ? Promise.resolve() : (this.q50.RollbackPreStates.Discard(); this.v9.length = 0; this.iav())
     }
     static CaptureAllUnits(t)
     {
@@ -100,62 +100,62 @@ class RollbackManager
     {
         return this.IsRestoring ? Promise.resolve() : new Promise(t =>
         {
-            this.Qrv(s, t)
+            this.rav(s, t)
         })
     }
     TickYield()
     {
-        this.Wrv && this.Xrv()
+        this.tav && this.oav()
     }
     Clear()
     {
         var t;
         this.v9.length = 0;
-        this.jrv = void 0;
-        this.$rv = !1;
-        this.kW0 = !1;
-        this.uW0 = !1;
-        this.Wrv && (t = this.Wrv; this.Wrv = void 0; this.B50.RollbackPreStates.SetSuppressed(!1); this.B50.EndGridLinkBatch(), t.OnDone());
-        this.B50.RollbackPreStates.Discard()
+        this.Zsv = void 0;
+        this.eav = !1;
+        this.sK0 = !1;
+        this.BW0 = !1;
+        this.tav && (t = this.tav; this.tav = void 0; this.q50.RollbackPreStates.SetSuppressed(!1); this.q50.EndGridLinkBatch(), t.OnDone());
+        this.q50.RollbackPreStates.Discard()
     }
-    async Krv()
+    async iav()
     {
-        return this.jrv ? (this.$rv = !1; this.BW0.OnRollbackTriggered(); this.RestoreCapturesAsync(this.jrv)) : Promise.resolve()
+        return this.Zsv ? (this.eav = !1; this.nK0.OnRollbackTriggered(); this.RestoreCapturesAsync(this.Zsv)) : Promise.resolve()
     }
-    Qrv(t, s)
+    rav(t, s)
     {
-        this.B50.RollbackPreStates.Discard();
-        this.B50.BeginGridLinkBatch();
-        this.B50.RollbackPreStates.SetSuppressed(!0);
-        this.Wrv = {
+        this.q50.RollbackPreStates.Discard();
+        this.q50.BeginGridLinkBatch();
+        this.q50.RollbackPreStates.SetSuppressed(!0);
+        this.tav = {
             Captures: t,
             Index: 0,
             OnDone: s
         };
         this.RefreshAvailable();
-        0 === t.length && this.Yrv()
+        0 === t.length && this.nav()
     }
-    Xrv()
+    oav()
     {
-        var s = this.Wrv;
+        var s = this.tav;
         t = DEFAULT_RESTORE_BATCH_SIZE;
         i = Math.min(s.Index + t, s.Captures.length);
         for (let t = s.Index; t < i; t++) s.Captures[t].Restore();
-        (s.Index = i) >= s.Captures.length && this.Yrv()
+        (s.Index = i) >= s.Captures.length && this.nav()
     }
-    Yrv()
+    nav()
     {
-        var t = this.Wrv;
-        this.Wrv = void 0;
-        this.B50.RollbackPreStates.SetSuppressed(!1);
-        this.B50.RebuildGirdsMap();
-        this.B50.EndGridLinkBatch();
-        this.BW0.NotifyGameplayEntityLinkServiceRollbackRestore();
-        this.BW0.RestoreDeactivatedRoleControllersFromRollback();
-        this.BW0.NotifyAllControllersRollbackRestore();
+        var t = this.tav;
+        this.tav = void 0;
+        this.q50.RollbackPreStates.SetSuppressed(!1);
+        this.q50.RebuildGirdsMap();
+        this.q50.EndGridLinkBatch();
+        this.nK0.NotifyGameplayEntityLinkServiceRollbackRestore();
+        this.nK0.RestoreDeactivatedRoleControllersFromRollback();
+        this.nK0.NotifyAllControllersRollbackRestore();
         this.RefreshAvailable(), t.OnDone()
     }
-    qW0()
+    hK0()
     {
         return WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MaxRollbackCount ?? DEFAULT_MAX_ROLLBACK_COUNT
     }

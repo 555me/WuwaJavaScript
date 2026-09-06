@@ -317,7 +317,7 @@ this.LoginFinishedQuests]);
         return this.Lkp && this.bkp ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "检查任务数据，登录任务数据已经准备好"), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 71, "检查任务数据，登录任务数据还没有准备好"); e = Protocol_1.Aki.Protocol.hDp.create(
         {
             _Dp: !0
-        }); e = await Net_1.Net.CallAsync(29373, e); this.wkp(e))
+        }); e = await Net_1.Net.CallAsync(26961, e); this.wkp(e))
     }
     wkp(e)
     {

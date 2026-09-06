@@ -10,32 +10,36 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../../Ui/UiManager");
 CiacconaGalDefine_1 = require("../../../CiacconaGal/CiacconaGalDefine");
+ActivityController_1 = require("../../ActivityController");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class CiacconaActivityInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-    constructor(e)
+    constructor(i)
     {
         super();
-        this.b4c = e;
+        this.b4c = i;
         this.L4c = void 0;
         this.w4c = void 0;
         this.R4c = void 0;
         this.A4c = void 0;
         this.Qho = () =>
         {
-            var e = this.b4c.GetUnFinishPreGuideQuestId();
-            switch (ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.b4c.Id).State)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.b4c, () =>
             {
-                case 0:
-                    e && UiManager_1.UiManager.OpenView("QuestView", e);
-                    break;
-                case 1:
-                case 2:
-                    ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenChapterEntryView(this.b4c.Id, 1)
-            }
+                var i = this.b4c.GetUnFinishPreGuideQuestId();
+                switch (ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.b4c.Id).State)
+                {
+                    case 0:
+                        i && UiManager_1.UiManager.OpenView("QuestView", i);
+                        break;
+                    case 1:
+                    case 2:
+                        ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenChapterEntryView(this.b4c.Id, 1)
+                }
+            })
         }
     }
     OnRegisterComponent()
@@ -48,8 +52,8 @@ class CiacconaActivityInfoPanel extends UiPanelBase_1.UiPanelBase
         this.w4c = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA;
         this.R4c = new ActivityRewardList_1.ActivityRewardList;
         this.A4c = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.b4c);
-        var e = [];
-        e.push(this.L4c.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), e.push(this.w4c.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), e.push(this.R4c.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), e.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e);
+        var i = [];
+        i.push(this.L4c.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), i.push(this.w4c.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), i.push(this.R4c.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), i.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(i);
         this.R4c.InitGridLayout(this.R4c.InitCommonGridItem)
     }
     OnBeforeShow()
@@ -58,44 +62,44 @@ class CiacconaActivityInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshFunctionArea()
     {
-        var e = ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.b4c.Id);
-        e = {
+        var i = ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.b4c.Id);
+        i = {
             UnlockBtnFunction: this.Qho,
-            UnlockBtnTextId: e.State2Unlock ? CiacconaGalDefine_1.TEXT_CIACCONA_GOTO_ACTIVITY : CiacconaGalDefine_1.TEXT_CIACCONA_GOTO_QUEST
+            UnlockBtnTextId: i.State2Unlock ? CiacconaGalDefine_1.TEXT_CIACCONA_GOTO_ACTIVITY : CiacconaGalDefine_1.TEXT_CIACCONA_GOTO_QUEST
         };
-        e = (this.A4c?.RefreshGeneralPerformance(e), ModelManager_1.ModelManager.CiacconaGalModel.HasAnyEndingReward());
-        i = ModelManager_1.ModelManager.CiacconaGalModel.HasAnyProgressReward();
+        i = (this.A4c?.RefreshGeneralPerformance(i), ModelManager_1.ModelManager.CiacconaGalModel.HasAnyEndingReward());
+        e = ModelManager_1.ModelManager.CiacconaGalModel.HasAnyProgressReward();
         t = ModelManager_1.ModelManager.CiacconaGalModel.HasAnySubEndingReward();
-        this.A4c?.SetFunctionRedDotVisible(e || i || t)
+        this.A4c?.SetFunctionRedDotVisible(i || e || t)
     }
-    SetTimer(e, i)
+    SetTimer(i, e)
     {
-        this.L4c?.SetTimeTextVisible(e);
-        this.L4c?.SetTimeTextByText(i)
+        this.L4c?.SetTimeTextVisible(i);
+        this.L4c?.SetTimeTextByText(e)
     }
-    SetTitle(e)
+    SetTitle(i)
     {
         this.L4c?.SetActivityBaseData(this.b4c);
-        this.L4c?.SetTitleByText(e)
+        this.L4c?.SetTitleByText(i)
     }
-    SetSubTitle(e, i)
+    SetSubTitle(i, e)
     {
-        this.L4c?.SetSubTitleVisible(e);
-        this.L4c?.SetSubTitleByText(i)
+        this.L4c?.SetSubTitleVisible(i);
+        this.L4c?.SetSubTitleByText(e)
     }
-    SetDesc(e, i)
+    SetDesc(i, e)
     {
-        this.w4c?.SetContentVisible(e);
-        this.w4c?.SetContentByTextId(i)
+        this.w4c?.SetContentVisible(i);
+        this.w4c?.SetContentByTextId(e)
     }
-    SetReward(e, i)
+    SetReward(i, e)
     {
-        this.R4c?.SetUiActive(e);
-        this.R4c?.RefreshItemLayout(i)
+        this.R4c?.SetUiActive(i);
+        this.R4c?.RefreshItemLayout(e)
     }
-    GetGuideUiItemAndUiItemForShowEx(e)
+    GetGuideUiItemAndUiItemForShowEx(i)
     {
-        return 0 !== e.length && (e = this.A4c?.FunctionButton?.GetRootItem()) ? [e, e] : void 0
+        return 0 !== i.length && (i = this.A4c?.FunctionButton?.GetRootItem()) ? [i, i] : void 0
     }
 }
 exports.CiacconaActivityInfoPanel = CiacconaActivityInfoPanel;

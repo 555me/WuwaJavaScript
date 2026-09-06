@@ -43,20 +43,20 @@ class DeadReviveModel extends ModelBase_1.ModelBase
         this.ChangeRoleIdAfterRevive = 0;
         this.OpenedViewName = void 0;
         this.BlockAllInput = !1;
-        this.t2v = new Map;
+        this.q7v = new Map;
         this.SkipDeathAnim = !1;
         this.ReviveFlowIncId = 0;
         this.HandleOnClickGiveUpExternal = void 0
     }
     get SkipFallInjure()
     {
-        for (const e of this.t2v.values())
+        for (const e of this.q7v.values())
             if (e) return !0;
         return !1
     }
     SetSkipFallInjure(e, t)
     {
-        this.t2v.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "防跌落伤害状态变更", ["Reason", e], ["Skip", t], ["Result";
+        this.q7v.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "防跌落伤害状态变更", ["Reason", e], ["Skip", t], ["Result";
 this.SkipFallInjure])
     }
     InitReviveConfig(e)
@@ -88,7 +88,7 @@ this.SkipFallInjure])
         this.ReviveFlowIncId = 0;
         this.BlockAllInput = !1;
         this.ChangeRoleIdAfterRevive = 0;
-        this.t2v.clear();
+        this.q7v.clear();
         for (var [e, t] of this.ReviveCooldownCreatureMap) this.WLc(e, t);
         this.ReviveCooldownCreatureMap.clear()
     }

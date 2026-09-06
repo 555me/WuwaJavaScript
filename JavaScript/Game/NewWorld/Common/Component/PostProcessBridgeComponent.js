@@ -154,6 +154,6 @@ this.Fnn])
         this.gU = !1, Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this), !0
     }
 };
-PostProcessBridgeComponent = PostProcessBridgeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], PostProcessBridgeComponent);
+PostProcessBridgeComponent = PostProcessBridgeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(122)], PostProcessBridgeComponent);
 exports.PostProcessBridgeComponent = PostProcessBridgeComponent;
 //# sourceMappingURL=PostProcessBridgeComponent.js.map

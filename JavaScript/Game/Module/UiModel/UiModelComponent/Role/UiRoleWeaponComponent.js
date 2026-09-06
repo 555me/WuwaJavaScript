@@ -46,9 +46,13 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         this.s3m = new Array;
         this.OnRoleIdChange = () =>
         {
-            this.RefreshWeaponCase();
             this.HideAllWeapon();
             this.ResetWeaponStatesOnRole();
+            this.RefreshWeaponByRole()
+        };
+        this.RefreshWeaponByRole = () =>
+        {
+            this.RefreshWeaponCase();
             var e = this.mBr.RoleDataId;
             t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
             i = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(e);
@@ -94,7 +98,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         for (let e = 0; e < this.s3m.length; e++) this.s3m[e] && t ? this.ShowWeaponByIndex(e) : this.HideWeaponByIndex(e)
     }
-    Toy(t)
+    SLy(t)
     {
         for (let e = this.IBr.length - 1; e >= t; e--) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(this.IBr[e]);
         this.IBr.length = e;
@@ -105,7 +109,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         var t = this.yBr.GetModels(this.nxl);
         this.TBr = t.length;
-        this.Toy(this.TBr);
+        this.SLy(this.TBr);
         for (let e = this.IBr.length; e < this.TBr; e++)
         {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
@@ -126,7 +130,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     Apm(e)
     {
         var t;
-        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "显示武器索引错误", ["weaponIndex", e]) : (t = this.DBr[e]; e = this.IBr[e].Model, UiModelUtil_1.UiModelUtil.SetVisible(e; 2 === t))
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "显示武器索引错误", ["weaponIndex", e]) : (t = this.DBr[e]; e = this.IBr[e].Model; this.oVy(e), UiModelUtil_1.UiModelUtil.SetVisible(e; 2 === t))
     }
     ShowAllWeapon(t = !1)
     {
@@ -195,7 +199,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     ReplaceWeaponModel(t, e)
     {
         this.TBr = t.length;
-        this.Toy(this.TBr);
+        this.SLy(this.TBr);
         for (let e = this.IBr.length; e < this.TBr; e++)
         {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
@@ -205,15 +209,18 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
             this.HideWeaponByIndex(e)
         }
         let s = 0;
-        var o = () =>
+        const o = () =>
         {
             ++s >= this.TBr && e?.()
         };
-        n = this.yBr?.GetBreachLevel() ?? 0;
+        var n = this.yBr?.GetBreachLevel() ?? 0;
         for (let e = 0; e < this.TBr; e++)
         {
-            var h = this.IBr[e].Model;
-            h.CheckGetComponent(0)?.ModelConfigId !== t[e] && (UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(h, n), h.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, o))
+            const h = this.IBr[e].Model;
+            h.CheckGetComponent(0)?.ModelConfigId !== t[e] && (UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(h, n), h.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, () =>
+            {
+                this.oVy(h), o()
+            }))
         }
     }
     HasWeapon()
@@ -228,11 +235,20 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         for (const t of this.IBr)(t.Model?.CheckGetComponent(0))?.SetDitherEffect(e)
     }
+    OnModelPlanarReflectionRenderOffsetChange(e, t)
+    {
+        for (const i of this.IBr)(i.Model?.CheckGetComponent(0))?.SetPlanarReflectionRenderOffset(e, t)
+    }
+    oVy(e)
+    {
+        var t = this.ywr?.GetPlanarReflectionRenderOffsetEnabled();
+        void 0 !== t && (e?.CheckGetComponent(0))?.SetPlanarReflectionRenderOffset(t; this.ywr?.GetPlanarReflectionRenderOffset())
+    }
     GetWeaponCount()
     {
         return this.TBr
     }
 };
-UiRoleWeaponComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(19)], UiRoleWeaponComponent);
+UiRoleWeaponComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1, 3), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(19)], UiRoleWeaponComponent);
 exports.UiRoleWeaponComponent = UiRoleWeaponComponent;
 //# sourceMappingURL=UiRoleWeaponComponent.js.map

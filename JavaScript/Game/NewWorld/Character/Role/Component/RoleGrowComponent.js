@@ -29,7 +29,7 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
     }
     OnStart()
     {
-        this.Xte = this.Entity.CheckGetComponent(222);
+        this.Xte = this.Entity.CheckGetComponent(225);
         this.ron();
         var e = this.Entity.CheckGetComponent(0);
         t = e.GetPlayerId();
@@ -64,6 +64,6 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
         return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Damage; this.Entity) : 0
     }
 };
-RoleGrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(106)], RoleGrowComponent);
+RoleGrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(107)], RoleGrowComponent);
 exports.RoleGrowComponent = RoleGrowComponent;
 //# sourceMappingURL=RoleGrowComponent.js.map

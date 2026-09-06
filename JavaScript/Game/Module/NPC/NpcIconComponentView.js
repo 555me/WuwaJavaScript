@@ -133,7 +133,7 @@ class NpcIconComponentView extends UiPanelBase_1.UiPanelBase
     }
     SetDialogueActive(t; i = !1; s = !1)
     {
-        this.ForceHideDialog ? (this.aGi.bIsUIActive && this.aGi.SetUIActive(!1); this.Yqi = t) : t === this.Yqi && !s || ((this.Yqi = t) ? (this.aGi.SetUIActive(!0); this.Eah.PlayTweenAnim(13); this.rGi.SetUIActive(i); this.X1l = i) : this.Eah.PlayTweenAnim(14))
+        this.ForceHideDialog ? (this.aGi.bIsUIActive && this.aGi.SetUIActive(!1); this.Yqi = t) : t === this.Yqi && !s || ((this.Yqi = t) ? (this.Eah.StopTweenAnim(14); this.aGi.SetUIActive(!0); this.Eah.PlayTweenAnim(13); this.rGi.SetUIActive(i); this.X1l = i) : (this.Eah.StopTweenAnim(13); this.Eah.PlayTweenAnim(14)))
     }
     GetDialogueActive()
     {

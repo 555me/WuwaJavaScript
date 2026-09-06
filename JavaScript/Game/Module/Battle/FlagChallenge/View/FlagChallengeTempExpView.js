@@ -42,7 +42,7 @@ class FlagChallengeTempExpView extends BattleVisibleChildView_1.BattleVisibleChi
         {
             if (this.GetVisible() && (i !== t || s !== h))
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "[FlagChallengeTempExpView] 临时士气值界面更新 - 经验变化", ["oldExp", i], ["newExp", t], ["oldLevel", s], ["newLevel", h]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "[FlagChallengeTempExpView] 临时士气值界面更新 - 经验变化", ["oldExp", i], ["newExp", t], ["oldLevel", s], ["newLevel", h]);
                 var a;
                 l = ModelManager_1.ModelManager.FlagChallengeBattleModel;
                 if (h === s ? this.BL1 = i < t : (this.BL1 = s < h; this.UQ = l.GetTempFlagChallengeMaxLevel()); this.BL1)
@@ -133,7 +133,7 @@ class FlagChallengeTempExpView extends BattleVisibleChildView_1.BattleVisibleChi
         var e = ModelManager_1.ModelManager.FlagChallengeBattleModel;
         e = (this.Wft = e.GetTempLevel(); this.iki = this.Wft; this.DL1 = e.GetTempExpProgress(); this.UQ = e.GetTempFlagChallengeMaxLevel(); this.taC(this.DL1); this.HW1(this.iki); this.iki === this.UQ);
         this.Agu?.SetUIActive(e);
-        this.HH1?.SetUIActive(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "[FlagChallengeTempExpView] 临时士气值界面更新", ["临时等级";
+        this.HH1?.SetUIActive(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "[FlagChallengeTempExpView] 临时士气值界面更新", ["临时等级";
 this.Wft], ["临时经验进度";
 this.DL1], ["最大等级";
 this.UQ])
@@ -206,8 +206,8 @@ this.UQ])
     iaC(i = !1)
     {
         let t = this.BL1 ? this.zsC + 1 : this.zsC - 1;
-        if (i && !this.BL1 && (t += 1), t >= FlagChallengeDefine_1.FLAG_CHALLENGE_EXP_ITEM_COUNT) this.Wft !== this.iki ? (this.Wft += 1; this.HW1(this.Wft); this.taC(0); this.FL1(); this.Wft === this.UQ ? this.Bgu() : this.iaC()) : this.Wft === this.UQ - 1 && 1 === this.DL1 ? this.Bgu() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "[FlagChallengeTempExpView]进度动画播放有问题"); this.U0n = 0);
-        else if (t < 0) this.Wft !== this.iki ? (--this.Wft; this.HW1(this.Wft); this.taC(1); this.iaC(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "[FlagChallengeTempExpView]进度动画播放有问题"); this.U0n = 0);
+        if (i && !this.BL1 && (t += 1), t >= FlagChallengeDefine_1.FLAG_CHALLENGE_EXP_ITEM_COUNT) this.Wft !== this.iki ? (this.Wft += 1; this.HW1(this.Wft); this.taC(0); this.FL1(); this.Wft === this.UQ ? this.Bgu() : this.iaC()) : this.Wft === this.UQ - 1 && 1 === this.DL1 ? this.Bgu() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "[FlagChallengeTempExpView]进度动画播放有问题"); this.U0n = 0);
+        else if (t < 0) this.Wft !== this.iki ? (--this.Wft; this.HW1(this.Wft); this.taC(1); this.iaC(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "[FlagChallengeTempExpView]进度动画播放有问题"); this.U0n = 0);
         else
         {
             i = this.JsC[t];

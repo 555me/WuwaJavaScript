@@ -15,13 +15,13 @@ class LevelEventNewMoveWithSpline extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, t)
     {
-        LevelGeneralContextDefine_1.GeneralContext.ExtractContext(this.BaseContext ?? t, 16) ? this.sO0(e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 非样条点触发（目前仅支持到达样条点触发），跳过客户端先行", ["SplineEntityId", e.SplineEntityId]);
+        LevelGeneralContextDefine_1.GeneralContext.ExtractContext(this.BaseContext ?? t, 16) ? this.zF0(e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 非样条点触发（目前仅支持到达样条点触发），跳过客户端先行", ["SplineEntityId", e.SplineEntityId]);
         this.FinishExecute(!0)
     }
-    sO0(e)
+    zF0(e)
     {
         var t, n, o, i, l;
-        "SceneItem" !== e.MoveTarget.Type ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 非SceneItem目标，跳过客户端先行", ["SplineEntityId", e.SplineEntityId]) : this.IsAsync ? (t = e.MoveTarget, (n = (l = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t.EntityId))?.Entity?.GetComponent(143))?.Valid ? (o = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig(e, o) ? (i = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), e.IsStartFromCurrentPos && (l = l?.Entity?.GetComponent(1)) && (i.CurPos = Vector_1.Vector.Create(l.ActorLocationProxy); i.CurRot = Rotator_1.Rotator.Create(l.ActorRotationProxy)); n.GetCurSplineMoveTask() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[LevelEventNewMoveWithSpline] 样条运动中，客户端先行切轨", ["PbDataId", t.EntityId], ["SplineEntityId", e.SplineEntityId]), n.SwitchSplineMoveTask(
+        "SceneItem" !== e.MoveTarget.Type ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 非SceneItem目标，跳过客户端先行", ["SplineEntityId", e.SplineEntityId]) : this.IsAsync ? (t = e.MoveTarget, (n = (l = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t.EntityId))?.Entity?.GetComponent(145))?.Valid ? (o = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig(e, o) ? (i = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), e.IsStartFromCurrentPos && (l = l?.Entity?.GetComponent(1)) && (i.CurPos = Vector_1.Vector.Create(l.ActorLocationProxy); i.CurRot = Rotator_1.Rotator.Create(l.ActorRotationProxy)); n.GetCurSplineMoveTask() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[LevelEventNewMoveWithSpline] 样条运动中，客户端先行切轨", ["PbDataId", t.EntityId], ["SplineEntityId", e.SplineEntityId]), n.SwitchSplineMoveTask(
         {
             SplineId: e.SplineEntityId,
             SplineMoveConfig: o,

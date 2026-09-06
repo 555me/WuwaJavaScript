@@ -105,11 +105,11 @@ class LevelAimLineController extends ControllerBase_1.ControllerBase
         this.mye = [];
         this.Cye.filter(e => !this.gye.includes(e)).forEach(e =>
         {
-            e?.Valid && e.Entity.GetComponent(145).SetIsBeingTargeted(!1)
+            e?.Valid && e.Entity.GetComponent(147).SetIsBeingTargeted(!1)
         });
         this.gye.filter(e => !this.Cye.includes(e)).forEach(e =>
         {
-            e?.Valid && e.Entity.GetComponent(145).SetIsBeingTargeted(!0)
+            e?.Valid && e.Entity.GetComponent(147).SetIsBeingTargeted(!0)
         });
         this.Cye = this.gye;
         this.gye = []
@@ -118,7 +118,7 @@ class LevelAimLineController extends ControllerBase_1.ControllerBase
     {
         this.Cye.forEach(e =>
         {
-            e?.Valid && e.Entity.GetComponent(145).SetIsBeingTargeted(!1)
+            e?.Valid && e.Entity.GetComponent(147).SetIsBeingTargeted(!1)
         });
         this.cye.forEach(e =>
         {
@@ -138,7 +138,7 @@ LevelAimLineController.Cye = [];
 LevelAimLineController.gye = [];
 LevelAimLineController.oye = (e, t) =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "111", ["otherActor", t.ActorLabel]), t.Tags.Contains(sightingTag) ? _a.mye.includes(t) || _a.mye.push(t) : (t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(t)) && t.Entity.GetComponent(169)?.Valid && !_a.gye.includes(t) && _a.gye.push(t)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "111", ["otherActor", t.ActorLabel]), t.Tags.Contains(sightingTag) ? _a.mye.includes(t) || _a.mye.push(t) : (t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(t)) && t.Entity.GetComponent(172)?.Valid && !_a.gye.includes(t) && _a.gye.push(t)
 };
 LevelAimLineController.nye = () =>
 {

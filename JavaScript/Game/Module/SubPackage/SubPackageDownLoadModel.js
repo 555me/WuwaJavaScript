@@ -8,11 +8,18 @@ const UE = require("ue");
 Log_1 = require("../../../Core/Common/Log");
 GuideDownLoadQuestAll_1 = require("../../../Core/Define/ConfigQuery/GuideDownLoadQuestAll");
 MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
+QuestReachableBlockByQuestId_1 = require("../../../Core/Define/ConfigQuery/QuestReachableBlockByQuestId");
+QuestRefMapBlockConfigByQuestId_1 = require("../../../Core/Define/ConfigQuery/QuestRefMapBlockConfigByQuestId");
+RecallConfigByRecallId_1 = require("../../../Core/Define/ConfigQuery/RecallConfigByRecallId");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 VideoResUpdate_1 = require("../../../Launcher/DiffPatch/Update/VideoResUpdate");
 PackSelectionTables_1 = require("../../../Launcher/Update/ResourceDiffUpdate/Config/PackSelectionTables");
 ResourceUpdateManager_1 = require("../../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+LocalStorage_1 = require("../../Common/LocalStorage");
+LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
 TimeUtil_1 = require("../../Common/TimeUtil");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
@@ -42,12 +49,13 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         this.KeyIncludeSubPackageList = [];
         this.HaveTipsOutOfSpaceList = [];
         this.FB0 = void 0;
+        this.E2y = new Map;
         this.QFm = !1;
-        this.OnDownloadFinish = (e, r) =>
+        this.OnDownloadFinish = (e, o) =>
         {
-            var o;
-            a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-OnDownloadFinish", ["state", e], ["updater", r.Name], ["downLoadingId", a]), a && (4 !== e ? (r.CalculateSizeInfo(), (o = r.ViewInfo?.NotEnoughSpace) && !UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.OpenView("SubPackageDownLoadFreeSpaceTipsView", a), 2 !== e && ControllerHolder_1.ControllerHolder.SubPackageController.StopSubPackageDownLoading(a), o || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || !UiManager_1.UiManager.IsViewOpen("LoginView") || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "在登录界面下载资源失败，原因不为空间不足，且没有打开其他确认框，打开保底确认框"), ControllerHolder_1.ControllerHolder.SubPackageController.ShowDownloadSubPackageNetFailedConfirm(a))) : (ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageDownLoadLogEvent(a, 2, r); a === SubPackageDefine_1.KEY_SUBPACKAGE_ID && ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageKeySubPackageLogEvent(r.SpendTime, 2), ControllerHolder_1.ControllerHolder.SubPackageController.DownLoadFinish()))
+            var a;
+            r = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-OnDownloadFinish", ["state", e], ["updater", o.Name], ["downLoadingId", r]), r && (4 !== e ? (o.CalculateSizeInfo(), (a = o.ViewInfo?.NotEnoughSpace) && !UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.OpenView("SubPackageDownLoadFreeSpaceTipsView", r), 2 !== e && ControllerHolder_1.ControllerHolder.SubPackageController.StopSubPackageDownLoading(r), a || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || !UiManager_1.UiManager.IsViewOpen("LoginView") || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "在登录界面下载资源失败，原因不为空间不足，且没有打开其他确认框，打开保底确认框"), ControllerHolder_1.ControllerHolder.SubPackageController.ShowDownloadSubPackageNetFailedConfirm(r))) : (ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageDownLoadLogEvent(r, 2, o); r === SubPackageDefine_1.KEY_SUBPACKAGE_ID && ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageKeySubPackageLogEvent(o.SpendTime, 2), ControllerHolder_1.ControllerHolder.SubPackageController.DownLoadFinish()))
         };
         this.kso = void 0;
         this.CSf = 0
@@ -56,23 +64,24 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     {
         this.KeyIncludeSubPackageList = [];
         this.HaveTipsOutOfSpaceList = [];
-        for (const r of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? [])
+        for (const o of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? [])
         {
-            if (this.VFm.set(r.Id, 4); 1 === r.Type && (this.KeyPackageStateId = r.Id); 2 === r.Type)
+            if (this.VFm.set(o.Id, 4); 1 === o.Type && (this.KeyPackageStateId = o.Id); 2 === o.Type)
             {
-                this.HFm.set(r.Id, r.Area);
-                for (const o of r.Area) this.XXm.set(o, r.Id)
+                this.HFm.set(o.Id, o.Area);
+                for (const a of o.Area) this.XXm.set(a, o.Id)
             }
-            if (3 === r.Type)
+            if (3 === o.Type)
             {
                 var e = [];
-                for (const a of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(r.BelongBranch) ?? []) e.push(a.CgId);
-                this.$Fm.set(r.Id, e)
+                for (const r of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(o.BelongBranch) ?? []) e.push(r.CgId);
+                this.$Fm.set(o.Id, e)
             }
         }
         return this.KeyPackageState = 4;
         this.DownLoadingSubPackageId = 0;
-        this.SubPackageDownLoadList = [], !(this.QFm = !1)
+        this.SubPackageDownLoadList = [];
+        this.E2y.clear(), !(this.QFm = !1)
     }
     async InitSubPackageDownLoadItemUpdater()
     {
@@ -81,40 +90,40 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "Start InitSubPackageDownLoadItemUpdater");
             this.GTf();
             this.QFm = !0;
-            var a = [];
+            var r = [];
             e = [];
             t = [];
-            for (const g of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? [])
+            for (const c of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? [])
             {
-                var n = g.Id;
-                let r = [];
-                if (this.jFm.has(n)) return void(r = this.jFm.get(n));
-                let o = !1;
+                var n = c.Id;
+                let o = [];
+                if (this.jFm.has(n)) return void(o = this.jFm.get(n));
+                let a = !1;
                 var i = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(n);
                 switch (i.Type)
                 {
                     case 1:
                         break;
                     case 2:
-                        r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateMapBlockUpdater(n.toString(), i.Area, n));
-                        this.jFm.set(n, r);
-                        for (const c of i.Area)
-                            if (e.includes(c))
+                        o.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateMapBlockUpdater(n.toString(), i.Area, n));
+                        this.jFm.set(n, o);
+                        for (const d of i.Area)
+                            if (e.includes(d))
                             {
-                                o = !0;
+                                a = !0;
                                 break
                             } break;
                     case 3:
                         if (VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo())
                         {
                             var s = [];
-                            for (const l of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(i.BelongBranch) ?? []) t.includes(l.CgId) || s.push(l.CgId);
-                            s.length <= 0 && (o = !0), r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 6, s));
-                            this.jFm.set(n, r)
+                            for (const f of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(i.BelongBranch) ?? []) t.includes(f.CgId) || s.push(f.CgId);
+                            s.length <= 0 && (a = !0), o.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 6, s));
+                            this.jFm.set(n, o)
                         }
                         break;
                     case 4:
-                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(); 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 3, [])) : r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 4, [])); this.jFm.set(n, r));
+                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(); 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? o.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 3, [])) : o.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 4, [])); this.jFm.set(n, o));
                         break;
                     default:
                         return
@@ -123,17 +132,17 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
                 else
                 {
                     let e = !0;
-                    for (const f of r) f.AddOnDownloadFinish(e =>
+                    for (const g of o) g.AddOnDownloadFinish(e =>
                     {
-                        this.OnDownloadFinish(e, f)
-                    }), f.IsCompleteDownloaded() || (e = !1);
-                    var u = o || e ? 5 : 4;
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-InitSubPackageDownLoadItemUpdater", ["Id", i?.Id], ["isFinish", e], ["isKeyHave", o], ["state", u]);
-                    2 === i.Type && (e || o) && a.push(...i.Area);
-                    this.SetSubPackageDownLoadItemStateMap(n, u), o && this.KeyIncludeSubPackageList.push(i.Id)
+                        this.OnDownloadFinish(e, g)
+                    }), g.IsCompleteDownloaded() || (e = !1);
+                    var l = a || e ? 5 : 4;
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-InitSubPackageDownLoadItemUpdater", ["Id", i?.Id], ["isFinish", e], ["isKeyHave", a], ["state", l]);
+                    2 === i.Type && (e || a) && r.push(...i.Area);
+                    this.SetSubPackageDownLoadItemStateMap(n, l), a && this.KeyIncludeSubPackageList.push(i.Id)
                 }
             }
-            ControllerHolder_1.ControllerHolder.SubPackageController.SceneBlockSplitClientLoginPush(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "Finish InitSubPackageDownLoadItemUpdater")
+            ControllerHolder_1.ControllerHolder.SubPackageController.SceneBlockSplitClientLoginPush(r), await this.RefreshRecallDynamicItemsByStorage(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "Finish InitSubPackageDownLoadItemUpdater")
         }
     }
     GTf()
@@ -144,52 +153,54 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     async InitGameCoreUpdater()
     {
         var e = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateCoreUpdaters();
-        let r = !0;
-        for (const o of e) o.AddOnDownloadFinish(e =>
+        let o = !0;
+        for (const a of e) a.AddOnDownloadFinish(e =>
         {
-            this.OnDownloadFinish(e, o)
-        }), o.IsCompleteDownloaded() || (r = !1);
+            this.OnDownloadFinish(e, a)
+        }), a.IsCompleteDownloaded() || (o = !1);
         this.jFm.set(SubPackageDefine_1.KEY_SUBPACKAGE_ID, e);
-        this.KeyPackageState = r ? 5 : 4;
+        this.KeyPackageState = o ? 5 : 4;
         this.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID; this.KeyPackageState)
     }
     GetSubPackageDownLoadItemUpdater(e)
     {
-        var r = this.jFm.get(e);
-        return r || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "获取分包下载器失败", ["id", e]), [])
+        var o = this.jFm.get(e);
+        return o || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "获取分包下载器失败", ["id", e]), [])
     }
-    GetSubPackageDownLoadItemStateById(r)
+    GetSubPackageDownLoadItemStateById(o)
     {
-        let o = this.VFm.get(r);
-        if (!o)
+        let a = this.VFm.get(o);
+        if (!a)
         {
-            var a = this.GetSubPackageDownLoadItemUpdater(r);
-            if (!a || a.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "获取分包下载状态失败", ["id", r]), 4;
+            var r = this.GetSubPackageDownLoadItemUpdater(o);
+            if (!r || r.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "获取分包下载状态失败", ["id", o]), 4;
             let e = !0;
-            for (const t of a)
+            for (const t of r)
                 if (t.ViewInfo.SavedSize !== t.ViewInfo.TotalSize)
                 {
                     e = !1;
                     break
-                } o = e ? 5 : 4;
-            this.SetSubPackageDownLoadItemStateMap(r, o)
+                } a = e ? 5 : 4;
+            this.SetSubPackageDownLoadItemStateMap(o, a)
         }
-        return o
+        return a
     }
     GetSubPackageDownLoadVersionStateById(e)
     {
-        let r = !0;
-        o = !1;
-        a = !1;
-        for (const n of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(e) ?? [])
+        var o = (ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(e) ?? []).map(e => e.Id);
+        o.push(...this.GetDynamicRecallItemsByVersion(e));
+        let a = !0;
+        r = !1;
+        t = !1;
+        for (const i of o)
         {
-            var t = this.VFm.get(n.Id);
-            if (1 === t) return 1;
-            r = r && 5 === t;
-            o = o || 2 === t;
-            a = !o && (a || 3 === t)
+            var n = this.VFm.get(i);
+            if (1 === n) return 1;
+            a = a && 5 === n;
+            r = r || 2 === n;
+            t = !r && (t || 3 === n)
         }
-        return r ? 5 : o ? 2 : a ? 3 : 4
+        return a ? 5 : r ? 2 : t ? 3 : 4
     }
     GetVersionShowArrowByType(e)
     {
@@ -215,75 +226,75 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     {
         var e = this.GetSubPackageDownLoadItemUpdater(SubPackageDefine_1.KEY_SUBPACKAGE_ID);
         if (e)
-            for (const r of e)
-                if (0 < r.ViewInfo.DownloadSpeed) return r.ViewInfo.FileName;
+            for (const o of e)
+                if (0 < o.ViewInfo.DownloadSpeed) return o.ViewInfo.FileName;
         return ""
     }
     GetKeySubPackageData()
     {
         var e = [];
-        r = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
-        r = (r.Type = 2, e.push(r), ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadVersionByType(2) ?? []);
-        for (const a of r)
+        o = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
+        o = (o.Type = 2, e.push(o), [...ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadVersionByType(2) ?? []].sort((e, o) => o.SortId - e.SortId));
+        for (const r of o)
         {
-            var o = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
-            o.VersionId = a.Version, e.push(o)
+            var a = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
+            a.VersionId = r.Version, e.push(a)
         }
         return e
     }
     GetExpendSubPackageData()
     {
         var e = [];
-        r = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
-        r = (r.Type = 3, e.push(r), ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadVersionByType(3) ?? []);
-        for (const a of r)
+        o = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
+        o = (o.Type = 3, e.push(o), [...ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadVersionByType(3) ?? []].sort((e, o) => o.SortId - e.SortId));
+        for (const r of o)
         {
-            var o = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
-            o.VersionId = a.Version, e.push(o)
+            var a = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
+            a.VersionId = r.Version, e.push(a)
         }
         return e
     }
-    SetSubPackageDownLoadItemStateMap(e, r)
+    SetSubPackageDownLoadItemStateMap(e, o)
     {
-        e && (this.VFm.set(e, r); e === this.KeyPackageStateId && (this.KeyPackageState = r); 1 === r && (this.DownLoadingSubPackageId = e); 2 === r) && (this.PauseSubPackageId = e)
+        e && (this.VFm.set(e, o); e === this.KeyPackageStateId && (this.KeyPackageState = o); 1 === o && (this.DownLoadingSubPackageId = e); 2 === o) && (this.PauseSubPackageId = e)
     }
     GetSubPackageSpace(e)
     {
         e = this.GetSubPackageDownLoadItemUpdater(e);
         if (!e) return BigInt(0);
-        let r = BigInt(0);
-        for (const o of e) r += o.ViewInfo.TotalSize;
-        return r
+        let o = BigInt(0);
+        for (const a of e) o += a.ViewInfo.TotalSize;
+        return o
     }
     GetSubPackageCurrentTotalSpace(e)
     {
         e = this.GetSubPackageDownLoadItemUpdater(e);
         if (!e) return BigInt(0);
-        let r = BigInt(0);
-        for (const o of e) r += o.ViewInfo.TotalProgress;
-        return r
+        let o = BigInt(0);
+        for (const a of e) o += a.ViewInfo.TotalProgress;
+        return o
     }
     GetSubPackageHaveDownLoadSpace(e)
     {
-        var r = this.GetSubPackageDownLoadItemUpdater(e);
-        if (!r) return BigInt(0);
-        let o = BigInt(0);
+        var o = this.GetSubPackageDownLoadItemUpdater(e);
+        if (!o) return BigInt(0);
+        let a = BigInt(0);
         if (5 === this.GetSubPackageDownLoadItemStateById(e))
-            for (const a of r) o += a.ViewInfo.SavedSize;
+            for (const r of o) a += r.ViewInfo.SavedSize;
         else
-            for (const t of r) o += t.ViewInfo.SavedSize, Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "获取SubPackage对应包已下载大小", ["id", e], ["TotalSize", t.ViewInfo.TotalSize], ["SavedSize", t.ViewInfo.SavedSize], ["updater", t.Name]);
-        return o
+            for (const t of o) a += t.ViewInfo.SavedSize, Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "获取SubPackage对应包已下载大小", ["id", e], ["TotalSize", t.ViewInfo.TotalSize], ["SavedSize", t.ViewInfo.SavedSize], ["updater", t.Name]);
+        return a
     }
     GetSubPackageCurrentHaveDownLoadSpace(e)
     {
-        var r = this.GetSubPackageDownLoadItemUpdater(e);
-        if (!r) return BigInt(0);
-        let o = BigInt(0);
+        var o = this.GetSubPackageDownLoadItemUpdater(e);
+        if (!o) return BigInt(0);
+        let a = BigInt(0);
         if (5 === this.GetSubPackageDownLoadItemStateById(e))
-            for (const a of r) o += a.ViewInfo.CurProgress;
+            for (const r of o) a += r.ViewInfo.CurProgress;
         else
-            for (const t of r) o += t.ViewInfo.CurProgress;
-        return o
+            for (const t of o) a += t.ViewInfo.CurProgress;
+        return a
     }
     GetSubPackageCanClearSpace()
     {
@@ -295,9 +306,9 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         if (!this.DownLoadingSubPackageId) return BigInt(0);
         var e = this.GetSubPackageDownLoadItemUpdater(this.DownLoadingSubPackageId);
         if (!e) return BigInt(0);
-        let r = BigInt(0);
-        for (const o of e) r += o.ViewInfo.DownloadSpeed;
-        return r
+        let o = BigInt(0);
+        for (const a of e) o += a.ViewInfo.DownloadSpeed;
+        return o
     }
     ByteConverter(e)
     {
@@ -319,68 +330,322 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     CheckGuideQuestNeedDownLoad()
     {
         var e = [];
-        for (const o of this.FB0 ?? (this.FB0 = GuideDownLoadQuestAll_1.configGuideDownLoadQuestAll.GetConfigList() ?? []))
+        for (const a of this.FB0 ?? (this.FB0 = GuideDownLoadQuestAll_1.configGuideDownLoadQuestAll.GetConfigList() ?? []))
         {
-            var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(o.QuestId);
-            if (3 !== r && 2 !== r)
-                for (const a of o.SubPackageList) 4 !== this.GetSubPackageDownLoadItemStateById(a) || e.includes(a) || e.push(a)
+            var o = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(a.QuestId);
+            if (3 !== o && 2 !== o)
+                for (const r of a.SubPackageList) 4 !== this.GetSubPackageDownLoadItemStateById(r) || e.includes(r) || e.push(r)
         }
         return [0 < e.length, e]
     }
+    GetQuestsRefResource(e)
+    {
+        var o = new Set;
+        a = new Set;
+        r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+        t = ModelManager_1.ModelManager.QuestResourceModel;
+        for (const i of e)
+        {
+            for (const s of t.GetQuestRefPakNames(i, r)) o.add(s);
+            var n = QuestRefMapBlockConfigByQuestId_1.configQuestRefMapBlockConfigByQuestId.GetConfig(i);
+            if (n)
+                for (const l of n.MapBlockId) a.add(l)
+        }
+        return {
+            VideoPakNames: Array.from(o),
+            MapBlockIds: Array.from(a)
+        }
+    }
+    GetQuestsRefResourceSize(e)
+    {
+        var o,
+        {
+            VideoPakNames: e,
+            MapBlockIds: a
+        } = this.GetQuestsRefResource(e);
+        let r = BigInt(0);
+        0 < e.length && ([, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(e), r += e - o);
+        var t = ModelManager_1.ModelManager.ResourceManagerModel.MapBlockIdToPackName;
+        n = new Set;
+        for (const c of a)
+        {
+            var i = t.get(c);
+            i && n.add(i)
+        }
+        for (const d of n)
+        {
+            var [, s, l] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetResourceDownloadStatus(d);
+            r += l - s
+        }
+        return r
+    }
+    CheckAndDownLoadRecallResource(e)
+    {
+        var o, a;
+        r = this.GetRecallResourceSize(e);
+        return r <= BigInt(0) ? this.PrM(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备但地块需重登，弹重启确认框", ["recallId", e]); this.OpenBlockNeedReLoginConfirm(), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备", ["recallId", e]), !0) : (o = (Number(r) / GB_BYTES).toFixed(2), (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(558)).FunctionMap.set(1, () =>
+        {
+            ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+        }), a.FunctionMap.set(2, () =>
+        {
+            this.DownLoadRecallResource(e)
+        }); a.SetTextArgs(o), ControllerHolder_1.ControllerHolder.SubPackageController.ReportRecallDownLoadDialogLogEvent(e, r), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a), !1)
+    }
+    PrM(e)
+    {
+        if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
+        {
+            e = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(e);
+            if (e)
+            {
+                for (const o of e.RecallQuests.values() ?? [])
+                    for (const a of QuestReachableBlockByQuestId_1.configQuestReachableBlockByQuestId.GetConfig(o)?.ReachableBlockIds ?? [])
+                        if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(a)) return !0;
+                for (const r of e.BlockList)
+                    if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(r)) return !0
+            }
+        }
+        return !1
+    }
+    async DownLoadRecallResource(e)
+    {
+        var o = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(e);
+        if (o)
+        {
+            this.RecordRecallProtectedId(e);
+            var a = o.RecallQuests.values() ?? [];
+            r = [];
+            t = new Set;
+            n = ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit();
+            for (const l of a)
+                if (n)
+                    for (const c of QuestReachableBlockByQuestId_1.configQuestReachableBlockByQuestId.GetConfig(l)?.ReachableBlockIds ?? [])
+                    {
+                        var i = this.XXm.get(c);
+                        i && t.add(i)
+                    }
+            if (n)
+                for (const d of o.BlockList)
+                {
+                    var s = this.XXm.get(d);
+                    s && t.add(s)
+                }
+            r.push(...t);
+            a = (await this.brM(e, !0))["dynamicId"];
+            a && !this.GetSubPackageDownLoadItemUpdater(a)[0]?.IsCompleteDownloaded() && r.push(a), 0 < r.length && (await ControllerHolder_1.ControllerHolder.SubPackageController.PushSubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState)
+        }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "找不到回顾配置", ["recallId", e])
+    }
+    DrM(e)
+    {
+        var o = new Set;
+        for (const r of e.RecallQuests.values() ?? [])
+        {
+            var [, a] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetQuestRefRes(r);
+            for (const t of a) o.add(t)
+        }
+        return o
+    }
+    async brM(e, o)
+    {
+        var a = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(e);
+        if (!a) return {
+            dynamicId: void 0,
+            cleared: !1
+        };
+        var r = this.DrM(a);
+        if (!VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() || r.size <= 0) return {
+            dynamicId: void 0,
+            cleared: !1
+        };
+        var t = (0, SubPackageDefine_1.getDynamicRecallId)(e);
+        a = a.VideoDownLoadVersion;
+        this.jFm.has(t) && (ControllerHolder_1.ControllerHolder.SubPackageController.CancelSubPackageDownLoading(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SubPackageDownLoad", 5, "清理重复调用产生的旧回顾视频动态条目", ["recallId", e], ["dynamicId", t]);
+        const n = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(t.toString(), t, 6, [...r], !0);
+        var i = n.IsCompleteDownloaded();
+        return !o && !i && n.ViewInfo.SavedSize <= BigInt(0) ? (n.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾视频资源已被清理，跳过重建", ["recallId", e], ["dynamicId", t]),
+        {
+            dynamicId: void 0,
+            cleared: !0
+        }) : (n.AddOnDownloadFinish(e =>
+        {
+            this.OnDownloadFinish(e, n)
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, o ? "新建回顾视频动态下载条目" : "重建回顾视频动态下载条目", ["recallId", e], ["dynamicId", t], ["VideoDownLoadVersion", a], ["cgCount", r.size], ["isComplete", i]); this.jFm.set(t, [n]); this.E2y.has(a) || this.E2y.set(a, new Set); this.E2y.get(a).add(t); this.SetSubPackageDownLoadItemStateMap(t, i ? 5 : 4),
+        {
+            dynamicId: t,
+            cleared: !1
+        })
+    }
+    GetDynamicRecallItemsByVersion(e)
+    {
+        e = this.E2y.get(e);
+        return e ? [...e] : []
+    }
+    HasDynamicRecallItem()
+    {
+        for (const e of this.E2y.values())
+            if (0 < e.size) return !0;
+        return !1
+    }
+    GetDynamicRecallTotalSize()
+    {
+        let e = BigInt(0);
+        for (const o of this.E2y.values())
+            for (const a of o) e += this.GetSubPackageSpace(a);
+        return e
+    }
+    GetRecallResourceSize(e)
+    {
+        var o = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(e);
+        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "找不到回顾配置", ["recallId", e]), BigInt(0);
+        var e = o.RecallQuests.values() ?? [];
+        a = ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit();
+        r = new Set;
+        t = new Set;
+        n = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+        i = ModelManager_1.ModelManager.QuestResourceModel;
+        s = ModelManager_1.ModelManager.ResourceManagerModel.MapBlockIdToPackName;
+        for (const u of e)
+        {
+            for (const _ of i.GetQuestRefPakNames(u, n)) r.add(_);
+            if (a)
+                for (const h of QuestReachableBlockByQuestId_1.configQuestReachableBlockByQuestId.GetConfig(u)?.ReachableBlockIds ?? [])
+                {
+                    var l = s.get(h);
+                    l && t.add(l)
+                }
+        }
+        if (a)
+            for (const S of o.BlockList)
+            {
+                var c = s.get(S);
+                c && t.add(c)
+            }
+        let d = BigInt(0);
+        0 < r.size && ([, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...r]), d += e - o);
+        for (const L of t)
+        {
+            var [, f, g] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetResourceDownloadStatus(L);
+            d += g - f
+        }
+        return d
+    }
+    RecordRecallProtectedId(e)
+    {
+        var o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds) ?? new Set;
+        o.has(e) || (o.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "记录受保护回顾资源recallId", ["recallId", e], ["protectedIds", [...o]]))
+    }
+    RemoveRecallProtectedId(e)
+    {
+        var o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds);
+        o && o.has(e) && (o.delete(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds, o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SubPackageDownLoad", 5, "移除受保护回顾资源recallId", ["recallId", e], ["protectedIds", [...o]])
+    }
+    ArM(e)
+    {
+        for (const o of this.E2y.values()) o.delete(e);
+        this.jFm.delete(e);
+        this.VFm.delete(e)
+    }
+    async RefreshRecallDynamicItemsByStorage()
+    {
+        if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo())
+        {
+            var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds);
+            if (e && !(e.size <= 0))
+            {
+                var o = [];
+                a = [];
+                for (const n of [...e])
+                {
+                    var
+                    {
+                        dynamicId: r,
+                        cleared: t
+                    } = await this.brM(n, !1);
+                    r ? o.push(n) : t && (this.ArM((0, SubPackageDefine_1.getDynamicRecallId)(n)); this.RemoveRecallProtectedId(n), a.push(n))
+                }
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "按本地持久集合刷新回顾视频动态条目", ["rebuilt", o], ["removed", a]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority)
+            }
+        }
+    }
+    GetRecallProtectedQuestIds()
+    {
+        var e = new Set;
+        o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds);
+        if (o && !(o.size <= 0))
+        {
+            for (const n of o)
+            {
+                var a = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(n);
+                if (a)
+                {
+                    var r = a.RecallQuests;
+                    for (const i of a.QuestIds ?? [])
+                    {
+                        var t = r.get(i);
+                        t && e.add(t)
+                    }
+                }
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SubPackageDownLoad", 5, "受保护回顾配置缺失", ["recallId", n])
+            }
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "受保护回顾资源关联任务", ["protectedIds", [...o]], ["protectedQuestIds", [...e]])
+        }
+        return e
+    }
     NeedShowBattleViewButton()
     {
-        return !!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (0 !== this.DownLoadingSubPackageId || 0 !== this.PauseSubPackageId || this.CheckGuideQuestNeedDownLoad()[0])
+        return 0 !== this.DownLoadingSubPackageId || 0 !== this.PauseSubPackageId || !!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && this.CheckGuideQuestNeedDownLoad()[0]
     }
     DownLoadPercentage()
     {
         let e = BigInt(0);
-        r = BigInt(0);
-        return this.DownLoadingSubPackageId ? (e += this.GetSubPackageHaveDownLoadSpace(this.DownLoadingSubPackageId), r += this.GetSubPackageSpace(this.DownLoadingSubPackageId), [Number(e) / Number(r), 1]) : (this.PauseSubPackageId && (e += this.GetSubPackageHaveDownLoadSpace(this.PauseSubPackageId), r += this.GetSubPackageSpace(this.PauseSubPackageId)), [Number(e) / Number(r), 2])
+        o = BigInt(0);
+        return this.DownLoadingSubPackageId ? (e += this.GetSubPackageHaveDownLoadSpace(this.DownLoadingSubPackageId), o += this.GetSubPackageSpace(this.DownLoadingSubPackageId), [Number(e) / Number(o), 1]) : (this.PauseSubPackageId && (e += this.GetSubPackageHaveDownLoadSpace(this.PauseSubPackageId), o += this.GetSubPackageSpace(this.PauseSubPackageId)), [Number(e) / Number(o), 2])
     }
     OpenSubPackageDownLoadConfirm(e, n, i, s)
     {
-        var r;
-        s && 0 < s && this.CSf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "分包下载确认框CD时间未到") : (this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399)).FunctionMap.set(1, () =>
+        var o;
+        s && 0 < s && this.CSf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "分包下载确认框CD时间未到") : (this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399)).FunctionMap.set(1, () =>
         {
             this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
-        }), r.FunctionMap.set(2, () =>
+        }), o.FunctionMap.set(2, () =>
         {
             this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0);
             var e;
-            r = [];
+            o = [];
             if (i)
-                for (var [o, a] of this.VFm) 5 !== a && ((a = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(o)) && 2 === a.Type) && r.push(o);
+                for (var [a, r] of this.VFm) 5 === r || (0, SubPackageDefine_1.isDynamicRecallId)(a) || (r = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a)) && 2 === r.Type && o.push(a);
             else if (n)
-                for (const t of n) t <= 0 || (e = this.GetBlockBelongToSubPackage(t), r.push(e));
-            ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
-        }); r.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
+                for (const t of n) t <= 0 || (e = this.GetBlockBelongToSubPackage(t), o.push(e));
+            ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(o), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
+        }); o.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o))
     }
     GetBlockBelongToSubPackage(e)
     {
-        for (var [r, o] of this.HFm)
-            if (o.includes(e)) return r;
+        for (var [o, a] of this.HFm)
+            if (a.includes(e)) return o;
         return 0
     }
     GetBlockBelongToBlockGroup(e)
     {
-        var r = this.XXm.get(e);
-        if (r)
+        var o = this.XXm.get(e);
+        if (o)
         {
-            r = this.HFm.get(r);
-            if (r) return r
+            o = this.HFm.get(o);
+            if (o) return o
         }
         return [e]
     }
     GetVideoBelongToSubPackage(e)
     {
-        for (var [r, o] of this.$Fm)
-            if (o.includes(e)) return r;
+        for (var [o, a] of this.$Fm)
+            if (a.includes(e)) return o;
         return 0
     }
     CheckAdventureTeleportHaveSubPackage(e)
     {
-        var r, o;
-        return !ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() || !e || !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) || (o = Vector_1.Vector.Create(e.BornPosition[0], e.BornPosition[1], e.BornPosition[2]), (r = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetMapBlockFromPosition(e.MapConfigId, o)) < 0) || ([e, o] = ControllerHolder_1.ControllerHolder.ResourceManagerController.IsBlockResourceDownloaded(e.MapConfigId, o), e ? !o || (this.OpenBlockNeedReLoginConfirm(), !1) : (this.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_CommonLock_Confirm", [r]), !1))
+        var o, a;
+        return !ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() || !e || !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) || (a = Vector_1.Vector.Create(e.BornPosition[0], e.BornPosition[1], e.BornPosition[2]), (o = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetMapBlockFromPosition(e.MapConfigId, a)) < 0) || ([e, a] = ControllerHolder_1.ControllerHolder.ResourceManagerController.IsBlockResourceDownloaded(e.MapConfigId, a), e ? !a || (this.OpenBlockNeedReLoginConfirm(), !1) : (this.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_CommonLock_Confirm", [o]), !1))
     }
     CheckActivityTeleportHaveSubPackage(e)
     {
@@ -388,34 +653,35 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         {
             e = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(e);
             if (e)
-                for (const o of e.DownLoadSubPackageList)
+                for (const a of e.DownLoadSubPackageList)
                 {
-                    if (5 !== this.GetSubPackageDownLoadItemStateById(o)) return !1;
-                    var r = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(o);
-                    if (r)
-                        for (const a of r.Area)
-                            if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(a)) return this.OpenBlockNeedReLoginConfirm(), !1
+                    if (5 !== this.GetSubPackageDownLoadItemStateById(a)) return !1;
+                    var o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a);
+                    if (o)
+                        for (const r of o.Area)
+                            if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(r)) return this.OpenBlockNeedReLoginConfirm(), !1
                 }
         }
         return !0
     }
-    OpenSubPackageDownLoadConfirmBySubPackageIds(e, r)
+    OpenSubPackageDownLoadConfirmBySubPackageIds(e, o)
     {
-        var o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399);
-        o.FunctionMap.set(1, () =>
+        var a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399);
+        a.FunctionMap.set(1, () =>
         {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
-        }), o.FunctionMap.set(2, () =>
+        }), a.FunctionMap.set(2, () =>
         {
-            ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
+            ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(o), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
         });
-        o.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
+        a.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)
     }
     CheckOnlineHaveSubPackage()
     {
         if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
-            for (var [e, r] of this.VFm)
-                if (2 === ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e).Type && 5 !== r) return this.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_OnlineLock_Confirm", void 0, !0), !1;
+            for (var [e, o] of this.VFm)
+                if (!(0, SubPackageDefine_1.isDynamicRecallId)(e))
+                    if (2 === ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e).Type && 5 !== o) return this.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_OnlineLock_Confirm", void 0, !0), !1;
         return !0
     }
     CheckGenderHaveSubPackage()
@@ -423,62 +689,62 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return !0;
         this.UpdaterDownLoadSize();
         this.UpdaterFinishState();
-        var e, r, o;
-        a = [];
-        for ([e, r] of this.VFm) 5 !== r && ((o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e)) && 4 === o.Type) && a.push(e);
-        var t = a.length < 1;
-        return t || this.OpenSubPackageDownLoadConfirmByExpend("SubPackageDownLoad_GenderLock_Confirm", a), t
+        var e, o, a;
+        r = [];
+        for ([e, o] of this.VFm) 5 === o || (0, SubPackageDefine_1.isDynamicRecallId)(e) || (a = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e)) && 4 === a.Type && r.push(e);
+        var t = r.length < 1;
+        return t || this.OpenSubPackageDownLoadConfirmByExpend("SubPackageDownLoad_GenderLock_Confirm", r), t
     }
-    OpenSubPackageDownLoadConfirmByExpend(e, r)
+    OpenSubPackageDownLoadConfirmByExpend(e, o)
     {
-        var o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399);
-        o.FunctionMap.set(1, () =>
+        var a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399);
+        a.FunctionMap.set(1, () =>
         {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
-        }), o.FunctionMap.set(2, () =>
+        }), a.FunctionMap.set(2, () =>
         {
-            ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
+            ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(o), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
         });
-        o.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
+        a.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)
     }
     OpenSubPackageByQuest(e)
     {
-        var [e, r] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetQuestRefRes(e);
-        o = [];
+        var [e, o] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetQuestRefRes(e);
+        a = [];
         for (const n of e)
         {
-            var a = this.GetBlockBelongToSubPackage(n);
-            0 < a && !o.includes(a) && o.push(a)
+            var r = this.GetBlockBelongToSubPackage(n);
+            0 < r && !a.includes(r) && a.push(r)
         }
-        for (const i of r)
+        for (const i of o)
         {
             var t = this.GetVideoBelongToSubPackage(i);
-            0 < t && !o.includes(t) && o.push(t)
+            0 < t && !a.includes(t) && a.push(t)
         }
-        return ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(o), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload"), !0
+        return ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(a), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload"), !0
     }
     HaveNotEnoughSpace(e)
     {
-        for (const r of this.GetSubPackageDownLoadItemUpdater(e) ?? [])
-            if (r.CalculateSizeInfo(), r.ViewInfo?.NotEnoughSpace) return !0;
+        for (const o of this.GetSubPackageDownLoadItemUpdater(e) ?? [])
+            if (o.CalculateSizeInfo(), o.ViewInfo?.NotEnoughSpace) return !0;
         return !1
     }
     UpdaterDownLoadSize()
     {
         for (var [, e] of this.jFm)
-            for (const r of e) r.CalculateSizeInfo()
+            for (const o of e) o.CalculateSizeInfo()
     }
     UpdaterFinishState()
     {
-        for (var [r, o] of this.jFm)
+        for (var [o, a] of this.jFm)
         {
             let e = !0;
-            for (const a of o)
-                if (!a.IsCompleteDownloaded())
+            for (const r of a)
+                if (!r.IsCompleteDownloaded())
                 {
                     e = !1;
                     break
-                } e && this.SetSubPackageDownLoadItemStateMap(r, 5)
+                } e && this.SetSubPackageDownLoadItemStateMap(o, 5)
         }
     }
     OpenBlockNeedReLoginConfirm()
@@ -493,8 +759,8 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     {
         if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return [];
         var e = [];
-        const r = ResourceUpdateManager_1.ResourceDiffUpdaterManager.BlockModule.GetCoreBlockIds(ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context);
-        for (const o of PackSelectionTables_1.downLoadSubPackageTable.GetAll() ?? []) 2 !== o.Type || o.Area.some(e => r.has(e)) || e.push(o.Id);
+        const o = ResourceUpdateManager_1.ResourceDiffUpdaterManager.BlockModule.GetCoreBlockIds(ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context);
+        for (const a of PackSelectionTables_1.downLoadSubPackageTable.GetAll() ?? []) 2 !== a.Type || a.Area.some(e => o.has(e)) || e.push(a.Id);
         return e
     }
     GetCanCleanVideoSpace()
@@ -506,10 +772,10 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     GetAllCanClearSpace()
     {
         var e = this.GetCanCleanSceneIdList();
-        let r = BigInt(0);
-        for (const o of e) r += this.GetSubPackageHaveDownLoadSpace(o);
+        let o = BigInt(0);
+        for (const a of e) o += this.GetSubPackageHaveDownLoadSpace(a);
         e = this.GetCanCleanVideoSpace();
-        return r += e
+        return o += e
     }
     CheckSubPackageDownLoadBySubPackageId(e)
     {

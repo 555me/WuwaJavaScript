@@ -8,6 +8,7 @@ const AudioDefine_1 = require("../../Core/Audio/AudioDefine");
 Info_1 = require("../../Core/Common/Info");
 EffectEnvironment_1 = require("../../Core/Effect/EffectEnvironment");
 Platform_1 = require("../../Launcher/Platform/Platform");
+HotFixManager_1 = require("../../Launcher/Ui/HotFix/HotFixManager");
 EventDefine_1 = require("../Common/Event/EventDefine");
 EventSystem_1 = require("../Common/Event/EventSystem");
 LocalStorage_1 = require("../Common/LocalStorage");
@@ -30,6 +31,7 @@ var EFunction;
     e[e.DOLBYATOMS = 76] = "DOLBYATOMS";
     e[e.IMAGEQUALITY = 10] = "IMAGEQUALITY";
     e[e.DISPLAYMODE = 5] = "DISPLAYMODE";
+    e[e.RESOURCESTANDARD = 20070] = "RESOURCESTANDARD";
     e[e.RESOLUTION = 6] = "RESOLUTION";
     e[e.BRIGHTNESS = 7] = "BRIGHTNESS";
     e[e.HIGHESTFPS = 11] = "HIGHESTFPS";
@@ -149,6 +151,9 @@ var EFunction;
     e[e.EyeProtectionBrightness = 20214] = "EyeProtectionBrightness";
     e[e.EyeProtectionTexture = 20215] = "EyeProtectionTexture";
     e[e.AutoExposure = 20610] = "AutoExposure";
+    e[e.HarmonySuperResolution = 20301] = "HarmonySuperResolution";
+    e[e.HarmonyRayTracingBoost = 20302] = "HarmonyRayTracingBoost";
+    e[e.HarmonyRayTracingBoostAdvanced = 20303] = "HarmonyRayTracingBoostAdvanced";
     e[e.AdjustiveGamePadTrigger = 60210] = "AdjustiveGamePadTrigger";
     e[e.MotorMobileButtonCustom = 30201] = "MotorMobileButtonCustom";
     e[e.MotorIsDynamicJoystick = 30202] = "MotorIsDynamicJoystick";
@@ -235,6 +240,12 @@ displayMode = {
     GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.PcWindowMode,
     ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyDisplayMode(e),
     DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpDisplayMode()
+};
+resourceStandard = {
+    GameSettingId: EFunction.RESOURCESTANDARD,
+    GetCallbackOrGlobalKey: () => HotFixManager_1.HotFixManager.GetLocalResourceQualityTier() ?? 0,
+    ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyResourceStandard(e),
+    DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpResourceStandard()
 };
 resolution = {
     GameSettingId: EFunction.RESOLUTION,
@@ -1058,6 +1069,24 @@ motorDriftModel = {
     ApplyCallback: (e, t) => !0,
     DumpCallback: () => "[MotorDriftModel]same to getter"
 };
+harmonySuperResolution = {
+    GameSettingId: EFunction.HarmonySuperResolution,
+    GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.HarmonySuperResolution,
+    ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyHarmonySuperResolution(e),
+    DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpHarmonySuperResolution()
+};
+harmonyRayTracingBoost = {
+    GameSettingId: EFunction.HarmonyRayTracingBoost,
+    GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.HarmonyRayTracingBoost,
+    ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyHarmonyRayTracingBoost(e),
+    DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpHarmonyRayTracingBoost()
+};
+harmonyRayTracingBoostAdvanced = {
+    GameSettingId: EFunction.HarmonyRayTracingBoostAdvanced,
+    GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.HarmonyRayTracingBoostAdvanced,
+    ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyHarmonyRayTracingBoost(e),
+    DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpHarmonyRayTracingBoost()
+};
 exports.function2GameSettings = {
     [EFunction.MASTERVOLUMEFUNCTION]: masterVolume,
     [EFunction.VOICEVOLUMEFUNCTION]: voiceVolume,
@@ -1068,6 +1097,7 @@ exports.function2GameSettings = {
     [EFunction.BackendVolume]: backendVolume,
     [EFunction.IMAGEQUALITY]: imageQuality,
     [EFunction.DISPLAYMODE]: displayMode,
+    [EFunction.RESOURCESTANDARD]: resourceStandard,
     [EFunction.RESOLUTION]: resolution,
     [EFunction.BRIGHTNESS]: brightness,
     [EFunction.HIGHESTFPS]: highestFps,
@@ -1205,7 +1235,10 @@ exports.function2GameSettings = {
     [EFunction.PeakBrightness]: peakBrightness,
     [EFunction.LOADINGRANGESCALELEVEL]: loadingRangeScaleLevel,
     [EFunction.MotorFlyControlMode]: motorFlyControlMode,
-    [EFunction.AnisoLevel]: anisoLevel
+    [EFunction.AnisoLevel]: anisoLevel,
+    [EFunction.HarmonySuperResolution]: harmonySuperResolution,
+    [EFunction.HarmonyRayTracingBoost]: harmonyRayTracingBoost,
+    [EFunction.HarmonyRayTracingBoostAdvanced]: harmonyRayTracingBoostAdvanced
 };
 exports.WINDOWS_RESOLUTION_INDEX = 2;
 exports.NPC_DENSITY_THRESHOLD = 1;

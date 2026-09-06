@@ -49,6 +49,7 @@ UiResourceById_1 = require("../../../Core/Define/ConfigQuery/UiResourceById");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../Manager/ConfigManager");
+MapDefine_1 = require("./MapDefine");
 class MapConfig extends ConfigBase_1.ConfigBase
     {
         constructor()
@@ -68,8 +69,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
             this.Qy1 = new Map;
             this.o41 = new Map;
             this.n41 = [];
-            this.Tjv = new Map;
-            this.Rjv = new Map;
+            this.Jhy = new Map;
+            this.Zhy = new Map;
             this.fIC = new Set
         }
         OnInit()
@@ -98,13 +99,13 @@ class MapConfig extends ConfigBase_1.ConfigBase
             if (e)
             {
                 this.vSl = new Map;
-                for (const o of e) this.vSl.set(o.MarkId, o)
+                for (const n of e) this.vSl.set(n.MarkId, n)
             }
             e = DynamicMapMarkAll_1.configDynamicMapMarkAll.GetConfigList();
             if (e)
             {
                 this.MSl = new Map;
-                for (const n of e) this.MSl.set(n.MarkId, n)
+                for (const o of e) this.MSl.set(o.MarkId, o)
             }
             return this.SYa();
             this.zt1();
@@ -129,8 +130,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
             this.Qy1.clear();
             this.o41.clear();
             this.n41.length = 0;
-            this.Tjv.clear();
-            this.Rjv.clear();
+            this.Jhy.clear();
+            this.Zhy.clear();
             this.fIC.clear(), !0
         }
         SYa()
@@ -169,8 +170,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
                     this.o41.set(i.Id, i);
                     this.n41.push(i);
                     var r = new Set;
-                    for (const t of i.Area) this.Tjv.has(t) || this.Tjv.set(t, i.Id), r.add(t);
-                    this.Rjv.set(i.Id, r)
+                    for (const t of i.Area) this.Jhy.has(t) || this.Jhy.set(t, i.Id), r.add(t);
+                    this.Zhy.set(i.Id, r)
                 }
         }
         CIC()
@@ -187,7 +188,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
                     CountryId: e.CountryId,
                     MarkId: e.DeliveryMarkId,
                     MarkType: e.DeliveryMarkType,
-                    SortIndex: e.SortIndex
+                    SortIndex: e.SortIndex,
+                    MapConfigId: e.MapConfigId
                 };
                 this.vYa.set(e.AreaId, r);
                 let i = this.MYa.get(e.CountryId);
@@ -234,6 +236,53 @@ class MapConfig extends ConfigBase_1.ConfigBase
         get WorldMapNavigateCountryList()
         {
             return this.dfc
+        }
+        GetFullNavigateBundle()
+        {
+            var e = new MapDefine_1.WorldMapNavigateBundle;
+            return e.CountryList = this.dfc;
+            e.CountryMap = this.MYa;
+            e.AreaMap = this.vYa, e
+        }
+        BuildRecallFilteredNavigateBundle(e)
+        {
+            const r = new Set;
+            for (const y of e)
+            {
+                var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceMapConfigId(y);
+                void 0 !== i && r.add(i)
+            }
+            var t = new MapDefine_1.WorldMapNavigateBundle;
+            for (const f of this.dfc)
+            {
+                var a = f.NavigateCountry;
+                n = a.AreaNavigateList.filter(e => r.has(e.MapConfigId));
+                if (0 !== n.length)
+                {
+                    var o = {
+                        AreaNavigateList: n,
+                        StateMap: void 0
+                    };
+                    if (a.StateMap)
+                        for (var [M, u] of a.StateMap)
+                        {
+                            var s = u.AreaNavigateList.filter(e => r.has(e.MapConfigId));
+                            0 !== s.length && (o.StateMap ??= new Map, o.StateMap.set(M,
+                            {
+                                StateId: u.StateId,
+                                SortIndex: u.SortIndex,
+                                AreaNavigateList: s
+                            }))
+                        }
+                    t.CountryList.push(
+                    {
+                        CountryId: f.CountryId,
+                        NavigateCountry: o
+                    }), t.CountryMap.set(f.CountryId, o);
+                    for (const p of n) t.AreaMap.set(p.AreaId, p)
+                }
+            }
+            return t
         }
         GetTaskMarkConfig(e)
         {
@@ -320,12 +369,12 @@ class MapConfig extends ConfigBase_1.ConfigBase
                             }
                             GetSubMapConfigByAreaId(e)
                             {
-                                e = this.Tjv.get(e);
+                                e = this.Jhy.get(e);
                                 if (void 0 !== e) return this.o41.get(e)
                             }
                             IsAreaInSubMap(e, r)
                             {
-                                return this.Rjv.get(e)?.has(r) ?? !1
+                                return this.Zhy.get(e)?.has(r) ?? !1
                             }
                             GetCustomMarkConfig(e)
                             {

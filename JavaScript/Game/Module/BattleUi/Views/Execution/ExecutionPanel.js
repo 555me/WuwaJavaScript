@@ -44,7 +44,7 @@ class ExecutionPanel extends UiPanelBase_1.UiPanelBase
         this.Cat = () =>
         {
             var t;
-            this.sDe?.Valid ? (this.lat?.OnInputAction(), (t = this.sDe.Entity.GetComponent(133))?.IsPawnInteractive() && t.InteractPawn()) : (this.m$e(); this.sDe = void 0; this.Hide())
+            this.sDe?.Valid ? (this.lat?.OnInputAction(), (t = this.sDe.Entity.GetComponent(135))?.IsPawnInteractive() && t.InteractPawn()) : (this.m$e(); this.sDe = void 0; this.Hide())
         };
         this.gat = () =>
         {

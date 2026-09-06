@@ -56,7 +56,7 @@ class PlayerInputHandle
         {
             this.IsRecording = t
         };
-        this.qpy = []
+        this.itS = []
     }
     Initialize()
     {
@@ -94,11 +94,11 @@ class PlayerInputHandle
     InputAction(t, e, n)
     {
         var i;
-        this.mq1.IsActionEnable(t) && (i = n.KeyName.toString(); this.c$a(i)) && this.iCe(i) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 90, "Record:" + t + e), !this.m$a(t) || this.Opy(i) ? this.yF_(t, e) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e))
+        this.mq1.IsActionEnable(t) && (i = n.KeyName.toString(); this.c$a(i)) && this.iCe(i) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 90, "Record:" + t + e), !this.m$a(t) || this.rtS(i) ? this.yF_(t, e) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e))
     }
     InputAxis(t, e; n = !1)
     {
-        Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInTouch() || (this.tCe.CheckCombinationAxis(t) && this.eCe.CheckCombinationActionByAxisName(t) && !this.Fpy(t) ? Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, e) : (this.JQa.set(t, e), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e) : this.KWf(t, e, n))
+        Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInTouch() || (this.tCe.CheckCombinationAxis(t) && this.eCe.CheckCombinationActionByAxisName(t) && !this.otS(t) ? Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, e) : (this.JQa.set(t, e), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e) : this.KWf(t, e, n))
     }
     TouchBegin(t, e)
     {
@@ -143,7 +143,7 @@ class PlayerInputHandle
     d$a(t, e)
     {
         var n = this.mq1.GetCustomActionName(t);
-        if (n && this.c$a(t) && this.iCe(t) && (!e || !this.Opy(t)))
+        if (n && this.c$a(t) && this.iCe(t) && (!e || !this.rtS(t)))
             for (const i of n)
             {
                 if (!this.m$a(i) && e) return;
@@ -164,11 +164,11 @@ class PlayerInputHandle
     {
         return this.eCe.CheckCombinationAction(t)
     }
-    Opy(t)
+    rtS(t)
     {
         return this.eCe.GetBlockInputKeySet().has(t) || this.tCe.GetBlockInputKeySet().has(t)
     }
-    Fpy(t)
+    otS(t)
     {
         var e = this.eCe.GetBlockInputKeySet();
         n = this.tCe.GetBlockInputKeySet();
@@ -177,9 +177,9 @@ class PlayerInputHandle
             t = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t);
             if (t)
             {
-                this.qpy.length = 0;
-                t.GetKeyNameList(this.qpy);
-                for (const i of this.qpy)
+                this.itS.length = 0;
+                t.GetKeyNameList(this.itS);
+                for (const i of this.itS)
                     if (e.has(i) || n.has(i)) return !0
             }
         }

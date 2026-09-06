@@ -269,7 +269,7 @@ this.Info.Name]), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.GetOriginalActor(
         await Promise.all([this.lym();
 this.LoadScene()]);
         this.LoadScenePromise?.SetResult(void 0);
-        this.SceneLoaded && !this.SkipRemoveBlackScreen && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close"; this.Info.Name)
+        this.SceneLoaded && !this.SkipRemoveBlackScreen && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close"; this.Info.Name; this.GetBlackScreenStyleOnOpen())
     }
     async OnBeforeShowAsyncImplementImplement()
     {}
@@ -439,6 +439,18 @@ this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGa
     GetBlackScreenTypeOnShowViewLoadScene()
     {
         return "Start"
+    }
+    GetBlackScreenStyle()
+    {
+        return "Default"
+    }
+    GetBlackScreenStyleOnOpen()
+    {
+        return this.GetBlackScreenStyle()
+    }
+    GetBlackScreenStyleOnClose()
+    {
+        return this.GetBlackScreenStyle()
     }
     WillLoadScene()
     {

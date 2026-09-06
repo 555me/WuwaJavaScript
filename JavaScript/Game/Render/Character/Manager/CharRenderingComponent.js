@@ -323,7 +323,7 @@ this.GetOwner().GetName()]));
     {
         let t = RenderModuleController_1.RenderModuleController.IsGamePaused ? 0 : RenderModuleController_1.RenderModuleController.GlobalTimeDilation;
         var i;
-        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(194)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
+        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(197)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
     }
     GetInWater(e = 2)
     {

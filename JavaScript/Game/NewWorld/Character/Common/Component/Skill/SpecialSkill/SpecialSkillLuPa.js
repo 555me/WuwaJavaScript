@@ -40,7 +40,7 @@ class SpecialSkillLuPa extends SpecialSkillAimingBase_1.SpecialSkillAimingBase
     }
     DoOnTargetLocked(i, t)
     {
-        i.Entity.GetComponent(189).AddBuff(this.FSC,
+        i.Entity.GetComponent(192).AddBuff(this.FSC,
         {
             InstigatorId: this.EIe.GetCreatureDataId(),
             Reason: "露帕特殊技能瞄准目标加Buff",
@@ -49,7 +49,7 @@ class SpecialSkillLuPa extends SpecialSkillAimingBase_1.SpecialSkillAimingBase
     }
     DoOnTargetUnlocked(i, t)
     {
-        i.Valid && i.Entity.GetComponent(189)?.RemoveBuff(this.FSC, -1, "露帕特殊技能瞄准目标移除Buff"; this.hBa?.MNc)
+        i.Valid && i.Entity.GetComponent(192)?.RemoveBuff(this.FSC, -1, "露帕特殊技能瞄准目标移除Buff"; this.hBa?.MNc)
     }
 }
 exports.SpecialSkillLuPa = SpecialSkillLuPa;

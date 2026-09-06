@@ -10,6 +10,7 @@ LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 ItemController_1 = require("../../../../Item/ItemController");
 GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
@@ -28,7 +29,10 @@ class MotorDecalLinkView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Elp = void 0;
         this.DzC = () =>
         {
-            MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("GotoRewardView"), UiManager_1.UiManager.OpenView("MotorDecalLinkRewardView"; this.yil)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("GotoRewardView"), UiManager_1.UiManager.OpenView("MotorDecalLinkRewardView"; this.yil)
+            })
         }
     }
     OnRegisterComponent()

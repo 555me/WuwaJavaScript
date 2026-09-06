@@ -189,7 +189,7 @@ this.Umr]))
     static Zpc(e)
     {
         var t = this.Imr();
-        "NetWorkMaskView" !== e && (t && !this.Jpy ? (this.Jpy = !0, GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe")) : !t && this.Jpy && (this.Jpy = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe")))
+        "NetWorkMaskView" !== e && (t && !this.$tS ? (this.$tS = !0, GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe")) : !t && this.$tS && (this.$tS = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe")))
     }
     static Imr()
     {
@@ -201,7 +201,7 @@ this.Umr]))
     {
         InputManager.Umr.Clear();
         InputManager.SetAlwaysShowCursor(!1);
-        this.Jpy && (this.Jpy = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
+        this.$tS && (this.$tS = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
     }
     static SetAlwaysShowCursor(e)
     {
@@ -303,13 +303,22 @@ this.Umr]))
     {
         this.xPC !== t && (this.xPC = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnImmersiveInputStateChange, e, t))
     }
+    static AddDynamicShowMouseView(e)
+    {
+        var t = this.Umr.Add(e);
+        this.Zpc(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 116, "增加动态显示鼠标界面", ["ViewName", e], ["count", t])
+    }
+    static RemoveDynamicShowMouseView(e)
+    {
+        var t = this.Umr.Remove(e);
+        this.Zpc(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 116, "移除动态显示鼠标界面", ["ViewName", e], ["count", t])
+    }
 }
 exports.InputManager = InputManager, (_a = InputManager).ymr = 0;
 InputManager.Amr = !1;
 InputManager.Pmr = !1;
 InputManager.gU = !1;
-InputManager.Umr = new InputViewRecord_1.InputViewRecord;
-InputManager.Jpy = !1;
+InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.$tS = !1;
 InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord;
 InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord;
 InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer;

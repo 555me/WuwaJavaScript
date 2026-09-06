@@ -213,20 +213,20 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     {
         var i = this.BulletInfo;
         _ = i.AttackerActorComp;
-        t?.Valid ? (o ? e.FromUeTransform(t.ActorTransform) : (t = t.GetSocketTransform(i.SkillBoneName); e.SetRotation(t.GetRotation()); e.SetLocation(t.GetLocation()); e.SetScale3D(Vector_1.Vector.OneVectorProxy)), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(e.GetLocation()); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)) : (l && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "出生位置需要完全基于目标, 但是目标不存在", ["子弹ID", i.BulletRowName]), e.Reset(), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(_.ActorLocation); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)), l || o || e.SetRotation(_.ActorQuat)
+        t?.Valid ? (o ? e.FromUeTransform(t.ActorTransform) : (t = t.GetSocketTransform(i.SkillBoneName); e.SetRotation(t.GetRotation()); e.SetLocation(t.GetLocation()); e.SetScale3D(Vector_1.Vector.OneVectorProxy)), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(e.GetLocation()); this.IVo(t, !0); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)) : (l && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "出生位置需要完全基于目标, 但是目标不存在", ["子弹ID", i.BulletRowName]), e.Reset(), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(_.ActorLocation); this.IVo(t, !1); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)), l || o || e.SetRotation(_.ActorQuat)
     }
-    IVo(t)
+    IVo(t, e)
     {
-        var e = this.BulletInfo;
-        l = e.BulletDataMain.Base;
+        var l = this.BulletInfo;
+        o = l.BulletDataMain.Base;
         this.tVo = !1;
-        let o = l.BornDistLimit.Y;
-        o <= 0 && (o = MAX_CLAMPED_DIST);
-        var i;
-        _ = e.AttackerActorComp.ActorLocationProxy;
-        a = BulletPool_1.BulletPool.CreateVector();
-        r = (a.FromUeVector(t), Vector_1.Vector.Dist(a, _));
-        r > o ? (this.tVo = !0, a.SubtractionEqual(_), a.Normalize(), a.MultiplyEqual(o), a.Addition(_, t)) : (i = l.BornDistLimit.X, e.Target?.Valid ? r < i && (this.tVo = !0, a.SubtractionEqual(_), a.Normalize(), a.MultiplyEqual(i), a.Addition(_, t)) : 0 < (r = l.BornDistLimit.Z) && (this.tVo = !0, a.FromUeVector(e.AttackerActorComp.ActorForward), a.MultiplyEqual(r), a.Addition(_, t))), BulletPool_1.BulletPool.RecycleVector(a)
+        let i = o.BornDistLimit.Y;
+        i <= 0 && (i = MAX_CLAMPED_DIST);
+        var _;
+        a = l.AttackerActorComp.ActorLocationProxy;
+        r = BulletPool_1.BulletPool.CreateVector();
+        s = (r.FromUeVector(t), Vector_1.Vector.Dist(r, a));
+        s > i ? (this.tVo = !0, r.SubtractionEqual(a), r.Normalize(), r.MultiplyEqual(i), r.Addition(a, t)) : (_ = o.BornDistLimit.X, e ? s < _ && (this.tVo = !0, r.SubtractionEqual(a), r.Normalize(), r.MultiplyEqual(_), r.Addition(a, t)) : 0 < (e = o.BornDistLimit.Z) && (this.tVo = !0, r.FromUeVector(l.AttackerActorComp.ActorForward), r.MultiplyEqual(e), r.Addition(a, t))), BulletPool_1.BulletPool.RecycleVector(r)
     }
     lVo(t)
     {
@@ -317,6 +317,7 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
             case 5:
             case 8:
             case 9:
+            case 15:
             case 11:
             case 6:
             case 10:
@@ -405,7 +406,7 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
                     {
                         B.FromUeVector(c);
                         let t = 0;
-                        0 !== e && (t = h.Actor.CapsuleComponent.CapsuleHalfHeight * e), l && (m = h.Entity?.GetComponent(193)) && (t -= m.GetHeightAboveGround());
+                        0 !== e && (t = h.Actor.CapsuleComponent.CapsuleHalfHeight * e), l && (m = h.Entity?.GetComponent(196)) && (t -= m.GetHeightAboveGround());
                         var m = s.Target?.GetComponent(50);
                         M = BulletPool_1.BulletPool.CreateVector();
                         M.FromUeVector(m?.GravityUp ?? Vector_1.Vector.UpVectorProxy), M.MultiplyEqual(t), B.AdditionEqual(M), BulletPool_1.BulletPool.RecycleVector(M)
@@ -463,7 +464,7 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
                 v = BulletUtil_1.BulletUtil.GetTargetLocation(B, FNameUtil_1.FNameUtil.IsNothing(v) ? n.SkillBoneName : v, n);
                 if (v)
                 {
-                    B?.Valid && (0, RegisterComponent_1.isComponentInstance)(B, 3) ? (c.FromUeVector(v), 0 !== t && (c.Z += B.Actor.CapsuleComponent.CapsuleHalfHeight * t), e && (m = B.Entity?.GetComponent(193)) && (c.Z -= m.GetHeightAboveGround())) : c.FromUeVector(v);
+                    B?.Valid && (0, RegisterComponent_1.isComponentInstance)(B, 3) ? (c.FromUeVector(v), 0 !== t && (c.Z += B.Actor.CapsuleComponent.CapsuleHalfHeight * t), e && (m = B.Entity?.GetComponent(196)) && (c.Z -= m.GetHeightAboveGround())) : c.FromUeVector(v);
                     var m = BulletPool_1.BulletPool.CreateVector(!0);
                     const C = BulletPool_1.BulletPool.CreateVector();
                     switch (a.DestOffsetForward)

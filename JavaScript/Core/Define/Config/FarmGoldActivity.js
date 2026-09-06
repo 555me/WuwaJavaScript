@@ -64,6 +64,10 @@ class FarmGoldActivity
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.difficultyoptionsLength(); this.difficultyoptions, this)
     }
+    get RecommendTagIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendtagidsLength(); this.recommendtagids, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -151,6 +155,25 @@ class FarmGoldActivity
     difficultyoptionsArray()
     {
         var t = this.J7.__offset(this.z7, 28);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetRecommendtagidsAt(t)
+    {
+        return this.recommendtagids(t)
+    }
+    recommendtagids(t)
+    {
+        var i = this.J7.__offset(this.z7, 30);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    recommendtagidsLength()
+    {
+        var t = this.J7.__offset(this.z7, 30);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    recommendtagidsArray()
+    {
+        var t = this.J7.__offset(this.z7, 30);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

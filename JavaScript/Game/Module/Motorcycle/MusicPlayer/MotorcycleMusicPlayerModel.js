@@ -30,8 +30,8 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
         this.CurrentPlayMusicTotalTime = 0;
         this.jDm = [];
         this.cSf = new Map;
-        this.GAv = new Map;
-        this.qAv = new Map;
+        this.WFv = new Map;
+        this.KFv = new Map;
         this.vW = 0;
         this.qo1 = 0
     }
@@ -149,7 +149,7 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     SwitchToDefaultAlbumWithoutPlay()
     {
         var e = this.GetDefaultMusicId(); -
-        1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "致新世界专辑无可用曲目，切换保底专辑失败", ["DEFAULT_ALBUM_ID", MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID]) : (this.SetCurPlayMusic(MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID, e); this.SetIsPause(!0); this.ClearPrevMusicId())
+        1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "致新世界专辑无可用曲目，切换保底专辑失败", ["DEFAULT_ALBUM_ID", MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID]) : (this.SetCurPlayMusic(MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID, e); this.SetIsPause(!0); this.ClearPrevMusicId())
     }
     GetIsPause()
     {
@@ -196,28 +196,28 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     }
     SetAlbumTimeInfoMaps(e, t)
     {
-        this.GAv.clear();
-        this.qAv.clear(), e.forEach((e, t) => this.GAv.set(t, e)), t.forEach((e, t) => this.qAv.set(t, e))
+        this.WFv.clear();
+        this.KFv.clear(), e.forEach((e, t) => this.WFv.set(t, e)), t.forEach((e, t) => this.KFv.set(t, e))
     }
     ClearAlbumTimeInfos()
     {
-        this.GAv.clear();
-        this.qAv.clear()
+        this.WFv.clear();
+        this.KFv.clear()
     }
     IsTimeLimitAlbum(e)
     {
-        e = this.GAv.get(e);
+        e = this.WFv.get(e);
         return !(!e || 0 === e.BeginTime && 0 === e.EndTime)
     }
     ShouldFallbackForExpired(e)
     {
-        return -1 !== e && 3 === this.tYv(e).State
+        return -1 !== e && 3 === this.VCy(e).State
     }
-    tYv(e)
+    VCy(e)
     {
         let t = 0;
         var i;
-        e = this.GAv.get(e);
+        e = this.WFv.get(e);
         return e ? 0 === e.BeginTime && 0 === e.EndTime ?
         {
             State: t = 0,
@@ -247,18 +247,18 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     }
     IsAlbumInTimeRange(e)
     {
-        var t = this.tYv(e).State;
-        return 3 === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "专辑已过期(服务器未下发)，不显示", ["albumId", e]);
+        var t = this.VCy(e).State;
+        return 3 === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "专辑已过期(服务器未下发)，不显示", ["albumId", e]);
         0 === t || 2 === t
     }
     IsTimeLimitMusic(e)
     {
-        e = this.qAv.get(e);
+        e = this.KFv.get(e);
         return !!e && (0 !== e.BeginTime || 0 !== e.EndTime)
     }
     GetAlbumTimeInfo(e)
     {
-        return this.GAv.get(e)
+        return this.WFv.get(e)
     }
     GetAlbumTimeLimitRemainText(e)
     {
@@ -267,8 +267,8 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
             State: e,
             Info: i,
             NowSec: r
-        } = this.tYv(e);
-        return 2 === e && i ? (t = i.EndTime - r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "专辑信息：", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["endTime", i.EndTime], ["nowSec", r], ["remainSec", t]), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(t)) : (1 === e && i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "限时专辑还未开始，不显示", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["nowSec", r]), "")
+        } = this.VCy(e);
+        return 2 === e && i ? (t = i.EndTime - r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "专辑信息：", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["endTime", i.EndTime], ["nowSec", r], ["remainSec", t]), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(t)) : (1 === e && i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "限时专辑还未开始，不显示", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["nowSec", r]), "")
     }
 }
 exports.MotorcycleMusicPlayerModel = MotorcycleMusicPlayerModel;

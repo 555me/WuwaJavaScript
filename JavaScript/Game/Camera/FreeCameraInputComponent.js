@@ -108,11 +108,11 @@ let FreeCameraInputComponent = class FreeCameraInputComponent extends EntityComp
     }
     static get Dependencies()
     {
-        return [328]
+        return [331]
     }
     OnStart()
     {
-        return this.SB1 = this.Entity.GetComponent(328);
+        return this.SB1 = this.Entity.GetComponent(331);
         this.oRn(), void 0 !== this.SB1
     }
     gk1()
@@ -208,6 +208,6 @@ let FreeCameraInputComponent = class FreeCameraInputComponent extends EntityComp
         this.SB1?.ResetToInit()
     }
 };
-FreeCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], FreeCameraInputComponent);
+FreeCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], FreeCameraInputComponent);
 exports.FreeCameraInputComponent = FreeCameraInputComponent;
 //# sourceMappingURL=FreeCameraInputComponent.js.map

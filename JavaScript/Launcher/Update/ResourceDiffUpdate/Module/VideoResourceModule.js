@@ -39,7 +39,7 @@ class VideoResourceModule extends BaseResourceModule_1.BaseResourceModule
         var e = VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo();
         return LauncherLog_1.LauncherLog.Info("Optional package 视频拆包: " + e), e && await VideoResUpdate_1.VideoResUpdate.AnalyzeVideoManifests(), !0
     }
-    ClassifyPacks(e; o = !1)
+    ClassifyPacks(e, o; t = !1)
     {
         if (LauncherStorageLib_1.LauncherStorageLib.DeleteGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList), !VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()) return {
             minPacks: [],
@@ -47,37 +47,39 @@ class VideoResourceModule extends BaseResourceModule_1.BaseResourceModule
             minSize: 0n,
             maxSize: 0n
         };
-        var t = this.x9g(e.finishedQuests);
-        i = this.vuv(t, -1);
-        s = i ? i.AnalyzeRequireFiles()[2] : 0n;
-        if (o) return i && LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(s/PackSelectionTypes_1.MB_SIZE)} MB`),
+        var i = this.x9g(e.finishedQuests);
+        s = this.Bgv(i, -1, o);
+        a = s ? s.AnalyzeRequireFiles(!1, o)[2] : 0n;
+        if (t) return s && LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(a/PackSelectionTypes_1.MB_SIZE)} MB`),
         {
-            minPacks: i ? [i] : [],
-            maxPacks: i ? [i] : [],
-            minSize: s,
-            maxSize: s
+            minPacks: s ? [s] : [],
+            maxPacks: s ? [s] : [],
+            minSize: a,
+            maxSize: a
         };
-        let a, r;
-        r = VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit() ? (a = this.GetCoreVideoIds(e), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList, a), e.gender) : (a = t, -1);
-        o = this.vuv(a, r);
-        e = o ? o.AnalyzeRequireFiles()[2] : 0n;
-        return (o || i) && LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(s/PackSelectionTypes_1.MB_SIZE)} MB, Min: ${Number(e/PackSelectionTypes_1.MB_SIZE)} MB`),
+        let r, n;
+        n = VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit() ? (r = this.GetCoreVideoIds(e), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList, r), e.gender) : (r = i, -1);
+        t = this.Bgv(r, n, o);
+        e = t ? t.AnalyzeRequireFiles(!1, o)[2] : 0n;
+        return (t || s) && LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(a/PackSelectionTypes_1.MB_SIZE)} MB, Min: ${Number(e/PackSelectionTypes_1.MB_SIZE)} MB`),
         {
-            minPacks: o ? [o] : [],
-            maxPacks: i ? [i] : [],
+            minPacks: t ? [t] : [],
+            maxPacks: s ? [s] : [],
             minSize: e,
-            maxSize: s
+            maxSize: a
         }
     }
-    xsv(e, o)
+    Xlv(e, o, t)
     {
         if (0 === e.size) return [];
-        let t = VideoResUpdate_1.VideoResUpdate.GetVideoResPakByVideoIds([...e]);
-        return 1 === o ? t = t.filter(e => !e.endsWith("_0")) : 0 === o && (t = t.filter(e => !e.endsWith("_1"))), t.map(e => VideoResUpdate_1.VideoResUpdate.VideoMap.get(e)).filter(e => void 0 !== e)
+        let i = VideoResUpdate_1.VideoResUpdate.GetVideoResPakByVideoIds([...e], t);
+        1 === o ? i = i.filter(e => !e.endsWith("_0")) : 0 === o && (i = i.filter(e => !e.endsWith("_1")));
+        const s = VideoResUpdate_1.VideoResUpdate.GetVideoMap(t);
+        return i.map(e => s.get(e)).filter(e => void 0 !== e)
     }
-    vuv(e, o)
+    Bgv(e, o, t)
     {
-        e = this.xsv(e, o);
+        e = this.Xlv(e, o, t);
         if (0 !== e.length) return new VideoResPackageInfo_1.VideoResPackageInfo(e)
     }
     GetCoreVideoIds(e)
@@ -89,14 +91,14 @@ class VideoResourceModule extends BaseResourceModule_1.BaseResourceModule
             for (const a of t) o.add(a);
             0 < t.size && LauncherLog_1.LauncherLog.Info(`当前任务 ${s} 引用视频: ` + [...t])
         }
-        var i = this.yuv(e.finishedQuests);
+        var i = this.kgv(e.finishedQuests);
         0 < i.length && LauncherLog_1.LauncherLog.Info("依据关键任务完成度推荐视频任务列表: " + i);
         for (const r of i)
             if (!e.finishedQuests.has(r))
                 for (const n of this.G2f(r, e.gender)) o.add(n);
         return LauncherLog_1.LauncherLog.Info("最终核心包视频列表: " + [...o]), o
     }
-    yuv(o)
+    kgv(o)
     {
         var e = [];
         for (const t of PackSelectionTables_1.recommendPackTable.GetAll())

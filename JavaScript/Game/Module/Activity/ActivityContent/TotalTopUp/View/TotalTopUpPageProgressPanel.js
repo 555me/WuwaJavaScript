@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.TotalTopUpPageProgressPanel = void 0;
 const UE = require("ue");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
+ActivityController_1 = require("../../../ActivityController");
 TotalTopUpPageGetScoreBtnItem_1 = require("./TotalTopUpPageGetScoreBtnItem");
 class TotalTopUpPageProgressPanel extends UiPanelBase_1.UiPanelBase
 {
@@ -27,7 +28,10 @@ class TotalTopUpPageProgressPanel extends UiPanelBase_1.UiPanelBase
         e.push(t), await Promise.all(e);
         this.vkg.OnClickCallback = () =>
         {
-            this.mBg?.GotoStore()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.mBg.ActData, () =>
+            {
+                this.mBg?.GotoStore()
+            })
         };
         this.vkg.SetUiActive(!0)
     }

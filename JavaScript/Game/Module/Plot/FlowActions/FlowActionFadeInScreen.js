@@ -23,8 +23,7 @@ class FlowActionFadeInScreen extends FlowActionBase_1.FlowActionBase
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1);
         var e = this.ActionInfo.Params;
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0;
-        ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== e.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, e.FadeBackground ? ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByFadeScreen(e.FadeBackground, e.Ease?.Duration; this.yDe) : 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType ? LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "FlowActionFadeInScreen"; this.yDe, e?.Ease?.Duration, e?.ScreenType ? e.ScreenType : LevelLoadingController_1.LevelLoadingController.CameraFade.ColorSearch()) : ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.PlotViewBgFadeBlackScreen(!0; this.yDe);
-        this.RecordAction()
+        ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, e.FadeBackground ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, ControllerHolder_1.ControllerHolder.FadeBackgroundController.OpenFadeBackground(e.FadeBackground); this.RecordAction(); this.yDe()) : ("LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== e.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType ? LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "FlowActionFadeInScreen"; this.yDe, e?.Ease?.Duration, e?.ScreenType ? e.ScreenType : LevelLoadingController_1.LevelLoadingController.CameraFade.ColorSearch()) : ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.PlotViewBgFadeBlackScreen(!0; this.yDe); this.RecordAction())
     }
     OnBackgroundExecute()
     {
@@ -33,7 +32,7 @@ class FlowActionFadeInScreen extends FlowActionBase_1.FlowActionBase
     }
     OnRollback(e, o)
     {
-        LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "FlowActionFadeInScreen_Rollback")
+        ControllerHolder_1.ControllerHolder.FadeBackgroundController.CloseFadeBackground(), LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "FlowActionFadeInScreen_Rollback")
     }
 }
 exports.FlowActionFadeInScreen = FlowActionFadeInScreen;

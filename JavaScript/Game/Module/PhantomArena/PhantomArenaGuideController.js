@@ -36,9 +36,9 @@ class PhantomArenaGuideController extends ActivityControllerBase_1.ActivityContr
     static RequestReward(t)
     {
         var e = new Protocol_1.Aki.Protocol.XWm;
-        Net_1.Net.Call(28285, e; e =>
+        Net_1.Net.Call(17961, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20232) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)?.UpdateReceiveState(!0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23453) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)?.UpdateReceiveState(!0))
         })
     }
 }

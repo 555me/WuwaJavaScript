@@ -132,11 +132,11 @@ class BossRushController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(15792; this.vSn), Net_1.Net.Register(27570; this.pSn), Net_1.Net.Register(28761; this.IB_), Net_1.Net.Register(16432; this.EB_), Net_1.Net.Register(22953; this.MB_)
+        Net_1.Net.Register(28412; this.vSn), Net_1.Net.Register(24337; this.pSn), Net_1.Net.Register(28650; this.IB_), Net_1.Net.Register(23983; this.EB_), Net_1.Net.Register(16943; this.MB_)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(15792), Net_1.Net.UnRegister(27570), Net_1.Net.UnRegister(28761), Net_1.Net.UnRegister(16432), Net_1.Net.UnRegister(22953)
+        Net_1.Net.UnRegister(28412), Net_1.Net.UnRegister(24337), Net_1.Net.UnRegister(28650), Net_1.Net.UnRegister(23983), Net_1.Net.UnRegister(16943)
     }
     OnAddEvents()
     {
@@ -210,9 +210,9 @@ class BossRushController extends ActivityControllerBase_1.ActivityControllerBase
     {
         var e = new Protocol_1.Aki.Protocol.oym;
         o = (e.w6n = t, ModelManager_1.ModelManager.ActivityModel.GetActivityById(t));
-        e.Aym = o.GetFinishAndUnclaimedTaskList(), Net_1.Net.Call(27788, e; e =>
+        e.Aym = o.GetFinishAndUnclaimedTaskList(), Net_1.Net.Call(23121, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28698), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23711), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)
         })
     }
     static RequestStartBossRush(e, t, o, r, n)
@@ -239,9 +239,9 @@ class BossRushController extends ActivityControllerBase_1.ActivityControllerBase
     }
     static RequestSettlement()
     {
-        Net_1.Net.Call(18420, new Protocol_1.Aki.Protocol.ffs; e =>
+        Net_1.Net.Call(24466, new Protocol_1.Aki.Protocol.ffs; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15622)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15915)
         })
     }
     static RequestGetBossRushReward(t, e, o)
@@ -249,18 +249,18 @@ class BossRushController extends ActivityControllerBase_1.ActivityControllerBase
         var r = new Protocol_1.Aki.Protocol.Cfs;
         r.w6n = t;
         r.N6n = e;
-        r.k6n = o, Net_1.Net.Call(26404, r; e =>
+        r.k6n = o, Net_1.Net.Call(29802, r; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18379), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20167), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)
         })
     }
     static RequestGetBossRushLevelReward(t, e, o, r)
     {
         var n = new Protocol_1.Aki.Protocol.ZC_;
         n.ell = e;
-        n.c5n = r, Net_1.Net.Call(27822, n; e =>
+        n.c5n = r, Net_1.Net.Call(23421, n; e =>
         {
-            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 18379), ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardStateClaimed(o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)
+            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 20167), ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardStateClaimed(o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)
         })
     }
     static async OpenDefaultBossRushView()
@@ -282,14 +282,14 @@ class BossRushController extends ActivityControllerBase_1.ActivityControllerBase
     static async RefreshBossRushBuffInGame()
     {
         var e = Protocol_1.Aki.Protocol.pC_.create();
-        e = await Net_1.Net.CallAsync(25530, e);
-        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23238), !1) : (ModelManager_1.ModelManager.BossRushModel.ChoseBuffInGameHandleList = e?.$As ?? [], !0)
+        e = await Net_1.Net.CallAsync(24869, e);
+        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16679), !1) : (ModelManager_1.ModelManager.BossRushModel.ChoseBuffInGameHandleList = e?.$As ?? [], !0)
     }
     static async RequestBossRushChooseBuffInGame(e)
     {
         var t = Protocol_1.Aki.Protocol.yC_.create();
-        e = (t.c5n = e, await Net_1.Net.CallAsync(18511, t));
-        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28674), !1)
+        e = (t.c5n = e, await Net_1.Net.CallAsync(23993, t));
+        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21177), !1)
     }
 }(exports.BossRushController = BossRushController).Tua = 0;
 //# sourceMappingURL=BossRushController.js.map

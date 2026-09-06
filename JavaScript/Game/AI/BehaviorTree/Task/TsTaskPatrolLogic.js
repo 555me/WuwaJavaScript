@@ -112,7 +112,7 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default
         {
             Mode: 5,
             Context: "[TsTaskPatrolLogic.InitComp]"
-        }); this.StateComp = this.Entity.GetComponent(115); this.AnimComp = this.Entity.GetComponent(192); this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1); this.IsSplineLoading = !0; this.IsInitComp = !0) : this.Finish(!1)
+        }); this.StateComp = this.Entity.GetComponent(117); this.AnimComp = this.Entity.GetComponent(195); this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1); this.IsSplineLoading = !0; this.IsInitComp = !0) : this.Finish(!1)
     }
     ReceiveExecuteAI(t, i)
     {

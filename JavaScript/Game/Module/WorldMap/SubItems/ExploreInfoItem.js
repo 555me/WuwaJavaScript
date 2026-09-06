@@ -119,7 +119,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase
                     }
             }
         };
-        this.kvv = () =>
+        this.rTv = () =>
         {
             var t = MapNoteById_1.configMapNoteById.GetConfig(21);
             if (t && this.YYa(t) && this.nWC(t))
@@ -404,7 +404,7 @@ this.r9f;
 this.oWC;
 this.sWC;
 this.KI0;
-this.kvv;
+this.rTv;
 this.zD0]
     }
     D2l(t)

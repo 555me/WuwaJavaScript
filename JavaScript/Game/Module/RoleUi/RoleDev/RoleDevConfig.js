@@ -136,7 +136,7 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
     {
         var o = this.Lwg.get(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "服务器Proto_DevPropsList无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "服务器Proto_DevPropsList无效roleId", ["roleId", e])
     }
     GetAllRoleDevProsListConfig()
     {
@@ -146,7 +146,7 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
     {
         var o = this.yTg.get(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "服务器Proto_DevPropsProjectList无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "服务器Proto_DevPropsProjectList无效roleId", ["roleId", e])
     }
     GetRoleDevProsRoleItemConfig(e)
     {

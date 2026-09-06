@@ -80,6 +80,10 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     {
         if (this.Config) return this.Config.BaseConfig.ContinuousClickConfig
     }
+    GetUiButtonConfig()
+    {
+        if (this.Config) return this.Config.BaseConfig.ContinuousClickConfig.UIConfig
+    }
     IsAttachToActor()
     {
         return !!this.Config?.BaseConfig.ContinuousClickConfig.IsAttachToActor

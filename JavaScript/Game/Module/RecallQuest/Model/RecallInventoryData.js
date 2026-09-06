@@ -9,30 +9,30 @@ class RecallInventoryData
 {
     constructor()
     {
-        this.isv = new Map;
+        this.ulv = new Map;
         this._jd = new Map;
-        this.AEv = new Set
+        this.hPv = new Set
     }
     InitFromFullSnapshot(t)
     {
-        this.isv.clear();
+        this.ulv.clear();
         this._jd.clear();
         for (const e of t) this.SetItem(e.ItemId, e.Count)
     }
     SetItem(t, e)
     {
         var s = new CommonItemData_1.CommonItemData(t, 0, e, 0);
-        this.isv.set(t, s);
+        this.ulv.set(t, s);
         this._jd.set(t, e)
     }
     RemoveItem(t)
     {
-        this.isv.delete(t);
+        this.ulv.delete(t);
         this._jd.delete(t)
     }
     Clear()
     {
-        this.isv.clear();
+        this.ulv.clear();
         this._jd.clear()
     }
     GetCount(t)
@@ -41,18 +41,18 @@ class RecallInventoryData
     }
     IsEmpty()
     {
-        return 0 === this.isv.size
+        return 0 === this.ulv.size
     }
     GetItemDataBaseSetByMainType(t)
     {
         var e = new Set;
-        for (const s of this.isv.values()) s.GetMainType() === t && e.add(s);
+        for (const s of this.ulv.values()) s.GetMainType() === t && e.add(s);
         return e
     }
     GetAvailableMainTypes()
     {
-        return 0 < this.AEv.size || (this.AEv.add(1); this.AEv.add(5); this.AEv.add(6); this.AEv.add(7));
-        this.AEv
+        return 0 < this.hPv.size || (this.hPv.add(1); this.hPv.add(5); this.hPv.add(6); this.hPv.add(7));
+        this.hPv
     }
 }
 exports.RecallInventoryData = RecallInventoryData;

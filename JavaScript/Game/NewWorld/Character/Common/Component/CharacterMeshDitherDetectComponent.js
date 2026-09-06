@@ -103,7 +103,7 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
     }
     static get Dependencies()
     {
-        return [3, 193]
+        return [3, 196]
     }
     get TraceCapsuleWidth()
     {
@@ -117,7 +117,7 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
     {
         return super.OnStart();
         this.Hte = this.Entity.GetComponent(3);
-        this.Gce = this.Entity.GetComponent(193);
+        this.Gce = this.Entity.GetComponent(196);
         this.sDe = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity);
         this.ysg = this.Disable("[Mesh虚化检测]组件默认禁用"), !0
     }
@@ -208,6 +208,6 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
     }
 };
 CharacterMeshDitherDetectComponent.O3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority;
-CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], CharacterMeshDitherDetectComponent);
+CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(366)], CharacterMeshDitherDetectComponent);
 exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
 //# sourceMappingURL=CharacterMeshDitherDetectComponent.js.map

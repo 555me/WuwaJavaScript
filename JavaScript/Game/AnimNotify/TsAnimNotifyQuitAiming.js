@@ -23,7 +23,7 @@ class TsAnimNotifyQuitAiming extends TsAnimNotifyBase_1.default
         {
             var s = e.CharacterActorComponent.Entity;
             if (!e.CharacterActorComponent.IsWorldOwner()) return !1;
-            if ("None" === this.Tag.TagName || s.GetComponent(222).HasTag(this.Tag.TagId)) return s.GetComponent(190).ExitAimStatus(), !0
+            if ("None" === this.Tag.TagName || s.GetComponent(225).HasTag(this.Tag.TagId)) return s.GetComponent(193).ExitAimStatus(), !0
         }
         return !1
     }

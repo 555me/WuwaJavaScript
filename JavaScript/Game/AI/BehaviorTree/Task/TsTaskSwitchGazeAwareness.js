@@ -45,7 +45,7 @@ class TsTaskSwitchGazeAwareness extends TsTaskAbortImmediatelyBase_1.default
     {
         var i;
         e = s.AiController;
-        e ? (this.InitTsVariables(), (e = e.CharActorComp)?.Valid && (i = ModelManager_1.ModelManager.IdlePerformModel) ? (e = e.Entity.Id; this.TsIsEnable ? i.StartGazeAwarenessCheckByEntityId(e; this.TsAwarenessAngle; this.TsAwarenessDistance; this.TsAwarenessHeight; this.TsPlayerGazeAngle; this.TsEnableDebugDraw) : i.StopGazeAwarenessCheckByEntityId(e); this.FinishExecute(!0)) : this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        e ? (this.InitTsVariables(), (e = e.CharActorComp)?.Valid && (i = ModelManager_1.ModelManager.IdlePerformModel) ? (e = e.Entity.Id; this.TsIsEnable ? i.StartGazeAwarenessCheckByEntityId(e; this.TsAwarenessAngle; this.TsAwarenessDistance; this.TsAwarenessHeight; this.TsPlayerGazeAngle; this.TsEnableDebugDraw) : i.StopGazeAwarenessCheckByEntityId(e); this.FinishExecute(!0)) : this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 s.GetClass().GetName()]); this.FinishExecute(!1))
     }
 }

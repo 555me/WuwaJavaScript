@@ -24,7 +24,9 @@ UiModel_1 = require("../../Ui/UiModel");
 GameBudgetAllocatorConfigCreator_1 = require("../../World/Define/GameBudgetAllocatorConfigCreator");
 MarkItemUtil_1 = require("../Map/Marks/MarkItemUtil");
 TrackController_1 = require("../Track/TrackController");
+HeadStateFollowData_1 = require("./HeadStateFollowData");
 NpcIconComponentView_1 = require("./NpcIconComponentView");
+NAME_ABOVE_HEADSTATE_OFFSET = 60;
 class NpcIconComponent
 {
     constructor(t)
@@ -41,7 +43,7 @@ class NpcIconComponent
         this.Dqi = void 0;
         this.Rqi = 0;
         this.YL0 = !1;
-        this.zpy = () =>
+        this.jtS = () =>
         {
             this.YL0 && (this.YL0 = !1; this.SetHeadInfoNameState(!0))
         };
@@ -51,7 +53,9 @@ class NpcIconComponent
         this.Aqi = !1;
         this.tF1 = !1;
         this.Lz = Vector_1.Vector.Create();
-        this.dXv = void 0;
+        this.JWy = new HeadStateFollowData_1.HeadStateFollowData;
+        this.ZWy = !1;
+        this.zgy = void 0;
         this.G1l = !1;
         this.k1l = !0;
         this.R21 = !1;
@@ -130,11 +134,11 @@ this.n8]); this.UnregisterTick());
         var t;
         return this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_NPCIcon_Prefab");
         this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, UiLayer_1.UiLayer.WorldSpaceUiRootItem);
-        this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8), !1) : (t = this.Pe.GetAttachToMeshComponent(); this.Eqi.Actor.K2_AttachToComponent(t, void 0, 2, 0, 1, !1); this.Eqi.Actor.SetActorHiddenInGame(!1); this.HeadView = new NpcIconComponentView_1.NpcIconComponentView, UiModel_1.UiModel.AddNpcIconViewUnit(this.HeadView), await this.HeadView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this.HeadView.SetHeadInfoNameState(!1); this.HeadView.SetDialogueActive(!1); this.HeadView.SetDialogWorldScale3D(this.Pe.GetDialogWorldScale3D()); this.RegisterTick(); this.dXv?.(); this.Tick(Time_1.Time.DeltaTime * CommonDefine_1.MILLIONSECOND_PER_SECOND, !0), !0))
+        this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8), !1) : (t = this.Pe.GetAttachToMeshComponent(); this.Eqi.Actor.K2_AttachToComponent(t, void 0, 2, 0, 1, !1); this.Eqi.Actor.SetActorHiddenInGame(!1); this.HeadView = new NpcIconComponentView_1.NpcIconComponentView, UiModel_1.UiModel.AddNpcIconViewUnit(this.HeadView), await this.HeadView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this.HeadView.SetHeadInfoNameState(!1); this.HeadView.SetDialogueActive(!1); this.HeadView.SetDialogWorldScale3D(this.Pe.GetDialogWorldScale3D()); this.RegisterTick(); this.zgy?.(); this.Tick(Time_1.Time.DeltaTime * CommonDefine_1.MILLIONSECOND_PER_SECOND, !0), !0))
     }
     RegisterNpcIconCreateCallback(t)
     {
-        this.dXv = t
+        this.zgy = t
     }
     SetCharacterIconLocation()
     {
@@ -234,7 +238,17 @@ this.n8]); this.UnregisterTick());
     }
     Tick(t; e = !1)
     {
-        this.Pe.CanTick(t) && (e || this.Lrt) && (this.Bqi(); this.TickDialogueText(t))
+        this.Pe.CanTick(t) && (e || this.Lrt) && (this.eKy(); this.Bqi(); this.TickDialogueText(t); this.ZWy) && this.tKy()
+    }
+    eKy()
+    {
+        var t = this.ZWy;
+        this.Pe.TryGetHeadStateFollowData(this.JWy) ? this.ZWy = !0 : this.ZWy = !1, t && !this.ZWy && (this.SetCharacterIconLocation(); this.Rqi = -1)
+    }
+    tKy()
+    {
+        this.HeadView.InitItemLocation(this.JWy.Location.ToUeVector(), NAME_ABOVE_HEADSTATE_OFFSET);
+        this.HeadView.SetHeadWorldScale3D(this.JWy.Scale)
     }
     Bqi()
     {
@@ -275,7 +289,7 @@ this.n8]); this.UnregisterTick());
     kqi(t)
     {
         var e, i;
-        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t); e = this.fGg(t); this.SetNameTextState(i); this.SetPlayerInfoIconState(e); this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.YL0 || (this.YL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1; this.zpy)) : (this.YL0 = !1; this.SetHeadInfoNameState(i)))
+        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t); e = this.fGg(t); this.SetNameTextState(i); this.SetPlayerInfoIconState(e); this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.YL0 || (this.YL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1; this.jtS)) : (this.YL0 = !1; this.SetHeadInfoNameState(i)))
     }
     Fqi(t)
     {

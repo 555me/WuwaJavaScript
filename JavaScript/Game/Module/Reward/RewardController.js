@@ -29,19 +29,19 @@ class RewardController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22167; this.fao)
+        Net_1.Net.Register(21527; this.fao)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22167)
+        Net_1.Net.UnRegister(21527)
     }
     static PickUpFightDrop(o, t, n)
     {
         var e;
-        return RewardController.pao.has(o) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "Pick up drop has locked", ["creatureDataId", o]), !1) : ((e = Protocol_1.Aki.Protocol.HZn.create()).DHn = MathUtils_1.MathUtils.NumberToLong(o), RewardController.pao.add(o), Net_1.Net.Call(23440, Protocol_1.Aki.Protocol.HZn.create(e); e =>
+        return RewardController.pao.has(o) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "Pick up drop has locked", ["creatureDataId", o]), !1) : ((e = Protocol_1.Aki.Protocol.HZn.create()).DHn = MathUtils_1.MathUtils.NumberToLong(o), RewardController.pao.add(o), Net_1.Net.Call(24705, Protocol_1.Aki.Protocol.HZn.create(e); e =>
         {
             if (RewardController.pao.delete(o), e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) n && n(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27630);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) n && n(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22257);
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPkgCapacityNotEnough && AudioSystem_1.AudioSystem.PostEvent("ui_pickup_capacity_full");
             else
             {

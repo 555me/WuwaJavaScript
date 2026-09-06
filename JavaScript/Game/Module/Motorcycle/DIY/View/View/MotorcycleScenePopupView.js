@@ -20,28 +20,28 @@ class MotorcycleScenePopupView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.dEv = void 0;
-        this.mEv = void 0;
+        this.Hbv = void 0;
+        this.jbv = void 0;
         this.m8t = void 0;
-        this.gEv = 0;
-        this.fEv = () =>
+        this.$bv = 0;
+        this.Wbv = () =>
         {
             var e = new MotorcycleScenePopupItem_1.MotorcycleScenePopupItem;
-            return e.OnClickToggleBack = this.CEv;
-            e.GetCurrentSceneId = () => this.gEv, e
+            return e.OnClickToggleBack = this.Kbv;
+            e.GetCurrentSceneId = () => this.$bv, e
         };
-        this.CEv = e =>
+        this.Kbv = e =>
         {
-            0 < this.gEv && this.gEv !== e && this.dEv?.DeselectCurrentGridProxy();
-            this.gEv = e;
-            var t = this.dEv?.GetLayoutItemByKey(e);
+            0 < this.$bv && this.$bv !== e && this.Hbv?.DeselectCurrentGridProxy();
+            this.$bv = e;
+            var t = this.Hbv?.GetLayoutItemByKey(e);
             t && (ModelManager_1.ModelManager.MotorcycleDiyModel.RecordHadCheckNewScene(e), t.RefreshRedDot());
-            this.dEv?.SelectGridProxyByKey(e, !0);
+            this.Hbv?.SelectGridProxyByKey(e, !0);
             this.qP_()
         };
         this.sOt = () =>
         {
-            ModelManager_1.ModelManager.MotorcycleDiyModel.HasScene(this.gEv) && ControllerHolder_1.ControllerHolder.MotorcycleDiyController.UseMotorSceneRequest(this.gEv, () =>
+            ModelManager_1.ModelManager.MotorcycleDiyModel.HasScene(this.$bv) && ControllerHolder_1.ControllerHolder.MotorcycleDiyController.UseMotorSceneRequest(this.$bv, () =>
             {
                 this.SwitchScene()
             })
@@ -51,42 +51,42 @@ class MotorcycleScenePopupView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UILayoutBase], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
-    async pEv()
+    async Qbv()
     {
-        this.mEv = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.mEv.CreateByActorAsync(this.GetItem(2).GetOwner());
-        this.mEv.SetButtonVisible(!1)
+        this.jbv = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.jbv.CreateByActorAsync(this.GetItem(2).GetOwner());
+        this.jbv.SetButtonVisible(!1)
     }
-    async vEv()
+    async Xbv()
     {
         this.m8t = new ButtonItem_1.ButtonItem;
         this.m8t.SetFunction(this.sOt), await this.m8t.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
     }
     async OnBeforeStartAsync()
     {
-        this.dEv = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0); this.fEv; this.GetItem(1).GetOwner()), await Promise.all([this.pEv();
-this.vEv();
-this.yEv()]);
-        this.SEv()
+        this.Hbv = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0); this.Wbv; this.GetItem(1).GetOwner()), await Promise.all([this.Qbv();
+this.Xbv();
+this.Ybv()]);
+        this.zbv()
     }
     OnBeforeDestroy()
     {
-        this.dEv?.ClearChildren();
-        this.dEv = void 0
+        this.Hbv?.ClearChildren();
+        this.Hbv = void 0
     }
-    async yEv()
+    async Ybv()
     {
-        this.dEv && await this.dEv.RefreshByDataAsync(ModelManager_1.ModelManager.MotorcycleDiyModel.GetMotorSceneIdList())
+        this.Hbv && await this.Hbv.RefreshByDataAsync(ModelManager_1.ModelManager.MotorcycleDiyModel.GetMotorSceneIdList())
     }
-    SEv()
+    zbv()
     {
         var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetCurrentSceneId();
-        0 < e && (this.dEv?.SelectGridProxyByKey(e); this.dEv?.GetLayoutItemByKey(e)?.SetToggleState(!0, !0))
+        0 < e && (this.Hbv?.SelectGridProxyByKey(e); this.Hbv?.GetLayoutItemByKey(e)?.SetToggleState(!0, !0))
     }
     qP_()
     {
         var e, t;
-        i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSceneConfig(this.gEv);
-        i ? ModelManager_1.ModelManager.MotorcycleDiyModel.HasScene(this.gEv) ? (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetCurrentSceneId(); t = (e = this.gEv === e) ? "MotorUILevel_Onuse" : "MotorUILevel_useButton"; this.mEv?.SetActive(!1); this.m8t?.SetActive(!0); this.m8t?.SetEnableClick(!e); this.m8t?.SetLocalTextNew(t)) : ((e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfig(i.UnlockItem)) && 0 < e.ItemAccess.length && (t = e.ItemAccess[0]; i = ConfigManager_1.ConfigManager.InventoryConfig?.GetAccessPathConfig(t)) && this.mEv?.SetTextByTextId(i.Description); this.m8t?.SetActive(!1); this.mEv?.SetActive(!0)) : (this.m8t?.SetActive(!1); this.mEv?.SetActive(!1))
+        i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSceneConfig(this.$bv);
+        i ? ModelManager_1.ModelManager.MotorcycleDiyModel.HasScene(this.$bv) ? (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetCurrentSceneId(); t = (e = this.$bv === e) ? "MotorUILevel_Onuse" : "MotorUILevel_useButton"; this.jbv?.SetActive(!1); this.m8t?.SetActive(!0); this.m8t?.SetEnableClick(!e); this.m8t?.SetLocalTextNew(t)) : ((e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfig(i.UnlockItem)) && 0 < e.ItemAccess.length && (t = e.ItemAccess[0]; i = ConfigManager_1.ConfigManager.InventoryConfig?.GetAccessPathConfig(t)) && this.jbv?.SetTextByTextId(i.Description); this.m8t?.SetActive(!1); this.jbv?.SetActive(!0)) : (this.m8t?.SetActive(!1); this.jbv?.SetActive(!1))
     }
     SwitchScene()
     {

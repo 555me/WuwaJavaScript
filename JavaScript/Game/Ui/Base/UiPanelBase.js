@@ -489,6 +489,11 @@ this.OnHideAsyncImplementImplement()]);
         t = this.F_r.get(t);
         if (t && t[0] === UE.UITexture) return t[1]
     }
+    GetLangTexture(t)
+    {
+        t = this.F_r.get(t);
+        if (t && t[0] === UE.UILangTexture) return t[1]
+    }
     GetSlider(t)
     {
         t = this.F_r.get(t);

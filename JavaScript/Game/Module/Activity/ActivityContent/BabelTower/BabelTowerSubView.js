@@ -8,6 +8,7 @@ const UE = require("ue");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 RedDotController_1 = require("../../../../RedDot/RedDotController");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -25,8 +26,7 @@ class BabelTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.DFe = () =>
         {
-            var t;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BabelTowerMainView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "BabelTowerMainView")
         };
         this.Ud_ = () =>
         {
@@ -63,9 +63,9 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
     }
     OnRefreshView()
     {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this._Oe(); this.gbc(); this.H60())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this._Oe(); this.gbc(); this.$60())
     }
-    H60()
+    $60()
     {
         var [t, i] = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNormalQuestCount();
         this.GetText(6).SetText("/" + i);

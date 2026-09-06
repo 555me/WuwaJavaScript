@@ -15,8 +15,6 @@ COST_BITS = 4;
 COST_MASK = 15;
 PLAN_ID_GROUP_SHIFT = 16;
 PLAN_ID_SUB_MASK = 65535;
-RECOMMEND_USAGE_THRESHOLD = 1e3;
-MAIN_PHANTOM_USAGE_DISPLAY_LIMIT = 3;
 FIRST_VISION_COST_LIMIT = 4;
 CALABASH_LOW_LEVEL = 2;
 class VisionFetterRecommendInfo
@@ -28,8 +26,8 @@ class VisionFetterRecommendInfo
         this.bo_ = 0;
         this.Wwu = 0;
         this.Qwu = [];
-        this.NVv = [];
-        this.Zfy = []
+        this.vey = [];
+        this.U$y = []
     }
     GetRecommendFetterGroupId()
     {
@@ -62,44 +60,44 @@ class VisionFetterRecommendInfo
     }
     GetCostCombinations()
     {
-        return this.NVv
+        return this.vey
     }
     GetMainPhantomList()
     {
-        return this.Zfy
+        return this.U$y
     }
     Phrase(t)
     {
         this.Kwu(t);
         this.bo_ = t.PGs;
         this.Wwu = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.HHa).FetterType;
-        this.VVv(t);
-        this.eCy(t)
+        this.yey(t);
+        this.x$y(t)
     }
-    eCy(t)
+    x$y(t)
     {
-        this.Zfy.length = 0;
-        var t = t.fam;
+        this.U$y.length = 0;
+        t = t.fam;
         if (t && 0 !== t.length)
         {
             for (const r of t)
             {
                 var e = new MainPhantomRecommendInfo;
                 e.Phrase(r);
-                this.Zfy.push(e)
+                this.U$y.push(e)
             }
-            this.Zfy.sort((t, e) => e.GetUsage() - t.GetUsage()), 0 !== this.bo_ && (t = this.Zfy.filter(t => t.GetUsage() >= RECOMMEND_USAGE_THRESHOLD).slice(0, MAIN_PHANTOM_USAGE_DISPLAY_LIMIT); this.Zfy.length = 0; this.Zfy.push(...t))
+            this.U$y.sort((t, e) => e.GetUsage() - t.GetUsage())
         }
     }
-    VVv(t)
+    yey(t)
     {
-        this.NVv = [];
-        t = t.N3v;
+        this.vey = [];
+        t = t.VXv;
         if (t && 0 !== t.length)
             for (const r of t)
             {
-                var e = Number(r.V3v);
-                this.NVv.push(
+                var e = Number(r.HXv);
+                this.vey.push(
                 {
                     CostId: e,
                     Costs: VisionFetterRecommendInfo.DecodeCostId(e),
@@ -186,10 +184,10 @@ class VisionAttrRecommendInfo
     {
         this.Lo_ = new Array;
         this.Ao_ = new Array;
-        this.Ony = new Array;
-        this.Fny = new Array;
-        this.Nny = new Array;
-        this.Vny = new Array
+        this.QPy = new Array;
+        this.XPy = new Array;
+        this.YPy = new Array;
+        this.zPy = new Array
     }
     GetMainAttrRecommendInfo()
     {
@@ -201,28 +199,28 @@ class VisionAttrRecommendInfo
     }
     GetOfficialMainAttrRecommendInfo()
     {
-        return this.Ony
+        return this.QPy
     }
     GetOfficialSubAttrRecommendInfo()
     {
-        return this.Fny
+        return this.XPy
     }
     GetUsageMainAttrRecommendInfo()
     {
-        return this.Nny
+        return this.YPy
     }
     GetUsageSubAttrRecommendInfo()
     {
-        return this.Vny
+        return this.zPy
     }
     BuildPlanLists()
     {
-        this.Ony.length = 0;
-        this.Fny.length = 0;
-        this.Nny.length = 0;
-        this.Vny.length = 0;
-        for (const t of this.Lo_)(0 === t.GetUsage() ? this.Ony : this.Nny).push(t);
-        for (const e of this.Ao_)(0 === e.GetUsage() ? this.Fny : this.Vny).push(e)
+        this.QPy.length = 0;
+        this.XPy.length = 0;
+        this.YPy.length = 0;
+        this.zPy.length = 0;
+        for (const t of this.Lo_)(0 === t.GetUsage() ? this.QPy : this.YPy).push(t);
+        for (const e of this.Ao_)(0 === e.GetUsage() ? this.XPy : this.zPy).push(e)
     }
 }
 exports.VisionAttrRecommendInfo = VisionAttrRecommendInfo;
@@ -319,10 +317,10 @@ class VisionRecommendModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.Ro_ = new Map;
-        this.HVv = new Map;
-        this.jVv = new Map;
+        this.Sey = new Map;
+        this.Mey = new Map;
         this.Po_ = new Map;
-        this.oiy = new Map;
+        this.pTy = new Map;
         this.CurrentSelectMainAttrArray = new Array;
         this.CurrentSelectSubAttrArray = new Array;
         this.CurrentMainPhantom = void 0;
@@ -335,14 +333,14 @@ class VisionRecommendModel extends ModelBase_1.ModelBase
         this.Ywu = (t, e) => e.GetQuality() - t.GetQuality();
         this.zwu = (t, e, r) =>
         {
-            t = this.oiy.get(t.GetUniqueId()).HasRecommendMainProp;
-            e = this.oiy.get(e.GetUniqueId()).HasRecommendMainProp;
+            t = this.pTy.get(t.GetUniqueId()).HasRecommendMainProp;
+            e = this.pTy.get(e.GetUniqueId()).HasRecommendMainProp;
             return t && !e ? -1 : e && !t ? 1 : 0
         };
         this.Jwu = (t, e, r) =>
         {
-            t = this.oiy.get(t.GetUniqueId()).HasRecommendSubProp;
-            e = this.oiy.get(e.GetUniqueId()).HasRecommendSubProp;
+            t = this.pTy.get(t.GetUniqueId()).HasRecommendSubProp;
+            e = this.pTy.get(e.GetUniqueId()).HasRecommendSubProp;
             return t && !e ? -1 : e && !t ? 1 : 0
         };
         this.K2p = (t, e, r) =>
@@ -358,7 +356,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase
                             e++;
                             break
                         } return e
-            })(this.oiy.get(t.GetUniqueId()).SubPropConfigs), r(this.oiy.get(e.GetUniqueId()).SubPropConfigs) - t) : 0
+            })(this.pTy.get(t.GetUniqueId()).SubPropConfigs), r(this.pTy.get(e.GetUniqueId()).SubPropConfigs) - t) : 0
         };
         this.Zwu = (t, e) => e.GetPhantomLevel() - t.GetPhantomLevel();
         this.jRt = (t, e, r, i, o, s) =>
@@ -386,14 +384,14 @@ class VisionRecommendModel extends ModelBase_1.ModelBase
         this.Q2p = (t, e) => e.GetIncrId() - t.GetIncrId();
         this.X2p = (t, e, r) =>
         {
-            t = this.oiy.get(t.GetUniqueId()).MainPropUsage;
-            e = this.oiy.get(e.GetUniqueId()).MainPropUsage;
+            t = this.pTy.get(t.GetUniqueId()).MainPropUsage;
+            e = this.pTy.get(e.GetUniqueId()).MainPropUsage;
             return 0 === t && 0 === e ? 0 : e - t
         };
         this.J2p = (t, e, r) =>
         {
-            t = this.oiy.get(t.GetUniqueId()).SubPropUsage;
-            e = this.oiy.get(e.GetUniqueId()).SubPropUsage;
+            t = this.pTy.get(t.GetUniqueId()).SubPropUsage;
+            e = this.pTy.get(e.GetUniqueId()).SubPropUsage;
             return 0 === t && 0 === e ? 0 : e - t
         };
         this.Y2p = (t, i) => 0 === t.length || 0 === i.length ? 0 : t.reduce((t, e) =>
@@ -428,18 +426,18 @@ this.CLu]
                 i.Phrase(o), r.push(i)
             }
             this.Ro_.set(t, r);
-            this.$Vv(t, r)
+            this.Eey(t, r)
         }
     }
-    $Vv(t, e)
+    Eey(t, e)
     {
-        this.HVv.set(t, e.filter(t => 0 === t.GetUsage()).sort((t, e) =>
+        this.Sey.set(t, e.filter(t => 0 === t.GetUsage()).sort((t, e) =>
         {
             t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(t.GetRecommendFetterGroupId());
             e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e.GetRecommendFetterGroupId());
             return (t?.SortId ?? 0) - (e?.SortId ?? 0)
         }));
-        this.jVv.set(t, e.filter(t => t.GetUsage() >= RECOMMEND_USAGE_THRESHOLD).sort((t, e) => e.GetUsage() - t.GetUsage()).slice(0, MAIN_PHANTOM_USAGE_DISPLAY_LIMIT))
+        this.Mey.set(t, e.filter(t => 0 !== t.GetUsage()).sort((t, e) => e.GetUsage() - t.GetUsage()))
     }
     OnRoleRecommendAttrData(t, e)
     {
@@ -473,11 +471,11 @@ this.CLu]
     }
     GetRoleSystemFetterRecommendList(t)
     {
-        return this.HVv.get(t)
+        return this.Sey.get(t)
     }
     GetRoleUsageFetterRecommendList(t)
     {
-        return this.jVv.get(t)
+        return this.Mey.get(t)
     }
     GetRoleCostAttrRecommendInfo(t, e)
     {
@@ -520,14 +518,14 @@ this.CLu]
         n = i.GetFetterType();
         a = [0, 0, 0, 0, 0];
         h = i.GetFetterCountList();
-        if (3 === h.length) this.WVv(e, h, a);
+        if (3 === h.length) this.Iey(e, h, a);
         else
         {
             h = this.Bo_(e);
             if (h)
             {
                 var _ = ModelManager_1.ModelManager.PhantomBattleModel.GetMaxCost();
-                M = (this.TLu(h, [this.Xwu, (t, e) =>
+                f = (this.TLu(h, [this.Xwu, (t, e) =>
                     {
                         t = t.GetMonsterId() === r;
                         e = e.GetMonsterId() === r;
@@ -539,14 +537,14 @@ this.zwu;
 this.Zwu;
 this.K2p;
 this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
-                M = this.qo_(a, M, h, !1, []);
+                f = this.qo_(a, f, h, !1, []);
                 let t = 0;
-                0 !== M && (t += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(M).GetCost(), a[0] = M), t >= _ || 0 === t || (1 === n ? this.GetNewRecommendEquipUniqueIdList(e, o, s, M, t, h, a, i) : this.KVv(e, o, M, t, i, h, a))
+                0 !== f && (t += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(f).GetCost(), a[0] = f), t >= _ || 0 === t || (1 === n ? this.GetNewRecommendEquipUniqueIdList(e, o, s, f, t, h, a, i) : this.Tey(e, o, f, t, i, h, a))
             }
         }
         return a
     }
-    Wny(t, e)
+    tDy(t, e)
     {
         var r = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel();
         i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionRecommendRuleLevel();
@@ -572,7 +570,7 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
         s = e.GetFetterType();
         n = [0, 0, 0, 0, 0];
         e = e.GetFetterCountList();
-        return 3 === e.length ? this.WVv(t, e, n) : 1 === s ? this.MLu(t, i, r, o, n) : this.ELu(t, i, o, n), n
+        return 3 === e.length ? this.Iey(t, e, n) : 1 === s ? this.MLu(t, i, r, o, n) : this.ELu(t, i, o, n), n
     }
     MLu(t, r, i, o, s)
     {
@@ -586,8 +584,8 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
             for (let t = 0; t < h && !(e >= a); t++)
             {
                 var _ = o[t];
-                M = this.bLu(s) ? [r] : [];
-                0 !== (_ = this.qo_(s, _, n, !1, M)) && (e += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(_).GetCost(), s[t] = _)
+                f = this.bLu(s) ? [r] : [];
+                0 !== (_ = this.qo_(s, _, n, !1, f)) && (e += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(_).GetCost(), s[t] = _)
             }
         }
         return s
@@ -635,16 +633,16 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
         var _ = new Array;
         for (let t = 0; t < a; t++)
         {
-            var M = i[t];
-            if (!e.includes(M?.GetUniqueId()) && (!(o ? M.GetCost() !== r : M.GetCost() > r) && !s.includes(M.GetFetterGroupId())))
+            var f = i[t];
+            if (!e.includes(f?.GetUniqueId()) && (!(o ? f.GetCost() !== r : f.GetCost() > r) && !s.includes(f.GetFetterGroupId())))
             {
-                var f = M.GetMonsterId();
-                if (!n.includes(f))
+                var c = f.GetMonsterId();
+                if (!n.includes(c))
                 {
-                    h = M.GetUniqueId();
+                    h = f.GetUniqueId();
                     break
                 }
-                _.push(M.GetUniqueId())
+                _.push(f.GetUniqueId())
             }
         }
         return h = 0 === h && 0 < _.length ? _[0] : h
@@ -690,7 +688,7 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
     TLu(t, o, s, n, a)
     {
         const h = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(s).GetIncrIdList();
-        this.niy(t, s), t.sort((t, e) =>
+        this.vTy(t, s), t.sort((t, e) =>
         {
             for (const i of o)
             {
@@ -699,20 +697,20 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
             }
             return 0
         });
-        this.oiy.clear()
+        this.pTy.clear()
     }
-    niy(t, e)
+    vTy(t, e)
     {
-        this.oiy.clear();
+        this.pTy.clear();
         for (const h of t)
         {
             var r = this.GetRoleCostAttrRecommendInfo(e; h.GetCost());
             i = r?.GetMainAttrRecommendInfo() ?? [];
             const _ = r?.GetSubAttrRecommendInfo() ?? [];
             var o = [];
-            for (const M of h.GetPhantomSubProp())
+            for (const f of h.GetPhantomSubProp())
             {
-                var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(M.Yws);
+                var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(f.Yws);
                 o.push(
                 {
                     AddType: s.AddType,
@@ -720,10 +718,10 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
                 })
             }
             let t = !1;
-            for (const f of h.GetPhantomMainProp())
+            for (const c of h.GetPhantomMainProp())
             {
-                const c = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(f.Yws);
-                if (i.some(t => c.AddType === t.GetAddType() && c.PropId === t.GetAttrId()))
+                const d = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(c.Yws);
+                if (i.some(t => d.AddType === t.GetAddType() && d.PropId === t.GetAttrId()))
                 {
                     t = !0;
                     break
@@ -732,7 +730,7 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
             var r = o.some(e => _.some(t => e.AddType === t.GetAddType() && e.PropId === t.GetAttrId()));
             n = this.Y2p(this.z2p(h), i);
             a = this.Y2p(this.Z2p(h), _);
-            this.oiy.set(h.GetUniqueId(),
+            this.pTy.set(h.GetUniqueId(),
             {
                 HasRecommendMainProp: t,
                 HasRecommendSubProp: r,
@@ -753,7 +751,7 @@ this.Q2p], e, o), Math.min(_, FIRST_VISION_COST_LIMIT));
         }
         return e
     }
-    WVv(t, e, r)
+    Iey(t, e, r)
     {
         let i = 0;
         o = 0;
@@ -777,16 +775,16 @@ this.jRt;
 this.Q2p], r, i); this.qo_(n, 4, a, !0, []));
             if (0 !== _ && (e += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(_).GetCost(), n[0] = _), !(e >= h))
             {
-                var M, f;
+                var f, c;
                 i = this.G$p();
-                c = this.O$p(r, o, s, a);
+                d = this.O$p(r, o, s, a);
                 let t = void 0;
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, "[VisionRecommendModel] 开始枚举套装方案，fetterCostPlanList 长度：" + i.length);
-                for ([M, f] of i)
+                for ([f, c] of i)
                 {
-                    var d = this.F$p(M, f, c, _, e, h);
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 方案组处理完成，当前分数：${d.Score}, 历史最高分：${t?.Score}, 选中声骸列表：` + JSON.stringify(d.SelectedList));
-                    this.Kny(d, t, r) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] >>> 发现更优方案！更新 bestResult 从 ${t?.Score} 到 ` + d.Score); t = d) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, "[VisionRecommendModel] 当前方案未优于历史最优方案，跳过")
+                    var m = this.F$p(f, c, d, _, e, h);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 方案组处理完成，当前分数：${m.Score}, 历史最高分：${t?.Score}, 选中声骸列表：` + JSON.stringify(m.SelectedList));
+                    this.iDy(m, t, r) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] >>> 发现更优方案！更新 bestResult 从 ${t?.Score} 到 ` + m.Score); t = m) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, "[VisionRecommendModel] 当前方案未优于历史最优方案，跳过")
                 }
                 t && t.SelectedList.forEach((t, e) =>
                 {
@@ -851,34 +849,34 @@ this.Q2p], e, 0),
     {
         let n = 0;
         var a, h, _;
-        M = [i];
-        let f = o;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 处理新方案组，当前 cost: ${f}, 最大 cost: ` + s);
+        f = [i];
+        let c = o;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 处理新方案组，当前 cost: ${c}, 最大 cost: ` + s);
         for ([a, h, _] of [[t, r.HighGroupA, r.MidGroupA], [e, r.HighGroupB, r.MidGroupB]])
-            for (var [c, d] of a)
+            for (var [d, m] of a)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 处理 Cost 档位，cost: ${c}, 数量：` + d);
-                for (let t = 0; t < d; t++)
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 处理 Cost 档位，cost: ${d}, 数量：` + m);
+                for (let t = 0; t < m; t++)
                 {
-                    if (f >= s)
+                    if (c >= s)
                     {
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 已达到最大 Cost 限制，跳出循环，当前 cost: ${f}, 最大 cost: ` + s);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] 已达到最大 Cost 限制，跳出循环，当前 cost: ${c}, 最大 cost: ` + s);
                         break
                     }
-                    var m = this.qo_(M, c, h, !0, []);
-                    0 !== m ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] ✓ 从高级池子选中声骸，uniqueId: ${m}, cost: ${c}, 当前分数：` + (n + 1)), n += 1, f += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(m).GetCost(), M.push(m)) : 0 !== (m = this.qo_(M, c, _, !0, [])) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] ✓ 从中级池子选中声骸，uniqueId: ${m}, cost: ${c}, 当前分数：` + n), f += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(m).GetCost(), M.push(m)) : 0 !== (m = this.qo_(M, c, r.GroupC, !0, [])) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] ✓ 从低级池子选中声骸，uniqueId: ${m}, cost: ${c}, 当前分数：` + (n - 10)), n -= 10, f += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(m).GetCost(), M.push(m)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, "[VisionRecommendModel] ✗ 所有池子都未找到合适的声骸，cost: " + c)
+                    var u = this.qo_(f, d, h, !0, []);
+                    0 !== u ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] ✓ 从高级池子选中声骸，uniqueId: ${u}, cost: ${d}, 当前分数：` + (n + 1)), n += 1, c += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(u).GetCost(), f.push(u)) : 0 !== (u = this.qo_(f, d, _, !0, [])) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] ✓ 从中级池子选中声骸，uniqueId: ${u}, cost: ${d}, 当前分数：` + n), c += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(u).GetCost(), f.push(u)) : 0 !== (u = this.qo_(f, d, r.GroupC, !0, [])) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, `[VisionRecommendModel] ✓ 从低级池子选中声骸，uniqueId: ${u}, cost: ${d}, 当前分数：` + (n - 10)), n -= 10, c += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(u).GetCost(), f.push(u)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 91, "[VisionRecommendModel] ✗ 所有池子都未找到合适的声骸，cost: " + d)
                 }
             }
         return {
             Score: n,
-            SelectedList: M
+            SelectedList: f
         }
     }
-    Kny(t, e, r)
+    iDy(t, e, r)
     {
-        return void 0 === e || (t.Score !== e.Score ? t.Score > e.Score : (t = this.Qny(t.SelectedList, r); e = this.Qny(e.SelectedList, r), t.FiveStarCount !== e.FiveStarCount ? t.FiveStarCount > e.FiveStarCount : t.TotalLevel !== e.TotalLevel ? t.TotalLevel > e.TotalLevel : t.SubPropHitCount !== e.SubPropHitCount && t.SubPropHitCount > e.SubPropHitCount))
+        return void 0 === e || (t.Score !== e.Score ? t.Score > e.Score : (t = this.rDy(t.SelectedList, r); e = this.rDy(e.SelectedList, r), t.FiveStarCount !== e.FiveStarCount ? t.FiveStarCount > e.FiveStarCount : t.TotalLevel !== e.TotalLevel ? t.TotalLevel > e.TotalLevel : t.SubPropHitCount !== e.SubPropHitCount && t.SubPropHitCount > e.SubPropHitCount))
     }
-    Qny(t, e)
+    rDy(t, e)
     {
         let r = 0;
         i = 0;
@@ -886,7 +884,7 @@ this.Q2p], e, 0),
         for (const n of t)
         {
             var s;
-            n <= 0 || (s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n)) && (s.GetQuality() === CalabashDefine_1.VISION_GOLD_QUALITY && r++, i += s.GetPhantomLevel(), o += this.Xny(s, e))
+            n <= 0 || (s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n)) && (s.GetQuality() === CalabashDefine_1.VISION_GOLD_QUALITY && r++, i += s.GetPhantomLevel(), o += this.oDy(s, e))
         }
         return {
             FiveStarCount: r,
@@ -894,7 +892,7 @@ this.Q2p], e, 0),
             SubPropHitCount: o
         }
     }
-    Xny(t, e)
+    oDy(t, e)
     {
         var r = this.GetRoleCostAttrRecommendInfo(e; t.GetCost())?.GetSubAttrRecommendInfo();
         if (!r || 0 === r.length) return 0;
@@ -911,30 +909,30 @@ this.Q2p], e, 0),
         }
         return i
     }
-    KVv(t, r, i, o, s, n, a)
+    Tey(t, r, i, o, s, n, a)
     {
         if (0 !== i)
         {
             var h = ModelManager_1.ModelManager.PhantomBattleModel.GetMaxCost();
             let e = o;
             o = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i).GetCost();
-            i = this.Wny(o, s);
+            i = this.tDy(o, s);
             if (0 !== i.length)
             {
                 var _ = i[0];
-                M = (this.TLu(n, [this.Xwu;
+                f = (this.TLu(n, [this.Xwu;
 this.Ywu;
 this.zwu;
 this.Zwu;
 this.K2p;
 this.J2p;
 this.Q2p], t, r), a.length);
-                for (let t = 1; t < M && !(e >= h); t++)
+                for (let t = 1; t < f && !(e >= h); t++)
                 {
-                    var f = _[t - 1];
-                    if (void 0 === f) break;
-                    f = this.qo_(a, f, n, !0, []);
-                    0 !== f && (e += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(f).GetCost(), a[t] = f)
+                    var c = _[t - 1];
+                    if (void 0 === c) break;
+                    c = this.qo_(a, c, n, !0, []);
+                    0 !== c && (e += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(c).GetCost(), a[t] = c)
                 }
             }
         }
@@ -946,18 +944,18 @@ this.Q2p], t, r), a.length);
         {
             var _ = ModelManager_1.ModelManager.PhantomBattleModel.GetMaxCost();
             let t = !1;
-            0 !== o && (M = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(o).GetFetterGroupId(); M = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(M); t = 1 === M.FetterType);
-            var M = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(o).GetCost();
-            M = this.Yny(M, t, r, h);
-            if (0 !== M.length)
+            0 !== o && (f = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(o).GetFetterGroupId(); f = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(f); t = 1 === f.FetterType);
+            var f = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(o).GetCost();
+            f = this.nDy(f, t, r, h);
+            if (0 !== f.length)
             {
-                var f, c;
-                d = this.O$p(e, r, i, n);
+                var c, d;
+                m = this.O$p(e, r, i, n);
                 let t = void 0;
-                for ([f, c] of M)
+                for ([c, d] of f)
                 {
-                    var m = this.F$p(f, c, d, o, s, _);
-                    this.Kny(m, t, e) && (t = m)
+                    var u = this.F$p(c, d, m, o, s, _);
+                    this.iDy(u, t, e) && (t = u)
                 }
                 t && t.SelectedList.forEach((t, e) =>
                 {
@@ -967,29 +965,29 @@ this.Q2p], t, r), a.length);
         }
         return a
     }
-    Yny(t, e, r, i)
+    nDy(t, e, r, i)
     {
         var o = (i.GetFetterCountList().find(t => t.GroupId === r)?.Count ?? 0) - (e ? 1 : 0);
         if (o < 0) return [];
-        var e = this.Wny(t, i);
+        var e = this.tDy(t, i);
         s = [];
         n = new Set;
-        for (const M of e)
-            if (!(o > M.length))
-                for (var [a, h] of this.zny(M, o))
+        for (const f of e)
+            if (!(o > f.length))
+                for (var [a, h] of this.sDy(f, o))
                 {
                     var _ = a.join(",") + "|" + h.join(",");
-                    n.has(_) || (n.add(_), s.push([this.Jny(a);
-this.Jny(h)]))
+                    n.has(_) || (n.add(_), s.push([this.aDy(a);
+this.aDy(h)]))
                 }
         return s
     }
-    zny(n, a)
+    sDy(n, a)
     {
         const h = n.length;
         _ = [];
-        M = new Set;
-        f = (e, r) =>
+        f = new Set;
+        c = (e, r) =>
         {
             if (r.length === a)
             {
@@ -999,14 +997,14 @@ this.Jny(h)]))
                 for (let t = 0; t < h; t++)(i.has(t) ? o : s).push(n[t]);
                 o.sort((t, e) => e - t), s.sort((t, e) => e - t);
                 var t = o.join(",") + "|" + s.join(",");
-                M.has(t) || (M.add(t), _.push([o, s]))
+                f.has(t) || (f.add(t), _.push([o, s]))
             }
             else
-                for (let t = e; t < h; t++) r.push(t), f(t + 1, r), r.pop()
+                for (let t = e; t < h; t++) r.push(t), c(t + 1, r), r.pop()
         };
-        return f(0, []), _
+        return c(0, []), _
     }
-    Jny(t)
+    aDy(t)
     {
         var e = new Map;
         for (const r of t) e.set(r, (e.get(r) ?? 0) + 1);

@@ -130,26 +130,26 @@ this.nKi]]
         this.GetExtendToggle(1)?.SetToggleState(e);
         this.uKi();
         this.GetText(8)?.SetUIActive(ControllerHolder_1.ControllerHolder.PhotographController.IsSatisfyAllConditions());
-        this.tpy(), PhotographController_1.PhotographController.PrepareFightPhotoCapture(), await this.H0v(), PhotographController_1.PhotographController.OnFightPhotoCaptured()
+        this.qzy(), PhotographController_1.PhotographController.PrepareFightPhotoCapture(), await this.oIv(), PhotographController_1.PhotographController.OnFightPhotoCaptured()
     }
-    tpy()
+    qzy()
     {
         var e = Info_1.Info.IsXSXPlatform();
         this.GetButton(2)?.RootUIComp.SetUIActive(!e)
     }
-    async H0v()
+    async oIv()
     {
         const o = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         var e;
-        this.j0v(!1), await this.mXd(), Info_1.Info.IsPs5Platform() || Info_1.Info.IsXSXPlatform() ? (await this.mXd(), await this.mXd(), (e = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, o.X, o.Y)) ? this.GetTexture(4)?.SetTexture(e) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, o.X, o.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(); this.$0v()) : await new Promise(i =>
+        this.nIv(!1), await this.mXd(), Info_1.Info.IsPs5Platform() || Info_1.Info.IsXSXPlatform() ? (await this.mXd(), await this.mXd(), (e = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, o.X, o.Y)) ? this.GetTexture(4)?.SetTexture(e) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, o.X, o.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(); this.sIv()) : await new Promise(i =>
         {
             var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", 0, 0, o.X, o.Y, !1);
             e ? (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, o, t) =>
             {
                 var r = UE.LGUIBPLibrary.CreateTexture2DFromColors(e, o, t);
                 r ? this.GetTexture(4)?.SetTexture(r) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhoto(e, o, t), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport();
-                this.$0v(), i()
-            }), e.TakeScreenshot()) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：PrepareTakeScreenshot 返回 undefined"); this.$0v(), i())
+                this.sIv(), i()
+            }), e.TakeScreenshot()) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：PrepareTakeScreenshot 返回 undefined"); this.sIv(), i())
         })
     }
     OnBeforeHide()
@@ -176,18 +176,18 @@ this.nKi]]
         const a = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
         h = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         s = Info_1.Info.IsPs5Platform();
-        n = s ? 1 : this.W0v(h);
+        n = s ? 1 : this.aIv(h);
         PhotographController_1.PhotographController.PrepareFightPhotoCapture();
-        this.j0v(this.p5_), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        this.nIv(this.p5_), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(a, 0, 0, h.X, h.Y, o, h.X, h.Y, n);
             e ? (e.OnTakeScreenshotCapturedDelegate.Add((e, o, t) =>
             {
-                this.$0v(), PhotographController_1.PhotographController.OnFightPhotoCaptured(), r(e, o, t)
-            }), t && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(t), i && e.OnTakeScreenshotCompressedDelegate.Add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "开始战斗拍照保存截图", ["isSaveFile", o], ["multiplier", n]), s ? e.TakeScreenshot() : e.TakeScreenshotHighRes(n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined"); this.$0v(), PhotographController_1.PhotographController.OnFightPhotoCaptured())
+                this.sIv(), PhotographController_1.PhotographController.OnFightPhotoCaptured(), r(e, o, t)
+            }), t && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(t), i && e.OnTakeScreenshotCompressedDelegate.Add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "开始战斗拍照保存截图", ["isSaveFile", o], ["multiplier", n]), s ? e.TakeScreenshot() : e.TakeScreenshotHighRes(n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined"); this.sIv(), PhotographController_1.PhotographController.OnFightPhotoCaptured())
         })
     }
-    W0v(e)
+    aIv(e)
     {
         let o = 1;
         var t = ConfigManager_1.ConfigManager.PhotographConfig?.GetFightPhotoSetupConfigById(1);
@@ -207,11 +207,11 @@ this.nKi]]
     {
         this.CloseMe()
     }
-    j0v(e)
+    nIv(e)
     {
         this.GetRootItem()?.SetUIActive(!1), UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1)
     }
-    $0v()
+    sIv()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
         this.GetRootItem()?.SetUIActive(!0)

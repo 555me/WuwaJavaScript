@@ -12,6 +12,7 @@ LauncherSdk_1 = require("./HotPatchKuroSdk/LauncherSdk");
 SdkReportData_1 = require("./HotPatchKuroSdk/SdkReportData");
 NetworkDefine_1 = require("./NetworkDefine");
 ThinkDataLaunchReporter_1 = require("./ThinkDataReport/ThinkDataLaunchReporter");
+LauncherDeviceTierLib_1 = require("./Util/LauncherDeviceTierLib");
 LauncherLog_1 = require("./Util/LauncherLog");
 LauncherStorageLib_1 = require("./Util/LauncherStorageLib");
 class HotPatchLog
@@ -89,6 +90,9 @@ class InitialResDownloadStateLog extends HotPatchLogData
         this.i_type = 0;
         this.i_remaining_space = 0;
         this.i_required_space = 0;
+        this.i_download_pkg = 0;
+        this.i_recommand_pkg = 0;
+        this.i_storage_bef = 0;
         this.i_download_type = t;
         this.i_download_time = e;
         this.i_download_status = o;
@@ -238,7 +242,8 @@ class LoginProcessLink
         this.s_device_info = "";
         this.s_driver_date = "";
         this.s_device_id = "";
-        this.s_command_line = ""
+        this.s_command_line = "";
+        this.s_quality_version = 0
     }
 }
 exports.LoginProcessLink = LoginProcessLink;
@@ -337,7 +342,8 @@ class HotPatchLogReport
         a.s_device_id = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName();
         a.s_driver_date = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDriverDate(), HotPatchKuroSdk_1.HotPatchKuroSdk.CanUseSdk() && (a.s_device_id = UE.KuroSDKManager.GetBasicInfo().DeviceId);
         a.s_command_line = cpp_1.KuroApplication.GetCommandLine();
-        a.s_login_step = r, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + a.event_id, JSON.stringify(a))
+        a.s_login_step = r;
+        a.s_quality_version = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetActiveTier(), ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + a.event_id, JSON.stringify(a))
     }
     static ReportKeyListConfig(t, e)
     {

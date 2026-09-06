@@ -183,7 +183,7 @@ class BossRushLevelDetailInfo
     }
     GetInstanceDungeonFormationNumb()
     {
-        return ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(this.GetInstanceDungeonFormationId()).LimitCount.length
+        return ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(this.GetInstanceDungeonFormationId()).LimitCount.length
     }
     GetInstanceDungeonConfig()
     {

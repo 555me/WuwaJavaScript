@@ -157,7 +157,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(1);
-        this.TimeScaleComp = this.Entity.GetComponent(194);
+        this.TimeScaleComp = this.Entity.GetComponent(197);
         this.MoveComp = this.Entity.GetComponent(50);
         this.CreatureDataComp = this.Entity.GetComponent(0), ModelManager_1.ModelManager.CombatMessageModel.AddMoveSync(this) || CombatLog_1.CombatLog.Warn("Move"; this.Entity, "重复添加移动同步"), !0
     }
@@ -214,7 +214,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
     CustomPreTickInternal(t)
     {
         var e;
-        this.ActorComp.IsMoveAutonomousProxy || this.Entity.GetComponent(222).HasTag(-648310348) || (this.IsPending = !1; this.PendingMoveInfos.length = 0; this.TickReplaySamples(); this.LastMoveAutonomousProxy && (e = Vector_1.Vector.Dist(this.LastLocation; this.ActorComp.ActorLocationProxy), Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "ChangeControl", ["control";
+        this.ActorComp.IsMoveAutonomousProxy || this.Entity.GetComponent(225).HasTag(-648310348) || (this.IsPending = !1; this.PendingMoveInfos.length = 0; this.TickReplaySamples(); this.LastMoveAutonomousProxy && (e = Vector_1.Vector.Dist(this.LastLocation; this.ActorComp.ActorLocationProxy), Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "ChangeControl", ["control";
 this.ActorComp.IsMoveAutonomousProxy], ["diffDistance", e]); this.ReportMoveDataDragDistance(e, !1)))
     }
     GetIsMoving()
@@ -280,10 +280,10 @@ this.ControllerPlayerId], ["当前控制者", ModelManager_1.ModelManager.Creatu
     CollectSampleAndSend(t = !1)
     {
         var e = this.GetCurrentMoveSample();
-        this.PendingMoveInfos.push(e), t ? ((e = Protocol_1.Aki.Protocol.Yus.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(this.CollectPendingMoveInfos()); this.UpdateForcePushFlag(e), Net_1.Net.Send(17573, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+        this.PendingMoveInfos.push(e), t ? ((e = Protocol_1.Aki.Protocol.Yus.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(this.CollectPendingMoveInfos()); this.UpdateForcePushFlag(e), Net_1.Net.Send(24756, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
             scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
             instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 17573,
+            msg_id: 24756,
             immediately: !0,
             sub_count: e.WRs.length,
             is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
@@ -306,10 +306,10 @@ this.ControllerPlayerId], ["当前控制者", ModelManager_1.ModelManager.Creatu
             const e = this.GetCurrentMoveSample();
             this.PendingMoveInfos.push(e);
             var t = Protocol_1.Aki.Protocol.zus.create();
-            t.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(29722, t), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+            t.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(24978, t), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
                 scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
                 instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                msg_id: 29722,
+                msg_id: 24978,
                 immediately: !0,
                 is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
                 ed: IS_WITH_EDITOR,

@@ -118,7 +118,7 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnChangeTimeDilation(t)
     {
-        var e = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     OnSetActorActive(e, t)
@@ -144,6 +144,6 @@ this.CreatureData.GetPbDataId()]), !1)
         BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t.X, t.Y, t.Z)
     }
 };
-SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], SimpleNpcActorComponent);
+SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(214)], SimpleNpcActorComponent);
 exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
 //# sourceMappingURL=SimpleNpcActorComponent.js.map

@@ -16,11 +16,11 @@ class RoverlikeOutsidePropTabView extends RoverlikeOutsideTabViewBase_1.Roverlik
     {
         super(...arguments);
         this.Layout = RoverlikeOutsideTabViewBase_1.OUTSIDE_LAYOUT_COMPACT;
-        this.BNv = void 0
+        this.YQv = void 0
     }
     async CreateDetailCardAsync()
     {
-        this.BNv = new RoverlikePropCardItem_1.RoverlikePropCardItem, await this.BNv.CreateThenShowByActorAsync(this.GetSlotItem(11).GetOwner())
+        this.YQv = new RoverlikePropCardItem_1.RoverlikePropCardItem, await this.YQv.CreateThenShowByActorAsync(this.GetSlotItem(11).GetOwner())
     }
     GetDetailItemComponent()
     {
@@ -32,7 +32,7 @@ class RoverlikeOutsidePropTabView extends RoverlikeOutsideTabViewBase_1.Roverlik
             ConfigId: e.ConfigId,
             IsInGame: !1
         };
-        this.BNv?.Refresh(e, !1, 0)
+        this.YQv?.Refresh(e, !1, 0)
     }
     ShouldShowCollectProgress()
     {
@@ -47,7 +47,7 @@ class RoverlikeOutsidePropTabView extends RoverlikeOutsideTabViewBase_1.Roverlik
             this.PushTitle(RoverlikeOutsideDefine_1.ROVERLIKE_OUTSIDE_TITLE_ITEM);
             for (const t of e)
             {
-                var i = RoverlikeGainEntry_1.RoverlikeGainEntry.Create(Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem, t.Id);
+                var i = RoverlikeGainEntry_1.RoverlikeGainEntry.Create(Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem, t.Id);
                 i = this.PushGrid(i);
                 r < 0 && (r = i)
             }

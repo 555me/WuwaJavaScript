@@ -294,6 +294,23 @@ this.LowMemoryDeviceMark])
     {
         return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
+    static xcM()
+    {
+        var e;
+        return this.RNa && (e = /Maleoon\s*(\d+)/i.exec(this.RNa)) ? parseInt(e[1], 10) : 0
+    }
+    static IsMaleoonSuperResolutionSupported()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && 935 <= this.xcM()
+    }
+    static IsMaleoonRayTracingNormalSupported()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && 935 === this.xcM()
+    }
+    static IsMaleoonRayTracingSuperSupported()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && 955 <= this.xcM()
+    }
     static IsNvidiaGPU()
     {
         return "NVIDIA" === this.DNa
@@ -637,7 +654,7 @@ this.GAd]);
     static EnableDLSSG(e)
     {
         this.Xn_ = 0 !== e;
-        this.GAd = e, GameSettingsDeviceRender.fiv(this.Xn_);
+        this.GAd = e, GameSettingsDeviceRender.Mnv(this.Xn_);
         0 === e ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_);
         0 == this.cZ_.size && this.ApplyDLSSG(this.GAd), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "EnableDLSSG", ["Mode";
 this.GAd], ["DisalbeTemporaryKeys";
@@ -647,7 +664,7 @@ this.cZ_.size])
     {
         return this.Xn_
     }
-    static fiv(e)
+    static Mnv(e)
     {
         e = e ? 1 : 0;
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streamline.DLSSG.RetainResourcesWhenOff " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetDLSSGRetainResourcesWhenOff", ["Value", e])
@@ -734,21 +751,21 @@ this.bWd])
     }
     static EnableXefg(e)
     {
-        this.ySv = e;
-        0 == this.SSv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
-this.ySv], ["XefgDisableTemporaryKeys";
-this.SSv])
+        this.iLv = e;
+        0 == this.rLv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
+this.iLv], ["XefgDisableTemporaryKeys";
+this.rLv])
     }
     static TemporaryDisableXefg(e)
     {
-        GameSettingsDeviceRender.IsXess2Supported() && (0 == this.SSv.size && this.ApplyXefg(0); this.SSv.set(e; this.ySv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "disable Xefg temporary", ["key", e], ["num";
-this.SSv.size])
+        GameSettingsDeviceRender.IsXess2Supported() && (0 == this.rLv.size && this.ApplyXefg(0); this.rLv.set(e; this.iLv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "disable Xefg temporary", ["key", e], ["num";
+this.rLv.size])
     }
     static CancelTemporaryDisableXefg(e)
     {
-        (this.SSv.has(e) || "CursorVisialbe" === e) && GameSettingsDeviceRender.IsXess2Supported() && (this.SSv.delete(e); 0 == this.SSv.size && this.ApplyXefg(this.ySv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "enable Xefg temporary", ["key", e], ["value";
-this.ySv], ["num";
-this.SSv.size])
+        (this.rLv.has(e) || "CursorVisialbe" === e) && GameSettingsDeviceRender.IsXess2Supported() && (this.rLv.delete(e); 0 == this.rLv.size && this.ApplyXefg(this.iLv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "enable Xefg temporary", ["key", e], ["value";
+this.iLv], ["num";
+this.rLv.size])
     }
     static TemporaryDisableFrameGeneration(e)
     {
@@ -1012,6 +1029,6 @@ GameSettingsDeviceRender.Gsc = new Map;
 GameSettingsDeviceRender.cZ_ = new Map;
 GameSettingsDeviceRender.VQ1 = new Map;
 GameSettingsDeviceRender.bWd = 0;
-GameSettingsDeviceRender.ySv = 0;
-GameSettingsDeviceRender.SSv = new Map;
+GameSettingsDeviceRender.iLv = 0;
+GameSettingsDeviceRender.rLv = new Map;
 //# sourceMappingURL=GameSettingsDeviceRender.js.map

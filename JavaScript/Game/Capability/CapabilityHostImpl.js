@@ -10,8 +10,8 @@ class CapabilityHostImpl
     constructor(t)
     {
         this.AU = t;
-        this.K$0 = new Map;
-        this.Q$0 = new Map
+        this.gW0 = new Map;
+        this.fW0 = new Map
     }
     GetId()
     {
@@ -28,11 +28,11 @@ class CapabilityHostImpl
     AddCapabilityData(t)
     {
         var r;
-        return this.K$0.has(t) ? this.K$0.get(t) : (r = new t(this); this.K$0.set(t, r), r.OnAdded(), r)
+        return this.gW0.has(t) ? this.gW0.get(t) : (r = new t(this); this.gW0.set(t, r), r.OnAdded(), r)
     }
     GetCapabilityData(t)
     {
-        t = this.K$0.get(t);
+        t = this.gW0.get(t);
         return void 0 === t ? void 0 : t
     }
     GetOrAddCapabilityData(t)
@@ -41,29 +41,29 @@ class CapabilityHostImpl
     }
     HasCapabilityData(t)
     {
-        return this.K$0.has(t)
+        return this.gW0.has(t)
     }
     AddCapability(t)
     {
-        var r = this.Q$0.get(t);
-        return r || (r = new t(this); this.Q$0.set(t, r); r.Setup(), r.InternalMarkSetupDone(), ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityAdded(r), r)
+        var r = this.fW0.get(t);
+        return r || (r = new t(this); this.fW0.set(t, r); r.Setup(), r.InternalMarkSetupDone(), ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityAdded(r), r)
     }
     RemoveCapability(t)
     {
-        var r = this.Q$0.get(t);
-        return !!r && (this.Q$0.delete(t), ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityRemoved(r), r.IsActive() && (r.OnDeactivated(), r.InternalSetDeactivated()), !0)
+        var r = this.fW0.get(t);
+        return !!r && (this.fW0.delete(t), ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityRemoved(r), r.IsActive() && (r.OnDeactivated(), r.InternalSetDeactivated()), !0)
     }
     GetCapabilities()
     {
-        return this.Q$0
+        return this.fW0
     }
     GetCapability(t)
     {
-        return this.Q$0.get(t)
+        return this.fW0.get(t)
     }
     BlockCapabilities(t, r)
     {
-        for (const i of this.Q$0.values()) i.GetConfig().Tags.includes(t) && (i.InternalAddBlock(
+        for (const i of this.fW0.values()) i.GetConfig().Tags.includes(t) && (i.InternalAddBlock(
         {
             Tag: t,
             Instigator: r
@@ -71,7 +71,7 @@ class CapabilityHostImpl
     }
     UnblockCapabilities(t, r)
     {
-        for (const i of this.Q$0.values()) i.GetConfig().Tags.includes(t) && (i.InternalRemoveBlock(t, r), i.IsBlocked() || ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityUnblocked(i, t))
+        for (const i of this.fW0.values()) i.GetConfig().Tags.includes(t) && (i.InternalRemoveBlock(t, r), i.IsBlocked() || ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityUnblocked(i, t))
     }
     IsCapabilityState(t, r)
     {
@@ -83,13 +83,13 @@ class CapabilityHostImpl
     }
     Unregister()
     {
-        for (const t of this.Q$0.values()) ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityRemoved(t), t.IsActive() && (t.OnDeactivated(), t.InternalSetDeactivated());
-        this.Q$0.clear();
-        this.K$0.forEach(t =>
+        for (const t of this.fW0.values()) ControllerHolder_1.ControllerHolder.CapabilityController.OnCapabilityRemoved(t), t.IsActive() && (t.OnDeactivated(), t.InternalSetDeactivated());
+        this.fW0.clear();
+        this.gW0.forEach(t =>
         {
             t.OnRemoved()
         });
-        this.K$0.clear(), ControllerHolder_1.ControllerHolder.CapabilityController.UnregisterGameObject(this)
+        this.gW0.clear(), ControllerHolder_1.ControllerHolder.CapabilityController.UnregisterGameObject(this)
     }
     TickOutside(t)
     {

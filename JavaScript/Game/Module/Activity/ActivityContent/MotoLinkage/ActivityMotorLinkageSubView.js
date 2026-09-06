@@ -9,6 +9,7 @@ TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
@@ -33,8 +34,11 @@ class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewB
         };
         this.UOe = () =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 0);
-            this.ActivityBaseData?.ReadSkipRedDot()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 0);
+                this.ActivityBaseData?.ReadSkipRedDot()
+            })
         };
         this.Fr = e =>
         {

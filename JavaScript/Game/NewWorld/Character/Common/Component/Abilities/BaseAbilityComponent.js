@@ -1,14 +1,14 @@
 "use strict";
 var BaseAbilityComponent_1;
-__decorate = this && this.__decorate || function (t, e, i, o)
+__decorate = this && this.__decorate || function (t, e, i, s)
 {
     var n;
-    s = arguments.length;
-    r = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, o);
+    a = arguments.length;
+    o = a < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (r = (s < 3 ? n(r) : 3 < s ? n(e, i, r) : n(e, i)) || r);
-    return 3 < s && r && Object.defineProperty(e, i, r), r
+        for (var r = t.length - 1; 0 <= r; r--)(n = t[r]) && (o = (a < 3 ? n(o) : 3 < a ? n(e, i, o) : n(e, i)) || o);
+    return 3 < a && o && Object.defineProperty(e, i, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -26,6 +26,29 @@ MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 CharacterNameDefines_1 = require("../../CharacterNameDefines");
+class GameplayEventOnceTask
+{
+    constructor()
+    {
+        this.Qor = 0;
+        this.B7 = void 0;
+        this.bkr = void 0;
+        this.xXv = !1
+    }
+    StartTask(t, i, e)
+    {
+        this.Qor = t;
+        this.bkr = e;
+        this.B7 = (t, e) =>
+        {
+            this.EndTask(), i(t, e)
+        }, e.AddGameplayEventListener(t; this.B7)
+    }
+    EndTask()
+    {
+        this.xXv || (this.xXv = !0; this.B7 && this.bkr?.RemoveGameplayEventListener(this.Qor; this.B7); this.bkr = void 0; this.B7 = void 0)
+    }
+}
 exports.DEFAULT_SOURCE_SKILL_LEVEL = 1;
 exports.DEFAULT_SOURCE_SKILL_LEVEL_NOT_FOUND = -1;
 exports.EBuffApplyType = Protocol_1.Aki.Protocol.uFs;
@@ -52,14 +75,14 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
                 t = this.GameplayEventCallbacks.get(i);
                 if (t)
                 {
-                    var o = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(i);
+                    var s = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(i);
                     for (const n of [...t]) try
                     {
                         n(i, e)
                     }
                     catch (t)
                     {
-                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 29, "gameplayEvent事件回调执行异常", t, ["gameplayEvent", o], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "gameplayEvent事件回调执行异常", ["gameplayEvent", o], ["error", t])
+                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 29, "gameplayEvent事件回调执行异常", t, ["gameplayEvent", s], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "gameplayEvent事件回调执行异常", ["gameplayEvent", s], ["error", t])
                     }
                 }
             }
@@ -69,7 +92,7 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
     {
         return this.n$t = this.Entity.GetComponent(1);
         this.Pbr = this.GetAbilitySystemComponent();
-        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(222); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
+        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(225); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
     }
     OnEnd()
     {
@@ -141,6 +164,12 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
             t || this.GameplayEventCallbacks.set(e; t = new Set), t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 29, "重复添加回调函数", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", i.name]) : t.add(i)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "回调函数添加失败", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", i?.name])
+    }
+    AddGameplayEventListenerOnce(t, e)
+    {
+        var i;
+        if (void 0 !== t && e) return (i = new GameplayEventOnceTask).StartTask(t, e, this), i;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "回调函数添加失败", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)], ["callbackName", e?.name])
     }
     RemoveGameplayEventListener(t, e)
     {

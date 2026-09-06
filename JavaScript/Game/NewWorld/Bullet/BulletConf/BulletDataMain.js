@@ -21,8 +21,9 @@ BulletDataTimeScale_1 = require("./BulletDataTimeScale");
 TRACE_SIZE_MAX = 600;
 class BulletDataMain
 {
-    constructor(e, t, a)
+    constructor(e, t; a = void 0)
     {
+        this.SpecialActionOverrides = void 0;
         this.Data = e;
         this.BulletRowName = t;
         this.BulletFName = e.子弹名称;
@@ -45,7 +46,7 @@ class BulletDataMain
         }
         this.Obstacle = new BulletDataObstacle_1.BulletDataObstacle(e.障碍检测);
         this.Interact = new BulletDataInteract_1.BulletDataInteract(e.环境交互);
-        this.IsPerformance = a;
+        this.SpecialActionOverrides = a;
         this.SimpleBullet = BulletDataMain.U8o(this)
     }
     static U8o(t)

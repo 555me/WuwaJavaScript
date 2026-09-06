@@ -76,5 +76,5 @@ class ConfirmBoxController extends UiControllerBase_1.UiControllerBase
         o = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetUiShowType(o);
         return ConfirmBoxController.mqt.get(o)
     }
-}(exports.ConfirmBoxController = ConfirmBoxController).mqt = new Map([[0, "ConfirmBoxView"], [1, "ConfirmBoxMiddleView"], [2, "ConfirmBoxMiddleWithoutItemView"], [3, "RacingBetsConfirmBoxView"], [4, "FloroRanchConfirmBoxView"], [5, "CyberpunkConfirmBoxView"], [6, "KurotatoPopupSaveView"]]);
+}(exports.ConfirmBoxController = ConfirmBoxController).mqt = new Map([[0, "ConfirmBoxView"], [1, "ConfirmBoxMiddleView"], [2, "ConfirmBoxMiddleWithoutItemView"], [3, "RacingBetsConfirmBoxView"], [4, "FloroRanchConfirmBoxView"], [9, "MatchThreeConfirmBoxView"], [5, "CyberpunkConfirmBoxView"], [6, "KurotatoPopupSaveView"], [7, "DangoBrawlConfirmBoxView"]]);
 //# sourceMappingURL=ConfirmBoxController.js.map

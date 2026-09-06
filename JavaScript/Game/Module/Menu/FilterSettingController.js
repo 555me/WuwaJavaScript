@@ -66,6 +66,15 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase
     {
         return void 0 !== await UiManager_1.UiManager.OpenViewAsync("FilterSettingView"; this.yil)
     }
+    static CreatePhotoFilterViewModel()
+    {
+        return this.yil = this.$cu();
+        this.yil.OnIndexChanged = e =>
+        {
+            this.Btu(e; this.yil)
+        };
+        this.yil
+    }
     static $cu()
     {
         var e = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
@@ -78,18 +87,25 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase
         };
         n.OnResetClick = () =>
         {
-            const r = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
-            var e = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(r);
-            e && e.forEach((e, t, i) =>
-            {
-                i[t] = this.GetFilterDefaultValue(r, t)
-            });
-            n.IntensityNormalized = this.GetFilterDefaultValue(r, 2);
-            n.HorizontalNormalized = this.GetFilterDefaultValue(r, 0);
-            n.VerticalNormalized = this.GetFilterDefaultValue(r, 1);
-            n.IsSeniorParamRefresh = !0;
-            this.ANd(n, r, e[0], e[1], e[2], e[3], e[4], e[5], e[6], e[7], e[8], e[9], e[10], e[11], e[12]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureResetTips");
-            n.IsFilterChanged = !0
+            var e = this.fYS(n);
+            t = this.CYS(n);
+            i = this.pYS(n);
+            (e || t || i) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureResetTips")
+        };
+        n.OnResetAllSeniorParamClick = () =>
+        {
+            this.pYS(n)
+        };
+        n.OnResetPointClick = () =>
+        {
+            this.fYS(n)
+        };
+        n.OnResetSingleParamClick = e =>
+        {
+            var t;
+            i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+            r = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(i);
+            r && (t = this.GetFilterDefaultValue(i, e), r[e] = t; 2 === e && (n.IntensityNormalized = t); this.pmu(n, i, r[0], r[1], r[2]); n.IsFilterChanged = !0)
         };
         n.OnConfirmClick = () =>
         {
@@ -184,6 +200,55 @@ this.Wgu]) || void 0 === n.HorizontalReal || n.IsHideByClick || n.IsOtherViewOpe
             n.IsFilterChanged = !0
         }, n
     }
+    static fYS(e)
+    {
+        var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+        i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
+        return !!i && (i[0] = this.GetFilterDefaultValue(t, 0), i[1] = this.GetFilterDefaultValue(t, 1); e.HorizontalNormalized = i[0]; e.VerticalNormalized = i[1]; this.pmu(e, t, i[0], i[1], i[2]); e.IsFilterChanged = !0)
+    }
+    static CYS(e)
+    {
+        var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+        i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
+        return !!i && (i[2] = this.GetFilterDefaultValue(t, 2); e.IntensityNormalized = i[2]; this.pmu(e, t, i[0], i[1], i[2]); e.IsFilterChanged = !0)
+    }
+    static pYS(e)
+    {
+        var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+        i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
+        if (!i) return !1;
+        for (let e = 0; e < i.length; e++)
+        {
+            var r = e;
+            r <= 2 || (i[e] = this.GetFilterDefaultValue(t, r))
+        }
+        return e.IsSeniorParamRefresh = !0;
+        this.ANd(e, t, i[0], i[1], i[2], i[3], i[4], i[5], i[6], i[7], i[8], i[9], i[10], i[11], i[12]);
+        e.IsFilterChanged = !0
+    }
+    static IsFilterParamChanged(e)
+    {
+        var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+        i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
+        r = e;
+        return !(!i || r >= i.length || MathUtils_1.MathUtils.IsNearlyEqual(i[r]; this.GetFilterDefaultValue(t, e)))
+    }
+    static IsFilterPointChanged()
+    {
+        return this.IsFilterParamChanged(0) || this.IsFilterParamChanged(1)
+    }
+    static IsAnySeniorParamChanged()
+    {
+        var e = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+        t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(e);
+        if (t)
+            for (let e = 0; e < t.length; e++)
+            {
+                var i = e;
+                if (!(i <= 2) && this.IsFilterParamChanged(i)) return !0
+            }
+        return !1
+    }
     static Btu(e, t)
     {
         ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache = e;
@@ -205,9 +270,9 @@ this.Wgu]) || void 0 === n.HorizontalReal || n.IsHideByClick || n.IsOtherViewOpe
         var a = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
         a ? this.ANd(e, t, i, r, n, a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12]) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 72, "未找到当前滤镜id相关的参数值", ["filterId", t])
     }
-    static ANd(e, t, i, r, n, a, l, o, _, s, g, M, u, S, f)
+    static ANd(e, t, i, r, n, a, l, o, s, _, g, M, u, h, S)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 72, "设置全局滤镜值", ["filterId", t], ["horizontalNormalized", i], ["verticalNormalized", r], ["intensityNormalized", n], ["sharpenIntensity", a], ["brightness", l], ["contrast", o], ["colorTemperature", _], ["saturation", s], ["bloom", g], ["gamma", M], ["shadowIntensity", u], ["noiseIntensity", S], ["halation", f]), UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(t).LogicIndex, i, r, n, a, l, o, _, s, g, M, u, S, f)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 72, "设置全局滤镜值", ["filterId", t], ["horizontalNormalized", i], ["verticalNormalized", r], ["intensityNormalized", n], ["sharpenIntensity", a], ["brightness", l], ["contrast", o], ["colorTemperature", s], ["saturation", _], ["bloom", g], ["gamma", M], ["shadowIntensity", u], ["noiseIntensity", h], ["halation", S]), UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(t).LogicIndex, i, r, n, a, l, o, s, _, g, M, u, h, S)
     }
     static async CloseViewAndReturnWorld()
     {

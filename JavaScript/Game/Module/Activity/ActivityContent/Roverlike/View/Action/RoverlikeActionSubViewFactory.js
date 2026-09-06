@@ -17,11 +17,11 @@ class RoverlikeActionSubViewFactory
     {
         switch (e)
         {
-            case Protocol_1.Aki.Protocol.$_v.Proto_RoverRogueBlessSelect:
+            case Protocol_1.Aki.Protocol.vgv.Proto_RoverRogueBlessSelect:
                 return 3;
-            case Protocol_1.Aki.Protocol.$_v.Proto_RoverRogueRoleEnhanceSelect:
+            case Protocol_1.Aki.Protocol.vgv.Proto_RoverRogueRoleEnhanceSelect:
                 return 4;
-            case Protocol_1.Aki.Protocol.$_v.Proto_RoverRogueBlessEnhanceSelect:
+            case Protocol_1.Aki.Protocol.vgv.Proto_RoverRogueBlessEnhanceSelect:
                 return 6
         }
         return 0

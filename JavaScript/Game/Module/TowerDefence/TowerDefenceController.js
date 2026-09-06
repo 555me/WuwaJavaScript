@@ -29,7 +29,7 @@ UiManager_1 = require("../../Ui/UiManager");
 SolarSpeedDefine_1 = require("../Activity/ActivityContent/SolarisSpeed/SolarSpeedDefine");
 TowerDefenseRolePanel_1 = require("../Activity/ActivityContent/SolarisSpeed/View/TowerDefenseRolePanel");
 ActivityControllerBase_1 = require("../Activity/ActivityControllerBase");
-EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../Formation/FormationDefine");
 SplashScreenTask_1 = require("../SplashScreen/SplashScreenTask");
 WorldMapController_1 = require("../WorldMap/WorldMapController");
 TowerDefenceDefine_1 = require("./TowerDefenceDefine");
@@ -144,19 +144,19 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, TowerDefenseController.sZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseBeforeConfirmQuickRoleSelect, TowerDefenseController.aZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, TowerDefenseController.hZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterInstanceDungeon, TowerDefenseController.lZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, TowerDefenseController._Zs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceExternalConfirm, TowerDefenseController.Fil), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreChanged, TowerDefenseController.mZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeDestroyInstanceDungeonEntranceView, TowerDefenseController.WZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseSelfPhantomConfirm, TowerDefenseController.yCa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, TowerDefenseController.yRa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, TowerDefenseController.IRa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, TowerDefenseController.y1l)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBattleRoleSlot, TowerDefenseController.sZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseBeforeConfirmQuickRoleSelect, TowerDefenseController.aZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, TowerDefenseController.hZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterInstanceDungeon, TowerDefenseController.lZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, TowerDefenseController._Zs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceExternalConfirm, TowerDefenseController.Fil), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreChanged, TowerDefenseController.mZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeDestroyInstanceDungeonEntranceView, TowerDefenseController.WZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseSelfPhantomConfirm, TowerDefenseController.yCa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, TowerDefenseController.yRa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, TowerDefenseController.IRa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, TowerDefenseController.y1l)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, TowerDefenseController.sZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseBeforeConfirmQuickRoleSelect, TowerDefenseController.aZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, TowerDefenseController.hZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterInstanceDungeon, TowerDefenseController.lZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, TowerDefenseController._Zs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceExternalConfirm, TowerDefenseController.Fil), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleScoreChanged, TowerDefenseController.mZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeDestroyInstanceDungeonEntranceView, TowerDefenseController.WZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseSelfPhantomConfirm, TowerDefenseController.yCa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, TowerDefenseController.yRa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, TowerDefenseController.IRa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, TowerDefenseController.y1l)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBattleRoleSlot, TowerDefenseController.sZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseBeforeConfirmQuickRoleSelect, TowerDefenseController.aZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, TowerDefenseController.hZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterInstanceDungeon, TowerDefenseController.lZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, TowerDefenseController._Zs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceExternalConfirm, TowerDefenseController.Fil), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleScoreChanged, TowerDefenseController.mZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeDestroyInstanceDungeonEntranceView, TowerDefenseController.WZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseSelfPhantomConfirm, TowerDefenseController.yCa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, TowerDefenseController.yRa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, TowerDefenseController.IRa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, TowerDefenseController.y1l)
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25955; this.tZs), Net_1.Net.Register(27445; this.iZs), Net_1.Net.Register(23818; this.rZs), Net_1.Net.Register(16218; this.ECa), Net_1.Net.Register(24532; this.Zra), Net_1.Net.Register(17452; this.tQa), Net_1.Net.Register(22496; this.iQa)
+        Net_1.Net.Register(18554; this.tZs), Net_1.Net.Register(27413; this.iZs), Net_1.Net.Register(24798; this.rZs), Net_1.Net.Register(27964; this.ECa), Net_1.Net.Register(21747; this.Zra), Net_1.Net.Register(16084; this.tQa), Net_1.Net.Register(18289; this.iQa)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25955), Net_1.Net.UnRegister(27445), Net_1.Net.UnRegister(23818), Net_1.Net.UnRegister(16218), Net_1.Net.UnRegister(24532), Net_1.Net.UnRegister(17452), Net_1.Net.UnRegister(22496)
+        Net_1.Net.UnRegister(18554), Net_1.Net.UnRegister(27413), Net_1.Net.UnRegister(24798), Net_1.Net.UnRegister(27964), Net_1.Net.UnRegister(21747), Net_1.Net.UnRegister(16084), Net_1.Net.UnRegister(18289)
     }
     GetActivityLevelUnlockState(e)
     {
@@ -359,20 +359,20 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
                         i.PhantomId = a, l && n.RoleCfgId2PhantomIdMapCache.set(o, a)
                     }
                 }
-                for (let e = r; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) n.ResetPhantomOwnerDataByIndex(e), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "同步匹配数据时，队伍不足3人，所以将不足的数据重置", ["第几个角色是空缺", e])
+                for (let e = r; e < FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++) n.ResetPhantomOwnerDataByIndex(e), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "同步匹配数据时，队伍不足3人，所以将不足的数据重置", ["第几个角色是空缺", e])
             }
         }
     }
     static Fea()
     {
         var r = ModelManager_1.ModelManager.TowerDefenseModel;
-        n = ModelManager_1.ModelManager.EditBattleTeamModel;
-        for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        n = ModelManager_1.ModelManager.BattleTeamModel;
+        for (let e = 0; e < FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
-            var t = n.GetRoleSlotData(e + 1);
+            var t = n.GetSlot(e + 1);
             if (t)
             {
-                var t = t.GetRoleData;
+                var t = t.RoleData;
                 o = r.PhantomOwnerDataList[e];
                 if (t)
                 {
@@ -398,9 +398,9 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     static async EnterTowerDefense()
     {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
-        r = ModelManager_1.ModelManager.EditBattleTeamModel;
+        r = ModelManager_1.ModelManager.BattleTeamModel;
         n = e.InstanceId;
-        return n ? (r = r.GetOwnRoleConfigIdList[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefense", 10, "进入塔防副本", ["instanceId", n], ["RoleIdList", r]), await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n, r, e.EntranceId, 0, void 0, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(r))) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "进入副本失败，副本Id不存在", ["instanceId", n]), !1)
+        return n ? (r = r.OwnRoleConfigIdList[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefense", 10, "进入塔防副本", ["instanceId", n], ["RoleIdList", r]), await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n, r, e.EntranceId, 0, void 0, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(r))) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "进入副本失败，副本Id不存在", ["instanceId", n]), !1)
     }
     static RequestScoreReward(n)
     {
@@ -408,7 +408,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         {
             var e = Protocol_1.Aki.Protocol.gzs.create();
             const t = ModelManager_1.ModelManager.TowerDefenseModel;
-            e.BVn = n, Net_1.Net.CallAsync(17143, e).then(e =>
+            e.BVn = n, Net_1.Net.CallAsync(17847, e).then(e =>
             {
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防积分奖励的response", ["response", e], ["rewardIds", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                 {
@@ -425,7 +425,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         {
             var e = Protocol_1.Aki.Protocol.mzs.create();
             const t = ModelManager_1.ModelManager.TowerDefenseModel;
-            e.BVn = n, Net_1.Net.CallAsync(22201, e).then(e =>
+            e.BVn = n, Net_1.Net.CallAsync(28922, e).then(e =>
             {
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防关卡奖励的response", ["response", e], ["instanceIds", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                 {
@@ -439,21 +439,21 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     static async RequestSelfRankData(e)
     {
         var r = Protocol_1.Aki.Protocol.Nhc.create();
-        e = (r.s5n = e, await Net_1.Net.CallAsync(16481, r));
+        e = (r.s5n = e, await Net_1.Net.CallAsync(21596, r));
         e && ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc)
     }
     static async RequestRankList(e)
     {
         var r = Protocol_1.Aki.Protocol.nnc.create();
-        e = (r.s5n = e, await Net_1.Net.CallAsync(17793, r));
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerDefenceRankCd ? (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24645) : (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetFriendServerData(e.dnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)))
+        e = (r.s5n = e, await Net_1.Net.CallAsync(19374, r));
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerDefenceRankCd ? (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17275) : (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetFriendServerData(e.dnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)))
     }
     static RequestRankShowName(e, r)
     {
         var n = Protocol_1.Aki.Protocol.anc.create();
-        n.lnc = e, Net_1.Net.Call(29727, n; e =>
+        n.lnc = e, Net_1.Net.Call(21818, n; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24645) : r?.())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17275) : r?.())
         })
     }
     static HandleSettleViewExit()
@@ -463,10 +463,10 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static RequestChallengeQuit()
     {
-        var e = Protocol_1.Aki.Protocol.D4v.create();
-        Net_1.Net.CallAsync(16729, e).then(e =>
+        var e = Protocol_1.Aki.Protocol.CZv.create();
+        Net_1.Net.CallAsync(29237, e).then(e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25202) : TowerDefenseController.HandleSettleViewExit())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29413) : TowerDefenseController.HandleSettleViewExit())
         }, () =>
         {})
     }
@@ -477,7 +477,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
             UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView")
         }))
     }
-    static hsy()
+    static SDy()
     {
         var e = ModelManager_1.ModelManager.TowerDefenseModel;
         e.IsNeedShowMainView && (e.IsNeedShowMainView = !1; e.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() || (e = new SplashScreenTask_1.SplashScreenTask(0, 1, () =>
@@ -519,7 +519,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         var r = ModelManager_1.ModelManager.TowerDefenseModel;
         n = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         n = r.GetOwnerData(n, e);
-        n ? (n.PhantomId = r.CurrentSelfPhantomIdInUiTemp, r.RoleCfgId2PhantomIdMapCache.set(e, r.CurrentSelfPhantomIdInUiTemp), TowerDefenseController.toa() ? (n = ModelManager_1.ModelManager.EditBattleTeamModel, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(n.GetOwnRoleConfigIdList[0]).then(e =>
+        n ? (n.PhantomId = r.CurrentSelfPhantomIdInUiTemp, r.RoleCfgId2PhantomIdMapCache.set(e, r.CurrentSelfPhantomIdInUiTemp), TowerDefenseController.toa() ? (n = ModelManager_1.ModelManager.BattleTeamModel, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(n.OwnRoleConfigIdList[0]).then(e =>
         {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged)
         }, () =>
@@ -934,7 +934,7 @@ TowerDefenseController.BuildPhantomIconScrollData = () =>
     if (TowerDefenseController.toa())
     {
         o = new Map;
-        for (const D of ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList()) o.set(D.GetPlayerId(); D.GetOnlineNumber())
+        for (const d of ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList()) o.set(d.GetPlayerId(); d.GetOnlineNumber())
     }
     for (const M of e)
         if (n.CheckPhantomAvailableInActivityByActivityId(M.ActivityId))
@@ -959,15 +959,15 @@ TowerDefenseController.BuildPhantomIconScrollData = () =>
                 if (0 < _.size)
                 {
                     var f, c;
-                    d = [];
-                    for ([f, c] of _) d.push(
+                    D = [];
+                    for ([f, c] of _) D.push(
                     {
                         Seat: f,
                         IsSelf: c
                     });
-                    d.sort((e, r) => e.Seat - r.Seat);
+                    D.sort((e, r) => e.Seat - r.Seat);
                     e = {
-                        Players: d
+                        Players: D
                     }
                 }
             }
@@ -1108,11 +1108,11 @@ TowerDefenseController.yCa = e =>
 TowerDefenseController.yRa = () =>
 {
     var e;
-    TowerDefenseController.hsy(), TowerDefenseController.CheckInInstanceDungeon() && (e = ModelManager_1.ModelManager.TowerDefenseModel).DelayedEndNotify && (TowerDefenseController.ERa(e.DelayedEndNotify); e.DelayedEndNotify = void 0)
+    TowerDefenseController.SDy(), TowerDefenseController.CheckInInstanceDungeon() && (e = ModelManager_1.ModelManager.TowerDefenseModel).DelayedEndNotify && (TowerDefenseController.ERa(e.DelayedEndNotify); e.DelayedEndNotify = void 0)
 };
 TowerDefenseController.IRa = e =>
 {
-    TowerDefenseController.CheckInUiFlow() && "EditBattleTeamView" === e && (UiManager_1.UiManager.IsViewOpen("TowerDefensePhantomView") && UiManager_1.UiManager.CloseView("TowerDefensePhantomView"), ModelManager_1.ModelManager.TowerDefenseModel.RoleCfgId2PhantomIdMapCache.clear(), TowerDefenseController.CheckActivityUnlockByMulti() || TowerDefenseController.SetIsUiFlowOpen(!1))
+    TowerDefenseController.CheckInUiFlow() && "BattleTeam2DView" === e && (UiManager_1.UiManager.IsViewOpen("TowerDefensePhantomView") && UiManager_1.UiManager.CloseView("TowerDefensePhantomView"), ModelManager_1.ModelManager.TowerDefenseModel.RoleCfgId2PhantomIdMapCache.clear(), TowerDefenseController.CheckActivityUnlockByMulti() || TowerDefenseController.SetIsUiFlowOpen(!1))
 };
 TowerDefenseController.y1l = e =>
 {

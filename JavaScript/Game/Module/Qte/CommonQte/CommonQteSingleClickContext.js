@@ -41,6 +41,10 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     {
         if (this.Config) return this.Config.BaseConfig.SingleClickConfig
     }
+    GetUiButtonConfig()
+    {
+        if (this.Config) return this.Config.BaseConfig.SingleClickConfig.UIConfig
+    }
     CheckQteConditionMatch()
     {
         return this.ResponseCount >= this.TargetCount

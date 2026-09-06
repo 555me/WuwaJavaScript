@@ -24,8 +24,8 @@ class CommonQteLongPressContext extends CommonQteContextBase_1.CommonQteContextB
         this.ProgressAudioHandle = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
         this.RegressAudioHandle = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
         this.VXu = !1;
-        this.b70 = !1;
-        this.P70 = !1;
+        this.$70 = !1;
+        this.W70 = !1;
         this.Type = 2
     }
     OnSetConfig(t)
@@ -36,7 +36,7 @@ class CommonQteLongPressContext extends CommonQteContextBase_1.CommonQteContextB
         this.TargetProgress = t.TargetProgress;
         this.IncreaseSpeed = t.IncreaseSpeed * TimeUtil_1.TimeUtil.Millisecond;
         this.DecreaseSpeed = t.DecreaseSpeed * TimeUtil_1.TimeUtil.Millisecond;
-        this.b70 = t.IsCheckOnRelease;
+        this.$70 = t.IsCheckOnRelease;
         this.CurrentProgress = this.InitProgress
     }
     OnResponse()
@@ -50,7 +50,7 @@ this.State]))
     {
         this.VXu = !1, ControllerHolder_1.ControllerHolder.CommonQteController.StopExtraEffect(this.HandleId);
         this.AudioHandle && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQteAudio(this.AudioHandle); this.AudioHandle = 0);
-        this.b70 && (this.P70 = !0; this.CheckQteConditionAndDoSuccess(); this.P70 = !1)
+        this.$70 && (this.W70 = !0; this.CheckQteConditionAndDoSuccess(); this.W70 = !1)
     }
     OnUpdateTime(t)
     {
@@ -83,11 +83,15 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     {
         if (this.Config) return this.Config.BaseConfig.LongPressConfig
     }
+    GetUiButtonConfig()
+    {
+        if (this.Config) return this.Config.BaseConfig.LongPressConfig.UIConfig
+    }
     CheckQteConditionMatch()
     {
-        return (!this.b70 || !!this.P70) && this.A70()
+        return (!this.$70 || !!this.W70) && this.K70()
     }
-    A70()
+    K70()
     {
         return this.CurrentProgress >= this.TargetProgress
     }

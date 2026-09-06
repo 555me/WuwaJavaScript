@@ -22,7 +22,7 @@ class InputCombinationActionBinding
         this.P_f = new Map;
         this.A_f = new Map;
         this.D_f = new Map;
-        this.kpy = new Set;
+        this.etS = new Set;
         this.ConfigBindingType = 0;
         this.CurrentBindingType = 0
     }
@@ -31,7 +31,7 @@ class InputCombinationActionBinding
         var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t);
         this.ConfigBindingType = i.ExclusiveType;
         this.CurrentBindingType = i.ExclusiveType;
-        for (const G of i.BlockInput) this.kpy.add(G);
+        for (const G of i.BlockInput) this.etS.add(G);
         if (0 === this.ConfigBindingType)
             for (const m of InputBindingDefine_1.inputBindingTypesArray)
             {
@@ -87,11 +87,11 @@ class InputCombinationActionBinding
         this.P_f.clear();
         this.A_f.clear();
         this.D_f.clear();
-        this.kpy.clear()
+        this.etS.clear()
     }
     GetBlockInputKeySet()
     {
-        return this.kpy
+        return this.etS
     }
     SwitchKeysByBindingType(t)
     {

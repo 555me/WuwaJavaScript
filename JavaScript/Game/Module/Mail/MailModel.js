@@ -253,7 +253,7 @@ i.GetCount()];
         i.SetText(e.P8n), ConfigManager_1.ConfigManager.MailConfig.ApplyTemplateJumpId(i);
         i.Sender = e.ibs;
         i.ExpiryTime = Number(MathUtils_1.MathUtils.LongToBigInt(e.jb_));
-        i.IsIntervalMail = !!e.e9v;
+        i.IsIntervalMail = !!e.Zoy;
         i.AttachmentInfos = e.nbs;
         i.ReadTime = MathUtils_1.MathUtils.LongToNumber(e.ebs);
         this.jyi(i);

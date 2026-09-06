@@ -51,7 +51,7 @@ this.L3e]]
     OnBeforeShow()
     {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleList();
-        const t = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? [];
+        const t = ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList ?? [];
         var o;
         i = [];
         const n = [];

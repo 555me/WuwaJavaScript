@@ -63,7 +63,7 @@ class QuestTreePictureNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeIt
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [16, UE.UIVerticalLayout], [17, UE.UIItem], [18, UE.UIVerticalLayout], [19, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [31, UE.UIItem], [9, UE.UIItem], [30, UE.UIItem], [33, UE.UISizeControlByOther], [32, UE.UISizeControlByOther], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIItem], [34, UE.UISizeControlByOther]];
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [16, UE.UIVerticalLayout], [17, UE.UIItem], [18, UE.UIVerticalLayout], [19, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [31, UE.UIItem], [9, UE.UIItem], [30, UE.UIItem], [33, UE.UISizeControlByOther], [32, UE.UISizeControlByOther], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIItem], [34, UE.UISizeControlByOther], [35, UE.UIItem], [36, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.eTt]]
     }
@@ -93,7 +93,8 @@ this.eTt]]
     async yWd(t)
     {
         this.Pe = t;
-        this.nOe(this.Pe), await this.JRd(this.Pe);
+        this.nOe(this.Pe);
+        this.DRy(this.Pe), await this.JRd(this.Pe);
         var i = (1 === t.PreQuestNodes[0]?.Config.QuestType || 0 === t.PreQuestNodes.length) && 1 !== t.Config.QuestType;
         this.GetItem(10).SetUIActive(t.Config.SortOrder < 0);
         this.GetItem(11).SetUIActive(i && 0 < t.Config.SortOrder);
@@ -120,15 +121,9 @@ this.eTt]]
     }
     nOe(t)
     {
-        this.SetTextureByPath(t.ImageSmall; this.GetTexture(1));
-        this.GetItem(2).SetUIActive(!t.IsTracking && 1 === t.State);
-        this.GetItem(3).SetUIActive(!1);
-        this.GetItem(4).SetUIActive(!t.IsTracking && 2 === t.State);
-        this.GetItem(5).SetUIActive(t.IsTracking);
-        this.GetItem(6).SetUIActive(3 === t.State);
-        this.SetSpriteByPath(t.TypeIconPath; this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.Name);
-        t = this.GetExtendToggle(0).GetRootComponent().GetHeight();
-        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RecordToggleHeight(t)
+        var i = t.DisplayState;
+        i = (this.SetTextureByPath(t.ImageSmall; this.GetTexture(1)); this.GetItem(2).SetUIActive(!t.IsTracking && 1 === i); this.GetItem(3).SetUIActive(!1); this.GetItem(4).SetUIActive(!t.IsTracking && 2 === i); this.GetItem(5).SetUIActive(t.IsTracking); this.GetItem(6).SetUIActive(3 === i); this.SetSpriteByPath(t.TypeIconPath; this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.Name); this.GetExtendToggle(0).GetRootComponent().GetHeight());
+        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RecordToggleHeight(i)
     }
     async JRd(t)
     {
@@ -162,6 +157,10 @@ this.eTt]]
             this.GetItem(31).SetUIActive(e);
             this.GetItem(30).SetUIActive(s && !i && !e)
         }
+    }
+    DRy(t)
+    {
+        0 === t.RecallId || 4 !== t.State ? this.GetItem(36).SetUIActive(!1) : (t = ModelManager_1.ModelManager.RecallQuestModel.IsRecallCanContinue(t.RecallId); this.GetItem(36).SetUIActive(t))
     }
     async twd(t)
     {

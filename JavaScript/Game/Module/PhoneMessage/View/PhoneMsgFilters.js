@@ -22,7 +22,7 @@ class PhoneViewFilterEntry extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.H70 = () =>
+        this.n90 = () =>
         {
             this.RefreshFilterInfoTips()
         };
@@ -44,12 +44,12 @@ this.zq0]]
     }
     OnBeforeShow()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.H70);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.n90);
         this.ResetFilter()
     }
     OnBeforeHide()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.H70)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.n90)
     }
     RefreshFilterInfoTips()
     {
@@ -82,28 +82,28 @@ class PhoneViewFilterPanel extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.TV1 = void 0;
-        this.j70 = void 0;
+        this.s90 = void 0;
         this.RV1 = () =>
         {
             var e = new PanelFilter;
-            return e.SetOnFilterTogItemClick(this.$70);
-            e.SetIsFilterSelected(this.W70), e
+            return e.SetOnFilterTogItemClick(this.a90);
+            e.SetIsFilterSelected(this.h90), e
         };
-        this.W70 = e => this.j70.has(e);
+        this.h90 = e => this.s90.has(e);
         this.Zs_ = () =>
         {
-            this.j70.clear();
+            this.s90.clear();
             var e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetAllChatFilterTypeConfigList();
             e && (e = e.map(e => e.Id); this.TV1?.RefreshByDataAsync(e))
         };
         this.Qho = () =>
         {
-            ModelManager_1.ModelManager.PhoneMsgModel.SetSelectedFilterIdSet(this.j70);
+            ModelManager_1.ModelManager.PhoneMsgModel.SetSelectedFilterIdSet(this.s90);
             this.CloseMe()
         };
-        this.$70 = (e, i) =>
+        this.a90 = (e, i) =>
         {
-            i ? this.j70.add(e) : this.j70.delete(e)
+            i ? this.s90.add(e) : this.s90.delete(e)
         }
     }
     OnRegisterComponent()
@@ -115,8 +115,8 @@ this.Qho]]
     }
     OnStart()
     {
-        this.j70 = new Set;
-        for (const i of ModelManager_1.ModelManager.PhoneMsgModel.SelectedFilterIdSet) this.j70.add(i);
+        this.s90 = new Set;
+        for (const i of ModelManager_1.ModelManager.PhoneMsgModel.SelectedFilterIdSet) this.s90.add(i);
         this.TV1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.RV1);
         var e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetAllChatFilterTypeConfigList();
         e && (e = e.map(e => e.Id); this.TV1?.RefreshByDataAsync(e))
@@ -129,23 +129,23 @@ class PanelFilter extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.FilterTypeId = void 0;
-        this.j90 = void 0;
-        this.$70 = void 0;
-        this.Q70 = void 0;
-        this.X70 = () =>
+        this.sH0 = void 0;
+        this.a90 = void 0;
+        this._90 = void 0;
+        this.u90 = () =>
         {
             var e = new FilterTogItem;
-            return e.SetOnFilterTogItemClick(this.$70);
-            e.SetIsFilterSelected(this.Q70), e
+            return e.SetOnFilterTogItemClick(this.a90);
+            e.SetIsFilterSelected(this._90), e
         }
     }
     SetOnFilterTogItemClick(e)
     {
-        this.$70 = e
+        this.a90 = e
     }
     SetIsFilterSelected(e)
     {
-        this.Q70 = e
+        this._90 = e
     }
     OnRegisterComponent()
     {
@@ -154,13 +154,13 @@ class PanelFilter extends GridProxyAbstract_1.GridProxyAbstract
     OnStart()
     {
         var e = this.GetGridLayout(1);
-        this.j90 = new GenericLayout_1.GenericLayout(e; this.X70)
+        this.sH0 = new GenericLayout_1.GenericLayout(e; this.u90)
     }
     Refresh(e)
     {
         this.FilterTypeId = e;
         var e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatFilterTypeConfig(this.FilterTypeId);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title); e = [...ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerFilterConfigListByFilterType(this.FilterTypeId) ?? []].map(e => e.Id); this.j90?.RefreshByData(e, void 0, !1))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title); e = [...ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerFilterConfigListByFilterType(this.FilterTypeId) ?? []].map(e => e.Id); this.sH0?.RefreshByData(e, void 0, !1))
     }
 }
 class FilterTogItem extends GridProxyAbstract_1.GridProxyAbstract
@@ -169,32 +169,32 @@ class FilterTogItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.xe = void 0;
-        this.$70 = void 0;
-        this.Q70 = void 0;
-        this.Y70 = e =>
+        this.a90 = void 0;
+        this._90 = void 0;
+        this.c90 = e =>
         {
-            this.xe && this.$70?.(this.xe; 1 === e)
+            this.xe && this.a90?.(this.xe; 1 === e)
         }
     }
     SetOnFilterTogItemClick(e)
     {
-        this.$70 = e
+        this.a90 = e
     }
     SetIsFilterSelected(e)
     {
-        this.Q70 = e
+        this._90 = e
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIExtendToggle], [2, UE.UITexture]];
         this.BtnBindInfo = [[1;
-this.Y70]]
+this.c90]]
     }
     Refresh(e)
     {
         this.xe = e;
         var i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerFilterConfig(e);
-        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name); this.SetTextureByPath(i.Icon; this.GetTexture(2)); i = this.Q70?.(e) ?? !1; this.GetExtendToggle(1).SetToggleStateForce(i ? 1 : 0))
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name); this.SetTextureByPath(i.Icon; this.GetTexture(2)); i = this._90?.(e) ?? !1; this.GetExtendToggle(1).SetToggleStateForce(i ? 1 : 0))
     }
 }
 //# sourceMappingURL=PhoneMsgFilters.js.map

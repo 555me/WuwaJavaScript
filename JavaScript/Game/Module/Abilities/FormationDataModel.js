@@ -38,7 +38,7 @@ class FormationDataModel extends ModelBase_1.ModelBase
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
         if (t)
         {
-            var e = t.GetComponent(190);
+            var e = t.GetComponent(193);
             r = e?.PositionState;
             e = e?.PositionSubState;
             if (r === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && e !== CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface && e !== CharacterUnifiedStateTypes_1.ECharPositionSubState.WalkOnAir)

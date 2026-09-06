@@ -47,52 +47,52 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
 {
     static SetEntityRail(e, t)
     {
-        var a = CharacterRailSlideController.vey.get(e);
-        void 0 !== a && a !== t && CharacterRailSlideController.yey.get(a) === e && CharacterRailSlideController.yey.delete(a), CharacterRailSlideController.vey.set(e, t), CharacterRailSlideController.yey.set(t, e), CharacterRailSlideController.Sey(t)
+        var a = CharacterRailSlideController.lEy.get(e);
+        void 0 !== a && a !== t && CharacterRailSlideController._Ey.get(a) === e && CharacterRailSlideController._Ey.delete(a), CharacterRailSlideController.lEy.set(e, t), CharacterRailSlideController._Ey.set(t, e), CharacterRailSlideController.uEy(t)
     }
     static RemoveEntityRail(e)
     {
-        var t = CharacterRailSlideController.vey.get(e);
-        CharacterRailSlideController.vey.delete(e), void 0 !== t && CharacterRailSlideController.yey.get(t) === e && CharacterRailSlideController.yey.delete(t)
+        var t = CharacterRailSlideController.lEy.get(e);
+        CharacterRailSlideController.lEy.delete(e), void 0 !== t && CharacterRailSlideController._Ey.get(t) === e && CharacterRailSlideController._Ey.delete(t)
     }
     static GetEntityRailId(e)
     {
-        return CharacterRailSlideController.vey.get(e)
+        return CharacterRailSlideController.lEy.get(e)
     }
     static AddRailFollower(t, a, r, l)
     {
-        var i = this.Eey(r);
-        if (i)
+        r = this.dEy(r, t);
+        if (r)
         {
-            let e = CharacterRailSlideController.Mey.get(a);
-            e || (e = [], CharacterRailSlideController.Mey.set(a, e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] AddRailFollower", ["pbDataId", t], ["railId", a], ["daPath", l], ["followerDaPath", r]);
-            r = e.find(e => e.PbDataId === t && e.RailId === a);
-            r = (r ? r.Params = i : e.push(
+            let e = CharacterRailSlideController.cEy.get(a);
+            e || (e = [], CharacterRailSlideController.cEy.set(a, e));
+            var i = e.find(e => e.PbDataId === t && e.RailId === a);
+            i = (i ? i.Params = r : e.push(
             {
                 PbDataId: t,
-                Params: i,
+                Params: r,
                 DaPath: l,
                 RailId: a
-            }), CharacterRailSlideController.Iey(a));
-            0 !== r && (i.DelayStartFollow > TimerSystem_1.MIN_TIME ? TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+            }), CharacterRailSlideController.mEy(a));
+            0 !== i && (r.DelayStartFollow > TimerSystem_1.MIN_TIME ? TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
             {
-                CharacterRailSlideController.Sey(a)
-            }, MathUtils_1.MathUtils.Clamp(i.DelayStartFollow, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)) : CharacterRailSlideController.Sey(a))
+                CharacterRailSlideController.uEy(a)
+            }, MathUtils_1.MathUtils.Clamp(r.DelayStartFollow, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)) : CharacterRailSlideController.uEy(a))
         }
     }
-    static Iey(e)
+    static mEy(e)
     {
-        return CharacterRailSlideController.yey.get(e) ?? 0
+        return CharacterRailSlideController._Ey.get(e) ?? 0
     }
-    static Sey(t)
+    static uEy(t)
     {
-        var e = CharacterRailSlideController.Mey.get(t);
+        var e = CharacterRailSlideController.cEy.get(t);
         if (e && 0 !== e.length)
         {
             e = e.splice(0);
-            CharacterRailSlideController.Mey.delete(t);
+            CharacterRailSlideController.cEy.delete(t);
             for (const r of e)
-                if (!CharacterRailSlideController.Tey.has(r.PbDataId))
+                if (!CharacterRailSlideController.gEy.has(r.PbDataId))
                 {
                     const l = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(r.PbDataId)?.Entity;
                     if (l && !l.IsInit)
@@ -100,7 +100,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                         const i = () =>
                         {
                             var e;
-                            EventSystem_1.EventSystem.RemoveWithTarget(l, EventDefine_1.EEventName.CharBornFinished, i), CharacterRailSlideController.Tey.has(r.PbDataId) || (e = l.GetComponent(40), CharacterRailSlideController.Tey.set(r.PbDataId,
+                            EventSystem_1.EventSystem.RemoveWithTarget(l, EventDefine_1.EEventName.CharBornFinished, i), CharacterRailSlideController.gEy.has(r.PbDataId) || (e = l.GetComponent(40), CharacterRailSlideController.gEy.set(r.PbDataId,
                             {
                                 Params: r.Params,
                                 LastDist: e?.GetCurrentRailDistance() ?? 0,
@@ -114,7 +114,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                     else
                     {
                         var a = l?.GetComponent(40);
-                        CharacterRailSlideController.Tey.set(r.PbDataId,
+                        CharacterRailSlideController.gEy.set(r.PbDataId,
                         {
                             Params: r.Params,
                             LastDist: a?.GetCurrentRailDistance() ?? 0,
@@ -126,24 +126,24 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                 }
         }
     }
-    static Eey(e)
+    static dEy(e, t)
     {
-        var t = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_RailSlideFollowerConfig_C);
-        if (t?.IsValid()) return new RailSlideFollowerParams(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 获取Follower参数DA失败", ["DaPath", e])
+        var a = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_RailSlideFollowerConfig_C);
+        if (a?.IsValid()) return new RailSlideFollowerParams(a);
+        Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 获取Follower参数DA失败", ["PbDataId", t], ["DaPath", e])
     }
     static GetRailSlideFollowerDist(e, t, a, r, l)
     {
         var i;
-        e = CharacterRailSlideController.Tey.get(e);
-        return e && 0 !== (t = CharacterRailSlideController.Iey(t)) && (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity)?.GetComponent(40)) ? (t = t.GetCurrentRailDistance(); r = (t = Math.min(t + e.Params.FrontDistance, r - 1)) - a; l = l * MS_TO_SECOUND; i = e.Params.FollowerLerpSpeed * l; l = r * (1 - Math.exp(-e.Params.FollowSpeedStepRate * l)); l = Math.sign(r) * Math.min(Math.abs(l), i); i = Math.abs(r) <= Math.max(Math.abs(l), FOLLOWER_TOLERANCE_DIST) ? t : a + l; e.LastDist = i) : a
+        e = CharacterRailSlideController.gEy.get(e);
+        return e && 0 !== (t = CharacterRailSlideController.mEy(t)) && (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity)?.GetComponent(40)) ? (t = t.GetCurrentRailDistance(); r = (t = Math.min(t + e.Params.FrontDistance, r - 1)) - a; l = l * MS_TO_SECOUND; i = e.Params.FollowerLerpSpeed * l; l = r * (1 - Math.exp(-e.Params.FollowSpeedStepRate * l)); l = Math.sign(r) * Math.min(Math.abs(l), i); i = Math.abs(r) <= Math.max(Math.abs(l), FOLLOWER_TOLERANCE_DIST) ? t : a + l; e.LastDist = i) : a
     }
     static GetFollowerTargetRad(e, t, a, r, l, i)
     {
-        e = CharacterRailSlideController.Tey.get(e);
+        e = CharacterRailSlideController.gEy.get(e);
         if (!e || r <= 0) return a;
         var o = e.Params;
-        t = CharacterRailSlideController.Iey(t);
+        t = CharacterRailSlideController.mEy(t);
         if (0 === t) return a;
         t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity)?.GetComponent(40);
         if (!t) return a;
@@ -157,10 +157,10 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
         var n = Math.abs(e.LastDist - t.GetCurrentRailDistance());
         t = SAFE_DISTANCE;
         s = (n < t && (s = t / r, Math.abs(_ - e.SmoothedLeaderRad) < s) && (_ = e.SmoothedLeaderRad + (h ? s : -s)), i / r);
-        let c = CharacterRailSlideController.Rey(a, _, r, l, s, o.ToleranceDistance, e);
+        let c = CharacterRailSlideController.fEy(a, _, r, l, s, o.ToleranceDistance, e);
         return n < t && (i = t / r; a = c - C, Math.abs(a) < i) && (c = C + (h ? i : -i); e.RadVelocity = 0), c
     }
-    static Rey(e, t, a, r, l, i, o)
+    static fEy(e, t, a, r, l, i, o)
     {
         var C = t - e;
         a = Math.abs(C) * a;
@@ -172,7 +172,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     }
     static RemoveActiveFollower(e)
     {
-        CharacterRailSlideController.Tey.delete(e)
+        CharacterRailSlideController.gEy.delete(e)
     }
     static CalcParabolicHeight(e, t)
     {
@@ -199,7 +199,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     {
         C = Vector_1.Vector.PointPlaneDist(i, l, C);
         C = Math.max(C, h);
-        h = CharacterRailSlideController.Ley(e, t, C);
+        h = CharacterRailSlideController.CEy(e, t, C);
         let n = Math.max(MIN_ENTER_RAIL_DISTANCE, h) + a;
         return [n = (n = 0 === a && (e = Vector_1.Vector.PointPlaneDist(l, i, o)) < 0 ? Math.max(n + e, 1) : n) >= r ? r - 1 : n, h]
     }
@@ -212,16 +212,16 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     }
     static CalcJumpOffsetWithCorrection(e, t, a, r, l, i, o, C)
     {
-        var [t, a] = CharacterRailSlideController.wey(e, t, a, o);
+        var [t, a] = CharacterRailSlideController.pEy(e, t, a, o);
         let h = t;
         return [h = (h = 0 === e && (o = Vector_1.Vector.PointPlaneDist(r, l, i)) < 0 ? Math.max(MIN_ENTER_RAIL_DISTANCE, h + o) : h) >= C ? C - 1 : h, a]
     }
-    static Ley(e, t, a)
+    static CEy(e, t, a)
     {
         a = Math.max(0, a), t *= GRAVITY_ACCELERATION_RECIPROCAL;
         return (Math.sqrt(t * t + 2 * a * GRAVITY_ACCELERATION_RECIPROCAL) - t) * e
     }
-    static wey(e, t, a, r)
+    static pEy(e, t, a, r)
     {
         var l = a.JumpAcceleration;
         i = a.TargetSpeedForJump;
@@ -286,8 +286,8 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     {
         return
     }
-}(exports.CharacterRailSlideController = CharacterRailSlideController).vey = new Map;
-CharacterRailSlideController.yey = new Map;
-CharacterRailSlideController.Tey = new Map;
-CharacterRailSlideController.Mey = new Map;
+}(exports.CharacterRailSlideController = CharacterRailSlideController).lEy = new Map;
+CharacterRailSlideController._Ey = new Map;
+CharacterRailSlideController.gEy = new Map;
+CharacterRailSlideController.cEy = new Map;
 //# sourceMappingURL=CharacterRailSlideController.js.map

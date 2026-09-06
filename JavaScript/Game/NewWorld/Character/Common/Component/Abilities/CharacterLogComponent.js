@@ -45,7 +45,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
         this.OnAggroChanged = (t, e) =>
         {
             var r, a, o;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti || (r = e.CharActorComp.Entity.Id; e = e.CharActorComp.Entity; a = CharacterLogComponent_1.NGr; o = CharacterLogComponent_1.OGr; this.gWe(r) ? t ? (a.add(r), CharacterLogComponent_1.kGr.set(r; this.FGr(r)), o.has(r) || ((t = CharacterLogComponent_1.VGr(r)).i_monster_level = e.GetComponent(187)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv) ?? 0; e = e.GetComponent(3)?.ActorLocationProxy; t.f_pos_x = e.X; t.f_pos_y = e.Y; t.f_pos_z = e.Z; t.InitTime = TimeUtil_1.TimeUtil.GetServerTime()), o.add(r)) : (CharacterLogComponent_1.HGr.add(r), a.delete(r)) : a.delete(r))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti || (r = e.CharActorComp.Entity.Id; e = e.CharActorComp.Entity; a = CharacterLogComponent_1.NGr; o = CharacterLogComponent_1.OGr; this.gWe(r) ? t ? (a.add(r), CharacterLogComponent_1.kGr.set(r; this.FGr(r)), o.has(r) || ((t = CharacterLogComponent_1.VGr(r)).i_monster_level = e.GetComponent(190)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv) ?? 0; e = e.GetComponent(3)?.ActorLocationProxy; t.f_pos_x = e.X; t.f_pos_y = e.Y; t.f_pos_z = e.Z; t.InitTime = TimeUtil_1.TimeUtil.GetServerTime()), o.add(r)) : (CharacterLogComponent_1.HGr.add(r), a.delete(r)) : a.delete(r))
         };
         this.jGr = (t, e) =>
         {
@@ -59,7 +59,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
         {
             if (CharacterLogComponent_1.WGr())
             {
-                switch (r)
+                for (const i of r) switch (i)
                 {
                     case 6:
                     case 11:
@@ -74,21 +74,23 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
                 var a = this.Entity.GetComponent(0);
                 if (a.IsRole())
                 {
-                    var o = CharacterLogComponent_1.eNr(this.Entity.Id, e);
-                    n = (o.use_count++; o.skill_type = r, CharacterLogComponent_1.tNr(this.Entity.Id));
-                    switch (r)
+                    var o = CharacterLogComponent_1.tNr(this.Entity.Id);
+                    n = CharacterLogComponent_1.eNr(this.Entity.Id, e);
+                    n.use_count++;
+                    n.skill_type = [...r];
+                    for (const s of r) switch (s)
                     {
                         case 6:
                         case 11:
-                            n.i_acc_dodge_times += 1;
+                            o.i_acc_dodge_times += 1;
                             break;
                         case 7:
-                            n.i_dodge_succ_times += 1
+                            o.i_dodge_succ_times += 1
                     }
                 }
                 else a.IsMonster() && CharacterLogComponent_1.iNr(this.Entity.Id, Number(e)).use_count++;
-                o = this.Entity.Id.toFixed() + "-" + e;
-                CharacterLogComponent_1.oNr.set(o, !1)
+                n = this.Entity.Id.toFixed() + "-" + e;
+                CharacterLogComponent_1.oNr.set(n, !1)
             }
         };
         this.rNr = (t, e) =>
@@ -101,15 +103,15 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
         };
         this.aNr = (t, e, r) =>
         {
-            CharacterLogComponent_1.WGr() && t === CharacterAttributeTypes_1.EAttributeId.Proto_Energy && r < e && ((t = CharacterLogComponent_1.tNr(this.Entity.Id)).l_acc_energy += e - r, e >= this.Entity.GetComponent(187).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax) - Number.EPSILON) && t.i_full_energy_times++
+            CharacterLogComponent_1.WGr() && t === CharacterAttributeTypes_1.EAttributeId.Proto_Energy && r < e && ((t = CharacterLogComponent_1.tNr(this.Entity.Id)).l_acc_energy += e - r, e >= this.Entity.GetComponent(190).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax) - Number.EPSILON) && t.i_full_energy_times++
         };
         this.hUe = () =>
         {
-            this.Entity.GetComponent(190)?.IsInFightState() && CharacterLogComponent_1.hNr()
+            this.Entity.GetComponent(193)?.IsInFightState() && CharacterLogComponent_1.hNr()
         };
         this.BJe = (t, e) =>
         {
-            this.Entity.GetComponent(190)?.IsInFightState() && CharacterLogComponent_1.hNr()
+            this.Entity.GetComponent(193)?.IsInFightState() && CharacterLogComponent_1.hNr()
         };
         this.lNr = () =>
         {
@@ -138,9 +140,9 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
     yNr()
     {
         EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.OnAggroChanged);
-        this.qGr = this.Entity.CheckGetComponent(222).ListenForTagAddOrRemove(1922078392; this.cNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate; this.$Gr);
+        this.qGr = this.Entity.CheckGetComponent(225).ListenForTagAddOrRemove(1922078392; this.cNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate; this.$Gr);
         var t = this.Entity.GetComponent(0);
-        t.IsRole() ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure; this.jGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure; this.XGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.lNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BulletRebound; this.rNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnElementEnergyChanged; this.sNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnEnergyChanged; this.aNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe); this.GGr.push(this.Entity.CheckGetComponent(222).ListenForTagAddOrRemove(-1371021686; this.BJe)); this.GGr.push(this.Entity.CheckGetComponent(222).ListenForTagAddOrRemove(-1800191060; this.BJe)); this.GGr.push(this.Entity.CheckGetComponent(222).ListenForTagAddOrRemove(-1221493771; this.BJe))) : t.IsMonster() && this.Entity.GetComponent(187)?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Rage; this.uNr)
+        t.IsRole() ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure; this.jGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure; this.XGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.lNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BulletRebound; this.rNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnElementEnergyChanged; this.sNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnEnergyChanged; this.aNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe); this.GGr.push(this.Entity.CheckGetComponent(225).ListenForTagAddOrRemove(-1371021686; this.BJe)); this.GGr.push(this.Entity.CheckGetComponent(225).ListenForTagAddOrRemove(-1800191060; this.BJe)); this.GGr.push(this.Entity.CheckGetComponent(225).ListenForTagAddOrRemove(-1221493771; this.BJe))) : t.IsMonster() && this.Entity.GetComponent(190)?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Rage; this.uNr)
     }
     INr()
     {
@@ -155,7 +157,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
         }
         else if (t.IsMonster())
         {
-            this.Entity.GetComponent(187)?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_Rage; this.uNr);
+            this.Entity.GetComponent(190)?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_Rage; this.uNr);
             for (const r of this.GGr) r.EndTask();
             this.GGr.length = 0
         }
@@ -167,7 +169,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
     static TNr()
     {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.CreatureModel.GetInstanceId()).FightFormationId;
-        return 0 < ((ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(t)?.TrialRole)?.length ?? 0)
+        return 0 < ((ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(t)?.TrialRole)?.length ?? 0)
     }
     FGr(t)
     {
@@ -185,12 +187,12 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
     }
     LNr()
     {
-        var t = this.Entity.GetComponent(222);
+        var t = this.Entity.GetComponent(225);
         return t.HasTag(-1800191060) || t.HasTag(-1221493771) ? 7 : t.HasTag(-1371021686) ? 6 : void 0
     }
     DNr()
     {
-        switch (this.Entity.GetComponent(190).MoveState)
+        switch (this.Entity.GetComponent(193).MoveState)
         {
             case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
             case CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop:
@@ -223,7 +225,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
     {
         if (void 0 === this.CurrentEntity)
             for (const r of this.UNr.values())
-                if (r.Entity.GetComponent(190)?.IsInFightState())
+                if (r.Entity.GetComponent(193)?.IsInFightState())
                 {
                     this.CurrentEntity = r;
                     break
@@ -380,7 +382,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
             this.oOr.set(o, n);
             let t = this.rOr.get(r);
             e = (t || (t = new Array; this.rOr.set(r, t)), t.push(n); this.nOr.get(r));
-            e || (o = (a = EntitySystem_1.EntitySystem.Get(r)).GetComponent(0), (e = this.eOr() ? new LogReportDefine_1.InstMonsterSkillReportLog(o.GetPbDataId(), o.EntityPbModelConfigId, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, ModelManager_1.ModelManager.CreatureModel.GetSceneId()) : new LogReportDefine_1.MonsterSkillReportLog(o.GetPbDataId(), o.EntityPbModelConfigId)).s_battle_id = (ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "0") + "_" + String(this.c9); e.i_monster_level = a.GetComponent(187)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv) ?? 0; this.nOr.set(r, e))
+            e || (o = (a = EntitySystem_1.EntitySystem.Get(r)).GetComponent(0), (e = this.eOr() ? new LogReportDefine_1.InstMonsterSkillReportLog(o.GetPbDataId(), o.EntityPbModelConfigId, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, ModelManager_1.ModelManager.CreatureModel.GetSceneId()) : new LogReportDefine_1.MonsterSkillReportLog(o.GetPbDataId(), o.EntityPbModelConfigId)).s_battle_id = (ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "0") + "_" + String(this.c9); e.i_monster_level = a.GetComponent(190)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv) ?? 0; this.nOr.set(r, e))
         }
         return n
     }
@@ -397,7 +399,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
             for (const i of t)
             {
                 var o = this.tNr(i.Id);
-                n = i.Entity.GetComponent(187);
+                n = i.Entity.GetComponent(190);
                 o.i_begin_hp = n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
                 o.i_hp_max = n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n);
                 o.i_enter_battle_score = this.hOr(i.Id), r.push(o.i_role_id), a.push(Math.round(o.i_begin_hp / o.i_hp_max * 1e4));
@@ -445,7 +447,7 @@ this.c9]);
             });
             e = o.s_run_monster.length;
             let t = this.WNr;
-            t !== Protocol_1.Aki.Protocol.w4s.Proto_Death && (0 === e ? t = Protocol_1.Aki.Protocol.w4s.Proto_AllKill : e < this.OGr.size ? t = Protocol_1.Aki.Protocol.w4s.mEs : e === this.OGr.size && (t = Protocol_1.Aki.Protocol.w4s.Proto_Run));
+            t !== Protocol_1.Aki.Protocol.w4s.qz0 && (0 === e ? t = Protocol_1.Aki.Protocol.w4s.Proto_AllKill : e < this.OGr.size ? t = Protocol_1.Aki.Protocol.w4s.mEs : e === this.OGr.size && (t = Protocol_1.Aki.Protocol.w4s.Proto_Run));
             o.i_result = t;
             o.i_death_role_count = this.qNr;
             o.i_revive_times = this._Nr;
@@ -570,8 +572,8 @@ this.c9]);
     {
         var e = 0;
         r = EntitySystem_1.EntitySystem.Get(t);
-        a = r.GetComponent(187);
-        r = r.GetComponent(102);
+        a = r.GetComponent(190);
+        r = r.GetComponent(103);
         r = CharacterDamageCalculations_1.Calculation.GetElementDamageBonus(a.TakeSnapshot(), r.RoleElementType);
         t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
         {
@@ -617,7 +619,7 @@ this.c9]);
     }
     static iOr(t)
     {
-        var t = EntitySystem_1.EntitySystem.Get(t).GetComponent(187);
+        var t = EntitySystem_1.EntitySystem.Get(t).GetComponent(190);
         e = (t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistancePhys) + t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistanceElement1) + t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistanceElement2) + t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistanceElement3) + t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistanceElement4) + t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistanceElement5) + t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_DamageResistanceElement6)) / 7 / CharacterAttributeTypes_1.PER_TEN_THOUSAND;
         t = t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n) / (1 - e) / .5;
         let r = 0;
@@ -641,7 +643,7 @@ this.c9]);
         for (const n of t)
         {
             var a = this.tNr(n.Id);
-            o = n.Entity.GetComponent(187);
+            o = n.Entity.GetComponent(190);
             a.i_end_hp = o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
             a.i_hp_max = o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), e.push(a.i_role_id), r.push(Math.round(a.i_end_hp / a.i_hp_max * 1e4))
         }
@@ -673,7 +675,7 @@ CharacterLogComponent.CNr = (t, e) =>
 };
 CharacterLogComponent.gNr = (t, e, r) =>
 {
-    t && 1 === e && 1 !== r && CharacterLogComponent_1.WGr() && (CharacterLogComponent_1.WNr = Protocol_1.Aki.Protocol.w4s.Proto_Death, CharacterLogComponent_1.dNr(!1))
+    t && 1 === e && 1 !== r && CharacterLogComponent_1.WGr() && (CharacterLogComponent_1.WNr = Protocol_1.Aki.Protocol.w4s.qz0, CharacterLogComponent_1.dNr(!1))
 };
 CharacterLogComponent.c9 = 0;
 CharacterLogComponent.qNr = 0;

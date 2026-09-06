@@ -42,7 +42,7 @@ class DollGrabMachineJoystick extends UiPanelBase_1.UiPanelBase
         this.tut = !1;
         this.aut = 0;
         this.DTa = !1;
-        this.vY0 = void 0;
+        this.IJ0 = void 0;
         this.cut = t =>
         {
             this.JoystickTouchId = t.pointerID;
@@ -67,7 +67,7 @@ this.Y_t]);
     }
     RegisterOnAxisInput(t)
     {
-        this.vY0 = t
+        this.IJ0 = t
     }
     OnBeforeShow()
     {
@@ -182,7 +182,7 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
     }
     SetInputAxis(t, i)
     {
-        !i || t.Equality(Vector_1.Vector.ZeroVectorProxy) ? (this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, 0); this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, 0); this.RunBgItem.SetUIActive(!1)) : this.SetNormalInputAxis(t)
+        !i || t.Equality(Vector_1.Vector.ZeroVectorProxy) ? (this.IJ0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, 0); this.IJ0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, 0); this.RunBgItem.SetUIActive(!1)) : this.SetNormalInputAxis(t)
     }
     SetNormalInputAxis(t)
     {
@@ -191,8 +191,8 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
         var t = this.Q_t.X;
         i = this.Q_t.Y;
         this.RunBgItem.SetUIActive(!0), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[CharacterInput]开始进行调用InputController输入逻辑", ["resultX", t], ["resultY", i]);
-        this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, t);
-        this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, i)
+        this.IJ0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, t);
+        this.IJ0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, i)
     }
 }
 exports.DollGrabMachineJoystick = DollGrabMachineJoystick;

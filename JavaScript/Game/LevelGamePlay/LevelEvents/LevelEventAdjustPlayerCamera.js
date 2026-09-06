@@ -35,6 +35,7 @@ RenderUtil_1 = require("../../Render/Utils/RenderUtil");
 ConfigCurveUtils_1 = require("../../Utils/ConfigCurveUtils");
 GravityUtils_1 = require("../../Utils/GravityUtils");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
+LOCK_TARGET_CAMERA_PRIORITY = 100;
 IMMEDIATELY_FADE_CAMERA_TIME = .1;
 noAimGameplayTag = -1036349300;
 class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
@@ -45,7 +46,7 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
         this.yLe = void 0;
         this.$Jd = new SceneCameraDisplayComponent_1.CameraAberrationView;
         this.Vep = new SceneCameraDisplayComponent_1.SceneFixInputData;
-        this.Bav = new SceneCameraDisplayComponent_1.SceneCameraFollowConfig;
+        this.x_v = new SceneCameraDisplayComponent_1.SceneCameraFollowConfig;
         this.cz = Vector_1.Vector.Create();
         this.OPt = void 0;
         this.dw0 = void 0;
@@ -120,14 +121,14 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, t)
     {
         var i;
-        e ? (this.OPt = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整"); i = e.Option.SubScreenBindKey ?? CameraModel_1.MAIN_CAMERA; i = StringUtils_1.StringUtils.IsNothing(i) ? CameraModel_1.MAIN_CAMERA : i; this.dw0 = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(i); this.dw0 ? this.iMy(e) ? this.zgv(e) : this.Jgv(e, void 0, void 0, void 0, void 0) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整失败,因为model不存在", ["targetCamera", i]))) : this.FinishExecute(!1)
+        e ? (this.OPt = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整"); i = e.Option.SubScreenBindKey ?? CameraModel_1.MAIN_CAMERA; i = StringUtils_1.StringUtils.IsNothing(i) ? CameraModel_1.MAIN_CAMERA : i; this.dw0 = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(i); this.dw0 ? this._IS(e) ? this.gyv(e) : this.fyv(e, void 0, void 0, void 0, void 0) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整失败,因为model不存在", ["targetCamera", i]))) : this.FinishExecute(!1)
     }
-    iMy(e)
+    _IS(e)
     {
-        let t = this.rMy(e.Option.FadeInCurve?.CurveAsset) || this.rMy(e.Option.FadeOutCurve?.CurveAsset);
-        return t = e.Option.Type !== IAction_1.EAdjustPlayerCamera.Fixed && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FixedSurveillance ? t : t || this.rMy(e.Option.BlendIn?.CurveAsset) || this.rMy(e.Option.BlendOut?.CurveAsset)
+        let t = this.uIS(e.Option.FadeInCurve?.CurveAsset) || this.uIS(e.Option.FadeOutCurve?.CurveAsset);
+        return t = e.Option.Type !== IAction_1.EAdjustPlayerCamera.Fixed && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FixedSurveillance ? t : t || this.uIS(e.Option.BlendIn?.CurveAsset) || this.uIS(e.Option.BlendOut?.CurveAsset)
     }
-    async zgv(e)
+    async gyv(e)
     {
         var t = e.Option.FadeInCurve?.CurveAsset;
         i = e.Option.FadeOutCurve?.CurveAsset;
@@ -138,9 +139,9 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
 this.SAo(i);
 this.SAo(o);
 this.SAo(r)]);
-        this.OPt && this.OPt === e ? this.Jgv(e, t, i, s, a) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 105, "进入相机调整失败,因为等待过程中事件产生了变化"))
+        this.OPt && this.OPt === e ? this.fyv(e, t, i, s, a) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 106, "进入相机调整失败,因为等待过程中事件产生了变化"))
     }
-    Jgv(o, e, t, i, r)
+    fyv(o, e, t, i, r)
     {
         if ((ControllerHolder_1.ControllerHolder.CameraNearClipController.ClearLevelEventAdjustPlayerCameraNearClip(); this.K6m()) && !this.ILe(o, e, t)) return void this.FinishExecute(!1);
         let s = !1;
@@ -161,14 +162,14 @@ this.SAo(r)]);
                 break;
             case IAction_1.EAdjustPlayerCamera.Fixed:
                 !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0);
-                this.kav(o, i, r);
+                this.B_v(o, i, r);
                 break;
             case IAction_1.EAdjustPlayerCamera.FixedSurveillance:
-                this.kav(o, i, r);
+                this.B_v(o, i, r);
                 break;
             case IAction_1.EAdjustPlayerCamera.Basic:
                 o.Option.IsSynchronous && (s = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AdjustCameraSync; this.N4l));
-                this.TLe(o), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableLevelEventAdjustPlayerCameraNearClip(o.Option.NearClipDistanceToTarget), o.Option.SightUi && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetCameraAimVisible, !0, 0, o.Option.SightUi), !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0);
+                this.TLe(o), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableLevelEventAdjustPlayerCameraNearClip(o.Option.NearClipDistanceToTarget), o.Option.SightUi && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetCameraAimVisible, !0, 0, o.Option.SightUi), !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0), o.Option.LockConfig && this.bsS(o.Option.LockConfig);
                 break;
             case IAction_1.EAdjustPlayerCamera.AxisLock:
                 var a = o.Option.AxisRotate.Y ?? 0;
@@ -200,12 +201,19 @@ this.SAo(r)]);
                 ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_ZoneFollowCameraController_C", () =>
                 {
                     var e, t, i;
-                    this.OPt !== o ? (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 105, "进入相机调整失败,因为等待过程中事件产生了变化")) : (e = this.WS0(l.SceneActorRefEntityId)) ? (t = (0, puerts_1.$ref)(void 0), e.PackageCameraConfig(t); e = (0, puerts_1.$unref)(t); t = l.IsFollowPlayer ?? !0, (i = this.dw0.FightCamera.LogicComponent).EnterZoneFollowCamera(e), i.EnableZoneFollowExternalPosition(!t); this.N4l(this.dw0.CameraName)) : this.FinishExecute(!1)
+                    this.OPt !== o ? (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 106, "进入相机调整失败,因为等待过程中事件产生了变化")) : (e = this.WS0(l.SceneActorRefEntityId)) ? (t = (0, puerts_1.$ref)(void 0), e.PackageCameraConfig(t); e = (0, puerts_1.$unref)(t); t = l.IsFollowPlayer ?? !0, (i = this.dw0.FightCamera.LogicComponent).EnterZoneFollowCamera(e), i.EnableZoneFollowExternalPosition(!t); this.N4l(this.dw0.CameraName)) : this.FinishExecute(!1)
                 })
         }
         s || this.N4l(this.dw0.CameraName)
     }
-    kav(a; n = void 0; _ = void 0)
+    bsS(e)
+    {
+        var t = this.dw0.FightCamera.LogicComponent;
+        e = e.LockTarget.Pos;
+        e = Vector_1.Vector.Create(e.X ?? 0, e.Y ?? 0, e.Z ?? 0);
+        t.EnterLockTargetCameraByLocation(e, LOCK_TARGET_CAMERA_PRIORITY)
+    }
+    B_v(a; n = void 0; _ = void 0)
     {
         if (a.Option.Type === IAction_1.EAdjustPlayerCamera.Fixed || a.Option.Type === IAction_1.EAdjustPlayerCamera.FixedSurveillance)
         {
@@ -222,32 +230,32 @@ this.SAo(r)]);
             if (v.Set(a.Option.CenterPos.X ?? 0, a.Option.CenterPos.Y ?? 0, a.Option.CenterPos.Z ?? 0), a.Option.OrthogonalConfig && (this.cz.Set(a.Option.OrthogonalConfig.BasePoint.X ?? 0, a.Option.OrthogonalConfig.BasePoint.Y ?? 0, a.Option.OrthogonalConfig.BasePoint.Z ?? 0); l = a.Option.OrthogonalConfig.FadeInTime ?? 0; h = a.Option.OrthogonalConfig.FadeOutTime ?? 0; this.$Jd.Set(this.cz, l, h, a.Option.FadeOutTime); t = this.$Jd; e = !0), a.Option.FollowTarget) switch (a.Option.FollowTarget.Type)
             {
                 case "Player":
-                    this.Bav.Set(0);
-                    r = this.Bav;
+                    this.x_v.Set(0);
+                    r = this.x_v;
                     break;
                 case "Target":
-                    this.Bav.Set(1, a.Option.FollowTarget.EntityId);
-                    r = this.Bav;
+                    this.x_v.Set(1, a.Option.FollowTarget.EntityId);
+                    r = this.x_v;
                     break;
                 default:
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 105, "AdjustPlayerCamera不接受此对象类型", ["Type", a.Option.FollowTarget.Type])
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 106, "AdjustPlayerCamera不接受此对象类型", ["Type", a.Option.FollowTarget.Type])
             }
             a.Option.Type === IAction_1.EAdjustPlayerCamera.Fixed && (d.Set(a.Option.CenterRot.Y ? CameraUtility_1.CameraUtility.GetValidPitchAngle(a.Option.CenterRot.Y, a.Option.CenterRot.Y < 0) : 0, a.Option.CenterRot.Z ?? 0, a.Option.CenterRot.X ?? 0), a.Option.RotateConfig && (this.Vep.Set(a.Option.RotateConfig.PitchLimitMin, a.Option.RotateConfig.PitchLimitMax, a.Option.RotateConfig.YawLimitMin, a.Option.RotateConfig.YawLimitMax, a.Option.RotateConfig.PitchRotateSpeed, a.Option.RotateConfig.YawRotateSpeed); o = this.Vep; i = !0); s = a.Option.IsPlotEnable ?? !1);
             this.dw0.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(v, d, a.Option.Fov, a.Option.FadeInTime, a.Option.FadeOutTime, 1, void 0, a.Option.BlendIn?.Type, a.Option.BlendIn?.BlendExp, a.Option.BlendOut?.Type, a.Option.BlendOut?.BlendExp, e, t, i, o, "", r, n, _, s)
         }
     }
-    rMy(e)
+    uIS(e)
     {
         return !!e && !StringUtils_1.StringUtils.IsNothing(e)
     }
     async SAo(t)
     {
-        if (this.rMy(t))
+        if (this.uIS(t))
         {
             const i = new CustomPromise_1.CustomPromise;
             return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.CurveFloat; e =>
             {
-                e ? i.SetResult(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 105, "[相机调整]曲线资源加载失败", ["Path", t]); i.SetResult(void 0))
+                e ? i.SetResult(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 106, "[相机调整]曲线资源加载失败", ["Path", t]); i.SetResult(void 0))
             }), i.Promise
         }
     }
@@ -255,7 +263,7 @@ this.SAo(r)]);
     {
         var o;
         r = this.dw0.FightCamera.LogicComponent.CameraConfigController;
-        return r ? (o = e.Option.Type, (r = r.GetCameraConfigByTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o))) ? ((this.yLe = r).Priority = e.Option.Priority; r.FadeInTime = e.Option.FadeInTime; r.FadeOutTime = e.Option.FadeOutTime, e.Option.FadeInCurve ? r.FadeInCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeInCurve, t) : r.FadeInCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.FadeOutCurve ? r.FadeOutCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeOutCurve, i) : r.FadeOutCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.ArmLength && 0 !== e.Option.ArmLength ? r.DefaultConfig.set(1, e.Option.ArmLength) : r.DefaultConfig.delete(1), e.Option.MinumArmLength && 0 !== e.Option.MinumArmLength ? r.DefaultConfig.set(2, e.Option.MinumArmLength) : r.DefaultConfig.delete(2), e.Option.MaxiumArmLength && 0 !== e.Option.MaxiumArmLength ? r.DefaultConfig.set(3, e.Option.MaxiumArmLength) : r.DefaultConfig.delete(3), e.Option.ArmOffset && e.Option.ArmOffset.X && 0 !== e.Option.ArmOffset.X ? r.DefaultConfig.set(62, e.Option.ArmOffset.X) : r.DefaultConfig.delete(62), e.Option.ArmOffset && e.Option.ArmOffset.Y && 0 !== e.Option.ArmOffset.Y ? r.DefaultConfig.set(63, e.Option.ArmOffset.Y) : r.DefaultConfig.delete(63), e.Option.ArmOffset && e.Option.ArmOffset.Z && 0 !== e.Option.ArmOffset.Z ? r.DefaultConfig.set(64, e.Option.ArmOffset.Z) : r.DefaultConfig.delete(64), e.Option.Offset.X && 0 !== e.Option.Offset.X ? r.DefaultConfig.set(6, e.Option.Offset.X) : r.DefaultConfig.delete(6), e.Option.Offset.Y && 0 !== e.Option.Offset.Y ? r.DefaultConfig.set(7, e.Option.Offset.Y) : r.DefaultConfig.delete(7), e.Option.Offset.Z && 0 !== e.Option.Offset.Z ? r.DefaultConfig.set(8, e.Option.Offset.Z) : r.DefaultConfig.delete(8), e.Option.Fov && 0 !== e.Option.Fov ? r.DefaultConfig.set(5, e.Option.Fov) : r.DefaultConfig.delete(5), void 0 === e.Option.IsDisableResetFocus ? r.DefaultConfig.delete(56) : r.DefaultConfig.set(56, e.Option.IsDisableResetFocus ? 1 : 0), e.Option.Type !== IAction_1.EAdjustPlayerCamera.Basic && e.Option.Type !== IAction_1.EAdjustPlayerCamera.Horizontal && e.Option.Type !== IAction_1.EAdjustPlayerCamera.AxisLock || (void 0 !== e.Option.SpringArmFix?.LeftRightFix ? r.DefaultConfig.set(115, e.Option.SpringArmFix.LeftRightFix ? 1 : 0) : r.DefaultConfig.delete(115), void 0 !== e.Option.SpringArmFix?.UpDownFix ? r.DefaultConfig.set(116, e.Option.SpringArmFix.UpDownFix ? 1 : 0) : r.DefaultConfig.delete(116), void 0 !== e.Option.SpringArmFix?.ForwardBackFix ? r.DefaultConfig.set(117, e.Option.SpringArmFix.ForwardBackFix ? 1 : 0) : r.DefaultConfig.delete(117), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MinOffsetDistance ? r.DefaultConfig.set(28, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MinOffsetDistance) : r.DefaultConfig.delete(28), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MaxOffsetDistance ? r.DefaultConfig.set(29, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MaxOffsetDistance) : r.DefaultConfig.delete(29), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MinInterpolationSpeed ? r.DefaultConfig.set(26, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MinInterpolationSpeed) : r.DefaultConfig.delete(26), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MaxInterpolationSpeed ? r.DefaultConfig.set(27, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MaxInterpolationSpeed) : r.DefaultConfig.delete(27), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MinOffsetDistance ? r.DefaultConfig.set(49, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MinOffsetDistance) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.OffsetDistance1 ? r.DefaultConfig.set(49, e.Option.OffsetInMovementDirection.OffsetDistance1) : r.DefaultConfig.delete(49), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MaxOffsetDistance ? r.DefaultConfig.set(50, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MaxOffsetDistance) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.OffsetDistance2 ? r.DefaultConfig.set(50, e.Option.OffsetInMovementDirection.OffsetDistance2) : r.DefaultConfig.delete(50), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MinInterpolationSpeed ? r.DefaultConfig.set(47, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MinInterpolationSpeed) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.MinInterpolationSpeed ? r.DefaultConfig.set(47, e.Option.OffsetInMovementDirection.MinInterpolationSpeed) : r.DefaultConfig.delete(47), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MaxInterpolationSpeed ? r.DefaultConfig.set(48, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MaxInterpolationSpeed) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.MaxInterpolationSpeed ? r.DefaultConfig.set(48, e.Option.OffsetInMovementDirection.MaxInterpolationSpeed) : r.DefaultConfig.delete(48), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MinOffsetDistance ? r.DefaultConfig.set(22, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MinOffsetDistance) : r.DefaultConfig.delete(22), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MaxOffsetDistance ? r.DefaultConfig.set(23, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MaxOffsetDistance) : r.DefaultConfig.delete(23), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MinInterpolationSpeed ? r.DefaultConfig.set(20, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MinInterpolationSpeed) : r.DefaultConfig.delete(20), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MaxInterpolationSpeed ? r.DefaultConfig.set(21, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MaxInterpolationSpeed) : r.DefaultConfig.delete(21)); e.Option.Type === IAction_1.EAdjustPlayerCamera.Basic || e.Option.Type === IAction_1.EAdjustPlayerCamera.FirstPerson ? (void 0 !== e.Option.YawLimitMax ? r.DefaultConfig.set(34, e.Option.YawLimitMax) : r.DefaultConfig.delete(34), void 0 !== e.Option.YawLimitMin ? r.DefaultConfig.set(33, e.Option.YawLimitMin) : r.DefaultConfig.delete(33), void 0 !== e.Option.PitchLimitMax ? r.DefaultConfig.set(46, e.Option.PitchLimitMax) : r.DefaultConfig.delete(46), void 0 !== e.Option.PitchLimitMin ? r.DefaultConfig.set(45, e.Option.PitchLimitMin) : r.DefaultConfig.delete(45)) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && (void 0 !== e.Option.OffsetInMovementDirection?.MinInterpolationSpeed ? r.DefaultConfig.set(70, 4) : r.DefaultConfig.delete(70), void 0 !== e.Option.OffsetInMovementDirection?.StartupWaitTime ? r.DefaultConfig.set(111, e.Option.OffsetInMovementDirection.StartupWaitTime * MathUtils_1.MathUtils.MillisecondToSecond) : r.DefaultConfig.delete(111), void 0 !== e.Option.OffsetInMovementDirection?.CenteringWaitTime ? r.DefaultConfig.set(112, e.Option.OffsetInMovementDirection.CenteringWaitTime * MathUtils_1.MathUtils.MillisecondToSecond) : r.DefaultConfig.delete(112)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 39, "没有找到对应Tag的镜头配置", ["tag", o]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 39, "CameraConfigController不存在"), !1)
+        return r ? (o = e.Option.Type, (r = r.GetCameraConfigByTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o))) ? ((this.yLe = r).Priority = e.Option.Priority; r.FadeInTime = e.Option.FadeInTime; r.FadeOutTime = e.Option.FadeOutTime, e.Option.FadeInCurve ? r.FadeInCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeInCurve, t) : r.FadeInCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.FadeOutCurve ? r.FadeOutCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeOutCurve, i) : r.FadeOutCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.ArmLength && 0 !== e.Option.ArmLength ? r.DefaultConfig.set(1, e.Option.ArmLength) : r.DefaultConfig.delete(1), e.Option.MinumArmLength && 0 !== e.Option.MinumArmLength ? r.DefaultConfig.set(2, e.Option.MinumArmLength) : r.DefaultConfig.delete(2), e.Option.MaxiumArmLength && 0 !== e.Option.MaxiumArmLength ? r.DefaultConfig.set(3, e.Option.MaxiumArmLength) : r.DefaultConfig.delete(3), e.Option.ArmOffset && e.Option.ArmOffset.X && 0 !== e.Option.ArmOffset.X ? r.DefaultConfig.set(62, e.Option.ArmOffset.X) : r.DefaultConfig.delete(62), e.Option.ArmOffset && e.Option.ArmOffset.Y && 0 !== e.Option.ArmOffset.Y ? r.DefaultConfig.set(63, e.Option.ArmOffset.Y) : r.DefaultConfig.delete(63), e.Option.ArmOffset && e.Option.ArmOffset.Z && 0 !== e.Option.ArmOffset.Z ? r.DefaultConfig.set(64, e.Option.ArmOffset.Z) : r.DefaultConfig.delete(64), e.Option.Offset.X && 0 !== e.Option.Offset.X ? r.DefaultConfig.set(6, e.Option.Offset.X) : r.DefaultConfig.delete(6), e.Option.Offset.Y && 0 !== e.Option.Offset.Y ? r.DefaultConfig.set(7, e.Option.Offset.Y) : r.DefaultConfig.delete(7), e.Option.Offset.Z && 0 !== e.Option.Offset.Z ? r.DefaultConfig.set(8, e.Option.Offset.Z) : r.DefaultConfig.delete(8), e.Option.Fov && 0 !== e.Option.Fov ? r.DefaultConfig.set(5, e.Option.Fov) : r.DefaultConfig.delete(5), void 0 === e.Option.IsDisableResetFocus ? r.DefaultConfig.delete(56) : r.DefaultConfig.set(56, e.Option.IsDisableResetFocus ? 1 : 0), e.Option.Type !== IAction_1.EAdjustPlayerCamera.Basic && e.Option.Type !== IAction_1.EAdjustPlayerCamera.Horizontal && e.Option.Type !== IAction_1.EAdjustPlayerCamera.AxisLock || (void 0 !== e.Option.SpringArmFix?.LeftRightFix ? r.DefaultConfig.set(115, e.Option.SpringArmFix.LeftRightFix ? 1 : 0) : r.DefaultConfig.delete(115), void 0 !== e.Option.SpringArmFix?.UpDownFix ? r.DefaultConfig.set(116, e.Option.SpringArmFix.UpDownFix ? 1 : 0) : r.DefaultConfig.delete(116), void 0 !== e.Option.SpringArmFix?.ForwardBackFix ? r.DefaultConfig.set(117, e.Option.SpringArmFix.ForwardBackFix ? 1 : 0) : r.DefaultConfig.delete(117), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MinOffsetDistance ? r.DefaultConfig.set(28, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MinOffsetDistance) : r.DefaultConfig.delete(28), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MaxOffsetDistance ? r.DefaultConfig.set(29, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MaxOffsetDistance) : r.DefaultConfig.delete(29), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MinInterpolationSpeed ? r.DefaultConfig.set(26, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MinInterpolationSpeed) : r.DefaultConfig.delete(26), void 0 !== e.Option.SpringArmSoftZoneConfig?.ForwardBackConfig?.MaxInterpolationSpeed ? r.DefaultConfig.set(27, e.Option.SpringArmSoftZoneConfig.ForwardBackConfig.MaxInterpolationSpeed) : r.DefaultConfig.delete(27), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MinOffsetDistance ? r.DefaultConfig.set(49, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MinOffsetDistance) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.OffsetDistance1 ? r.DefaultConfig.set(49, e.Option.OffsetInMovementDirection.OffsetDistance1) : r.DefaultConfig.delete(49), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MaxOffsetDistance ? r.DefaultConfig.set(50, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MaxOffsetDistance) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.OffsetDistance2 ? r.DefaultConfig.set(50, e.Option.OffsetInMovementDirection.OffsetDistance2) : r.DefaultConfig.delete(50), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MinInterpolationSpeed ? r.DefaultConfig.set(47, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MinInterpolationSpeed) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.MinInterpolationSpeed ? r.DefaultConfig.set(47, e.Option.OffsetInMovementDirection.MinInterpolationSpeed) : r.DefaultConfig.delete(47), void 0 !== e.Option.SpringArmSoftZoneConfig?.LeftRightConfig?.MaxInterpolationSpeed ? r.DefaultConfig.set(48, e.Option.SpringArmSoftZoneConfig.LeftRightConfig.MaxInterpolationSpeed) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && void 0 !== e.Option.OffsetInMovementDirection?.MaxInterpolationSpeed ? r.DefaultConfig.set(48, e.Option.OffsetInMovementDirection.MaxInterpolationSpeed) : r.DefaultConfig.delete(48), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MinOffsetDistance ? r.DefaultConfig.set(22, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MinOffsetDistance) : r.DefaultConfig.delete(22), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MaxOffsetDistance ? r.DefaultConfig.set(23, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MaxOffsetDistance) : r.DefaultConfig.delete(23), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MinInterpolationSpeed ? r.DefaultConfig.set(20, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MinInterpolationSpeed) : r.DefaultConfig.delete(20), void 0 !== e.Option.SpringArmSoftZoneConfig?.UpDownConfig?.MaxInterpolationSpeed ? r.DefaultConfig.set(21, e.Option.SpringArmSoftZoneConfig.UpDownConfig.MaxInterpolationSpeed) : r.DefaultConfig.delete(21)); e.Option.Type === IAction_1.EAdjustPlayerCamera.Basic && ((t = e.Option.LockConfig?.CameraParams) ? (r.FocusConfig.set(18, t.RelativeYawHardMin), r.FocusConfig.set(19, t.RelativeYawHardMax), r.FocusConfig.set(20, t.RelativePitchHardMin), r.FocusConfig.set(21, t.RelativePitchHardMax), r.FocusConfig.set(41, t.YawSignAdaptionLockDirection), r.FocusConfig.set(1, t.RelativeRotationLagYawSpeedMin), r.FocusConfig.set(2, t.RelativeRotationLagYawSpeedMax), r.FocusConfig.set(3, t.RelativeRotationLagYawAngleRange), r.FocusConfig.set(34, t.RelativeRotationLagPitchSpeedMin), r.FocusConfig.set(35, t.RelativeRotationLagPitchSpeedMax), r.FocusConfig.set(36, t.RelativeRotationLagPitchAngleRange), r.FocusConfig.set(28, t.RelativeRotationLagRatioMin), r.FocusConfig.set(29, t.RelativeRotationLagRatioMax), r.FocusConfig.set(31, t.RelativeRotationLagDistanceRangeMin), r.FocusConfig.set(30, t.RelativeRotationLagDistanceRangeMax), r.FocusConfig.set(4, 1)) : (r.FocusConfig.delete(18), r.FocusConfig.delete(19), r.FocusConfig.delete(20), r.FocusConfig.delete(21), r.FocusConfig.delete(41), r.FocusConfig.delete(1), r.FocusConfig.delete(2), r.FocusConfig.delete(3), r.FocusConfig.delete(34), r.FocusConfig.delete(35), r.FocusConfig.delete(36), r.FocusConfig.delete(28), r.FocusConfig.delete(29), r.FocusConfig.delete(31), r.FocusConfig.delete(30), r.FocusConfig.delete(4))); e.Option.Type === IAction_1.EAdjustPlayerCamera.Basic || e.Option.Type === IAction_1.EAdjustPlayerCamera.FirstPerson ? (void 0 !== e.Option.YawLimitMax ? r.DefaultConfig.set(34, e.Option.YawLimitMax) : r.DefaultConfig.delete(34), void 0 !== e.Option.YawLimitMin ? r.DefaultConfig.set(33, e.Option.YawLimitMin) : r.DefaultConfig.delete(33), void 0 !== e.Option.PitchLimitMax ? r.DefaultConfig.set(46, e.Option.PitchLimitMax) : r.DefaultConfig.delete(46), void 0 !== e.Option.PitchLimitMin ? r.DefaultConfig.set(45, e.Option.PitchLimitMin) : r.DefaultConfig.delete(45)) : e.Option.Type === IAction_1.EAdjustPlayerCamera.Horizontal && (void 0 !== e.Option.OffsetInMovementDirection?.MinInterpolationSpeed ? r.DefaultConfig.set(70, 4) : r.DefaultConfig.delete(70), void 0 !== e.Option.OffsetInMovementDirection?.StartupWaitTime ? r.DefaultConfig.set(111, e.Option.OffsetInMovementDirection.StartupWaitTime * MathUtils_1.MathUtils.MillisecondToSecond) : r.DefaultConfig.delete(111), void 0 !== e.Option.OffsetInMovementDirection?.CenteringWaitTime ? r.DefaultConfig.set(112, e.Option.OffsetInMovementDirection.CenteringWaitTime * MathUtils_1.MathUtils.MillisecondToSecond) : r.DefaultConfig.delete(112)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 39, "没有找到对应Tag的镜头配置", ["tag", o]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 39, "CameraConfigController不存在"), !1)
     }
     TLe(e; t = void 0)
     {
@@ -328,31 +336,31 @@ this.SAo(r)]);
                         if (i)
                         {
                             if (i instanceof UE.BP_ZoneFollowCameraController_C) return i;
-                            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 105, "区域焦点镜头引用不是BP_ZoneFollowCameraController_C", ["SceneActorRefEntityId", e], ["RefPath", o.PathName], ["ActorClass";
+                            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 106, "区域焦点镜头引用不是BP_ZoneFollowCameraController_C", ["SceneActorRefEntityId", e], ["RefPath", o.PathName], ["ActorClass";
 i.GetClass()?.GetName()])
                         }
                     }
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Event", 105, "未找到可用的区域焦点镜头BP引用", ["SceneActorRefEntityId", e])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Event", 106, "未找到可用的区域焦点镜头BP引用", ["SceneActorRefEntityId", e])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 105, "区域焦点模式状态实体未配置ZoneFollowCameraControllerRef", ["SceneActorRefEntityId", e])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 106, "区域焦点模式状态实体未配置ZoneFollowCameraControllerRef", ["SceneActorRefEntityId", e])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 105, "区域焦点模式状态实体未配置SceneActorRefComponent", ["SceneActorRefEntityId", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 106, "区域焦点模式状态实体未配置SceneActorRefComponent", ["SceneActorRefEntityId", e])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 105, "区域焦点模式状态实体不存在", ["SceneActorRefEntityId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 106, "区域焦点模式状态实体不存在", ["SceneActorRefEntityId", e])
     }
     PSp(e, t)
     {
         var i = t.split(".");
-        if (i.length < RefCompControllerBase_1.PATH_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("Event", 105, "区域焦点镜头BP路径错误", ["RefPath", t]);
+        if (i.length < RefCompControllerBase_1.PATH_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("Event", 106, "区域焦点镜头BP路径错误", ["RefPath", t]);
         else
         {
             var i = i[1] + "." + i[2];
-            o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(178);
+            o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(181);
             if (!o || o.IsValidPlatFormPath(i))
             {
                 o = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()).GetActor(new UE.FName(i));
                 if (o?.IsValid()) return o;
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 105, "区域焦点镜头BP未找到对应运行时Actor", ["SceneActorRefEntityId", e], ["RefPath", t])
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 106, "区域焦点镜头BP未找到对应运行时Actor", ["SceneActorRefEntityId", e], ["RefPath", t])
             }
         }
     }

@@ -34,7 +34,7 @@ class PinballShopItemProxy extends CommonGameplayShopItemProxy_1.CommonGameplayS
         if (this.GoodsData)
         {
             var i = this.GoodsData.GetGoodsData()?.ItemId ?? 0;
-            if (30 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(i))
+            if (32 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(i))
             {
                 i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(i);
                 if (i) return void this.ItemNameTextData.SetData(new LguiUtil_1.TableTextArgNew(i.Name))

@@ -176,17 +176,17 @@ class QuickHackAimTargetSelector extends QuickHackTargetSelector_1.QuickHackTarg
     Im(t)
     {
         var e;
-        return !!t.IsInit && !(e = (t = t.Entity).GetComponent(0)).GetRemoveState() && !(!t.Active || (e.IsMonster() ? t.GetComponent(222)?.HasTag(1659230325) || 2 !== CampUtils_1.CampUtils.GetCampRelationship(e.GetEntityCamp(), 0) || t.GetComponent(17)?.IsDead() : !e.IsSceneItem() || !t.GetComponent(372) || !t.GetComponent(219)))
+        return !!t.IsInit && !(e = (t = t.Entity).GetComponent(0)).GetRemoveState() && !(!t.Active || (e.IsMonster() ? t.GetComponent(225)?.HasTag(1659230325) || 2 !== CampUtils_1.CampUtils.GetCampRelationship(e.GetEntityCamp(), 0) || t.GetComponent(17)?.IsDead() : !e.IsSceneItem() || !t.GetComponent(376) || !t.GetComponent(222)))
     }
     NRp(t)
     {
         var t = t.Entity;
-        e = t.GetComponent(219);
+        e = t.GetComponent(222);
         return e ? (e.TryRefreshShowActor(), void 0 !== (e = e.CurLevelPrefabShowActor) && e.IsValid() && e.WasRecentlyRenderedOnScreen()) : t.GetComponent(1)?.Owner?.WasRecentlyRenderedOnScreen() ?? !1
     }
     _Rr(t)
     {
-        var e = t.Entity.GetComponent(219);
+        var e = t.Entity.GetComponent(222);
         if (e)
         {
             e = e.GetReferenceActor("Center");

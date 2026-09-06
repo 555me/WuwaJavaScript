@@ -13,15 +13,15 @@ class HeadIconEnergyBarSuisui extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
     constructor()
     {
         super(...arguments);
-        this.EEv = 0;
+        this.Zbv = 0;
         this._ii = 0;
-        this.IEv = (t, e) =>
+        this.ePv = (t, e) =>
         {
             this.Owt(e ? 1 : 0)
         };
-        this.TEv = (t, e, s, i) =>
+        this.tPv = (t, e, s, i) =>
         {
-            t !== i && 0 !== this._ii && this.REv(t)
+            t !== i && 0 !== this._ii && this.iPv(t)
         }
     }
     OnRegisterComponent()
@@ -31,8 +31,8 @@ class HeadIconEnergyBarSuisui extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagCountChanged(FEIXIAN_COUNT_TAG_ID; this.TEv);
-        this.ListenForTagAddOrRemoveChanged(FEIXIAN_STATE_TAG_ID; this.IEv)
+        this.ListenForTagCountChanged(FEIXIAN_COUNT_TAG_ID; this.tPv);
+        this.ListenForTagAddOrRemoveChanged(FEIXIAN_STATE_TAG_ID; this.ePv)
     }
     RemoveEvents()
     {
@@ -51,15 +51,15 @@ class HeadIconEnergyBarSuisui extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
     }
     Owt(t; e = !1)
     {
-        this._ii === t && !e || (this._ii = t; this.GetItem(3)?.SetUIActive(1 === this._ii), 1 !== this._ii) || this.REv(this.LEv(), !0)
+        this._ii === t && !e || (this._ii = t; this.GetItem(3)?.SetUIActive(1 === this._ii), 1 !== this._ii) || this.iPv(this.rPv(), !0)
     }
-    LEv()
+    rPv()
     {
         return this.TagComponent?.GetTagCount(FEIXIAN_COUNT_TAG_ID) ?? 0
     }
-    REv(t; e = !1)
+    iPv(t; e = !1)
     {
-        this.EEv === t && !e || (this.EEv = t; this.GetItem(0)?.SetUIActive(1 <= t); this.GetItem(1)?.SetUIActive(2 <= t); this.GetItem(2)?.SetUIActive(3 <= t))
+        this.Zbv === t && !e || (this.Zbv = t; this.GetItem(0)?.SetUIActive(1 <= t); this.GetItem(1)?.SetUIActive(2 <= t); this.GetItem(2)?.SetUIActive(3 <= t))
     }
 }
 exports.HeadIconEnergyBarSuisui = HeadIconEnergyBarSuisui;

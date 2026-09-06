@@ -29,7 +29,7 @@ class BuffModel extends ModelBase_1.ModelBase
     }
     ClearAllDefs()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 103, "[热更][db_buff.db] 清空解析后缓存", ["清空前条数";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 104, "[热更][db_buff.db] 清空解析后缓存", ["清空前条数";
 this.SQo.size]);
         this.SQo.clear()
     }

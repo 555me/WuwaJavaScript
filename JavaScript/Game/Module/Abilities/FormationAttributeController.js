@@ -19,7 +19,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(18969, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), !0
+        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(26658, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), !0
     }
     static OnTick(t)
     {
@@ -30,13 +30,13 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
     {
         return this.kBe();
         this.PauseLocks.clear();
-        this.PauseRateLocks.clear(), Net_1.Net.UnRegister(18969), !0
+        this.PauseRateLocks.clear(), Net_1.Net.UnRegister(26658), !0
     }
     static OnFormationAttrChanged(t)
     {
         var e, r;
         i = this.Model?.GetData(t);
-        i && (e = Protocol_1.Aki.Protocol.t1s.create(); r = Protocol_1.Aki.Protocol.q4s.create(); e.M6n = [r]; e.S6n = i.Timestamp; r.E6n = t; r.y6n = i.Value; r.I6n = i.Max; r.T6n = i.BaseMax; r.L6n = i.Speed, Net_1.Net.Call(26954, e, () =>
+        i && (e = Protocol_1.Aki.Protocol.t1s.create(); r = Protocol_1.Aki.Protocol.q4s.create(); e.M6n = [r]; e.S6n = i.Timestamp; r.E6n = t; r.y6n = i.Value; r.I6n = i.Max; r.T6n = i.BaseMax; r.L6n = i.Speed, Net_1.Net.Call(21778, e, () =>
         {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 20, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
     }
     static SetValue(t, e)
@@ -138,7 +138,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
         let t = this.XBe.get(r);
         return t || (t = () =>
         {
-            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.CheckGetComponent(222);
+            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.CheckGetComponent(225);
             e = this.Model.GetConfig(r);
             e && t && (t.HasAnyTag(e.ForbidIncreaseTags) ? this.AddSpeedModifier("TagForbidIncrease", r, 1, -1 / 0) : this.RemoveSpeedModifier("TagForbidIncrease", r), t.HasAnyTag(e.ForbidDecreaseTags) ? this.AddSpeedModifier("TagForbidDecrease", r, 2, -1 / 0) : this.RemoveSpeedModifier("TagForbidDecrease", r))
         }; this.XBe.set(r, t)), t
@@ -320,7 +320,7 @@ FormationAttributeController.xie = (t, e) =>
         for (const n of _a.ConfigList.values())
         {
             var r = n.Id;
-            i = t.Entity.CheckGetComponent(222);
+            i = t.Entity.CheckGetComponent(225);
             if (i)
             {
                 var o = _a.Model.GetConfig(r);

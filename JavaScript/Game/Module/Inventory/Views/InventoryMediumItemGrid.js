@@ -6,11 +6,12 @@ Object.defineProperty(exports, "__esModule",
 exports.InventoryMediumItemGrid = void 0;
 const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
-ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 RoleDevelopUtil_1 = require("../../RoleUi/RoleDevelop/RoleDevelopUtil");
+PhantomStackUtil_1 = require("../PhantomStackUtil");
 RED_TICK_HEX = "bf5c5c";
 TICK_COLOR_HEX = "663738";
 RED_TICK_ALPHA = .9;
@@ -98,20 +99,21 @@ class InventoryMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediu
     }
     MQp(e, t)
     {
-        var i, o;
-        r = this.rdi.GetItemDataBase().GetUniqueId();
-        l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r);
-        a = l.GetCurrentSlotData();
-        e.ItemConfigId = l.GetConfigId(!0);
-        e.QualityId = t;
-        e.Level = l.GetCost();
-        e.IsLevelTextUseChangeColor = !0;
-        e.BottomText = "+" + l.GetPhantomLevel().toString();
-        e.IsOmitBottomText = !0, 0 < a.length && (i = a[0]?.SlotState; o = a[1]?.SlotState; a = a[2]?.SlotState; e.VisionSlotStateList = this.EQp(t, i ?? 0, o ?? 0, a ?? 0)), ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (t = l.GetUniqueId(); i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(t); o = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(t); e.VisionRoleHeadInfo = {
+        var i = this.rdi.GetItemDataBase();
+        o = i.GetUniqueId();
+        r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(o);
+        l = r.GetCurrentSlotData();
+        a = (e.ItemConfigId = r.GetConfigId(!0); e.QualityId = t; e.Level = r.GetCost(); e.IsLevelTextUseChangeColor = !0; e.BottomText = "+" + r.GetPhantomLevel().toString(); e.IsOmitBottomText = !0; this.rdi.GetSelectOn() ? this.rdi.GetSelectNum() : 0);
+        e.StackDisplayInfo = {
+            StackCount: i.GetStackCount(),
+            SelectedCount: a,
+            AlwaysShowSelected: !1,
+            CanStack: PhantomStackUtil_1.PhantomStackUtil.CanStackWithSameSpec(r)
+        }, 0 < l.length && (i = l[0]?.SlotState; a = l[1]?.SlotState; l = l[2]?.SlotState; e.VisionSlotStateList = this.EQp(t, i ?? 0, a ?? 0, l ?? 0)), ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(o) && (t = r.GetUniqueId(); i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(t); a = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(t); e.VisionRoleHeadInfo = {
             RoleConfigId: i,
             VisionUniqueId: t
-        }; e.IsMainVisionVisible = o);
-        e.VisionFetterGroupId = l.GetFetterGroupId()
+        }; e.IsMainVisionVisible = a);
+        e.VisionFetterGroupId = r.GetFetterGroupId()
     }
     EQp(e, t, i, o)
     {

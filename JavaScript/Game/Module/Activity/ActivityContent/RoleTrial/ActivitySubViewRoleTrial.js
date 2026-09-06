@@ -16,6 +16,7 @@ RoleController_1 = require("../../../RoleUi/RoleController");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityRoleDescribeComponent_1 = require("../UniversalComponents/ActivityRoleDescribeComponent");
 ActivitySmallItemGrid_1 = require("../UniversalComponents/ActivitySmallItemGrid");
@@ -42,7 +43,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Qnp = [void 0, void 0];
         this.Xnp = [void 0, void 0];
         this.Ynp = [void 0, void 0];
-        this.I50 = !1;
+        this.R50 = !1;
         this.CurrentRoleId = 0;
         this.iFe = void 0;
         this.oFe = t =>
@@ -106,11 +107,14 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.hFe = () =>
         {
-            var i;
-            RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : void 0 !== (i = this.ActivityBaseData.GetInstanceIdByRoleId(this.CurrentRoleId)) && (this.ActivityBaseData.SetRoleTrialState(3), ActivityRoleTrialController_1.ActivityRoleTrialController.EnterRoleTrialDungeonDirectly(i; this.ActivityBaseData.Id; this.CurrentRoleId).then(i =>
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                i || this.ActivityBaseData.SetRoleTrialState(1)
-            }))
+                var i;
+                RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : void 0 !== (i = this.ActivityBaseData.GetInstanceIdByRoleId(this.CurrentRoleId)) && (this.ActivityBaseData.SetRoleTrialState(3), ActivityRoleTrialController_1.ActivityRoleTrialController.EnterRoleTrialDungeonDirectly(i; this.ActivityBaseData.Id; this.CurrentRoleId).then(i =>
+                {
+                    i || this.ActivityBaseData.SetRoleTrialState(1)
+                }))
+            })
         };
         this.j41 = () =>
         {
@@ -172,7 +176,7 @@ this.GetButton(26)?.RootUIComp];
         {
             let i = t[0];
             void 0 !== this.OpenParam ? i = this.OpenParam : this.ActivityBaseData.CurrentRoleId && t.includes(this.ActivityBaseData.CurrentRoleId) && (i = this.ActivityBaseData.CurrentRoleId);
-            this.I50 = this.ActivityBaseData.GetIsNewByRoleId(i);
+            this.R50 = this.ActivityBaseData.GetIsNewByRoleId(i);
             this.s30(t.length);
             this.Urf.RefreshByData(t, () =>
             {
@@ -192,7 +196,7 @@ this.GetButton(26)?.RootUIComp];
     }
     OnBeforeShow()
     {
-        if (this.Urf?.BindScrollValueChange(this.Jnp), !this.I50)
+        if (this.Urf?.BindScrollValueChange(this.Jnp), !this.R50)
         {
             var i = this.ActivityBaseData.RoleIdList;
             for (const e of i)
@@ -205,7 +209,7 @@ this.GetButton(26)?.RootUIComp];
                     break
                 }
         }
-        this.I50 = !1
+        this.R50 = !1
     }
     OnAddEventListener()
     {

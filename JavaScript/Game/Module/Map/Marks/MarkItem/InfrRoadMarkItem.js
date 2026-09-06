@@ -25,6 +25,10 @@ class InfrRoadMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     {
         return new InfrRoadMarkItemView_1.InfrRoadMarkItemView(this)
     }
+    GetMarkItemViewType()
+    {
+        return 37
+    }
     GamePlayIsFinish()
     {
         var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(this.MarkId);

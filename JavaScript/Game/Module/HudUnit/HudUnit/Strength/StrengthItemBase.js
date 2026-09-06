@@ -19,7 +19,7 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase
         this.TagTaskList = [];
         this.AttributeChangedCallbackMap = new Map;
         this.TargetActive = !1;
-        this.IsEnableStrengthItem = !0;
+        this.EnableByHighPriority = !0;
         this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
     }
     Init(t, e, i)
@@ -44,7 +44,7 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase
         this.OnAddEvents();
         this.OnAddEntityEvents();
         this.OnRefreshRoleData();
-        this.IsEnableStrengthItem || this.SetEnableStrengthItem(!1)
+        this.EnableByHighPriority || this.SetEnableByHighPriority(!1)
     }
     OnBeforeShow()
     {
@@ -62,8 +62,7 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase
     }
     SetActive(t)
     {
-        this.TargetActive = t;
-        super.SetActive(t)
+        this.TargetActive !== t && (this.TargetActive = t; super.SetActive(t))
     }
     RefreshRoleData(t)
     {
@@ -79,12 +78,12 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase
     {}
     OnRemoveEvents()
     {}
-    SetEnableStrengthItem(t; e = !1)
+    SetEnableByHighPriority(t; e = !1)
     {
-        (this.IsEnableStrengthItem !== t || e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 97, "体力条 SetEnableStrengthItem", ["";
-this.constructor.name], ["", t]); this.IsEnableStrengthItem = t; this.IsAfterStart) && this.OnEnableStrengthItem(t)
+        (this.EnableByHighPriority !== t || e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 17, "体力条 EnableByHighPriority", ["";
+this.constructor.name], ["", t]); this.EnableByHighPriority = t; this.IsAfterStart) && this.OnEnableByHighPriority(t)
     }
-    OnEnableStrengthItem(t)
+    OnEnableByHighPriority(t)
     {}
     OnAddEntityEvents()
     {}

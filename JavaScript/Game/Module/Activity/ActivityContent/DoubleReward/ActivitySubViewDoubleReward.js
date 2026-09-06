@@ -9,6 +9,7 @@ StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
@@ -22,8 +23,10 @@ class ActivitySubViewDoubleReward extends ActivitySubViewBase_1.ActivitySubViewB
         this.DNe = void 0;
         this.IOe = () =>
         {
-            ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData);
-            this.ActivityBaseData.JumpToDungeon()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.ActivityBaseData.JumpToDungeon()
+            })
         };
         this.ahh = () =>
         {

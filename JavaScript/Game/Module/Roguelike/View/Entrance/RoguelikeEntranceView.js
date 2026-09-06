@@ -79,7 +79,7 @@ class RoguelikeEntranceView extends UiViewBase_1.UiViewBase
         };
         this.E4t = e =>
         {
-            return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
+            return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.FormationModel.IsRoleDead(e))
         };
         this.YBC = e => !1;
         this.v4t = e =>

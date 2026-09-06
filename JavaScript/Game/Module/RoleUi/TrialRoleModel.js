@@ -66,7 +66,7 @@ class TrialRoleModel extends ModelBase_1.ModelBase
     {
         var t, o, i;
         a = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(e);
-        a && (t = this.fNf.get(a)) && (t.IsLocked() && this.SaveTrialRoleUnlockRedDotById(t.TrialRoleGroupId, !0); o = t.TrialRoleId; t.SetActivatedTrialRoleId(e); t.SetIsUnlocked(!0); i = this.GetCurUseTrialRole(t.TrialRoleType) === t; t.SetIsVisibleInFormation(i); t.SetIsVisibleInRoleSystem(i), r && t.SetActivatedRoleAttr(r.bws, r.Bws), (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []).includes(e) && (i = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(o); r = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(e), i) && r && r.Level > i.Level && this._Cg.add(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupTrialRoleChanged, o, e, t.TrialRoleGroupId))
+        a && (t = this.fNf.get(a)) && (t.IsLocked() && this.SaveTrialRoleUnlockRedDotById(t.TrialRoleGroupId, !0); o = t.TrialRoleId; t.SetActivatedTrialRoleId(e); t.SetIsUnlocked(!0); i = this.GetCurUseTrialRole(t.TrialRoleType) === t; t.SetIsVisibleInFormation(i); t.SetIsVisibleInRoleSystem(i), r && t.SetActivatedRoleAttr(r.bws, r.Bws), (ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList ?? []).includes(e) && (i = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(o); r = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(e), i) && r && r.Level > i.Level && this._Cg.add(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupTrialRoleChanged, o, e, t.TrialRoleGroupId))
     }
     SaveTrialRoleUnlockRedDotById(e, r)
     {
@@ -89,18 +89,18 @@ class TrialRoleModel extends ModelBase_1.ModelBase
         if (!ModelManager_1.ModelManager.FunctionModel.IsOpen(10007)) return !1;
         if (ModelManager_1.ModelManager.FunctionModel.IsLockByBehaviorTree(10007)) return e.ShowTipsById(this.o5t), !1;
         if (!ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole()) return e.ShowTipsById(this.o5t), !1;
-        if (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.CheckInstanceShieldView("EditFormationView")) return e.ShowTipsById(this.o5t), !1;
+        if (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.CheckInstanceShieldView("Formation2DView")) return e.ShowTipsById(this.o5t), !1;
         var r = ModelManager_1.ModelManager.SceneTeamModel;
         if (r.IsPhantomTeam) return e.ShowTipsById(this.o5t), !1;
         var t = r.GetCurrentEntity;
         if (!t?.Valid) return !1;
         var o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         if (2 === r.GetCurrentGroupLivingState(o)) return !1;
-        o = t.Entity.GetComponent(222);
+        o = t.Entity.GetComponent(225);
         if (!o?.Valid) return !1;
-        var i = t.Entity.GetComponent(189);
+        var i = t.Entity.GetComponent(192);
         if (!i?.Valid) return !1;
-        if (t.Entity.GetComponent(248)?.IsOnVehicle) return e.ShowTipsById(this.o5t), !1;
+        if (t.Entity.GetComponent(251)?.IsOnVehicle) return e.ShowTipsById(this.o5t), !1;
         if (ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial()) return e.ShowTipsById(this.o5t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTeamLimit"), !1;
         if (o.HasTag(855966206)) return e.ShowTipsById(this.o5t), !1;
         if (o.HasTag(191377386)) return e.ShowTipsById(this.o5t), !1;
@@ -111,7 +111,7 @@ class TrialRoleModel extends ModelBase_1.ModelBase
         if (o.HasTag(-2100129479))
         {
             var o = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
-            if (o && o.Entity.GetComponent(222)?.HasTag(40422668)) return e.ShowTipsById(this.o5t), !1
+            if (o && o.Entity.GetComponent(225)?.HasTag(40422668)) return e.ShowTipsById(this.o5t), !1
         }
         return 0 < i.GetBuffTotalStackById(90003001) || (o = t.Entity.GetComponent(87)) && 0 < o.WalkOnWaterStage ? (e.ShowTipsById(this.o5t), !1) : 1 === r.CurrentGroupType
     }

@@ -18,9 +18,9 @@ class RoverlikeGameShopInfoItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.m8t = void 0;
-        this.hLv = void 0;
+        this.XUv = void 0;
         this.Mke = void 0;
-        this.lLv = 0;
+        this.YUv = 0;
         this.p5t = () =>
         {
             this.Mke?.()
@@ -32,12 +32,12 @@ class RoverlikeGameShopInfoItem extends UiPanelBase_1.UiPanelBase
     }
     SetCurrencyContext(e)
     {
-        this.lLv = e
+        this.YUv = e
     }
     Refresh(e)
     {
         var t, i;
-        e && (t = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(e.ShowItemId)) ? (this.SetUiActive(!0); i = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Name); i = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Type); i = this.GetText(2), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Desc, ...t.DescParams); i = this.GetText(8), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_ItemDurationOutGame", t.RoomPassedRequired); i.SetUIActive(2 === t.Classify); i = ModelManager_1.ModelManager.RoverlikeModel.Gold ?? 0; this.hLv?.Refresh(e; this.lLv, i); this.GetItem(3)?.SetUIActive(!e.IsBought)) : this.SetUiActive(!1)
+        e && (t = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(e.ShowItemId)) ? (this.SetUiActive(!0); i = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Name); i = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Type); i = this.GetText(2), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Desc, ...t.DescParams); i = this.GetText(8), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_ItemDurationOutGame", t.RoomPassedRequired); i.SetUIActive(2 === t.Classify); i = ModelManager_1.ModelManager.RoverlikeModel.Gold ?? 0; this.XUv?.Refresh(e; this.YUv, i); this.GetItem(3)?.SetUIActive(!e.IsBought)) : this.SetUiActive(!1)
     }
     OnRegisterComponent()
     {
@@ -46,7 +46,7 @@ class RoverlikeGameShopInfoItem extends UiPanelBase_1.UiPanelBase
     async OnBeforeStartAsync()
     {
         this.m8t = new ButtonItem_1.ButtonItem(this.GetItem(3));
-        this.hLv = new RoverlikeGameShopCostItem_1.RoverlikeGameShopCostItem, await this.hLv.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.XUv = new RoverlikeGameShopCostItem_1.RoverlikeGameShopCostItem, await this.XUv.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         var e = {
             UiText: this.GetText(2),
             ViewType: 0,

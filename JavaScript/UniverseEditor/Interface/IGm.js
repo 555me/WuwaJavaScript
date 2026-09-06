@@ -450,6 +450,14 @@ exports.gmCommandConfigs = {
         ParseType: "Client",
         Code: "StopCombatOperationCapture"
     },
+    RecordCombatOperationCaptureCheckpoint:
+    {
+        CnName: "记录战斗操作录制回退点",
+        GmType: "Other",
+        GmSubType: "System",
+        ParseType: "Client",
+        Code: "RecordCombatOperationCaptureCheckpoint"
+    },
     StartCombatOperationReplay:
     {
         CnName: "开始战斗录制回放",

@@ -384,7 +384,7 @@ class RoleDevelopUtil
     }
     static HandleItemJump(e, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] ---------\x3e> 触发角色培养素材跳转", ["roleId", e], ["groupType", o.Type], ["itemCount", o.Items.length]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] ---------\x3e> 触发角色培养素材跳转", ["roleId", e], ["groupType", o.Type], ["itemCount", o.Items.length]);
         var t = this.IsProspectRole(e) ? new Map : this.ConvertSkillItemJumpTypes(ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e).SkillItemJumpType);
         for (const l of o.Items)
             if (!this.IsUnknownItem(l.ItemId))
@@ -396,25 +396,25 @@ class RoleDevelopUtil
                     var n = r.ItemType;
                     i = r.DetectionType;
                     a = t.get(n) ?? 0;
-                    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 根据素材跳转配置执行跳转", ["itemId", l.ItemId], ["itemType", n], ["jumpType", i], ["priorityIndex", a]); e = 1 === i ? this.HandleDungeonDetectionJump(r.DetectionID, a) : 2 === i ? this.HandleSilentDetectionJump(r.DetectionID, a) : this.HandlePathJump(r.JumpGroup, l.ItemId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] ---------\x3e> 角色培养素材跳转结果", ["itemId", l.ItemId], ["result", e]), e) return !0
+                    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 根据素材跳转配置执行跳转", ["itemId", l.ItemId], ["itemType", n], ["jumpType", i], ["priorityIndex", a]); e = 1 === i ? this.HandleDungeonDetectionJump(r.DetectionID, a) : 2 === i ? this.HandleSilentDetectionJump(r.DetectionID, a) : this.HandlePathJump(r.JumpGroup, l.ItemId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] ---------\x3e> 角色培养素材跳转结果", ["itemId", l.ItemId], ["result", e]), e) return !0
                 }
-                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 没有素材跳转配置, 跳过", ["itemId", l.ItemId])
-            } return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 所有素材均未跳转成功"), !1
+                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 没有素材跳转配置, 跳过", ["itemId", l.ItemId])
+            } return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 所有素材均未跳转成功"), !1
     }
     static HandlePathJump(e, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 处理途径跳转", ["ids", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 处理途径跳转", ["ids", e]);
         for (const r of e)
         {
             var t = this.CheckAccessPathUnlocked(r);
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 途径跳转结果", ["id", r], ["result", t]), t) return SkipTaskManager_1.SkipTaskManager.RunByConfigId(r, o), !0
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 途径跳转结果", ["id", r], ["result", t]), t) return SkipTaskManager_1.SkipTaskManager.RunByConfigId(r, o), !0
         }
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 途径跳转 所有途径均不可用"), !1
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 途径跳转 所有途径均不可用"), !1
     }
     static CheckAccessPathUnlocked(e)
     {
         var o = ConfigManager_1.ConfigManager.SkipInterfaceConfig?.GetAccessPathConfig(e);
-        return !o || 2 !== o.SkipName || (o = this.CheckDungeonAccessUnlocked(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] CheckAccessPathUnlocked SkipToInstanceEnterEntrance", ["id", e], ["dungeonUnlocked", o]), o)
+        return !o || 2 !== o.SkipName || (o = this.CheckDungeonAccessUnlocked(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] CheckAccessPathUnlocked SkipToInstanceEnterEntrance", ["id", e], ["dungeonUnlocked", o]), o)
     }
     static CheckDungeonAccessUnlocked(e)
     {
@@ -431,47 +431,47 @@ class RoleDevelopUtil
         n = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r);
         n = n ? ModelManager_1.ModelManager.AreaModel.GetAreaId(n, ExploreProgressDefine_1.AREA_LEVEL) : 0;
         i = ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(n);
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] CheckDungeonAccessUnlocked", ["entranceId", o], ["isInstanceUnlock", t], ["markId", e], ["areaId", r], ["levelOneAreaId", n], ["isAreaUnlock", i]), t && i
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] CheckDungeonAccessUnlocked", ["entranceId", o], ["isInstanceUnlock", t], ["markId", e], ["areaId", r], ["levelOneAreaId", n], ["isAreaUnlock", i]), t && i
     }
     static HandleSilentDetectionJump(e, o)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 开阔探测-玩法探测跳转", ["ids", e], ["priorityIndex", o]), !e || 0 === e.length) return !1;
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 开阔探测-玩法探测跳转", ["ids", e], ["priorityIndex", o]), !e || 0 === e.length) return !1;
         if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection"), !1;
         if (0 < o && o <= e.length)
         {
             o = e[o - 1];
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 优先检索", ["id", o]); this.fVp(o)) return !0
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 优先检索", ["id", o]); this.fVp(o)) return !0
         }
         for (const t of e)
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 依次检索", ["id", t]); this.fVp(t)) return !0;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 开阔探测-玩法探测跳转 所有id均未成功，回退到最后一个");
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 依次检索", ["id", t]); this.fVp(t)) return !0;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 开阔探测-玩法探测跳转 所有id均未成功，回退到最后一个");
         this.fVp(e[e.length - 1], !0)
     }
     static HandleDungeonDetectionJump(e, o)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 开阔探测-副本探测跳转", ["ids", e], ["priorityIndex", o]), !e || 0 === e.length) return !1;
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 开阔探测-副本探测跳转", ["ids", e], ["priorityIndex", o]), !e || 0 === e.length) return !1;
         if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection"), !1;
         if (0 < o && o <= e.length)
         {
             o = e[o - 1];
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 优先检索", ["id", o]); this.CVp(o)) return !0
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 优先检索", ["id", o]); this.CVp(o)) return !0
         }
         for (const t of e)
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 依次检索", ["id", t]); this.CVp(t)) return !0;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 开阔探测-副本探测跳转 所有id均未成功，回退到最后一个");
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 依次检索", ["id", t]); this.CVp(t)) return !0;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 开阔探测-副本探测跳转 所有id均未成功，回退到最后一个");
         this.CVp(e[e.length - 1], !0)
     }
     static pVp(e, o, t)
     {
         if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel()) return !1;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 尝试提前开放探测跳转", ["detectionId", e], ["soundAreaType", o], ["preOpenId", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 尝试提前开放探测跳转", ["detectionId", e], ["soundAreaType", o], ["preOpenId", t]);
         var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(380);
         return r.FunctionMap.set(2, () =>
         {
             ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetection(e, o, t)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r), !0
     }
-    static h90(e)
+    static L90(e)
     {
         var o = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         return !!o && (ControllerHolder_1.ControllerHolder.WorldMapController.FocalMarkItem(o.ObjectType, e), !0)
@@ -480,30 +480,30 @@ class RoleDevelopUtil
     {
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(e);
-        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 未找到副本探测数据", ["confId", e]), !1;
+        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 未找到副本探测数据", ["confId", e]), !1;
         var r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(t);
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 副本探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["dungeonId", t.Conf.DungeonId]), t.IsLock)
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 副本探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["dungeonId", t.Conf.DungeonId]), t.IsLock)
         {
             if (r) return this.pVp(t.Conf.Id, 0, t.Conf.PreOpenId);
             if (o)
             {
                 const n = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(t.Conf.DungeonId);
-                if (n) return this.h90(n.MarkId)
+                if (n) return this.L90(n.MarkId)
             }
             return !1
         }
         if (r) return this.pVp(t.Conf.Id, 0, t.Conf.PreOpenId);
         const n = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(t.Conf.DungeonId);
-        if (!n) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 副本没有副本入口配置", ["dungeonId", t.Conf.DungeonId]), !1;
+        if (!n) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 副本没有副本入口配置", ["dungeonId", t.Conf.DungeonId]), !1;
         if (!ModelManager_1.ModelManager.AdventureGuideModel.TryAdventureJumpByDungeon(t))
         {
             if (!o)
             {
-                if (!ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(n.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 副本入口标记未解锁", ["markId", n.MarkId]), !1;
-                if (!ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(n.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 副本传送点未解锁", ["markId", n.MarkId]), !1
+                if (!ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(n.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 副本入口标记未解锁", ["markId", n.MarkId]), !1;
+                if (!ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(n.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 副本传送点未解锁", ["markId", n.MarkId]), !1
             }
             e = 2 !== t.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 请求副本探测", ["detectionType", e], ["dungeonId", t.Conf.DungeonId], ["confId", t.Conf.Id]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(e, [t.Conf.DungeonId], t.Conf.Id)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 请求副本探测", ["detectionType", e], ["dungeonId", t.Conf.DungeonId], ["confId", t.Conf.Id]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(e, [t.Conf.DungeonId], t.Conf.Id)
         }
         return !0
     }
@@ -511,18 +511,18 @@ class RoleDevelopUtil
     {
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(e);
-        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 未找到玩法探测数据", ["confId", e]), !1;
+        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 未找到玩法探测数据", ["confId", e]), !1;
         var r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(t);
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 玩法探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["markId", t.Conf.MarkId]), t.IsLock) return r ? this.pVp(t.Conf.Id, 1, t.Conf.PreOpenId) : !!o && this.h90(t.Conf.MarkId);
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 玩法探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["markId", t.Conf.MarkId]), t.IsLock) return r ? this.pVp(t.Conf.Id, 1, t.Conf.PreOpenId) : !!o && this.L90(t.Conf.MarkId);
         if (r) return this.pVp(t.Conf.Id, 1, t.Conf.PreOpenId);
         if (!ModelManager_1.ModelManager.AdventureGuideModel.TryAdventureJumpBySilent(t))
         {
             if (!o)
             {
-                if (!ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.Conf.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 玩法入口标记未解锁", ["markId", t.Conf.MarkId]), !1;
-                if (!ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(t.Conf.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 玩法传送点未解锁", ["markId", t.Conf.MarkId]), !1
+                if (!ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.Conf.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 玩法入口标记未解锁", ["markId", t.Conf.MarkId]), !1;
+                if (!ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(t.Conf.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 玩法传送点未解锁", ["markId", t.Conf.MarkId]), !1
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "[RoleDevJump] 请求玩法探测", ["confId", t.Conf.Id], ["levelPlayList", t.Conf.LevelPlayList]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, t.Conf.LevelPlayList, t.Conf.Id)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "[RoleDevJump] 请求玩法探测", ["confId", t.Conf.Id], ["levelPlayList", t.Conf.LevelPlayList]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, t.Conf.LevelPlayList, t.Conf.Id)
         }
         return !0
     }

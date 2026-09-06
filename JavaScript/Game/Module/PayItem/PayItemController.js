@@ -27,7 +27,7 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29686; e =>
+        Net_1.Net.Register(25980; e =>
         {
             e = {
                 PayItemId: e.s5n,
@@ -36,11 +36,11 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
                 ItemCount: e.n9n
             };
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPayItemSuccess, e), PayItemController.KOi(), ModelManager_1.ModelManager.PayItemModel.CleanPayingItemName()
-        }), Net_1.Net.Register(17841, PayItemController.QOi)
+        }), Net_1.Net.Register(29227, PayItemController.QOi)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17841), Net_1.Net.UnRegister(29686)
+        Net_1.Net.UnRegister(29227), Net_1.Net.UnRegister(25980)
     }
     static OnAddEvents()
     {
@@ -58,10 +58,10 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
     {
         var e = Protocol_1.Aki.Protocol.Whs.create();
         e.s5n = o;
-        e.K7n = ModelManager_1.ModelManager.PayItemModel.Version, ModelManager_1.ModelManager.PayItemModel.UpdatePayingItemName(o), Net_1.Net.Call(26495, e; e =>
+        e.K7n = ModelManager_1.ModelManager.PayItemModel.Version, ModelManager_1.ModelManager.PayItemModel.UpdatePayingItemName(o), Net_1.Net.Call(28472, e; e =>
         {
             var r, t;
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20637) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 充值请求成功,调用SDK接口", ["Id", o]); r = ModelManager_1.ModelManager.PayItemModel.CreateSdkPayment(o, e.CBs, e.gBs), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(r))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16661) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 充值请求成功,调用SDK接口", ["Id", o]); r = ModelManager_1.ModelManager.PayItemModel.CreateSdkPayment(o, e.CBs, e.gBs), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(r))
         })
     }
     static KOi()
@@ -82,8 +82,8 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
     static async SendPayItemInfoRequestAsync()
     {
         var e = Protocol_1.Aki.Protocol.Hhs.create();
-        e = (e.K7n = ModelManager_1.ModelManager.PayItemModel.Version, await Net_1.Net.CallAsync(27640, e));
-        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27137), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayItemModel.Version = e.K7n, ModelManager_1.ModelManager.PayItemModel.InitDataListByServer(e.OUs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, 100), 0))
+        e = (e.K7n = ModelManager_1.ModelManager.PayItemModel.Version, await Net_1.Net.CallAsync(18331, e));
+        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25815), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayItemModel.Version = e.K7n, ModelManager_1.ModelManager.PayItemModel.InitDataListByServer(e.OUs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, 100), 0))
     }
     static async QueryProductInfoAsync(e)
     {

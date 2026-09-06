@@ -252,7 +252,7 @@ class IosAuditController extends ControllerBase_1.ControllerBase
                         var o = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId;
                         t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
                         a = Vector_1.Vector.Create(l.BornLocation);
-                        ControllerHolder_1.ControllerHolder.UnopenedAreaController.OnCheckUnopenedArea(a, o, t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 3, "加载场景:检测到处于未开放区域，请求传送"); a = Protocol_1.Aki.Protocol.ECs.create(), Net_1.Net.Call(15466, a, () =>
+                        ControllerHolder_1.ControllerHolder.UnopenedAreaController.OnCheckUnopenedArea(a, o, t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 3, "加载场景:检测到处于未开放区域，请求传送"); a = Protocol_1.Aki.Protocol.ECs.create(), Net_1.Net.Call(22608, a, () =>
                         {})), ModelManager_1.ModelManager.GameModeModel.MapConfig.IgnoreWorldOrigin ? (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", Vector_1.Vector.ZeroVector), WorldController_1.WorldController.SetEnableWorldOrigin(!1)) : (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", ModelManager_1.ModelManager.GameModeModel.RoleLocation)), PerfSightController_1.PerfSightController.MarkLevelLoadCompleted();
                         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !0;
                         l.WorldDoneAndLoadingClosed = !0;
@@ -302,36 +302,36 @@ class IosAuditController extends ControllerBase_1.ControllerBase
     static async AwaitSwitchDataLayer(e, o, t, a, r, i, l)
     {
         (ModelManager_1.ModelManager.TeleportModel?.IsTeleport || ModelManager_1.ModelManager.GameModeModel?.Loading) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("IosAudit", 40, "切换DataLayer时正在传送/加载中，会被TaskSystem按序延后处理"), Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:请求切换DataLayer", ["卸载", e?.join(",") ?? ""], ["加载", o?.join(",") ?? ""], ["sequencePath", a ?? ""]);
-        e = IosAuditController.H1y(e, o, t, a, r, i, l);
+        e = IosAuditController.yGy(e, o, t, a, r, i, l);
         TaskSystem_1.TaskSystem.AddTask(e), TaskSystem_1.TaskSystem.Run(), await e.Promise
     }
-    static H1y(e, o, t, a, r, i, l)
+    static yGy(e, o, t, a, r, i, l)
     {
         let n;
-        return n = StringUtils_1.StringUtils.IsBlank(i) && StringUtils_1.StringUtils.IsBlank(l) ? StringUtils_1.StringUtils.IsBlank(a) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:选择普通切换模式"), () => IosAuditController.j1y(e, o, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:选择序列切换模式"), () => IosAuditController.$1y(e, o, a, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:选择材质过渡切换模式"), () => IosAuditController.W1y(e, o, t, a, r, i, l)), new AsyncTask_1.AsyncTask("SwitchDataLayer", async () => (await n(), !0), void 0, void 0, new TaskBase_1.TaskInterruptOptions(TaskBase_1.ETaskPriority.Normal, !0, IosAuditController.K1y))
+        return n = StringUtils_1.StringUtils.IsBlank(i) && StringUtils_1.StringUtils.IsBlank(l) ? StringUtils_1.StringUtils.IsBlank(a) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:选择普通切换模式"), () => IosAuditController.SGy(e, o, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:选择序列切换模式"), () => IosAuditController.MGy(e, o, a, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:选择材质过渡切换模式"), () => IosAuditController.EGy(e, o, t, a, r, i, l)), new AsyncTask_1.AsyncTask("SwitchDataLayer", async () => (await n(), !0), void 0, void 0, new TaskBase_1.TaskInterruptOptions(TaskBase_1.ETaskPriority.Normal, !0, IosAuditController.IGy))
     }
-    static Q1y()
+    static TGy()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:准备切换DataLayer", ["InstId", ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon?.Id ?? 0]), ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon?.Id || Log_1.Log.CheckError() && Log_1.Log.Error("IosAudit", 40, "切换DataLayer:InstId为0或空", ["InstId", ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon?.Id]);
         var e = ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext;
         e.ResetDataLayerSwitchAbort(), e.BeginDataLayerSwitch(ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon?.Id ?? 0)
     }
-    static X1y(e, o, t)
+    static RGy(e, o, t)
     {
         return !!ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("IosAudit", 40, "切换DataLayer:遇到不应执行切换DataLayer的情况，使用伪切换DataLayer替代"); this.CKs(e, o, ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext.CurrentSwitchInstId, t), !0)
     }
-    static async j1y(e, o, t)
+    static async SGy(e, o, t)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:执行普通切换Task");
         var a = ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext;
-        a.DataLayerStreaming ? (Log_1.Log.CheckError() && Log_1.Log.Error("IosAudit", 30, "当前正在切换DataLayer"), t?.(!1)) : (this.Q1y(); this.X1y(e, o, t) || (await this.Y1y(e, o), IosAuditController.wfr(a.CurrentSwitchInstId), a.FinishDataLayerSwitch(), t?.(!0)))
+        a.DataLayerStreaming ? (Log_1.Log.CheckError() && Log_1.Log.Error("IosAudit", 30, "当前正在切换DataLayer"), t?.(!1)) : (this.TGy(); this.RGy(e, o, t) || (await this.wGy(e, o), IosAuditController.wfr(a.CurrentSwitchInstId), a.FinishDataLayerSwitch(), t?.(!0)))
     }
-    static async $1y(r, i, l, e)
+    static async MGy(r, i, l, e)
     {
         var o;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:执行序列切换Task", ["sequencePath", l]);
-        this.Q1y();
-        this.X1y(r, i, e) || (o = ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext, await new Promise(e =>
+        this.TGy();
+        this.RGy(r, i, e) || (o = ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext, await new Promise(e =>
         {
             var o = new DataLayerTransitionTask_1.DataLayersTransitionTask;
             o.ToActivateDataLayerNames = new Set;
@@ -356,12 +356,12 @@ class IosAuditController extends ControllerBase_1.ControllerBase
             o.AbortSignal = new DataLayerSwitchAbortSignal_1.DataLayerSwitchAbortSignal, Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:序列切换transitionTask启动"), o.StartTask()
         }), IosAuditController.wfr(o.CurrentSwitchInstId), o.FinishDataLayerSwitch(), e?.(!0))
     }
-    static async W1y(r, i, e, l, n, _, d)
+    static async EGy(r, i, e, l, n, _, d)
     {
         var o;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:执行材质过渡切换Task", ["MatPathForActivating", _ ?? ""], ["MatPathForDeactivating", d ?? ""]);
-        this.Q1y();
-        this.X1y(r, i, e) || (o = ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext, await new Promise(e =>
+        this.TGy();
+        this.RGy(r, i, e) || (o = ModelManager_1.ModelManager.GameModeModel.SwitchDataLayerContext, await new Promise(e =>
         {
             var o = new DataLayerTransitionTask_1.DataLayersTransitionTask;
             o.ToActivateDataLayerNames = new Set;
@@ -381,7 +381,7 @@ class IosAuditController extends ControllerBase_1.ControllerBase
             o.AbortSignal = new DataLayerSwitchAbortSignal_1.DataLayerSwitchAbortSignal, Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:材质过渡切换transitionTask启动"), o.StartTask()
         }), IosAuditController.wfr(o.CurrentSwitchInstId), o.FinishDataLayerSwitch(), e?.(!0))
     }
-    static async Y1y(t, a; e = !0; r = !0)
+    static async wGy(t, a; e = !0; r = !0)
     {
         const i = ModelManager_1.ModelManager.GameModeModel;
         l = i.SwitchDataLayerContext;
@@ -523,18 +523,18 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
         ModelManager_1.ModelManager.GameModeModel.ClearCacheTimeDilationValue(), Time_1.Time.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.TimeOfDayController.ChangeTimeScale(e), ControllerHolder_1.ControllerHolder.CharacterController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.FormationDataController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.BulletController.SetTimeDilation(e), CameraController_1.CameraController.SetTimeDilation(e), ControllerHolder_1.ControllerHolder.ComponentForceTickController.SetTimeDilation(e);
         EffectEnvironment_1.EffectEnvironment.GlobalTimeScale = e;
         var o = Protocol_1.Aki.Protocol.GCs.create();
-        o.dKn = e, Net_1.Net.Send(29732, o);
+        o.dKn = e, Net_1.Net.Send(23351, o);
         0 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PauseGame, 1);
         1 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PauseGame, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerUiTimeDilation)
     }
     static FixBornLocation(e = void 0)
     {
         var o;
-        Global_1.Global.BaseCharacter && !(Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(248))?.IsOnVehicle && (e ? Global_1.Global.BaseCharacter.CharacterActorComponent.TeleportAndFindStandLocation(e) : Global_1.Global.BaseCharacter.CharacterActorComponent.FixBornLocation("主控玩家.修正地面", !0), Global_1.Global.BaseCharacter.KuroSetMovementMode(
+        Global_1.Global.BaseCharacter && !(Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(251))?.IsOnVehicle && (e ? Global_1.Global.BaseCharacter.CharacterActorComponent.TeleportAndFindStandLocation(e) : Global_1.Global.BaseCharacter.CharacterActorComponent.FixBornLocation("主控玩家.修正地面", !0), Global_1.Global.BaseCharacter.KuroSetMovementMode(
         {
             Mode: 1,
             Context: "[IosAuditController.FixBornLocation]"
-        }), (o = (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(192)) && o.MainAnimInstance?.SyncAnimStates(void 0); e.GetComponent(193)?.StopAllAddMove(); e.GetComponent(190)?.ResetCharState())
+        }), (o = (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(195)) && o.MainAnimInstance?.SyncAnimStates(void 0); e.GetComponent(196)?.StopAllAddMove(); e.GetComponent(193)?.ResetCharState())
     }
     static LoadDataLayers(e)
     {
@@ -563,9 +563,9 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
     static wfr(e)
     {
         var o = Protocol_1.Aki.Protocol.lms.create();
-        o.r6n = e, Net_1.Net.Call(15008, o; e =>
+        o.r6n = e, Net_1.Net.Call(27553, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21444)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27963)
         })
     }
     static ApplyMaterialParameterCollection(e)
@@ -761,7 +761,7 @@ this.jRc.Size()], ["强制打断", l.DataLayerSwitchAborted]), e
         else if (ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4) Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 46, "加载场景:播放CG(开始)"), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, ModelManager_1.ModelManager.GameModeModel.TravelMp4Path, () =>
         {
             var e = Protocol_1.Aki.Protocol.D$_.create();
-            e.x$_ = ModelManager_1.ModelManager.GameModeModel.TravelMp4Path ?? "", Net_1.Net.Call(15414, e; e =>
+            e.x$_ = ModelManager_1.ModelManager.GameModeModel.TravelMp4Path ?? "", Net_1.Net.Call(21234, e; e =>
             {
                 e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", e.Cvs]), ModelManager_1.ModelManager.GameModeModel.VideoStartPromise.SetResult(!0)
             })
@@ -842,7 +842,7 @@ IosAuditController.EnableEntityFalling = () =>
         Context: "[IosAuditController.EnableEntityFalling]"
     })
 };
-IosAuditController.K1y = () =>
+IosAuditController.IGy = () =>
 {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 40, "IosAudit:Task被打断,触发OnInterrupt收尾"), _a.InterruptDataLayerSwitch()
 };

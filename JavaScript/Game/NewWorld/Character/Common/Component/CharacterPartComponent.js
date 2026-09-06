@@ -65,8 +65,8 @@ class CharacterPart
         this.HitBoneName = "";
         this.BaseEntity = t;
         this.ActorComp = t.GetComponent(3);
-        this.TagComponent = t.GetComponent(222);
-        this.AttributeComp = t.GetComponent(187);
+        this.TagComponent = t.GetComponent(225);
+        this.AttributeComp = t.GetComponent(190);
         this.Index = i;
         this.PartTag = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.部位标签.TagName);
         this.ActiveTag = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.部位激活标签.TagName);
@@ -172,7 +172,7 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
     }
     OnInit()
     {
-        return this.TagComponent = this.Entity.GetComponent(222);
+        return this.TagComponent = this.Entity.GetComponent(225);
         this.Entity.GetComponent(3).Actor?.DtCharacterPart && (this.ajr = !0), !0
     }
     OnActivate()

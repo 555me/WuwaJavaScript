@@ -23,7 +23,7 @@ class WeaponModel extends ModelBase_1.ModelBase
         this.Lko = new Map;
         this.Dko = new Map;
         this.Rko = 0;
-        this.BlueprintWeaponBreachLevel = 0;
+        this.EGv = new WeakMap;
         this.LevelUpConfirmTipsNotShow = !1;
         this.Uko = (e, t) => t.QualityId - e.QualityId
     }
@@ -211,6 +211,14 @@ class WeaponModel extends ModelBase_1.ModelBase
     SetCurSelectViewName(e)
     {
         this.Rko = e
+    }
+    SetWeaponBreachLevelForMesh(e, t)
+    {
+        this.EGv.set(e, t)
+    }
+    GetWeaponBreachLevelForMesh(e)
+    {
+        return e ? this.EGv.get(e) ?? 0 : 0
     }
     IsWeaponUsedByUncommonRole(e)
     {

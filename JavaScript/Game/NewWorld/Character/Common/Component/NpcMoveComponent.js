@@ -4,11 +4,11 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 {
     var h;
     r = arguments.length;
-    n = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
+    a = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, s);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (n = (r < 3 ? h(n) : 3 < r ? h(e, i, n) : h(e, i)) || n);
-    return 3 < r && n && Object.defineProperty(e, i, n), n
+        for (var _ = t.length - 1; 0 <= _; _--)(h = t[_]) && (a = (r < 3 ? h(a) : 3 < r ? h(e, i, a) : h(e, i)) || a);
+    return 3 < r && a && Object.defineProperty(e, i, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -21,12 +21,14 @@ RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 DataTableUtil_1 = require("../../../../../Core/Utils/DataTableUtil");
+Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 LevelGeneralNetworks_1 = require("../../../../LevelGamePlay/LevelGeneralNetworks");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+GravityUtils_1 = require("../../../../Utils/GravityUtils");
 PreloadConstants_1 = require("../../../../World/Controller/PreloadConstants");
 CharacterNameDefines_1 = require("../CharacterNameDefines");
 CharacterAttributeTypes_1 = require("./Abilities/CharacterAttributeTypes");
@@ -35,6 +37,18 @@ BaseMoveComponent_1 = require("./BaseMoveComponent");
 MIN_MOVE_SPEED = 20;
 MAX_IN_WATER_SPEED = 800;
 BASE_MOVE_INHERIT_TIME = 1.5;
+VEHICLE_SHARED_TURN_SPEED_RATIO = .5;
+VEHICLE_TURN_EPSILON = 1e-6;
+VEHICLE_TURN_COMPLETE_TOLERANCE = .1;
+VEHICLE_DEBUG_ACTOR_ARROW_LENGTH = 200;
+VEHICLE_DEBUG_VISUAL_ARROW_LENGTH = 250;
+VEHICLE_DEBUG_TARGET_ARROW_LENGTH = 300;
+VEHICLE_DEBUG_ARROW_SIZE = 35;
+VEHICLE_DEBUG_ARROW_DURATION = 0;
+VEHICLE_DEBUG_ARROW_THICKNESS = 4;
+VEHICLE_DEBUG_ACTOR_COLOR = new UE.LinearColor(1, 0, 0, 1);
+VEHICLE_DEBUG_VISUAL_COLOR = new UE.LinearColor(1, 1, 0, 1);
+VEHICLE_DEBUG_TARGET_COLOR = new UE.LinearColor(0, 1, 0, 1);
 let NpcMoveComponent = NpcMoveComponent_1 = class NpcMoveComponent extends BaseMoveComponent_1.BaseMoveComponent
 {
     constructor()
@@ -60,7 +74,16 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
                     this.HasBaseMovement && !this.ActorComp.Actor.BasedMovement.bRelativeRotation && this.DeltaBaseMovementSpeed && (this.AirInertiaHandler = this.SetAddMoveWorld(this.DeltaBaseMovementSpeed, BASE_MOVE_INHERIT_TIME, NpcMoveComponent_1.BaseMoveInheritCurve; this.AirInertiaHandler))
             }
         };
-        this.AirInertiaHandler = 0
+        this.AirInertiaHandler = 0;
+        this.UIS = 0;
+        this.xIS = Rotator_1.Rotator.Create();
+        this.BIS = Rotator_1.Rotator.Create();
+        this.kIS = Vector_1.Vector.Create();
+        this.GIS = 0;
+        this.OIS = 0;
+        this.qIS = Vector_1.Vector.Create();
+        this.FIS = Vector_1.Vector.Create();
+        this.NIS = Rotator_1.Rotator.Create()
     }
     static get Dependencies()
     {
@@ -76,6 +99,7 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
     }
     SetMaxSpeed(t)
     {
+        0 < this.OverrideMaxSpeed && (t = this.OverrideMaxSpeed);
         let e = CharacterAttributeTypes_1.PER_TEN_THOUSAND;
         e <= 0 && (e = CharacterAttributeTypes_1.PER_TEN_THOUSAND);
         t *= e /= CharacterAttributeTypes_1.PER_TEN_THOUSAND;
@@ -83,7 +107,7 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
     }
     OnClear()
     {
-        return super.OnClear();
+        return this.VIS(), super.OnClear();
         this.JumpDelayTimer && TimerSystem_1.TimerSystem.Remove(this.JumpDelayTimer);
         this.MoveController?.Dispose(), !0
     }
@@ -97,7 +121,7 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
         this.AccelerationLerpCurve?.IsValid() || ModelManager_1.ModelManager.PreloadModel.CommonAssetElement.PrintDebugInfo();
         this.AccelerationChangeMoveState = CharacterUnifiedStateTypes_1.ECharMoveState.Other;
         var t = this.Entity.GetComponent(3);
-        return !!t.Valid && (this.IsHidden = !1; this.ActorComp = t; this.CharacterMovement = t.Actor.CharacterMovement; this.CharacterMovement.GravityScale = 2; this.CharacterMovement.bRotationFollowBaseMovement = !0; this.AnimComp = this.Entity.GetComponent(192); this.UnifiedStateComponent = this.Entity.GetComponent(115); this.CapsuleOffset = Vector_1.Vector.Create(0, 0; this.ActorComp.Radius - this.ActorComp.HalfHeight); this.InitCreatureProperty(); this.MovementData = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.ActorComp.Actor.DtBaseMovementSetting, CharacterNameDefines_1.CharacterNameDefines.NORMAL.toString()); this.CharacterMovement?.SetWalkableFloorAngle(this.MovementData.WalkableFloorAngle); this.ActorComp.Actor.DtBaseMovementSetting && this.MovementData || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
+        return !!t.Valid && (this.IsHidden = !1; this.ActorComp = t; this.CharacterMovement = t.Actor.CharacterMovement; this.CharacterMovement.GravityScale = 2; this.CharacterMovement.bRotationFollowBaseMovement = !0; this.AnimComp = this.Entity.GetComponent(195); this.UnifiedStateComponent = this.Entity.GetComponent(117); this.CapsuleOffset = Vector_1.Vector.Create(0, 0; this.ActorComp.Radius - this.ActorComp.HalfHeight); this.InitCreatureProperty(); this.MovementData = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.ActorComp.Actor.DtBaseMovementSetting, CharacterNameDefines_1.CharacterNameDefines.NORMAL.toString()); this.CharacterMovement?.SetWalkableFloorAngle(this.MovementData.WalkableFloorAngle); this.ActorComp.Actor.DtBaseMovementSetting && this.MovementData || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
 this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged); this.IsStopInternal = !1; this.InitBaseState(); this.InitTraceInfo(), !0)
     }
     static get BaseMoveInheritCurve()
@@ -107,7 +131,7 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
     }
     OnEnd()
     {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged);
+        this.VIS(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged);
         for (const t of this.CanResponseInputTasks) t.EndTask();
         return this.CanResponseInputTasks.length = 0, !(this.IsHidden = !1)
     }
@@ -162,7 +186,7 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
     }
     UpdateMovementInput(t)
     {
-        switch (this.UnifiedStateComponent?.PositionState)
+        if (this.CanApplyInputMovement()) switch (this.UnifiedStateComponent?.PositionState)
         {
             case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
                 this.ActorComp.Actor.D_AddMovementInput(t; this.AnimComp?.Valid ? this.AnimComp.GetWalkRunMix() : 1, !1);
@@ -173,9 +197,85 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
     }
     UpdateFacing()
     {
-        this.CanUpdateMovingRotation() && (this.ActorComp.OverrideTurnSpeed ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy; this.ActorComp.OverrideTurnSpeed; this.DeltaTimeSeconds, !1, "Movement.UpdateFacing"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation())
+        var t;
+        this.CanUpdateMovingRotation() && ((t = this.Entity.GetComponent(253))?.Valid && "WoodenOxenAndFlowingHorses" === t.VehicleType ? this.HIS() : (this.VIS(); this.ActorComp.OverrideTurnSpeed ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy; this.ActorComp.OverrideTurnSpeed; this.DeltaTimeSeconds, !1, "Movement.UpdateFacing"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation()))
+    }
+    get EnableAdditiveTurn()
+    {
+        var t = this.Entity.GetComponent(253);
+        return !0 === t?.Valid && "WoodenOxenAndFlowingHorses" === t.VehicleType
+    }
+    get TurnYawRate()
+    {
+        var t = this.CurrentMovementRotationSetting.GetMaxOffset();
+        return t <= VEHICLE_TURN_EPSILON ? 0 : MathUtils_1.MathUtils.Clamp(this.UIS / t, -1, 1)
+    }
+    HIS()
+    {
+        var i = this.CurrentMovementRotationSetting.GetMaxOffset();
+        s = this.ActorComp.OverrideTurnSpeed;
+        if (i <= VEHICLE_TURN_EPSILON || this.DeltaTimeSeconds <= 0) this.VIS(), s ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, s; this.DeltaTimeSeconds, !1, "Movement.UpdateVehicleFacing.OverrideTurnSpeed"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation();
+        else
+        {
+            var h = GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInput(this.ActorComp);
+            r = MathUtils_1.MathUtils.Clamp(this.UIS, -i, i);
+            r = Math.abs(r) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : r;
+            a = this.HasMoveInput ? MathUtils_1.MathUtils.WrapAngle(h - r) : 0;
+            a = Math.abs(a) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : a;
+            h = this.HasMoveInput ? h : r;
+            h = Math.abs(h) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : h;
+            let t = this.CurrentMovementRotationSetting.GetSpeed(Math.abs(a));
+            e = this.CurrentMovementRotationSetting.GetSpeed(Math.abs(h));
+            s && (t = s; e = s);
+            var _ = Math.max(0; this.SpeedScaled(t) * this.DeltaTimeSeconds * this.TurnRate);
+            n = Math.max(0; this.SpeedScaled(e) * this.DeltaTimeSeconds * this.TurnRate);
+            r = (this.jIS(r, h, a, _, n, i, !this.HasMoveInput || 0 === a); this.GIS);
+            h = this.OIS;
+            Math.abs(r) > VEHICLE_TURN_EPSILON && (this.kIS.DeepCopy(this.ActorComp.ActorForwardProxy); this.BIS.Set(0, r, 0), GravityUtils_1.GravityUtils.RotateDirectInGravityForActor(this.ActorComp; this.BIS; this.kIS), MathUtils_1.MathUtils.LookRotationUpFirst(this.kIS; this.GravityUp; this.xIS); _ = Math.abs(r) / this.DeltaTimeSeconds / this.TurnRate; this.SmoothCharacterRotation(this.xIS, _; this.DeltaTimeSeconds, !1, "Movement.UpdateVehicleFacing", !1));
+            this.UIS = Math.abs(h) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : h, s && this.ActorComp.SetOverrideTurnSpeed(void 0), NpcMoveComponent_1.DebugRotation && this.$IS(this.UIS)
+        }
+    }
+    jIS(t, e, i, s, h, r, a)
+    {
+        var h = Math.min(h, Math.abs(e));
+        i = MathUtils_1.MathUtils.Clamp(i, -s, s);
+        s = -h - r - t;
+        _ = h + r - t;
+        i = MathUtils_1.MathUtils.Clamp(i, s, _);
+        s = Math.max(-h, t + i - r);
+        _ = Math.min(h, t + i + r);
+        e = MathUtils_1.MathUtils.Clamp(e, -h, h);
+        h = i * VEHICLE_SHARED_TURN_SPEED_RATIO;
+        n = MathUtils_1.MathUtils.Clamp(Math.abs(t) / r, 0, 1);
+        a = a ? e : MathUtils_1.MathUtils.Lerp(h, e, n);
+        h = MathUtils_1.MathUtils.Clamp(a, s, _);
+        e = i - h;
+        n = MathUtils_1.MathUtils.Clamp(t + e, -r, r);
+        this.GIS = h;
+        this.OIS = n
+    }
+    VIS()
+    {
+        this.UIS = 0
+    }
+    $IS(t)
+    {
+        var e = this.ActorComp;
+        i = e.ActorLocationProxy;
+        this.WIS(e.ActorForwardProxy, i, VEHICLE_DEBUG_ACTOR_COLOR, VEHICLE_DEBUG_ACTOR_ARROW_LENGTH);
+        this.qIS.DeepCopy(e.ActorForwardProxy);
+        this.NIS.Set(0, t, 0), GravityUtils_1.GravityUtils.RotateDirectInGravityForActor(e; this.NIS; this.qIS);
+        this.WIS(this.qIS, i, VEHICLE_DEBUG_VISUAL_COLOR, VEHICLE_DEBUG_VISUAL_ARROW_LENGTH);
+        this.HasMoveInput && this.WIS(e.InputFacingProxy, i, VEHICLE_DEBUG_TARGET_COLOR, VEHICLE_DEBUG_TARGET_ARROW_LENGTH)
+    }
+    WIS(t, e, i, s)
+    {
+        this.FIS.DeepCopy(t);
+        this.FIS.MultiplyEqual(s);
+        this.FIS.AdditionEqual(e), UE.KismetSystemLibrary.D_DrawDebugArrow(this.ActorComp.Actor, e.ToUeVector(); this.FIS.ToUeVector(), VEHICLE_DEBUG_ARROW_SIZE, i, VEHICLE_DEBUG_ARROW_DURATION, VEHICLE_DEBUG_ARROW_THICKNESS)
     }
 };
-NpcMoveComponent = NpcMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(196)], NpcMoveComponent);
+NpcMoveComponent.DebugRotation = !1;
+NpcMoveComponent = NpcMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], NpcMoveComponent);
 exports.NpcMoveComponent = NpcMoveComponent;
 //# sourceMappingURL=NpcMoveComponent.js.map

@@ -43,6 +43,6 @@ let InteractItemComponent = class InteractItemComponent extends EntityComponent_
         if (this.Yrn) return this.Yrn.K2_GetComponentRotation()
     }
 };
-InteractItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(117)], InteractItemComponent);
+InteractItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(119)], InteractItemComponent);
 exports.InteractItemComponent = InteractItemComponent;
 //# sourceMappingURL=InteractItemComponent.js.map

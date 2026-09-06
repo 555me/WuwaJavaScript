@@ -34,11 +34,11 @@ class SplineConstrainedDragController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this.$gv), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this.tyv), !0
     }
     static OnTick(e)
     {
-        if (this.Ctv())
+        if (this.Jrv())
         {
             var a = ModelManager_1.ModelManager.SplineConstrainedDragModel;
             if (ModelManager_1.ModelManager.SplineConstrainedDragModel.BroadcastDragActorPlayConditionRecheck(), 1 !== a.GetActiveDragSource())
@@ -65,13 +65,13 @@ class SplineConstrainedDragController extends ControllerBase_1.ControllerBase
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this.$gv);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this.tyv);
         this.sm0(), !0
     }
     static EnableDragActorPlay(e)
     {
         var a;
-        r = this.Y$0();
+        r = this.pW0();
         void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] EnableDragActorPlay: 找不到 PlayerEntity 的 Capability Host") : (void 0 !== r.GetCapability(DragActorPlayCapability_1.DragActorPlayCapability) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SplineConstrainedDragController] EnableDragActorPlay 时玩家已存在 DragActorPlayCapability，先 Disable"); this.DisableDragActorPlay()), (r.GetCapabilityData(DragActorPlayCapability_1.DragActorPlayCameraConfigDataComponent) ?? r.AddCapabilityData(DragActorPlayCapability_1.DragActorPlayCameraConfigDataComponent)).CameraConfig = e.CameraConfig, (a = ModelManager_1.ModelManager.SplineConstrainedDragModel).SetTitleTid(e.TidMainText); a.SetDescTid(e.TidSubText); a.SetHintTid(e.TidHintText); a.SetDisableExit(!!e.DisableExit), void 0 === r.GetCapabilityData(DraggableHoverStateData_1.DraggableHoverStateData) && r.AddCapabilityData(DraggableHoverStateData_1.DraggableHoverStateData), void 0 === r.GetCapabilityData(DraggableStateData_1.DraggableStateData) && r.AddCapabilityData(DraggableStateData_1.DraggableStateData), r.AddCapability(DragActorPlayCapability_1.DragActorPlayCapability), r.AddCapability(ScreenPositionTraceCapability_1.ScreenPositionTraceCapability), r.AddCapability(DraggableStateCapability_1.DraggableStateCapability), ModelManager_1.ModelManager.SplineConstrainedDragModel.SetDragActorPlayActive(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragController] EnableDragActorPlay -> AddCapability on Player", ["playerGameObject";
 r.GetId()], ["Capabilities";
 r.GetCapabilities()]))
@@ -80,23 +80,23 @@ r.GetCapabilities()]))
     {
         ModelManager_1.ModelManager.SplineConstrainedDragModel.SetDragActorPlayActive(!1);
         var e;
-        a = this.Y$0();
+        a = this.pW0();
         void 0 === a ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] DisableDragActorPlay: 找不到 PlayerEntity 的 Capability Host") : (a.RemoveCapability(DraggableStateCapability_1.DraggableStateCapability), a.RemoveCapability(DragActorPlayCapability_1.DragActorPlayCapability), a.RemoveCapability(ScreenPositionTraceCapability_1.ScreenPositionTraceCapability), void 0 !== (e = a.GetCapabilityData(DragActorPlayCapability_1.DragActorPlayCameraConfigDataComponent)) && (e.CameraConfig = void 0), (e = ModelManager_1.ModelManager.SplineConstrainedDragModel).SetTitleTid(void 0); e.SetDescTid(void 0); e.SetHintTid(void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragController] DisableDragActorPlay -> RemoveCapability on Player", ["playerGameObject";
 a.GetId()], ["Capabilities";
 a.GetCapabilities()]))
     }
-    static Y$0()
+    static pW0()
     {
         var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
         if (void 0 !== e && 0 !== e)
         {
             e = FormationDataController_1.FormationDataController.GetPlayerEntity(e);
-            if (void 0 !== e) return e.CheckGetComponent(373)
+            if (void 0 !== e) return e.CheckGetComponent(377)
         }
     }
     static IsActiveDragMovingLatched()
     {
-        var e = this.Y$0();
+        var e = this.pW0();
         return void 0 !== e && (e.GetCapabilityData(DraggableStateData_1.DraggableStateData)?.ActiveDragMoving ?? !1)
     }
     static OpenSplineConstrainedDragView()
@@ -127,8 +127,8 @@ a.GetCapabilities()]))
     {
         var a, r;
         t = ModelManager_1.ModelManager.SplineConstrainedDragModel;
-        i = this.Y$0();
-        void 0 !== i && (i = i.GetCapability(ScreenPositionTraceCapability_1.ScreenPositionTraceCapability)) && (t.TempBeginScreenPosition.DeepCopy(e); a = (0, puerts_1.$ref)(t.KuroHitResult); i.GetHitResultAtScreenPosition(t.TempBeginScreenPosition, a, "SplineConstrainedDragController.OnPointerBegin")) && 0 !== (r = (0, puerts_1.$unref)(a)).Actors.Num() && (i = r.Actors.Get(0), (a = UE.KismetSystemLibrary.GetPathName(i).split(".")).length < CommonDefine_1.PATH_SPLIT_LENGTH ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnPointerBegin: Invalid actor PathName", ["PathNameSplits", a]) : (r = t.GetKuroSplineConstrainedDrag(a[1] + "." + a[2])) && this.X$0(r) && (this.am0(!1); t.SetActiveSplineConstrainedDrag(r, 1), r.ApplyDragMode(0); i = r.GetCurrentStrategy()) && (i.BeginDrag(); i.SetCurrentScreenPosition(t.TempBeginScreenPosition), t.LastPointerPosition.DeepCopy(e)))
+        i = this.pW0();
+        void 0 !== i && (i = i.GetCapability(ScreenPositionTraceCapability_1.ScreenPositionTraceCapability)) && (t.TempBeginScreenPosition.DeepCopy(e); a = (0, puerts_1.$ref)(t.KuroHitResult); i.GetHitResultAtScreenPosition(t.TempBeginScreenPosition, a, "SplineConstrainedDragController.OnPointerBegin")) && 0 !== (r = (0, puerts_1.$unref)(a)).Actors.Num() && (i = r.Actors.Get(0), (a = UE.KismetSystemLibrary.GetPathName(i).split(".")).length < CommonDefine_1.PATH_SPLIT_LENGTH ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnPointerBegin: Invalid actor PathName", ["PathNameSplits", a]) : (r = t.GetKuroSplineConstrainedDrag(a[1] + "." + a[2])) && this.CW0(r) && (this.am0(!1); t.SetActiveSplineConstrainedDrag(r, 1), r.ApplyDragMode(0); i = r.GetCurrentStrategy()) && (i.BeginDrag(); i.SetCurrentScreenPosition(t.TempBeginScreenPosition), t.LastPointerPosition.DeepCopy(e)))
     }
     static OnPointerMove(e)
     {
@@ -201,7 +201,7 @@ a.GetCapabilities()]))
                 }
                 else e = 1 === a ? 0 : t.length - 1;
                 i = t[e];
-                this.X$0(i) && (a = this.om0(i)) && (this.am0(!1); r.SetActiveSplineConstrainedDrag(i, 2), i.ApplyDragMode(1); t = i.GetCurrentStrategy()) && (t.BeginDrag(); t.SetCurrentScreenPosition(Vector_1.Vector.Create(a.X, a.Y, 0)))
+                this.CW0(i) && (a = this.om0(i)) && (this.am0(!1); r.SetActiveSplineConstrainedDrag(i, 2), i.ApplyDragMode(1); t = i.GetCurrentStrategy()) && (t.BeginDrag(); t.SetCurrentScreenPosition(Vector_1.Vector.Create(a.X, a.Y, 0)))
             }
         }
     }
@@ -213,7 +213,7 @@ a.GetCapabilities()]))
         e.SetGamepadAxisX(0);
         e.SetGamepadAxisY(0)
     }
-    static X$0(e)
+    static CW0(e)
     {
         var a = e.GetCondition();
         return !a || LevelGeneralController_1.LevelGeneralController.CheckConditionNew(a, void 0; e.GetEntityContext())
@@ -230,24 +230,24 @@ a.GetCapabilities()]))
     static OnDraggableRegistered(e)
     {
         var a;
-        e.GetActor()?.IsValid() ? void 0 === (a = this.Y$0()) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid host") : (ModelManager_1.ModelManager.SplineConstrainedDragModel.RegisterKuroSplineConstrainedDrag(e.GetActorKey(), e); a.GetOrAddCapabilityData(DraggableStateData_1.DraggableStateData).PushRegister(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid actor", ["actorKey";
+        e.GetActor()?.IsValid() ? void 0 === (a = this.pW0()) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid host") : (ModelManager_1.ModelManager.SplineConstrainedDragModel.RegisterKuroSplineConstrainedDrag(e.GetActorKey(), e); a.GetOrAddCapabilityData(DraggableStateData_1.DraggableStateData).PushRegister(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid actor", ["actorKey";
 e.GetActorKey()])
     }
     static OnDraggableUnregistered(e)
     {
-        var a = this.Y$0();
+        var a = this.pW0();
         void 0 === a ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragController] OnDraggableUnregistered: invalid host") : (a.GetOrAddCapabilityData(DraggableStateData_1.DraggableStateData).PushUnregister(e), ModelManager_1.ModelManager.SplineConstrainedDragModel.UnregisterKuroSplineConstrainedDrag(e.GetActorKey()))
     }
     static GetDraggableCount()
     {
         var e;
         let a = 0;
-        for ([, e] of ModelManager_1.ModelManager.SplineConstrainedDragModel.GetAllKuroSplineConstrainedDrags()) this.X$0(e) && a++;
+        for ([, e] of ModelManager_1.ModelManager.SplineConstrainedDragModel.GetAllKuroSplineConstrainedDrags()) this.CW0(e) && a++;
         return a
     }
-    static Ctv()
+    static Jrv()
     {
-        var e = this.Y$0();
+        var e = this.pW0();
         return void 0 !== e && void 0 !== e.GetCapability(DragActorPlayCapability_1.DragActorPlayCapability)
     }
     static rm0()
@@ -265,7 +265,7 @@ e.GetActorKey()])
             {
                 var l, s;
                 g = i.GetActor();
-                g?.IsValid() && this.X$0(i) && (g = g.D_K2_GetActorLocation(); l = (0, puerts_1.$ref)(o.TempActorScreenPos2D), UE.GameplayStatics.D_ProjectWorldToScreen(t, g, l, !1) ? (o.TempActorScreenPos2D = (0, puerts_1.$unref)(l); l = o.TempActorScreenPos2D.X; s = o.TempActorScreenPos2D.Y, (l < a || Math.abs(l - a) < 1 && s < r) && (a = l; r = s; e = i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SplineConstrainedDragController] PickTopLeftDrag: D_ProjectWorldToScreen failed", ["worldLoc", g], ["actorKey";
+                g?.IsValid() && this.CW0(i) && (g = g.D_K2_GetActorLocation(); l = (0, puerts_1.$ref)(o.TempActorScreenPos2D), UE.GameplayStatics.D_ProjectWorldToScreen(t, g, l, !1) ? (o.TempActorScreenPos2D = (0, puerts_1.$unref)(l); l = o.TempActorScreenPos2D.X; s = o.TempActorScreenPos2D.Y, (l < a || Math.abs(l - a) < 1 && s < r) && (a = l; r = s; e = i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SplineConstrainedDragController] PickTopLeftDrag: D_ProjectWorldToScreen failed", ["worldLoc", g], ["actorKey";
 i.GetActorKey()]))
             }
             return e
@@ -308,7 +308,7 @@ i.GetActorKey()]))
         let n = void 0;
         l = Number.POSITIVE_INFINITY;
         for ([, i] of o)
-            if (i !== e && this.X$0(i))
+            if (i !== e && this.CW0(i))
             {
                 var s = this.om0(i);
                 if (s)
@@ -340,10 +340,10 @@ i.GetActorKey()]))
             } return n
     }
 }
-exports.SplineConstrainedDragController = SplineConstrainedDragController, (_a = SplineConstrainedDragController).$gv = () =>
+exports.SplineConstrainedDragController = SplineConstrainedDragController, (_a = SplineConstrainedDragController).tyv = () =>
 {
     var e;
     a = ModelManager_1.ModelManager.SplineConstrainedDragModel;
-    a && (e = a.GetActiveSplineConstrainedDrag()) && 2 === a.GetActiveDragSource() && !_a.X$0(e) && _a.am0(!1)
+    a && (e = a.GetActiveSplineConstrainedDrag()) && 2 === a.GetActiveDragSource() && !_a.CW0(e) && _a.am0(!1)
 };
 //# sourceMappingURL=SplineConstrainedDragController.js.map

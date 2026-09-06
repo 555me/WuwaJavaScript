@@ -10,9 +10,6 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
-InventoryGiftController_1 = require("../../../Inventory/InventoryGiftController");
-ItemController_1 = require("../../../Item/ItemController");
-RoleController_1 = require("../../../RoleUi/RoleController");
 ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 TotalTopUpDefine_1 = require("./TotalTopUpDefine");
 class TotalTopUpPageViewModel
@@ -26,6 +23,14 @@ class TotalTopUpPageViewModel
     get CurrentScore()
     {
         return this.ActData?.ProgressData.CurrentScore ?? 0
+    }
+    GetRewardViewModel(t)
+    {
+        return this.RewardViewModels.find(e => e.RewardConfigId === t)
+    }
+    GetRewardScore(e)
+    {
+        return this.ActData?.RewardDataMap.get(e)?.Score ?? 0
     }
     get NextScore()
     {
@@ -68,7 +73,7 @@ class TotalTopUpPageViewModel
     Preview(e)
     {
         var t = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRewardConfigById(e.RewardConfigId);
-        t ? 4 === e.PreviewFunction ? (TotalTopUpDefine_1.TotalTopUpUtil.Debug("打开摩托车定制界面", ["PreviewId", t.MotorPreviewId]), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(t.MotorPreviewId)) : 0 === e.PreviewFunction ? ItemController_1.ItemController.OpenItemTipsByItemId(e.RewardItemId, !1) : (t = {
+        t ? 4 === e.PreviewFunction ? (TotalTopUpDefine_1.TotalTopUpUtil.Debug("打开摩托车定制界面", ["PreviewId", t.MotorPreviewId]), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(t.MotorPreviewId)) : 0 === e.PreviewFunction ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.RewardItemId, !1) : 9 === e.PreviewFunction ? ControllerHolder_1.ControllerHolder.RoleController.OpenOrnamentPreviewView(e.RewardItemId, void 0) : (t = {
             RewardConfig: t,
             RewardData: this.ActData.RewardDataList[e.Index]
         }, UiManager_1.UiManager.OpenView("TotalTopUpPreviewView", t)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("[打开预览界面]预览奖励配置不存在", ["RewardId", e.RewardConfigId])
@@ -179,13 +184,14 @@ class TotalTopUpPickRoleViewModel
         this.CurrentSelectItemConfigData = void 0;
         this.FirstCanClaimIndex = -1;
         this.Dqg = void 0;
+        this.adM = !1;
         this.Uqg = (e, t) =>
         {
             ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestClaim(e, t)
         };
         this.xqg = (e, t) =>
         {
-            InventoryGiftController_1.InventoryGiftController.SendItemGiftUseRequest(this.Aqg, 1, [t])
+            ControllerHolder_1.ControllerHolder.InventoryGiftController.SendItemGiftUseRequest(this.Aqg, 1, [t])
         };
         this.PreviewAllRoles = () =>
         {
@@ -203,13 +209,18 @@ class TotalTopUpPickRoleViewModel
                         if (t) return e === this.CurrentRoleId && (i = t.TrialId), t.TrialId;
                         TotalTopUpDefine_1.TotalTopUpUtil.Error("[PreviewAllRoles]预览角色失败，找不到角色Trial配置", ["RoleId", e])
                     }).filter(e => void 0 !== e);
-                    RoleController_1.RoleController.OpenRoleMainView(1, i, t)
+                    ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(1, i, t)
                 }
             }
         }
     }
+    get IsFromActivity()
+    {
+        return this.adM
+    }
     LoadFromActivityData(e, t)
     {
+        this.adM = !0;
         this.$Tt = e.RewardDataList[t];
         var i;
         e = e.RewardDataList[t];
@@ -217,6 +228,7 @@ class TotalTopUpPickRoleViewModel
     }
     LoadFromGiftPackageInBag(e)
     {
+        this.adM = !1;
         this.Bqg(e);
         this.Dqg = this.xqg
     }

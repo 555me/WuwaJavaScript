@@ -40,11 +40,11 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16982, TimeOfDayController.sTo), Net_1.Net.Register(19274, TimeOfDayController.aTo), Net_1.Net.Register(16409, TimeOfDayController.hTo), Net_1.Net.Register(27729, TimeOfDayController.Awa)
+        Net_1.Net.Register(29275, TimeOfDayController.sTo), Net_1.Net.Register(26685, TimeOfDayController.aTo), Net_1.Net.Register(21913, TimeOfDayController.hTo), Net_1.Net.Register(21493, TimeOfDayController.Awa)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16982), Net_1.Net.UnRegister(19274), Net_1.Net.UnRegister(16409), Net_1.Net.UnRegister(27729)
+        Net_1.Net.UnRegister(29275), Net_1.Net.UnRegister(26685), Net_1.Net.UnRegister(21913), Net_1.Net.UnRegister(21493)
     }
     static OnTick(e)
     {
@@ -62,7 +62,7 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase
         if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 28, "时间在副本"), !1;
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 28, "时间在联机"), !1;
         for (const e of ConfigManager_1.ConfigManager.TimeOfDayConfig.GetBanGamePlayTags())
-            if (e && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(222)?.HasTag(e.TagId)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 28, "时间在BanTag"), !1;
+            if (e && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(225)?.HasTag(e.TagId)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 28, "时间在BanTag"), !1;
         return !ModelManager_1.ModelManager.TimeOfDayModel.TimeRunLockState || (Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间被锁定"), !1)
     }
     static CTo(e; t = !0)
@@ -72,6 +72,10 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase
         ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second = i;
         this.SyncGlobalGameTime(i);
         this.fTo(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TodTimeChange), t && !ModelManager_1.ModelManager.TimeOfDayModel.TimeSynLockState && this.pTo(e)
+    }
+    static SetLocalTimeWithoutSync(e)
+    {
+        this.CTo(e, !1)
     }
     static pTo(e)
     {
@@ -154,9 +158,9 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase
     static yTo(e, t, i, a)
     {
         var n;
-        !GlobalData_1.GlobalData.World || ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.CreatureModel.IsMyWorld() || ((n = Protocol_1.Aki.Protocol.Qcs.create()).rjn = t; n.ojn = i; n.x9n = a; n.njn = e, Net_1.Net.Call(28810, n; e =>
+        !GlobalData_1.GlobalData.World || ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.CreatureModel.IsMyWorld() || ((n = Protocol_1.Aki.Protocol.Qcs.create()).rjn = t; n.ojn = i; n.x9n = a; n.njn = e, Net_1.Net.Call(15194, n; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17269) : (ModelManager_1.ModelManager.TimeOfDayModel.SetCurrentDay(e.aDs), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSyncServerGameTime, e.aDs)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18163) : (ModelManager_1.ModelManager.TimeOfDayModel.SetCurrentDay(e.aDs), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSyncServerGameTime, e.aDs)))
         }))
     }
     static CheckInMinuteSpan(e, t)

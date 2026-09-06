@@ -21,7 +21,7 @@ class SceneItemManipulableMatchJigsawBaseState extends SceneItemManipulableMatch
     }
     Ssr()
     {
-        var t = this.SceneItem.Entity.GetComponent(153);
+        var t = this.SceneItem.Entity.GetComponent(155);
         return this.SceneItem.ActivatedOutlet.GetIsCorrect(this.SceneItem.Entity, t.PutDownIndex)
     }
 }

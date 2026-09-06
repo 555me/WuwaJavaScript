@@ -43,9 +43,9 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         this.EliteWaveTipsPanel = void 0;
         this.Uht = void 0;
         this.uUp = new Map;
-        this.lyv = new Map;
+        this.oRv = new Map;
         this.dcC = -1;
-        this.dMv = void 0;
+        this.Awv = void 0;
         this.mcC = t =>
         {
             this.UpdateTipsByState(t)
@@ -72,7 +72,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
             t = void 0 !== t && e > MathUtils_1.MathUtils.LongToNumber(t.oTs);
             this.MainPanel.RefreshChestCount(e, t)
         };
-        this.sny = (t, e) =>
+        this.vby = (t, e) =>
         {
             e = MathUtils_1.MathUtils.LongToNumber(e.oTs);
             t = void 0 !== t && e > MathUtils_1.MathUtils.LongToNumber(t.oTs);
@@ -94,17 +94,17 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
             a = 0 < i && i < e;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[KurotatoRoleLevelUp] 角色等级变量更新", ["HasLast", void 0 !== t], ["OldLevel", i], ["NewLevel", e], ["IsLevelUp", a]), a && (this.AttrChangePanel.ShowLevelUp(); this.MainPanel.PlayLvUpAnim(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "KurotatoRoleLevelUp"))
         };
-        this.Iov = () =>
+        this.Uav = () =>
         {
             this.WaveTipsPanel.PlayFail("Kurotato_LevelFail");
             for (const t of this.uUp.values()) t.DelayRecycle();
             this.uUp.clear();
-            for (const e of this.lyv.values()) e.DelayRecycle();
-            this.lyv.clear()
+            for (const e of this.oRv.values()) e.DelayRecycle();
+            this.oRv.clear()
         };
-        this.mMv = () =>
+        this.Dwv = () =>
         {
-            this.gMv()
+            this.Uwv()
         };
         this.OnKurotatoBossTrackedMarkerUpdate = (t, e) =>
         {
@@ -112,7 +112,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         };
         this.OnKurotatoTreasureBoxTrackedMarkerUpdate = (t, e) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "OnKurotatoTreasureBoxTrackedMarkerUpdate", ["EntityId", t], ["IsAdd", e]), e ? this._yv(t) : (e = this.lyv.get(t); this.lyv.delete(t), e?.DelayRecycle())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "OnKurotatoTreasureBoxTrackedMarkerUpdate", ["EntityId", t], ["IsAdd", e]), e ? this.nRv(t) : (e = this.oRv.get(t); this.oRv.delete(t), e?.DelayRecycle())
         }
     }
     get BattleUiCommonChildVisibleReason()
@@ -127,14 +127,14 @@ this.vRd();
 this.dUp();
 this.JJp();
 this.mRd();
-this.tnv();
-this.lzv()])
+this.uhv();
+this.Epy()])
     }
     OnBeforeDestroy()
     {
-        this.fMv();
+        this.xwv();
         this.mUp();
-        this.uyv();
+        this.sRv();
         for (const t of this.KurotatoChildPanelMap.values()) t.Destroy();
         this.KurotatoChildPanelMap.clear()
     }
@@ -146,7 +146,7 @@ this.lzv()])
     {
         for (const t of this.KurotatoChildPanelMap.values()) t.Show();
         for (const e of this.uUp.values()) e.Show();
-        for (const i of this.lyv.values()) i.Show();
+        for (const i of this.oRv.values()) i.Show();
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(6);
         this.dcC !== ModelManager_1.ModelManager.KurotatoModel.GetStep() && this.UpdateTipsByState(ModelManager_1.ModelManager.KurotatoModel.GetStep())
     }
@@ -154,7 +154,7 @@ this.lzv()])
     {
         for (const t of this.KurotatoChildPanelMap.values()) t.Hide();
         for (const e of this.uUp.values()) e.Hide();
-        for (const i of this.lyv.values()) i.Hide();
+        for (const i of this.oRv.values()) i.Hide();
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(6)
     }
     OnTick(t)
@@ -164,18 +164,18 @@ this.lzv()])
         this.$Nd.OnTick(t);
         this.MainPanel.OnTick(t);
         for (const e of this.uUp) e[1].OnTick(t);
-        for (const i of this.lyv) i[1].OnTick(t);
+        for (const i of this.oRv) i[1].OnTick(t);
         this.AttrChangePanel.OnTick(t)
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Ry0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoBossTrackedMarkerUpdate; this.OnKurotatoBossTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoTreasureBoxTrackedMarkerUpdate; this.OnKurotatoTreasureBoxTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPlayerDie; this.Iov);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Ry0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoBossTrackedMarkerUpdate; this.OnKurotatoBossTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoTreasureBoxTrackedMarkerUpdate; this.OnKurotatoTreasureBoxTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPlayerDie; this.Uav);
         var t = ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate;
-        t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.SpareGold; this.Wdp), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount; this.gcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.UpgradeCount; this.sny), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TotalRoleExp; this.pcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount; this.fcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.RoleLevel; this.Ly0)
+        t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.SpareGold; this.Wdp), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount; this.gcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.UpgradeCount; this.vby), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TotalRoleExp; this.pcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount; this.fcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.RoleLevel; this.Ly0)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Ry0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoBossTrackedMarkerUpdate; this.OnKurotatoBossTrackedMarkerUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoTreasureBoxTrackedMarkerUpdate; this.OnKurotatoTreasureBoxTrackedMarkerUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPlayerDie; this.Iov)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Ry0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoBossTrackedMarkerUpdate; this.OnKurotatoBossTrackedMarkerUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoTreasureBoxTrackedMarkerUpdate; this.OnKurotatoTreasureBoxTrackedMarkerUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPlayerDie; this.Uav)
     }
     Oht()
     {
@@ -223,18 +223,18 @@ this.lzv()])
     {
         var t = new KurotatoWaveTipsPanel_1.KurotatoWaveTipsPanel;
         await t.CreateByResourceIdAsync("UiItem_KurotatoWaveTips"; this.View.GetContentPanel());
-        t.SetFinishCb(this.mMv);
+        t.SetFinishCb(this.Dwv);
         this.WaveTipsPanel = t;
         this.PanelResIdMap.set("UiItem_KurotatoWaveTips", t)
     }
-    async tnv()
+    async uhv()
     {
         var t = new KurotatoBossSpawnTipsPanel_1.KurotatoBossSpawnTipsPanel;
         await t.CreateByResourceIdAsync("UiItem_KurotatoEnemy"; this.View.GetContentPanel());
         this.BossSpawnTipsPanel = t;
         this.PanelResIdMap.set("UiItem_KurotatoEnemy", t)
     }
-    async lzv()
+    async Epy()
     {
         var t = new KurotatoEliteWaveTipsPanel_1.KurotatoEliteWaveTipsPanel;
         await t.CreateByResourceIdAsync("UiItem_KurotatoEnemy1"; this.View.GetContentPanel());
@@ -258,26 +258,26 @@ this.dcC], ["TargetStep", t]);
             case 4:
                 break;
             case 6:
-                e.GetIsStepStart() && (this.CountDownTips.HideTips(); this.WaveTipsPanel.PlaySuccess("Kurotato_LevelSucceed"); this.CMv())
+                e.GetIsStepStart() && (this.CountDownTips.HideTips(); this.WaveTipsPanel.PlaySuccess("Kurotato_LevelSucceed"); this.Bwv())
         }
     }
-    CMv()
+    Bwv()
     {
-        this.fMv();
-        this.dMv = TimerSystem_1.TimerSystem.Delay(() =>
+        this.xwv();
+        this.Awv = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.gMv()
+            this.Uwv()
         }, STEP_ADVANCE_FALLBACK_MS)
     }
-    gMv()
+    Uwv()
     {
-        this.dMv?.Valid() && this.dMv.Remove();
-        this.dMv = void 0;
+        this.Awv?.Valid() && this.Awv.Remove();
+        this.Awv = void 0;
         6 === ModelManager_1.ModelManager.KurotatoModel.GetStep() && ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoStepAdvance()
     }
-    fMv()
+    xwv()
     {
-        this.dMv && (this.dMv.Remove(); this.dMv = void 0)
+        this.Awv && (this.Awv.Remove(); this.Awv = void 0)
     }
     async cUp(t)
     {
@@ -294,19 +294,19 @@ this.dcC], ["TargetStep", t]);
             this.uUp.clear()
         }
     }
-    async _yv(t)
+    async nRv(t)
     {
         var e = new KurotatoTreasureBoxTrackedMarker_1.KurotatoTreasureBoxTrackedMarker(t);
-        this.lyv.set(t, e), await e.CreateByPoolResourceIdAsync("UiItem_KurotatoChestPos", UiLayer_1.UiLayer.GetBattleViewUnit(1));
-        this.lyv.has(t) ? await e.ShowAsync() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "创建宝箱追踪图标过程中实体就已经销毁, 停止创建图标", ["EntityId", t]), e.Destroy())
+        this.oRv.set(t, e), await e.CreateByPoolResourceIdAsync("UiItem_KurotatoChestPos", UiLayer_1.UiLayer.GetBattleViewUnit(1));
+        this.oRv.has(t) ? await e.ShowAsync() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "创建宝箱追踪图标过程中实体就已经销毁, 停止创建图标", ["EntityId", t]), e.Destroy())
     }
-    uyv()
+    sRv()
     {
-        if (0 !== this.lyv.size)
+        if (0 !== this.oRv.size)
         {
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Kurotato", 87, "结束战斗阶段时有宝箱追踪图标残留, 强制清除");
-            for (const t of this.lyv.values()) t.Recycle();
-            this.lyv.clear()
+            for (const t of this.oRv.values()) t.Recycle();
+            this.oRv.clear()
         }
     }
 }

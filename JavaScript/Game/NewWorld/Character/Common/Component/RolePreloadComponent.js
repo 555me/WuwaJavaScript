@@ -7,7 +7,7 @@ __decorate = this && this.__decorate || function (e, o, t, r)
     a = l < 3 ? o : null === r ? r = Object.getOwnPropertyDescriptor(o, t) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, o, t, r);
     else
-        for (var n = e.length - 1; 0 <= n; n--)(i = e[n]) && (a = (l < 3 ? i(a) : 3 < l ? i(o, t, a) : i(o, t)) || a);
+        for (var s = e.length - 1; 0 <= s; s--)(i = e[s]) && (a = (l < 3 ? i(a) : 3 < l ? i(o, t, a) : i(o, t)) || a);
     return 3 < l && a && Object.defineProperty(o, t, a), a
 };
 Object.defineProperty(exports, "__esModule",
@@ -39,7 +39,6 @@ PreloadDefine_1 = require("../../../../Preload/PreloadDefine");
 CombatLog_1 = require("../../../../Utils/CombatLog");
 PreloadControllerNew_1 = require("../../../../World/Controller/PreloadControllerNew");
 GameModePromise_1 = require("../../../../World/Define/GameModePromise");
-BulletConfig_1 = require("../../../Bullet/BulletConfig");
 characterCommonSkillSet = new Set([100001, 100002, 100003, 100004, 100005, 100006, 100007, 210001, 200001, 200002, 210030]);
 TIME_LIMIT_MICRO_SECOND = 5e3;
 let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent extends EntityComponent_1.EntityComponent
@@ -63,7 +62,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
     }
     OnInitData()
     {
-        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(44); this.u1t = this.Entity.GetComponent(0); this.Entity.GetComponent(222).ListenForTagAddOrRemove(1996802261; this.YJr)), !0
+        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(44); this.u1t = this.Entity.GetComponent(0); this.Entity.GetComponent(225).ListenForTagAddOrRemove(1996802261; this.YJr)), !0
     }
     OnTick(e)
     {
@@ -87,6 +86,14 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
     {
         this.XJr = e;
         this.tRr && (RolePreloadComponent_1.uH1.Start(); this.SGn(); this.EGn(); this.PreInitMorph(); this.zJr(); this.ZJr(); this.vGn(); this.$L0(), RolePreloadComponent_1.uH1.Stop())
+    }
+    QueueSkillLoadDebug(e)
+    {
+        this.XJr.FightAssetManager.SkillAssetManager.GetSkill(e) || this.zN1.includes(e) || this.zN1.push(e)
+    }
+    QueueBulletLoadDebug(e)
+    {
+        this.XJr.FightAssetManager.BulletAssetManager.GetBullet(e) || this.JN1.includes(e) || this.JN1.push(e)
     }
     GetFightInfo()
     {
@@ -199,8 +206,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
             this.ET0(e.SkillIds);
             this.IT0(e.BulletIds), e.SkillDataTable && this.tRr.RemoveFightDataTable(0, e.SkillDataTable, 4), e.BulletDataTable && this.tRr.RemoveFightDataTable(1, e.BulletDataTable, 4), e.HitEffectDataTable && this.tRr.RemoveFightDataTable(2, e.HitEffectDataTable, 4), e.CameraDataTable && CameraController_1.CameraController.UnloadCharacterCameraConfig(e.CameraDataTable);
             for (const o of e.SkillIds) this.RemoveSkill(o);
-            for (const t of e.BulletIds) this.RemoveBullet(t);
-            BulletConfig_1.BulletConfig.RemoveCacheBulletDataByEntityId(this.Entity.Id)
+            for (const t of e.BulletIds) this.RemoveBullet(t)
         }
     }
     ozr()
@@ -210,7 +216,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
             {
                 var o = Number(e[0]);
                 t = e[1];
-                if (t && 8 === t.SkillGenre) this.kk_(o);
+                if (this.tRr.HasSkillGenre(o, 8)) this.kk_(o);
                 else
                     for (let e = 0; e < t.SkillTag.Num(); e++) 2057104696 === t.SkillTag.Get(e).TagId && (this.kk_(o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 29, "预加载怪物出场技能", ["SkillId", o])
             }
@@ -348,14 +354,14 @@ this.fGn?.BulletDataTable?.ToAssetPathName()]), !1)
                             if ("MontagePath" === t.Type)
                             {
                                 var r = t;
-                                r.MontagePath?.length && (e.MainAsset.AddAsset(1, r.MontagePath), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 103, "InitStateRepPerf预加载替换蒙太奇", ["StateTag", l.StateTag], ["MontagePath", r.MontagePath])
+                                r.MontagePath?.length && (e.MainAsset.AddAsset(1, r.MontagePath), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 104, "InitStateRepPerf预加载替换蒙太奇", ["StateTag", l.StateTag], ["MontagePath", r.MontagePath])
                             }
                         else if ("Effects" === t.Type)
                             if (t.GamePlayCues)
                                 for (const a of t.GamePlayCues)
                                 {
                                     var i = GameplayCueById_1.configGameplayCueById.GetConfig(BigInt(a));
-                                    i?.Path?.length && (e.MainAsset.AddEffect(i.Path), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 103, "InitStateRepPerf预加载替换特效", ["StateTag", l.StateTag], ["CueId", a], ["Path", i.Path])
+                                    i?.Path?.length && (e.MainAsset.AddEffect(i.Path), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 104, "InitStateRepPerf预加载替换特效", ["StateTag", l.StateTag], ["CueId", a], ["Path", i.Path])
                                 }
                     }
             }
@@ -378,7 +384,7 @@ this.fGn?.BulletDataTable?.ToAssetPathName()]), !1)
             {
                 this.XJr.HasMorphAssets = !0;
                 this.Entity.GetComponent(27)?.SetHasMorphMontage(!0);
-                var t = this.Entity.GetComponent(318);
+                var t = this.Entity.GetComponent(321);
                 r = ResourceSystem_1.ResourceSystem.Load(DataTableUtil_1.dataTablePaths.get(0), UE.DataTable);
                 i = new Set;
                 this.XJr.MorphAssetsPaths = i;
@@ -388,12 +394,12 @@ this.fGn?.BulletDataTable?.ToAssetPathName()]), !1)
                     a = o.Get(l);
                     if (a && 0 !== a.ModelId)
                     {
-                        var n = DataTableUtil_1.DataTableUtil.GetDataTableRow(r, a.ModelId.toString())?.蓝图.ToAssetPathName();
-                        n?.length && i.add(n);
+                        var s = DataTableUtil_1.DataTableUtil.GetDataTableRow(r, a.ModelId.toString())?.蓝图.ToAssetPathName();
+                        s?.length && i.add(s);
                         for (let e = 0; e < a.MontageSubPathNames.Num(); e++)
                         {
-                            var s = a.MontageSubPathNames.Get(e);
-                            t?.SetMontageSubPathMorphType(s, l)
+                            var n = a.MontageSubPathNames.Get(e);
+                            t?.SetMontageSubPathMorphType(n, l)
                         }
                     }
                 }
@@ -419,8 +425,8 @@ this.fGn?.BulletDataTable?.ToAssetPathName()]), !1)
                     a && 0 !== a.ModelId && (l = this.Entity.GetComponent(3); i = ModelUtil_1.ModelUtil.GetModelConfig(a.ModelId), l?.SetupReplacement(i, r), RolePreloadComponent_1.yRc.Start(); l = new PreloadDefine_1.AssetElement(r), PreloadControllerNew_1.PreloadControllerNew.CollectAssetByModelId(r, a.ModelId, l) && t.push(l), RolePreloadComponent_1.yRc.Stop())
                 }
                 r.BlueprintClassPath = e, RolePreloadComponent_1.SRc.Start();
-                var n = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
-                s = [];
+                var s = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
+                n = [];
                 const d = ModelManager_1.ModelManager.PreloadModelNew;
                 for (const C of t)
                 {
@@ -430,15 +436,15 @@ this.fGn?.BulletDataTable?.ToAssetPathName()]), !1)
                         t && 4 === t.LoadState || d.HoldPreloadObject.AddEntityAsset(_, e)
                     };
                     var h = new GameModePromise_1.GameModePromise;
-                    PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(C; this.XJr.LoadPriority, !1, h, void 0, n), s.push(h)
+                    PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(C; this.XJr.LoadPriority, !1, h, void 0, s), n.push(h)
                 }
-                await Promise.all(s), RolePreloadComponent_1.SRc.Stop()
+                await Promise.all(n), RolePreloadComponent_1.SRc.Stop()
             }
         }
     }
     ZN1()
     {
-        for (const e of this.tRr.GetAllBulletId()) this.MT0(e)
+        for (const e of this.tRr.GetAllBulletId(5)) this.MT0(e)
     }
     e31()
     {
@@ -465,6 +471,6 @@ RolePreloadComponent.o31 = Stats_1.Stat.Create("Preload.LoadSkillAsync");
 RolePreloadComponent.cH1 = Stats_1.Stat.Create("Preload.PreloadHitEffect");
 RolePreloadComponent.yRc = Stats_1.Stat.Create("Preload.PreloadMorphCollectAssetByModelId");
 RolePreloadComponent.SRc = Stats_1.Stat.Create("Preload.PreloadMorphLoadAssetAsync");
-RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(237)], RolePreloadComponent);
+RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(240)], RolePreloadComponent);
 exports.RolePreloadComponent = RolePreloadComponent;
 //# sourceMappingURL=RolePreloadComponent.js.map

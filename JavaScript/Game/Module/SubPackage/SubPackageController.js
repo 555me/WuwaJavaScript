@@ -8,6 +8,7 @@ exports.SubPackageController = void 0;
 const CustomPromise_1 = require("../../../Core/Common/CustomPromise");
 Log_1 = require("../../../Core/Common/Log");
 MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
+RecallConfigByRecallId_1 = require("../../../Core/Define/ConfigQuery/RecallConfigByRecallId");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 Net_1 = require("../../../Core/Net/Net");
 VideoResUpdate_1 = require("../../../Launcher/DiffPatch/Update/VideoResUpdate");
@@ -125,7 +126,9 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
     {
         this.ReportSubPackageClearSpaceLogEvent();
         var a = ModelManager_1.ModelManager.QuestNewModel.GetFinishQuestList();
-        ControllerHolder_1.ControllerHolder.ResourceManagerController.DeleteUnneededResource(a), e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Clear_Tips");
+        const o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetRecallProtectedQuestIds();
+        a = 0 < o.size ? a.filter(e => !o.has(e)) : a;
+        0 < o.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "清理可删除资源-剔除受保护回顾任务", ["needTips", e], ["protectedQuestIds", [...o]], ["clearQuestCount", a.length]), ControllerHolder_1.ControllerHolder.ResourceManagerController.DeleteUnneededResource(a), e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Clear_Tips");
         this.ReportSubPackageClearSpaceFinishLogEvent(!e)
     }
     static async nif()
@@ -160,11 +163,11 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17215; this.OFm), Net_1.Net.Register(25363; this.GFm), Net_1.Net.Register(26403; this.FFm), Net_1.Net.Register(20161; this.NFm)
+        Net_1.Net.Register(26500; this.OFm), Net_1.Net.Register(28122; this.GFm), Net_1.Net.Register(22518; this.FFm), Net_1.Net.Register(22587; this.NFm)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17215), Net_1.Net.UnRegister(25363), Net_1.Net.UnRegister(26403), Net_1.Net.UnRegister(20161)
+        Net_1.Net.UnRegister(26500), Net_1.Net.UnRegister(28122), Net_1.Net.UnRegister(22518), Net_1.Net.UnRegister(22587)
     }
     static OnAddEvents()
     {
@@ -181,7 +184,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
             bDm: e,
             RDm: a
         });
-        Net_1.Net.Send(29002, e)
+        Net_1.Net.Send(19606, e)
     }
     static SceneBlockSplitClientLoginPush(e)
     {
@@ -189,7 +192,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
         {
             bDm: e
         });
-        Net_1.Net.Send(21970, e)
+        Net_1.Net.Send(18577, e)
     }
     static DownLoadFinish()
     {
@@ -198,27 +201,33 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
         {
             for (const e of ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemUpdater(a) ?? [])
                 if (!e.IsCompleteDownloaded()) return;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "DownLoadFinish", ["id", a]);
-            a === SubPackageDefine_1.KEY_SUBPACKAGE_ID && ModelManager_1.ModelManager.GameModeModel.WorldDone && (ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterDownLoadSize(), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(400)).FunctionMap.set(1, () =>
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "DownLoadFinish", ["id", a]); a === SubPackageDefine_1.KEY_SUBPACKAGE_ID && ModelManager_1.ModelManager.GameModeModel.WorldDone && (ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterDownLoadSize(), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(400)).FunctionMap.set(1, () =>
+                {
+                    ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+                }), o.FunctionMap.set(2, () =>
+                {
+                    UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadView"), ControllerHolder_1.ControllerHolder.ResourceManagerController.LoginPrepareResCheckPromise?.SetResult()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o)), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 5); ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.filter(e => e !== a), (0, SubPackageDefine_1.isDynamicRecallId)(a))
             {
-                ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
-            }), o.FunctionMap.set(2, () =>
-            {
-                UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadView"), ControllerHolder_1.ControllerHolder.ResourceManagerController.LoginPrepareResCheckPromise?.SetResult()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o)), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 5);
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.filter(e => e !== a);
-            var o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a);
-            if (4 === o.Type) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Gender_Tips");
+                var o = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig((0, SubPackageDefine_1.recallIdFromDynamic)(a))?.QuestName ?? "";
+                o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o);
+                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Tips", o)
+            }
             else
             {
-                let e = !1;
-                if (2 === o.Type)
+                o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a);
+                if (4 === o.Type) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Gender_Tips");
+                else
                 {
-                    var r = [];
-                    for (const n of o.Area) ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(n) || (r.push(n); e = !0);
-                    this.SceneBlockChangePush(r)
+                    let e = !1;
+                    if (2 === o.Type)
+                    {
+                        var r = [];
+                        for (const n of o.Area) ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(n) || (r.push(n); e = !0);
+                        this.SceneBlockChangePush(r)
+                    }
+                    ModelManager_1.ModelManager.GameModeModel.WorldDone && (o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Title), e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Restart_Tips", o) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Tips", o))
                 }
-                ModelManager_1.ModelManager.GameModeModel.WorldDone && (o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Title), e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Restart_Tips", o) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Tips", o))
             }
             ControllerHolder_1.ControllerHolder.ResourceManagerController.UpdateServerQuestState();
             ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0;
@@ -233,7 +242,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
     static SaveLocalDownLoadList()
     {
         var e, a;
-        ModelManager_1.ModelManager.PlayerInfoModel.GetId() ? ((e = []).push(...ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList), (a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId) && e.unshift(a), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadLastDownLoadList, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SaveLocalDownLoadList,尚未登录直接返回")
+        ModelManager_1.ModelManager.PlayerInfoModel.GetId() ? ((e = []).push(...ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.filter(e => !(0, SubPackageDefine_1.isDynamicRecallId)(e))), (a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId) && !(0, SubPackageDefine_1.isDynamicRecallId)(a) && e.unshift(a), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadLastDownLoadList, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SaveLocalDownLoadList,尚未登录直接返回")
     }
     static ClearLocalDownLoadList()
     {
@@ -249,8 +258,8 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
     static ReportSubPackageDownLoadLogEvent(e, a, o)
     {
         var r = new LogReportDefine_1.SubPackageDownLoadLogEvent;
-        a = (r.s_suit_name = o.Name; r.b_if_storage_alert = ModelManager_1.ModelManager.SubPackageDownLoadModel.HaveTipsOutOfSpaceList.includes(e); r.i_peak_speed = Number(o.ViewInfo.DownloadSpeedMax) / LauncherTextLib_1.NUMBER_MB; r.i_download_time = 0; r.i_download_status = a, ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e));
-        r.i_resource_type = a.Type;
+        a = (r.s_suit_name = o.Name; r.b_if_storage_alert = ModelManager_1.ModelManager.SubPackageDownLoadModel.HaveTipsOutOfSpaceList.includes(e); r.i_peak_speed = Number(o.ViewInfo.DownloadSpeedMax) / LauncherTextLib_1.NUMBER_MB; r.i_download_time = 0; r.i_download_status = a, (0, SubPackageDefine_1.isDynamicRecallId)(e) ? void 0 : ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e));
+        r.i_resource_type = a?.Type ?? 0;
         r.i_resource_size = Number(o.ViewInfo.TotalSize) / LauncherTextLib_1.NUMBER_MB;
         r.i_state = ModelManager_1.ModelManager.GameModeModel.WorldDone ? 2 : 1;
         r.i_role_id = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? 1 : 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)
@@ -258,11 +267,21 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
     static ReportSubPackageOutOfSpaceLogEvent(e, a, o)
     {
         var r = new LogReportDefine_1.SubPackageOutOfSpaceLogEvent;
-        e = (r.s_suit_name = e.toString(); r.b_if_storage_alert = ModelManager_1.ModelManager.SubPackageDownLoadModel.HaveTipsOutOfSpaceList.includes(e), ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e));
-        r.i_resource_type = e.Type;
+        e = (r.s_suit_name = e.toString(); r.b_if_storage_alert = ModelManager_1.ModelManager.SubPackageDownLoadModel.HaveTipsOutOfSpaceList.includes(e), (0, SubPackageDefine_1.isDynamicRecallId)(e) ? void 0 : ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e));
+        r.i_resource_type = e?.Type ?? 0;
         r.i_required_space = Number(a) / LauncherTextLib_1.NUMBER_MB;
         r.i_remaining_space = Number(o) / LauncherTextLib_1.NUMBER_MB;
         r.i_role_id = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? 1 : 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)
+    }
+    static ReportRecallDownLoadDialogLogEvent(e, a)
+    {
+        this.RecallDownLoadTraceId = Math.floor(1e6 * Math.random());
+        var o = new LogReportDefine_1.RecallDownLoadDialogLogEvent;
+        o.i_recall_id = e;
+        o.b_if_storage_alert = ModelManager_1.ModelManager.SubPackageDownLoadModel.HaveTipsOutOfSpaceList.includes((0, SubPackageDefine_1.getDynamicRecallId)(e));
+        o.i_required_space = Number(a) / LauncherTextLib_1.NUMBER_MB;
+        o.i_remaining_space = Number(VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) / LauncherTextLib_1.NUMBER_MB;
+        o.s_trace_id = this.RecallDownLoadTraceId.toString(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)
     }
     static ReportSubPackageClearSpaceLogEvent()
     {
@@ -332,7 +351,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
             ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.DeleteByVideoIds(a)
         }
         this.ReportMobileResCleanUpLogEvent(o, r, 2);
-        this.ReportMobileResCleanUpFinishLogEvent(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackClearData)
+        this.ReportMobileResCleanUpFinishLogEvent(), ModelManager_1.ModelManager.SubPackageDownLoadModel.RefreshRecallDynamicItemsByStorage(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackClearData)
     }
 }
 exports.SubPackageController = SubPackageController, (_a = SubPackageController).Ugf = !1, SubPackageController.$Pg = !1;
@@ -389,10 +408,11 @@ SubPackageController.p5a = () =>
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadLastDownLoadList);
         if (e && !(e.length <= 0))
         {
-            for (const a of e) 5 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a) || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.includes(a) || (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.push(a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 3));
+            for (const a of e)(0, SubPackageDefine_1.isDynamicRecallId)(a) || 5 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a) || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.includes(a) || (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.push(a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 3));
             ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || _a.xFm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), _a.SaveLocalDownLoadList()
         }
     }
 };
+SubPackageController.RecallDownLoadTraceId = -1;
 SubPackageController.MobileResCleanUpTraceId = -1;
 //# sourceMappingURL=SubPackageController.js.map

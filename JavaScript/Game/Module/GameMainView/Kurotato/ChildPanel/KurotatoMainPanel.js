@@ -39,12 +39,12 @@ class KurotatoMainPanel extends UiPanelBase_1.UiPanelBase
         this.Cmt = 0;
         this.dmt = new UE.Margin;
         this.F20 = [];
-        this.yov = 0;
-        this.Sov = -1;
+        this.wav = 0;
+        this.bav = -1;
         this.sUp = new KurotatoCountItemPanel_1.KurotatoCountItemPanel;
         this.aUp = new KurotatoCountItemPanel_1.KurotatoCountItemPanel;
-        this.nyv = void 0;
-        this.syv = void 0;
+        this.eRv = void 0;
+        this.tRv = void 0;
         this.Hea = void 0;
         this.VNd = void 0;
         this.snt = -1;
@@ -91,7 +91,7 @@ class KurotatoMainPanel extends UiPanelBase_1.UiPanelBase
             {
                 case "KillStart":
                 case "KillMore":
-                    this.Sov = this.yov
+                    this.bav = this.wav
             }
         }
     }
@@ -151,20 +151,20 @@ this.oXc()])
         this.OnAddEventListener();
         this.RefreshAll();
         this.Hea.PlayOrReplaySequenceByName("Start"), ModelManager_1.ModelManager.KurotatoModel.ConsumeNeedShowSaveTip() && (this.GetItem(10).SetUIActive(!0); this.Hea.PlayOrReplaySequenceByName("Save"));
-        this.ayv()?.ShowBattleChildViewPanel()
+        this.iRv()?.ShowBattleChildViewPanel()
     }
     OnBeforeHide()
     {
         this.OnRemoveEventListener();
         this.Hea.StopPlayingSequence(!1, !1);
-        this.Sov = -1;
+        this.bav = -1;
         this.J10?.SetUIActive(!1);
         this.GetItem(10).SetUIActive(!1);
-        this.ayv()?.HideBattleChildViewPanel()
+        this.iRv()?.HideBattleChildViewPanel()
     }
     OnBeforeDestroy()
     {
-        this.ayv()?.Reset()
+        this.iRv()?.Reset()
     }
     OnAddEventListener()
     {
@@ -177,30 +177,30 @@ this.oXc()])
     OnTick(t)
     {
         this.nmt(t);
-        this.Mov(t);
-        var i = this.ayv();
+        this.Pav(t);
+        var i = this.iRv();
         i?.GetVisible() && i.OnTickBattleChildViewPanel(t)
     }
-    Mov(t)
+    Pav(t)
     {
-        this.Sov < 0 || (this.Sov -= t; this.Sov <= 0 && (this.Sov = -1; this.Hea.PlayOrReplaySequenceByName("KillClose")))
+        this.bav < 0 || (this.bav -= t; this.bav <= 0 && (this.bav = -1; this.Hea.PlayOrReplaySequenceByName("KillClose")))
     }
     async rXc()
     {
-        !Info_1.Info.IsInTouch() || this.nyv || (this.nyv = await this.hyv("DynKurotatoSkill", 37))
+        !Info_1.Info.IsInTouch() || this.eRv || (this.eRv = await this.rRv("DynKurotatoSkill", 37))
     }
     async oXc()
     {
-        Info_1.Info.IsInTouch() || this.syv || (this.syv = await this.hyv("PC_DynKurotatoSkill", 36))
+        Info_1.Info.IsInTouch() || this.tRv || (this.tRv = await this.rRv("PC_DynKurotatoSkill", 36))
     }
-    async hyv(t, i)
+    async rRv(t, i)
     {
         var e = new KurotatoSkillPanel_1.KurotatoSkillPanel;
         return e.OpenParam = i, await e.CreateThenShowByResourceIdAsync(t; this.GetItem(27)), e
     }
-    ayv()
+    iRv()
     {
-        return this.nyv ?? this.syv
+        return this.eRv ?? this.tRv
     }
     RefreshAll()
     {
@@ -225,9 +225,9 @@ this.oXc()])
         e = ModelManager_1.ModelManager.KurotatoModel;
         s = ConfigManager_1.ConfigManager.KurotatoConfig;
         h = e.GetCurLevelId();
-        0 === h ? this.C9v(0) : (t = e.BattleData.GetRoleLevel(); e = e.BattleData.GetRoleExp(); h = s.GetLevelConfig(h); i = s.GetMaxLevel(h.ActivityId), t <= 0 ? this.C9v(0) : i <= t ? this.C9v(1) : (i = s.GetExpByLevel(t, h.ActivityId); s = s.GetExpByLevel(t + 1, h.ActivityId); this.C9v((e - i) / (s - i))); this.GetText(14).SetText(t.toString()))
+        0 === h ? this.yny(0) : (t = e.BattleData.GetRoleLevel(); e = e.BattleData.GetRoleExp(); h = s.GetLevelConfig(h); i = s.GetMaxLevel(h.ActivityId), t <= 0 ? this.yny(0) : i <= t ? this.yny(1) : (i = s.GetExpByLevel(t, h.ActivityId); s = s.GetExpByLevel(t + 1, h.ActivityId); this.yny((e - i) / (s - i))); this.GetText(14).SetText(t.toString()))
     }
-    C9v(t)
+    yny(t)
     {
         t = MathUtils_1.MathUtils.Lerp(EXP_BAR_FILL_MIN, EXP_BAR_FILL_MAX, t);
         this.tUp.SetFillAmount(t);
@@ -249,7 +249,7 @@ this.oXc()])
     }
     RefreshComboNum(t)
     {
-        this.F20.includes(t) && (this.Gbd.SetText(t.toString()); this.Hea.IsPlayingSequence("KillStart") || this.Hea.IsPlayingSequence("KillMore") || this.Hea.IsPlayingSequence("KillClose") || 0 <= this.Sov ? (this.Sov = -1; this.Hea.PlayOrReplaySequenceByName("KillMore")) : (this.J10.SetUIActive(!0); this.Hea.PlayOrReplaySequenceByName("KillStart")))
+        this.F20.includes(t) && (this.Gbd.SetText(t.toString()); this.Hea.IsPlayingSequence("KillStart") || this.Hea.IsPlayingSequence("KillMore") || this.Hea.IsPlayingSequence("KillClose") || 0 <= this.bav ? (this.bav = -1; this.Hea.PlayOrReplaySequenceByName("KillMore")) : (this.J10.SetUIActive(!0); this.Hea.PlayOrReplaySequenceByName("KillStart")))
     }
     RefreshChestCount(t; i = !1)
     {
@@ -269,7 +269,7 @@ this.oXc()])
     i_0()
     {
         var t = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig();
-        t && (this.F20 = t.ConsecutiveKillStartShowNumArray.filter(t => 0 < t).sort((t, i) => t - i); this.yov = t.ConsecutiveKillHoldDuration)
+        t && (this.F20 = t.ConsecutiveKillStartShowNumArray.filter(t => 0 < t).sort((t, i) => t - i); this.wav = t.ConsecutiveKillHoldDuration)
     }
     _Up()
     {

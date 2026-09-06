@@ -25,7 +25,7 @@ class SpringManorRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
             BottomText: e.GetName(),
             IsTrialRoleVisible: r,
             IsDisable: ModelManager_1.ModelManager.SpringManorModel.IsRoleDead(i)
-        }; this.SetUseFixedAsync(!0); this.Apply(e); r = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetCurrentRoleConfigId; this.SetCurTagIcon(r === i); this.SetToggleState(t, !1, !0))
+        }; this.SetUseFixedAsync(!0); this.Apply(e); r = ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.CurrentRoleConfigId; this.SetCurTagIcon(r === i); this.SetToggleState(t, !1, !0))
     }
     OnDeselected(e)
     {

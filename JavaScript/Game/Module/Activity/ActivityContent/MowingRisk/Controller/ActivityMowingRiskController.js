@@ -128,11 +128,11 @@ class ActivityMowingRiskController extends ActivityControllerBase_1.ActivityCont
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22501; this.gVa), Net_1.Net.Register(18672; this.pVa), Net_1.Net.Register(18524; this.vVa), Net_1.Net.Register(16485; this.MVa), Net_1.Net.Register(15479; this.yVa), Net_1.Net.Register(27704; this.EVa)
+        Net_1.Net.Register(25092; this.gVa), Net_1.Net.Register(20169; this.pVa), Net_1.Net.Register(23260; this.vVa), Net_1.Net.Register(17563; this.MVa), Net_1.Net.Register(18477; this.yVa), Net_1.Net.Register(26346; this.EVa)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22501), Net_1.Net.UnRegister(18672), Net_1.Net.UnRegister(18524), Net_1.Net.UnRegister(16485), Net_1.Net.UnRegister(15479), Net_1.Net.UnRegister(27704)
+        Net_1.Net.UnRegister(25092), Net_1.Net.UnRegister(20169), Net_1.Net.UnRegister(23260), Net_1.Net.UnRegister(17563), Net_1.Net.UnRegister(18477), Net_1.Net.UnRegister(26346)
     }
     OnAddEvents()
     {
@@ -150,28 +150,28 @@ class ActivityMowingRiskController extends ActivityControllerBase_1.ActivityCont
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, "RequestRiskHarvestInstRewardRequest:" + e);
         var t = Proto_RiskHarvestInstRewardRequest.create();
-        t = (t.s5n = e, await Net_1.Net.CallAsync(23020, t));
-        void 0 !== t && (t.Q4n !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 65, "请求失败，关卡奖励：RiskHarvestInstRewardRequest---" + t.Q4n); t.Q4n === Proto_ErrorCode.Proto_ErrRiskHarvestActivityNotOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MowingRiskActivityNotOpenForReward") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26623)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, `RequestRiskHarvestInstRewardRequest:${e}--Success`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.MowingRiskModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnGetReward)))
+        t = (t.s5n = e, await Net_1.Net.CallAsync(27572, t));
+        void 0 !== t && (t.Q4n !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 65, "请求失败，关卡奖励：RiskHarvestInstRewardRequest---" + t.Q4n); t.Q4n === Proto_ErrorCode.Proto_ErrRiskHarvestActivityNotOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MowingRiskActivityNotOpenForReward") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29859)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, `RequestRiskHarvestInstRewardRequest:${e}--Success`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.MowingRiskModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnGetReward)))
     }
     async RequestRiskHarvestScoreRewardRequest(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, "RequestRiskHarvestScoreRewardRequest:" + e);
         var t = Proto_RiskHarvestScoreRewardRequest.create();
-        t = (t.s5n = e, await Net_1.Net.CallAsync(23196, t));
-        void 0 !== t && (t.Q4n !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 65, "请求失败，积分奖励：RiskHarvestScoreRewardRequest---" + t.Q4n); t.Q4n === Proto_ErrorCode.Proto_ErrRiskHarvestActivityNotOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MowingRiskActivityNotOpenForReward") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22857)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, `RequestRiskHarvestScoreRewardRequest:${e}--Success`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.MowingRiskModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnGetReward)))
+        t = (t.s5n = e, await Net_1.Net.CallAsync(21426, t));
+        void 0 !== t && (t.Q4n !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 65, "请求失败，积分奖励：RiskHarvestScoreRewardRequest---" + t.Q4n); t.Q4n === Proto_ErrorCode.Proto_ErrRiskHarvestActivityNotOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MowingRiskActivityNotOpenForReward") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27124)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, `RequestRiskHarvestScoreRewardRequest:${e}--Success`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.MowingRiskModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnGetReward)))
     }
     async RequestRiskHarvestStarRewardRequest(e, t)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, "RequestRiskHarvestStarRewardRequest:" + e);
         var o = Proto_RiskHarvestStarRewardRequest.create();
-        t = (o.s5n = e; o.c5n = t, await Net_1.Net.CallAsync(24796, o));
-        void 0 !== t && (t.Q4n !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 44, "请求失败，阶段奖励：RequestRiskHarvestStarRewardRequest---" + t.Q4n); t.Q4n === Proto_ErrorCode.Proto_ErrRiskHarvestActivityNotOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MowingRiskActivityNotOpenForReward") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26615)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 44, `请求失败，阶段奖励：RequestRiskHarvestStarRewardRequest:${e}--Success`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.MowingRiskModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnGetReward)))
+        t = (o.s5n = e; o.c5n = t, await Net_1.Net.CallAsync(24832, o));
+        void 0 !== t && (t.Q4n !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 44, "请求失败，阶段奖励：RequestRiskHarvestStarRewardRequest---" + t.Q4n); t.Q4n === Proto_ErrorCode.Proto_ErrRiskHarvestActivityNotOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MowingRiskActivityNotOpenForReward") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22246)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 44, `请求失败，阶段奖励：RequestRiskHarvestStarRewardRequest:${e}--Success`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.MowingRiskModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnGetReward)))
     }
     async RequestRiskHarvestSettleRequest()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, "请求请求请求结算");
         var e = Proto_RiskHarvestSettleRequest.create();
-        e = await Net_1.Net.CallAsync(24653, e);
+        e = await Net_1.Net.CallAsync(18062, e);
         void 0 !== e && (e.Q4n !== Proto_ErrorCode.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 65, "请求失败，退出请求结算：RequestRiskHarvestSettleRequest---" + e.Q4n) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, "请求请求请求结算--Success"))
     }
     fVa(e)

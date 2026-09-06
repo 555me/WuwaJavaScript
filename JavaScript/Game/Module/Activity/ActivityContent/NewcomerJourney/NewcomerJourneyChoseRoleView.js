@@ -33,9 +33,9 @@ class NewcomerJourneyChoseRoleView extends UiViewBase_1.UiViewBase
             var i = new RoleSelectItem;
             return i.ToggleCallBack = this.sWt;
             i.CanToggleChange = this.Bpt;
-            i.OpenCallBack = this.PO0, i
+            i.OpenCallBack = this.WF0, i
         };
-        this.PO0 = () =>
+        this.WF0 = () =>
         {
             this.CloseMe()
         };

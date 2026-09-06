@@ -146,14 +146,14 @@ class UiModelUtil
     }
     static l51(e)
     {
-        var t = ModelUtil_1.ModelUtil.GetModelConfig(e).子网格体;
+        var t = ModelUtil_1.ModelUtil.GetModelConfig(e).UI用子网格体;
         if (t)
         {
             var a = t.Num();
             if (0 < a)
             {
                 var r = new Array(a);
-                for (let e = 0; e < a; e++) r[e] = t.Get(e).ToAssetPathName();
+                for (let e = 0; e < a; e++) r[e] = t.Get(e).SkeletalMesh.ToAssetPathName();
                 return r
             }
         }
@@ -191,7 +191,8 @@ class UiModelUtil
         return {
             ModelId: RoleUtils_1.RoleUtils.GetSkinOrnamentModelId(e, t),
             HideInUi: a.HideInUi,
-            OrnamentUiBuff: [...a.OrnamentUiBuff]
+            OrnamentUiBuff: [...a.OrnamentUiBuff],
+            EquipTags: [...a.UiModelEquipTags]
         }
     }
     static GetSkinWearingOrnamentContexts(e, t)

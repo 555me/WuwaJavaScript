@@ -23,17 +23,17 @@ let RoleAttributeComponent = class RoleAttributeComponent extends CharacterAttri
     * GetAllBoundsLocker(e)
     {
         for (const o of super.GetAllBoundsLocker(e)) yield o;
-        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(215);
+        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(218);
         if (t)
             for (const r of t.GetAllBoundsLocker(e)) yield r
     }* GetAllModifiers(e)
     {
         for (const o of super.GetAllModifiers(e)) yield o;
-        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(215);
+        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(218);
         if (t)
             for (const r of t.GetAllModifiers(e)) yield r
     }
 };
-RoleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], RoleAttributeComponent);
+RoleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(208)], RoleAttributeComponent);
 exports.RoleAttributeComponent = RoleAttributeComponent;
 //# sourceMappingURL=RoleAttributeComponent.js.map

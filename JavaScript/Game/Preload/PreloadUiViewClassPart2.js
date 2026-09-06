@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.FunctionView = exports.FriendView = exports.FriendSearchView = exports.FriendProcessView = exports.FriendBlackListView = exports.ObtainFragmentView = exports.MemoryFragmentMainView = exports.MemoryDetailView = exports.FragmentedCluesView = exports.ExploreMissionView = exports.ExploreDetailView = exports.ExploreLevelView = exports.ExploreLevelRewardView = exports.ExploreLevelPreviewView = exports.ExitSkillView = exports.EditFormationView = exports.EditBattleTeamView = exports.LoginDebugView = exports.ReviveView = exports.ReviveItemView = exports.CreateCharacterView = exports.CookSuccessView = exports.CookRootView = exports.CookRoleView = exports.CookPopView = exports.CookLevelView = exports.ConfirmBoxView = exports.CommunicateView = exports.CommonSuccessView = exports.RoleAttributeDetailView = exports.ItemSelectView = exports.CommonSingleInputView = exports.CommonMultiInputView = exports.SortView = exports.VisionFilterView = exports.FilterView = exports.ComboTeachingView = exports.SelectedFriendChatView = exports.QuickChatView = exports.ChatView = exports.ChatOption = exports.ChatExpressionView = exports.CdKeyInputView = exports.CalabashUpgradeSuccessView = exports.CalabashUnlockItemView = exports.VisionRecoveryResultView = exports.CalabashRootView = exports.UseBuffItemView = exports.BattleUiSetView = exports.BattleFloatTipsView = void 0;
-exports.HelpView = exports.WeaponHandBookView = exports.PhantomHandBookView = exports.MonsterHandBookView = exports.ItemHandBookView = exports.HandBookRoleView = exports.HandBookQuestView = exports.HandBookQuestPlotView = exports.HandBookPhotoView = exports.HandBookEntranceView = exports.GeographyHandBookView = exports.ChipHandBookView = exports.AnimalHandBookView = exports.GuideTutorialView = exports.GuideTutorialTipsView = exports.GuideTipsView = exports.GuideFocusView = exports.RoguelikeRoomFloatTips = exports.RemainStarWarningFloatTips = exports.PrepareCountdownFloatTips = exports.EventConditionFloatTips = exports.DungeonClearanceFloatTips = exports.DungeonAutoExitFloatTips = exports.DelegateCompletionFloatTips = exports.DailyTaskEndFloatTips = exports.CountDownFloatTips = exports.ComboTeachingFloatTips = exports.ChapterDivideFloatTips = exports.ChallengeSuccessFloatTips = exports.ChallengeFailedFloatTips = exports.ChallengeAchieveFloatTips = exports.AdditionalTasksFloatTips = exports.GenericPromptView = exports.QuestRewardView = exports.QuestFailRangeTipsView = exports.PingView = exports.GachaScanView = exports.GachaResultView = exports.GachaSelectionView = exports.GachaMainView = exports.DrawMainViewNew = exports.FunctionOpenView = void 0;
+exports.FunctionOpenView = exports.FunctionView = exports.FriendView = exports.FriendSearchView = exports.FriendProcessView = exports.FriendBlackListView = exports.ObtainFragmentView = exports.MemoryFragmentMainView = exports.MemoryDetailView = exports.FragmentedCluesView = exports.Formation2D = exports.BattleTeam2D = exports.ExploreMissionView = exports.ExploreDetailView = exports.ExploreLevelView = exports.ExploreLevelRewardView = exports.ExploreLevelPreviewView = exports.LoginDebugView = exports.ReviveView = exports.ReviveItemView = exports.CreateCharacterView = exports.CookSuccessView = exports.CookRootView = exports.CookRoleView = exports.CookPopView = exports.CookLevelView = exports.ConfirmBoxView = exports.CommunicateView = exports.CommonSuccessView = exports.RoleAttributeDetailView = exports.ItemSelectView = exports.CommonSingleInputView = exports.CommonMultiInputView = exports.SortView = exports.VisionFilterView = exports.FilterView = exports.ComboTeachingView = exports.SelectedFriendChatView = exports.QuickChatView = exports.ChatView = exports.ChatOption = exports.ChatExpressionView = exports.CdKeyInputView = exports.CalabashUpgradeSuccessView = exports.CalabashUnlockItemView = exports.VisionRecoveryResultView = exports.CalabashRootView = exports.UseBuffItemView = exports.BattleUiSetView = exports.BattleFloatTipsView = void 0;
+exports.HelpView = exports.WeaponHandBookView = exports.PhantomHandBookView = exports.MonsterHandBookView = exports.ItemHandBookView = exports.HandBookRoleView = exports.HandBookQuestView = exports.HandBookQuestPlotView = exports.HandBookPhotoView = exports.HandBookEntranceView = exports.GeographyHandBookView = exports.ChipHandBookView = exports.AnimalHandBookView = exports.GuideTutorialView = exports.GuideTutorialTipsView = exports.GuideTipsView = exports.GuideFocusView = exports.RoguelikeRoomFloatTips = exports.RemainStarWarningFloatTips = exports.PrepareCountdownFloatTips = exports.EventConditionFloatTips = exports.DungeonClearanceFloatTips = exports.DungeonAutoExitFloatTips = exports.DelegateCompletionFloatTips = exports.DailyTaskEndFloatTips = exports.CountDownFloatTips = exports.ComboTeachingFloatTips = exports.ChapterDivideFloatTips = exports.ChallengeSuccessFloatTips = exports.ChallengeFailedFloatTips = exports.ChallengeAchieveFloatTips = exports.AdditionalTasksFloatTips = exports.GenericPromptView = exports.QuestRewardView = exports.QuestFailRangeTipsView = exports.PingView = exports.GachaScanView = exports.GachaResultView = exports.GachaSelectionView = exports.GachaMainView = exports.DrawMainViewNew = void 0;
 var BattleFloatTipsView_1 = require("../Module/BattleUi/Views/Tips/BattleFloatTipsView");
 BattleUiSetView_1 = (Object.defineProperty(exports, "BattleFloatTipsView",
 {
@@ -262,36 +262,12 @@ LoginDebugView_1 = (Object.defineProperty(exports, "ReviveView",
         return ReviveView_1.ReviveView
     }
 }), require("../Module/Debug/View/LoginDebugView"));
-EditBattleTeamView_1 = (Object.defineProperty(exports, "LoginDebugView",
+ExploreLevelPreviewView_1 = (Object.defineProperty(exports, "LoginDebugView",
 {
     enumerable: !0,
     get: function ()
     {
         return LoginDebugView_1.LoginDebugView
-    }
-}), require("../Module/EditBattleTeam/View/EditBattleTeamView"));
-EditFormationView_1 = (Object.defineProperty(exports, "EditBattleTeamView",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return EditBattleTeamView_1.EditBattleTeamView
-    }
-}), require("../Module/EditFormation/View/EditFormationView"));
-ExitSkillView_1 = (Object.defineProperty(exports, "EditFormationView",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return EditFormationView_1.EditFormationView
-    }
-}), require("../Module/EditFormation/View/ExitSkill/ExitSkillView"));
-ExploreLevelPreviewView_1 = (Object.defineProperty(exports, "ExitSkillView",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return ExitSkillView_1.ExitSkillView
     }
 }), require("../Module/ExploreLevel/View/ExploreLevelPreviewView"));
 ExploreLevelRewardView_1 = (Object.defineProperty(exports, "ExploreLevelPreviewView",
@@ -326,12 +302,28 @@ ExploreMissionView_1 = (Object.defineProperty(exports, "ExploreDetailView",
         return ExploreDetailView_1.ExploreDetailView
     }
 }), require("../Module/ExploreProgress/View/ExploreMissionView"));
-FragmentedCluesView_1 = (Object.defineProperty(exports, "ExploreMissionView",
+BattleTeam2D_1 = (Object.defineProperty(exports, "ExploreMissionView",
 {
     enumerable: !0,
     get: function ()
     {
         return ExploreMissionView_1.ExploreMissionView
+    }
+}), require("../Module/Formation/View/BattleTeam2D"));
+Formation2D_1 = (Object.defineProperty(exports, "BattleTeam2D",
+{
+    enumerable: !0,
+    get: function ()
+    {
+        return BattleTeam2D_1.BattleTeam2D
+    }
+}), require("../Module/Formation/View/Formation2D"));
+FragmentedCluesView_1 = (Object.defineProperty(exports, "Formation2D",
+{
+    enumerable: !0,
+    get: function ()
+    {
+        return Formation2D_1.Formation2D
     }
 }), require("../Module/FragmentMemory/FragmentedCluesView"));
 MemoryDetailView_1 = (Object.defineProperty(exports, "FragmentedCluesView",

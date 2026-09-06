@@ -96,7 +96,11 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         for (const t of this.j4e.values()) TimerSystem_1.RealTimeTimerSystem.Remove(t);
         return this.j4e.clear();
-        this.H4e.clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.OnLanguageChange), !0
+        this.H4e.clear();
+        this.h3e.forEach(t =>
+        {
+            t.UnRegisterEvents()
+        }), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.OnLanguageChange), !0
     }
     InitCache()
     {
@@ -199,19 +203,19 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053)
     }
-    rCy()
+    L$y()
     {
-        var t = this.oCy();
+        var t = this.b$y();
         return !!t && !t.IsAllSignRewardReceived()
     }
-    oCy()
+    b$y()
     {
         var t = this.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_Sign);
         if (t?.length)
             for (const e of t)
                 if (3 === ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig.GetActivitySignById(e.Id)?.Type && e.CheckIfInOpenTime()) return e
     }
-    irv(t, e)
+    usv(t, e)
     {
         for (const i of t)
             if (!i.IsLineType && void 0 !== i.Id && i.Activities?.some(t => t.LocalConfig?.FilterTabType === e)) return i.Id
@@ -220,8 +224,8 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         if (t?.length)
         {
-            var e = this.rCy() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
-            e = this.irv(t, e);
+            var e = this.L$y() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
+            e = this.usv(t, e);
             if (void 0 !== e) return e;
             for (const i of t)
                 if (!i.IsLineType) return i.Id
@@ -266,7 +270,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         return (t = t.filter(t => !t.IsHiddenByConfig())).forEach(t =>
         {
             t.UpdateImportantBubble()
-        }), t.sort(ActivityModel.SortFunc)
+        }), ActivityModel.SortActivityList(t), t
     }
     IsHasShowingRecommendRecActivity()
     {
@@ -295,7 +299,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         if (this.K4e.clear(); this.Q4e.clear(); this.h3e.forEach((t, e) =>
             {
                 var i = t.CheckIfInShowTime();
-                this.W4e.has(t.Id) && !i ? (this.K4e.add(t.Id); this.W4e.delete(t.Id)) : !this.W4e.has(t.Id) && i && (this.Q4e.add(t.Id); this.W4e.set(t.Id, t))
+                this.W4e.has(t.Id) && !i ? (t.UnRegisterEvents(); this.K4e.add(t.Id); this.W4e.delete(t.Id)) : !this.W4e.has(t.Id) && i && (this.Q4e.add(t.Id); this.W4e.set(t.Id, t))
             }), 0 < this.K4e.size && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityClose; this.K4e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityUpdate)), 0 < this.Q4e.size && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityOpen; this.Q4e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityUpdate)), Info_1.Info.IsPlayInEditor)
         {
             const e = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTypeStringMap();
@@ -324,6 +328,11 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         t = this.GetActivityById(t);
         return this.V4e.GetCacheData(t, e, i, r, n)
+    }
+    static SortActivityList(t)
+    {
+        for (const e of t) e.CacheSortSinkState();
+        t.sort(ActivityModel.SortFunc)
     }
     GetActivityRedDotState(t)
     {
@@ -357,9 +366,26 @@ class ActivityModel extends ModelBase_1.ModelBase
     SendActivityViewJumpClickLogData(t)
     {
         var e = new LogReportDefine_1.ActivityViewJumpClickLogData;
-        e.i_activity_id = t.Id;
-        e.i_activity_type = t.Type;
-        e.i_unlock = t.IsUnLock() ? 1 : 0, LogReportController_1.LogReportController.LogReport(e)
+        t = (e.i_activity_id = t.Id; e.i_activity_type = t.Type; t.GetActivityOpenStatus());
+        switch (t)
+        {
+            case 0:
+                e.i_unlock = 1;
+                e.i_scene = 3;
+                break;
+            case 1:
+                e.i_unlock = 1;
+                e.i_scene = 2;
+                break;
+            case 2:
+                e.i_unlock = 3;
+                e.i_scene = 1;
+                break;
+            case 3:
+                e.i_unlock = 2;
+                e.i_scene = 3
+        }
+        LogReportController_1.LogReportController.LogReport(e)
     }
     SendActivityLockConditionLogData(t)
     {
@@ -500,7 +526,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     }
 }(exports.ActivityModel = ActivityModel).SortFunc = (t, e) =>
 {
-    if (t.FinishSinkState !== e.FinishSinkState) return t.FinishSinkState ? 1 : -1;
+    if (t.SortSinkStateCached !== e.SortSinkStateCached) return t.SortSinkStateCached ? 1 : -1;
     if (t.IsShowImportantBubble !== e.IsShowImportantBubble) return t.IsShowImportantBubble ? -1 : 1;
     if (t.IsShowImportantBubble && e.IsShowImportantBubble)
     {

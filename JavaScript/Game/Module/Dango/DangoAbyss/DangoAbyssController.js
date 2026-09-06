@@ -47,19 +47,19 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
 {
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, DangoAbyssController.sZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssDangoSelect, DangoAbyssController.X2c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm, DangoAbyssController.Ja1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, DangoAbyssController.p5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, DangoAbyssController.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowBadDangoTip, DangoAbyssController.gy1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssFirstRoomEnter, DangoAbyssController.PreloadRoomMonsterEntitiesOnEnter)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBattleRoleSlot, DangoAbyssController.sZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssDangoSelect, DangoAbyssController.X2c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm, DangoAbyssController.Ja1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, DangoAbyssController.p5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, DangoAbyssController.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowBadDangoTip, DangoAbyssController.gy1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssFirstRoomEnter, DangoAbyssController.PreloadRoomMonsterEntitiesOnEnter)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, DangoAbyssController.sZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoSelect, DangoAbyssController.X2c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm, DangoAbyssController.Ja1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, DangoAbyssController.p5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, DangoAbyssController.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowBadDangoTip, DangoAbyssController.gy1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssFirstRoomEnter, DangoAbyssController.PreloadRoomMonsterEntitiesOnEnter)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBattleRoleSlot, DangoAbyssController.sZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoSelect, DangoAbyssController.X2c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm, DangoAbyssController.Ja1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, DangoAbyssController.p5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, DangoAbyssController.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowBadDangoTip, DangoAbyssController.gy1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssFirstRoomEnter, DangoAbyssController.PreloadRoomMonsterEntitiesOnEnter)
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22769; this.Vvc), Net_1.Net.Register(15707; this.jvc), Net_1.Net.Register(17164; this.Hvc), Net_1.Net.Register(27866; this.$vc), Net_1.Net.Register(24309; this.Wvc), Net_1.Net.Register(26165; this.gvc)
+        Net_1.Net.Register(19107; this.Vvc), Net_1.Net.Register(19560; this.jvc), Net_1.Net.Register(18887; this.Hvc), Net_1.Net.Register(17176; this.$vc), Net_1.Net.Register(24255; this.Wvc), Net_1.Net.Register(19331; this.gvc)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22769), Net_1.Net.UnRegister(15707), Net_1.Net.UnRegister(17164), Net_1.Net.UnRegister(27866), Net_1.Net.UnRegister(24309), Net_1.Net.UnRegister(26165)
+        Net_1.Net.UnRegister(19107), Net_1.Net.UnRegister(19560), Net_1.Net.UnRegister(18887), Net_1.Net.UnRegister(17176), Net_1.Net.UnRegister(24255), Net_1.Net.UnRegister(19331)
     }
     static OpenAbyssSelectViewByActivityId(e)
     {
@@ -230,7 +230,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static async Qvc(e)
     {
         var n = Protocol_1.Aki.Protocol.v0c.create();
-        e = (n.Vy_ = e, await Net_1.Net.CallAsync(20474, n));
+        e = (n.Vy_ = e, await Net_1.Net.CallAsync(20543, n));
         e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "团子深渊进入下个房间失败")
     }
     static UWa(n)
@@ -286,28 +286,28 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static AbyssLikePlayer(e)
     {
         var n = new Protocol_1.Aki.Protocol.f0c;
-        n.W5n = e, Net_1.Net.Call(20914, n; e =>
+        n.W5n = e, Net_1.Net.Call(16399, n; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28766)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17535)
         })
     }
     static async RequestAbyssRankList(e)
     {
         var n = new Protocol_1.Aki.Protocol.A0c;
-        e = (n.s5n = e, await Net_1.Net.CallAsync(29247, n));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAbyssRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27060), ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallegenRankUpdate(e))
+        e = (n.s5n = e, await Net_1.Net.CallAsync(26103, n));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAbyssRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21709), ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallegenRankUpdate(e))
     }
     static async RequestAbyssSelfRank(e)
     {
         var n = new Protocol_1.Aki.Protocol.B0c;
-        e = (n.s5n = e, await Net_1.Net.CallAsync(27982, n));
+        e = (n.s5n = e, await Net_1.Net.CallAsync(19384, n));
         ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallengeSelfRankUpdate(e)
     }
     static async RequestSetAbyssShowName(e, n)
     {
         var t = new Protocol_1.Aki.Protocol.x0c;
-        t = (t.e8n = e; t.lnc = n, await Net_1.Net.CallAsync(27999, t));
-        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15149), !1) : (ModelManager_1.ModelManager.DangoAbyssModel.OnAnonymousNameStateChange(e, n), !0))
+        t = (t.e8n = e; t.lnc = n, await Net_1.Net.CallAsync(28814, t));
+        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 16143), !1) : (ModelManager_1.ModelManager.DangoAbyssModel.OnAnonymousNameStateChange(e, n), !0))
     }
     static StartAbyssChallenge(e)
     {
@@ -323,7 +323,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static nwc()
     {
         var e;
-        33 === ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig.InstSubType && ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch() && (e = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo(), ModelManager_1.ModelManager.DangoAbyssModel.RefreshOwnerListByMatchTeamInfo(e))
+        33 === ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig().InstSubType && ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch() && (e = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo(), ModelManager_1.ModelManager.DangoAbyssModel.RefreshOwnerListByMatchTeamInfo(e))
     }
     static InitAbyssDangoObserver(e)
     {
@@ -356,17 +356,17 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static RequestQuitChallenge()
     {
         var e = new Protocol_1.Aki.Protocol.u0c;
-        Net_1.Net.Call(17695, e; e =>
+        Net_1.Net.Call(15291, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26832)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15723)
         })
     }
     static RequestChallengeUnlock(e)
     {
         var n = new Protocol_1.Aki.Protocol._0c;
-        n.e8n = e, Net_1.Net.Call(17441, n; e =>
+        n.e8n = e, Net_1.Net.Call(21327, n; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19789)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20260)
         })
     }
 }
@@ -496,8 +496,8 @@ DangoAbyssController.p5a = () =>
 };
 DangoAbyssController.X2c = n =>
 {
-    var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
-    e && 33 === e.InstSubType && (ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch() ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchChangeRoleRequest(ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0]).then(e =>
+    var e = ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig();
+    e && 33 === e.InstSubType && (ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch() ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchChangeRoleRequest(ModelManager_1.ModelManager.BattleTeamModel.OwnRoleConfigIdList[0]).then(e =>
     {
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshFormationDango, n)
     }) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshFormationDango, n))
@@ -505,7 +505,7 @@ DangoAbyssController.X2c = n =>
 DangoAbyssController.sZs = e =>
 {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 28, "当队伍选人变化时", ["Reason", e]);
-    e = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
+    e = ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig();
     e && 33 === e.InstSubType && ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch() && _a.nwc()
 };
 DangoAbyssController.gvc = e =>

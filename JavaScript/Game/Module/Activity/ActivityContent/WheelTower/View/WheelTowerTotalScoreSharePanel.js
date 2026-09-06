@@ -19,7 +19,7 @@ class WheelTowerTotalScoreSharePanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.TeamScrollLayout = void 0;
-        this.FGv = void 0;
+        this.hjv = void 0;
         this.Grf = () =>
         {
             return new WheelTowerShareTeamItem_1.WheelTowerShareTeamItem
@@ -31,16 +31,16 @@ class WheelTowerTotalScoreSharePanel extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.TeamScrollLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7); this.Grf), await this.jGv()
+        this.TeamScrollLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7); this.Grf), await this.cjv()
     }
-    async jGv()
+    async cjv()
     {
         var e = (ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId()))?.BossBgPrefab;
-        e && (this.FGv = new WheelTowerSeasonMedalView_1.WheelTowerSeasonBgItem, await this.FGv.CreateThenShowByPathAsync(e; this.GetItem(0)))
+        e && (this.hjv = new WheelTowerSeasonMedalView_1.WheelTowerSeasonBgItem, await this.hjv.CreateThenShowByPathAsync(e; this.GetItem(0)))
     }
     OnStart()
     {
-        this.FGv?.GetSequencePlayer().PlaySequence("Start");
+        this.hjv?.GetSequencePlayer().PlaySequence("Start");
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound(),
             [a, r] = ModelManager_1.ModelManager.WheelTowerModel.GetBossProgress(e);
         e = ModelManager_1.ModelManager.WheelTowerModel.GetBossInfoByRound(e);
@@ -54,7 +54,7 @@ class WheelTowerTotalScoreSharePanel extends UiPanelBase_1.UiPanelBase
     }
     OnFinishShow()
     {
-        this.FGv?.StopAllTweenAndSpine()
+        this.hjv?.StopAllTweenAndSpine()
     }
     GetBlurOverrideActor()
     {

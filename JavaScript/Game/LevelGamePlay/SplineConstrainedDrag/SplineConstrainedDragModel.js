@@ -15,7 +15,7 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.ptv = !1;
+        this.Zrv = !1;
         this.l4p = new Map;
         this.um0 = void 0;
         this.cm0 = 0;
@@ -23,11 +23,11 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
         this.mm0 = void 0;
         this.gm0 = 0;
         this.fm0 = 0;
-        this.Ycv = !1;
-        this.Stv = void 0;
-        this.Mtv = void 0;
-        this.RCv = void 0;
-        this.z$0 = 0;
+        this.WCv = !1;
+        this.iov = void 0;
+        this.rov = void 0;
+        this.kSv = void 0;
+        this.vW0 = 0;
         this.KuroHitResult = new UE.KuroHitResult;
         this.TempPointerPosition = Vector_1.Vector.Create();
         this.TempBeginScreenPosition = Vector_1.Vector.Create();
@@ -35,7 +35,7 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
         this.TempPointerScreenDelta = Vector_1.Vector.Create();
         this.TempGamepadScreenDelta = Vector_1.Vector.Create();
         this.TempActorScreenPos2D = new UE.Vector2D;
-        this.FZv = !1
+        this.YSy = !1
     }
     OnInit()
     {
@@ -51,24 +51,24 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
         this.mm0 = void 0;
         this.gm0 = 0;
         this.fm0 = 0;
-        this.Ycv = !1;
-        this.Stv = void 0;
-        this.Mtv = void 0;
-        this.RCv = void 0;
+        this.WCv = !1;
+        this.iov = void 0;
+        this.rov = void 0;
+        this.kSv = void 0;
         this.LastPointerPosition.Reset();
-        this.ptv = !1, 0 < this.z$0 && (this.z$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !(this.FZv = !1)
+        this.Zrv = !1, 0 < this.vW0 && (this.vW0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !(this.YSy = !1)
     }
     GetDragActorPlayActive()
     {
-        return this.ptv
+        return this.Zrv
     }
     SetDragActorPlayActive(t)
     {
-        this.ptv !== t && (this.ptv = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayActivationChanged, t))
+        this.Zrv !== t && (this.Zrv = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayActivationChanged, t))
     }
     BroadcastDragActorPlayConditionRecheck()
     {
-        this.ptv && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayConditionRecheck)
+        this.Zrv && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayConditionRecheck)
     }
     RegisterKuroSplineConstrainedDrag(t, e)
     {
@@ -135,27 +135,27 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
     }
     GetTitleTid()
     {
-        return this.Stv
+        return this.iov
     }
     GetDescTid()
     {
-        return this.Mtv
+        return this.rov
     }
     SetTitleTid(t)
     {
-        this.Stv = t
+        this.iov = t
     }
     SetDescTid(t)
     {
-        this.Mtv = t
+        this.rov = t
     }
     GetHintTid()
     {
-        return this.RCv
+        return this.kSv
     }
     SetHintTid(t)
     {
-        this.RCv = t
+        this.kSv = t
     }
     GetGamepadAxisX()
     {
@@ -175,28 +175,28 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
     }
     GetGamepadDragPaused()
     {
-        return this.Ycv
+        return this.WCv
     }
     SetGamepadDragPaused(t)
     {
-        this.Ycv = t
+        this.WCv = t
     }
     AcquireForbidEvalDisable()
     {
-        this.z$0++;
-        1 === this.z$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0")
+        this.vW0++;
+        1 === this.vW0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0")
     }
     ReleaseForbidEvalDisable()
     {
-        this.z$0 <= 0 || (this.z$0--; 0 === this.z$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
+        this.vW0 <= 0 || (this.vW0--; 0 === this.vW0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
     }
     SetDisableExit(t)
     {
-        this.FZv = t
+        this.YSy = t
     }
     GetDisableExit()
     {
-        return this.FZv
+        return this.YSy
     }
 }
 exports.SplineConstrainedDragModel = SplineConstrainedDragModel;

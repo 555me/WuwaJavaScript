@@ -25,53 +25,53 @@ class RoverlikeTalentNodeData
 {
     constructor(t)
     {
-        this.Myv = [];
+        this.gRv = [];
         this.dcg = !0;
-        this.Eyv = 0;
-        this.Uqv = !1;
-        this.Dqv = 0;
+        this.fRv = 0;
+        this.M$v = !1;
+        this.E$v = 0;
         this.SetNodeToggleState = void 0;
-        this.Myv = t
+        this.gRv = t
     }
     get LevelConfigs()
     {
-        return this.Myv
+        return this.gRv
     }
     get HeadConfig()
     {
-        return this.Myv[0]
+        return this.gRv[0]
     }
     get MaxLevel()
     {
-        return this.Myv.length
+        return this.gRv.length
     }
     get CurLevel()
     {
-        return this.Eyv
+        return this.fRv
     }
     set CurLevel(t)
     {
-        t < 0 ? this.Eyv = 0 : t > this.MaxLevel ? this.Eyv = this.MaxLevel : this.Eyv = t
+        t < 0 ? this.fRv = 0 : t > this.MaxLevel ? this.fRv = this.MaxLevel : this.fRv = t
     }
     get IsUnLock()
     {
-        return this.Uqv
+        return this.M$v
     }
     get IsServerUnlocked()
     {
-        return this.Uqv
+        return this.M$v
     }
     set IsServerUnlocked(t)
     {
-        this.Uqv = t
+        this.M$v = t
     }
     get ActiveLevel()
     {
-        return this.Dqv
+        return this.E$v
     }
     set ActiveLevel(t)
     {
-        this.Dqv = Math.max(0, t)
+        this.E$v = Math.max(0, t)
     }
     get Row()
     {
@@ -87,7 +87,7 @@ class RoverlikeTalentNodeData
     }
     get IsMaxLevel()
     {
-        return this.Eyv >= this.MaxLevel
+        return this.fRv >= this.MaxLevel
     }
     set IsFinishPreCondition(t)
     {
@@ -99,11 +99,11 @@ class RoverlikeTalentNodeData
     }
     get CurrentLevelConfig()
     {
-        if (this.IsUnLock) return this.Myv[this.Eyv - 1]
+        if (this.IsUnLock) return this.gRv[this.fRv - 1]
     }
     get NextLevelConfig()
     {
-        if (!this.IsMaxLevel) return this.Myv[this.Eyv]
+        if (!this.IsMaxLevel) return this.gRv[this.fRv]
     }
     get NextLevelCost()
     {
@@ -148,15 +148,15 @@ class RoverlikeTalentTreeData
         this.NodeRowMap = new Map;
         this.RowDataList = [];
         this.LineActiveMap = [];
-        this.tly = new Set;
-        this.ily = new Set;
-        this.Iyv = !1
+        this.CBy = new Set;
+        this.pBy = new Set;
+        this.CRv = !1
     }
     static IsSameNode(t, e)
     {
         return t.Row === e.Row && t.Column === e.Column
     }
-    static Tyv(t)
+    static pRv(t)
     {
         return 1e4 * t.Column + t.Row
     }
@@ -164,10 +164,10 @@ class RoverlikeTalentTreeData
     {
         this.ActivityId = t;
         this.TalentPointItemId = e;
-        this.Iyv || (this.Ryv(); this.Iyv = !0);
-        this.UpdateTalentStateByServer(i.oPv ?? [], i.P_v ?? [], !0)
+        this.CRv || (this.vRv(); this.CRv = !0);
+        this.UpdateTalentStateByServer(i.KGv ?? [], i.ogv ?? [], !0)
     }
-    Ryv()
+    vRv()
     {
         this.NodeIdMap.clear();
         this.NodeList.length = 0;
@@ -183,7 +183,7 @@ class RoverlikeTalentTreeData
             i = [];
             for (const h of t)
             {
-                var s = RoverlikeTalentTreeData.Tyv(h);
+                var s = RoverlikeTalentTreeData.pRv(h);
                 let t = e.get(s);
                 t || (t = [], e.set(s, t), i.push(s)), t.push(h)
             }
@@ -206,11 +206,11 @@ class RoverlikeTalentTreeData
                 return e.sort((t, e) => t.HeadConfig.Row - e.HeadConfig.Row), e
             });
             this.NodeList.sort((t, e) => t.HeadConfig.Column !== e.HeadConfig.Column ? t.HeadConfig.Column - e.HeadConfig.Column : t.HeadConfig.Row - e.HeadConfig.Row);
-            this.xqv();
+            this.I$v();
             this.RefreshLineActiveMap()
         }
     }
-    xqv()
+    I$v()
     {
         this.NodeRowMap.clear();
         this.RowDataList.length = 0;
@@ -237,21 +237,21 @@ class RoverlikeTalentTreeData
     GetNodeData(t)
     {
         var e = this.NodeIdMap.get(t);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "获取RoverlikeTalentNodeData失败", ["Id", t]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, "获取RoverlikeTalentNodeData失败", ["Id", t]), e
     }
     GetDefaultSelectNode()
     {
         let t = void 0;
         e = void 0;
         i = void 0;
-        for (const s of this.NodeList) s.IsMaxLevel || (s.IsServerUnlocked ? (this.ESy(e, s) && (e = s); this.IsTalentCanUnlock(s) && this.ESy(t, s) && (t = s)) : this.ISy(i, s) && (i = s));
+        for (const s of this.NodeList) s.IsMaxLevel || (s.IsServerUnlocked ? (this.PdS(e, s) && (e = s); this.IsTalentCanUnlock(s) && this.PdS(t, s) && (t = s)) : this.AdS(i, s) && (i = s));
         return t ?? e ?? i ?? (0 < this.NodeList.length ? this.NodeList[this.NodeList.length - 1] : void 0)
     }
-    ESy(t, e)
+    PdS(t, e)
     {
         return !t || (e.Row !== t.Row ? e.Row > t.Row : e.Index < t.Index)
     }
-    ISy(t, e)
+    AdS(t, e)
     {
         return !t || (e.Row !== t.Row ? e.Row < t.Row : e.Index < t.Index)
     }
@@ -265,29 +265,29 @@ class RoverlikeTalentTreeData
     }
     UpdateTalentStateByServer(t, e; i = !1)
     {
-        this.rly(t, e);
-        this.oly();
+        this.vBy(t, e);
+        this.yBy();
         this.RefreshLineActiveMap(), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
     }
     UpdateUnlockTalentIds(t; e = !0)
     {
-        this.rly([], t);
-        this.oly(), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
+        this.vBy([], t);
+        this.yBy(), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
     }
-    rly(t, e)
+    vBy(t, e)
     {
-        for (const i of t) this.tly.add(i);
-        this.ily.add(i);
-        for (const s of e) this.ily.add(s)
+        for (const i of t) this.CBy.add(i);
+        this.pBy.add(i);
+        for (const s of e) this.pBy.add(s)
     }
-    oly()
+    yBy()
     {
         for (const i of this.NodeIdMap.values())
         {
             let t = 0;
             e = !1;
-            for (const s of i.LevelConfigs) this.tly.has(s.Id) && (t += 1);
-            this.ily.has(s.Id) && (e = !0);
+            for (const s of i.LevelConfigs) this.CBy.has(s.Id) && (t += 1);
+            this.pBy.has(s.Id) && (e = !0);
             i.CurLevel = t;
             i.ActiveLevel = t;
             i.IsServerUnlocked = e;
@@ -335,9 +335,9 @@ class RoverlikeTalentTreeData
     {
         var e;
         t = this.NodeIdMap.get(t);
-        return !(!t || t.IsMaxLevel || (0 < (e = t.NextLevelId) && (this.tly.add(e); this.ily.add(e)), t.CurLevel += 1; t.IsServerUnlocked = !0; this.RefreshLineActiveMap(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId), 0))
+        return !(!t || t.IsMaxLevel || (0 < (e = t.NextLevelId) && (this.CBy.add(e); this.pBy.add(e)), t.CurLevel += 1; t.IsServerUnlocked = !0; this.RefreshLineActiveMap(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId), 0))
     }
-    Bqv(t)
+    T$v(t)
     {
         var e = [];
         for (const s of t.HeadConfig.PostId)
@@ -368,7 +368,7 @@ class RoverlikeTalentTreeData
             t.clear()
         });
         for (const n of this.NodeList)
-            for (const h of this.Bqv(n))
+            for (const h of this.T$v(n))
             {
                 var t, e;
                 i = h.Row <= n.Row ? h : n;

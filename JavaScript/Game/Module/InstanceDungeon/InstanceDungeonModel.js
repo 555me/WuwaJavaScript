@@ -319,10 +319,10 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     get FormationAverageRoleLevel()
     {
         let t = 0;
-        var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData;
+        var e = ModelManager_1.ModelManager.BattleTeamModel.GetAllSlots();
         if (!e) return 0;
         let r = 0;
-        for (const a of e) a.GetRoleData && (t += a.GetRoleData?.Level ?? 0, r++);
+        for (const a of e) a.RoleData && (t += a.RoleData?.Level ?? 0, r++);
         return r ? t /= r : 0
     }
     CheckPrewarFormationAverageLowLevel(t)
@@ -330,7 +330,7 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t).FightFormationId;
         if (e)
         {
-            e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
+            e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e);
             if (0 < e.AutoRole.length && 0 < e.TrialRole.length) return !1
         }
         var e = this.FormationAverageRoleLevel,

@@ -326,7 +326,8 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
     gxr()
     {
         this.dxr.IsBinding = !1;
-        this.dxr.Camera.CameraComponent.bConstrainAspectRatio = !1;
+        var t = this.dxr.Camera;
+        t?.IsValid() && (t.CameraComponent.bConstrainAspectRatio = !1);
         this.dxr.Type = 3;
         this.dxr.IsKeepUi = !0;
         this.dxr.CanAcceptInput = !1;

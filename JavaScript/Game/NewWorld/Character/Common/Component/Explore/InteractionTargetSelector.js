@@ -127,7 +127,7 @@ class InteractionTargetSelector
     o1h(t)
     {
         var e;
-        return !!t.Valid && !(t.IsHookDisabled || (e = t.Entity.GetComponent(148), t.DisableInBornState && e?.IsInState(0)) || e?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
+        return !!t.Valid && !(t.IsHookDisabled || (e = t.Entity.GetComponent(150), t.DisableInBornState && e?.IsInState(0)) || e?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
     }
     QFg(t)
     {

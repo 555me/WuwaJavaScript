@@ -1262,7 +1262,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
         this.mXr = !0;
         var t = Protocol_1.Aki.Protocol.kes.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo);
-        t.JWn = !0, Net_1.Net.Call(15482, t, () =>
+        t.JWn = !0, Net_1.Net.Call(26606, t, () =>
         {})
     }
     IsRealMonster()

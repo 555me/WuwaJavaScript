@@ -23,6 +23,7 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 ServerStorageUtil_1 = require("../../../ServerStorage/ServerStorageUtil");
 AttributeDefine_1 = require("../../Attribute/AttributeDefine");
 CommonComponentDefine_1 = require("../../Common/CommonComponentDefine");
+PhantomStackUtil_1 = require("../../Inventory/PhantomStackUtil");
 RoleLevelUpSuccessController_1 = require("../../RoleUi/RoleLevel/RoleLevelUpSuccessController");
 AttrListScrollData_1 = require("../../RoleUi/View/ViewData/AttrListScrollData");
 UiCameraPostEffectComponent_1 = require("../../UiCamera/UiCameraComponent/UiCameraPostEffectComponent");
@@ -205,9 +206,8 @@ class PhantomBattleModel extends ModelBase_1.ModelBase
     }
     UpdatePhantomBattleData(t)
     {
-        this.RemovePhantomBattleData(t.b9n);
-        var e = new PhantomBattleData_1.PhantomBattleData;
-        return e.SetData(t);
+        var e;
+        if (this.RemovePhantomBattleData(t.b9n), !PhantomStackUtil_1.PhantomStackUtil.IsUpdateInfoRemoved(t)) return (e = new PhantomBattleData_1.PhantomBattleData).SetData(t);
         this.a6i.set(t.b9n, e);
         this.l6i = !0, e
     }

@@ -21,7 +21,7 @@ class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase
         this.OnClickGoBtn = void 0;
         this.OnBuffClick = void 0;
         this.e_c = void 0;
-        this.Hev = new Map;
+        this.Irv = new Map;
         this.xDo = () =>
         {
             var e = new BuffItem;
@@ -31,7 +31,7 @@ class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase
                 this.OnBuffClick?.(e)
             }, e
         };
-        this.f60 = () =>
+        this.p60 = () =>
         {
             this.OnClickGoBtn?.()
         }
@@ -39,14 +39,14 @@ class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase
     SetLevelId(e)
     {
         e = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e);
-        this.Hev = e ? e.MonstMaxLifeAddRatio : new Map;
-        this.Hev.size <= 0 && this.GetItem(9)?.SetUIActive(!1)
+        this.Irv = e ? e.MonstMaxLifeAddRatio : new Map;
+        this.Irv.size <= 0 && this.GetItem(9)?.SetUIActive(!1)
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIArtText], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIItem], [10, UE.UIText]];
         this.BtnBindInfo = [[8;
-this.f60]]
+this.p60]]
     }
     OnStart()
     {
@@ -54,7 +54,7 @@ this.f60]]
     }
     RefreshBuffList(t)
     {
-        var e = this.C60();
+        var e = this.v60();
         i = (this.e_c?.RefreshByData(e, () =>
         {
             if (t && 0 < t)
@@ -68,13 +68,13 @@ this.f60]]
                         break
                     }
         }), e.length);
-        this.pz0(i);
+        this.IZ0(i);
         this.GetItem(1)?.SetUIActive(e.length <= 0);
-        this.jev(e)
+        this.Trv(e)
     }
-    jev(t)
+    Trv(t)
     {
-        if (t.length <= 0) this.$ev("");
+        if (t.length <= 0) this.Rrv("");
         else
         {
             let e = 0;
@@ -83,27 +83,27 @@ this.f60]]
                 var i = BabelTowerDeTermById_1.configBabelTowerDeTermById.GetConfig(r);
                 i && (e += i.Star)
             }
-            t = this.wov(e);
-            void 0 !== t ? this.$ev(t / 100 + 100 + "") : this.$ev("")
+            t = this.xav(e);
+            void 0 !== t ? this.Rrv(t / 100 + 100 + "") : this.Rrv("")
         }
     }
-    wov(e)
+    xav(e)
     {
-        var t = this.Hev.get(e);
+        var t = this.Irv.get(e);
         if (void 0 !== t) return t;
         let i = -1 / 0;
-        for (const r of this.Hev.keys()) r > i && (i = r);
-        return i !== -1 / 0 && e > i ? this.Hev.get(i) : void 0
+        for (const r of this.Irv.keys()) r > i && (i = r);
+        return i !== -1 / 0 && e > i ? this.Irv.get(i) : void 0
     }
-    $ev(e)
+    Rrv(e)
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "Babelstar_xueliang", e)
     }
     ScrollToDeTerm(e)
     {
-        this.e_c && 0 !== e && 0 <= (e = this.C60().indexOf(e)) && this.e_c.ScrollToTopByIndex(e)
+        this.e_c && 0 !== e && 0 <= (e = this.v60().indexOf(e)) && this.e_c.ScrollToTopByIndex(e)
     }
-    C60()
+    v60()
     {
         const i = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo;
         var e, t;
@@ -134,7 +134,7 @@ this.f60]]
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e)
     }
-    pz0(e)
+    IZ0(e)
     {
         var t = this.GetText(0);
         t && LguiUtil_1.LguiUtil.SetLocalTextNew(t, "BabelLoad_Quantity", e)

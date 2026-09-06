@@ -37,7 +37,7 @@ class MultiMotorModel extends ModelBase_1.ModelBase
     }
     CheckInMultiMotorEditFormationState()
     {
-        var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
+        var e = ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig();
         return !!e && 57 === e.InstSubType
     }
 }

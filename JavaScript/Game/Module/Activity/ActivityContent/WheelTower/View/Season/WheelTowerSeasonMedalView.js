@@ -31,20 +31,20 @@ class WheelTowerSeasonMedalView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.ehv = void 0;
+        this.Z_v = void 0;
         this.w0f = void 0;
-        this.FGv = void 0;
-        this.NGv = [];
-        this.VGv = [];
+        this.hjv = void 0;
+        this.ljv = [];
+        this._jv = [];
         this.UOt = !0;
-        this.HGv = new Map;
-        this.$av = () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem;
-        this.thv = () => new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem;
+        this.ujv = new Map;
+        this.j_v = () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem;
+        this.euv = () => new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem;
         this.AMo = () =>
         {
             this.CloseMe()
         };
-        this.ihv = () =>
+        this.tuv = () =>
         {
             UiManager_1.UiManager.OpenView("WheelTowerSeasonOverviewView")
         };
@@ -57,33 +57,33 @@ class WheelTowerSeasonMedalView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIHorizontalLayout], [11, UE.UIItem], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UISprite], [15, UE.UIItem]];
         this.BtnBindInfo = [[6;
-this.ihv], [12;
+this.tuv], [12;
 this.Fwn]]
     }
     async OnBeforeStartAsync()
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.lqe.SetHelpBtnActive(!1);
-        this.lqe.SetCloseCallBack(this.AMo), await this.jGv();
-        this.ehv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.$av);
-        this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.thv), await this.$Gv(), await this.WGv();
-        this.KGv();
-        this.QGv()
+        this.lqe.SetCloseCallBack(this.AMo), await this.cjv();
+        this.Z_v = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.j_v);
+        this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.euv), await this.djv(), await this.mjv();
+        this.gjv();
+        this.fjv()
     }
-    async jGv()
+    async cjv()
     {
-        var e = (ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(this.nhv()))?.BossBgPrefab;
-        e && (this.FGv = new WheelTowerSeasonBgItem, await this.FGv.CreateThenShowByPathAsync(e; this.GetItem(0)); this.FGv.GetSequencePlayer().PlayOrReplaySequenceByName("SpineStart"))
+        var e = (ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(this.ouv()))?.BossBgPrefab;
+        e && (this.hjv = new WheelTowerSeasonBgItem, await this.hjv.CreateThenShowByPathAsync(e; this.GetItem(0)); this.hjv.GetSequencePlayer().PlayOrReplaySequenceByName("SpineStart"))
     }
     OnStart()
     {
-        this.$Pv()
+        this.zOv()
     }
     async OnPlayingStartSequenceAsync()
     {
         var e = new CustomPromise_1.CustomPromise;
-        e = this.FGv?.GetSequencePlayer().PlaySequenceAsync("Start", e);
-        t = this.ehv?.GetLayoutItemList() ?? [];
+        e = this.hjv?.GetSequencePlayer().PlaySequenceAsync("Start", e);
+        t = this.Z_v?.GetLayoutItemList() ?? [];
         i = this.w0f?.GetLayoutItemList() ?? [];
         r = [];
         for (const s of t) r.push(s.PlayProgressTweenAsync());
@@ -93,98 +93,98 @@ this.Fwn]]
         for (const n of t) a.push(n.PlayUnlockAsync());
         for (const h of i) a.push(h.PlayUnlockAsync());
         await Promise.all(a);
-        this.awv();
-        this.PMv()
+        this.Mkv();
+        this.sbv()
     }
     async OnPlayingCloseSequenceAsync()
     {
         var e = new CustomPromise_1.CustomPromise;
-        await this.FGv?.GetSequencePlayer().PlaySequenceAsync("Close", e)
+        await this.hjv?.GetSequencePlayer().PlaySequenceAsync("Close", e)
     }
     OnBeforeShow()
     {
-        this.UOt ? this.UOt = !1 : (this.ohv(); this.A0f());
-        this.rhv();
-        this.bMv()
+        this.UOt ? this.UOt = !1 : (this.ruv(); this.A0f());
+        this.iuv();
+        this.nbv()
     }
-    $Pv()
+    zOv()
     {
         var e = new LogReportDefine_1.NewTowerEnterMedalEvent;
         e.i_activity_id = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id;
-        e.i_season_id = this.nhv(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
+        e.i_season_id = this.ouv(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
-    awv()
+    Mkv()
     {
         var e = ModelManager_1.ModelManager.WheelTowerModel;
-        t = this.nhv();
+        t = this.ouv();
         e.MarkSeasonMedalsRead(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.ActivityData.Id)
     }
-    KGv()
+    gjv()
     {
-        this.HGv.clear();
+        this.ujv.clear();
         var e = ModelManager_1.ModelManager.WheelTowerModel;
-        for (const r of this.NGv)
+        for (const r of this.ljv)
         {
             var t = e.GetSeasonMedalReadId(r.GroupId);
-            0 !== t && this.HGv.set(r.GroupId, t)
+            0 !== t && this.ujv.set(r.GroupId, t)
         }
-        for (const a of this.VGv)
+        for (const a of this._jv)
         {
             var i = e.GetSeasonMedalReadId(a.GroupId);
-            0 !== i && this.HGv.set(a.GroupId, i)
+            0 !== i && this.ujv.set(a.GroupId, i)
         }
     }
-    QGv()
+    fjv()
     {
-        for (const i of this.ehv?.GetLayoutItemList() ?? [])
+        for (const i of this.Z_v?.GetLayoutItemList() ?? [])
         {
-            var e = this.NGv[i.GridIndex];
-            e && (e = this.HGv.get(e.GroupId) ?? 0; i.SetPreviewMedalId(e))
+            var e = this.ljv[i.GridIndex];
+            e && (e = this.ujv.get(e.GroupId) ?? 0; i.SetPreviewMedalId(e))
         }
         for (const r of this.w0f?.GetLayoutItemList() ?? [])
         {
-            var t = this.VGv[r.GridIndex];
-            t && (t = this.HGv.get(t.GroupId) ?? 0; r.SetPreviewMedalId(t))
+            var t = this._jv[r.GridIndex];
+            t && (t = this.ujv.get(t.GroupId) ?? 0; r.SetPreviewMedalId(t))
         }
     }
-    PMv()
+    sbv()
     {
         this.OpenParam?.AutoShare && this.b_c()
     }
-    bMv()
+    nbv()
     {
         var e = this.OpenParam?.HideAllSeasonBtn ?? !1;
         this.GetButton(6)?.RootUIComp.SetUIActive(!e)
     }
-    rhv()
+    iuv()
     {
         var e, t, i;
-        r = this.nhv();
-        0 !== r && (e = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(r)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Name); this.SetTextureByPath(e.VersionIconMain; this.GetTexture(4)); this.GetSprite(14)?.SetUIActive(this.Wav()); t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId(), (i = this.GetText(5))?.SetUIActive(r <= t), r < t ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewTower_HistorySeason", e.StartVersionId, e.EndVersionId) : r === t && LguiUtil_1.LguiUtil.SetLocalTextNew(i, "WheelTower_SeasonReward_EndVersion", e.EndVersionId))
+        r = this.ouv();
+        0 !== r && (e = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(r)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Name); this.SetTextureByPath(e.VersionIconMain; this.GetTexture(4)); this.GetSprite(14)?.SetUIActive(this.$_v()); t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId(), (i = this.GetText(5))?.SetUIActive(r <= t), r < t ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewTower_HistorySeason", e.StartVersionId, e.EndVersionId) : r === t && LguiUtil_1.LguiUtil.SetLocalTextNew(i, "WheelTower_SeasonReward_EndVersion", e.EndVersionId))
     }
-    ohv()
+    ruv()
     {
-        0 !== this.NGv.length && this.ehv?.RefreshWithoutDataSync()
+        0 !== this.ljv.length && this.Z_v?.RefreshWithoutDataSync()
     }
-    async $Gv()
+    async djv()
     {
         var e = ModelManager_1.ModelManager.WheelTowerModel;
-        t = this.nhv();
+        t = this.ouv();
         const i = e.GetSeasonMedalGroupList(t, 0);
         this.GetItem(7)?.SetUIActive(0 < i.length), 0 !== i.length && (e = i.map((e, t) => (
         {
             GroupId: e.GroupId,
             IsLast: t === i.length - 1
-        })), await this.ehv?.RefreshByDataAsync(e); this.NGv = e)
+        })), await this.Z_v?.RefreshByDataAsync(e); this.ljv = e)
     }
     A0f()
     {
-        0 !== this.VGv.length && this.w0f?.RefreshWithoutDataSync()
+        0 !== this._jv.length && this.w0f?.RefreshWithoutDataSync()
     }
-    async WGv()
+    async mjv()
     {
         var e = ModelManager_1.ModelManager.WheelTowerModel;
-        t = this.nhv();
+        t = this.ouv();
         const i = e.GetSeasonMedalGroupList(t, 1);
         e = i.map((e, t) => (
         {
@@ -192,28 +192,28 @@ this.Fwn]]
             IsLast: t === i.length - 1
         }));
         await this.w0f?.RefreshByDataAsync(e);
-        this.VGv = e
+        this._jv = e
     }
-    nhv()
+    ouv()
     {
         return this.OpenParam?.SeasonId ?? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId()
     }
-    Wav()
+    $_v()
     {
-        return this.nhv() === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId()
+        return this.ouv() === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId()
     }
     b_c()
     {
-        this.WPv();
+        this.JOv();
         var e = new UiAsyncTask_1.UiAsyncTask("OpenShareView", async () =>
         {
             await this.L_c()
         });
         this.RunAsyncTask(e)
     }
-    WPv()
+    JOv()
     {
-        var e = this.nhv();
+        var e = this.ouv();
         t = ModelManager_1.ModelManager.WheelTowerModel;
         i = t.GetSeasonMedalGroupList(e, 0);
         t = t.GetSeasonMedalGroupList(e, 1);
@@ -276,7 +276,7 @@ class WheelTowerSeasonBgItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.$pt = void 0;
-        this.biy = void 0
+        this.HTy = void 0
     }
     OnRegisterComponent()
     {
@@ -285,8 +285,8 @@ class WheelTowerSeasonBgItem extends UiPanelBase_1.UiPanelBase
     OnStart()
     {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
-        this.biy = this.GetItem(0)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
-        this.biy.Play()
+        this.HTy = this.GetItem(0)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        this.HTy.Play()
     }
     GetSequencePlayer()
     {
@@ -294,11 +294,11 @@ class WheelTowerSeasonBgItem extends UiPanelBase_1.UiPanelBase
     }
     GetTweenComponent()
     {
-        return this.biy
+        return this.HTy
     }
     StopAllTweenAndSpine()
     {
-        this.biy.Stop();
+        this.HTy.Stop();
         this.GetSpine(1).SetTimeScale(0)
     }
 }

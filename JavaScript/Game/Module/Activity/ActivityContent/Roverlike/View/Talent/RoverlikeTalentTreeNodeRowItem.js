@@ -17,9 +17,9 @@ class RoverlikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
         super(...arguments);
         this.XIt = void 0;
         this.e$c = void 0;
-        this.vOv = 0
+        this.lWv = 0
     }
-    get mOv()
+    get oWv()
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.TalentTreeData
     }
@@ -36,17 +36,17 @@ class RoverlikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     Refresh(e, t, r)
     {
-        this.vOv += 1;
-        this.IXa(e; this.vOv)
+        this.lWv += 1;
+        this.IXa(e; this.lWv)
     }
     async RefreshAsync(e, t, r)
     {
-        this.vOv += 1, await this.IXa(e; this.vOv)
+        this.lWv += 1, await this.IXa(e; this.lWv)
     }
     async IXa(e, t)
     {
-        var r = this.mOv;
-        if (r && this.XIt && (await this.XIt.EnsureNodeItemsAsync(e.NodeList); t === this.vOv))
+        var r = this.oWv;
+        if (r && this.XIt && (await this.XIt.EnsureNodeItemsAsync(e.NodeList); t === this.lWv))
         {
             this.t$c();
             this.i$c();
@@ -57,8 +57,8 @@ class RoverlikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
             if (t)
                 for (var [i, s] of t.entries())
                 {
-                    var o = this.ony(i);
-                    n = this.nny(i);
+                    var o = this.Cby(i);
+                    n = this.pby(i);
                     o = (o?.SetUIActive(s), n?.SetUIActive(!s); this.e$c.GetDotNodeIndicesByLineId(i));
                     for (const v of o)
                     {
@@ -88,11 +88,11 @@ class RoverlikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
     {
         for (const e of this.e$c.GetAllDots()) e.SetUIActive(!1)
     }
-    ony(e)
+    Cby(e)
     {
         return this.e$c.GetSolidLineByIndexInLineId(e) ?? this.XIt.GetSolidLineByIndexInLineId(e)
     }
-    nny(e)
+    pby(e)
     {
         return this.e$c.GetDashedLineByIndexInLineId(e) ?? this.XIt.GetDashedLineByIndexInLineId(e)
     }

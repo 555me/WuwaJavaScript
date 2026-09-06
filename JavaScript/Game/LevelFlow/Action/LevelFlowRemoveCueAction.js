@@ -31,7 +31,7 @@ class LevelFlowRemoveCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
             var o = e.Entity;
             if (o)
             {
-                var t = o.GetComponent(243);
+                var t = o.GetComponent(246);
                 if (t)
                 {
                     for (const i of this.CueIdList) t.RemoveCue(i);

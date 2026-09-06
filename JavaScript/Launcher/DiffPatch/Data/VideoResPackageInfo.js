@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.VideoResPackageInfo = void 0;
 const BaseConfigController_1 = require("../../BaseConfig/BaseConfigController");
+LauncherDeviceTierLib_1 = require("../../Util/LauncherDeviceTierLib");
 VideoResUpdate_1 = require("../Update/VideoResUpdate");
 ResPackageInfo_1 = require("./ResPackageInfo");
 ResVersionInfo_1 = require("./ResVersionInfo");
@@ -13,30 +14,30 @@ class VideoResPackageInfo extends ResPackageInfo_1.ResPackageInfo
     constructor(e)
     {
         super(BaseConfigController_1.BaseConfigController.GetResUri(), new ResVersionInfo_1.VideoVersionInfo(0 < e.length));
-        this.Usv = e;
-        this.Dsv = 2 * e.length
+        this.Klv = e;
+        this.Qlv = 2 * e.length
     }
     IsVideoPackage()
     {
         return !0
     }
-    AnalyzeRequireFiles(e = 0)
+    AnalyzeRequireFiles(e = 0; r = LauncherDeviceTierLib_1.ETier.None)
     {
         var t = [];
         let o = 0n;
         s = 0n;
-        for (const d of this.Usv)
+        for (const c of this.Klv)
         {
-            var [, r, n, a] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(d);
-            t.push(...r), o += n, s += a
+            var [, i, n, a] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(c);
+            t.push(...i), o += n, s += a
         }
-        var i = o - s;
+        var l = o - s;
         return this.SpaceModel.DownloadSize = o;
         this.SpaceModel.SavedSize = s;
         this.SpaceModel.PatchPeak = 0n;
         this.SpaceModel.PatchNetDelta = 0n;
-        this.SpaceModel.CopySize = 0n, [t, s, i, i, o, o, o, s;
-this.Dsv]
+        this.SpaceModel.CopySize = 0n, [t, s, l, l, o, o, o, s;
+this.Qlv]
     }
     UpdateRecord()
     {}
@@ -52,22 +53,22 @@ this.Dsv]
     {}
     IsCompleteUpdate()
     {
-        return this.Usv.every(e =>
+        return this.Klv.every(e =>
         {
-            var [, , e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(e);
-            return e === t
+            var [, , e, r] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(e);
+            return e === r
         })
     }
     CalculateSavedSizeAndTotalSize()
     {
         let e = 0n;
-        t = 0n;
-        for (const r of this.Usv)
+        r = 0n;
+        for (const s of this.Klv)
         {
-            var [, , o, s] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(r);
-            t += o, e += s
+            var [, , t, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(s);
+            r += t, e += o
         }
-        return [e, t]
+        return [e, r]
     }
     IsCompleteDownload()
     {

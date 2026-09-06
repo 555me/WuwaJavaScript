@@ -168,7 +168,7 @@ this.WaitOpenViewName]), !1;
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                 if (t)
                 {
-                    t = t.Entity.GetComponent(214);
+                    t = t.Entity.GetComponent(217);
                     if (t)
                     {
                         t = t.GetInteractController();

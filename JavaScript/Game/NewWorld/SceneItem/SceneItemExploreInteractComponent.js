@@ -7,7 +7,7 @@ __decorate = this && this.__decorate || function (t, e, i, o)
     s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, i, o);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (s = (r < 3 ? n(s) : 3 < r ? n(e, i, s) : n(e, i)) || s);
+        for (var h = t.length - 1; 0 <= h; h--)(n = t[h]) && (s = (r < 3 ? n(s) : 3 < r ? n(e, i, s) : n(e, i)) || s);
     return 3 < r && s && Object.defineProperty(e, i, s), s
 };
 Object.defineProperty(exports, "__esModule",
@@ -67,7 +67,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         this.Oln = void 0;
         this.vtn = void 0;
         this.Gce = void 0;
-        this.YO = void 0;
+        this.N1_ = void 0;
         this.Lie = void 0;
         this.ac = 4;
         this.Trl = void 0;
@@ -87,7 +87,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         this.Evl = void 0;
         this.Xbm = !1;
         this.Ybm = void 0;
-        this.jgv = void 0;
+        this.eyv = void 0;
         this.aln = void 0;
         this.Rhl = void 0;
         this._sr = new Set;
@@ -129,7 +129,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
                 case IComponent_1.EExploreSkillInteractType.MechascoutDrag:
                 case IComponent_1.EExploreSkillInteractType.ArrowInteractPoint:
                 case IComponent_1.EExploreSkillInteractType.Custom:
-                    this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.ArrowInteractPoint && (this.jgv = t ? Time_1.Time.Now : void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapSceneItemExploreInteractRange, t, this)
+                    this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.ArrowInteractPoint && (this.eyv = t ? Time_1.Time.Now : void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapSceneItemExploreInteractRange, t, this)
             }
             this.Ybm && (this.Ybm.SetListenerEnable(t), t ? this.Jbm(this.Ybm.CheckCondition()) : this.Zbm())
         };
@@ -211,7 +211,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
     }
     get ShootSwordInteractEnterTime()
     {
-        return this.jgv
+        return this.eyv
     }
     get MechascoutDragOption()
     {
@@ -242,8 +242,8 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
             for (let t = 0; e = r.length; t < e; t++)
             {
                 var s;
-                a = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r[t]);
-                a?.Transform && (a = a.Transform.Pos; a = Vector_1.Vector.Create(a.X ?? 0, a.Y ?? 0, a.Z ?? 0), (s = Vector_1.Vector.DistSquared(n, a)) < o) && (o = s; i = a)
+                h = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r[t]);
+                h?.Transform && (h = h.Transform.Pos; h = Vector_1.Vector.Create(h.X ?? 0, h.Y ?? 0, h.Z ?? 0), (s = Vector_1.Vector.DistSquared(n, h)) < o) && (o = s; i = h)
             }
             return i
         }
@@ -258,18 +258,25 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         t = (this.Lo = t; this.Lo.PlayerStateRestritionId && (t = {
             Type: "CheckPlayerStateRestriction",
             RestrictionId: this.Lo.PlayerStateRestritionId
-        }; this.YO = {
+        }; this.Mby(
+        {
             Type: 0,
             Conditions: [t]
-        }); this.Lo.Option);
+        })); this.Lo.Condition);
+        t = (t && this.Mby(t); this.Lo.Option);
         return t.Type === IComponent_1.EExploreSkillInteractType.QuantumDiffusion && t.NeedFollowShooter && (this.Ybm = (0, CustomConditionDefine_1.createConditionListener)(0; this.Jbm)), !0
+    }
+    Mby(t)
+    {
+        this.N1_ || (this.N1_ = []);
+        this.N1_.push(t)
     }
     OnStart()
     {
-        this.Hte = this.Entity.GetComponent(219);
+        this.Hte = this.Entity.GetComponent(222);
         this.EIe = this.Entity.GetComponent(0);
-        this.Oln = this.Entity.GetComponent(145);
-        this.Lie = this.Entity.GetComponent(213), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
+        this.Oln = this.Entity.GetComponent(147);
+        this.Lie = this.Entity.GetComponent(216), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
         this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick");
         this.Lrl();
         var t = this.EIe?.GetBaseInfo();
@@ -288,7 +295,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
                 this.vtn?.Valid && this.vtn.AddOnPlayerOverlapCallback(this.eln);
                 break;
             case IComponent_1.EExploreSkillInteractType.PullStatue:
-                this.Gce = this.Entity.GetComponent(143)
+                this.Gce = this.Entity.GetComponent(145)
         }
         return this.p4l(), !0
     }
@@ -379,7 +386,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
     Val()
     {
         var t;
-        this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Option.StatueInteractPointId)) && t.Entity ? (this.Oal = t.Entity.GetComponent(165), (this.Oal.AttachParent = this).eJl()) : (this.Gal = this.Lo.Option.StatueInteractPointId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe)))
+        this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Option.StatueInteractPointId)) && t.Entity ? (this.Oal = t.Entity.GetComponent(167), (this.Oal.AttachParent = this).eJl()) : (this.Gal = this.Lo.Option.StatueInteractPointId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe)))
     }
     eJl()
     {
@@ -441,7 +448,7 @@ this.Lo.Option.StatueInteractPointId], ["PointKey", n]));
     }
     CheckCondition()
     {
-        return void 0 === this.YO || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(this.YO; this.Hte.Owner, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id))
+        return void 0 === this.N1_ || 0 === this.N1_.length || this.N1_.every(t => ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t; this.Hte.Owner, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)))
     }
     TypeSpecialCheck()
     {
@@ -483,7 +490,7 @@ this.Lo.Option.StatueInteractPointId], ["PointKey", n]));
         CameraController_1.CameraController.MainModel.CameraRotator.Vector(n), n.Normalize();
         let r = -MathUtils_1.MathUtils.MaxFloat;
         var s = Vector_1.Vector.DotProduct(o, n);
-        for (const a of e.AngleWeight) s > Math.cos(a.Angle / 180 * Math.PI) && (r = a.Weight);
+        for (const h of e.AngleWeight) s > Math.cos(h.Angle / 180 * Math.PI) && (r = h.Weight);
         return r === -MathUtils_1.MathUtils.MaxFloat ? -MathUtils_1.MathUtils.MaxFloat : (o = Vector_1.Vector.Dist(i, t) / 100; n = DEFAULT_MAX_DISTANCE - o < 1 ? 1 : DEFAULT_MAX_DISTANCE - o, r * n)
     }
     Hal(t)
@@ -549,7 +556,7 @@ this.EIe?.GetPbDataId()]);
                 if (void 0 !== o)
                 {
                     let t = void 0;
-                    o = (t = (UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(o))?.Entity?.GetComponent(302);
+                    o = (t = (UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(o))?.Entity?.GetComponent(305);
                     if (!t || !o) return !0
                 }
             }
@@ -578,11 +585,11 @@ this.EIe?.GetPbDataId()]);
         if (void 0 === this.AttachParent || this.AttachParent.IsMoving) return !1;
         if (this.Oln?.IsLocked) return !1;
         if (this.Lie?.HasTag(-709838471)) return !1;
-        var t = this.AttachParent.Entity.GetComponent(145);
+        var t = this.AttachParent.Entity.GetComponent(147);
         if (void 0 === t || t.IsLocked) return !1;
-        t = this.AttachParent.Entity.GetComponent(213);
+        t = this.AttachParent.Entity.GetComponent(216);
         if (void 0 === t || t.HasTag(-709838471)) return !1;
-        t = this.AttachParent.Entity.GetComponent(219);
+        t = this.AttachParent.Entity.GetComponent(222);
         if (void 0 === t) return !1;
         var e = this.AttachParent.MatchRoleOption;
         if (e && 0 < e?.length && !SceneTeamController_1.SceneTeamController.IsMatchRoleOption(e)) return !1;
@@ -598,17 +605,17 @@ this.EIe?.GetPbDataId()]);
         let n = MathUtils_1.MathUtils.MaxFloat;
         for (const _ of this.DKo)
         {
-            var r = _.Entity?.GetComponent(302);
+            var r = _.Entity?.GetComponent(305);
             if (void 0 !== r && (!r.EntityInSocket && r.TryMatch(this.AttachParent.Entity)))
             {
-                var s = _.Entity?.GetComponent(219);
+                var s = _.Entity?.GetComponent(222);
                 if (void 0 !== s)
                 {
-                    var a = Vector_1.Vector.Create(s.ActorLocationProxy);
-                    a = (a.SubtractionEqual(i); a.Z = 0, a.Normalize(), Vector_1.Vector.DotProduct(o, a));
-                    h = ModelManager_1.ModelManager.ManipulateInteractModel?.StatueInteractCheckAngle;
+                    var h = Vector_1.Vector.Create(s.ActorLocationProxy);
+                    h = (h.SubtractionEqual(i); h.Z = 0, h.Normalize(), Vector_1.Vector.DotProduct(o, h));
+                    a = ModelManager_1.ModelManager.ManipulateInteractModel?.StatueInteractCheckAngle;
                     let t = OUTLET_ANGLE_LIMIT_COS_VALUE;
-                    a < (t = void 0 !== h && 0 < h ? Math.cos(h / 180 * Math.PI) : t) || (a = Vector_1.Vector.Dist2D(i, s.ActorLocationProxy)) > n || (h = r.GetMatchLocation(this.AttachParent.Entity); s = r.GetMatchRotation(this.AttachParent.Entity); this.AttachParent.TraceToOutlet(h, s)) || (n = a; this.Fal = r)
+                    h < (t = void 0 !== a && 0 < a ? Math.cos(a / 180 * Math.PI) : t) || (h = Vector_1.Vector.Dist2D(i, s.ActorLocationProxy)) > n || (a = r.GetMatchLocation(this.AttachParent.Entity); s = r.GetMatchRotation(this.AttachParent.Entity); this.AttachParent.TraceToOutlet(a, s)) || (n = h; this.Fal = r)
                 }
             }
         }
@@ -649,6 +656,6 @@ this.EIe?.GetPbDataId()]);
     }
 };
 SceneItemExploreInteractComponent.StatueTraceDebug = !1;
-SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(165)], SceneItemExploreInteractComponent);
+SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(167)], SceneItemExploreInteractComponent);
 exports.SceneItemExploreInteractComponent = SceneItemExploreInteractComponent;
 //# sourceMappingURL=SceneItemExploreInteractComponent.js.map

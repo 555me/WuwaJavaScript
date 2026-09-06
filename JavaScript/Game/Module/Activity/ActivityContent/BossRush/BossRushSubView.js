@@ -13,6 +13,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 RedDotController_1 = require("../../../../RedDot/RedDotController");
 UiManager_1 = require("../../../../Ui/UiManager");
 DifficultUnlockTipView_1 = require("../../../InstanceDungeon/DifficultUnlockTipView");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -39,8 +40,11 @@ class BossRushSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.DFe = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? BossRushController_1.BossRushController.OpenBossRushView(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var t;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? BossRushController_1.BossRushController.OpenBossRushView(this.ActivityBaseData.Id) : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            })
         }
     }
     OnRegisterComponent()
@@ -59,12 +63,12 @@ this.xB_]]
     }
     async OnBeforeStartAsync()
     {
-        var i = this.GetItem(0);
-        t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
+        var t = this.GetItem(0);
+        i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
         e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA; this.GetItem(2));
         s = (this.UNe = new ActivityRewardList_1.ActivityRewardList; this.GetItem(3));
-        this.ANe = new ActivityFunctionalArea_1.ActivityFunctionalArea(this.ActivityBaseData), await Promise.all([this.LNe.CreateThenShowByActorAsync(i.GetOwner());
-this.DNe.CreateThenShowByActorAsync(t.GetOwner());
+        this.ANe = new ActivityFunctionalArea_1.ActivityFunctionalArea(this.ActivityBaseData), await Promise.all([this.LNe.CreateThenShowByActorAsync(t.GetOwner());
+this.DNe.CreateThenShowByActorAsync(i.GetOwner());
 this.UNe.CreateThenShowByActorAsync(e.GetOwner());
 this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem);
@@ -89,9 +93,9 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
     }
     Qbe()
     {
-        var i = this.pyn.GetFinishTaskCount();
-        t = this.pyn.GetAllTaskCount();
-        this.GetText(5).SetText(i + "/" + t)
+        var t = this.pyn.GetFinishTaskCount();
+        i = this.pyn.GetAllTaskCount();
+        this.GetText(5).SetText(t + "/" + i)
     }
     K8e()
     {
@@ -103,52 +107,52 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
     }
     Eyn()
     {
-        var i;
-        this.pyn.GetNewUnlockState() && (this.pyn.CacheNewUnlock(), (i = new DifficultUnlockTipView_1.DifficultUnlockTipsData).Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", i))
+        var t;
+        this.pyn.GetNewUnlockState() && (this.pyn.CacheNewUnlock(), (t = new DifficultUnlockTipView_1.DifficultUnlockTipsData).Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", t))
     }
     _Oe()
     {
-        var i = this.ActivityBaseData.IsUnLock();
-        this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
-        this.ANe.FunctionButton.SetUiActive(i)
+        var t = this.ActivityBaseData.IsUnLock();
+        this.ANe.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
+        this.ANe.FunctionButton.SetUiActive(t)
     }
     mGe()
     {
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
-        var [i, t] = this.GetTimeVisibleAndRemainTime();
-        this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
+        var [t, i] = this.GetTimeVisibleAndRemainTime();
+        this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(i)
     }
     Pqe()
     {
-        var i = this.ActivityBaseData.LocalConfig;
-        t = i.DescTheme;
-        i = i.Desc;
-        e = !StringUtils_1.StringUtils.IsEmpty(t);
-        this.LNe.SetSubTitleVisible(e), e && this.LNe.SetSubTitleByTextId(t);
-        this.DNe.SetContentByTextId(i)
+        var t = this.ActivityBaseData.LocalConfig;
+        i = t.DescTheme;
+        t = t.Desc;
+        e = !StringUtils_1.StringUtils.IsEmpty(i);
+        this.LNe.SetSubTitleVisible(e), e && this.LNe.SetSubTitleByTextId(i);
+        this.DNe.SetContentByTextId(t)
     }
     jqe()
     {
-        var i = this.ActivityBaseData.GetPreviewReward();
+        var t = this.ActivityBaseData.GetPreviewReward();
         this.UNe.SetTitleByTextId("BossRushCollectReward");
-        this.UNe.RefreshItemLayout(i)
+        this.UNe.RefreshItemLayout(t)
     }
-    OnTimer(i)
+    OnTimer(t)
     {
-        super.OnTimer(i);
+        super.OnTimer(t);
         this.mGe()
     }
     VNe()
     {
-        var i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushEnterText");
-        this.ANe.FunctionButton.SetText(i)
+        var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushEnterText");
+        this.ANe.FunctionButton.SetText(t)
     }
     BNe()
     {
-        var i = this.pyn.EntranceRedDot();
-        t = this.pyn.GetPreGuideQuestFinishState();
-        this.ANe.FunctionButton.SetRedDotVisible(t && i)
+        var t = this.pyn.EntranceRedDot();
+        i = this.pyn.GetPreGuideQuestFinishState();
+        this.ANe.FunctionButton.SetRedDotVisible(i && t)
     }
 }
 exports.BossRushSubView = BossRushSubView;

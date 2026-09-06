@@ -15,7 +15,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 UiTickViewBase_1 = require("../../../../Ui/Base/UiTickViewBase");
-EditFormationDefine_1 = require("../../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../../Formation/FormationDefine");
 FriendController_1 = require("../../../Friend/FriendController");
 RewardExploreOnlineChallengePlayer_1 = require("../../../ItemReward/View/RewardExploreOnlineChallengePlayer");
 LguiUtil_1 = require("../../../Util/LguiUtil");
@@ -150,7 +150,7 @@ this.OnClickAddFriendBtn]]
         {
             var r = ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t;
             let e = void 0;
-            e = r ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+            e = r ? FormationDefine_1.SELF_ONLINE_INDEX_SPRITE : FormationDefine_1.OTHER_ONLINE_INDEX_SPRITE;
             var s = StringUtils_1.StringUtils.Format(e, i.PlayerNumber.toString());
             s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);
             s = (this.SetSpriteByPath(s; this.GetSprite(4), !1); this.GetText(5).SetText(i.PlayerName), ModelManager_1.ModelManager.FriendModel.IsMyFriend(t));

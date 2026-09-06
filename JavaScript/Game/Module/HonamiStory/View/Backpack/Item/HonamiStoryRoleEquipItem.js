@@ -78,7 +78,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase
         };
         this.E4t = e =>
         {
-            return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
+            return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.FormationModel.IsRoleDead(e))
         };
         this.v4t = t =>
         {
@@ -89,7 +89,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase
             if (t !== e)
             {
                 var r = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t);
-                if (ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t) && !r?.IsTrialRole()) return !1;
+                if (ModelManager_1.ModelManager.FormationModel.IsRoleDead(t) && !r?.IsTrialRole()) return !1;
                 for (let e = 0; e < HonamiStoryDefine_1.HONAMI_ROLE_TEAM_COUNT; e++)
                 {
                     var o = ModelManager_1.ModelManager.HonamiStoryModel.GetRoleEquipDataByPosition(e)?.GetRoleId() ?? 0;
@@ -292,7 +292,7 @@ this.jR1]]
             var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(i.AreaInstId);
             if (r)
             {
-                var o = ConfigManager_1.ConfigManager.EditBattleTeamConfig?.GetFightFormationConfig(r.FightFormationId);
+                var o = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(r.FightFormationId);
                 if (o)
                 {
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "OnRoleItemClicked 编队配置信息", ["dungeonId", i.AreaInstId], ["formationId", r.FightFormationId]);

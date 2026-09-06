@@ -44,6 +44,10 @@ class RoleGuideActivity
     {
         return this.roleui()
     }
+    get ClientPrefabType()
+    {
+        return this.clientprefabtype()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -95,6 +99,11 @@ class RoleGuideActivity
         var i = this.J7.__offset(this.z7, 18);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    clientprefabtype()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.RoleGuideActivity = RoleGuideActivity;

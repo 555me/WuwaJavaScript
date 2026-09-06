@@ -17,12 +17,13 @@ exports.SE_COVER_LOADING_VIEW_NODE_TYPE = exports.LOADING_VIEW_NODE_TYPE = expor
         e[e.Float = 128] = "Float";
         e[e.Guide = 256] = "Guide";
         e[e.Loading = 512] = "Loading";
-        e[e.NetWork = 1024] = "NetWork";
-        e[e.CG = 2048] = "CG";
-        e[e.Mask = 4096] = "Mask";
-        e[e.WaterMask = 8192] = "WaterMask";
-        e[e.Pool = 16384] = "Pool";
-        e[e.Debug = 32768] = "Debug"
+        e[e.MovieBlack = 1024] = "MovieBlack";
+        e[e.NetWork = 2048] = "NetWork";
+        e[e.CG = 4096] = "CG";
+        e[e.Mask = 8192] = "Mask";
+        e[e.WaterMask = 16384] = "WaterMask";
+        e[e.Pool = 32768] = "Pool";
+        e[e.Debug = 65536] = "Debug"
     }(ELayerType = exports.ELayerType || (exports.ELayerType = {}));
 exports.LayerTypeEnumValues = Object.values(ELayerType).filter(e => "number" == typeof e);
 exports.TIP_LAYER_UNIT_COUNT = 3;

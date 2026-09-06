@@ -20,7 +20,7 @@ class LevelEventAdjustPlayerCameraGravity extends LevelGeneralBase_1.LevelEventB
     {
         super(...arguments);
         this.Params = void 0;
-        this.$lv = void 0
+        this._dv = void 0
     }
     ExecuteNew(r, e)
     {
@@ -28,12 +28,12 @@ class LevelEventAdjustPlayerCameraGravity extends LevelGeneralBase_1.LevelEventB
     }
     async m8()
     {
-        await this.Rj0();
-        this.Wlv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "[CameraGravity][关卡事件]行为结束")
+        await this.Qj0();
+        this.udv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "[CameraGravity][关卡事件]行为结束")
     }
-    async Rj0()
+    async Qj0()
     {
-        StringUtils_1.StringUtils.IsNothing(this.Params?.LerpCurve ?? "") || (this.$lv = await this.SAo(this.Params.LerpCurve))
+        StringUtils_1.StringUtils.IsNothing(this.Params?.LerpCurve ?? "") || (this._dv = await this.SAo(this.Params.LerpCurve))
     }
     async SAo(e)
     {
@@ -46,15 +46,15 @@ class LevelEventAdjustPlayerCameraGravity extends LevelGeneralBase_1.LevelEventB
             }), t.Promise
         }
     }
-    Wlv()
+    udv()
     {
         var r, e;
         t = ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent;
-        t ? (r = this.Params.LerpTime, (e = this.Params?.GravityDirection) ? ((e = Vector_1.Vector.Create(GravityUtils_1.GravityUtils.GetGravityDirectionByConfigAndActor(e, void 0))).Normalize(), r <= 0 ? t.SetCameraGravityMode(1, e) : (CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset(); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 1, CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.TargetGravity.DeepCopy(e); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = r; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTimeCurve = this.$lv; t.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)); this.FinishExecute(!0)) : r <= 0 ? (t.SetCameraGravityMode(2); this.FinishExecute(!0)) : (CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset(); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = r; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTimeCurve = this.$lv; t.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig))) : this.FinishExecute(!1)
+        t ? (r = this.Params.LerpTime, (e = this.Params?.GravityDirection) ? ((e = Vector_1.Vector.Create(GravityUtils_1.GravityUtils.GetGravityDirectionByConfigAndActor(e, void 0))).Normalize(), r <= 0 ? t.SetCameraGravityMode(1, e) : (CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset(); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 1, CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.TargetGravity.DeepCopy(e); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = r; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTimeCurve = this._dv; t.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)); this.FinishExecute(!0)) : r <= 0 ? (t.SetCameraGravityMode(2); this.FinishExecute(!0)) : (CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset(); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = r; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTimeCurve = this._dv; t.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig))) : this.FinishExecute(!1)
     }
     OnReset()
     {
-        this.$lv = void 0
+        this._dv = void 0
     }
 }
 exports.LevelEventAdjustPlayerCameraGravity = LevelEventAdjustPlayerCameraGravity;

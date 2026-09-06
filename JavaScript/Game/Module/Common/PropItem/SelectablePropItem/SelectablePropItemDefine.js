@@ -18,7 +18,8 @@ class SelectablePropData
         this.ResonanceLevel = 0;
         this.LevelText = "";
         this.ChipPath = "";
-        this.OnlyGold = !1
+        this.OnlyGold = !1;
+        this.IsSelectFrameFollowClick = !1
     }
     GetIsLock()
     {

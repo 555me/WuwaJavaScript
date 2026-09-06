@@ -44,13 +44,13 @@ class SheriffActivityData extends ActivityData_1.ActivityBaseData
     }
     ReadTerminalFirstOpenRedDot()
     {
-        this.rpy() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        this.rJy() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     ReadRedDot()
     {
-        this.IsUnLock() && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, SHERIFF_UNLOCK_RED_DOT_CACHE_KEY, 0, 0, 1); this.rpy(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
+        this.IsUnLock() && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, SHERIFF_UNLOCK_RED_DOT_CACHE_KEY, 0, 0, 1); this.rJy(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
-    rpy()
+    rJy()
     {
         return !!this.IsTerminalFirstOpenRedDotActive() && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, SHERIFF_TERMINAL_FIRST_OPEN_RED_DOT_CACHE_KEY, 0, 0, 2), !0)
     }

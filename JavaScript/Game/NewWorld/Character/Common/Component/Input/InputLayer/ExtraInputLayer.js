@@ -25,13 +25,13 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
         s = s.Entity;
         if (s)
         {
-            var s = s.GetComponent(237);
+            var s = s.GetComponent(240);
             t = s?.GetCharacterLoadTypeList();
             e = s?.GetFightInfo()?.BpInputMap;
             if (t && e)
-                for (const a of t)
+                for (const u of t)
                 {
-                    var n = e.Get(a)?.AssetPathName.toString() ?? "";
+                    var n = e.Get(u)?.AssetPathName.toString() ?? "";
                     if (n && "None" !== n) return n
                 }
         }
@@ -45,7 +45,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
         {
             s ? (this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.Aia.OwnerActor = n) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 68, "[ExtraInputLayer]加载BpInput失败", ["EntityId", e.Id])
         });
-        e.GetComponent(318)?.IsMorphing() ? this.vq = !1 : this.vq = !0
+        e.GetComponent(321)?.IsMorphing() ? this.vq = !1 : this.vq = !0
     }
     Clear()
     {
@@ -307,6 +307,10 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
     IsValid()
     {
         return this.Vjd
+    }
+    GetBpInputComp()
+    {
+        return this.Aia && this.vq ? this.Aia : void 0
     }
     SetEnable(s)
     {

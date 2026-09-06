@@ -13,7 +13,9 @@ class HotFixPopupUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     {
         this.AttachElement(5, HotFixBtnUiItem_1.HotFixBtnUiItem);
         this.AttachElement(6, HotFixBtnUiItem_1.HotFixBtnUiItem);
-        this.AttachElement(7, HotFixBtnUiItem_1.HotFixBtnUiItem)
+        this.AttachElement(7, HotFixBtnUiItem_1.HotFixBtnUiItem);
+        var t = this.GetExtendToggle(9);
+        t && t.RootUIComp.SetUIActive(!1), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(10), "PrefabTextItem_136241376_Text")
     }
     SetConfirmationTitle(t)
     {
@@ -67,6 +69,16 @@ class HotFixPopupUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     SetConfirmationCloseButtonActive(t)
     {
         this.GetButton(2).RootUIComp.SetUIActive(t)
+    }
+    SetUploadLogToggleActive(t)
+    {
+        var i = this.GetExtendToggle(9);
+        i && (i.SetToggleState(0, !1), i.RootUIComp.SetUIActive(t))
+    }
+    GetUploadLogToggleOn()
+    {
+        var t = this.GetExtendToggle(9);
+        return !!t && 1 === t.GetToggleState()
     }
 }
 exports.HotFixPopupUiView = HotFixPopupUiView;

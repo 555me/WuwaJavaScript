@@ -175,12 +175,12 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData
     CheckRedDot()
     {
         var t;
-        o = this.ury();
+        o = this.YRy();
         for ([t] of this.LevelGroup)
             if ((t !== GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID || o) && this.CheckGroupRedDot(t)) return !0;
         return !1
     }
-    ury()
+    YRy()
     {
         for (var [t, o] of this.LevelGroup)
             if (t !== GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID)

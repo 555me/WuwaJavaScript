@@ -19,6 +19,7 @@ CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallIte
 LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 ActivityPreWarmCollectItem_1 = require("./ActivityPreWarmCollectItem");
@@ -59,8 +60,11 @@ class ActivitySubViewPreWarm extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.Omm = () =>
         {
-            var i = this.Dmm?.GetQuestId();
-            void 0 !== i && (this.ActivityBaseData?.RemoveQuestRedDot(i), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i = this.Dmm?.GetQuestId();
+                void 0 !== i && (this.ActivityBaseData?.RemoveQuestRedDot(i), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         };
         this.Gmm = () =>
         {
@@ -75,9 +79,9 @@ class ActivitySubViewPreWarm extends ActivitySubViewBase_1.ActivitySubViewBase
             var i;
             this.ActivityBaseData && (i = this.ActivityBaseData.Id, ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(i))
         };
-        this.Wpu = (i, e) =>
+        this.Wpu = (i, t) =>
         {
-            ("SwitchDown" === i && "SwitchDown" === e || "SwitchUp" === i && "SwitchUp" === e) && this.j0m?.SetResult()
+            ("SwitchDown" === i && "SwitchDown" === t || "SwitchUp" === i && "SwitchUp" === t) && this.j0m?.SetResult()
         }
     }
     OnRegisterComponent()
@@ -108,8 +112,8 @@ this.JGn]]
     }
     async Nmm()
     {
-        var i, e, t;
-        this.ActivityBaseData && (this.Umm = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.Umm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()); this.Umm.SetActivityBaseData(this.ActivityBaseData); this.Umm.SetTitleByText(this.ActivityBaseData.GetTitle()); e = (i = this.ActivityBaseData.LocalConfig)?.DescTheme; t = !StringUtils_1.StringUtils.IsEmpty(e); this.Umm?.SetSubTitleVisible(t), t) && (t = i?.DescThemeIcon, e && this.Umm?.SetSubTitleByTextId(e), t) && this.Umm?.SetSubTitleIconByPath(t)
+        var i, t, e;
+        this.ActivityBaseData && (this.Umm = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.Umm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()); this.Umm.SetActivityBaseData(this.ActivityBaseData); this.Umm.SetTitleByText(this.ActivityBaseData.GetTitle()); t = (i = this.ActivityBaseData.LocalConfig)?.DescTheme; e = !StringUtils_1.StringUtils.IsEmpty(t); this.Umm?.SetSubTitleVisible(e), e) && (e = i?.DescThemeIcon, t && this.Umm?.SetSubTitleByTextId(t), e) && this.Umm?.SetSubTitleIconByPath(e)
     }
     Fmm()
     {
@@ -118,19 +122,19 @@ this.JGn]]
     Vmm()
     {
         const s = [];
-        return this.Bmm.forEach((i, e) =>
+        return this.Bmm.forEach((i, t) =>
         {
             var i = this.GetItem(i);
-            t = new ActivityPreWarmCollectItem_1.ActivityPreWarmCollectItem;
-            e = e + 1;
-            this.xmm.set(e, t);
-            t.SetSelectCallBack(this.qmm, e), s.push(t.CreateThenShowByActorAsync(i.GetOwner()))
+            e = new ActivityPreWarmCollectItem_1.ActivityPreWarmCollectItem;
+            t = t + 1;
+            this.xmm.set(t, e);
+            e.SetSelectCallBack(this.qmm, t), s.push(e.CreateThenShowByActorAsync(i.GetOwner()))
         }), s
     }
     jqe()
     {
-        const e = this.Dmm?.GetQuestState();
-        switch (e)
+        const t = this.Dmm?.GetQuestState();
+        switch (t)
         {
             case 0:
             case 1:
@@ -147,7 +151,7 @@ this.JGn]]
         {
             this.T8e?.GetScrollItemList().forEach(i =>
             {
-                i.SetReceivedVisible(3 === e)
+                i.SetReceivedVisible(3 === t)
             })
         })
     }
@@ -220,8 +224,8 @@ this.JGn]]
     }
     FNe()
     {
-        var [i, e] = this.GetTimeVisibleAndRemainTime();
-        this.Umm?.SetTimeTextVisible(i), i && this.Umm?.SetTimeTextByText(e)
+        var [i, t] = this.GetTimeVisibleAndRemainTime();
+        this.Umm?.SetTimeTextVisible(i), i && this.Umm?.SetTimeTextByText(t)
     }
     PKt()
     {
@@ -229,21 +233,21 @@ this.JGn]]
         this.brd();
         this.Dsd()
     }
-    I3e(e, t)
+    I3e(t, e)
     {
-        if (void 0 !== e)
+        if (void 0 !== t)
         {
             this.j0m = new CustomPromise_1.CustomPromise;
-            var s = ActivityPreWarmDefine_1.leftCollectItems.includes(e);
-            r = ActivityPreWarmDefine_1.leftCollectItems.includes(t);
+            var s = ActivityPreWarmDefine_1.leftCollectItems.includes(t);
+            r = ActivityPreWarmDefine_1.leftCollectItems.includes(e);
             let i = void 0;
-            e = "SwitchUp" === (i = !(s !== r) && (s = (r = s ? ActivityPreWarmDefine_1.leftCollectItems : ActivityPreWarmDefine_1.rightCollectItems).indexOf(e), r.indexOf(t) < s) ? "SwitchUp" : "SwitchDown") ? "SwitchDown" : "SwitchUp";
-            this.lwr(i, e)
+            t = "SwitchUp" === (i = !(s !== r) && (s = (r = s ? ActivityPreWarmDefine_1.leftCollectItems : ActivityPreWarmDefine_1.rightCollectItems).indexOf(t), r.indexOf(e) < s) ? "SwitchUp" : "SwitchDown") ? "SwitchDown" : "SwitchUp";
+            this.lwr(i, t)
         }
     }
-    lwr(i, e)
+    lwr(i, t)
     {
-        e && this.$pt?.StopSequenceByKey(e, !0, !0);
+        t && this.$pt?.StopSequenceByKey(t, !0, !0);
         this.$pt?.IsSequenceInPlaying(i) ? this.$pt.ReplaySequence(i) : this.$pt?.PlaySequence(i)
     }
     OnBeforeDestroy()

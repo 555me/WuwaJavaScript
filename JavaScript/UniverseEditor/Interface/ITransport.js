@@ -397,6 +397,8 @@ const gameRpcServiceConfig = {
     GetEntityTags: t => "",
     GetRuntimeActorName: t => "",
     IsRuntimeActorVisible: t => !1,
+    HotFixSceneTextComponent: (t, e) =>
+    {},
     CreateOrUpdateTipsActor: (t, e, i) =>
     {},
     DestroyTipsActor: t =>

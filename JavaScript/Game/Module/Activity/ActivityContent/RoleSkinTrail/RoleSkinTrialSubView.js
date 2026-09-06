@@ -18,6 +18,7 @@ SkipTaskManager_1 = require("../../../SkipInterface/SkipTaskManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySmallItemGrid_1 = require("../UniversalComponents/ActivitySmallItemGrid");
 ActivityDescriptionTypeB_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeB");
@@ -60,8 +61,11 @@ class RoleSkinTrialSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.hFe = () =>
         {
-            var i, t;
-            RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (i = this.$8i.GetSelectIdByIndex(this.M7l); t = this.$8i.GetInstanceIdById(i), RoleSkinTrialController_1.RoleSkinTrialController.EnterRoleTrialDungeonDirectly(t; this.$8i.Id, i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i, t;
+                RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (i = this.$8i.GetSelectIdByIndex(this.M7l); t = this.$8i.GetInstanceIdById(i), RoleSkinTrialController_1.RoleSkinTrialController.EnterRoleTrialDungeonDirectly(t; this.$8i.Id, i))
+            })
         };
         this.aFe = () =>
         {

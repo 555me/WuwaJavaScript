@@ -4,17 +4,20 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.FarmGoldData = exports.FarmGoldLevelData = void 0;
-const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang");
+const FarmGoldRecommendTagById_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldRecommendTagById");
+MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 ActivityData_1 = require("../../ActivityData");
-FarmGoldController_1 = require("./FarmGoldController");
 UNLOCKLOCALKEY = 100;
 DIFFICULTYLOCALKEY = 101;
+BATTLEROLESLOCALKEY = 102;
+BATTLETAGSLOCALKEY = 103;
 class FarmGoldLevelData
 {
     constructor()
@@ -50,6 +53,10 @@ class FarmGoldLevelData
     {
         return this.Owl
     }
+    GetIndex()
+    {
+        return this.Xy
+    }
     GetHasGetLevelReward()
     {
         return this.Nwl
@@ -74,7 +81,7 @@ class FarmGoldLevelData
     {
         if (void 0 !== this.Fwl)
         {
-            var e = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldAllDifficult();
+            var e = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldDifficultList(this.LOe; this.kwl);
             for (let t = 0; t < e.length; t++)
                 if (e[t].Id === this.Fwl) return t
         }
@@ -91,8 +98,13 @@ class FarmGoldLevelData
     }
     r$g()
     {
-        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0; this.LOe, DIFFICULTYLOCALKEY; this.kwl);
+        var t = this.jrM();
+        t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, t; this.LOe, DIFFICULTYLOCALKEY; this.kwl);
         0 !== t && (this.Fwl = t)
+    }
+    jrM()
+    {
+        return ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldConfigByActivityIdAndInstId(this.LOe; this.kwl).DifficultyOptions[0]
     }
     GetInstanceBg()
     {
@@ -142,11 +154,26 @@ class FarmGoldLevelData
     }
     GetSubTitleText()
     {
-        return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FarmGoldHighestPoint"); this.Owl.toString())
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Activity_103300004_DungeonGrade")
+    }
+    GetSubTitleValueText(t)
+    {
+        var e = this.Owl.toString();
+        return t ? `<color=#8e6826>${e}</color>` : `<color=#a18145>${e}</color>`
     }
     GetRecommendElement()
     {
         return this.GetInstanceConfig().RecommendElement
+    }
+    GetRecommendTagConfigList()
+    {
+        var t = [];
+        for (const i of this.GetConfig().RecommendTagIds)
+        {
+            var e = FarmGoldRecommendTagById_1.configFarmGoldRecommendTagById.GetConfig(i);
+            e && t.push(e)
+        }
+        return t
     }
     GetInstanceConfig()
     {
@@ -305,7 +332,7 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData
             ClickFunction: () =>
             {
                 var t = this.GetAllCanClaimLevelRewardIds();
-                0 < t.length && FarmGoldController_1.FarmGoldController.RequestFarmGoldLevelPlay(this.Id, t)
+                0 < t.length && ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.RequestFarmGoldLevelPlay(this.Id, t)
             },
             RewardList: this.I2e(e.RewardId),
             RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(Number(i)))
@@ -323,7 +350,7 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData
             ClickFunction: () =>
             {
                 var t = this.GetAllCanClaimScoreRewardIds();
-                0 < t.length && FarmGoldController_1.FarmGoldController.RequestFarmGoldPoint(this.Id, t)
+                0 < t.length && ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.RequestFarmGoldPoint(this.Id, t)
             },
             RewardList: this.I2e(r.RewardId),
             RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(e))
@@ -570,6 +597,19 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData
     {
         t = this.GetLevelInfoByInstId(t);
         t && t.SetDifficult(e)
+    }
+    SaveLevelBattleSelectRolesAndTags(e, i, r)
+    {
+        for (let t = 0; t < i.length; t++) ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, BATTLEROLESLOCALKEY, e, t, i[t]);
+        for (let t = 0; t < r.length; t++) ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, BATTLETAGSLOCALKEY, e, t, r[t])
+    }
+    GetBattleSelectRolesAndTags(e)
+    {
+        var i = [];
+        for (let t = 0; t < 3; t++) i.push(ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, BATTLEROLESLOCALKEY, e, t));
+        var r = [];
+        for (let t = 0; t < 3; t++) r.push(ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, BATTLETAGSLOCALKEY, e, t));
+        return [i, r]
     }
 }(exports.FarmGoldData = FarmGoldData).CurrentSelectEntranceId = 0;
 //# sourceMappingURL=FarmGoldData.js.map

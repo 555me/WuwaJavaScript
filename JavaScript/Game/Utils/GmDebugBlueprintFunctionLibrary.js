@@ -75,6 +75,10 @@ class GmDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         FightDebugUtil_1.FightDebugUtil.LoadFightDtDebug(e)
     }
+    static TsGmLoadSkillFightDt(e, t)
+    {
+        FightDebugUtil_1.FightDebugUtil.LoadSkillFightDtDebug(t, e)
+    }
     static TsSetFightDtTypeForDebug(e)
     {
         FightDebugUtil_1.FightDebugUtil.SetFightDtTypeForDebug(e)

@@ -23,7 +23,7 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
     Init(t)
     {
         t = t.Entity;
-        this.Lie = t.GetComponent(210);
+        this.Lie = t.GetComponent(213);
         this.cBe = t.GetComponent(45);
         this.EIe = t.GetComponent(0)
     }

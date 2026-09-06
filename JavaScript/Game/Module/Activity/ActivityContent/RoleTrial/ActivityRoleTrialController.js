@@ -64,7 +64,7 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
         };
         this.z2e = e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17105); e = {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25527); e = {
                 ButtonTextId: "ConfirmBox_250_ButtonText_0",
                 DescriptionTextId: void 0,
                 IsTimeDownCloseView: !1,
@@ -82,11 +82,11 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17105; this.z2e)
+        Net_1.Net.Register(25527; this.z2e)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17105)
+        Net_1.Net.UnRegister(25527)
     }
     OnAddEvents()
     {
@@ -154,9 +154,9 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
     static RequestRoleInstanceReward(t, r)
     {
         var e = new Protocol_1.Aki.Protocol.xus;
-        e.Q6n = t, Net_1.Net.Call(18216, e; e =>
+        e.Q6n = t, Net_1.Net.Call(28460, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20930); e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)) && (e.SetRewardStateByRoleId(t, 2), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[角色试用活动]试用副本奖励领取成功", ["RoleId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23104); e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)) && (e.SetRewardStateByRoleId(t, 2), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[角色试用活动]试用副本奖励领取成功", ["RoleId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r))
         })
     }
     static async EnterRoleTrialDungeonDirectly(e, t, r)
@@ -170,7 +170,7 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
     static PushRoleIntroductionViewDone()
     {
         var e = Protocol_1.Aki.Protocol.Wp_.create();
-        Net_1.Net.Send(21489, e)
+        Net_1.Net.Send(26138, e)
     }
 }(exports.ActivityRoleTrialController = ActivityRoleTrialController).CurrentActivityIdList = [];
 //# sourceMappingURL=ActivityRoleTrialController.js.map

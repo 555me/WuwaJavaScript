@@ -22,7 +22,7 @@ class SeasonController extends ControllerBase_1.ControllerBase
     static OnTick(e)
     {
         var o = ModelManager_1.ModelManager.SeasonModel;
-        o && o.IsMaterialReady && (e = e * MathUtils_1.MathUtils.MillisecondToSecond, SeasonController.wuv(o, e), SeasonController.buv(o), SeasonController.TUv(o))
+        o && o.IsMaterialReady && (e = e * MathUtils_1.MathUtils.MillisecondToSecond, SeasonController.Efv(o, e), SeasonController.Ifv(o), SeasonController.$Nv(o))
     }
     static OnLeaveLevel()
     {
@@ -34,10 +34,10 @@ class SeasonController extends ControllerBase_1.ControllerBase
         if (n) switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "应用配置", ["volumeId", e], ["type", o.Type]), o.Type)
         {
             case "LoopSeasonChange":
-                o.EnableLoop ? (SeasonController.Puv(n, e), SeasonController.Auv(n, o)) : (SeasonController.Uuv(n, e), SeasonController.Duv(n)), a?.(!0);
+                o.EnableLoop ? (SeasonController.Tfv(n, e), SeasonController.Rfv(n, o)) : (SeasonController.wfv(n, e), SeasonController.Lfv(n)), a?.(!0);
                 break;
             case "SwitchSeason":
-                SeasonController.Puv(n, e), SeasonController.xuv(n, o, a);
+                SeasonController.Tfv(n, e), SeasonController.bfv(n, o, a);
                 break;
             default:
                 a?.(!0)
@@ -66,44 +66,44 @@ class SeasonController extends ControllerBase_1.ControllerBase
     static GetSeasonByAreaId(e)
     {
         var o = ModelManager_1.ModelManager.SeasonModel;
-        if (o && o.IsAreaActive(e)) return SeasonController.Buv(o.CurrentValue).Season
+        if (o && o.IsAreaActive(e)) return SeasonController.Pfv(o.CurrentValue).Season
     }
-    static Duv(e)
+    static Lfv(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "停止循环", ["phase", (0, SeasonDefine_1.formatDriverPhase)(e.DriverPhase)]);
         e.LoopConfig = void 0;
         e.LoopState = void 0;
-        1 === e.DriverPhase && SeasonController.kuv(e, 0)
+        1 === e.DriverPhase && SeasonController.Afv(e, 0)
     }
-    static Auv(e, o)
+    static Rfv(e, o)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "启动或替换循环", ["phase", (0, SeasonDefine_1.formatDriverPhase)(e.DriverPhase)]);
-        e.LoopConfig = o, 2 !== e.DriverPhase && SeasonController.Guv(e)
+        e.LoopConfig = o, 2 !== e.DriverPhase && SeasonController.Ufv(e)
     }
-    static Guv(e)
+    static Ufv(e)
     {
         var o, a;
-        e.LoopConfig ? (o = SeasonController.Buv(e.CurrentValue); a = SeasonController.quv(e.CurrentValue, o, e); e.LoopState = {
+        e.LoopConfig ? (o = SeasonController.Pfv(e.CurrentValue); a = SeasonController.Dfv(e.CurrentValue, o, e); e.LoopState = {
             CurrentSeason: o.Season,
             Phase: o.Phase,
             PhaseElapsed: a
-        }, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "进入循环", ["season", (0, SeasonDefine_1.formatSeason)(o.Season)], ["subPhase", (0, SeasonDefine_1.formatLoopPhase)(o.Phase)], ["value", e.CurrentValue], ["phaseElapsed", a]), SeasonController.kuv(e, 1)) : SeasonController.kuv(e, 0)
+        }, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "进入循环", ["season", (0, SeasonDefine_1.formatSeason)(o.Season)], ["subPhase", (0, SeasonDefine_1.formatLoopPhase)(o.Phase)], ["value", e.CurrentValue], ["phaseElapsed", a]), SeasonController.Afv(e, 1)) : SeasonController.Afv(e, 0)
     }
-    static Puv(e, o)
+    static Tfv(e, o)
     {
         0 === o || e.IsAreaActive(o) || (e.ActivateArea(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "激活区域", ["areaId", o]), e.IsPlayerInside(o) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "派发生效开始事件（区域激活触发）", ["areaId", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSeasonAreaEffectBegin, o)))
     }
-    static Uuv(e, o)
+    static wfv(e, o)
     {
         0 !== o && e.IsAreaActive(o) && (e.IsPlayerInside(o) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "派发生效结束事件（区域失活触发）", ["areaId", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSeasonAreaEffectEnd, o)), e.DeactivateArea(o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Season", 19, "失活区域", ["areaId", o])
     }
-    static xuv(e, o, a)
+    static bfv(e, o, a)
     {
         var n = (0, SeasonDefine_1.getSeasonTimelineValue)(o.Season);
         r = SeasonController.EB1(e.CurrentValue, n);
-        e.PushSwitchJob(o, n, r, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "推入切换任务", ["targetSeason", (0, SeasonDefine_1.formatSeason)(o.Season)], ["targetValue", n], ["distance", r], ["speed", o.TransitionSpeed]), 2 !== e.DriverPhase && SeasonController.kuv(e, 2)
+        e.PushSwitchJob(o, n, r, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "推入切换任务", ["targetSeason", (0, SeasonDefine_1.formatSeason)(o.Season)], ["targetValue", n], ["distance", r], ["speed", o.TransitionSpeed]), 2 !== e.DriverPhase && SeasonController.Afv(e, 2)
     }
-    static T4v(e, o)
+    static QYv(e, o)
     {
         var a = e.OnComplete;
         if (a)
@@ -119,54 +119,54 @@ class SeasonController extends ControllerBase_1.ControllerBase
             }
         }
     }
-    static kuv(e, o)
+    static Afv(e, o)
     {
         e.DriverPhase !== o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "驱动阶段切换", ["from", (0, SeasonDefine_1.formatDriverPhase)(e.DriverPhase)], ["to", (0, SeasonDefine_1.formatDriverPhase)(o)]); e.DriverPhase = o)
     }
-    static wuv(e, o)
+    static Efv(e, o)
     {
         switch (e.DriverPhase)
         {
             case 2:
-                SeasonController.Ouv(e, o);
+                SeasonController.xfv(e, o);
                 break;
             case 1:
-                SeasonController.Fuv(e, o)
+                SeasonController.Bfv(e, o)
         }
     }
-    static Ouv(e, o)
+    static xfv(e, o)
     {
         var a = e.PeekSwitchHead();
-        a ? (o = a.Speed * o) < a.RemainDistance ? (e.CurrentValue = SeasonController.Nuv(e.CurrentValue + o), a.RemainDistance -= o) : (e.CurrentValue = a.TargetValue, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "切换任务完成", ["season", (0, SeasonDefine_1.formatSeason)(a.TargetSeason)], ["value", a.TargetValue]), (o = e.PopSwitchHead()) && SeasonController.T4v(o, !0), e.PeekSwitchHead() || SeasonController.Vuv(e)) : SeasonController.Vuv(e)
+        a ? (o = a.Speed * o) < a.RemainDistance ? (e.CurrentValue = SeasonController.kfv(e.CurrentValue + o), a.RemainDistance -= o) : (e.CurrentValue = a.TargetValue, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "切换任务完成", ["season", (0, SeasonDefine_1.formatSeason)(a.TargetSeason)], ["value", a.TargetValue]), (o = e.PopSwitchHead()) && SeasonController.QYv(o, !0), e.PeekSwitchHead() || SeasonController.Gfv(e)) : SeasonController.Gfv(e)
     }
-    static Vuv(e)
+    static Gfv(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "退出切换", ["hasLoop", !!e.LoopConfig]), e.LoopConfig ? SeasonController.Guv(e) : SeasonController.kuv(e, 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "退出切换", ["hasLoop", !!e.LoopConfig]), e.LoopConfig ? SeasonController.Ufv(e) : SeasonController.Afv(e, 0)
     }
-    static Fuv(e, o)
+    static Bfv(e, o)
     {
         var a = e.LoopConfig;
         n = e.LoopState;
-        a && n ? !((a = SeasonController.Huv(e, n.CurrentSeason, n.Phase)) <= 0) && o < a - n.PhaseElapsed ? (n.PhaseElapsed += o; e.CurrentValue = SeasonController.juv(n, a)) : SeasonController.$uv(e, n) : SeasonController.kuv(e, 0)
+        a && n ? !((a = SeasonController.qfv(e, n.CurrentSeason, n.Phase)) <= 0) && o < a - n.PhaseElapsed ? (n.PhaseElapsed += o; e.CurrentValue = SeasonController.Ofv(n, a)) : SeasonController.Ffv(e, n) : SeasonController.Afv(e, 0)
     }
-    static Huv(e, o, a)
+    static qfv(e, o, a)
     {
-        e = SeasonController.Wuv(e, o);
+        e = SeasonController.Nfv(e, o);
         return 0 === a ? e.HoldTime : e.SwitchTime
     }
-    static juv(e, o)
+    static Ofv(e, o)
     {
-        return 0 === e.Phase ? (0, SeasonDefine_1.getSeasonTimelineValue)(e.CurrentSeason) : SeasonController.Kuv(e.CurrentSeason, (0, SeasonDefine_1.getNextSeasonInLoop)(e.CurrentSeason), e.PhaseElapsed / o)
+        return 0 === e.Phase ? (0, SeasonDefine_1.getSeasonTimelineValue)(e.CurrentSeason) : SeasonController.Vfv(e.CurrentSeason, (0, SeasonDefine_1.getNextSeasonInLoop)(e.CurrentSeason), e.PhaseElapsed / o)
     }
-    static $uv(e, o)
+    static Ffv(e, o)
     {
         0 === o.Phase ? o.Phase = 1 : (o.CurrentSeason = (0, SeasonDefine_1.getNextSeasonInLoop)(o.CurrentSeason); o.Phase = 0);
         o.PhaseElapsed = 0;
         e.CurrentValue = (0, SeasonDefine_1.getSeasonTimelineValue)(o.CurrentSeason), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "循环子阶段切换", ["season", (0, SeasonDefine_1.formatSeason)(o.CurrentSeason)], ["subPhase", (0, SeasonDefine_1.formatLoopPhase)(o.Phase)], ["value", e.CurrentValue])
     }
-    static Buv(e)
+    static Pfv(e)
     {
-        var e = SeasonController.Nuv(e);
+        var e = SeasonController.kfv(e);
         o = e * QUARTER_COUNT;
         o = Math.floor(o + HOLD_EPSILON * QUARTER_COUNT) % QUARTER_COUNT;
         a = o / QUARTER_COUNT;
@@ -177,37 +177,37 @@ class SeasonController extends ControllerBase_1.ControllerBase
             Phase: a
         }
     }
-    static quv(e, o, a)
+    static Dfv(e, o, a)
     {
         if (0 === o.Phase) return 0;
-        a = SeasonController.Wuv(a, o.Season).SwitchTime;
+        a = SeasonController.Nfv(a, o.Season).SwitchTime;
         if (a <= 0) return 0;
         var n = (0, SeasonDefine_1.getSeasonTimelineValue)(o.Season);
         let r = (0, SeasonDefine_1.getSeasonTimelineValue)((0, SeasonDefine_1.getNextSeasonInLoop)(o.Season));
         return r <= n && (r += 1), ((e < n ? e + 1 : e) - n) / (r - n) * a
     }
-    static Kuv(e, o, a)
+    static Vfv(e, o, a)
     {
         e = (0, SeasonDefine_1.getSeasonTimelineValue)(e);
         let n = (0, SeasonDefine_1.getSeasonTimelineValue)(o);
-        return n <= e && (n += 1), SeasonController.Nuv(e + (n - e) * a)
+        return n <= e && (n += 1), SeasonController.kfv(e + (n - e) * a)
     }
     static EB1(e, o)
     {
         o = (o - e) % 1;
         return o < 0 ? 1 + o : o
     }
-    static Nuv(e)
+    static kfv(e)
     {
         return e % 1
     }
-    static Wuv(e, o)
+    static Nfv(e, o)
     {
         return e.LoopConfigByIndex[o]
     }
-    static buv(e)
+    static Ifv(e)
     {
-        if (e.LastWrittenValue === e.CurrentValue) SeasonController.Quv && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "MPC 写入结束", ["value", e.CurrentValue]); SeasonController.Quv = !1);
+        if (e.LastWrittenValue === e.CurrentValue) SeasonController.Hfv && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "MPC 写入结束", ["value", e.CurrentValue]); SeasonController.Hfv = !1);
         else
         {
             var o = e.MaterialAsset;
@@ -215,7 +215,7 @@ class SeasonController extends ControllerBase_1.ControllerBase
             n = GlobalData_1.GlobalData.GameInstance?.GetWorld();
             if (o && a && n) try
             {
-                UE.KismetMaterialLibrary.SetScalarParameterValue(n, o, a, e.CurrentValue), AudioSystem_1.AudioSystem.SetRtpcValue(SeasonDefine_1.SEASON_AUDIO_RTPC, e.CurrentValue), SeasonController.Quv || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "MPC 写入开始", ["value", e.CurrentValue], ["prev", e.LastWrittenValue]); SeasonController.Quv = !0);
+                UE.KismetMaterialLibrary.SetScalarParameterValue(n, o, a, e.CurrentValue), AudioSystem_1.AudioSystem.SetRtpcValue(SeasonDefine_1.SEASON_AUDIO_RTPC, e.CurrentValue), SeasonController.Hfv || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "MPC 写入开始", ["value", e.CurrentValue], ["prev", e.LastWrittenValue]); SeasonController.Hfv = !0);
                 e.LastWrittenValue = e.CurrentValue
             }
             catch (e)
@@ -224,10 +224,10 @@ class SeasonController extends ControllerBase_1.ControllerBase
             }
         }
     }
-    static TUv(e)
+    static $Nv(e)
     {
-        var o = SeasonController.Buv(e.CurrentValue).Season;
+        var o = SeasonController.Pfv(e.CurrentValue).Season;
         e.LastReportedSeason !== o && (e.LastReportedSeason = o, AudioSystem_1.AudioSystem.SetState(SeasonDefine_1.SEASON_AUDIO_STATE_GROUP, (0, SeasonDefine_1.getSeasonAudioName)(o)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Season", 19, "下发季节音频状态", ["season", (0, SeasonDefine_1.formatSeason)(o)])
     }
-}(exports.SeasonController = SeasonController).Quv = !1;
+}(exports.SeasonController = SeasonController).Hfv = !1;
 //# sourceMappingURL=SeasonController.js.map

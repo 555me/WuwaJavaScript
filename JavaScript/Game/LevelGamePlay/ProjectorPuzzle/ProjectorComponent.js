@@ -61,20 +61,20 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
                         i?.IsValid() ? (i.SetActorHiddenInGame(!0); this.xUC = i, ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.StaticMesh; t =>
                         {
                             var e;
-                            this.Valid && this.xUC === i && (i.IsValid() && o.IsValid() ? t?.IsValid() ? (e = i.StaticMeshComponent) ? (e.SetMobility(2); e.SetStaticMesh(t); e.SetVisibility(!0); e.SetCastShadow(!1); e.MobileCastShadow = !1, i.K2_AttachToActor(o, void 0, 2, 2, 2, !1); i.SetActorHiddenInGame(!1); this.kUC = !0; this.qUC(!0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent投影网格组件缺失"); this.OUC("[ProjectorComponent] MissingMeshComp"); this.qUC(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent投影网格加载失败", ["meshPath", r]); this.OUC("[ProjectorComponent] LoadMeshFail"); this.qUC(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent投影Actor失效"); this.OUC("[ProjectorComponent] InvalidActor"); this.qUC(!1)))
-                        })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent投影Actor创建失败", ["meshPath", r]); this.qUC(!1))
+                            this.Valid && this.xUC === i && (i.IsValid() && o.IsValid() ? t?.IsValid() ? (e = i.StaticMeshComponent) ? (e.SetMobility(2); e.SetStaticMesh(t); e.SetVisibility(!0); e.SetCastShadow(!1); e.MobileCastShadow = !1, i.K2_AttachToActor(o, void 0, 2, 2, 2, !1); i.SetActorHiddenInGame(!1); this.kUC = !0; this.qUC(!0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent投影网格组件缺失"); this.OUC("[ProjectorComponent] MissingMeshComp"); this.qUC(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent投影网格加载失败", ["meshPath", r]); this.OUC("[ProjectorComponent] LoadMeshFail"); this.qUC(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent投影Actor失效"); this.OUC("[ProjectorComponent] InvalidActor"); this.qUC(!1)))
+                        })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent投影Actor创建失败", ["meshPath", r]); this.qUC(!1))
                     }
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent投影网格路径为空");
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent投影网格路径为空");
                     this.qUC(!1)
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent找不到挂点Actor", ["Key", PROJECTED_OBJECT_KEY]);
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent找不到挂点Actor", ["Key", PROJECTED_OBJECT_KEY]);
                 this.qUC(!1)
             }
         }
     }
     static get Dependencies()
     {
-        return [219, 0]
+        return [222, 0]
     }
     get ProjectorConfig()
     {
@@ -121,15 +121,15 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
         var t = t.GetParam(ProjectorComponent_1)?.[0];
         return this.Lo = t;
         this.EIe = this.Entity.GetComponent(0);
-        this.Lo ? ((t = ProjectorPatternById_1.configProjectorPatternById.GetConfig(this.Lo.ProjectorPatternId)) ? (this.wUC = t; this.K0h = t.ProjectedMeshPath ?? ""; this.PUC = t.BackgroundDecalPath ?? ""; this.AUC = this.Lo.BackgroundEntityId ?? 0; this.GUC(this.Lo.RotationTargetAngles ?? [])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent找不到投影仪玩法配置", ["ProjectorPatternId";
-this.Lo.ProjectorPatternId]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("ProjectorPuzzle", 101, "ProjectorComponent配置缺失", ["PbDataId";
+        this.Lo ? ((t = ProjectorPatternById_1.configProjectorPatternById.GetConfig(this.Lo.ProjectorPatternId)) ? (this.wUC = t; this.K0h = t.ProjectedMeshPath ?? ""; this.PUC = t.BackgroundDecalPath ?? ""; this.AUC = this.Lo.BackgroundEntityId ?? 0; this.GUC(this.Lo.RotationTargetAngles ?? [])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent找不到投影仪玩法配置", ["ProjectorPatternId";
+this.Lo.ProjectorPatternId]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("ProjectorPuzzle", 102, "ProjectorComponent配置缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219);
+        return this.Hte = this.Entity.GetComponent(222);
         this.BUC || (this.BUC = new CustomPromise_1.CustomPromise);
-        this.Lo && this.wUC ? this.Hte ? this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 101, "ProjectorComponent缺少SceneItemActorComponent", ["PbDataId";
+        this.Lo && this.wUC ? this.Hte ? this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorComponent缺少SceneItemActorComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
     }
     OnEnd()
@@ -174,6 +174,6 @@ this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
         this.BUC && !this.BUC.IsFulfilled() && this.BUC.SetResult(t)
     }
 };
-ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(366)], ProjectorComponent);
+ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(370)], ProjectorComponent);
 exports.ProjectorComponent = ProjectorComponent;
 //# sourceMappingURL=ProjectorComponent.js.map

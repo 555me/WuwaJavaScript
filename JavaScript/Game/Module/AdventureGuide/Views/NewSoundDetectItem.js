@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.NewSoundDetectItem = exports.NewSoundDetectItemData = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
+Time_1 = require("../../../../Core/Common/Time");
 MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
 Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
@@ -38,7 +39,9 @@ class NewSoundDetectItemData
     {
         this.DetectRecordData = void 0;
         this.TracingList = void 0;
-        this.NightMareParam = 0
+        this.NightMareParam = 0;
+        this.JumpToGridId = 0;
+        this.JumpToGridSquenceStartTimeSecond = 0
     }
 }
 exports.NewSoundDetectItemData = NewSoundDetectItemData;
@@ -75,7 +78,7 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract
                 e.SetTextArgs(t), e.FunctionMap.set(2, () =>
                 {
                     var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(o).FightFormationId;
-                    e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e)?.AutoRole;
+                    e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e)?.AutoRole;
                     if (0 < (e?.length ?? 0))
                     {
                         var t = new Array;
@@ -221,6 +224,11 @@ this.dQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
     {
         (e.TracingList?.includes(e.DetectRecordData.Conf.Id) ?? !1) && this.oO_?.PlayLevelSequenceByName("Track")
     }
+    TryPlayJumpToGridSquence(e)
+    {
+        var t, i, o, r;
+        e.DetectRecordData.Conf.Id !== e.JumpToGridId ? this.oO_.StopSequenceByKey("Position", !1, !0) : (this.oO_.PlayOrReplaySequenceByName("Position"), (t = (this.RootItem?.GetOwner())?.GetSequencePlayerByKey("Position")?.SequencePlayer) && (e.JumpToGridSquenceStartTimeSecond || (e.JumpToGridSquenceStartTimeSecond = Time_1.Time.SystemNowSeconds); i = Time_1.Time.SystemNowSeconds - e.JumpToGridSquenceStartTimeSecond, (r = (o = t.GetDuration()).Time.FrameNumber.Value + o.Time.SubFrame) < 1 || (r * (o.Rate.Denominator / o.Rate.Numerator) < i ? (this.oO_.StopSequenceByKey("Position", !1, !0); e.JumpToGridId = 0) : t.JumpToSeconds(i))))
+    }
     Refresh(e, t, i)
     {
         const o = e.DetectRecordData;
@@ -266,7 +274,7 @@ this.dQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
         n = s || !o.IsLock;
         this.GetItem(7).SetUIActive(!1);
         this.ZAt?.SetUiActive(n);
-        this.ZAt?.SetLocalTextNew(this.IMv());
+        this.ZAt?.SetLocalTextNew(this.Vwv());
         63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary || 61 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1); this.GetItem(11).SetUIActive(!n)) : (this.GetItem(6).SetUIActive(!n); this.GetItem(11).SetUIActive(!1));
         6 === r || 62 === r ? (n = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe); this.GetItem(9).SetUIActive(n)) : (r = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionNewContentOpen(o); n = !s && r; this.GetItem(9).SetUIActive(n), n && ModelManager_1.ModelManager.AdventureGuideModel.SetAdventureItemNew(o.Conf.Id));
         let a = 0;
@@ -302,6 +310,7 @@ this.dQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
             }
             this.T8e.RefreshByData(_; this.w8e);
             this.nO_(e);
+            this.TryPlayJumpToGridSquence(e);
             e.NightMareParam === e.DetectRecordData.Conf.Id && e.DetectRecordData?.IsLock && this.ru_()
         }
     }
@@ -310,15 +319,15 @@ this.dQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
         var e, t, i;
         ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe) ? this.oql() : !ModelManager_1.ModelManager.AdventureGuideModel.TryAdventureJumpByDungeon(this.Pe.DungeonDetectionRecord) && (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id); i = this.Pe.Conf.JumpType ?? 0; t = e.Conf.DungeonId; 2 === i || (i = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(t), ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(i.MarkId))) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [t]; this.Pe.Conf.Id))
     }
-    TMv()
+    Hwv()
     {
         var e;
         return 0 === this.Pe.Type ? (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id)) ? ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(e.Conf.DungeonId)?.MarkId : void 0 : ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id)?.Conf.MarkId
     }
-    IMv()
+    Vwv()
     {
         var e = this.Pe.Conf.JumpType ?? 0;
-        return 0 !== e && (1 === e || void 0 !== (e = this.TMv()) && ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e) || ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe)) ? "NewSoundDetectDirectChallenge" : "NewSoundDetectGoTo"
+        return 0 !== e && (1 === e || void 0 !== (e = this.Hwv()) && ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e) || ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe)) ? "NewSoundDetectDirectChallenge" : "NewSoundDetectGoTo"
     }
     oql()
     {

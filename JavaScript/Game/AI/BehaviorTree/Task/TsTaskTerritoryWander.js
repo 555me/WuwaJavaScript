@@ -88,7 +88,7 @@ class TsTaskTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
             {
                 var s = this.ActorComp.Entity;
                 h = s.GetComponent(0);
-                if (this.MoveComp = s.GetComponent(193); this.UnifiedStateComp = s.GetComponent(115), !this.RangeCenter)
+                if (this.MoveComp = s.GetComponent(196); this.UnifiedStateComp = s.GetComponent(117), !this.RangeCenter)
                     if (this.TsRangeCenterKey)
                     {
                         s = s.Id;

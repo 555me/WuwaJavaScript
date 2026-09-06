@@ -44,13 +44,16 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData
             s = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRewardConfigById(o.s5n);
             r = (i.Id = o.s5n; i.Score = o.SMs; i.State = o.H6n, Object.keys(o.gRf ||
             {}));
+            i.ItemMap.clear();
             for (const f of r)
             {
                 var n = Number(f);
                 p = o.gRf ? o.gRf[f] : 0;
-                0 === i.FirstItemId && (i.FirstItemId = n; i.FirstItemCount = p), i.ItemIdList.push(n), i.ItemMap.set(n, p)
+                i.ItemMap.set(n, p)
             }
-            switch (s?.PreviewFunction ?? 0)
+            r = s?.PreviewButtonRegistry ?? [];
+            r = (i.PreviewButtonRegistry = [...r]; i.ItemIdList = this.oQS(i.ItemMap, r); i.FirstItemId = i.ItemIdList[0] ?? 0; i.FirstItemCount = i.ItemMap.get(i.FirstItemId) ?? 0, s?.PreviewFunction ?? 0);
+            switch (r)
             {
                 case 1:
                     i.TotalTopUpRolePackageData = TotalTopUpRolePackageData.TryParsePackageData(i.FirstItemId);
@@ -58,8 +61,6 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData
                 case 2:
                     i.TotalTopUpWeaponPackageData = TotalTopUpWeaponPackageData.TryParseWeaponPackageData(i.FirstItemId)
             }
-            r = s?.PreviewButtonRegistry ?? [];
-            i.PreviewButtonRegistry = [...r];
             this.RewardDataList[t] = i;
             this.RewardDataMap.set(i.Id, i)
         }
@@ -75,6 +76,15 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData
         this.ProgressData.SetScore(t.SMs);
         this.PageViewModel.InitData(this);
         this.ViewConfig = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetViewConfigByActivityId(e ?? 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+    }
+    oQS(t, e)
+    {
+        var a = [];
+        o = new Set;
+        for (const s of e) t.has(s) && !o.has(s) && (a.push(s), o.add(s));
+        var i = [];
+        for (const r of t.keys()) o.has(r) || i.push(r);
+        return i.sort((t, e) => t - e), a.push(...i), a
     }
     UpdateReward(t)
     {

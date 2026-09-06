@@ -13,7 +13,7 @@ class SequenceUnlockPointManager extends ItemInspectPointManager_1.ItemInspectPo
         super(...arguments);
         this.pQu = 0;
         this.vQu = [];
-        this._ay = []
+        this.vUy = []
     }
     Init(t)
     {
@@ -22,7 +22,7 @@ class SequenceUnlockPointManager extends ItemInspectPointManager_1.ItemInspectPo
             var e = [];
             for (const s of r.InteractPoints) e.push(this.CreatePoint(s));
             this.vQu.push(e);
-            this._ay.push(r)
+            this.vUy.push(r)
         }
     }
     IsCurrentStageComplete()
@@ -34,11 +34,11 @@ class SequenceUnlockPointManager extends ItemInspectPointManager_1.ItemInspectPo
     }
     GetCurrentStageEnterEffects()
     {
-        return this._ay[this.pQu]?.EnterStageEffects
+        return this.vUy[this.pQu]?.EnterStageEffects
     }
     ShouldResetAfterCurrentStageEnd()
     {
-        return !0 === this._ay[this.pQu]?.IsResetAfterStageEnd
+        return !0 === this.vUy[this.pQu]?.IsResetAfterStageEnd
     }
     HasNextStage()
     {

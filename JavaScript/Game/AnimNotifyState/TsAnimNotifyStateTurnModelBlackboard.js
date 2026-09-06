@@ -45,7 +45,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends TsAnimNotifyStateBase_1.defau
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var a = t.CharacterActorComponent.Entity;
-        if (!a.GetComponent(192)?.Valid) return !1;
+        if (!a.GetComponent(195)?.Valid) return !1;
         a = a.Id;
         if (!this.TurnModelKey) return !1;
         a = ControllerHolder_1.ControllerHolder.BlackboardController.GetRotatorValueByEntity(a; this.TurnModelKey);
@@ -60,7 +60,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends TsAnimNotifyStateBase_1.defau
     {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        var a = t.CharacterActorComponent.Entity.GetComponent(192);
+        var a = t.CharacterActorComponent.Entity.GetComponent(195);
         if (!a?.Valid) return !1;
         t = this.ParamsMap.get(t);
         if (!t) return !1;
@@ -82,7 +82,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends TsAnimNotifyStateBase_1.defau
         if (!s) return !1;
         this.ParamsMap.delete(t);
         this.TurnActorOnEnd && e.AddActorLocalRotation(s.TurnModel.ToUeRotator(), "TsAnimNotifyStateTurnModelBlackboard", !1);
-        t = a.GetComponent(192);
+        t = a.GetComponent(195);
         return !!t && (t.ResetModelQuat(), !0)
     }
     GetNotifyName()

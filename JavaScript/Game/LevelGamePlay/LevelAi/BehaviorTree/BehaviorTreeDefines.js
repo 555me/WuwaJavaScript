@@ -26,14 +26,30 @@ class BehaviorTreeDefines
     static CanUseLevelAiBehaviorTree(e)
     {
         var e = e.GetComponent(0)?.GetPbEntityInitData();
-        return !!e?.ComponentsData && !!(e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelAiComponent")) && (void 0 !== e.BtTreeAsset && "" !== e.BtTreeAsset || !!this.W6v(e.CommonBtOverride))
+        return !!e?.ComponentsData && !!(e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelAiComponent")) && (void 0 !== e.BtTreeAsset && "" !== e.BtTreeAsset || !!this.TryGetBtPathFromOverrideConfig(e.CommonBtOverride))
     }
-    static W6v(e)
+    static TryParseCommonBtOverride(e, t)
+    {
+        if (!e) return !1;
+        let r = void 0;
+        try
+        {
+            r = JSON.parse(e)
+        }
+        catch
+        {
+            return !1
+        }
+        return !(!r || "object" != typeof r || void 0 === (e = r).CommonBtId || e.CommonBtId <= 0 || (t.CommonBtId = e.CommonBtId; t.OverridePlaceholders = e.OverridePlaceholders ?? []; t.ClientOverrideData = e.ClientOverrideData ?? [], 0))
+    }
+    static TryGetBtPathFromOverrideConfig(e)
     {
         if (e)
         {
+            var t;
             e = ConfigManager_1.ConfigManager.CommonBtConfig.GetCommonBtData(e.CommonBtId);
-            if (e && e.AssetPath && "" !== e.AssetPath) return e.AssetPath
+            if (e)
+                if (e.AssetPath && "" !== e.AssetPath) return t = e.AssetPath.lastIndexOf("/"), e.AssetPath.lastIndexOf(".") > t ? e.AssetPath : (t = e.AssetPath.substring(t + 1), e.AssetPath + "." + t)
         }
     }
     static GetLevelAiBehaviorTreeAssetPath(t)
@@ -41,14 +57,15 @@ class BehaviorTreeDefines
         t = t.GetComponent(0)?.GetPbEntityInitData();
         if (t)
         {
-            var t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelAiComponent");
-            r = t?.BtTreeAsset;
-            if (!r || "" === r) return this.W6v(t?.CommonBtOverride);
-            let e = r.lastIndexOf("."); -
-            1 === e && (e = r.length);
-            var t = r.lastIndexOf("/", e - 1);
-            i = r.substring(t + 1, e);
-            return r.substring(0, t + 1) + (i + ".") + i
+            t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelAiComponent")?.BtTreeAsset;
+            if (t && "" !== t)
+            {
+                let e = t.lastIndexOf("."); -
+                1 === e && (e = t.length);
+                var r = t.lastIndexOf("/", e - 1);
+                i = t.substring(r + 1, e);
+                return t.substring(0, r + 1) + (i + ".") + i
+            }
         }
     }
     static _Ie()

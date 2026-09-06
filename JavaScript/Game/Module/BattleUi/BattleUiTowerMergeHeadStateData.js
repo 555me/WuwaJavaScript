@@ -45,7 +45,7 @@ class TowerMergeHeadStateMonsterInfo
     {
         return this.AttributeComponent && (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[Tower合并怪物血条]重复添加监听", ["entityId";
 this.EntityHandle.Id]); this.RemoveListener());
-        this.AttributeComponent = this.EntityHandle.Entity.GetComponent(187);
+        this.AttributeComponent = this.EntityHandle.Entity.GetComponent(190);
         this.AttributeComponent ? (this.AttributeComponent.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life; this.hXe); this.AttributeComponent.AddListener(CharacterAttributeTypes_1.EAttributeId.l5n; this.lXe), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[Tower合并怪物血条]监听的实体不存在AttributeComponent", ["entityId";
 this.EntityHandle.Id]), !1)
     }
@@ -60,8 +60,8 @@ class BattleUiTowerMergeHeadStateData
     constructor()
     {
         this.Info = void 0;
-        this.fV0 = new Map;
-        this.CV0 = new Map
+        this.pV0 = new Map;
+        this.vV0 = new Map
     }
     Init()
     {}
@@ -77,12 +77,12 @@ class BattleUiTowerMergeHeadStateData
             this.Info.IsVisible && (this.Info.IsVisible = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateVisibleChanged; this.Info))
         }
         this.Info = void 0;
-        this.fV0.clear();
-        this.CV0.clear()
+        this.pV0.clear();
+        this.vV0.clear()
     }
     UpdateTowerMonsterHpInfo(t)
     {
-        this.UpdateProgress(t.Q30)
+        this.UpdateProgress(t.Y30)
     }
     UpdateProgress(t)
     {
@@ -95,36 +95,36 @@ class BattleUiTowerMergeHeadStateData
             for (const s of t)
             {
                 let t = this.Info.MonsterInfos.get(s.Xif);
-                t ? t.CreatureDataId !== s.w5n ? (t.RemoveListener(); this.fV0.delete(t.CreatureDataId), t.EntityHandle?.Id && this.CV0.delete(t.EntityHandle.Id); t.EntityHandle = void 0; t.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(s.w5n); t.Hp = t.CreatureDataId <= 0 ? 0 : MathUtils_1.MathUtils.LongToNumber(s.cUs); t.HpMax = MathUtils_1.MathUtils.LongToNumber(s.uUs); this.pV0(t)) : t.AttributeComponent ? (t.Hp = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); t.HpMax = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) : (t.Hp = t.CreatureDataId <= 0 ? 0 : MathUtils_1.MathUtils.LongToNumber(s.cUs); t.HpMax = MathUtils_1.MathUtils.LongToNumber(s.uUs)) : ((t = new TowerMergeHeadStateMonsterInfo).MonsterInfoId = s.Xif; t.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(s.w5n); t.Hp = t.CreatureDataId <= 0 ? 0 : MathUtils_1.MathUtils.LongToNumber(s.cUs); t.HpMax = MathUtils_1.MathUtils.LongToNumber(s.uUs); this.Info.MonsterInfos.set(t.MonsterInfoId, t); this.pV0(t))
+                t ? t.CreatureDataId !== s.w5n ? (t.RemoveListener(); this.pV0.delete(t.CreatureDataId), t.EntityHandle?.Id && this.vV0.delete(t.EntityHandle.Id); t.EntityHandle = void 0; t.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(s.w5n); t.Hp = t.CreatureDataId <= 0 ? 0 : MathUtils_1.MathUtils.LongToNumber(s.cUs); t.HpMax = MathUtils_1.MathUtils.LongToNumber(s.uUs); this.yV0(t)) : t.AttributeComponent ? (t.Hp = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); t.HpMax = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) : (t.Hp = t.CreatureDataId <= 0 ? 0 : MathUtils_1.MathUtils.LongToNumber(s.cUs); t.HpMax = MathUtils_1.MathUtils.LongToNumber(s.uUs)) : ((t = new TowerMergeHeadStateMonsterInfo).MonsterInfoId = s.Xif; t.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(s.w5n); t.Hp = t.CreatureDataId <= 0 ? 0 : MathUtils_1.MathUtils.LongToNumber(s.cUs); t.HpMax = MathUtils_1.MathUtils.LongToNumber(s.uUs); this.Info.MonsterInfos.set(t.MonsterInfoId, t); this.yV0(t))
             }
-            this.vV0();
-            this.SV0()
+            this.SV0();
+            this.EV0()
         }
     }
     OnAddEntity(t)
     {
         var e, s, i;
-        this.fV0.size <= 0 || (s = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Id), (e = this.fV0.get(s)) && (this.fV0.delete(s); e.EntityHandle = t; this.yV0(e), e.AttributeComponent) && (s = e.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); t = e.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n); i = s !== e.Hp || t !== e.HpMax; e.Hp = s; e.HpMax = t, i) && (this.vV0(); this.SV0()))
+        this.pV0.size <= 0 || (s = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Id), (e = this.pV0.get(s)) && (this.pV0.delete(s); e.EntityHandle = t; this.MV0(e), e.AttributeComponent) && (s = e.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); t = e.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n); i = s !== e.Hp || t !== e.HpMax; e.Hp = s; e.HpMax = t, i) && (this.SV0(); this.EV0()))
     }
     OnRemoveEntity(t)
     {
         var e;
-        this.CV0.size <= 0 || (e = this.CV0.get(t.Id)) && (this.CV0.delete(t.Id), e.RemoveListener(); e.EntityHandle = void 0, 0 < e.Hp) && this.fV0.set(e.CreatureDataId, e)
+        this.vV0.size <= 0 || (e = this.vV0.get(t.Id)) && (this.vV0.delete(t.Id), e.RemoveListener(); e.EntityHandle = void 0, 0 < e.Hp) && this.pV0.set(e.CreatureDataId, e)
     }
     OnMonsterHpChanged(t)
     {
-        this.Info && (this.Info.MonsterInfos.get(t) ? (this.vV0(); this.SV0()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[Tower合并怪物血条]更新血量时MonsterInfoId错误", ["monsterInfoId", t]))
-    }
-    pV0(t)
-    {
-        var e;
-        t.CreatureDataId <= 0 || ((e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.CreatureDataId))?.Valid ? (t.EntityHandle = e; this.yV0(t), t.AttributeComponent && (t.Hp = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); t.HpMax = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n))) : 0 < t.Hp && this.fV0.set(t.CreatureDataId, t))
+        this.Info && (this.Info.MonsterInfos.get(t) ? (this.SV0(); this.EV0()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[Tower合并怪物血条]更新血量时MonsterInfoId错误", ["monsterInfoId", t]))
     }
     yV0(t)
     {
-        t.AddListener() && this.CV0.set(t.EntityHandle.Id, t)
+        var e;
+        t.CreatureDataId <= 0 || ((e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.CreatureDataId))?.Valid ? (t.EntityHandle = e; this.MV0(t), t.AttributeComponent && (t.Hp = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life); t.HpMax = t.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n))) : 0 < t.Hp && this.pV0.set(t.CreatureDataId, t))
     }
-    vV0()
+    MV0(t)
+    {
+        t.AddListener() && this.vV0.set(t.EntityHandle.Id, t)
+    }
+    SV0()
     {
         if (this.Info)
         {
@@ -137,7 +137,7 @@ class BattleUiTowerMergeHeadStateData
             this.Info.IsVisible !== s && (this.Info.IsVisible = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateVisibleChanged; this.Info)), s || this.Clear()
         }
     }
-    SV0()
+    EV0()
     {
         this.Info && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateMonsterHpChanged; this.Info)
     }

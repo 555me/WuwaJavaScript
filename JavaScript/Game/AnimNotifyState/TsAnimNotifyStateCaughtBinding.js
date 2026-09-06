@@ -29,7 +29,7 @@ class TsAnimNotifyStateCaughtBinding extends TsAnimNotifyStateBase_1.default
     {
         var r;
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(227)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); r = e.GetComponent(45), !!(e = e.GetComponent(58))) && (0 < this.DetectionRadius && this.CheckPosition(e); e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, r?.CurrentSkill?.SkillId ?? 0), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(230)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); r = e.GetComponent(45), !!(e = e.GetComponent(58))) && (0 < this.DetectionRadius && this.CheckPosition(e); e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, r?.CurrentSkill?.SkillId ?? 0), !0)
     }
     CheckPosition(i)
     {

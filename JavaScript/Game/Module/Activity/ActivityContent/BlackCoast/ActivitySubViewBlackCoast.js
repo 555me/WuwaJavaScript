@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.ActivitySubViewBlackCoast = void 0;
 const UE = require("ue");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
-UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeB_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeB");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -24,7 +24,7 @@ class ActivitySubViewBlackCoast extends ActivitySubViewBase_1.ActivitySubViewBas
         this.ANe = void 0;
         this.Gke = () =>
         {
-            UiManager_1.UiManager.OpenView("BlackCoastActivityMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "BlackCoastActivityMainView")
         }
     }
     OnRegisterComponent()

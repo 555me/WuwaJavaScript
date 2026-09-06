@@ -18,9 +18,9 @@ class UiBehaviorModelInput
         this.Ab0 = void 0;
         this.x8i = void 0;
         this.Qb0 = !1;
-        this.ajv = !1;
-        this.hjv = 0;
-        this.ljv = 0;
+        this.uay = !1;
+        this.cay = 0;
+        this.may = 0;
         this.CanModelInput = !0;
         this.OnDragBegin = void 0;
         this.OnDragEnd = void 0;
@@ -41,11 +41,11 @@ class UiBehaviorModelInput
         };
         this.q8i = t =>
         {
-            this.CanModelInput && Info_1.Info.IsInGamepad() && (this.ljv = this.zb0(t); this.Ab0?.UpdateAxisInput(0; this.ljv); this._jv())
+            this.CanModelInput && Info_1.Info.IsInGamepad() && (this.may = this.zb0(t); this.Ab0?.UpdateAxisInput(0; this.may); this.gay())
         };
         this.G8i = t =>
         {
-            this.CanModelInput && Info_1.Info.IsInGamepad() && (this.hjv = this.zb0(t); this.Ab0?.UpdateAxisInput(1; this.hjv); this._jv())
+            this.CanModelInput && Info_1.Info.IsInGamepad() && (this.cay = this.zb0(t); this.Ab0?.UpdateAxisInput(1; this.cay); this.gay())
         }
     }
     InitData(t)
@@ -77,9 +77,9 @@ class UiBehaviorModelInput
     Zb0()
     {
         this.x8i = void 0;
-        this.ajv && (this.ajv = !1; this.OnGamepadInputEnd?.());
-        this.hjv = 0;
-        this.ljv = 0;
+        this.uay && (this.uay = !1; this.OnGamepadInputEnd?.());
+        this.cay = 0;
+        this.may = 0;
         this.Ab0?.UpdateAxisInput(0, 0);
         this.Ab0?.UpdateAxisInput(1, 0);
         this.Ab0?.UpdateAxisInput(2, 0)
@@ -102,10 +102,10 @@ class UiBehaviorModelInput
     {
         return Math.abs(t) < this.Wb0 ? 0 : t
     }
-    _jv()
+    gay()
     {
-        var t = 0 !== this.hjv || 0 !== this.ljv;
-        t && !this.ajv ? (this.ajv = !0; this.OnGamepadInputBegin?.()) : !t && this.ajv && (this.ajv = !1; this.OnGamepadInputEnd?.())
+        var t = 0 !== this.cay || 0 !== this.may;
+        t && !this.uay ? (this.uay = !0; this.OnGamepadInputBegin?.()) : !t && this.uay && (this.uay = !1; this.OnGamepadInputEnd?.())
     }
     Xb0()
     {

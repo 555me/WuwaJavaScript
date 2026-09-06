@@ -29,53 +29,53 @@ class AssistedWalkLeaderLogic extends AttachMoveLogic_1.AttachMoveLogic
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
-        this.nHv = void 0;
+        this.gsy = void 0;
         this.rRe = void 0;
-        this.V9v = 0;
+        this.Jny = 0;
         this.cz = Vector_1.Vector.Create();
-        this.cVv = 0;
-        this.dVv = !1;
-        this.ehy = !1;
-        this.thy = void 0;
-        this.ihy = void 0;
-        this.rhy = void 0;
-        this.ohy = void 0;
-        this.W9v = !1;
-        this.K9v = 0;
-        this.Q9v = Vector_1.Vector.Create();
-        this.nhy = !1;
-        this.X9v = Vector_1.Vector.Create();
-        this.$yy = 0;
-        this.Wyy = void 0;
-        this.Kyy = Vector_1.Vector.Create();
-        this.Qyy = Transform_1.Transform.Create();
-        this.Xyy = Transform_1.Transform.Create();
-        this.Yyy = Transform_1.Transform.Create();
-        this.zyy = Transform_1.Transform.Create();
-        this.Y9v = void 0;
-        this.z9v = 0;
-        this.J9v = Vector_1.Vector.Create();
-        this.ahy = 0
+        this.YZv = 0;
+        this.zZv = !1;
+        this.mxy = !1;
+        this.gxy = void 0;
+        this.fxy = void 0;
+        this.Cxy = void 0;
+        this.pxy = void 0;
+        this.isy = !1;
+        this.rsy = 0;
+        this.osy = Vector_1.Vector.Create();
+        this.vxy = !1;
+        this.nsy = Vector_1.Vector.Create();
+        this.PuS = 0;
+        this.AuS = void 0;
+        this.DuS = Vector_1.Vector.Create();
+        this.UuS = Transform_1.Transform.Create();
+        this.xuS = Transform_1.Transform.Create();
+        this.BuS = Transform_1.Transform.Create();
+        this.kuS = Transform_1.Transform.Create();
+        this.ssy = void 0;
+        this.asy = 0;
+        this.hsy = Vector_1.Vector.Create();
+        this.yxy = 0
     }
     StopMove()
     {
         var t = this.ExitCallback;
         this.ExitCallback = void 0;
-        this.InState ? (this.Hte?.ClearInput(); this.Hte?.Actor?.SetAnimRootMotionTranslationScale(1); this._Vv() && (this.hhy(); this.hVv(!1)); this.rRe = void 0, AssistedWalkUtils_1.AssistedWalkUtils.RestoreSightLockMode(this.Hte; this.ahy); this.lhy(); this.RemoveTags(this.TagComp; this.Params?.LeaderGameplayTagList); this._hy(); this.eHv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk][Leader] StopMove", ["PbDataId";
-this.Hte?.CreatureData.GetPbDataId()]), super.StopMove()) : this.lhy();
-        this.uhy(), t?.()
+        this.InState ? (this.Hte?.ClearInput(); this.Hte?.Actor?.SetAnimRootMotionTranslationScale(1); this.QZv() && (this.Sxy(); this.WZv(!1)); this.rRe = void 0, AssistedWalkUtils_1.AssistedWalkUtils.RestoreSightLockMode(this.Hte; this.yxy); this.Mxy(); this.RemoveTags(this.TagComp; this.Params?.LeaderGameplayTagList); this.Exy(); this._sy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk][Leader] StopMove", ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()]), super.StopMove()) : this.Mxy();
+        this.Ixy(), t?.()
     }
     StartLeaderAssistedWalkWithData(t, s, i; e = !0)
     {
         this.InState && this.StopMove();
         this.eQt(t);
-        this.Gce && this.oRe ? (this.PrepareAttachMove(t, s, i); this.Params = new AssistedWalkDefine_1.AssistedWalkParams(s); this.Hte?.ClearInput(); this.rRe = this.oRe.MainAnimInstance; this.hVv(!0, e); this.V9v = -1927401105; this.SetOnlyTag(this.TagComp; this.V9v, !0, "[AttachMove][AssistedWalk][Leader] Start"); this.AddTags(this.TagComp; this.Params.LeaderGameplayTagList); this.Gce.SetMaxSpeed(this.Params.BaseMoveSpeed); this.cVv = 0; this.dVv = !1; this.ehy = !1; this.chy(); this.ahy = AssistedWalkUtils_1.AssistedWalkUtils.SaveAndDisableSightLockMode(this.Hte), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk][Leader] StartMove", ["PbDataId";
+        this.Gce && this.oRe ? (this.PrepareAttachMove(t, s, i); this.Params = new AssistedWalkDefine_1.AssistedWalkParams(s); this.Hte?.ClearInput(); this.rRe = this.oRe.MainAnimInstance; this.WZv(!0, e); this.Jny = -1927401105; this.SetOnlyTag(this.TagComp; this.Jny, !0, "[AttachMove][AssistedWalk][Leader] Start"); this.AddTags(this.TagComp; this.Params.LeaderGameplayTagList); this.Gce.SetMaxSpeed(this.Params.BaseMoveSpeed); this.YZv = 0; this.zZv = !1; this.mxy = !1; this.Txy(); this.yxy = AssistedWalkUtils_1.AssistedWalkUtils.SaveAndDisableSightLockMode(this.Hte), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk][Leader] StartMove", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Leader] Start 组件无效", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
     UpdateMove(t)
     {
-        this.InState && (this.Gce && this.oRe && this.Hte ? (this.dhy(t); this.Z9v(t); this.lVv()) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Leader] UpdateMove 组件无效", ["PbDataId";
+        this.InState && (this.Gce && this.oRe && this.Hte ? (this.Rxy(t); this.lsy(t); this.KZv()) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Leader] UpdateMove 组件无效", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]))
     }
     IsMoving()
@@ -88,164 +88,164 @@ this.Hte?.CreatureData.GetPbDataId()]))
     }
     StartAssistedWalk()
     {
-        this.mhy();
+        this.wxy();
         this.Hte.Actor.SetAnimRootMotionTranslationScale(0)
     }
     EnterAssistedWalkIdle()
     {
-        this.ghy();
+        this.Lxy();
         this.Hte.Actor.SetAnimRootMotionTranslationScale(1)
     }
     EnterAssistedWalking()
     {
-        this.InState && (this.ehy = !0)
+        this.InState && (this.mxy = !0)
     }
     LeftAssistedWalking()
     {
-        this.InState && (this.ehy = !1; this.dVv = !1)
+        this.InState && (this.mxy = !1; this.zZv = !1)
     }
-    dhy(t)
+    Rxy(t)
     {
         var t = t * BattleUiDefine_1.SECOND_TO_MILLISECOND;
         t = Math.min(t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, TEN_MS) * MILLISECOND_TO_SECOND;
-        s = (this.Hte.SetOverrideTurnSpeed(this.fhy.LeaderTurnSpeed); this.cVv = 0; this.Hte.ActorForwardProxy);
-        this.oRe.ShellAnimInstance?.HasKuroRootMotionAnim() || (this.Hte.InputDirectProxy.SizeSquared2D() > MathUtils_1.MathUtils.SmallNumber ? (this.dVv = !0; this.mVv(s, t, "[AttachMove][AssistedWalk][Leader] Move")) : this.ehy && this.dVv && this.mVv(s, t, "[AttachMove][AssistedWalk][Leader] HoldLastInput Move"))
+        s = (this.Hte.SetOverrideTurnSpeed(this.bxy.LeaderTurnSpeed); this.YZv = 0; this.Hte.ActorForwardProxy);
+        this.oRe.ShellAnimInstance?.HasKuroRootMotionAnim() || (this.Hte.InputDirectProxy.SizeSquared2D() > MathUtils_1.MathUtils.SmallNumber ? (this.zZv = !0; this.JZv(s, t, "[AttachMove][AssistedWalk][Leader] Move")) : this.mxy && this.zZv && this.JZv(s, t, "[AttachMove][AssistedWalk][Leader] HoldLastInput Move"))
     }
-    mVv(t, s, i)
+    JZv(t, s, i)
     {
-        var e = this.fhy.BaseMoveSpeed;
+        var e = this.bxy.BaseMoveSpeed;
         t = (this.cz.DeepCopy(t); this.cz.MultiplyEqual(s * e); this.Hte.ActorLocationProxy);
         e = t.Tuple[0];
         h = t.Tuple[1];
         i = (this.Gce.MoveCharacter(this.cz, s, i), t.Tuple[0] - e);
         e = t.Tuple[1] - h;
-        this.cVv = Math.sqrt(i * i + e * e) / s
+        this.YZv = Math.sqrt(i * i + e * e) / s
     }
-    hhy()
+    Sxy()
     {
         this.Gce && (this.Gce.ResetMaxSpeed(void 0); this.Gce.ResetTurnRate())
     }
-    mhy()
+    wxy()
     {
-        this.Chy("StartAssistedWalk") && (this.W9v = !0; this.K9v = 0; this.nhy = !1; this.Q9v.DeepCopy(this.Hte.ActorLocationProxy); this.$yy = this.rhy.ActorLocationProxy.Tuple[2]; this.Wyy = new UE.FName(this.fhy.AttachSocket), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] StartAssistedWalk: 开始 Leader 位置修正", ["LeaderLoc";
+        this.Pxy("StartAssistedWalk") && (this.isy = !0; this.rsy = 0; this.vxy = !1; this.osy.DeepCopy(this.Hte.ActorLocationProxy); this.PuS = this.Cxy.ActorLocationProxy.Tuple[2]; this.AuS = new UE.FName(this.bxy.AttachSocket), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] StartAssistedWalk: 开始 Leader 位置修正", ["LeaderLoc";
 this.Hte.ActorLocationProxy], ["FollowerLoc";
-this.rhy?.ActorLocationProxy])
+this.Cxy?.ActorLocationProxy])
     }
-    ghy()
+    Lxy()
     {
         var t, s, i;
-        this.W9v = !1;
-        this.Chy("EnterAssistedWalkIdle") && (t = this.ihy; s = this.rhy; i = this.Hte, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 前", ["LeaderLoc", i.ActorLocationProxy], ["FollowerLoc", s?.ActorLocationProxy]); this.thy = new AttachMoveDefine_1.FollowerAttachHelper; this.thy.Init(t); this.thy.AttachToLeader(i; this.fhy.AttachSocket; this.fhy.AttachTransform) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 后", ["LeaderLoc", i.ActorLocationProxy], ["FollowerLoc", s?.ActorLocationProxy]); this.tHv(i, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: 碰撞扩展后", ["LeaderLoc", i.ActorLocationProxy], ["FollowerLoc", s?.ActorLocationProxy]); this.phy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 完成")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 失败，终止搀扶"); this.thy = void 0; this.phy(); this.vhy()))
+        this.isy = !1;
+        this.Pxy("EnterAssistedWalkIdle") && (t = this.fxy; s = this.Cxy; i = this.Hte, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 前", ["LeaderLoc", i.ActorLocationProxy], ["FollowerLoc", s?.ActorLocationProxy]); this.gxy = new AttachMoveDefine_1.FollowerAttachHelper; this.gxy.Init(t); this.gxy.AttachToLeader(i; this.bxy.AttachSocket; this.bxy.AttachTransform) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 后", ["LeaderLoc", i.ActorLocationProxy], ["FollowerLoc", s?.ActorLocationProxy]); this.usy(i, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: 碰撞扩展后", ["LeaderLoc", i.ActorLocationProxy], ["FollowerLoc", s?.ActorLocationProxy]); this.Dxy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 完成")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 失败，终止搀扶"); this.gxy = void 0; this.Dxy(); this.Axy()))
     }
-    Z9v(t)
+    lsy(t)
     {
         var s, i, e;
-        this.W9v && (this.Hte && this.rhy ? (s = AttachMoveUtils_1.AttachMoveUtils.PreviewLeaderTransform(this.Hte; this.rhy; this.fhy.AttachSocket; this.fhy.AttachTransform)) && (s = s.Transform.GetLocation(); this.K9v += t; i = LEADER_CORRECTION_DURATION_MS * MILLISECOND_TO_SECOND; i = Math.min(this.K9v / i, 1); e = this.Hte.ActorLocationProxy; this.X9v.DeepCopy(s); this.X9v.SubtractionEqual(this.Q9v); this.X9v.MultiplyEqual(i); this.X9v.AdditionEqual(this.Q9v); this.X9v.Tuple[2] = e.Tuple[2]; this.X9v.SubtractionEqual(e); this.X9v.IsNearlyZero() || (this.cz.DeepCopy(this.X9v); this.Gce.MoveCharacter(this.cz, t, "[AttachMove][AssistedWalk][Leader] PosCorrection")); this.Jyy(i), 1 <= i) && !this.nhy && (this.nhy = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] Leader 位置修正完成", ["StartLoc";
-this.Q9v], ["TargetLoc", s], ["LeaderLoc";
+        this.isy && (this.Hte && this.Cxy ? (s = AttachMoveUtils_1.AttachMoveUtils.PreviewLeaderTransform(this.Hte; this.Cxy; this.bxy.AttachSocket; this.bxy.AttachTransform)) && (s = s.Transform.GetLocation(); this.rsy += t; i = LEADER_CORRECTION_DURATION_MS * MILLISECOND_TO_SECOND; i = Math.min(this.rsy / i, 1); e = this.Hte.ActorLocationProxy; this.nsy.DeepCopy(s); this.nsy.SubtractionEqual(this.osy); this.nsy.MultiplyEqual(i); this.nsy.AdditionEqual(this.osy); this.nsy.Tuple[2] = e.Tuple[2]; this.nsy.SubtractionEqual(e); this.nsy.IsNearlyZero() || (this.cz.DeepCopy(this.nsy); this.Gce.MoveCharacter(this.cz, t, "[AttachMove][AssistedWalk][Leader] PosCorrection")); this.GuS(i), 1 <= i) && !this.vxy && (this.vxy = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] Leader 位置修正完成", ["StartLoc";
+this.osy], ["TargetLoc", s], ["LeaderLoc";
 this.Hte.ActorLocationProxy], ["FollowerLoc";
-this.rhy.ActorLocationProxy]) : this.W9v = !1)
+this.Cxy.ActorLocationProxy]) : this.isy = !1)
     }
-    Jyy(t)
+    GuS(t)
     {
         var s, i;
-        this.Hte?.Actor?.Mesh?.IsValid() && this.rhy && (i = this.Wyy) && (this.Qyy.FromUeTransform(this.Hte.Actor.Mesh.D_GetSocketTransform(i, 1)); this.Xyy.FromUeTransform(this.Hte.ActorTransform); this.Qyy.ComposeTransforms(this.Xyy; this.Yyy); this.fhy.AttachTransform.ComposeTransforms(this.Yyy; this.zyy); i = this.zyy.GetLocation().Z; s = this.rhy.ActorLocationProxy; i = MathUtils_1.MathUtils.Lerp(this.$yy, i, t), Math.abs(s.Tuple[2] - i) <= MathUtils_1.MathUtils.SmallNumber || (this.Kyy.DeepCopy(s); this.Kyy.Tuple[2] = i; this.rhy.SetActorLocation(this.Kyy.ToUeVector(), "[AttachMove][AssistedWalk][Follower] PreAttachZCorrection", !1)))
+        this.Hte?.Actor?.Mesh?.IsValid() && this.Cxy && (i = this.AuS) && (this.UuS.FromUeTransform(this.Hte.Actor.Mesh.D_GetSocketTransform(i, 1)); this.xuS.FromUeTransform(this.Hte.ActorTransform); this.UuS.ComposeTransforms(this.xuS; this.BuS); this.bxy.AttachTransform.ComposeTransforms(this.BuS; this.kuS); i = this.kuS.GetLocation().Z; s = this.Cxy.ActorLocationProxy; i = MathUtils_1.MathUtils.Lerp(this.PuS, i, t), Math.abs(s.Tuple[2] - i) <= MathUtils_1.MathUtils.SmallNumber || (this.DuS.DeepCopy(s); this.DuS.Tuple[2] = i; this.Cxy.SetActorLocation(this.DuS.ToUeVector(), "[AttachMove][AssistedWalk][Follower] PreAttachZCorrection", !1)))
     }
-    Chy(t)
+    Pxy(t)
     {
-        var s = !(!this.ihy || !this.rhy);
-        return this.yhy() ? (s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] 获取 Follower 上下文", ["Context", t], ["LeaderEntityId";
+        var s = !(!this.fxy || !this.Cxy);
+        return this.Uxy() ? (s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] 获取 Follower 上下文", ["Context", t], ["LeaderEntityId";
 this.TagComp?.Entity.Id ?? 0], ["FollowerEntityId";
-this.ihy?.Id ?? 0]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[AttachMove][AssistedWalk][Leader] 获取 Follower 上下文失败", ["Context", t], ["LeaderEntityId";
+this.fxy?.Id ?? 0]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[AttachMove][AssistedWalk][Leader] 获取 Follower 上下文失败", ["Context", t], ["LeaderEntityId";
 this.TagComp?.Entity.Id ?? 0]), !1)
     }
-    Shy()
+    xxy()
     {
         var t;
-        !this.ohy && this.ihy && (t = this.ihy.GetComponent(192); this.ohy = t?.MainAnimInstance)
+        !this.pxy && this.fxy && (t = this.fxy.GetComponent(195); this.pxy = t?.MainAnimInstance)
     }
-    yhy()
+    Uxy()
     {
-        if (!this.ihy || !this.rhy)
+        if (!this.fxy || !this.Cxy)
         {
             var t = this.TagComp?.Entity.Id ?? 0,
                 t;
             s = (t = AttachMoveUtils_1.AttachMoveUtils.GetRelationByEntityId(t)?.FollowerActor?.Entity)?.GetComponent(3);
             if (!t || !s) return !1;
-            this.ihy = t;
-            this.rhy = s
+            this.fxy = t;
+            this.Cxy = s
         }
-        return this.Shy(), !0
+        return this.xxy(), !0
     }
-    Mhy()
+    Bxy()
     {
-        this.yhy()
+        this.Uxy()
     }
-    vhy()
+    Axy()
     {
         var t = this.TagComp?.Entity.Id ?? 0;
         AttachMoveUtils_1.AttachMoveUtils.GetRelationByEntityId(t)?.StopFn?.()
     }
-    phy()
+    Dxy()
     {
         this.Hte?.Entity?.GetComponent(32)?.AddCustomSetPlayerControl(!1)
     }
-    _hy()
+    Exy()
     {
-        this.thy?.DetachFromLeader();
-        this.thy = void 0
+        this.gxy?.DetachFromLeader();
+        this.gxy = void 0
     }
-    chy()
+    Txy()
     {
-        this.thy = void 0;
-        this.ihy = void 0;
-        this.rhy = void 0;
-        this.ohy = void 0;
-        this.W9v = !1;
-        this.K9v = 0;
-        this.nhy = !1;
-        this.$yy = 0;
-        this.Wyy = void 0;
-        this.Y9v = void 0;
-        this.z9v = 0;
-        this.J9v.Reset()
+        this.gxy = void 0;
+        this.fxy = void 0;
+        this.Cxy = void 0;
+        this.pxy = void 0;
+        this.isy = !1;
+        this.rsy = 0;
+        this.vxy = !1;
+        this.PuS = 0;
+        this.AuS = void 0;
+        this.ssy = void 0;
+        this.asy = 0;
+        this.hsy.Reset()
     }
-    tHv(t, s)
+    usy(t, s)
     {
         var i, e, h, a;
         s = s.GetComponent(3);
-        s && t.Actor?.CapsuleComponent?.IsValid() && (i = t.ScaledRadius; e = s.ScaledRadius; h = t.ActorLocationProxy; s = s.ActorLocationProxy, (a = this.X9v).DeepCopy(s), a.SubtractionEqual(h), a.Tuple[2] = 0, (s = a.Size2D()) < MathUtils_1.MathUtils.SmallNumber || (a.MultiplyEqual(i / s), t.ActorQuatProxy.UnRotateVector(a; this.J9v), a.AdditionEqual(h); t.SetActorLocationAndRotationExceptMesh(a.ToUeVector(), t.ActorRotation, "AssistedWalk.CapsuleExpand", !0); this.z9v = i, (this.Y9v = t).SetRadiusAndHalfHeight(i + e, t.ScaledHalfHeight, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] ApplyLeaderCapsuleExpansion", ["OriginalRadius", i], ["ExpandedRadius", i + e])))
+        s && t.Actor?.CapsuleComponent?.IsValid() && (i = t.ScaledRadius; e = s.ScaledRadius; h = t.ActorLocationProxy; s = s.ActorLocationProxy, (a = this.nsy).DeepCopy(s), a.SubtractionEqual(h), a.Tuple[2] = 0, (s = a.Size2D()) < MathUtils_1.MathUtils.SmallNumber || (a.MultiplyEqual(i / s), t.ActorQuatProxy.UnRotateVector(a; this.hsy), a.AdditionEqual(h); t.SetActorLocationAndRotationExceptMesh(a.ToUeVector(), t.ActorRotation, "AssistedWalk.CapsuleExpand", !0); this.asy = i, (this.ssy = t).SetRadiusAndHalfHeight(i + e, t.ScaledHalfHeight, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] ApplyLeaderCapsuleExpansion", ["OriginalRadius", i], ["ExpandedRadius", i + e])))
     }
-    eHv()
+    _sy()
     {
         var t;
-        s = this.Y9v;
-        s?.Actor?.IsValid() ? (t = this.X9v, s.ActorQuatProxy.RotateVector(this.J9v, t), t.MultiplyEqual(-1), t.AdditionEqual(s.ActorLocationProxy); s.SetActorLocationAndRotationExceptMesh(t.ToUeVector(), s.ActorRotation, "AssistedWalk.CapsuleRestore", !1); s.SetRadiusAndHalfHeight(this.z9v, s.HalfHeight, !1); this.Y9v = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] RestoreLeaderCapsule 完成", ["OriginalRadius";
-this.z9v])) : this.Y9v = void 0
+        s = this.ssy;
+        s?.Actor?.IsValid() ? (t = this.nsy, s.ActorQuatProxy.RotateVector(this.hsy, t), t.MultiplyEqual(-1), t.AdditionEqual(s.ActorLocationProxy); s.SetActorLocationAndRotationExceptMesh(t.ToUeVector(), s.ActorRotation, "AssistedWalk.CapsuleRestore", !1); s.SetRadiusAndHalfHeight(this.asy, s.HalfHeight, !1); this.ssy = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk][Leader] RestoreLeaderCapsule 完成", ["OriginalRadius";
+this.asy])) : this.ssy = void 0
     }
-    hVv(t; s = !0)
+    WZv(t; s = !0)
     {
         var i = this.rRe?.LogicParams;
-        i && (i.bHelpedAssistedWalk = !1; i.bSkipEnterAssistedWalkAnim = t && !s; i.AssistedWalkAnimRate = t ? this.uVv() : this.fhy.AnimSpeedRateRange.X; i.bInAssistedWalking = !1)
+        i && (i.bHelpedAssistedWalk = !1; i.bSkipEnterAssistedWalkAnim = t && !s; i.AssistedWalkAnimRate = t ? this.XZv() : this.bxy.AnimSpeedRateRange.X; i.bInAssistedWalking = !1)
     }
-    lVv()
+    KZv()
     {
-        var t = this.uVv();
-        s = this.Ehy();
+        var t = this.XZv();
+        s = this.kxy();
         i = this.rRe?.LogicParams;
-        i = (i && (i.AssistedWalkAnimRate = t; i.bInAssistedWalking = s); this.Mhy(); this.ohy?.LogicParams);
+        i = (i && (i.AssistedWalkAnimRate = t; i.bInAssistedWalking = s); this.Bxy(); this.pxy?.LogicParams);
         i && (i.AssistedWalkAnimRate = t; i.bInAssistedWalking = s)
     }
-    uVv()
+    XZv()
     {
-        var t = this.fhy;
+        var t = this.bxy;
         s = t.AnimSpeedRateRange;
-        return !this.InState || t.BaseMoveSpeed <= MathUtils_1.MathUtils.SmallNumber ? s.X : (t = this.cVv / t.BaseMoveSpeed, MathUtils_1.MathUtils.Clamp(t, s.X, s.Y))
+        return !this.InState || t.BaseMoveSpeed <= MathUtils_1.MathUtils.SmallNumber ? s.X : (t = this.YZv / t.BaseMoveSpeed, MathUtils_1.MathUtils.Clamp(t, s.X, s.Y))
     }
-    Ehy()
+    kxy()
     {
         return !(!this.InState || !this.Hte) && this.Hte.InputDirectProxy.SizeSquared2D() > MathUtils_1.MathUtils.SmallNumber
     }
-    get fhy()
+    get bxy()
     {
         return this.Params ?? AssistedWalkDefine_1.AssistedWalkParams.Default
     }
@@ -253,29 +253,29 @@ this.z9v])) : this.Y9v = void 0
     {
         this.Hte = t.GetComponent(3);
         this.Gce = t.GetComponent(50);
-        this.oRe = t.GetComponent(192);
-        this.TagComp = t.GetComponent(222);
-        this.nHv = t.GetComponent(128)
+        this.oRe = t.GetComponent(195);
+        this.TagComp = t.GetComponent(225);
+        this.gsy = t.GetComponent(130)
     }
-    lhy()
+    Mxy()
     {
-        this.V9v && (this.SetOnlyTag(this.TagComp; this.V9v, !1, "[AttachMove][AssistedWalk][Leader] StopMove"); this.V9v = 0)
+        this.Jny && (this.SetOnlyTag(this.TagComp; this.Jny, !1, "[AttachMove][AssistedWalk][Leader] StopMove"); this.Jny = 0)
     }
-    uhy()
+    Ixy()
     {
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
-        this.nHv = void 0;
+        this.gsy = void 0;
         this.rRe = void 0;
-        this.ehy = !1;
-        this.cVv = 0;
-        this.dVv = !1;
-        this.chy()
+        this.mxy = !1;
+        this.YZv = 0;
+        this.zZv = !1;
+        this.Txy()
     }
-    _Vv()
+    QZv()
     {
-        return AssistedWalkUtils_1.AssistedWalkUtils.ArePartnerComponentsAlive([this.nHv;
+        return AssistedWalkUtils_1.AssistedWalkUtils.ArePartnerComponentsAlive([this.gsy;
 this.Gce;
 this.oRe;
 this.TagComp], "[AttachMove][AssistedWalk][Leader] 兄弟组件已销毁，跳过状态恢复"; this.Hte)
@@ -292,11 +292,11 @@ class AssistedWalkFollowerLogic extends AttachMoveLogic_1.AttachMoveLogic
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
-        this.nHv = void 0;
+        this.gsy = void 0;
         this.rRe = void 0;
-        this.V9v = 0;
-        this.$9v = void 0;
-        this.ahy = 0
+        this.Jny = 0;
+        this.tsy = void 0;
+        this.yxy = 0
     }
     IsMoving()
     {
@@ -306,8 +306,8 @@ class AssistedWalkFollowerLogic extends AttachMoveLogic_1.AttachMoveLogic
     {
         var t = this.ExitCallback;
         this.ExitCallback = void 0;
-        this.InState ? (this.Hte?.ClearInput(); this._Vv() && (this.Ihy(); this.Thy(!1)); this.rRe = void 0, AssistedWalkUtils_1.AssistedWalkUtils.RestoreSightLockMode(this.Hte; this.ahy); this.$9v?.AddCustomSetPlayerControl(!1); this.$9v = void 0; this.Rhy(), super.StopMove()) : this.Rhy();
-        this.Lhy(), t?.()
+        this.InState ? (this.Hte?.ClearInput(); this.QZv() && (this.Gxy(); this.qxy(!1)); this.rRe = void 0, AssistedWalkUtils_1.AssistedWalkUtils.RestoreSightLockMode(this.Hte; this.yxy); this.tsy?.AddCustomSetPlayerControl(!1); this.tsy = void 0; this.Oxy(), super.StopMove()) : this.Oxy();
+        this.Fxy(), t?.()
     }
     Dispose()
     {
@@ -317,22 +317,22 @@ class AssistedWalkFollowerLogic extends AttachMoveLogic_1.AttachMoveLogic
     {
         this.InState && this.StopMove();
         this.eQt(t);
-        this.Gce && this.oRe ? (this.PrepareAttachMove(t, i, e); this.InState && (this.Params = new AssistedWalkDefine_1.AssistedWalkParams(i); this.AddTags(this.TagComp; this.Params.GameplayTagList); this.rRe = this.oRe.MainAnimInstance; this.Thy(!0, h); this.why(s); this.$9v = s.Entity?.GetComponent(32); this.V9v = -858298765; this.SetOnlyTag(this.TagComp; this.V9v, !0, "[AttachMove][AssistedWalk][Follower] Start"); this.ahy = AssistedWalkUtils_1.AssistedWalkUtils.SaveAndDisableSightLockMode(this.Hte), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk][Follower] StartMove", ["PbDataId";
+        this.Gce && this.oRe ? (this.PrepareAttachMove(t, i, e); this.InState && (this.Params = new AssistedWalkDefine_1.AssistedWalkParams(i); this.AddTags(this.TagComp; this.Params.GameplayTagList); this.rRe = this.oRe.MainAnimInstance; this.qxy(!0, h); this.Nxy(s); this.tsy = s.Entity?.GetComponent(32); this.Jny = -858298765; this.SetOnlyTag(this.TagComp; this.Jny, !0, "[AttachMove][AssistedWalk][Follower] Start"); this.yxy = AssistedWalkUtils_1.AssistedWalkUtils.SaveAndDisableSightLockMode(this.Hte), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk][Follower] StartMove", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Follower] Start 组件无效", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
-    why(t)
+    Nxy(t)
     {
-        t ? (this.Hte?.MoveComp?.MoveController.EnableAutoSync(ASYNC_INTERVAL); this.Gce.IsRegionMoveMode = !0; this.oRe.DisableHumanIk = !0; this.Jh.GetComponent(114)?.SyncLinkGameplayAnimBlueprint(6)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Follower] ApplyFollowerEnterState 缺少 Leader", ["PbDataId";
+        t ? (this.Hte?.MoveComp?.MoveController.EnableAutoSync(ASYNC_INTERVAL); this.Gce.IsRegionMoveMode = !0; this.oRe.DisableHumanIk = !0; this.Jh.GetComponent(116)?.SyncLinkGameplayAnimBlueprint(6)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk][Follower] ApplyFollowerEnterState 缺少 Leader", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
-    Ihy()
+    Gxy()
     {
         this.Hte?.MoveComp?.MoveController.DisableAutoSync();
         this.Gce && (this.Gce.IsRegionMoveMode = !1);
-        this.oRe && (this.oRe.DisableHumanIk = !1), (this.Jh?.GetComponent(114))?.SyncLinkGameplayAnimBlueprint(0)
+        this.oRe && (this.oRe.DisableHumanIk = !1), (this.Jh?.GetComponent(116))?.SyncLinkGameplayAnimBlueprint(0)
     }
-    Thy(t; s = !0)
+    qxy(t; s = !0)
     {
         var i = this.rRe?.LogicParams;
         i && (i.bHelpedAssistedWalk = t; i.bSkipEnterAssistedWalkAnim = t && !s; i.AssistedWalkAnimRate = 1; i.bInAssistedWalking = !1)
@@ -342,27 +342,27 @@ this.Hte?.CreatureData.GetPbDataId()])
         this.Jh = t;
         this.Hte = t.GetComponent(3);
         this.Gce = t.GetComponent(50);
-        this.oRe = t.GetComponent(192);
-        this.TagComp = t.GetComponent(222);
-        this.nHv = t.GetComponent(128)
+        this.oRe = t.GetComponent(195);
+        this.TagComp = t.GetComponent(225);
+        this.gsy = t.GetComponent(130)
     }
-    Rhy()
+    Oxy()
     {
-        this.V9v && (this.SetOnlyTag(this.TagComp; this.V9v, !1, "[AttachMove][AssistedWalk][Follower] StopMove"); this.V9v = 0)
+        this.Jny && (this.SetOnlyTag(this.TagComp; this.Jny, !1, "[AttachMove][AssistedWalk][Follower] StopMove"); this.Jny = 0)
     }
-    Lhy()
+    Fxy()
     {
         this.Jh = void 0;
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
-        this.nHv = void 0;
+        this.gsy = void 0;
         this.rRe = void 0;
-        this.$9v = void 0
+        this.tsy = void 0
     }
-    _Vv()
+    QZv()
     {
-        return AssistedWalkUtils_1.AssistedWalkUtils.ArePartnerComponentsAlive([this.nHv;
+        return AssistedWalkUtils_1.AssistedWalkUtils.ArePartnerComponentsAlive([this.gsy;
 this.Gce;
 this.oRe;
 this.TagComp], "[AttachMove][AssistedWalk][Follower] 兄弟组件已销毁，跳过状态恢复"; this.Hte)

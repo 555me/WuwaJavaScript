@@ -10,6 +10,7 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase");
+PhantomStackUtil_1 = require("../../../../Inventory/PhantomStackUtil");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 LoopScrollView_1 = require("../../../../Util/ScrollView/LoopScrollView");
 ButtonItem_1 = require("../../../Button/ButtonItem");
@@ -90,7 +91,7 @@ class PhantomBatchConfirmPopupView extends UiViewBase_1.UiViewBase
     Og()
     {
         var t;
-        this.C0t && ((t = this.GetText(0)) && t.ShowTextNew(this.C0t.Title), (t = this.GetText(1)) && LguiUtil_1.LguiUtil.SetLocalTextNew(t, "PhantomBatchConfirmCount"; this.C0t.PhantomUniqueIdList.length), (t = this.GetText(6)) && t.ShowTextNew(this.C0t.SubTitle); this.vVt?.RefreshByData(this.C0t.PhantomUniqueIdList))
+        this.C0t && ((t = this.GetText(0)) && t.ShowTextNew(this.C0t.Title), (t = this.GetText(1)) && LguiUtil_1.LguiUtil.SetLocalTextNew(t, "PhantomBatchConfirmCount", PhantomStackUtil_1.PhantomStackUtil.GetStackUnitCountByIncIdList(this.C0t.PhantomUniqueIdList)), (t = this.GetText(6)) && t.ShowTextNew(this.C0t.SubTitle); this.vVt?.RefreshByData(this.C0t.PhantomUniqueIdList))
     }
 }
 exports.PhantomBatchConfirmPopupView = PhantomBatchConfirmPopupView;
@@ -112,26 +113,33 @@ class PhantomConfirmMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     OnRefresh(t, e, i)
     {
         var s;
-        r = ModelManager_1.ModelManager.InventoryModel;
-        o = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t);
-        o && (this.$8i = o; r = r.GetPhantomItemData(t); s = o.GetQuality(); s = {
+        o = ModelManager_1.ModelManager.InventoryModel;
+        r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t);
+        r && (this.$8i = r; o = o.GetPhantomItemData(t); s = r.GetQuality(); s = {
             Type: 3,
-            Data: o,
-            ItemConfigId: o.GetConfigId(!0),
-            BottomText: "+" + o.GetPhantomLevel().toString(),
+            Data: r,
+            ItemConfigId: r.GetConfigId(!0),
+            BottomText: "+" + r.GetPhantomLevel().toString(),
             StarLevel: s,
             QualityId: s,
-            IsLockVisible: r.GetIsLock(),
-            IsDeprecate: r.GetIsDeprecated(),
+            IsLockVisible: o.GetIsLock(),
+            IsDeprecate: o.GetIsDeprecated(),
             IsRedDotVisible: !1,
             IsNewVisible: !1,
-            Level: o.GetCost(),
+            Level: r.GetCost(),
             IsLevelTextUseChangeColor: !0,
-            FetterGroupId: o.GetFetterGroupId()
-        }, ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t) && (r = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(t); o = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(t); s.VisionRoleHeadInfo = {
-            RoleConfigId: r,
+            FetterGroupId: r.GetFetterGroupId(),
+            StackDisplayInfo:
+            {
+                StackCount: o.GetStackCount(),
+                SelectedCount: 0,
+                AlwaysShowSelected: !1,
+                CanStack: PhantomStackUtil_1.PhantomStackUtil.CanStackWithSameSpec(r)
+            }
+        }, ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t) && (o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(t); r = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(t); s.VisionRoleHeadInfo = {
+            RoleConfigId: o,
             VisionUniqueId: t
-        }; s.IsMainVisionVisible = o); this.Apply(s))
+        }; s.IsMainVisionVisible = r); this.Apply(s))
     }
     GetCurrentData()
     {

@@ -57,24 +57,20 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
         this.fhf = !1;
         this.ghf = new Map;
         this.Chf = new Array;
-        this.eN0 = 0n;
-        this.xcy = new Set;
-        this.qcy = new Set;
-        this.iN0 = void 0;
-        this.rN0 = 0;
+        this.gO0 = 0n;
+        this.P4y = new Set;
+        this.D4y = new Set;
+        this.CO0 = void 0;
+        this.pO0 = 0;
         this.k1h = -1;
         this.phf = 0;
         this.SUf = 0;
         this.HNf = 1;
         this.MUf = void 0;
         this.f5g = 0;
-        this.ntg = t =>
+        this.cFm = (t, e) =>
         {
-            this.DrivingBuffActivating = !0
-        };
-        this.IVf = (t, e) =>
-        {
-            e || (this.DrivingBuffActivating = !1)
+            e ? this.DrivingBuffActivating = !0 : (this.DrivingBuffActivating = !1; this.Hour = -1)
         };
         this.DitherNpcRadius = MIN_NPC_DITHER_RADIUS;
         this.DitherDepthCurve = void 0;
@@ -147,7 +143,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     OnStart()
     {
         var t = super.OnStart();
-        i = (this.$zo = this.Entity.GetComponent(263); this.InitMotorcycleDither(); this.Entity.GetComponent(251)?.Config?.Asset);
+        i = (this.$zo = this.Entity.GetComponent(266); this.InitMotorcycleDither(); this.Entity.GetComponent(254)?.Config?.Asset);
         if (i)
         {
             var s = i.常驻buffs;
@@ -170,23 +166,23 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
                 var o = i.时段buff.Get(t);
                 this.Chf.push([o.Threshold, Number(o.BuffId)])
             }
-            this.eN0 = i.和小物件重合时的特效Buff;
+            this.gO0 = i.和小物件重合时的特效Buff;
             this.SUf = i.叠加速度衰减时间;
             this.MUf = i.叠加速度衰减曲线;
-            this.HNf = i.载具速度叠加比例, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.IVf)
+            this.HNf = i.载具速度叠加比例, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm)
         }
         return t
     }
     OnEnd()
     {
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.ntg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.IVf), super.OnEnd()
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), super.OnEnd()
     }
     OnTick(t)
     {
-        if (super.OnTick(t); this.Driver && ModelManager_1.ModelManager.TimeOfDayModel ? this.Hour = Math.floor(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour) : this.Hour = -1; this.HandlePendingDitherActor(); this.oN0(); this.f5g < Time_1.Time.Now)
+        if (super.OnTick(t); this.Driver && ModelManager_1.ModelManager.TimeOfDayModel ? this.Hour = Math.floor(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour) : this.Hour = -1; this.HandlePendingDitherActor(); this.vO0(); this.f5g < Time_1.Time.Now)
         {
             this.f5g = Time_1.Time.Now + 3e3;
-            for (var [, e] of this.PassengerInfoMap)(e.PassengerEntity?.GetComponent(128))?.Active || (e = e.PassengerEntity?.GetComponent(247)) && e.MotorCheckAndResetRelativeTransform()
+            for (var [, e] of this.PassengerInfoMap)(e.PassengerEntity?.GetComponent(130))?.Active || (e = e.PassengerEntity?.GetComponent(250)) && e.MotorCheckAndResetRelativeTransform()
         }
     }
     OnSetDriver()
@@ -198,7 +194,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     RefreshSummonedEntity(t, e)
     {
         var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantMotorcycle);
-        i && (t = t.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) && (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.CheckGetComponent(242))?.UpdatePlayerFollowers([
+        i && (t = t.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) && (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.CheckGetComponent(245))?.UpdatePlayerFollowers([
         {
             h5n: 666,
             F4n: e ? i.CreatureDataId : 0
@@ -230,7 +226,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     SetDitherEnable(t, e)
     {
         var i, s;
-        this.EnableDither !== e && (this.EnableDither = e; this.SetDitherCollisionEnable(e), e || (this.ResetAllPendingDitherActor(); this.qcy.clear(); this.Hcy()); i = this.CreatureData?.GetCreatureDataId(); s = t.PassengerEntity?.CheckGetComponent(0)?.GetCreatureDataId(), i && s ? e ? (ModelManager_1.ModelManager.CameraModel.MainModel.DitherEntityGroups.Union(i, s), void 0 !== (e = this.Entity.CheckGetComponent(252)?.Actor?.DitherEffectController?.CurrentDitherValue) && t.PassengerEntity?.CheckGetComponent(3)?.Actor?.SetDitherEffect(e, 1)) : (ModelManager_1.ModelManager.CameraModel.MainModel.DitherEntityGroups.Delete(i), ModelManager_1.ModelManager.CameraModel.MainModel.DitherEntityGroups.Delete(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 73, "MotorcyclePerformComponent.SetDitherEnable: 载具或乘客不存在", ["vehicleCreatureDataId", i], ["passengerCreatureDataId", s]))
+        this.EnableDither !== e && (this.EnableDither = e; this.SetDitherCollisionEnable(e), e || (this.ResetAllPendingDitherActor(); this.D4y.clear(); this.A4y()); i = this.CreatureData?.GetCreatureDataId(); s = t.PassengerEntity?.CheckGetComponent(0)?.GetCreatureDataId(), i && s ? e ? (ModelManager_1.ModelManager.CameraModel.MainModel.DitherEntityGroups.Union(i, s), void 0 !== (e = this.Entity.CheckGetComponent(255)?.Actor?.DitherEffectController?.CurrentDitherValue) && t.PassengerEntity?.CheckGetComponent(3)?.Actor?.SetDitherEffect(e, 1)) : (ModelManager_1.ModelManager.CameraModel.MainModel.DitherEntityGroups.Delete(i), ModelManager_1.ModelManager.CameraModel.MainModel.DitherEntityGroups.Delete(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 73, "MotorcyclePerformComponent.SetDitherEnable: 载具或乘客不存在", ["vehicleCreatureDataId", i], ["passengerCreatureDataId", s]))
     }
     SetDitherCollisionEnable(t)
     {
@@ -242,43 +238,43 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
         var t, e, i;
         this.ActorComp?.Owner?.IsA(UE.BP_Motor_BaseVehicle_C.StaticClass()) && ((t = this.ActorComp.Owner).CapsuleForDither.OnComponentBeginOverlap.Add(this.OnComponentBeginOverlap); this.DitherCapsuleHalfHeight = t.CapsuleForDither.CapsuleHalfHeight; this.DitherCapsuleRadius = t.CapsuleForDither.CapsuleRadius; this.DitherDepthCurve = t.深度虚化值曲线; this.DitherNpcRadius = Math.max(MIN_NPC_DITHER_RADIUS, Math.min(t.虚化碰撞NPC半径, MAX_NPC_DITHER_RADIUS)); this.TmpTrans1.FromUeTransform(this.ActorComp.ActorTransform); this.TmpTrans2.FromUeTransform(t.CapsuleForDither.D_K2_GetComponentToWorld()); this.DitherCapsuleRelativeTrans.FromUeTransform(this.TmpTrans2.ToUeTransform().GetRelativeTransform(this.TmpTrans1.ToUeTransform())); e = (this.DitherNpcRadius + this.DitherCapsuleHalfHeight) / this.DitherCapsuleHalfHeight; i = (this.DitherNpcRadius + this.DitherCapsuleRadius) / this.DitherCapsuleRadius; this.TmpVector1.Set(i, i, e), t.CapsuleForDither.SetWorldScale3D(this.TmpVector1.ToUeVectorOld()); i = this.DitherCapsuleHalfHeight + this.DitherNpcRadius + 100; this.DitherRemoveDistSquared = Math.max(this.DitherRemoveDistSquared, i * i))
     }
-    nN0()
+    yO0()
     {
-        this.iN0 || (this.iN0 = new UE.TraceCapsuleElement; this.iN0.bIsSingle = !1; this.iN0.bIgnoreSelf = !0; this.iN0.WorldContextObject = this.ActorComp.Owner; this.iN0.ActorsToIgnore.Add(this.ActorComp.Actor); this.iN0.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); this.iN0.Radius = this.DitherCapsuleRadius; this.iN0.HalfHeight = this.DitherCapsuleHalfHeight)
+        this.CO0 || (this.CO0 = new UE.TraceCapsuleElement; this.CO0.bIsSingle = !1; this.CO0.bIgnoreSelf = !0; this.CO0.WorldContextObject = this.ActorComp.Owner; this.CO0.ActorsToIgnore.Add(this.ActorComp.Actor); this.CO0.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); this.CO0.Radius = this.DitherCapsuleRadius; this.CO0.HalfHeight = this.DitherCapsuleHalfHeight)
     }
-    oN0()
+    vO0()
     {
-        if (!(this.eN0 <= 0n) && this.EnableDither)
-            if ((this.MoveComp?.Speed ?? 0) >= SMALL_ITEM_TRACE_SPEED_THRESHOLD) this.qcy.clear();
-        this.Hcy();
-        else if (!(Time_1.Time.Now < this.rN0))
+        if (!(this.gO0 <= 0n) && this.EnableDither)
+            if ((this.MoveComp?.Speed ?? 0) >= SMALL_ITEM_TRACE_SPEED_THRESHOLD) this.D4y.clear();
+        this.A4y();
+        else if (!(Time_1.Time.Now < this.pO0))
         {
-            this.rN0 = Time_1.Time.Now + SMALL_ITEM_TRACE_INTERVAL;
-            this.nN0();
-            this.CalculateCapsuleTransform(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.iN0; this.TmpTrans2.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.iN0; this.TmpTrans2.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetCapsuleOrientation(this.iN0; this.TmpTrans2.GetRotation().Rotator());
-            var t = TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.iN0, PROFILE_SMALL_ITEM_TRACE);
-            if (this.qcy.clear(), t)
+            this.pO0 = Time_1.Time.Now + SMALL_ITEM_TRACE_INTERVAL;
+            this.yO0();
+            this.CalculateCapsuleTransform(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.CO0; this.TmpTrans2.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.CO0; this.TmpTrans2.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetCapsuleOrientation(this.CO0; this.TmpTrans2.GetRotation().Rotator());
+            var t = TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.CO0, PROFILE_SMALL_ITEM_TRACE);
+            if (this.D4y.clear(), t)
             {
-                var i = this.iN0.HitResult;
+                var i = this.CO0.HitResult;
                 s = i.GetHitCount();
                 for (let e = 0; e < s;
                     ++e)
                 {
                     var r = i.Components.Get(e);
                     let t = r?.ComponentHasTag(smallItemTag) ?? !1;
-                    (t = !t && r?.IsA(UE.CollisionClusterComponent.StaticClass()) ? UE.KuroCollisionLibrary.ActorHasTag(r.GetOwner(), smallItemTag, i.ItemArray.Get(e)) : t) && r?.IsA(UE.StaticMeshComponent.StaticClass()) && this.qcy.add(r)
+                    (t = !t && r?.IsA(UE.CollisionClusterComponent.StaticClass()) ? UE.KuroCollisionLibrary.ActorHasTag(r.GetOwner(), smallItemTag, i.ItemArray.Get(e)) : t) && r?.IsA(UE.StaticMeshComponent.StaticClass()) && this.D4y.add(r)
                 }
             }
-            this.Hcy()
+            this.A4y()
         }
     }
-    Hcy()
+    A4y()
     {
-        for (const e of this.qcy) this.xcy.has(e) || SceneOpacityController_1.SceneOpacityController.SetOpacity(e; this.Entity.Id, !0);
-        for (const i of this.xcy) this.qcy.has(i) || SceneOpacityController_1.SceneOpacityController.SetOpacity(i; this.Entity.Id, !1);
-        var t = this.xcy;
-        this.xcy = this.qcy;
-        this.qcy = t
+        for (const e of this.D4y) this.P4y.has(e) || SceneOpacityController_1.SceneOpacityController.SetOpacity(e; this.Entity.Id, !0);
+        for (const i of this.P4y) this.D4y.has(i) || SceneOpacityController_1.SceneOpacityController.SetOpacity(i; this.Entity.Id, !1);
+        var t = this.P4y;
+        this.P4y = this.D4y;
+        this.D4y = t
     }
     HandlePendingDitherActor()
     {
@@ -287,7 +283,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
             this.CalculateCapsuleTransform();
             var t, e;
             i = [];
-            for (const s of this.PendingDitherActorSet) s.IsValid() ? (t = (e = s.GetEntityNoBlueprint())?.GetComponent(2))?.Valid ? e.GetComponent(247)?.VehicleEntity === this.Entity || Vector_1.Vector.DistSquared(t.ActorLocationProxy; this.ActorComp.ActorLocationProxy) > this.DitherRemoveDistSquared ? (i.push(s); s.SetDitherEffect(1, 1)) : (e = this.CalcDitherValue(t); s.SetDitherEffect(e, 1)) : i.push(s) : i.push(s);
+            for (const s of this.PendingDitherActorSet) s.IsValid() ? (t = (e = s.GetEntityNoBlueprint())?.GetComponent(2))?.Valid ? e.GetComponent(250)?.VehicleEntity === this.Entity || Vector_1.Vector.DistSquared(t.ActorLocationProxy; this.ActorComp.ActorLocationProxy) > this.DitherRemoveDistSquared ? (i.push(s); s.SetDitherEffect(1, 1)) : (e = this.CalcDitherValue(t); s.SetDitherEffect(e, 1)) : i.push(s) : i.push(s);
             for (const r of i) this.PendingDitherActorSet.delete(r)
         }
     }
@@ -330,14 +326,14 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     {
         var e;
         i = ConfigManager_1.ConfigManager.MotorConfig.GetTrialMotorConfig(this.TrialAttributeId);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "OnAddTrialAttributeModifier", ["trialConfig", JSON.stringify(i)]), i ? (1 === i.TechTreeType && (this.Entity.GetComponent(273)?.SetIsFunctionOpenOverride(!0); this.Entity.GetComponent(271)?.SetIsFunctionOpenOverride(!0), (e = this.Entity.GetComponent(222))?.AddTag(-1422019999), e?.AddTag(1485864399)), 0 !== i.Level && ((e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorLevelConfig(i.Level)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 86, "添加试用属性Modifier", ["Level";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "OnAddTrialAttributeModifier", ["trialConfig", JSON.stringify(i)]), i ? (1 === i.TechTreeType && (this.Entity.GetComponent(276)?.SetIsFunctionOpenOverride(!0); this.Entity.GetComponent(274)?.SetIsFunctionOpenOverride(!0), (e = this.Entity.GetComponent(225))?.AddTag(-1422019999), e?.AddTag(1485864399)), 0 !== i.Level && ((e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorLevelConfig(i.Level)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 86, "添加试用属性Modifier", ["Level";
 this.TrialAttributeId]), FormationAttributeController_1.FormationAttributeController.AddSpeedModifier(this.ModifierKey, 14, 0, e.NitrogenRecoverRate, 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 86, "无效的等级", ["Level", i.Level]))) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 86, "无效的试用属性", ["Id";
 this.TrialAttributeId])
     }
     OnRemoveTrialAttributeModifier(t)
     {
         var e;
-        1 === ConfigManager_1.ConfigManager.MotorConfig.GetTrialMotorConfig(this.TrialAttributeId)?.TechTreeType && (this.Entity.GetComponent(273)?.SetIsFunctionOpenOverride(void 0); this.Entity.GetComponent(271)?.SetIsFunctionOpenOverride(void 0), (e = this.Entity.GetComponent(222))?.RemoveTag(-1422019999), e?.RemoveTag(1485864399)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 86, "移除试用属性Modifier", ["Id";
+        1 === ConfigManager_1.ConfigManager.MotorConfig.GetTrialMotorConfig(this.TrialAttributeId)?.TechTreeType && (this.Entity.GetComponent(276)?.SetIsFunctionOpenOverride(void 0); this.Entity.GetComponent(274)?.SetIsFunctionOpenOverride(void 0), (e = this.Entity.GetComponent(225))?.RemoveTag(-1422019999), e?.RemoveTag(1485864399)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 86, "移除试用属性Modifier", ["Id";
 this.TrialAttributeId]), FormationAttributeController_1.FormationAttributeController.RemoveSpeedModifier(this.ModifierKey, 14)
     }
     FixBornLocation(t, e)
@@ -363,6 +359,6 @@ this.TrialAttributeId]), FormationAttributeController_1.FormationAttributeContro
     }
 };
 MotorcyclePerformComponent.DitherDebugMode = !1;
-MotorcyclePerformComponent = MotorcyclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(274)], MotorcyclePerformComponent);
+MotorcyclePerformComponent = MotorcyclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(277)], MotorcyclePerformComponent);
 exports.MotorcyclePerformComponent = MotorcyclePerformComponent;
 //# sourceMappingURL=MotorcyclePerformComponent.js.map

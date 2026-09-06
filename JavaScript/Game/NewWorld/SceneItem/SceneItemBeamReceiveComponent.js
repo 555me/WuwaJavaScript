@@ -54,7 +54,7 @@ this.Lo.ReceiveTarget]))
         this.zmn = e =>
         {
             var t = this.EIe.GetEntityOnlineInteractType();
-            LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.ywC = e, (t = this.ywC?.Entity?.GetComponent(232)) && (this.rmC = t); this.SwC ? (this.MwC() && this.EwC(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC)) : this.EwC())
+            LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.ywC = e, (t = this.ywC?.Entity?.GetComponent(235)) && (this.rmC = t); this.SwC ? (this.MwC() && this.EwC(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange; this.IwC)) : this.EwC())
         };
         this.IwC = () =>
         {
@@ -80,8 +80,8 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-        this.Hte = this.Entity.GetComponent(219);
-        this.Lie = this.Entity.GetComponent(213);
+        this.Hte = this.Entity.GetComponent(222);
+        this.Lie = this.Entity.GetComponent(216);
         this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart; this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop; this.idn)
     }
     OnEnd()
@@ -91,7 +91,7 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnChangeTimeDilation(e)
     {
-        this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && (0 == (e = e * (this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1)) ? TimerSystem_1.TimerSystem.IsPause(this.Jmn) || TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && (TimerSystem_1.TimerSystem.IsPause(this.Jmn) && TimerSystem_1.TimerSystem.Resume(this.Jmn), TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e)))
+        this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && (0 == (e = e * (this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1)) ? TimerSystem_1.TimerSystem.IsPause(this.Jmn) || TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && (TimerSystem_1.TimerSystem.IsPause(this.Jmn) && TimerSystem_1.TimerSystem.Resume(this.Jmn), TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e)))
     }
     Zmn(e)
     {
@@ -129,7 +129,7 @@ this.EIe?.GetPbDataId()]), !1)
         3 !== this.$mn && (0 === this.Ymn ? this.NBC(this.ywC) : this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) || (this.Jmn = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.NBC(this.ywC)
-        }; this.Ymn); this.Jmn && (e = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1; 0 == (e = this.TimeDilation * e) ? TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e))))
+        }; this.Ymn); this.Jmn && (e = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1; 0 == (e = this.TimeDilation * e) ? TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e))))
     }
     OnNotifyBeamReceive(e)
     {
@@ -139,7 +139,7 @@ this.EIe?.GetPbDataId()]), !1)
     {
         var e = Protocol_1.Aki.Protocol.Cgs.create();
         e.F4n = this.EIe.GetCreatureDataId();
-        e.c6n = t, Net_1.Net.Call(15938, e; e =>
+        e.c6n = t, Net_1.Net.Call(27206, e; e =>
         {
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[BeamReceiveComp] 请求执行光线接收行为出错", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CreatureDataId";
@@ -177,6 +177,6 @@ this.EIe?.GetCreatureDataId()], ["EntityBeamReceiveType", t], ["Response", e])
         return 0 !== this.$mn
     }
 };
-SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(230)], SceneItemBeamReceiveComponent);
+SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(233)], SceneItemBeamReceiveComponent);
 exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
 //# sourceMappingURL=SceneItemBeamReceiveComponent.js.map

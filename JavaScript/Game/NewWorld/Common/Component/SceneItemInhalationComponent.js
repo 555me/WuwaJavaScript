@@ -44,7 +44,7 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
                     for (var [, i] of t)
                     {
                         i = i.Entity;
-                        void 0 !== i && (this.zel(i) ? this.Zel.has(i) || (i.GetComponent(299).StartInhalation(this.Entity); this.Zel.add(i)) : this.Zel.has(i) && (i.GetComponent(299).StopInhalation(); this.Zel.delete(i)))
+                        void 0 !== i && (this.zel(i) ? this.Zel.has(i) || (i.GetComponent(302).StartInhalation(this.Entity); this.Zel.add(i)) : this.Zel.has(i) && (i.GetComponent(302).StopInhalation(); this.Zel.delete(i)))
                     }
             }
         }
@@ -66,9 +66,9 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
     }
     OnStart()
     {
-        return this.Ear = this.Entity.GetComponent(219);
+        return this.Ear = this.Entity.GetComponent(222);
         this.vtn = this.Entity.GetComponent(94);
-        this.mBe = this.Entity.GetComponent(148);
+        this.mBe = this.Entity.GetComponent(150);
         this._ii = this.mBe?.StateTagId, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), !0
     }
     OnActivate()
@@ -80,7 +80,7 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
                 for (var [, e] of t)
                 {
                     e = e.Entity;
-                    void 0 !== e && this.zel(e) && (e.GetComponent(299).StartInhalation(this.Entity); this.Zel.add(e))
+                    void 0 !== e && this.zel(e) && (e.GetComponent(302).StartInhalation(this.Entity); this.Zel.add(e))
                 }
         }
     }
@@ -91,7 +91,7 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
     }
     zel(t)
     {
-        var e = t.GetComponent(299);
+        var e = t.GetComponent(302);
         i = t.GetComponent(0)?.GetBaseInfo();
         n = e?.InhaledStrength;
         if (void 0 !== e && void 0 !== i && void 0 !== n && !e.IsHaling)
@@ -121,6 +121,6 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
         return !1
     }
 };
-SceneItemInhalationComponent = SceneItemInhalationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], SceneItemInhalationComponent);
+SceneItemInhalationComponent = SceneItemInhalationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(303)], SceneItemInhalationComponent);
 exports.SceneItemInhalationComponent = SceneItemInhalationComponent;
 //# sourceMappingURL=SceneItemInhalationComponent.js.map

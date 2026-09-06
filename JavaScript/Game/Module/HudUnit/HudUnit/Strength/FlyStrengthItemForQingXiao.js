@@ -114,7 +114,7 @@ class FlyStrengthItemForQingXiao extends StrengthItemBase_1.StrengthItemBase
     {
         this.RoleData && (1413 !== this.RoleData.RoleConfig?.Id ? (this.IsFlying = !1; this.uRl = !0; this.RefreshVisible()) : (this.IsFlying = this.RoleData?.GameplayTagComponent?.HasTag(1240500183) ?? !1; this.IsSpeedUp = this.RoleData?.GameplayTagComponent?.HasTag(1045657905) ?? !1; this.IsLock = this.RoleData?.GameplayTagComponent?.HasTag(203942432) ?? !1; this.RefreshSpeedUp(); this.RefreshLockState(); this.RefreshVisible(); this.xni()))
     }
-    OnEnableStrengthItem(t)
+    OnEnableByHighPriority(t)
     {
         this.RefreshVisible()
     }
@@ -177,7 +177,7 @@ class FlyStrengthItemForQingXiao extends StrengthItemBase_1.StrengthItemBase
     }
     RefreshVisible()
     {
-        var t = (this.IsFlying || !this.uRl) && this.IsEnableStrengthItem;
+        var t = (this.IsFlying || !this.uRl) && this.EnableByHighPriority;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "清宵翱翔体力条显隐", ["visible", t], ["TargetActive";
 this.TargetActive]);
         this.TargetActive !== t && this.SetActive(t)

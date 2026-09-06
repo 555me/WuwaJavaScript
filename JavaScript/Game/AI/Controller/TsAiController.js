@@ -68,8 +68,8 @@ class TsAiController extends UE.KuroAIController
     {
         this.CharAiDesignComp = t;
         this.AiController = t.AiController;
-        this.CharBuffComp = t.Entity.GetComponent(189);
-        this.CharTagComp = t.Entity.GetComponent(222);
+        this.CharBuffComp = t.Entity.GetComponent(192);
+        this.CharTagComp = t.Entity.GetComponent(225);
         this.CharStateMachineComp = t.Entity.GetComponent(84)
     }
     DrawDebugLines(t)
@@ -164,7 +164,7 @@ this.GetName()])
     }
     AicApplyBuffToTarget(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 227);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 230);
         t && this.CharBuffComp?.Valid && t.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(e),
         {
             InstigatorId: this.CharBuffComp.CreatureDataId,

@@ -73,10 +73,10 @@ class TsTaskLookForSceneItem extends TsTaskAbortImmediatelyBase_1.default
                             n = l.GetBaseInfo()?.Category?.CollectType;
                             _ = l.GetBaseInfo()?.Category?.MainType;
                             let t = !1;
-                            if ((t = !(t = !(t = !(t = this.TsBotanyItem && "Botany" === n && c.Entity.GetComponent(214)?.IsOnlyCollectOption() ? !0 : t) && this.TsMineralItem && "Mineral" === n ? !0 : t) && this.TsDropItem && "Drop" === _ ? !0 : t) && this.RecognizableMeteorite && "RecognizableMeteorite" === l.GetBaseInfo()?.Category?.MechanismType ? !0 : t) && (!this.TsNavigationOn || AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, o.ToUeVector(), h.ToUeVector())))
+                            if ((t = !(t = !(t = !(t = this.TsBotanyItem && "Botany" === n && c.Entity.GetComponent(217)?.IsOnlyCollectOption() ? !0 : t) && this.TsMineralItem && "Mineral" === n ? !0 : t) && this.TsDropItem && "Drop" === _ ? !0 : t) && this.RecognizableMeteorite && "RecognizableMeteorite" === l.GetBaseInfo()?.Category?.MechanismType ? !0 : t) && (!this.TsNavigationOn || AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, o.ToUeVector(), h.ToUeVector())))
                             {
                                 if ("" !== this.TsState)
-                                    if (!c.Entity.GetComponent(213)?.ContainsTagByName(this.TsState)) continue;
+                                    if (!c.Entity.GetComponent(216)?.ContainsTagByName(this.TsState)) continue;
                                 i = a;
                                 s = c
                             }

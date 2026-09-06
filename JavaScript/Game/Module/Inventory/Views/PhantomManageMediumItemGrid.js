@@ -7,6 +7,7 @@ exports.PhantomManageMediumItemGrid = void 0;
 const ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
+PhantomStackUtil_1 = require("../PhantomStackUtil");
 RED_TICK_HEX = "bf5c5c";
 TICK_COLOR_HEX = "663738";
 RED_TICK_ALPHA = .9;
@@ -40,44 +41,49 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
         var t = e.GetConfig();
         r = e.GetUniqueId();
         t = t.QualityId;
-        i = ModelManager_1.ModelManager.InventoryModel;
-        a = this.Oqu(e);
+        a = ModelManager_1.ModelManager.InventoryModel;
+        i = this.Oqu(e);
         o = this.Y3u(e);
-        d = {
+        n = {
             Type: 4,
             Data: e,
             StarLevel: t,
-            IsNewVisible: i.IsNewAttributeItem(r),
+            IsNewVisible: a.IsNewAttributeItem(r),
             IsLockVisible: e.GetIsLock(),
             IsDeprecate: e.GetIsDeprecated(),
-            IsRedDotVisible: i.IsAttributeItemHasRedDot(r),
-            IsGreenSelected: a
+            IsRedDotVisible: a.IsAttributeItemHasRedDot(r),
+            IsGreenSelected: i
         };
-        e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r);
-        i = e.GetCurrentSlotData();
-        if (d.ItemConfigId = e.GetConfigId(!0); d.QualityId = t; d.Level = e.GetCost(); d.IsLevelTextUseChangeColor = !0; d.BottomText = "+" + e.GetPhantomLevel().toString(); d.IsOmitBottomText = !0, 0 < i.length)
+        a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r);
+        d = a.GetCurrentSlotData();
+        if (n.ItemConfigId = a.GetConfigId(!0); n.QualityId = t; n.Level = a.GetCost(); n.IsLevelTextUseChangeColor = !0; n.BottomText = "+" + a.GetPhantomLevel().toString(); n.IsOmitBottomText = !0; n.StackDisplayInfo = {
+                StackCount: e.GetStackCount(),
+                SelectedCount: 0,
+                AlwaysShowSelected: !1,
+                CanStack: PhantomStackUtil_1.PhantomStackUtil.CanStackWithSameSpec(a)
+            }, 0 < d.length)
         {
-            var s = i[0]?.SlotState ?? 0;
-            n = i[1]?.SlotState ?? 0;
-            m = i[2]?.SlotState ?? 0;
+            var s = d[0]?.SlotState ?? 0;
+            m = d[1]?.SlotState ?? 0;
+            l = d[2]?.SlotState ?? 0;
             switch (t)
             {
                 case 3:
-                    d.VisionSlotStateList = [s];
+                    n.VisionSlotStateList = [s];
                     break;
                 case 4:
-                    d.VisionSlotStateList = [s, n];
+                    n.VisionSlotStateList = [s, m];
                     break;
                 case 5:
-                    d.VisionSlotStateList = [s, n, m]
+                    n.VisionSlotStateList = [s, m, l]
             }
-        }!a && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (i = e.GetUniqueId(); t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i); r = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(i); d.VisionRoleHeadInfo = {
-            RoleConfigId: t,
-            VisionUniqueId: i
-        }; d.IsMainVisionVisible = r);
-        d.VisionFetterGroupId = e.GetFetterGroupId();
-        this.Apply(d);
-        this.SetCheckTickPerformance(a, RED_TICK_HEX, RED_TICK_ALPHA, TICK_COLOR_HEX);
+        }!i && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (e = a.GetUniqueId(); d = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(e); t = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(e); n.VisionRoleHeadInfo = {
+            RoleConfigId: d,
+            VisionUniqueId: e
+        }; n.IsMainVisionVisible = t);
+        n.VisionFetterGroupId = a.GetFetterGroupId();
+        this.Apply(n);
+        this.SetCheckTickPerformance(i, RED_TICK_HEX, RED_TICK_ALPHA, TICK_COLOR_HEX);
         this.SetSelected(o, !0)
     }
     RefreshByView(e)

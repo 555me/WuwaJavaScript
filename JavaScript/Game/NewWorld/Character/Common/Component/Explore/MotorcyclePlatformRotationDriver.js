@@ -17,14 +17,14 @@ class MotorcyclePlatformRotationDriver
     constructor()
     {
         this.dce = !1;
-        this.FZ0 = void 0;
-        this.NZ0 = void 0;
-        this.VZ0 = 0;
-        this.HZ0 = 0;
-        this.jZ0 = 0;
-        this.$Z0 = 0;
-        this.WZ0 = 0;
-        this.KZ0 = 0;
+        this.Civ = void 0;
+        this.viv = void 0;
+        this.yiv = 0;
+        this.Siv = 0;
+        this.Miv = 0;
+        this.Eiv = 0;
+        this.Iiv = 0;
+        this.Tiv = 0;
         this.Lz = Vector_1.Vector.Create();
         this.Gue = Rotator_1.Rotator.Create()
     }
@@ -33,34 +33,34 @@ class MotorcyclePlatformRotationDriver
         this.End();
         var s = i.Entity.GetComponent(1);
         t = t.ActorComponent;
-        return s && t ? (this.FZ0 = s; this.NZ0 = t; this.KZ0 = i.GetMotorEjectHookInterpSpeed(); this.QZ0(); this.dce = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 101, "[摩托弹射钩锁启动跟随相机]", ["InterpSpeed";
-this.KZ0]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 101, LOG_CONTEXT, ["reason", "初始化所需的关键引用缺失"]), !1)
+        return s && t ? (this.Civ = s; this.viv = t; this.Tiv = i.GetMotorEjectHookInterpSpeed(); this.Riv(); this.dce = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 102, "[摩托弹射钩锁启动跟随相机]", ["InterpSpeed";
+this.Tiv]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 102, LOG_CONTEXT, ["reason", "初始化所需的关键引用缺失"]), !1)
     }
-    QZ0()
+    Riv()
     {
         var t, i, s, h, r;
-        this.FZ0 && this.NZ0 && (h = this.FZ0.ActorRotationProxy; r = this.FZ0.ActorLocationProxy; t = this.NZ0.ActorRotationProxy; s = this.NZ0.ActorLocationProxy; this.VZ0 = Rotator_1.Rotator.NormalizeAxis(t.Yaw - h.Yaw); i = s.X - r.X; s = s.Y - r.Y; r = h.Yaw * MathUtils_1.MathUtils.DegToRad; h = Math.cos(r); r = Math.sin(r); this.HZ0 = i * h + s * r; this.jZ0 = -i * r + s * h; this.$Z0 = t.Pitch; this.WZ0 = t.Roll)
+        this.Civ && this.viv && (h = this.Civ.ActorRotationProxy; r = this.Civ.ActorLocationProxy; t = this.viv.ActorRotationProxy; s = this.viv.ActorLocationProxy; this.yiv = Rotator_1.Rotator.NormalizeAxis(t.Yaw - h.Yaw); i = s.X - r.X; s = s.Y - r.Y; r = h.Yaw * MathUtils_1.MathUtils.DegToRad; h = Math.cos(r); r = Math.sin(r); this.Siv = i * h + s * r; this.Miv = -i * r + s * h; this.Eiv = t.Pitch; this.Iiv = t.Roll)
     }
     Tick(t)
     {
         var i, s;
-        this.dce && this.FZ0 && this.NZ0 && (CameraController_1.CameraController.GetCameraRotation(this.Gue); s = this.Gue.Yaw; i = this.FZ0.ActorRotationProxy.Yaw; s = Rotator_1.Rotator.NormalizeAxis(s - this.VZ0); i = this.XZ0(i, s, t); s = this.FZ0.ActorRotationProxy; this.Gue.Pitch = s.Pitch; this.Gue.Yaw = i; this.Gue.Roll = s.Roll; this.FZ0.SetActorRotation(this.Gue.ToUeRotator(), LOG_CONTEXT, !1); this.YZ0(i))
+        this.dce && this.Civ && this.viv && (CameraController_1.CameraController.GetCameraRotation(this.Gue); s = this.Gue.Yaw; i = this.Civ.ActorRotationProxy.Yaw; s = Rotator_1.Rotator.NormalizeAxis(s - this.yiv); i = this.Liv(i, s, t); s = this.Civ.ActorRotationProxy; this.Gue.Pitch = s.Pitch; this.Gue.Yaw = i; this.Gue.Roll = s.Roll; this.Civ.SetActorRotation(this.Gue.ToUeRotator(), LOG_CONTEXT, !1); this.wiv(i))
     }
-    XZ0(t, i, s)
+    Liv(t, i, s)
     {
         var h = Rotator_1.Rotator.NormalizeAxis(i - t);
-        return Math.abs(h) < PLATFORM_YAW_ALIGNED_EPSILON ? i : (i = s / TimeUtil_1.TimeUtil.InverseMillisecond; s = 1 - Math.exp(-this.KZ0 * i), Rotator_1.Rotator.NormalizeAxis(t + h * s))
+        return Math.abs(h) < PLATFORM_YAW_ALIGNED_EPSILON ? i : (i = s / TimeUtil_1.TimeUtil.InverseMillisecond; s = 1 - Math.exp(-this.Tiv * i), Rotator_1.Rotator.NormalizeAxis(t + h * s))
     }
-    YZ0(t)
+    wiv(t)
     {
         var i, s, h, r, o;
-        this.FZ0 && this.NZ0 && (o = this.FZ0.ActorLocationProxy; i = this.NZ0.ActorLocationProxy; s = Rotator_1.Rotator.NormalizeAxis(t + this.VZ0); t = t * MathUtils_1.MathUtils.DegToRad; h = Math.cos(t); t = Math.sin(t); r = o.X + this.HZ0 * h - this.jZ0 * t; o = o.Y + this.HZ0 * t + this.jZ0 * h; this.Lz.Set(r, o, i.Z); this.Gue.Pitch = this.$Z0; this.Gue.Yaw = s; this.Gue.Roll = this.WZ0; this.NZ0.SetActorLocationAndRotation(this.Lz.ToUeVector(); this.Gue.ToUeRotator(), LOG_CONTEXT))
+        this.Civ && this.viv && (o = this.Civ.ActorLocationProxy; i = this.viv.ActorLocationProxy; s = Rotator_1.Rotator.NormalizeAxis(t + this.yiv); t = t * MathUtils_1.MathUtils.DegToRad; h = Math.cos(t); t = Math.sin(t); r = o.X + this.Siv * h - this.Miv * t; o = o.Y + this.Siv * t + this.Miv * h; this.Lz.Set(r, o, i.Z); this.Gue.Pitch = this.Eiv; this.Gue.Yaw = s; this.Gue.Roll = this.Iiv; this.viv.SetActorLocationAndRotation(this.Lz.ToUeVector(); this.Gue.ToUeRotator(), LOG_CONTEXT))
     }
     End()
     {
         this.dce = !1;
-        this.FZ0 = void 0;
-        this.NZ0 = void 0
+        this.Civ = void 0;
+        this.viv = void 0
     }
     ClearObject()
     {

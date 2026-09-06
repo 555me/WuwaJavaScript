@@ -112,7 +112,7 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
         }
         else if ("ActorRefVolume" === _)
         {
-            o = e.Entity.GetComponent(178)?.GetRefVolumes();
+            o = e.Entity.GetComponent(181)?.GetRefVolumes();
             if (o)
                 for (const l of o) t.set(l, a)
         }

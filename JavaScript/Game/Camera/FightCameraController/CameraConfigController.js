@@ -218,13 +218,13 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "CharacterChange", ["old";
 this.Ole?.Id], ["new", t?.Id]); this.Ole?.Valid)
             {
-                var i = this.Ole.Entity.GetComponent(222);
+                var i = this.Ole.Entity.GetComponent(225);
                 if (i?.Valid)
                     for (var [, s] of this.Ple) i.RemoveTagAddOrRemoveListener(s.Tag.TagId; this.OXa)
             }
             if (t?.Valid)
             {
-                var h = t.Entity.GetComponent(222);
+                var h = t.Entity.GetComponent(225);
                 if (h?.Valid)
                     for (var [, e] of this.Ple) h.AddTagAddOrRemoveListener(e.Tag.TagId; this.OXa)
             }
@@ -243,13 +243,13 @@ this.Ole?.Id], ["new", t?.Id]); this.Ole?.Valid)
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "FloatCharacterChange", ["old";
 this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
             {
-                var i = this.cDn.Entity.GetComponent(222);
+                var i = this.cDn.Entity.GetComponent(225);
                 if (i?.Valid)
                     for (var [, s] of this.Ltc) i.RemoveTagAddOrRemoveListener(s.Tag.TagId; this.Rtc)
             }
             if (t?.Valid)
             {
-                var h = t.Entity.GetComponent(222);
+                var h = t.Entity.GetComponent(225);
                 if (h?.Valid)
                     for (var [, e] of this.Ltc) h.AddTagAddOrRemoveListener(e.Tag.TagId; this.Rtc)
             }
@@ -265,13 +265,13 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
         {
             if (this.Hle?.Valid)
             {
-                var h = this.Hle.GetComponent(222);
+                var h = this.Hle.GetComponent(225);
                 if (h?.Valid)
                     for (var [, e] of this.xle) h.RemoveTagAddOrRemoveListener(e.Tag.TagId; this.Wle)
             }
             if (t?.Valid)
             {
-                var o = t.GetComponent(222);
+                var o = t.GetComponent(225);
                 if (o?.Valid)
                     for (var [, a] of this.xle) o.AddTagAddOrRemoveListener(a.Tag.TagId; this.Wle)
             }
@@ -296,7 +296,7 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     {
         var s;
         h = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t);
-        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(222)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h); this.AdjustCameraEntityHandleSet.add(e));
+        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(225)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h); this.AdjustCameraEntityHandleSet.add(e));
         this.AdjustCameraTagMap.set(t, i)
     }
     DisableHookConfig(i = void 0)
@@ -307,7 +307,7 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
         });
         for (const t of this.AdjustCameraEntityHandleSet)
         {
-            const s = t?.Entity?.GetComponent(222);
+            const s = t?.Entity?.GetComponent(225);
             s && (Object.values(IAction_1.EAdjustPlayerCamera).forEach(t =>
             {
                 s.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))
@@ -320,7 +320,7 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     {
         for (const s of this.AdjustCameraEntityHandleSet)
         {
-            var i = s?.Entity?.GetComponent(222);
+            var i = s?.Entity?.GetComponent(225);
             i && (i.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)), i.RemoveTag(noAimGameplayTag))
         }
         this.AdjustCameraTagMap.delete(t)
@@ -363,19 +363,19 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
             {
                 if ((t = new DtCameraConfig(i)).SetToConfigs(this.Ple; this.xle; this.Ltc; this.e1e); this.Gle.set(i, t); this.Ole?.Valid)
                 {
-                    var s = this.Ole.Entity.GetComponent(222);
+                    var s = this.Ole.Entity.GetComponent(225);
                     if (s?.Valid)
                         for (const n of t.SubValidKeys) s.AddTagAddOrRemoveListener(n; this.OXa)
                 }
                 if (this.Hle?.Valid)
                 {
-                    var h = this.Hle.GetComponent(222);
+                    var h = this.Hle.GetComponent(225);
                     if (h?.Valid)
                         for (const g of t.FocusValidKeys) h.AddTagAddOrRemoveListener(g; this.Wle)
                 }
                 if (this.FloatCharacterEntity?.Valid)
                 {
-                    var e = this.cDn.Entity.GetComponent(222);
+                    var e = this.cDn.Entity.GetComponent(225);
                     if (e?.Valid)
                         for (const C of t.AccompanyValidKeys) e.AddTagAddOrRemoveListener(C; this.Rtc)
                 }
@@ -412,19 +412,19 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
                 {
                     if (this.Ole?.Valid)
                     {
-                        var o = this.Ole.Entity.GetComponent(222);
+                        var o = this.Ole.Entity.GetComponent(225);
                         if (o?.Valid)
                             for (const n of e.SubValidKeys) o.RemoveTagAddOrRemoveListener(n; this.OXa)
                     }
                     if (this.Hle?.Valid)
                     {
-                        var a = this.Hle.GetComponent(222);
+                        var a = this.Hle.GetComponent(225);
                         if (a?.Valid)
                             for (const g of e.FocusValidKeys) a.RemoveTagAddOrRemoveListener(g; this.Wle)
                     }
                     if (this.cDn?.Valid)
                     {
-                        var r = this.cDn.Entity.GetComponent(222);
+                        var r = this.cDn.Entity.GetComponent(225);
                         if (r?.Valid)
                             for (const C of e.AccompanyValidKeys) r.RemoveTagAddOrRemoveListener(C; this.Rtc)
                     }
@@ -514,7 +514,7 @@ t.GetOuter().GetName()])
         var t = o ? h : i;
         let a = !1;
         r = !1;
-        this.qle.ForEachFrom(t; t => (t === i && (a = a || !0); t === h && (r = r || !0), a && this.iMv(t), r && this.rMv(t), !0));
+        this.qle.ForEachFrom(t; t => (t === i && (a = a || !0); t === h && (r = r || !0), a && this.ywv(t), r && this.Swv(t), !0));
         this.Camera.ApplyConfig();
         this.Camera.Initialized && (t = this.a1e(); this.Camera.StartFade(t ? this.Xle : this.Jle, t ? this.$le : this.zle, !0, !0, !0, !0; this.Kle));
         this.Kle = !1;
@@ -564,7 +564,7 @@ t.GetOuter().GetName()])
         this.Camera.CameraClimbController.ResetDefaultConfig();
         this.Camera.CameraGravityController.ResetDefaultConfig()
     }
-    iMv(t)
+    ywv(t)
     {
         this.Camera.SetConfigs(t.DefaultConfig, t.DefaultCurveConfig, t.VehicleConfig, t.VehicleCurveConfig, t.Tag?.TagName ?? "None", t.CameraArmLocationSocketName, t.CameraArmLocationSocketOverrideType, !1);
         this.Camera.CameraFocusController.SetConfigs(t.FocusConfig, t.CurveFocusConfig);
@@ -579,7 +579,7 @@ t.GetOuter().GetName()])
         this.Camera.CameraClimbController.SetConfigs(t.ClimbConfig, t.CurveClimbConfig);
         this.Camera.CameraGravityController.SetConfigs(t.GravityConfig, t.GravityCurveConfig)
     }
-    rMv(t)
+    Swv(t)
     {
         t.EnableAutoCamera || (this.Camera.CameraAutoController.Lock(this); this.AutoCamera = !1), t.EnableModifyCamera || (this.Camera.CameraModifyController.Lock(this); this.ModifyCamera = !1), t.EnableAdjustCamera || (this.Camera.CameraAdjustController.Lock(this); this.AdjustCamera = !1), t.EnableFocusCamera || (this.Camera.CameraFocusController.Lock(this); this.FocusCamera = !1), t.EnableSidestepCamera || (this.Camera.CameraSidestepController.Lock(this); this.SidestepCamera = !1), t.EnableClimbCamera || (this.Camera.CameraClimbController.Lock(this); this.ClimbCamera = !1);
         this.Camera.CameraCollision.IsOpenBlend = t.IsOpenMainLoop

@@ -33,12 +33,12 @@ class PhonographView extends UiTickViewBase_1.UiTickViewBase
         this.SequencePlayer = void 0;
         this.Hzd = 0;
         this.bsg = 0;
-        this.Bly = e =>
+        this.zky = e =>
         {
             const r = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetDefaultMusicId();
             var t = new UiAsyncTask_1.UiAsyncTask("PhonographView.OnMusicForceRefresh", async () =>
             {
-                await this.kly(r)
+                await this.Jky(r)
             });
             this.RunAsyncTask(t)
         };
@@ -118,7 +118,7 @@ this.OnClickLimitTimeRule]]
     {
         await ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.GetMusicInfoRequest();
         this.AlbumGenericLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.OnCreateAlbumItem);
-        this.MusicGenericLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4); this.OnCreateMusicItem), await this.kly(ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId);
+        this.MusicGenericLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4); this.OnCreateMusicItem), await this.Jky(ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId);
         this.CaptionComponent = new PopupCaptionItem_1.PopupCaptionItem;
         this.CaptionComponent.SetCloseCallBack(() =>
         {
@@ -129,13 +129,13 @@ this.OnClickLimitTimeRule]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographMusicForceRefresh; this.Bly)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographMusicForceRefresh; this.zky)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographMusicForceRefresh; this.Bly)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographMusicForceRefresh; this.zky)
     }
-    async kly(e)
+    async Jky(e)
     {
         this.MusicMap.clear();
         var r = new Set;

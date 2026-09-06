@@ -94,7 +94,7 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends TsAnimNotifyStateBas
     }
     GameplayTagsCheck(t)
     {
-        const e = t.CharacterActorComponent?.Entity?.GetComponent(222);
+        const e = t.CharacterActorComponent?.Entity?.GetComponent(225);
         return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => e.HasTag(t))
     }
 }

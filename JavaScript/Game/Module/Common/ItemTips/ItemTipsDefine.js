@@ -12,6 +12,8 @@ TimeUtil_1 = require("../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
+PhantomItemData_1 = require("../../Inventory/ItemData/PhantomItemData");
+PhantomStackUtil_1 = require("../../Inventory/PhantomStackUtil");
 PayShopGoods_1 = require("../../PayShop/PayShopData/PayShopGoods");
 PayShopGoodsData_1 = require("../../PayShop/PayShopData/PayShopGoodsData");
 VisionDetailDescComponent_1 = require("../../Phantom/Vision/View/VisionDetailDescComponent");
@@ -89,9 +91,9 @@ class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
         var a;
         t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(this.ConfigId; this.IncId);
         t?.IsLimitTimeItem() && (t = t.GetEndTime(); t = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(t * TimeUtil_1.TimeUtil.Millisecond); a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemExpired_text"); this.LimitTimeTxt = StringUtils_1.StringUtils.Format(a, t.Month, t.Day, t.Hour + ":" + t.Minute));
-        this.fDv()
+        this.L4v()
     }
-    fDv()
+    L4v()
     {
         var t, i;
         s = ModelManager_1.ModelManager.PayShopModel?.TryGetPreviewPayGiftEntry(this.ConfigId);
@@ -184,10 +186,13 @@ class TipsVisionData extends ItemTipsData
         this.AttributeData = void 0;
         this.IsEquip = !1;
         this.EquippedId = void 0;
+        this.StackCount = 1;
+        this.SelectedCount = 0;
+        this.CanStack = !1;
         this.VisionDetailInfoComponentData = void 0;
         i = i.ExtraParam;
         let t = void 0;
-        t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(i) : ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId);
+        t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(i) : ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId), i ? this.StackCount = Math.max(1, i.Bjn) : t instanceof PhantomItemData_1.PhantomItemData && (this.StackCount = t.GetStackCount());
         var s = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfig(this.ConfigId);
         e = this.IncId ? t.GetConfig() : s;
         if (void 0 !== e)
@@ -196,7 +201,7 @@ class TipsVisionData extends ItemTipsData
             let t = void 0;
             i = (t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataByPhantomItem(i) : this.IncId ? a.GetPhantomBattleData(this.IncId) : void 0) ? t.GetPhantomLevel() : 0;
             a = t ? t.GetQuality() : 1;
-            e = (this.ItemType = 2; this.VisionId = e.MonsterId, e.Rarity);
+            e = (this.CanStack = PhantomStackUtil_1.PhantomStackUtil.CanStackWithSameSpec(t); this.ItemType = 2; this.VisionId = e.MonsterId, e.Rarity);
             e = (this.VisionType = PhantomRarityByRare_1.configPhantomRarityByRare.GetConfig(e).Desc; this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(e).Cost; this.ConfigId = t ? t.GetConfigId(!0) : this.ConfigId; this.Title = t ? t.GetMonsterName() : this.Title, ConfigManager_1.ConfigManager.TextConfig.GetTextById("VisionLevel"));
             this.UpgradeLevel = StringUtils_1.StringUtils.Format(e, i.toString());
             const p = new VisionDetailInfoComponent_1.VisionDetailInfoComponentData;

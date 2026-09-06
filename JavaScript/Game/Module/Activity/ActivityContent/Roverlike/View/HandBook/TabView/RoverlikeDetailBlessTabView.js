@@ -22,23 +22,23 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
     constructor()
     {
         super(...arguments);
-        this.ERv = void 0;
-        this.jly = void 0;
-        this.BNv = void 0;
+        this._Uv = void 0;
+        this.y2y = void 0;
+        this.YQv = void 0;
         this.Scg = [];
         this.RNo = -1;
         this.Vrf = [];
-        this.Oiy = -1;
-        this._oy = e =>
+        this.ZTy = -1;
+        this.oLy = e =>
         {
-            e -= this.Oiy;
-            return this.Oiy < 0 || e < 0 || e >= this.Vrf.length ? 0 : this.Vrf[e]
+            e -= this.ZTy;
+            return this.ZTy < 0 || e < 0 || e >= this.Vrf.length ? 0 : this.Vrf[e]
         };
         this.xlh = (e, t) =>
         {
-            t !== this.RNo && this.MHv(t)
+            t !== this.RNo && this.Rsy(t)
         };
-        this.EHv = (e, t) => t === this.RNo
+        this.wsy = (e, t) => t === this.RNo
     }
     OnRegisterComponent()
     {
@@ -46,10 +46,10 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.BNv = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem, await this.BNv.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.YQv = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem, await this.YQv.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         var e = this.GetMultiTemplateScrollViewComponent(0);
-        e = (this.ERv = new MultiTemplateScrollView_1.MultiTemplateScrollView(e); e.GetContent());
-        this.jly = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        e = (this._Uv = new MultiTemplateScrollView_1.MultiTemplateScrollView(e); e.GetContent());
+        this.y2y = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     OnStart()
     {
@@ -59,11 +59,11 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnShowUiTabViewFromToggle()
     {
-        this.ERv && this.d4e()
+        this._Uv && this.d4e()
     }
     OnBeforeDestroy()
     {
-        this.jly = void 0
+        this.y2y = void 0
     }
     d4e()
     {
@@ -79,25 +79,25 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
             var l = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(h.ConfigId);
             l && i.has(l.SlotId) ? r.set(l.SlotId, h) : s.push(h)
         }
-        this.IHv("RoverRogue_SystemShow_CoreBlessing");
+        this.Lsy("RoverRogue_SystemShow_CoreBlessing");
         e = this.Scg.length;
         this.Vrf = t;
-        this.Oiy = e;
+        this.ZTy = e;
         for (const a of t)
         {
             var o = r.get(a) ?? new RoverlikeGainEntry_1.RoverlikeGainEntry;
-            this.THv(o, !0)
+            this.bsy(o, !0)
         }
-        if (RoverlikeInstanceData_1.RoverlikeInstanceData.SortGainEntryList(s); this.IHv("RoverRogue_SystemShow_NormalBlessing"), 0 < s.length)
-            for (const n of s) this.THv(n);
-        else this.LHv("RoverRogue_BlessingNotGet");
+        if (RoverlikeInstanceData_1.RoverlikeInstanceData.SortGainEntryList(s); this.Lsy("RoverRogue_SystemShow_NormalBlessing"), 0 < s.length)
+            for (const n of s) this.bsy(n);
+        else this.Asy("RoverRogue_BlessingNotGet");
         t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         t.ScrollToGridIndex = 0;
-        this.ERv.RefreshByData(t);
-        this.jly?.Play("", -1, !0);
-        this.MHv(e)
+        this._Uv.RefreshByData(t);
+        this.y2y?.Play("", -1, !0);
+        this.Rsy(e)
     }
-    IHv(e)
+    Lsy(e)
     {
         var t = new RoverlikeCollectTitleItem_1.RoverlikeCollectTitleTemplateData;
         t.Data = {
@@ -105,16 +105,16 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Scg.push(t)
     }
-    THv(e; t = !1)
+    bsy(e; t = !1)
     {
         var i = new RoverlikeEntryGridItem_1.RoverlikeEntryGridItemTemplateData;
         return i.Data = e;
         i.OnClickCb = this.xlh;
-        i.IsSelected = this.EHv, t && (i.GetSlotId = this._oy);
+        i.IsSelected = this.wsy, t && (i.GetSlotId = this.oLy);
         this.Scg.push(i);
         this.Scg.length - 1
     }
-    LHv(e)
+    Asy(e)
     {
         var t = new RoverlikeCollectEmptyItem_1.RoverlikeCollectEmptyItemTemplateData;
         t.Data = {
@@ -122,22 +122,22 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Scg.push(t)
     }
-    MHv(e)
+    Rsy(e)
     {
         var t = this.RNo;
-        i = (this.RNo = e, 0 <= t && t !== e && this.ERv.RefreshProxyDirectly(t); this.ERv.RefreshProxyDirectly(e); this.Scg[e].Data);
+        i = (this.RNo = e, 0 <= t && t !== e && this._Uv.RefreshProxyDirectly(t); this._Uv.RefreshProxyDirectly(e); this.Scg[e].Data);
         this.Wjt(i), 0 <= t && t !== e && this.UiViewSequence?.PlayOrReplaySequenceByName("Switch")
     }
     Wjt(e)
     {
         var t;
-        !e || e.ConfigId <= 0 ? (t = this.RNo - this.Oiy, 0 <= this.Oiy && 0 <= t && t < this.Vrf.length ? this.Fiy(this.Vrf[t]) : this.wHv()) : (this.GetItem(4)?.SetUIActive(!0); this.GetItem(7)?.SetUIActive(!1); this.GetItem(10)?.SetUIActive(!1); t = {
+        !e || e.ConfigId <= 0 ? (t = this.RNo - this.ZTy, 0 <= this.ZTy && 0 <= t && t < this.Vrf.length ? this.eRy(this.Vrf[t]) : this.Dsy()) : (this.GetItem(4)?.SetUIActive(!0); this.GetItem(7)?.SetUIActive(!1); this.GetItem(10)?.SetUIActive(!1); t = {
             BlessId: e.ConfigId,
             IncId: e.IncId,
             AllowToggleInteract: !1
-        }; this.BNv?.Refresh(t, !1, 0))
+        }; this.YQv?.Refresh(t, !1, 0))
     }
-    Fiy(e)
+    eRy(e)
     {
         this.GetItem(4)?.SetUIActive(!1);
         this.GetItem(10)?.SetUIActive(!1);
@@ -149,7 +149,7 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
         r = this.GetText(9);
         r && i && LguiUtil_1.LguiUtil.SetLocalTextNew(r, i)
     }
-    wHv()
+    Dsy()
     {
         this.GetItem(4)?.SetUIActive(!1);
         this.GetItem(7)?.SetUIActive(!1);

@@ -323,7 +323,7 @@ class RbTree
                         }
                     }
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Core", 105, "From不在RbTree里面", ["From", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Core", 106, "From不在RbTree里面", ["From", t])
         }
     }
     CheckRbTree()

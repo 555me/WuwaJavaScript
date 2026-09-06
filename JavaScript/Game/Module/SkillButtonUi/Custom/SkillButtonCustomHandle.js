@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SkillButtonCustomHandleOverrideAttributeColorByTag = exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = exports.SkillButtonCustomHandleSharedHoldRingFx = exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
+exports.SkillButtonCustomHandleButtonDisappear = exports.SkillButtonCustomHandleExploreAsFight = exports.SkillButtonCustomHandleOverrideAttributeColorByTag = exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = exports.SkillButtonCustomHandleSharedHoldRingFx = exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
 const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 class SkillButtonCustomHandleBase
@@ -19,6 +19,9 @@ class SkillButtonCustomHandleBase
         this.SkillCdModifyMark = !1;
         this.EnableModifyMark = !1;
         this.CustomHdModifyMark = !1;
+        this.EnableSlideControlModifyMark = !1;
+        this.CustomSkillTexturePathModifyMark = !1;
+        this.CustomSkillIconNameModifyMark = !1;
         this.CustomHdMarkFrom = -1
     }
     Init(t)
@@ -39,7 +42,11 @@ class SkillButtonCustomHandleBase
     ClearModifyMark()
     {
         this.SkillCdModifyMark = !1;
-        this.EnableModifyMark = !1
+        this.EnableModifyMark = !1;
+        this.CustomHdModifyMark = !1;
+        this.EnableSlideControlModifyMark = !1;
+        this.CustomSkillTexturePathModifyMark = !1;
+        this.CustomSkillIconNameModifyMark = !1
     }
     GetCustomRemainingCoolDown()
     {
@@ -78,7 +85,7 @@ class SkillButtonCustomHandleHackFollowAttach extends SkillButtonCustomHandleBas
     }
     OnInit()
     {
-        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(316))
+        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(319))
     }
     Refresh()
     {
@@ -132,8 +139,8 @@ class SkillButtonCustomHandleAimisiMobileUpDown extends SkillButtonCustomHandleB
 {
     Refresh()
     {
-        var t;
-        !this.SkillButtonData || this.TagIds.length < 1 || (Info_1.Info.IsInTouch() && (t = this.SkillButtonData.GameplayTagComponent) && !t.HasTag(this.TagIds[0]) && t.HasTag(this.TagIds[1]) ? (this.SkillButtonData.CustomSkillTexturePath = this.Params[0]; this.SkillButtonData.CustomSkillIconName = this.Params[1]; this.SkillButtonData.IsEnableSlideControl = !0) : (this.SkillButtonData.CustomSkillIconName = void 0; this.SkillButtonData.CustomSkillTexturePath = void 0; this.SkillButtonData.IsEnableSlideControl = !1))
+        var t, s, i, h;
+        !this.SkillButtonData || this.TagIds.length < 1 || (t = this.SkillButtonData.IsEnableSlideControl; s = this.SkillButtonData.CustomSkillTexturePath; i = this.SkillButtonData.CustomSkillIconName, Info_1.Info.IsInTouch() && (h = this.SkillButtonData.GameplayTagComponent) && !h.HasTag(this.TagIds[0]) && h.HasTag(this.TagIds[1]) ? (this.SkillButtonData.CustomSkillTexturePath = 0 < this.Params.length ? this.Params[0] : void 0; this.SkillButtonData.CustomSkillIconName = 1 < this.Params.length ? this.Params[1] : void 0; this.SkillButtonData.IsEnableSlideControl = !0) : (this.SkillButtonData.CustomSkillIconName = void 0; this.SkillButtonData.CustomSkillTexturePath = void 0; this.SkillButtonData.IsEnableSlideControl = !1); this.EnableSlideControlModifyMark = t !== this.SkillButtonData.IsEnableSlideControl; this.CustomSkillTexturePathModifyMark = s !== this.SkillButtonData.CustomSkillTexturePath; this.CustomSkillIconNameModifyMark = i !== this.SkillButtonData.CustomSkillIconName)
     }
     RefreshByTagChanged()
     {
@@ -226,4 +233,30 @@ class SkillButtonCustomHandleOverrideAttributeColorByTag extends SkillButtonCust
     }
 }
 exports.SkillButtonCustomHandleOverrideAttributeColorByTag = SkillButtonCustomHandleOverrideAttributeColorByTag;
+class SkillButtonCustomHandleExploreAsFight extends SkillButtonCustomHandleBase
+{
+    OnInit()
+    {
+        if (this.SkillButtonData)
+            for (const t of this.TagIds) this.SkillButtonData.ExploreAsFightTagIds.push(t)
+    }
+}
+exports.SkillButtonCustomHandleExploreAsFight = SkillButtonCustomHandleExploreAsFight;
+class SkillButtonCustomHandleButtonDisappear extends SkillButtonCustomHandleBase
+{
+    OnInit()
+    {
+        this.SkillButtonData && (this.SkillButtonData.ButtonDisappearIconPath = 0 < this.Params.length && "" !== this.Params[0] ? this.Params[0] : void 0)
+    }
+    Refresh()
+    {
+        this.RefreshByTagChanged()
+    }
+    RefreshByTagChanged()
+    {
+        var t;
+        !this.SkillButtonData || this.TagIds.length < 1 || (t = this.SkillButtonData.GameplayTagComponent?.HasTag(this.TagIds[0]) ?? !1; this.SkillButtonData.IsButtonDisappear !== t && (this.SkillButtonData.IsButtonDisappear = t; this.CustomHdModifyMark = !0; this.CustomHdMarkFrom = 10))
+    }
+}
+exports.SkillButtonCustomHandleButtonDisappear = SkillButtonCustomHandleButtonDisappear;
 //# sourceMappingURL=SkillButtonCustomHandle.js.map

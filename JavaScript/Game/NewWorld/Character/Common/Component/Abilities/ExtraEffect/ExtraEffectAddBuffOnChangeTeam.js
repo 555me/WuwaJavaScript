@@ -25,7 +25,7 @@ class AddBuffOnChangeTeam extends ExtraEffectBase_1.BuffEffect
             {
                 if (!this.WQo.includes(t.Id))
                 {
-                    var e = t.Entity.GetComponent(189);
+                    var e = t.Entity.GetComponent(192);
                     for (const s of this.jQo) e?.AddIterativeBuff(s, i, void 0, !1, `新入队角色加Buff（前置buff Id=${this.BuffId};
  handle=${this.ActiveHandleId}）`)
                 }
@@ -94,7 +94,7 @@ this.jQo], ["teamCreatureDataIds";
 this.tG0]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.yvi);
         for (const s of this.tG0)
         {
-            var t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(s))?.Entity?.GetComponent(227);
+            var t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(s))?.Entity?.GetComponent(230);
             if (t?.HasBuffAuthority())
                 for (const i of this.jQo)
                 {
@@ -110,7 +110,7 @@ this.tG0]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSc
     {
         for (const f of t)
         {
-            var e = f.Entity?.GetComponent(227);
+            var e = f.Entity?.GetComponent(230);
             s = e?.HasBuffAuthority();
             i = !this.tG0.includes(f.CreatureDataId);
             if (e && s && i)
@@ -126,7 +126,7 @@ this.jQo]);
         for (const f of this.tG0)
             if (!t.includes(f))
             {
-                var e = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(f))?.Entity?.GetComponent(227);
+                var e = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(f))?.Entity?.GetComponent(230);
                 s = e?.HasBuffAuthority();
                 if (e && s)
                 {

@@ -16,8 +16,8 @@ class RoverlikeLootGainEntry extends RoverlikeGainEntry_1.RoverlikeGainEntry
         this.Progress = 0;
         this.Target = 0;
         this.IsEquipped = !1;
-        t = t.Zmv;
-        t && (this.LootRoomPassedCounter = t.egv; this.LootLv = t.tgv; this.Unlock = t.CMs; this.Progress = t.nvs; this.Target = t.j6n)
+        t = t.lvv;
+        t && (this.LootRoomPassedCounter = t._vv; this.LootLv = t.uvv; this.Unlock = t.CMs; this.Progress = t.nvs; this.Target = t.j6n)
     }
 }
 exports.RoverlikeLootGainEntry = RoverlikeLootGainEntry;

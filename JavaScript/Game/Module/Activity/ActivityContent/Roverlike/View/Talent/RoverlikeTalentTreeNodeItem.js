@@ -15,14 +15,14 @@ class RoverlikeTalentTreeNodeItem extends UiPanelBase_1.UiPanelBase
         this.Pe = void 0;
         this.eTt = t =>
         {
-            this.Pe && this.mOv?.OnClickNode?.(1 === t; this.Pe)
+            this.Pe && this.oWv?.OnClickNode?.(1 === t; this.Pe)
         };
         this.EUt = (t, e) =>
         {
             this.GetExtendToggle(4).SetToggleState(t ? 1 : 0, e)
         }
     }
-    get mOv()
+    get oWv()
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.TalentTreeData
     }
@@ -50,7 +50,7 @@ this.eTt]]
         this.Pe = t;
         this.Pe.SetNodeToggleState = this.EUt;
         var e = 0 === t.State;
-        i = this.mOv?.IsTalentCanUnlock(t) ?? !1;
+        i = this.oWv?.IsTalentCanUnlock(t) ?? !1;
         i = (this.GetItem(5).SetUIActive(e); this.GetItem(6).SetUIActive(!e); this.GetItem(11)?.SetUIActive(i); this.GetItem(12)?.SetUIActive(i); this.GetText(14));
         i = (i?.SetUIActive(!e), e || i?.SetText(t.CurLevel + "/" + t.MaxLevel), t.CurrentLevelConfig?.Icon ?? t.HeadConfig.Icon);
         this.Kbe(i, e, 13, 7);

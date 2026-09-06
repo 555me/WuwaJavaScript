@@ -144,18 +144,18 @@ class ChatPopView extends UiViewBase_1.UiViewBase
                     CallbackMask: 1,
                     CallbackHandler: i =>
                     {
-                        0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 100, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", ["DialogVersion";
-this.Kjg]) : 3 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 100, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", ["DialogVersion";
-this.Kjg]), t !== this.Kjg ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 100, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", ["DialogVersion";
+                        0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 101, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", ["DialogVersion";
+this.Kjg]) : 3 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 101, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", ["DialogVersion";
+this.Kjg]), t !== this.Kjg ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 101, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", ["DialogVersion";
 this.Kjg], ["currentVersion", t]) : 0 === i && (this.gr0(); this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.Yrp())
                     }
                 });
                 this.fr0(t)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "[ChatPopView] 无语音配置，跳过语音", ["tidTalk", i]);
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 101, "[ChatPopView] 无语音配置，跳过语音", ["tidTalk", i]);
             this.Yrp()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "[ChatPopView] 无TidTalk，跳过语音");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 101, "[ChatPopView] 无TidTalk，跳过语音");
         this.Yrp()
     }
     Yrp()
@@ -212,7 +212,7 @@ this.Kjg], ["currentVersion", t]) : 0 === i && (this.gr0(); this.lZi = AudioSyst
         this.mr0 = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.mr0 = void 0;
-            i === this.Kjg && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 100, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", ["DialogVersion";
+            i === this.Kjg && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 101, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", ["DialogVersion";
 this.Kjg]); this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.Yrp())
         }, VOICE_CALLBACK_TIMEOUT_MS)
     }

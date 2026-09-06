@@ -7,6 +7,7 @@ exports.ActivitySubViewKurotato = void 0;
 const UE = require("ue");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
@@ -22,8 +23,11 @@ class ActivitySubViewKurotato extends ActivitySubViewBase_1.ActivitySubViewBase
         this.NormalRewardBtn = void 0;
         this.aqp = () =>
         {
-            var t;
-            ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MowingTowerMultiTips") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("KurotatoMainView"; this.ActivityBaseData) : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var t;
+                ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MowingTowerMultiTips") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("KurotatoMainView"; this.ActivityBaseData) : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            })
         };
         this.hqp = () =>
         {

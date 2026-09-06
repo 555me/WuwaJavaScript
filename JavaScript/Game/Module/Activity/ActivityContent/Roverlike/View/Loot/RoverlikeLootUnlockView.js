@@ -14,9 +14,9 @@ class RoverlikeLootUnlockView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.Joy = void 0;
+        this.uby = void 0;
         this.nAl = void 0;
-        this.ULv = () => new RoverlikeLootItem_1.RoverlikeLootItem;
+        this.vxv = () => new RoverlikeLootItem_1.RoverlikeLootItem;
         this.I5t = () =>
         {
             this.CloseMe()
@@ -35,20 +35,20 @@ this.I5t]]
     OnStart()
     {
         this.nAl = this.pDe?.OnClosed;
-        this.Joy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.ULv; this.GetItem(2).GetOwner());
-        this.Zoy()
+        this.uby = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.vxv; this.GetItem(2).GetOwner());
+        this.cby()
     }
     OnBeforeDestroy()
     {
         var e = this.nAl;
         this.nAl = void 0, e?.()
     }
-    Zoy()
+    cby()
     {
-        var e = this.VLv();
-        this.Joy.RefreshByData(e, void 0, !0)
+        var e = this.bxv();
+        this.uby.RefreshByData(e, void 0, !0)
     }
-    VLv()
+    bxv()
     {
         var e = [];
         for (const i of this.pDe?.Loots ?? [])

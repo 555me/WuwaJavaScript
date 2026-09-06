@@ -26,18 +26,18 @@ class DamageFilter extends ExtraEffectBase_1.BuffEffect
     }
     static ApplyEffects(e, r, t, a, s, f, i)
     {
-        var E = e.GetComponent(227);
-        r = r.GetComponent(227);
+        var E = e.GetComponent(230);
+        r = r.GetComponent(230);
         if (E && r)
         {
             var c = e.GetComponent(44);
             o = new ExtraEffectBaseTypes_1.RequirementPayload;
-            s = (s && (o.SkillId = s; c = c.GetSkillInfo(s); o.SkillGenre = c?.SkillGenre ?? -1), f ? ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(f) : void 0);
-            s && (o.DamageType = s.Type; o.DamageSubTypes = s.SubType; o.CalculateType = s.CalculateType; o.SmashType = s.SmashType; o.ElementType = ExtraEffectSnapModifier_1.ModifyDamageElement.ApplyEffects(E, s.Id) ?? s.Element);
+            c = (s && (o.SkillId = s; o.SkillGenres = c.GetSkillGenres(s)), f ? ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(f) : void 0);
+            c && (o.DamageType = c.Type; o.DamageSubTypes = c.SubType; o.CalculateType = c.CalculateType; o.SmashType = c.SmashType; o.ElementType = ExtraEffectSnapModifier_1.ModifyDamageElement.ApplyEffects(E, c.Id) ?? c.Element);
             o.BulletId = BigInt(t);
             o.BulletTags = a ?? [];
             o.BattleFlags = i ?? [];
-            o.WeaponType = e.GetComponent(106)?.GetWeaponType() ?? ExtraEffectBaseTypes_1.DEFAULT_WEAPON_TYPE_NOT_PASS;
+            o.WeaponType = e.GetComponent(107)?.GetWeaponType() ?? ExtraEffectBaseTypes_1.DEFAULT_WEAPON_TYPE_NOT_PASS;
             for (const n of r.BuffEffectManager.FilterById(22))
                 if (n.Check(o, E) === n.Execute()) return !0
         }

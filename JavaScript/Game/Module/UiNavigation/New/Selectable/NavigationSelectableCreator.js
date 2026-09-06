@@ -19,7 +19,7 @@ class NavigationSelectableCreator
     {
         let t = e.GetComponentByClass(UE.UISelectableComponent.StaticClass());
         var i;
-        return (t = (t = t || e.GetComponentByClass(UE.UIScrollViewComponent.StaticClass())) || e.GetComponentByClass(UE.UIDraggableComponent.StaticClass())) || (i = (e = e.GetComponentByClass(UE.UIItem.StaticClass())).GetOwner(), Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 109, "监听组件挂载节点获取不到交互组件", ["节点名", e.displayName], ["节点路径", LguiUtil_1.LguiUtil.GetActorFullPath(i)])), t
+        return (t = (t = t || e.GetComponentByClass(UE.UIScrollViewComponent.StaticClass())) || e.GetComponentByClass(UE.UIDraggableComponent.StaticClass())) || (i = (e = e.GetComponentByClass(UE.UIItem.StaticClass())).GetOwner(), Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 110, "监听组件挂载节点获取不到交互组件", ["节点名", e.displayName], ["节点路径", LguiUtil_1.LguiUtil.GetActorFullPath(i)])), t
     }
     static RegisterNavigationBehavior(e, t)
     {

@@ -20,7 +20,7 @@ class InputCombinationAxisBinding
         this.SecondaryKeyScaleMap = void 0;
         this.S_f = new Map;
         this.M_f = new Map;
-        this.kpy = new Set;
+        this.etS = new Set;
         this.P_f = new Map;
         this.A_f = new Map;
         this.D_f = new Map;
@@ -46,7 +46,7 @@ class InputCombinationAxisBinding
         this.SecondaryKeyScaleMap = y;
         for ([n, o] of t.KeyboardVersionMap) this.S_f.set(n, o);
         for ([p, f] of t.GamepadVersionMap) this.M_f.set(p, f);
-        for (const G of t.BlockInput) this.kpy.add(G);
+        for (const G of t.BlockInput) this.etS.add(G);
         this.dEe()
     }
     Clear()
@@ -63,11 +63,11 @@ class InputCombinationAxisBinding
         this.A_f.clear();
         this.D_f.clear();
         this.k_f.clear();
-        this.kpy.clear()
+        this.etS.clear()
     }
     GetBlockInputKeySet()
     {
-        return this.kpy
+        return this.etS
     }
     dEe()
     {

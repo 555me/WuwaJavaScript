@@ -105,7 +105,7 @@ this.uAt.CreateByActorAsync(this.GetItem(2).GetOwner(), !0)])
     }
     gAt(s; e = 0)
     {
-        if (this.cAt)
+        if (this.cAt && this.RootItem?.IsValid())
         {
             var t;
             i = s.ActionOrAxisName;

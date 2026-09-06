@@ -7,7 +7,7 @@ exports.MotorParkourActivitySubView = void 0;
 const UE = require("ue");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
-UiManager_1 = require("../../../../../Ui/UiManager");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class MotorParkourActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -19,8 +19,7 @@ class MotorParkourActivitySubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.CommonInfoPanel = void 0;
         this.tWt = () =>
         {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorParkourMainView"; this.ActivityBaseData) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "MotorParkourMainView")
         }
     }
     OnRegisterComponent()

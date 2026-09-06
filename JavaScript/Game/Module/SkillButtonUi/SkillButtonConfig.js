@@ -9,6 +9,7 @@ BehaviorCommonButtonById_1 = require("../../../Core/Define/ConfigQuery/BehaviorC
 SkillButtonByRoleId_1 = require("../../../Core/Define/ConfigQuery/SkillButtonByRoleId");
 SkillButtonEffectById_1 = require("../../../Core/Define/ConfigQuery/SkillButtonEffectById");
 SkillButtonIndexById_1 = require("../../../Core/Define/ConfigQuery/SkillButtonIndexById");
+SkillButtonIndexByRoleType_1 = require("../../../Core/Define/ConfigQuery/SkillButtonIndexByRoleType");
 SkillCommonButtonAll_1 = require("../../../Core/Define/ConfigQuery/SkillCommonButtonAll");
 SkillFollowerButtonByPbDataId_1 = require("../../../Core/Define/ConfigQuery/SkillFollowerButtonByPbDataId");
 SkillIconByTag_1 = require("../../../Core/Define/ConfigQuery/SkillIconByTag");
@@ -40,6 +41,10 @@ class SkillButtonConfig extends ConfigBase_1.ConfigBase
     GetSkillIndexConfig(e)
     {
         return SkillButtonIndexById_1.configSkillButtonIndexById.GetConfig(e)
+    }
+    GetSkillIndexConfigListByRoleType(e)
+    {
+        return SkillButtonIndexByRoleType_1.configSkillButtonIndexByRoleType.GetConfigList(e)
     }
     GetSkillIconConfigByTag(e)
     {

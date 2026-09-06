@@ -21,42 +21,42 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
     {
         super();
         this.MSr = e;
-        this.r6v = void 0;
-        this.o6v = void 0;
-        this.n6v = [];
+        this.Gty = void 0;
+        this.qty = void 0;
+        this.Oty = [];
         this.wLf = 0;
-        this.s6v = () =>
+        this.Fty = () =>
         {
             var e = new VisionNewRecommendVisionView_1.VisionNewRecommendVisionView;
-            return e.OnSelectedCallback = this.a6v, e
+            return e.OnSelectedCallback = this.Nty, e
         };
-        this.a6v = (e, i) =>
+        this.Nty = (e, i) =>
         {
             var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(i.VisionMonsterId)[0];
-            t && (this.o6v?.SelectGridProxy(e); this.MSr.CurrentSelectFirstVisionMonsterId = i.VisionMonsterId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.MonsterName); this.wLf = t.SkillId; this._iy())
+            t && (this.qty?.SelectGridProxy(e); this.MSr.CurrentSelectFirstVisionMonsterId = i.VisionMonsterId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.MonsterName); this.wLf = t.SkillId; this.ITy())
         };
-        this.n5v = e =>
+        this.qey = e =>
         {
             var i = this.MSr.GetCurrentSelectRecommendInfo();
             if (i)
             {
-                this.n6v.length = 0;
-                for (const t of i.GetFetterCountList()) this.n6v.push(
+                this.Oty.length = 0;
+                for (const t of i.GetFetterCountList()) this.Oty.push(
                 {
                     FetterData: t,
                     IsNeedLine: !1
                 });
-                this.n6v.sort((e, i) =>
+                this.Oty.sort((e, i) =>
                 {
                     var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e.FetterData.GroupId);
                     s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.FetterData.GroupId);
                     return t.FetterType !== s.FetterType ? s.FetterType - t.FetterType : i.FetterData.GroupId - e.FetterData.GroupId
                 });
-                this.n6v.forEach((e, i) =>
+                this.Oty.forEach((e, i) =>
                 {
-                    e.IsNeedLine = i < this.n6v.length - 1
+                    e.IsNeedLine = i < this.Oty.length - 1
                 });
-                this.r6v?.RefreshByData(this.n6v);
+                this.Gty?.RefreshByData(this.Oty);
                 i = i.GetMainPhantomList().slice(0, 2).map(e =>
                 {
                     var i = e.GetMonsterId();
@@ -70,13 +70,13 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
                         Usage: e.GetUsage()
                     }
                 });
-                this.o6v?.RefreshByData(i, () =>
+                this.qty?.RefreshByData(i, () =>
                 {
-                    this.MSr.IsFromRoleDevFirstSelect ? (this.o6v?.SelectGridProxyByKey(this.MSr.GetSelectedFirstVisionMonsterIdCallBack(this.MSr.CurrentSelectRoleId), !0); this.MSr.IsFromRoleDevFirstSelect = !1) : this.o6v?.SelectGridProxy(0, !0)
+                    this.MSr.IsFromRoleDevFirstSelect ? (this.qty?.SelectGridProxyByKey(this.MSr.GetSelectedFirstVisionMonsterIdCallBack(this.MSr.CurrentSelectRoleId), !0); this.MSr.IsFromRoleDevFirstSelect = !1) : this.qty?.SelectGridProxy(0, !0)
                 })
             }
         };
-        this.h6v = () =>
+        this.Vty = () =>
         {
             var e = new VisionNewRecommendFetterDescItem_1.VisionNewRecommendFetterDescItem;
             return e.SetSimpleMode(this.MSr.IsSimpleMode), e
@@ -91,7 +91,7 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
         {
             ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashCollectTabView(this.MSr.CurrentSelectFirstVisionMonsterId)
         };
-        this.MSr.RefreshSelectedRecommendDetail = this.n5v
+        this.MSr.RefreshSelectedRecommendDetail = this.qey
     }
     OnRegisterComponent()
     {
@@ -102,25 +102,25 @@ this.OnClickTrackBtn]]
     }
     OnStart()
     {
-        this.h5v()
+        this.Ney()
     }
-    h5v()
+    Ney()
     {
-        this.r6v = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.h6v; this.GetItem(2).GetOwner());
-        this.o6v = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3); this.s6v)
+        this.Gty = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Vty; this.GetItem(2).GetOwner());
+        this.qty = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3); this.Fty)
     }
-    _iy()
+    ITy()
     {
         var e, i, t;
         0 !== this.wLf && (e = this.GetText(8); i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(this.wLf); this.MSr.IsSimpleMode ? StringUtils_1.StringUtils.IsEmpty(i?.SimplyDescription) ? e?.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.SimplyDescription) : (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExBySkillIdAndQuality(i.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.DescriptionEx, ...t)))
     }
     RefreshSimpleMode()
     {
-        this.r6v?.GetScrollItemList().forEach(e =>
+        this.Gty?.GetScrollItemList().forEach(e =>
         {
             e.SetSimpleMode(this.MSr.IsSimpleMode)
         });
-        this._iy()
+        this.ITy()
     }
 }
 exports.VisionNewRecommendRightPanelView = VisionNewRecommendRightPanelView;

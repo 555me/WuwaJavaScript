@@ -191,7 +191,7 @@ class TeamItem extends UiPanelBase_1.UiPanelBase
             {
                 var s = this.CurrentTeamData.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
                 let t = e;
-                for (const h of ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(s).TrialRole)
+                for (const h of ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(s).TrialRole)
                 {
                     var r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(h);
                     if (r?.Id === e)
@@ -229,7 +229,7 @@ this.nqe]]
         for (const a of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== a.GetRoleId() && (e = MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(a, !1, !1), t.push(e));
         var i = [];
         s = this.CurrentTeamData.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
-        for (const n of ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(s).TrialRole)
+        for (const n of ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(s).TrialRole)
         {
             var r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(n);
             r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r.Id);
@@ -342,7 +342,7 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
             var e = this.ayn.TeamInfo.GetCurrentTeamMembers().findIndex(e => e === t);
             if (-1 !== e && e !== this.GridIndex) return !0;
             e = this.ayn.TeamInfo.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
-            e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
+            e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e);
             let i = t;
             s = !0;
             for (const a of e.TrialRole)
@@ -387,7 +387,7 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     D5t()
     {
         var e = this.ayn.TeamInfo.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
-        e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
+        e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e);
         t = [];
         for (const o of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== o.GetRoleId() && t.push(o);
         for (const h of e.TrialRole)
@@ -401,7 +401,7 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
         s = (e.CanConfirmFunc = this.aDn; e.CanJoinTeam = this.v4t; e.SetGetConfirmButtonTextFunction(this.Q4t); this.ayn.TeamInfo.GetCurrentTeamMembers());
         r = [];
         for (const a of s) 0 !== a && r.push(a);
-        return e.FormationRoleList = r, ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(this.ayn.TeamInfo.LevelInfo?.GetInstanceDungeonConfig().Id), e
+        return e.FormationRoleList = r, ModelManager_1.ModelManager.BattleTeamModel.Context.SetInstanceDungeonId(this.ayn.TeamInfo.LevelInfo?.GetInstanceDungeonConfig().Id), e
     }
     Refresh(e, t, i)
     {

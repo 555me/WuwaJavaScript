@@ -17,23 +17,19 @@ class CharacterInputLayer extends InputLayer_1.InputLayer
     {
         super(...arguments);
         this.Aia = void 0;
-        this.xBu = void 0;
-        this.R$g = void 0
+        this.xBu = void 0
     }
     Init(s)
     {
-        var s = s.Entity;
-        const t = s.GetComponent(3).Actor;
-        this.R$g = s.GetComponent(70);
+        const t = s.Entity.GetComponent(3).Actor;
         this.ResetBpInputComp();
-        this.Aia ? this.L$g() : (s = t.InputComponentClass?.AssetPathName.toString() ?? "") ? ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Class; s =>
+        this.Aia || ((s = t.InputComponentClass?.AssetPathName.toString() ?? "") ? ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Class; s =>
         {
             this.Aia = t.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.Aia.OwnerActor = t;
-            this.xBu = this.Aia;
-            this.L$g()
+            this.xBu = this.Aia
         }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 68, "[CharacterInputLayer]加载BpInput失败", ["Role";
-t.GetName()])
+t.GetName()]))
     }
     Clear()
     {
@@ -315,17 +311,11 @@ t.GetName()])
     }
     SetBpInputComp(s)
     {
-        this.Aia = s;
-        this.L$g()
+        this.Aia = s
     }
     ResetBpInputComp()
     {
-        this.Aia = this.xBu;
-        this.L$g()
-    }
-    L$g()
-    {
-        this.R$g?.OnBpInputCompChanged()
+        this.Aia = this.xBu
     }
 }(exports.CharacterInputLayer = CharacterInputLayer).b0l = Stats_1.Stat.Create("CharacterInputLayer.HandlePress");
 CharacterInputLayer.q0l = Stats_1.Stat.Create("CharacterInputLayer.HandleRelease");

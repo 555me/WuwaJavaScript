@@ -26,17 +26,17 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
         this.PlaySpineAnimation = (t; i = !0; s = !1; r = 0) =>
         {
             var e = (0, puerts_1.$ref)(void 0);
-            if (!StringUtils_1.StringUtils.IsEmpty(t))
+            if (StringUtils_1.StringUtils.IsEmpty(t)) return !1;
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Ui预览图:播放Spine动画", ["spineName", t], ["isLoop", i], ["freeze", s]);
+            let o = !1;
+            this.RootItem?.GetAllAttachUIChildren(e);
+            var n = (0, puerts_1.$unref)(e);
+            for (let e = 0; e < n.Num(); e++)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Ui预览图:播放Spine动画", ["spineName", t], ["isLoop", i], ["freeze", s]);
-                this.RootItem?.GetAllAttachUIChildren(e);
-                var o = (0, puerts_1.$unref)(e);
-                for (let e = 0; e < o.Num(); e++)
-                {
-                    var n = o.Get(e);
-                    n.IsA(UE.UISpineRenderable.StaticClass()) && ((n = (n.GetOwner()?.GetComponentByClass(UE.SpineSkeletonAnimationComponent.StaticClass())).SetAnimation(0, t, i))?.SetMixDuration(r), !n?.isValidAnimation() || i || (s && (n.SetTimeScale(0); this.nlm.set(n, n.getAnimationDuration())), (this.slm.has(t) ? this.slm : this.slm.set(t, new Set)).get(t).add(n), s) || n.AnimationComplete.Add(this.alm))
-                }
+                var a = n.Get(e);
+                a.IsA(UE.UISpineRenderable.StaticClass()) && ((a = (a.GetOwner()?.GetComponentByClass(UE.SpineSkeletonAnimationComponent.StaticClass()))?.SetAnimation(0, t, i))?.SetMixDuration(r), a?.isValidAnimation()) && (o = !0, i || (s && (a.SetTimeScale(0); this.nlm.set(a, a.getAnimationDuration())), (this.slm.has(t) ? this.slm : this.slm.set(t, new Set)).get(t).add(a), s) || a.AnimationComplete.Add(this.alm))
             }
+            return o
         };
         this.alm = t =>
         {
@@ -53,7 +53,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
             if (!StringUtils_1.StringUtils.IsEmpty(t))
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Ui预览图:关闭Spine动画", ["spineName", t]);
-                this.apv(t);
+                this.TMv(t);
                 this.RootItem?.GetAllAttachUIChildren(e);
                 var s = (0, puerts_1.$unref)(e);
                 for (let e = 0; e < s.Num(); e++)
@@ -127,7 +127,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
     {
         await this.LevelSequencePlayer?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise), await this.HideAsync(), await this.DestroyAsync()
     }
-    apv(e)
+    TMv(e)
     {
         var t = this.slm.get(e);
         t && 0 !== t.size && (t.forEach(e =>

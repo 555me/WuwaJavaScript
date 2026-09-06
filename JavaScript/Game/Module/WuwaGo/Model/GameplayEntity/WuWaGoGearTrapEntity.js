@@ -17,15 +17,15 @@ class GearTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityR
         super(t);
         this.xsr = void 0;
         this.cC = void 0;
-        this.NW0 = void 0;
+        this.uK0 = void 0;
         this.hwe = void 0;
         this.Ek0 = void 0;
         this.xsr = Vector_1.Vector.Create();
         this.xsr.DeepCopy(t.MoveDirection);
         this.cC = Vector_1.Vector.Create();
         this.cC.DeepCopy(t.Position);
-        this.NW0 = Vector_1.Vector.Create();
-        this.NW0.DeepCopy(t.Coordinate);
+        this.uK0 = Vector_1.Vector.Create();
+        this.uK0.DeepCopy(t.Coordinate);
         this.hwe = Rotator_1.Rotator.Create();
         this.hwe.DeepCopy(t.Rotator);
         this.Ek0 = t.PeekPendingAttackTargetUnitId()
@@ -34,7 +34,7 @@ class GearTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityR
     {
         super.Restore();
         this.Entity.UpdatePosition(this.cC);
-        this.Entity.SetCoordinate(this.NW0);
+        this.Entity.SetCoordinate(this.uK0);
         this.Entity.SetRotator(this.hwe);
         this.Entity.SetMoveDirection(this.xsr);
         this.Entity.SetPendingAttackTargetUnitIdForRollback(this.Ek0)
@@ -47,7 +47,7 @@ class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnti
         super(IComponent_1.EWuWaGoEntityType.Gear, t, i, e);
         this._v0 = [];
         this.uv0 = Vector_1.Vector.Create();
-        this.jN0 = Rotator_1.Rotator.Create();
+        this.e30 = Rotator_1.Rotator.Create();
         this.cv0 = Vector_1.Vector.Create();
         this.n5t = Vector_1.Vector.Create();
         this.Ek0 = void 0;
@@ -57,7 +57,7 @@ class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnti
         };
         this._v0 = [...s.GridEntityIds];
         this.uv0.DeepCopy(i);
-        this.jN0.DeepCopy(e);
+        this.e30.DeepCopy(e);
         this.n5t.DeepCopy(i)
     }
     get TrackEntityIds()
@@ -138,7 +138,7 @@ this.cv0])
     ResetToInitialPosition()
     {
         this.UpdatePosition(this.uv0);
-        this.SetRotator(this.jN0);
+        this.SetRotator(this.e30);
         this.cv0.Set(0, 0, 0)
     }
     RestoreInitialStateForGameOver()

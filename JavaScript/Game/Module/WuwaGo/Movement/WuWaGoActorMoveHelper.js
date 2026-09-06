@@ -22,21 +22,21 @@ class WuWaGoActorMoveHelper
         var o = [];
         s = new Set;
         a = new Set;
-        if (this.hJ0(o, s, t); this.Q00(o, a, t.Applique); this.hJ0(o, s, e); this.hJ0(o, s, i), r)
+        if (this.gev(o, s, t); this.Q00(o, a, t.Applique); this.gev(o, s, e); this.gev(o, s, i), r)
             for (const c of r) this.Zk0(o, s, a, c);
         return o
     }
     static BuildEntityMoveTargets(t)
     {
         var e = [];
-        return this.hJ0(e, new Set, t), e
+        return this.gev(e, new Set, t), e
     }
     static BuildRoleMoveTargets(t)
     {
         var e = [];
-        return this.hJ0(e, new Set, t), e
+        return this.gev(e, new Set, t), e
     }
-    static hJ0(t, e, i)
+    static gev(t, e, i)
     {
         i && i.IsActorValid() && !e.has(i) && (e.add(i), t.push(
         {

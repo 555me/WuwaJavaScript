@@ -21,22 +21,22 @@ class RoverlikeTalentTreeView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.mOv = void 0;
+        this.oWv = void 0;
         this.lqe = void 0;
         this.cs1 = void 0;
         this.xqe = void 0;
-        this.yOv = () => new RoverlikeTalentTreeNodeRowItem_1.RoverlikeTalentTreeNodeRowItem;
+        this._Wv = () => new RoverlikeTalentTreeNodeRowItem_1.RoverlikeTalentTreeNodeRowItem;
         this.Djd = (e, i) =>
         {
-            e && this.mOv && (void 0 !== this.mOv.CurSelectNode && this.mOv.CurSelectNode.SetNodeToggleState?.(!1, !1); this.mOv.SelectNode(i); i.SetNodeToggleState?.(!0, !1); this.cs1?.Refresh(i))
+            e && this.oWv && (void 0 !== this.oWv.CurSelectNode && this.oWv.CurSelectNode.SetNodeToggleState?.(!1, !1); this.oWv.SelectNode(i); i.SetNodeToggleState?.(!0, !1); this.cs1?.Refresh(i))
         };
-        this.SOv = e =>
+        this.uWv = e =>
         {
-            this.mOv && this.xqe?.RefreshByDataAsync(this.mOv.RowDataList)
+            this.oWv && this.xqe?.RefreshByDataAsync(this.oWv.RowDataList)
         };
-        this.MOv = () =>
+        this.cWv = () =>
         {
-            this.mOv && (this.xqe?.RefreshByDataAsync(this.mOv.RowDataList); this.mOv.CurSelectNode) && this.cs1?.Refresh(this.mOv.CurSelectNode)
+            this.oWv && (this.xqe?.RefreshByDataAsync(this.oWv.RowDataList); this.oWv.CurSelectNode) && this.cs1?.Refresh(this.oWv.CurSelectNode)
         }
     }
     OnRegisterComponent()
@@ -46,28 +46,28 @@ class RoverlikeTalentTreeView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
-        e ? (this.mOv = e.TalentTreeData; this.mOv.Reset(); this.mOv.OnClickNode = this.Djd; e = []; this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(() =>
+        e ? (this.oWv = e.TalentTreeData; this.oWv.Reset(); this.oWv.OnClickNode = this.Djd; e = []; this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(() =>
         {
             this.CloseMe()
-        }), e.push(this.lqe.SetCurrencyItemList([this.mOv.TalentPointItemId])); this.cs1 = new RoverlikeTalentTreeDetailPanel_1.RoverlikeTalentTreeDetailPanel; this.cs1.OnUnlockSuccess = this.SOv, e.push(this.cs1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.yOv, void 0, !0), e.push(this.xqe.RefreshByDataAsync(this.mOv.RowDataList)), await Promise.all(e); this.GetButton(4).RootUIComp.SetUIActive(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "打开Roverlike天赋树失败：活动数据不存在"); this.CloseMe())
+        }), e.push(this.lqe.SetCurrencyItemList([this.oWv.TalentPointItemId])); this.cs1 = new RoverlikeTalentTreeDetailPanel_1.RoverlikeTalentTreeDetailPanel; this.cs1.OnUnlockSuccess = this.uWv, e.push(this.cs1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this._Wv, void 0, !0), e.push(this.xqe.RefreshByDataAsync(this.oWv.RowDataList)), await Promise.all(e); this.GetButton(4).RootUIComp.SetUIActive(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, "打开Roverlike天赋树失败：活动数据不存在"); this.CloseMe())
     }
     OnStart()
     {
         var e;
-        this.mOv && (e = this.mOv.GetDefaultSelectNode()) && (this.Djd(!0, e); this.u$c(e, !0))
+        this.oWv && (e = this.oWv.GetDefaultSelectNode()) && (this.Djd(!0, e); this.u$c(e, !0))
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeTalentUnlockDataUpdate; this.MOv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeTalentUnlockDataUpdate; this.cWv)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeTalentUnlockDataUpdate; this.MOv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeTalentUnlockDataUpdate; this.cWv)
     }
     OnBeforeDestroy()
     {
-        this.mOv?.Reset();
-        this.mOv = void 0
+        this.oWv?.Reset();
+        this.oWv = void 0
     }
     async u$c(e; i = !1)
     {

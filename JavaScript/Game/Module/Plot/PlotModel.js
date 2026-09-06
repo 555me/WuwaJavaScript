@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.PlotModel = exports.PlotConfig = exports.COLOR_BLACK = exports.COLOR_WHITE = exports.INVALID_NUM = exports.INTERLUDE_FADE_OUT = exports.INTERLUDE_FADE_IN = void 0;
+exports.PlotModel = exports.PlotConfig = exports.EntityControlRuntimeOptions = exports.COLOR_BLACK = exports.COLOR_WHITE = exports.INVALID_NUM = exports.INTERLUDE_FADE_OUT = exports.INTERLUDE_FADE_IN = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 AudioSystem_1 = require("../../../Core/Audio/AudioSystem");
@@ -40,6 +40,7 @@ PlotCleanRange_1 = require("./PlotCleanRange");
 PlotData_1 = require("./PlotData");
 PlotGlobalConfig_1 = require("./PlotGlobalConfig");
 PlotMontage_1 = require("./PlotMontage");
+PlotProgressSequencePlayer_1 = require("./PlotProgressSequencePlayer");
 PlotTemplate_1 = require("./PlotTemplate");
 PlotTextReplacer_1 = require("./PlotTextReplacer");
 PlotTimeOfDay_1 = require("./PlotTimeOfDay");
@@ -66,6 +67,25 @@ skinMap = {
     Default: 1e3,
     Uniform: 2e3
 };
+class EntityControlRuntimeOptions
+{
+    constructor(t, e, i, s)
+    {
+        this.IsEnabled = t;
+        this.CameraMode = e;
+        this.HandlePlayer = i;
+        this.HideSkipButton = s
+    }
+    get UseSequenceCamera()
+    {
+        return "UseSequenceCamera" === this.CameraMode
+    }
+    get FollowSequencePlayer()
+    {
+        return "FollowSequencePlayer" === this.CameraMode
+    }
+}
+exports.EntityControlRuntimeOptions = EntityControlRuntimeOptions;
 class PlotConfig
 {
     constructor()
@@ -76,6 +96,7 @@ class PlotConfig
         this.CanInteractive = !1;
         this.CanPause = !1;
         this.CameraMode = void 0;
+        this.EntityControlOptions = void 0;
         this.AutoPlayState = 0;
         this.AutoPlayStateCache = 0;
         this.PlotLevel = void 0;
@@ -91,11 +112,11 @@ class PlotConfig
         this.ActivityGamePlayPlotConfig = void 0;
         this.PlayerSkinId = exports.INVALID_NUM;
         this.OverrideAudioLevel = void 0;
-        this.HandlePlayerInControlEntityMode = !1
+        this.PlotModeUiStyle = void 0
     }
     SetMode(t; e = !1)
     {
-        switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut; this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1; this.SkipHiddenBlackScreenAtEnd = !1), t.Mode)
+        switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut ?? !1; this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1; this.SkipHiddenBlackScreenAtEnd = !1), t.Mode && "ControlEntity" !== t.Mode && (this.EntityControlOptions = void 0), t.Mode)
         {
             case "LevelA":
                 this.oRC(t);
@@ -127,7 +148,29 @@ class PlotConfig
         else this.SubtitleLevel = this.PlotLevel;
         this.PlayerSkinId = skinMap[t.MainCharacterSkin ?? "Default"];
         this.OverrideAudioLevel = t.OverrideAudioLevel;
-        this.HandlePlayerInControlEntityMode = t.EntityControlConfig?.IsControlPlayer ?? !1
+        this.PlotModeUiStyle = t.UiStyle, !t.Mode && "ControlEntity" === this.PlotLevel && t.EntityControlConfig && this.fRS(t)
+    }
+    ResetForPlotLifecycle()
+    {
+        this.DisableInput = !1;
+        this.CanSkip = !1;
+        this.CanInteractive = !1;
+        this.CanPause = !1;
+        this.CameraMode = void 0;
+        this.EntityControlOptions = void 0;
+        this.AutoPlayState = 0;
+        this.PlotLevel = void 0;
+        this.SubtitleLevel = void 0;
+        this.PlotViewName = void 0;
+        this.ShouldSwitchMainRole = !1;
+        this.PauseTime = !1;
+        this.SkipTalkWhenFighting = !1;
+        this.SkipHiddenBlackScreenAtEnd = !1;
+        this.IsPreStreaming = !1;
+        this.ActivityGamePlayPlotConfig = void 0;
+        this.PlayerSkinId = exports.INVALID_NUM;
+        this.OverrideAudioLevel = void 0;
+        this.PlotModeUiStyle = void 0
     }
     GetPlotViewNameByMode(t)
     {
@@ -139,7 +182,7 @@ class PlotConfig
             case "LevelC":
                 return t.SystemGameDialogConfigId ? "ActivityGamePlayPlotView" : "PlotView";
             case "LevelD":
-                return "PlotViewHUD";
+                return "LevelD" === t.UiStyle?.Type && "GiantSubtitle" === t.UiStyle.UiStyle?.Type ? "PlotGiantSubtitleView" : "PlotViewHUD";
             case "Avg":
                 return "PinballPlotView";
             case "ControlEntity":
@@ -223,16 +266,22 @@ class PlotConfig
     }
     r10(t)
     {
-        this.CameraMode = 1;
+        this.fRS(t);
         this.CanInteractive = !1;
         this.CanSkip = !1;
-        this.DisableInput = !!t.EntityControlConfig?.IsControlPlayer;
         this.CanPause = !1;
         this.AutoPlayState = 2;
         this.ShouldSwitchMainRole = !1;
         this.PlotLevel = "ControlEntity";
         this.PauseTime = !1;
         this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
+    }
+    fRS(t)
+    {
+        t = new EntityControlRuntimeOptions(!0, t.EntityControlConfig?.CameraMode, t.EntityControlConfig?.IsControlPlayer ?? !1, t.EntityControlConfig?.HideSkipButton ?? !1);
+        this.EntityControlOptions = t;
+        this.CameraMode = t.UseSequenceCamera ? 0 : 1;
+        this.DisableInput = t.HandlePlayer
     }
 }
 exports.PlotConfig = PlotConfig;
@@ -261,39 +310,39 @@ class OptionReadGraph
         this._R0 = void 0;
         this.fJ = [];
         this.l20 = [];
-        this.d2v = new Map;
-        this.m2v = new Map;
-        this.g2v = new Map;
-        this.f2v = new Set;
+        this.Y7v = new Map;
+        this.z7v = new Map;
+        this.J7v = new Map;
+        this.Z7v = new Set;
         this._R0 = t
     }
     Init()
     {
-        this.C2v();
+        this.e9v();
         this.$K1()
     }
-    IsOptionEntryFullyRead(t, e, i, r)
+    IsOptionEntryFullyRead(t, e, i, s)
     {
-        t = this.p2v(t, e);
-        return void 0 !== t && this.v2v(t, i, r, new Set)
+        t = this.t9v(t, e);
+        return void 0 !== t && this.i9v(t, i, s, new Set)
     }
-    C2v()
+    e9v()
     {
         var t = this._R0;
         if (t?.TalkItems)
             for (var [e, i] of t.TalkItems.entries())
-                if (this.g2v.set(i.Id, e), i.Options?.length)
+                if (this.J7v.set(i.Id, e), i.Options?.length)
                 {
-                    var r;
-                    s = this.fJ.length;
-                    o = new OptionReadGroup(i, e);
-                    l = (this.fJ.push(o); this.d2v.set(i.Id, s), new Map);
-                    this.m2v.set(i.Id, l);
-                    for ([r] of i.Options.entries())
+                    var s;
+                    o = this.fJ.length;
+                    r = new OptionReadGroup(i, e);
+                    l = (this.fJ.push(r); this.Y7v.set(i.Id, o), new Map);
+                    this.z7v.set(i.Id, l);
+                    for ([s] of i.Options.entries())
                     {
-                        var a = new OptionReadNode(i.Id, r);
-                        n = this.l20.length;
-                        this.l20.push(a), o.OptionNodeIndices.push(n), l.set(r, n)
+                        var n = new OptionReadNode(i.Id, s);
+                        h = this.l20.length;
+                        this.l20.push(n), r.OptionNodeIndices.push(h), l.set(s, h)
                     }
                 }
     }
@@ -301,57 +350,57 @@ class OptionReadGraph
     {
         if (this._R0?.TalkItems.length)
         {
-            for (const t of this.y2v([0], new Set)) this.S2v(t, new Set);
-            for (let t = 0; t < this.fJ.length; t++) this.S2v(t, new Set)
+            for (const t of this.r9v([0], new Set)) this.o9v(t, new Set);
+            for (let t = 0; t < this.fJ.length; t++) this.o9v(t, new Set)
         }
     }
-    S2v(t, e)
+    o9v(t, e)
     {
-        if (!e.has(t) && !this.f2v.has(t))
+        if (!e.has(t) && !this.Z7v.has(t))
         {
             var i = this.fJ[t];
             if (i)
             {
                 e.add(t);
-                for (const r of i.OptionNodeIndices) this.M2v(r, i, e);
+                for (const s of i.OptionNodeIndices) this.n9v(s, i, e);
                 e.delete(t);
-                this.f2v.add(t)
+                this.Z7v.add(t)
             }
         }
     }
-    M2v(t, e, i)
+    n9v(t, e, i)
     {
-        var r = this.l20[t];
-        t = e.TalkItem.Options?.[r.OptionIndex];
+        var s = this.l20[t];
+        t = e.TalkItem.Options?.[s.OptionIndex];
         if (t)
         {
-            e = this._Uv(e.TalkItemIndex, t.Actions);
-            for (const s of this.y2v(e, i)) r.DependencyGroupIndices.includes(s) || r.DependencyGroupIndices.push(s);
-            this.S2v(s, i)
+            e = this.PNv(e.TalkItemIndex, t.Actions);
+            for (const o of this.r9v(e, i)) s.DependencyGroupIndices.includes(o) || s.DependencyGroupIndices.push(o);
+            this.o9v(o, i)
         }
     }
-    y2v(t, e)
+    r9v(t, e)
     {
-        for (var i = new Array; r = new Set; s = [...t]; 0 < s.length;)
+        for (var i = new Array; s = new Set; o = [...t]; 0 < o.length;)
         {
-            var o, l;
-            a = s.shift();
-            !this._R0 || a < 0 || a >= this._R0.TalkItems.length || r.has(a) || (r.add(a); o = this._R0.TalkItems[a], void 0 !== (l = this.d2v.get(o.Id)) ? e.has(l) || i.includes(l) || i.push(l) : (l = this.cUv(o.Actions), s.push(...l || this.dUv(a))))
+            var r, l;
+            n = o.shift();
+            !this._R0 || n < 0 || n >= this._R0.TalkItems.length || s.has(n) || (s.add(n); r = this._R0.TalkItems[n], void 0 !== (l = this.Y7v.get(r.Id)) ? e.has(l) || i.includes(l) || i.push(l) : (l = this.UNv(r.Actions), o.push(...l || this.ANv(n))))
         }
         return i
     }
-    _Uv(t, e)
+    PNv(t, e)
     {
-        return this.cUv(e) ?? this.dUv(t)
+        return this.UNv(e) ?? this.ANv(t)
     }
-    cUv(t)
+    UNv(t)
     {
         for (const i of t ?? [])
             if (!i.Disabled && !i.EdLocalDisabled) switch (i.Name)
             {
                 case "JumpTalk":
                     var e = i.Params.TalkId;
-                    e = this.g2v.get(e);
+                    e = this.J7v.get(e);
                     return void 0 !== e ? [e] : [];
                 case "FinishTalk":
                 case "FinishState":
@@ -359,46 +408,46 @@ class OptionReadGraph
                     return []
             }
     }
-    dUv(t)
+    ANv(t)
     {
         return this._R0 && (t = t + 1) < this._R0.TalkItems.length ? [t] : []
     }
-    v2v(t, e, i, r)
+    i9v(t, e, i, s)
     {
-        if (!r.has(t))
+        if (!s.has(t))
         {
-            var s = this.l20[t];
-            if (!s) return !1;
-            r.add(t);
-            for (const o of s.DependencyGroupIndices)
-                if (!this.E2v(o, e, i, r)) return r.delete(t), !1;
-            r.delete(t)
+            var o = this.l20[t];
+            if (!o) return !1;
+            s.add(t);
+            for (const r of o.DependencyGroupIndices)
+                if (!this.s9v(r, e, i, s)) return s.delete(t), !1;
+            s.delete(t)
         }
         return !0
     }
-    E2v(t, e, i, r)
+    s9v(t, e, i, s)
     {
-        var s = this.fJ[t];
-        if (s)
-            for (const a of s.OptionNodeIndices)
+        var o = this.fJ[t];
+        if (o)
+            for (const n of o.OptionNodeIndices)
             {
-                var o = this.l20[a];
-                l = s.TalkItem.Options?.[o.OptionIndex];
-                if (this.Mqv(l, o.OptionIndex, s.TalkItem, i))
+                var r = this.l20[n];
+                l = o.TalkItem.Options?.[r.OptionIndex];
+                if (this.jjv(l, r.OptionIndex, o.TalkItem, i))
                 {
-                    if (!e.get(o.TalkItemId)?.has(o.OptionIndex)) return !1;
-                    if (!this.v2v(a, e, i, r)) return !1
+                    if (!e.get(r.TalkItemId)?.has(r.OptionIndex)) return !1;
+                    if (!this.i9v(n, e, i, s)) return !1
                 }
             }
         return !0
     }
-    Mqv(t, e, i, r)
+    jjv(t, e, i, s)
     {
-        return !(!t || t.HiddenOption) && (r(t, e, i) || !!t.OptionLockTip)
+        return !(!t || t.HiddenOption) && (s(t, e, i) || !!t.OptionLockTip)
     }
-    p2v(t, e)
+    t9v(t, e)
     {
-        return this.m2v.get(t)?.get(e)
+        return this.z7v.get(t)?.get(e)
     }
 }
 class PlotModel extends ModelBase_1.ModelBase
@@ -420,7 +469,7 @@ class PlotModel extends ModelBase_1.ModelBase
         this.qYi = void 0;
         this.PlotPendingList = new Array;
         this.GrayOptionMap = new Map;
-        this.I2v = void 0;
+        this.a9v = void 0;
         this.CurContext = void 0;
         this.GYi = !1;
         this.NYi = void 0;
@@ -438,6 +487,7 @@ class PlotModel extends ModelBase_1.ModelBase
         this.PlotWeather = new PlotWeather_1.PlotWeather;
         this.PlotTimeOfDay = new PlotTimeOfDay_1.PlotTimeOfDay;
         this.PlotCleanRange = new PlotCleanRange_1.PlotCleanRange;
+        this.PlotProgressSequence = new PlotProgressSequencePlayer_1.PlotProgressSequencePlayer;
         this.PlotAvg = new PlotAvg_1.PlotAvg;
         this.InteractController = void 0;
         this.IsGmCanSkip = !1;
@@ -511,6 +561,7 @@ class PlotModel extends ModelBase_1.ModelBase
     {
         return this.PlotTextReplacer.Clear();
         this.PlotWeather.Clear();
+        this.PlotProgressSequence.Stop();
         this.SeamlessLockState = !1;
         this.AnsPreloadMark = !1, !(this.IsTeleportTransitionSeq = !1)
     }
@@ -560,6 +611,11 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
     {
         return this.IsUseNewSubtitleOption()
     }
+    IsNewSubtitleStyleActive()
+    {
+        var t = this.PlotConfig.PlotViewName;
+        return !("PlotView" !== t && "PlotSubtitleView" !== t || "LevelB" !== (t = this.PlotConfig.SubtitleLevel) && "LevelC" !== t) && this.IsUsingNewLevelBStyle()
+    }
     PendingPlot(e)
     {
         for (let t = this.PlotPendingList.length - 1; 0 <= t; t--)
@@ -571,12 +627,12 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
         }
         return this.PlotPendingList.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情被缓存", ["FlowIncId", e.FlowIncId], ["FlowListName", e.FlowListName], ["FlowId", e.FlowId], ["PlotState", e.StateId]), !0
     }
-    SetPendingPlotState(t, e, i, r)
+    SetPendingPlotState(t, e, i, s)
     {
-        for (const s of this.PlotPendingList)
-            if (s.FlowIncId === t) return s.IsBackground = i;
-        s.IsBreakdown = e;
-        s.IsServerEnd = r, !0;
+        for (const o of this.PlotPendingList)
+            if (o.FlowIncId === t) return o.IsBackground = i;
+        o.IsBreakdown = e;
+        o.IsServerEnd = s, !0;
         return !1
     }
     CenterTextTransition(t, e)
@@ -660,7 +716,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     HYi()
     {
         var t, e;
-        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(334)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
+        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(337)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi()
     {
@@ -712,45 +768,45 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     ClearOptionReadState()
     {
         this.GrayOptionMap.clear();
-        this.I2v = void 0
+        this.a9v = void 0
     }
     ResetOptionReadState(t)
     {
         this.ClearOptionReadState();
-        this.I2v = new OptionReadGraph(t);
-        this.I2v.Init()
+        this.a9v = new OptionReadGraph(t);
+        this.a9v.Init()
     }
     IsOptionEntryFullyRead(t, e)
     {
-        return !!this.I2v?.IsOptionEntryFullyRead(t, e; this.GrayOptionMap, (t, e, i) => this.CheckOptionCondition(t, e, i))
+        return !!this.a9v?.IsOptionEntryFullyRead(t, e; this.GrayOptionMap, (t, e, i) => this.CheckOptionCondition(t, e, i))
     }
     CheckOptionCondition(t, e, i)
     {
         if (t.HiddenOption) return !1;
         if (!t.PreCondition) return !0;
-        let r = !1;
-        var s = 13 === this.CurContext?.Type ? this.CurContext.FinalContext : this.CurContext;
+        let s = !1;
+        var o = 13 === this.CurContext?.Type ? this.CurContext.FinalContext : this.CurContext;
         switch (t.PreCondition.Type)
         {
             case "PreOption":
-                r = this.YYi(t, i);
+                s = this.YYi(t, i);
                 break;
             case "Condition":
-                r = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.PreCondition.Conditions, void 0, s);
+                s = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.PreCondition.Conditions, void 0, o);
                 break;
             case "FirstAppear":
-                var o = this.GrayOptionMap.get(i.Id);
-                r = !o || !o.has(e)
+                var r = this.GrayOptionMap.get(i.Id);
+                s = !r || !r.has(e)
         }
-        return r
+        return s
     }
     YYi(t, e)
     {
         let i = !0;
-        for (const s of t.PreCondition.PreOptions)
+        for (const o of t.PreCondition.PreOptions)
         {
-            var r = this.GrayOptionMap.get(e.Id);
-            i = i && !!r && r.has(s)
+            var s = this.GrayOptionMap.get(e.Id);
+            i = i && !!s && s.has(o)
         }
         return i
     }
@@ -761,7 +817,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     SaveCharacterLockOn()
     {
         var t;
-        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(222))?.HasTag(-1150819426)) && (this.GYi = !0)
+        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(225))?.HasTag(-1150819426)) && (this.GYi = !0)
     }
     RevertCharacterLockOn()
     {
@@ -844,18 +900,18 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
         if (!PublicUtil_1.PublicUtil.UseDbConfig())
         {
             this.WZ || this.QZ();
-            const r = this.WZ.get(t);
-            return r ?
+            const s = this.WZ.get(t);
+            return s ?
             {
-                ...r,
-                ActionMontage: e && !StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.MaleVariant : r.ActionMontage
+                ...s,
+                ActionMontage: e && !StringUtils_1.StringUtils.IsEmpty(s.MaleVariant) ? s.MaleVariant : s.ActionMontage
             } : void 0
         }
         if (this.WZ || (this.WZ = new Map), !this.WZ.get(t))
         {
             var i = ConfigManager_1.ConfigManager.PlotMontageConfig.GetPlotAbpMontageConfig(t);
             if (!i) return;
-            const r = {
+            const s = {
                 Id: i.Id,
                 ActionMontage: i.Montage,
                 ExpressionMontage: "",
@@ -865,13 +921,13 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
                 DisableBlinkCurve: i.DisableBlinkCurve,
                 MaleVariant: i.MaleVariant
             };
-            this.WZ.set(t, r)
+            this.WZ.set(t, s)
         }
-        const r = this.WZ.get(t);
-        return r ?
+        const s = this.WZ.get(t);
+        return s ?
         {
-            ...r,
-            ActionMontage: e && !StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.MaleVariant : r.ActionMontage
+            ...s,
+            ActionMontage: e && !StringUtils_1.StringUtils.IsEmpty(s.MaleVariant) ? s.MaleVariant : s.ActionMontage
         } : void 0
     }
     Rmu()
@@ -917,28 +973,28 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
         if (!PublicUtil_1.PublicUtil.UseDbConfig())
         {
             this.OYi || this.zYi();
-            const r = this.OYi.get(t);
-            return e && r ? ((i = {
-                ...r
-            }).ActionMontage = StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.ActionMontage : r.MaleVariant, i) : r
+            const s = this.OYi.get(t);
+            return e && s ? ((i = {
+                ...s
+            }).ActionMontage = StringUtils_1.StringUtils.IsEmpty(s.MaleVariant) ? s.ActionMontage : s.MaleVariant, i) : s
         }
         if (this.OYi || (this.OYi = new Map), !this.OYi.get(t))
         {
             var i = ConfigManager_1.ConfigManager.PlotMontageConfig.GetOverlayAbpMontageConfig(t);
             if (!i) return;
-            const r = {
+            const s = {
                 Id: i.Id,
                 ActionMontage: i.Montage,
                 ExpressionMontage: "",
                 MouthSequence: "",
                 MaleVariant: i.MaleVariant
             };
-            this.OYi.set(t, r)
+            this.OYi.set(t, s)
         }
-        const r = this.OYi.get(t);
-        return e && r ? ((i = {
-            ...r
-        }).ActionMontage = StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.ActionMontage : r.MaleVariant, i) : r
+        const s = this.OYi.get(t);
+        return e && s ? ((i = {
+            ...s
+        }).ActionMontage = StringUtils_1.StringUtils.IsEmpty(s.MaleVariant) ? s.ActionMontage : s.MaleVariant, i) : s
     }
     GetPlotTemplateConfig(t)
     {

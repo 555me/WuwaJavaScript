@@ -36,14 +36,14 @@ class PanelQteResultHandler
             for (let e = 0; e < i; e++)
             {
                 var n = l.Get(e);
-                (r = r ?? o.GetComponent(222)).AddTag(n.TagId)
+                (r = r ?? o.GetComponent(225)).AddTag(n.TagId)
             }
             var s = e.RemoveTags;
             _ = s.Num();
             for (let e = 0; e < _; e++)
             {
                 var d = s.Get(e);
-                (r = r ?? o.GetComponent(222)).RemoveTag(d.TagId)
+                (r = r ?? o.GetComponent(225)).RemoveTag(d.TagId)
             }
             var v = e.AddBuffs;
             u = v.Num();
@@ -55,7 +55,7 @@ class PanelQteResultHandler
                     if (0 <= t.BuffIndex)
                     {
                         var C = Number(v.Get(t.BuffIndex));
-                        (a = a ?? o.GetComponent(189)).AddBuff(C,
+                        (a = a ?? o.GetComponent(192)).AddBuff(C,
                         {
                             InstigatorId: c,
                             Reason: "界面QTE结算时添加",
@@ -66,7 +66,7 @@ class PanelQteResultHandler
                     for (let e = 0; e < u; e++)
                     {
                         var p = Number(v.Get(e));
-                        (a = a ?? o.GetComponent(189)).AddBuff(p,
+                        (a = a ?? o.GetComponent(192)).AddBuff(p,
                         {
                             InstigatorId: c,
                             Reason: "界面QTE结算时添加",
@@ -88,7 +88,7 @@ class PanelQteResultHandler
         switch (e)
         {
             case 0:
-                var t = a.GetComponent(189);
+                var t = a.GetComponent(192);
                 t && t.RemoveBuffByEffectType(36, "界面QTE解除冰冻buff");
                 break;
             case 1:
@@ -97,7 +97,7 @@ class PanelQteResultHandler
             case 2:
             {
                 const a = this.TOi();
-                (a?.GetComponent(190))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (t = a?.GetComponent(192))?.Valid && t.ClimbDash() : a?.GetComponent(45)?.BeginSkill(RUSH_SKILL_ID,
+                (a?.GetComponent(193))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (t = a?.GetComponent(195))?.Valid && t.ClimbDash() : a?.GetComponent(45)?.BeginSkill(RUSH_SKILL_ID,
                 {
                     Reason: "PanelQteResultHandler.HandleCustomAction.Rush"
                 });
@@ -110,13 +110,13 @@ class PanelQteResultHandler
                 });
                 break;
             case 4:
-                this.TOi()?.GetComponent(193)?.TryJumpInFreeRunning()
+                this.TOi()?.GetComponent(196)?.TryJumpInFreeRunning()
         }
     }
     DOi()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-        if (!e?.EntityHandle?.Entity?.GetComponent(222)?.HasTag(-1697149502))
+        if (!e?.EntityHandle?.Entity?.GetComponent(225)?.HasTag(-1697149502))
         {
             var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
             t = a.length;

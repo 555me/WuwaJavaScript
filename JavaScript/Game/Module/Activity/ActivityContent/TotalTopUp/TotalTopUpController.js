@@ -10,6 +10,7 @@ Net_1 = require("../../../../../Core/Net/Net");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+UiManager_1 = require("../../../../Ui/UiManager");
 UiModel_1 = require("../../../../Ui/UiModel");
 ErrorCodeController_1 = require("../../../ErrorCode/ErrorCodeController");
 PayShopRootView_1 = require("../../../PayShop/PayShopRootView");
@@ -17,6 +18,7 @@ SkipTaskManager_1 = require("../../../SkipInterface/SkipTaskManager");
 ActivityControllerBase_1 = require("../../ActivityControllerBase");
 TotalTopUpData_1 = require("./TotalTopUpData");
 TotalTopUpDefine_1 = require("./TotalTopUpDefine");
+TotalTopUpViewModel_1 = require("./TotalTopUpViewModel");
 TotalTopUpView_1 = require("./View/TotalTopUpView");
 class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBase
 {
@@ -41,11 +43,11 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18360; this.hBg), Net_1.Net.Register(28112; this.lBg)
+        Net_1.Net.Register(27743; this.hBg), Net_1.Net.Register(26650; this.lBg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18360), Net_1.Net.UnRegister(28112)
+        Net_1.Net.UnRegister(27743), Net_1.Net.UnRegister(26650)
     }
     OnAddEvents()
     {
@@ -71,7 +73,7 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     {}
     OnGetActivityResource(e)
     {
-        return "UiView_CumulativeRechargeMain"
+        return TotalTopUpDefine_1.TOTAL_TOP_UP_RESOURCE_ID
     }
     OnCreateSubPageComponent(e)
     {
@@ -84,15 +86,16 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnGetIsOpeningActivityRelativeView()
     {
-        return !1
+        var e = UiManager_1.UiManager.GetViewByName("TotalTopUpPickRoleRewardView")?.OpenParam;
+        return e instanceof TotalTopUpViewModel_1.TotalTopUpPickRoleViewModel && e.IsFromActivity
     }
     RequestClaim(t, e)
     {
         TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求领取奖励");
         var o = new Protocol_1.Aki.Protocol.cRf;
-        o.CRf = t, void 0 !== e && (o.N9n = [e]), Net_1.Net.Call(29488, o; e =>
+        o.CRf = t, void 0 !== e && (o.N9n = [e]), Net_1.Net.Call(23916, o; e =>
         {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (TotalTopUpDefine_1.TotalTopUpUtil.Error("领取奖励失败", ["RewardId", t], ["ErrorCode", e?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 29488, []))
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (TotalTopUpDefine_1.TotalTopUpUtil.Error("领取奖励失败", ["RewardId", t], ["ErrorCode", e?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 23916, []))
         })
     }
     async RequestScoreInfoAsync(e = 0)
@@ -102,8 +105,8 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
         {
             var o = t.Id;
             r = (TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求更新积分信息"), new Protocol_1.Aki.Protocol.hRf);
-            r = (r.w6n = o, await Net_1.Net.CallAsync(26210, r, e));
-            if (!r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return TotalTopUpDefine_1.TotalTopUpUtil.Error("请求积分信息失败", ["ActivityId", o], ["ErrorCode", r?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 26210, []), !1;
+            r = (r.w6n = o, await Net_1.Net.CallAsync(22350, r, e));
+            if (!r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return TotalTopUpDefine_1.TotalTopUpUtil.Error("请求积分信息失败", ["ActivityId", o], ["ErrorCode", r?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 22350, []), !1;
             t.UpdateGoodsScore(r.OUs ?? [])
         }
         return !0

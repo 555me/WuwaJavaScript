@@ -62,7 +62,7 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
             var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstId);
             if (t)
             {
-                t = ConfigManager_1.ConfigManager.EditBattleTeamConfig?.GetFightFormationConfig(t.FightFormationId);
+                t = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(t.FightFormationId);
                 if (t)
                 {
                     var i;
@@ -109,7 +109,7 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
         };
         this.E4t = e =>
         {
-            return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
+            return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.FormationModel.IsRoleDead(e))
         };
         this.v4t = t =>
         {
@@ -117,7 +117,7 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
             {
                 var e = ConfigManager_1.ConfigManager.DreamLinkConfig?.GetRoleConfigList() ?? [];
                 i = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t);
-                if (ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t) && !i?.IsTrialRole()) return !1;
+                if (ModelManager_1.ModelManager.FormationModel.IsRoleDead(t) && !i?.IsTrialRole()) return !1;
                 if (void 0 === e.find(e => e.Id === t && e.IsShowInTeamView) && !i?.IsTrialRole()) return !1;
                 for (let e = 0; e < 3; e++)
                 {

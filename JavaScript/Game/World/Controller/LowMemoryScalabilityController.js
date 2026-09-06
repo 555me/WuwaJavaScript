@@ -73,7 +73,7 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
         {
             this.IsSpecialLowMemoryMap() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.ContinuouslyIncrementalGCWhileLevelsPendingPurge 1"), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, 0, !1) || this.kXg(1)
         }
-        static dzv()
+        static wpy()
             {
                 UE.KuroStaticLibrary.IsLowMemoryDevice() && 1 === Info_1.Info.PlatformType && (this.IsMengZhouMap() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 37, "Enter MengZhouMap Set Grid_Collision Range 150"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m=35;
                                 Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50; Grid_Collision = 150; Grid_HLOD_6400 = 0; Grid_CustomSSSuperFar = 1500; Grid_CustomSSuperFar = 500; Grid_CustomSuperFar = 200; Grid_Imposter_400 = 10; Grid_Imposter_800 = 10; Grid_Imposter_1600 = 10;
@@ -81,7 +81,7 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
                                 World ",37,"
                                 Leave MengZhouMap Resume Grid_Collision Range "),UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,"
                                 wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m = 35; Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50;
-                                ")))}}exports.LowMemoryScalabilityController=LowMemoryScalabilityController,(_a=LowMemoryScalabilityController).qMg=()=>{_a.HMg(),_a.Hwg(),_a.dzv()};
+                                ")))}}exports.LowMemoryScalabilityController=LowMemoryScalabilityController,(_a=LowMemoryScalabilityController).qMg=()=>{_a.HMg(),_a.Hwg(),_a.wpy()};
                                 LowMemoryScalabilityController.nye = () =>
                                 {
                                     _a.qMg(), ControllerHolder_1.ControllerHolder.WorldController.ManuallyResetStreamingPool()

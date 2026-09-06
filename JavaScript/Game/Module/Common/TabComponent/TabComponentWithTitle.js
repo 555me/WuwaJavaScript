@@ -104,6 +104,11 @@ class TabComponentWithTitle extends UiPanelBase_1.UiPanelBase
     {
         return this.Nbt.GetCommonData(e)
     }
+    RefreshTitleByIndex(e)
+    {
+        e = this.Nbt.GetCommonData(e);
+        e && this.TabTitle.UpdateTitle(e.GetTitleData())
+    }
     GetTabComponent()
     {
         return this.Ivt

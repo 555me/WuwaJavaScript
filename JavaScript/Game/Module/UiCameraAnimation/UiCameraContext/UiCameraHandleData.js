@@ -27,7 +27,7 @@ class UiCameraHandleData
     {
         this.DPo = void 0;
         this.RPo = void 0;
-        this.r9v = void 0;
+        this.iny = void 0;
         this.UPo = void 0;
         this.XAo = void 0;
         this.APo = void 0;
@@ -71,7 +71,7 @@ class UiCameraHandleData
     {
         this.DPo = void 0;
         this.RPo = void 0;
-        this.r9v = void 0;
+        this.iny = void 0;
         this.UPo = void 0;
         this.PPo = void 0;
         this.xPo = void 0;
@@ -115,11 +115,11 @@ class UiCameraHandleData
     }
     set OwnerViewName(t)
     {
-        this.r9v = t
+        this.iny = t
     }
     get OwnerViewName()
     {
-        return this.r9v ?? this.RPo
+        return this.iny ?? this.RPo
     }
     set UiCameraMappingConfig(t)
     {
@@ -132,6 +132,10 @@ class UiCameraHandleData
     get ExternalTransform()
     {
         return this.APo
+    }
+    set ExternalTransform(t)
+    {
+        this.APo = t?.IsValid() ? t : void 0
     }
     GetHandleName()
     {
@@ -200,10 +204,11 @@ class UiCameraHandleData
     yDc(t, i)
     {
         var e = UiLayer_1.UiLayer.GetViewportSize();
-        t = MathCommon_1.MathCommon.DegreeToRadian(t);
+        r = MathCommon_1.MathCommon.DegreeToRadian(t);
         e = e.X / e.Y;
-        i = 2 * Math.atan(i / e * Math.tan(t / 2));
-        return MathCommon_1.MathCommon.RadianToDegree(i)
+        i = 2 * Math.atan(i / e * Math.tan(r / 2));
+        e = MathCommon_1.MathCommon.RadianToDegree(i);
+        return Math.max(e, t)
     }
     GetTargetFocalDistance()
     {

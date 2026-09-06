@@ -39,6 +39,16 @@ class FarmGoldConfig extends ConfigBase_1.ConfigBase
     {
         return FarmGoldDifficultyAll_1.configFarmGoldDifficultyAll.GetConfigList() ?? []
     }
+    GetFarmGoldDifficultList(r, e)
+    {
+        var i = [];
+        for (const o of this.GetFarmGoldConfigByActivityIdAndInstId(r, e).DifficultyOptions)
+        {
+            var t = FarmGoldDifficultyById_1.configFarmGoldDifficultyById.GetConfig(o);
+            t && i.push(t)
+        }
+        return i
+    }
     GetFarmGoldDifficultById(r)
     {
         return FarmGoldDifficultyById_1.configFarmGoldDifficultyById.GetConfig(r)

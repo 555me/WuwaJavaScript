@@ -84,7 +84,7 @@ class SceneTeamItem
     {
         var t;
         e = this.EntityHandle?.Entity;
-        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(222)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
+        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(225)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
     }
     CanControl(t = !1)
     {

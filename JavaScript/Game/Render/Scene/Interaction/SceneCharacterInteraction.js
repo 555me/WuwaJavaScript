@@ -195,7 +195,7 @@ this.OwnerCharacter?.GetName()]);
             SceneCharacterInteraction.bsr || SceneCharacterInteraction.koe();
             var e = this.OwnerCharacter.CapsuleComponent;
             h = e.D_K2_GetComponentLocation();
-            s = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(193);
+            s = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(196);
             let t = new UE.VectorDouble(0, 0, e.CapsuleHalfHeight);
             i = new UE.VectorDouble(0, 0, -e.CapsuleHalfHeight - this.Config.射线向下延长);
             s && (s = s.GravityDirect.ToUeVector().GetSafeNormal(MathCommon_1.MathCommon.SmallNumber); t = s.op_Multiply(-e.CapsuleHalfHeight); i = s.op_Multiply(e.CapsuleHalfHeight + this.Config.射线向下延长));

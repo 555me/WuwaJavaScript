@@ -29,29 +29,27 @@ class EntitySequenceView extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.o10 = void 0;
-        this.pgv = void 0;
+        this.wvv = void 0;
         this.ZCf = !1;
         this.epf = !1;
         this.Qtt = void 0;
         this.Lod = void 0;
-        this.vgv = void 0;
+        this.bvv = void 0;
         this.EFc = void 0;
-        this.CMy = !1;
+        this.$1M = !1;
         this.rZi = (e, t) =>
         {
-            1 !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] OnSkipButtonClick"); this.CMy = !0, ControllerHolder_1.ControllerHolder.SequenceController.AccelerateToNextSubtitleOrChildSeq(this.pMy); this.CMy) && (this.Disable(); this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath); this.vgv = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, "[EntitySequenceView.OnSkipButtonClick]", void 0, 3, void 0); this.EFc = AudioSystem_1.AudioSystem.PostEvent(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate))
+            1 !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] OnSkipButtonClick"); this.$1M = !0, ControllerHolder_1.ControllerHolder.SequenceController.AccelerateToNextSubtitleOrChildSeq(this.W1M); this.$1M) && (this.Disable(); this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath); this.bvv = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, "[EntitySequenceView.OnSkipButtonClick]", void 0, 3, void 0); this.EFc = AudioSystem_1.AudioSystem.PostEvent(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate))
         };
-        this.pMy = () =>
+        this.W1M = () =>
         {
-            this.CMy && (this.CMy = !1; this.Enable(); this.Lod && (ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod); this.Lod = void 0); this.vgv && (EffectSystem_1.EffectSystem.StopEffectById(this.vgv, "[EntitySequenceView.OnSkipButtonClick]", !0); this.vgv = void 0), void 0 !== this.EFc && (AudioSystem_1.AudioSystem.ExecuteAction(this.EFc, 0); this.EFc = void 0), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, 1))
+            this.$1M && (this.$1M = !1; this.Enable(); this.Lod && (ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod); this.Lod = void 0); this.bvv && (EffectSystem_1.EffectSystem.StopEffectById(this.bvv, "[EntitySequenceView.OnSkipButtonClick]", !0); this.bvv = void 0), void 0 !== this.EFc && (AudioSystem_1.AudioSystem.ExecuteAction(this.EFc, 0); this.EFc = void 0), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, 1))
         };
         this.Enable = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] 显示按钮");
-            this.GetButton(1)?.RootUIComp.SetUIActive(!0);
-            this.Lxm(!0)
+            !0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.EntityControlOptions?.HideSkipButton && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] 显示按钮"); this.GetButton(1)?.RootUIComp.SetUIActive(!0); this.Lxm(!0))
         };
-        this.Zev = (e, t) => e !== InputMappingsDefine_1.actionMappings.地图 && e !== InputMappingsDefine_1.actionMappings.功能菜单
+        this.xrv = (e, t) => e !== InputMappingsDefine_1.actionMappings.地图 && e !== InputMappingsDefine_1.actionMappings.功能菜单
     }
     OnRegisterComponent()
     {
@@ -63,8 +61,8 @@ this.rZi]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([2, UE.U
     {
         var e;
         StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath, UE.EffectScreenPlayData_C); this.o10 = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] ScreenEffectCache", ["IsValid";
-this.o10?.IsValid()]), StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, UE.EffectModelPostProcess_C); this.pgv = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] EntitySequencePostEffectPath", ["IsValid";
-this.pgv?.IsValid()])
+this.o10?.IsValid()]), StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, UE.EffectModelPostProcess_C); this.wvv = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] EntitySequencePostEffectPath", ["IsValid";
+this.wvv?.IsValid()])
     }
     async OnBeforeStartAsync()
     {
@@ -74,21 +72,21 @@ this.pgv?.IsValid()])
     }
     OnBeforeShow()
     {
-        this.etv(!0), ModelManager_1.ModelManager.SequenceModel.IsPlaying && this.Enable()
+        this.Brv(!0), ModelManager_1.ModelManager.SequenceModel.IsPlaying && this.Enable()
     }
     OnAfterHide()
     {
-        this.etv(!1)
+        this.Brv(!1)
     }
     OnBeforeDestroy()
     {
         ControllerHolder_1.ControllerHolder.SequenceController.ClearAccelerateCallback();
-        this.pMy();
+        this.W1M();
         this.o10 = void 0;
-        this.pgv = void 0;
+        this.wvv = void 0;
         this.Lxm(!1);
-        this.etv(!1);
-        this.Disable(), void 0 !== this.Lod && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod), void 0 !== this.vgv && EffectSystem_1.EffectSystem.StopEffectById(this.vgv, "[EntitySequenceView.OnSkipButtonClick]", !0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceStarted; this.Enable)
+        this.Brv(!1);
+        this.Disable(), void 0 !== this.Lod && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod), void 0 !== this.bvv && EffectSystem_1.EffectSystem.StopEffectById(this.bvv, "[EntitySequenceView.OnSkipButtonClick]", !0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceStarted; this.Enable)
     }
     async OpenAsync(e)
     {
@@ -112,9 +110,9 @@ this.pgv?.IsValid()])
     {
         (this.ZCf || this.epf) && (this.Lxm(!1); this.Lxm(!0))
     }
-    etv(e)
+    Brv(e)
     {
-        e && !ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag ? (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !0, InputManager_1.InputManager.RegisterLockShortcutKeyReason(BLOCK_KEY_REASON; this.Zev), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(10, [12, 24, 4, 1, 2])) : !e && ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag && (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !1, InputManager_1.InputManager.RemoveLockShortcutKeyReason(BLOCK_KEY_REASON), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(10))
+        e && !ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag ? (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !0, InputManager_1.InputManager.RegisterLockShortcutKeyReason(BLOCK_KEY_REASON; this.xrv), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(10, [12, 24, 4, 1, 2])) : !e && ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag && (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !1, InputManager_1.InputManager.RemoveLockShortcutKeyReason(BLOCK_KEY_REASON), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(10))
     }
     Lxm(e)
     {

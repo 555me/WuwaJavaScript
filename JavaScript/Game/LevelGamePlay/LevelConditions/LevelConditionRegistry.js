@@ -140,7 +140,7 @@ class LevelConditionRegistry
     {
         var t;
         i = e?.GetComponent(0);
-        i && (t = i.GetPbDataId(); this.cLe.has(t) ? e?.GetComponent(134)?.SetGuideRange(this.cLe.get(t)) : (t = i.GetPbEntityInitData()?.BlueprintType) && this.uLe.has(t) && e?.GetComponent(134)?.SetGuideRange(this.uLe.get(t)))
+        i && (t = i.GetPbDataId(); this.cLe.has(t) ? e?.GetComponent(136)?.SetGuideRange(this.cLe.get(t)) : (t = i.GetPbEntityInitData()?.BlueprintType) && this.uLe.has(t) && e?.GetComponent(136)?.SetGuideRange(this.uLe.get(t)))
     }
 }(exports.LevelConditionRegistry = LevelConditionRegistry)._Le = new Map;
 LevelConditionRegistry.uLe = new Map;

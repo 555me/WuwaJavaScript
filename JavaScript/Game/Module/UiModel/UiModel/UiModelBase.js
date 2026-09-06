@@ -87,6 +87,13 @@ this.constructor.name], ["componentName", e.name]);
             e.OnModelDitherEffectChange(t)
         })
     }
+    OnPlanarReflectionRenderOffsetChange(t, o)
+    {
+        this.hjm(3; e =>
+        {
+            e.OnModelPlanarReflectionRenderOffsetChange(t, o)
+        })
+    }
     OnRenderingMaterialAdd(t, o, i, n)
     {
         this.hjm(2; e =>

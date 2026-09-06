@@ -37,7 +37,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         this.s10 = -1;
         this.a10 = !0;
         this.h10 = void 0;
-        this.ttv = 0;
+        this.krv = 0;
         this.CZi = () =>
         {
             this.l10() || this.$eo()
@@ -52,7 +52,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         {
             (this.ZCf || this.epf) && (this.Lxm(!1); this.Lxm(!0));
             this.h10?.RefreshActionBinding();
-            this.itv()
+            this.Grv()
         };
         this.Heo = () =>
         {
@@ -138,16 +138,16 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.l10() && await this.rtv()
+        this.l10() && await this.qrv()
     }
-    async rtv()
+    async qrv()
     {
         var t;
-        i = ++this.ttv;
-        e = await this.otv();
-        e && i === this.ttv && !this.IsDestroyOrDestroying && (t = new EntitySequenceView_1.EntitySequenceView, await (this.h10 = t).OpenAsync(e), UiManager_1.UiManager.GetViewByName("BattleView").AddChild(t), i !== this.ttv || this.IsDestroyOrDestroying) && (this.h10 === t && (this.h10 = void 0), t.CloseAsync())
+        i = ++this.krv;
+        e = await this.Orv();
+        e && i === this.krv && !this.IsDestroyOrDestroying && (t = new EntitySequenceView_1.EntitySequenceView, await (this.h10 = t).OpenAsync(e), UiManager_1.UiManager.GetViewByName("BattleView").AddChild(t), i !== this.krv || this.IsDestroyOrDestroying) && (this.h10 === t && (this.h10 = void 0), t.CloseAsync())
     }
-    async otv()
+    async Orv()
     {
         var t = UiManager_1.UiManager.GetViewByName("BattleView");
         if (t) return (t = await t.GetTopPanelEntitySequenceButtonRootAsync()) || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "实体剧情加速按钮挂载失败，BattleView顶部挂点不存在", ["IsInTouch", Info_1.Info.IsInTouch()], ["IsInGamepad", Info_1.Info.IsInGamepad()]), t;
@@ -155,8 +155,8 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     }
     $eo()
     {
-        var t;
-        this.l10() || (this.Feo(); t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelD * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(this.Jeo; this.geo.PlayDelayTime <= t ? t : this.geo.PlayDelayTime))
+        var t, i;
+        this.l10() || (this.Feo(); t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelD * CommonDefine_1.MILLIONSECOND_PER_SECOND; i = this.geo.PlayDelayTime; this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(this.Jeo, void 0 === i || i <= t ? t : i))
     }
     Feo()
     {
@@ -175,10 +175,10 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle; this.Mto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible; this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HangPlotViewHud; this.Eto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotUiParam; this.Sto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions; this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle; this._10), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected; this.f10), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd; this.Ovo), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop; this.Hvo)
     }
-    async itv()
+    async Grv()
     {
         var t, i;
-        this.h10 && (t = ++this.ttv; i = await this.otv()) && t === this.ttv && this.h10 && this.h10.SetParentUiItem(i)
+        this.h10 && (t = ++this.krv; i = await this.Orv()) && t === this.krv && this.h10 && this.h10.SetParentUiItem(i)
     }
     ito()
     {
@@ -212,7 +212,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     }
     OnBeforeDestroy()
     {
-        this.ttv++;
+        this.krv++;
         this.geo.Clear(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1);
         this.c10();
         this.a10 = !1;

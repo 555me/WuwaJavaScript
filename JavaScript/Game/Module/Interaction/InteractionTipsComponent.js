@@ -60,7 +60,7 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(1);
-        this.xJr = this.Entity.GetComponent(132);
+        this.xJr = this.Entity.GetComponent(134);
         var t = this.Hte?.CreatureData?.GetPbEntityInitData();
         return !!t && (void 0 !== (t = (0, IComponent_1.getComponent)(t.ComponentsData, "InteractComponent")?.PointIconConfig?.Offset) && (this.yB = Vector_1.Vector.Create(); this.yB.FromConfigVector(t)); this.LZs(), !0)
     }
@@ -86,7 +86,7 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         this.Kr = !1;
         this.e21 = !0;
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 97, "等待物品提示圈创建", ["pbDataId", t]), await this.BYp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 97, "等待物品提示圈创建", ["pbDataId", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 98, "等待物品提示圈创建", ["pbDataId", t]), await this.BYp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 98, "等待物品提示圈创建", ["pbDataId", t]);
         this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
     }
     async BYp()
@@ -144,7 +144,7 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     e1c()
     {
         var t;
-        return void 0 === this.yB && ((t = this.Entity.GetComponent(161))?.MeshHalfHeight ? this.yB = Vector_1.Vector.Create(0, 0, t.MeshHalfHeight) : ((t = this.c21()).IsA(UE.StaticMeshComponent.StaticClass()) ? this.Lz.FromUeVector(t.D_K2_GetComponentLocation()) : this.Lz.DeepCopy(this.g21()); t = (this.xJr?.GetHeadStateOffset() ?? 0) + ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconLocationOffsetZ(); this.yB = Vector_1.Vector.Create(0, 0, t); this.yB.AdditionEqual(this.Lz); this.yB.SubtractionEqual(this.Hte.ActorLocationProxy)));
+        return void 0 === this.yB && ((t = this.Entity.GetComponent(163))?.MeshHalfHeight ? this.yB = Vector_1.Vector.Create(0, 0, t.MeshHalfHeight) : ((t = this.c21()).IsA(UE.StaticMeshComponent.StaticClass()) ? this.Lz.FromUeVector(t.D_K2_GetComponentLocation()) : this.Lz.DeepCopy(this.g21()); t = (this.xJr?.GetHeadStateOffset() ?? 0) + ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconLocationOffsetZ(); this.yB = Vector_1.Vector.Create(0, 0, t); this.yB.AdditionEqual(this.Lz); this.yB.SubtractionEqual(this.Hte.ActorLocationProxy)));
         this.yB
     }
     IsTipsViewShow()
@@ -158,6 +158,6 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         this.xYp
     }
 };
-InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], InteractionTipsComponent);
+InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(336)], InteractionTipsComponent);
 exports.InteractionTipsComponent = InteractionTipsComponent;
 //# sourceMappingURL=InteractionTipsComponent.js.map

@@ -278,7 +278,7 @@ this.CreatureData.GetPbDataId()]), !1)
     OnStart()
     {
         var t;
-        return (void 0 !== this.Entity.GetComponent(171) || void 0 !== this.Entity.GetComponent(239)) && (this.OverrideStaticMeshFromSceneInteraction(); this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3); t = t?.BodyInstance) && (t.bLockXRotation = !1; t.bLockYRotation = !1; t.bLockZRotation = !1; t.LinearDamping = 1; t.AngularDamping = 1.5);
+        return (void 0 !== this.Entity.GetComponent(174) || void 0 !== this.Entity.GetComponent(242)) && (this.OverrideStaticMeshFromSceneInteraction(); this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3); t = t?.BodyInstance) && (t.bLockXRotation = !1; t.bLockYRotation = !1; t.bLockZRotation = !1; t.LinearDamping = 1; t.AngularDamping = 1.5);
         this.gJl();
         this.Vr(), !0
     }
@@ -391,11 +391,11 @@ this.u9e]), SceneInteractionManager_1.SceneInteractionManager.Get().DestroyScene
         n && (i = n.场景交互物) && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) ? (this.ResetAllCachedTime(); this.imn = t; this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(i.AssetPathName?.toString(); this.imn; this.ActorLocation; this.ActorRotation, () =>
         {
             this.SetupSceneInteractionWhenLoadCompleted()
-        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Rnn), -1 !== this.u9e && void 0 !== (i = this.Doy()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
+        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Entity.Id; this.Rnn), -1 !== this.u9e && void 0 !== (i = this.KLy()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
 this.u9e], ["ModelId", n.ID], ["ActorLocation";
 this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
     }
-    Doy()
+    KLy()
     {
         if (this.CreatureData.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n)
         {
@@ -433,7 +433,7 @@ this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionMan
                 this.RefreshShowActor()
             }, 250);
             this.kMl();
-            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(221)?.CurrentTimeScale ?? 1);
+            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(224)?.CurrentTimeScale ?? 1);
             this.UpdateAkFinalTimeScale(e, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e);
             this.cca || (this.ToggleSceneInteractionVisible(!1, () =>
             {
@@ -669,7 +669,7 @@ this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.Scene
     }
     OnChangeTimeDilation(t)
     {
-        var t = t * (this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1);
+        var t = t * (this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1);
         e = (this.ActorInternal.CustomTimeDilation = t; this.GetInteractionMainActor());
         e?.IsValid() && e.SetTimeDilation(t)
     }
@@ -728,6 +728,6 @@ this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.Scene
     }
 };
 SceneItemActorComponent.Zsh = void 0;
-SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], SceneItemActorComponent);
+SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(222)], SceneItemActorComponent);
 exports.SceneItemActorComponent = SceneItemActorComponent;
 //# sourceMappingURL=SceneItemActorComponent.js.map

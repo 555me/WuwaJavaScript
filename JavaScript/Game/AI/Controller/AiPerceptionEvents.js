@@ -330,7 +330,7 @@ this.hre.length]);
     OnSenseSceneItem(t)
     {
         var i;
-        this.dre && !this.gre.has(t.Entity.Id) && (i = t.Entity.GetComponent(116))?.Valid && i.IsDestroyed && (this.gre.add(t.Entity.Id); this.dre.Callback.Broadcast(t.Owner, !0))
+        this.dre && !this.gre.has(t.Entity.Id) && (i = t.Entity.GetComponent(118))?.Valid && i.IsDestroyed && (this.gre.add(t.Entity.Id); this.dre.Callback.Broadcast(t.Owner, !0))
     }
     Mre(t, i, s)
     {

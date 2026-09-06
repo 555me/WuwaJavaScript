@@ -2,13 +2,13 @@
 var BaseAttributeComponent_1;
 __decorate = this && this.__decorate || function (t, e, r, i)
 {
-    var s;
-    a = arguments.length;
-    o = a < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
+    var a;
+    s = arguments.length;
+    o = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, r, i);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (o = (a < 3 ? s(o) : 3 < a ? s(e, r, o) : s(e, r)) || o);
-    return 3 < a && o && Object.defineProperty(e, r, o), o
+        for (var n = t.length - 1; 0 <= n; n--)(a = t[n]) && (o = (s < 3 ? a(o) : 3 < s ? a(e, r, o) : a(e, r)) || o);
+    return 3 < s && o && Object.defineProperty(e, r, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -51,7 +51,6 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         this.BaseValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
         this.CurrentValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
         this.ModifierLists = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
-        this.NonStateBoundsLockerMap = new Map;
         this.BoundsLockerMap = new Map;
         this.CreatureDataComponent = void 0;
         this.BuffComponent = void 0;
@@ -62,7 +61,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         return super.OnInit();
         this.CreatureDataComponent = this.Entity.CheckGetComponent(0);
-        this.BuffComponent = this.Entity.GetComponent(227), !0
+        this.BuffComponent = this.Entity.GetComponent(230), !0
     }
     OnCreate()
     {
@@ -100,10 +99,10 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         if (this.IsWritableAttribute(e))
         {
             let t = r;
-            var i;
-            r = this.mbr(e);
-            r = (void 0 !== r && (t = this.dbr(e, t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)); t = Math.floor(t); this.BaseValues[e]);
-            r !== t && (this.BaseValues[e] = t; r = this.CurrentValues[e]; this.UpdateCurrentValue(e); i = this.CurrentValues[e]; this.DispatchCurrentValueEvent(e, i, r))
+            var r = this.mbr(e);
+            r = (void 0 !== r && CharacterAttributeTypes_1.stateAttributeIds.has(e) && (t = this.dbr(e, t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)); t = Math.floor(t); this.BaseValues[e] = t; this.CurrentValues[e]);
+            i = (this.UpdateCurrentValue(e); this.CurrentValues[e]);
+            this.DispatchCurrentValueEvent(e, i, r)
         }
     }
     AddBaseValue(t, e)
@@ -135,8 +134,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         if (BaseAttributeComponent_1.s__.Start(); this.IsWritableAttribute(e))
         {
-            let t = this.Cbr(e);
-            t = this.Lzv(e, t);
+            let t = CharacterAttributeTypes_1.stateAttributeIds.has(e) ? this.BaseValues[e] : this.Vpy(e; this.Cbr(e));
             var r = CharacterAttributeTypes_1.attrsCurrentValueClamp.get(e),
                 r;
             r && (t = Math.min(t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)), (r = this.CurrentValues[e]) !== t && (this.CurrentValues[e] = t)
@@ -155,8 +153,13 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     }
     AddModifier(t, e)
     {
-        var r, i;
-        return BaseAttributeComponent_1.a__.Start(), !this.IsWritableAttribute(t) || t <= CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None || t >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX ? (BaseAttributeComponent_1.a__.Stop(), -1) : (r = BaseAttributeComponent_1.ModifierHandleGenerator++; this.ModifierLists[t] = this.ModifierLists[t] ?? new Map; this.ModifierLists[t].set(r, e); e = this.CurrentValues[t]; this.UpdateCurrentValue(t); i = this.CurrentValues[t]; this.DispatchCurrentValueEvent(t, i, e), BaseAttributeComponent_1.a__.Stop(), r)
+        if (BaseAttributeComponent_1.a__.Start(), !this.IsWritableAttribute(t)) return BaseAttributeComponent_1.a__.Stop(), -1;
+        if (t <= CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None || t >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX) return BaseAttributeComponent_1.a__.Stop(), -1;
+        CharacterAttributeTypes_1.stateAttributeIds.has(t) && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "禁止给状态属性添加Modifier（状态属性CurrentValue直接取BaseValue，Modifier不会生效）", ["attrId", t]);
+        var r = BaseAttributeComponent_1.ModifierHandleGenerator++;
+        e = (this.ModifierLists[t] = this.ModifierLists[t] ?? new Map; this.ModifierLists[t].set(r, e); this.CurrentValues[t]);
+        i = (this.UpdateCurrentValue(t); this.CurrentValues[t]);
+        return this.DispatchCurrentValueEvent(t, i, e), BaseAttributeComponent_1.a__.Stop(), r
     }
     RemoveModifier(t, e)
     {
@@ -175,8 +178,8 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         if (!this.ModifierLists[t]) return BaseAttributeComponent_1.l__.Stop(), e;
         let r = 0;
         i = 0;
-        s = 1;
-        var a = this.CheckIfNeedAdvanceMultiply(t);
+        a = 1;
+        var s = this.CheckIfNeedAdvanceMultiply(t);
         for (const n of this.GetAllModifiers(t))
         {
             let e = 0;
@@ -193,7 +196,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
                 case 9:
                 {
                     let t = n.SnapshotSource;
-                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(187), n.SourceAttributeId, n.SourceCalculationType));
+                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(190), n.SourceAttributeId, n.SourceCalculationType));
                     var o = n.Min;
                     if (o && (t -= o) <= 0) break;
                     o = n.Ratio;
@@ -210,18 +213,18 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
                 case 3:
                     return n.Value1;
                 case -1:
-                    s *= n.Value1 * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND
+                    a *= n.Value1 * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND
             }
-            0 !== e && (a ? s *= e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + 1 : r += e)
+            0 !== e && (s ? a *= e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + 1 : r += e)
         }
-        t = Math.floor((e * (i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + 1) + r) * s);
+        t = Math.floor((e * (i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + 1) + r) * a);
         return BaseAttributeComponent_1.l__.Stop(), t
     }
-    SyncRecoverPropFromServer(t, e, r, i, s)
+    SyncRecoverPropFromServer(t, e, r, i, a)
     {
-        var a = CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.get(t);
+        var s = CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.get(t);
         o = CharacterAttributeTypes_1.attrsAutoRecoverMaxMap.get(t);
-        a && o ? (this.SyncValueFromServer(a, i, i); this.SyncValueFromServer(o, r, r); a = e + i * s * CommonDefine_1.SECOND_PER_MILLIONSECOND; this.SyncValueFromServer(t, a, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "自动属性未注册", ["属性", t])
+        s && o ? (this.SyncValueFromServer(s, i, i); this.SyncValueFromServer(o, r, r); s = e + i * a * CommonDefine_1.SECOND_PER_MILLIONSECOND; this.SyncValueFromServer(t, s, s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "自动属性未注册", ["属性", t])
     }
     AutoRecoverAttr(t)
     {
@@ -230,8 +233,8 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         i = t * Time_1.Time.FlowTimeDilation * CommonDefine_1.SECOND_PER_MILLIONSECOND;
         for ([e, r] of CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.entries())
         {
-            var s = this.GetCurrentValue(r);
-            0 !== s && this.AddBaseValue(e, s * i)
+            var a = this.GetCurrentValue(r);
+            0 !== a && this.AddBaseValue(e, a * i)
         }
         BaseAttributeComponent_1.___.Stop()
     }
@@ -246,10 +249,10 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         var r = this.BoundsLockerMap.get(t);
         return !!r && !!r.delete(e) && (this.SetBaseValue(t; this.BaseValues[t]), !0)
     }
-    UpdateBoundsLocker(t, e, r, i, s)
+    UpdateBoundsLocker(t, e, r, i, a)
     {
-        var a = this.BoundsLockerMap.get(r);
-        return !!a && !!(a = a.get(e)) && (0 === t ? (a.LockUpperBounds = !0; a.LockLowerBounds = !1; a.UpperPercent = i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; a.UpperOffset = s; a.LowerPercent = 0; a.LowerOffset = 0) : (a.LockUpperBounds = !1; a.LockLowerBounds = !0; a.UpperPercent = 1; a.UpperOffset = 0; a.LowerPercent = i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; a.LowerOffset = s); this.SetBaseValue(r; this.BaseValues[r]), !0)
+        var s = this.BoundsLockerMap.get(r);
+        return !!s && !!(s = s.get(e)) && (e = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? i : 0; 0 === t ? (s.LockUpperBounds = !0; s.LockLowerBounds = !1; s.UpperPercent = e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; s.UpperOffset = a; s.LowerPercent = 0; s.LowerOffset = 0) : (s.LockUpperBounds = !1; s.LockLowerBounds = !0; s.UpperPercent = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? 1 : 0; s.UpperOffset = 0; s.LowerPercent = e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; s.LowerOffset = a); this.SetBaseValue(r; this.BaseValues[r]), !0)
     }* GetAllBoundsLocker(t)
     {
         t = this.BoundsLockerMap.get(t);
@@ -259,97 +262,67 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     dbr(t, e, r)
     {
         let i = e;
-        s = void 0;
-        a = r;
+        a = void 0;
+        s = r;
         for (const n of this.GetAllBoundsLocker(t))
         {
             var o;
-            n.LockLowerBounds && (o = n.LowerPercent * r + n.LowerOffset; s = Math.max(s ?? o, o)), n.LockUpperBounds && (o = n.UpperPercent * r + n.UpperOffset; a = Math.min(a ?? o, o))
+            n.LockLowerBounds && (o = n.LowerPercent * r + n.LowerOffset; a = Math.max(a ?? o, o)), n.LockUpperBounds && (o = n.UpperPercent * r + n.UpperOffset; s = Math.min(s ?? o, o))
         }
-        return void 0 !== a && (i = Math.min(a, i));
-        i = void 0 !== s ? Math.max(s, i) : i
+        return void 0 !== a && (i = Math.max(a, i));
+        i = void 0 !== s ? Math.min(s, i) : i
     }
-    AddIntervalLock(t, e, r, i, s)
+    AddIntervalLock(t, e, r, i, a)
     {
-        var a;
+        var s;
         r !== CharacterAttributeTypes_1.EAttributeId.Proto_Life && (i = {
-            LockUpperBounds: !(a = {
+            LockUpperBounds: !(s = {
                 LockUpperBounds: !0,
                 LockLowerBounds: !1,
-                UpperPercent: i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
-                UpperOffset: s,
+                UpperPercent: (i = CharacterAttributeTypes_1.stateAttributeIds.has(r) ? i : 0) * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
+                UpperOffset: a,
                 LowerPercent: 0,
                 LowerOffset: 0
             }),
             LockLowerBounds: !0,
-            UpperPercent: 1,
+            UpperPercent: CharacterAttributeTypes_1.stateAttributeIds.has(r) ? 1 : 0,
             UpperOffset: 0,
             LowerPercent: i * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
-            LowerOffset: s
-        }; this.AddBoundsLocker(r; 0 === t ? a : i, e))
+            LowerOffset: a
+        }; this.AddBoundsLocker(r; 0 === t ? s : i, e))
     }
     RemoveIntervalLock(t, e, r)
     {
         this.RemoveBoundsLocker(r, e)
     }
-    AddStateAttributeLock(t, e, r, i)
+    AddAttributeValueLock(t, e, r, i)
     {
-        CharacterAttributeTypes_1.stateAttributeIds.has(e) ? (r = {
+        r = CharacterAttributeTypes_1.stateAttributeIds.has(e) ? r : 0;
+        r = {
             LockUpperBounds: !0,
             LockLowerBounds: !0,
             UpperPercent: r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
             UpperOffset: i,
             LowerPercent: r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
             LowerOffset: i
-        }; this.AddBoundsLocker(e, r, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "状态属性锁定的属性不是状态属性", ["attrId", e], ["handle", t])
+        };
+        this.AddBoundsLocker(e, r, t)
     }
-    RemoveStateAttributeLock(t, e)
+    RemoveAttributeValueLock(t, e)
     {
         this.RemoveBoundsLocker(e, t)
-    }* GetAllNonStateBoundsLocker(t)
-    {
-        t = this.NonStateBoundsLockerMap.get(t);
-        if (t)
-            for (const e of t.values()) yield e
     }
-    Lzv(t, e)
+    Vpy(t, e)
     {
         var r;
-        i = this.NonStateBoundsLockerMap.get(t);
+        i = this.BoundsLockerMap.get(t);
         if (!i || 0 === i.size) return e;
-        let s = e;
-        a = void 0;
+        let a = e;
+        s = void 0;
         o = void 0;
-        for (const n of this.GetAllNonStateBoundsLocker(t)) n.LockLowerBounds && (r = n.LowerOffset; a = Math.max(a ?? r, r)), n.LockUpperBounds && (r = n.UpperOffset; o = Math.min(o ?? r, r));
-        return void 0 !== a && (s = Math.max(a, s));
-        s = void 0 !== o ? Math.min(o, s) : s
-    }
-    AddNonStateBoundsLocker(t, e, r)
-    {
-        if (!this.IsWritableAttribute(t)) return -1;
-        let i = this.NonStateBoundsLockerMap.get(t);
-        return i || this.NonStateBoundsLockerMap.set(t; i = new Map), i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "重复添加非状态属性BoundsLock", ["attrId", t], ["handle", r]) : (i.set(r, e); e = this.CurrentValues[t]; this.UpdateCurrentValue(t); this.DispatchCurrentValueEvent(t; this.CurrentValues[t], e)), r
-    }
-    RemoveNonStateBoundsLocker(t, e)
-    {
-        var r = this.NonStateBoundsLockerMap.get(t);
-        return !!r && !!r.delete(e) && (r = this.CurrentValues[t]; this.UpdateCurrentValue(t); this.DispatchCurrentValueEvent(t; this.CurrentValues[t], r), !0)
-    }
-    AddNonStateAttributeLock(t, e, r)
-    {
-        CharacterAttributeTypes_1.stateAttributeIds.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "非状态属性锁定的属性不是非状态属性", ["attrId", e], ["handle", t]) : this.AddNonStateBoundsLocker(e,
-        {
-            LockUpperBounds: !0,
-            LockLowerBounds: !0,
-            UpperPercent: 0,
-            UpperOffset: r,
-            LowerPercent: 0,
-            LowerOffset: r
-        }, t)
-    }
-    RemoveNonStateAttributeLock(t, e)
-    {
-        this.RemoveNonStateBoundsLocker(e, t)
+        for (const n of this.GetAllBoundsLocker(t)) n.LockLowerBounds && (r = n.LowerOffset; s = Math.max(s ?? r, r)), n.LockUpperBounds && (r = n.UpperOffset; o = Math.min(o ?? r, r));
+        return void 0 !== s && (a = Math.max(s, a));
+        a = void 0 !== o ? Math.min(o, a) : a
     }
     AddListener(t, e, r)
     {
@@ -390,17 +363,17 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     DispatchCurrentValueEventImplement(e, r, i)
     {
         BaseAttributeComponent_1.c__.Start();
-        var s = this.CurrentValueListenerMap.get(e);
-        if (s)
+        var a = this.CurrentValueListenerMap.get(e);
+        if (a)
         {
             let t = BaseAttributeComponent_1.pbr.get(e);
             t || BaseAttributeComponent_1.pbr.set(e; t = Stats_1.Stat.CreateNoFlameGraph(`CurrentAttr#${e} event`, StatDefine_1.BATTLESTAT_GROUP));
-            for (const a of s)
+            for (const s of a)
             {
                 t?.Start();
                 try
                 {
-                    a(e, r, i)
+                    s(e, r, i)
                 }
                 catch (t)
                 {
@@ -450,25 +423,19 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         }
         return e.join("|")
     }
-    GetLockDebugString(i)
+    GetLockDebugString(a)
     {
         let s = "";
         return this.BoundsLockerMap.forEach((t, r) =>
         {
+            const i = CharacterAttributeTypes_1.stateAttributeIds.has(r);
             t.forEach((t, e) =>
             {
-                0 < i.length && !i.some(t => String(r).startsWith(t)) || (t.LockLowerBounds && (s += `属性:${r} 下限:${100*t.LowerPercent}%+${t.LowerOffset} handle:${e}
+                0 < a.length && !a.some(t => String(r).startsWith(t)) || (i ? (t.LockLowerBounds && (s += `属性:${r} 下限:${100*t.LowerPercent}%+${t.LowerOffset} handle:${e}
 `), t.LockUpperBounds && (s += `属性:${r} 上限:${100*t.UpperPercent}%+${t.UpperOffset} handle:${e}
-`))
-            })
-        });
-        this.NonStateBoundsLockerMap.forEach((t, r) =>
-        {
-            t.forEach((t, e) =>
-            {
-                0 < i.length && !i.some(t => String(r).startsWith(t)) || (t.LockLowerBounds && (s += `[非状态]属性:${r} 下限固定值:${t.LowerOffset} handle:${e}
+`)) : (t.LockLowerBounds && (s += `[非状态]属性:${r} 下限固定值:${t.LowerOffset} handle:${e}
 `), t.LockUpperBounds && (s += `[非状态]属性:${r} 上限固定值:${t.UpperOffset} handle:${e}
-`))
+`)))
             })
         }), s
     }
@@ -482,6 +449,6 @@ BaseAttributeComponent.___ = Stats_1.Stat.Create("BaseAttributeComponent.AutoRec
 BaseAttributeComponent.c__ = Stats_1.Stat.Create("BaseAttributeComponent.DispatchCurrentValueEvent", StatDefine_1.BATTLESTAT_GROUP);
 BaseAttributeComponent.pbr = new Map;
 BaseAttributeComponent.vbr = Stats_1.Stat.Create("AnyCurrentAttr event", StatDefine_1.BATTLESTAT_GROUP);
-BaseAttributeComponent = BaseAttributeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(187)], BaseAttributeComponent);
+BaseAttributeComponent = BaseAttributeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(190)], BaseAttributeComponent);
 exports.BaseAttributeComponent = BaseAttributeComponent;
 //# sourceMappingURL=BaseAttributeComponent.js.map

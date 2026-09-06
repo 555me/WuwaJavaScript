@@ -12,10 +12,10 @@ TimeUtil_1 = require("../../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-UiManager_1 = require("../../../../Ui/UiManager");
 PayShopItem_1 = require("../../../PayShop/PayShopTab/TabItem/PayShopItem");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
@@ -35,7 +35,7 @@ class CumulativeShopSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.CF1 = "";
         this.qy1 = () =>
         {
-            UiManager_1.UiManager.OpenView("CumulativeShopTaskView")
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "CumulativeShopTaskView")
         };
         this.sGe = () =>
         {

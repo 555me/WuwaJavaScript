@@ -13,6 +13,7 @@ ModelManager_1 = require("../../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../../../ConfirmBox/ConfirmBoxDefine");
 ScrollingTipsController_1 = require("../../../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../../View/SubView/ActivitySubViewBase");
 RecommendQuestTipsSubPanel_1 = require("../../../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 ActivityDescriptionTypeA_1 = require("../../../UniversalComponents/Content/ActivityDescriptionTypeA");
@@ -54,7 +55,10 @@ class ActivityFishingSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.uZ_ = () => !ModelManager_1.ModelManager.GameModeModel.IsMulti || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode"), !1);
         this.DFe = () =>
         {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
+            })
         }
     }
     OnRegisterComponent()

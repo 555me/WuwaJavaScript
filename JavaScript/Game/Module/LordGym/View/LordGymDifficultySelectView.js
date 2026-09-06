@@ -146,7 +146,7 @@ this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]); e = L
         var i = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(this.SelectedLordId);
         i = (void 0 !== i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "BestPassTime", TimeUtil_1.TimeUtil.GetTimeString(i.Qxs)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "NoPassRecord"), !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.SelectedLordId));
         r = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.SelectedLordId);
-        o = e.MonsterLevel > ModelManager_1.ModelManager.EditFormationModel.GetFormationAverageLevel();
+        o = e.MonsterLevel > ModelManager_1.ModelManager.FormationModel.GetFormationAverageLevel();
         this.GetItem(12).SetUIActive(i || !r);
         this.GetItem(9).SetUIActive(o && !i && r);
         this.GetButton(10).RootUIComp.SetUIActive(!(i || !r)), i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), e.LockDescription) : r ? o && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "LordGymLowLevel") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "LordGymLockTips"), t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Text_ButtonTextChallengeOneMore_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Text_StartBattle_Text")

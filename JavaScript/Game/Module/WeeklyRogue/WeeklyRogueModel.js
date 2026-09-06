@@ -25,7 +25,7 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase
         this.I2u = new Map;
         this.ModifierIdInForce = 0;
         this.OptionMap = new Map;
-        this.E70 = new Map;
+        this.O70 = new Map;
         this.CurrentLayer = 0;
         this.MaxLayer = 0;
         this.CurrentBindId = 0;
@@ -42,15 +42,15 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase
     }
     get CurrencyDictMap()
     {
-        return this.E70
+        return this.O70
     }
     SetCurrency(e, t)
     {
-        this.E70.set(e, t)
+        this.O70.set(e, t)
     }
     GetCurrency(e)
     {
-        return this.E70.get(e) ?? 0
+        return this.O70.get(e) ?? 0
     }
     get CycleId()
     {
@@ -154,7 +154,7 @@ this.CurrentActivityId]), new WeeklyRogueData_1.WeeklyRogueData)
     }
     IsWeeklyRogueOpen()
     {
-        var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetInstanceDungeonId;
+        var e = ModelManager_1.ModelManager.BattleTeamModel.Context.InstanceDungeonId;
         return !!e && !!(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) && 29 === e.InstSubType
     }
     CheckIsRecommendRole(e)

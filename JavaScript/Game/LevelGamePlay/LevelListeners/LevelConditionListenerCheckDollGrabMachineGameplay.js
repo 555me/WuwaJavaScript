@@ -15,19 +15,19 @@ class LevelConditionListenerCheckDollGrabMachineGameplay extends LevelListenerBa
     {
         super(...arguments);
         this.E0 = void 0;
-        this.Ubv = (...e) =>
+        this.tGv = (...e) =>
         {
             this.Callback?.(LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, ...e))
         }
     }
     OnListen(e, t, n)
     {
-        this.E0 = e.DollGrabEntityId, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.Ubv) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.Ubv)
+        this.E0 = e.DollGrabEntityId, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.tGv) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.tGv)
     }
     OnUnListen()
     {
         var e;
-        this.E0 && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0)) && e.Entity && this.Ubv && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.Ubv) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.Ubv)
+        this.E0 && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0)) && e.Entity && this.tGv && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.tGv) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged; this.tGv)
     }
 }
 exports.LevelConditionListenerCheckDollGrabMachineGameplay = LevelConditionListenerCheckDollGrabMachineGameplay;

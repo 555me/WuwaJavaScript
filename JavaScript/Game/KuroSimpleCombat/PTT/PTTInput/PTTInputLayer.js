@@ -12,11 +12,11 @@ class PotatoInputLayer extends InputLayer_1.InputLayer
 {
     GetLayerType()
     {
-        return 13
+        return 14
     }
     HandlePress(e, t)
     {
-        return InputEnums_1.EInputAction.闪避 === e && this.$mv();
+        return InputEnums_1.EInputAction.闪避 === e && this.Z0v();
         PotatoInputLayer.GetSwallowCommand()
     }
     HandleRelease(e, t)
@@ -27,7 +27,7 @@ class PotatoInputLayer extends InputLayer_1.InputLayer
     {
         return PotatoInputLayer.GetSwallowCommand()
     }
-    $mv()
+    Z0v()
     {
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
         e && e instanceof PotatoSubController_1.PotatoSubController && e.ExecSkillDodge()

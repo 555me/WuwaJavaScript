@@ -11,7 +11,7 @@ class RoverlikeDialogLogic
     {
         this.Per = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
         this.HDe = void 0;
-        this.Rry = 0
+        this.ywy = 0
     }
     PlayAudio(i, s)
     {
@@ -19,7 +19,7 @@ class RoverlikeDialogLogic
         i = (0, AudioSystem_1.parseAudioEventPath)(i);
         if (i)
         {
-            const t = ++this.Rry;
+            const t = ++this.ywy;
             this.HDe = s;
             this.Per = AudioSystem_1.AudioSystem.PostEvent(i, void 0,
             {
@@ -34,7 +34,7 @@ class RoverlikeDialogLogic
     }
     Stop()
     {
-        this.Rry++;
+        this.ywy++;
         this.Per !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.Per, 0,
         {
             TransitionDuration: 0
@@ -43,7 +43,7 @@ class RoverlikeDialogLogic
     }
     Uxe(i)
     {
-        i === this.Rry && (this.Per = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; i = this.HDe; this.HDe = void 0, i?.())
+        i === this.ywy && (this.Per = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; i = this.HDe; this.HDe = void 0, i?.())
     }
 }
 exports.RoverlikeDialogLogic = RoverlikeDialogLogic;

@@ -9,6 +9,7 @@ EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../Activity/View/SubView/ActivitySubViewGeneralInfo");
@@ -22,28 +23,31 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.zdp = e =>
         {
-            e === this.ActivityBaseData?.Id && this.b2v()
+            e === this.ActivityBaseData?.Id && this.c9v()
         };
         this._Qm = () =>
         {
             var e = ModelManager_1.ModelManager.SheriffModel,
                 {
-                    Spent: i,
-                    AllNum: t
+                    Spent: t,
+                    AllNum: i
                 } = e.GetShopGoodsPriceInfo();
-            LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Sheriff_Shop_2", i, t);
+            LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Sheriff_Shop_2", t, i);
             this.GetItem(3).SetUIActive(e.CheckShopRedDot())
         };
         this.jho = () =>
         {
-            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, i) =>
+            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, t) =>
             {
-                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
+                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
             })
         };
         this.tWt = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
+            })
         }
     }
     OnRegisterComponent()
@@ -60,13 +64,13 @@ this.jho]]
     {
         this._Qm();
         this.G_l();
-        this.b2v()
+        this.c9v()
     }
     OnRefreshView()
     {
         this._Qm();
         this.G_l();
-        this.b2v()
+        this.c9v()
     }
     OnAddEventListener()
     {
@@ -76,7 +80,7 @@ this.jho]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
     }
-    b2v()
+    c9v()
     {
         this.t4f.SetFunctionRedDotVisible(this.ActivityBaseData?.IsUnlockRedDotActive() ?? !1)
     }

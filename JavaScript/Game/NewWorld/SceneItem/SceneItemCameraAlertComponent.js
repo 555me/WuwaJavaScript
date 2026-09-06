@@ -56,6 +56,7 @@ let SceneItemCameraAlertComponent = SceneItemCameraAlertComponent_1 = class Scen
         this.uoe = void 0;
         this.JGa = !1;
         this.wJl = void 0;
+        this.lrS = void 0;
         this.KHr = t =>
         {
             SceneItemCameraAlertComponent_1.l2a.Start();
@@ -66,7 +67,10 @@ let SceneItemCameraAlertComponent = SceneItemCameraAlertComponent_1 = class Scen
             this.r2a = !0;
             this.n2a();
             this.s2a();
-            var t = this.Hte.GetActorInSceneInteraction(INTERACTION_BODY) ?? this.Hte?.GetInteractionMainActor();
+            this.lrS && !this.Hte.GetActorInSceneInteraction(this.lrS) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 58, "[CameraAlertComp] 找不到配置的探测范围挂点，回退到交互物主Actor", ["AttachPoint";
+this.lrS], ["EntityId";
+this.Entity.Id]);
+            var t = this._rS();
             this.vtn?.SetRangeActorParent(t), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n)
         };
         this.g_n = () =>
@@ -83,7 +87,7 @@ let SceneItemCameraAlertComponent = SceneItemCameraAlertComponent_1 = class Scen
     OnInitData(t)
     {
         t = t.GetParam(SceneItemCameraAlertComponent_1)[0];
-        if (t.AvailableStates)
+        if (t.AttachPoint && (this.lrS = t.AttachPoint), t.AvailableStates)
         {
             this.wJl = new Set;
             for (const i of t.AvailableStates)
@@ -100,8 +104,8 @@ this.Entity.Id]), !1;
     {
         var t;
         return this.vtn = this.Entity.GetComponent(94);
-        this.mBe = this.Entity.GetComponent(148);
-        this.Hte = this.Entity.GetComponent(219);
+        this.mBe = this.Entity.GetComponent(150);
+        this.Hte = this.Entity.GetComponent(222);
         this.vtn && this.Hte ? (t = this.vtn.GetShapeConfig()) ? "Cone" !== t.Type ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlert] 组件初始化类型错误", ["type", t.Type]), !1) : (this.t2a = t.Radius; this.e2a = t.Height; this.Zqa.Set(t.Center.X ?? 0, t.Center.Y ?? 0, t.Center.Z ?? 0); this.t2a < 0 || this.e2a < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlert] 组件初始化参数错误", ["ConeRadius";
 this.t2a], ["ConeHeight";
 this.e2a]), !1) : (this.Rmt(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.H0n), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlert] 组件初始化数据为空"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlertComp] 组件缺失", ["RangeComponent", !!this.vtn], ["StateComp", !!this.mBe], ["ActorComp", !!this.Hte]), !1)
@@ -137,9 +141,13 @@ this.e2a]), !1) : (this.Rmt(), EventSystem_1.EventSystem.HasWithTarget(this.Enti
     {
         return TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, e), TraceElementCommon_1.TraceElementCommon.LineTrace(this.uoe, PROFILE_KEY)
     }
+    _rS()
+    {
+        return this.Hte.GetActorInSceneInteraction(this.lrS ?? INTERACTION_BODY) ?? this.Hte?.GetInteractionMainActor()
+    }
     u2a()
     {
-        var t = this.Hte.GetActorInSceneInteraction(INTERACTION_BODY) ?? this.Hte?.GetInteractionMainActor();
+        var t = this._rS();
         e = this.Entity.GetComponent(1);
         t ? this.iOl.DeepCopy(t.D_GetActorUpVector()) : this.iOl.DeepCopy(e.ActorUpProxy);
         this.iOl.MultiplyEqual(-1);
@@ -180,6 +188,6 @@ this.e2a]), !1) : (this.Rmt(), EventSystem_1.EventSystem.HasWithTarget(this.Enti
     }
 };
 SceneItemCameraAlertComponent.l2a = Stats_1.Stat.Create("SceneItemCameraAlertComponentStat");
-SceneItemCameraAlertComponent = SceneItemCameraAlertComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(235)], SceneItemCameraAlertComponent);
+SceneItemCameraAlertComponent = SceneItemCameraAlertComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(238)], SceneItemCameraAlertComponent);
 exports.SceneItemCameraAlertComponent = SceneItemCameraAlertComponent;
 //# sourceMappingURL=SceneItemCameraAlertComponent.js.map

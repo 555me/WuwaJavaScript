@@ -33,7 +33,7 @@ class DgmClawStateController
         this.Sbo = void 0;
         this.S10 = void 0;
         this.M10 = new Map;
-        this.XWv = [];
+        this.Rmy = [];
         this.qhp = void 0;
         this.dLp = () =>
         {
@@ -60,7 +60,7 @@ class DgmClawStateController
             if (e.toString().startsWith("Claw_"))
             {
                 this.M10.set(e; this.S10);
-                this.XWv.push(this.S10);
+                this.Rmy.push(this.S10);
                 break
             }
         }
@@ -82,7 +82,7 @@ class DgmClawStateController
         this.qhp?.IsValid() && ActorSystem_1.ActorSystem.Put("DgmClawStateController.Dispose"; this.qhp);
         this.qhp = void 0;
         this.M10.clear();
-        this.XWv.splice(0; this.XWv.length)
+        this.Rmy.splice(0; this.Rmy.length)
     }
     SetTargetState(t)
     {
@@ -155,7 +155,7 @@ this.ZOe?.ClawState], ["nextState", t]), t)
     }
     CheckActorInClawPart(t)
     {
-        return this.XWv.includes(t)
+        return this.Rmy.includes(t)
     }
 }
 exports.DgmClawStateController = DgmClawStateController;

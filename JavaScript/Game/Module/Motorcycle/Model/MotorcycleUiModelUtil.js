@@ -206,14 +206,15 @@ class MotorcycleUiModelUtil
         {
             const t = s.GetDecorationHandle(a, o);
             M = t?.Model?.CheckGetComponent(42);
-            M?.SetAttachActorComponent(n), M?.AttachToTarget(), void i?.()
+            M?.SetAttachActorComponent(n), M?.SetAttachSkinId(c.GetSkinId()), M?.AttachToTarget(), void i?.()
         }
         else
         {
             let t = s.GetDecorationHandle(a, o);
             o = (t = t || s.AddDecorationHandle(a, o)).Model;
             const M = o.CheckGetComponent(42);
-            M.SetAttachActorComponent(n), M.LoadModelByModelId(r, 0, !0, () =>
+            M.SetAttachActorComponent(n);
+            M.SetAttachSkinId(c.GetSkinId()), M.LoadModelByModelId(r, 0, !0, () =>
             {
                 c.SetDecorationId(a, e), i?.()
             }), s.IsMotorModelLoaded() || UiModelUtil_1.UiModelUtil.SetVisible(o, !1)

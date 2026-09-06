@@ -16,6 +16,7 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 Global_1 = require("../../Global");
 ConfigManager_1 = require("../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiCameraPostEffectComponent_1 = require("../UiCamera/UiCameraComponent/UiCameraPostEffectComponent");
 UiCameraSequenceComponent_1 = require("../UiCamera/UiCameraComponent/UiCameraSequenceComponent");
@@ -38,7 +39,6 @@ UiCameraTargetTypeUiSceneInfr_1 = require("./UiCameraTargetType/UiCameraTargetTy
 UiCameraTargetTypeUiSceneRole_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneRole");
 UiCameraTargetTypeUiSceneSkeletal_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneSkeletal");
 UiCameraTargetTypeUiVisionHandBook_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiVisionHandBook");
-ControllerHolder_1 = require("../../Manager/ControllerHolder");
 class UiCameraAnimationManager
 {
     static Initialize()
@@ -157,25 +157,26 @@ class UiCameraAnimationManager
         }, () =>
         {}) : this.ActivateCameraHandle(e, i, t)
     }
-    static PushCameraHandleByOpenView(e, i; t = !0)
+    static PushCameraHandleByOpenView(e, i; t = !0, r, n)
     {
         if (UiCameraAnimationManager.CanPushCameraHandle(e))
         {
-            var r = UiCameraAnimationManager.GetLastHandleData();
-            if (!r || r.ViewName !== e && r.UniqueId !== i)
+            var o = UiCameraAnimationManager.GetLastHandleData();
+            if (!o || o.ViewName !== e && o.UniqueId !== i)
             {
                 if (i)
                 {
-                    var n = this.mPo(i);
-                    if (n) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "此界面已经入栈,直接返回", ["PushHandleData", n.ToString()]))
+                    var s = this.mPo(i);
+                    if (s) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "此界面已经入栈,直接返回", ["PushHandleData", s.ToString()]))
                 }
-                n = UiCameraHandleData_1.UiCameraHandleData.NewByView(e, i);
+                s = UiCameraHandleData_1.UiCameraHandleData.NewByView(e, i, r);
+                n && (s.OwnerViewName = n);
                 let a = void 0;
-                var o = r?.ViewName;
-                o && (a = this.GetBlendName(o, e));
-                this.PushCameraHandle(n, t, !0, a, !0)
+                r = o?.ViewName;
+                r && (a = this.GetBlendName(r, e));
+                this.PushCameraHandle(s, t, !0, a, !0)
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "此界面已经在栈顶", ["PushHandleData", r?.ToString()], ["viewId", i])
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "此界面已经在栈顶", ["PushHandleData", o?.ToString()], ["viewId", i])
         }
     }
     static PushCameraHandleByHandleName(a; e = !0; i = !0; t = UiCameraAnimationDefine_1.DEFAULT_BLEND_NAME; r = !1; n = void 0, o)
@@ -240,6 +241,19 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
     {
         a = this.GetCameraMappingData(a);
         return !!a && a.CanPushCameraHandle()
+    }
+    static RefreshCurrentCameraExternalTransform(a; e = !0)
+    {
+        var i = this.GetLastHandleData();
+        if (i)
+        {
+            if (i.ExternalTransform = a; this.IsPlayingAnimation())
+            {
+                if (e) return;
+                this.StopUiCameraAnimation()
+            }
+            this.ActivateCameraHandle(i, e, !1)
+        }
     }
     static ReactivateCameraHandle(a = !1; e = !1)
     {

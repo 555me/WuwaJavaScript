@@ -22,8 +22,8 @@ class GameplayCueUIEffect extends GameplayCueBase_1.GameplayCueBase
     {
         if (38 === this.CueConfig.CueType)
         {
-            var t = this.imy();
-            if (!t) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 103, "[BossBuffNum] 非本端主控实体，拦截UI事件收发", ["isAdd(添加/移除)", e], ["CueId";
+            var t = this.m6y();
+            if (!t) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[BossBuffNum] 非本端主控实体，拦截UI事件收发", ["isAdd(添加/移除)", e], ["CueId";
 this.CueConfig.Id], ["CueType";
 this.CueConfig.CueType], ["BuffId";
 this.BuffId], ["BuffHandleId";
@@ -33,9 +33,9 @@ this.EntityHandle.Id], ["HasBuffAuthority", t]))
         t = this.gYo(this.CueConfig.CueType);
         t && EventSystem_1.EventSystem.Emit(t; this.EntityHandle.Id; this.CueConfig, e; this.BuffHandleId)
     }
-    imy()
+    m6y()
     {
-        var e = this.EntityHandle.Entity?.GetComponent(227);
+        var e = this.EntityHandle.Entity?.GetComponent(230);
         return !!e && e.HasBuffAuthority()
     }
     gYo(e)

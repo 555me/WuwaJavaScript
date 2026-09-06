@@ -9,6 +9,7 @@ const puerts_1 = require("puerts");
 UE = require("ue");
 CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
 ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
+Net_1 = require("../../../Core/Net/Net");
 EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -22,6 +23,7 @@ LogReportDefine_1 = require("../LogReport/LogReportDefine");
 MapDefine_1 = require("../Map/MapDefine");
 MapUtil_1 = require("../Map/MapUtil");
 QuestUtil_1 = require("../QuestNew/QuestUtil");
+WorldMapController_1 = require("../WorldMap/WorldMapController");
 class QuestTreeController extends ControllerBase_1.ControllerBase
 {
     static get IsGmSetAllNodeFinish()
@@ -31,11 +33,11 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), Net_1.Net.Register(15465; this.OsS), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), Net_1.Net.UnRegister(15465), !0
     }
     static OpenMainView()
     {
@@ -88,6 +90,8 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
         var r = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         if (r)
         {
+            e = r.GetCurrentTrackCustomBoard();
+            if (e?.TrackPhoneMessageBoard && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(e, !1)) return UiManager_1.UiManager.CloseView("QuestTreeNodeDetailView"), !0;
             e = r.GetCurrentActiveChildQuestNodes();
             if (e && 0 !== e.length)
             {
@@ -202,38 +206,53 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
                 r.IsTracking ? this.GotoNode(r) : (this.TrackNode(r), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 1, r.Id))
         }
     }
-    static JumpToQuest(e)
+    static JumpToQuest(r)
     {
-        var r = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromQuestId(e);
-        r ? 0 === r.State ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable") : ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectedData?.ChapterId === r.ChapterId ? (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(r); this.OpenNodeDetailView(r)) : this.SBm(r) : ControllerHolder_1.ControllerHolder.QuestTreeController.GotoNodeByQuestId(e) || (UiManager_1.UiManager.OpenView("WorldMapView", void 0, () =>
+        var t = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromQuestId(r);
+        if (t) 0 === t.State ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable") : ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectedData?.ChapterId === t.ChapterId ? (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(t); this.OpenNodeDetailView(t)) : this.SBm(t);
+        else if (!ControllerHolder_1.ControllerHolder.QuestTreeController.GotoNodeByQuestId(r))
         {
-            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable")
-        }), UiManager_1.UiManager.CloseView("QuestTreeNodeDetailView"))
+            UiManager_1.UiManager.CloseView("QuestTreeNodeDetailView");
+            let e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r)?.GetCanAcceptMapMarkId();
+            t = {
+                MarkType: (e = e || this.TryAddMapMarkForQuestId(r)) ? 12 : 0,
+                MarkId: e ?? 0,
+                OpenFogId: 0
+            };
+            WorldMapController_1.WorldMapController.OpenView(2, !1, t; e =>
+            {
+                e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable")
+            })
+        }
     }
     static TryAddMapMarkForNode(e)
     {
-        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e.QuestId);
+        return this.TryAddMapMarkForQuestId(e.QuestId)
+    }
+    static TryAddMapMarkForQuestId(e)
+    {
+        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e);
         if (r)
         {
             var t = r.AddInteractOption;
             o = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(r.Type);
             if (t && o)
             {
-                var o = QuestUtil_1.QuestUtil.GetQuestMarkId(o.MainId, e.QuestId);
-                if (o) return ModelManager_1.ModelManager.QuestNewModel.QuestIdToExternalAddedQuestMarkId?.get(e.QuestId) || (o = new MapDefine_1.QuestMarkCreateInfo(
+                var o = QuestUtil_1.QuestUtil.GetQuestMarkId(o.MainId, e);
+                if (o) return ModelManager_1.ModelManager.QuestNewModel.QuestIdToExternalAddedQuestMarkId?.get(e) || (o = new MapDefine_1.QuestMarkCreateInfo(
                 {
                     TrackTarget: t.EntityId,
                     MarkConfigId: o,
                     MarkType: 12,
                     TrackSource: 5,
-                    TreeId: e.QuestId,
+                    TreeId: e,
                     NodeId: 0,
                     EntityConfigId: t.EntityId,
                     MapAndDungeonInfo:
                     {
                         DungeonId: r.DungeonId
                     }
-                }); t = ModelManager_1.ModelManager.MapModel.CreateMapMark(o), ModelManager_1.ModelManager.QuestNewModel?.QuestIdToExternalAddedQuestMarkId?.set(e.QuestId, t), t)
+                }); t = ModelManager_1.ModelManager.MapModel.CreateMapMark(o), ModelManager_1.ModelManager.QuestNewModel?.QuestIdToExternalAddedQuestMarkId?.set(e, t), t)
             }
         }
     }
@@ -242,7 +261,7 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
         UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !0);
         this.CloseNodeDetailView();
         var r = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e.ChapterId);
-        r && (await ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RefreshViewByData(r), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(e), UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !1); this.OpenNodeDetailView(e))
+        r ? (await ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RefreshViewByData(r), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(e), UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !1); this.OpenNodeDetailView(e)) : UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !1)
     }
     static GmSetAllNodeFinish()
     {
@@ -270,7 +289,16 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
         t.i_motion = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
     }
 }
-exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).eTm = (e, r, t, o) =>
+exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).OsS = e =>
+{
+    ModelManager_1.ModelManager.QuestTreeModel.UpdateServerUnlockInfo(e.gId ?? [], e.wvy ?? []);
+    for (const t of e.wvy ?? [])
+    {
+        var r = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(t);
+        r && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, r)
+    }
+};
+QuestTreeController.eTm = (e, r, t, o) =>
 {
     ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, r, t, o, () =>
     {

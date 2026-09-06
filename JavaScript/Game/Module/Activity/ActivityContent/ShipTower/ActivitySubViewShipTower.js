@@ -12,6 +12,7 @@ RedDotController_1 = require("../../../../RedDot/RedDotController");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../../Ui/UiManager");
 ShipTowerDefine_1 = require("../../../ShipTower/ShipTowerDefine");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewShipTower extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -30,11 +31,14 @@ class ActivitySubViewShipTower extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.Jk_ = () =>
         {
-            var e;
-            ModelManager_1.ModelManager.ShipTowerModel.CheckCanOpen() && (this.PlaySubViewSequence("HideView"); e = ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage(), ModelManager_1.ModelManager.ShipTowerModel.OpenViewMain(
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                StageId: e?.Id
-            }))
+                var e;
+                ModelManager_1.ModelManager.ShipTowerModel.CheckCanOpen() && (this.PlaySubViewSequence("HideView"); e = ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage(), ModelManager_1.ModelManager.ShipTowerModel.OpenViewMain(
+                {
+                    StageId: e?.Id
+                }))
+            })
         };
         this.$Ge = e =>
         {

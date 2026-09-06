@@ -15,10 +15,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiBehaviorGachaSequence_1 = require("../../../../../Ui/Base/UiBehaviorGachaSequence");
 UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../../../Ui/Common/PopupCaptionItem");
-UiManager_1 = require("../../../../../Ui/UiManager");
 ButtonItem_1 = require("../../../../Common/Button/ButtonItem");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
-ShareBtnItem_1 = require("../../../../Photograph/View/ShareBtnItem");
 GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
 LguiIntTween_1 = require("../../../../Util/LguiIntTween");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
@@ -42,7 +40,6 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.yzg = void 0;
         this.Szg = void 0;
         this.Mzg = void 0;
-        this.s3v = void 0;
         this.Pe = void 0;
         this.FQc = void 0;
         this.Qma = void 0;
@@ -83,7 +80,7 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]]
     }
     OnBeforeCreate()
     {
@@ -104,23 +101,20 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6); this.uyi; this.GetItem(7).GetOwner());
         this.yzg = new ButtonItem_1.ButtonItem;
         this.Szg = new ButtonItem_1.ButtonItem;
-        this.Mzg = new ButtonItem_1.ButtonItem;
-        this.s3v = new ShareBtnItem_1.ShareBtnItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.Mzg = new ButtonItem_1.ButtonItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.dzg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
 this.Czg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.pzg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
 this.vzg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
 this.yzg.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
 this.Szg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner());
-this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
-this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
+this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
         this.yzg.SetFunction(this.Ezg);
         this.Szg.SetFunction(this.plo);
         this.Mzg.SetFunction(this.Izg);
         this.avc = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.Pe.RoleList[0].RoleId), await this.FQc.PreLoadLevelSequence(this.avc);
         this.JMC();
-        this.Tzg();
-        this.a3v()
+        this.Tzg()
     }
     OnHandleLoadScene()
     {
@@ -159,26 +153,13 @@ this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
     {
         let t = 1;
         i = 0;
-        for (const s of e)
+        for (const o of e)
         {
-            s.BossInfo.Round > t && (t = s.BossInfo.Round);
-            var h = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(s.BossInfo.WaveConfigId);
-            i = h.Wave
+            o.BossInfo.Round > t && (t = o.BossInfo.Round);
+            var s = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(o.BossInfo.WaveConfigId);
+            i = s.Wave
         }
         return [t, i]
-    }
-    a3v()
-    {
-        this.Pe && this.s3v && (this.s3v?.SetUiActive(this.Pe.EndlessMode); this.Pe.EndlessMode) && (this.s3v.SetShareActionId(12); this.s3v.SetClickCallBack(() =>
-        {
-            var e = {
-                ScreenShot: !1,
-                IsHiddenBattleView: !1,
-                ShareId: 12,
-                WheelTowerSettlementViewData: this.Pe
-            };
-            UiManager_1.UiManager.OpenView("PhotoSaveView", e)
-        }))
     }
     Tzg()
     {
@@ -186,12 +167,12 @@ this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
             [t, i] = this.IvC(e.BossInfoList);
         i = i % e.MaxBossWaveNum;
         i = 0 != i ? i : e.MaxBossWaveNum;
-        h = e.LeftButtonData;
-        s = e.RightButtonData;
-        r = e.CenterButtonData;
-        o = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(0);
-        o = (this.dzg?.Refresh(e.EndlessMode); this.Czg?.RefreshRoundScore(e.CurrentScore); this.pzg?.RefreshTotalScore(0); this.pzg?.RefreshScoreLevel(o); this.pzg?.RefreshRoundWave(e.EndlessMode, t, i, e.MaxBossWaveNum); this.vzg?.Refresh(e.BossInfoList); this.tFe?.RefreshByData(e.RoleList); this.yzg?.SetUiActive(void 0 !== r); this.Szg?.SetUiActive(void 0 !== h); this.Mzg?.SetUiActive(void 0 !== s), r && this.yzg?.SetLocalTextNew(r.Name), h && this.Szg?.SetLocalTextNew(h.Name), s && this.Mzg?.SetLocalTextNew(s.Name), e.FinishedSeasonTaskIds);
-        this.GetItem(11).SetUIActive(0 < o.length), o.length <= 0 || (t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonTaskRewardConfig(o[0]), 1 < o.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WheelTower_Settlement_SeasonTask", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Desc), o.length) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Desc))
+        s = e.LeftButtonData;
+        o = e.RightButtonData;
+        h = e.CenterButtonData;
+        r = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(0);
+        r = (this.dzg?.Refresh(e.EndlessMode); this.Czg?.RefreshRoundScore(e.CurrentScore); this.pzg?.RefreshTotalScore(0); this.pzg?.RefreshScoreLevel(r); this.pzg?.RefreshRoundWave(e.EndlessMode, t, i, e.MaxBossWaveNum); this.vzg?.Refresh(e.BossInfoList); this.tFe?.RefreshByData(e.RoleList); this.yzg?.SetUiActive(void 0 !== h); this.Szg?.SetUiActive(void 0 !== s); this.Mzg?.SetUiActive(void 0 !== o), h && this.yzg?.SetLocalTextNew(h.Name), s && this.Szg?.SetLocalTextNew(s.Name), o && this.Mzg?.SetLocalTextNew(o.Name), e.FinishedSeasonTaskIds);
+        this.GetItem(11).SetUIActive(0 < r.length), r.length <= 0 || (t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonTaskRewardConfig(r[0]), 1 < r.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WheelTower_Settlement_SeasonTask", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Desc), r.length) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Desc))
     }
 }
 exports.WheelTowerSettlementView = WheelTowerSettlementView;

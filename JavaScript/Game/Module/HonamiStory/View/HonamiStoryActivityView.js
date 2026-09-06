@@ -5,12 +5,13 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.HonamiStoryActivityView = void 0;
 const UE = require("ue");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
-ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class HonamiStoryActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
     constructor()
@@ -22,11 +23,14 @@ class HonamiStoryActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Zmu = void 0;
         this.tWt = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (i = {
-                MarkId: this.ActivityBaseData.MarkId,
-                MarkType: 6
-            }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, i)) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var t;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? (t = {
+                    MarkId: this.ActivityBaseData.MarkId,
+                    MarkType: 6
+                }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, t)) : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            })
         };
         this.efu = () =>
         {
@@ -72,32 +76,32 @@ class HonamiStoryActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     sSt()
     {
-        var i = this.ActivityBaseData.CheckIfInLimitTime();
-        i = (this.GetItem(1).SetUIActive(i), ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.EndRewardTime, "{0}"));
-        this.fs1?.SetText(i)
+        var t = this.ActivityBaseData.CheckIfInLimitTime();
+        t = (this.GetItem(1).SetUIActive(t), ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.EndRewardTime, "{0}"));
+        this.fs1?.SetText(t)
     }
     KV_()
     {
-        var i = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        this.GetItem(5).SetUIActive(i);
-        this.GetItem(6).SetUIActive(!i);
+        var t = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+        this.GetItem(5).SetUIActive(t);
+        this.GetItem(6).SetUIActive(!t);
         this.GetSpine(3).SetAutoPlay(!1);
-        this.GetSpine(4).SetAutoPlay(!1), (i ? this.GetSpine(3) : this.GetSpine(4)).SetAutoPlay(!0)
+        this.GetSpine(4).SetAutoPlay(!1), (t ? this.GetSpine(3) : this.GetSpine(4)).SetAutoPlay(!0)
     }
     Bim()
     {
-        var i = this.ActivityBaseData.GetPermanentTaskIdsByState(2).length;
-        t = this.ActivityBaseData.GetPermanentTaskTotalNum();
-        this.Zmu.SetText(i + "/" + t)
+        var t = this.ActivityBaseData.GetPermanentTaskIdsByState(2).length;
+        i = this.ActivityBaseData.GetPermanentTaskTotalNum();
+        this.Zmu.SetText(t + "/" + i)
     }
     _Fe()
     {
-        var i = this.CommonInfoPanel.GetFunctional();
-        t = {
+        var t = this.CommonInfoPanel.GetFunctional();
+        i = {
             UnlockBtnTextId: "LongShanStage_Join01",
             UnlockBtnFunction: this.tWt
         };
-        i.RefreshGeneralPerformance(t)
+        t.RefreshGeneralPerformance(i)
     }
 }
 exports.HonamiStoryActivityView = HonamiStoryActivityView;

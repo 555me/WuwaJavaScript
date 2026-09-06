@@ -30,11 +30,11 @@ class TsTaskAddBuffToSelf extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var t;
         o = s.AiController;
-        o ? this.TsBuffId ? (t = o.CharActorComp?.Entity.GetComponent(189))?.Valid ? (t.AddBuffFromAi(o.AiCombatMessageId, Number(this.TsBuffId),
+        o ? this.TsBuffId ? (t = o.CharActorComp?.Entity.GetComponent(192))?.Valid ? (t.AddBuffFromAi(o.AiCombatMessageId, Number(this.TsBuffId),
         {
             InstigatorId: t.CreatureDataId,
             Reason: "行为树TsTaskAddBuffToSelf节点"
-        }); this.FinishExecute(!0)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "TsTaskAddBuffToSelf 未配置BuffId"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        }); this.FinishExecute(!0)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "TsTaskAddBuffToSelf 未配置BuffId"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 s.GetClass().GetName()]); this.FinishExecute(!1))
     }
 }

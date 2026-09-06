@@ -12,29 +12,29 @@ class MoveMonsterRollbackCapture extends WuWaGoRole_1.RoleRollbackCapture
     constructor(t)
     {
         super(t);
-        this.VW0 = void 0;
+        this.cK0 = void 0;
         this.T21 = !1;
         this.Td0 = 0;
-        this.Tlv = !1;
-        this.VW0 = [];
-        for (const s of t.Footprints) this.VW0.push(s.Id);
+        this.Fcv = !1;
+        this.cK0 = [];
+        for (const s of t.Footprints) this.cK0.push(s.Id);
         this.T21 = t.IsTracking;
         this.Td0 = t.LastSeenPlayerGridId;
-        this.Tlv = t.HasObservedPlayer
+        this.Fcv = t.HasObservedPlayer
     }
     Restore()
     {
         super.Restore();
         this.Role.ClearFootprints();
         var t = ModelManager_1.ModelManager.WuWaGoModel;
-        for (const e of this.VW0)
+        for (const e of this.cK0)
         {
             var s = t?.GetGridById(e);
             s && this.Role.PushFootprint(s)
         }
         this.Role.SetIsTracking(this.T21);
         this.Role.SetLastSeenPlayerGridId(this.Td0);
-        this.Role.SetHasObservedPlayer(this.Tlv)
+        this.Role.SetHasObservedPlayer(this.Fcv)
     }
 }
 class WuWaGoMoveMonster extends WuWaGoRole_1.WuWaGoRole
@@ -44,52 +44,52 @@ class WuWaGoMoveMonster extends WuWaGoRole_1.WuWaGoRole
         super("DiffractionEnemy", t, s);
         this.Actionable = !0;
         this.MoveAbility = !0;
-        this.Yz0 = [];
-        this.zz0 = !1;
-        this.Jz0 = WuWaGoDefine_1.INVALID_UNIT_ID;
-        this.Rlv = !1
+        this.iev = [];
+        this.oev = !1;
+        this.nev = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.Ncv = !1
     }
     get Footprints()
     {
-        return this.Yz0
+        return this.iev
     }
     get IsTracking()
     {
-        return this.zz0
+        return this.oev
     }
     get LastSeenPlayerGridId()
     {
-        return this.Jz0
+        return this.nev
     }
     get HasObservedPlayer()
     {
-        return this.Rlv
+        return this.Ncv
     }
     PushFootprint(t)
     {
         this.MarkRollbackDirty();
-        this.Yz0.push(t)
+        this.iev.push(t)
     }
     ClearFootprints()
     {
-        0 !== this.Yz0.length && (this.MarkRollbackDirty(); this.Yz0.length = 0)
+        0 !== this.iev.length && (this.MarkRollbackDirty(); this.iev.length = 0)
     }
     ShiftFootprint()
     {
-        if (0 !== this.Yz0.length) return this.MarkRollbackDirty();
-        this.Yz0.shift()
+        if (0 !== this.iev.length) return this.MarkRollbackDirty();
+        this.iev.shift()
     }
     SetIsTracking(t)
     {
-        this.zz0 !== t && (this.MarkRollbackDirty(); this.zz0 = t)
+        this.oev !== t && (this.MarkRollbackDirty(); this.oev = t)
     }
     SetLastSeenPlayerGridId(t)
     {
-        this.Jz0 !== t && (this.MarkRollbackDirty(); this.Jz0 = t)
+        this.nev !== t && (this.MarkRollbackDirty(); this.nev = t)
     }
     SetHasObservedPlayer(t)
     {
-        this.Rlv !== t && (this.MarkRollbackDirty(); this.Rlv = t)
+        this.Ncv !== t && (this.MarkRollbackDirty(); this.Ncv = t)
     }
     CaptureRollback()
     {

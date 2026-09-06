@@ -68,7 +68,7 @@ class LevelEventPlayDynamicSettlement extends LevelGeneralBase_1.LevelEventBase
     }
     zDe()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, [16]);
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, [16], 2);
         ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.PlaySettlementCamera(this.I5l);
         var e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.BATTLE_SETTLEMENT_TIME_SCALE_CURVE_PATH, UE.CurveFloat);
         e = (this.tRe(e), ControllerHolder_1.ControllerHolder.DamageUiController.SetDamageTimeScaleEnable(!0), Global_1.Global.BaseCharacter?.GetEntityNoBlueprint());
@@ -104,7 +104,7 @@ class LevelEventPlayDynamicSettlement extends LevelGeneralBase_1.LevelEventBase
     iRe(e, t, i, o, r, n, a)
     {
         var l, s;
-        e?.Valid && (s = e.Entity)?.IsInit && (l = s.GetComponent(137)) && (s = s.GetComponent(1)?.ActorLocationProxy) && Math.abs(s.X - t.X) <= i && Math.abs(s.Y - t.Y) <= i && Math.abs(s.Z - t.Z) <= i && (s = l.SetTimeScale(o, r, n, a, 5); this.$De.set(e, s))
+        e?.Valid && (s = e.Entity)?.IsInit && (l = s.GetComponent(139)) && (s = s.GetComponent(1)?.ActorLocationProxy) && Math.abs(s.X - t.X) <= i && Math.abs(s.Y - t.Y) <= i && Math.abs(s.Z - t.Z) <= i && (s = l.SetTimeScale(o, r, n, a, 5); this.$De.set(e, s))
     }
     z8l()
     {
@@ -118,7 +118,7 @@ class LevelEventPlayDynamicSettlement extends LevelGeneralBase_1.LevelEventBase
     }
     eRe()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1, 2);
         ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.JDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView; this.ZDe);
         this.$De.clear(), ControllerHolder_1.ControllerHolder.DamageUiController.SetDamageTimeScaleEnable(!1);
         this.vau !== GameplayCueController_1.INVALID_CUE_HANDLE && (this.aeu?.RemoveCueByHandle(this.vau); this.vau = GameplayCueController_1.INVALID_CUE_HANDLE; this.aeu = void 0);

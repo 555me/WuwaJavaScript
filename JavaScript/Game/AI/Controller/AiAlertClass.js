@@ -74,7 +74,7 @@ class AiAlertClass
                     this.qte = Math.max(0; this.qte - t * this.bte.BaseDecrease * MathUtils_1.MathUtils.MillisecondToSecond);
                     for (const n of this.Bte.AiPerception.Enemies)
                     {
-                        var e = EntitySystem_1.EntitySystem.GetComponent(n, 189);
+                        var e = EntitySystem_1.EntitySystem.GetComponent(n, 192);
                         e?.Valid && e.RemoveBuff(CharacterBuffIds_1.buffId.StealthIgnoreHateBuff, -1, "AiAlterClass MaxValue")
                     }
                 }
@@ -110,7 +110,7 @@ class AiAlertClass
                     this.qte = exports.MAX_ALERT;
                     for (const a of this.Bte.AiPerception.Enemies)
                     {
-                        var r = EntitySystem_1.EntitySystem.GetComponent(a, 189);
+                        var r = EntitySystem_1.EntitySystem.GetComponent(a, 192);
                         r?.Valid && r.RemoveBuff(CharacterBuffIds_1.buffId.StealthIgnoreHateBuff, -1, "AiAlterClass MaxValue")
                     }
                     this.CallbackEvent && this.CallbackEvent.Callback.Broadcast(!0)

@@ -29,7 +29,7 @@ class HoldingHandsInputLayer extends InputLayer_1.InputLayer
     }
     GetLayerType()
     {
-        return 10
+        return 11
     }
     GetIsHoldingHands()
     {

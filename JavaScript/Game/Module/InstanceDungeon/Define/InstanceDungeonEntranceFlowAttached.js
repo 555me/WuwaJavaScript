@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.InstanceDungeonEntranceFlowAttached = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
-EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../Formation/Controller/FormationController");
 InstanceDungeonEntranceController_1 = require("../InstanceDungeonEntranceController");
 MowingInstanceDungeonViewModel_1 = require("../InstanceDungeonViewModel/MowingInstanceDungeonViewModel");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
@@ -16,18 +16,18 @@ class InstanceDungeonEntranceFlowAttached extends InstanceDungeonEntranceFlowBas
     {
         this.AddStep(() =>
         {
-            var e = new MowingInstanceDungeonViewModel_1.MowingInstanceDungeonViewModel;
-            UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", e)
+            var n = new MowingInstanceDungeonViewModel_1.MowingInstanceDungeonViewModel;
+            UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", n)
         });
         this.AddStep(() =>
         {
-            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
+            FormationController_1.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
         });
         this.AddStep(() =>
         {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e =>
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(n =>
             {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
+                FormationController_1.FormationController.CloseBattleTeamView(), n ? this.Reset() : this.RevertStep()
             }, () =>
             {})
         })

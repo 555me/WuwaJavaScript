@@ -17,10 +17,10 @@ class UnOpenedAreaCountDownFloatTips extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.AYt = void 0;
         this.SPe = void 0;
-        this.g0v = -1;
-        this.f0v = e =>
+        this.TEv = -1;
+        this.REv = e =>
         {
-            e <= 0 ? (this.PYt(0); this.CloseMe()) : (e = Math.ceil(e)) !== this.g0v && this.PYt(e)
+            e <= 0 ? (this.PYt(0); this.CloseMe()) : (e = Math.ceil(e)) !== this.TEv && this.PYt(e)
         }
     }
     OnRegisterComponent()
@@ -36,11 +36,11 @@ class UnOpenedAreaCountDownFloatTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.f0v)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.REv)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.f0v)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.REv)
     }
     OnTick(e)
     {
@@ -48,7 +48,7 @@ class UnOpenedAreaCountDownFloatTips extends UiTickViewBase_1.UiTickViewBase
     }
     PYt(e)
     {
-        this.g0v = e;
+        this.TEv = e;
         this.AYt.SetText(e.toString())
     }
 }

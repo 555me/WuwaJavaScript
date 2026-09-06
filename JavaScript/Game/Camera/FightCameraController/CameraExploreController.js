@@ -216,7 +216,7 @@ class CameraExploreController extends CameraControllerBase_1.CameraControllerBas
             t = t.DotProduct(i);
             if (t < this.CheckMoveDirectionCos && t > -this.CheckMoveDirectionCos) return !1
         }
-        switch (this.Camera.CharacterEntityHandle.Entity.GetComponent(190).MoveState)
+        switch (this.Camera.CharacterEntityHandle.Entity.GetComponent(193).MoveState)
         {
             case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
             case CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop:

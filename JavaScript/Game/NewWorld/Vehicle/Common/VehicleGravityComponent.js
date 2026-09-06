@@ -28,9 +28,9 @@ let VehicleGravityComponent = class VehicleGravityComponent extends BaseGravityC
     }
     OnStart()
     {
-        return this.Kbl = this.Entity.GetComponent(254);
+        return this.Kbl = this.Entity.GetComponent(257);
         this.Kbl || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 4, "[VehicleGravityComponent] VehicleMoveComponent not found");
-        this.ph_ = this.Entity.GetComponent(251);
+        this.ph_ = this.Entity.GetComponent(254);
         this.InitGravityDirect(), !0
     }
     OnEnd()
@@ -52,25 +52,25 @@ let VehicleGravityComponent = class VehicleGravityComponent extends BaseGravityC
     {
         this.NeedResetPassengerGravity = o;
         this.SetGravityByPriority(t, e, !0, i, r);
-        this.ilv(e, t)
+        this.fcv(e, t)
     }
     StopGravityDirectForVehicle(t; e = -1)
     {
         this.NeedResetPassengerGravity = !1;
         this.StopGravityByPriority(t, !0, e, !1);
-        this.rlv(t, e)
+        this.Ccv(t, e)
     }
-    ilv(t, e)
+    fcv(t, e)
     {
         if (this.ph_)
             for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(51))?.SetGravityByPriority(e, t, !0, -1, !0)
     }
-    rlv(t; e = -1)
+    Ccv(t; e = -1)
     {
         if (this.ph_)
             for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(51))?.StopGravityByPriority(t, !0, e, !0)
     }
 };
-VehicleGravityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(255)], VehicleGravityComponent);
+VehicleGravityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(258)], VehicleGravityComponent);
 exports.VehicleGravityComponent = VehicleGravityComponent;
 //# sourceMappingURL=VehicleGravityComponent.js.map

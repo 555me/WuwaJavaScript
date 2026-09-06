@@ -84,18 +84,18 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
     {
         const r = t.GetPersonalCanReceiveRewardIds();
         var e;
-        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.WkC.create()).BVn = r, Net_1.Net.Call(29233, e; e =>
+        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.WkC.create()).BVn = r, Net_1.Net.Call(25800, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22031) : (t.UpdatePersonalRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17773) : (t.UpdatePersonalRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         }))
     }
     RequestThemeWorldScore(t)
     {
         const r = t.GetWorldCanReceiveRewardIds();
         var e;
-        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.QkC.create()).BVn = r, Net_1.Net.Call(28084, e; e =>
+        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.QkC.create()).BVn = r, Net_1.Net.Call(27613, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19628) : (t.UpdateWorldRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15587) : (t.UpdateWorldRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         }))
     }
     jCp()

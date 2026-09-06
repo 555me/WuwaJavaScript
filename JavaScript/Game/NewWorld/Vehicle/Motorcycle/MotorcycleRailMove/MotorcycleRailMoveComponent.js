@@ -182,7 +182,7 @@ this.$Qm?.GetRailSplineId()], ["NewRailSplineId", t?.GetRailSplineId()]); this.$
     {
         var t = Protocol_1.Aki.Protocol.MNm.create();
         t.F4n = i;
-        t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_NormalExit, Net_1.Net.Call(18768, t; t =>
+        t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_NormalExit, Net_1.Net.Call(23230, t; t =>
         {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleRailMoveComponent] 请求退出旧轨道失败", ["PbDataId";
 this.Entity.GetComponent(0)?.GetPbDataId()], ["OldRailCreatureDataId", i], ["ErrorCode", t?.Q4n])
@@ -192,7 +192,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()], ["OldRailCreatureDataId", i], ["Err
     {
         var t = Protocol_1.Aki.Protocol.MNm.create();
         t.F4n = i;
-        t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_Enter, Net_1.Net.Call(18768, t; t =>
+        t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_Enter, Net_1.Net.Call(23230, t; t =>
         {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleRailMoveComponent] 请求进入新轨道失败", ["PbDataId";
 this.Entity.GetComponent(0)?.GetPbDataId()], ["NewRailCreatureDataId", i], ["ErrorCode", t?.Q4n]); this.$Qm?.GetRailCreatureDataId() === i && this.SetFinishCurrentRailMove())
@@ -262,16 +262,16 @@ this.Entity.GetComponent(0)?.GetPbDataId()], ["DtPath", e])
     }
     OnInit(t)
     {
-        return this.Hte = this.Entity.GetComponent(252);
+        return this.Hte = this.Entity.GetComponent(255);
         this.EIe = this.Entity.GetComponent(0), !0
     }
     OnActivate()
     {
         this.UpdateDefaultRailMoveConfig();
-        this.ph_ = this.Entity.GetComponent(256);
-        this.Lie = this.Entity.GetComponent(260);
-        this.aeu = this.Entity.GetComponent(243);
-        this.$zo = this.Entity.GetComponent(263);
+        this.ph_ = this.Entity.GetComponent(259);
+        this.Lie = this.Entity.GetComponent(263);
+        this.aeu = this.Entity.GetComponent(246);
+        this.$zo = this.Entity.GetComponent(266);
         this.B_g = this.Entity.GetComponent(33), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.NEf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.NEf), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved)
     }
     OnEnd()
@@ -396,7 +396,7 @@ this.QYf?.GetLocation() && this.Hte.ActorLocationProxy ? Vector_1.Vector.Dist(th
                 let t = void 0;
                 if (t = 0 === i ? o ? e.LeftTargetId : e.RightTargetId : o ? e.RightTargetId : e.LeftTargetId)
                 {
-                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(354);
+                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(358);
                     if (o && o.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide)
                         if (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanSwitch(this.QEf); o.GetRelativeSideOfTarget(this.QEf) === i) return o
                 }
@@ -447,7 +447,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.SetClearAllRailMove())
     HCg(t, i, e)
     {
         var o;
-        this.EIe && (o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(207)) && (i ? o.AddBuff(t,
+        this.EIe && (o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(210)) && (i ? o.AddBuff(t,
         {
             InstigatorId: this.EIe.GetCreatureDataId(),
             Reason: e,
@@ -566,6 +566,6 @@ this.Entity.GetComponent(0)?.GetPbDataId()])
         for (const t of MotorcycleRailComponent_1.MotorcycleRailComponent.AllRailsThatPlayerInRange) t.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide && t.GetRailMoveConfig() && t.InitRailMoveConfig(this.GetRailMoveConfigUeData)
     }
 };
-MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(353)], MotorcycleRailMoveComponent);
+MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(357)], MotorcycleRailMoveComponent);
 exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
 //# sourceMappingURL=MotorcycleRailMoveComponent.js.map

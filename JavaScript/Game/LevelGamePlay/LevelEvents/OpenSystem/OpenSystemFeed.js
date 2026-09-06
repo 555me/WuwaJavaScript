@@ -20,7 +20,7 @@ class OpenSystemFeed extends OpenSystemBase_1.OpenSystemBase
             HandInType: "ItemIds",
             ItemIds: new Array,
             Count: 1
-        }).ItemIds = i.ItemIds.concat(n.ItemIds), r.push(i); i = ""; i = o.GetComponent(132)?.PawnName ?? "", (o = o.GetComponent(186)) ? (o.InitFeedingAnimalConfig(n.ItemIds, n.GameplayTags); o.SetUiOpenPerformance(this.GetViewName(e), e.BoardId), ControllerHolder_1.ControllerHolder.ItemDeliverController.OpenItemDeliverViewByHandInItem(r, i, void 0, void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 51, "动物实体获取AnimalPerformComp失败", ["EntityId", t.EntityId]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "无效的投喂动物对象", ["EntityId", t.EntityId]), !1))
+        }).ItemIds = i.ItemIds.concat(n.ItemIds), r.push(i); i = ""; i = o.GetComponent(134)?.PawnName ?? "", (o = o.GetComponent(189)) ? (o.InitFeedingAnimalConfig(n.ItemIds, n.GameplayTags); o.SetUiOpenPerformance(this.GetViewName(e), e.BoardId), ControllerHolder_1.ControllerHolder.ItemDeliverController.OpenItemDeliverViewByHandInItem(r, i, void 0, void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 51, "动物实体获取AnimalPerformComp失败", ["EntityId", t.EntityId]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "无效的投喂动物对象", ["EntityId", t.EntityId]), !1))
     }
     GetViewName(e)
     {

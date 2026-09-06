@@ -82,8 +82,8 @@ class ChangeMotorcyclePhysicInteractProxyCapability extends ChangePhysicInteract
     {
         if (Global_1.Global.BaseCharacter?.CharacterActorComponent)
         {
-            var r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.CheckGetComponent(247);
-            if (r && r?.VehicleEntity?.CheckGetComponent(251)?.VehicleType === e) return r.VehicleEntity.CheckGetComponent(252)
+            var r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.CheckGetComponent(250);
+            if (r && r?.VehicleEntity?.CheckGetComponent(254)?.VehicleType === e) return r.VehicleEntity.CheckGetComponent(255)
         }
     }
     static GetVehicleCapsuleParam(e)
@@ -179,9 +179,9 @@ class RoleTriggerController extends ControllerBase_1.ControllerBase
     static OnTick(e)
     {
         var r;
-        this.x80(), Info_1.Info.IsBuildShipping || ModelManager_1.ModelManager.SundryModel && ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) <= 2 || (r = RoleTriggerController.GetMyRolePhysicInteract())?.IsValid() && UE.KismetSystemLibrary.D_DrawDebugCapsule(r, r.D_K2_GetActorLocation(), r.Capsule?.CapsuleHalfHeight ?? 0, r.Capsule?.CapsuleRadius ?? 0, r.K2_GetActorRotation(), ColorUtils_1.ColorUtils.LinearYellow, 0, 1)
+        this.cO0(), Info_1.Info.IsBuildShipping || ModelManager_1.ModelManager.SundryModel && ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) <= 2 || (r = RoleTriggerController.GetMyRolePhysicInteract())?.IsValid() && UE.KismetSystemLibrary.D_DrawDebugCapsule(r, r.D_K2_GetActorLocation(), r.Capsule?.CapsuleHalfHeight ?? 0, r.Capsule?.CapsuleRadius ?? 0, r.K2_GetActorRotation(), ColorUtils_1.ColorUtils.LinearYellow, 0, 1)
     }
-    static B80(e, r, o)
+    static dO0(e, r, o)
     {
         if (RoleTriggerController.sxl)
             if (RoleTriggerController.xir && RoleTriggerController.xir.IsValid() || (RoleTriggerController.IsInitTrigger = !1), RoleTriggerController.IsInitTrigger)
@@ -191,7 +191,7 @@ class RoleTriggerController extends ControllerBase_1.ControllerBase
             }
         else RoleTriggerController.Koh(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 更新RoleTrigger形态: 更新时发现未初始化，已自动初始化并跳过本次更新")
     }
-    static x80()
+    static cO0()
     {
         if (this.IsInitTrigger && this.Lir?.IsValid() && Global_1.Global.BaseCharacter && (this.Lir.D_K2_SetActorTransform(Global_1.Global.BaseCharacter.D_GetTransform(), !1, void 0, !0), RoleTriggerController.eOp))
             for (const e of RoleTriggerController.ZGp) e.UpdateTransform()
@@ -200,13 +200,13 @@ class RoleTriggerController extends ControllerBase_1.ControllerBase
     {
         var t, i;
         ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && (t = RoleTriggerController.Lir?.IsValid() ? RoleTriggerController.Lir : void 0; i = RoleTriggerController.xir?.IsValid() ? RoleTriggerController.xir : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 更新RoleTrigger形态: 开始", ["Reason", l], ["Transform", t?.D_GetTransform()], ["CompTransform", i?.D_K2_GetComponentToWorld()], ["OldRadius", i?.CapsuleRadius], ["OldHalfHeight", i?.CapsuleHalfHeight], ["OldScaledRadius", i?.GetScaledCapsuleRadius()], ["OldScaledHalfHeight", i?.GetScaledCapsuleHalfHeight()], ["NewRadius", e], ["NewHalfHeight", r], ["bUpdateOverlaps", o]);
-        this.B80(e, r, o), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && (t = RoleTriggerController.Lir?.IsValid() ? RoleTriggerController.Lir : void 0; i = RoleTriggerController.xir?.IsValid() ? RoleTriggerController.xir : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 更新RoleTrigger形态: 完成", ["Reason", l], ["Transform", t?.D_GetTransform()], ["CompTransform", i?.D_K2_GetComponentToWorld()], ["Radius", i?.CapsuleRadius], ["HalfHeight", i?.CapsuleHalfHeight], ["ScaledRadius", i?.GetScaledCapsuleRadius()], ["ScaledHalfHeight", i?.GetScaledCapsuleHalfHeight()])
+        this.dO0(e, r, o), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && (t = RoleTriggerController.Lir?.IsValid() ? RoleTriggerController.Lir : void 0; i = RoleTriggerController.xir?.IsValid() ? RoleTriggerController.xir : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 更新RoleTrigger形态: 完成", ["Reason", l], ["Transform", t?.D_GetTransform()], ["CompTransform", i?.D_K2_GetComponentToWorld()], ["Radius", i?.CapsuleRadius], ["HalfHeight", i?.CapsuleHalfHeight], ["ScaledRadius", i?.GetScaledCapsuleRadius()], ["ScaledHalfHeight", i?.GetScaledCapsuleHalfHeight()])
     }
     static UpdateTransform(e = "")
     {
         var r, o;
         ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && (r = RoleTriggerController.Lir?.IsValid() ? RoleTriggerController.Lir : void 0; o = RoleTriggerController.xir?.IsValid() ? RoleTriggerController.xir : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 开始", ["Reason", e], ["Transform", r?.D_GetTransform()], ["CompTransform", o?.D_K2_GetComponentToWorld()], ["Radius", o?.CapsuleRadius], ["HalfHeight", o?.CapsuleHalfHeight], ["ScaledRadius", o?.GetScaledCapsuleRadius()], ["ScaledHalfHeight", o?.GetScaledCapsuleHalfHeight()]);
-        this.x80(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && (r = RoleTriggerController.Lir?.IsValid() ? RoleTriggerController.Lir : void 0; o = RoleTriggerController.xir?.IsValid() ? RoleTriggerController.xir : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 完成", ["Reason", e], ["Transform", r?.D_GetTransform()], ["CompTransform", o?.D_K2_GetComponentToWorld()], ["Radius", o?.CapsuleRadius], ["HalfHeight", o?.CapsuleHalfHeight], ["ScaledRadius", o?.GetScaledCapsuleRadius()], ["ScaledHalfHeight", o?.GetScaledCapsuleHalfHeight()])
+        this.cO0(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ROLE_TRIGGER_DEBUG_KEY) && (r = RoleTriggerController.Lir?.IsValid() ? RoleTriggerController.Lir : void 0; o = RoleTriggerController.xir?.IsValid() ? RoleTriggerController.xir : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneGameplay", 40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 完成", ["Reason", e], ["Transform", r?.D_GetTransform()], ["CompTransform", o?.D_K2_GetComponentToWorld()], ["Radius", o?.CapsuleRadius], ["HalfHeight", o?.CapsuleHalfHeight], ["ScaledRadius", o?.GetScaledCapsuleRadius()], ["ScaledHalfHeight", o?.GetScaledCapsuleHalfHeight()])
     }
     static UpdateOverlaps(e)
     {

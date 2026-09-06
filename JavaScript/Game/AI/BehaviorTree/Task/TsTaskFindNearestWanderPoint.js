@@ -92,7 +92,7 @@ class TsTaskFindNearestWanderPoint extends UE.BTTask_BlueprintBase
                 else this.FinishExecute(!1)
             }
         else this.FinishExecute(!1);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 r.GetClass().GetName()]);
         this.FinishExecute(!1)
     }

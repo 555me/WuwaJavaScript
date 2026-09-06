@@ -23,7 +23,7 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect
     }
     YE1(e)
     {
-        if (this.ExactOwnerEntity?.GetComponent(227)?.IsTeamBuffComponent()) switch (e)
+        if (this.ExactOwnerEntity?.GetComponent(230)?.IsTeamBuffComponent()) switch (e)
         {
             case 1:
                 return;
@@ -58,7 +58,7 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect
     {
         let t = !1;
         var r = new Set;
-        s = e.GetComponent(189);
+        s = e.GetComponent(192);
         i = s?.BuffEffectManager;
         if (i)
             for (const a of i.FilterById(77))

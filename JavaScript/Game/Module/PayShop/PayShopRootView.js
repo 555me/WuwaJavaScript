@@ -92,12 +92,12 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase
         {
             this.R9p(e)
         };
-        this.Lnv = () =>
+        this.khv = () =>
         {
             if (this.TabComponent)
             {
-                var t = this.wnv();
-                if (!this.bnv(this.TabShopList, t))
+                var t = this.Ghv();
+                if (!this.qhv(this.TabShopList, t))
                 {
                     var i = this.PayShopId;
                     let e = 0;
@@ -217,7 +217,7 @@ this.mVa]]
     {
         var e = LanguageSystem_1.LanguageSystem.PackageLanguage;
         e = e === CommonDefine_1.KOREAN_ISO639_1 || e === CommonDefine_1.JAPANESE_ISO639_1;
-        this.GetButton(9).RootUIComp.SetUIActive(e)
+        this.GetButton(9).RootUIComp.SetUIActive(e && ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk())
     }
     SBg()
     {
@@ -227,11 +227,11 @@ this.mVa]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshAllPayShop; this.HFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopTabItem; this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.KFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopView; this.QFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.XFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoodsList; this.YFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnLockGoods; this.JFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange; this.ekn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshShopAccumulateCurrency; this.qx1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TryRefreshRootShopMoney; this.T9p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess; this.Lnv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GoodsSoldOut; this.Lnv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshAllPayShop; this.HFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopTabItem; this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.KFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopView; this.QFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.XFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoodsList; this.YFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnLockGoods; this.JFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange; this.ekn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshShopAccumulateCurrency; this.qx1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TryRefreshRootShopMoney; this.T9p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess; this.khv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GoodsSoldOut; this.khv)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshAllPayShop; this.HFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopTabItem; this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.KFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopView; this.QFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.XFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoodsList; this.YFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnLockGoods; this.JFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange; this.ekn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshShopAccumulateCurrency; this.qx1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TryRefreshRootShopMoney; this.T9p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess; this.Lnv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GoodsSoldOut; this.Lnv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshAllPayShop; this.HFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopTabItem; this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.KFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopView; this.QFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.XFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoodsList; this.YFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnLockGoods; this.JFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange; this.ekn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshShopAccumulateCurrency; this.qx1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TryRefreshRootShopMoney; this.T9p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess; this.khv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GoodsSoldOut; this.khv)
     }
     OnAfterShow()
     {
@@ -276,11 +276,11 @@ this.mVa]]
     {
         var e = this.PayShopViewData?.JumpTabResolver?.();
         e && this.PayShopViewData && (this.PayShopViewData.PayShopId = e.PayShopId; this.PayShopViewData.SwitchId = e.SwitchId);
-        this.TabShopList = this.wnv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 页签数据", ["TabShopList";
+        this.TabShopList = this.Ghv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 页签数据", ["TabShopList";
 this.TabShopList]);
         this.PayShopViewData?.PayShopId ? (e = this.TabShopList.indexOf(this.PayShopViewData.PayShopId); this.jFi(this.TabShopList, e < 0 ? 0 : e)) : this.jFi(this.TabShopList, 0)
     }
-    wnv()
+    Ghv()
     {
         const i = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip();
         let o;
@@ -290,7 +290,7 @@ this.TabShopList]);
             i ? PayShopDefine_1.iosLimitModePayShopViewType.includes(t) && o.push(e) : PayShopDefine_1.payShopViewTabType.includes(t) && o.push(e)
         })), o.filter(e => ModelManager_1.ModelManager.PayShopModel.IsPayShopVisible(e))
     }
-    bnv(t, i)
+    qhv(t, i)
     {
         if (t.length !== i.length) return !1;
         for (let e = 0; e < t.length; e++)
@@ -321,7 +321,7 @@ this.TabShopList]);
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopCountDownData(this.PayShopId);
         e && e.RemainingTime > TimeUtil_1.TimeUtil.TimeDeviation && (this.UpdateInterval = e.RemainingTime * CommonDefine_1.MILLIONSECOND_PER_SECOND);
         this.kFi = !1;
-        this.Lnv()
+        this.khv()
     }
     coh()
     {

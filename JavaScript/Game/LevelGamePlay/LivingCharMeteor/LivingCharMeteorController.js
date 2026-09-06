@@ -26,53 +26,53 @@ class LivingCharMeteorController extends ControllerBase_1.ControllerBase
     }
     static WakeUp()
     {
-        this.Wyv || (this.Wyv = !0; this.c$e(); this.P9v())
+        this.ORv || (this.ORv = !0; this.c$e(); this.Fny())
     }
     static GetTargetActorsWithAutoWake(e)
     {
         this.WakeUp();
-        this.Kyv();
+        this.FRv();
         this.GetTargetActors(e)
     }
     static GetTargetActors(e)
     {
         e.Empty();
-        var t = this.Qyv;
-        if (this.A9v(t, !0))
+        var t = this.NRv;
+        if (this.Nny(t, !0))
         {
-            0 === t.length && 0 < this.Xyv.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石索敌失败：候选陨石均未通过筛选", ["candidateCount";
-this.Xyv.size]);
-            this.U9v(t);
+            0 === t.length && 0 < this.VRv.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石索敌失败：候选陨石均未通过筛选", ["candidateCount";
+this.VRv.size]);
+            this.Vny(t);
             for (const i of t) e.Add(i.Actor)
         }
         t.length = 0
     }
-    static A9v(e, t)
+    static Nny(e, t)
     {
-        if (e.length = 0, !this.Wyv) return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石索敌失败：Controller未唤醒");
-        this.D9v(), !1;
+        if (e.length = 0, !this.ORv) return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石索敌失败：Controller未唤醒");
+        this.Hny(), !1;
         var i = Global_1.Global.CharacterController;
-        if (!i?.IsValid()) return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石索敌失败：玩家Controller无效");
-        this.x9v();
-        this.D9v(), !1;
-        if (0 === this.Xyv.size) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石索敌失败：候选陨石为空");
-        this.D9v();
+        if (!i?.IsValid()) return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石索敌失败：玩家Controller无效");
+        this.jny();
+        this.Hny(), !1;
+        if (0 === this.VRv.size) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石索敌失败：候选陨石为空");
+        this.Hny();
         else
         {
-            i.GetViewportSize(this.B9v; this.k9v);
-            var r = (0, puerts_1.$unref)(this.B9v);
-            o = (0, puerts_1.$unref)(this.k9v);
+            i.GetViewportSize(this.$ny; this.Wny);
+            var r = (0, puerts_1.$unref)(this.$ny);
+            o = (0, puerts_1.$unref)(this.Wny);
             s = r / 2;
             n = o / 2;
             i = Global_1.Global.CharacterCameraManager?.D_GetCameraLocation();
-            if (!i) return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石索敌失败：玩家相机无效");
-            this.x9v();
-            this.D9v(), !1;
+            if (!i) return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石索敌失败：玩家相机无效");
+            this.jny();
+            this.Hny(), !1;
             this.Kxr.FromUeVector(i);
-            for (const h of this.Xyv)
+            for (const h of this.VRv)
             {
                 var a = this.gHp(h, r, o, s, n, t);
-                a ? e.push(a) : this.G9v(h)
+                a ? e.push(a) : this.Kny(h)
             }
             e.sort((e, t) => e.ScreenDistSquared - t.ScreenDistSquared || e.DistanceSquared - t.DistanceSquared)
         }
@@ -80,13 +80,13 @@ this.Xyv.size]);
     }
     static gHp(e, t, i, r, o; s = !0)
     {
-        var n = this.Yyv(e, s);
+        var n = this.HRv(e, s);
         if (n)
         {
-            var a = this.zyv(n, s);
+            var a = this.jRv(n, s);
             if (a)
             {
-                if (this.Jyv(a.Location, t, i)) return i = (t = (0, puerts_1.$unref)(this.S$e)).X - r;
+                if (this.$Rv(a.Location, t, i)) return i = (t = (0, puerts_1.$unref)(this.S$e)).X - r;
                 r = t.Y - o;
                 this.kRe.FromUeVector(a.Location);
                 this.kRe.SubtractionEqual(this.Kxr),
@@ -96,90 +96,90 @@ this.Xyv.size]);
                     ScreenDistSquared: i * i + r * r,
                     DistanceSquared: this.kRe.SizeSquared()
                 };
-                s && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：Actor不在屏幕内", ["entityId", e])
+                s && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：Actor不在屏幕内", ["entityId", e])
             }
         }
     }
-    static Yyv(e; t = !0)
+    static HRv(e; t = !0)
     {
         var i = EntitySystem_1.EntitySystem.Get(e);
         if (i?.Valid)
         {
             var r = i.GetComponent(0);
-            if (r && !r.GetRemoveState() && this.Zyv(e))
+            if (r && !r.GetRemoveState() && this.WRv(e))
             {
-                r = i.GetComponent(148);
-                if (r?.IsInState(3)) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：实体处于Destroy状态", ["entityId", e]);
-                this.Xyv.delete(e);
-                else if (r?.IsInState(4)) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：实体处于Completed状态", ["entityId", e]);
+                r = i.GetComponent(150);
+                if (r?.IsInState(3)) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：实体处于Destroy状态", ["entityId", e]);
+                this.VRv.delete(e);
+                else if (r?.IsInState(4)) t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：实体处于Completed状态", ["entityId", e]);
                 else
                 {
-                    if (i.GetComponent(213)?.HasTag(this.eSv)) return i;
-                    t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：缺少可成为GA目标Tag", ["entityId", e])
+                    if (i.GetComponent(216)?.HasTag(this.KRv)) return i;
+                    t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：缺少可成为GA目标Tag", ["entityId", e])
                 }
             }
-            else t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：实体数据无效或类型不匹配", ["entityId", e]);
-            this.Xyv.delete(e)
+            else t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：实体数据无效或类型不匹配", ["entityId", e]);
+            this.VRv.delete(e)
         }
-        else t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：实体无效", ["entityId", e]);
-        this.Xyv.delete(e)
+        else t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：实体无效", ["entityId", e]);
+        this.VRv.delete(e)
     }
-    static U9v(e)
+    static Vny(e)
     {
-        var t = this.q9v;
+        var t = this.Qny;
         t.clear();
         for (const r of e) t.add(r.Entity.Id);
-        for (const o of this.t2) t.has(o) || this.G9v(o);
+        for (const o of this.t2) t.has(o) || this.Kny(o);
         for (const s of t)
         {
             var i = EntitySystem_1.EntitySystem.Get(s);
-            i && this.Dwv(i)
+            i && this.Qkv(i)
         }
         this.t2.clear();
         for (const n of t) this.t2.add(n);
         t.clear()
     }
-    static Dwv(e)
+    static Qkv(e)
     {
-        var t = e.GetComponent(213);
-        t?.HasTag(this.xwv) || t?.AddTag(this.xwv);
+        var t = e.GetComponent(216);
+        t?.HasTag(this.Xkv) || t?.AddTag(this.Xkv);
         this.t2.add(e.Id)
     }
-    static G9v(e)
+    static Kny(e)
     {
-        var t = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(213);
-        t?.HasTag(this.xwv) && t.RemoveTag(this.xwv);
+        var t = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(216);
+        t?.HasTag(this.Xkv) && t.RemoveTag(this.Xkv);
         this.t2.delete(e)
     }
-    static D9v()
+    static Hny()
     {
-        for (const e of this.t2) this.G9v(e);
+        for (const e of this.t2) this.Kny(e);
         this.t2.clear()
     }
-    static x9v()
+    static jny()
     {
-        for (const e of this.Xyv) this.G9v(e)
+        for (const e of this.VRv) this.Kny(e)
     }
-    static zyv(e; t = !0)
+    static jRv(e; t = !0)
     {
         var i = e.GetComponent(1)?.Owner;
         if (i?.IsValid())
         {
-            var r = e.GetComponent(219);
+            var r = e.GetComponent(222);
             o = (r?.TryRefreshShowActor(), r?.CurLevelPrefabShowActor ?? i);
             if (o?.IsValid() && o.WasRecentlyRenderedOnScreen()) return {
                 Actor: i,
                 Location: r?.GetReferenceActor("Center")?.D_K2_GetActorLocation() ?? i.D_K2_GetActorLocation()
             };
-            t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：Actor未在屏幕渲染", ["entityId", e.Id])
+            t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：Actor未在屏幕渲染", ["entityId", e.Id])
         }
-        else t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 106, "活字陨石候选过滤：Actor无效", ["entityId", e.Id])
+        else t && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 107, "活字陨石候选过滤：Actor无效", ["entityId", e.Id])
     }
-    static Jyv(e, t, i)
+    static $Rv(e, t, i)
     {
         return !!UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, e; this.S$e) && 0 <= (e = (0, puerts_1.$unref)(this.S$e)).X && e.X <= t && 0 <= e.Y && e.Y <= i
     }
-    static Zyv(e)
+    static WRv(e)
     {
         return "LivingCharMeteor" === (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(0))?.GetPbModelConfig()?.EntityType
     }
@@ -191,74 +191,73 @@ this.Xyv.size]);
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CreateEntity; this.Jpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntity; this.Jpe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe)
     }
-    static tSv()
+    static QRv()
     {
         this.m$e();
-        this.O9v();
-        this.x9v();
-        this.D9v();
-        this.Xyv.clear();
-        this.Wyv = !1;
-        this.iSv = void 0
+        this.Xny();
+        this.jny();
+        this.Hny();
+        this.VRv.clear();
+        this.ORv = !1;
+        this.XRv = void 0
     }
-    static Kyv()
+    static FRv()
     {
-        this.rSv();
-        this.iSv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.YRv();
+        this.XRv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.tSv()
+            this.QRv()
         }, TimerSystem_1.MAX_TIME, void 0, "LivingCharMeteorController.Sleep")
     }
-    static rSv()
+    static YRv()
     {
-        var e = this.iSv;
+        var e = this.XRv;
         void 0 !== e && TimerSystem_1.GameplayTimerSystem.Has(e) && TimerSystem_1.GameplayTimerSystem.Remove(e);
-        this.iSv = void 0
+        this.XRv = void 0
     }
-    static P9v()
+    static Fny()
     {
-        void 0 !== this.CMi && TimerSystem_1.GameplayTimerSystem.Has(this.CMi) || (this.CMi = TimerSystem_1.GameplayTimerSystem.Next(this.F9v, void 0, "LivingCharMeteorController.Tick"))
+        void 0 !== this.CMi && TimerSystem_1.GameplayTimerSystem.Has(this.CMi) || (this.CMi = TimerSystem_1.GameplayTimerSystem.Next(this.Yny, void 0, "LivingCharMeteorController.Tick"))
     }
-    static O9v()
+    static Xny()
     {
         var e = this.CMi;
         void 0 !== e && TimerSystem_1.GameplayTimerSystem.Has(e) && TimerSystem_1.GameplayTimerSystem.Remove(e);
         this.CMi = void 0
     }
-    static N9v()
+    static zny()
     {
-        var e = this.Qyv;
-        this.A9v(e, !1) && this.U9v(e);
+        var e = this.NRv;
+        this.Nny(e, !1) && this.Vny(e);
         e.length = 0
     }
     static qFt()
     {
-        this.rSv();
-        this.tSv()
+        this.YRv();
+        this.QRv()
     }
-}(exports.LivingCharMeteorController = LivingCharMeteorController).Wyv = !1;
-LivingCharMeteorController.iSv = void 0;
+}(exports.LivingCharMeteorController = LivingCharMeteorController).ORv = !1;
+LivingCharMeteorController.XRv = void 0;
 LivingCharMeteorController.CMi = void 0;
-LivingCharMeteorController.Xyv = new Set, LivingCharMeteorController.S$e = (0, puerts_1.$ref)(void 0);
-LivingCharMeteorController.B9v = (0, puerts_1.$ref)(0);
-LivingCharMeteorController.k9v = (0, puerts_1.$ref)(0);
+LivingCharMeteorController.VRv = new Set, LivingCharMeteorController.S$e = (0, puerts_1.$ref)(void 0), LivingCharMeteorController.$ny = (0, puerts_1.$ref)(0);
+LivingCharMeteorController.Wny = (0, puerts_1.$ref)(0);
 LivingCharMeteorController.Kxr = Vector_1.Vector.Create();
 LivingCharMeteorController.kRe = Vector_1.Vector.Create();
-LivingCharMeteorController.Qyv = [];
-LivingCharMeteorController.q9v = new Set;
+LivingCharMeteorController.NRv = [];
+LivingCharMeteorController.Qny = new Set;
 LivingCharMeteorController.t2 = new Set;
-LivingCharMeteorController.eSv = 1118482621;
-LivingCharMeteorController.xwv = -678750530;
+LivingCharMeteorController.KRv = 1118482621;
+LivingCharMeteorController.Xkv = -678750530;
 LivingCharMeteorController.Jpe = (e, t) =>
 {
-    "LivingCharMeteor" === e.GetPbModelConfig()?.EntityType && LivingCharMeteorController.Xyv.add(t.Id)
+    "LivingCharMeteor" === e.GetPbModelConfig()?.EntityType && LivingCharMeteorController.VRv.add(t.Id)
 };
 LivingCharMeteorController.zpe = (e, t) =>
 {
-    LivingCharMeteorController.G9v(t.Id), LivingCharMeteorController.Xyv.delete(t.Id)
+    LivingCharMeteorController.Kny(t.Id), LivingCharMeteorController.VRv.delete(t.Id)
 };
-LivingCharMeteorController.F9v = () =>
+LivingCharMeteorController.Yny = () =>
 {
-    LivingCharMeteorController.CMi = void 0, LivingCharMeteorController.Wyv && (LivingCharMeteorController.N9v(), LivingCharMeteorController.P9v())
+    LivingCharMeteorController.CMi = void 0, LivingCharMeteorController.ORv && (LivingCharMeteorController.zny(), LivingCharMeteorController.Fny())
 };
 //# sourceMappingURL=LivingCharMeteorController.js.map

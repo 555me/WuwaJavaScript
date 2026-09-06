@@ -106,7 +106,7 @@ class CreatureModel extends ModelBase_1.ModelBase
                 for (const i of this.GetAllEntities())
                 {
                     var e;
-                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(126)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"); this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(128)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
+                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(128)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"); this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(130)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
                 }
                 this.CMr = !0
             }
@@ -124,7 +124,7 @@ class CreatureModel extends ModelBase_1.ModelBase
                 for (var [i, r] of this.NCa)
                 {
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
-                    i?.Valid && (i.Entity.GetComponent(126).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"); r = i.Entity.GetComponent(128)) && (r.OnEntityBudgetTickEnableChange(!0); r.TeleportLock = !1)
+                    i?.Valid && (i.Entity.GetComponent(128).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"); r = i.Entity.GetComponent(130)) && (r.OnEntityBudgetTickEnableChange(!0); r.TeleportLock = !1)
                 }
                 this.dMr.clear();
                 this.NCa.clear()

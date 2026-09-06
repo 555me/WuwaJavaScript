@@ -28,7 +28,9 @@ class LevelEventFadeInScreen extends LevelGeneralBase_1.LevelEventBase
         if (t)
         {
             let e = void 0;
-            if (t.KeepFadeAfterTreeEnd && (this.SDe = t.KeepFadeAfterTreeEnd), !this.SDe && r && 6 === r.Type && (r = r) && r.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = r.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 46, "玩法内开启黑幕：", ["treeId", r.TreeConfigId]); ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== t.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType)
+            if (t.KeepFadeAfterTreeEnd && (this.SDe = t.KeepFadeAfterTreeEnd), !this.SDe && r && 6 === r.Type && (r = r) && r.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = r.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 46, "玩法内开启黑幕：", ["treeId", r.TreeConfigId]); ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), t.FadeBackground) ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, ControllerHolder_1.ControllerHolder.FadeBackgroundController.OpenFadeBackground(t.FadeBackground);
+            this.FinishExecute(!0);
+            else if ("LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== t.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType)
             {
                 switch (t.ScreenType)
                 {

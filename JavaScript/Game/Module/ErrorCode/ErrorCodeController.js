@@ -52,11 +52,11 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17310; this.$5t), Net_1.Net.Register(29299; this.Y5t)
+        Net_1.Net.Register(19803; this.$5t), Net_1.Net.Register(22193; this.Y5t)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17310), Net_1.Net.UnRegister(29299)
+        Net_1.Net.UnRegister(19803), Net_1.Net.UnRegister(22193)
     }
     static OpenErrorCodeScrollingTipsView(r, o)
     {
@@ -77,7 +77,9 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
             {
                 if (C && !l) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r]), void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ErrorCode", 8, "服务器错误信息", ["error", r], ["errorCode", o], ["errorParams", t]));
                 n && (r = ErrorCodeController.ljg(e, o, r));
-                this.OpenConfirmBoxByText(r)
+                i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
+                i.SetTextArgs(r);
+                i.ErrorCode = o, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
             }
             Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "服务器错误信息", ["error", r], ["errorCode", o], ["errorParams", t])
         }

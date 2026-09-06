@@ -278,7 +278,7 @@ this.cse.AiTeamLevel.Id], ["CharType", n.AiBase.MonsterType]);
         for (const _ of this.dse)
         {
             var t = this.mse.get(_);
-            if (_.CharActorComp.Entity.CheckGetComponent(222).HasTag(-1503953470))
+            if (_.CharActorComp.Entity.CheckGetComponent(225).HasTag(-1503953470))
                 if (t.NextScheduleTimeBeAttack)
                 {
                     if (t.NextScheduleTimeBeAttack < Time_1.Time.WorldTime)
@@ -289,7 +289,7 @@ this.cse.AiTeamLevel.Id], ["CharType", n.AiBase.MonsterType]);
                 }
             else t.NextScheduleTimeBeAttack = Time_1.Time.WorldTime + MathUtils_1.MathUtils.GetRandomRange(e.BeAttackCountDown.Min, e.BeAttackCountDown.Max);
             else t.NextScheduleTimeBeAttack = void 0;
-            t.HasAttack ? t.NextScheduleTimeAttack < Time_1.Time.WorldTime && (!_.CharActorComp.Entity.CheckGetComponent(222).HasTag(-1371021686) || t.NextScheduleTimeOut < Time_1.Time.WorldTime) && AiScheduleGroup.Pse.push(_) : t.NextScheduleTimeNoAttack < Time_1.Time.WorldTime ? AiScheduleGroup.Pse.push(_) : _.CharActorComp.Entity.CheckGetComponent(222).HasTag(-1371021686) && (t.HasAttack = !0, ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(_.CharAiDesignComp.Entity.Id, "TeamAttacker"))
+            t.HasAttack ? t.NextScheduleTimeAttack < Time_1.Time.WorldTime && (!_.CharActorComp.Entity.CheckGetComponent(225).HasTag(-1371021686) || t.NextScheduleTimeOut < Time_1.Time.WorldTime) && AiScheduleGroup.Pse.push(_) : t.NextScheduleTimeNoAttack < Time_1.Time.WorldTime ? AiScheduleGroup.Pse.push(_) : _.CharActorComp.Entity.CheckGetComponent(225).HasTag(-1371021686) && (t.HasAttack = !0, ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(_.CharAiDesignComp.Entity.Id, "TeamAttacker"))
         }
         var i = Math.min(e.AttackerNum - (this.dse.size - AiScheduleGroup.Pse.length); this.mse.size - this.dse.size);
         if (0 < i)
@@ -302,7 +302,7 @@ this.cse.AiTeamLevel.Id], ["CharType", n.AiBase.MonsterType]);
                 for (const c of a)
                 {
                     var s = this.mse.get(c);
-                    if (s && s.InZone && !s.IsAttacker && !c.CharActorComp.Entity.CheckGetComponent(222).HasTag(-1371021686))
+                    if (s && s.InZone && !s.IsAttacker && !c.CharActorComp.Entity.CheckGetComponent(225).HasTag(-1371021686))
                     {
                         var A = c.CharActorComp.ActorLocationProxy;
                         A.Subtraction(r, AiScheduleGroup.Lz);

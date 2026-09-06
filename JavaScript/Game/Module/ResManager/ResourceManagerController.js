@@ -87,7 +87,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         {
             sGf: e
         });
-        Net_1.Net.Send(29426, t)
+        Net_1.Net.Send(16044, t)
     }
     static GetMapBlockFromPosition(e, t)
     {
@@ -143,7 +143,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
             {
                 l31: s
             });
-            Net_1.Net.Call(18243, _; e =>
+            Net_1.Net.Call(29385, _; e =>
             {
                 e && Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "计算出新状态后通知服务器任务资源状态改变", ["新状态", s])
             })
@@ -154,7 +154,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         {
             TDm: n
         });
-        Net_1.Net.Send(19146, _)
+        Net_1.Net.Send(15490, _)
     }
     static UpdateBlockDownloadState(e, t)
     {
@@ -184,9 +184,9 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
             {
                 a2s: [...o]
             });
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "通知服务器登录任务下载完成", ["LoginQuests", o]), Net_1.Net.Call(28923, t; e =>
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "通知服务器登录任务下载完成", ["LoginQuests", o]), Net_1.Net.Call(29854, t; e =>
             {
-                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21127)
+                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24046)
             })
         }
     }

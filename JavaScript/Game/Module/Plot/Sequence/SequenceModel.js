@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SequenceModel = void 0;
+exports.SequenceModel = exports.SequencePlayOptions = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
 Queue_1 = require("../../../../Core/Container/Queue");
@@ -16,6 +16,33 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 FlowLaunchResCheckHardCodingList_1 = require("../Flow/FlowLaunchResCheckHardCodingList");
 FlowSequence_1 = require("../Flow/FlowSequence");
 SequenceDefine_1 = require("./SequenceDefine");
+class SequencePlayOptions
+{
+    constructor(t, i, e, s, h)
+    {
+        this.CameraMode = t;
+        this.IsSubtitleUiUse = e;
+        this.IsWaitRenderData = s;
+        this.PlayRate = h;
+        this.IsControlEntity = !1;
+        this.HandlePlayer = !1;
+        this.UseSequenceCamera = !1;
+        this.FollowSequencePlayer = !1;
+        this.IsControlEntity = !0 === i?.IsEnabled;
+        this.HandlePlayer = !0 === i?.HandlePlayer;
+        this.UseSequenceCamera = !0 === i?.UseSequenceCamera;
+        this.FollowSequencePlayer = !0 === i?.FollowSequencePlayer
+    }
+    get IsViewTargetControl()
+    {
+        return !this.IsControlEntity || this.UseSequenceCamera
+    }
+    get DoNotHandlePlayerForControlEntityMode()
+    {
+        return this.IsControlEntity && !this.HandlePlayer
+    }
+}
+exports.SequencePlayOptions = SequencePlayOptions;
 class SequenceModel extends ModelBase_1.ModelBase
 {
     constructor()
@@ -33,15 +60,11 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.FrameEvents = new Map;
         this.ActionQueue = new Queue_1.Queue;
         this.FrameEventsMap = new Map;
-        this.IsViewTargetControl = !1;
-        this.IsSubtitleUiUse = !1;
-        this.IsWaitRenderData = !1;
-        this.IsControlEntity = !1;
+        this.PlayOptions = void 0;
         this.ForceStreamHandle = void 0;
         this.PreviousMotionBlur = 0;
         this.SubSeqLen = 0;
         this.SubSeqIndex = FlowSequence_1.INVALID_INDEX;
-        this.PlayRate = 1;
         this.SeqMainCharacter = void 0;
         this.BlendInCharacter = void 0;
         this.BlendInCharacters = new Array;
@@ -98,9 +121,29 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.StartTransformBlendCallback = void 0;
         this.SkipUiWaiting = !1
     }
+    get IsViewTargetControl()
+    {
+        return !0 === this.PlayOptions?.IsViewTargetControl
+    }
+    get IsSubtitleUiUse()
+    {
+        return !0 === this.PlayOptions?.IsSubtitleUiUse
+    }
+    get IsWaitRenderData()
+    {
+        return !0 === this.PlayOptions?.IsWaitRenderData
+    }
+    get IsControlEntity()
+    {
+        return !0 === this.PlayOptions?.IsControlEntity
+    }
+    get PlayRate()
+    {
+        return this.PlayOptions?.PlayRate ?? 1
+    }
     get DoNotHandlePlayerForControlEntityMode()
     {
-        return this.IsControlEntity && !ModelManager_1.ModelManager.PlotModel.PlotConfig.HandlePlayerInControlEntityMode
+        return !0 === this.PlayOptions?.DoNotHandlePlayerForControlEntityMode
     }
     Reset()
     {
@@ -113,12 +156,10 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.FrameEvents.clear();
         this.ActionQueue.Clear();
         this.FrameEventsMap.clear();
-        this.IsViewTargetControl = void 0;
-        this.IsSubtitleUiUse = void 0;
+        this.PlayOptions = void 0;
         this.PreviousMotionBlur = void 0;
         this.SubSeqLen = void 0;
         this.SubSeqIndex = FlowSequence_1.INVALID_INDEX;
-        this.PlayRate = 1;
         this.SeqMainCharacter = void 0;
         this.NeedsQueueLatentAction = void 0;
         this.CurLevelSeqActor = void 0;
@@ -155,7 +196,6 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.StartTransformBlendElapsed = 0;
         this.StartTransformBlendDuration = 0;
         this.StartTransformBlendCallback = void 0;
-        this.IsControlEntity = !1;
         this.PauseFrame = void 0;
         this.ForceStreamHandle && (this.ForceStreamHandle.Cancel(); this.ForceStreamHandle = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "清理引用数据-SequenceModel")
     }
@@ -175,13 +215,13 @@ class SequenceModel extends ModelBase_1.ModelBase
     {
         return this.NextIndex === FlowSequence_1.FINISH_INDEX
     }
-    QueueLatentAction(i)
+    QueueLatentAction(t)
     {
-        this.LatentActions.push(i)
+        this.LatentActions.push(t)
     }
     RunLatentActions()
     {
-        for (const i of this.LatentActions) i();
+        for (const t of this.LatentActions) t();
         this.LatentActions.length = 0
     }
     GetLastFadeEnd()
@@ -192,9 +232,9 @@ class SequenceModel extends ModelBase_1.ModelBase
     {
         return 0 <= this.LastIndex && this.CurFinalPos.length > this.LastIndex ? this.CurFinalPos[this.LastIndex] : void 0
     }
-    GetFrameEvents(i)
+    GetFrameEvents(t)
     {
-        return this.FrameEvents.get(i)
+        return this.FrameEvents.get(t)
     }
     GetType()
     {
@@ -215,37 +255,37 @@ class SequenceModel extends ModelBase_1.ModelBase
     }
     get HasBindingEntity()
     {
-        for (const i of (0, ObjectUtils_1.ueArrayToArray)(this.SequenceData.绑定角色标签))
-            if (!i.op_Equality(SequenceDefine_1.HERO_TAG) && !i.toString().includes("Perform_NPC") && !FNameUtil_1.FNameUtil.IsEmpty(i)) return !0;
+        for (const t of (0, ObjectUtils_1.ueArrayToArray)(this.SequenceData.绑定角色标签))
+            if (!t.op_Equality(SequenceDefine_1.HERO_TAG) && !t.toString().includes("Perform_NPC") && !FNameUtil_1.FNameUtil.IsEmpty(t)) return !0;
         return !1
     }
     get ShouldDelayToNextFrame()
     {
-        var i = ControllerHolder_1.ControllerHolder.FlowController.GetFlowName();
-        return !(i && FlowLaunchResCheckHardCodingList_1.FlowLaunchResCheckHardCodingList.TempDisableNextFrameDelay.has(i) || !this.HasBindingEntity)
+        var t = ControllerHolder_1.ControllerHolder.FlowController.GetFlowName();
+        return !(t && FlowLaunchResCheckHardCodingList_1.FlowLaunchResCheckHardCodingList.TempDisableNextFrameDelay.has(t) || !this.HasBindingEntity)
     }
-    AddFinalPos(i)
+    AddFinalPos(t)
     {
-        var t;
-        i || this.CurFinalPos.push(i);
-        this.RelativeTransform ? (t = Transform_1.Transform.Create(), i.ComposeTransforms(this.RelativeTransform, t); this.CurFinalPos.push(t)) : this.CurFinalPos.push(i)
+        var i;
+        t || this.CurFinalPos.push(t);
+        this.RelativeTransform ? (i = Transform_1.Transform.Create(), t.ComposeTransforms(this.RelativeTransform, i); this.CurFinalPos.push(i)) : this.CurFinalPos.push(t)
     }
     GetPlayerBpClass()
     {
-        var i = 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? this.SequenceData.GeneratedData?.MalePlayerBP : this.SequenceData.GeneratedData?.FemalePlayerBP;
-        return i ? i.ToAssetPathName() : (ControllerHolder_1.ControllerHolder.FlowController.LogError("GeneratedDA不存在，联系演出刷DA"); 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? SequenceDefine_1.MALE_DEFAULT : SequenceDefine_1.FEMALE_DEFAULT)
+        var t = 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? this.SequenceData.GeneratedData?.MalePlayerBP : this.SequenceData.GeneratedData?.FemalePlayerBP;
+        return t ? t.ToAssetPathName() : (ControllerHolder_1.ControllerHolder.FlowController.LogError("GeneratedDA不存在，联系演出刷DA"); 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? SequenceDefine_1.MALE_DEFAULT : SequenceDefine_1.FEMALE_DEFAULT)
     }
     GetCurrentPlayPosition()
     {
         if (3 !== this.State) return 0;
-        let i = 0;
-        var t = this.CurLevelSeqActor?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value;
-        return void 0 !== t && (i += (t - this.CurStartFrame) / this.CurFrameRate), i += this.DurationOffset
+        let t = 0;
+        var i = this.CurLevelSeqActor?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value;
+        return void 0 !== i && (t += (i - this.CurStartFrame) / this.CurFrameRate), t += this.DurationOffset
     }
     GetCurKeyFrames()
     {
-        var i;
-        return this.SequenceData?.GeneratedData?.KeyFrames && this.SequenceData.GeneratedData.KeyFrames.IsValidIndex(this.SubSeqIndex) ? (i = this.SequenceData.GeneratedData.KeyFrames.Get(this.SubSeqIndex), (0, ObjectUtils_1.ueArrayToArray)(i.KeyFrames)) : []
+        var t;
+        return this.SequenceData?.GeneratedData?.KeyFrames && this.SequenceData.GeneratedData.KeyFrames.IsValidIndex(this.SubSeqIndex) ? (t = this.SequenceData.GeneratedData.KeyFrames.Get(this.SubSeqIndex), (0, ObjectUtils_1.ueArrayToArray)(t.KeyFrames)) : []
     }
 }
 exports.SequenceModel = SequenceModel;

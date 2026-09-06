@@ -15,9 +15,6 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
-InstanceDungeonController_1 = require("../../../InstanceDungeon/InstanceDungeonController");
-InstanceDungeonEntranceController_1 = require("../../../InstanceDungeon/InstanceDungeonEntranceController");
-ItemRewardController_1 = require("../../../ItemReward/ItemRewardController");
 ItemRewardDefine_1 = require("../../../ItemReward/ItemRewardDefine");
 ActivityControllerBase_1 = require("../../ActivityControllerBase");
 ActivityInstanceEntranceData_1 = require("../../View/InstanceEntrance/ActivityInstanceEntranceData");
@@ -28,9 +25,22 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
     constructor()
     {
         super(...arguments);
+        this.IfLeaveInstanceDungeonWhenMainViewClose = !1;
+        this.UVS = 0;
+        this.AVS = 0;
         this.fSn = () =>
         {
-            ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsFarmGoldInstanceDungeon() && FarmGoldController.RequestExitDungeon()
+            ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsFarmGoldInstanceDungeon() && this.RequestExitDungeon()
+        };
+        this.RequestSetDifficulty = (t, n, r) =>
+        {
+            var e = Protocol_1.Aki.Protocol.e0_.create();
+            e.w6n = t;
+            e.r6n = n;
+            e.z6n = r, Net_1.Net.Call(28967, e; e =>
+            {
+                e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17979), ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetInsDifficult(n, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshInstancedRecommendLevel)
+            })
         };
         this.Pwl = e =>
         {
@@ -40,7 +50,7 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
         this.xwl = e =>
         {
             var t = e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs;
-            n = (t && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16808),
+            n = (t && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21768),
             {
                 ButtonTextId: "ConfirmBox_217_ButtonText_0",
                 DescriptionTextId: void 0,
@@ -48,7 +58,7 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
                 IsClickedCloseView: !0,
                 OnClickedCallback: function ()
                 {
-                    InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
                 }
             });
             r = {
@@ -59,16 +69,32 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
                 IsClickedCloseView: !1,
                 OnClickedCallback: function ()
                 {
-                    InstanceDungeonController_1.InstanceDungeonController.SingleInstReChallengeRequest()
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonController.SingleInstReChallengeRequest()
                 }
             };
             o = {
+                ButtonTextId: "Activity_103300004_DungeonEndButton",
+                DescriptionTextId: void 0,
+                IsTimeDownCloseView: !1,
+                IsClickedCloseView: !0,
+                OnClickedCallback: () =>
+                {
+                    var e = this.GetCurrentActivityData();
+                    e ? (this.IfLeaveInstanceDungeonWhenMainViewClose = !0; this.AVS = this.UVS; e = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldMarkByActivityId(e.Id).EntranceId, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e)) : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+                }
+            };
+            a = {
                 TitleTextId: "FarmGoldCurrentPoint",
                 Record: e.iMs.toString(),
                 IsNewRecord: e.iMs >= e.rMs
             };
-            ItemRewardController_1.ItemRewardController.OpenExploreRewardView(t ? ItemRewardDefine_1.FARM_GOLD_FAIL : ItemRewardDefine_1.FARM_GOLD_SUCCESS, !t && e.tMs, void 0, t ? void 0 : o, void 0, t ? [n] : [n, r], void 0, void 0, void 0)
+            ControllerHolder_1.ControllerHolder.ItemRewardController.OpenExploreRewardView(t ? ItemRewardDefine_1.FARM_GOLD_FAIL : ItemRewardDefine_1.FARM_GOLD_SUCCESS, !t && e.tMs, void 0, t ? void 0 : a, void 0, t ? [n] : [r, o], void 0, void 0, void 0)
         }
+    }
+    get InitLevelIndex()
+    {
+        var e = this.AVS;
+        return this.AVS = 0, e
     }
     OnOpenView(e)
     {}
@@ -98,60 +124,59 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25447; this.Pwl), Net_1.Net.Register(16808; this.xwl)
+        Net_1.Net.Register(26870; this.Pwl), Net_1.Net.Register(21768; this.xwl)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25447), Net_1.Net.UnRegister(16808)
+        Net_1.Net.UnRegister(26870), Net_1.Net.UnRegister(21768)
     }
-    static RequestExitDungeon()
+    RequestExitDungeon()
     {
         var e = new Protocol_1.Aki.Protocol.u0_;
-        Net_1.Net.Call(27321, e; e =>
+        Net_1.Net.Call(29811, e; e =>
         {
-            e || InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
+            e || ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }
-    static RequestFarmGoldPoint(t, n)
+    RequestFarmGoldPoint(t, n)
     {
         var e;
-        n.length <= 0 || ((e = Protocol_1.Aki.Protocol.o_g.create()).w6n = t; e.BVn = n, Net_1.Net.Call(29810, e; e =>
+        n.length <= 0 || ((e = Protocol_1.Aki.Protocol.o_g.create()).w6n = t; e.BVn = n, Net_1.Net.Call(25310, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28751) : e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).AddFinishPointId(n), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; e.GetRewardPopUpViewData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25184) : e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).AddFinishPointId(n), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; e.GetRewardPopUpViewData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
         }))
     }
-    static RequestFarmGoldLevelPlay(t, n)
+    RequestFarmGoldLevelPlay(t, n)
     {
         var e;
-        n.length <= 0 || ((e = Protocol_1.Aki.Protocol.i_g.create()).w6n = t; e.Z1g = n, Net_1.Net.Call(29953, e; e =>
+        n.length <= 0 || ((e = Protocol_1.Aki.Protocol.i_g.create()).w6n = t; e.Z1g = n, Net_1.Net.Call(20085, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21675) : e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).FinishLevelReward(n), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; e.GetRewardPopUpViewData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20555) : e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).FinishLevelReward(n), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; e.GetRewardPopUpViewData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
         }))
     }
-    static async OpenDefaultFarmGoldView()
+    async OpenDefaultFarmGoldView()
     {
         for (const e of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap().values())
             if (e instanceof FarmGoldData_1.FarmGoldData) return this.OpenFarmGoldEntranceView(e.Id);
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "找不到FarmGold活动"), !1
     }
-    static async OpenFarmGoldEntranceView(e)
+    async OpenFarmGoldEntranceView(e)
     {
         e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id);
         const t = new CustomPromise_1.CustomPromise;
-        e = this.wwl(e);
-        return UiManager_1.UiManager.OpenView("ActivityInstanceEntranceView", e; e =>
+        return UiManager_1.UiManager.OpenView("FarmGoldInstanceEntranceView", e; e =>
         {
             t.SetResult(e)
         }), t.Promise
     }
-    static OpenTempFarmGoldEntranceView()
+    OpenTempFarmGoldEntranceView()
     {
         var e = this.Bwl();
         e = this.wwl(e);
         UiManager_1.UiManager.OpenView("ActivityInstanceEntranceView", e)
     }
-    static Bwl()
+    Bwl()
     {
         var e = new FarmGoldData_1.FarmGoldData;
         t = new Protocol_1.Aki.Protocol.fks;
@@ -168,7 +193,7 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
         }
         return e.Init(t), e.Phrase(t), e
     }
-    static wwl(n)
+    wwl(n)
     {
         var e = n.GetCurrentFullScore();
         e = ActivityInstanceEntranceData_1.ActivityEntrancePointData.Create(e, 0, "FarmGoldReward", n.Id; n.GetRewardViewData(), () => n.GetScoreDesc(), () =>
@@ -184,42 +209,42 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
         a = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldEntranceHelpId();
         r = ActivityInstanceEntranceData_1.ActivityEntranceCaptionItemData.Create(r, o, a);
         i = new Array;
-        _ = n.GetAllLevelData().length;
-        for (let e = 0; e < _; e++)
+        l = n.GetAllLevelData().length;
+        for (let e = 0; e < l; e++)
         {
-            var l = ActivityInstanceEntranceData_1.ActivityEntranceSelectItemBaseData.Create(e, e, void 0; e => n.GetLevelNameTextByIndex(e); e => n.GetLevelDescTextByIndex(e); e => n.GetLevelSubTitleTextByIndex(e); e => n.GetLevelLockStateByIndex(e); e => n.GetLevelInstanceDungeonIdByIndex(e); e => n.GetLevelUnlockTextByIndex(e); e => n.GetLevelFinishStateByIndex(e); e => n.GetLevelRecommendLevelByIndex(e); e => n.GetLevelDifficultIndexByIndex(e); e => n.GetLevelBgByIndex(e); e =>
+            var _ = ActivityInstanceEntranceData_1.ActivityEntranceSelectItemBaseData.Create(e, e, void 0; e => n.GetLevelNameTextByIndex(e); e => n.GetLevelDescTextByIndex(e); e => n.GetLevelSubTitleTextByIndex(e); e => n.GetLevelLockStateByIndex(e); e => n.GetLevelInstanceDungeonIdByIndex(e); e => n.GetLevelUnlockTextByIndex(e); e => n.GetLevelFinishStateByIndex(e); e => n.GetLevelRecommendLevelByIndex(e); e => n.GetLevelDifficultIndexByIndex(e); e => n.GetLevelBgByIndex(e); e =>
             {
                 n.GetLevelDataByIndex(e)?.SaveOpenState()
             }; e => n.GetLevelRedDotStateByIndex(e));
-            i.push(l)
+            i.push(_)
         }
-        const c = ActivityInstanceEntranceData_1.ActivityEntranceSelectItemData.Create(i);
-        s = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldAllDifficult();
-        var v = s.length;
+        const s = ActivityInstanceEntranceData_1.ActivityEntranceSelectItemData.Create(i);
+        c = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldAllDifficult();
+        var v = c.length;
         d = new Array;
         for (let e = 0; e < v; e++)
         {
             var m = ActivityInstanceEntranceData_1.ActivityEntranceDropDownContentData.Create(e; e =>
             {
-                e = s[e].Id;
+                e = c[e].Id;
                 return n.GetDifficultTogText(e)
             }; e =>
             {
-                e = s[e].Id;
+                e = c[e].Id;
                 return n.GetDifficultTitle(e)
             }; e =>
             {
-                e = s[e].Id;
+                e = c[e].Id;
                 return n.GetDifficultRecommendLevel(e)
             }, (e, t) =>
             {
-                t = s[t].Id;
+                t = c[t].Id;
                 e = e.GetActivityEntranceSelectItemData().GetCurrentSelectData().GetInstanceDungeonId();
                 this.RequestSetDifficulty(n.Id, e, t)
             });
             d.push(m)
         }
-        o = c.GetCurrentSelectData().GetInstanceDungeonId();
+        o = s.GetCurrentSelectData().GetInstanceDungeonId();
         a = n.GetLevelInfoByInstId(o);
         o = ActivityInstanceEntranceData_1.ActivityEntranceDropDownData.Create(d; a.GetSelectDifficultIndex());
         a = ActivityInstanceEntranceData_1.ActivityEntranceMonsterPreviewData.Create(e =>
@@ -236,13 +261,13 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
             e = n.GetLevelDataByIndex(e);
             UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e?.GetInstId())
         });
-        return ActivityInstanceEntranceData_1.ActivityInstanceEntranceData.Create(e, t, c, r, o, a, () =>
+        return ActivityInstanceEntranceData_1.ActivityInstanceEntranceData.Create(e, t, s, r, o, a, () =>
         {
-            var e = c.GetCurrentSelectData();
-            e && (e = n.GetLevelDataByIndex(e.GetSelectDataIndex())) && this.DUc(e)
+            var e = s.GetCurrentSelectData();
+            e && (e = n.GetLevelDataByIndex(e.GetSelectDataIndex())) && this.HandleDoubleConfirmSoloEnterDungeon(e)
         })
     }
-    static DUc(e)
+    HandleDoubleConfirmSoloEnterDungeon(e)
     {
         ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1;
         var t = e.GetInstId();
@@ -259,25 +284,23 @@ class FarmGoldController extends ActivityControllerBase_1.ActivityControllerBase
         }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
         this.UUc(e)
     }
-    static UUc(e)
+    UUc(e)
     {
+        this.UVS = e.GetIndex();
         var t = e.GetInstId();
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = t;
         FarmGoldData_1.FarmGoldData.CurrentSelectEntranceId = e.GetInstanceEntranceId();
-        ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = e.GetInstanceEntranceId(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow()
+        ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = e.GetInstanceEntranceId(), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.ContinueEntranceFlow()
     }
-    static CheckInFarmGold()
+    CheckInFarmGold()
     {
         return 25 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())?.InstSubType && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()
     }
-}(exports.FarmGoldController = FarmGoldController).RequestSetDifficulty = (t, n, r) =>
-{
-    var e = Protocol_1.Aki.Protocol.e0_.create();
-    e.w6n = t;
-    e.r6n = n;
-    e.z6n = r, Net_1.Net.Call(23325, e; e =>
+    GetCurrentActivityData()
     {
-        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27303), ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetInsDifficult(n, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshInstancedRecommendLevel)
-    })
-};
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_FarmGold);
+        if (0 !== e.length) return e[0]
+    }
+}
+exports.FarmGoldController = FarmGoldController;
 //# sourceMappingURL=FarmGoldController.js.map

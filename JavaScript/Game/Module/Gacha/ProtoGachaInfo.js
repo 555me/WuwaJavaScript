@@ -70,10 +70,10 @@ class ProtoGachaInfo
         this.GachaConsumes = t.WUs;
         this.UsePoolId = t.KUs;
         this.GachaAccumulateId = t.iIp;
-        this.GachaDiscountInfos = t.C30 ?? [];
-        this.OnlyViewDiscount = !!t.p30;
-        this.IsShowProgress = !!t.TX0;
-        var i = t.RX0 ??
+        this.GachaDiscountInfos = t.v30 ?? [];
+        this.OnlyViewDiscount = !!t.y30;
+        this.IsShowProgress = !!t.jX0;
+        var i = t.$X0 ??
         {};
         for (const o of Object.keys(i)) this.DiscountTagDetails.set(Number(o), i[o]);
         var s = t.QUs;

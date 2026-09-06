@@ -186,7 +186,7 @@ class GachaModel extends ModelBase_1.ModelBase
     {
         if (0 !== e.GachaDiscountInfos.length)
             for (const t of e.GachaDiscountInfos)
-                if (t.f30 < t.m30) return !1;
+                if (t.p30 < t.f30) return !1;
         return !0
     }
     GetEffectiveGachaButtons(e)
@@ -200,9 +200,9 @@ class GachaModel extends ModelBase_1.ModelBase
                 const c = h.$Us;
                 var a = h.HUs;
                 r = e.GachaDiscountInfos.find(e => e.$Us === c);
-                i = void 0 !== r && r.f30 < r.m30;
+                i = void 0 !== r && r.p30 < r.f30;
                 n = e.DiscountTagDetails.get(c);
-                i ? t.push(EffectiveGachaButtonInfo.MakeDiscount(c, r.g30, a, n)) : e.OnlyViewDiscount && !o || t.push(EffectiveGachaButtonInfo.MakePlain(c, a, void 0))
+                i ? t.push(EffectiveGachaButtonInfo.MakeDiscount(c, r.C30, a, n)) : e.OnlyViewDiscount && !o || t.push(EffectiveGachaButtonInfo.MakePlain(c, a, void 0))
             }
             var s = t.some(e => e.IsDiscount);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[卡池折扣] 计算抽卡按钮", ["卡池Id", e.Id], ["按钮数", t.length], ["存在折扣", s])

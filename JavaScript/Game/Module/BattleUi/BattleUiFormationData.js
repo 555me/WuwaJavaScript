@@ -76,7 +76,7 @@ class BattleUiFormationData
         if (t !== this.ORn)
         {
             this.FRn();
-            var o = (this.ORn = t).Entity.GetComponent(240);
+            var o = (this.ORn = t).Entity.GetComponent(243);
             let e = o?.FollowShooterConfig?.AimType;
             e = e || (followerMap.get(t.PbDataId) ?? 0);
             this.doh = e;

@@ -15,6 +15,7 @@ UiManager_1 = require("../../../../Ui/UiManager");
 PayShopViewData_1 = require("../../../PayShop/PayShopData/PayShopViewData");
 RoguelikeBlackFlowerItem_1 = require("../../../Roguelike/View/RoguelikeBlackFlowerItem");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -45,10 +46,13 @@ class ActivitySubViewRogue extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.DFe = () =>
         {
-            var i = this.ActivityBaseData.GetPreGuideQuestFinishState();
-            t = this.ActivityBaseData.GetRogueActivityState();
-            i || 0 !== t ? ActivityRogueController_1.ActivityRogueController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i));
-            this.ActivityBaseData.FunctionBtnRedDot = !1
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i = this.ActivityBaseData.GetPreGuideQuestFinishState();
+                t = this.ActivityBaseData.GetRogueActivityState();
+                i || 0 !== t ? ActivityRogueController_1.ActivityRogueController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i));
+                this.ActivityBaseData.FunctionBtnRedDot = !1
+            })
         }
     }
     OnRegisterComponent()

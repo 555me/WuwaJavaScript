@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.AiBehaviorTreeConfig = void 0;
+exports.AiBehaviorTreeConfig = exports.RawAiBehaviorTreeConfigData = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 Log_1 = require("../../../Core/Common/Log");
@@ -11,20 +11,31 @@ AiBehaviorTreeById_1 = require("../../../Core/Define/ConfigQuery/AiBehaviorTreeB
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 IGlobal_1 = require("../../../UniverseEditor/Interface/IGlobal");
 PublicUtil_1 = require("../../Common/PublicUtil");
+class RawAiBehaviorTreeConfigData
+{
+    constructor()
+    {
+        this.Id = 0;
+        this.Description = "";
+        this.BtPath = "";
+        this.BtType = ""
+    }
+}
+exports.RawAiBehaviorTreeConfigData = RawAiBehaviorTreeConfigData;
 class AiBehaviorTreeConfig extends ConfigBase_1.ConfigBase
 {
     constructor()
     {
         super(...arguments);
-        this.sPd = void 0
+        this.sPd = new Map
     }
     OnInit()
     {
-        return this.sPd = new Map, !0
+        return this.sPd?.clear(), !0
     }
     OnClear()
     {
-        return !(this.sPd = void 0)
+        return this.sPd?.clear(), !0
     }
     GetAiBehaviorTreeData(e)
     {
@@ -34,11 +45,19 @@ class AiBehaviorTreeConfig extends ConfigBase_1.ConfigBase
             {
                 var i = AiBehaviorTreeById_1.configAiBehaviorTreeById.GetConfig(e);
                 if (!i) return;
-                this.sPd.set(e, i)
+                this.sPd.set(e, AiBehaviorTreeConfig.wvS(i))
             }
         }
         else this.ver();
         return this.sPd.get(e)
+    }
+    static wvS(e)
+    {
+        var i = new RawAiBehaviorTreeConfigData;
+        return i.Id = e.Id;
+        i.Description = e.Description ?? "";
+        i.BtPath = e.BtPath ?? "";
+        i.BtType = e.BtType ?? "", i
     }
     ver()
     {

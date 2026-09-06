@@ -21,8 +21,9 @@ InputDistributeDefine_1 = require("../../Ui/InputDistribute/InputDistributeDefin
 UiManager_1 = require("../../Ui/UiManager");
 UiModel_1 = require("../../Ui/UiModel");
 ActivityDirectTrainHelper_1 = require("../Activity/ActivityContent/DirectTrain/ActivityDirectTrainHelper");
+MoonChasingMainViewModel_1 = require("../Activity/ActivityContent/MoonChasing/Main/MoonChasingMainViewModel");
 ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder");
-EditFormationController_1 = require("../EditFormation/EditFormationController");
+FormationController_1 = require("../Formation/Controller/FormationController");
 HonamiStoryController_1 = require("../HonamiStory/HonamiStoryController");
 InfrastructureController_1 = require("../Infrastructure/InfrastructureController");
 MailBindController_1 = require("../MailBind/MailBindController");
@@ -40,7 +41,7 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
         this.K9t.set(10018, FunctionController.z9t);
         this.K9t.set(10015, FunctionController.Fut);
         this.K9t.set(10019, FunctionController.Z9t);
-        this.K9t.set(10007, EditFormationController_1.EditFormationController.OpenEditFormationView);
+        this.K9t.set(10007, FormationController_1.FormationController.OpenFormationView);
         this.K9t.set(10011, FunctionController.t7t);
         this.K9t.set(10010, FunctionController.i7t);
         this.K9t.set(10009, FunctionController.o7t);
@@ -71,7 +72,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
         this.K9t.set(10150, FunctionController.L7C);
         this.K9t.set(10133, FunctionController.KPf);
         this.K9t.set(10156, FunctionController.CI0);
-        this.K9t.set(10140, FunctionController.Tsv), !0
+        this.K9t.set(10140, FunctionController.Flv);
+        this.K9t.set(10159, FunctionController.GLy), !0
     }
     static InitFunctionOpenViewLimit()
     {
@@ -110,8 +112,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     static async E7t(o)
     {
         var n = Protocol_1.Aki.Protocol.Krs.create();
-        n = (n.d6n = o, await Net_1.Net.CallAsync(19988, n));
-        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 17870), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
+        n = (n.d6n = o, await Net_1.Net.CallAsync(15710, n));
+        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 21886), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
     }
     static M7t()
     {
@@ -133,17 +135,17 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25723; o =>
+        Net_1.Net.Register(23390; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.SetFunctionOpenInfo(o)
-        }), Net_1.Net.Register(20905; o =>
+        }), Net_1.Net.Register(16322; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.UpdateFunctionOpenInfo(o), FunctionController.TryOpenFunctionOpenView()
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25723), Net_1.Net.UnRegister(20905)
+        Net_1.Net.UnRegister(23390), Net_1.Net.UnRegister(16322)
     }
     static async mXa()
     {
@@ -335,8 +337,13 @@ FunctionController.CI0 = () =>
 {
     ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
 };
-FunctionController.Tsv = () =>
+FunctionController.Flv = () =>
 {
     UiManager_1.UiManager.OpenView("FeedbackRewardMainView")
+};
+FunctionController.GLy = () =>
+{
+    var o = new MoonChasingMainViewModel_1.MoonChasingMainViewModel;
+    ControllerHolder_1.ControllerHolder.MoonChasingController.OpenMainView(o)
 };
 //# sourceMappingURL=FunctionController.js.map

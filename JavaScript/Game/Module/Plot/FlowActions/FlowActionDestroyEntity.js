@@ -40,7 +40,7 @@ class FlowActionDestroyEntity extends FlowActionServerAction_1.FlowActionServerA
                 if (r)
                 {
                     var n = r.Entity.GetComponent(0).GetPbEntityInitData();
-                    l = r.Entity.GetComponent(148);
+                    l = r.Entity.GetComponent(150);
                     let e = !1;
                     n && (n = (0, IComponent_1.getComponent)(n?.ComponentsData, "SceneItemLifeCycleComponent"); e = Boolean(l && n?.DestroyStageConfig.PerformDuration)), e ? (i.set(s, l.StateTagId), LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(s), l.HandleDestroyState()) : ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !1, "FlowActionDestroyEntity.OnEntityReady")
                 }

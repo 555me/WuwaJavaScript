@@ -58,6 +58,7 @@ class BulletActionInfoDestroyBullet extends BulletActionInfoBase
     Clear()
     {
         this.SummonChild = !1;
+        this.DestroyEffectImmediately = !1;
         this.DestroyReason = void 0
     }
 }

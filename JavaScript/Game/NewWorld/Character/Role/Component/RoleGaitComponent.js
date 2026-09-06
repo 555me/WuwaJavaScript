@@ -65,7 +65,7 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
     }
     static get Dependencies()
     {
-        return [3, 193]
+        return [3, 196]
     }
     OnInitData()
     {
@@ -74,11 +74,11 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.Gce = this.Entity.CheckGetComponent(193);
-        this.HBr = this.Entity.CheckGetComponent(190);
-        this.Xte = this.Entity.CheckGetComponent(222);
+        this.Gce = this.Entity.CheckGetComponent(196);
+        this.HBr = this.Entity.CheckGetComponent(193);
+        this.Xte = this.Entity.CheckGetComponent(225);
         this.Nce = this.Entity.CheckGetComponent(70);
-        this.$zo = this.Entity.CheckGetComponent(189), RoleGaitStatic_1.RoleGaitStatic.Init();
+        this.$zo = this.Entity.CheckGetComponent(192), RoleGaitStatic_1.RoleGaitStatic.Init();
         this.InitRoleForbidMovementHelper(), !0
     }
     InitRoleForbidMovementHelper()
@@ -86,7 +86,7 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
         this.RoleGaitUnEnableState.set(2, new Set);
         this.RoleGaitUnEnableState.set(1, new Set);
         this.RoleGaitUnEnableState.set(3, new Set);
-        this.RoleForbidMovementHelper.TagComp = this.Entity.CheckGetComponent(222);
+        this.RoleForbidMovementHelper.TagComp = this.Entity.CheckGetComponent(225);
         this.RoleForbidMovementHelper.CreateTagHandler(-63548288, 1; this.Xin);
         this.RoleForbidMovementHelper.CreateTagHandler(229513169, 1; this.Yin);
         this.RoleForbidMovementHelper.CreateTagHandler(930178923, 0; this.Jin);
@@ -229,6 +229,6 @@ this.Entity.Id], ["enable", t]);
         this.UXp = t
     }
 };
-RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(105)], RoleGaitComponent);
+RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(106)], RoleGaitComponent);
 exports.RoleGaitComponent = RoleGaitComponent;
 //# sourceMappingURL=RoleGaitComponent.js.map

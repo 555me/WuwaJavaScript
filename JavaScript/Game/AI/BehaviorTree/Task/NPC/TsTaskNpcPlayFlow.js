@@ -51,7 +51,7 @@ class TsTaskNpcPlayFlow extends TsTaskAbortImmediatelyBase_1.default
     }
     ReceiveExecuteAI(t, i)
     {
-        this.InitTsVariables(), t instanceof TsAiController_1.default && this.TsFlowListName && this.TsFlowSubTitle && (t = t.AiController.CharActorComp) ? (this.Reset(); this.HeadInfoComp = t.Entity.GetComponent(90); this.AnimComp = t.Entity.GetComponent(192); this.PerformComp = t.Entity.GetComponent(52); this.HandlePlayFlow() ? this.HandleFlowAction(0) : this.Finish(!1)) : this.FinishExecute(!1)
+        this.InitTsVariables(), t instanceof TsAiController_1.default && this.TsFlowListName && this.TsFlowSubTitle && (t = t.AiController.CharActorComp) ? (this.Reset(); this.HeadInfoComp = t.Entity.GetComponent(90); this.AnimComp = t.Entity.GetComponent(195); this.PerformComp = t.Entity.GetComponent(52); this.HandlePlayFlow() ? this.HandleFlowAction(0) : this.Finish(!1)) : this.FinishExecute(!1)
     }
     ReceiveTickAI(t, i, s)
     {

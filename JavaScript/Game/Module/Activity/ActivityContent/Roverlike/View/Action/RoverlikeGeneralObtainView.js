@@ -64,7 +64,7 @@ class RoverlikeGeneralObtainView extends RoverlikeActionViewBase_1.RoverlikeActi
     constructor()
     {
         super(...arguments);
-        this.ERv = void 0;
+        this._Uv = void 0;
         this.Scg = [];
         this.pFe = () =>
         {
@@ -83,15 +83,15 @@ this.pFe]]
 this.GetItem(3)], [2;
 this.GetItem(4)], [1;
 this.GetItem(5)]]);
-        this.ERv = new MultiTemplateComponent_1.MultiTemplateComponent(this.GetItem(2), e);
+        this._Uv = new MultiTemplateComponent_1.MultiTemplateComponent(this.GetItem(2), e);
         this.RefreshObtainList(!1)
     }
-    qiv(e)
+    Knv(e)
     {
         var t = [];
         for (const a of e) switch (a.Type)
         {
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainBless:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainBless:
                 var r = {
                     BlessId: a.ConfigId,
                     IncId: a.IncId,
@@ -100,7 +100,7 @@ this.GetItem(5)]]);
                 i = new AttributeGridData;
                 i.Data = r, t.push(i);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance:
                 r = {
                     ConfigId: a.ConfigId,
                     IncId: a.IncId,
@@ -109,7 +109,7 @@ this.GetItem(5)]]);
                 i = new ReinforcementGridData;
                 i.Data = r, t.push(i);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem:
                 var o = {
                     ConfigId: a.ConfigId,
                     IncId: a.IncId,
@@ -126,13 +126,13 @@ this.GetItem(5)]]);
     RefreshObtainList(e = !0)
     {
         var t = ModelManager_1.ModelManager.RoverlikeModel.ActionData.PopObtainParam();
-        t ? (this.Scg.length = 0; this.Scg.push(...this.qiv(t.Entries)); this.Smu(t.IsLose); this.ERv?.RefreshByData(this.Scg, !0); this.D8v(t.IsLose); this.mGe(t.IsLose, t.Entries), e ? this.yty(t.IsLose) : this.UiViewSequence.StartSequenceName = t.IsLose ? "StartLose" : "StartGet") : this.CloseMe()
+        t ? (this.Scg.length = 0; this.Scg.push(...this.Knv(t.Entries)); this.Smu(t.IsLose); this._Uv?.RefreshByData(this.Scg, !0); this.Ary(t.IsLose); this.mGe(t.IsLose, t.Entries), e ? this.kIy(t.IsLose) : this.UiViewSequence.StartSequenceName = t.IsLose ? "StartLose" : "StartGet") : this.CloseMe()
     }
-    yty(e)
+    kIy(e)
     {
         this.PlayOrReplaySequence(e ? "Lose" : "Get")
     }
-    D8v(e)
+    Ary(e)
     {
         var t = this.GetTexture(6);
         t = (t.SetChangeColor(e, t.changeColor); this.GetSprite(7));
@@ -146,20 +146,20 @@ this.GetItem(5)]]);
         let r = "";
         switch (t[0].Type)
         {
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainBless:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainBless:
                 r = e ? "RoverRogue_HintLoseBlessing" : "RoverRogue_HintGetBlessing";
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance:
                 r = e ? "RoverRogue_HintLoseHint" : "RoverRogue_HintGetHint";
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem:
                 r = e ? "RoverRogue_HintLoseItem" : "RoverRogue_HintGetItem"
         }
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r)
     }
     Smu(e)
     {
-        var t = this.ERv?.GetUiAnimController();
+        var t = this._Uv?.GetUiAnimController();
         t && (t.AnimName = e ? "Start2" : "Start"; t.PlayFromIndex = 0)
     }
 }

@@ -75,7 +75,7 @@ this.RZt.Id]), !1)
     xZt()
     {
         var i;
-        return this.OQt ? this.OQt.GetRootItem() && this.OQt.GetActive() ? (i = this.PZt, !!this.Eqv() || !(!this.Rwm() && (this.fvm(i.GuideMarkName, i.GuideMarkNameForShow) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[GuideMark]"), 0) : this.gvm(i.ExtraParam) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[ExtraParam]"), 0) : !this.Cvm(i.HookName, i.HookNameForShow) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[HookName]"), 0)))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} 依附界面还没打开, 打开后再来`), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} AttachedUiComponentAction为空`), !1)
+        return this.OQt ? this.OQt.GetRootItem() && this.OQt.GetActive() ? (i = this.PZt, !!this.d$v() || !(!this.Rwm() && (this.fvm(i.GuideMarkName, i.GuideMarkNameForShow) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[GuideMark]"), 0) : this.gvm(i.ExtraParam) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[ExtraParam]"), 0) : !this.Cvm(i.HookName, i.HookNameForShow) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[HookName]"), 0)))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} 依附界面还没打开, 打开后再来`), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} AttachedUiComponentAction为空`), !1)
     }
     Rwm()
     {
@@ -128,7 +128,7 @@ this.UZt], ["引导组id", t.OwnerGroup.Id], ["聚焦引导Id", t.Id], ["出错�
 this.AZt], ["引导应该依附的界面";
 this.UZt], ["引导组id", t.OwnerGroup.Id], ["聚焦引导Id", t.Id], ["出错的挂点名称", i]), !1)
     }
-    Eqv()
+    d$v()
     {
         var i;
         return !!GuideTestUtil_1.GuideTestUtil.CheckIsGmTest(this.PZt) && ((i = GuideTestUtil_1.GuideTestUtil.GuideTestParams).HookName ? (GuideTestUtil_1.GuideTestUtil.Debug("聚焦引导GM测试模式, 通过HookName挂点:" + i.HookName); this.Cvm(i.HookName, i.HookNameForShow)) : i.MarkName ? (GuideTestUtil_1.GuideTestUtil.Debug("聚焦引导GM测试模式, 通过GuideMarkName挂点:" + i.MarkName); this.fvm(i.MarkName, i.MarkNameForShow)) : !!(i.ExtraParams && 0 < i.ExtraParams.length) && (GuideTestUtil_1.GuideTestUtil.Debug("聚焦引导GM测试模式, 通过ExtraParam挂点:" + i.ExtraParams.join(",")); this.gvm(i.ExtraParams)))

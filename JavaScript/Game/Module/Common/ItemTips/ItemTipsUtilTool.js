@@ -68,6 +68,6 @@ ItemTipsComponentUtilTool.UDl = {
     10: "ItemTipsComponent",
     11: "PinballTipsItem"
 };
-ItemTipsComponentUtilTool.fxt = new Map([[3, 2], [2, 1], [1, 3], [6, 5], [13, 7], [17, 8], [24, 9], [11, 10], [30, 11], [29, 11]]);
+ItemTipsComponentUtilTool.fxt = new Map([[3, 2], [2, 1], [1, 3], [6, 5], [13, 7], [17, 8], [26, 9], [11, 10], [32, 11], [31, 11]]);
 ItemTipsComponentUtilTool.OXs = new Map([[ItemDefines_1.EItemId.OverPower, 4]]);
 //# sourceMappingURL=ItemTipsUtilTool.js.map

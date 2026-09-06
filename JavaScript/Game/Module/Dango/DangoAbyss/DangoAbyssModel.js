@@ -158,19 +158,19 @@ class DangoAbyssModel extends ModelBase_1.ModelBase
     }
     CheckInAbyssEditFormationState()
     {
-        var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
+        var e = ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig();
         return !!e && 33 === e.InstSubType
     }
     CheckAllDangoReady()
     {
-        var t = ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData;
+        var t = ModelManager_1.ModelManager.BattleTeamModel.GetAllSlots();
         r = t.length;
         for (let e = 0; e < r; e++)
         {
-            var a = t[e].GetRoleData?.PlayerId;
+            var a = t[e].RoleData?.PlayerId;
             if (0 !== a && void 0 !== a && a === ModelManager_1.ModelManager.PlayerInfoModel.GetId())
             {
-                var n = t[e].GetRoleConfigId;
+                var n = t[e].RoleConfigId;
                 a = this.GetRoleOwnerData(a, n);
                 if (!(a && 0 < a.DangoId)) return !1
             }
@@ -405,7 +405,7 @@ class DangoAbyssModel extends ModelBase_1.ModelBase
     }
     Id1(t, r)
     {
-        var a = ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData;
+        var a = ModelManager_1.ModelManager.BattleTeamModel.GetAllSlots();
         if (r.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId())
         {
             var n = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(r.DangoId);
@@ -413,7 +413,7 @@ class DangoAbyssModel extends ModelBase_1.ModelBase
             {
                 let e = !1;
                 for (const o of a)
-                    if (o.GetRoleConfigId === t)
+                    if (o.RoleConfigId === t)
                     {
                         e = !0;
                         break

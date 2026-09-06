@@ -98,7 +98,7 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
                 case IQuest_1.EQuestScheduleType.EntityHP:
                     var i;
                     s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId);
-                    s && (s = s.Entity.GetComponent(187)) && (i = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life); s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n); r = Math.floor(i / s * ONE_HUNDRED))
+                    s && (s = s.Entity.GetComponent(190)) && (i = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life); s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n); r = Math.floor(i / s * ONE_HUNDRED))
             }
         }
         return r
@@ -167,7 +167,7 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
                     }
                     case IQuest_1.EQuestScheduleType.ProgressValue:
                         var c = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.TargetProgressEntity);
-                        c ? (l = c.Entity.GetComponent(144); i = l ? (n = l.GetProgressData()?.CurrentValue ?? 0; l = 0 === (c = l.GetProgressData()?.MaxValue ?? 0) ? 0 : Math.round(n / c * 100); c = Math.round(n), (i = (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r)).replace("{percent}", l + "%")).replace("{real_progress}", "" + c)) : "") : i = "";
+                        c ? (l = c.Entity.GetComponent(146); i = l ? (n = l.GetProgressData()?.CurrentValue ?? 0; l = 0 === (c = l.GetProgressData()?.MaxValue ?? 0) ? 0 : Math.round(n / c * 100); c = Math.round(n), (i = (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r)).replace("{percent}", l + "%")).replace("{real_progress}", "" + c)) : "") : i = "";
                         break;
                     case IQuest_1.EQuestScheduleType.DistanceValue:
                         n = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();

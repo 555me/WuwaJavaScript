@@ -124,13 +124,13 @@ this.JDp(e)], Promise.all(e).finally(() =>
     async nYi()
     {
         var e;
-        this.eYi && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, "FlowActionSetPlotMode_WaitFadeIn", void 0 !== this.eYi?.Ease?.Duration ? this.eYi.Ease.Duration : DEFAULT_FADE_DURATION; this.eYi.ScreenType); e = {
+        this.eYi && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0; e = {
             ActionInfo:
             {
                 Name: "FadeInScreen",
                 Params: this.eYi
             }
-        }; this.RecordAction(e))
+        }; this.eYi.FadeBackground ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, ControllerHolder_1.ControllerHolder.FadeBackgroundController.OpenFadeBackground(this.eYi.FadeBackground)) : await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, "FlowActionSetPlotMode_WaitFadeIn", void 0 !== this.eYi?.Ease?.Duration ? this.eYi.Ease.Duration : DEFAULT_FADE_DURATION; this.eYi.ScreenType); this.RecordAction(e))
     }
     async rYi()
     {

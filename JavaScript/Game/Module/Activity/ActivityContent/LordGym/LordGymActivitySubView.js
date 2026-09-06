@@ -11,6 +11,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 LordGymDefine_1 = require("../../../LordGym/LordGymDefine");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 LordGymBossCard_1 = require("./LordGymBossCard");
@@ -24,8 +25,11 @@ class LordGymActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.BossCard = void 0;
         this.tWt = () =>
         {
-            this.ActivityBaseData.ReadRedDot();
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200172_Text") : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD_ENTRANCE_ID) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.ActivityBaseData.ReadRedDot();
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200172_Text") : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD_ENTRANCE_ID) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            })
         }
     }
     OnRegisterComponent()

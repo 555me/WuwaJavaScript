@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.BusinessMainView = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../../../../../Core/Common/CustomPromise");
+Log_1 = require("../../../../../../../Core/Common/Log");
 EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
@@ -95,11 +96,10 @@ class BusinessMainView extends UiViewBase_1.UiViewBase
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(2));
         this.CaptionItem.SetCloseCallBack(this.aOn.BackToLastState);
         this.CaptionItem.SetHelpCallBack(this.aOn.OpenHelpView);
-        var e = ConfigManager_1.ConfigManager.BusinessConfig.GetPowerItemId();
-        t = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId();
-        i = ConfigManager_1.ConfigManager.BusinessConfig.GetWishItemId();
+        var e = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId();
+        t = ConfigManager_1.ConfigManager.BusinessConfig.GetWishItemId();
         await Promise.all([this.CaptionItem.SetTitleIconByResourceId("SP_ChasingMoonIcon3");
-this.CaptionItem.SetCurrencyItemList([e, t, i])])
+this.CaptionItem.SetCurrencyItemList([e, t])])
     }
     async MJs(e)
     {
@@ -186,8 +186,8 @@ this.Fpa()]);
     }
     async Npa(e)
     {
-        e = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetDelegationData(e);
-        this.Details.SetDelegationData(e), await this.Details.ShowAsync()
+        var t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetDelegationData(e);
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 59, "BusinessMainView ShowDelegation 无效委托Id", ["delegateId", e]) : (this.Details.SetDelegationData(t), await this.Details.ShowAsync())
     }
     dsa()
     {

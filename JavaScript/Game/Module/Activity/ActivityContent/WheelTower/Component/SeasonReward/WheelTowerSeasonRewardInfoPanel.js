@@ -23,12 +23,12 @@ class WheelTowerSeasonRewardInfoPanel extends UiPanelBase_1.UiPanelBase
         this.jEC = void 0;
         this.qsi = void 0;
         this.Yep = 0;
-        this.jav = 0;
+        this.H_v = 0;
         this.Kei = 0;
         this.B5e = () =>
         {
             var e;
-            this.qsi && (0 < this.Yep ? (this.NPv(0, 0; this.Yep), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(this.Yep)) : 0 < this.jav ? (this.NPv(0, 0; this.jav), WeaponSkinController_1.WeaponSkinController.OpenWeaponSkinShowView([this.jav])) : (e = this.qsi[0].ItemId; this.NPv(0, e, 0), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)))
+            this.qsi && (0 < this.Yep ? (this.KOv(0, 0; this.Yep), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(this.Yep)) : 0 < this.H_v ? (this.KOv(0, 0; this.H_v), WeaponSkinController_1.WeaponSkinController.OpenWeaponSkinShowView([this.H_v])) : (e = this.qsi[0].ItemId; this.KOv(0, e, 0), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)))
         };
         this.qLn = () =>
         {
@@ -69,12 +69,12 @@ this.GLn]]
     bl(e)
     {
         var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId)[0];
-        t = (this.jEC.Refresh(t, e.PreviewIcon); this.qsi = t; this.Yep = e.MotorPreviewId; this.jav = e.WeaponPreviewId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t[0].ItemId));
+        t = (this.jEC.Refresh(t, e.PreviewIcon); this.qsi = t; this.Yep = e.MotorPreviewId; this.H_v = e.WeaponPreviewId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t[0].ItemId));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WheelTower_SeasonScore_TotalScoreGet", e.Score);
         this.GetButton(3).RootUIComp.SetUIActive(0 < this.Kei);
         this.GetButton(4).RootUIComp.SetUIActive(this.Kei < this.ypt.length - 1)
     }
-    NPv(e = 0; t = 0; i = 0)
+    KOv(e = 0; t = 0; i = 0)
     {
         var s = new LogReportDefine_1.NewTowerRewardPreviewEvent;
         s.i_goods_id = e;

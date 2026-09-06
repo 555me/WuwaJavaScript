@@ -159,11 +159,11 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
                 ShareId: 1
-            })) : this.DJ0())
+            })) : this.rtv())
         };
         this.Bnu = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 97, "洛瑟菈拍照 结束", ["";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 98, "洛瑟菈拍照 结束", ["";
 this.KYp]);
             this.xOi = TimerSystem_1.TimerSystem.Delay(() =>
             {
@@ -248,7 +248,7 @@ this.jQi]]
     tzp(t)
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        e?.Valid && e.GetComponent(129)?.SetLodBias(t)
+        e?.Valid && e.GetComponent(131)?.SetLodBias(t)
     }
     OnAddEventListener()
     {
@@ -331,7 +331,7 @@ this.jQi]]
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShouldSaveCaptureCollectFlag, t);
         this.WYp = t
     }
-    async DJ0()
+    async rtv()
     {
         AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_shot"), await this.TweenAnimPlayer.PlayTweenAnimAsync(12);
         this.IsDestroyOrDestroying || this.fc0()
@@ -364,7 +364,7 @@ this.jQi]]
     $Yp(t)
     {
         this.KYp = t;
-        this.HYp && (this.GetItem(10).SetUIActive(this.KYp); this.GetItem(11).SetUIActive(!this.KYp); this.HYp.PostProcessMI?.SetScalarParameterValue(this.zYp, t ? this.JYp : 0); this.HYp.IsTickEnd = !1; this.HYp.UseScreenUV = t; this.HYp.SwitchScreenUV(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 97, "洛瑟菈拍照 fx", ["", t])
+        this.HYp && (this.GetItem(10).SetUIActive(this.KYp); this.GetItem(11).SetUIActive(!this.KYp); this.HYp.PostProcessMI?.SetScalarParameterValue(this.zYp, t ? this.JYp : 0); this.HYp.IsTickEnd = !1; this.HYp.UseScreenUV = t; this.HYp.SwitchScreenUV(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 98, "洛瑟菈拍照 fx", ["", t])
     }
     QYp()
     {

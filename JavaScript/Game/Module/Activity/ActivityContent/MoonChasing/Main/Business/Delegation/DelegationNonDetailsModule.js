@@ -51,7 +51,6 @@ class DelegationNonDetailsModule extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.FirstCost = void 0;
         this.SecondCurrency = void 0;
         this.Data = void 0;
         this.StarLayout = void 0;
@@ -71,10 +70,9 @@ this.xke]]
     }
     async OnBeforeStartAsync()
     {
-        this.FirstCost = new CostItem;
         this.SecondCurrency = new CostItem;
-        this.StarLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5); this.vke; this.GetItem(6).GetOwner()), await Promise.all([this.FirstCost.CreateThenShowByActorAsync(this.GetItem(9).GetOwner());
-this.SecondCurrency.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())])
+        this.StarLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5); this.vke; this.GetItem(6).GetOwner());
+        this.GetItem(9).SetUIActive(!1), await Promise.all([this.SecondCurrency.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())])
     }
     wke()
     {
@@ -88,10 +86,8 @@ this.SecondCurrency.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())])
     }
     Owa()
     {
-        var t = this.Data.GetConsumeList();
-        i = t[0];
-        i = (this.FirstCost.UpdateItem(i.ItemId, i.Count), t[1]);
-        this.SecondCurrency.UpdateItem(i.ItemId, i.Count)
+        var t = this.Data.GetConsumeList()[1];
+        this.SecondCurrency.UpdateItem(t.ItemId, t.Count)
     }
     mGe()
     {

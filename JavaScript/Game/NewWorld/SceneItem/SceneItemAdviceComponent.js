@@ -36,7 +36,7 @@ let SceneItemAdviceComponent = class SceneItemAdviceComponent extends EntityComp
     }
     OnActivate()
     {
-        var t = this.Entity.GetComponent(214);
+        var t = this.Entity.GetComponent(217);
         if (t && t.GetInteractController())
         {
             t = this.Entity.GetComponent(0);
@@ -45,10 +45,10 @@ let SceneItemAdviceComponent = class SceneItemAdviceComponent extends EntityComp
                 t = t.GetAdviceInfo();
                 if (t)
                 {
-                    var i = this.Entity.GetComponent(132);
+                    var i = this.Entity.GetComponent(134);
                     if (i)
                     {
-                        this.Xte = this.Entity.GetComponent(213);
+                        this.Xte = this.Entity.GetComponent(216);
                         let e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceInteractText();
                         e = e.replace("{PlayerName}"; t.GetPlayerName());
                         i.PawnName = e
@@ -71,6 +71,6 @@ let SceneItemAdviceComponent = class SceneItemAdviceComponent extends EntityComp
         return this.jm(), !0
     }
 };
-SceneItemAdviceComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(158)], SceneItemAdviceComponent);
+SceneItemAdviceComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(160)], SceneItemAdviceComponent);
 exports.SceneItemAdviceComponent = SceneItemAdviceComponent;
 //# sourceMappingURL=SceneItemAdviceComponent.js.map

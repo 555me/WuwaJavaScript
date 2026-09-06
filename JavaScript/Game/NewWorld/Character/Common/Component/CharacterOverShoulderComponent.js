@@ -51,7 +51,7 @@ class OverShoulderModeConfig
     }
     TryAddOrRemoveTags(t; e = !0)
     {
-        var i = t.GetComponent(222);
+        var i = t.GetComponent(225);
         if (i)
             if (e)
                 for (const r of this.TagList) i.AddTag(r);
@@ -82,15 +82,15 @@ let CharacterOverShoulderComponent = class CharacterOverShoulderComponent extend
     }
     static get Dependencies()
     {
-        return [3, 70, 222]
+        return [3, 70, 225]
     }
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(3);
         this.InputComp = this.Entity.GetComponent(70);
-        this.StateComp = this.Entity.GetComponent(190);
-        this.TagComp = this.Entity.GetComponent(222);
-        this.GaitComp = this.Entity.GetComponent(105);
+        this.StateComp = this.Entity.GetComponent(193);
+        this.TagComp = this.Entity.GetComponent(225);
+        this.GaitComp = this.Entity.GetComponent(106);
         this.upC(), !0
     }
     OnEnd()
@@ -115,7 +115,7 @@ let CharacterOverShoulderComponent = class CharacterOverShoulderComponent extend
     Rsp()
     {
         this.Tsp && this.Lsp();
-        this.Tsp = ControllerHolder_1.ControllerHolder.InputController.CreateInputLayer(12);
+        this.Tsp = ControllerHolder_1.ControllerHolder.InputController.CreateInputLayer(13);
         this.Tsp.Init(this.Entity), ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(this.Entity.Id; this.Tsp)
     }
     Lsp()
@@ -144,6 +144,6 @@ this.Entity.Id]); this.hpC.TryAddOrRemoveTags(this.Entity, !0); this.Rsp(); this
 this.Entity.Id]); this.hpC?.TryAddOrRemoveTags(this.Entity, !1); this.StateComp?.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection); this.Entity?.GetComponent(50)?.SetLockedRotation(!1); this.Lsp(); this.InputComp?.EnableOverShoulderMode(void 0); this.GaitComp?.EnableSprintStop(!0))
     }
 };
-CharacterOverShoulderComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(368)], CharacterOverShoulderComponent);
+CharacterOverShoulderComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(372)], CharacterOverShoulderComponent);
 exports.CharacterOverShoulderComponent = CharacterOverShoulderComponent;
 //# sourceMappingURL=CharacterOverShoulderComponent.js.map

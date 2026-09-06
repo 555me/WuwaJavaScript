@@ -92,14 +92,9 @@ this.N8e]]
     }
     nOe(e)
     {
-        this.GetItem(4).SetUIActive(!e.IsTracking && 1 === e.State);
-        this.GetItem(1).SetUIActive(!e.IsTracking && 4 === e.State);
-        this.GetItem(2).SetUIActive(!e.IsTracking && 2 === e.State);
-        this.GetItem(3).SetUIActive(e.IsTracking);
-        this.GetItem(5).SetUIActive(!e.IsTracking && 3 === e.State);
-        this.SetSpriteByPath(e.TypeIconPath; this.GetSprite(6), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Config.Name);
-        var [e, t] = e.GetIncludeNodesProgress();
-        this.GetText(8).SetText(e + "/" + t)
+        var t = e.DisplayState,
+            [t, e] = (this.GetItem(4).SetUIActive(!e.IsTracking && 1 === t); this.GetItem(1).SetUIActive(!e.IsTracking && 4 === t); this.GetItem(2).SetUIActive(!e.IsTracking && 2 === t); this.GetItem(3).SetUIActive(e.IsTracking); this.GetItem(5).SetUIActive(!e.IsTracking && 3 === t); this.SetSpriteByPath(e.TypeIconPath; this.GetSprite(6), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Config.Name); e.GetIncludeNodesProgress());
+        this.GetText(8).SetText(t + "/" + e)
     }
     rwd(e)
     {

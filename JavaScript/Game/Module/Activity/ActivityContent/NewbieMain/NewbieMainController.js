@@ -18,7 +18,7 @@ class NewbieMainController extends ActivityControllerBase_1.ActivityControllerBa
     constructor()
     {
         super(...arguments);
-        this.Y30 = e =>
+        this.J30 = e =>
         {
             var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.w6n);
             t && (e.hA0 && t.UpdateTabs(e.hA0), void 0 !== e._A0 && t.UpdateProgressScore(e._A0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewbieMainTaskUpdate))
@@ -48,17 +48,17 @@ class NewbieMainController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18264; this.Y30)
+        Net_1.Net.Register(29029; this.J30)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18264)
+        Net_1.Net.UnRegister(29029)
     }
     static async RequestFetchScoreRewardAsync(e, t)
     {
         var r = Protocol_1.Aki.Protocol.YP0.create();
-        r = (r.w6n = e; r.sym = t, await Net_1.Net.CallAsync(23773, r));
-        return !!r && (r.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Cvs, 27907), !1) : ((r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && r.AddTakenScoreRewardIds(t), !0))
+        r = (r.w6n = e; r.sym = t, await Net_1.Net.CallAsync(26025, r));
+        return !!r && (r.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Cvs, 22454), !1) : ((r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && r.AddTakenScoreRewardIds(t), !0))
     }
 }
 exports.NewbieMainController = NewbieMainController;

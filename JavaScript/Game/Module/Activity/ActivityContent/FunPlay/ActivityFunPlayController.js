@@ -51,18 +51,18 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29602; this.dsd)
+        Net_1.Net.Register(21748; this.dsd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29602)
+        Net_1.Net.UnRegister(21748)
     }
     ChallengeAwardRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol.W$c;
-        t.e8n = e, Net_1.Net.Call(23926, t; e =>
+        t.e8n = e, Net_1.Net.Call(24156, t; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23926) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "领取奖励回包为空")
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24156) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "领取奖励回包为空")
         })
     }
     async RequestEnterChallengeAsync(e)
@@ -71,9 +71,9 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
         n = ConfigManager_1.ConfigManager.ActivityFunPlayConfig.GetFunPlayActivityChallenge(e);
         n ? (t = {
             e8n: e
-        }; r = this.Tfy(n.InstId), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 88, "进入趣味活动副本", ["挑战id", e]); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.tWc = t, await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n.InstId, r, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置")
+        }; r = this.dHy(n.InstId), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 88, "进入趣味活动副本", ["挑战id", e]); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.tWc = t, await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n.InstId, r, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置")
     }
-    Tfy(e)
+    dHy(e)
     {
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
         if (e)
@@ -88,7 +88,7 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
                     if (t.OnlyTrial && r) return []
                 }
             }
-            t = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e.FightFormationId)?.AutoRole;
+            t = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e.FightFormationId)?.AutoRole;
             if (t && 0 < t.length)
             {
                 var n = [];
@@ -96,7 +96,7 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
                 return n
             }
         }
-        return ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []
+        return ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList ?? []
     }
     async OpenActivityFunPlayView()
     {

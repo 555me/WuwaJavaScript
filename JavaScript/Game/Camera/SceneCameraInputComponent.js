@@ -26,11 +26,11 @@ let SceneCameraInputComponent = class SceneCameraInputComponent extends EntityCo
         super(...arguments);
         this.cw0 = void 0;
         this.ZPr = void 0;
-        this.vav = void 0;
-        this.yav = void 0;
-        this.Sav = void 0;
-        this.Mav = void 0;
-        this.Eav = void 0
+        this.p_v = void 0;
+        this.v_v = void 0;
+        this.y_v = void 0;
+        this.S_v = void 0;
+        this.M_v = void 0
     }
     get CameraModel()
     {
@@ -47,61 +47,61 @@ let SceneCameraInputComponent = class SceneCameraInputComponent extends EntityCo
     }
     OnEnd()
     {
-        return this.Iav();
-        this.Sav = void 0;
-        this.Mav = void 0;
-        this.Eav = void 0, !(this.ZPr = void 0)
+        return this.E_v();
+        this.y_v = void 0;
+        this.S_v = void 0;
+        this.M_v = void 0, !(this.ZPr = void 0)
     }
     OnTick(t)
     {
         var e, i, o;
-        this.ZPr && (e = this.ZPr.CurSceneSubCamera; i = this.Tav(); this.Rav(e) && this.Lav(e), e) && i && (o = this.wav()) && o.OnTick(e, i, t)
+        this.ZPr && (e = this.ZPr.CurSceneSubCamera; i = this.I_v(); this.T_v(e) && this.R_v(e), e) && i && (o = this.L_v()) && o.OnTick(e, i, t)
     }
     SetLookAtTarget(t, e)
     {
         var i;
         o = this.ZPr?.CurSceneSubCamera;
-        r = this.Tav();
-        o && r && (this.Rav(o) && this.Lav(o), (i = new SceneCameraBlendToTargetRotator_1.SceneCameraBlendToTargetRotator).InitFromLookAtTarget(o, r, t, e)) && this.bav(i)
+        r = this.I_v();
+        o && r && (this.T_v(o) && this.R_v(o), (i = new SceneCameraBlendToTargetRotator_1.SceneCameraBlendToTargetRotator).InitFromLookAtTarget(o, r, t, e)) && this.w_v(i)
     }
-    wav()
+    L_v()
     {
-        if (this.yav)
+        if (this.v_v)
         {
-            if (this.yav.IsValid()) return this.yav;
-            this.yav.OnDeactivate();
-            this.yav = void 0
+            if (this.v_v.IsValid()) return this.v_v;
+            this.v_v.OnDeactivate();
+            this.v_v = void 0
         }
-        if (this.vav)
+        if (this.p_v)
         {
-            if (this.vav.IsValid()) return this.vav;
-            this.vav.OnDeactivate();
-            this.vav = void 0
+            if (this.p_v.IsValid()) return this.p_v;
+            this.p_v.OnDeactivate();
+            this.p_v = void 0
         }
     }
-    Rav(t)
+    T_v(t)
     {
-        return t !== this.Sav || t?.FixInputData !== this.Mav || t?.FollowConfig !== this.Eav
+        return t !== this.y_v || t?.FixInputData !== this.S_v || t?.FollowConfig !== this.M_v
     }
-    Lav(t)
+    R_v(t)
     {
-        this.Iav(), t && (t.CanAcceptInput && t.FixInputData ? (this.vav = new SceneCameraInputRotator_1.SceneCameraInputRotator(t.FixInputData); this.vav.OnActivate()) : t.FollowConfig && (this.vav = new SceneCameraFollowTargetRotator_1.SceneCameraFollowTargetRotator(t.FollowConfig); this.vav.OnActivate()));
-        this.Sav = t;
-        this.Mav = t?.FixInputData;
-        this.Eav = t?.FollowConfig
+        this.E_v(), t && (t.CanAcceptInput && t.FixInputData ? (this.p_v = new SceneCameraInputRotator_1.SceneCameraInputRotator(t.FixInputData); this.p_v.OnActivate()) : t.FollowConfig && (this.p_v = new SceneCameraFollowTargetRotator_1.SceneCameraFollowTargetRotator(t.FollowConfig); this.p_v.OnActivate()));
+        this.y_v = t;
+        this.S_v = t?.FixInputData;
+        this.M_v = t?.FollowConfig
     }
-    bav(t)
+    w_v(t)
     {
-        this.yav && this.yav.OnDeactivate();
-        this.yav = t;
-        this.yav.OnActivate()
+        this.v_v && this.v_v.OnDeactivate();
+        this.v_v = t;
+        this.v_v.OnActivate()
     }
-    Iav()
+    E_v()
     {
-        this.yav && (this.yav.OnDeactivate(); this.yav = void 0);
-        this.vav && (this.vav.OnDeactivate(); this.vav = void 0)
+        this.v_v && (this.v_v.OnDeactivate(); this.v_v = void 0);
+        this.p_v && (this.p_v.OnDeactivate(); this.p_v = void 0)
     }
-    Tav()
+    I_v()
     {
         return this.CameraModel?.FightCamera?.LogicComponent
     }
@@ -110,6 +110,6 @@ let SceneCameraInputComponent = class SceneCameraInputComponent extends EntityCo
         return !(this.cw0 = void 0)
     }
 };
-SceneCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(371)], SceneCameraInputComponent);
+SceneCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(375)], SceneCameraInputComponent);
 exports.SceneCameraInputComponent = SceneCameraInputComponent;
 //# sourceMappingURL=SceneCameraInputComponent.js.map

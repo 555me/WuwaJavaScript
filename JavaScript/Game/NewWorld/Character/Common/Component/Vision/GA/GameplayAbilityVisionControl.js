@@ -57,7 +57,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionControl.OnActivateAbility"), GameplayAbilityVisionControl.VisionControlHandle) return !1;
         var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole);
         if (!i) return !1;
-        i.Entity.CheckGetComponent(104)?.SetTeamTag(2);
+        i.Entity.CheckGetComponent(105)?.SetTeamTag(2);
         GameplayAbilityVisionControl.VisionControlHandle = i;
         this.GZo(i);
         this.BZo = ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType;
@@ -80,7 +80,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     }
     GZo(i)
     {
-        i.Valid && (i = i.Entity.GetComponent(189)).AddBuff(CharacterBuffIds_1.buffId.VisionControl,
+        i.Valid && (i = i.Entity.GetComponent(192)).AddBuff(CharacterBuffIds_1.buffId.VisionControl,
         {
             InstigatorId: i.CreatureDataId,
             Reason: "操控幻象回满能量"

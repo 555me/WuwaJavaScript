@@ -38,7 +38,7 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase
         this.Hwl = void 0;
         this.zAm = [];
         this.B0m = !1;
-        this.djv = !1;
+        this.Fhy = !1;
         this.hLt = -1;
         this.lqe = void 0;
         this.wVl = void 0;
@@ -65,14 +65,14 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase
             this.hLt = t;
             this.ELo.GetCurrentSelectItem().GetRootItem().SetHierarchyIndex(this.ELo.GetDataLength() + 1)
         };
-        this.RHl = () => !this.djv && !this.ELo.MovingState();
+        this.RHl = () => !this.Fhy && !this.ELo.MovingState();
         this.c71 = () =>
         {
             var t = new FightPhotoLevelItem_1.FightPhotoLevelItem;
             return t.OnToggleCallBack = this.bPd;
-            t.CheckToggleCanClick = this.mjv, t
+            t.CheckToggleCanClick = this.Nhy, t
         };
-        this.mjv = () => !this.djv;
+        this.Nhy = () => !this.Fhy;
         this.bPd = t =>
         {
             this.PlaySequence("InfoSwitch");
@@ -107,11 +107,11 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase
                 h.YellowTipText = this.M6d();
                 h.OnHideFinish = () =>
                 {
-                    this.Xjv(!1)
+                    this.s_y(!1)
                 };
-                this.Xjv(!0), UiManager_1.UiManager.OpenView("QuickRoleSelectView", h; t =>
+                this.s_y(!0), UiManager_1.UiManager.OpenView("QuickRoleSelectView", h; t =>
                 {
-                    t || this.Xjv(!1)
+                    t || this.s_y(!1)
                 })
             }
         };
@@ -240,9 +240,9 @@ this.g6e]]
     {
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = 0
     }
-    Xjv(t)
+    s_y(t)
     {
-        (this.djv = t) ? this.ELo?.DisableDragEvent(): this.ELo?.EnableDragEvent()
+        (this.Fhy = t) ? this.ELo?.DisableDragEvent(): this.ELo?.EnableDragEvent()
     }
     M6d()
     {

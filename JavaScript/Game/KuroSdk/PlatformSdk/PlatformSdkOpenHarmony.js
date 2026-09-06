@@ -54,7 +54,7 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     constructor()
     {
         super(...arguments);
-        this.oVv = void 0;
+        this.VZv = void 0;
         this.AnnounceRedPointCallBack = e =>
         {
             e = Json_1.Json.Parse(e);
@@ -81,9 +81,9 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
-        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER; s.showInDialog = !1, Json_1.Json.Stringify(s));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER, s)
+        var i = new KuroSdkData_1.OpenWebViewParamAndroid;
+        i = (i.title = e; i.url = r; i.isLandscape = o; i.transparent = t; i.webAccelerated = n; i.identifier = KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER; i.showInDialog = !1, Json_1.Json.Stringify(i));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER, i)
     }
     OpenFeedback()
     {
@@ -91,57 +91,58 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         r = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
         r ? (e = this.GetFeedBackOpenUrl(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? this.OpenWebView(r.title, e, !0, !1, !0, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER) : UE.KismetSystemLibrary.LaunchURL(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CDN没有反馈配置")
     }
-    OpenWebView(e, r, o, t, n, s)
+    OpenWebView(e, r, o, t, n, i)
     {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var i = new KuroSdkData_1.OpenWebViewParamAndroid;
-        i = (i.title = e; i.url = r; i.isLandscape = o; i.transparent = t; i.webAccelerated = n; i.identifier = s; i.showInDialog = !1, Json_1.Json.Stringify(i));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, s, i)
+        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
+        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = i; s.showInDialog = !1, Json_1.Json.Stringify(s));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, i, s)
     }
-    nVv()
+    HZv()
     {
         var e;
-        return this.oVv || (e = ue_1.KuroSDKManager.GetSdkParams(""); this.oVv = Json_1.Json.Parse(e); this.oVv) || Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "GetSdkParamData parse failed", ["data", e]);
-        this.oVv
+        return this.VZv || (e = ue_1.KuroSDKManager.GetSdkParams(""); this.VZv = Json_1.Json.Parse(e); this.VZv) || Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "GetSdkParamData parse failed", ["data", e]);
+        this.VZv
     }
     GetChannelId()
     {
-        return this.nVv()?.channelId ?? ""
+        return this.HZv()?.channelId ?? ""
     }
     GetGameId()
     {
-        return this.nVv()?.gameId ?? ""
+        return this.HZv()?.gameId ?? ""
     }
     GetChannelName()
     {
-        return this.nVv()?.channelName ?? ""
+        return this.HZv()?.channelName ?? ""
     }
     GetDid()
     {
-        return this.nVv()?.did ?? ""
+        return this.HZv()?.did ?? ""
     }
     GetAppChannelId()
     {
-        return this.nVv()?.appChannelId ?? ""
+        return this.HZv()?.appChannelId ?? ""
     }
     GetOaid()
     {
-        return this.nVv()?.oaid ?? ""
+        return this.HZv()?.oaid ?? ""
     }
     GetJyDid()
     {
-        return this.nVv()?.jyDid ?? ""
+        return this.HZv()?.jyDid ?? ""
     }
     GetAccessToken()
     {
-        return this.nVv()?.accessToken ?? ""
+        return this.HZv()?.accessToken ?? ""
     }
     SetFont()
     {
-        var e = new KuroSdkData_1.SetFontParamAndroid;
-        r = (e.fontType = "1", ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset());
-        r = (e.fontPath = r, Json_1.Json.Stringify(e));
+        var e = new KuroSdkData_1.SetFontParamOpenHarmony;
+        r = ModelManager_1.ModelManager.KuroSdkModel.GetCurrentFontName();
+        o = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
+        r = (e.fontName = r; e.fontPath = o, Json_1.Json.Stringify(e));
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SetFont", ["json", r]), ue_1.KuroSDKManager.SetFont(r)
     }
     OpenCustomerService(e)
@@ -223,22 +224,10 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         e = Json_1.Json.Stringify(e);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
     }
-    OnPaymentCallBack(e, r, o)
-    {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "OnPaymentCallBack", ["payment", e]), o(0 === Number(e.PaymentType), r)
-    }
     OnShareResult(e, r, o)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "OnShareResult", ["code", e], ["platform", r], ["msg", o]);
         0 === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !0) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !1)
-    }
-    GetCustomServerExtendsInfo()
-    {
-        var e = new Array;
-        r = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
-        return r.key = "version";
-        r.label = "version";
-        r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.push(r), JSON.stringify(e)
     }
 }
 exports.PlatformSdkOpenHarmony = PlatformSdkOpenHarmony;

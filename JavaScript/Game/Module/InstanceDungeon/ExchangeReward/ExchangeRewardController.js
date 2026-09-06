@@ -33,11 +33,11 @@ class ExchangeRewardController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25603, ExchangeRewardController.wai), Net_1.Net.Register(17484, ExchangeRewardController.Bai)
+        Net_1.Net.Register(20442, ExchangeRewardController.wai), Net_1.Net.Register(22397, ExchangeRewardController.Bai)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25603), Net_1.Net.UnRegister(17484)
+        Net_1.Net.UnRegister(20442), Net_1.Net.UnRegister(22397)
     }
 }
 exports.ExchangeRewardController = ExchangeRewardController, (_a = ExchangeRewardController).wai = e =>
@@ -51,7 +51,7 @@ ExchangeRewardController.Bai = e =>
 ExchangeRewardController.RequestExchangeData = async () =>
 {
     var e = new Protocol_1.Aki.Protocol.Jos;
-    e = await Net_1.Net.CallAsync(24210, e);
+    e = await Net_1.Net.CallAsync(26002, e);
     ModelManager_1.ModelManager.ExchangeRewardModel.Phrase(e)
 };
 //# sourceMappingURL=ExchangeRewardController.js.map

@@ -3,29 +3,24 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.TotalTopUpUtil = exports.itemTipsFunctionList = void 0;
+exports.TotalTopUpUtil = exports.itemTipsFunctionList = exports.TOTAL_TOP_UP_RESOURCE_ID = void 0;
 const Log_1 = require("../../../../../Core/Common/Log");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
-ItemDefines_1 = require("../../../Item/Data/ItemDefines");
-checkIsEquipBuffItem = (e, o) =>
+checkIsOrnament = (exports.TOTAL_TOP_UP_RESOURCE_ID = "UiView_CumulativeRechargeMain", (o, e) => 35 === e?.ItemType);
+showOrnamentPreview = (o, e) =>
 {
-    o = o?.Parameters.get(ItemDefines_1.EItemFunctionType.EquipBuffItem);
-    return !!(o && 0 < o)
+    ControllerHolder_1.ControllerHolder.RoleController.OpenOrnamentPreviewView(o, void 0)
 };
-showEquipBuffItemTips = (e, o) =>
-{
-    ControllerHolder_1.ControllerHolder.SkinController.OpenEquipBuffItemShowView(e)
-};
-exports.itemTipsFunctionList = [[checkIsEquipBuffItem, showEquipBuffItemTips]];
+exports.itemTipsFunctionList = [[checkIsOrnament, showOrnamentPreview]];
 class TotalTopUpUtil
 {
-    static Debug(e, ...o)
+    static Debug(o, ...e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityTotalTopUp", 96, e, ...o)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityTotalTopUp", 96, o, ...e)
     }
-    static Error(e, ...o)
+    static Error(o, ...e)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityTotalTopUp", 96, e, ...o)
+        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityTotalTopUp", 96, o, ...e)
     }
 }
 exports.TotalTopUpUtil = TotalTopUpUtil;

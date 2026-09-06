@@ -17,9 +17,13 @@ class MediaPlayer
         this.VideoName = void 0;
         this.MUe = ResourceSystem_1.ResourceSystem.InvalidId;
         this.Jja = void 0;
+        this.bXS = void 0;
+        this.DXS = void 0;
         this.UVu = () =>
         {
-            this.MediaPlayer?.Play(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 38, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
+            this.DXS && (this.MediaPlayer?.Seek(this.DXS); this.DXS = void 0);
+            this.MediaPlayer?.Play();
+            this.bXS?.(this.VideoName), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 38, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
 this.VideoName])
         };
         this.KNo = () =>
@@ -48,25 +52,26 @@ this.VideoName])
     }
     bra()
     {
-        this.MUe !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MUe); this.MUe = ResourceSystem_1.ResourceSystem.InvalidId), (this.MediaPlayer?.IsPlaying() ?? this.MediaPlayer?.IsPaused()) && this.MediaPlayer?.Close();
+        this.MUe !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MUe); this.MUe = ResourceSystem_1.ResourceSystem.InvalidId);
+        this.MediaPlayer && !this.MediaPlayer.IsClosed() && this.MediaPlayer.Close();
         this.VideoName = void 0
     }
     PlayVideo(e, s; t = !1)
     {
-        s && (this.VideoName && this.bra(); this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.MediaSource; i =>
+        s && (this.bra(); this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.MediaSource; i =>
         {
-            i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
+            i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s]); this.MediaPlayer.Close())) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
         }, 100, "Ui.UiVideo"); this.MUe < 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
     }
     async LoadVideoAndPlay(e, s; t = !1)
     {
         if (s)
         {
-            this.VideoName && this.bra();
+            this.bra();
             const o = new CustomPromise_1.CustomPromise;
             this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.MediaSource; i =>
             {
-                i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s]);
+                i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s]); this.MediaPlayer.Close())) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s]);
                 o.SetResult()
             }, 100, "Ui.UiVideo"), await o.Promise
         }
@@ -87,9 +92,21 @@ this.VideoName])
     {
         this.Jja = i
     }
+    BindCallbackOnVideoStart(i)
+    {
+        this.bXS = i
+    }
     GetVideoAspect(i = 0; e = 0)
     {
         return this.MediaPlayer.GetVideoTrackAspectRatio(i, e)
+    }
+    GetPlayTime()
+    {
+        return this.MediaPlayer?.GetTime()
+    }
+    SetStartSeekTime(i)
+    {
+        this.DXS = i
     }
 }
 exports.MediaPlayer = MediaPlayer;

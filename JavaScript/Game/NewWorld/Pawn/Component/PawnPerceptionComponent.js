@@ -151,7 +151,7 @@ this.Entity.Id], ["OptionId", t]), h && h();
     }
     OnInit()
     {
-        return this.rzr = this.Entity.GetComponent(136), !0
+        return this.rzr = this.Entity.GetComponent(138), !0
     }
     OnStart()
     {
@@ -163,7 +163,7 @@ t.GetPbDataId()]), !1)
     OnActivate()
     {
         var t, e;
-        i = this.Entity.GetComponent(175);
+        i = this.Entity.GetComponent(178);
         return i && (t = i.ShowRange; e = i.HideRange; this.NearbyEnable = i.EnableTracking; this.Shn = !1; this.rzr.CreatePerceptionEvent(t; this.Entity?.GameBudgetManagedToken, () =>
         {
             this.Shn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterNearbyTrackRange; this.Entity)
@@ -195,6 +195,6 @@ InteractRangeInfo:
         return t
     }
 };
-PawnPerceptionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(134)], PawnPerceptionComponent);
+PawnPerceptionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], PawnPerceptionComponent);
 exports.PawnPerceptionComponent = PawnPerceptionComponent;
 //# sourceMappingURL=PawnPerceptionComponent.js.map

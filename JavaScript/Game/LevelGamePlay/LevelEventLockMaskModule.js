@@ -14,20 +14,20 @@ class LevelEventLockMaskModule
 {
     static SetLockMask(e)
     {
-        this.Viv !== e && (this.Viv = e; this.Hiv(); this.jiv())
+        this.znv !== e && (this.znv = e; this.Jnv(); this.Znv())
     }
     static Clear()
     {
         this.SetLockMask(!1)
     }
-    static jiv()
+    static Znv()
     {
-        this.Viv ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged; this.Hiv) : EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged; this.Hiv)
+        this.znv ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged; this.Jnv) : EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged; this.Jnv)
     }
-}(exports.LevelEventLockMaskModule = LevelEventLockMaskModule).Viv = !1;
-LevelEventLockMaskModule.Hiv = () =>
+}(exports.LevelEventLockMaskModule = LevelEventLockMaskModule).znv = !1;
+LevelEventLockMaskModule.Jnv = () =>
 {
     var e;
-    LevelEventLockMaskModule.Viv && !((e = ModelManager_1.ModelManager.InputDistributeModel).IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag)) && UiManager_1.UiManager.IsViewShow("BattleView") ? UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !0) : UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)
+    LevelEventLockMaskModule.znv && !((e = ModelManager_1.ModelManager.InputDistributeModel).IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag)) && UiManager_1.UiManager.IsViewShow("BattleView") ? UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !0) : UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)
 };
 //# sourceMappingURL=LevelEventLockMaskModule.js.map

@@ -27,6 +27,8 @@ PlotModel_1 = require("../Plot/PlotModel");
 VideoLauncher_1 = require("../Video/VideoLauncher");
 WorldMapController_1 = require("../WorldMap/WorldMapController");
 CameraFadeLoading_1 = require("./CameraFadeLoading");
+UI_TRANSITION_BLACK_SCREEN_KEEP_TIME = 1500;
+UI_TRANSITION_BLACK_SCREEN_FADE_IN_TIME = .5;
 class PendingProcess
 {
     constructor(e)
@@ -74,12 +76,12 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading;
-        LevelLoadingController.UYt = [], Net_1.Net.Register(29331; this.fyu), !0
+        LevelLoadingController.UYt = [], Net_1.Net.Register(18224; this.fyu), !0
     }
     static OnClear()
     {
         return LevelLoadingController.CameraFade = void 0;
-        LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(29331), !0
+        LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(18224), !0
     }
     static OnTick(e)
     {
@@ -105,6 +107,13 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
         {
             LevelLoadingController.HDe(), r?.()
         }, a, o))
+    }
+    static OpenUiTransitionBlackScreen(e; o = UI_TRANSITION_BLACK_SCREEN_KEEP_TIME; r = UI_TRANSITION_BLACK_SCREEN_FADE_IN_TIME)
+    {
+        LevelLoadingController.OpenLoading(28, 3, e, void 0, r), TimerSystem_1.RealTimeTimerSystem.Delay(() =>
+        {
+            LevelLoadingController.CloseLoading(28, e, void 0, 0)
+        }, o, void 0, e)
     }
     static async WaitOpenLoading(e, o, r, ...a)
     {
@@ -312,7 +321,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
     }
     static CloseAllBlackScreenLoading()
     {
-        LevelLoadingController.CloseLoading(0), LevelLoadingController.CloseLoading(2), LevelLoadingController.CloseLoading(8), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraShowPromise()
+        ControllerHolder_1.ControllerHolder.FadeBackgroundController.CloseFadeBackground(), LevelLoadingController.CloseLoading(0), LevelLoadingController.CloseLoading(2), LevelLoadingController.CloseLoading(8), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraShowPromise()
     }
     static AIp(e, o)
     {
@@ -322,7 +331,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
             Sps: e,
             IWn: Protocol_1.Aki.Protocol.cjg.Proto_ClientAuto,
             ujg: o
-        }), Net_1.Net.Send(24501, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 75, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
+        }), Net_1.Net.Send(16136, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 75, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
     }
 }(exports.LevelLoadingController = LevelLoadingController).IsTickEvenPausedInternal = !0;
 LevelLoadingController.CameraFade = void 0;
@@ -347,7 +356,7 @@ LevelLoadingController.fyu = e =>
             w5n: r,
             h5n: a
         });
-        Net_1.Net.Call(16963, e; e =>
+        Net_1.Net.Call(20776, e; e =>
         {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "[黑幕]Proto_ActionOperationScreenSuccessRequest 超时", ["playerId:", o], ["incId:", r], ["type:";
 0 === a ? "关闭" : "开启"], ["response!.Proto_Code:", e.Cvs])
@@ -357,6 +366,7 @@ LevelLoadingController.fyu = e =>
     else switch (a)
     {
         case Protocol_1.Aki.Protocol.lyu.Proto_Close:
+            ControllerHolder_1.ControllerHolder.FadeBackgroundController.CloseFadeBackground();
             var l = JSON.parse(n);
             if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, !l) return Log_1.Log.CheckError() && Log_1.Log.Error("BlackScreen", 46, "[黑幕]Params 为空");
             Global_1.Global.CharacterCameraManager.FadeAmount = 0, void ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, void 0, () =>
@@ -388,10 +398,10 @@ LevelLoadingController.fyu = e =>
                 t()
             }, 1, IAction_1.EFadeInScreenShowType.Black, !0, !0);
             let e = void 0;
-            !l.KeepFadeAfterTreeEnd && i && 6 === i.Type && (d = i) && d.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = d.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 46, "玩法内开启黑幕：", ["treeId", d.TreeConfigId]), ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), l.TypeOverride ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, () =>
+            !l.KeepFadeAfterTreeEnd && i && 6 === i.Type && (d = i) && d.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = d.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 46, "玩法内开启黑幕：", ["treeId", d.TreeConfigId]), ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), l.FadeBackground ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, ControllerHolder_1.ControllerHolder.FadeBackgroundController.OpenFadeBackground(l.FadeBackground), t()) : l.TypeOverride ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, () =>
             {
                 t()
-            })) : (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; l.ScreenType === IAction_1.EFadeInScreenShowType.White ? ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2 : (IAction_1.EFadeInScreenShowType.Black; ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1), l.FadeBackground ? ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByFadeScreen(l.FadeBackground, l.Ease?.Duration, t) : ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () =>
+            })) : (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; l.ScreenType === IAction_1.EFadeInScreenShowType.White ? ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2 : (IAction_1.EFadeInScreenShowType.Black; ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () =>
             {
                 t()
             }, l.Ease?.Duration, l.ScreenType, !0, !0, e)), l.KeepFadeAfterTreeEnd && 13 !== i?.Type ? (d = {

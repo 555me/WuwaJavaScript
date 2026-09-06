@@ -11,6 +11,7 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 ActivityQuestTipsItem_1 = require("../../../Activity/ActivityContent/UniversalComponents/Functional/ActivityQuestTipsItem");
+ActivityController_1 = require("../../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 ButtonItem_1 = require("../../../Common/Button/ButtonItem");
@@ -26,7 +27,7 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Zpu = void 0;
         this.p5t = e =>
         {
-            UiManager_1.UiManager.OpenView("PhantomArenaEntranceView"; this.ActivityBaseData.Id)
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "PhantomArenaEntranceView"; this.ActivityBaseData.Id)
         };
         this.Z6c = () =>
         {

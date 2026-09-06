@@ -31,7 +31,7 @@ class TsAnimNotifyJoinTeamQte extends TsAnimNotifyBase_1.default
                 t = t.CharacterActorComponent?.Entity;
                 if (t)
                 {
-                    t = t.GetComponent(227).CreateAnimNotifyContent(r.GetName(); this.exportIndex);
+                    t = t.GetComponent(230).CreateAnimNotifyContent(r.GetName(); this.exportIndex);
                     r = PanelQteController_1.PanelQteController.StartAnimNotifyQte(this.QteId, e, t);
                     if (!(r <= 0))
                     {

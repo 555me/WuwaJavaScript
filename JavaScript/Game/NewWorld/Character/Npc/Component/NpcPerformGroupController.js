@@ -3,10 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.PerformGroupController = exports.PerformGroup = exports.PerformActionPlayMontage = exports.PerformActionChangeMaterial = exports.PerformAction = void 0;
+exports.PerformGroupController = exports.PerformGroup = exports.PerformActionPlayMontage = exports.PerformActionChangeBuffEffect = exports.PerformActionChangeMaterial = exports.PerformAction = void 0;
 const Log_1 = require("../../../../../Core/Common/Log");
 ICommon_1 = require("../../../../../UniverseEditor/Interface/ICommon");
 IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
+GameplayCueController_1 = require("../../Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController");
 class PerformAction
 {
     constructor()
@@ -42,7 +43,7 @@ class PerformActionChangeMaterial extends(exports.PerformAction = PerformAction)
     Register(t)
     {
         super.Register(t);
-        t = t.GetComponent(204);
+        t = t.GetComponent(207);
         this.NpcMatController = t.MaterialController
     }
     UnRegister()
@@ -59,6 +60,44 @@ class PerformActionChangeMaterial extends(exports.PerformAction = PerformAction)
     }
 }
 exports.PerformActionChangeMaterial = PerformActionChangeMaterial;
+class PerformActionChangeBuffEffect extends PerformAction
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Type = 4;
+        this.BuffEffectIds = new Array;
+        this.CueComp = void 0;
+        this.u_M = new Array
+    }
+    Register(t)
+    {
+        super.Register(t);
+        this.CueComp = t.GetComponent(246)
+    }
+    UnRegister()
+    {
+        this.CueComp = void 0, super.UnRegister()
+    }
+    Begin()
+    {
+        if (this.Entity)
+            for (const o of this.BuffEffectIds)
+            {
+                var t = this.CueComp?.AddCue(o) ?? GameplayCueController_1.INVALID_CUE_HANDLE;
+                t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1.INSTANT_CUE_HANDLE && this.u_M.push(t)
+            }
+    }
+    End()
+    {
+        if (this.Entity)
+        {
+            for (const t of this.u_M) this.CueComp?.RemoveCueByHandle(t);
+            this.u_M.length = 0
+        }
+    }
+}
+exports.PerformActionChangeBuffEffect = PerformActionChangeBuffEffect;
 class PerformActionPlayMontage extends PerformAction
 {
     constructor()
@@ -121,18 +160,18 @@ class PerformGroupController
         r = o.GetPbEntityInitData();
         if (r?.ComponentsData)
         {
-            var s;
+            var e;
             r = (0, IComponent_1.getComponent)(r.ComponentsData, "NpcPerformComponent")?.NpcPerformState;
             if (r)
             {
                 for (const n of r.Configs)
                 {
-                    var i = new PerformGroup;
-                    e = (i.SwitchKey = n.State, new PerformActionChangeMaterial);
-                    e.DaPath = n.MaterialDa ?? "", i.ActionList.push(e);
-                    this.AddPerformGroup(i)
+                    var s = new PerformGroup;
+                    i = (s.SwitchKey = n.State, new PerformActionChangeMaterial);
+                    i.DaPath = n.MaterialDa ?? "", s.ActionList.push(i), n.BuffEffectIds && ((i = new PerformActionChangeBuffEffect).BuffEffectIds.push(...n.BuffEffectIds), s.ActionList.push(i));
+                    this.AddPerformGroup(s)
                 }
-                for (const h of ICommon_1.npcPerformStateConfig[r.InitState.Type]) this.PerformStateMap.has(h) || (s = new PerformGroup; this.AddPerformGroup(s));
+                for (const h of ICommon_1.npcPerformStateConfig[r.InitState.Type]) this.PerformStateMap.has(h) || (e = new PerformGroup; this.AddPerformGroup(e));
                 let t = o.ComponentDataMap.get("cla")?.cla?.Y4n;
                 t = t || r.InitState.State;
                 this.SwitchPerformState(t)

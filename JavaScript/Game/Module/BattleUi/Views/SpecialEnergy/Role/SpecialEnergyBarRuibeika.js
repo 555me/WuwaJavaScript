@@ -61,22 +61,22 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         super(...arguments);
         this.B1c = void 0;
         this.wZt = [];
-        this.YN0 = [];
-        this.zN0 = [];
+        this._N0 = [];
+        this.uN0 = [];
         this.DL0 = new MotorcyclePercentMachine_1.MotorcyclePercentMachine;
         this.jSp = 1;
         this.xL0 = 1;
         this._ii = 0;
         this.uep = 1;
-        this.JN0 = !1;
-        this.ZN0 = !1;
-        this.e30 = !1;
-        this.t30 = 0;
+        this.cN0 = !1;
+        this.dN0 = !1;
+        this.mN0 = !1;
+        this.gN0 = 0;
         this.TDe = void 0;
         this.BL0 = void 0;
         this.kL0 = 0;
         this.qL0 = 0;
-        this.Fvv = !1
+        this.DTv = !1
     }
     OnRegisterComponent()
     {
@@ -89,8 +89,8 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     {
         var t = [];
         this.B1c = new SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem, t.push(this.B1c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), t.push(this.InitKeyItem(this.GetItem(13))), await Promise.all(t);
-        this.NL0(this.YN0, 2, 1, 1);
-        this.NL0(this.zN0, 4, 3, 2), await super.OnBeforeStartAsync()
+        this.NL0(this._N0, 2, 1, 1);
+        this.NL0(this.uN0, 4, 3, 2), await super.OnBeforeStartAsync()
     }
     NL0(i, t, s, e)
     {
@@ -113,7 +113,7 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         };
         t = (this.ListenForTagAddOrRemoveChanged(-729811300, t(0)); this.ListenForTagAddOrRemoveChanged(-1803752494, t(1)); this.ListenForTagAddOrRemoveChanged(-705162633, t(2)); this.ListenForTagAddOrRemoveChanged(1436798628, (t, i) =>
         {
-            this.i30(i)
+            this.fN0(i)
         }); s => (t, i) =>
         {
             i && this.GL0(s)
@@ -165,8 +165,8 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     Owt(t; i = !1)
     {
         var s;
-        this._ii === t && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "瑞贝卡能量条 状态改变", ["new", t], ["old";
-this._ii]); s = this._ii; 2 === (this._ii = t) ? (this.Fvv = !1; this.sZf(this.wZt[1]); this.KeyItem?.RefreshKeyEnable(!1, !0); 2 === s && !i || this.PlayTweenAnim(16); this.FL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ULT)); this.GL0(0)) : (this.sZf(this.wZt[0]); this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !0); this.GetItem(6)?.SetUIActive(0 === t); this.GetItem(7)?.SetUIActive(1 === t); this.GetItem(1)?.SetUIActive(!this.JN0); this.GetItem(3)?.SetUIActive(this.JN0), 2 !== s && !i || this.PlayTweenAnim(17); this.PlayTweenAnim(0 === t ? 14 : 15); this.OL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)))
+        this._ii === t && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "瑞贝卡能量条 状态改变", ["new", t], ["old";
+this._ii]); s = this._ii; 2 === (this._ii = t) ? (this.DTv = !1; this.sZf(this.wZt[1]); this.KeyItem?.RefreshKeyEnable(!1, !0); 2 === s && !i || this.PlayTweenAnim(16); this.FL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ULT)); this.GL0(0)) : (this.sZf(this.wZt[0]); this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !0); this.GetItem(6)?.SetUIActive(0 === t); this.GetItem(7)?.SetUIActive(1 === t); this.GetItem(1)?.SetUIActive(!this.cN0); this.GetItem(3)?.SetUIActive(this.cN0), 2 !== s && !i || this.PlayTweenAnim(17); this.PlayTweenAnim(0 === t ? 14 : 15); this.OL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)))
     }
     sZf(t)
     {
@@ -176,32 +176,32 @@ this._ii]); s = this._ii; 2 === (this._ii = t) ? (this.Fvv = !1; this.sZf(this.w
     {
         this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
-    i30(t)
+    fN0(t)
     {
-        this.ZN0 = t;
-        this.e30 = !0;
-        0 === this.t30 && (this.t30 = Math.max(this.zN0[0]?.GetAniUseDuration() ?? .2, .2));
+        this.dN0 = t;
+        this.mN0 = !0;
+        0 === this.gN0 && (this.gN0 = Math.max(this.uN0[0]?.GetAniUseDuration() ?? .2, .2));
         this.TDe = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.TDe = void 0;
-            this.IsShowOrShowing && this.r30()
-        }; this.t30 * MathUtils_1.MathUtils.SecondToMillisecond, void 0, void 0, !0, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)
+            this.IsShowOrShowing && this.CN0()
+        }; this.gN0 * MathUtils_1.MathUtils.SecondToMillisecond, void 0, void 0, !0, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)
     }
-    r30()
+    CN0()
     {
-        this.e30 = !1;
-        this.JN0 = this.ZN0;
+        this.mN0 = !1;
+        this.cN0 = this.dN0;
         this.xHe();
-        this.GetItem(1)?.SetUIActive(!this.JN0);
-        this.GetItem(3)?.SetUIActive(this.JN0);
+        this.GetItem(1)?.SetUIActive(!this.cN0);
+        this.GetItem(3)?.SetUIActive(this.cN0);
         this.OL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)
     }
     OL0(t; i = !1)
     {
         var t = t / this.jSp;
-        s = (this.e30 && 1 < t * this.zN0.length && this.r30(); this.JN0 ? this.zN0 : this.YN0);
+        s = (this.mN0 && 1 < t * this.uN0.length && this.CN0(); this.cN0 ? this.uN0 : this._N0);
         e = t * s.length;
-        i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, `瑞贝卡能量条 UpdateNorDot ${this._ii} v:${e} ` + t);
+        i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, `瑞贝卡能量条 UpdateNorDot ${this._ii} v:${e} ` + t);
         for (let t = 0; t < s.length;
             ++t) s[t].SetVisible(t < e; 0 === this._ii, i)
     }
@@ -213,17 +213,17 @@ this._ii]); s = this._ii; 2 === (this._ii = t) ? (this.Fvv = !1; this.sZf(this.w
     {
         t /= this.xL0;
         this.GetSprite(9)?.SetFillAmount(t);
-        this.Fvv || this.GetItem(24)?.SetUIActive(!0);
+        this.DTv || this.GetItem(24)?.SetUIActive(!0);
         this.GetItem(24)?.SetAnchorOffsetX(this.uep * (t - .5))
     }
     GL0(t)
     {
-        this.qL0 !== t && (this.Fvv = !1; this.qL0 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "瑞贝卡能量条 UltLv", ["", t]); 1 === t ? this.kL0 = 18 : 2 === t ? (this.PlayTweenAnim(19); this.kL0 = 20) : 3 === t && (this.PlayTweenAnim(21); this.kL0 = 22); this.GetSprite(10)?.SetUIActive(1 === t); this.GetSprite(11)?.SetUIActive(2 === t); this.GetSprite(12)?.SetUIActive(3 === t); this.GetItem(25)?.SetUIActive(3 !== t); this.GetItem(26)?.SetUIActive(!1), 0 < t) && (this.DL0.Init(0, +MathUtils_1.MathUtils.SecondToMillisecond); this.DL0.SetTargetPercent(1); this.BL0 = this.GetSprite(10 + t - 1); this.BL0?.SetFillAmount(0); this.KeyItem?.RefreshKeyEnable(!1, !0))
+        this.qL0 !== t && (this.DTv = !1; this.qL0 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "瑞贝卡能量条 UltLv", ["", t]); 1 === t ? this.kL0 = 18 : 2 === t ? (this.PlayTweenAnim(19); this.kL0 = 20) : 3 === t && (this.PlayTweenAnim(21); this.kL0 = 22); this.GetSprite(10)?.SetUIActive(1 === t); this.GetSprite(11)?.SetUIActive(2 === t); this.GetSprite(12)?.SetUIActive(3 === t); this.GetItem(25)?.SetUIActive(3 !== t); this.GetItem(26)?.SetUIActive(!1), 0 < t) && (this.DL0.Init(0, +MathUtils_1.MathUtils.SecondToMillisecond); this.DL0.SetTargetPercent(1); this.BL0 = this.GetSprite(10 + t - 1); this.BL0?.SetFillAmount(0); this.KeyItem?.RefreshKeyEnable(!1, !0))
     }
     Tick(t)
     {
         super.Tick(t);
-        this.DL0.Update(t) && (this.BL0?.SetFillAmount(this.DL0.GetCurPercent()), 1 <= this.DL0.GetCurPercent()) && (2 === this._ii && this.qL0 <= 2 && this.KeyItem?.RefreshKeyEnable(!0, !0); this.GetItem(26)?.SetUIActive(!0); 3 === this.qL0 && (this.Fvv = !0); this.PlayTweenAnim(this.kL0))
+        this.DL0.Update(t) && (this.BL0?.SetFillAmount(this.DL0.GetCurPercent()), 1 <= this.DL0.GetCurPercent()) && (2 === this._ii && this.qL0 <= 2 && this.KeyItem?.RefreshKeyEnable(!0, !0); this.GetItem(26)?.SetUIActive(!0); 3 === this.qL0 && (this.DTv = !0); this.PlayTweenAnim(this.kL0))
     }
 }
 exports.SpecialEnergyBarRuibeika = SpecialEnergyBarRuibeika;

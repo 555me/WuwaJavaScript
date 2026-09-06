@@ -91,11 +91,11 @@ class ActivityController extends ControllerBase_1.ControllerBase
     {}
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17346, ActivityController.T4e), Net_1.Net.Register(16658, ActivityController.L4e)
+        Net_1.Net.Register(22413, ActivityController.T4e), Net_1.Net.Register(18208, ActivityController.L4e)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17346), Net_1.Net.UnRegister(16658)
+        Net_1.Net.UnRegister(22413), Net_1.Net.UnRegister(18208)
     }
     static R6t()
     {
@@ -114,20 +114,33 @@ class ActivityController extends ControllerBase_1.ControllerBase
     {
         ActivityManager_1.ActivityManager.GetActivityController(t.Type).OpenView(t)
     }
+    static JumpToViewOrOpenPreGuideQuest(t, e; i = void 0; r = void 0)
+    {
+        var o = t.GetActivityOpenStatus();
+        0 === o ? UiManager_1.UiManager.OpenView(e, i ?? t, r) : 1 === o && (e = t.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+    }
+    static JumpAndLogToView(t, e; i = void 0; r = void 0)
+    {
+        this.JumpToViewOrOpenPreGuideQuest(t, e, i ?? t, r), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(t)
+    }
+    static JumpAndLogByCallback(t, e)
+    {
+        e(), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(t)
+    }
     static RequestReadActivity(e)
     {
         var t;
-        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(20050, t; t =>
+        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(21916, t; t =>
         {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28950), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25958), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
         })), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
     }
     static RequestPreOpenActivity(e, i)
     {
         var t;
-        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(22196, t; t =>
+        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(20615, t; t =>
         {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22589), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
+            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26244), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
         }))
     }
     static CreateActivityData(t)
@@ -186,10 +199,11 @@ ActivityController.Q5e = () =>
 };
 ActivityController.nye = () =>
 {
-    ActivityController.A1h || (ActivityController.A1h = !0, _a.RequestActivityData().then(t =>
-    {
-        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDataInitComplete)
-    }))
+    ActivityController.A1h || (ActivityController.A1h = !0, ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(_a.oXS))
+};
+ActivityController.oXS = async () =>
+{
+    await _a.RequestActivityData() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDataInitComplete)
 };
 ActivityController.g3e = t =>
 {
@@ -215,9 +229,9 @@ ActivityController.RequestActivityData = async () =>
     return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) && new Promise(e =>
     {
         var t = new Protocol_1.Aki.Protocol.v$n;
-        Net_1.Net.Call(28374, t; t =>
+        Net_1.Net.Call(24675, t; t =>
         {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17580), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
+            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24041), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
         })
     })
 };

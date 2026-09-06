@@ -121,7 +121,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         this.yqe = e =>
         {
             e = this.AchievementGroupDataList[e];
-            return this.E40(e)
+            return this.T40(e)
         }
     }
     OnRegisterComponent()
@@ -164,9 +164,9 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         var t = new CommonTabItemBase_1.CommonTabItemData;
         return t.RedDotName = "RoguelikeAchievementGroup";
         t.RedDotUid = e.GetId();
-        t.Data = this.E40(e), t
+        t.Data = this.T40(e), t
     }
-    E40(e)
+    T40(e)
     {
         return new CommonTabData_1.CommonTabData(e.GetTexture(), new CommonTabTitleData_1.CommonTabTitleData(e.GetTitleId()))
     }

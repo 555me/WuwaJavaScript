@@ -234,7 +234,7 @@ class GravityUtils
     }
     static GetMoveComponentForActor(t)
     {
-        return t?.MoveComp ? t.MoveComp : t?.Entity?.GetComponent(254)
+        return t?.MoveComp ? t.MoveComp : t?.Entity?.GetComponent(257)
     }
     static GetRotatorInGravity(t, r, i)
     {

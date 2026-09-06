@@ -86,13 +86,13 @@ class RoleLangCustomView extends UiTickViewBase_1.UiTickViewBase
                         LangIndex: this.CurVoiceIndex
                     };
                     if (ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager().IsDownloading(t)) return;
-                    this.aUv(), ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloading(t);
+                    this.wNv(), ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloading(t);
                     break;
                 case 0:
                     ModelManager_1.ModelManager.RoleLangCustomModel.CheckPackageAudioDownloading(this.CurVoiceIndex) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_DownloadingEntireVoice") : (t = {
                         RoleId: this.CurRoleId,
                         LangIndex: this.CurVoiceIndex
-                    }, ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloading(t); this.aUv())
+                    }, ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloading(t); this.wNv())
             }
         };
         this.fl0 = () =>
@@ -103,12 +103,12 @@ class RoleLangCustomView extends UiTickViewBase_1.UiTickViewBase
                 {
                     this.Tl0(this.CurRoleId)
                 },
-                CloseCallback: this.Rsv
+                CloseCallback: this.Nlv
             };
             UiManager_1.UiManager.OpenView("RoleLangRemoveView", e);
             this.GetScrollViewWithScrollbar(7).RootUIComp.SetAlpha(0)
         };
-        this.Rsv = () =>
+        this.Nlv = () =>
         {
             this.GetScrollViewWithScrollbar(7).RootUIComp.SetAlpha(1)
         };
@@ -212,7 +212,7 @@ class RoleLangCustomView extends UiTickViewBase_1.UiTickViewBase
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
         };
-        this.J70 = e =>
+        this.m90 = e =>
         {
             e < 0 ? this.FilterRuleMap.get(filterTypeLanguageId).clear() : (this.FilterRuleMap.get(filterTypeLanguageId).clear(); this.FilterRuleMap.get(filterTypeLanguageId).set(e, ""));
             const i = ModelManager_1.ModelManager.FilterModel.GetFilterList(this.RoleList, filterGroupId; this.FilterRuleMap);
@@ -251,7 +251,7 @@ this.fl0]]
     async OnBeforeStartAsync()
     {
         this.RoleCustomItem = new RoleLangCustomLangFilter_1.RoleLangCustomLangFilter;
-        this.RoleCustomItem.OnToggleChange = this.J70, await this.RoleCustomItem.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData()
+        this.RoleCustomItem.OnToggleChange = this.m90, await this.RoleCustomItem.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData()
     }
     OnStart()
     {
@@ -332,7 +332,7 @@ this.fl0]]
                 this.ConfirmBtn?.SetShowText("Btn_Download_VoiceDIY")
         }
     }
-    aUv()
+    wNv()
     {
         for (const e of this.VoiceScroll.GetScrollItemList())
             if (e.ItemData.RoleId === this.CurStateData.RoleId && e.ItemData.LangIndex === this.CurStateData.LangIndex)

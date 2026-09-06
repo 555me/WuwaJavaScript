@@ -87,7 +87,7 @@ class SpecialEnergyBarMoNing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     {
         if (t !== this._ii || i)
         {
-            switch (this._ii = t; this.rdt = -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "莫宁能量条改变状态", ["", t]); this._ii)
+            switch (this._ii = t; this.rdt = -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "莫宁能量条改变状态", ["", t]); this._ii)
             {
                 case 0:
                     this.GetItem(1)?.SetUIActive(!1);

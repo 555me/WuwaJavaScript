@@ -21,6 +21,7 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiManager_1 = require("../../Ui/UiManager");
 AdamSmasherController_1 = require("../Activity/ActivityContent/CyberPunk/AdamSmasher/AdamSmasherController");
+limitViewNameMapping = new Map([["EditFormationView", ["Formation2DView", "Formation3DView"]], ["EditBattleTeamView", ["BattleTeam2DView"]]]);
 class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
 {
     constructor()
@@ -82,7 +83,7 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
     CheckViewShield(e, n)
     {
         e = this.GetConfig(e);
-        return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n) && (!this._ec.has(n) || this._ec.get(n)())
+        return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n || limitViewNameMapping.get(e)?.includes(n)) && (!this._ec.has(n) || this._ec.get(n)())
     }
     GetUnlockCondition(e)
     {

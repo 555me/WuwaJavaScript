@@ -45,8 +45,8 @@ class SpecialSkillXigelika extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         this.Jh = this.SpecialSkillComponent.Entity;
-        this.Xte = this.Jh.GetComponent(210);
-        this.m1t = this.Jh.GetComponent(207), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze);
+        this.Xte = this.Jh.GetComponent(213);
+        this.m1t = this.Jh.GetComponent(210), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze);
         this.Xte?.ListenForTagAddOrRemove(resetTag; this.lne)
     }
     OnDisable()

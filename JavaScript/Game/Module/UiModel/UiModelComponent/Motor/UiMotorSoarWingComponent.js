@@ -31,108 +31,110 @@ let UiMotorSoarWingComponent = class UiMotorSoarWingComponent extends UiModelCom
         super(...arguments);
         this.ywr = void 0;
         this.n$t = void 0;
-        this.PF0 = void 0;
+        this.HhS = void 0;
+        this.nF0 = void 0;
         this._ii = 0;
-        this.AF0 = 0;
-        this.UF0 = !1;
-        this.omv = new Set;
-        this.DF0 = () =>
+        this.sF0 = 0;
+        this.aF0 = !1;
+        this.n0v = new Set;
+        this.hF0 = () =>
         {
             this.TrySetActive(!0);
-            this.nmv(this.AF0)
+            this.s0v(this.sF0)
         };
-        this.xF0 = () =>
+        this.lF0 = () =>
         {
             this.SetActive(!1);
-            this.RefreshSoarWing(this.AF0)
+            this.RefreshSoarWing(this.sF0)
         }
     }
     OnInit()
     {
         this.ywr = this.Owner.CheckGetComponent(0);
         this.n$t = this.Owner.CheckGetComponent(1);
-        this.PF0 = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(26);
+        this.HhS = this.Owner.CheckGetComponent(36);
+        this.nF0 = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(26);
         this.SetActive(!1)
     }
     OnStart()
     {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.DF0), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.xF0)
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.hF0), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.lF0)
     }
     OnEnd()
     {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.DF0), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.xF0);
-        this.smv(), SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(this.PF0)
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.hF0), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.lF0);
+        this.a0v(), SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(this.nF0)
     }
-    BF0()
+    _F0()
     {
         return 2 === this.ywr.GetModelLoadState()
     }
     TrySetActive(e)
     {
-        (!e || this.BF0() && this.UF0) && this.SetActive(e)
+        (!e || this._F0() && this.aF0) && this.SetActive(e)
     }
     SetActive(e)
     {
-        e && 2 === this._ii || !e && 1 === this._ii || ((this.PF0?.Model?.CheckGetComponent(0))?.SetVisible(e); this._ii = e ? 2 : 1)
+        e && 2 === this._ii || !e && 1 === this._ii || ((this.nF0?.Model?.CheckGetComponent(0))?.SetVisible(e); this._ii = e ? 2 : 1)
     }
     SetSoarWingId(e)
     {
-        this.AF0 = e
+        this.sF0 = e
     }
     SetCanShowSoarWing(e)
     {
-        this.UF0 = e
+        this.aF0 = e
     }
     RefreshSoarWing(e)
     {
         var t;
-        this.UF0 ? (this.smv(), (t = (this.PF0?.Model)?.CheckGetComponent(42))?.SetAttachActorComponent(this.n$t), t?.LoadModelByModelId(e, 0, !1, () =>
+        this.aF0 ? (this.a0v(), (t = (this.nF0?.Model)?.CheckGetComponent(42))?.SetAttachActorComponent(this.n$t), t?.SetAttachSkinId(this.HhS.GetSkinId()), t?.LoadModelByModelId(e, 0, !1, () =>
         {
             this.TrySetActive(!0);
-            this.nmv(e)
-        })) : (this.SetActive(!1); this.smv())
+            this.s0v(e)
+        })) : (this.SetActive(!1); this.a0v())
     }
     RefreshCurSoarWing()
     {
-        this.RefreshSoarWing(this.AF0)
+        this.RefreshSoarWing(this.sF0)
     }
-    amv(e)
+    h0v(e)
     {
         return DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(29, e.toString())
     }
-    nmv(t)
+    s0v(t)
     {
-        if (!(!this.UF0 || t <= 0 || 0 < this.omv.size))
+        if (!(!this.aF0 || t <= 0 || 0 < this.n0v.size))
         {
-            var i = this.amv(t);
+            var i = this.h0v(t);
             if (!(i.Effects.Num() <= 0))
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "翱翔翼有配置常驻特效", ["Id", t]);
-                var o = this.PF0?.Model?.CheckGetComponent(1)?.MainMeshComponent;
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "翱翔翼有配置常驻特效", ["Id", t]);
+                var o = this.nF0?.Model?.CheckGetComponent(1)?.MainMeshComponent;
                 if (o)
                 {
-                    var s = this.PF0?.Model?.CheckGetComponent(4);
+                    var s = this.nF0?.Model?.CheckGetComponent(4);
                     if (s)
                         for (let e = 0; e < i.Effects.Num(); e++)
                         {
                             var n = i.Effects.Get(e);
                             r = new UiModelEffectComponent_1.UiModelEffectPlayContext;
                             n = (r.EffectPath = n.EffectData.ToAssetPathName(); r.AttachTargetComponent = o; r.Transform = MathUtils_1.MathUtils.DefaultTransformDouble; r.SocketName = FNameUtil_1.FNameUtil.GetDynamicFName(n.EffectSocketName) ?? FNameUtil_1.FNameUtil.EMPTY, s.PlayEffectByContext(r));
-                            this.omv.add(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "加载翱翔翼常驻特效", ["Id", t], ["EffectHandle", n], ["EffectPath", r.EffectPath])
+                            this.n0v.add(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "加载翱翔翼常驻特效", ["Id", t], ["EffectHandle", n], ["EffectPath", r.EffectPath])
                         }
                 }
             }
         }
     }
-    smv()
+    a0v()
     {
-        if (!(this.omv.size <= 0))
+        if (!(this.n0v.size <= 0))
         {
-            var e = this.PF0?.Model?.CheckGetComponent(4);
+            var e = this.nF0?.Model?.CheckGetComponent(4);
             if (e)
-                for (const t of this.omv) e.StopEffect(t, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "移除翱翔翼常驻特效", ["Id";
-this.AF0], ["EffectHandle", t]);
-            this.omv.clear()
+                for (const t of this.n0v) e.StopEffect(t, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "移除翱翔翼常驻特效", ["Id";
+this.sF0], ["EffectHandle", t]);
+            this.n0v.clear()
         }
     }
 };

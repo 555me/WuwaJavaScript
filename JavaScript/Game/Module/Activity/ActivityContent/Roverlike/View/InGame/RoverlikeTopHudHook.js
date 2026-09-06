@@ -10,8 +10,8 @@ class RoverlikeTopHudHook
 {
     constructor()
     {
-        this.DSv = void 0;
-        this.xSv = [4, 3, 2, 1, 7, 8, 6]
+        this.GLv = void 0;
+        this.qLv = [4, 3, 2, 1, 7, 8, 6]
     }
     async OnInitAsync(e)
     {
@@ -19,16 +19,16 @@ class RoverlikeTopHudHook
         await t.CreateThenShowByResourceIdAsync("UiItem_RoverRogueCaption"; e.GetRootItem(), !1);
         t.SetCurrencyEnableClick(!1);
         t.SetRefreshEnabled(!0);
-        this.DSv = t;
-        this.BSv(!0)
+        this.GLv = t;
+        this.OLv(!0)
     }
     OnShow()
     {
-        this.DSv && (this.BSv(!0); this.DSv.StartShow())
+        this.GLv && (this.OLv(!0); this.GLv.StartShow())
     }
     OnHide()
     {
-        this.DSv?.EndShow()
+        this.GLv?.EndShow()
     }
     OnAddEventListener(e)
     {}
@@ -36,18 +36,18 @@ class RoverlikeTopHudHook
     {}
     OnRefresh()
     {
-        this.BSv(!0)
+        this.OLv(!0)
     }
     OnReset()
     {
-        this.BSv(!1);
-        this.DSv = void 0
+        this.OLv(!1);
+        this.GLv = void 0
     }
-    BSv(e)
+    OLv(e)
     {
         var t = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData;
         if (t)
-            for (const o of this.xSv) t.SetChildVisible(8, o, !e)
+            for (const o of this.qLv) t.SetChildVisible(8, o, !e)
     }
 }
 exports.RoverlikeTopHudHook = RoverlikeTopHudHook;

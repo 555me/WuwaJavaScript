@@ -93,7 +93,7 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
         this.xJu = () =>
         {
             var e = this.VLu();
-            0 === e.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("NoRole") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 100, "[AdamSmasherFormation] 提交编队开始挑战"), UiLayer_1.UiLayer.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", !0), AdamSmasherController_1.AdamSmasherController.RequestStartChallenge(this.xOe, e).finally(() =>
+            0 === e.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("NoRole") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 101, "[AdamSmasherFormation] 提交编队开始挑战"), UiLayer_1.UiLayer.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", !0), AdamSmasherController_1.AdamSmasherController.RequestStartChallenge(this.xOe, e).finally(() =>
             {
                 UiLayer_1.UiLayer.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", !1)
             }))

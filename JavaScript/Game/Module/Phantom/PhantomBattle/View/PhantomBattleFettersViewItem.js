@@ -39,10 +39,10 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.i8i = 0;
         this.dFe = 0;
-        this.qny = [];
+        this.KPy = [];
         this.o8i = 0;
         this.r8i = !1;
-        this.ruv = !1;
+        this.fdv = !1;
         this.OnFastFilter = void 0;
         this.n8i = () =>
         {
@@ -71,10 +71,10 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
                 var s = new PhantomBattleItemView_1.PhantomFetterItemData;
                 s.PhantomFetterGroup = t[e];
                 s.RoleId = this.dFe;
-                s.RecommendGroupIds = this.qny;
+                s.RecommendGroupIds = this.KPy;
                 this.t8i.push(s)
             }
-            this.FVv();
+            this.pey();
             this.Esi();
             this.s8i(e)
         };
@@ -138,7 +138,7 @@ this.Mo_])
     OnBeforeShow()
     {
         var e;
-        this.ruv = this.OpenParam, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.ruv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle().Model?.CheckGetComponent(0); this.r8i = e?.GetVisible() ?? !1, e?.SetVisible(!1));
+        this.fdv = this.OpenParam, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.fdv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle().Model?.CheckGetComponent(0); this.r8i = e?.GetVisible() ?? !1, e?.SetVisible(!1));
         this.h8i()
     }
     h8i()
@@ -148,12 +148,12 @@ this.Mo_])
         t = (this.Mpt.SetFilterUniqueId(t); this.Mpt.UpdateData(this.Z6i, e; this.dFe); this.Mpt.GetUniqueIdByGroupId(this.Z6i));
         this.vpt.SetSortUniqueId(t)
     }
-    FVv()
+    pey()
     {
-        if (this.t8i && 0 !== this.t8i.length && 0 !== this.qny.length)
+        if (this.t8i && 0 !== this.t8i.length && 0 !== this.KPy.length)
         {
             const i = new Map;
-            this.qny.forEach((e, t) =>
+            this.KPy.forEach((e, t) =>
             {
                 i.set(e, t)
             });
@@ -203,7 +203,7 @@ this.Mo_])
     }
     SetRecommendGroupIds(e)
     {
-        this.qny = e
+        this.KPy = e
     }
     a8i(e)
     {
@@ -242,7 +242,7 @@ this.Mo_])
     OnBeforeDestroy()
     {
         var e;
-        ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.ruv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e; this.r8i);
+        ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.fdv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e; this.r8i);
         this.e8i && (this.e8i.ClearGridProxies(); this.e8i = void 0)
     }
 }

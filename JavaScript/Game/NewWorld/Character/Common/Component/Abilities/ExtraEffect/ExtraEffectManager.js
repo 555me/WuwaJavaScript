@@ -10,140 +10,166 @@ ExtraEffectDefine_1 = require("./ExtraEffectDefine");
 ExtraEffectLibrary_1 = require("./ExtraEffectLibrary");
 class ExtraEffectManager
 {
-    constructor(f)
+    constructor(t)
     {
-        this.BuffComponent = f;
+        this.BuffComponent = t;
         this.EffectHolder = new Map;
+        this.srM = new Map;
         this.ActivatedHandles = new Set
     }
-    OnBuffAdded(f)
+    OnBuffAdded(t)
     {
-        this.SXo(f) && (f?.Config ? f.IsActive() && this.CreateBuffEffects(f) : CombatLog_1.CombatLog.Error("Buff"; this.BuffComponent?.Entity, "正在添加的buff额外效果未加载对应的buffRef", ["buffId", f?.Id], ["handle", f?.Handle], ["持有者", f?.GetOwnerDebugName()]))
+        this.SXo(t) && (t?.Config ? t.IsActive() && this.CreateBuffEffects(t) : CombatLog_1.CombatLog.Error("Buff"; this.BuffComponent?.Entity, "正在添加的buff额外效果未加载对应的buffRef", ["buffId", t?.Id], ["handle", t?.Handle], ["持有者", t?.GetOwnerDebugName()]))
     }
-    OnBuffRemoved(f, t)
-    {
-        var e = f.Handle;
-        this.SXo(f) && f.IsActive() && this.RemoveBuffEffects(e, t)
-    }
-    OnStackIncreased(f, t, e, i)
-    {
-        if (this.SXo(f))
-            for (const r of this.GetEffectsByHandle(f.Handle)) r.OnStackIncreased(t, e, i)
-    }
-    OnStackDecreased(f, t, e, i)
-    {
-        if (this.SXo(f))
-            for (const r of this.GetEffectsByHandle(f.Handle)) r.OnStackDecreased(t, e, i)
-    }
-    OnBuffStackOverflow(f, t, e, i)
-    {
-        for (const r of f.Config.EffectInfos) r.ExecutionEffect?.OnBuffStackOverflow(f, t, e, i);
-        if (this.SXo(f))
-            for (const s of this.GetEffectsByHandle(f.Handle)) s.OnBuffStackOverflow(f, t, e, i)
-    }
-    OnBuffInhibitedChanged(f, t)
-    {
-        var e = f.Handle;
-        this.SXo(f) && (t ? this.RemoveBuffEffects(e, !0) : this.CreateBuffEffects(f))
-    }
-    SXo(f)
-    {
-        var t = f?.Config;
-        return t ? !!t.HasBuffEffect : (CombatLog_1.CombatLog.Error("Buff"; this.BuffComponent?.Entity, "处理buff额外效果逻辑时找不到对应的buffRef", ["buffId", f?.Id], ["handleId", f?.Handle], ["持有者", f?.GetOwnerDebugName()]), !1)
-    }
-    CreateBuffEffects(t)
+    OnBuffRemoved(t, f)
     {
         var e = t.Handle;
-        const i = t.Id;
-        if (this.ActivatedHandles.has(e)) CombatLog_1.CombatLog.Error("Buff"; this.BuffComponent?.Entity, "重复创建Buff额外效果", ["buffId", i], ["handle", e]);
+        this.SXo(t) && t.IsActive() && this.RemoveBuffEffects(e, f)
+    }
+    OnStackIncreased(t, f, e, r)
+    {
+        if (this.SXo(t))
+            for (const i of this.GetEffectsByHandle(t.Handle)) i.OnStackIncreased(f, e, r)
+    }
+    OnStackDecreased(t, f, e, r)
+    {
+        if (this.SXo(t))
+            for (const i of this.GetEffectsByHandle(t.Handle)) i.OnStackDecreased(f, e, r)
+    }
+    OnBuffStackOverflow(t, f, e, r)
+    {
+        for (const i of t.Config.EffectInfos) i.ExecutionEffect?.OnBuffStackOverflow(t, f, e, r);
+        if (this.SXo(t))
+            for (const a of this.GetEffectsByHandle(t.Handle)) a.OnBuffStackOverflow(t, f, e, r)
+    }
+    OnBuffInhibitedChanged(t, f)
+    {
+        var e = t.Handle;
+        this.SXo(t) && (f ? this.RemoveBuffEffects(e, !0) : this.CreateBuffEffects(t))
+    }
+    SXo(t)
+    {
+        var f = t?.Config;
+        return f ? !!f.HasBuffEffect : (CombatLog_1.CombatLog.Error("Buff"; this.BuffComponent?.Entity, "处理buff额外效果逻辑时找不到对应的buffRef", ["buffId", t?.Id], ["handleId", t?.Handle], ["持有者", t?.GetOwnerDebugName()]), !1)
+    }
+    CreateBuffEffects(f)
+    {
+        var e = f.Handle;
+        const r = f.Id;
+        if (this.ActivatedHandles.has(e)) CombatLog_1.CombatLog.Error("Buff"; this.BuffComponent?.Entity, "重复创建Buff额外效果", ["buffId", r], ["handle", e]);
         else
         {
-            var r = t.GetInstigatorBuffComponent();
-            s = (this.ActivatedHandles.add(e), t.Config.EffectInfos?.map(f => [f, ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(i, f, t.Level)]));
-            f = this.BuffComponent;
-            if (s && f?.Valid)
-                for (let f = 0; f < s.length; f++)
+            var i = f.GetInstigatorBuffComponent();
+            a = (this.ActivatedHandles.add(e), f.Config.EffectInfos?.map(t => [t, ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(r, t, f.Level)]));
+            t = this.BuffComponent;
+            if (a && t?.Valid)
+                for (let t = 0; t < a.length; t++)
                 {
-                    var o = s[f][0];
-                    a = s[f][1];
-                    n = o.ExtraEffectId;
-                    n = (0, ExtraEffectDefine_1.getBuffEffectClass)(n);
-                    n && (n = n.Create(e, f, a; this.BuffComponent, r, o); this.qp(n), n.OnCreated())
+                    var s = a[t][0];
+                    o = a[t][1];
+                    n = s.ExtraEffectId;
+                    h = (0, ExtraEffectDefine_1.getBuffEffectClass)(n);
+                    if (h)
+                    {
+                        o = h.Create(e, t, o; this.BuffComponent, i, s);
+                        this.qp(o);
+                        try
+                        {
+                            o.OnCreated()
+                        }
+                        catch (t)
+                        {
+                            CombatLog_1.CombatLog.ErrorWithStack("Buff"; this.BuffComponent?.Entity, "Buff额外效果 OnCreated 异常，已隔离该效果", t, ["buffId", r], ["handle", e], ["effectId", n], ["effectClass", h.name])
+                        }
+                    }
                 }
         }
     }
-    RemoveBuffEffects(f, t)
+    RemoveBuffEffects(t, f)
     {
-        this.ActivatedHandles.has(f) || CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "尝试移除不存在的buff额外效果实例", ["handleId", f], ["entity";
+        this.ActivatedHandles.has(t) || CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "尝试移除不存在的buff额外效果实例", ["handleId", t], ["entity";
 this.BuffComponent?.Entity?.Id]);
-        this.ActivatedHandles.delete(f);
-        for (const e of this.GetEffectsByHandle(f)) e.OnRemoved(t);
-        this.EffectHolder.delete(f)
+        this.ActivatedHandles.delete(t);
+        for (const e of this.GetEffectsByHandle(t)) e.OnRemoved(f);
+        this.zIS(e);
+        this.EffectHolder.delete(t)
     }
-    qp(t)
+    qp(f)
     {
-        var f;
-        e = t.ActiveHandleId;
-        e < 0 ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "invalid handleId when trying to add effect in holder.", ["handle", e]) : (this.EffectHolder.has(e) || this.EffectHolder.set(e, []), (f = this.EffectHolder.get(e)).some(f => f === t) ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "duplicated handle when trying to add ExtraEffect.", ["handle", e]) : f.push(t))
+        var t;
+        e = f.ActiveHandleId;
+        e < 0 ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "invalid handleId when trying to add effect in holder.", ["handle", e]) : (this.EffectHolder.has(e) || this.EffectHolder.set(e, []), (t = this.EffectHolder.get(e)).some(t => t === f) ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "duplicated handle when trying to add ExtraEffect.", ["handle", e]) : (t.push(f); this.YIS(f)))
+    }
+    YIS(t)
+    {
+        var f = t.constructor;
+        let e = this.srM.get(f);
+        e || (e = []; this.srM.set(f, e)), e.push(t)
+    }
+    zIS(t)
+    {
+        var f = this.srM.get(t.constructor);
+        f && 0 <= (t = f.indexOf(t)) && f.splice(t, 1)
     }
     Clear()
     {
         this.EffectHolder.clear();
+        this.srM.clear();
         this.ActivatedHandles.clear()
-    }* FilterById(f, t)
+    }* FilterById(t, f)
     {
-        var e = [];
-        if (f instanceof Array)
-            for (const r of f)
-            {
-                var i = (0, ExtraEffectDefine_1.getBuffEffectClass)(r);
-                i && e.push(i)
-            }
-        else
-        {
-            f = (0, ExtraEffectDefine_1.getBuffEffectClass)(f);
-            f && e.push(f)
-        }
-        if (0 <= e.length)
-            for (const s of this.EffectHolder.values())
-                if (s)
-                    for (const o of s)
-                        for (const a of e)
-                            if (o instanceof a && (!t || t(o)))
-                            {
-                                yield o;
-                                break
-                            }
+        var e, r;
+        i = t instanceof Array ? t : [t];
+        for ([e, r] of this.srM)
+            if (0 !== r.length && ExtraEffectManager.arM(e, i))
+                for (const s of r)
+                {
+                    var a = s;
+                    f && !f(a) || (yield a)
+                }
     }
-    FilterFirstById(f, t)
+    HasAnyById(t)
     {
-        var e = [];
-        if (f instanceof Array)
-            for (const r of f)
-            {
-                var i = (0, ExtraEffectDefine_1.getBuffEffectClass)(r);
-                i && e.push(i)
-            }
-        else
+        if (0 !== this.srM.size)
+            for (var [f, e] of this.srM)
+                if (0 < e.length && ExtraEffectManager.arM(f, t)) return !0;
+        return !1
+    }
+    CollectById(t, f)
+    {
+        for (var [e, r] of this.srM)
+            if (0 !== r.length && ExtraEffectManager.arM(e, t))
+                for (const i of r) f.push(i)
+    }
+    static arM(t, f)
+    {
+        for (const r of f)
         {
-            f = (0, ExtraEffectDefine_1.getBuffEffectClass)(f);
-            f && e.push(f)
+            var e = (0, ExtraEffectDefine_1.getBuffEffectClass)(r);
+            if (e && (t === e || t.prototype instanceof e)) return !0
         }
-        if (0 <= e.length)
-            for (const s of this.EffectHolder.values())
-                if (s)
-                    for (const o of s)
-                        for (const a of e)
-                            if (o instanceof a && (!t || t(o))) return o
+        return !1
+    }
+    FilterFirstById(t, f)
+    {
+        var e, r;
+        i = t instanceof Array ? t : [t];
+        for ([e, r] of this.srM)
+            if (0 !== r.length && ExtraEffectManager.arM(e, i))
+                for (const s of r)
+                {
+                    var a = s;
+                    if (!f || f(a)) return a
+                }
     }* GetAllEffects()
     {
-        for (const f of this.EffectHolder.values())
-            if (f)
-                for (const t of f) yield t
+        for (const t of this.EffectHolder.values())
+            if (t)
+                for (const f of t) yield f
     }
-    GetEffectsByHandle(f)
+    GetEffectsByHandle(t)
     {
-        return this.EffectHolder.get(f)?.values() ?? []
+        return this.EffectHolder.get(t)?.values() ?? []
     }
 }
 exports.ExtraEffectManager = ExtraEffectManager;

@@ -17,6 +17,7 @@ UiLayer_1 = require("../../../../Ui/UiLayer");
 UiManager_1 = require("../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
 UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence");
+PhantomStackUtil_1 = require("../../../Inventory/PhantomStackUtil");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 CalabashDefine_1 = require("../../CalabashDefine");
@@ -71,6 +72,12 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase
             return i.OnGetMainPropItemIdCallback = this.kRg;
             i.OnIsShouldElementItemDownCallback = this.r2g, i
         };
+        this.wXS = (i, t) =>
+        {
+            this.k1c?.RedirectSelectionOnStackMerge(i, t);
+            var e = this.dAg;
+            e?.UniqueId === i && (e.UniqueId = t)
+        };
         this.$1c = i =>
         {
             "Start" !== i && "ShowView" !== i && "Sle" !== i || UiLayer_1.UiLayer.SetShowMaskLayer("VisionRefineTabView", !0)
@@ -107,14 +114,11 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase
         this.lAg = () =>
         {
             var i = [];
-            t = this.k1c?.CurrentSelectedList;
-            if (void 0 !== t)
-                for (const s of t)
-                {
-                    var e = s.GetUniqueId();
-                    e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e);
-                    void 0 !== e && (e = e.GetPhantomFirstMainProp().Yws, i.push(e))
-                }
+            for (const e of this.LXS(this.k1c?.CurrentSelectedList))
+            {
+                var t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e);
+                void 0 !== t && i.push(t.GetPhantomFirstMainProp().Yws)
+            }
             return i
         };
         this.ORg = () =>
@@ -152,8 +156,9 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.BRg = (i, t) =>
         {
-            t = this.k1c?.CurrentSelectedList?.[t];
-            i ? this.k1c.ShowTipsComponent(t) : i || void 0 !== t && (this.k1c?.RefreshSelectionByItemData(t); this.k1c?.ShowTipsComponent(void 0))
+            var e;
+            s = this.LXS(this.k1c?.CurrentSelectedList);
+            t < 0 || t >= s.length || (e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(s[t]), i ? this.k1c.ShowTipsComponent(e) : (this.k1c?.ReduceSelectionByIncId(s[t]); this.k1c?.ShowTipsComponent(void 0)))
         };
         this.ouc = () =>
         {
@@ -303,7 +308,7 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase
         var i = this.k1c?.CurrentSelectedList;
         return void 0 === i ? void 0 : i.filter(i =>
         {
-            return void 0 === this.MRg || void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId())) && this.MRg.PropItemId !== i.GetPhantomFirstMainProp().Yws
+            return void 0 === this.MRg || void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.IncId)) && this.MRg.PropItemId !== i.GetPhantomFirstMainProp().Yws
         })
     }
     get dAg()
@@ -400,7 +405,7 @@ this.e$p()])
     }
     AddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineResult; this.huc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineBatchMainResult; this.HRg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineSubPreviewResult; this.jRg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineSubResult; this.QRg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineResult; this.huc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineBatchMainResult; this.HRg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineSubPreviewResult; this.jRg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRefineSubResult; this.QRg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomStackMerge; this.wXS)
     }
     OnShowUiTabViewFromToggle()
     {
@@ -431,7 +436,7 @@ this.e$p()])
     }
     RemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineResult; this.huc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineBatchMainResult; this.HRg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineSubPreviewResult; this.jRg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineSubResult; this.QRg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineResult; this.huc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineBatchMainResult; this.HRg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineSubPreviewResult; this.jRg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRefineSubResult; this.QRg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomStackMerge; this.wXS)
     }
     iuc()
     {
@@ -526,7 +531,7 @@ this.e$p()])
             let i = 0;
             for (const s of t)
             {
-                var e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(s.GetUniqueId());
+                var e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(s.IncId);
                 e && e.GetVisionIfCanRefine(this.IRg) && (i += 1)
             }
             0 === i ? (this.LRg?.SetUiActive(!0); this.LRg?.RefreshExternalByData(
@@ -568,12 +573,12 @@ this.e$p()])
         {
             var i = this.RRg?.GetLayoutItemList();
             if (void 0 !== i)
-                for (var [t, e] of i.entries())
-                {
-                    var s = this.k1c.CurrentSelectedList;
-                    void 0 !== s && t < s.length ? (s = s[t].GetUniqueId(); t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(s); s = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(s), e.RefreshByData(s, !1; t.GetCost()); e.SetBtnInteractive(!0)) : (e.SetBtnInteractive(!1), e.RefreshEmpty())
-                }
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), CalabashDefine_1.VISION_REFINE_SELECTED_TEXT_ID; this.k1c?.CurrentSelectedList?.length ?? 0, 10)
+            {
+                var t, e, s, h;
+                n = this.LXS(this.k1c.CurrentSelectedList);
+                for ([t, e] of i.entries()) t < n.length ? (h = n[t]; s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(h); h = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(h), e.RefreshByData(h, !1; s.GetCost()); e.SetBtnInteractive(!0)) : (e.SetBtnInteractive(!1), e.RefreshEmpty())
+            }
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), CalabashDefine_1.VISION_REFINE_SELECTED_TEXT_ID; this.k1c?.GetSelectedUnitCount() ?? 0, CalabashDefine_1.VISION_REFINE_MAIN_SLOT_MAX_NUM)
         }
     }
     $4p()
@@ -605,7 +610,7 @@ this.e$p()])
         else
         {
             var t = this.GRg;
-            t && (void 0 === (t = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionListRefineMainMaterialCost(t.map(i => i.GetUniqueId()))) ? this.RGt(new Map([...i].map(([i]) => [i, 0]))) : this.RGt(t))
+            t && (t = this.LXS(t), void 0 === (t = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionListRefineMainMaterialCost(t)) ? this.RGt(new Map([...i].map(([i]) => [i, 0]))) : this.RGt(t))
         }
     }
     zRg()
@@ -680,10 +685,10 @@ this.e$p()])
                 if (this.dAg && this.dAg.IsSingleMode)
                 {
                     let i = void 0;
-                    for (const e of t) i = e.GetUniqueId();
+                    for (const e of t) i = e.IncId;
                     void 0 !== i && (ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomPolishRequest(i; this.MRg.PropItemId); this.MRg = void 0)
                 }
-            else ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomBatchPolishRequest(t.map(i => i.GetUniqueId()); this.MRg.PropItemId)
+            else ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomBatchPolishRequest(t; this.MRg.PropItemId)
         }
     }
     G4p()
@@ -711,17 +716,20 @@ this.e$p()])
         }
         else 0 === this.sBc ? this.z3e(1) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_CHOSEN_LACK_TIP_TEXT_ID)
     }
+    LXS(i)
+    {
+        var t = [];
+        for (const s of i ?? [])
+        {
+            var e = PhantomStackUtil_1.PhantomStackUtil.GetUnitCount(s);
+            for (let i = 0; i < e; i++) t.push(s.IncId)
+        }
+        return t
+    }
     H_1()
     {
-        if (0 === this.IRg)
-        {
-            var i = this.GRg;
-            if (void 0 === i) return !1;
-            var t = [];
-            for (const e of i) t.push(e.GetUniqueId());
-            return ModelManager_1.ModelManager.PhantomBattleModel.IsVisionListRefineMainMaterialEnough(t) ? !0 : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_MATERIAL_LACK_TIP_TEXT_ID), !1)
-        }
-        return 1 === this.IRg && (5 <= (i = this.ERg.size) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_SUB_LOCK_ALL_TIP_TEXT_ID), !1) : !!ModelManager_1.ModelManager.PhantomBattleModel.IsVisionRefineSubMaterialEnough(i) || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_MATERIAL_LACK_TIP_TEXT_ID), !1))
+        var i;
+        return 0 === this.IRg ? void 0 !== (i = this.GRg) && (i = this.LXS(i), !!ModelManager_1.ModelManager.PhantomBattleModel.IsVisionListRefineMainMaterialEnough(i) || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_MATERIAL_LACK_TIP_TEXT_ID), !1)) : 1 === this.IRg && (5 <= (i = this.ERg.size) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_SUB_LOCK_ALL_TIP_TEXT_ID), !1) : !!ModelManager_1.ModelManager.PhantomBattleModel.IsVisionRefineSubMaterialEnough(i) || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_MATERIAL_LACK_TIP_TEXT_ID), !1))
     }
     $_1()
     {

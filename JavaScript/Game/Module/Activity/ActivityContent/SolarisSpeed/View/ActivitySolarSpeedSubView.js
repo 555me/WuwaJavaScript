@@ -10,6 +10,7 @@ EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../../UniversalComponents/Content/ActivityDescriptionTypeA");
@@ -32,7 +33,10 @@ class ActivitySolarSpeedSubView extends ActivitySubViewBase_1.ActivitySubViewBas
         this.yz_ = void 0;
         this.kZs = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.HandleConfirmClickInActivitySubView()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.HandleConfirmClickInActivitySubView()
+            })
         };
         this.A3_ = () =>
         {

@@ -9,6 +9,7 @@ class CommonTabTitleData
     constructor(t, ...o)
     {
         this.TextId = t;
+        this.RawText = void 0;
         this.Args = o
     }
 }

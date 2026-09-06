@@ -170,9 +170,9 @@ this.CueConfig.Id]), !1)
     }
     iqi()
     {
-        this.$te = this.EntityHandle.Entity.GetComponent(187);
-        this.m1t = this.EntityHandle.Entity.GetComponent(227);
-        this.Xte = this.EntityHandle.Entity.GetComponent(222)
+        this.$te = this.EntityHandle.Entity.GetComponent(190);
+        this.m1t = this.EntityHandle.Entity.GetComponent(230);
+        this.Xte = this.EntityHandle.Entity.GetComponent(225)
     }
 }
 exports.GameplayCueMagnitude = GameplayCueMagnitude;

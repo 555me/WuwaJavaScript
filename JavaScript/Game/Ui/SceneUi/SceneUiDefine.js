@@ -17,19 +17,19 @@ class SceneUiStorage
 {
     static Get(e)
     {
-        return SceneUiStorage.Ady.get(e)
+        return SceneUiStorage.Q6y.get(e)
     }
     static Register(e)
     {
         for (const t of e)
         {
             var o = t[0];
-            SceneUiStorage.Ady.has(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("Scene3dUi", 75, "[SceneUiStorage]重复注册", ["ViewName", o]) : SceneUiStorage.Ady.set(o,
+            SceneUiStorage.Q6y.has(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("Scene3dUi", 75, "[SceneUiStorage]重复注册", ["ViewName", o]) : SceneUiStorage.Q6y.set(o,
             {
                 CreateView: t[1],
                 ResourceId: t[2]
             })
         }
     }
-}(exports.SceneUiStorage = SceneUiStorage).Ady = new Map;
+}(exports.SceneUiStorage = SceneUiStorage).Q6y = new Map;
 //# sourceMappingURL=SceneUiDefine.js.map

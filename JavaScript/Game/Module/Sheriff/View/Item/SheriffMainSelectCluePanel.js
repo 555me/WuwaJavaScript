@@ -93,7 +93,7 @@ this.mR0]); this.mR0.delete(i));
         {
             this.RefreshCluePanel(!1)
         };
-        this.CBv = () =>
+        this.o6v = () =>
         {
             this.Proxy?.ReplaySelectClueDialog()
         }
@@ -102,7 +102,7 @@ this.mR0]); this.mR0.delete(i));
     {
         this.ComponentRegisterInfos = [[0, UE.UIGridLayout], [1, UE.UIItem], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UITexture], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIHorizontalLayout], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIHorizontalLayout], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIText], [21, UE.UIButtonComponent]];
         this.BtnBindInfo = [[21;
-this.CBv]]
+this.o6v]]
     }
     OnStart()
     {

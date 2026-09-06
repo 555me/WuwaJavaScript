@@ -19,14 +19,14 @@ class LordGymThird5LittleLoadingView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.Jov = void 0;
-        this.dAv = void 0;
-        this.mAv = !1;
+        this.lhv = void 0;
+        this.MFv = void 0;
+        this.EFv = !1;
         this.oSi = () =>
         {
-            !this.mAv && this.dAv && (this.mAv = !0, ModelManager_1.ModelManager.LordGymModel.PlayThird5SceneEffect(this.RV0()), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.dAv, !0, !0, LordGymDefine_1.LORD_GYM_THIRD5_START_CAMERA_BLEND_NAME, !1, () =>
+            !this.EFv && this.MFv && (this.EFv = !0, ModelManager_1.ModelManager.LordGymModel.PlayThird5SceneEffect(this.wV0()), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.MFv, !0, !0, LordGymDefine_1.LORD_GYM_THIRD5_START_CAMERA_BLEND_NAME, !1, () =>
             {
-                this.Zov()
+                this._hv()
             }); this.PlaySequence("Sync"))
         }
     }
@@ -37,10 +37,10 @@ class LordGymThird5LittleLoadingView extends UiViewBase_1.UiViewBase
     OnHandleLoadScene()
     {
         UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() || UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle();
-        var e = this.RV0();
+        var e = this.wV0();
         0 < e && (ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId(), ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceIdThird5(e, !0, !0), ModelManager_1.ModelManager.LordGymModel.PreloadThird5SceneEffect(e))
     }
-    RV0()
+    wV0()
     {
         var e = this.OpenParam;
         e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(e?.EntranceSetId ?? 0)?.LordEntranceList;
@@ -55,15 +55,15 @@ class LordGymThird5LittleLoadingView extends UiViewBase_1.UiViewBase
         e && await ModelManager_1.ModelManager.LordGymModel.EnterLordGymThird5BossScene();
         var e = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraMappingConfig(LordGymDefine_1.LORD_GYM_THIRD5_START_CAMERA_HANDLE)?.DefaultUiCameraSettingsName;
         a = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraMappingConfig(LordGymDefine_1.LORD_GYM_THIRD5_BOSS_SELECT_CAMERA_HANDLE)?.DefaultUiCameraSettingsName;
-        e && a ? (this.dAv = a; this.Jov = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 79, "[LordGymLittleLoading] camera settings name missing", ["startSettingsName", e ?? ""], ["bossSettingsName", a ?? ""]); this.Zov())
+        e && a ? (this.MFv = a; this.lhv = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 79, "[LordGymLittleLoading] camera settings name missing", ["startSettingsName", e ?? ""], ["bossSettingsName", a ?? ""]); this._hv())
     }
     PushCameraHandle()
     {}
     PopCameraHandle()
     {
-        this.Jov && (UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.Jov); this.Jov = void 0)
+        this.lhv && (UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.lhv); this.lhv = void 0)
     }
-    Zov()
+    _hv()
     {
         var e = this.OpenParam;
         UiManager_1.UiManager.CloseAndOpenView("LordGymThird5LittleLoadingView", "LordGymThird5BossSelectView", e)

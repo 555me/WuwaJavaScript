@@ -11,6 +11,7 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 FlagChallengeActivityRewardEntranceItem_1 = require("../../../FlagChallenge/View/FlagChallengeActivityRewardEntranceItem");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
@@ -25,7 +26,10 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
         this.i0C = "";
         this.osC = () =>
         {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
+            })
         };
         this.KSC = () =>
         {

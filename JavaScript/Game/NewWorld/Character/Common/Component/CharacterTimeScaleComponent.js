@@ -16,12 +16,12 @@ Object.defineProperty(exports, "__esModule",
 exports.CharacterTimeScaleComponent = void 0;
 const AudioDefine_1 = require("../../../../../Core/Audio/AudioDefine");
 AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem");
-Log_1 = require("../../../../../Core/Common/Log");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+CombatLog_1 = require("../../../../Utils/CombatLog");
 PawnTimeScaleComponent_1 = require("../../../Pawn/Component/PawnTimeScaleComponent");
 let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends PawnTimeScaleComponent_1.PawnTimeScaleComponent
 {
@@ -81,9 +81,7 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
             Actor: s
         }), n < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : n >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s));
         this.LastAkTimeScale = n;
-        this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "实体流速变化", ["entityId";
-this.Entity.Id], ["newScale", t], ["oldScale";
-this.TimeScaleInternal], ["sourceType", i]); this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i); this.Entity.SetTimeDilation(this.TimeDilation))
+        this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i); this.Entity.SetTimeDilation(this.TimeDilation))
     }
     SetMoveSyncTimeScale(e)
     {
@@ -91,15 +89,15 @@ this.TimeScaleInternal], ["sourceType", i]); this.TimeScaleInternal = t, EventSy
     }
     SetTimeScale(e, t, i, r, o, s; n = !1)
     {
-        var a = this.Entity.GetComponent(189)?.BuffEffectManager?.FilterFirstById(85);
+        var a = this.Entity.GetComponent(192)?.BuffEffectManager?.FilterFirstById(85);
         return a ? a.SetTimeScale(e, t, i, r, o, s, n) : super.SetTimeScale(e, t, i, r, o, s, n)
     }
     RemoveTimeScale(e)
     {
-        var t = this.Entity.GetComponent(189)?.BuffEffectManager?.FilterFirstById(85);
+        var t = this.Entity.GetComponent(192)?.BuffEffectManager?.FilterFirstById(85);
         t ? t.RemoveTimeScale(e) : super.RemoveTimeScale(e)
     }
 };
-CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(194)], CharacterTimeScaleComponent);
+CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(197)], CharacterTimeScaleComponent);
 exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
 //# sourceMappingURL=CharacterTimeScaleComponent.js.map

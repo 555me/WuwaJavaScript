@@ -16,16 +16,16 @@ class PhantomSort extends CommonSort_1.CommonSort
     constructor()
     {
         super(...arguments);
-        this.oRt = (t, i, s) =>
+        this.oRt = (t, i, e) =>
         {
-            var e, a, h;
-            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); e = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(e); a.GetPhantomLevel() !== h.GetPhantomLevel() ? (h.GetPhantomLevel() - a.GetPhantomLevel()) * (s ? -1 : 1) : 0) : t.Level !== i.Level ? (i.Level - t.Level) * (s ? -1 : 1) : 0
+            var s, a, h;
+            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); s = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(s); a.GetPhantomLevel() !== h.GetPhantomLevel() ? (h.GetPhantomLevel() - a.GetPhantomLevel()) * (e ? -1 : 1) : 0) : t.Level !== i.Level ? (i.Level - t.Level) * (e ? -1 : 1) : 0
         };
-        this.sRt = (t, i, s) =>
+        this.sRt = (t, i, e) =>
         {
-            var e = t;
+            var s = t;
             a = i;
-            t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e.GetUniqueId());
+            t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(s.GetUniqueId());
             i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(a.GetUniqueId());
             let h = 0;
             n = 0;
@@ -35,7 +35,7 @@ class PhantomSort extends CommonSort_1.CommonSort
                 var r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
                 o = r.length;
                 for (let t = 0; t < o; t++)
-                    if (r[t].ItemId === e.GetConfigId())
+                    if (r[t].ItemId === s.GetConfigId())
                     {
                         h = r[t].Exp;
                         break
@@ -44,26 +44,26 @@ class PhantomSort extends CommonSort_1.CommonSort
             if (i) n = i.GetExp();
             else
             {
-                var m = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
-                _ = m.length;
+                var f = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
+                _ = f.length;
                 for (let t = 0; t < _; t++)
-                    if (m[t].ItemId === a.GetConfigId())
+                    if (f[t].ItemId === a.GetConfigId())
                     {
-                        n = m[t].Exp;
+                        n = f[t].Exp;
                         break
                     }
             }
-            return h !== n ? (n - h) * (s ? -1 : 1) : 0
+            return h !== n ? (n - h) * (e ? -1 : 1) : 0
         };
-        this.aRt = (t, i, s) =>
+        this.aRt = (t, i, e) =>
         {
-            var e = t;
+            var s = t;
             a = i;
             h = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
             n = h.length;
             let r = !1;
             for (let t = 0; t < n; t++)
-                if (h[t].ItemId === e.GetConfigId())
+                if (h[t].ItemId === s.GetConfigId())
                 {
                     r = !0;
                     break
@@ -75,253 +75,272 @@ class PhantomSort extends CommonSort_1.CommonSort
                     break
                 } return r !== o ? (t = r ? 1 : 0, (o ? 1 : 0) - t) : 0
         };
-        this.hRt = (t, i, s) =>
+        this.hRt = (t, i, e) =>
         {
-            var e, a, h;
-            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (e = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); h = i.GetUniqueId(); a = e.GetPhantomBattleData(a); e = e.GetPhantomBattleData(h); h = a.GetPhantomSubProp(); a = e.GetPhantomSubProp(), (e = 0 < h?.length ? 1 : 0) != (h = 0 < a?.length ? 1 : 0) ? (h - e) * (s ? -1 : 1) : 0) : (a = t.IsBreach ? 1 : 0) != (h = i.IsBreach ? 1 : 0) ? (h - a) * (s ? -1 : 1) : 0
+            var s, a, h;
+            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (s = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); h = i.GetUniqueId(); a = s.GetPhantomBattleData(a); s = s.GetPhantomBattleData(h); h = a.GetPhantomSubProp(); a = s.GetPhantomSubProp(), (s = 0 < h?.length ? 1 : 0) != (h = 0 < a?.length ? 1 : 0) ? (h - s) * (e ? -1 : 1) : 0) : (a = t.IsBreach ? 1 : 0) != (h = i.IsBreach ? 1 : 0) ? (h - a) * (e ? -1 : 1) : 0
         };
-        this.KDt = (t, i, s) =>
+        this.KDt = (t, i, e) =>
         {
-            var e, a, h;
-            return t instanceof CommonItemData_1.CommonItemData && i instanceof CommonItemData_1.CommonItemData ? (i.GetQuality() - t.GetQuality()) * (s ? -1 : 1) : t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); e = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(e); a.GetQuality() !== h.GetQuality() ? (h.GetQuality() - a.GetQuality()) * (s ? -1 : 1) : 0) : t.Quality !== i.Quality ? (i.Quality - t.Quality) * (s ? -1 : 1) : 0
+            var s, a, h;
+            return t instanceof CommonItemData_1.CommonItemData && i instanceof CommonItemData_1.CommonItemData ? (i.GetQuality() - t.GetQuality()) * (e ? -1 : 1) : t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); s = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(s); a.GetQuality() !== h.GetQuality() ? (h.GetQuality() - a.GetQuality()) * (e ? -1 : 1) : 0) : t.Quality !== i.Quality ? (i.Quality - t.Quality) * (e ? -1 : 1) : 0
         };
-        this.$Dt = (t, i, s) =>
+        this.$Dt = (t, i, e) =>
         {
-            var e, a, h;
-            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); e = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(e); a.GetConfigId() !== h.GetConfigId() ? (h.GetConfigId() - a.GetConfigId()) * (s ? -1 : 1) : 0) : t.MonsterId !== i.MonsterId ? (i.MonsterId - t.MonsterId) * (s ? -1 : 1) : 0
+            var s, a, h;
+            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); s = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(s); a.GetConfigId() !== h.GetConfigId() ? (h.GetConfigId() - a.GetConfigId()) * (e ? -1 : 1) : 0) : t.MonsterId !== i.MonsterId ? (i.MonsterId - t.MonsterId) * (e ? -1 : 1) : 0
         };
-        this.rRt = (t, i, s) =>
+        this.rRt = (t, i, e) =>
         {
-            var e, a, h;
-            return t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData ? (h = ModelManager_1.ModelManager.PhantomBattleModel; a = t.GetUniqueId(); e = i.GetUniqueId(); a = h.GetPhantomBattleData(a); h = h.GetPhantomBattleData(e); a.GetUniqueId() !== h.GetUniqueId() ? (h.GetUniqueId() - a.GetUniqueId()) * (s ? -1 : 1) : 0) : t.Id !== i.Id ? (i.Id - t.Id) * (s ? -1 : 1) : 0
+            t = this.PXS(t);
+            i = this.PXS(i);
+            if (0 === t || 0 === i) return t === i ? 0 : 0 === t ? 1 : -1;
+            var s = ModelManager_1.ModelManager.InventoryModel;
+            a = s.GetPhantomItemData(t)?.GetAddTime() ?? 0;
+            s = s.GetPhantomItemData(i)?.GetAddTime() ?? 0;
+            if (a !== s) return (a < s ? 1 : -1) * (e ? -1 : 1);
+            a = ModelManager_1.ModelManager.PhantomBattleModel;
+            s = a.GetPhantomBattleData(t);
+            a = a.GetPhantomBattleData(i);
+            if (s && a)
+            {
+                if (s.GetConfigId() !== a.GetConfigId()) return (a.GetConfigId() - s.GetConfigId()) * (e ? -1 : 1);
+                if (s.GetFetterGroupId() !== a.GetFetterGroupId()) return (a.GetFetterGroupId() - s.GetFetterGroupId()) * (e ? -1 : 1);
+                s = s.GetPhantomMainProp();
+                a = a.GetPhantomMainProp();
+                s = 0 < s.length ? s[0].Yws : 0;
+                a = 0 < a.length ? a[0].Yws : 0;
+                if (s !== a) return (a - s) * (e ? -1 : 1)
+            }
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.lRt = (i, s; e = !1) =>
+        this.lRt = (i, e; s = !1) =>
         {
             var a = i.length;
             for (let t = 0; t < a; t++)
-                if (i[t].PhantomPropId === s)
+                if (i[t].PhantomPropId === e)
                 {
-                    if (e && i[t].IfPercentage) return i[t].Value;
-                    if (!e && !i[t].IfPercentage) return i[t].Value
+                    if (s && i[t].IfPercentage) return i[t].Value;
+                    if (!s && !i[t].IfPercentage) return i[t].Value
                 } return 0
         };
-        this._Rt = (t, i, s) =>
+        this._Rt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 10002);
             i = this.lRt(i.MainPropMap, 10002);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.uRt = (t, i, s) =>
+        this.uRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 10002, !0);
             i = this.lRt(i.MainPropMap, 10002, !0);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.cRt = (t, i, s) =>
+        this.cRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 10007);
             i = this.lRt(i.MainPropMap, 10007);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.mRt = (t, i, s) =>
+        this.mRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 10007, !0);
             i = this.lRt(i.MainPropMap, 10007, !0);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.dRt = (t, i, s) =>
+        this.dRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 10010);
             i = this.lRt(i.MainPropMap, 10010);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.CRt = (t, i, s) =>
+        this.CRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 10010, !0);
             i = this.lRt(i.MainPropMap, 10010, !0);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.gRt = (t, i, s) =>
+        this.gRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 8);
             i = this.lRt(i.MainPropMap, 8);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.fRt = (t, i, s) =>
+        this.fRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 9);
             i = this.lRt(i.MainPropMap, 9);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.pRt = (t, i, s) =>
+        this.pRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 35);
             i = this.lRt(i.MainPropMap, 35);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.vRt = (t, i, s) =>
+        this.vRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 21);
             i = this.lRt(i.MainPropMap, 21);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.MRt = (t, i, s) =>
+        this.MRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 22);
             i = this.lRt(i.MainPropMap, 22);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.ERt = (t, i, s) =>
+        this.ERt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 23);
             i = this.lRt(i.MainPropMap, 23);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.SRt = (t, i, s) =>
+        this.SRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 24);
             i = this.lRt(i.MainPropMap, 24);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.yRt = (t, i, s) =>
+        this.yRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 25);
             i = this.lRt(i.MainPropMap, 25);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.IRt = (t, i, s) =>
+        this.IRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 26);
             i = this.lRt(i.MainPropMap, 26);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.TRt = (t, i, s) =>
+        this.TRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 27);
             i = this.lRt(i.MainPropMap, 27);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.LRt = (t, i, s) =>
+        this.LRt = (t, i, e) =>
         {
             t = this.lRt(t.MainPropMap, 11);
             i = this.lRt(i.MainPropMap, 11);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.DRt = (t, i, s) =>
+        this.DRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 1);
             i = this.lRt(i.SubPropMap, 1);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.RRt = (t, i, s) =>
+        this.RRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 4, !0);
             i = this.lRt(i.SubPropMap, 4, !0);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.URt = (t, i, s) =>
+        this.URt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 2);
             i = this.lRt(i.SubPropMap, 2);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.ARt = (t, i, s) =>
+        this.ARt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 5, !0);
             i = this.lRt(i.SubPropMap, 5, !0);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.PRt = (t, i, s) =>
+        this.PRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 3);
             i = this.lRt(i.SubPropMap, 3);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.xRt = (t, i, s) =>
+        this.xRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 6, !0);
             i = this.lRt(i.SubPropMap, 6, !0);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.wRt = (t, i, s) =>
+        this.wRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 14);
             i = this.lRt(i.SubPropMap, 14);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.BRt = (t, i, s) =>
+        this.BRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 15);
             i = this.lRt(i.SubPropMap, 15);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.bRt = (t, i, s) => 0;
-        this.kRt = (t, i, s) =>
+        this.bRt = (t, i, e) => 0;
+        this.kRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 11);
             i = this.lRt(i.SubPropMap, 11);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.FRt = (t, i, s) =>
+        this.FRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 12);
             i = this.lRt(i.SubPropMap, 12);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.VRt = (t, i, s) =>
+        this.VRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 13);
             i = this.lRt(i.SubPropMap, 13);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.HRt = (t, i, s) =>
+        this.HRt = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 13);
             i = this.lRt(i.SubPropMap, 13);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.jRt = (t, i, s) =>
+        this.jRt = (t, i, e) =>
         {
             if (t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData)
             {
-                var e = t.GetUniqueId();
+                var s = t.GetUniqueId();
                 a = i.GetUniqueId();
-                e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e);
+                s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(s);
                 a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(a);
-                const h = 0 < e.GetEquipRoleId() ? 1 : 0;
+                const h = 0 < s.GetEquipRoleId() ? 1 : 0;
                 n = 0 < a.GetEquipRoleId() ? 1 : 0;
-                if (h != n) return (h - n) * (s ? -1 : 1)
+                if (h != n) return (h - n) * (e ? -1 : 1)
             }
             const h = 0 < t.Role ? 1 : 0;
             n = 0 < i.Role ? 1 : 0;
-            return h !== n ? (h - n) * (s ? -1 : 1) : 0
+            return h !== n ? (h - n) * (e ? -1 : 1) : 0
         };
-        this.WRt = (t, i, s, e) =>
+        this.WRt = (t, i, e, s) =>
         {
-            if (e <= 0) return 0;
+            if (s <= 0) return 0;
             if (t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData)
             {
                 var a = t.GetUniqueId();
                 h = i.GetUniqueId();
                 a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(a);
                 h = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(h);
-                const n = a.GetEquipRoleId() === e ? 1 : 0;
-                r = h.GetEquipRoleId() === e ? 1 : 0;
+                const n = a.GetEquipRoleId() === s ? 1 : 0;
+                r = h.GetEquipRoleId() === s ? 1 : 0;
                 if ((1 == n || 1 == r) && n != r) return -1 * (n - r)
             }
-            const n = t.Role === e ? 1 : 0;
-            r = i.Role === e ? 1 : 0;
+            const n = t.Role === s ? 1 : 0;
+            r = i.Role === s ? 1 : 0;
             return 1 !== n && 1 !== r || n === r ? 0 : -1 * (n - r)
         };
-        this.KRt = (t, i, s) =>
+        this.KRt = (t, i, e) =>
         {
             if (t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData)
             {
-                var e = t.GetUniqueId();
+                var s = t.GetUniqueId();
                 a = i.GetUniqueId();
-                e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e);
+                s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(s);
                 a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(a);
-                const h = e.GetIsLock() ? 1 : 0;
+                const h = s.GetIsLock() ? 1 : 0;
                 n = a.GetIsLock() ? 1 : 0;
                 if (h != n) return h - n
             }
@@ -329,65 +348,65 @@ class PhantomSort extends CommonSort_1.CommonSort
             n = i.IsLock ? 1 : 0;
             return h !== n ? -1 * (h - n) : 0
         };
-        this.Z$a = (t, i, s) => this.q5a(t, i, s);
-        this.eXa = (t, i, s) => -1 * this.q5a(t, i, s);
-        this.QRt = (t, i, s) =>
+        this.Z$a = (t, i, e) => this.q5a(t, i, e);
+        this.eXa = (t, i, e) => -1 * this.q5a(t, i, e);
+        this.QRt = (t, i, e) =>
         {
             if (t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData)
             {
-                var e = t.GetUniqueId();
+                var s = t.GetUniqueId();
                 a = i.GetUniqueId();
-                e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e);
+                s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(s);
                 a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(a);
-                const h = e.GetConfig().Rarity;
+                const h = s.GetConfig().Rarity;
                 n = a.GetConfig().Rarity;
-                if (h !== n) return (h - n) * (s ? 1 : -1)
+                if (h !== n) return (h - n) * (e ? 1 : -1)
             }
             const h = t.Rarity;
             n = i.Rarity;
-            return h !== n ? (h - n) * (s ? 1 : -1) : 0
+            return h !== n ? (h - n) * (e ? 1 : -1) : 0
         };
-        this.JDt = (t, i, s) =>
+        this.JDt = (t, i, e) =>
         {
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(t.MonsterId)?.length ?? 0;
             i = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(i.MonsterId)?.length ?? 0;
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.uVs = (t, i, s) =>
+        this.uVs = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 7);
             i = this.lRt(i.SubPropMap, 7);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.cVs = (t, i, s) =>
+        this.cVs = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 8);
             i = this.lRt(i.SubPropMap, 8);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.mVs = (t, i, s) =>
+        this.mVs = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 9);
             i = this.lRt(i.SubPropMap, 9);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.dVs = (t, i, s) =>
+        this.dVs = (t, i, e) =>
         {
             t = this.lRt(t.SubPropMap, 10);
             i = this.lRt(i.SubPropMap, 10);
-            return t !== i ? (i - t) * (s ? -1 : 1) : 0
+            return t !== i ? (i - t) * (e ? -1 : 1) : 0
         };
-        this.Tw1 = (t, i, s) => this.KDt(t, i, !1);
-        this.bw1 = (t, i, s) =>
+        this.Tw1 = (t, i, e) => this.KDt(t, i, !1);
+        this.bw1 = (t, i, e) =>
         {
-            var e = this.oRt(t, i, !0);
-            return 0 !== e ? e : this.jIc(t, i, !0)
+            var s = this.oRt(t, i, !0);
+            return 0 !== s ? s : this.jIc(t, i, !0)
         };
-        this.jIc = (t, i, s) =>
+        this.jIc = (t, i, e) =>
         {
-            var e = t;
+            var s = t;
             a = i;
-            t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e.GetUniqueId());
+            t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(s.GetUniqueId());
             i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(a.GetUniqueId());
             let h = 0;
             n = 0;
@@ -397,7 +416,7 @@ class PhantomSort extends CommonSort_1.CommonSort
                 var r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
                 o = r.length;
                 for (let t = 0; t < o; t++)
-                    if (r[t].ItemId === e.GetConfigId())
+                    if (r[t].ItemId === s.GetConfigId())
                     {
                         h = r[t].Exp;
                         break
@@ -406,26 +425,26 @@ class PhantomSort extends CommonSort_1.CommonSort
             if (i) n = i.GetEatFullExp();
             else
             {
-                var m = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
-                _ = m.length;
+                var f = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
+                _ = f.length;
                 for (let t = 0; t < _; t++)
-                    if (m[t].ItemId === a.GetConfigId())
+                    if (f[t].ItemId === a.GetConfigId())
                     {
-                        n = m[t].Exp;
+                        n = f[t].Exp;
                         break
                     }
             }
-            return h !== n ? (n - h) * (s ? -1 : 1) : 0
+            return h !== n ? (n - h) * (e ? -1 : 1) : 0
         };
-        this.CAg = (t, i, s) =>
+        this.CAg = (t, i, e) =>
         {
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t.GetUniqueId());
             i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId());
             t = t.GetCurrentIdentifyNum() - i.GetCurrentIdentifyNum();
-            return s ? t : -t
+            return e ? t : -t
         };
-        this.pAg = (t, i, s) => this.CAg(t, i, !1);
-        this.vAg = (t, i, s) =>
+        this.pAg = (t, i, e) => this.CAg(t, i, !1);
+        this.vAg = (t, i, e) =>
         {
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t.GetUniqueId());
             i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId());
@@ -434,7 +453,11 @@ class PhantomSort extends CommonSort_1.CommonSort
             return 0 === t && 0 === i || 0 !== t && 0 !== i ? 0 : 0 === t ? -1 : 1
         }
     }
-    q5a(t, i, s)
+    PXS(t)
+    {
+        return t instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData ? t.GetUniqueId() : t.Id
+    }
+    q5a(t, i, e)
     {
         if (t instanceof ItemViewData_1.ItemViewData && i instanceof ItemViewData_1.ItemViewData || t instanceof PhantomItemData_1.PhantomItemData && i instanceof PhantomItemData_1.PhantomItemData)
         {
@@ -442,11 +465,11 @@ class PhantomSort extends CommonSort_1.CommonSort
             i = i.GetUniqueId();
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t);
             i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i);
-            e = CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE;
+            s = CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE;
             a = CalabashDefine_1.VISION_RECOVERT_FILTER_UNDEPERCATE;
-            t = t.GetIsDeprecated() ? e : a;
-            i = i.GetIsDeprecated() ? e : a;
-            if (t !== i) return (i - t) * (s ? 1 : -1)
+            t = t.GetIsDeprecated() ? s : a;
+            i = i.GetIsDeprecated() ? s : a;
+            if (t !== i) return (i - t) * (e ? 1 : -1)
         }
         return 0
     }

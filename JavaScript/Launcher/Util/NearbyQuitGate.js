@@ -9,21 +9,21 @@ class NearbyQuitGate
 {
     static Trip()
     {
-        this.Mpy || (this.Mpy = !0, LauncherLog_1.LauncherLog.Info("[NearbyQuitGate] tripped."))
+        this.CZy || (this.CZy = !0, LauncherLog_1.LauncherLog.Info("[NearbyQuitGate] tripped."))
     }
     static IsPending()
     {
-        return this.Mpy
+        return this.CZy
     }
     static SetPresenter(t)
     {
-        this.Epy = t
+        this.pZy = t
     }
     static async ParkIfPending()
     {
-        this.Mpy && (!this.Ipy && this.Epy && (this.Ipy = !0, LauncherLog_1.LauncherLog.Info("[NearbyQuitGate] parked, presenting quit dialog."), await this.Epy()), await new Promise(() =>
+        this.CZy && (!this.vZy && this.pZy && (this.vZy = !0, LauncherLog_1.LauncherLog.Info("[NearbyQuitGate] parked, presenting quit dialog."), await this.pZy()), await new Promise(() =>
         {}))
     }
-}(exports.NearbyQuitGate = NearbyQuitGate).Mpy = !1;
-NearbyQuitGate.Ipy = !1;
+}(exports.NearbyQuitGate = NearbyQuitGate).CZy = !1;
+NearbyQuitGate.vZy = !1;
 //# sourceMappingURL=NearbyQuitGate.js.map

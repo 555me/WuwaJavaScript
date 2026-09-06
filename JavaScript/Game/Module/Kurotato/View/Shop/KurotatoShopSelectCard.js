@@ -18,7 +18,7 @@ class KurotatoShopSelectCard extends GridProxyAbstract_1.GridProxyAbstract
         this.Bvu = new KurotatoCardInfoItem_1.KurotatoCardInfoItem;
         this.FdC = void 0;
         this.kM0 = void 0;
-        this._Sv = void 0;
+        this.lLv = void 0;
         this.p5t = () =>
         {
             ModelManager_1.ModelManager.KurotatoModel.BattleData.GetCurrencyCount() >= this.Pe.Cost && this.FdC?.(this.Pe.SelectionId)
@@ -31,9 +31,9 @@ class KurotatoShopSelectCard extends GridProxyAbstract_1.GridProxyAbstract
         {
             this.kM0?.(this.Pe.SelectionId, t)
         };
-        this.uSv = (t, i) =>
+        this._Lv = (t, i) =>
         {
-            this._Sv?.(this.Pe.SelectionId, t, i)
+            this.lLv?.(this.Pe.SelectionId, t, i)
         }
     }
     OnRegisterComponent()
@@ -56,7 +56,7 @@ this.p5t]]
     }
     SetAttrPreviewCb(t)
     {
-        this._Sv = t
+        this.lLv = t
     }
     ClearAttrPreviewSelection()
     {
@@ -99,7 +99,7 @@ this.p5t]]
         });
         this.Bvu.SetLockToggleCb(this.ZcC);
         this.Bvu.SetBuildTagClickCb(this.qM0);
-        this.Bvu.SetAttrPreviewCb(this.uSv);
+        this.Bvu.SetAttrPreviewCb(this._Lv);
         this.GetText(3).SetText(this.Pe.Cost.toString());
         this.GetItem(4).SetUIActive(this.Pe.HasBuy);
         this.GetButton(1).GetRootComponent().SetUIActive(!this.Pe.HasBuy);

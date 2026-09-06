@@ -1,0 +1,177 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.FormationDataProvider = void 0;
+const Log_1 = require("../../../../Core/Common/Log");
+Vector_1 = require("../../../../Core/Utils/Math/Vector");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+HEALTH_ID_FOR_TRIAL = 3;
+class FormationDataProvider
+{
+    BuildSlotDisplayData(e, r)
+    {
+        var a = ModelManager_1.ModelManager.FormationModel;
+        if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 110, "FormationDataProvider.BuildSlotDisplayData: FormationModel 未就绪", ["formationId", e], ["position", r]);
+        this.Bqv();
+        var l = ModelManager_1.ModelManager.GameModeModel?.IsMulti ?? !1;
+        o = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId() ?? 0;
+        if (!a.IsMyPosition(r)) return this.Yqv(e, r, o);
+        e = a.GetEditingRoleId(e, r);
+        if (e <= 0) return this.Bqv();
+        var n = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e);
+        if (!n) return this.Bqv();
+        var i = ModelManager_1.ModelManager.RoleModel;
+        t = n.GetLevelData();
+        d = n.GetRoleSkinId();
+        t = t.GetLevel();
+        M = ModelManager_1.ModelManager.PlayerInfoModel?.GetThirdPartyOnlineId() ?? "";
+        let s = "";
+        _ = 0;
+        l ? (s = ModelManager_1.ModelManager.FunctionModel?.GetPlayerName() ?? ""; _ = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(o)?.PlayerNumber ?? 1) : s = i.GetRoleName(e);
+        i = n.IsTrialRole() ?? !1;
+        let I = !1;
+        return i || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (I = a.IsRoleDead(e)),
+        {
+            ConfigId: e,
+            SkinId: d,
+            Level: t,
+            Name: s,
+            OnlineIndex: _,
+            PlayerId: o,
+            ThirdPartyOnlineId: M,
+            CanUseSpecialTrialRole: ModelManager_1.ModelManager.RoleModel?.CanUseSpecialTrialRole() ?? !0,
+            IsDead: I,
+            IsTrialRole: i,
+            IsSelf: !0,
+            IsMultiContext: l,
+            IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && l,
+            SkillBranch: this.kqv(e, r, o),
+            WeeklyRogue: this.Ciy(e),
+            TowerCost: this.piy(e)
+        }
+    }
+    Yqv(e, r, a)
+    {
+        var l, o, n, i;
+        e = ModelManager_1.ModelManager.FormationModel.GetFormationData(e)?.GetRoleDataByPosition(r);
+        return !e || (l = e.PlayerId; o = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance(); n = ModelManager_1.ModelManager.CreatureModel?.GetScenePlayerData(l), o && !n) ? this.Bqv() : (o = ModelManager_1.ModelManager.OnlineModel?.GetWorldTeamPlayerFightInfo(l); n = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(l)?.PlayerNumber ?? 1; i = ModelManager_1.ModelManager.GameModeModel?.IsMulti ?? !1,
+        {
+            ConfigId: e.ConfigId,
+            SkinId: e.RoleSkinId,
+            Level: e.Level,
+            Name: o?.Name ?? "",
+            OnlineIndex: n,
+            PlayerId: l,
+            ThirdPartyOnlineId: o?.ThirdPartyOnlineName ?? "",
+            CanUseSpecialTrialRole: !1,
+            IsDead: !1,
+            IsTrialRole: !1,
+            IsSelf: l === a,
+            IsMultiContext: i,
+            IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && i,
+            SkillBranch: this.kqv(e.ConfigId, r, l),
+            WeeklyRogue: this.Ciy(e.ConfigId),
+            TowerCost: this.piy(e.ConfigId),
+            Equip: e.Equip
+        })
+    }
+    Bqv()
+    {
+        return {
+            ConfigId: 0,
+            SkinId: 0,
+            Level: 0,
+            Name: "",
+            OnlineIndex: 0,
+            PlayerId: 0,
+            ThirdPartyOnlineId: "",
+            CanUseSpecialTrialRole: !0,
+            IsDead: !1,
+            IsTrialRole: !1,
+            IsSelf: !0,
+            IsMultiContext: !1,
+            IsThirdPartyVisible: !1
+        }
+    }
+    Ciy(e)
+    {
+        if (ModelManager_1.ModelManager.WeeklyRogueModel.IsWeeklyRogueOpen()) return {
+            IsRecommendRole: ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(e)
+        }
+    }
+    piy(e)
+    {
+        var r = ModelManager_1.ModelManager.TowerModel;
+        if (r.IsOpenFloorFormation()) return {
+            CurrentCost: r.GetRoleRemainCost(e, r.CurrentSelectDifficulties),
+            NeedCost: ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(r.CurrentSelectFloor)?.Cost ?? 0,
+            IsHaveChallenge: r.GetFloorIncludeRole(e, r.CurrentSelectFloor)
+        }
+    }
+    kqv(e, r, a)
+    {
+        var l;
+        o = ModelManager_1.ModelManager.RoleModel;
+        if (o.IsRoleHasBranch(e)) return l = a === ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
+        {
+            IsMulti: r,
+            MultiSkillBranchId: a
+        } = this.Gqv(e, r, a),
+        {
+            IsMulti: r,
+            IsSelf: l,
+            IsHiddenByInstSubType: !1,
+            ActiveBranchIndex: r && !l ? o.GetRoleBranchIndexById(e, a) : o.GetRoleSkillBranchIndexInCurrentGamePlay(e)
+        }
+    }
+    Gqv(r, e, a)
+    {
+        var l = ModelManager_1.ModelManager.InstanceDungeonModel;
+        return l.GetMatchTeamInfo() ?
+        {
+            IsMulti: !0,
+            MultiSkillBranchId: l.GetPrewarFormationDataList().find(e => e.GetPlayerId() === a && e.GetConfigId() === r)?.GetMultiSkillBranchId() ?? 0
+        } : ModelManager_1.ModelManager.GameModeModel.IsMulti ?
+        {
+            IsMulti: !0,
+            MultiSkillBranchId: ModelManager_1.ModelManager.FormationModel.GetCurrentFormationSkillBranchId(e)
+        } :
+        {
+            IsMulti: !1,
+            MultiSkillBranchId: 0
+        }
+    }
+    GetRoleSkinOffset(e)
+    {
+        e = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinData(e);
+        if (e) return Vector_1.Vector.Create(e.GetRoleSkinConfig().FormationOffset)
+    }
+    ResolveSafePlayerId(e)
+    {
+        var r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+        return void 0 === e || e <= 0 ? r : e
+    }
+    IsCurrentDungeonDangoAbyss()
+    {
+        return !1
+    }
+    IsDangoInMatch()
+    {
+        return !1
+    }
+    ResolveSpecialTrialDeadState(e)
+    {
+        var r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e,
+        {
+            ParamType: 0,
+            OnlyMyRole: !0
+        });
+        return r && r.EntityHandle && r.EntityHandle.Entity ? ModelManager_1.ModelManager.FormationModel.IsRoleDead(e) : ((ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID_FOR_TRIAL) ?? 0) <= 0
+    }
+}
+exports.FormationDataProvider = FormationDataProvider;
+//# sourceMappingURL=FormationDataProvider.js.map

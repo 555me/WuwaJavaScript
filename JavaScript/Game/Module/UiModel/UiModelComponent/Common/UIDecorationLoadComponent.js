@@ -21,6 +21,7 @@ DataTableUtil_1 = require("../../../../../Core/Utils/DataTableUtil");
 FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+CharacterNameDefines_1 = require("../../../../NewWorld/Character/Common/CharacterNameDefines");
 MeshStreamDefine_1 = require("../../../MeshStream/MeshStreamDefine");
 MeshStreamTaskContext_1 = require("../../../MeshStream/MeshStreamTaskContext");
 UiModelResourcesManager_1 = require("../../../UiComponent/UiModelResourcesManager");
@@ -41,6 +42,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         this.MeshArray = UE.NewArray(UE.SkeletalMesh);
         this.MeshStreamTaskId = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID;
         this.PartIndex = 0;
+        this.NhS = 0;
         this.LoadFinishCallBack = void 0;
         this.SkipAttachOnLoadComplete = !1;
         this.OnPostLoadAnimClass = (s, e, o, t; r = 0) =>
@@ -73,7 +75,8 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     OnEnd()
     {
         this.CancelLoad();
-        this.DestroyLoadMesh()
+        this.DestroyLoadMesh();
+        this.NhS = 0
     }
     GetDecorationConfig(e)
     {
@@ -102,6 +105,16 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     GetAttachTransform(e)
     {
         return this.GetDecorationConfig(this.UiModelDataComponent.ModelConfigId).AttachTrans.Get(e ?? 0)
+    }
+    SetAttachSkinId(e)
+    {
+        this.NhS = e
+    }
+    VhS(e)
+    {
+        let t = this.PartIndex;
+        var i;
+        return t = 0 < this.NhS && e.SkinAttachTrans && void 0 !== (i = e.SkinAttachTrans.Get(this.NhS)) && 0 <= i && i < e.AttachTrans.Num() ? i : t
     }
     GetSubMeshName()
     {
@@ -136,11 +149,17 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
             this.OnPostLoadAnimClass(e, t, i, s, o)
         }, 100, "Ui.UiSceneModel")
     }
+    EuS(e)
+    {
+        var t = (this.UiModelActorComponent?.MainMeshComponent?.GetAnimInstance())?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE);
+        t?.IsA(UE.ABP_BaseDecoration_C.StaticClass()) && (e = e.GetAnimInstance()) && t.SetExtraFollowOwner(e)
+    }
     FinishLoad()
     {
         var e = this.UiModelDataComponent.ModelConfigId;
         t = (this.UiModelDataComponent?.SetModelLoadState(2); this.UiModelDataComponent?.GetDitherEffectValue() ?? 1);
-        this.UiModelDataComponent?.SetDitherEffect(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad FinishLoad", ["modelId", e], ["ditherValue", t]);
+        i = (this.UiModelDataComponent?.SetDitherEffect(t); this.UiModelDataComponent?.GetPlanarReflectionRenderOffsetEnabled());
+        void 0 !== i && this.UiModelDataComponent?.SetPlanarReflectionRenderOffset(i; this.UiModelDataComponent.GetPlanarReflectionRenderOffset()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad FinishLoad", ["modelId", e], ["ditherValue", t]);
         this.SkipAttachOnLoadComplete || this.AttachToTarget();
         this.LoadFinishCallBack?.()
     }
@@ -149,7 +168,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         var e, t, i, s, o;
         r = this.UiModelDataComponent.ModelConfigId;
         h = this.UiAttachActorComponent?.MainMeshComponent;
-        h ? (e = this.UiModelActorComponent?.MainMeshComponent; this.IsSetMasterFollow() ? (o = h.IsValid(); t = h.SkeletalMesh; i = e?.IsValid() ?? !1; s = e?.SkeletalMesh, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad AttachToTarget SetMasterPose", ["modelId", r], ["parentValid", o], ["parentSkelMesh", t?.GetName()], ["childValid", i], ["childSkelMesh", s?.GetName()]), e?.SetMasterPoseComponent(h, !0); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)) : (o = this.GetAttachSocketName(this.PartIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad AttachToTarget Socket", ["modelId", r], ["socket", o.toString()]); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, o, 2, 2, 2, !1); this.UiModelActorComponent.Actor.K2_SetActorRelativeTransform(this.GetAttachTransform(this.PartIndex), !1, void 0, !1))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad AttachToTarget 父Mesh为空", ["modelId", r])
+        h ? (this.EuS(h); e = this.UiModelActorComponent?.MainMeshComponent; this.IsSetMasterFollow() ? (i = h.IsValid(); s = h.SkeletalMesh; o = e?.IsValid() ?? !1; t = e?.SkeletalMesh, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget SetMasterPose", ["modelId", r], ["parentValid", i], ["parentSkelMesh", s?.GetName()], ["childValid", o], ["childSkelMesh", t?.GetName()]), e?.SetMasterPoseComponent(h, !0); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)) : (i = this.GetAttachSocketName(this.PartIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget Socket", ["modelId", r], ["socket", i.toString()]); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, i, 2, 2, 2, !1); s = this.GetDecorationConfig(r); o = this.VhS(s); this.UiModelActorComponent.Actor.K2_SetActorRelativeTransform(s.AttachTrans.Get(o), !1, void 0, !1))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget 父Mesh为空", ["modelId", r])
     }
     CancelLoad()
     {

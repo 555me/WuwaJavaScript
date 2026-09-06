@@ -20,7 +20,7 @@ class RoverlikeTalentTreeNodeGroupItem extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
-    static COv(e)
+    static aWv(e)
     {
         return e && 2 === e.HeadConfig.Type ? RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_NODE_PREFAB_SP : RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_NODE_PREFAB_NOR
     }
@@ -31,12 +31,12 @@ class RoverlikeTalentTreeNodeGroupItem extends UiPanelBase_1.UiPanelBase
         var i = [];
         for (let e = 0; e < RoverlikeTalentTreeDefine_1.ROVERLIKE_MAX_TALENT_NODES_IN_ROW; e++)
         {
-            var t = RoverlikeTalentTreeNodeGroupItem.COv(r[e]);
-            i.push(this.pOv(e, t))
+            var t = RoverlikeTalentTreeNodeGroupItem.aWv(r[e]);
+            i.push(this.hWv(e, t))
         }
         await Promise.all(i)
     }
-    async pOv(e, r)
+    async hWv(e, r)
     {
         let i = this.Kim.get(e);
         t = (i || (i = new Map; this.Kim.set(e, i)), i.get(r));

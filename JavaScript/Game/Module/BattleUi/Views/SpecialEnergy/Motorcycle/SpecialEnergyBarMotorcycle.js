@@ -31,7 +31,7 @@ class SpecialEnergyBarMotorcycle extends SpecialEnergyBarBase_1.SpecialEnergyBar
     {
         this.sDe = t;
         this.Config = e;
-        this.TagComponent = t.Entity.GetComponent(222);
+        this.TagComponent = t.Entity.GetComponent(225);
         this.OnInitData();
         this.PercentMachine.Init(0);
         this.InitKeyEnableTag()

@@ -53,7 +53,7 @@ this.Hte?.Entity.Id]); this.mKa())
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        this.Lie = this.Entity.GetComponent(222);
+        this.Lie = this.Entity.GetComponent(225);
         var t = this.Hte.CreatureData?.GetPbEntityInitData();
         if (t && this.Lie && this.Hte && (this._Ka = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent"); this._Ka))
         {
@@ -77,19 +77,19 @@ this.Hte?.Entity.Id]); this.mKa())
                 case 5:
                     this.Lie.AddTag(1694559440)
             }
-            this.c30(this._Ka)
+            this.m30(this._Ka)
         }
         return !0
     }
-    c30(t)
+    m30(t)
     {
         if (this.Lie && t.StateRepPerfList && 0 !== t.StateRepPerfList.length)
             for (const i of t.StateRepPerfList)
             {
                 var e;
-                i.StateTag && ((e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.StateTag)) ? this.Lie.HasTag(e.TagId) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("StateMachine", 103, "AddStateRepPerfTags: 添加状态机配置替换Tag", ["EntityId";
+                i.StateTag && ((e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.StateTag)) ? this.Lie.HasTag(e.TagId) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("StateMachine", 104, "AddStateRepPerfTags: 添加状态机配置替换Tag", ["EntityId";
 this.Hte?.Entity.Id], ["Tag", i.StateTag], ["PbDataId";
-this.Hte?.CreatureData.GetPbDataId()]); this.Lie.AddTag(e.TagId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("StateMachine", 103, "AddStateRepPerfTags: 无法找到状态机配置替换Tag", ["EntityId";
+this.Hte?.CreatureData.GetPbDataId()]); this.Lie.AddTag(e.TagId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("StateMachine", 104, "AddStateRepPerfTags: 无法找到状态机配置替换Tag", ["EntityId";
 this.Hte?.Entity.Id], ["StateTag", i.StateTag], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]))
             }
@@ -119,7 +119,7 @@ this.Hte?.CreatureData.GetPbDataId()]))
                 this.Lie.HasTag(s) || this.Lie.AddTag(s)
             }
             if (e.EmotionBubbleIds)
-                for (const t of e.EmotionBubbleIds) t && this.Entity.GetComponent(349)?.PlayEmotionBubbleById(t);
+                for (const t of e.EmotionBubbleIds) t && this.Entity.GetComponent(353)?.PlayEmotionBubbleById(t);
             0 !== this.cKa.length && (this.uKa = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeatherChange; this.dIe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossHour; this.J5l); this.mKa())
         }
     }
@@ -138,6 +138,6 @@ this.Hte?.Entity.Id]); this.Lie.RemoveTag(e))
             }
     }
 };
-CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], CharacterBirthTagComponent);
+CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], CharacterBirthTagComponent);
 exports.CharacterBirthTagComponent = CharacterBirthTagComponent;
 //# sourceMappingURL=CharacterBirthTagComponent.js.map

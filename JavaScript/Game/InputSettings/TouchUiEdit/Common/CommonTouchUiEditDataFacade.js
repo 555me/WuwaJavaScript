@@ -58,13 +58,13 @@ class CommonTouchUiEditDataFacade
         this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference");
         this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue");
         this.MinTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue");
-        this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(25668; this.oJc)
+        this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(29215; this.oJc)
     }
     Clear()
     {
         this.NQ.clear();
         this.K_C.clear();
-        this.wZt = void 0, Net_1.Net.UnRegister(25668)
+        this.wZt = void 0, Net_1.Net.UnRegister(29215)
     }
     SetGroup(e)
     {
@@ -128,9 +128,9 @@ class CommonTouchUiEditDataFacade
             I8n: r.HierarchyIndex
         }));
         var o = Protocol_1.Aki.Protocol.oHc.create();
-        o.v8n = e, Net_1.Net.Call(16569, o; e =>
+        o.v8n = e, Net_1.Net.Call(20368, o; e =>
         {
-            e = ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21534);
+            e = ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21615);
             if (!e)
             {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "保存改键数据成功");

@@ -40,7 +40,7 @@ let FishingBoatPerformComponent = class FishingBoatPerformComponent extends Gong
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.osn = this.Entity.GetComponent(187); this.osn && this.osn.AddListener(CharacterAttributeTypes_1.EAttributeId.vVn; this.Vc_, "FishingBoatPerformComponent"), !0)
+        return !!super.OnStart() && (this.osn = this.Entity.GetComponent(190); this.osn && this.osn.AddListener(CharacterAttributeTypes_1.EAttributeId.vVn; this.Vc_, "FishingBoatPerformComponent"), !0)
     }
     OnActivate()
     {
@@ -85,6 +85,6 @@ let FishingBoatPerformComponent = class FishingBoatPerformComponent extends Gong
         ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
     }
 };
-FishingBoatPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(313)], FishingBoatPerformComponent);
+FishingBoatPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(316)], FishingBoatPerformComponent);
 exports.FishingBoatPerformComponent = FishingBoatPerformComponent;
 //# sourceMappingURL=FishingBoatPerformComponent.js.map

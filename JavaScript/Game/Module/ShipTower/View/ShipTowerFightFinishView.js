@@ -24,7 +24,7 @@ class ShipTowerFightFinishView extends UiViewBase_1.UiViewBase
         this.HDo = void 0;
         this.GV_ = void 0;
         this.FV_ = void 0;
-        this.s3v = void 0;
+        this.gfy = void 0;
         this.NV_ = void 0;
         this.VV_ = void 0;
         this.Bqe = () => new ShipTowerFightFinishItem_1.ShipTowerFightFinishItem;
@@ -38,7 +38,7 @@ class ShipTowerFightFinishView extends UiViewBase_1.UiViewBase
             this.VV_?.OnClickedCallback && this.VV_.OnClickedCallback(1);
             this.VV_?.IsClickedCloseView && this.CloseMe()
         };
-        this.azv = async () =>
+        this.Spy = async () =>
         {
             await ModelManager_1.ModelManager.ShipTowerModel.RequestRecord();
             var i;
@@ -82,10 +82,10 @@ this.OpenParam])
         this.FV_ = new ButtonItem_1.ButtonItem(this.GetButton(5).RootUIComp);
         this.GV_.SetFunction(this.jV_);
         this.FV_.SetFunction(this.HV_);
-        this.s3v = new ShareBtnItem_1.ShareBtnItem, await this.s3v.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
-        this.s3v.SetClickCallBack(() =>
+        this.gfy = new ShareBtnItem_1.ShareBtnItem, await this.gfy.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
+        this.gfy.SetClickCallBack(() =>
         {
-            this.azv()
+            this.Spy()
         })
     }
     OnBeforeShow()
@@ -99,7 +99,7 @@ this.OpenParam])
         var i = this.GetTexture(4);
         t = void 0 !== this.OpenParam?.GradeResId;
         t = (i.SetUIActive(t), t && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.OpenParam.GradeResId); this.SetTextureByPath(t, i)); this.GetItem(2).SetUIActive(this.OpenParam?.IsNewRecord ?? !1), !!this.OpenParam?.IsEndless && 0 < this.$V_());
-        this.s3v?.SetUiActive(t), t && this.s3v?.SetShareActionId(13);
+        this.gfy?.SetUiActive(t), t && this.gfy?.SetShareActionId(13);
         this.WV_()
     }
     $V_()

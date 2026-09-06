@@ -69,7 +69,7 @@ let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioCom
     Ong()
     {
         var t = this.Entity.GetComponent(0);
-        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0; t = this.Entity.GetComponent(222); this.xng = t?.ListenForTagAddOrRemove(1100879485; this.kng))
+        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0; t = this.Entity.GetComponent(225); this.xng = t?.ListenForTagAddOrRemove(1100879485; this.kng))
     }
     qng()
     {

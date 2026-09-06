@@ -174,7 +174,7 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
     {
         let t = "";
         var i = EntitySystem_1.EntitySystem.Get(ModelManager_1.ModelManager.ShopModel.InteractTarget);
-        i && (t = i.GetComponent(132)?.PawnName ?? "");
+        i && (t = i.GetComponent(134)?.PawnName ?? "");
         this.GetText(2).SetText(t)
     }
     OnAddEventListener()

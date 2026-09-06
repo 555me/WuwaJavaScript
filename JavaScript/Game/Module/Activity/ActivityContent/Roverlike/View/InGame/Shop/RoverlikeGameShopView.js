@@ -25,33 +25,33 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
         this.lqe = void 0;
         this.LSc = void 0;
         this.zao = void 0;
-        this._Lv = void 0;
-        this.uLv = void 0;
+        this.zUv = void 0;
+        this.JUv = void 0;
         this.xSf = 0;
-        this.cLv = void 0;
-        this.lLv = 0;
+        this.ZUv = void 0;
+        this.YUv = 0;
         this.I5t = () =>
         {
             this.CloseMe()
         };
-        this.DRv = e =>
+        this.yUv = e =>
         {
-            e === this.lLv && this.uLv && this.dLv(this.uLv)
+            e === this.YUv && this.JUv && this.exv(this.JUv)
         };
-        this.cpy = e =>
+        this.YJy = e =>
         {
-            this.dLv(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")
+            this.exv(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")
         };
-        this.mLv = () =>
+        this.txv = () =>
         {
             ControllerHolder_1.ControllerHolder.RoverlikeController.OpenGameInfoView()
         };
-        this.gLv = e =>
+        this.ixv = e =>
         {
-            this.xSf === e.IncId || (void 0 !== this.cLv && 0 !== this.xSf && this._Lv?.GetScrollItemByKey(this.cLv)?.SetGridSelected(this.xSf, !1); this.xSf = e.IncId; this.cLv = e.Type);
+            this.xSf === e.IncId || (void 0 !== this.ZUv && 0 !== this.xSf && this.zUv?.GetScrollItemByKey(this.ZUv)?.SetGridSelected(this.xSf, !1); this.xSf = e.IncId; this.ZUv = e.Type);
             this.LSc?.Refresh(e)
         };
-        this.fLv = () =>
+        this.rxv = () =>
         {
             this.TryInteractAction(() =>
             {
@@ -61,14 +61,14 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
                     if (i)
                     {
                         const o = this.xSf;
-                        var r = this.ILv();
+                        var r = this.uxv();
                         let e = void 0;
                         t = void 0;
-                        for (const s of this.uLv?.J1v ?? [])
+                        for (const s of this.JUv?.wmv ?? [])
                             if (s.w5n === o)
                             {
-                                e = s.Y1v;
-                                t = s.Luv;
+                                e = s.Tmv;
+                                t = s.Mfv;
                                 break
                             } if (void 0 === e || void 0 === t || e > r) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientFund");
                         else
@@ -76,7 +76,7 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
                             const h = t;
                             ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueShopBuyRequest(i.Id, o; e =>
                             {
-                                e && (this.CLv(o); e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(h)) && 2 === e.Classify && e.ShowObtain && (e = ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetGainByIncId(o)) && (e = {
+                                e && (this.oxv(o); e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(h)) && 2 === e.Classify && e.ShowObtain && (e = ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetGainByIncId(o)) && (e = {
                                     Entries: [e],
                                     IsLose: !1
                                 }, ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverlikeGeneralObtainView(e))
@@ -86,89 +86,89 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
                 }
             })
         };
-        this.pLv = () =>
+        this.nxv = () =>
         {
             this.TryInteractAction(() =>
             {
                 var e;
                 t = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData();
-                t && this.uLv && (e = this.ILv(), !(0 < (this.uLv.yo1 ?? 0)) || this.uLv.t_v > e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientFund") : ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueShopRefreshRequest(t.Id; e =>
+                t && this.JUv && (e = this.uxv(), !(0 < (this.JUv.yo1 ?? 0)) || this.JUv.fz0 > e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientFund") : ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueShopRefreshRequest(t.Id; e =>
                 {
-                    e && this.dLv(e)
+                    e && this.exv(e)
                 }))
             })
         };
-        this.vLv = () =>
+        this.sxv = () =>
         {
             var e = new RoverlikeGameShopGroupItem_1.RoverlikeGameShopGroupItem;
-            return e.BindOnGridSelect(this.gLv), e.BindOnGridsRefreshed(this.v0y), e
+            return e.BindOnGridSelect(this.ixv), e.BindOnGridsRefreshed(this.prS), e
         };
-        this.v0y = e =>
+        this.prS = e =>
         {
-            0 !== this.xSf && this.cLv === e && (e = this._Lv?.GetScrollItemByKey(e)?.GetGridNavigationItem(this.xSf)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
+            0 !== this.xSf && this.ZUv === e && (e = this.zUv?.GetScrollItemByKey(e)?.GetGridNavigationItem(this.xSf)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[1;
-this.mLv]]
+this.txv]]
     }
     async OnBeforeStartAsync()
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.LSc = new RoverlikeGameShopInfoItem_1.RoverlikeGameShopInfoItem;
         this.zao = new RoverlikeGameShopRefreshItem_1.RoverlikeGameShopRefreshItem;
-        this._Lv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.vLv), await Promise.all([this.LSc.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+        this.zUv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.sxv), await Promise.all([this.LSc.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
         var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData();
-        e && (this.lLv = e.GetParamConfig()?.InsideCurrencyItemId ?? 0);
-        this.lqe.SetCloseCallBack(this.I5t), 0 < this.lLv && await this.lqe.SetCurrencyItemList([this.lLv]);
-        this.LSc.SetCurrencyContext(this.lLv);
-        this.LSc.BindOnConfirm(this.fLv);
-        this.zao.BindOnRefresh(this.pLv)
+        e && (this.YUv = e.GetParamConfig()?.InsideCurrencyItemId ?? 0);
+        this.lqe.SetCloseCallBack(this.I5t), 0 < this.YUv && await this.lqe.SetCurrencyItemList([this.YUv]);
+        this.LSc.SetCurrencyContext(this.YUv);
+        this.LSc.BindOnConfirm(this.rxv);
+        this.zao.BindOnRefresh(this.nxv)
     }
     OnStart()
     {
         var e = this.OpenParam;
-        e && (this.dLv(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.cpy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv))
+        e && (this.exv(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.YJy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv))
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.cpy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv);
-        this.uLv = void 0;
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.YJy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv);
+        this.JUv = void 0;
         this.xSf = 0;
-        this.cLv = void 0
+        this.ZUv = void 0
     }
-    dLv(e)
+    exv(e)
     {
-        this.uLv = e;
-        var t = this.yLv(e);
-        t = (this.SLv(t); this.MLv(t); this._Lv.RefreshByData(t); this.LSc?.Refresh(this.ELv(t)); this.ILv());
+        this.JUv = e;
+        var t = this.axv(e);
+        t = (this.hxv(t); this.lxv(t); this.zUv.RefreshByData(t); this.LSc?.Refresh(this._xv(t)); this.uxv());
         i = 0 < (e.yo1 ?? 0);
-        this.zao?.SetUiActive(i), i && this.zao?.Refresh(e.t_v ?? 0, e.e_v ?? 0, e.yo1 ?? 0; this.lLv, t)
+        this.zao?.SetUiActive(i), i && this.zao?.Refresh(e.fz0 ?? 0, e.bmv ?? 0, e.yo1 ?? 0; this.YUv, t)
     }
-    MLv(e)
+    lxv(e)
     {
         for (const t of e)
             for (const i of t.Grids) i.IsSelected = i.IncId === this.xSf
     }
-    yLv(e)
+    axv(e)
     {
         var t = [];
         i = [];
         let r = 0;
-        for (const l of e.J1v ?? [])
+        for (const l of e.wmv ?? [])
         {
             var o;
-            s = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(l.Luv);
+            s = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(l.Mfv);
             s && (s = s.Classify; o = {
                 Data:
                 {
                     IncId: l.w5n,
-                    ShowItemId: l.Luv,
+                    ShowItemId: l.Mfv,
                     Type: s,
-                    FinalPrice: l.Y1v,
+                    FinalPrice: l.Tmv,
                     OriginalPrice: l.MBs,
                     IsBought: l.LJg,
                     IsSelected: !1
@@ -176,8 +176,8 @@ this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
                 OriginalIndex: r
             }, (2 === s ? i : t).push(o), r++)
         }
-        var e = this.TLv(t);
-        h = this.TLv(i);
+        var e = this.cxv(t);
+        h = this.cxv(i);
         n = [];
         return 0 < e.length && n.push(
         {
@@ -191,7 +191,7 @@ this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
             Grids: h
         }), n
     }
-    TLv(e)
+    cxv(e)
     {
         e = e.slice();
         return e.sort((e, t) =>
@@ -208,54 +208,54 @@ this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
             return e.OriginalIndex - t.OriginalIndex
         }), e.map(e => e.Data)
     }
-    SLv(e)
+    hxv(e)
     {
         var t = [];
         for (const i of e)
             for (const r of i.Grids) t.push(r);
         if (0 === t.length) this.xSf = 0;
-        this.cLv = void 0;
+        this.ZUv = void 0;
         else
         {
             if (0 !== this.xSf)
                 for (const o of t)
-                    if (o.IncId === this.xSf && !o.IsBought) return void(this.cLv = o.Type);
+                    if (o.IncId === this.xSf && !o.IsBought) return void(this.ZUv = o.Type);
             for (const s of t)
-                if (!s.IsBought) return this.xSf = s.IncId, void(this.cLv = s.Type);
+                if (!s.IsBought) return this.xSf = s.IncId, void(this.ZUv = s.Type);
             e = t[0];
             this.xSf = e.IncId;
-            this.cLv = e.Type
+            this.ZUv = e.Type
         }
     }
-    ELv(e)
+    _xv(e)
     {
         if (0 !== this.xSf)
             for (const t of e)
                 for (const i of t.Grids)
                     if (i.IncId === this.xSf) return i
     }
-    CLv(t)
+    oxv(t)
     {
-        var i = this.uLv;
+        var i = this.JUv;
         if (i)
         {
-            for (const o of i.J1v ?? [])
+            for (const o of i.wmv ?? [])
                 if (o.w5n === t)
                 {
                     o.LJg = !0;
                     break
-                } var r = i.Z1v ?? [];
+                } var r = i.Lmv ?? [];
             let e = !1;
             for (const s of r)
                 if (s === t)
                 {
                     e = !0;
                     break
-                } e || (r.push(t); i.Z1v = r);
-            this.dLv(i)
+                } e || (r.push(t); i.Lmv = r);
+            this.exv(i)
         }
     }
-    ILv()
+    uxv()
     {
         return ModelManager_1.ModelManager.RoverlikeModel.Gold ?? 0
     }

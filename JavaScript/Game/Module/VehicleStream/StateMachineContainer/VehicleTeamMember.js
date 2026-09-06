@@ -42,7 +42,7 @@ this.eXt.CreatureDataId], ["state", t]); this.Lle.Switch(t, ...e) ?? !1);
         var v = Vector_1.Vector.Create();
         D = (v.DeepCopy(u.RoadStartPoint), Vector_1.Vector.Create());
         D.DeepCopy(u.RoadEndPoint);
-        var V = ModelManager_1.ModelManager.CreatureModel.GetEntity(i).Entity.GetComponent(355);
+        var V = ModelManager_1.ModelManager.CreatureModel.GetEntity(i).Entity.GetComponent(359);
         this.eXt = new VehicleSmBlackBoard_1.VehicleSmBlackBoard(t, e, i, r, a, s, h, S, v, D, n, o, V, c; this.p5r)
     }
     get Type()

@@ -11,14 +11,17 @@ Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 Global_1 = require("../../../Global");
+GlobalData_1 = require("../../../GlobalData");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiLayer_1 = require("../../../Ui/UiLayer");
 MapEntity_1 = require("../../Map/Base/MapEntity");
 MapDefine_1 = require("../../Map/MapDefine");
 MapUtil_1 = require("../../Map/MapUtil");
+MapLogger_1 = require("../../Map/Misc/MapLogger");
 MapGamePlayRequestPreemptiveFrameQueue_1 = require("../../Map/View/BaseMap/Assistant/MapFrameTaskQueue/MapGamePlayRequestPreemptiveFrameQueue");
 MapUpdateTaskPreemptiveFrameQueue_1 = require("../../Map/View/BaseMap/Assistant/MapFrameTaskQueue/MapUpdateTaskPreemptiveFrameQueue");
+ScreenShotManager_1 = require("../../ScreenShot/ScreenShotManager");
 WorldMapUtil_1 = require("../WorldMapUtil");
 RAD_2_DEG = 180 / Math.PI;
 DEG_PI_4 = 90;
@@ -31,8 +34,14 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
         this.WYa = void 0;
         this.QYa = void 0;
         this.ClickedItem = void 0;
+        this.BoxTransitionPlaySequenceFunction = void 0;
+        this.BoxScreenCaptureTexture = void 0;
         this.du_ = new MapGamePlayRequestPreemptiveFrameQueue_1.MapGamePlayRequestPreemptiveFrameQueue(200);
         this.f8_ = new MapUpdateTaskPreemptiveFrameQueue_1.MapUpdateTaskPreemptiveFrameQueue(1500);
+        this.$iM = (t, e) =>
+        {
+            0 !== e && 6 !== e && this.WiM(t)
+        };
         this.n4o = (s, a, r) =>
         {
             if (this.ClickedItem) this.MoveComponent.PushMap(this.ClickedItem, !1);
@@ -244,7 +253,7 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
         var e;
         this.ScaleComponent.Initialize();
         this.InitSelfPlayerMark();
-        this.SecondaryUiComponent.IsSecondaryUiOpening || (this.OpenParams && this.OpenParams.IsNotFocusTween && (e = this.Map.GetMarkItem(this.OpenParams.MarkType; this.OpenParams.MarkId)) && (this.OpenParams.StartScale = this.ScaleComponent.MapScale; this.OpenParams.StartWorldPosition = Vector2D_1.Vector2D.Create(-e.UiPosition.X * this.OpenParams.StartScale, -e.UiPosition.Y * this.OpenParams.StartScale)); this.OpenParams?.StartScale && this.ScaleComponent.SetMapScale(this.OpenParams.StartScale, 6, !1); this.OpenParams?.StartWorldPosition || this.OpenParams?.DebugWorldPosition ? t && (this.OpenParams?.StartWorldPosition ? this.MoveComponent.SetMapPosition(this.OpenParams.StartWorldPosition, !1) : this.OpenParams?.DebugWorldPosition && (this.MoveComponent.PushMapByUiPosition(this.OpenParams.DebugWorldPosition, !1); this.Map.SetDebugMarkPosition(Vector2D_1.Vector2D.Create(this.OpenParams.DebugWorldPosition.X; this.OpenParams.DebugWorldPosition.Y)))) : ModelManager_1.ModelManager.MapModel.CurrentInWorld ? this.IsInPlayerMap && (this.UpdateSelfPlayerMark(), t) && this.MoveComponent.FocusPlayer(this.PlayerComponent.PlayerUiPosition, !1, 1) : this.fdl(t));
+        this.SecondaryUiComponent.IsSecondaryUiOpening || (this.OpenParams && this.OpenParams.IsNotFocusTween && (e = this.Map.GetMarkItem(this.OpenParams.MarkType; this.OpenParams.MarkId)) && (this.OpenParams.StartScale = this.ScaleComponent.MapScale; this.OpenParams.StartWorldPosition = Vector2D_1.Vector2D.Create(-e.UiPosition.X * this.OpenParams.StartScale, -e.UiPosition.Y * this.OpenParams.StartScale)); this.OpenParams?.StartScale && this.ScaleComponent.SetMapScale(this.OpenParams.StartScale, 7, !1); this.OpenParams?.StartWorldPosition || this.OpenParams?.DebugWorldPosition ? t && (this.OpenParams?.StartWorldPosition ? this.MoveComponent.SetMapPosition(this.OpenParams.StartWorldPosition, !1) : this.OpenParams?.DebugWorldPosition && (this.MoveComponent.PushMapByUiPosition(this.OpenParams.DebugWorldPosition, !1); this.Map.SetDebugMarkPosition(Vector2D_1.Vector2D.Create(this.OpenParams.DebugWorldPosition.X; this.OpenParams.DebugWorldPosition.Y)))) : ModelManager_1.ModelManager.MapModel.CurrentInWorld ? this.IsInPlayerMap && (this.UpdateSelfPlayerMark(), t) && this.MoveComponent.FocusPlayer(this.PlayerComponent.PlayerUiPosition, !1, 1) : this.fdl(t));
         this.WorldMapStreamingComponent.BindAll(this.Map.GetAllMapTileItems());
         this.WorldMapStreamingComponent.Update();
         this.OnPlayerMarkPositionChanged();
@@ -263,11 +272,11 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
         this.AddComponent(7);
         this.AddComponent(8);
         this.AddComponent(9);
-        this.AddComponent(4).ScaleChangeEvent = this.n4o, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemTrackStateChange; this.OnMarkItemTrackStateChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange; this.OnMarkItemAutoPilotTrackStateChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MarkForceVisibleChanged; this.kH_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerLocationChanged; this.OnPlayerMarkPositionChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMapMarkTaskComplete; this.Fll), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPositionChanged; this.a4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapUpdateMultiMap; this.g5l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn)
+        this.AddComponent(4).ScaleChangeEvent = this.n4o, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemTrackStateChange; this.OnMarkItemTrackStateChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange; this.OnMarkItemAutoPilotTrackStateChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MarkForceVisibleChanged; this.kH_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerLocationChanged; this.OnPlayerMarkPositionChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMapMarkTaskComplete; this.Fll), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPositionChanged; this.a4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapUpdateMultiMap; this.g5l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapScaleTierChanged; this.$iM)
     }
     OnDispose()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemTrackStateChange; this.OnMarkItemTrackStateChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange; this.OnMarkItemAutoPilotTrackStateChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MarkForceVisibleChanged; this.kH_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerLocationChanged; this.OnPlayerMarkPositionChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMapMarkTaskComplete; this.Fll), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPositionChanged; this.a4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapUpdateMultiMap; this.g5l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemTrackStateChange; this.OnMarkItemTrackStateChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange; this.OnMarkItemAutoPilotTrackStateChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MarkForceVisibleChanged; this.kH_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerLocationChanged; this.OnPlayerMarkPositionChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMapMarkTaskComplete; this.Fll), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPositionChanged; this.a4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapUpdateMultiMap; this.g5l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapScaleTierChanged; this.$iM);
         this.du_.Dispose();
         this.f8_.Dispose();
         this.Map = void 0
@@ -282,6 +291,51 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
     {
         this.du_.Dispose();
         this.f8_.Dispose()
+    }
+    async NavigateSwitchTierAsync(t, e)
+    {
+        return this.ScaleComponent.SetScaleTier(t, 6);
+        this.WiM(t, e)
+    }
+    async WiM(t, e)
+    {
+        return this.ScaleComponent.OnScaleTierChanged();
+        this.KiM(t, e)
+    }
+    async KiM(t, e)
+    {
+        await (this.BoxTransitionPlaySequenceFunction?.("InfoHide", !0) ?? Promise.resolve());
+        this.BoxScreenCaptureTexture?.SetTexture(await WorldMapUiEntity.QiM());
+        this.XiM(!1);
+        this.ScaleComponent.ApplyMapScaleToView();
+        this.MoveComponent.KillTweening();
+        this.Map.AutoPilotLine?.RefreshFindPathLine();
+        var i = this.BoxTransitionPlaySequenceFunction?.(0 === t ? "BoxIn" : "BoxOut", !0) ?? Promise.resolve();
+        this.ReloadComponent(8), await this.Map.MapTileMgr.RebuildTilesAsync();
+        this.Map && (this.RecalculateMapSize(), e ? this.MoveComponent.PushMap(e, !1) : this.YiM(t); this.UpdateMarkItems(); this.WorldMapStreamingComponent.BindAll(this.Map.GetAllMapTileItems() ?? []); this.WorldMapStreamingComponent.Update(), await i; this.XiM(!0), await (this.BoxTransitionPlaySequenceFunction?.("InfoShow", !0) ?? Promise.resolve()))
+    }
+    XiM(t)
+    {
+        var e = this.Map;
+        e && (e.MarkContainer.SetUIActive(t), e.AutoPilotLine?.SetUiActive(t), t ? (this.InitSelfPlayerMark(), e.MapRangePanel.CheckExploreMarkRangeInfo()) : (e.SelfPlayerNode?.SetUIActive(!1), e.MapRangePanel.SetRangeComponentHide(!1)))
+    }
+    static async QiM()
+    {
+        var t;
+        return Info_1.Info.IsPs5Platform() ? (t = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World), ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, t.X, t.Y)) : ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync()
+    }
+    YiM(t)
+    {
+        for (const i of ModelManager_1.ModelManager.WorldMapModel.GetDisplayAreaList(this.MapId) ?? [])
+        {
+            var e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(i);
+            if (e && 0 !== e.DeliveryMarkId)
+            {
+                e = this.Map.GetMarkItem(e.DeliveryMarkType, e.DeliveryMarkId);
+                if (e) return void this.MoveComponent.PushMap(e, !1)
+            }
+        }
+        MapLogger_1.MapLogger.Warn(87, "[地图系统]匣子切档没有可落点的区域标记", ["档位", t])
     }
     s4o()
     {
@@ -300,7 +354,7 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
     InitSelfPlayerMark()
     {
         var t, e;
-        this.WorldMapExtraUiPanelComponent.IsExtraUiViewOpened ? this.Map?.SelfPlayerNode?.SetUIActive(this.WorldMapExtraUiPanelComponent.IsShowPlayerMark) : (t = this.IsInPlayerMap, (e = this.Map.SelfPlayerNode).SetUIActive(t), t && e.SetAsLastHierarchy(); this.dBc())
+        this.WorldMapExtraUiPanelComponent.IsExtraUiViewOpened ? this.Map?.SelfPlayerNode?.SetUIActive(this.WorldMapExtraUiPanelComponent.IsShowPlayerMark) : (t = this.IsInPlayerMap && ModelManager_1.ModelManager.WorldMapModel.IsPlayerInDisplayArea(this.MapId), (e = this.Map.SelfPlayerNode).SetUIActive(t), t && e.SetAsLastHierarchy(); this.dBc())
     }
     dBc()
     {

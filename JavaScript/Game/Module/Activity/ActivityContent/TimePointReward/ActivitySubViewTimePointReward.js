@@ -11,9 +11,9 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
+ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
-ActivityTimePointRewardController_1 = require("./ActivityTimePointRewardController");
 TimePointRewardItem_1 = require("./TimePointRewardItem");
 class ActivitySubViewTimePointReward extends ActivitySubViewBase_1.ActivitySubViewBase
 {
@@ -35,7 +35,7 @@ class ActivitySubViewTimePointReward extends ActivitySubViewBase_1.ActivitySubVi
         };
         this.rJs = e =>
         {
-            ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, e)
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, e)
         }
     }
     OnRegisterComponent()

@@ -21,7 +21,7 @@ class PayShopNewPlayerView extends DiscountShopView_1.DiscountShopView
     {
         super(...arguments);
         this.r3i = !1;
-        this.s80 = void 0;
+        this.d80 = void 0;
         this.InitItem = () =>
         {
             return new PayShopBigItem_1.PayShopBigItem
@@ -61,14 +61,14 @@ class PayShopNewPlayerView extends DiscountShopView_1.DiscountShopView
     OnStart()
     {
         super.OnStart();
-        this.s80 = new TabViewComponent_1.TabViewComponent(this.GetItem(7), 0);
+        this.d80 = new TabViewComponent_1.TabViewComponent(this.GetItem(7), 0);
         this.GetItem(7).SetUIActive(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:NewPlayer 界面Start", ["ViewName";
 this.GetViewName()])
     }
     RefreshLoopScroll(e)
     {
         var o;
-        this.IsDestroyOrDestroying || (e === PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID ? (this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(7).SetUIActive(!0); o = this.TabGroup.GetSelectedIndex(); this.s80?.ToggleCallBack(o, "NewPlayerWeekCardView"; this.TabGroup.GetTabItemByIndex(o), void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShopNewPlayerView Reload(WeekCardView)")) : (this.GetItem(7).SetUIActive(!1); this.s80?.SetCurrentTabViewState(!1), super.RefreshLoopScroll(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShopNewPlayerView Reload")))
+        this.IsDestroyOrDestroying || (e === PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID ? (this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(7).SetUIActive(!0); o = this.TabGroup.GetSelectedIndex(); this.d80?.ToggleCallBack(o, "NewPlayerWeekCardView"; this.TabGroup.GetTabItemByIndex(o), void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShopNewPlayerView Reload(WeekCardView)")) : (this.GetItem(7).SetUIActive(!1); this.d80?.SetCurrentTabViewState(!1), super.RefreshLoopScroll(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShopNewPlayerView Reload")))
     }
     async OnBeforeShowAsyncImplement()
     {
@@ -84,7 +84,7 @@ this.GetViewName()])
     }
     OnBeforeDestroy()
     {
-        this.s80 && (this.s80.DestroyTabViewComponent(); this.s80 = void 0), super.OnBeforeDestroy()
+        this.d80 && (this.d80.DestroyTabViewComponent(); this.d80 = void 0), super.OnBeforeDestroy()
     }
 }
 exports.PayShopNewPlayerView = PayShopNewPlayerView;

@@ -6,41 +6,41 @@ Object.defineProperty(exports, "__esModule",
 exports.OptionalPackSelector = void 0;
 class OptionalPackSelector
 {
-    static Select(t, e)
+    static Select(t, e, o)
     {
-        var o = [];
-        a = [];
-        let c = 0n;
-        r = 0n;
-        for (const n of t)
+        var a = [];
+        c = [];
+        let r = 0n;
+        s = 0n;
+        for (const i of t)
         {
-            var s = n.ClassifyPacks(e);
-            for (const i of s.minPacks) o.push(i);
-            for (const l of s.maxPacks) a.push(l);
-            c += s.minSize, r += s.maxSize
+            var n = i.ClassifyPacks(e, o, !1);
+            for (const l of n.minPacks) a.push(l);
+            for (const f of n.maxPacks) c.push(f);
+            r += n.minSize, s += n.maxSize
+        }
+        return {
+            minSize: r,
+            maxSize: s,
+            minPacks: a,
+            maxPacks: c
+        }
+    }
+    static SelectMax(t, e, o)
+    {
+        var a = [];
+        let c = 0n;
+        for (const s of t)
+        {
+            var r = s.ClassifyPacks(e, o, !0);
+            for (const n of r.maxPacks) a.push(n);
+            c += r.maxSize
         }
         return {
             minSize: c,
-            maxSize: r,
-            minPacks: o,
+            maxSize: c,
+            minPacks: a,
             maxPacks: a
-        }
-    }
-    static SelectMax(t, e)
-    {
-        var o = [];
-        let a = 0n;
-        for (const r of t)
-        {
-            var c = r.ClassifyPacks(e, !0);
-            for (const s of c.maxPacks) o.push(s);
-            a += c.maxSize
-        }
-        return {
-            minSize: a,
-            maxSize: a,
-            minPacks: o,
-            maxPacks: o
         }
     }
 }

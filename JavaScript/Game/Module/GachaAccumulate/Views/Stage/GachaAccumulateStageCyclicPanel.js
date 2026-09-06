@@ -18,9 +18,9 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = void 0;
         this.Oqp = 0;
         this.Jkt = 0;
-        this.SCy = !1;
-        this.MCy = !1;
-        this.Hz0 = () =>
+        this.cWy = !1;
+        this.dWy = !1;
+        this.XZ0 = () =>
         {
             var e;
             t = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Oqp);
@@ -36,15 +36,15 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.sft.Initialize(this.GetItem(1).GetOwner());
         this.sft.SetAllowClickBack(!1);
-        this.sft.ShowReceivableCallBack = () => this.SCy;
-        this.sft.ShowReceivedCallBack = () => this.MCy;
-        this.GetExtendToggle(0).OnStateChange.Add(this.Hz0);
-        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.Hz0)
+        this.sft.ShowReceivableCallBack = () => this.cWy;
+        this.sft.ShowReceivedCallBack = () => this.dWy;
+        this.GetExtendToggle(0).OnStateChange.Add(this.XZ0);
+        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.XZ0)
     }
     OnBeforeDestroy()
     {
-        this.GetExtendToggle(0)?.OnStateChange.Remove(this.Hz0);
-        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.Hz0)
+        this.GetExtendToggle(0)?.OnStateChange.Remove(this.XZ0);
+        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.XZ0)
     }
     Refresh(e, t, i)
     {
@@ -59,7 +59,7 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         a = r && i;
         l = r && !i && 0 < h;
         r = r && !i && 0 === h;
-        n = (this.SCy = l; this.MCy = a; t.GetRewardItemList()[0]);
+        n = (this.cWy = l; this.dWy = a; t.GetRewardItemList()[0]);
         n = (this.sft.Refresh([
         {
             ItemId: n.ConfigId,

@@ -48,8 +48,8 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam
     }
     GetBeamPoints()
     {
-        return this.FQd() ? [GameplayCueMonsterBeam.T50(this.ActorInternal; this.Sockets?.[0]);
-this.R50()] : [GameplayCueMonsterBeam.T50(this.ActorInternal; this.Sockets?.[0]);
+        return this.FQd() ? [GameplayCueMonsterBeam.L50(this.ActorInternal; this.Sockets?.[0]);
+this.w50()] : [GameplayCueMonsterBeam.L50(this.ActorInternal; this.Sockets?.[0]);
 this.fip()]
     }
     FQd()
@@ -62,11 +62,11 @@ this.fip()]
         {
             Target: e,
             Socket: t
-        } = this.L50();
+        } = this.b50();
         this.FPo = e;
         this.Yoi = t
     }
-    L50()
+    b50()
     {
         let e = void 0;
         t = "";
@@ -82,7 +82,7 @@ this.fip()]
             Socket: ""
         }
     }
-    R50()
+    w50()
     {
         var e = this.FPo;
         t = e.Mesh;
@@ -97,7 +97,7 @@ this.fip()]
         a = this.t$p;
         return new UE.VectorDouble(e.X + t.X * a, e.Y + t.Y * a, e.Z + t.Z * a)
     }
-    static T50(e, t)
+    static L50(e, t)
     {
         var a = e.Mesh;
         return t && a ? a.D_GetSocketLocation(t) : e.D_K2_GetActorLocation()

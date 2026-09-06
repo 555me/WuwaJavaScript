@@ -115,7 +115,7 @@ class TsTaskWander extends TsTaskAbortImmediatelyBase_1.default
             {
                 case 1:
                 case 2:
-                    if (this.NavigationPath || (this.NavigationPath = new Array), r.Entity.GetComponent(115)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.CacheVector.DeepCopy(r.FloorLocation) : this.CacheVector.DeepCopy(r.ActorLocationProxy); this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t; this.CacheVector.ToUeVector(); this.SelectedTargetLocation.ToUeVector(); this.NavigationPath), !this.FoundPath)
+                    if (this.NavigationPath || (this.NavigationPath = new Array), r.Entity.GetComponent(117)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.CacheVector.DeepCopy(r.FloorLocation) : this.CacheVector.DeepCopy(r.ActorLocationProxy); this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t; this.CacheVector.ToUeVector(); this.SelectedTargetLocation.ToUeVector(); this.NavigationPath), !this.FoundPath)
                     {
                         if (this.TsMoveStateForWanderOrReset) return void this.Finish(!1);
                         if (this.BlinkMoveBegin(r, !0)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 58, "[TsTaskWander]AiWander怪物复位寻路失败", ["Type";
@@ -123,7 +123,7 @@ t.GetClass().GetName()]))
                     }
                     this.CurrentNavigationIndex = 1;
                     this.NavigationEndTime = Time_1.Time.WorldTime + this.TsMaxNavigationMillisecond;
-                    var a = r.Entity.CheckGetComponent(115);
+                    var a = r.Entity.CheckGetComponent(117);
                     if (a.Valid) switch (this.MoveStateActural)
                     {
                         case 1:

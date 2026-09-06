@@ -7,6 +7,7 @@ exports.RoleUtils = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 RoleDefine_1 = require("./RoleDefine");
+HEALTH_ATTR_ID = 3;
 class RoleUtils
 {
     static IsTrialRole(e)
@@ -51,40 +52,54 @@ class RoleUtils
     {
         return RoleUtils.IsTrialRole(e) ? RoleUtils.GetTrailRoleRealRoleId(e) : e
     }
-    static HasMultiTrialRole(r, e; a = void 0)
+    static HasMultiTrialRole(a, e; t = void 0)
     {
-        var t = e.findIndex(e => e === r);
-        if (-1 === t)
+        var r = e.findIndex(e => e === a);
+        if (-1 === r)
         {
-            t = RoleUtils.vZf(r, e, a);
-            if (RoleUtils.IsSpecialTrialRole(r))
-                for (const l of t)
-                    if (l !== r && RoleUtils.IsSpecialTrialRole(l)) return !0
+            r = RoleUtils.vZf(a, e, t);
+            if (RoleUtils.IsSpecialTrialRole(a))
+                for (const l of r)
+                    if (l !== a && RoleUtils.IsSpecialTrialRole(l)) return !0
         }
         return !1
     }
-    static HasSameRole(r, e; a = void 0)
+    static HasSameRole(a, e; t = void 0)
     {
-        var t = e.findIndex(e => e === r);
-        if (-1 === t)
-            for (const l of RoleUtils.vZf(r, e, a))
-                if (r !== l && RoleUtils.GetRoleRealId(r) === RoleUtils.GetRoleRealId(l)) return !0;
+        var r = e.findIndex(e => e === a);
+        if (-1 === r)
+            for (const l of RoleUtils.vZf(a, e, t))
+                if (a !== l && RoleUtils.GetRoleRealId(a) === RoleUtils.GetRoleRealId(l)) return !0;
         return !1
     }
-    static vZf(e, r, a)
+    static vZf(e, a, t)
     {
-        return void 0 === a || a < 0 || a >= r.length || ((r = [...r])[a] = e), r
+        return void 0 === t || t < 0 || t >= a.length || ((a = [...a])[t] = e), a
     }
-    static MergeDefaultOrnaments(e, r)
+    static MergeDefaultOrnaments(e, a)
     {
-        return ModelManager_1.ModelManager.RoleOrnamentModel.MergeDefaultOrnaments(e, r)
+        return ModelManager_1.ModelManager.RoleOrnamentModel.MergeDefaultOrnaments(e, a)
     }
-    static GetSkinOrnamentModelId(e, r)
+    static GetSkinOrnamentModelId(e, a)
     {
-        r = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(r);
+        a = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(a);
         e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e);
-        r = r.ModelId;
-        return !ModelManager_1.ModelManager.RoleModel.IsMainRole(e.RoleId) || 1 === ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e.RoleId).Gender ? r[0] : r[1]
+        a = a.ModelId;
+        return !ModelManager_1.ModelManager.RoleModel.IsMainRole(e.RoleId) || 1 === ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e.RoleId).Gender ? a[0] : a[1]
+    }
+    static NeedInstantAttributeBlend(e)
+    {
+        e = RoleUtils.GetRoleRealId(e);
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)?.InstantAttributeBlend ?? !1
+    }
+    static IsRoleDead(e)
+    {
+        var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e,
+        {
+            ParamType: 0,
+            OnlyMyRole: !0
+        });
+        return a ? a.IsDead() : !(a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)) || a.GetAttributeData().GetAttrValueById(HEALTH_ATTR_ID) <= 0
     }
 }
 exports.RoleUtils = RoleUtils;

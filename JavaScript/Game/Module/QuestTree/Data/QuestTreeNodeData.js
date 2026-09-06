@@ -35,6 +35,10 @@ class QuestTreeNodeData
     {
         return this.IsDummy ? "QuestTree_Hide" : this.Config.Name
     }
+    get RecallId()
+    {
+        return this.IsDummy ? 0 : this.Config.RecallId
+    }
     get PreQuestNodes()
     {
         var e;
@@ -61,9 +65,9 @@ class QuestTreeNodeData
         if (0 !== this.QuestIdList.length && !this.PreQuestNodes.some(e => 4 !== e.State))
         {
             var e = ConfigManager_1.ConfigManager.QuestTreeConfig.GetMoonChasingQuestId();
-            if (this.Config.QuestArray.includes(e)) return 2 <= ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) ? (this.FinishCache = !0, 4) : 0;
+            if (this.Config.QuestArray.includes(e)) return this.FinishCache = !0, 4;
             if (this.QuestIdList.every(e => 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e))) return 1;
-            if (this.QuestIdList.every(e => 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e))) return this.FinishCache = !0, 4;
+            if ((0 < this.Config.CompleteQuestID.length ? this.Config.CompleteQuestID : this.QuestIdList).every(e => 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e))) return this.FinishCache = !0, 4;
             if (this.QuestIdList.some(e => 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e))) return 3;
             if (this.QuestIdList.some(e => 1 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e))) return 2;
             for (const r of this.QuestIdList)
@@ -73,6 +77,26 @@ class QuestTreeNodeData
             }
         }
         return 0
+    }
+    get DisplayState()
+    {
+        var e;
+        t = this.State;
+        return 1 === t && "PhoneMessage" === this.QuestConfig?.DistributeType && this.IsUnlockConditionsFinished() ? (e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetShortMessageByQuestId(this.QuestId)) ? ModelManager_1.ModelManager.PhoneMsgModel.IsPhoneMsgUnlock(e.Id) ? 2 : t : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestTree", 113, "短信接取任务在 s.手机系统 表中不存在关联短信", ["任务Id";
+this.QuestId]), t) : t
+    }
+    IsUnlockConditionsFinished()
+    {
+        if (0 < this.Config.UnlockConditions.length) return ModelManager_1.ModelManager.QuestTreeModel.IsNodeUnlockedByServer(this.Id);
+        var e = this.QuestConfig?.ProvideType?.Conditions ?? [];
+        t = new Map;
+        for (const i of e)
+        {
+            var r = (t.get(i.Type) ?? 0) + 1;
+            r = (t.set(i.Type, r), QuestTreeNodeUnlockConditionUtils_1.QuestTreeNodeUnlockConditionFactory.Instance.Create(i; this.QuestId, r));
+            if (r && !r.IsFinished) return !1
+        }
+        return !0
     }
     get Type()
     {
@@ -154,7 +178,7 @@ class QuestTreeNodeData
         const r = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId);
         for (const i of r?.NodeMap.values() ?? []) 1 !== i.Config.QuestType && i.Config.PreNode.includes(this.Id) && 0 < i.Config.SortOrder && (e = 2 * i.Config.NextNode, s.has(e) || s.set(e, []), s.get(e).push(i));
         var o = new Map;
-        for (const f of s.values()) f.sort((e, t) => e.Config.SortOrder - t.Config.SortOrder);
+        for (const u of s.values()) u.sort((e, t) => e.Config.SortOrder - t.Config.SortOrder);
         var a = Array.from(s.keys()).sort((e, t) => (r.NodeMap.get(e)?.Config.SortOrder ?? 0) - (r.NodeMap.get(t)?.Config.SortOrder ?? 0));
         n = [];
         if (s.has(0))
@@ -179,8 +203,8 @@ class QuestTreeNodeData
                     t = M, n.push(l), n.push(M)
                 } for (let e = i; e < h.length; e++)
             {
-                var u = h[e];
-                o.has(t + 1) || o.set(t + 1, []), o.get(t + 1).push(u)
+                var f = h[e];
+                o.has(t + 1) || o.set(t + 1, []), o.get(t + 1).push(f)
             }
             n.push(t + 1)
         }
@@ -256,7 +280,7 @@ class QuestTreeNodeData
     GetTargetDataList()
     {
         var e = [];
-        if (2 === this.State)
+        if (2 === this.DisplayState)
         {
             var t = {
                 Type: 2,
@@ -274,19 +298,64 @@ class QuestTreeNodeData
             e.push(t)
         }
         else if (1 === this.State)
-            for (const i of this.QuestConfig?.ProvideType?.Conditions ?? [])
+        {
+            if (0 < this.Config.UnlockConditions.length) return this.GetCustomUnlockTargets();
+            var t = this.QuestConfig?.ProvideType?.Conditions ?? [];
+            r = new Map;
+            for (const s of t)
             {
-                var r = QuestTreeNodeUnlockConditionUtils_1.QuestTreeNodeUnlockConditionFactory.Instance.Create(i; this.QuestId);
-                r = {
+                var i = (r.get(s.Type) ?? 0) + 1;
+                i = (r.set(s.Type, i), QuestTreeNodeUnlockConditionUtils_1.QuestTreeNodeUnlockConditionFactory.Instance.Create(s; this.QuestId, i));
+                i = {
                     Type: 1,
-                    TextKey: r.Text,
-                    TextParam: r.TextParam,
-                    IsFinished: r.IsFinished,
-                    HelpId: r.HasGoto ? 0 : r.HelpId,
-                    OnGoto: r.HasGoto ? r.Goto : void 0
+                    TextKey: i.Text,
+                    TextParam: i.TextParam,
+                    IsFinished: i.IsFinished,
+                    HelpId: i.HasGoto ? 0 : i.HelpId,
+                    OnGoto: i.HasGoto ? i.Goto : void 0
                 };
-                e.push(r)
+                e.push(i)
             }
+        }
+        return e
+    }
+    GetCustomUnlockTargets()
+    {
+        var e = [];
+        t = ModelManager_1.ModelManager.QuestTreeModel.IsNodeUnlockedByServer(this.Id);
+        for (const s of this.Config.UnlockConditions)
+        {
+            var r = ConfigManager_1.ConfigManager.QuestTreeConfig.GetNodeUnlockConditionById(s);
+            if (r)
+            {
+                var i = {
+                    Type: 1,
+                    TextKey: r.Desc,
+                    IsFinished: t
+                };
+                if (!t)
+                    if (0 < r.AccessId)
+                    {
+                        const o = r.AccessId;
+                        i.OnGoto = () =>
+                        {
+                            SkipTaskManager_1.SkipTaskManager.RunByConfigId(o)
+                        }
+                    }
+                else if (0 < r.HelpId) i.HelpId = r.HelpId;
+                else if (0 < r.QuestID)
+                {
+                    const a = r.QuestID;
+                    i.OnGoto = () =>
+                    {
+                        ControllerHolder_1.ControllerHolder.QuestTreeController.JumpToQuest(a)
+                    }
+                }
+                e.push(i)
+            }
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestTree", 113, "任务树节点配置了不存在的解锁条件", ["节点Id";
+this.Id], ["解锁条件Id", s])
+        }
         return e
     }
     SetBelongedNode(e)
@@ -319,8 +388,13 @@ class QuestTreeNodeData
     }
     GetOnAcceptGoto()
     {
-        if (2 === this.State)
+        if (2 === this.DisplayState)
         {
+            if (1 === this.State)
+            {
+                const e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetShortMessageByQuestId(this.QuestId);
+                return e ? () => (ControllerHolder_1.ControllerHolder.PhoneMsgController.QuickOpenPhoneMsgPanelViewBig(e.Id, 3), !0) : void 0
+            }
             const t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId)?.GetCanAcceptMapMarkId() ?? ControllerHolder_1.ControllerHolder.QuestTreeController.TryAddMapMarkForNode(this);
             return t ? () =>
             {

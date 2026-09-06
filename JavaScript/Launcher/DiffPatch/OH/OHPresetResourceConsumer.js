@@ -14,22 +14,22 @@ class OHPresetResourceConsumer
 {
     constructor()
     {
-        this.sX0 = "/data/storage/el2/base/haps/entry/cache/asset_acceleration/";
-        this.aX0 = "/data/storage/el2/base/files/com.huawei.hms.gameservice.nearby.transfer/receive/UE4Game/Client/Client/Saved/Resources/"
+        this.DX0 = "/data/storage/el2/base/haps/entry/cache/asset_acceleration/";
+        this.xX0 = "/data/storage/el2/base/files/com.huawei.hms.gameservice.nearby.transfer/receive/UE4Game/Client/Client/Saved/Resources/"
     }
     IsSysMgEnabled()
     {
-        return 0 < this.sX0.length && UE.BlueprintPathsLibrary.DirectoryExists(this.sX0)
+        return 0 < this.DX0.length && UE.BlueprintPathsLibrary.DirectoryExists(this.DX0)
     }
     IsNearbyEnabled()
     {
-        return 0 < this.aX0.length && UE.BlueprintPathsLibrary.DirectoryExists(this.aX0)
+        return 0 < this.xX0.length && UE.BlueprintPathsLibrary.DirectoryExists(this.xX0)
     }
     async ConsumeAfterManifest(e, o; s = !1)
     {
         if (LauncherLog_1.LauncherLog.Info("OH preset resource consumer."); this.IsNearbyEnabled() || this.IsSysMgEnabled())
         {
-            var i = this.hX0();
+            var i = this.BX0();
             if (0 === i.size) LauncherLog_1.LauncherLog.Info("OH have no update files, not need preset resources.");
             this.Cleanup();
             else
@@ -53,7 +53,7 @@ class OHPresetResourceConsumer
                             Size: t
                         })
                     });
-                var n = s ? new Map : this.lX0();
+                var n = s ? new Map : this.kX0();
                 c = [];
                 for (const r of i.keys())(f.has(r) || n.has(r)) && c.push(r);
                 if (0 === c.length) LauncherLog_1.LauncherLog.Info("OH preset resources no manifest match, skip.", ["presetFiles", i.size]);
@@ -72,24 +72,24 @@ class OHPresetResourceConsumer
                         p = (await o?.UpdateProgress(!0, _, "HotFix_OH_CheckPresetResFiles", "" + t, "" + c.length), t++, f.get(L) ?? n.get(L));
                         d = UE.BlueprintPathsLibrary.FileExists(p.DestPath);
                         let e = !1;
-                        for (const g of l) d || e ? (this._X0(g), r++) : (h = UE.KuroLauncherLibrary.GetFileSize(g)) === p.Size && UE.KuroLauncherLibrary.CheckFileSha1(g, p.Hash) ? (0 < (u = 0 <= (u = p.DestPath.lastIndexOf("/")) ? p.DestPath.substring(0, u + 1) : "").length && UE.KuroLauncherLibrary.MakeDirectory(u), UE.KuroLauncherLibrary.MoveFile(p.DestPath, g) ? (LauncherLog_1.LauncherLog.Info("move oh preset file.", ["file", g], ["dest", p.DestPath]); e = !0, s++, a += 0n <= h ? h : 0n) : (this._X0(g), LauncherLog_1.LauncherLog.Warn("OH preset move failed", ["src", g], ["dst", p.DestPath]), r++)) : (this._X0(g), r++)
+                        for (const g of l) d || e ? (this.GX0(g), r++) : (h = UE.KuroLauncherLibrary.GetFileSize(g)) === p.Size && UE.KuroLauncherLibrary.CheckFileSha1(g, p.Hash) ? (0 < (u = 0 <= (u = p.DestPath.lastIndexOf("/")) ? p.DestPath.substring(0, u + 1) : "").length && UE.KuroLauncherLibrary.MakeDirectory(u), UE.KuroLauncherLibrary.MoveFile(p.DestPath, g) ? (LauncherLog_1.LauncherLog.Info("move oh preset file.", ["file", g], ["dest", p.DestPath]); e = !0, s++, a += 0n <= h ? h : 0n) : (this.GX0(g), LauncherLog_1.LauncherLog.Warn("OH preset move failed", ["src", g], ["dst", p.DestPath]), r++)) : (this.GX0(g), r++)
                     }
                     await o?.UpdateProgress(!0, 1, "HotFix_OH_CheckPresetResFiles", "" + c.length, "" + c.length);
-                    this.uX0(s, r, a)
+                    this.qX0(s, r, a)
                 }
             }
         }
         else LauncherLog_1.LauncherLog.Info("OH no preset resources.")
     }
-    _X0(e)
+    GX0(e)
     {
         UE.BlueprintPathsLibrary.FileExists(e) && UE.KuroLauncherLibrary.DeleteFile(e)
     }
     Cleanup()
     {
-        LauncherLog_1.LauncherLog.Info("OH clean up preset resources."), UE.KuroLauncherLibrary.DeleteDirectory(this.sX0), UE.KuroLauncherLibrary.DeleteDirectory(this.aX0)
+        LauncherLog_1.LauncherLog.Info("OH clean up preset resources."), UE.KuroLauncherLibrary.DeleteDirectory(this.DX0), UE.KuroLauncherLibrary.DeleteDirectory(this.xX0)
     }
-    uX0(e, s, t)
+    qX0(e, s, t)
     {
         var r = new HotPatchLogReport_1.HotPatchLog;
         a = (r.s_step_id = "oh_preset_consume"; r.i_download_state = String(e),
@@ -104,7 +104,7 @@ class OHPresetResourceConsumer
         });
         r.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(r), LauncherLog_1.LauncherLog.Info("OH preset consume done", ["moved", e], ["missed", s], ["totalMoved", t.toString()])
     }
-    cX0(e, t)
+    OX0(e, t)
     {
         var r = UE.KuroStaticLibrary.GetFilesRecursive(e, "*", !0, !1);
         if (r && 0 < r.Num())
@@ -121,13 +121,13 @@ class OHPresetResourceConsumer
             }
         }
     }
-    hX0()
+    BX0()
     {
         var e = new Map;
-        return this.cX0(this.sX0, e);
-        this.cX0(this.aX0, e), e
+        return this.OX0(this.DX0, e);
+        this.OX0(this.xX0, e), e
     }
-    lX0()
+    kX0()
     {
         var e = new Map;
         for (const s of VideoResUpdate_1.VideoResUpdate.VideoMap.values()) e.set(s.PakFileName,

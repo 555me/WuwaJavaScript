@@ -109,7 +109,7 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     static get Dependencies()
     {
-        return [3, 222, 192]
+        return [3, 225, 195]
     }
     OnInitData()
     {
@@ -119,8 +119,8 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     OnStart()
     {
         if (this.Hte = this.Entity.GetComponent(3); this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
-        this.Lie = this.Entity.GetComponent(222);
-        this.oRe = this.Entity.GetComponent(192);
+        this.Lie = this.Entity.GetComponent(225);
+        this.oRe = this.Entity.GetComponent(195);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         t = ConfigManager_1.ConfigManager.EntityPhysicsAssetConfig.GetPhysicsAssetConfigByRoleBody(t);
         for (const e of CharacterPhysicsAssetComponent_1.Ajr) this.Lie.HasTag(e) && this.Djr++;

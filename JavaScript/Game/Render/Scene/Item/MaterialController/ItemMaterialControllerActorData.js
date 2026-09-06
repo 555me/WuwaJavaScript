@@ -63,7 +63,9 @@ class ItemMaterialControllerActorData extends UE.PrimaryDataAsset
         this.TransparencyQuanXiFengSuo = void 0;
         this.TransparentColorQuanXiFengSuo = void 0;
         this.CustomScalarParMap = void 0;
-        this.CustomColorParMap = void 0
+        this.CustomColorParMap = void 0;
+        this.CustomTexParMap = void 0;
+        this.RevertCustomTexParOnDestroy = !1
     }
     Constructor()
     {}

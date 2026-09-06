@@ -475,7 +475,7 @@ class PayShopGoods
     {
         const t = this.GetGoodsData().ItemId;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
-        if (28 === e) return t;
+        if (30 === e) return t;
         var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
         if (i && i.Parameters)
         {
@@ -487,7 +487,7 @@ class PayShopGoods
             {
                 const t = r[0];
                 e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
-                if (28 === e) return t
+                if (30 === e) return t
             }
         }
         return 0
@@ -540,7 +540,7 @@ class PayShopGoods
             if (!this.CheckIfGiftPackage()) return 0;
             t = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(this.GetPackageRewardId());
             if (!t) return 0;
-            var e = [21, 26, 25, 27];
+            var e = [21, 28, 27, 29];
             for (const n of t.Content)
             {
                 var i = n[0];

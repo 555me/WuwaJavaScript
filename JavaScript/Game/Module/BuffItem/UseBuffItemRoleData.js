@@ -110,7 +110,7 @@ class UseBuffItemRoleData
         else if (101 === o)
         {
             if (s.length < 2) return r;
-            var o = e.GetComponent(187);
+            var o = e.GetComponent(190);
             _ = Number(s[0]) / TEN_THOUSANDTH_RATIO;
             o = o.GetCurrentValue(EAttributeId.l5n);
             r += _ * o + Number(s[1])
@@ -119,7 +119,7 @@ class UseBuffItemRoleData
     }
     J0t(t, e)
     {
-        return t.GetComponent(187).GetCurrentValue(e)
+        return t.GetComponent(190).GetCurrentValue(e)
     }
 }
 exports.UseBuffItemRoleData = UseBuffItemRoleData;

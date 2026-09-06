@@ -63,7 +63,7 @@ this.CueConfig.Id], ["Parameters[0]", e[0]]);
         for (var [e, t] of this.AEC)
             if (e.Valid)
             {
-                var i = e.Entity?.GetComponent(243);
+                var i = e.Entity?.GetComponent(246);
                 if (i)
                     for (const s of t) i.RemoveCueByHandle(s)
             } this.AEC.clear()
@@ -72,7 +72,7 @@ this.CueConfig.Id], ["Parameters[0]", e[0]]);
     {
         if (e.Valid)
         {
-            var t = e.Entity?.GetComponent(243);
+            var t = e.Entity?.GetComponent(246);
             if (t)
             {
                 var i = [];
@@ -116,7 +116,7 @@ this.CueConfig.Id], ["Parameters[0]", e[0]]);
         t = [];
         i = [];
         s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.nJo, 496, t); this.ActorInternal instanceof TsBaseCharacter_1.default ? this.ActorInternal.Camp : 0);
-        for (const r of t) LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(r) && r.Entity.GetComponent(243) && (e = r.Entity.GetComponent(2)) && (e = CampUtils_1.CampUtils.GetCampRelationship(e.Actor.Camp, s), 0 !== this.DEC && e !== this.DEC || (e = r.Entity.GetComponent(0)?.GetEntityType(); this.UEC?.includes(e ?? -1) && i.push(r)));
+        for (const r of t) LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(r) && r.Entity.GetComponent(246) && (e = r.Entity.GetComponent(2)) && (e = CampUtils_1.CampUtils.GetCampRelationship(e.Actor.Camp, s), 0 !== this.DEC && e !== this.DEC || (e = r.Entity.GetComponent(0)?.GetEntityType(); this.UEC?.includes(e ?? -1) && i.push(r)));
         return i
     }
 }

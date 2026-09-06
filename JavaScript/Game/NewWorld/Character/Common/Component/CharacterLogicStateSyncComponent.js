@@ -64,7 +64,7 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
                         {
                             e = !0;
                             break
-                        }(e || this.ZiC) && (this.ZiC = !1, (t = Protocol_1.Aki.Protocol.ue_.create()).rWn = Protocol_1.Aki.Protocol.Eys.create(); this.Xjt && (t.xx_ = MathUtils_1.MathUtils.NumberToLong(this.utc())); this.D9r[0] = t.rWn.LWn = i.PositionState; this.D9r[1] = t.rWn.DWn = i.MoveState; this.D9r[2] = t.rWn.AWn = i.DirectionState; this.D9r[3] = t.rWn.UWn = i.PositionSubState, CombatMessage_1.CombatNet.Send(21298; this.Entity, t))
+                        }(e || this.ZiC) && (this.ZiC = !1, (t = Protocol_1.Aki.Protocol.ue_.create()).rWn = Protocol_1.Aki.Protocol.Eys.create(); this.Xjt && (t.xx_ = MathUtils_1.MathUtils.NumberToLong(this.utc())); this.D9r[0] = t.rWn.LWn = i.PositionState; this.D9r[1] = t.rWn.DWn = i.MoveState; this.D9r[2] = t.rWn.AWn = i.DirectionState; this.D9r[3] = t.rWn.UWn = i.PositionSubState, CombatMessage_1.CombatNet.Send(27786; this.Entity, t))
                 }
             }
         }
@@ -72,7 +72,7 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.I5r = this.Entity.CheckGetComponent(190);
+        this.I5r = this.Entity.CheckGetComponent(193);
         this.Xjt = this.Entity.GetComponent(0).IsRole(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl; this.OnSwitchControl);
         this.Xjt && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp; this.erC), !0
     }
@@ -101,7 +101,7 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
         t.RWn.LWn = this.I5r.PositionState;
         t.RWn.DWn = this.I5r.MoveState;
         t.RWn.AWn = this.I5r.DirectionState;
-        t.RWn.UWn = this.I5r.PositionSubState, CombatMessage_1.CombatNet.Send(27995; this.Entity, t)
+        t.RWn.UWn = this.I5r.PositionSubState, CombatMessage_1.CombatNet.Send(20507; this.Entity, t)
     }
     A9r(t)
     {

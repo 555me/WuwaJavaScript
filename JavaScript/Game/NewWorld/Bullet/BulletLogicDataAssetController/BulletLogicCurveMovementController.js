@@ -37,7 +37,7 @@ class BulletLogicCurveMovementController extends BulletLogicController_1.BulletL
         this.uoe = void 0;
         this._7o = 0;
         this.u7o = 1;
-        this.Hte = this.Bullet.GetComponent(184);
+        this.Hte = this.Bullet.GetComponent(187);
         this.a7o = this.Bullet.GetBulletInfo()
     }
     OnInit()

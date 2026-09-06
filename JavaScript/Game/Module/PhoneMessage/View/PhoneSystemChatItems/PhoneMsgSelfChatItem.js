@@ -61,8 +61,8 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         this.mng = 0;
         this.fng = 0;
         this.obp = !0;
-        this.jpv = void 0;
-        this.$pv = void 0;
+        this.zMv = void 0;
+        this.JMv = void 0;
         this.OnOptionItemClickDelegate = void 0;
         this.OnItemClickDelegate = void 0;
         this.LinkButton = void 0;
@@ -152,11 +152,11 @@ this.IFc]]
     {
         var i = new UiAsyncTask_1.UiAsyncTask("PhoneMsgSelfChatItem.TryLoadDynamicDialogNode", async () =>
         {
-            await this.cjv(t)
+            await this.Ohy(t)
         });
         this.RunAsyncTask(i)
     }
-    async cjv(t)
+    async Ohy(t)
     {
         var i = this.GetItem(21);
         t ? (i.SetUIActive(!0); this.h$p !== t && (this.h$p = t; this.l$p(); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp) && this.tbp.IsValid() && (t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (t = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.ibp.PlayLevelSequenceByName("Idle"))) : (this.h$p = ""; i.SetUIActive(!1))
@@ -336,22 +336,22 @@ this.IFc]]
     async PlayVoicePlayingAnimationAsync()
     {
         this.LevelSequencePlayer.PlaySequencePurely("Voice_Play_Loop");
-        this.$pv = new CustomPromise_1.CustomPromise;
-        this.jpv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.JMv = new CustomPromise_1.CustomPromise;
+        this.zMv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.$pv?.SetResult(!0);
-            this.$pv = void 0;
-            this.jpv = void 0;
+            this.JMv?.SetResult(!0);
+            this.JMv = void 0;
+            this.zMv = void 0;
             this.StopVoicePlayingAnimation()
-        }; this.PhoneMsgChatData.VoiceDuration), await this.$pv.Promise
+        }; this.PhoneMsgChatData.VoiceDuration), await this.JMv.Promise
     }
     async ShowVoiceTextPanel()
     {}
     SkipVoicePlayingAnimation()
     {
-        this.$pv && (this.$pv.SetResult(!1); this.$pv = void 0);
+        this.JMv && (this.JMv.SetResult(!1); this.JMv = void 0);
         this.StopVoicePlayingAnimation();
-        this.jpv && (TimerSystem_1.GameplayTimerSystem.Remove(this.jpv); this.jpv = void 0)
+        this.zMv && (TimerSystem_1.GameplayTimerSystem.Remove(this.zMv); this.zMv = void 0)
     }
     StopVoicePlayingAnimation()
     {

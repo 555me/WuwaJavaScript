@@ -36,7 +36,7 @@ let SceneItemTreasureBoxComponent = SceneItemTreasureBoxComponent_1 = class Scen
         this.m1n = () =>
         {
             this.ccn();
-            this.Entity.CheckGetComponent(148).IsInState(2) && this.mcn()
+            this.Entity.CheckGetComponent(150).IsInState(2) && this.mcn()
         };
         this.dcn = e =>
         {
@@ -66,7 +66,7 @@ e.GetPbDataId()]), !1)
 this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n);
         2 === this._cn && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.Ccn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChange; this.dcn));
         this.ucn = void 0;
-        this.Entity.CheckGetComponent(148).IsInState(0) || this.m1n(), !0
+        this.Entity.CheckGetComponent(150).IsInState(0) || this.m1n(), !0
     }
     OnEnd()
     {
@@ -75,14 +75,14 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
     }
     ccn()
     {
-        var e = this.Entity.CheckGetComponent(148);
-        t = this.Entity.CheckGetComponent(213);
+        var e = this.Entity.CheckGetComponent(150);
+        t = this.Entity.CheckGetComponent(216);
         let n = void 0;
         r = void 0;
         switch (e.State)
         {
             case 1:
-                n = this.Entity.CheckGetComponent(145).IsLocked ? (r = -1107341031, -1491083225) : (r = -1491083225, -1107341031);
+                n = this.Entity.CheckGetComponent(147).IsLocked ? (r = -1107341031, -1491083225) : (r = -1491083225, -1107341031);
                 break;
             case 2:
                 r = -1107341031;
@@ -96,7 +96,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
     }
     CloseAllCollisions()
     {
-        var e = this.Entity.GetComponent(219);
+        var e = this.Entity.GetComponent(222);
         n = (SceneItemTreasureBoxComponent_1.gcn(e.Owner), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(e.GetSceneInteractionLevelHandleId()));
         if (n)
             for (let e = 0; t = n.Num(); e < t; e++)
@@ -120,6 +120,6 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
             }
     }
 };
-SceneItemTreasureBoxComponent = SceneItemTreasureBoxComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(156)], SceneItemTreasureBoxComponent);
+SceneItemTreasureBoxComponent = SceneItemTreasureBoxComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(158)], SceneItemTreasureBoxComponent);
 exports.SceneItemTreasureBoxComponent = SceneItemTreasureBoxComponent;
 //# sourceMappingURL=GamePlayTreasureBoxComponent.js.map

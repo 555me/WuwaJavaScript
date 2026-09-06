@@ -39,7 +39,7 @@ class SheriffReportPop extends UiViewBase_1.UiViewBase
             this.GetExtendToggle(2)?.SetToggleState(0, !1);
             this.TabViewComponent?.ToggleCallBack(this.yvt[1], "SheriffReportRecordItem", void 0; this.CriminalId)
         };
-        this.z0v = (i, t) =>
+        this.pIv = (i, t) =>
         {
             "Start" === i && "Start" === t && (this.GetExtendToggle(2)?.SetSelfInteractive(!0); this.GetExtendToggle(3)?.SetSelfInteractive(!0), (this.BothPage && 0 === this.AnomalyInfo.EndingTime ? this.GetExtendToggle(2) : this.GetExtendToggle(3))?.SetToggleState(1, !0))
         }
@@ -54,7 +54,7 @@ this.qR0]]
     }
     OnStart()
     {
-        this.GetRootActor().OnSequencePlayEvent.Bind(this.z0v);
+        this.GetRootActor().OnSequencePlayEvent.Bind(this.pIv);
         this.Fq();
         var i = this.BothPage && 0 !== this.AnomalyInfo.EndingTime;
         this.GetExtendToggle(2)?.RootUIComp.SetUIActive(i);

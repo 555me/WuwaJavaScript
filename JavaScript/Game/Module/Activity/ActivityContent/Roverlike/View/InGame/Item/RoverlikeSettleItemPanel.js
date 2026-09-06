@@ -46,7 +46,7 @@ class RoverlikeSettleItemPanel extends UiPanelBase_1.UiPanelBase
         {
             var i = {
                 ConfigId: r,
-                Type: Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem
+                Type: Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem
             };
             t.push(i)
         }

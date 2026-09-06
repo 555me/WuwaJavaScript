@@ -24,19 +24,19 @@ class RegionalTerminalController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23043, RegionalTerminalController.G$f)
+        Net_1.Net.Register(22310, RegionalTerminalController.G$f)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23043)
+        Net_1.Net.UnRegister(22310)
     }
     static RequestTerminalPinOperation(r, o, n)
     {
         var e = new Protocol_1.Aki.Protocol.oXm;
         e.s5n = r;
-        e.nKn = o, Net_1.Net.Call(15511, e; e =>
+        e.nKn = o, Net_1.Net.Call(29677, e; e =>
         {
-            e ? e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29195), n?.(!1)) : (ModelManager_1.ModelManager.RegionalTerminalModel.UpdateGameplayPin(r, o), n?.(!0)) : n?.(!1)
+            e ? e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 21372), n?.(!1)) : (ModelManager_1.ModelManager.RegionalTerminalModel.UpdateGameplayPin(r, o), n?.(!0)) : n?.(!1)
         })
     }
     static OpenTerminalOverviewView(e)

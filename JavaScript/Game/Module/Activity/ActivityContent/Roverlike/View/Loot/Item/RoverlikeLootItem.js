@@ -19,7 +19,7 @@ class RoverlikeLootItem extends RoverlikeMultiUseGridProxyAbstract_1.RoverlikeMu
         this.$8i = void 0;
         this.aWt = void 0;
         this.GetHasRedDot = void 0;
-        this.dRv = t =>
+        this.eUv = t =>
         {
             1 === t && this.$8i && this.aWt?.(this.$8i)
         };
@@ -33,7 +33,7 @@ class RoverlikeLootItem extends RoverlikeMultiUseGridProxyAbstract_1.RoverlikeMu
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.dRv]]
+this.eUv]]
     }
     Refresh(e, t, i)
     {

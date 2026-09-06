@@ -27,9 +27,9 @@ class RoleDevelopOverviewPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.vVp = void 0;
         this.RVp = void 0;
-        this.rsy = 0;
-        this.p6v = 0;
-        this.zCv = 0;
+        this.cDy = 0;
+        this.Jty = 0;
+        this.gMv = 0;
         this.Wpa = () =>
         {
             var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
@@ -65,14 +65,14 @@ class RoleDevelopOverviewPanel extends UiPanelBase_1.UiPanelBase
                 RoleId: e,
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.eRm,
-                GetSelectedPlanIdCallBack: this.osy,
-                GetSelectedFirstVisionMonsterIdCallBack: this.v6v
+                GetSelectedPlanIdCallBack: this.dDy,
+                GetSelectedFirstVisionMonsterIdCallBack: this.Zty
             }, UiManager_1.UiManager.OpenView("VisionNewRecommendView", e))
         };
         this.qdi = e =>
         {
             var t = this.vVp?.GetLayoutItemList();
-            t && (this.pJ0() !== t.length ? this.RefreshView() : this.vVp?.RefreshWithoutDataSync())
+            t && (this.Fev() !== t.length ? this.RefreshView() : this.vVp?.RefreshWithoutDataSync())
         };
         this.st0 = () =>
         {
@@ -80,12 +80,12 @@ class RoleDevelopOverviewPanel extends UiPanelBase_1.UiPanelBase
         };
         this.eRm = (e, t, i) =>
         {
-            this.rsy = t;
-            this.p6v = i;
+            this.cDy = t;
+            this.Jty = i;
             this.bVp(!0), ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 1, t, i)
         };
-        this.osy = e => this.rsy;
-        this.v6v = e => this.p6v
+        this.dDy = e => this.cDy;
+        this.Zty = e => this.Jty
     }
     OnRegisterComponent()
     {
@@ -115,7 +115,7 @@ this.st0]]
         a = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
         n = 0 < a;
         this.GetItem(0).SetUIActive(!n);
-        this.GetItem(1).SetUIActive(n), n && (n = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(a); o = 0 < RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(a, !0).length; this.GetItem(16).SetUIActive(n || o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o && !n ? "RoleProject_GuideBookTitle02" : "RoleProject_GuideBookTitle01"); o = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(a)) && (r = o.GetProjectData(); o = o.GetDevelopRoleData(); this.zCv !== a && (this.rsy = o.GetRecommendPlanId(); this.p6v = o.GetRecommendFirstVisionMonsterId(); this.zCv = a); n = n && this.rt0(a); i = r.GetSkillPlanNeedItems(); l = this.vJ0(a)) && (t = RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(l, !0, !0, !0).map(e => (
+        this.GetItem(1).SetUIActive(n), n && (n = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(a); o = 0 < RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(a, !0).length; this.GetItem(16).SetUIActive(n || o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o && !n ? "RoleProject_GuideBookTitle02" : "RoleProject_GuideBookTitle01"); o = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(a)) && (r = o.GetProjectData(); o = o.GetDevelopRoleData(); this.gMv !== a && (this.cDy = o.GetRecommendPlanId(); this.Jty = o.GetRecommendFirstVisionMonsterId(); this.gMv = a); n = n && this.rt0(a); i = r.GetSkillPlanNeedItems(); l = this.Nev(a)) && (t = RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(l, !0, !0, !0).map(e => (
         {
             GroupItem: e,
             JumpCallback: this.ot0
@@ -141,14 +141,14 @@ this.st0]]
     {
         var t = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
         t = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(t);
-        t && (!e && 0 < this.RVp.GetDisplayGridNum() ? this.RVp?.RefreshWithoutDataSync() : (0 < (e = t.GetDevelopRoleData().GetRecommendPhantomSuits(this.rsy; this.p6v)).length && (e[0].IsNeedFetterButton = !0); this.RVp?.RefreshByData(e)))
+        t && (!e && 0 < this.RVp.GetDisplayGridNum() ? this.RVp?.RefreshWithoutDataSync() : (0 < (e = t.GetDevelopRoleData().GetRecommendPhantomSuits(this.cDy; this.Jty)).length && (e[0].IsNeedFetterButton = !0); this.RVp?.RefreshByData(e)))
     }
-    pJ0()
+    Fev()
     {
         var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
-        return !(e <= 0) && (e = this.vJ0(e)) ? RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(e, !0, !0, !0).length : 0
+        return !(e <= 0) && (e = this.Nev(e)) ? RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(e, !0, !0, !0).length : 0
     }
-    vJ0(e)
+    Nev(e)
     {
         var t;
         i = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(e);

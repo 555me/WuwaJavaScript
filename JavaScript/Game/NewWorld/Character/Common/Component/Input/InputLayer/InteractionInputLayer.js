@@ -11,47 +11,47 @@ class InteractionInputLayer extends InputLayer_1.InputLayer
     constructor()
     {
         super(...arguments);
-        this.o9v = void 0;
+        this.sny = void 0;
         this.qOi = void 0;
         this.lG = void 0;
-        this.n9v = InputEnums_1.EInputAction.None
+        this.hny = InputEnums_1.EInputAction.None
     }
     Init(t, n, e)
     {
-        this.o9v = t;
+        this.sny = t;
         this.qOi = n;
         this.lG = e
     }
     Clear()
     {
-        this.o9v = void 0;
+        this.sny = void 0;
         this.qOi = void 0;
         this.lG = void 0;
-        this.n9v = InputEnums_1.EInputAction.None
+        this.hny = InputEnums_1.EInputAction.None
     }
     GetLayerType()
     {
         return 5
     }
-    s9v(t)
+    lny(t)
     {
-        return t !== InputEnums_1.EInputAction.None && this.o9v?.() === t
+        return t !== InputEnums_1.EInputAction.None && this.sny?.() === t
     }
     HandlePress(t, n)
     {
-        if (this.s9v(t)) return this.n9v = t;
+        if (this.lny(t)) return this.hny = t;
         this.qOi?.();
         InteractionInputLayer.GetSwallowCommand()
     }
     HandleRelease(t, n)
     {
-        if (this.n9v !== InputEnums_1.EInputAction.None && t === this.n9v) return this.n9v = InputEnums_1.EInputAction.None;
+        if (this.hny !== InputEnums_1.EInputAction.None && t === this.hny) return this.hny = InputEnums_1.EInputAction.None;
         this.lG?.();
         InteractionInputLayer.GetSwallowCommand()
     }
     HandleHold(t, n)
     {
-        if (this.n9v !== InputEnums_1.EInputAction.None && t === this.n9v) return InteractionInputLayer.GetSwallowCommand()
+        if (this.hny !== InputEnums_1.EInputAction.None && t === this.hny) return InteractionInputLayer.GetSwallowCommand()
     }
 }
 exports.InteractionInputLayer = InteractionInputLayer;

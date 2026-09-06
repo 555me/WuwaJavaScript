@@ -35,7 +35,7 @@ let SceneItemTimeScaleComponent = class SceneItemTimeScaleComponent extends Pawn
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[SceneItemTimeScaleComponent] OnStart, 初始关闭时间缩放"); this.Xte = this.Entity.GetComponent(213), !0)
+        return !!super.OnStart() && (this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[SceneItemTimeScaleComponent] OnStart, 初始关闭时间缩放"); this.Xte = this.Entity.GetComponent(216), !0)
     }
     SetTimeScaleTicking(e, t)
     {
@@ -62,7 +62,7 @@ let SceneItemTimeScaleComponent = class SceneItemTimeScaleComponent extends Pawn
         this.FreezeTimeScaleInternal = t;
         var o = this.GetTopForeverTimeScale();
         t *= o, i *= o, t !== this.TimeScaleInternal && (this.bla(), s && 1 !== t && this.Xte?.AddTag(1 < t ? upsizeTag : downsizeTag); this.TimeScaleInternal = t; this.Entity.SetTimeDilation(this.TimeDilation)), i *= this.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1);
-        this.Entity.GetComponent(219)?.UpdateAkFinalTimeScale(i);
+        this.Entity.GetComponent(222)?.UpdateAkFinalTimeScale(i);
         this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[PawnTimeScaleComponent] 时间缩放结束")
     }
     SetTimeScale(e, t, i, s, n; o = !1)
@@ -95,11 +95,11 @@ let SceneItemTimeScaleComponent = class SceneItemTimeScaleComponent extends Pawn
         if (super.OnChangeTimeDilation(t); this.EIe && LevelGeneralNetworks_1.LevelGeneralNetworks.CheckEntityCanPushTimeDilation(this.EIe.GetEntityTimeScaleModifyStrategy()))
         {
             let e = this.CurrentTimeScale * t;
-            t = this.Entity.GetComponent(323);
+            t = this.Entity.GetComponent(326);
             t && 0 !== t?.ExtraTimeDilationInSelfCenteredMode && (e /= t.ExtraTimeDilationInSelfCenteredMode), LevelGeneralNetworks_1.LevelGeneralNetworks.PushEntityTimeDilation(this.EIe.GetCreatureDataId(), e)
         }
     }
 };
-SceneItemTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(221)], SceneItemTimeScaleComponent);
+SceneItemTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(224)], SceneItemTimeScaleComponent);
 exports.SceneItemTimeScaleComponent = SceneItemTimeScaleComponent;
 //# sourceMappingURL=SceneItemTimeScaleComponent.js.map

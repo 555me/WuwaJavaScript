@@ -24,15 +24,15 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
         super(...arguments);
         this.StrengthAttributeId = 10;
         this.mii = !0;
-        this.uRl = !0;
+        this.IsFullState = !0;
         this.IsFlying = !1;
         this.IsSpeedUp = !1;
         this.IsLock = !1;
         this.IsHideTag = !1;
-        this.mNv = !1;
-        this.gNv = !1;
-        this.fNv = !1;
-        this.CNv = !1;
+        this.ZQv = !1;
+        this.eXv = !1;
+        this.tXv = !1;
+        this.iXv = !1;
         this.yni = 0;
         this.Eii = 0;
         this.Sii = 1;
@@ -54,23 +54,23 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
         };
         this.OnFlyTagChanged = (t, i) =>
         {
-            this.mNv = i;
-            this.IsFlying !== (this.mNv || this.gNv) && (this.IsFlying = !this.IsFlying; this.RefreshVisible())
+            this.ZQv = i;
+            this.IsFlying !== (this.ZQv || this.eXv) && (this.IsFlying = !this.IsFlying; this.RefreshVisible())
         };
         this.OnFlyStrengthTagChanged = (t, i) =>
         {
-            this.gNv = i;
-            this.IsFlying !== (this.mNv || this.gNv) && (this.IsFlying = !this.IsFlying; this.RefreshVisible())
+            this.eXv = i;
+            this.IsFlying !== (this.ZQv || this.eXv) && (this.IsFlying = !this.IsFlying; this.RefreshVisible())
         };
         this.OnSpeedUpTagChanged = (t, i) =>
         {
-            this.fNv = i;
-            this.IsSpeedUp !== (this.fNv || this.CNv) && (this.IsSpeedUp = !this.IsSpeedUp; this.RefreshSpeedUp())
+            this.tXv = i;
+            this.IsSpeedUp !== (this.tXv || this.iXv) && (this.IsSpeedUp = !this.IsSpeedUp; this.RefreshSpeedUp())
         };
         this.OnBaseSpeedUpTagChanged = (t, i) =>
         {
-            this.CNv = i;
-            this.IsSpeedUp !== (this.mNv || this.CNv) && (this.IsSpeedUp = !this.IsSpeedUp; this.RefreshSpeedUp())
+            this.iXv = i;
+            this.IsSpeedUp !== (this.ZQv || this.iXv) && (this.IsSpeedUp = !this.IsSpeedUp; this.RefreshSpeedUp())
         };
         this.OnLockTagChanged = (t, i) =>
         {
@@ -139,9 +139,9 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
     }
     OnRefreshRoleData()
     {
-        this.RoleData && (this.mNv = this.RoleData?.GameplayTagComponent?.HasTag(-2027866845) ?? !1; this.gNv = this.RoleData?.GameplayTagComponent?.HasTag(-930426413) ?? !1; this.fNv = this.RoleData?.GameplayTagComponent?.HasTag(-54528961) ?? !1; this.CNv = this.RoleData?.GameplayTagComponent?.HasTag(1147559951) ?? !1; this.IsLock = this.RoleData?.GameplayTagComponent?.HasTag(1745099302) ?? !1; this.IsHideTag = this.RoleData?.GameplayTagComponent?.HasTag(649220293) ?? !1; this.IsFlying = this.mNv || this.gNv; this.IsSpeedUp = this.fNv || this.CNv; this.RefreshSpeedUp(); this.RefreshLockState(); this.RefreshVisible())
+        this.RoleData && (this.ZQv = this.RoleData?.GameplayTagComponent?.HasTag(-2027866845) ?? !1; this.eXv = this.RoleData?.GameplayTagComponent?.HasTag(-930426413) ?? !1; this.tXv = this.RoleData?.GameplayTagComponent?.HasTag(-54528961) ?? !1; this.iXv = this.RoleData?.GameplayTagComponent?.HasTag(1147559951) ?? !1; this.IsLock = this.RoleData?.GameplayTagComponent?.HasTag(1745099302) ?? !1; this.IsHideTag = this.RoleData?.GameplayTagComponent?.HasTag(649220293) ?? !1; this.IsFlying = this.ZQv || this.eXv; this.IsSpeedUp = this.tXv || this.iXv; this.RefreshSpeedUp(); this.RefreshLockState(); this.RefreshVisible())
     }
-    OnEnableStrengthItem(t)
+    OnEnableByHighPriority(t)
     {
         this.RefreshVisible()
     }
@@ -192,7 +192,7 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
         s = this.Sni;
         h = i / s > this.yni;
         h = (this.fRl(h, t), s <= i);
-        this.uRl === h && !t || (this.uRl = h; this.RefreshVisible())
+        this.IsFullState === h && !t || (this.IsFullState = h; this.RefreshVisible())
     }
     fRl(t; i = !1)
     {
@@ -200,7 +200,7 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
     }
     RefreshVisible()
     {
-        var t = !this.IsHideTag && (this.IsFlying || !this.uRl) && this.IsEnableStrengthItem;
+        var t = !this.IsHideTag && (this.IsFlying || !this.IsFullState) && this.EnableByHighPriority;
         this.SetActive(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "翱翔体力条显隐", ["visible", t])
     }
     RefreshSpeedUp()

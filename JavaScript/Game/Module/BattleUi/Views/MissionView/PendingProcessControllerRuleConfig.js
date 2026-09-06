@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.pendingProcessExCheckList = void 0;
-const ModelManager_1 = require("../../../../Manager/ModelManager");
+const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 class PendingProcessControllerRuleConfigBase
 {}
 class SpringManorPendingProcessControllerRuleConfig extends PendingProcessControllerRuleConfigBase
@@ -30,5 +31,26 @@ class SpringManorPendingProcessControllerRuleConfig extends PendingProcessContro
         return !0
     }
 }
-exports.pendingProcessExCheckList = [new SpringManorPendingProcessControllerRuleConfig];
+class RecallInstancePendingProcessControllerRuleConfig extends PendingProcessControllerRuleConfigBase
+{
+    IsActive()
+    {
+        return ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ?? !1
+    }
+    PendingProgressExCheck(e)
+    {
+        switch (e.ProcessType)
+        {
+            case 2:
+            case 0:
+                return e.ShowData.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? !1 : !0;
+            case 3:
+                var r = e.Info.QuestId;
+                r = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r ?? 0);
+                return r ? 15 === r.Type : !1
+        }
+        return !0
+    }
+}
+exports.pendingProcessExCheckList = [new SpringManorPendingProcessControllerRuleConfig, new RecallInstancePendingProcessControllerRuleConfig];
 //# sourceMappingURL=PendingProcessControllerRuleConfig.js.map

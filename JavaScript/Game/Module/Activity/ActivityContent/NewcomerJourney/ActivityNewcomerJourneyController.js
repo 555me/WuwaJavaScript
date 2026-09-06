@@ -26,14 +26,14 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
         this.OAp = !1;
         this.AFe = (e, t) =>
         {
-            this.OAp && e === Protocol_1.Aki.Protocol.uks.Proto_Sign && (PublicUtil_1.PublicUtil.GetIsSilentLogin() ? this.OAp = !1 : (e = this.TryGetSignInActivityData()) && this.vO0(e))
+            this.OAp && e === Protocol_1.Aki.Protocol.uks.Proto_Sign && (PublicUtil_1.PublicUtil.GetIsSilentLogin() ? this.OAp = !1 : (e = this.TryGetSignInActivityData()) && this.BF0(e))
         };
         this.nye = () =>
         {
             var e;
-            PublicUtil_1.PublicUtil.GetIsSilentLogin() || ((e = this.TryGetSignInActivityData()) ? this.vO0(e) : this.OAp = !0)
+            PublicUtil_1.PublicUtil.GetIsSilentLogin() || ((e = this.TryGetSignInActivityData()) ? this.BF0(e) : this.OAp = !0)
         };
-        this.yO0 = e =>
+        this.kF0 = e =>
         {
             ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.w6n).UpdateChapterData(e.h8n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n)
         }
@@ -48,7 +48,7 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20630; this.yO0)
+        Net_1.Net.Register(22437; this.kF0)
     }
     TryGetSignInActivityData()
     {
@@ -69,7 +69,7 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
             if (e && e.CheckIfInOpenTime()) return e
         }
     }
-    vO0(e; t = !1)
+    BF0(e; t = !1)
     {
         const r = e.Id;
         this.HasShowedSplash(r) || (e = new SplashScreenTask_1.SplashScreenTask(10, 0, () =>
@@ -88,7 +88,7 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20630)
+        Net_1.Net.UnRegister(22437)
     }
     OnOpenView(e)
     {}
@@ -116,18 +116,18 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
     {
         var r = Protocol_1.Aki.Protocol.FP0.create();
         r.w6n = e;
-        r.B6n = t, Net_1.Net.Call(28470, r; e =>
+        r.B6n = t, Net_1.Net.Call(17476, r; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29242)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20663)
         })
     }
     static GetChapterReward(e, t)
     {
         var r = Protocol_1.Aki.Protocol.VP0.create();
         r.w6n = e;
-        r.g4c = t, Net_1.Net.Call(19533, r; e =>
+        r.g4c = t, Net_1.Net.Call(21108, r; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28542)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20800)
         })
     }
     static GetSelectRole(e, t, r)
@@ -135,9 +135,9 @@ class ActivityNewcomerJourneyController extends ActivityControllerBase_1.Activit
         var o = Protocol_1.Aki.Protocol.jP0.create();
         o.w6n = e;
         o.g4c = t;
-        o.Q6n = r, Net_1.Net.Call(23426, o; e =>
+        o.Q6n = r, Net_1.Net.Call(24679, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18483)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25004)
         })
     }
 }(exports.ActivityNewcomerJourneyController = ActivityNewcomerJourneyController).LOe = 0;

@@ -32,7 +32,8 @@ function (e)
     e[e.ResetTime = 8] = "ResetTime";
     e[e.InvalidTeleportPosition = 9] = "InvalidTeleportPosition";
     e[e.SubPackageNeedReLogin = 10] = "SubPackageNeedReLogin";
-    e[e.ClearBlockReLogin = 11] = "ClearBlockReLogin"
+    e[e.ClearBlockReLogin = 11] = "ClearBlockReLogin";
+    e[e.ChangePackTier = 12] = "ChangePackTier"
 }(ELogoutReason = exports.ELogoutReason || (exports.ELogoutReason = {})),
 function (e)
 {

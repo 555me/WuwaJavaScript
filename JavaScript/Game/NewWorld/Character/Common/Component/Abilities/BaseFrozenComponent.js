@@ -44,7 +44,7 @@ let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.En
     {
         return this.ActorComponent = this.Entity.GetComponent(2);
         this.$br = this.Entity.GetComponent(69);
-        this.ybr = this.Entity.CheckGetComponent(137);
+        this.ybr = this.Entity.CheckGetComponent(139);
         this.Ubr(), !0
     }
     OnEnd()
@@ -58,7 +58,7 @@ let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.En
     }
     Ubr()
     {
-        var t = this.Entity.CheckGetComponent(222);
+        var t = this.Entity.CheckGetComponent(225);
         this.Ibr = t.ListenForTagAddOrRemove(2118071836; this.Lbr)
     }
     AddTimeScaleByBuff(t, e, i, s, o)

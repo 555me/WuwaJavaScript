@@ -24,6 +24,10 @@ class QuestTreeNode
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.questarrayLength(); this.questarray, this)
     }
+    get CompleteQuestID()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.completequestidLength(); this.completequestid, this)
+    }
     get Name()
     {
         return this.name()
@@ -75,6 +79,10 @@ class QuestTreeNode
     get AccessDesc()
     {
         return this.accessdesc()
+    }
+    get ShowQuestReward()
+    {
+        return this.showquestreward()
     }
     get SortOrder()
     {
@@ -142,31 +150,50 @@ class QuestTreeNode
         var t = this.J7.__offset(this.z7, 8);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    name(t)
+    GetCompletequestidAt(t)
+    {
+        return this.completequestid(t)
+    }
+    completequestid(t)
     {
         var s = this.J7.__offset(this.z7, 10);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    questchaptername(t)
+    completequestidLength()
+    {
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    completequestidArray()
+    {
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    name(t)
     {
         var s = this.J7.__offset(this.z7, 12);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    questtype()
+    questchaptername(t)
     {
-        var t = this.J7.__offset(this.z7, 14);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    nodetype()
+    questtype()
     {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mainquestnode()
+    nodetype()
     {
         var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    mainquestnode()
+    {
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetPrenodeAt(t)
@@ -175,27 +202,27 @@ class QuestTreeNode
     }
     prenode(t)
     {
-        var s = this.J7.__offset(this.z7, 20);
+        var s = this.J7.__offset(this.z7, 22);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     prenodeLength()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     prenodeArray()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     nextnode()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ischapterending()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     GetIncludenodesAt(t)
@@ -204,17 +231,17 @@ class QuestTreeNode
     }
     includenodes(t)
     {
-        var s = this.J7.__offset(this.z7, 26);
+        var s = this.J7.__offset(this.z7, 28);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     includenodesLength()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     includenodesArray()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnlockconditionsAt(t)
@@ -223,74 +250,79 @@ class QuestTreeNode
     }
     unlockconditions(t)
     {
-        var s = this.J7.__offset(this.z7, 28);
+        var s = this.J7.__offset(this.z7, 30);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     unlockconditionsLength()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     unlockconditionsArray()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     chaptername(t)
     {
-        var s = this.J7.__offset(this.z7, 30);
+        var s = this.J7.__offset(this.z7, 32);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     accesspath()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     accessdesc(t)
     {
-        var s = this.J7.__offset(this.z7, 34);
+        var s = this.J7.__offset(this.z7, 36);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    showquestreward()
+    {
+        var t = this.J7.__offset(this.z7, 38);
+        return !t || !!this.J7.readInt8(this.z7 + t)
     }
     sortorder()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     summary(t)
-    {
-        var s = this.J7.__offset(this.z7, 38);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
-    }
-    imagesmall(t)
-    {
-        var s = this.J7.__offset(this.z7, 40);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
-    }
-    imagesmallfemale(t)
     {
         var s = this.J7.__offset(this.z7, 42);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    imagelarge(t)
+    imagesmall(t)
     {
         var s = this.J7.__offset(this.z7, 44);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    imagelargefemale(t)
+    imagesmallfemale(t)
     {
         var s = this.J7.__offset(this.z7, 46);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
+    imagelarge(t)
+    {
+        var s = this.J7.__offset(this.z7, 48);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    imagelargefemale(t)
+    {
+        var s = this.J7.__offset(this.z7, 50);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
     recallid()
     {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

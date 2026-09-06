@@ -21,11 +21,11 @@ class GuideController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21414; this.vJt)
+        Net_1.Net.Register(16087; this.vJt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21414)
+        Net_1.Net.UnRegister(16087)
     }
     static MJt()
     {
@@ -67,7 +67,7 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static FinishGuide(o, e)
     {
-        e ? GuideController.RJt(o) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = o, Net_1.Net.Call(29779, e; e =>
+        e ? GuideController.RJt(o) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = o, Net_1.Net.Call(23117, e; e =>
         {
             var t;
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (t = e?.Q4n; e = void 0 === e, Log_1.Log.CheckError()) && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", o], ["errorCode", t], ["responseNull", e]), GuideController.RJt(o)
@@ -167,9 +167,9 @@ GuideController.DJt = () => !ModelManager_1.ModelManager.BattleUiModel.IsInBattl
 GuideController.IJt = (t, o) =>
 {
     var e = Protocol_1.Aki.Protocol.los.create();
-    e.S9n = t, Net_1.Net.Call(18262, e; e =>
+    e.S9n = t, Net_1.Net.Call(28091, e; e =>
     {
-        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29786, e.lvs)) : o || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 2)
+        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25821, e.lvs)) : o || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 2)
     })
 };
 GuideController.LJt = () =>
@@ -194,7 +194,7 @@ GuideController.FWe = () =>
 GuideController.TJt = () =>
 {
     var e = Protocol_1.Aki.Protocol.aos.create();
-    Net_1.Net.Call(23491, e; e =>
+    Net_1.Net.Call(17498, e; e =>
     {
         if (e)
         {

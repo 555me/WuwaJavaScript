@@ -189,7 +189,7 @@ _.GetActorLabel()], ["ComponentRelativeLocation", s.FeedbackComponent.RelativeLo
                     else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "执行行为LevelEventTriggerGamepadShake失败，找不到FeedbackAttenuationAsset", ["path", e.GamepadShakeConfig.ForceFeedbackAttenuation]);
                     break;
                 case "Mp4":
-                    GamepadController.hF0(s.GamepadShakeAsset, e.GamepadShakeConfig, s)
+                    GamepadController.DF0(s.GamepadShakeAsset, e.GamepadShakeConfig, s)
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "执行行为LevelEventTriggerGamepadShake失败，加载手柄震动资产失败")
         }
@@ -234,7 +234,7 @@ _.GetActorLabel()], ["ComponentRelativeLocation", s.FeedbackComponent.RelativeLo
             }), t.Promise
         }
     }
-    static hF0(e, a, t)
+    static DF0(e, a, t)
     {
         t.Tag = FNameUtil_1.FNameUtil.GetDynamicFName(LEVELEVENT_GAMEPAD_SHAKE);
         const r = a.ShakeScale ?? 1;
@@ -259,7 +259,7 @@ _.GetActorLabel()], ["ComponentRelativeLocation", s.FeedbackComponent.RelativeLo
                         else
                         {
                             let e = r;
-                            0 < i && a < i && (e *= GamepadController.lF0(_, a / i)), 0 < s && a > o - s && (e *= GamepadController.lF0(n, (o - a) / s));
+                            0 < i && a < i && (e *= GamepadController.xF0(_, a / i)), 0 < s && a > o - s && (e *= GamepadController.xF0(n, (o - a) / s));
                             l.SetIntensityMultiplier(e), TimerSystem_1.TimerSystem.Delay(d, MP4_GAMEPAD_SHAKE_TICK_MS)
                         }
                     }
@@ -269,7 +269,7 @@ _.GetActorLabel()], ["ComponentRelativeLocation", s.FeedbackComponent.RelativeLo
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "执行行为LevelEventTriggerGamepadShake失败，MP4手柄震动创建FeedbackComponent失败")
     }
-    static lF0(e, a)
+    static xF0(e, a)
     {
         var t = Math.max(0, Math.min(1, a));
         switch (e)

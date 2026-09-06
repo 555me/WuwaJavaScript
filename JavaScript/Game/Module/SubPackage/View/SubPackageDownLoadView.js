@@ -67,24 +67,33 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase
             if (e)
             {
                 let e = -1;
-                for (const a of t) a.VersionId === i && (e = t.indexOf(a));
+                for (const h of t) h.VersionId === i && (e = t.indexOf(h));
                 if (e < 0) return;
                 t[e].IsShowItem = !0;
                 var r = [];
-                for (const n of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(i) ?? [])
+                for (const l of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(i) ?? [])
                 {
                     var o = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
-                    o.SubPackageId = n.Id, r.push(o)
+                    o.SubPackageId = l.Id, r.push(o)
+                }
+                for (const _ of ModelManager_1.ModelManager.SubPackageDownLoadModel.GetDynamicRecallItemsByVersion(i))
+                {
+                    var a = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
+                    a.SubPackageId = _;
+                    a.IsDynamicRecall = !0, r.push(a)
                 }
                 r.sort(this.gNm), t.splice(e + 1, 0, ...r)
             }
             else
+            {
+                var s = new Set(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetDynamicRecallItemsByVersion(i));
                 for (let e = 0; e < t.length; e++)
                 {
                     t[e].VersionId === i && (t[e].IsShowItem = !1);
-                    var s = t[e].SubPackageId;
-                    s && ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(s)?.Version === i && (t.splice(e, 1), e--)
+                    var n = t[e].SubPackageId;
+                    n && (t[e].IsDynamicRecall ? s.has(n) && (t.splice(e, 1), e--) : ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(n)?.Version === i && (t.splice(e, 1), e--))
                 }
+            }
             this.lNm?.RefreshByData(t, !0, !0);
             this.lNm?.BindLateUpdate(() =>
             {
@@ -99,14 +108,20 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase
         this.CNm = () =>
         {
             var e = [];
-            for (const r of 0 === this.i$m ? this.r$m : this.o$m)
-                if (!r.SubPackageId && (e.push(r), r.IsShowItem))
+            for (const o of 0 === this.i$m ? this.r$m : this.o$m)
+                if (!o.SubPackageId && (e.push(o), o.IsShowItem))
                 {
                     var i = [];
-                    for (const o of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(r.VersionId) ?? [])
+                    for (const a of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(o.VersionId) ?? [])
                     {
                         var t = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
-                        t.SubPackageId = o.Id, i.push(t)
+                        t.SubPackageId = a.Id, i.push(t)
+                    }
+                    for (const s of ModelManager_1.ModelManager.SubPackageDownLoadModel.GetDynamicRecallItemsByVersion(o.VersionId))
+                    {
+                        var r = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
+                        r.SubPackageId = s;
+                        r.IsDynamicRecall = !0, i.push(r)
                     }
                     i.sort(this.gNm), e.push(...i)
                 } 0 === this.i$m ? (this.r$m = e; this.lNm?.RefreshByData(this.r$m, !0, !0)) : (this.o$m = e; this.lNm?.RefreshByData(this.o$m, !0, !0));
@@ -219,7 +234,7 @@ this.yNm]]
         this.GetExtendToggle(3).SetToggleState(i ? 1 : 0);
         const t = this.OpenParam;
         r = [];
-        for (const s of t?.SubPackageIdList ?? []) s && r.push(s);
+        for (const a of t?.SubPackageIdList ?? []) a && r.push(a);
         this.bhd?.RefreshByData([0, 1], () =>
         {
             if (t && 0 < r.length)
@@ -241,7 +256,7 @@ this.yNm]]
         {
             i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(531);
             let e = BigInt(0);
-            for (const a of o) e += ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(a);
+            for (const s of o) e += ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(s);
             i.SetTextArgs(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(e)), i.FunctionMap.set(2, () =>
             {
                 ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(o)

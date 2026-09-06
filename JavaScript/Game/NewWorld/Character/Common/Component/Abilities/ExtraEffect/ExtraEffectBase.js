@@ -40,7 +40,7 @@ class BuffEffectBase
     }
     get InstigatorBuffComponent()
     {
-        return this.InstigatorEntity?.Entity?.CheckGetComponent(189)
+        return this.InstigatorEntity?.Entity?.CheckGetComponent(192)
     }
     get OpponentEntity()
     {
@@ -48,7 +48,7 @@ class BuffEffectBase
     }
     get OpponentBuffComponent()
     {
-        return this.OpponentEntity?.CheckGetComponent(189)
+        return this.OpponentEntity?.CheckGetComponent(192)
     }
     get OwnerEntity()
     {
@@ -72,7 +72,7 @@ class BuffEffectBase
     }
     IsPlayerBuff()
     {
-        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 216)
+        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 219)
     }
     InitParameters(t)
     {}
@@ -103,72 +103,72 @@ class BuffEffectBase
                 return !0
         }
     }
-    ZQo(t, e)
+    ZQo(e, r)
     {
-        switch (t.Type)
+        switch (e.Type)
         {
             case 1:
-                return Number.isInteger(e.SkillId) && t.SkillIds.includes(BigInt(e.SkillId ?? -1));
+                return Number.isInteger(r.SkillId) && e.SkillIds.includes(BigInt(r.SkillId ?? -1));
             case 2:
-                return Number.isInteger(e.SkillGenre) && t.SkillGenres.includes(e.SkillGenre ?? -1);
+                return !!r.SkillGenres?.some(t => e.SkillGenres.includes(t));
             case 3:
-                return t.RequireInterval.CheckActiveness(this.eXo(t.RequireTargetType).GetAttributeComponent());
+                return e.RequireInterval.CheckActiveness(this.eXo(e.RequireTargetType).GetAttributeComponent());
             case 4:
-                return Number.isInteger(e.SmashType) && t.SmashTypes.includes(e.SmashType ?? -1);
+                return Number.isInteger(r.SmashType) && e.SmashTypes.includes(r.SmashType ?? -1);
             case 5:
-                return void 0 !== e.BulletId && t.BulletIds.includes(e.BulletId);
+                return void 0 !== r.BulletId && e.BulletIds.includes(r.BulletId);
             case 22:
-                return void 0 !== e.DamageId && t.DamageIds.includes(e.DamageId);
+                return void 0 !== r.DamageId && e.DamageIds.includes(r.DamageId);
             case 6:
-                return t.IsCritical === e.IsCritical;
+                return e.IsCritical === r.IsCritical;
             case 7:
-                return Number.isInteger(e.ElementType) && t.ElementTypes.includes(e.ElementType);
+                return Number.isInteger(r.ElementType) && e.ElementTypes.includes(r.ElementType);
             case 8:
-                return Number.isInteger(e.WeaponType) && t.WeaponTypes.includes(e.WeaponType);
+                return Number.isInteger(r.WeaponType) && e.WeaponTypes.includes(r.WeaponType);
             case 9:
-                return this.eXo(t.RequireTargetType).GetTagComponent()?.HasAnyTag(t.RequireTagContainer) === t.IsExist;
+                return this.eXo(e.RequireTargetType).GetTagComponent()?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
             case 10:
-                return GameplayTagUtils_1.GameplayTagUtils.Contains(t.RequirePartTags, e.PartTag);
+                return GameplayTagUtils_1.GameplayTagUtils.Contains(e.RequirePartTags, r.PartTag);
             case 11:
-                return GameplayTagUtils_1.GameplayTagUtils.HasAny(t.RequireBulletTags, e.BulletTags);
+                return GameplayTagUtils_1.GameplayTagUtils.HasAny(e.RequireBulletTags, r.BulletTags);
             case 12:
-                return t.DamageTypes.includes(e.DamageType ?? -1);
+                return e.DamageTypes.includes(r.DamageType ?? -1);
             case 17:
             {
-                const i = e.DamageSubTypes ?? [];
-                switch (t.IncludeType)
+                const i = r.DamageSubTypes ?? [];
+                switch (e.IncludeType)
                 {
                     case 1:
-                        return t.DamageSubTypes.every(t => i.includes(t));
+                        return e.DamageSubTypes.every(t => i.includes(t));
                     case 3:
-                        return t.DamageSubTypes.every(t => !i.includes(t));
+                        return e.DamageSubTypes.every(t => !i.includes(t));
                     case 2:
-                        return t.DamageSubTypes.some(t => !i.includes(t));
+                        return e.DamageSubTypes.some(t => !i.includes(t));
                     default:
-                        return t.DamageSubTypes.some(t => i.includes(t))
+                        return e.DamageSubTypes.some(t => i.includes(t))
                 }
             }
             case 13:
-                var r = this.eXo(t.RequireTargetType)?.GetEntity()?.GetComponent(0)?.GetMonsterMatchType();
-                return Number.isInteger(r) && t.MonsterGenres.includes(r);
+                var t = this.eXo(e.RequireTargetType)?.GetEntity()?.GetComponent(0)?.GetMonsterMatchType();
+                return Number.isInteger(t) && e.MonsterGenres.includes(t);
             case 14:
-                r = this.eXo(t.RequireTargetType);
-                return (r && r.GetBuffTotalStackById(t.BuffId) >= t.MinStack && r.GetBuffTotalStackById(t.BuffId) <= t.MaxStack) ?? !1;
+                t = this.eXo(e.RequireTargetType);
+                return (t && t.GetBuffTotalStackById(e.BuffId) >= e.MinStack && t.GetBuffTotalStackById(e.BuffId) <= e.MaxStack) ?? !1;
             case 15:
-                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(t.RequireTargetType).GetEntity(), t.SummonType, t.SummonIndex)?.Entity?.CheckGetComponent(222))?.HasAnyTag(t.RequireTagContainer) === t.IsExist;
+                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(225))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
             case 16:
-                return t.CalculationTypes.includes(e.CalculateType ?? -1);
+                return e.CalculationTypes.includes(r.CalculateType ?? -1);
             case 18:
-                return t.BattleFlags.some(t => e.BattleFlags?.includes(t));
+                return e.BattleFlags.some(t => r.BattleFlags?.includes(t));
             case 19:
-                r = Number.isInteger(e.SourceType) && t.DamageSourceTypes.includes(e.SourceType);
-                return t.CheckInclude ? r : !r;
+                t = Number.isInteger(r.SourceType) && e.DamageSourceTypes.includes(r.SourceType);
+                return e.CheckInclude ? t : !t;
             case 20:
-                return t.ChangeWeaknessType === e.ChangeWeaknessType;
+                return e.ChangeWeaknessType === r.ChangeWeaknessType;
             case 21:
-                var r = this.eXo(t.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                s = this.eXo(t.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                return t.Relationship === CampUtils_1.CampUtils.GetCampRelationship(r, s);
+                var t = this.eXo(e.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
+                s = this.eXo(e.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
+                return e.Relationship === CampUtils_1.CampUtils.GetCampRelationship(t, s);
             default:
                 return !0
         }

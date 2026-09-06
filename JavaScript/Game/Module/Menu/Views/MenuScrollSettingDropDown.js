@@ -31,7 +31,8 @@ class MenuScrollSettingDropDown extends MenuScrollSettingBaseItem_1.MenuScrollSe
         this.hbi.SetOnSelectCall((t, e) =>
         {
             this.lbi.TriggerSelectChange(e; this.Data)
-        })
+        });
+        this.hbi.SetOnCanChangeCall((t, e) => this.lbi.CanSelectChange(t, e; this.Data))
     }
     OnStart()
     {}

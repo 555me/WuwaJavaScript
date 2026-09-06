@@ -60,7 +60,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.DebugMode = !1;
         this.I3r = (t, i) =>
         {
-            var s = t.GetComponent(122);
+            var s = t.GetComponent(124);
             if (s?.Active)
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 51, "[CharacterSplineMoveComp] 轨道模式继承", ["LastEntity", t.Id], ["CurEntity";
@@ -90,10 +90,10 @@ this.Entity.Id]);
     OnStart()
     {
         return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp);
-        this.Gce = this.Entity.GetComponent(193);
-        this.oRe = this.Entity.GetComponent(192);
-        this.rJo = this.Entity.GetComponent(190);
-        this.osn = this.Entity.GetComponent(187), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), !0
+        this.Gce = this.Entity.GetComponent(196);
+        this.oRe = this.Entity.GetComponent(195);
+        this.rJo = this.Entity.GetComponent(193);
+        this.osn = this.Entity.GetComponent(190), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), !0
     }
     OnEnd()
     {
@@ -385,7 +385,7 @@ this.SplineStack.length])
     OnSelectNextSplineMoveEnd()
     {
         this.InheritThisFrame || (this.isn?.ClearInput(); this.Wzl());
-        this.Entity.GetComponent(105)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1);
+        this.Entity.GetComponent(106)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1);
         this.Entity.GetComponent(38)?.SetIsAllowEarlyExitClimb(this.CurrentSplineMoveParams?.IsAllowEarlyExitClimb ?? !1), super.OnSelectNextSplineMoveEnd()
     }
     Wzl()
@@ -395,6 +395,6 @@ this.SplineStack.length])
 };
 CharacterSplineMoveComponent.DaPath = "/Game/Aki/Data/Fight/DA_SplineMoveConfig.DA_SplineMoveConfig";
 CharacterSplineMoveComponent.msn = void 0;
-CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(122)], CharacterSplineMoveComponent);
+CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(124)], CharacterSplineMoveComponent);
 exports.CharacterSplineMoveComponent = CharacterSplineMoveComponent;
 //# sourceMappingURL=CharacterSplineMoveComponent.js.map

@@ -13,18 +13,17 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-EditFormationData_1 = require("../../../EditFormation/EditFormationData");
 BabelTowerDefine_1 = require("./BabelTowerDefine");
 class BabelTowerPresetTeamData
 {
-    constructor(e, t, r)
+    constructor(e, r, t)
     {
         this.Nrf = 0;
-        this.BX0 = 0;
+        this._Y0 = 0;
         this.Wke = [];
         this.Nrf = e;
-        this.BX0 = t;
-        this.Wke = r
+        this._Y0 = r;
+        this.Wke = t
     }
     GetTeamId()
     {
@@ -32,7 +31,7 @@ class BabelTowerPresetTeamData
     }
     GetTeamIndex()
     {
-        return this.BX0
+        return this._Y0
     }
     GetRoleIdList()
     {
@@ -71,64 +70,64 @@ class BabelTowerModel extends ModelBase_1.ModelBase
     UpdateCurrentChallengeInstDataByNotify(e)
     {
         this.v_c || (this.v_c = new BabelTowerDefine_1.BabelTowerInstanceData);
-        var t = e.NX_;
+        var r = e.NX_;
         this.v_c.LevelId = e.gG_;
         this.v_c.CurStarNum = e.Whc;
         this.v_c.UseReviveCount = e.zX_;
-        this.v_c.RoleCd = t;
+        this.v_c.RoleCd = r;
         this.v_c.BuffSelection = e.Dks;
-        this.v_c.DeTermIdList = e.GX_, 0 < t && ModelManager_1.ModelManager.SceneTeamModel.UpdateChangeRoleCooldown(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate)
+        this.v_c.DeTermIdList = e.GX_, 0 < r && ModelManager_1.ModelManager.SceneTeamModel.UpdateChangeRoleCooldown(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate)
     }
-    GetIfLevelTooLow(e, t)
+    GetIfLevelTooLow(e, r)
     {
-        let r = 0;
+        let t = 0;
         a = 0;
-        for (const o of t)
+        for (const o of r)
         {
             var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o);
-            i = (i && (r += i.GetLevelData().GetLevel(), a++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o));
-            i && (r += i.GetLevelData().GetLevel(), a++)
+            i = (i && (t += i.GetLevelData().GetLevel(), a++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o));
+            i && (t += i.GetLevelData().GetLevel(), a++)
         }
-        t = r / a;
-        return t < this.GetRecommendLevel(e) && 0 != t
+        r = t / a;
+        return r < this.GetRecommendLevel(e) && 0 != r
     }
     GetRecommendLevel(e)
     {
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
     }
-    CalculateDifficultyConfigByStarNum(e, t)
+    CalculateDifficultyConfigByStarNum(e, r)
     {
-        var r = BabelTowerDifficultyByActivityId_1.configBabelTowerDifficultyByActivityId.GetConfigList(e);
-        for (let e = r.length - 1; 0 <= e; e--)
+        var t = BabelTowerDifficultyByActivityId_1.configBabelTowerDifficultyByActivityId.GetConfigList(e);
+        for (let e = t.length - 1; 0 <= e; e--)
         {
-            var a = r[e];
-            if (t >= a.StarNum) return a
+            var a = t[e];
+            if (r >= a.StarNum) return a
         }
     }
     GetSelectedDeTermList()
     {
-        var e, t;
-        r = [];
-        for ([e, t] of this.DeTermSelectInfo) 0 !== e && 2 === t.State && r.push(e);
-        return r
+        var e, r;
+        t = [];
+        for ([e, r] of this.DeTermSelectInfo) 0 !== e && 2 === r.State && t.push(e);
+        return t
     }
     GetAllActiveDeTermList()
     {
-        var e, t;
-        r = [];
-        for ([e, t] of this.DeTermSelectInfo) 0 === e || 2 !== t.State && 3 !== t.State || r.push(e);
-        return r
+        var e, r;
+        t = [];
+        for ([e, r] of this.DeTermSelectInfo) 0 === e || 2 !== r.State && 3 !== r.State || t.push(e);
+        return t
     }
     GetCurrentDeTermStar()
     {
         let e = 0;
-        for (var [t, r] of this.DeTermSelectInfo) 0 === t || 2 !== r.State && 3 !== r.State || (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(t), e += r.Star);
+        for (var [r, t] of this.DeTermSelectInfo) 0 === r || 2 !== t.State && 3 !== t.State || (t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(r), e += t.Star);
         return e
     }
     GetSelectedDeTermCount()
     {
         let e = 0;
-        for (var [, t] of this.DeTermSelectInfo) 2 !== t.State && 3 !== t.State || e++;
+        for (var [, r] of this.DeTermSelectInfo) 2 !== r.State && 3 !== r.State || e++;
         return e
     }
     GetDeTermSelectInfo(e)
@@ -147,8 +146,8 @@ class BabelTowerModel extends ModelBase_1.ModelBase
     CheckCanRevive()
     {
         var e;
-        t = this.CurrentChallengeInstData;
-        return !!t && (e = t.LevelId; e = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e).ReviveStar, t.CurStarNum >= e)
+        r = this.CurrentChallengeInstData;
+        return !!r && (e = r.LevelId; e = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e).ReviveStar, r.CurStarNum >= e)
     }
     GetCurStarNum()
     {
@@ -157,10 +156,11 @@ class BabelTowerModel extends ModelBase_1.ModelBase
     GetPresetTeamList()
     {
         var r = [];
-        for (let t = 1; t <= 10; t++)
+        for (let e = 1; e <= 10; e++)
         {
-            let e = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(t);
-            e = e || new EditFormationData_1.EditFormationData(t), r.push(e)
+            var t;
+            a = ModelManager_1.ModelManager.FormationModel.GetFormationData(e);
+            a && 0 < (t = a.RoleIdList).length && t.some(e => 0 < e) && r.push(a)
         }
         return r
     }

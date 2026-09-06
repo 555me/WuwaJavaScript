@@ -23,10 +23,10 @@ class QuestTreeNodeUnlockConditionFactory
         return this.cj || (this.cj = new QuestTreeNodeUnlockConditionFactory; this.cj.AU());
         this.cj
     }
-    Create(e, t)
+    Create(e, t; n = 0)
     {
-        var n = this.BDd.get(e.Type);
-        if (n) return new n(e, t)
+        var r = this.BDd.get(e.Type);
+        if (r) return new r(e, t, n)
     }
     AU()
     {
@@ -43,10 +43,11 @@ class QuestTreeNodeUnlockConditionFactory
 }(exports.QuestTreeNodeUnlockConditionFactory = QuestTreeNodeUnlockConditionFactory).cj = void 0;
 class QuestTreeNodeUnlockConditionBase
 {
-    constructor(e, t)
+    constructor(e, t, n)
     {
         this.Condition = e;
         this.QuestId = t;
+        this.ConditionIndex = n;
         this.HasGotoByDefault = !1;
         this.Type = void 0;
         this.CustomConfig = void 0;
@@ -54,14 +55,18 @@ class QuestTreeNodeUnlockConditionBase
         {};
         this.Goto = () =>
         {
-            this.CustomConfig && this.CustomConfig.JumpType === JUMP_TYPE_GOTO ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.CustomConfig.ParamsId) : this.DefaultGoto()
+            this.HasCustomJump && this.CustomConfig.JumpType === JUMP_TYPE_GOTO ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.CustomConfig.ParamsId) : this.DefaultGoto()
         };
         this.Type = e.Type;
-        this.CustomConfig = ConfigManager_1.ConfigManager.QuestTreeConfig.GetCustomGotoConfigByQuestIdAndType(t; this.Type)
+        this.CustomConfig = ConfigManager_1.ConfigManager.QuestTreeConfig.GetCustomGotoConfigByQuestIdAndType(t; this.Type, n)
+    }
+    get HasCustomJump()
+    {
+        return !!this.CustomConfig && 0 < this.CustomConfig.ParamsId
     }
     get HasGoto()
     {
-        return this.CustomConfig?.JumpType === JUMP_TYPE_GOTO || this.HasGotoByDefault
+        return !(!this.HasCustomJump || this.CustomConfig.JumpType !== JUMP_TYPE_GOTO) || this.HasGotoByDefault
     }
     get DefaultText()
     {
@@ -75,11 +80,11 @@ class QuestTreeNodeUnlockConditionBase
     }
     get Text()
     {
-        return this.CustomConfig ? this.CustomConfig.CustomTextKey : this.DefaultText
+        return this.CustomConfig && this.CustomConfig.CustomTextKey ? this.CustomConfig.CustomTextKey : this.DefaultText
     }
     get HelpId()
     {
-        return this.CustomConfig && this.CustomConfig.JumpType === JUMP_TYPE_HELP ? this.CustomConfig.ParamsId : this.DefaultHelpId
+        return this.HasCustomJump && this.CustomConfig.JumpType === JUMP_TYPE_HELP ? this.CustomConfig.ParamsId : this.DefaultHelpId
     }
     get TextParam()
     {

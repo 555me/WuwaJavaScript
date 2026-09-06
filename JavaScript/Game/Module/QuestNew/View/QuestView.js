@@ -35,13 +35,13 @@ ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController
 UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewController");
 LguiUtil_1 = require("../../Util/LguiUtil");
 QuestController_1 = require("../Controller/QuestController");
+FastReturnUtil_1 = require("../FastReturnUtil");
 QuestDefine_1 = require("../QuestDefine");
 QuestUtil_1 = require("../QuestUtil");
 FocusModeToggle_1 = require("./FocusModeToggle");
 QuestTypeItem_1 = require("./QuestTypeItem");
 QuestViewButton_1 = require("./QuestViewButton");
 QuestViewStep_1 = require("./QuestViewStep");
-FastReturnUtil_1 = require("../FastReturnUtil");
 ALL_QUEST_TYPE = 0;
 LEVEL_HELP = 49;
 TEMP_CYBERPUNK_TAG_ID = 12;
@@ -55,7 +55,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         this.Hmu = new QuestViewButton_1.QuestViewButton;
         this.$mu = new QuestViewButton_1.QuestViewButton;
         this.AH1 = new FocusModeToggle_1.FocusModeToggle;
-        this.spv = 0;
+        this.IMv = 0;
         this.Nno = !1;
         this.Ono = !1;
         this.kno = 0;
@@ -450,7 +450,7 @@ this.xDd]]
         this.AH1.BindToggleCallback(this.PH1; this.xH1);
         this.AH1.Hide();
         var e = this.GetSprite(24);
-        e = (this.spv = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
+        e = (this.IMv = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
     OnAfterShow()
@@ -507,7 +507,7 @@ this.xDd]]
         {
             var i, s;
             o = n.MainId;
-            t.get(o) || (t.set(o, !0); i = this.GetItem(9); i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), i), (s = new QuestTypeItem_1.QuestTypeItem).Init(i, o; this.Oei); this.Hno.push(s); 7 === o && s.IsQuestEmpty()) || this.Vno.push(n)
+            t.get(o) || (t.set(o, !0); s = this.GetItem(9); s = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), s), (i = new QuestTypeItem_1.QuestTypeItem).Init(s, o; this.Oei); this.Hno.push(i); 7 === o ? i.IsQuestEmpty() || this.Vno.push(n) : 1 === n.IsHide && i.IsQuestEmpty() ? (0 <= (s = this.Hno.indexOf(i)) && this.Hno.splice(s, 1), i.Destroy()) : this.Vno.push(n))
         }
     }
     Yno(e)
@@ -715,14 +715,14 @@ this.kno])), e
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && e.HasBehaviorTree() ? (t.SetUIActive(!0); this.jno || (this.jno = new QuestViewStep_1.QuestViewStep(0, -1), await this.jno.CreateThenShowByActorAsync(t.GetOwner(), 1)); e = e.Tree?.GetBlackBoard()?.CreateShowData(!1), await this.jno.Update(e); this.jno.SetActive(!0)) : t.SetUIActive(!1)
     }
-    wdv(e)
+    Ipv(e)
     {
         var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         return !!t && 15 !== t.Type && !(!(t = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e)) || 0 === t.length)
     }
     rso(e)
     {
-        if (this.Wno.splice(0; this.Wno.length); this.wdv(e))
+        if (this.Wno.splice(0; this.Wno.length); this.Ipv(e))
         {
             e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e);
             const t = this.GetItem(18);
@@ -748,7 +748,7 @@ this.kno])), e
         s = this.GetSprite(24);
         o = this.GetItem(23);
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
-        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.spv), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text); i.SetUIActive(!0)); o.SetUIActive(!0); e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)); this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
+        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.IMv), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text); i.SetUIActive(!0)); o.SetUIActive(!0); e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)); this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {

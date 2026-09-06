@@ -72,9 +72,9 @@ class ItemInspectModel extends ModelBase_1.ModelBase
         this.cQu = void 0;
         this.dQu = void 0;
         this.mQu = void 0;
-        this.fCy = !0;
-        this.CCy = !1;
-        this.pCy = void 0;
+        this.mKy = !0;
+        this.gKy = !1;
+        this.fKy = void 0;
         this.lmd = 0;
         this._md = 0;
         this.FMd = void 0;
@@ -146,9 +146,9 @@ class ItemInspectModel extends ModelBase_1.ModelBase
         this._md = i * GAME_PAD_SENSITIVITY;
         this.cQu = s;
         this.mQu = e;
-        this.fCy = !0;
-        this.CCy = !1;
-        this.pCy = void 0;
+        this.mKy = !0;
+        this.gKy = !1;
+        this.fKy = void 0;
         this.FMd = h;
         this.Mon = r;
         this.lzu = o
@@ -167,9 +167,9 @@ class ItemInspectModel extends ModelBase_1.ModelBase
         this.cQu = void 0;
         this.dQu = void 0;
         this.mQu = void 0;
-        this.fCy = !0;
-        this.CCy = !1;
-        this.pCy = void 0;
+        this.mKy = !0;
+        this.gKy = !1;
+        this.fKy = void 0;
         this.FMd = void 0;
         this.Mon = void 0;
         this.lmd = 0;
@@ -214,26 +214,26 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     }
     IsStageLifecycleLocked()
     {
-        return this.fCy
+        return this.mKy
     }
     SetStageLifecycleLocked(t)
     {
-        this.fCy = t
+        this.mKy = t
     }
     IsPendingEnterInitialStage()
     {
-        return this.CCy
+        return this.gKy
     }
     RequestEnterInitialStage(t)
     {
-        this.CCy = !0;
-        this.pCy = t
+        this.gKy = !0;
+        this.fKy = t
     }
     ConsumeEnterInitialStageRequest()
     {
-        this.CCy = !1;
-        var t = this.pCy;
-        return this.pCy = void 0, t
+        this.gKy = !1;
+        var t = this.fKy;
+        return this.fKy = void 0, t
     }
     GetEffectCenter()
     {

@@ -176,7 +176,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
         {
             if (t?.Valid && !i)
             {
-                var s = t.GetComponent(334);
+                var s = t.GetComponent(337);
                 if (s)
                     for (const r of this.zKu)
                     {
@@ -215,13 +215,13 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
     {
         this.EIe = this.Entity.CheckGetComponent(0);
         var t = this.EIe.GetEntityType();
-        return t !== Protocol_1.Aki.Protocol.kks.Proto_Monster || this.EIe.IsCharacterMonster() ? (this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player; this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.CheckGetComponent(192); this.Lie = this.Entity.CheckGetComponent(222); this.I5r = this.Entity.CheckGetComponent(115); this.MoveComp = this.Entity.CheckGetComponent(50); this.cBe = this.Entity.GetComponent(44); this.SkelMesh = this.ActorComp?.Actor.Mesh; this.AnimInstance = this.oRe?.MainAnimInstance) : this.Disable("[CharacterHoldingHandsComponent.OnStart]"), !0
+        return t !== Protocol_1.Aki.Protocol.kks.Proto_Monster || this.EIe.IsCharacterMonster() ? (this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player; this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.CheckGetComponent(195); this.Lie = this.Entity.CheckGetComponent(225); this.I5r = this.Entity.CheckGetComponent(117); this.MoveComp = this.Entity.CheckGetComponent(50); this.cBe = this.Entity.GetComponent(44); this.SkelMesh = this.ActorComp?.Actor.Mesh; this.AnimInstance = this.oRe?.MainAnimInstance) : this.Disable("[CharacterHoldingHandsComponent.OnStart]"), !0
     }
     OnActivate()
     {
         var t;
         i = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(); t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(334)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t; this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
+        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(); t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(337)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t; this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
     }
     OnEnd()
     {
@@ -430,7 +430,7 @@ this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i
                 }), h.ActorComp.ActorLocationProxy);
                 s = i.ActorComp.ActorLocationProxy;
                 e = i.cz;
-                t = (t.Subtraction(s, e), e.Normalize(), e.MultiplyEqual(i.Params.InvitationEndDistance), s.Addition(e, h.YJo), h.Entity.GetComponent(115)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk),
+                t = (t.Subtraction(s, e), e.Normalize(), e.MultiplyEqual(i.Params.InvitationEndDistance), s.Addition(e, h.YJo), h.Entity.GetComponent(117)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk),
                 {
                     Index: 0,
                     Position: h.YJo,
@@ -606,7 +606,7 @@ this.Entity.Id])
     yWu()
     {
         this.Bhh && this.Eol();
-        this.Bhh = InputController_1.InputController.CreateInputLayer(10);
+        this.Bhh = InputController_1.InputController.CreateInputLayer(11);
         this.Bhh.Init(this), InputController_1.InputController.AddInputLayer(this.Entity.Id; this.Bhh)
     }
     Eol()
@@ -684,6 +684,6 @@ this.Entity.Id])
     }
 };
 CharacterHoldingHandsComponent.k2u = void 0;
-CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], CharacterHoldingHandsComponent);
+CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], CharacterHoldingHandsComponent);
 exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
 //# sourceMappingURL=CharacterHoldingHandsComponent.js.map

@@ -8,6 +8,7 @@ const ResPackageInfo_1 = require("../../../DiffPatch/Data/ResPackageInfo");
 DiffUpdate_1 = require("../../../DiffPatch/Update/DiffUpdate");
 UpdateEvent_1 = require("../../../DiffPatch/Update/UpdateEvent");
 UrlPrefixDownload_1 = require("../../../Download/UrlPrefixDownload");
+RemoteConfig_1 = require("../../../RemoteConfig");
 LauncherLog_1 = require("../../../Util/LauncherLog");
 PackSelectionTables_1 = require("../Config/PackSelectionTables");
 PackSelectionTypes_1 = require("../PackSelectionTypes");
@@ -18,52 +19,54 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
     async PrepareManifests()
     {
         var e = Array.from(ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values());
-        return this.muv(e)
+        return this.Pgv(e)
     }
-    ClassifyPacks(e; a = !1)
+    ClassifyPacks(e, a; o = !1)
     {
-        var o, r;
-        n = [];
+        var r, n;
+        c = [];
         let t = 0n;
-        for ([o, r] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
+        for ([r, n] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
         {
-            var [c, , , , , , s, , f] = r.AnalyzeRequireFiles();
+            var [s, , , , , , i, , f] = n.AnalyzeRequireFiles(!1, a);
             let e = 0n;
-            for (const d of c) e += d.Size;
-            n.push(r), t += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", o], ["needSize:", Number(e / PackSelectionTypes_1.MB_SIZE) + " MB"], ["needSpace:", Number(s / PackSelectionTypes_1.MB_SIZE) + " MB"], ["space.count", f], ["requires.count", c.length])
+            for (const d of s) e += d.Size;
+            c.push(n), t += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", r], ["needSize:", Number(e / PackSelectionTypes_1.MB_SIZE) + " MB"], ["needSpace:", Number(i / PackSelectionTypes_1.MB_SIZE) + " MB"], ["space.count", f], ["requires.count", s.length])
         }
-        if (a) return {
-            minPacks: n,
-            maxPacks: n,
+        if (o) return LauncherLog_1.LauncherLog.Info("Optional package 地图资源大小(forceMax)", ["maxSize", Number(t / PackSelectionTypes_1.MB_SIZE) + " MB"], ["maxPacks.count", c.length]),
+        {
+            minPacks: c,
+            maxPacks: c,
             minSize: t,
             maxSize: t
         };
-        var a = this.GetCoreBlockIds(e);
-        i = new Set;
-        for (const g of a)
+        var o = this.GetCoreBlockIds(e);
+        l = new Set;
+        for (const P of o)
         {
-            var l = PackSelectionTables_1.mapBlockInfoTable.GetById(g);
-            l ? i.add(l.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + g)
+            var u = PackSelectionTables_1.mapBlockInfoTable.GetById(P);
+            u ? l.add(u.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + P)
         }
-        LauncherLog_1.LauncherLog.Info("Optional package 核心包PackName列表: " + [...i]);
-        var u, _;
-        p = [];
+        LauncherLog_1.LauncherLog.Info("Optional package 核心包PackName列表: " + [...l]);
+        var _, p;
+        k = [];
         let L = 0n;
-        for ([u, _] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
+        for ([_, p] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo)
         {
-            var [k] = _.AnalyzeRequireFiles();
+            var [g] = p.AnalyzeRequireFiles(!1, a);
             let e = 0n;
-            for (const P of k) e += P.Size;
-            i.has(u) ? (p.push(_), L += e) : _.ResourceVersionInfo.RecordVersion && (p.push(_), L += e, LauncherLog_1.LauncherLog.Info(`Optional package 已经下载过的地块资源包 ${u}, 会自动参与更新.`))
+            for (const h of g) e += h.Size;
+            l.has(_) ? (k.push(p), L += e) : p.ResourceVersionInfo.RecordVersion && (k.push(p), L += e, LauncherLog_1.LauncherLog.Info(`Optional package 已经下载过的地块资源包 ${_}, 会自动参与更新.`))
         }
-        return {
-            minPacks: p,
-            maxPacks: n,
+        return LauncherLog_1.LauncherLog.Info("Optional package 地图资源大小", ["minSize", Number(L / PackSelectionTypes_1.MB_SIZE) + " MB"], ["maxSize", Number(t / PackSelectionTypes_1.MB_SIZE) + " MB"], ["minPacks.count", k.length], ["maxPacks.count", c.length]),
+        {
+            minPacks: k,
+            maxPacks: c,
             minSize: L,
             maxSize: t
         }
     }
-    async muv(e)
+    async Pgv(e)
     {
         if (0 === e.length) return LauncherLog_1.LauncherLog.Info("No block package to analysis manifests."), !0;
         var a = new UrlPrefixDownload_1.UrlPrefixDownload;
@@ -72,27 +75,27 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         o = (r.InitEvent(o), "OptionalResourceUpdater");
         n = new UpdateEvent_1.UpdateReportEvent(o);
         e = new DiffUpdate_1.DiffUpdate(e, a, r, n, !0, DiffUpdate_1.EUpdateType.IndependentLang);
-        let t = !0;
+        let c = !0;
         try
         {
-            var c = await e.HasContentOnRemote();
-            (t = await e.DownloadManifests(c)) || LauncherLog_1.LauncherLog.Info("DownloadManifests failed", ["Updater", o]), (t = await e.ResolveManifests()) || LauncherLog_1.LauncherLog.Info("ResolveManifests failed", ["Updater", o])
+            var t = await e.HasContentOnRemote();
+            (c = await e.DownloadManifests(t)) || LauncherLog_1.LauncherLog.Info("DownloadManifests failed", ["Updater", o]), (c = await e.ResolveManifests()) || LauncherLog_1.LauncherLog.Info("ResolveManifests failed", ["Updater", o])
         }
         catch (e)
         {
-            t = !1, e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("analysis manifests exception.", e, ["Updater", o]) : LauncherLog_1.LauncherLog.Error("analysis manifests exception.", ["error", e])
+            c = !1, e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("analysis manifests exception.", e, ["Updater", o]) : LauncherLog_1.LauncherLog.Error("analysis manifests exception.", ["error", e])
         }
-        return t
+        return c
     }
     GetCoreBlockIds(e)
     {
         var a = new Set;
-        for (const o of this.guv(e)) a.add(o);
-        for (const r of this.fuv()) a.add(r);
-        for (const n of this.Cuv(e)) a.add(n);
+        for (const o of this.Agv(e)) a.add(o);
+        for (const r of this.Ugv()) a.add(r);
+        for (const n of this.Dgv(e)) a.add(n);
         return LauncherLog_1.LauncherLog.Info("最终核心包地块列表: " + [...a]), a
     }
-    guv(e)
+    Agv(e)
     {
         var a = new Set;
         for (const s of e.positions)
@@ -101,11 +104,11 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
             o = (0 <= o && (a.add(o), LauncherLog_1.LauncherLog.Info(`登陆位置 instanceId:${s.instanceId} ${s.x},${s.y} 依赖地块: ` + o)), PackSelectionTables_1.dungeonPackInfoTable.GetById(s.instanceId));
             if (o && 0 < o.ReachableBlockIds.length)
             {
-                for (const f of o.ReachableBlockIds) a.add(f);
+                for (const i of o.ReachableBlockIds) a.add(i);
                 LauncherLog_1.LauncherLog.Info(`登陆位置 instanceId:${s.instanceId} 副本可达地块: ` + o.ReachableBlockIds)
             }
         }
-        for (const i of e.currentBlockIds) a.add(i), LauncherLog_1.LauncherLog.Info("登陆依赖地块: " + i);
+        for (const f of e.currentBlockIds) a.add(f), LauncherLog_1.LauncherLog.Info("登陆依赖地块: " + f);
         for (const l of e.activeQuestIds)
         {
             var r = PackSelectionTables_1.questRefMapBlockTable.GetById(l);
@@ -117,22 +120,22 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         }
         var n = new Set;
         e = PackSelectionTables_1.downLoadSubPackageTable.GetAll();
-        t = new Map;
+        c = new Map;
         for (const _ of e)
-            for (const p of _.Area) t.set(p, _);
-        for (const L of a)
+            for (const p of _.Area) c.set(p, _);
+        for (const k of a)
         {
-            var c = t.get(L);
-            if (c)
+            var t = c.get(k);
+            if (t)
             {
-                for (const k of c.Area) n.add(k);
-                LauncherLog_1.LauncherLog.Info(`地块 ${L} 属于地块组 ` + c.Area)
+                for (const L of t.Area) n.add(L);
+                LauncherLog_1.LauncherLog.Info(`地块 ${k} 属于地块组 ` + t.Area)
             }
-            else n.add(L)
+            else n.add(k)
         }
         return LauncherLog_1.LauncherLog.Info("依据登陆数据进核心包地块: " + [...n]), n
     }
-    fuv()
+    Ugv()
     {
         var e = new Set;
         for (const a of PackSelectionTables_1.downLoadSubPackageTable.GetAll())
@@ -142,10 +145,10 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
                 for (const o of a.Area) e.add(o)
             } return e
     }
-    Cuv(e)
+    Dgv(e)
     {
         var a = new Set;
-        for (const r of this.puv(e.finishedQuests))
+        for (const r of this.xgv(e.finishedQuests))
         {
             var o = PackSelectionTables_1.downLoadSubPackageTable.GetById(r);
             if (o)
@@ -154,7 +157,7 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         }
         return 0 < a.size && LauncherLog_1.LauncherLog.Info("依据关键任务完成度进核心包地块: " + [...a]), a
     }
-    puv(a)
+    xgv(a)
     {
         var e = [];
         for (const o of PackSelectionTables_1.recommendPackTable.GetAll())
@@ -167,20 +170,20 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         var e;
         n = PackSelectionTables_1.mapBlockInfoTable.GetAll().filter(e => e.MapId === a);
         if (0 === n.length) return (e = PackSelectionTables_1.dungeonPackInfoTable.GetById(a)) && 1 === e.OwnerBlockIds.length ? (e = e.OwnerBlockIds[0], LauncherLog_1.LauncherLog.Info(`MapId ${a} 为副本，所在地块ID: ` + e), e) : (LauncherLog_1.LauncherLog.Warn("No map block info found for MapId: " + a), -1);
-        let t = -1;
-        for (const i of n)
+        let c = -1;
+        for (const f of n)
         {
-            var c = i.RegionBoxes;
-            if (0 === c.length) t = i.BlockId;
+            var t = f.RegionBoxes;
+            if (0 === t.length) c = f.BlockId;
             else
-                for (let e = 0; e < c.length; e += 2)
+                for (let e = 0; e < t.length; e += 2)
                 {
-                    var s = c[e];
-                    f = c[e + 1];
-                    if (o >= s.X && o <= f.X && r >= s.Y && r <= f.Y) return i.BlockId
+                    var s = t[e];
+                    i = t[e + 1];
+                    if (o >= s.X && o <= i.X && r >= s.Y && r <= i.Y) return f.BlockId
                 }
         }
-        return t
+        return c
     }
     Delete(e)
     {
@@ -188,7 +191,12 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         for (const o of e)
         {
             var a = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(o);
-            a ? (a.DeleteLocalFiles(), a.ClearRecord()) : LauncherLog_1.LauncherLog.Warn("Optional package 卸载地块时未找到资源包信息: " + o)
+            if (a)
+            {
+                a.DeleteLocalFiles(), a.ClearRecord();
+                for (const r of a.GetAllTierPackageInfos()) r.DeleteLocalFiles(), r.ClearRecord()
+            }
+            else LauncherLog_1.LauncherLog.Warn("Optional package 卸载地块时未找到资源包信息: " + o)
         }
     }
     GetLocalSize(e)
@@ -197,7 +205,7 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         for (const r of e)
         {
             var o = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(r);
-            o ? ([, , , , , , , o] = o.AnalyzeRequireFiles(), a += o) : LauncherLog_1.LauncherLog.Warn("Optional package 获取地块资源大小时未找到资源包信息: " + r)
+            o ? ([, , , , , , , o] = o.AnalyzeRequireFiles(!1, RemoteConfig_1.RemoteInfo.ActiveTier), a += o) : LauncherLog_1.LauncherLog.Warn("Optional package 获取地块资源大小时未找到资源包信息: " + r)
         }
         return a
     }
@@ -208,11 +216,11 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
     }
     IsAllBlockResourceDownloaded()
     {
-        for (const o of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values())
+        for (const a of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values())
         {
-            if (!o.IsCompleteUpdate()) return !1;
-            var [e, a] = o.CalculateSavedSizeAndTotalSize();
-            if (e < a) return !1
+            if (!a.IsCompleteDownload()) return !1;
+            var e = a.GetTierPackageInfo(RemoteConfig_1.RemoteInfo.ActiveTier);
+            if (e && !e.IsCompleteDownload()) return !1
         }
         return !0
     }

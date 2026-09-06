@@ -175,31 +175,34 @@ exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocal
         e[e.VegetationDensity = 165] = "VegetationDensity";
         e[e.VegetationDither = 166] = "VegetationDither";
         e[e.AutoExposure = 167] = "AutoExposure";
-        e[e.ParallelPackageVersion = 168] = "ParallelPackageVersion";
-        e[e.AdjustiveGamePadTrigger = 169] = "AdjustiveGamePadTrigger";
-        e[e.BackendVolume = 170] = "BackendVolume";
-        e[e.NewPlayerSupportForbidStartView = 171] = "NewPlayerSupportForbidStartView";
-        e[e.MotorAutoAcceleratorSettingEnable = 172] = "MotorAutoAcceleratorSettingEnable";
-        e[e.MotorAutoLongPressSpeedUp = 173] = "MotorAutoLongPressSpeedUp";
-        e[e.MotorIsDynamicJoystick = 174] = "MotorIsDynamicJoystick";
-        e[e.MotorMobileButtonLayout = 175] = "MotorMobileButtonLayout";
-        e[e.MotorDriftAcceleratorSettingEnable = 176] = "MotorDriftAcceleratorSettingEnable";
-        e[e.MotorHudVisible = 177] = "MotorHudVisible";
-        e[e.MotorDriftModel = 178] = "MotorDriftModel";
-        e[e.UiBrightness = 179] = "UiBrightness";
-        e[e.PeakBrightness = 180] = "PeakBrightness";
-        e[e.LoadingRangeScaleLevel = 181] = "LoadingRangeScaleLevel";
-        e[e.HasResetMobileShadowQuality = 182] = "HasResetMobileShadowQuality";
-        e[e.MotorFlyControlMode = 183] = "MotorFlyControlMode";
-        e[e.IsUsingQualityPreset = 184] = "IsUsingQualityPreset";
-        e[e.AnisoLevel = 185] = "AnisoLevel";
-        e[e.PhotographSetupOption = 186] = "PhotographSetupOption";
-        e[e.FightPhotographSetupOption = 187] = "FightPhotographSetupOption";
-        e[e.GamepadLeftStickDeadZone = 188] = "GamepadLeftStickDeadZone";
-        e[e.GamepadRightStickDeadZone = 189] = "GamepadRightStickDeadZone";
-        e[e.GamepadLeftTriggerDeadZone = 190] = "GamepadLeftTriggerDeadZone";
-        e[e.GamepadRightTriggerDeadZone = 191] = "GamepadRightTriggerDeadZone";
-        e[e.RoleLangCustomNeedCover = 192] = "RoleLangCustomNeedCover"
+        e[e.HarmonyRayTracingBoost = 168] = "HarmonyRayTracingBoost";
+        e[e.HarmonyRayTracingBoostAdvanced = 169] = "HarmonyRayTracingBoostAdvanced";
+        e[e.HarmonySuperResolution = 170] = "HarmonySuperResolution";
+        e[e.ParallelPackageVersion = 171] = "ParallelPackageVersion";
+        e[e.AdjustiveGamePadTrigger = 172] = "AdjustiveGamePadTrigger";
+        e[e.BackendVolume = 173] = "BackendVolume";
+        e[e.NewPlayerSupportForbidStartView = 174] = "NewPlayerSupportForbidStartView";
+        e[e.MotorAutoAcceleratorSettingEnable = 175] = "MotorAutoAcceleratorSettingEnable";
+        e[e.MotorAutoLongPressSpeedUp = 176] = "MotorAutoLongPressSpeedUp";
+        e[e.MotorIsDynamicJoystick = 177] = "MotorIsDynamicJoystick";
+        e[e.MotorMobileButtonLayout = 178] = "MotorMobileButtonLayout";
+        e[e.MotorDriftAcceleratorSettingEnable = 179] = "MotorDriftAcceleratorSettingEnable";
+        e[e.MotorHudVisible = 180] = "MotorHudVisible";
+        e[e.MotorDriftModel = 181] = "MotorDriftModel";
+        e[e.UiBrightness = 182] = "UiBrightness";
+        e[e.PeakBrightness = 183] = "PeakBrightness";
+        e[e.LoadingRangeScaleLevel = 184] = "LoadingRangeScaleLevel";
+        e[e.HasResetMobileShadowQuality = 185] = "HasResetMobileShadowQuality";
+        e[e.MotorFlyControlMode = 186] = "MotorFlyControlMode";
+        e[e.IsUsingQualityPreset = 187] = "IsUsingQualityPreset";
+        e[e.AnisoLevel = 188] = "AnisoLevel";
+        e[e.PhotographSetupOption = 189] = "PhotographSetupOption";
+        e[e.FightPhotographSetupOption = 190] = "FightPhotographSetupOption";
+        e[e.GamepadLeftStickDeadZone = 191] = "GamepadLeftStickDeadZone";
+        e[e.GamepadRightStickDeadZone = 192] = "GamepadRightStickDeadZone";
+        e[e.GamepadLeftTriggerDeadZone = 193] = "GamepadLeftTriggerDeadZone";
+        e[e.GamepadRightTriggerDeadZone = 194] = "GamepadRightTriggerDeadZone";
+        e[e.RoleLangCustomNeedCover = 195] = "RoleLangCustomNeedCover"
     }(ELocalStorageGlobalKey = exports.ELocalStorageGlobalKey || (exports.ELocalStorageGlobalKey = {})),
     function (e)
     {
@@ -478,7 +481,11 @@ exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocal
         e[e.UseFormation3DView = 272] = "UseFormation3DView";
         e[e.RoverRogueSeenUnlockedInsIds = 273] = "RoverRogueSeenUnlockedInsIds";
         e[e.RoverRogueSeenUnlockedBlessIds = 274] = "RoverRogueSeenUnlockedBlessIds";
-        e[e.RoverRogueSeenUnlockedLootIds = 275] = "RoverRogueSeenUnlockedLootIds"
+        e[e.RoverRogueSeenUnlockedLootIds = 275] = "RoverRogueSeenUnlockedLootIds";
+        e[e.GiantAccessReadIds = 276] = "GiantAccessReadIds";
+        e[e.GiantCommissionRedDotClicked = 277] = "GiantCommissionRedDotClicked";
+        e[e.SubDownLoadRecallProtectedIds = 278] = "SubDownLoadRecallProtectedIds";
+        e[e.GiantInteractReadNodeIds = 279] = "GiantInteractReadNodeIds"
     }(ELocalStoragePlayerKey = exports.ELocalStoragePlayerKey || (exports.ELocalStoragePlayerKey = {})),
     function (e)
     {

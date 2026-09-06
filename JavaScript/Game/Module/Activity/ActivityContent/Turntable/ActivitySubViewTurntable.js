@@ -17,6 +17,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
@@ -62,7 +63,10 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.nLn = () =>
         {
-            this.ActivityTurntableData.GetActivityCurrencyCount() >= this.ActivityTurntableData.TurntableCostCount && ActivityTurntableController_1.ActivityTurntableController.RequestTurntableRun(this.ActivityTurntableData.Id)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.ActivityTurntableData.GetActivityCurrencyCount() >= this.ActivityTurntableData.TurntableCostCount && ActivityTurntableController_1.ActivityTurntableController.RequestTurntableRun(this.ActivityTurntableData.Id)
+            })
         };
         this.Xqn = [];
         this.$qn = [];

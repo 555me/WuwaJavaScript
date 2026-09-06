@@ -8,6 +8,7 @@ const UE = require("ue");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
@@ -21,7 +22,10 @@ class GuQinActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.cxl = void 0;
         this.tWt = () =>
         {
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : UiManager_1.UiManager.OpenView("GuQinActivityMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : UiManager_1.UiManager.OpenView("GuQinActivityMainView"; this.ActivityBaseData)
+            })
         };
         this.mxl = () =>
         {

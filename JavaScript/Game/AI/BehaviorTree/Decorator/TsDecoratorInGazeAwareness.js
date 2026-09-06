@@ -29,7 +29,7 @@ class TsDecoratorInGazeAwareness extends UE.BTDecorator_BlueprintBase
     PerformConditionCheckAI(e, r)
     {
         var t = e.AiController;
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
         this.InitTsVariables();
         e = t.CharActorComp;

@@ -104,19 +104,21 @@ class PhantomInteractInfoData
         for (const e of t.avf)
         {
             var h = new PhantomInteractGridData;
-            o = e.TIs;
-            n = this.EquippedMonsterIdMap.get(o) ?? -1;
+            n = e.TIs;
+            o = this.EquippedMonsterIdMap.get(n) ?? -1;
             h.LoadData(e);
-            h.InSlotIndex = n;
+            h.InSlotIndex = o;
             this.GridItemDataList.push(h);
-            this.GridItemDataMap.set(o, h)
+            this.GridItemDataMap.set(n, h)
         }
     }
     UpdateFromProto(t)
     {
-        var a, i;
         t = t.lvf;
-        !t || (a = t.TIs; i = this.GridItemDataMap.get(a)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "新解锁声骸交互数据", ["MonsterId", a]), (i = new PhantomInteractGridData).LoadData(t); this.GridItemDataMap.set(a, i); this.GridItemDataList.push(i); this.GridItemDataList.sort(this.Gug))
+        if (!t) return !1;
+        var a = t.TIs;
+        let i = this.GridItemDataMap.get(a);
+        return i ? (i.LoadData(t), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "新解锁声骸交互数据", ["MonsterId", a]), (i = new PhantomInteractGridData).LoadData(t); this.GridItemDataMap.set(a, i); this.GridItemDataList.push(i); this.GridItemDataList.sort(this.Gug), !0)
     }
 }
 exports.PhantomInteractInfoData = PhantomInteractInfoData;

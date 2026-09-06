@@ -8,6 +8,7 @@ const UE = require("ue");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 RedDotController_1 = require("../../../../RedDot/RedDotController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 DangoMonopolyDefine_1 = require("./DangoMonopolyDefine");
@@ -24,12 +25,15 @@ class ActivitySubViewDangoMonopoly extends ActivitySubViewBase_1.ActivitySubView
         };
         this.Jk_ = () =>
         {
-            this.ActivityBaseData.RequestEnterDangoMonopoly()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.ActivityBaseData.RequestEnterDangoMonopoly()
+            })
         };
         this.$R1 = () =>
         {
-            var e = this.ActivityBaseData.GetExDataRedPointShowState();
-            this.CommonInfoPanel?.SetFunctionRedDotVisible(e)
+            var t = this.ActivityBaseData.GetExDataRedPointShowState();
+            this.CommonInfoPanel?.SetFunctionRedDotVisible(t)
         }
     }
     OnRegisterComponent()
@@ -44,8 +48,8 @@ this.OnBtnDice]]
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData);
         this.CommonInfoPanel.SetClickFunc(this.Jk_);
-        var e = this.GetItem(0).GetOwner();
-        await this.CommonInfoPanel.CreateThenShowByActorAsync(e);
+        var t = this.GetItem(0).GetOwner();
+        await this.CommonInfoPanel.CreateThenShowByActorAsync(t);
         this.CommonInfoPanel.SetBtnText(DangoMonopolyDefine_1.dangoMonopolyTextKey.ActivityGoTo)
     }
     OnStart()
@@ -60,11 +64,11 @@ this.OnBtnDice]]
     }
     OnRefreshView()
     {
-        var e = this.ActivityBaseData.IsUnLock();
-        t = this.GetDiceShowState();
-        i = t ? [this.ActivityBaseData.DiceItemId] : [];
-        this.GetItem(5).SetUIActive(e);
-        this.GetItem(6).SetUIActive(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, i), e && (t = this.ActivityBaseData.GetCurrentBoardPosition(); i = this.ActivityBaseData.GetTotalRoundNum(); this.GetText(3).SetText(t.toString()); this.GetText(4).SetText("/" + i));
+        var t = this.ActivityBaseData.IsUnLock();
+        e = this.GetDiceShowState();
+        i = e ? [this.ActivityBaseData.DiceItemId] : [];
+        this.GetItem(5).SetUIActive(t);
+        this.GetItem(6).SetUIActive(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, i), t && (e = this.ActivityBaseData.GetCurrentBoardPosition(); i = this.ActivityBaseData.GetTotalRoundNum(); this.GetText(3).SetText(e.toString()); this.GetText(4).SetText("/" + i));
         this.$R1();
         this.UpdateRoundRewardInfo();
         this.UpdateBoardLockRemainTime()
@@ -75,13 +79,13 @@ this.OnBtnDice]]
     }
     UpdateRoundRewardInfo()
     {
-        var e;
-        this.ActivityBaseData.IsAllGetRoundReward() && ((e = this.CommonInfoPanel?.GetFunctional())?.SetActivatePanelConditionVisible(!0), e?.SetActivateTextByTextId(DangoMonopolyDefine_1.dangoMonopolyTextKey.AllGetRoundReward))
+        var t;
+        this.ActivityBaseData.IsAllGetRoundReward() && ((t = this.CommonInfoPanel?.GetFunctional())?.SetActivatePanelConditionVisible(!0), t?.SetActivateTextByTextId(DangoMonopolyDefine_1.dangoMonopolyTextKey.AllGetRoundReward))
     }
     UpdateBoardLockRemainTime()
     {
-        var e;
-        this.ActivityBaseData.IsRunningBoardLock() && ((e = this.CommonInfoPanel?.GetFunctional())?.SetPanelConditionVisible(!0), e?.SetLockTextByText(this.ActivityBaseData.GetBoardRemainTimeStr()))
+        var t;
+        this.ActivityBaseData.IsRunningBoardLock() && ((t = this.CommonInfoPanel?.GetFunctional())?.SetPanelConditionVisible(!0), t?.SetLockTextByText(this.ActivityBaseData.GetBoardRemainTimeStr()))
     }
     OnTimer()
     {

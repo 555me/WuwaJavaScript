@@ -162,7 +162,7 @@ let FollowShooterComponent = class FollowShooterComponent extends EntityComponen
                 {
                     ParamType: 2,
                     IsControl: !0
-                })?.EntityHandle?.Entity)?.GetComponent(222);
+                })?.EntityHandle?.Entity)?.GetComponent(225);
                 t = this.kZm.get(t);
                 if (t)
                     for (const i of t) this.BZm[i].TriggerModifyTag(e; this.Xte)
@@ -199,12 +199,12 @@ this.MaterialControllerHandles]);
         this.noC = (t, e, i) =>
         {
             var s = FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(this.Entity);
-            s && buffTriggerTypesToForward.includes(t) && (s = s.GetComponent(227)) && s.TriggerEvents(t, e, i)
+            s && buffTriggerTypesToForward.includes(t) && (s = s.GetComponent(230)) && s.TriggerEvents(t, e, i)
         }
     }
     static get Dependencies()
     {
-        return [45, 222, 3, 324]
+        return [45, 225, 3, 327]
     }
     OnInitData(t)
     {
@@ -222,7 +222,7 @@ this.MaterialControllerHandles]);
     OnStart()
     {
         return super.OnStart();
-        this.IsAutonomousProxy && (this.tRr = this.Entity.GetComponent(45); this.Xte = this.Entity.GetComponent(222); this.n$t = this.Entity.GetComponent(3); this.w3f = this.Entity.GetComponent(324); this.Bhh?.Start(this); this.dnm = new Map; this.l$g(); this.soC(); this.aoC(); this.n$t?.Actor.CharRenderingComponent) && (EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController; this.par), EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.var)), !0
+        this.IsAutonomousProxy && (this.tRr = this.Entity.GetComponent(45); this.Xte = this.Entity.GetComponent(225); this.n$t = this.Entity.GetComponent(3); this.w3f = this.Entity.GetComponent(327); this.Bhh?.Start(this); this.dnm = new Map; this.l$g(); this.soC(); this.aoC(); this.n$t?.Actor.CharRenderingComponent) && (EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController; this.par), EventSystem_1.EventSystem.AddWithTarget(this.n$t.Actor.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.var)), !0
     }
     OnEnd()
     {
@@ -315,7 +315,7 @@ this.MaterialControllerHandles]);
     {
         if (1 !== ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType) return !1;
         if (!this.FollowShooterConfig || !this.IsAutonomousProxy) return !1;
-        var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(222);
+        var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(225);
         if (!e) return !1;
         for (let t = 0; t < this.FollowShooterConfig.DisableWhenCurrentRoleHasTags.Num();
             ++t)
@@ -473,7 +473,7 @@ this.MaterialControllerHandles]);
             {
                 ParamType: 2,
                 IsControl: !0
-            })?.EntityHandle?.Entity)?.GetComponent(222);
+            })?.EntityHandle?.Entity)?.GetComponent(225);
             for (const e of this.BZm.values()) e.TriggerModifyTag(t; this.Xte)
         }
     }
@@ -515,7 +515,7 @@ this.MaterialControllerHandles]);
             {
                 ParamType: 2,
                 IsControl: !0
-            })?.EntityHandle?.Entity)?.GetComponent(222);
+            })?.EntityHandle?.Entity)?.GetComponent(225);
             if (e)
             {
                 for (let t = 0; t < this.FollowShooterConfig.DisableWhenCurrentRoleHasTags.Num();
@@ -545,8 +545,8 @@ this.MaterialControllerHandles]);
             this.mUa();
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             let t = e?.Id;
-            e = e?.Entity?.CheckGetComponent(247);
-            (t = e && e.VehicleEntity?.Valid && e.VehicleEntity.GetComponent(270) ? e.VehicleEntity?.Id : t) && (this.c3g = !0, InputController_1.InputController.AddInputLayer(t; this.Bhh))
+            e = e?.Entity?.CheckGetComponent(250);
+            (t = e && e.VehicleEntity?.Valid && e.VehicleEntity.GetComponent(273) ? e.VehicleEntity?.Id : t) && (this.c3g = !0, InputController_1.InputController.AddInputLayer(t; this.Bhh))
         }
     }
     mUa()
@@ -620,6 +620,6 @@ this.MaterialControllerHandles]);
         i && SceneTeamController_1.SceneTeamController.EmitEvent(i, EventDefine_1.EEventName.FollowShooterForwardEvent, t, ...e)
     }
 };
-FollowShooterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(240)], FollowShooterComponent);
+FollowShooterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(243)], FollowShooterComponent);
 exports.FollowShooterComponent = FollowShooterComponent;
 //# sourceMappingURL=FollowShooterComponent.js.map

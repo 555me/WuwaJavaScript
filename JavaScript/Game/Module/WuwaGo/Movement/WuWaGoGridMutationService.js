@@ -12,7 +12,7 @@ class WuWaGoGridMutationService
 {
     constructor(o)
     {
-        this.B50 = o
+        this.q50 = o
     }
     async ExecuteMovableFloorBatch(o, t)
     {
@@ -22,14 +22,14 @@ class WuWaGoGridMutationService
             var e = s.CreateMoveRequest();
             e && r.push(e)
         }
-        if (0 === r.length) return this.Llv(!1);
+        if (0 === r.length) return this.Vcv(!1);
         if (!this.r20(r, t)) return this.h20(r, t);
-        this.Llv(!1);
+        this.Vcv(!1);
         var o = this.o20(r);
-        a = this.wlv(o);
+        a = this.Hcv(o);
         if (this.n20(o), (await Promise.all(r.map(async o => this.s20(o)))).some(o => !o)) return this.h20(r, t);
-        this.Llv(!1);
-        var i = this.B50;
+        this.Vcv(!1);
+        var i = this.q50;
         for (const u of r) i.RemoveGridByKey(u.RelocationRequest.OldKey);
         for (const c of r)
         {
@@ -42,13 +42,13 @@ class WuWaGoGridMutationService
             v.Controller.FinishMoveRequest()
         }
         return i.RebuildAllGridLinks(), await this.a20(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "移动板批量提交完成", ["batchSource", t], ["count", r.length]);
-        this.Llv(!0, a)
+        this.Vcv(!0, a)
     }
     r20(o, t)
     {
         var r = new Set(o.map(o => o.RelocationRequest.OldKey));
         e = new Set;
-        a = this.B50;
+        a = this.q50;
         for (const s of o)
         {
             var i = s.RelocationRequest;
@@ -86,7 +86,7 @@ class WuWaGoGridMutationService
             await o.Participant.AfterGridMove?.(o.Context)
         }))
     }
-    wlv(o)
+    Hcv(o)
     {
         var t = new Set;
         for (const e of o)
@@ -96,7 +96,7 @@ class WuWaGoGridMutationService
         }
         return [...t]
     }
-    Llv(o; t = [])
+    Vcv(o; t = [])
     {
         return {
             Committed: o,
@@ -106,7 +106,7 @@ class WuWaGoGridMutationService
     async s20(o)
     {
         var t = o.RelocationRequest;
-        r = this.B50.OriginTransform;
+        r = this.q50.OriginTransform;
         if (!r) return !0;
         var e = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(r, t.StartCoordinate);
         r = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(r, t.TargetCoordinate);
@@ -118,8 +118,8 @@ class WuWaGoGridMutationService
                 Targets: t.GridController.BuildWorldMoveTargets(t),
                 FromWorldPosition: e,
                 ToWorldPosition: r,
-                Speed: this.iZ0(),
-                DurationMs: WuWaGoGridMutationService.rZ0
+                Speed: this.Rtv(),
+                DurationMs: WuWaGoGridMutationService.Ltv
             }).Run()
         }
         finally
@@ -127,10 +127,10 @@ class WuWaGoGridMutationService
             o.Controller.StopMoveSmokeEffect(!1)
         }
     }
-    iZ0()
+    Rtv()
     {
         var o = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MovableFloorMoveSpeed;
-        return void 0 !== o && 0 < o ? o : !(o = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.SingleGridSize) || o <= 0 ? void 0 : o / (WuWaGoGridMutationService.rZ0 / 1e3)
+        return void 0 !== o && 0 < o ? o : !(o = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.SingleGridSize) || o <= 0 ? void 0 : o / (WuWaGoGridMutationService.Ltv / 1e3)
     }
-}(exports.WuWaGoGridMutationService = WuWaGoGridMutationService).rZ0 = 150;
+}(exports.WuWaGoGridMutationService = WuWaGoGridMutationService).Ltv = 150;
 //# sourceMappingURL=WuWaGoGridMutationService.js.map

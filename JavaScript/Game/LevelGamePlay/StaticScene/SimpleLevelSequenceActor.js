@@ -122,7 +122,7 @@ class SimpleLevelSequenceActor
         this.aT1 = 0;
         this.YPe = !1;
         this.JPe = !1;
-        this.Brv = !1;
+        this.jsv = !1;
         this.X2n = !1;
         this.jNf = !1;
         this.zPe = 1;
@@ -244,11 +244,15 @@ class SimpleLevelSequenceActor
     }
     SetCanPlayInLoading(t)
     {
-        this.Brv = t
+        this.jsv = t
     }
     GetPlayer()
     {
         return this.qPe?.SequencePlayer
+    }
+    GetSequenceActor()
+    {
+        return this.qPe
     }
     IsDirectorValid()
     {
@@ -419,7 +423,7 @@ class SimpleLevelSequenceActor
     }
     gxe()
     {
-        this.Brv || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1)
+        this.jsv || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1)
     }
     PlayLevelSequence()
     {

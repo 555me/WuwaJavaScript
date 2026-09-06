@@ -36,6 +36,7 @@ class BulletInfo
         this.ActionInfoList = [];
         this.NextActionInfoList = [];
         this.PersistentActionList = [];
+        this.ActionCenter = void 0;
         this.Actor = void 0;
         this.ActorComponent = void 0;
         this.ActionLogicComponent = void 0;
@@ -75,6 +76,7 @@ class BulletInfo
         this.GetCollisionLocationFrame = 0;
         this.IsCollisionRelativeLocationZero = !1;
         this.IsCollisionRelativeRotationModify = !1;
+        this.DeferredConcurrentUpdateTransform = !1;
         this.MoveInfo = new BulletMoveInfo_1.BulletMoveInfo;
         this.EffectInfo = new BulletEffectInfo_1.BulletEffectInfo;
         this.PHo = 0;
@@ -85,7 +87,7 @@ class BulletInfo
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
-        this.e90 = void 0;
+        this.f90 = void 0;
         this.IsAutonomousProxy = !1;
         this.AttackerCamp = 0;
         this.AttackerPlayerId = 0;
@@ -97,6 +99,8 @@ class BulletInfo
         this.ZCm = !1;
         this.OHo = void 0;
         this.ParentBulletInfo = void 0;
+        this.ParentBulletLastLocation = Vector_1.Vector.Create();
+        this.HasParentBulletLastLocation = !1;
         this.ChildEntityIds = void 0;
         this.ChildInfo = void 0;
         this.ParentEffect = 0;
@@ -113,7 +117,7 @@ class BulletInfo
         this.SummonServerEntityId = 0;
         this.BornFrameCount = void 0;
         this.PreContextId = void 0;
-        this.P0y = void 0;
+        this.$oS = void 0;
         this.ContextIdSubmitted = !1;
         this.jHo = () =>
         {
@@ -274,7 +278,7 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
-        this.e90 = void 0
+        this.f90 = void 0
     }
     get AttackerCreatureDataComp()
     {
@@ -293,12 +297,12 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerBuffComp()
     {
-        return this.bHo || (this.bHo = this.Attacker?.GetComponent(227));
+        return this.bHo || (this.bHo = this.Attacker?.GetComponent(230));
         this.bHo
     }
     get AttackerMoveComp()
     {
-        return this.qHo || (this.qHo = this.Attacker?.GetComponent(193));
+        return this.qHo || (this.qHo = this.Attacker?.GetComponent(196));
         this.qHo
     }
     get AttackerAudioComponent()
@@ -308,8 +312,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerTagComponent()
     {
-        return this.e90 || (this.e90 = this.Attacker?.GetComponent(222));
-        this.e90
+        return this.f90 || (this.f90 = this.Attacker?.GetComponent(225));
+        this.f90
     }
     get Target()
     {
@@ -342,18 +346,18 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get ContextId()
     {
-        return this.ContextIdSubmitted || this.A0y();
-        this.P0y
+        return this.ContextIdSubmitted || this.WoS();
+        this.$oS
     }
     set ContextId(t)
     {
-        this.P0y = t
+        this.$oS = t
     }
     get ContextIdRaw()
     {
-        return this.P0y
+        return this.$oS
     }
-    A0y()
+    WoS()
     {
         Info_1.Info.IsBuildDevelopmentOrDebug && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "[子弹协议时序错误] 引用 ContextId 早于 CreateBulletPush，应在 OnAfterInit 之后执行", ["子弹表ID";
 this.BulletRowName], ["子弹实体ID";
@@ -389,13 +393,14 @@ this.BulletEntityId]), GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.
         this.Entity = void 0;
         this.SHo = void 0;
         this.Lo = void 0;
-        var t = BulletController_1.BulletController.GetActionCenter();
+        var t = this.ActionCenter ?? BulletController_1.BulletController.GetActionCenter();
         for (const i of this.ActionInfoList) t.RecycleBulletActionInfo(i);
         for (const s of this.NextActionInfoList) t.RecycleBulletActionInfo(s);
-        for (const e of this.PersistentActionList) t.RecycleBulletAction(e);
+        for (const h of this.PersistentActionList) t.RecycleBulletAction(h);
         this.ActionInfoList.length = 0;
         this.NextActionInfoList.length = 0;
         this.PersistentActionList.length = 0;
+        this.ActionCenter = void 0;
         this.Actor = void 0;
         this.ActorComponent = void 0;
         this.ActionLogicComponent = void 0;
@@ -462,6 +467,9 @@ this.BulletEntityId]), GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.
         this.ChildInfo = void 0;
         this.UHo = void 0;
         this.BornLocationOffset.Reset();
+        this.ParentBulletLastLocation.Reset();
+        this.HasParentBulletLastLocation = !1;
+        this.DeferredConcurrentUpdateTransform = !1;
         this.ContextId = void 0;
         this.PreContextId = void 0;
         this.Fyn = !1;
@@ -483,10 +491,10 @@ this.BulletEntityId]), GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.
     }
     static zHo(t)
     {
-        for (const e in t)
+        for (const h in t)
         {
             var i, s;
-            "ContextId" === e || "ContextIdRaw" === e || (s = typeof (i = t[e]), void 0 === i) || "function" == s || "number" == s && 0 === i || "boolean" == s && !1 === i || (i instanceof BulletCollisionInfo_1.BulletCollisionInfo || i instanceof BulletMoveInfo_1.BulletMoveInfo || i instanceof BulletEffectInfo_1.BulletEffectInfo ? this.zHo(i) : i instanceof Vector_1.Vector ? i.IsZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Vector没重置", ["key", e]) : i instanceof Rotator_1.Rotator ? i.IsNearlyZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Rotator没重置", ["key", e]) : i instanceof Transform_1.Transform ? i.GetLocation().IsZero() && i.GetScale3D().IsZero() && 0 === i.GetRotation().X && 0 === i.GetRotation().Y && 0 === i.GetRotation().Z && 1 === i.GetRotation().W || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Transform没重置", ["key", e]) : i instanceof Array ? 0 !== i.length && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Array没清空", ["key", e]) : i instanceof Map ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Map没清空", ["key", e]) : i instanceof Set ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Set没清空", ["key", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，该变量不为undefined", ["type", s], ["key", e]))
+            "ContextId" === h || "ContextIdRaw" === h || (s = typeof (i = t[h]), void 0 === i) || "function" == s || "number" == s && 0 === i || "boolean" == s && !1 === i || (i instanceof BulletCollisionInfo_1.BulletCollisionInfo || i instanceof BulletMoveInfo_1.BulletMoveInfo || i instanceof BulletEffectInfo_1.BulletEffectInfo ? this.zHo(i) : i instanceof Vector_1.Vector ? i.IsZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Vector没重置", ["key", h]) : i instanceof Rotator_1.Rotator ? i.IsNearlyZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Rotator没重置", ["key", h]) : i instanceof Transform_1.Transform ? i.GetLocation().IsZero() && i.GetScale3D().IsZero() && 0 === i.GetRotation().X && 0 === i.GetRotation().Y && 0 === i.GetRotation().Z && 1 === i.GetRotation().W || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Transform没重置", ["key", h]) : i instanceof Array ? 0 !== i.length && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Array没清空", ["key", h]) : i instanceof Map ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Map没清空", ["key", h]) : i instanceof Set ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Set没清空", ["key", h]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，该变量不为undefined", ["type", s], ["key", h]))
         }
     }
     OnTargetInValid()
@@ -498,6 +506,7 @@ this.BulletEntityId]), GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.
             case 11:
             case 7:
             case 8:
+            case 12:
             case 5:
             case 9:
             case 4:

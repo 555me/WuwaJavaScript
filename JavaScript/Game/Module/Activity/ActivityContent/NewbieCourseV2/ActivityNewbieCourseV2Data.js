@@ -14,26 +14,26 @@ class ActivityNewbieCourseV2Data extends ActivityData_1.ActivityBaseData
     {
         super(...arguments);
         this.B2e = new Set;
-        this.Xiv = 0
+        this.osv = 0
     }
     OnInit(t)
     {
-        this.Yiv(t)
+        this.nsv(t)
     }
     PhraseEx(t)
     {
-        this.Yiv(t);
+        this.nsv(t);
         this.B2e.clear();
         this.SetReceiveData(t.tA0?.Tps ?? [])
     }
-    Yiv(t)
+    nsv(t)
     {
         var e = t.tA0;
-        void 0 !== e?.Pps ? this.Xiv = Number(MathUtils_1.MathUtils.LongToBigInt(e.Pps)) : void 0 !== t.Pps ? this.Xiv = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)) : this.Xiv = 0
+        void 0 !== e?.Pps ? this.osv = Number(MathUtils_1.MathUtils.LongToBigInt(e.Pps)) : void 0 !== t.Pps ? this.osv = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)) : this.osv = 0
     }
     GetProtocolBeginOpenTime()
     {
-        return this.Xiv
+        return this.osv
     }
     GetExDataRedPointShowState()
     {

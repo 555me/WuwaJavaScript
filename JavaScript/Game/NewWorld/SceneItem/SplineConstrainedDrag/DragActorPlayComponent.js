@@ -38,20 +38,20 @@ let DragActorPlayComponent = DragActorPlayComponent_1 = class DragActorPlayCompo
         this.R4p = void 0;
         this.Hi_ = void 0;
         this.Jzp = new Map;
-        this.oQv = new Map;
-        this.qtv = new Map;
-        this.Otv = void 0;
-        this.Ftv = () => (this.Otv || (this.Otv = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)); this.Otv);
+        this.qgy = new Map;
+        this.Mov = new Map;
+        this.Eov = void 0;
+        this.Iov = () => (this.Eov || (this.Eov = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)); this.Eov);
         this.Zzp = (e, t) =>
         {
             var r = this.R4p?.get(e);
-            r ? this.Thv(e, t, r) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[DragActorPlayComponent] OnRefActorReady: Invalid DraggableActor PathName", ["PathName", e], ["ActorKeyToConfig";
+            r ? this.Iuv(e, t, r) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[DragActorPlayComponent] OnRefActorReady: Invalid DraggableActor PathName", ["PathName", e], ["ActorKeyToConfig";
 this.R4p])
         }
     }
     static get Dependencies()
     {
-        return [0, 178]
+        return [0, 181]
     }
     OnInitData(e)
     {
@@ -69,7 +69,7 @@ this.R4p])
     }
     OnInit()
     {
-        if (this.Hi_ = this.Entity.GetComponent(178), !this.Hi_) return !1;
+        if (this.Hi_ = this.Entity.GetComponent(181), !this.Hi_) return !1;
         for (const e of this.R0n.Configs) this.Hi_.RegisterCustomRefActor(e.DraggableActor);
         return !0
     }
@@ -81,48 +81,48 @@ this.R4p])
         {
             var t;
             r = o.DraggableActor.PathName.split(".");
-            r.length < CommonDefine_1.PATH_SPLIT_LENGTH || (r = r[1] + "." + r[2], (t = e?.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(r))) && this.Thv(r, t, o))
+            r.length < CommonDefine_1.PATH_SPLIT_LENGTH || (r = r[1] + "." + r[2], (t = e?.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(r))) && this.Iuv(r, t, o))
         }
-        return this.Ntv(), !0
+        return this.Tov(), !0
     }
     OnClear()
     {
         this.Hi_ && this.Hi_.RemoveOnRefActorReadyCallback(this.Zzp);
         this.Hi_ = void 0;
-        this.Vtv();
-        for (var [, e] of this.oQv) ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableUnregistered(e);
-        this.oQv.clear();
+        this.Rov();
+        for (var [, e] of this.qgy) ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableUnregistered(e);
+        this.qgy.clear();
         for (var [, t] of this.Jzp) t.Destroy();
         return this.Jzp.clear();
-        this.EIe && ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.ReleaseSelectionMaterialsByHolder(this.EIe.GetPbDataId()), !(this.Otv = void 0)
+        this.EIe && ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.ReleaseSelectionMaterialsByHolder(this.EIe.GetPbDataId()), !(this.Eov = void 0)
     }
-    Ntv()
+    Tov()
     {
         if (this.R0n)
             for (const t of this.R0n.Configs)
             {
                 const r = t.EffectSplineEntityId ?? 0;
-                if (!(r <= 0) && !this.qtv.has(r))
+                if (!(r <= 0) && !this.Mov.has(r))
                 {
                     var e = t.DraggableActor.PathName.split(".");
                     e = e.length >= CommonDefine_1.PATH_SPLIT_LENGTH ? e[1] + "." + e[2] : void 0;
-                    const o = new DragPlayEffectVisibilityProvider_1.DragPlayEffectVisibilityProvider(t.Condition; this.Ftv, e);
+                    const o = new DragPlayEffectVisibilityProvider_1.DragPlayEffectVisibilityProvider(t.Condition; this.Iov, e);
                     i = {
                         Provider: o
                     };
-                    this.qtv.set(r, i);
+                    this.Mov.set(r, i);
                     e = ModelManager_1.ModelManager.LevelGamePlayModel.RegisterPendingGuidePathHandler(r; e =>
                     {
-                        this.qtv.get(r) && (i.Attached = e; i.CancelPending = void 0; e.SetExternalVisibilityProvider(o, "RestoreDefault"), o.AttachTo(e))
+                        this.Mov.get(r) && (i.Attached = e; i.CancelPending = void 0; e.SetExternalVisibilityProvider(o, "RestoreDefault"), o.AttachTo(e))
                     });
                     void 0 !== e && (i.CancelPending = e)
                 }
             }
     }
-    Vtv()
+    Rov()
     {
-        for (var [, e] of this.qtv) e.CancelPending && (e.CancelPending(); e.CancelPending = void 0), e.Attached && (e.Attached.ClearExternalVisibilityProvider(e.Provider); e.Attached = void 0), e.Provider.OnDetached();
-        this.qtv.clear()
+        for (var [, e] of this.Mov) e.CancelPending && (e.CancelPending(); e.CancelPending = void 0), e.Attached && (e.Attached.ClearExternalVisibilityProvider(e.Provider); e.Attached = void 0), e.Provider.OnDetached();
+        this.Mov.clear()
     }
     eJp(e, t)
     {
@@ -133,7 +133,7 @@ this.R4p])
             if (r) return this.Jzp.set(e, r), r
         }
     }
-    Thv(e, t, r)
+    Iuv(e, t, r)
     {
         var o = this.EIe.GetPbDataId();
         i = this.EIe.GetCreatureDataId();
@@ -155,11 +155,11 @@ this.R4p])
             AkEvent: r.DragAkEvent ? (0, AudioSystem_1.parseAudioEventPath)(r.DragAkEvent) : void 0,
             DragHintType: r.DragHintType
         });
-        t = this.oQv.get(e);
+        t = this.qgy.get(e);
         t && ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableUnregistered(t);
-        this.oQv.set(e, o), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableRegistered(o)
+        this.qgy.set(e, o), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnDraggableRegistered(o)
     }
 };
-DragActorPlayComponent = DragActorPlayComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(296)], DragActorPlayComponent);
+DragActorPlayComponent = DragActorPlayComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], DragActorPlayComponent);
 exports.DragActorPlayComponent = DragActorPlayComponent;
 //# sourceMappingURL=DragActorPlayComponent.js.map

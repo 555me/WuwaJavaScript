@@ -74,9 +74,9 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase
         this.djt = void 0;
         this.Cjt = void 0;
         this.KOm = void 0;
-        this.kxv = void 0;
-        this.Gxv = void 0;
-        this.Ez0 = [];
+        this.k5v = void 0;
+        this.G5v = void 0;
+        this.bZ0 = [];
         this.gjt = void 0;
         this.Dvt = !1;
         this._Ma = 0;
@@ -365,11 +365,11 @@ this.Cjt.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]);
         this.KOm = new ButtonItem_1.ButtonItem(this.GetItem(23));
         this.KOm.SetFunction(this.Tjt);
         var e = this.GetItem(34);
-        this.kxv = new GachaDiscountTagItem_1.GachaDiscountTagItem;
-        this.Gxv = new GachaDiscountTagItem_1.GachaDiscountTagItem, await Promise.all([this.kxv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagA", e);
-this.Gxv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
-        this.kxv.SetUiActive(!1);
-        this.Gxv.SetUiActive(!1);
+        this.k5v = new GachaDiscountTagItem_1.GachaDiscountTagItem;
+        this.G5v = new GachaDiscountTagItem_1.GachaDiscountTagItem, await Promise.all([this.k5v.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagA", e);
+this.G5v.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
+        this.k5v.SetUiActive(!1);
+        this.G5v.SetUiActive(!1);
         e.SetUIActive(!1);
         this.cjt = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(14); this.bjt);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
@@ -418,15 +418,15 @@ this.vjt.ItemId]); e = this.lqe.GetCurrencyItemList()) && (e[0]?.SetButtonFuncti
     jjt()
     {
         var e, i, t;
-        this.Fjt && (e = (i = ModelManager_1.ModelManager.GachaModel.GetEffectiveGachaButtons(this.vjt)).find(e => e.Times === this.djt.Times); i = i.find(e => e.Times === this.Cjt.Times); t = 0 !== this.vjt.UsePoolId; this.djt.GetRootItem().SetUIActive(!!e && t); this.Cjt.GetRootItem().SetUIActive(!!i && t), e && this.djt.Refresh(this.Fjt, e), i && this.Cjt.Refresh(this.Fjt, i); t = 0 === this.vjt?.UsePoolId; this.KOm?.SetActive(t); this.qxv(t); e = (5 === this.Mjt?.UiType && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1)) ?? !1; this.KOm?.SetRedDotVisible(t && e); i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.Ejt)) && (t = i.Type) && (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t)) && (i = e.GachaButtonTip; t = StringUtils_1.StringUtils.IsBlank(i); this.GetText(24).SetUIActive(!t), t || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), i); this.Iz0())
+        this.Fjt && (e = (i = ModelManager_1.ModelManager.GachaModel.GetEffectiveGachaButtons(this.vjt)).find(e => e.Times === this.djt.Times); i = i.find(e => e.Times === this.Cjt.Times); t = 0 !== this.vjt.UsePoolId; this.djt.GetRootItem().SetUIActive(!!e && t); this.Cjt.GetRootItem().SetUIActive(!!i && t), e && this.djt.Refresh(this.Fjt, e), i && this.Cjt.Refresh(this.Fjt, i); t = 0 === this.vjt?.UsePoolId; this.KOm?.SetActive(t); this.q5v(t); e = (5 === this.Mjt?.UiType && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1)) ?? !1; this.KOm?.SetRedDotVisible(t && e); i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.Ejt)) && (t = i.Type) && (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t)) && (i = e.GachaButtonTip; t = StringUtils_1.StringUtils.IsBlank(i); this.GetText(24).SetUIActive(!t), t || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), i); this.PZ0())
     }
-    qxv(e)
+    q5v(e)
     {
         var i = this.GetItem(34);
         e = e ? ModelManager_1.ModelManager.GachaModel.GetSelectPoolButtonTag(this.vjt) : void 0;
-        e ? (i.SetUIActive(!0); 0 === e.Kind ? (this.kxv.SetUiActive(!1); this.Gxv.SetUiActive(!0); this.Gxv.SetContent(e.Text)) : (this.Gxv.SetUiActive(!1); this.kxv.SetUiActive(!0); 1 === e.Kind ? this.kxv.SetLocalText("SaleTag_1") : this.kxv.SetLocalText("SaleTag_2", e.DiscountPct))) : (this.kxv.SetUiActive(!1); this.Gxv.SetUiActive(!1); i.SetUIActive(!1))
+        e ? (i.SetUIActive(!0); 0 === e.Kind ? (this.k5v.SetUiActive(!1); this.G5v.SetUiActive(!0); this.G5v.SetContent(e.Text)) : (this.G5v.SetUiActive(!1); this.k5v.SetUiActive(!0); 1 === e.Kind ? this.k5v.SetLocalText("SaleTag_1") : this.k5v.SetLocalText("SaleTag_2", e.DiscountPct))) : (this.k5v.SetUiActive(!1); this.G5v.SetUiActive(!1); i.SetUIActive(!1))
     }
-    async Iz0()
+    async PZ0()
     {
         var e = this.GetItem(32);
         if (e)
@@ -437,18 +437,18 @@ this.vjt.ItemId]); e = this.lqe.GetCurrencyItemList()) && (e[0]?.SetButtonFuncti
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[卡池折扣] 进度列表刷新", ["卡池Id";
 this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive(a), a)
             {
-                await this.Tz0(i.length);
-                for (let e = 0; e < this.Ez0.length; e++)
+                await this.AZ0(i.length);
+                for (let e = 0; e < this.bZ0.length; e++)
                 {
-                    var s = this.Ez0[e];
+                    var s = this.bZ0[e];
                     e < i.length ? (s.GetRootItem().SetUIActive(!0), s.Refresh(i[e])) : s.GetRootItem().SetUIActive(!1)
                 }
             }
             else
-                for (const r of this.Ez0) r.GetRootItem().SetUIActive(!1)
+                for (const r of this.bZ0) r.GetRootItem().SetUIActive(!1)
         }
     }
-    async Tz0(i)
+    async AZ0(i)
     {
         var t = this.GetItem(33);
         a = this.GetItem(32);
@@ -456,7 +456,7 @@ this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive
         {
             var s = [];
             r = [];
-            for (let e = this.Ez0.length; e < i; e++)
+            for (let e = this.bZ0.length; e < i; e++)
             {
                 var o = LguiUtil_1.LguiUtil.CopyItem(t, a);
                 h = (o.SetUIActive(!0), new GachaDiscountTimesItem_1.GachaDiscountTimesItem);
@@ -464,7 +464,7 @@ this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive
             }
             await Promise.all(r);
             for (const e of s) this.AddChild(e);
-            this.Ez0.push(e)
+            this.bZ0.push(e)
         }
     }
     Kjt()

@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.roverRogueCurrencyIdRange = exports.PinballWeaponItemRange = exports.PinballRoleItemRange = exports.OrnamentItemRange = exports.FurnitureItemRange = exports.MotorSkinItemRange = exports.MotorDecorationItemRange = exports.MotorStickerItemRange = exports.MotorFrameItemRange = exports.HonamiStoryWeaponRange = exports.HonamiStoryItemRange = exports.PhantomArenaBadgeItemRange = exports.PhantomArenaCardItemRange = exports.InfrastructureItemRange = exports.calabashSkinIdRange = exports.flySkinIdRange = exports.DangoAbyssItemRange = exports.playerTitleRange = exports.playerHeadRange = exports.roleSkinIdRange = exports.PhoneChatBackGroundItemRange = exports.PhoneChatDialogItemRange = exports.weaponSkinIdRange = exports.rogueResCurrencyIdRange = exports.rogueCurrencyIdRange = exports.previewItemIdRange = exports.cardIdRange = exports.virtualIdRange = exports.roleIdRange = exports.phantomSpecificIdRange = exports.phantomIdRange = exports.weaponIdRange = exports.recFilterRuleToGirdType = exports.MANAGE_CONFIG_MAX_COUNT = exports.EMPTY_CHECK_TEXT_ID = exports.EMPTY_RULE_TEXT_ID = exports.EMPTY_CONFIG_TEXT_ID = exports.MANAGE_CONFIG_HELP_ID = exports.MANAGE_CONFIG_FUNCTION_ID = exports.WAVEPLATE_CRYSTAL_COIN = exports.WAVEPLATE_COIN = exports.ADVANCED_COIN = exports.COMMON_COIN = exports.UNIQUE_ID = exports.SORT_INDEX = exports.COUNT = exports.QUALITY_ID = exports.LEVEL = exports.CONFIG_ID = void 0;
+exports.PinballWeaponItemRange = exports.PinballRoleItemRange = exports.OrnamentItemRange = exports.FurnitureItemRange = exports.MotorSkinItemRange = exports.MotorDecorationItemRange = exports.MotorStickerItemRange = exports.MotorFrameItemRange = exports.HonamiStoryWeaponRange = exports.HonamiStoryItemRange = exports.PhantomArenaBadgeItemRange = exports.PhantomArenaCardItemRange = exports.InfrastructureItemRange = exports.calabashSkinIdRange = exports.flySkinIdRange = exports.DangoAbyssItemRange = exports.playerTitleRange = exports.playerHeadRange = exports.roleSkinIdRange = exports.PhoneChatCharmItemRange = exports.PhoneChatThemeItemRange = exports.PhoneChatBackGroundItemRange = exports.PhoneChatDialogItemRange = exports.weaponSkinIdRange = exports.rogueResCurrencyIdRange = exports.rogueCurrencyIdRange = exports.previewItemIdRange = exports.cardIdRange = exports.virtualIdRange = exports.roleIdRange = exports.phantomSpecificIdRange = exports.phantomIdRange = exports.weaponIdRange = exports.recFilterRuleToGirdType = exports.MANAGE_CONFIG_MAX_COUNT = exports.EMPTY_CHECK_TEXT_ID = exports.EMPTY_RULE_TEXT_ID = exports.EMPTY_CONFIG_TEXT_ID = exports.MANAGE_CONFIG_HELP_ID = exports.MANAGE_CONFIG_FUNCTION_ID = exports.WAVEPLATE_CRYSTAL_COIN = exports.WAVEPLATE_COIN = exports.ADVANCED_COIN = exports.COMMON_COIN = exports.UNIQUE_ID = exports.SORT_INDEX = exports.COUNT = exports.QUALITY_ID = exports.LEVEL = exports.CONFIG_ID = void 0;
+exports.dangoBrawlRoleIdRange = exports.roverRogueCurrencyIdRange = void 0;
 exports.CONFIG_ID = 1;
 exports.LEVEL = 2;
 exports.QUALITY_ID = 3;
@@ -38,6 +39,8 @@ exports.rogueResCurrencyIdRange = [80100100, 80109999];
 exports.weaponSkinIdRange = [8008e4, 80089999];
 exports.PhoneChatDialogItemRange = [8081e4, 80819999];
 exports.PhoneChatBackGroundItemRange = [8082e4, 80829999];
+exports.PhoneChatThemeItemRange = [80891001, 80891999];
+exports.PhoneChatCharmItemRange = [80892001, 80892999];
 exports.roleSkinIdRange = [81e6, 81999999];
 exports.playerHeadRange = [82e6, 82999999];
 exports.playerTitleRange = [82e6, 82999999];
@@ -58,4 +61,5 @@ exports.OrnamentItemRange = [80870001, 80879999];
 exports.PinballRoleItemRange = [80850001, 80859999];
 exports.PinballWeaponItemRange = [80860001, 80869999];
 exports.roverRogueCurrencyIdRange = [89e6, 89000099];
+exports.dangoBrawlRoleIdRange = [80700016, 80700040];
 //# sourceMappingURL=InventoryDefine.js.map

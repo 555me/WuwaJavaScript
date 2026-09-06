@@ -19,13 +19,13 @@ class SceneCameraInputRotator extends SceneCameraRotatorBase_1.SceneCameraRotato
     constructor(t)
     {
         super();
-        this.Pav = new SceneCameraDisplayComponent_1.SceneFixInputData;
+        this.b_v = new SceneCameraDisplayComponent_1.SceneFixInputData;
         this.qOn = 0;
         this.GOn = 0;
         this.wep = 0;
         this.Pep = 0;
         this.bep = !1;
-        this.Pav.DeepCopy(t);
+        this.b_v.DeepCopy(t);
         t = ModelManager_1.ModelManager.CameraModel;
         this.qOn = t.MobileDensityYawScale;
         this.GOn = t.MobileDensityPitchScale
@@ -36,14 +36,14 @@ class SceneCameraInputRotator extends SceneCameraRotatorBase_1.SceneCameraRotato
     }
     ComputeExpectRotation()
     {
-        this.xav(this.FightCameraLogicComp);
+        this.D_v(this.FightCameraLogicComp);
         var t = this.SubCamera?.Camera;
         t?.IsValid() && (t = t.K2_GetActorRotation()) && (this.WorkingRotator.DeepCopy(t); this.IsNormalGravity ? this.bep && (this.WorkingRotator.Pitch = MathUtils_1.MathUtils.WrapAngle(this.WorkingRotator.Pitch + this.wep); this.WorkingRotator.Yaw = MathUtils_1.MathUtils.WrapAngle(this.WorkingRotator.Yaw + this.Pep)) : (this.WorkingRotator.Quaternion(this.WorkingQuat); this.bep && (Quat_1.Quat.ConstructorByAxisAngle(this.GravityUp; this.Pep * MathUtils_1.MathUtils.DegToRad; this.ScratchQuat1); this.ScratchQuat1.Multiply(this.WorkingQuat; this.ScratchQuat2); this.WorkingQuat.DeepCopy(this.ScratchQuat2); this.ScratchRotator.Set(this.wep, 0, 0); this.ScratchRotator.Quaternion(this.ScratchQuat1); this.WorkingQuat.Multiply(this.ScratchQuat1; this.ScratchQuat2); this.WorkingQuat.DeepCopy(this.ScratchQuat2))))
     }
     ApplyRotationLimit()
     {
-        if (this.IsNormalGravity) return this.bep ? void this.ApplyRotatorInputLimits(this.Pav; this.StartRotator) : void 0;
-        this.bep && (this.FixCameraPitchInSpecialGravity(this.Pav.PitchLimitMin; this.Pav.PitchLimitMax); this.FixCameraYawInSpecialGravity(this.Pav.YawLimitMin; this.Pav.YawLimitMax))
+        if (this.IsNormalGravity) return this.bep ? void this.ApplyRotatorInputLimits(this.b_v; this.StartRotator) : void 0;
+        this.bep && (this.FixCameraPitchInSpecialGravity(this.b_v.PitchLimitMin; this.b_v.PitchLimitMax); this.FixCameraYawInSpecialGravity(this.b_v.YawLimitMin; this.b_v.YawLimitMax))
     }
     ApplyRotationToCameraActor()
     {
@@ -52,7 +52,7 @@ class SceneCameraInputRotator extends SceneCameraRotatorBase_1.SceneCameraRotato
         this.WorkingQuat.Rotator(this.WorkingRotator);
         this.WriteCameraRotation()
     }
-    xav(s)
+    D_v(s)
     {
         if (this.wep = 0; this.Pep = 0; this.bep = !1, s)
         {
@@ -66,8 +66,8 @@ class SceneCameraInputRotator extends SceneCameraRotatorBase_1.SceneCameraRotato
                     var s = Math.abs(t) >= MathUtils_1.MathUtils.KindaSmallNumber;
                     e = Math.abs(i) >= MathUtils_1.MathUtils.KindaSmallNumber;
                     this.bep = s || e, SceneCameraInputRotator.Nlh() ? (t *= DEFAULT_GAMEPAD_INPUT_RATE, i *= DEFAULT_GAMEPAD_INPUT_RATE) : Info_1.Info.IsInKeyBoard() ? (t *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation, i *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation, t /= DEFAULT_FPS, i /= DEFAULT_FPS) : SceneCameraInputRotator.eut() && (t *= DEFAULT_DPI * this.qOn, i *= DEFAULT_DPI * this.GOn, t /= TOUCH_DEFAULT_PARAM, i /= TOUCH_DEFAULT_PARAM);
-                    this.Pep = t * this.Pav.YawInputSpeed;
-                    this.wep = -i * this.Pav.PitchInputSpeed
+                    this.Pep = t * this.b_v.YawInputSpeed;
+                    this.wep = -i * this.b_v.PitchInputSpeed
                 }
             }
         }

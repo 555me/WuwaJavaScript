@@ -14,10 +14,10 @@ class RoverlikeLevelTipsView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.G2v = void 0;
+        this.W9v = void 0;
         this.nJa = (e, i) =>
         {
-            this.G2v?.PlayCurrentLevelSequence("Get")
+            this.W9v?.PlayCurrentLevelSequence("Get")
         }
     }
     OnRegisterComponent()
@@ -26,24 +26,24 @@ class RoverlikeLevelTipsView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.G2v = new RoverlikeLevelTipsItem_1.RoverlikeLevelTipsItem;
-        this.G2v.ShowCurrentNode = !1, await this.G2v.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.W9v = new RoverlikeLevelTipsItem_1.RoverlikeLevelTipsItem;
+        this.W9v.ShowCurrentNode = !1, await this.W9v.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.GetRootItem().GetOwner().OnSequencePlayEvent.Bind(this.nJa)
     }
     OnBeforeShow()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.InstanceData;
-        e && this.O2v(e)
+        e && this.Q9v(e)
     }
     OnFinishShow()
     {
         this.CloseMe()
     }
-    O2v(e)
+    Q9v(e)
     {
-        this.G2v?.Refresh(e, !1);
+        this.W9v?.Refresh(e, !1);
         e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoadByRoadType(e.RoadTypeId)[e.CurLayer - 1]?.LayerType;
-        this.G2v?.SetEffectPanelVisible(2 === e || 3 === e)
+        this.W9v?.SetEffectPanelVisible(2 === e || 3 === e)
     }
 }
 exports.RoverlikeLevelTipsView = RoverlikeLevelTipsView;

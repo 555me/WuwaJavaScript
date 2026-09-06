@@ -91,6 +91,7 @@ class EntityContext extends GeneralContext
         this.EntityId = 0;
         this.ClientExecuteActions = !1;
         this.SequencePath = void 0;
+        this.ndM = void 0;
         this.Type = 1
     }
     Reset()
@@ -101,6 +102,15 @@ class EntityContext extends GeneralContext
     {
         e = GeneralContext.GetObj(1, e, EntityContext);
         return e.EntityId = t, e
+    }
+    AddSubParam(t, e)
+    {
+        this.ndM || (this.ndM = new Map);
+        this.ndM.set(t, e)
+    }
+    GetSubParam(t)
+    {
+        return this.ndM?.get(t)
     }
 }
 exports.EntityContext = EntityContext;

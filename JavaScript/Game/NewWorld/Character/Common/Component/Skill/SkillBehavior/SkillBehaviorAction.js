@@ -182,7 +182,7 @@ class SkillBehaviorAction
             case 7:
                 r = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(t.Entity.Id, e.BlackboardKey);
                 c = EntitySystem_1.EntitySystem.Get(r);
-                c?.Valid && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.GetComponent(184).Owner));
+                c?.Valid && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.GetComponent(187).Owner));
                 break;
             case 8:
                 r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, e.FollowIndex);
@@ -310,7 +310,7 @@ class SkillBehaviorAction
         v = e.Navigation;
         if (0 < v)
         {
-            var S = t.Entity.GetComponent(193);
+            var S = t.Entity.GetComponent(196);
             p = Vector_1.Vector.Create();
             if (S.GravityUp.Multiply(v, p), !UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, l, void 0, void 0, void 0, p.ToUeVector(), v))
             {
@@ -474,10 +474,10 @@ class SkillBehaviorAction
         switch (i.BuffTarget)
         {
             case 0:
-                t = e.Entity.GetComponent(189);
+                t = e.Entity.GetComponent(192);
                 break;
             case 1:
-                t = e.SkillComponent.SkillTarget?.Entity?.GetComponent(189)
+                t = e.SkillComponent.SkillTarget?.Entity?.GetComponent(192)
         }
         var a;
         t && (i.Add ? (a = e.Skill.SkillBehaviorAnimNotifyMessageId || e.Skill.MNc; a = {
@@ -488,7 +488,7 @@ class SkillBehaviorAction
     }
     static lZo(i, e)
     {
-        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 222);
+        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 225);
         e?.Valid && "None" !== i.Tag.TagName && (i.Add ? e.AddTag(i.Tag.TagId) : e.RemoveTag(i.Tag.TagId))
     }
     static _Zo(i, e)
@@ -503,7 +503,7 @@ class SkillBehaviorAction
     }
     static K4_(i, e)
     {
-        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 317);
+        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 320);
         if (t?.Valid)
         {
             var a = i.UpdateCustomValue.ValueName;

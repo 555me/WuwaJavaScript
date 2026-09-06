@@ -50,12 +50,12 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                     i = (l.Z -= o.ScaledHalfHeight; e =>
                     {
                         var t = EntitySystem_1.EntitySystem.Get(e);
-                        u.includes(e) || (t?.Valid ? (t = t.GetComponent(1).ActorLocationProxy, C.push(t), u.push(e), Vector_1.Vector.Distance(t, v) <= p && c.push(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "无效的幻象", ["entityId", e]))
+                        u.includes(e) || (t?.Valid ? (t = t.GetComponent(1).ActorLocationProxy, C.push(t), u.push(e), Vector_1.Vector.Distance(t, v) <= p && c.push(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "无效的幻象", ["entityId", e]))
                     });
                     o = (i(this.E0), ModelManager_1.ModelManager.VisionCaptureModel?.AllVisionEntityIds);
                     if (o)
                         for (const h of o.keys()) i(h);
-                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(219).ActorLocationProxy;
+                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(222).ActorLocationProxy;
                     s = Vector_1.Vector.Distance(o, l);
                     s = MathUtils_1.MathUtils.Clamp(s, e, p);
                     let n = MathUtils_1.MathUtils.GetNextPointWithDistance(l, o, s);
@@ -68,7 +68,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                         var m = u[e];
                         Vector_1.Vector.Distance(C[e], n) <= r && _.push(m)
                     }
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "掉落的幻象数量", ["all", u.length], ["inRange", _.length], ["point", n]), BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(_).then(t =>
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "掉落的幻象数量", ["all", u.length], ["inRange", _.length], ["point", n]), BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(_).then(t =>
                     {
                         if (0 < t.length)
                         {
@@ -76,7 +76,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                             for (const o of t)
                             {
                                 var r = EntitySystem_1.EntitySystem.Get(o);
-                                r?.Valid && (this.kLe(a, o); r = r.GetComponent(161)) && (e ? (e = !1, r.ExecuteCapture(this.NLe, n)) : r.AfterCapture())
+                                r?.Valid && (this.kLe(a, o); r = r.GetComponent(163)) && (e ? (e = !1, r.ExecuteCapture(this.NLe, n)) : r.AfterCapture())
                             }
                             this.FinishExecute(!0)
                         }
@@ -100,7 +100,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
     OLe(e)
     {
         var e = EntitySystem_1.EntitySystem.Get(e);
-        e && (e = e.GetComponent(161)) && e.ExecuteCapture(this.NLe)
+        e && (e = e.GetComponent(163)) && e.ExecuteCapture(this.NLe)
     }
     OnReset()
     {
@@ -120,7 +120,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                 a = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
                 for (const l of r.keys()) t.includes(l) || (o = EntitySystem_1.EntitySystem.Get(l))?.Valid && (n = o.GetComponent(1).ActorLocation, UE.GameplayStatics.D_ProjectWorldToScreen(e, n, a, !1)) && t.push(o.Id)
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "批量收集视口内的所有声骸 数量", ["", t.length]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "批量收集视口内的所有声骸 数量", ["", t.length]);
             this.wYp(t)
         }
     }
@@ -128,11 +128,11 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
     {
         0 !== e.length && BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(e).then(e =>
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "批量收集掉落的幻象 成功", ["", e.length]), 0 < e.length)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "批量收集掉落的幻象 成功", ["", e.length]), 0 < e.length)
                 for (const r of e)
                 {
                     var t = EntitySystem_1.EntitySystem.Get(r);
-                    t?.Valid && (t = t.GetComponent(161)) && t.AfterCapture(!0)
+                    t?.Valid && (t = t.GetComponent(163)) && t.AfterCapture(!0)
                 }
         })
     }

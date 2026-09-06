@@ -38,6 +38,8 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.MapScale = -0;
         this.MapScaleMin = -0;
         this.MapScaleMax = -0;
+        this.ScaleTier = 0;
+        this.OutBoxScale = 0;
         this.zNl = !0;
         this.JNl = !0;
         this.p_d = 1;
@@ -66,6 +68,10 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.IsCanAutoPilotTrack = !0;
         this.IsMapRangeVisible = !0;
         this.IsMultiMapVisible = !0;
+        this.ziM = 0;
+        this.JiM = -1;
+        this.ZiM = -1;
+        this.erM = void 0;
         this.p3o = void 0;
         this.GEr = Info_1.Info.IsPlayInEditor;
         this.iMd = (e, t) =>
@@ -108,6 +114,10 @@ class WorldMapModel extends ModelBase_1.ModelBase
                 Focal: !0
             })
         }
+    }
+    get HasOutBoxTier()
+    {
+        return 0 < this.OutBoxScale
     }
     get CustomMarksIsShow()
     {
@@ -152,11 +162,76 @@ class WorldMapModel extends ModelBase_1.ModelBase
     {
         return !0
     }
-    ResetMapScale()
+    ResetMapScale(e)
     {
-        var e = this.WorldMapId ?? 1;
+        var e = e ?? this.WorldMapId ?? 1;
         t = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(e);
-        t && (this.MapScaleMax = t.BigMapMaxScale / t.BigMapDefaultScale; this.MapScaleMin = t.BigMapMinScale / t.BigMapDefaultScale; t = (ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(e)?.BigMapDefaultScale ?? 0) / 100; 0 === this.MapScale ? this.MapScale = t : this.MapScale = Math.max(this.MapScaleMin, Math.min(this.MapScaleMax; this.MapScale)))
+        t && (this.MapScaleMax = t.BigMapMaxScale / t.BigMapDefaultScale; this.MapScaleMin = t.BigMapMinScale / t.BigMapDefaultScale; this.OutBoxScale = t.ExtraMapScale / t.BigMapDefaultScale; t = (ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(e)?.BigMapDefaultScale ?? 0) / 100; 1 === this.ScaleTier ? this.MapScale = this.OutBoxScale : 0 === this.MapScale ? this.MapScale = t : this.MapScale = Math.max(this.MapScaleMin, Math.min(this.MapScaleMax; this.MapScale)))
+    }
+    SetScaleTier(e, t)
+    {
+        e !== this.ScaleTier && (this.ScaleTier = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapScaleTierChanged, e, t))
+    }
+    InitScaleTier(e; t = 0)
+    {
+        var e = e ?? this.WorldMapId;
+        r = ModelManager_1.ModelManager.AreaModel.AreaInfo;
+        e = r && r.MapConfigId === e ? WorldMapModel.GetAreaScaleTier(r.AreaId) : void 0;
+        this.SetScaleTier(WorldMapModel.GetAreaScaleTier(t) ?? e ?? 0, 0)
+    }
+    GetDisplayAreaList(e)
+    {
+        var t = ModelManager_1.ModelManager.AreaModel.AreaInfo;
+        r = t?.AreaId ?? 0;
+        return this.ScaleTier === this.ziM && r === this.JiM && e === this.ZiM || (this.ziM = this.ScaleTier; this.JiM = r; this.ZiM = e; this.erM = this.trM(e, t));
+        this.erM
+    }
+    trM(e, t)
+    {
+        if (WorldMapModel.IsBoxMapId(e)) return 2 === this.ScaleTier && t ? [WorldMapModel.irM(t.AreaId)] : ConfigManager_1.ConfigManager.WorldMapConfig.GetBoxAreaList(this.ScaleTier)
+    }
+    static irM(e)
+    {
+        let t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e);
+        for (; t;)
+        {
+            var r = t.AreaId;
+            if (ConfigManager_1.ConfigManager.WorldMapConfig.IsOtherBoxArea(r) || ConfigManager_1.ConfigManager.WorldMapConfig.IsBoxArea(r) || ConfigManager_1.ConfigManager.WorldMapConfig.IsOutBoxArea(r)) return r;
+            if (0 === t.Father || t.Father === r) break;
+            t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(t.Father)
+        }
+        return 0
+    }
+    static GetAreaScaleTier(e)
+    {
+        e = WorldMapModel.irM(e);
+        return ConfigManager_1.ConfigManager.WorldMapConfig.IsOtherBoxArea(e) ? 2 : ConfigManager_1.ConfigManager.WorldMapConfig.IsBoxArea(e) ? 0 : ConfigManager_1.ConfigManager.WorldMapConfig.IsOutBoxArea(e) ? 1 : void 0
+    }
+    IsAreaInDisplay(e, t)
+    {
+        e = this.GetDisplayAreaList(e);
+        return void 0 === e || e.includes(WorldMapModel.irM(t))
+    }
+    IsPlayerInDisplayArea(e)
+    {
+        var t = ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId ?? 0;
+        return 0 === t || this.IsAreaInDisplay(e, t)
+    }
+    static IsBoxMapId(e)
+    {
+        return 0 < (ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(e, !1)?.ExtraMapScale ?? 0)
+    }
+    get IsBoxMap()
+    {
+        return WorldMapModel.IsBoxMapId(this.CurrentWorldMapConfigId)
+    }
+    get IsBoxBarEnabled()
+    {
+        return this.HasOutBoxTier && 2 !== this.ScaleTier
+    }
+    get IsCustomMarkDisabled()
+    {
+        return this.IsBoxMap && 0 !== this.ScaleTier
     }
     GetEntityPosition(e, t)
     {

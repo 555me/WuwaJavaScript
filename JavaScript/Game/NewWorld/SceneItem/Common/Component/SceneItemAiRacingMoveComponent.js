@@ -58,7 +58,7 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
     }
     OnStart()
     {
-        return this.Gce = this.Entity.GetComponent(143), !0
+        return this.Gce = this.Entity.GetComponent(145), !0
     }
     OnActivate()
     {
@@ -72,7 +72,7 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
     {
         this.fK_ || (this.fK_ = new AiRacingPerceptionData);
         var i = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(3);
-        e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(248);
+        e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(251);
         s = this.Entity.GetComponent(1);
         !this.fK_.SelfLocation.IsZero() && s?.ActorLocationProxy && (s.ActorLocationProxy.Subtraction(this.fK_.SelfLocation; this.fK_.SelfEstimationVelocity); this.fK_.SelfEstimationVelocity.MultiplyEqual(1 / (t * CommonDefine_1.SECOND_PER_MILLIONSECOND)));
         this.fK_.PlayerLocation.DeepCopy(i?.ActorLocationProxy ?? Vector_1.Vector.ZeroVectorProxy);
@@ -254,6 +254,6 @@ this.gK_.Acceleration])), !this.pK_ || !t && this.pK_.Equals(this.CK_) || this.G
 ` : t
     }
 };
-SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(319)], SceneItemAiRacingMoveComponent);
+SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(322)], SceneItemAiRacingMoveComponent);
 exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
 //# sourceMappingURL=SceneItemAiRacingMoveComponent.js.map

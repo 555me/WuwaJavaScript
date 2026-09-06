@@ -93,12 +93,12 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
     {
         return this.Hte = this.Entity.GetComponent(3);
         this.Gce = this.Entity.GetComponent(50);
-        this.oRe = this.Entity.GetComponent(192);
-        this.Lie = this.Entity.GetComponent(222), !0
+        this.oRe = this.Entity.GetComponent(195);
+        this.Lie = this.Entity.GetComponent(225), !0
     }
     OnTick(t)
     {
-        this.IsStartSwing && this.elm && this.Man?.Entity?.GetComponent(219)?.GetIsSceneInteractionLoadCompleted() && (this.Hrm?.IsRole ? this.CbC() : this.pbC(); this.IsStartSwing = !1), 1 !== this.SwingState && 2 !== this.SwingState || !this.Gce?.HasMoveInput || this.ExitLoopSwing()
+        this.IsStartSwing && this.elm && this.Man?.Entity?.GetComponent(222)?.GetIsSceneInteractionLoadCompleted() && (this.Hrm?.IsRole ? this.CbC() : this.pbC(); this.IsStartSwing = !1), 1 !== this.SwingState && 2 !== this.SwingState || !this.Gce?.HasMoveInput || this.ExitLoopSwing()
     }
     StartSwing(t, i; e = !1)
     {
@@ -123,7 +123,7 @@ this.Hte?.CreatureData.GetPbDataId()], ["Chair", i]))
     }
     ExitLoopSwing()
     {
-        this.IsSwinging ? 1 !== this.SwingState && 2 !== this.SwingState || (this.Hrm?.ExitImmediately ? this.Ssy() : this.ilm(3)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[CharacterSwing] 重复退出荡秋千", ["PbDataId";
+        this.IsSwinging ? 1 !== this.SwingState && 2 !== this.SwingState || (this.Hrm?.ExitImmediately ? this.lAy() : this.ilm(3)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[CharacterSwing] 重复退出荡秋千", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
     LeftLoopSwing()
@@ -137,7 +137,7 @@ this.Hte?.CreatureData.GetPbDataId()]); this.Wrm(); this.Hte?.Actor.KuroSetMovem
     }
     LeftEndSwing()
     {
-        0 !== this.SwingState && (1 !== this.SwingState && 2 !== this.SwingState || this.ilm(3); 3 === this.SwingState && this.LeftLoopSwing(); 4 === this.SwingState) && this.Msy()
+        0 !== this.SwingState && (1 !== this.SwingState && 2 !== this.SwingState || this.ilm(3); 3 === this.SwingState && this.LeftLoopSwing(); 4 === this.SwingState) && this._Ay()
     }
     pbC()
     {
@@ -171,15 +171,15 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
     }
     $rm()
     {
-        var t = this.Man?.Entity?.GetComponent(219);
+        var t = this.Man?.Entity?.GetComponent(222);
         if (!this.Man || !t) return !1;
         this.Man.Possess(this.Entity);
         this.Man.IgnoreCollision();
         this.FTe(this.Man.Entity);
         var i = this.Man.GetSitLocation();
         e = this.Man.GetForwardDirection();
-        i = (e.Multiply(this.Hrm.StandUpMoveAwayDist; this.jrm); this.jrm.AdditionEqual(i), e.Rotation(this.cie); this.Hte?.SetActorLocationAndRotation(this.jrm.ToUeVector(); this.cie.ToUeRotator(), "[CharacterSwingComponent] SitOnChair", !1); this.Hte?.ClearInput(); this.Entity.GetComponent(192)?.GetMeshTransform());
-        return !!this.Qrm(t) && (i && this.Hrm.SitOnModelBufferTime > CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH && this.Entity.GetComponent(192)?.SetModelBuffer(i; this.Hrm.SitOnModelBufferTime); this.OJf(!0), !0)
+        i = (e.Multiply(this.Hrm.StandUpMoveAwayDist; this.jrm); this.jrm.AdditionEqual(i), e.Rotation(this.cie); this.Hte?.SetActorLocationAndRotation(this.jrm.ToUeVector(); this.cie.ToUeRotator(), "[CharacterSwingComponent] SitOnChair", !1); this.Hte?.ClearInput(); this.Entity.GetComponent(195)?.GetMeshTransform());
+        return !!this.Qrm(t) && (i && this.Hrm.SitOnModelBufferTime > CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH && this.Entity.GetComponent(195)?.SetModelBuffer(i; this.Hrm.SitOnModelBufferTime); this.OJf(!0), !0)
     }
     Wrm()
     {
@@ -191,10 +191,10 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
         {
             this.OJf(!1)
         }, SWING_INTERVAL_TIME);
-        this.Hrm?.ExitImmediately || (t = this.Entity.GetComponent(192)?.GetMeshTransform(); this.Hte?.SetActorLocation(this.jrm.ToUeVector(), "[CharacterSwingComponent] SitOnChair", !1), t && this.Hrm.StandUpModelBufferTime > CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH && this.Entity.GetComponent(192)?.SetModelBuffer(t; this.Hrm.StandUpModelBufferTime));
-        this.toy()
+        this.Hrm?.ExitImmediately || (t = this.Entity.GetComponent(195)?.GetMeshTransform(); this.Hte?.SetActorLocation(this.jrm.ToUeVector(), "[CharacterSwingComponent] SitOnChair", !1), t && this.Hrm.StandUpModelBufferTime > CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH && this.Entity.GetComponent(195)?.SetModelBuffer(t; this.Hrm.StandUpModelBufferTime));
+        this.Xwy()
     }
-    toy()
+    Xwy()
     {
         this.Man ? this.cz.DeepCopy(this.Man.GetForwardDirection()) : this.cz.DeepCopy(this.Hte.ActorForwardProxy), Vector_1.Vector.VectorPlaneProject(this.cz; this.Hte.ActorGravityDirectProxy; this.fz);
         this.fz.IsNearlyZero() || (this.fz.Normalize(); this.Hte.ActorGravityDirectProxy.Multiply(-1; this.cz), MathUtils_1.MathUtils.LookRotationForwardFirst(this.fz; this.cz; this.cie); this.Hte?.SetActorRotation(this.cie.ToUeRotator(), "[CharacterSwingComponent] ResetActor"));
@@ -231,20 +231,20 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
     }
     FTe(t)
     {
-        t = t.GetComponent(219);
+        t = t.GetComponent(222);
         t && t.Entity && this.HTe(t, !0);
         this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0)
     }
     VTe(t)
     {
-        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(219)) && t.Entity && this.HTe(t, !1)
+        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(222)) && t.Entity && this.HTe(t, !1)
     }
     HTe(t, i)
     {
         var e = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
         e = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(e);
         let s = void 0;
-        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(219) : t;
+        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(222) : t;
         var e = (0, puerts_1.$ref)(void 0);
         h = (s.Owner.GetAttachedActors(e), (0, puerts_1.$unref)(e));
         r = h.Num();
@@ -259,7 +259,7 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
                 ++t) this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(n.Get(t), i)
         }
     }
-    Msy()
+    _Ay()
     {
         this.LastEndSwingTime = Time_1.Time.Now;
         this.ilm(0);
@@ -267,7 +267,7 @@ this.Hte?.CreatureData.GetPbDataId()]); this.$rm() ? (this.ilm(1); this.fbC && t
         this.tlm = void 0;
         this.Hrm = void 0
     }
-    Ssy()
+    lAy()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CharacterSwing] ExitImmediately", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]);
@@ -278,7 +278,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
             Mode: 3,
             Context: "[CharacterSwingComponent.ExitSwingImmediately]"
         });
-        this.Msy()
+        this._Ay()
     }
     Vi(e, s)
     {
@@ -328,8 +328,8 @@ this.Hte?.CreatureData.GetPbDataId()], ["newType", CharacterSwingComponent_1.olm
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
         e = i?.Entity;
-        s = e?.GetComponent(214);
-        h = e?.GetComponent(219);
+        s = e?.GetComponent(217);
+        h = e?.GetComponent(222);
         return this.Man = s?.GetSubEntityInteractLogicController(), !!(e && s && h && this.Man) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CharacterSwing] 拿到荡秋千椅子", ["ChairEntity", i?.Entity?.Id], ["ChairPbDataId", t]), !0)
     }
     static olm(t)
@@ -352,6 +352,6 @@ this.Hte?.CreatureData.GetPbDataId()], ["newType", CharacterSwingComponent_1.olm
         return ""
     }
 };
-CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], CharacterSwingComponent);
+CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(341)], CharacterSwingComponent);
 exports.CharacterSwingComponent = CharacterSwingComponent;
 //# sourceMappingURL=CharacterSwingComponent.js.map

@@ -16,64 +16,64 @@ class RoverlikeLevelSelectData
         this.LastEnterPassed = !0;
         this.SelectedLootId = 0;
         this.SelectedLootLv = 0;
-        this.pyv = new Map;
-        this.hJv = new Map
+        this.uRv = new Map;
+        this.xvy = new Map
     }
     GetSelectedRoleTypeId(e)
     {
-        return this.hJv.get(e) ?? 0
+        return this.xvy.get(e) ?? 0
     }
     SetSelectedRoleTypeId(e, t)
     {
-        0 < e && this.hJv.set(e, t)
+        0 < e && this.xvy.set(e, t)
     }
     Reset()
     {
         this.LastSelectedInstId = 0;
-        this.pyv.clear();
-        this.hJv.clear()
+        this.uRv.clear();
+        this.xvy.clear()
     }
     PhraseEx(e, t)
     {
         this.ActivityId = e;
-        e = t.igv;
-        this.LastSelectedInstId = e?.T_v ?? 0;
+        e = t.cvv;
+        this.LastSelectedInstId = e?.Zmv ?? 0;
         this.UpdateEntries(t.nkg ?? [])
     }
     UpdateEntries(e)
     {
         if (!(e.length <= 0))
         {
-            for (const t of e) this.pyv.set(t.r6n, t);
+            for (const t of e) this.uRv.set(t.r6n, t);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate)
         }
     }
     IsUnlocked(e)
     {
-        return !0 === this.pyv.get(e)?.V1v
+        return !0 === this.uRv.get(e)?.Cmv
     }
     GetUnlockedInsIdList()
     {
         var e, t;
         s = [];
-        for ([e, t] of this.pyv) t.V1v && s.push(e);
+        for ([e, t] of this.uRv) t.Cmv && s.push(e);
         return s
     }
     IsPassed(e)
     {
-        return this.vyv(this.pyv.get(e)?.H1v)
+        return this.cRv(this.uRv.get(e)?.pmv)
     }
     GetItemDataList()
     {
-        return this.yyv().map(e => this.Syv(e.InstId))
+        return this.dRv().map(e => this.mRv(e.InstId))
     }
     GetItemData(e)
     {
-        if (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(e)) return this.Syv(e)
+        if (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(e)) return this.mRv(e)
     }
     GetDefaultSelectInstId()
     {
-        var e = this.yyv();
+        var e = this.dRv();
         if (0 === e.length) return 0;
         if (!this.LastEnterPassed && 0 < this.LastSelectedInstId && this.IsUnlocked(this.LastSelectedInstId)) return this.LastSelectedInstId;
         let t = 0;
@@ -82,23 +82,23 @@ class RoverlikeLevelSelectData
     }
     GetMaxLevelSortId()
     {
-        var e = this.yyv();
+        var e = this.dRv();
         return 0 === e.length ? 0 : e[e.length - 1].SortId
     }
-    Syv(e)
+    mRv(e)
     {
-        var t = this.pyv.get(e);
+        var t = this.uRv.get(e);
         return {
             InstId: e,
-            Unlocked: !0 === t?.V1v,
-            Passed: this.vyv(t?.H1v)
+            Unlocked: !0 === t?.Cmv,
+            Passed: this.cRv(t?.pmv)
         }
     }
-    yyv()
+    dRv()
     {
         return (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfigList() ?? []).filter(e => this.ActivityId <= 0 || e.ActivityId === this.ActivityId).slice().sort((e, t) => e.SortId - t.SortId)
     }
-    vyv(e)
+    cRv(e)
     {
         return "number" == typeof e && 0 < e
     }

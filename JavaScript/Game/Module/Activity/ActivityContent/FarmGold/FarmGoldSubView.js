@@ -11,6 +11,7 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 UiManager_1 = require("../../../../Ui/UiManager");
 ButtonItem_1 = require("../../../Common/Button/ButtonItem");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -34,8 +35,11 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.DFe = e =>
         {
-            var t = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
-            0 < t ? UiManager_1.UiManager.OpenView("QuestView", t) : 0 < (t = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldMarkByActivityId(this.ActivityBaseData.Id).EntranceId) && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(t)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
+                0 < e ? UiManager_1.UiManager.OpenView("QuestView", e) : 0 < (e = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldMarkByActivityId(this.ActivityBaseData.Id).EntranceId) && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e)
+            })
         };
         this.BNe = () =>
         {
@@ -75,7 +79,7 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnBeforeShow()
     {
-        0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("FarmGoldEnterText") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text");
+        0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("Activity_103300004_GoGuideQuest") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text");
         this.Zl_();
         this.Dsc?.BindRedDot("FarmGoldReward"; this.ActivityBaseData?.Id ?? 0)
     }

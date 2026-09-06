@@ -46,7 +46,7 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
         {
             var e = new RoleLangCustomTabItem;
             return e.OnClickedCallback = this.Pl0;
-            e.CheckScrollActiveCallback = this.vxv, e
+            e.CheckScrollActiveCallback = this.c5v, e
         };
         this._l0 = () =>
         {
@@ -69,7 +69,7 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
                 IsCover: !1
             }, ModelManager_1.ModelManager.RoleLangCustomModel.SetPlayerVoice(e); this.Refresh(this.RoleId); this.OnSetPlayerVoice?.(), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Notice_VoiceDIY_Setting_Success"))
         };
-        this.vxv = () => this.GetScrollViewWithScrollbar(4).RootUIComp.IsUIActiveSelf();
+        this.c5v = () => this.GetScrollViewWithScrollbar(4).RootUIComp.IsUIActiveSelf();
         this.J_ = () =>
         {
             for (const e of this.ScrollView.GetScrollItemList()) e.OnTick()
@@ -78,7 +78,7 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
         {
             this.GetExtendToggle(0).SetToggleState(0, !0)
         };
-        this.bOv = e =>
+        this.vWv = e =>
         {
             this.Refresh(this.RoleId)
         }
@@ -97,14 +97,14 @@ this.bl0]]
         this.GetButton(2)?.RootUIComp.SetUIActive(!1);
         this.GetExtendToggle(0).CanExecuteChange.Bind(this._l0);
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
-        this.k8g = TimerSystem_1.TimerSystem.Forever(this.J_, 500), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLangCustomRefresh; this.bOv)
+        this.k8g = TimerSystem_1.TimerSystem.Forever(this.J_, 500), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLangCustomRefresh; this.vWv)
     }
     OnBeforeDestroy()
     {
         ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency();
         this.lLt?.Destroy();
         this.GetExtendToggle(0).CanExecuteChange.Unbind();
-        this.GetExtendToggle(0).OnStateChange.Remove(this.sui), void 0 !== this.k8g && (TimerSystem_1.TimerSystem.Remove(this.k8g); this.k8g = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLangCustomRefresh; this.bOv)
+        this.GetExtendToggle(0).OnStateChange.Remove(this.sui), void 0 !== this.k8g && (TimerSystem_1.TimerSystem.Remove(this.k8g); this.k8g = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLangCustomRefresh; this.vWv)
     }
     Refresh(e)
     {
@@ -137,7 +137,7 @@ this.bl0]]
     IsInBattle()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel;
-        return !(e.IsPhantomTeam || !(e = e.GetCurrentEntity)?.Valid || !(e = e.Entity.GetComponent(222))?.Valid || !e.HasTag(1996802261))
+        return !(e.IsPhantomTeam || !(e = e.GetCurrentEntity)?.Valid || !(e = e.Entity.GetComponent(225))?.Valid || !e.HasTag(1996802261))
     }
     async MLt()
     {

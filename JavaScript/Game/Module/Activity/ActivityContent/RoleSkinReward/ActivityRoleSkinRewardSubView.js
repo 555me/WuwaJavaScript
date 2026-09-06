@@ -15,6 +15,7 @@ UiManager_1 = require("../../../../Ui/UiManager");
 CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeB_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeB");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -46,20 +47,23 @@ class ActivityRoleSkinRewardSubView extends ActivitySubViewBase_1.ActivitySubVie
         };
         this.w1g = () =>
         {
-            var i = this.GetRoleSkinConfig();
-            t = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().CheckTransitionCondition(i.Id);
-            if (t)
-                if (0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i.TargetQuestID)) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(i.DirectTrainActivityId);
-                else
-                    for (const e of i.PathQuestArray) 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) && UiManager_1.UiManager.OpenView("QuestView", e)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i = this.GetRoleSkinConfig();
+                t = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().CheckTransitionCondition(i.Id);
+                if (t)
+                    if (0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i.TargetQuestID)) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(i.DirectTrainActivityId);
+                    else
+                        for (const e of i.PathQuestArray) 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) && UiManager_1.UiManager.OpenView("QuestView", e)
+            })
         };
         this.P1g = () =>
         {
             var i = this.GetRoleSkinConfig();
             t = Protocol_1.Aki.Protocol.jag.create();
-            t.N6n = i.Id, Net_1.Net.Call(20809, t; i =>
+            t.N6n = i.Id, Net_1.Net.Call(17224, t; i =>
             {
-                i && i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 15438)
+                i && i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 25865)
             })
         };
         this.A1g = i =>

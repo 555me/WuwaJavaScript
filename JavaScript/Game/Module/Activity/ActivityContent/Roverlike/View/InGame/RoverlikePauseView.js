@@ -22,14 +22,14 @@ class RoverlikePauseView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Qyi = void 0;
-        this.G2v = void 0;
-        this.GYv = void 0;
-        this.N2v = () =>
+        this.W9v = void 0;
+        this.I1v = void 0;
+        this.Y9v = () =>
         {
             var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityId();
             e && ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueQuitRequest(e)
         };
-        this.Xcv = () =>
+        this.$Cv = () =>
         {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(545);
             e.FunctionMap.set(2, () =>
@@ -55,8 +55,8 @@ class RoverlikePauseView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIText]];
         this.BtnBindInfo = [[1;
-this.N2v], [2;
-this.Xcv], [3;
+this.Y9v], [2;
+this.$Cv], [3;
 this.wXu], [4;
 this.I5t]]
     }
@@ -67,21 +67,21 @@ this.I5t]]
         {
             this.CloseMe()
         });
-        this.GYv = new RoverlikeLevelInfoList_1.RoverlikeLevelInfoList(this.GetScrollViewWithScrollbar(6));
-        this.G2v = new RoverlikeLevelTipsItem_1.RoverlikeLevelTipsItem, await Promise.all([this.G2v.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
+        this.I1v = new RoverlikeLevelInfoList_1.RoverlikeLevelInfoList(this.GetScrollViewWithScrollbar(6));
+        this.W9v = new RoverlikeLevelTipsItem_1.RoverlikeLevelTipsItem, await Promise.all([this.W9v.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
     }
     OnBeforeShow()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.InstanceData;
-        e && (this.mGe(e); this.O2v(e); e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetInsConfig(e)) && this.GYv?.RefreshByConfig(e)
+        e && (this.mGe(e); this.Q9v(e); e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetInsConfig(e)) && this.I1v?.RefreshByConfig(e)
     }
     mGe(e)
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "RoverRogue_ProcessingStage", e.CurLayer, e.MaxLayer)
     }
-    O2v(e)
+    Q9v(e)
     {
-        this.G2v?.Refresh(e, !0)
+        this.W9v?.Refresh(e, !0)
     }
 }
 exports.RoverlikePauseView = RoverlikePauseView;

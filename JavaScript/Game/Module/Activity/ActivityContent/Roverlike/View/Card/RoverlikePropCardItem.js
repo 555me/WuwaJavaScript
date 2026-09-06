@@ -17,7 +17,7 @@ class RoverlikePropCardItem extends RoverlikeMultiUseGridProxyAbstract_1.Roverli
         super(...arguments);
         this.$8i = void 0;
         this.aWt = void 0;
-        this.Qcv = e =>
+        this.jCv = e =>
         {
             1 === e && this.$8i && this.aWt?.(this.$8i)
         }
@@ -30,7 +30,7 @@ class RoverlikePropCardItem extends RoverlikeMultiUseGridProxyAbstract_1.Roverli
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.Qcv]]
+this.jCv]]
     }
     OnStart()
     {
@@ -47,7 +47,7 @@ this.Qcv]]
         this.$8i = e;
         var r;
         s = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(e.ConfigId);
-        s && (r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(s.Quality)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescParams), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoverRogue_ItemDurationOutGame", s.RoomPassedRequired); this.SetTextureShowUntilLoaded(s.Icon; this.GetTexture(2)); this.SetTextureByPath(r.ItemCard; this.GetTexture(1)), e.IsInGame ? this.x8v(e) : this.B8v())
+        s && (r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(s.Quality)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescParams), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoverRogue_ItemDurationOutGame", s.RoomPassedRequired); this.SetTextureShowUntilLoaded(s.Icon; this.GetTexture(2)); this.SetTextureByPath(r.ItemCard; this.GetTexture(1)), e.IsInGame ? this.Dry(e) : this.Ury())
     }
     OnSelected(e)
     {
@@ -57,13 +57,13 @@ this.Qcv]]
     {
         this.GetExtendToggle(0).SetToggleState(0, !1)
     }
-    B8v()
+    Ury()
     {
         this.GetItem(7).SetUIActive(!0);
         this.GetItem(8).SetUIActive(!1);
         this.GetItem(9).SetUIActive(!1)
     }
-    x8v(e)
+    Dry(e)
     {
         this.GetItem(7).SetUIActive(!1);
         var e = (ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetGainByIncId(e.IncId ?? 0))?.ItemRemainingRooms ?? 0;

@@ -122,14 +122,14 @@ class PinballShopExchangePopViewProxy extends AbstractGameplayShopExchangePopVie
             var t = Protocol_1.Aki.Protocol.hls.create();
             t.s5n = r.Id;
             t.m9n = this.BuyCount;
-            t.K7n = ModelManager_1.ModelManager.PayShopModel.Version, Net_1.Net.Call(25537, t; t =>
+            t.K7n = ModelManager_1.ModelManager.PayShopModel.Version, Net_1.Net.Call(23126, t; t =>
             {
                 var e;
                 t ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PayShopModel.UpdatePayShopGoodsCount(t.s5n, t.m9n); e = [
                 {
                     s5n: t.s5n,
                     m9n: t.m9n
-                }], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityPayShopGoodsBuy, r.ShopId, e, ModelManager_1.ModelManager.PayShopModel.Version), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PayShopGoodsBuy), i?.(!0)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23114), i?.(!1)) : i?.(!1)
+                }], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityPayShopGoodsBuy, r.ShopId, e, ModelManager_1.ModelManager.PayShopModel.Version), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PayShopGoodsBuy), i?.(!0)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25381), i?.(!1)) : i?.(!1)
             })
         }
     }

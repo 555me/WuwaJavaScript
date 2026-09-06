@@ -57,7 +57,7 @@ class ActivityNewPlayerSupportTrialRoleView extends UiViewBase_1.UiViewBase
         this.Pjf = (e, i) =>
         {
             var t = this.hNf.TrialRoleId;
-            (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []).includes(t) ? this.Zgg() : this.eCg()
+            (ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList ?? []).includes(t) ? this.Zgg() : this.eCg()
         };
         this.Ajf = (e, i, t) =>
         {
@@ -87,14 +87,14 @@ class ActivityNewPlayerSupportTrialRoleView extends UiViewBase_1.UiViewBase
         this.L4g = e =>
         {
             var i = this.hNf.TrialRoleId;
-            (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []).includes(i) || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(426)).FunctionMap.set(2, () =>
+            (ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList ?? []).includes(i) || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(426)).FunctionMap.set(2, () =>
             {
-                ControllerHolder_1.ControllerHolder.EditFormationController.OpenEditFormationView()
+                ControllerHolder_1.ControllerHolder.FormationController.OpenFormationView()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
         };
         this.yOf = () =>
         {
-            this.zgg || ControllerHolder_1.ControllerHolder.EditFormationController.OpenEditFormationView()
+            this.zgg || ControllerHolder_1.ControllerHolder.FormationController.OpenFormationView()
         };
         this._ti = () =>
         {

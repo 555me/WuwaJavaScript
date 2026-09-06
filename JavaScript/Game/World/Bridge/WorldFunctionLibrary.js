@@ -70,7 +70,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static ActorHasSceneItemTag(t, e)
     {
-        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(213).HasTag(e)
+        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(216).HasTag(e)
     }
     static GetControlVisionEntityId(t)
     {
@@ -121,6 +121,29 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         var l, n;
         o?.IsValid() ? (o = `[蓝图:${o.GetName()}] ` + a, (l = EntitySystem_1.EntitySystem.Get(t)) ? e > (l = l.GetComponent(0).CustomServerEntityIds).length || 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "pos不合法！", ["pos", e], ["serverEntityIds", l], ["Reason", o]) : (n = ModelManager_1.ModelManager.CreatureModel.GetEntity(l[e - 1])) ? (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(n.Entity, r, "WorldFunctionLibrary.SetCustomEntityEnable", !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "设置伴生物状态", ["ownerEntityId", t], ["customServerEntityIds", l], ["customEntity", n.Id], ["enable", r], ["Reason", o])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到伴生物实体", ["ownerEntityId", t], ["pos", e], ["customServerEntityIds", l]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到幻象拥有者实体", ["ownerEntityId", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 3, "callObject为空，请传递callObject", ["Reason", a])
     }
+    static ChangeCustomEntityState(t, e, r, o)
+    {
+        ControllerHolder_1.ControllerHolder.WorldController.ChangeCustomEntityState(t, e, r, o.TagId)
+    }
+    static StartCustomSceneItemEntityTrackPlayer(t, e, r, o, a)
+    {
+        WorldFunctionLibrary.GetCustionSceneItemMoveComp(t, e)?.StartTrackPlayer(r, o, a)
+    }
+    static StopCustomSceneItemEntityTrackPlayer(t, e)
+    {
+        WorldFunctionLibrary.GetCustionSceneItemMoveComp(t, e)?.StopMove()
+    }
+    static GetCustionSceneItemMoveComp(t, e)
+    {
+        var r = EntitySystem_1.EntitySystem.Get(t);
+        if (r)
+        {
+            r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(r, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, e);
+            if (r?.Valid) return r.Entity?.GetComponent(145);
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "机关伴生物无效", ["ownerEntityId", t], ["pos", e])
+        }
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法找到伴生物拥有者实体", ["ownerEntityId", t])
+    }
     static GetSummonerEntityId(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
@@ -144,6 +167,10 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         var e;
         r = EntitySystem_1.EntitySystem.Get(t);
         return r ? (r = r.GetComponent(0); e = UE.NewArray(UE.BuiltinInt), WorldGlobal_1.WorldGlobal.ToUeInt32Array(r.SummonEntityIds.map(t => ModelManager_1.ModelManager.CreatureModel.GetEntityId(t)), e), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "无法找到拥有者实体", ["ownerEntityId", t]), UE.NewArray(UE.BuiltinInt))
+    }
+    static SummonChair(t)
+    {
+        FollowUtils_1.FollowUtils.SummonChairByOwnerEntity(t)
     }
     static SummonRequest(t, e, r, o, a)
     {
@@ -218,7 +245,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static GetEntityDestructible(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        return e ? void 0 !== e.GetComponent(116) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 40, "无法找到实体", ["entityId", t]), !1)
+        return e ? void 0 !== e.GetComponent(118) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 40, "无法找到实体", ["entityId", t]), !1)
     }
     static AddPrivateTags(t, e)
     {
@@ -588,7 +615,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         l.v9n = e;
         l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation());
         l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator());
-        l.mKn = a, Net_1.Net.Send(16857, l)
+        l.mKn = a, Net_1.Net.Send(19647, l)
     }
     static GetTestSpawnTemplateEntityString()
     {
@@ -778,7 +805,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * t);
         var e = Protocol_1.Aki.Protocol.GCs.create();
-        e.dKn = t, Net_1.Net.Send(29732, e)
+        e.dKn = t, Net_1.Net.Send(23351, e)
     }
     static GetTimeDilation()
     {
@@ -828,16 +855,16 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetPlayerFollowerCustomEntityId(t, e)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(242)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(245)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
     }
     static RemovePlayerFollowerCustomEntityId(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(242)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(245)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
     }
     static GetFollowerShooterConfig(t)
     {
-        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(240)?.FollowShooterConfig
+        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(243)?.FollowShooterConfig
     }
     static GetPlayerFollowerMotor()
     {
@@ -907,7 +934,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 80, "IsBulletCreateByFollowShooter");
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
-        return !!t?.Valid && void 0 !== t.GetComponent(240)
+        return !!t?.Valid && void 0 !== t.GetComponent(243)
     }
     static CheckIsRoleTriggerActor(t)
     {
@@ -920,6 +947,39 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static ReleaseFromMediaPlayActor(t)
     {
         ControllerHolder_1.ControllerHolder.BpActorController.ReleaseFromMediaPlayActor(t)
+    }
+    static IsPlayerElementalFieldOpened()
+    {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
+        return !!t && t.GetComponent(381).FieldOpened
+    }
+    static UpdatePlayerElementalField(t)
+    {
+        var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e);
+        e && (e.GetComponent(381).FieldOpened = t)
+    }
+    static StartPlayerInteractCoreFoundation(t, e)
+    {
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        return t?.Valid ? (t = t.GetCurrentTarget?.Entity) ? ControllerHolder_1.ControllerHolder.ElementalCasketController.StartInteractCoreFoundation(t, e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "[StartPlayerDrawElementalCore] 目标无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 49, "[StartPlayerDrawElementalCore] 组件无效"), !1)
+    }
+    static IsPlayerDrawingElementalCore()
+    {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
+        return !!t && t.GetComponent(381).IsCoreDrawing()
+    }
+    static PlayerElementalFieldBurst()
+    {
+        ControllerHolder_1.ControllerHolder.ElementalCasketController.PlayerElementalFieldBurst()
+    }
+    static GetPlayerSceneInteractPointLocation()
+    {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t);
+        return t ? t.GetComponent(113).GetBestInteractPoint()?.GetLocation()?.ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble : Vector_1.Vector.ZeroVectorDouble
     }
 }(exports.WorldFunctionLibrary = WorldFunctionLibrary).IsChangeFootStep = !1;
 WorldFunctionLibrary.ChangeFootStepMaterialId = 0;

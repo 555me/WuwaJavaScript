@@ -26,15 +26,15 @@ class RoverlikeModel extends ModelBase_1.ModelBase
         super(...arguments);
         this.Bao = new StateRef_1.StateRef("game_rogue_room_type", "none");
         this.InstanceData = void 0;
-        this.bSv = new Map;
-        this.Gqv = 0;
+        this.PLv = new Map;
+        this.w$v = 0;
         this.ActionData = void 0;
         this.ActionStack = void 0;
         this.ActionSubViewManager = void 0;
         this.HasNewSettle = !1;
-        this.wsy = [];
+        this.pAy = [];
         this.kLc = 0;
-        this.PUv = 0
+        this.YNv = 0
     }
     get CurRoomMusicState()
     {
@@ -61,7 +61,7 @@ class RoverlikeModel extends ModelBase_1.ModelBase
     }
     GetCurrency(e)
     {
-        return this.bSv.get(e) ?? 0
+        return this.PLv.get(e) ?? 0
     }
     get GoldItemId()
     {
@@ -70,7 +70,7 @@ class RoverlikeModel extends ModelBase_1.ModelBase
     }
     get Gold()
     {
-        return this.GoldItemId ? this.bSv.get(this.GoldItemId) ?? 0 : 0
+        return this.GoldItemId ? this.PLv.get(this.GoldItemId) ?? 0 : 0
     }
     UpdateCurrency(e)
     {
@@ -78,16 +78,16 @@ class RoverlikeModel extends ModelBase_1.ModelBase
     }
     UpdateCurrencyByItemId(e, t)
     {
-        this.bSv.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, e)
+        this.PLv.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, e)
     }
     SetCurrentRunRoleTypeId(e)
     {
-        this.Gqv = e
+        this.w$v = e
     }
     SaveLastPassRoleTypeId()
     {
-        this.Gqv <= 0 || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueLastPassRoleType; this.Gqv), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roverlike", 100, "[俯视角肉鸽] 记录通关属性", ["RoleTypeId";
-this.Gqv]))
+        this.w$v <= 0 || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueLastPassRoleType; this.w$v), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roverlike", 101, "[俯视角肉鸽] 记录通关属性", ["RoleTypeId";
+this.w$v]))
     }
     GetLastPassRoleTypeId()
     {
@@ -121,24 +121,24 @@ this.Gqv]))
     }
     EnqueueFloatText(e)
     {
-        for (const t of e) this.wsy.push(t)
+        for (const t of e) this.pAy.push(t)
     }
     get IsFloatTextEmpty()
     {
-        return this.wsy.length <= 0
+        return this.pAy.length <= 0
     }
     ShiftFloatText()
     {
-        return this.wsy.shift()
+        return this.pAy.shift()
     }
     ClearFloatText()
     {
-        this.wsy.length = 0
+        this.pAy.length = 0
     }
     UpdateReviveTimes(e, t)
     {
         this.kLc = e;
-        this.PUv = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roverlike", 68, "[俯视角肉鸽] 复活次数更新", ["ReviveTimes", e], ["ReviveTimesMax", t])
+        this.YNv = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roverlike", 68, "[俯视角肉鸽] 复活次数更新", ["ReviveTimes", e], ["ReviveTimesMax", t])
     }
     ConsumeReviveTimes()
     {
@@ -154,7 +154,7 @@ this.Gqv]))
     }
     GetReviveTimesMax()
     {
-        return this.PUv
+        return this.YNv
     }
 }
 exports.RoverlikeModel = RoverlikeModel;

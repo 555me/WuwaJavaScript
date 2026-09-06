@@ -230,7 +230,7 @@ this.YxC]]
         this.ozg.Refresh(t);
         this.BossBuffLayout?.RefreshByData(e.ShowBuffIds);
         this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature);
-        this.dhv()
+        this.cuv()
     }
     U0f()
     {
@@ -262,7 +262,7 @@ this.YxC]]
     {
         this.GetButton(23).RootUIComp.SetUIActive(this.ZxC())
     }
-    dhv()
+    cuv()
     {
         var e;
         t = ModelManager_1.ModelManager.WheelTowerModel.SelectedBossId;

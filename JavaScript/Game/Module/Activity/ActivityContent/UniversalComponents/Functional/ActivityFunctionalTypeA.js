@@ -18,6 +18,7 @@ ButtonSpriteItem_1 = require("../../../../Common/Button/ButtonSpriteItem");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 ActivityButtonItem_1 = require("./ActivityButtonItem");
+ActivityController_1 = require("../../../ActivityController");
 class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase
 {
     constructor(t)
@@ -28,10 +29,6 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase
         this.CircleButton = void 0;
         this.PanelLock = void 0;
         this.PanelActivate = void 0;
-        this.xJa = () =>
-        {
-            this.Data && ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.Data)
-        };
         this.OpenPreOpenRequestConfirmBox = () =>
         {
             var t, e;
@@ -54,7 +51,7 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase
         e = this.GetItem(0);
         e = (this.PanelLock = new FunctionalPanelConditionLock, t.push(this.PanelLock.CreateByActorAsync(e.GetOwner())); this.GetItem(2));
         e = (this.PanelActivate = new FunctionalPanelConditionActivate, t.push(this.PanelActivate.CreateByActorAsync(e.GetOwner())); this.GetItem(1));
-        e = (this.FunctionButton = new ActivityButtonItem_1.ActivityButtonItem; this.FunctionButton.SetExtraFunction(this.xJa), t.push(this.FunctionButton.CreateThenShowByActorAsync(e.GetOwner())); this.GetItem(5));
+        e = (this.FunctionButton = new ActivityButtonItem_1.ActivityButtonItem, t.push(this.FunctionButton.CreateThenShowByActorAsync(e.GetOwner())); this.GetItem(5));
         this.CircleButton = new ButtonSpriteItem_1.ButtonSpriteItem, t.push(this.CircleButton.CreateByActorAsync(e.GetOwner())), await Promise.all(t);
         this.SetRewardButtonVisible(!1)
     }
@@ -123,7 +120,10 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase
         var e, i, n;
         this.Data ? (e = this.Data.IsUnLock(); i = this.Data.CanPreOpen(); n = this.Data.HasPreOpenCondition(), e ? t && this.SetGeneralUnlockPerformance(t) : n ? i ? (this.SetPanelTipByTextId("ActivityPreOpenTip"); this.SetPanelTipVisible(!0); this.FunctionButton.SetLocalTextNew("ActivityPreOpen"); this.FunctionButton.SetFunction(() =>
         {
-            t?.BeforePreOpenCheck && !t.BeforePreOpenCheck() || this.OpenPreOpenRequestConfirmBox()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.Data, () =>
+            {
+                t?.BeforePreOpenCheck && !t.BeforePreOpenCheck() || this.OpenPreOpenRequestConfirmBox()
+            })
         }); this.FunctionButton.SetUiActive(!0); this.SetPanelConditionVisible(!1)) : (this.FunctionButton.SetUiActive(!1); this.SetPerformanceConditionLock(this.Data.PreOpenConditionGroupId; this.Data.Id)) : (this.FunctionButton.SetUiActive(!1); this.SetPerformanceConditionLock(this.Data.ConditionGroupId; this.Data.Id))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "未传递活动数据,请传递数据再刷新")
     }
     SetGeneralUnlockPerformance(t)
@@ -153,21 +153,21 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(e)
         }
     }
-    SetPerformanceSubPackageLock(n, s)
+    SetPerformanceSubPackageLock(n, o)
     {
         this.SetPanelConditionVisible(!0);
         this.SetActivatePanelConditionVisible(!1);
         this.SetLockConditionButtonVisible(!0);
         this.PanelLock.ButtonCallBack = () =>
         {
-            for (const e of s)
+            for (const e of o)
             {
                 var t = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e);
                 if (t)
                     for (const i of t.Area)
                         if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(i)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm()
             }
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirmBySubPackageIds(n, s)
+            ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirmBySubPackageIds(n, o)
         }
     }
     GetFunctionButtonItem()

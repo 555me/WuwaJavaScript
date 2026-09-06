@@ -44,11 +44,11 @@ class LordGymController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25109; this.PSi), Net_1.Net.Register(17917; this.xSi), Net_1.Net.Register(21739; this.uQ0)
+        Net_1.Net.Register(19541; this.PSi), Net_1.Net.Register(29109; this.xSi), Net_1.Net.Register(23018; this.qQ0)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25109), Net_1.Net.UnRegister(17917), Net_1.Net.UnRegister(21739)
+        Net_1.Net.UnRegister(19541), Net_1.Net.UnRegister(29109), Net_1.Net.UnRegister(23018)
     }
     static OnAddEvents()
     {
@@ -62,17 +62,17 @@ class LordGymController extends ControllerBase_1.ControllerBase
     {
         var r = Protocol_1.Aki.Protocol.Ass.create(
         {});
-        r = await Net_1.Net.CallAsync(18431, r, e);
+        r = await Net_1.Net.CallAsync(24619, r, e);
         if (!r) return !1;
         if (0 < r.jxs?.length && (ModelManager_1.ModelManager.LordGymModel.UnLockLordGym = r.jxs, ModelManager_1.ModelManager.LordGymModel.UnLockLordGym.sort((e, r) => e - r)), r.Wxs?.length && (ModelManager_1.ModelManager.LordGymModel.ReadLoadGymIds = r.Wxs), 0 < r.Kxs?.length)
             for (const t of r.Kxs) ModelManager_1.ModelManager.LordGymModel.LordGymRecord.set(t.y7n, t);
-        return ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(r.g80), ModelManager_1.ModelManager.LordGymModel.PhraseEntranceInfo(r.rsd), !0
+        return ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(r.D80), ModelManager_1.ModelManager.LordGymModel.PhraseEntranceInfo(r.rsd), !0
     }
     static async LordGymBeginRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.wss.create();
-        r = (r.y7n = e, await Net_1.Net.CallAsync(28845, r));
-        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28845), !1) : ((r = ModelManager_1.ModelManager.LordGymModel).CurrentChallengeLordGymId = e; r.IsCurrentChallengeFromGuide = r.LastChallengeEntryFromGuide, ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(e) || LordGymController.ReadLordGym(e), !0))
+        r = (r.y7n = e, await Net_1.Net.CallAsync(24586, r));
+        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 24586), !1) : ((r = ModelManager_1.ModelManager.LordGymModel).CurrentChallengeLordGymId = e; r.IsCurrentChallengeFromGuide = r.LastChallengeEntryFromGuide, ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(e) || LordGymController.ReadLordGym(e), !0))
     }
     static async OpenLordGymEntrance(e; r = 0)
     {
@@ -100,7 +100,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
     {
         ModelManager_1.ModelManager.LordGymModel.ReadLordGym(e);
         var r = Protocol_1.Aki.Protocol.bss.create();
-        r.y7n = e, await Net_1.Net.CallAsync(16113, r)
+        r.y7n = e, await Net_1.Net.CallAsync(29647, r)
     }
     static GetLordGymGuideEntranceId(e)
     {
@@ -130,7 +130,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
         r = ModelManager_1.ModelManager.LordGymModel.EntryChallengeId;
         return !!r && ((e = await LordGymController.LordGymBeginRequest(r)) && (ModelManager_1.ModelManager.LordGymModel.LastChallengeLordEntranceId = r), e)
     }
-    static cQ0(e, r)
+    static OQ0(e, r)
     {
         var t = {
             ButtonTextId: "Text_GymReturnToLordGym1.0_Text",
@@ -154,7 +154,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
             }
         }] : [t]
     }
-    static dQ0(e, r, t)
+    static FQ0(e, r, t)
     {
         var e = e.E7_;
         i = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(e);
@@ -166,32 +166,32 @@ class LordGymController extends ControllerBase_1.ControllerBase
         switch (i.Version)
         {
             case 1:
-                return void(r && this.mQ0(n, t));
+                return void(r && this.NQ0(n, t));
             case 2:
-                return void(r && this.fQ0(n, t));
+                return void(r && this.HQ0(n, t));
             case 3:
-                return void this.pQ0(n, t);
+                return void this.$Q0(n, t);
             case 4:
-                this.vQ0(n, t)
+                this.WQ0(n, t)
         }
     }
-    static mQ0(e, r)
+    static NQ0(e, r)
     {
         UiManager_1.UiManager.OpenView("LordGymChallengeFailView", e)
     }
-    static fQ0(e, r)
+    static HQ0(e, r)
     {
         UiManager_1.UiManager.OpenView("LordGymChallengeFailView", e)
     }
-    static pQ0(e, r)
+    static $Q0(e, r)
     {
-        this.yQ0(e, r)
+        this.KQ0(e, r)
     }
-    static vQ0(e, r)
+    static WQ0(e, r)
     {
-        this.yQ0(e, r)
+        this.KQ0(e, r)
     }
-    static yQ0(e, r)
+    static KQ0(e, r)
     {
         var t = () =>
         {
@@ -199,11 +199,11 @@ class LordGymController extends ControllerBase_1.ControllerBase
         };
         r ? this.VDg = TimerSystem_1.FlowTimeTimerSystem.Delay(t, TIME_TO_REVIVE) : t()
     }
-    static SQ0(e, r, t)
+    static QQ0(e, r, t)
     {
         var i = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(r);
         const n = ModelManager_1.ModelManager.LordGymModel.GetNextGymId(r);
-        var r = this.MQ0(i.Version, t, n);
+        var r = this.XQ0(i.Version, t, n);
         o = [];
         for (const d of e.zxs)
         {
@@ -230,27 +230,27 @@ class LordGymController extends ControllerBase_1.ControllerBase
             IsBagFull: e.vlc
         })
     }
-    static MQ0(e, r, t)
+    static XQ0(e, r, t)
     {
         switch (e)
         {
             case 1:
-                return r ? this.EQ0(t) : this.IQ0();
+                return r ? this.YQ0(t) : this.zQ0();
             case 2:
-                return r ? this.TQ0(t) : this.RQ0(t);
+                return r ? this.JQ0(t) : this.ZQ0(t);
             case 3:
-                return this.LQ0(t);
+                return this.eX0(t);
             case 4:
-                return this.wQ0(t);
+                return this.tX0(t);
             default:
-                return this.IQ0()
+                return this.zQ0()
         }
     }
-    static EQ0(e)
+    static YQ0(e)
     {
-        return LordGymController.cQ0(e, LordGymDefine_1.FIRST_ENTRANCE_ID)
+        return LordGymController.OQ0(e, LordGymDefine_1.FIRST_ENTRANCE_ID)
     }
-    static IQ0()
+    static zQ0()
     {
         return [
         {
@@ -260,11 +260,11 @@ class LordGymController extends ControllerBase_1.ControllerBase
             IsClickedCloseView: !0
         }]
     }
-    static TQ0(e)
+    static JQ0(e)
     {
-        return LordGymController.cQ0(e, LordGymDefine_1.SECOND_ENTRANCE_ID)
+        return LordGymController.OQ0(e, LordGymDefine_1.SECOND_ENTRANCE_ID)
     }
-    static RQ0(e)
+    static ZQ0(e)
     {
         var r = {
             ButtonTextId: "Text_GymReturnToWorld_Text",
@@ -298,15 +298,15 @@ class LordGymController extends ControllerBase_1.ControllerBase
             }
         }]
     }
-    static LQ0(e)
+    static eX0(e)
     {
-        return LordGymController.bQ0(e, LordGymDefine_1.THIRD_ENTRANCE_ID, "ChanllengeBackToCockpit")
+        return LordGymController.iX0(e, LordGymDefine_1.THIRD_ENTRANCE_ID, "ChanllengeBackToCockpit")
     }
-    static wQ0(e)
+    static tX0(e)
     {
-        return LordGymController.bQ0(e, LordGymDefine_1.THIRD5_ENTRANCE_ID, "Text_GymReturnToLordGym3.5_Text")
+        return LordGymController.iX0(e, LordGymDefine_1.THIRD5_ENTRANCE_ID, "Text_GymReturnToLordGym3.5_Text")
     }
-    static bQ0(e, r, t)
+    static iX0(e, r, t)
     {
         t = {
             ButtonTextId: t,
@@ -343,7 +343,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
     static IsInEntranceEntity()
     {
         var e = ModelManager_1.ModelManager.LordGymModel.EntranceEntityId;
-        return !e || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit || (e.Entity?.GetComponent(134)?.IsInInteractRange ?? !1)
+        return !e || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit || (e.Entity?.GetComponent(136)?.IsInInteractRange ?? !1)
     }
     static CreateLordModelByEntranceId()
     {
@@ -461,9 +461,9 @@ LordGymController.PSi = e =>
 {
     ModelManager_1.ModelManager.LordGymModel.FirstUnLockLordGym = e.jxs
 };
-LordGymController.uQ0 = e =>
+LordGymController.qQ0 = e =>
 {
-    ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(e.g80)
+    ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(e.D80)
 };
 LordGymController.xSi = e =>
 {
@@ -471,6 +471,6 @@ LordGymController.xSi = e =>
     t = r.IsDeadInChallenge;
     i = (r.IsDeadInChallenge = !1, e.Jxs.y7n);
     n = (0 < i && r.LordGymRecord.set(i, e.Jxs), r.IsCurrentChallengeFromGuide);
-    r.IsCurrentChallengeFromGuide = !1, e.Mws ? _a.SQ0(e, i, n) : _a.dQ0(e, n, t)
+    r.IsCurrentChallengeFromGuide = !1, e.Mws ? _a.QQ0(e, i, n) : _a.FQ0(e, n, t)
 };
 //# sourceMappingURL=LordGymController.js.map

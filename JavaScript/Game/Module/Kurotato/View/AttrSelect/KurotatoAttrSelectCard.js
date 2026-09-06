@@ -19,14 +19,14 @@ class KurotatoAttrSelectCard extends GridProxyAbstract_1.GridProxyAbstract
         this.Pe = void 0;
         this.eVi = new KurotatoAttrSelectCardItem;
         this.qcC = void 0;
-        this._Sv = void 0;
+        this.lLv = void 0;
         this.GGt = () =>
         {
             this.qcC?.(this.Pe.SelectionId)
         };
-        this.uSv = (t, e) =>
+        this._Lv = (t, e) =>
         {
-            this._Sv?.(this.Pe.SelectionId, t, e)
+            this.lLv?.(this.Pe.SelectionId, t, e)
         }
     }
     OnRegisterComponent()
@@ -38,7 +38,7 @@ this.GGt]]
     async OnBeforeStartAsync()
     {
         await this.eVi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.eVi.SetAttrPreviewCb(this.uSv)
+        this.eVi.SetAttrPreviewCb(this._Lv)
     }
     SetFunctionCb(t)
     {
@@ -46,7 +46,7 @@ this.GGt]]
     }
     SetAttrPreviewCb(t)
     {
-        this._Sv = t
+        this.lLv = t
     }
     ClearAttrPreviewSelection()
     {
@@ -79,39 +79,39 @@ class KurotatoAttrSelectCardItem extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.NWe = void 0;
         this.Pe = void 0;
-        this._Sv = void 0;
-        this.cSv = t =>
+        this.lLv = void 0;
+        this.uLv = t =>
         {
-            Info_1.Info.IsInTouch() && (1 === t ? this._Sv?.(!0; this.dSv()) : this._Sv?.(!1, []))
+            Info_1.Info.IsInTouch() && (1 === t ? this.lLv?.(!0; this.cLv()) : this.lLv?.(!1, []))
         };
-        this.mSv = () =>
+        this.dLv = () =>
         {
-            Info_1.Info.IsInTouch() || this._Sv?.(!0; this.dSv())
+            Info_1.Info.IsInTouch() || this.lLv?.(!0; this.cLv())
         };
-        this.gSv = () =>
+        this.mLv = () =>
         {
-            Info_1.Info.IsInTouch() || this._Sv?.(!1, [])
+            Info_1.Info.IsInTouch() || this.lLv?.(!1, [])
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UITexture], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [11, UE.UIExtendToggle]];
         this.BtnBindInfo = [[11;
-this.cSv]]
+this.uLv]]
     }
     OnStart()
     {
         this.NWe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), () => new AttrListItem);
         var t = this.GetExtendToggle(11);
-        t?.OnPointEnterCallBack.Bind(this.mSv), t?.OnPointExitCallBack.Bind(this.gSv)
+        t?.OnPointEnterCallBack.Bind(this.dLv), t?.OnPointExitCallBack.Bind(this.mLv)
     }
     OnBeforeDestroy()
     {
-        this._Sv?.(!1, [])
+        this.lLv?.(!1, [])
     }
     SetAttrPreviewCb(t)
     {
-        this._Sv = t
+        this.lLv = t
     }
     ClearAttrPreviewSelection()
     {
@@ -131,7 +131,7 @@ this.cSv]]
     {
         return "UpgradeRecommend" === t[0] && (t = this.GetItem(7)) ? [t, t] : void 0
     }
-    dSv()
+    cLv()
     {
         var t;
         return this.Pe && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(this.Pe.ItemId)) ? KurotatoUtil_1.KurotatoUtil.GetItemAttrPreviewList(t.Effect).map(t => (

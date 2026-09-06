@@ -18,6 +18,8 @@ class InputLayer
     {
         return 0
     }
+    GetBpInputComp()
+    {}
     static GetSwallowCommand()
     {
         return InputLayer.SwallowCommand || (InputLayer.SwallowCommand = new UE.SInputCommand(11, 0, void 0)), InputLayer.SwallowCommand

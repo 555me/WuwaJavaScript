@@ -31,7 +31,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     }
     OnStart()
     {
-        return this.Stn = this.Entity.GetComponent(136), super.OnStart(), !0
+        return this.Stn = this.Entity.GetComponent(138), super.OnStart(), !0
     }
     InitFlowLogic(t)
     {
@@ -84,6 +84,6 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
         return this.FlowData?.TimberId
     }
 };
-NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], NpcFlowComponent);
+NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], NpcFlowComponent);
 exports.NpcFlowComponent = NpcFlowComponent;
 //# sourceMappingURL=NpcFlowComponent.js.map

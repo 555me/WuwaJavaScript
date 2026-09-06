@@ -14,26 +14,29 @@ class TsDecoratorCheckAiNoMove extends UE.BTDecorator_BlueprintBase
     {
         super(...arguments);
         this.CheckTime = 0;
+        this.ShouldIgnoreNoMoveTimeWhenSitting = !1;
         this.IsInitTsVariables = !1;
-        this.TsCheckTime = 0
+        this.TsCheckTime = 0;
+        this.TsResetConditionMask = 0
     }
     Constructor()
     {
         this.IsInitTsVariables = !1;
-        this.TsCheckTime = 0
+        this.TsCheckTime = 0;
+        this.TsResetConditionMask = 0
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckTime = this.CheckTime * TimeUtil_1.TimeUtil.InverseMillisecond)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckTime = this.CheckTime * TimeUtil_1.TimeUtil.InverseMillisecond; this.TsResetConditionMask = this.ShouldIgnoreNoMoveTimeWhenSitting ? 1 : 0)
     }
-    PerformConditionCheckAI(e, r)
+    PerformConditionCheckAI(e, t)
     {
-        var o = e.AiController;
-        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        var r = e.AiController;
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
         this.InitTsVariables();
-        e = o.CharActorComp;
-        return !!e?.Valid && (o = e.Entity.Id, ModelManager_1.ModelManager.IdlePerformModel?.CheckAiNoMoveTime(o; this.TsCheckTime) ?? !1)
+        e = r.CharActorComp;
+        return !!e?.Valid && (r = e.Entity.Id, ModelManager_1.ModelManager.IdlePerformModel?.CheckAiNoMoveTime(r; this.TsCheckTime; this.TsResetConditionMask) ?? !1)
     }
 }
 exports.default = TsDecoratorCheckAiNoMove;

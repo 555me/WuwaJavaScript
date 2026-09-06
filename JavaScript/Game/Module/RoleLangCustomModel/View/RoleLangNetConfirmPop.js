@@ -32,41 +32,41 @@ class RoleLangNetConfirmPop extends UiTickViewBase_1.UiTickViewBase
         {
             this.HaveStarted ? 3 === this.DownloadState ? this.FinishedCloseConfirmBox() : this.DownloadingConfirmBox() : this.BeforeCloseConfirmBox()
         };
-        this.mwv = () =>
+        this.bkv = () =>
         {
-            1 === this.DownloadState && this.gwv();
+            1 === this.DownloadState && this.Pkv();
             this.DeleteConfirmBox()
         };
-        this.gwv = () =>
+        this.Pkv = () =>
         {
             ModelManager_1.ModelManager.RoleLangCustomModel.PauseDownloadingList();
             this._Oe()
         };
-        this.fwv = () =>
+        this.Dkv = () =>
         {
-            this.Cwv() ? (ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloadingList(this.NoResourceInfo); this.DownloadState = 1; this.NeedTick = !0; this.Svt()) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory")
+            this.Akv() ? (ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloadingList(this.NoResourceInfo); this.DownloadState = 1; this.NeedTick = !0; this.Svt()) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory")
         };
-        this.pwv = () =>
+        this.Ukv = () =>
         {
-            this.Cwv() ? (ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloadingList(this.NoResourceInfo); this.DownloadState = 1; this.NeedTick = !0; this.HaveStarted = !0; this.Svt()) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory")
+            this.Akv() ? (ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloadingList(this.NoResourceInfo); this.DownloadState = 1; this.NeedTick = !0; this.HaveStarted = !0; this.Svt()) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory")
         };
-        this.vwv = () =>
+        this.xkv = () =>
         {
             this.HaveStarted ? 3 === this.DownloadState ? this.AfterDownloadKeepLocalConfirmBox() : this.ApplyLocalWhileDownloadingConfirmBox() : (ModelManager_1.ModelManager.RoleLangCustomModel.OnClickedConfirmClose(); this.CloseMe())
         };
-        this.ywv = () =>
+        this.Bkv = () =>
         {
-            0 === this.NoResourceInfo.length || 3 === this.DownloadState ? (ModelManager_1.ModelManager.RoleLangCustomModel.OnClickedConfirmConfirm(); this.CloseMe()) : this.Cwv() ? this.pwv() : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory")
+            0 === this.NoResourceInfo.length || 3 === this.DownloadState ? (ModelManager_1.ModelManager.RoleLangCustomModel.OnClickedConfirmConfirm(); this.CloseMe()) : this.Akv() ? this.Ukv() : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory")
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[3;
-this.mwv], [4;
-this.gwv], [5;
-this.fwv], [6;
-this.pwv]]
+this.bkv], [4;
+this.Pkv], [5;
+this.Dkv], [6;
+this.Ukv]]
     }
     OnStart()
     {
@@ -74,25 +74,25 @@ this.pwv]]
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.J2i);
         this.ChildPopView?.PopItem.SetMaskResponsibleState(!1);
         this.CancelBtn = new ButtonItem_1.ButtonItem(this.GetItem(10));
-        this.CancelBtn.SetFunction(this.vwv);
+        this.CancelBtn.SetFunction(this.xkv);
         this.CancelBtn.SetShowText("VoiceDIY_Button_KeepCurrent");
         this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(11));
-        this.ConfirmBtn.SetFunction(this.ywv);
+        this.ConfirmBtn.SetFunction(this.Bkv);
         this.Fq();
-        this.Swv()
+        this.kkv()
     }
     OnTick(i)
     {
-        this.NeedTick && (4 === this.DownloadState ? this._Oe() : (this._Oe(); this.Mwv()))
+        this.NeedTick && (4 === this.DownloadState ? this._Oe() : (this._Oe(); this.Gkv()))
     }
     Fq()
     {
-        this.NoResourceInfo = ModelManager_1.ModelManager.RoleLangCustomModel.CheckNoResourceInfo(), 0 < this.NoResourceInfo.length ? (this.GetItem(12)?.SetUIActive(!0); this.Ewv()) : (this.GetItem(12)?.SetUIActive(!1); this.GetItem(8)?.SetUIActive(!1))
+        this.NoResourceInfo = ModelManager_1.ModelManager.RoleLangCustomModel.CheckNoResourceInfo(), 0 < this.NoResourceInfo.length ? (this.GetItem(12)?.SetUIActive(!0); this.qkv()) : (this.GetItem(12)?.SetUIActive(!1); this.GetItem(8)?.SetUIActive(!1))
     }
-    Swv()
+    kkv()
     {
         var i = 0 < this.NoResourceInfo.length;
-        t = this.Cwv();
+        t = this.Akv();
         i ? (t || this._Oe(!1); this.Svt(!0)) : (this.ConfirmBtn.SetShowText("VoiceDIY_Button_ApplySyncPlan"); this.ConfirmBtn.SetEnableClick(!0))
     }
     Svt(i = !1)
@@ -133,7 +133,7 @@ this.pwv]]
                 this.ConfirmBtn.SetShowText(i)
         }
     }
-    Ewv()
+    qkv()
     {
         let i = 0n;
         var t = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager();
@@ -147,7 +147,7 @@ this.pwv]]
         this.TotalSizeTxt = (Number(this.TotalSize) / 1048576).toFixed(2);
         this.GetText(2)?.SetText(this.TotalSizeTxt + "MB")
     }
-    Mwv()
+    Gkv()
     {
         let i = 0n;
         var t = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager();
@@ -166,7 +166,7 @@ this.pwv]]
         {
             var t = this.DownloadState;
             e = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager();
-            if (this.Cwv())
+            if (this.Akv())
                 if (4 === t) this.DownloadState = this.HaveStarted ? 2 : 0;
                 else
                 {
@@ -182,7 +182,7 @@ this.pwv]]
             this.DownloadState !== t && (4 === this.DownloadState ? (ModelManager_1.ModelManager.RoleLangCustomModel.IsListDownloading() && ModelManager_1.ModelManager.RoleLangCustomModel.PauseDownloadingList(); this.NeedTick = !0) : this.NeedTick = 3 !== this.DownloadState, i) && this.Svt()
         }
     }
-    Cwv()
+    Akv()
     {
         let i = 0n;
         var t = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager();
@@ -252,8 +252,8 @@ this.pwv]]
             ModelManager_1.ModelManager.RoleLangCustomModel.DeletePackageList(this.NoResourceInfo);
             this.HaveStarted = !1;
             this.NeedTick = !1;
-            this.Cwv() ? (this.DownloadState = 0; this.Svt()) : this._Oe();
-            this.Mwv()
+            this.Akv() ? (this.DownloadState = 0; this.Svt()) : this._Oe();
+            this.Gkv()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
     }
     AfterDownloadKeepLocalConfirmBox()

@@ -9,6 +9,7 @@ Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 ButtonItem_1 = require("../../../Common/Button/ButtonItem");
@@ -28,7 +29,10 @@ class InfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ZGl = void 0;
         this.tWt = () =>
         {
-            InfrastructureController_1.InfrastructureController.OpenInfrastructureMainView()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                InfrastructureController_1.InfrastructureController.OpenInfrastructureMainView()
+            })
         };
         this.A5m = () =>
         {

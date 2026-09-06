@@ -21,7 +21,7 @@ ActivityFunctionalTypeA_1 = require("../Activity/ActivityContent/UniversalCompon
 FilterSortEntrance_1 = require("../Common/FilterSort/FilterSortEntrance");
 LevelSequencePlayer_1 = require("../Common/LevelSequencePlayer");
 TeamPlayerSelectionComponent_1 = require("../Common/TeamPlayerSelectionComponent");
-EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../Formation/FormationDefine");
 HonamiStoryUtil_1 = require("../HonamiStory/HonamiStoryUtil");
 HonamiStoryRoleInfoPanel_1 = require("../HonamiStory/View/Items/HonamiStoryRoleInfoPanel");
 RoleController_1 = require("../RoleUi/RoleController");
@@ -59,8 +59,11 @@ class TeamRoleSelectViewData extends UiPopViewData_1.UiPopViewData
         this.CanConfirmFunc = void 0;
         this.CanJoinTeam = void 0;
         this.OnRoleSelect = void 0;
+        this.OnModelLoadingAnchorChanged = void 0;
         this.GetCustomSkillShowData = void 0;
         this.DetailCallback = void 0;
+        this.OnDetailOpen = void 0;
+        this.OnDetailClose = void 0;
         this.ShowLockPanel = void 0;
         this.GetLockTextCallBack = void 0;
         this.GetDetailButtonVisible = void 0;
@@ -207,10 +210,10 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase
             }
             t && (this.Vlo = this.Pe.RoleList; this.Vlo.sort((i, t) => t.GetRoleConfig().Priority - i.GetRoleConfig().Priority); this.adi?.UpdateData(this.Pe.UseWay; this.Vlo))
         };
-        this.C4t = i =>
+        this.Siy = i =>
         {
             var t;
-            this.Pe?.EditBattleRoleSlotDataList && ((t = ModelManager_1.ModelManager.EditBattleTeamModel.GetRoleSlotData(this.Pe.Position)) && t.GetRoleData?.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId() || (this.Pe?.BackCallBack?.(), UiManager_1.UiManager.CloseView(this.Info.Name)); this.Pe?.SetOtherTeamSlotData(ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData); this.RefreshTeamItem(this.Pe?.EditBattleRoleSlotDataList))
+            this.Pe?.EditBattleRoleSlotDataList && ((t = ModelManager_1.ModelManager.BattleTeamModel.GetSlot(this.Pe.Position)) && t.RoleData?.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId() || (this.Pe?.BackCallBack?.(), UiManager_1.UiManager.CloseView(this.Info.Name)); this.Pe?.SetOtherTeamSlotData(ModelManager_1.ModelManager.BattleTeamModel.GetAllSlots()); this.RefreshTeamItem(this.Pe?.EditBattleRoleSlotDataList))
         };
         this.qAt = () =>
         {
@@ -277,7 +280,7 @@ this.Acl]]
         e = this.Pe?.FormationRoleList;
         s = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap);
         if (e)
-            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && !(i > e.length); i++)
+            for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT && !(i > e.length); i++)
             {
                 var h = e[i - 1];
                 for (const o of this.Vlo)
@@ -337,13 +340,13 @@ this.Acl]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData; this.C4t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBattleRoleSlot; this.Siy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f);
         var i = CommonParamById_1.configCommonParamById.GetFloatConfig("TermExplanationViewOffsetOnTeamView") ?? 0;
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(18), 1, 6, 1, void 0, void 0, [i, 0])
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData; this.C4t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(18))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBattleRoleSlot; this.Siy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(18))
     }
     zlo()
     {
@@ -366,7 +369,7 @@ this.Acl]]
             for (let i = 1; i <= SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; i++)
             {
                 var e = t[i - 1];
-                !e?.HasRole || e.GetRoleData.IsSelf || (this.Qlo.IsSet ? this.Xlo.IsSet || (this.Xlo.SetRoleId(e.GetRoleData.ConfigId); this.Xlo.SetTeamNumber(e.GetRoleData.OnlineIndex); this.Xlo.RefreshItem()) : (this.Qlo.SetRoleId(e.GetRoleData.ConfigId); this.Qlo.SetTeamNumber(e.GetRoleData.OnlineIndex); this.Qlo.RefreshItem()))
+                !e?.HasRole || e.RoleData.IsSelf || (this.Qlo.IsSet ? this.Xlo.IsSet || (this.Xlo.SetRoleId(e.RoleData.ConfigId); this.Xlo.SetTeamNumber(e.RoleData.OnlineIndex); this.Xlo.RefreshItem()) : (this.Qlo.SetRoleId(e.RoleData.ConfigId); this.Qlo.SetTeamNumber(e.RoleData.OnlineIndex); this.Qlo.RefreshItem()))
             }
             this.Qlo.SetActive(this.Qlo.IsSet);
             this.Xlo.SetActive(this.Xlo.IsSet)
@@ -400,9 +403,9 @@ this.Acl]]
         var i = this.CurSelectRole.GetDataId();
         if (ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(i))
         {
-            if (UiManager_1.UiManager.IsViewOpen("EditBattleTeamView") || UiManager_1.UiManager.IsViewHide("EditBattleTeamView"))
+            if (UiManager_1.UiManager.IsViewOpen("BattleTeam2DView") || UiManager_1.UiManager.IsViewHide("BattleTeam2DView"))
             {
-                var t = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig?.InstSubType;
+                var t = ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig()?.InstSubType;
                 if (void 0 !== t && ModelManager_1.ModelManager.RoleModel.IsInHideSkillBranchInstSubTypeList(t)) return this.oBC?.SetUiActive(!1), void this.GetItem(31).SetUIActive(!1)
             }
             this.oBC?.SetUiActive(!0);

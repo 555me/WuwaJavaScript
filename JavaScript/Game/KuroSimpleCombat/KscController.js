@@ -82,14 +82,14 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     {
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(20556, KuroSimpleCombatController.GKu), Net_1.Net.Register(19278, KuroSimpleCombatController.qSd), Net_1.Net.Register(26256, KuroSimpleCombatController.wId), Net_1.Net.Register(18720, KuroSimpleCombatController.Atp), Net_1.Net.Register(16664, KuroSimpleCombatController.SimpleCombatBeginNotify), Net_1.Net.Register(19703, KuroSimpleCombatController.SimpleCombatEndNotify), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(17893, KuroSimpleCombatController.GKu), Net_1.Net.Register(22102, KuroSimpleCombatController.qSd), Net_1.Net.Register(26830, KuroSimpleCombatController.wId), Net_1.Net.Register(16764, KuroSimpleCombatController.Atp), Net_1.Net.Register(27378, KuroSimpleCombatController.SimpleCombatBeginNotify), Net_1.Net.Register(27894, KuroSimpleCombatController.SimpleCombatEndNotify), !0
     }
     static OnClear()
     {
         for (const t of this.DSd.values()) t.Clear();
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(20556), Net_1.Net.UnRegister(19278), Net_1.Net.UnRegister(18720), Net_1.Net.UnRegister(16664), Net_1.Net.UnRegister(19703);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(17893), Net_1.Net.UnRegister(22102), Net_1.Net.UnRegister(16764), Net_1.Net.UnRegister(27378), Net_1.Net.UnRegister(27894);
         this.StopKscHeadStateManager();
-        this.Rev(), !0
+        this.arv(), !0
     }
     static OnLeaveLevel()
     {
@@ -97,50 +97,50 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     }
     static OnPreload()
     {
-        return this.Lev(3, "OnPreload");
+        return this.hrv(3, "OnPreload");
         this.CurSubController?.OnPreload() ?? void 0
     }
-    static Lev(t, e)
+    static hrv(t, e)
     {
-        this.wev.push(t)
+        this.lrv.push(t)
     }
-    static Rev()
+    static arv()
     {
-        this.wev = []
+        this.lrv = []
     }
-    static bev(t)
+    static _rv(t)
     {
-        return this.wev.includes(t)
+        return this.lrv.includes(t)
     }
-    static Pev(t)
+    static urv(t)
     {
         for (const e of this.DSd.values())
             if (e.IsTargetMap(t)) return e
     }
-    static Aev(t)
+    static crv(t)
     {
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon?.InstSubType;
-        e = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && e ? this.Pev(e) : void 0;
+        e = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && e ? this.urv(e) : void 0;
         return e ? this.CurSubController = e : this.CurSubController
     }
-    static Uev(t)
+    static drv(t)
     {
-        t = this.Aev(t);
+        t = this.crv(t);
         return !!t && (t.InitMap(); this.ECd = !0)
     }
-    static Dev(t)
+    static mrv(t)
     {
         return !!this.CurSubController && (this.CurSubController.MapLoaded(); this.ICd = !0)
     }
-    static xev(t)
+    static grv(t)
     {
         return !!this.CurSubController && (this.CurSubController.WorldDone(); this.ResumeTick(), !0)
     }
-    static async Bev(t, e)
+    static async frv(t, e)
     {
         if (!e || this.CurSubController === e)
         {
-            if (this.bev(1) && this.Uev(t + ":CatchUpInitMap"); this.bev(2) && this.Dev(t + ":CatchUpMapLoaded"); this.bev(3))
+            if (this._rv(1) && this.drv(t + ":CatchUpInitMap"); this._rv(2) && this.mrv(t + ":CatchUpMapLoaded"); this._rv(3))
             {
                 var o = this.CurSubController?.OnPreload();
                 if (o)
@@ -149,17 +149,17 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
                     if (await o[1].Promise || KscLog_1.KscLog.Warn("Common", 86, KscEnv_1.KscEnv.KscWorld, "KSC打开玩法后补跑Preload失败", ["source", t], ["name", r]), e && this.CurSubController !== e) return
                 }
             }
-            this.bev(4) && this.xev(t + ":CatchUpWorldDone")
+            this._rv(4) && this.grv(t + ":CatchUpWorldDone")
         }
     }
-    static kev(t)
+    static Crv(t)
     {
-        0 !== this.wev.length && this.Bev(t; this.CurSubController)
+        0 !== this.lrv.length && this.frv(t; this.CurSubController)
     }
     static _q0(t)
     {
         var e;
-        this.CurSubController || (e = this.DSd.get(t)) && (KscLog_1.KscLog.Info("Common", 86, void 0, "打开KSCWorld", ["gamePlayType", t]); this.CurSubController = e; this.kev("OpenWorldByGameplayType"))
+        this.CurSubController || (e = this.DSd.get(t)) && (KscLog_1.KscLog.Info("Common", 86, void 0, "打开KSCWorld", ["gamePlayType", t]); this.CurSubController = e; this.Crv("OpenWorldByGameplayType"))
     }
     static uq0(t)
     {
@@ -278,7 +278,7 @@ t.GetName()])
     static _Wu(e)
     {
         var t = Protocol_1.Aki.Protocol.Cwu.create();
-        t.pWc = e, Net_1.Net.Call(18729, t; t =>
+        t.pWc = e, Net_1.Net.Call(25559, t; t =>
         {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
@@ -338,7 +338,7 @@ t.GetName()])
         n = {};
         n[3] = e, n[2] = o;
         s.vGd = n, i[t] = s;
-        r.yGd = i, Net_1.Net.Send(23739, r)
+        r.yGd = i, Net_1.Net.Send(29113, r)
     }
     static SetDebugOn(t)
     {
@@ -412,23 +412,23 @@ KuroSimpleCombatController.CurSubController = void 0;
 KuroSimpleCombatController.vbd = (0, puerts_1.$ref)(UE.NewArray(UE.KSC_MiniMapContext));
 KuroSimpleCombatController.ECd = !1;
 KuroSimpleCombatController.ICd = !1;
-KuroSimpleCombatController.wev = [];
+KuroSimpleCombatController.lrv = [];
 KuroSimpleCombatController.tl0 = new Map;
 KuroSimpleCombatController.dYc = () =>
 {
-    _a.Lev(1, "OnSetGameModeDataDone"), _a.Uev("OnSetGameModeDataDone")
+    _a.hrv(1, "OnSetGameModeDataDone"), _a.drv("OnSetGameModeDataDone")
 };
 KuroSimpleCombatController.k2a = () =>
 {
-    _a.Lev(2, "AfterLoadMap"), _a.Dev("AfterLoadMap")
+    _a.hrv(2, "AfterLoadMap"), _a.mrv("AfterLoadMap")
 };
 KuroSimpleCombatController.nye = () =>
 {
-    _a.Lev(4, "WorldDoneAndCloseLoading"), _a.xev("WorldDoneAndCloseLoading")
+    _a.hrv(4, "WorldDoneAndCloseLoading"), _a.grv("WorldDoneAndCloseLoading")
 };
 KuroSimpleCombatController.mYc = () =>
 {
-    _a.ICd && (_a.ICd = !1, _a.CurSubModel?.EntityProcessMgr.CancelAllTask(), _a.tl0.clear(), _a.CurSubController?.WorldReset()), _a.ECd && (_a.ECd = !1, _a.CurSubController?.ClearMap()), _a.Rev(), (0, puerts_1.$unref)(_a.vbd).Empty();
+    _a.ICd && (_a.ICd = !1, _a.CurSubModel?.EntityProcessMgr.CancelAllTask(), _a.tl0.clear(), _a.CurSubController?.WorldReset()), _a.ECd && (_a.ECd = !1, _a.CurSubController?.ClearMap()), _a.arv(), (0, puerts_1.$unref)(_a.vbd).Empty();
     _a.CurSubController = void 0, _a.PauseTick()
 };
 KuroSimpleCombatController.Qod = new KscData_1.KscRemoveContext;

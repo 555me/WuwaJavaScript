@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.PlotNextPageComponent = exports.PlotZoomComponent = exports.PlotMoveRightComponent = exports.PlotMoveForwardComponent = void 0;
-const StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+const Info_1 = require("../../../../Core/Common/Info");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 InputEnums_1 = require("../../../Input/InputEnums");
@@ -93,7 +94,8 @@ class PlotNextPageComponent extends HotKeyComponent_1.HotKeyComponent
         this.Y5a = e =>
         {
             var t = this.Nxo?.IsListenerActive() ?? !1;
-            this.SetVisibleMode(2, t && e)
+            this.SetVisibleMode(2, t && e);
+            this.sKy()
         }
     }
     OnAddEventListener()
@@ -111,7 +113,15 @@ class PlotNextPageComponent extends HotKeyComponent_1.HotKeyComponent
     OnRefreshSelfHotKeyState(e)
     {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t); this.Nxo = e; t = this.Nxo?.IsListenerActive() ?? !1; e = ModelManager_1.ModelManager.PlotModel?.CanClick ?? !1; this.SetVisibleMode(2, t && e))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t); this.Nxo = e; t = this.Nxo?.IsListenerActive() ?? !1; e = ModelManager_1.ModelManager.PlotModel?.CanClick ?? !1; this.SetVisibleMode(2, t && e); this.sKy())
+    }
+    sKy()
+    {
+        var e = ModelManager_1.ModelManager.PlotModel?.IsNewSubtitleStyleActive() ?? !1;
+        t = this.GetHotKeyConfig().ApplicableType;
+        let n = !1;
+        3 === t || 6 === t ? n = Info_1.Info.IsInKeyBoard() : 4 === t ? n = Info_1.Info.IsInGamepad() : 5 === t && (n = Info_1.Info.IsInKeyBoard() || Info_1.Info.IsInGamepad());
+        this.RootItem?.SetAlpha(e || n ? 0 : 1)
     }
 }
 exports.PlotNextPageComponent = PlotNextPageComponent;

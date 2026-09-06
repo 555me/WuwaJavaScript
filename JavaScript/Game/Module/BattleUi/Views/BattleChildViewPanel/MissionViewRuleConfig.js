@@ -34,7 +34,7 @@ class DefaultTrackingRule extends(exports.TrackingDisplayRuleBase = TrackingDisp
                 var a = r.Id;
                 a = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(a);
                 if (!a || a.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid) return;
-                o = a.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && !a.GetBlackBoard().IsTrackBoundToParent || 1 === e ? 1 : 0;
+                o = a.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && a.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall && !a.GetBlackBoard().IsTrackBoundToParent || 1 === e ? 1 : 0;
                 break;
             case 1:
                 o = 1

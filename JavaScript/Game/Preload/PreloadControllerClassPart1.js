@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.FeatureRestrictionTemplate = exports.ComboTeachingController = exports.SkillMessageController = exports.RoleSceneInteractController = exports.CombatMessageController = exports.ChatController = exports.ChannelController = exports.CdKeyInputController = exports.CalabashController = exports.BuffItemControl = exports.BlackScreenFadeController = exports.BlackScreenController = exports.BattleUiSetController = exports.BattleUiDataControl = exports.BattleUiControl = exports.SkillCdController = exports.BattleScoreController = exports.GameAudioController = exports.AreaController = exports.ApplicationController = exports.AntiCheatController = exports.AnimController = exports.AndroidBackController = exports.AdviceController = exports.AdventureGuideController = exports.AchievementController = exports.FormationDataController = exports.FormationAttributeController = exports.UnopenedAreaController = exports.TurntableControlController = exports.SundialControlController = exports.LevelGamePlayController = exports.GuaranteeController = exports.CipherController = exports.LevelAimLineController = exports.KuroSdkController = exports.KuroPushController = exports.InputSettingsController = exports.InputController = exports.CrashCollectionController = exports.CameraController = exports.TestModuleBridge = exports.AiModelController = exports.GameBudgetInterfaceController = exports.ControllerBase = void 0;
+exports.FeatureRestrictionTemplate = exports.ComboTimelineReplayController = exports.ComboTeachingController = exports.SkillMessageController = exports.RoleSceneInteractController = exports.CombatMessageController = exports.ChatController = exports.ChannelController = exports.CdKeyInputController = exports.CalabashController = exports.BuffItemControl = exports.BlackScreenFadeController = exports.BlackScreenController = exports.BattleUiSetController = exports.BattleUiDataControl = exports.BattleUiControl = exports.SkillCdController = exports.BattleScoreController = exports.GameAudioController = exports.AreaController = exports.ApplicationController = exports.AntiCheatController = exports.AnimController = exports.AndroidBackController = exports.AdviceController = exports.AdventureGuideController = exports.AchievementController = exports.FormationDataController = exports.FormationAttributeController = exports.UnopenedAreaController = exports.TurntableControlController = exports.SundialControlController = exports.LevelGamePlayController = exports.GuaranteeController = exports.CipherController = exports.LevelAimLineController = exports.KuroSdkController = exports.KuroPushController = exports.InputSettingsController = exports.InputController = exports.CrashCollectionController = exports.CameraController = exports.TestModuleBridge = exports.AiModelController = exports.GameBudgetInterfaceController = exports.ControllerBase = void 0;
 var ControllerBase_1 = require("../../Core/Framework/ControllerBase");
 GameBudgetInterfaceController_1 = (Object.defineProperty(exports, "ControllerBase",
 {
@@ -349,12 +349,20 @@ ComboTeachingController_1 = (Object.defineProperty(exports, "SkillMessageControl
         return SkillMessageController_1.SkillMessageController
     }
 }), require("../Module/ComboTeach/ComboTeachingController"));
-FeatureRestrictionTemplate_1 = (Object.defineProperty(exports, "ComboTeachingController",
+ComboTimelineReplayController_1 = (Object.defineProperty(exports, "ComboTeachingController",
 {
     enumerable: !0,
     get: function ()
     {
         return ComboTeachingController_1.ComboTeachingController
+    }
+}), require("../Module/ComboTimeline/ComboTimelineReplayController"));
+FeatureRestrictionTemplate_1 = (Object.defineProperty(exports, "ComboTimelineReplayController",
+{
+    enumerable: !0,
+    get: function ()
+    {
+        return ComboTimelineReplayController_1.ComboTimelineReplayController
     }
 }), require("../Module/Common/FeatureRestrictionTemplate"));
 Object.defineProperty(exports, "FeatureRestrictionTemplate",

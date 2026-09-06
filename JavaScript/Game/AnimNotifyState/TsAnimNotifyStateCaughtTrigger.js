@@ -20,7 +20,7 @@ class TsAnimNotifyStateCaughtTrigger extends TsAnimNotifyStateBase_1.default
     {
         var s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent.Entity) && (e = t.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex); s = t.GetComponent(45), !!(t = t.GetComponent(58))) && (t.SetCaughtTriggerAnsInfo(e), t.BeginCaughtTrigger(this.CaughtIds, s?.CurrentSkill?.SkillId ?? 0), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent.Entity) && (e = t.GetComponent(230)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex); s = t.GetComponent(45), !!(t = t.GetComponent(58))) && (t.SetCaughtTriggerAnsInfo(e), t.BeginCaughtTrigger(this.CaughtIds, s?.CurrentSkill?.SkillId ?? 0), !0)
     }
     K2_NotifyEnd(t, e)
     {

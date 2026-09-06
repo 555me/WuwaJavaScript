@@ -56,7 +56,7 @@ class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase
         {
             UiManager_1.UiManager.OpenView("MotorcycleDiyImportPresetView")
         };
-        this.cEv = e =>
+        this.Vbv = e =>
         {
             UiManager_1.UiManager.OpenView("MotorcycleScenePopupView")
         }
@@ -68,7 +68,7 @@ class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase
 this.tSf], [2;
 this.Zw0], [11;
 this.iSf], [15;
-this.cEv]]
+this.Vbv]]
     }
     async OnBeforeStartAsync()
     {

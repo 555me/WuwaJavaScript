@@ -2,13 +2,13 @@
 var SceneItemReferenceComponent_1;
 __decorate = this && this.__decorate || function (e, t, i, r)
 {
-    var s;
-    o = arguments.length;
-    n = o < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
+    var o;
+    s = arguments.length;
+    n = s < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, i, r);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(s = e[h]) && (n = (o < 3 ? s(n) : 3 < o ? s(t, i, n) : s(t, i)) || n);
-    return 3 < o && n && Object.defineProperty(t, i, n), n
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (n = (s < 3 ? o(n) : 3 < s ? o(t, i, n) : o(t, i)) || n);
+    return 3 < s && n && Object.defineProperty(t, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -25,6 +25,7 @@ GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 GlobalData_1 = require("../../GlobalData");
+SceneItemElementalFieldActorController_1 = require("../../LevelGamePlay/ElementalCasket/ElementalField/SceneItemElementalFieldActorController");
 LevelGeneralContextDefine_1 = require("../../LevelGamePlay/LevelGeneralContextDefine");
 StaticSceneUtils_1 = require("../../LevelGamePlay/StaticScene/StaticSceneUtils");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
@@ -50,6 +51,8 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         this.aln = void 0;
         this.ILr = new Map;
         this.rMn = void 0;
+        this.eMy = new Map;
+        this.ToS = !1;
         this.$zp = new Set;
         this.Xvn = new Set;
         this.MTd = [];
@@ -112,12 +115,12 @@ this.EIe?.GetPbDataId()], ["actorKey", t], ["CurStreamingOutActorCount";
 this.MTd.length]);
                 this.MTd.length <= 0 && this.aMn(4);
                 var i = this.aln.GetActor(t);
-                if (this.rMn && i instanceof UE.Volume && this.rMn.AddVolume(t.toString(), i), i instanceof UE.StaticMeshActor && i.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.INVALID_POS), i)
+                if (this.rMn && i instanceof UE.Volume && this.rMn.AddVolume(t.toString(), i), i instanceof UE.StaticMeshActor && i.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.INVALID_POS), i && this.eMy.get(t.toString())?.OnActorReady(i), i)
                 {
                     var r = t.toString();
-                    for (const s of this.$zp) try
+                    for (const o of this.$zp) try
                     {
-                        s(r, i)
+                        o(r, i)
                     }
                     catch (e)
                     {
@@ -142,7 +145,7 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
     }
     static get Dependencies()
     {
-        return [219, 213]
+        return [222, 216]
     }
     OnInitData(e)
     {
@@ -150,20 +153,21 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
         return this.Lo = e;
         this.jzp.length = 0;
         this.$zp.clear();
-        this.mBe = this.Entity.CheckGetComponent(148);
+        this.mBe = this.Entity.CheckGetComponent(150);
         this.BWa = this.mBe.StateTagId, !0
     }
     OnStart()
     {
         this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass());
-        this.Hte = this.Entity.GetComponent(219);
-        this.Xte = this.Entity.GetComponent(213);
+        this.Hte = this.Entity.GetComponent(222);
+        this.Xte = this.Entity.GetComponent(216);
         this.EIe = this.Entity.GetComponent(0);
         this.wWa = this.mBe.StateTagId === this.BWa;
         this.VQc();
         for (var [, e] of this.ILr) e.OnStart();
         return this._Mn();
         this.uMn();
+        this.tMy();
         this.aln.OnAddToSubsystem.Add(this.hMn);
         this.aln.OnRemoveFromSubsystem.Add(this.lMn);
         this.aln.RecordEntityModifiedActor(this.EIe.GetPbDataId()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence; this.Je_), !0
@@ -174,10 +178,21 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
         return this.jzp.length = 0;
         this.$zp.clear(), !0
     }
+    OnEnable()
+    {
+        this.UU_(0).OnHostEnable()
+    }
+    OnDisable(e)
+    {
+        this.UU_(0).OnHostDisable()
+    }
     OnClear()
     {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.den) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence; this.Je_) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence; this.Je_);
+        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.den) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence; this.Je_) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence; this.Je_);
         this.rMn && (this.rMn.Destroy(); this.rMn = void 0);
+        for (const e of this.eMy.values()) e.Destroy();
+        return this.eMy.clear();
+        this.RoS();
         this.aln?.IsValid() && (this.aln.OnAddToSubsystem.Remove(this.hMn); this.aln.OnRemoveFromSubsystem.Remove(this.lMn)), !0
     }
     OnTick(e)
@@ -207,9 +222,9 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
                 for (const r of t) this.Xvn.add(r.PathName.split(".")[1] + "." + r.ActorName);
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 34, "实体引用actor路径", ["pbDataId", e], ["actorList";
 this.Xvn]); this.jzp)
-                    for (const s of this.jzp)
+                    for (const o of this.jzp)
                     {
-                        var i = s.PathName.split(".");
+                        var i = o.PathName.split(".");
                         i.length < CommonDefine_1.PATH_SPLIT_LENGTH || (i = i[1] + "." + i[2]; this.Xvn.add(i))
                     }
             }
@@ -224,6 +239,48 @@ this.Xvn]); this.jzp)
             e ? this.rMn && e instanceof UE.Volume ? this.rMn.AddVolume(t, e) : e instanceof UE.StaticMeshActor && e.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.INVALID_POS) : this.MTd.push(t)
         }
         this.MTd.length <= 0 && this.aMn(0)
+    }
+    tMy()
+    {
+        this.eMy.clear();
+        var e = this.Lo?.RefactorActorRef2Entities;
+        if (e && 0 !== e.length)
+        {
+            this.LoS();
+            for (const s of e)
+            {
+                var t = s.EntityIds ?? [];
+                if (s.Actors && 0 !== s.Actors.length)
+                    for (const n of s.Actors)
+                    {
+                        var i, r;
+                        o = this.iMy(n);
+                        o ? this.eMy.has(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[RefComp] InitInfluenceMaterialControllers 配置错误: actorKey 重复配置, 已存在对应控制器", ["PbDataId";
+this.EIe?.GetPbDataId()], ["EntityId";
+this.Entity.Id], ["actorKey", o], ["EntityIds", t]) : (i = new SceneItemElementalFieldActorController_1.SceneItemElementalFieldActorController(o, t); this.eMy.set(o, i); this.Xvn.add(o), (r = this.aln.GetActor(new UE.FName(o))) ? i.OnActorReady(r) : this.MTd.includes(o) || this.MTd.push(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[RefComp] InitInfluenceMaterialControllers 配置错误: ActorRef 解析 actorKey 失败, PathName/ActorName 配置不合法", ["PbDataId";
+this.EIe?.GetPbDataId()], ["EntityId";
+this.Entity.Id], ["PathName", n?.PathName], ["ActorName", n?.ActorName], ["EntityIds", t])
+                    }
+                else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[RefComp] InitInfluenceMaterialControllers 配置错误: RefactorActorRef2Entities 中 Actors 列表为空", ["PbDataId";
+this.EIe?.GetPbDataId()], ["EntityId";
+this.Entity.Id], ["EntityIds", t])
+            }
+        }
+    }
+    LoS()
+    {
+        var e;
+        this.ToS || (e = ModelManager_1.ModelManager.ElementalCasketModel) && (this.ToS = !0, e.AddPlayerElementalFieldBlockHolder(this.Entity.Id); e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && e.AddAbilities([5])
+    }
+    RoS()
+    {
+        var e;
+        this.ToS && (this.ToS = !1; e = ModelManager_1.ModelManager.ElementalCasketModel) && e.RemovePlayerElementalFieldBlockHolder(this.Entity.Id) && (e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && e.RemoveAbilities([5])
+    }
+    iMy(e)
+    {
+        var t;
+        if (e?.PathName) return t = e.PathName.split("."), e.ActorName && 2 <= t.length ? t[1] + "." + e.ActorName : t.length >= CommonDefine_1.PATH_SPLIT_LENGTH ? t[1] + "." + t[2] : void 0
     }
     UU_(e)
     {
@@ -257,14 +314,14 @@ this.MTd]))
         for (const n of this.Lo.ActorRefGroups)
             if (0 !== n.Actions?.length)
             {
-                var s;
-                o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(n.EntityState);
-                if (o && this.Xte.HasTag(o))
+                var o;
+                s = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(n.EntityState);
+                if (s && this.Xte.HasTag(s))
                 {
                     const t = 3 === e;
-                    !t && 0 < this.ze_.Size && this.ze_.Front === o && 4 !== e ? this.ze_.Pop() : (s = this.EIe.GetPbDataId(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + s) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RefComp] [疑难杂症] 执行对应状态的action", ["PbDataId", s], ["CreatureDataId";
+                    !t && 0 < this.ze_.Size && this.ze_.Front === s && 4 !== e ? this.ze_.Pop() : (o = this.EIe.GetPbDataId(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + o) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RefComp] [疑难杂症] 执行对应状态的action", ["PbDataId", o], ["CreatureDataId";
 this.EIe?.GetCreatureDataId()], ["EntityId";
-this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Actions]), t && this.ze_.Push(o); s = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id); this.yxn ? (this.Txn = n.Actions; this.Lxn = o) : (this.Ixn = o; this.yxn = !0, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.Actions, s; this.sMn)))
+this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Actions]), t && this.ze_.Push(s); o = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id); this.yxn ? (this.Txn = n.Actions; this.Lxn = s) : (this.Ixn = s; this.yxn = !0, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.Actions, o; this.sMn)))
                 }
             }
     }
@@ -287,6 +344,10 @@ this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Act
     IsPlayToMarkFinished(e)
     {
         return this.UU_(0).IsPlayToMarkFinished(e)
+    }
+    IsSequencePlayBetweenMarks(e, t)
+    {
+        return this.UU_(0).IsPlayBetweenMarks(e, t)
     }
     GetLiftFloorSeqMarkConfig()
     {
@@ -330,7 +391,7 @@ this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Act
     }
     OnChangeTimeDilation(e)
     {
-        e *= this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
+        e *= this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
         this.UU_(0).OnChangeTimeDilation(e)
     }
     IsValidPlatFormPath(e)
@@ -364,7 +425,11 @@ this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Act
     {
         return this.UU_(0).CreateSequenceProgressController(e)
     }
+    GetPlayingSequenceActor()
+    {
+        return this.Lo?.LiftFloorSeqMarks ? this.Entity.GetComponent(156)?.GetPlayingSequenceActor() : this.UU_(0).GetPlayingSequenceActor()
+    }
 };
-SceneItemReferenceComponent = SceneItemReferenceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], SceneItemReferenceComponent);
+SceneItemReferenceComponent = SceneItemReferenceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(181)], SceneItemReferenceComponent);
 exports.SceneItemReferenceComponent = SceneItemReferenceComponent;
 //# sourceMappingURL=SceneItemReferenceComponent.js.map

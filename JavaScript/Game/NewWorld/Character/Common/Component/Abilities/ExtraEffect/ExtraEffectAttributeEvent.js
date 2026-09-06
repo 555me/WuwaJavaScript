@@ -31,6 +31,7 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect
         this.QQo = void 0;
         this.Q7g = !1;
         this.jht = !1;
+        this.mfy = new Map;
         this.$Qo = new Array;
         this.YQo = 0;
         this._yo = (t, e, i) =>
@@ -60,7 +61,7 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect
     OnCreated()
     {
         var t = this.JQo();
-        t ? (this.QQo = t.GetComponent(187); this.KQo.IsPerTenThousand && void 0 === this.KQo.MaxAttributeId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "Buff额外效果6 监听属性变化到特定区间，基于相对最大值的万分比，但是监听的属性没有对应的最大值属性，该效果无效", ["buff Id";
+        t ? (this.QQo = t.GetComponent(190); this.KQo.IsPerTenThousand && void 0 === this.KQo.MaxAttributeId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "Buff额外效果6 监听属性变化到特定区间，基于相对最大值的万分比，但是监听的属性没有对应的最大值属性，该效果无效", ["buff Id";
 this.BuffId], ["属性Id";
 this.KQo.ListenAttributeId]) : (t = this.QQo.GetCurrentValue(this.KQo.ListenAttributeId); this._yo(this.KQo.ListenAttributeId, t, t); this.QQo.AddListener(this.KQo.ListenAttributeId; this._yo, "ExtraEffectAttributeEvent"))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "Invalid listen target when add extra effect attribute event", ["handle";
 this.ActiveHandleId], ["instigator id";
@@ -72,7 +73,13 @@ this.YQo])
     }
     OnRemoved()
     {
-        this.QQo?.RemoveListener(this.KQo.ListenAttributeId; this._yo)
+        if (this.QQo?.RemoveListener(this.KQo.ListenAttributeId; this._yo); 3 === this.GoalType && 0 < this.mfy.size)
+        {
+            var t, e;
+            i = this.OwnerEntity?.CheckGetComponent(225);
+            for ([t, e] of this.mfy) i?.TagContainer.UpdateExactTag(2, t, -e);
+            this.mfy.clear()
+        }
     }
     CheckExecutable()
     {
@@ -158,11 +165,15 @@ this.YQo])
     {
         var e = this.GetEffectTarget();
         if (this.CheckExecutable() && e)
-            for (const s of this.Ids)
+        {
+            var i = t ? 1 : -1;
+            for (const h of this.Ids)
             {
-                var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s);
-                (this.OwnerEntity?.CheckGetComponent(222))?.TagContainer.UpdateExactTag(2, i, t ? 1 : -1)
+                var s = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(h);
+                r = ((this.OwnerEntity?.CheckGetComponent(225))?.TagContainer.UpdateExactTag(2, s, i), (this.mfy.get(s) ?? 0) + i);
+                r <= 0 ? this.mfy.delete(s) : this.mfy.set(s, r)
             }
+        }
     }
 }
 exports.AttributeEventEffects = AttributeEventEffects;
@@ -192,7 +203,7 @@ this.BuffId])
             var t = Array.from(this.ZHg.keys()).map(t => t.Id);
             for (const a of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !0))
             {
-                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(a)?.Entity?.CheckGetComponent(187);
+                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(a)?.Entity?.CheckGetComponent(190);
                 if (e)
                 {
                     const f = e.Entity;
@@ -207,7 +218,7 @@ this.BuffId])
             for (const o of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !1))
             {
                 var s, r;
-                h = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(187);
+                h = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(190);
                 h && (s = h.Entity, (r = this.ZHg.get(s)) && h.RemoveListener(this.xul, r); this.ZHg.delete(s))
             }
         }
@@ -236,8 +247,8 @@ this.xul]));
     {
         if (!this.Bul || this.Pul !== CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None)
         {
-            var t = this.ExactOwnerEntity.CheckGetComponent(227);
-            for (const i of t?.GetTargetComponents(187) ?? [])
+            var t = this.ExactOwnerEntity.CheckGetComponent(230);
+            for (const i of t?.GetTargetComponents(190) ?? [])
             {
                 const s = i.Entity;
                 var e = (t, e, i) =>
@@ -252,8 +263,8 @@ this.xul]));
     }
     OnRemoved()
     {
-        var t = this.ExactOwnerEntity.CheckGetComponent(227);
-        for (const h of t?.GetTargetComponents(187) ?? [])
+        var t = this.ExactOwnerEntity.CheckGetComponent(230);
+        for (const h of t?.GetTargetComponents(190) ?? [])
         {
             var e = h.Entity;
             i = this.ZHg.get(e);
@@ -264,7 +275,7 @@ this.xul]));
             CombatLog_1.CombatLog.Error("Buff", t?.Entity, "额外效果AttributeConvert有遗留的监听未释放");
             for (var [s, r] of this.ZHg)
             {
-                s = s.CheckGetComponent(187);
+                s = s.CheckGetComponent(190);
                 s && s.RemoveListener(this.xul, r)
             }
         }
@@ -272,7 +283,7 @@ this.xul]));
     }
     OnExecute(e, i)
     {
-        e = e?.GetComponent(187);
+        e = e?.GetComponent(190);
         if (e)
         {
             let t = this.qul ? Math.abs(i) : i;

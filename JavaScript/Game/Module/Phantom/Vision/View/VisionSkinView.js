@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.VisionSkinView = void 0;
 const UE = require("ue");
-MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
@@ -31,19 +30,13 @@ class VisionSkinView extends UiViewBase_1.UiViewBase
         this.jJs = 0;
         this.$ji = void 0;
         this.Yji = void 0;
-        this.Jji = !1;
         this.tHi = void 0;
         this.zji = void 0;
         this.Zji = 0;
-        this.eWi = () =>
-        {
-            this.Jji = !this.Jji;
-            this.GetItem(2).SetUIActive(this.Jji)
-        };
         this.tWi = () =>
         {
             var i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(this.Xji);
-            ControllerHolder_1.ControllerHolder.PhantomBattleController.PhantomSkinChangeRequest(this.aji, 0 < i?.ParentMonsterId ? this.Xji : 0; this.Jji);
+            ControllerHolder_1.ControllerHolder.PhantomBattleController.PhantomSkinChangeRequest(this.aji, 0 < i?.ParentMonsterId ? this.Xji : 0, !0);
             this.EHi()
         };
         this.Awe = () =>
@@ -91,15 +84,15 @@ class VisionSkinView extends UiViewBase_1.UiViewBase
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UILoopScrollViewComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIButtonComponent]];
-        this.BtnBindInfo = [[1;
-this.eWi], [4;
+        this.BtnBindInfo = [[4;
 this.tWi], [9;
 this.iWi]]
     }
     OnStart()
     {
-        this.Jji = !1;
+        this.GetButton(1)?.RootUIComp.SetUIActive(!1);
         this.GetItem(2).SetUIActive(!1);
+        this.GetText(3)?.SetUIActive(!1);
         this.tHi = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.Awe);
@@ -111,9 +104,8 @@ this.iWi]]
     Iwg(i)
     {
         this.aji = i;
-        var t;
-        i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.aji);
-        i && (this.V1i = i.GetConfig()?.MonsterId; this.Zji = i.SkinId; t = i.GetSkinConfig().MonsterName; i = i.GetConfig().MonsterName; i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "ChangeDefaultVisionSkinText", i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t))
+        var i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.aji);
+        i && (this.V1i = i.GetConfig()?.MonsterId; this.Zji = i.SkinId; i = i.GetSkinConfig().MonsterName, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i))
     }
     Twg(i)
     {

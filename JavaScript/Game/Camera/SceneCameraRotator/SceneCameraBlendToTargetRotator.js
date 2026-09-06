@@ -14,7 +14,7 @@ class SceneCameraBlendToTargetRotator extends SceneCameraRotatorBase_1.SceneCame
     constructor()
     {
         super(...arguments);
-        this.Pav = void 0;
+        this.b_v = void 0;
         this.hFp = Quat_1.Quat.Create();
         this.lFp = Quat_1.Quat.Create();
         this.aFp = 0;
@@ -37,7 +37,7 @@ class SceneCameraBlendToTargetRotator extends SceneCameraRotatorBase_1.SceneCame
     }
     ApplyRotationLimit()
     {
-        this.IsNormalGravity && this.Pav && (this.WorkingQuat.Rotator(this.WorkingRotator); this.ApplyRotatorInputLimits(this.Pav; this.StartRotator); this.WorkingRotator.Quaternion(this.WorkingQuat))
+        this.IsNormalGravity && this.b_v && (this.WorkingQuat.Rotator(this.WorkingRotator); this.ApplyRotatorInputLimits(this.b_v; this.StartRotator); this.WorkingRotator.Quaternion(this.WorkingQuat))
     }
     ApplyRotationToCameraActor()
     {
@@ -47,7 +47,7 @@ class SceneCameraBlendToTargetRotator extends SceneCameraRotatorBase_1.SceneCame
     {
         var h = e.Camera;
         if (!h?.IsValid()) return !1;
-        if (this.PrepareFrame(e, t, 0); this.ScratchVector1.DeepCopy(i); this.ScratchVector2.DeepCopy(h.D_K2_GetActorLocation()); this.ScratchVector1.SubtractionEqual(this.ScratchVector2), MathUtils_1.MathUtils.IsNearlyZero(this.ScratchVector1.SizeSquared())) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "尝试让相机看向一个与相机位置重合的点，危险操作已被阻止", ["targetPosition", i], ["cameraLocation";
+        if (this.PrepareFrame(e, t, 0); this.ScratchVector1.DeepCopy(i); this.ScratchVector2.DeepCopy(h.D_K2_GetActorLocation()); this.ScratchVector1.SubtractionEqual(this.ScratchVector2), MathUtils_1.MathUtils.IsNearlyZero(this.ScratchVector1.SizeSquared())) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "尝试让相机看向一个与相机位置重合的点，危险操作已被阻止", ["targetPosition", i], ["cameraLocation";
 this.ScratchVector2]), !1;
         if (MathUtils_1.MathUtils.LookRotationForwardFirst(this.ScratchVector1; this.GravityUp; this.WorkingQuat), !this.IsNormalGravity)
         {
@@ -63,7 +63,7 @@ this.ScratchVector2]), !1;
         return this.lFp.DeepCopy(this.WorkingQuat);
         this.ScratchRotator.DeepCopy(h.K2_GetActorRotation());
         this.ScratchRotator.Quaternion(this.hFp);
-        this.IsNormalGravity && e.CanAcceptInput && e.FixInputData ? (this.WorkingQuat.DeepCopy(this.lFp); this.WorkingQuat.Rotator(this.WorkingRotator); this.ApplyRotatorInputLimits(e.FixInputData; this.StartRotator); this.WorkingRotator.Quaternion(this.lFp); this.Pav = new SceneCameraDisplayComponent_1.SceneFixInputData; this.Pav.DeepCopy(e.FixInputData)) : this.Pav = void 0;
+        this.IsNormalGravity && e.CanAcceptInput && e.FixInputData ? (this.WorkingQuat.DeepCopy(this.lFp); this.WorkingQuat.Rotator(this.WorkingRotator); this.ApplyRotatorInputLimits(e.FixInputData; this.StartRotator); this.WorkingRotator.Quaternion(this.lFp); this.b_v = new SceneCameraDisplayComponent_1.SceneFixInputData; this.b_v.DeepCopy(e.FixInputData)) : this.b_v = void 0;
         this.aFp = s;
         this.sFp = 0, !(this.EDr = !1)
     }

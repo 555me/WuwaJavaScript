@@ -21,7 +21,7 @@ class FightPhotographView extends PhotographView_1.PhotographView
         super(...arguments);
         this.mzd = !1;
         this.fzd = !1;
-        this.Zkv = 0;
+        this.k7v = 0;
         this.PPd = () =>
         {
             this.mzd = !0
@@ -43,17 +43,17 @@ class FightPhotographView extends PhotographView_1.PhotographView
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.Zkv = Date.now(), ModelManager_1.ModelManager.RenderModuleModel?.EnableForceTickCharRenderShell("FightPhotographView OnAfterShow"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "pause");
+        this.k7v = Date.now(), ModelManager_1.ModelManager.RenderModuleModel?.EnableForceTickCharRenderShell("FightPhotographView OnAfterShow"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "pause");
         this.NDc()
     }
     OnAfterHide()
     {
         super.OnAfterHide();
-        this.e2v()
+        this.G7v()
     }
-    e2v()
+    G7v()
     {
-        0 < this.Zkv && (ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.AddColorAdjustDuration(Date.now() - this.Zkv); this.Zkv = 0)
+        0 < this.k7v && (ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.AddColorAdjustDuration(Date.now() - this.k7v); this.k7v = 0)
     }
     OnAddEventListener()
     {
@@ -70,18 +70,18 @@ class FightPhotographView extends PhotographView_1.PhotographView
     }
     OnBeforeDestroy()
     {
-        this.e2v(), ModelManager_1.ModelManager.RenderModuleModel?.DisableForceTickCharRenderShell("FightPhotographView OnBeforeDestroy"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none");
+        this.G7v(), ModelManager_1.ModelManager.RenderModuleModel?.DisableForceTickCharRenderShell("FightPhotographView OnBeforeDestroy"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none");
         this.VDc(), ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(3, 0, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DLSS.EnableFixDof 0"), super.OnBeforeDestroy()
     }
     NDc()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(222)) && !e.HasTag(-561064175) && e.AddTag(-561064175)
+        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(225)) && !e.HasTag(-561064175) && e.AddTag(-561064175)
     }
     VDc()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(222)) && e.HasTag(-561064175) && e.RemoveTag(-561064175)
+        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(225)) && e.HasTag(-561064175) && e.RemoveTag(-561064175)
     }
 }
 exports.FightPhotographView = FightPhotographView;

@@ -24,7 +24,7 @@ let MotorcycleAnimationComponent = class MotorcycleAnimationComponent extends Ve
         return super.OnStart();
         this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.VehicleAnimationComponent.CameraPosition) ? this.CameraPositionOffset.FromUeVector(this.Mesh.GetRefBoneComponentPosition(this.Mesh.GetSocketBoneName(VehicleAnimationComponent_1.VehicleAnimationComponent.CameraPosition))) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01) && this.CameraPositionOffset.FromUeVector(this.Mesh.GetRefBoneComponentPosition(this.Mesh.GetSocketBoneName(VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01)));
         this.Mesh.bUpdateChildTransInDelayComplete = !0;
-        this.Entity.GetComponent(129)?.StartForceDisableAnimDelay(1), !0
+        this.Entity.GetComponent(131)?.StartForceDisableAnimDelay(1), !0
     }
     GetCameraPosition(t; e = FNameUtil_1.FNameUtil.EMPTY)
     {
@@ -44,6 +44,6 @@ let MotorcycleAnimationComponent = class MotorcycleAnimationComponent extends Ve
         else t.DeepCopy(this.Mesh.D_GetSocketLocation(e))
     }
 };
-MotorcycleAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(278)], MotorcycleAnimationComponent);
+MotorcycleAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(281)], MotorcycleAnimationComponent);
 exports.MotorcycleAnimationComponent = MotorcycleAnimationComponent;
 //# sourceMappingURL=MotorcycleAnimationComponent.js.map

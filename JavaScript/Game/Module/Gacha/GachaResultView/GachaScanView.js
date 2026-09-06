@@ -79,7 +79,7 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         this.mKt = 190;
         this.dKt = 190;
         this.CKt = !1;
-        this.$90 = !1;
+        this.aH0 = !1;
         this.gKt = void 0;
         this.C4_ = !1;
         this.NHu = 0;
@@ -134,9 +134,9 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         {
             this.$be && "GachaStart" === e && this.GetHorizontalLayout(6).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()).Play(""; this.$be.GetDisplayCount())
         };
-        this.mJ0 = e =>
+        this.qev = e =>
         {
-            "Show" === e && this.$90 && (this.CKt = !0)
+            "Show" === e && this.aH0 && (this.CKt = !0)
         }
     }
     fKt()
@@ -349,8 +349,8 @@ this.pKt]]
                 this.CKt = !0
             }); a = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnPause.Add(() =>
             {
-                this.$90 || (this.$90 = !0; this.SPe?.Play())
-            }); this.$90 = !1; r = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(r, 0, "A", 2, 0)));
+                this.aH0 || (this.aH0 = !0; this.SPe?.Play())
+            }); this.aH0 = !1; r = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(r, 0, "A", 2, 0)));
             this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
             let i = 120;
             switch (s)
@@ -485,7 +485,7 @@ this.pKt]]
         this._Kt ? (this.CurIndex = -1; e = this.AKt(); this.CurIndex = 0 < e ? e : 0) : this.CurIndex = 0;
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(6));
         this.ZWt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.ZWt.BindSequenceCloseEvent(this.mJ0);
+        this.ZWt.BindSequenceCloseEvent(this.qev);
         this.mKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaRoleBeforeEndFrame") ?? this.mKt;
         this.dKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaWeaponBeforeEndFrame") ?? this.dKt;
         this.Refresh()

@@ -26,11 +26,11 @@ class DollGrabFloatCountDownView extends UiTickViewBase_1.UiTickViewBase
         {
             this.Cce = ControllerHolder_1.ControllerHolder.DollGrabMachineController.RemainingTime / 1e3
         };
-        this.L30 = () =>
+        this.b30 = () =>
         {
             this.Gjr = !0
         };
-        this.w30 = () =>
+        this.P30 = () =>
         {
             this.Gjr = !1
         }
@@ -42,11 +42,11 @@ class DollGrabFloatCountDownView extends UiTickViewBase_1.UiTickViewBase
     OnBeforeShow()
     {
         this.Cce = ControllerHolder_1.ControllerHolder.DollGrabMachineController.RemainingTime / 1e3;
-        this.RootItem?.SetAnchorOffsetY(this.RootItem.GetAnchorOffsetY() + 50), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.dD0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachinePause; this.L30), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineResume; this.w30)
+        this.RootItem?.SetAnchorOffsetY(this.RootItem.GetAnchorOffsetY() + 50), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.dD0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachinePause; this.b30), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineResume; this.P30)
     }
     OnBeforeHide()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.dD0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachinePause; this.L30), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineResume; this.w30)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.dD0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachinePause; this.b30), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineResume; this.P30)
     }
     OnTick(e)
     {

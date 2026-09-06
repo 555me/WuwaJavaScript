@@ -35,7 +35,7 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase
         this.TeamScrollView = void 0;
         this.wH1 = void 0;
         this.BossHandBookButtonItem = void 0;
-        this.s3v = void 0;
+        this.gfy = void 0;
         this.gXg = (e, t) =>
         {
             this.BossScrollView?.SelectGridProxy(e)
@@ -107,7 +107,7 @@ this.vXg]]
         t = new WheelTowerTitleItem_1.WheelTowerTitleItem;
         i = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode;
         t = (e.push(t.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), i)); this.wH1 = new ButtonItem_1.ButtonItem; this.wH1.SetFunction(this.xMo), e.push(this.wH1.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())); this.yXg());
-        t = (e.push(this.TeamScrollView.RefreshByDataAsync(t, !0)); this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, e.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(23).RootUIComp.GetOwner())); this.s3v = new ShareBtnItem_1.ShareBtnItem, e.push(this.s3v.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())), await Promise.all(e); this._rm(); this.GetItem(24)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetItem(25)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetSprite(7));
+        t = (e.push(this.TeamScrollView.RefreshByDataAsync(t, !0)); this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, e.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(23).RootUIComp.GetOwner())); this.gfy = new ShareBtnItem_1.ShareBtnItem, e.push(this.gfy.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())), await Promise.all(e); this._rm(); this.GetItem(24)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetItem(25)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetSprite(7));
         e = (t?.SetChangeColor(i, t.changeColor); this.GetSprite(26)?.SetUIActive(i); this.GetSprite(27)?.SetUIActive(!i); this.GetTexture(28));
         e?.SetChangeColor(i, e.changeColor), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ReadRedDot()
     }
@@ -124,10 +124,10 @@ this.vXg]]
             for (; e.length < NORMAL_MODE_TEAM_MAX_NUM;) e.push(void 0);
         return e
     }
-    a3v()
+    ffy()
     {
         var e;
-        this.s3v && (e = 0 !== ModelManager_1.ModelManager.WheelTowerModel.GetTotalScore() && ModelManager_1.ModelManager.WheelTowerModel.EndlessMode; this.s3v?.SetUiActive(e), e) && (this.s3v.SetShareActionId(11); this.s3v.SetClickCallBack(() =>
+        this.gfy && (e = 0 !== ModelManager_1.ModelManager.WheelTowerModel.GetTotalScore() && ModelManager_1.ModelManager.WheelTowerModel.EndlessMode; this.gfy?.SetUiActive(e), e) && (this.gfy.SetShareActionId(11); this.gfy.SetClickCallBack(() =>
         {
             UiManager_1.UiManager.OpenView("PhotoSaveView",
             {
@@ -153,7 +153,7 @@ this.vXg]]
             this.TeamScrollView?.SelectGridProxy(t);
             var e = this.TeamScrollView.GetItemByIndex(t);
             this.TeamScrollView?.LateScrollTo(e)
-        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_RoundSelect_ScoreTitle", t + 1); e = r.GetRoundTotalScore(t); this.GetText(4)?.SetText(e.toString()); i = r.GetTotalScoreLevel(e), [i, r] = (this.qSC(i); r.GetScoreRange(e)); this.GetText(6)?.SetText(r.toString()); e = (e - i) / (r - i); this.GetSprite(7)?.SetFillAmount(e); this.cof(t); this.ZGe(t); this.a3v())
+        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_RoundSelect_ScoreTitle", t + 1); e = r.GetRoundTotalScore(t); this.GetText(4)?.SetText(e.toString()); i = r.GetTotalScoreLevel(e), [i, r] = (this.qSC(i); r.GetScoreRange(e)); this.GetText(6)?.SetText(r.toString()); e = (e - i) / (r - i); this.GetSprite(7)?.SetFillAmount(e); this.cof(t); this.ZGe(t); this.ffy())
     }
     qSC(e)
     {

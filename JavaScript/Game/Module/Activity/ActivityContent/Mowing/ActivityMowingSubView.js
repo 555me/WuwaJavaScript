@@ -12,6 +12,7 @@ CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallIte
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 WorldMapController_1 = require("../../../WorldMap/WorldMapController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityFunctionalArea_1 = require("../UniversalComponents/Functional/ActivityFunctionalArea");
 class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -32,12 +33,15 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.U2e = () =>
         {
-            var i;
-            this.D2e.GetPreGuideQuestFinishState() ? (i = {
-                MarkId: CommonParamById_1.configCommonParamById.GetIntConfig("MowingMark"),
-                MarkType: CommonParamById_1.configCommonParamById.GetIntConfig("MowingMarkType"),
-                OpenFogId: 0
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, i); this.D2e.ReadNewInstance()) : UiManager_1.UiManager.OpenView("QuestView"; this.D2e.GetUnFinishPreGuideQuestId())
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.D2e.GetPreGuideQuestFinishState() ? (i = {
+                    MarkId: CommonParamById_1.configCommonParamById.GetIntConfig("MowingMark"),
+                    MarkType: CommonParamById_1.configCommonParamById.GetIntConfig("MowingMarkType"),
+                    OpenFogId: 0
+                }, WorldMapController_1.WorldMapController.OpenView(2, !1, i); this.D2e.ReadNewInstance()) : UiManager_1.UiManager.OpenView("QuestView"; this.D2e.GetUnFinishPreGuideQuestId())
+            })
         }
     }
     OnRegisterComponent()
@@ -75,13 +79,13 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     P2e()
     {
         var i = this.D2e.IsNewInstanceOpen();
-        e = this.D2e.GetPreGuideQuestFinishState();
-        i && e && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_Newlevelunlock"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))
+        t = this.D2e.GetPreGuideQuestFinishState();
+        i && t && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_Newlevelunlock"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))
     }
     OnTimer(i)
     {
-        var [e, t] = this.GetTimeVisibleAndRemainTime();
-        this.GetText(10).SetUIActive(e), e && this.GetText(10).SetText(t)
+        var [t, e] = this.GetTimeVisibleAndRemainTime();
+        this.GetText(10).SetUIActive(t), t && this.GetText(10).SetText(e)
     }
     T2e()
     {
@@ -105,8 +109,8 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     {
         var i = this.D2e.IsHaveRewardToGet();
         i = (this.ANe.SetRewardRedDotVisible(i); this.D2e.IsNewInstanceOpen());
-        e = this.D2e.GetPreGuideQuestFinishState();
-        this.ANe.FunctionButton.SetRedDotVisible(e && i)
+        t = this.D2e.GetPreGuideQuestFinishState();
+        this.ANe.FunctionButton.SetRedDotVisible(t && i)
     }
 }
 exports.ActivityMowingSubView = ActivityMowingSubView;

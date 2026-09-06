@@ -18,6 +18,7 @@ SequenceQteHandleBase_1 = require("./SequenceQteHandleBase");
 SequenceQteLongPress_1 = require("./SequenceQteLongPress");
 SequenceQteSelectOption_1 = require("./SequenceQteSelectOption");
 QTE_REASON = "QTE";
+eventSpineAnimTag = new UE.FName("EventSpineAnim");
 class SequenceQteManager
 {
     constructor()
@@ -28,11 +29,11 @@ class SequenceQteManager
         this.PendingOptionResult = new Map;
         this.jcd = 0;
         this.Wcd = new Queue_1.Queue;
-        this.cny = new Queue_1.Queue;
-        this.lCy = new Set;
+        this.MPy = new Queue_1.Queue;
+        this.G$y = new Set;
         this.J_ = e =>
         {
-            if (this._Cy(); this.dny(), 0 < this.utd.size)
+            if (this.q$y(); this.EPy(), 0 < this.utd.size)
                 for (var [, t] of this.utd) t.OnTick(e);
             for (; !this.Wcd.Empty;)
             {
@@ -52,24 +53,24 @@ class SequenceQteManager
         if (ControllerHolder_1.ControllerHolder.PlotController.RemoveAfterTick(this.jcd), 0 < this.utd.size)
             for (var [e, t] of this.utd) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 强制清理", ["QteId", e]), t.ForceStopSequenceQte();
         this.utd.clear();
-        this.uCy();
-        this._Cy();
+        this.O$y();
+        this.q$y();
         this.PendingOptionResult.clear();
-        this.cny.Clear();
+        this.MPy.Clear();
         this.Wcd.Clear();
         this.QteManager = void 0
     }
     EnqueueQteStart(e)
     {
-        this.cny.Push(
+        this.MPy.Push(
         {
             Type: 0,
-            Data: this.mny(e)
+            Data: this.IPy(e)
         })
     }
     EnqueueQteAnimEnd(e)
     {
-        this.cny.Push(
+        this.MPy.Push(
         {
             Type: 1,
             QteId: e
@@ -77,9 +78,9 @@ class SequenceQteManager
     }
     EnqueueQteRelease(e)
     {
-        this.lCy.add(e)
+        this.G$y.add(e)
     }
-    mny(e)
+    IPy(e)
     {
         var t = !e.IsTriggerType;
         let o = void 0;
@@ -95,10 +96,10 @@ class SequenceQteManager
             AttachActor: e.AttachActor,
             SpineInfo: SequenceQteHandleBase_1.QteSpineInfoProxy.CreateQteSpineInfo(e.SpineInfo),
             IsUpdateWithProgress: e.IsUpdateWithProgress,
-            SubQteParams: this.gny(e.SubQteParams)
+            SubQteParams: this.TPy(e.SubQteParams)
         }
     }
-    gny(t)
+    TPy(t)
     {
         if (t && !(t.Num() <= 0))
         {
@@ -111,7 +112,7 @@ class SequenceQteManager
             return o
         }
     }
-    fny(e)
+    RPy(e)
     {
         if (0 < this.utd.size)
         {
@@ -119,9 +120,38 @@ class SequenceQteManager
             this.utd.clear()
         }
         const t = this.CreateQte(e.QteId, e.SubtitleId, e.IsProgress, e.IsGroupQte, e.StartFrame, e.EndFrame, e.AttachActor, e.SpineInfo, e.SubQteParams, e.IsUpdateWithProgress);
-        t ? (this.utd.set(e.QteId, t), t.OnBegin(), ModelManager_1.ModelManager.SequenceModel.IsPlaying && (t.IsProgressQte ? ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.PauseOnNextFrame() : ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence(QTE_REASON)); this.ctd = 2, ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!1, !0, SequenceQteManager.$a0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 开始", ["QteId", e.QteId])) : (this.QteManager?.FinishQte(e.QteId), Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", e.QteId]))
+        t ? (t.SetEventSpineComponents(this.xRS()); this.utd.set(e.QteId, t), t.OnBegin(), ModelManager_1.ModelManager.SequenceModel.IsPlaying && (t.IsProgressQte ? ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.PauseOnNextFrame() : ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence(QTE_REASON)); this.ctd = 2, ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!1, !0, SequenceQteManager.$a0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 开始", ["QteId", e.QteId])) : (this.QteManager?.FinishQte(e.QteId), Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", e.QteId]))
     }
-    Cny(e)
+    xRS()
+    {
+        var t = [];
+        o = new Set;
+        let n = 0;
+        i = 0;
+        var r = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.GetBindingByTag(eventSpineAnimTag, !0);
+        if (r && 0 !== r.Num())
+        {
+            for (let e = 0; e < r.Num(); e++)
+            {
+                var a = r.Get(e);
+                if (a?.IsA(UE.Actor.StaticClass()) && ObjectUtils_1.ObjectUtils.IsValid(a))
+                {
+                    var l = a.K2_GetComponentsByClass(UE.SpineSkeletonAnimationComponent.StaticClass());
+                    0 === l.Num() && i++;
+                    for (let e = 0; e < l.Num(); e++)
+                    {
+                        var s = l.Get(e);
+                        s?.IsA(UE.SpineSkeletonAnimationComponent.StaticClass()) && ObjectUtils_1.ObjectUtils.IsValid(s) && (o.has(s = s) || (o.add(s), t.push(s)))
+                    }
+                }
+                else n++
+            }
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] 获取EventSpineAnim组件", ["Count", t.length], ["InvalidBindingCount", n], ["ActorWithoutSpineCount", i])
+        }
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] 未找到EventSpineAnim绑定对象");
+        return t
+    }
+    wPy(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Qte 动画结束回调", ["QteId", e]);
         e = this.utd.get(e);
@@ -139,29 +169,29 @@ class SequenceQteManager
         o = this.utd.get(e);
         o && (ModelManager_1.ModelManager.SequenceModel.IsPlaying && (o.IsProgressQte ? ((t = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer)?.CleanPauseOnFrame(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), t?.Play(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")) : (this.FinishSequenceAnim(e), ControllerHolder_1.ControllerHolder.SequenceController.ResumeSequence(QTE_REASON))), o.OnFinish(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence][PlotQte] Sequence Qte 完成", ["QteId", e]), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!0, !0, SequenceQteManager.$a0); this.utd.delete(e))
     }
-    uCy()
+    O$y()
     {
-        for (; 0 < this.cny.Size;)
+        for (; 0 < this.MPy.Size;)
         {
-            var e = this.cny.Pop();
-            0 === e?.Type && this.lCy.add(e.Data.QteId)
+            var e = this.MPy.Pop();
+            0 === e?.Type && this.G$y.add(e.Data.QteId)
         }
     }
-    _Cy()
+    q$y()
     {
         var e = this.QteManager;
         if (ObjectUtils_1.ObjectUtils.IsValid(e))
-            for (const t of this.lCy) Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][PlotQte] 尝试释放未接管的原生Qte", ["QteId", t]), e.FinishQte(t);
-        this.lCy.clear()
+            for (const t of this.G$y) Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][PlotQte] 尝试释放未接管的原生Qte", ["QteId", t]), e.FinishQte(t);
+        this.G$y.clear()
     }
-    dny()
+    EPy()
     {
-        let e = this.cny.Size;
+        let e = this.MPy.Size;
         for (; 0 < e;)
         {
             e--;
-            var t = this.cny.Pop();
-            t && (0 === t.Type ? this.fny(t.Data) : this.Cny(t.QteId))
+            var t = this.MPy.Pop();
+            t && (0 === t.Type ? this.RPy(t.Data) : this.wPy(t.QteId))
         }
     }
     ForwardSequenceAnim(e, t, o)

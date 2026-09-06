@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EEntityAoiGroupType = exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = exports.ENTITY_RESETPOINT_BP_TYPE = exports.ENTITY_RESETAREA_BP_TYPE = exports.EHideGroupObjectType = exports.EMonsterDeathEffectEndRule = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = exports.npcEntityType = void 0;
+exports.EEntityAoiGroupType = exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = exports.ENTITY_RESETPOINT_BP_TYPE = exports.ENTITY_RESETAREA_BP_TYPE = exports.EHideGroupObjectType = exports.EMonsterDeathEffectEndRule = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.isWpEntity = exports.isTransientEntity = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = exports.npcEntityType = void 0;
 const IComponent_1 = require("./IComponent");
 IUtil_1 = require("./IUtil");
-monsterComponents = (exports.npcEntityType = new Set(["Npc", "Npc2", "NpcMonster", "PasserbyNpc", "RewardNpc", "SimpleNPc", "TuanziNpc", "VehicleNpc"]); exports.entityDetailsUe5 = {
+monsterComponents = (exports.npcEntityType = new Set(["Npc", "Npc2", "NpcMonster", "PasserbyNpc", "RewardNpc", "SimpleNPc", "TuanziNpc", "VehicleNpc", "ElementalNpc"]); exports.entityDetailsUe5 = {
     Player:
     {
         Category: "",
@@ -510,6 +510,26 @@ exports.entityDetailsAki = {
         EntityType: "PasserbyNpc",
         Components: ["BaseInfoComponent", "ModelComponent"]
     },
+    ElementalNpc:
+    {
+        Category: "怪物&生物&NPC类",
+        Owner: 16,
+        Status: "可使用",
+        Description: "受匣子属性影响的Npc(目前仅支持火匣)",
+        EntityLogic: "Npc",
+        EntityType: "受匣子属性影响的Npc(ElementalNpc)",
+        Components: ["BaseInfoComponent", "ModelComponent", "InteractComponent", "AiComponent", "LevelAiComponent", "NpcPerformComponent", "EntityVisibleComponent", "BubbleComponent", "VarComponent", "ElementalEffectComponent"]
+    },
+    StreamingSourcePoint:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "开发中",
+        Description: "",
+        EntityType: "流式源实体(StreamingSourcePoint)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent"]
+    },
     Monster:
     {
         Category: "怪物&生物&NPC类",
@@ -802,6 +822,18 @@ exports.entityDetailsAki = {
         EntityType: "定点钩锁(HookLockPoint)",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "HookLockPoint", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"],
         DefaultDisabledComponents: ["SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+    },
+    RoleMotionInteractPoint:
+    {
+        Category: "场景交互物类",
+        Owner: 4,
+        Status: "开发中",
+        Description: `
+该类型的实体被视作角色运动状态交互点，角色进入范围后进入对应运动状态（如抓握花瓣），激活动作模块并推进机制流程。
+- 通过RoleMotionInteractComponent组件设置运动交互类型与抓握行为。`,
+        EntityLogic: "Item",
+        EntityType: "角色运动交互点(RoleMotionInteractPoint)",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RoleMotionInteractComponent"]
     },
     KiteHook:
     {
@@ -1436,7 +1468,8 @@ exports.entityDetailsAki = {
         Description: "在打击机关的基础上新增变量控制 VarComponent",
         EntityType: "带变量控制的打击机关(TargetGearWithVariable)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "ConditionListenerComponent", "VarComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneActorRefComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "ConditionListenerComponent", "VarComponent"],
+        DefaultDisabledComponents: ["SceneActorRefComponent"]
     },
     TargetGearWithLevelPrefabPerform:
     {
@@ -1447,6 +1480,16 @@ exports.entityDetailsAki = {
         EntityType: "带运行时预制体改变的打击机关(TargetGearWithLevelPrefabPerform)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "LevelPrefabPerformComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "SceneBulletComponent", "SceneItemAttributeComponent"]
+    },
+    TargetGearWithConditionListener:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "可使用",
+        Description: "带条件监听的打击机关",
+        EntityType: "带条件监听的打击机关(TargetGearWithConditionListener)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "ConditionListenerComponent", "ClientConditionListenerComponent"]
     },
     TargetGearPro:
     {
@@ -1769,6 +1812,17 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "AttachTargetComponent"]
     },
+    FollowDecorationChair:
+    {
+        Category: "跟随交互物椅子",
+        Owner: 4,
+        Status: "可使用",
+        Description: "跟随玩家的装饰物椅子，可以交互坐上去",
+        EntityType: "跟随装饰物椅子(FollowDecorationChair)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "FollowDecorationComponent", "ProceduralMaterialComponent"],
+        DefaultDisabledComponents: ["ProceduralMaterialComponent"]
+    },
     Rotator:
     {
         Category: "",
@@ -2089,7 +2143,8 @@ exports.entityDetailsAki = {
 该类型的实体通过[AiAlertNotifyComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-DmwHditesoTb1gxZ9TTcG3i8nge)组件实现潜行玩法中的敌人警戒值计算。`,
         EntityType: "Ai警戒通知器(AiAlertNotifier)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "TriggerComponent", "RangeComponent", "AiAlertNotifyComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TriggerComponent", "RangeComponent", "AiAlertNotifyComponent", "ConditionListenerComponent"],
+        DefaultDisabledComponents: ["EntityStateComponent", "ConditionListenerComponent"]
     },
     MonsterGachaItem:
     {
@@ -2559,8 +2614,8 @@ exports.entityDetailsAki = {
         Description: "",
         EntityLogic: "Item",
         EntityType: "监控摄像头(Monitor)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "RotatorComponent2", "MonitorComponent", "SceneItemAttributeComponent", "ProceduralVisualComponent"],
-        DefaultDisabledComponents: ["ProceduralVisualComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "RotatorComponent2", "MonitorComponent", "SceneItemAttributeComponent", "ProceduralVisualComponent", "NearbyTrackingComponent"],
+        DefaultDisabledComponents: ["ProceduralVisualComponent", "NearbyTrackingComponent"]
     },
     WaterCollection:
     {
@@ -3241,7 +3296,8 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "匣子能力响应复合机关(ElementalResponseComposite)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "TargetGearComponent", "HitComponent", "DestructibleItem", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "TargetGearComponent", "HitComponent", "ConditionListenerComponent", "DestructibleItem", "SceneActorRefComponent", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"],
+        DefaultDisabledComponents: ["SceneActorRefComponent"]
     },
     ElementalResponseActorEntity:
     {
@@ -3251,7 +3307,7 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "匣子能力响应Actor机关(ElementalResponseActorEntity)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "ElementalEffectComponent", "PathDrivenActorSpawnerComponent", "TargetGearComponent", "HitComponent", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "ElementalEffectComponent", "PathDrivenActorSpawnerComponent", "TargetGearComponent", "HitComponent", "AttachTargetComponent", "ExploreSkillInteractGroupComponent"]
     },
     FireBoxLamp:
     {
@@ -3261,7 +3317,8 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "火匣灯笼(FireBoxLamp)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "LevelPrefabPerformComponent", "SceneItemMovementComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "LevelPrefabPerformComponent", "SceneItemMovementComponent", "AttachTargetComponent"],
+        DefaultDisabledComponents: ["AttachTargetComponent"]
     },
     FireBoxSearchlight:
     {
@@ -3271,7 +3328,7 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "火匣探照灯(FireBoxSearchlight)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "InteractComponent", "ProceduralVisualComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemAttributeComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "InteractComponent", "ProceduralVisualComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemAttributeComponent", "LevelPrefabPerformComponent"]
     },
     WoodenBoxJadeTree:
     {
@@ -3291,7 +3348,7 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "木匣花瓶(WoodenBoxVase)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "ConnectorComponent", "RangeComponent", "TargetGearComponent", "AttachTargetComponent", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "ConnectorComponent", "RangeComponent", "ConditionListenerComponent", "TargetGearComponent", "AttachTargetComponent", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
     },
     WoodenBoxRegenerativeJade:
     {
@@ -3301,17 +3358,18 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "木匣增生玉石块(WoodenBoxRegenerativeJade)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "ConditionListenerComponent", "VarComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "SceneActorRefComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "ConditionListenerComponent", "VarComponent"],
+        DefaultDisabledComponents: ["SceneActorRefComponent"]
     },
-    ElementalResponseExploreInteractor:
+    ElementalResponseHook:
     {
         Category: "机关玩法类",
         Owner: 22,
         Status: "开发中",
         Description: "",
-        EntityType: "匣子能力响应探索交互物(ElementalResponseExploreInteractor)",
+        EntityType: "匣子能力响应钩锁(ElementalResponseHook)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "ExploreSkillInteractComponent", "RangeComponent", "AttachTargetComponent", "SceneItemAttributeComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "HookLockPoint", "AttachTargetComponent", "SceneItemAttributeComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent"]
     },
     Graph3d:
     {
@@ -3331,7 +3389,17 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "匣子核心底座(ElementalBoxFoundation)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ElementalBoxFoundationComponent", "ExploreSkillInteractComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ElementalBoxFoundationComponent", "ExploreSkillInteractComponent", "ConditionListenerComponent", "SceneItemLifeCycleComponent"]
+    },
+    ElementalWell:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "开发中",
+        Description: "",
+        EntityType: "心玥井(ElementalWell)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "InteractComponent", "EntityStateComponent", "RangeComponent", "StreamingSourceTriggerPointComponent", "ElementalWellComponent", "SceneItemLifeCycleComponent"]
     },
     AttributeConditionListenerTrigger:
     {
@@ -3342,6 +3410,56 @@ exports.entityDetailsAki = {
         EntityType: "带表现属性条件监听触发器(AttributeConditionListenerTrigger)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "ConditionListenerComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+    },
+    FoxPushBox:
+    {
+        Category: "机关玩法类",
+        Owner: 20,
+        Status: "开发中",
+        Description: "3.7主线推箱子",
+        EntityLogic: "Item",
+        EntityType: "小狐狸推箱子(FoxPushBox)",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneItemMovementComponent", "RangeComponent", "TriggerComponent", "ConditionListenerComponent"]
+    },
+    NoiseRemoval:
+    {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "开发中",
+        Description: "",
+        EntityType: "杂色消除玩法实体(NoiseRemoval)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneItemMovementComponent", "RangeComponent", "ConditionListenerComponent", "TargetGearComponent", "NoiseRemovalComponent", "SceneItemLifeCycleComponent"]
+    },
+    SceneText:
+    {
+        Category: "机关玩法类",
+        Owner: 12,
+        Status: "开发中",
+        Description: "场景字实体",
+        EntityType: "场景字实体(SceneText)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "SceneTextComponent"]
+    },
+    SceneBuilding:
+    {
+        Category: "场景类",
+        Owner: 7,
+        Status: "可使用",
+        Description: "场景建筑实体",
+        EntityType: "场景建筑(SceneBuilding)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "NavMeshComponent"]
+    },
+    DynamicLevelPlayRandomPoint:
+    {
+        Category: "场景类",
+        Owner: 7,
+        Status: "可使用",
+        Description: "动态玩法随机点位实体",
+        EntityType: "动态玩法随机点位(DynamicLevelPlayRandomPoint)",
+        EntityLogic: "ClientOnly",
+        Components: ["BaseInfoComponent", "DynamicLevelPlayRandomPointComponent"]
     }
 };
 exports.entityDetails = {
@@ -3354,7 +3472,7 @@ exports.entityTypesUe5 = Object.keys(exports.componentsByEntityUe5).sort();
 exports.entityTypesAki = Object.keys(exports.componentsByEntityAki).sort();
 exports.entityTypeConfig = Object.fromEntries(Object.entries(exports.entityDetails).map(([t, e]) => [t, e.EntityType]));
 exports.isValidEntityType = isValidEntityType;
-exports.monsterEntityTypes = new Set(["Monster", "NpcMonster", "MonsterWithInhalation"]);
+exports.monsterEntityTypes = new Set(["Monster", "NpcMonster", "MonsterWithInhalation", "CombatAnimal"]);
 exports.entityDescriptionConfig = Object.fromEntries(Object.entries(exports.entityDetails).map(([t, e]) => [t,
 {
     Category: e.Category,
@@ -3369,6 +3487,16 @@ function getRewardTypeConfig(t)
     return collectRewardEntityTypes.includes(t) ? IComponent_1.rewardTypeCollectConfig : IComponent_1.rewardTypeCommonConfig
 }
 var EDevelopmentStatus, EExploratoryBelongType, EEffectConfigType, EMonsterDeathEffectEndRule, EHideGroupObjectType, EEntityAoiGroupType;
+
+function isTransientEntity(t)
+{
+    return void 0 !== t.EdTransientData || void 0 === t.EdWpPath && void 0 === t.EdStreamingLevelPath
+}
+
+function isWpEntity(t)
+{
+    return isTransientEntity(t) ? void 0 === t.EdStreamingLevelPath : void 0 !== t.EdWpPath
+}
 
 function decompressEntityData(t, e)
 {
@@ -3406,6 +3534,8 @@ exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = "EntityBundle_MainEntity",
         t[t.Released = 1] = "Released";
         t[t.Discarded = 2] = "Discarded"
     }(EDevelopmentStatus = exports.EDevelopmentStatus || (exports.EDevelopmentStatus = {}));
+exports.isTransientEntity = isTransientEntity;
+exports.isWpEntity = isWpEntity;
 exports.decompressEntityData = decompressEntityData,
     function (t)
     {

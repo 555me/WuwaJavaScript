@@ -150,15 +150,15 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
         {
             this.uId()
         };
-        this.EZv = void 0;
-        this.IZv = void 0
+        this.aSy = void 0;
+        this.hSy = void 0
     }
     OnInit()
     {
         return super.OnInit();
         this.lUr();
-        this.mBe = this.Entity.CheckGetComponent(190);
-        this.$te = this.Entity.CheckGetComponent(187);
+        this.mBe = this.Entity.CheckGetComponent(193);
+        this.$te = this.Entity.CheckGetComponent(190);
         this.Lo && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange; this.A$_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.g6g), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.M9s), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange; this.sk_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr)), !0
     }
     OnEnd()
@@ -214,8 +214,8 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
                 let e = this.CreatureData.GetSkinId();
                 e = e || t.SkinId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] LoadConfig", ["pbDataId", i], ["SkinId", e]);
                 this.Lo = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(e);
-                this.TZv();
-                this.RZv()
+                this.lSy();
+                this._Sy()
             }
         }
     }
@@ -274,29 +274,29 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT
     {
         return this.Lo?.DeathEvent
     }
-    RZv()
+    _Sy()
     {
-        this.EZv = this.Lo?.FootstepEvent;
+        this.aSy = this.Lo?.FootstepEvent;
         var e = this.CreatureData?.GetPbDataId() ?? 0;
         e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
         e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(e)?.FootstepEvent;
-        e && (this.EZv = e)
+        e && (this.aSy = e)
     }
     GetFootstepEvent()
     {
-        return this.EZv
+        return this.aSy
     }
-    TZv()
+    lSy()
     {
-        this.IZv = this.Lo?.FoleyEvent;
+        this.hSy = this.Lo?.FoleyEvent;
         var e = this.CreatureData?.GetPbDataId() ?? 0;
         e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
         e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(e)?.FoleyEvent;
-        e && (this.IZv = e)
+        e && (this.hSy = e)
     }
     GetFoleyEvent()
     {
-        return this.IZv
+        return this.hSy
     }
     UpdateIsInAudioShrubEvent(e, t)
     {
@@ -318,6 +318,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT
 };
 RoleAudioComponent.IYt = 0;
 RoleAudioComponent.LHo = Vector_1.Vector.Create();
-RoleAudioComponent = RoleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(206)], RoleAudioComponent);
+RoleAudioComponent = RoleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], RoleAudioComponent);
 exports.RoleAudioComponent = RoleAudioComponent;
 //# sourceMappingURL=RoleAudioComponent.js.map

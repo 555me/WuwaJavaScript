@@ -27,7 +27,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
         this.eGe = void 0;
         this.ypt = void 0;
         this.hLt = CommonDefine_1.INVALID_VALUE;
-        this.Bxv = !1;
+        this.R5v = !1;
         this.lLt = void 0;
         this._Lt = void 0;
         this.Swu = void 0;
@@ -63,7 +63,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
             this.hLt = t;
             this.yLt(i);
             this.ILt();
-            this.Bxv || this._Lt?.(this.hLt; this.ypt[this.hLt])
+            this.R5v || this._Lt?.(this.hLt; this.ypt[this.hLt])
         };
         this.SLt = t => void 0 !== this.Swu ? this.Swu(this.hLt, t) : this.hLt !== t;
         this.vLt = () =>
@@ -163,9 +163,9 @@ this.ije]]
     }
     SetSelectedIndex(t; i = !0)
     {
-        this.Bxv = !i;
+        this.R5v = !i;
         this.eGe.GetLayoutItemByKey(t).SetToggle(!0);
-        this.Bxv = !1
+        this.R5v = !1
     }
     GetSelectedIndex()
     {

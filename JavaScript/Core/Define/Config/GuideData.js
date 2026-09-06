@@ -28,6 +28,10 @@ class GuideData
     {
         return this.bgtexture()
     }
+    get ChildViewName()
+    {
+        return this.childviewname()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -57,6 +61,12 @@ class GuideData
     bgtexture(t)
     {
         var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    childviewname(t)
+    {
+        var e = this.J7.__offset(this.z7, 12);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

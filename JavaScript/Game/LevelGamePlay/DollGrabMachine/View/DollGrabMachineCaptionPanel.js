@@ -15,7 +15,7 @@ class DollGrabMachineCaptionPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.AJ0 = void 0;
+        this.ttv = void 0;
         this.jxe = void 0;
         this.xpt = () =>
         {
@@ -27,19 +27,19 @@ class DollGrabMachineCaptionPanel extends UiPanelBase_1.UiPanelBase
         };
         this.cD0 = () =>
         {
-            this.oxv(!1)
+            this.JVv(!1)
         };
-        this.rO0 = () =>
+        this.QG0 = () =>
         {
-            this.oxv(!0), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode || this.GetItem(4).SetUIActive(!0)
+            this.JVv(!0), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode || this.GetItem(4).SetUIActive(!0)
         };
         this._D0 = () =>
         {
-            this.oxv(!1), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.nxv), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode || this.GetItem(4).SetUIActive(!1)
+            this.JVv(!1), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.ZVv), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode || this.GetItem(4).SetUIActive(!1)
         };
-        this.nxv = () =>
+        this.ZVv = () =>
         {
-            this.oxv(!0)
+            this.JVv(!0)
         }
     }
     OnRegisterComponent()
@@ -58,18 +58,18 @@ this.epp]]
     {
         this.RootItem?.SetUIActive(!0);
         this.jxe = this.GetButton(3);
-        this.AJ0 = this.GetButton(2);
+        this.ttv = this.GetButton(2);
         this.jxe?.SetSelfInteractive(!0);
-        this.AJ0?.SetSelfInteractive(!0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRestart; this.rO0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineStartCoolDown; this._D0)
+        this.ttv?.SetSelfInteractive(!0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRestart; this.QG0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineStartCoolDown; this._D0)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRestart; this.rO0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineStartCoolDown; this._D0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.nxv) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.nxv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRestart; this.QG0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineStartCoolDown; this._D0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.ZVv) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.ZVv)
     }
-    oxv(e)
+    JVv(e)
     {
         this.jxe?.SetSelfInteractive(e);
-        this.AJ0?.SetSelfInteractive(e)
+        this.ttv?.SetSelfInteractive(e)
     }
 }
 exports.DollGrabMachineCaptionPanel = DollGrabMachineCaptionPanel;

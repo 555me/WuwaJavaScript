@@ -130,7 +130,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId)
         {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(233);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(236);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
@@ -139,7 +139,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId)
         {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(233);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(236);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
@@ -250,6 +250,6 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
     }
 };
 BaseSceneInteractComponent.dth = new Map([["FixedPointHook", 0], ["SuiGuangHook", 1], ["KiteHook", 2], ["RagDollJumpingPoint", 3], ["RagDollClimbingPoint", 4], ["MovementPointHook", 5], ["SlashHook", 6], ["ChargeSlashHook", 8], ["CableWay", 9]]);
-BaseSceneInteractComponent = BaseSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(110)], BaseSceneInteractComponent);
+BaseSceneInteractComponent = BaseSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(111)], BaseSceneInteractComponent);
 exports.BaseSceneInteractComponent = BaseSceneInteractComponent;
 //# sourceMappingURL=BaseSceneInteractComponent.js.map

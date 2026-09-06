@@ -17,9 +17,9 @@ CommonTabData_1 = require("../../Common/TabComponent/CommonTabData");
 CommonTabTitleData_1 = require("../../Common/TabComponent/CommonTabTitleData");
 TabComponentWithCaptionItem_1 = require("../../Common/TabComponent/TabComponentWithCaptionItem");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
-FormationDragController_1 = require("../../EditFormation/FormationDragController");
-FormationRoleDragItem_1 = require("../../EditFormation/View/FormationRoleDragItem");
+FormationViewDragController_1 = require("../../Formation/Controller/FormationViewDragController");
+FormationDefine_1 = require("../../Formation/FormationDefine");
+FormationRoleDragItem_1 = require("../../Formation/View/Slot/FormationRoleDragItem");
 MapRoguePanelFetter_1 = require("../../MapRogue/View/Components/MapRoguePanelFetter");
 SceneTeamDefine_1 = require("../../SceneTeam/SceneTeamDefine");
 RogueBattleLinkItem_1 = require("../Component/RogueBattleLinkItem");
@@ -70,44 +70,44 @@ class RogueBattleTeamEditView extends UiTickViewBase_1.UiTickViewBase
                 }
             };
             const t = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
-            var i = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(this.Ivt.GetSelectedIndex());
-            !t.NotTipsInactiveLink && 0 === i.On1 && ModelManager_1.ModelManager.RogueBattleModel.IsAnyBondLinkCanActivate() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(348)).HasToggle = !0; i.ToggleTextKey = "RogueRes_LvlHint_Desc", i.FunctionMap.set(1; this.kT1), i.FunctionMap.set(2, e); i.SetToggleFunction(e =>
+            var o = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(this.Ivt.GetSelectedIndex());
+            !t.NotTipsInactiveLink && 0 === o.On1 && ModelManager_1.ModelManager.RogueBattleModel.IsAnyBondLinkCanActivate() ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(348)).HasToggle = !0; o.ToggleTextKey = "RogueRes_LvlHint_Desc", o.FunctionMap.set(1; this.kT1), o.FunctionMap.set(2, e); o.SetToggleFunction(e =>
             {
                 t.NotTipsInactiveLink = e
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : e()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : e()
         };
         this.pxu = () => !this.wu1;
         this.yqe = e =>
         {
-            e = EditFormationDefine_1.FORMATION_SPRITES[e];
+            e = FormationDefine_1.formationIndexSprites[e];
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
             e = new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData("RogueRes_TeamName"));
             return e.SetSmallIcon(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_TeamTitle")), e
         };
-        this.l6c = i =>
+        this.l6c = o =>
         {
-            const o = ModelManager_1.ModelManager.RogueBattleModel?.GetFormationDataByIndex(i);
-            o && this.xLu.forEach((e, t) =>
+            const i = ModelManager_1.ModelManager.RogueBattleModel?.GetFormationDataByIndex(o);
+            i && this.xLu.forEach((e, t) =>
             {
-                t >= o.Q6n.length ? e.UpdateRoleInfo(0, i) : e.UpdateRoleInfo(o.Q6n[t], i)
+                t >= i.Q6n.length ? e.UpdateRoleInfo(0, o) : e.UpdateRoleInfo(i.Q6n[t], o)
             });
             this.Og()
         };
         this.ULu = async e =>
         {
-            var i = this.Ivt.GetSelectedIndex();
-            t = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(i);
+            var o = this.Ivt.GetSelectedIndex();
+            t = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(o);
             if (t.Q6n !== e)
             {
-                await ControllerHolder_1.ControllerHolder.RogueBattleController.ChangeFormationAllListRequest(i, e);
-                var o = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(i);
+                await ControllerHolder_1.ControllerHolder.RogueBattleController.ChangeFormationAllListRequest(o, e);
+                var i = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(o);
                 let t = 0;
-                for (let e = 0; e < o.Q6n.length; e++) 0 !== o.Q6n[e] && (this.xLu[t].UpdateRoleInfo(o.Q6n[e], i), t++);
-                for (let e = t; e < this.xLu.length; e++) this.xLu[e].UpdateRoleInfo(0, i);
+                for (let e = 0; e < i.Q6n.length; e++) 0 !== i.Q6n[e] && (this.xLu[t].UpdateRoleInfo(i.Q6n[e], o), t++);
+                for (let e = t; e < this.xLu.length; e++) this.xLu[e].UpdateRoleInfo(0, o);
                 this.Og()
             }
         };
-        this.GLg = (i, o, a, r) =>
+        this.GLg = (o, i, a, r) =>
         {
             const e = this.Ivt.GetSelectedIndex();
             var n = [];
@@ -115,13 +115,13 @@ class RogueBattleTeamEditView extends UiTickViewBase_1.UiTickViewBase
             for (let t = 1; t < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; t++)
             {
                 let e = s.length >= t ? s[t - 1] : 0;
-                t === i && (e = a);
-                t === o && (e = r), n.push(e)
+                t === o && (e = a);
+                t === i && (e = r), n.push(e)
             }
             ControllerHolder_1.ControllerHolder.RogueBattleController.ChangeFormationAllListRequest(e, n).then(() =>
             {
-                this.xLu[i - 1].UpdateRoleInfo(a, e);
-                this.xLu[o - 1].UpdateRoleInfo(r, e)
+                this.xLu[o - 1].UpdateRoleInfo(a, e);
+                this.xLu[i - 1].UpdateRoleInfo(r, e)
             })
         }
     }
@@ -138,11 +138,11 @@ this.BT1]]
         this.xLu.forEach(e =>
         {
             e.OnClickCallBack = this.zo1;
-            e.OnPointDown = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewPointDown;
-            e.OnDragStart = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewStartDrag;
-            e.OnGamePadDown = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewGamePadDown;
-            e.OnDragMove = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewMoveDrag;
-            e.OnDragEnd = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewEndDrag
+            e.OnPointDown = ControllerHolder_1.ControllerHolder.FormationViewDragController.OnFormationRoleViewPointDown;
+            e.OnDragStart = ControllerHolder_1.ControllerHolder.FormationViewDragController.OnFormationRoleViewStartDrag;
+            e.OnGamePadDown = ControllerHolder_1.ControllerHolder.FormationViewDragController.OnFormationRoleViewGamePadDown;
+            e.OnDragMove = ControllerHolder_1.ControllerHolder.FormationViewDragController.OnFormationRoleViewMoveDrag;
+            e.OnDragEnd = ControllerHolder_1.ControllerHolder.FormationViewDragController.OnFormationRoleViewEndDrag
         });
         var e = new CommonTabComponentData_1.CommonTabComponentData(() => new RogueBattleTeamEditTab_1.RogueBattleTeamEditTab; this.l6c; this.yqe);
         e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(5), e, () =>
@@ -152,10 +152,10 @@ this.xLu[1].CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
 this.xLu[2].CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.PLu.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
 this.Ivu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
-this.Ivt.RefreshTabItemByLengthAsync(MAX_FORMATION_NUM), e.CreateByActorAsync(this.GetItem(12).GetOwner())]), new FormationDragController_1.FormationDragData);
+this.Ivt.RefreshTabItemByLengthAsync(MAX_FORMATION_NUM), e.CreateByActorAsync(this.GetItem(12).GetOwner())]), new FormationViewDragController_1.FormationDragData);
         t.DragRoleItem = e;
         t.FormationRoleViewList = this.xLu;
-        t.ExchangeRoleCallBack = this.GLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(t);
+        t.ExchangeRoleCallBack = this.GLg, ControllerHolder_1.ControllerHolder.FormationViewDragController.InitDragData(t);
         this.Ivt.SetCloseBtnShowState(!1);
         this.Ivt.SelectToggleByIndex(0, !0)
     }
@@ -163,7 +163,7 @@ this.Ivt.RefreshTabItemByLengthAsync(MAX_FORMATION_NUM), e.CreateByActorAsync(th
     {
         this.tM1?.StopPlayingSequence();
         this.tM1?.Clear();
-        this.tM1 = void 0, ControllerHolder_1.ControllerHolder.FormationDragController.ClearDragData()
+        this.tM1 = void 0, ControllerHolder_1.ControllerHolder.FormationViewDragController.ClearDragData()
     }
     OnTick(e)
     {

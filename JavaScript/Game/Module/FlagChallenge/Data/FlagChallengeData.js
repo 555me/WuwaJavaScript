@@ -327,7 +327,7 @@ class FlagChallengeData
     GetBuffDataByLevel(t)
     {
         var e = this.EaC.find(e => e.GetStartLevel() <= t && e.GetEndLevel() >= t);
-        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "通过等级未找到所在阶段Buff数据", ["等级", t]); this.EaC[this.EaC.length - 1])
+        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "通过等级未找到所在阶段Buff数据", ["等级", t]); this.EaC[this.EaC.length - 1])
     }
     wGC(e, t)
     {
@@ -338,7 +338,7 @@ class FlagChallengeData
     CheckBuffStatusChange(e, t)
     {
         var a = this.GetBuffActiveTipsInfoListByLv(e, t);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "buff状态更新提示 - 总士气等级变化", ["oldLevel", e], ["newLevel", t]), a.length <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "buff状态更新提示 - 列表更新", ["旧Buff状态列表";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "buff状态更新提示 - 总士气等级变化", ["oldLevel", e], ["newLevel", t]), a.length <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "buff状态更新提示 - 列表更新", ["旧Buff状态列表";
 this.FvC], ["新增Buff状态列表", a]); this.FvC.push(...a), UiManager_1.UiManager.IsViewOpen("FlagChallengeBuffActiveTips")) || ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenBuffActiveTipsView(this.ActivityId)
     }
     GetBuffActiveTipsInfoListByLv(e, t)

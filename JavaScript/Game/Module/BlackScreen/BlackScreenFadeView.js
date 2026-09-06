@@ -38,6 +38,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.Iii = 0;
         this.$Cl = 0;
         this.a1e = !0;
+        this.inS = 0;
         this.m0t = TickSystem_1.TickSystem.InvalidId;
         this.d0t = TickSystem_1.TickSystem.InvalidId;
         this.C0t = new BlackScreenViewData_1.BlackScreenViewData;
@@ -50,9 +51,11 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.p0t = () =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "开始显示黑屏"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBlackFadeScreenStart);
+            this.inS = 0;
             this.v0t(this.m0t);
             this.SetActive(!0);
-            this.yAl()
+            this.yAl();
+            this.y0t()
         };
         this.M0t = () =>
         {
@@ -97,6 +100,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise = void 0;
         ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeHidePromise = void 0;
         this.a1e = !0;
+        this.inS = 0;
         this.c0t = 0;
         this.u0t = 0;
         this.g0t = void 0;
@@ -179,7 +183,8 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
     }
     y0t()
     {
-        var e = this.T0t();
+        let e = this.T0t();
+        this.a1e && (e = Math.max(e; this.inS); this.inS = e);
         this.XCl?.SetAlpha(e);
         this.g0t?.SetAlpha(e)
     }

@@ -45,10 +45,10 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude
         {
             this.TargetMesh?.GetName() === t && (this.SetTargetMeshAndSocket(); this.AttachEffect(); this.fmd())
         };
-        this._7_ = (t, e, i) =>
+        this._7_ = (t, e, s) =>
         {
-            var s = EffectSystem_1.EffectSystem.GetEffectActor(this.EffectViewHandle);
-            s && this.T$o(s)
+            var i = EffectSystem_1.EffectSystem.GetEffectActor(this.EffectViewHandle);
+            i && this.T$o(i)
         }
     }
     OnInit()
@@ -59,9 +59,9 @@ this.BuffId], ["CueId";
 this.CueConfig.Id]);
         var t = Vector_1.Vector.Create(this.CueConfig.Location.X; this.CueConfig.Location.Y; this.CueConfig.Location.Z);
         e = Rotator_1.Rotator.Create(this.CueConfig.Rotation.X; this.CueConfig.Rotation.Y; this.CueConfig.Rotation.Z);
-        i = Vector_1.Vector.Create(this.CueConfig.Scale.X; this.CueConfig.Scale.Y; this.CueConfig.Scale.Z);
-        this.RelativeTransform = Transform_1.Transform.Create(e.Quaternion(), t, i);
-        this.g0y(this.InitCueParam.RelativePositionOverride; this.InitCueParam.RelativeRotationOverride; this.InitCueParam.ScaleOverride);
+        s = Vector_1.Vector.Create(this.CueConfig.Scale.X; this.CueConfig.Scale.Y; this.CueConfig.Scale.Z);
+        this.RelativeTransform = Transform_1.Transform.Create(e.Quaternion(), t, s);
+        this.ZiS(this.InitCueParam.RelativePositionOverride; this.InitCueParam.RelativeRotationOverride; this.InitCueParam.ScaleOverride);
         0 === this.CueConfig.Parameters.length || "0" !== this.CueConfig.Parameters[0] ? this.IsSeekNeedProcess = !0 : this.IsSeekNeedProcess = !1
     }
     OnTick(t)
@@ -121,31 +121,33 @@ this.CueConfig.Id]);
     }
     SetTargetMeshAndSocket()
     {
-        2 === this.CueConfig.Comp ? (this.gRa = this.E$o(); this.gRa?.Mesh instanceof UE.SkeletalMeshComponent && (this.TargetMesh = this.gRa.Mesh)) : this.TargetMesh = this.S$o();
+        2 === this.CueConfig.Comp ? (this.gRa = this.E$o(); this.gRa?.Mesh instanceof UE.SkeletalMeshComponent ? this.TargetMesh = this.gRa.Mesh : (this.TargetMesh = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 17, "GameplayCueEffect.SetTargetMeshAndSocket, 找不到武器Mesh或者武器Mesh不是SkeletalMeshComponent", ["CueId";
+this.CueConfig.Id], ["CharacterWeapon", void 0 !== this.gRa], ["Weapon";
+this.gRa?.Mesh?.GetName()]))) : this.TargetMesh = this.S$o();
         this.TargetSocket = FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket);
         this.TargetMesh?.DoesSocketExist(this.TargetSocket) || (this.TargetSocket = CharacterNameDefines_1.CharacterNameDefines.ROOT; 2 === this.CueConfig.Comp && this.gmd());
         var t;
         e = this.InitCueParam.SocketNameOverride;
-        e && (t = FNameUtil_1.FNameUtil.GetDynamicFName(e); this.TargetMesh?.DoesSocketExist(t) ? this.TargetSocket = t : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 105, "[FxEmote] 覆盖挂点不存在于目标Mesh，保持原挂点", ["CueId";
+        e && (t = FNameUtil_1.FNameUtil.GetDynamicFName(e); this.TargetMesh?.DoesSocketExist(t) ? this.TargetSocket = t : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 106, "[FxEmote] 覆盖挂点不存在于目标Mesh，保持原挂点", ["CueId";
 this.CueConfig.Id], ["SocketOverride", e]))
     }
     OnGameplayCueEffectOverride(t)
     {
-        t.SocketName && this.SetSocketAndReattach(t.SocketName), (t.RelativePosition || t.RelativeRotation || t.Scale) && (this.g0y(t.RelativePosition, t.RelativeRotation, t.Scale); this.AttachEffect())
+        t.SocketName && this.SetSocketAndReattach(t.SocketName), (t.RelativePosition || t.RelativeRotation || t.Scale) && (this.ZiS(t.RelativePosition, t.RelativeRotation, t.Scale); this.AttachEffect())
     }
-    g0y(t, e, i)
+    ZiS(t, e, s)
     {
-        var s;
-        this.RelativeTransform && (t && (s = this.RelativeTransform.GetLocation(); this.RelativeTransform.SetLocation(
+        var i;
+        this.RelativeTransform && (t && (i = this.RelativeTransform.GetLocation(); this.RelativeTransform.SetLocation(
         {
-            X: t.X ?? s.X,
-            Y: t.Y ?? s.Y,
-            Z: t.Z ?? s.Z
-        })), e && (t = Rotator_1.Rotator.Create(e.X ?? 0, e.Y ?? 0, e.Z ?? 0); this.RelativeTransform.SetRotation(t.Quaternion())), i) && (s = this.RelativeTransform.GetScale3D(); this.RelativeTransform.SetScale3D(
+            X: t.X ?? i.X,
+            Y: t.Y ?? i.Y,
+            Z: t.Z ?? i.Z
+        })), e && (t = Rotator_1.Rotator.Create(e.X ?? 0, e.Y ?? 0, e.Z ?? 0); this.RelativeTransform.SetRotation(t.Quaternion())), s) && (i = this.RelativeTransform.GetScale3D(); this.RelativeTransform.SetScale3D(
         {
-            X: i.X ?? s.X,
-            Y: i.Y ?? s.Y,
-            Z: i.Z ?? s.Z
+            X: s.X ?? i.X,
+            Y: s.Y ?? i.Y,
+            Z: s.Z ?? i.Z
         }))
     }
     SetSocketAndReattach(t)
@@ -160,7 +162,7 @@ this.CueConfig.Id], ["SocketOverride", e]))
     }
     kBu()
     {
-        var t = this.EntityHandle.Entity?.GetComponent(137);
+        var t = this.EntityHandle.Entity?.GetComponent(139);
         t && 0 === this.EffectTimeScaleType && EffectUtil_1.EffectUtil.ListenForeverTimeScale(this.EffectViewHandle, t)
     }
     S$o()
@@ -171,8 +173,8 @@ this.CueConfig.Id], ["SocketOverride", e]))
             var e = this.ActorInternal.K2_GetComponentsByClass(UE.MeshComponent.StaticClass());
             for (let t = 0; t < e.Num(); t++)
             {
-                var i = e.Get(t);
-                if (i instanceof UE.SkeletalMeshComponent && i.GetName() === this.CueConfig.CompName) return i
+                var s = e.Get(t);
+                if (s instanceof UE.SkeletalMeshComponent && s.GetName() === this.CueConfig.CompName) return s
             }
             Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "Cue信息错误！或者无法找到合适的组件", ["CueId";
 this.CueConfig.Id])
@@ -202,9 +204,9 @@ this.CueConfig.Id])
     T$o(t)
     {
         var e;
-        i = this.CueConfig.TargetScaleUp[0];
-        s = this.CueConfig.TargetScaleUp[1];
-        s <= i || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0; this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()); this.EntityHandle.Entity?.GetComponent(318)?.IsEnableMorph() && (this.IsListenScaleChanged = !0; this.DWg())); e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)); e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE; e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (s - i) + i, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
+        s = this.CueConfig.TargetScaleUp[0];
+        i = this.CueConfig.TargetScaleUp[1];
+        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0; this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()); this.EntityHandle.Entity?.GetComponent(321)?.IsEnableMorph() && (this.IsListenScaleChanged = !0; this.DWg())); e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)); e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE; e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
     }
     y$o()
     {
@@ -221,7 +223,7 @@ this.CueConfig.Id])
     D9u()
     {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(227))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(230))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
     gmd()
     {

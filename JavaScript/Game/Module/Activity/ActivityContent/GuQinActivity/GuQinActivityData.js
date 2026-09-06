@@ -17,28 +17,28 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.z30 = new Map;
+        this.Z30 = new Map;
         this.q6c = new Map
     }
     PhraseEx(t)
     {
-        t = t.OKv?.nAu;
+        t = t.Vgy?.nAu;
         if (t)
             for (const i of t)
             {
                 var e = ConfigManager_1.ConfigManager.GuQinActivityConfig.GetGuQinActivityTaskById(i.s5n);
-                e && (this.OSy(i.s5n, e).TaskState = i.H6n)
+                e && (this.R0S(i.s5n, e).TaskState = i.H6n)
             }
     }
-    OSy(t, e)
+    R0S(t, e)
     {
         var i = this.q6c.get(t);
-        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.FSy(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
+        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.L0S(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
     }
-    FSy(t)
+    L0S(t)
     {
-        let e = this.z30.get(t);
-        return e || (e = new GuQinActivityTabData; this.z30.set(t, e)), e
+        let e = this.Z30.get(t);
+        return e || (e = new GuQinActivityTabData; this.Z30.set(t, e)), e
     }
     GetExDataRedPointShowState()
     {
@@ -54,14 +54,14 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     }
     HasRedDot()
     {
-        for (const t of this.z30.values())
+        for (const t of this.Z30.values())
             for (const e of t.TaskList)
                 if (e.GetIsRedDot()) return !0;
         return !1
     }
     HasNewQuestRedDot()
     {
-        for (const t of this.z30.values())
+        for (const t of this.Z30.values())
             for (const e of t.TaskList)
                 if (e.GetIsUnlockRedDot()) return !0;
         return !1
@@ -84,7 +84,7 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     {
         if (!this.IsUnLock()) return !1;
         if (!this.GetPreGuideQuestFinishState()) return !1;
-        for (const t of this.z30.values())
+        for (const t of this.Z30.values())
             for (const e of t.TaskList)
                 if (!e.Rewarded) return !1;
         return !0
@@ -116,7 +116,7 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     {
         let t = 0;
         e = 0;
-        for (const i of this.z30.values())
+        for (const i of this.Z30.values())
             for (const r of i.TaskList) 2 === r.GetStatus() && t++, e++;
         return {
             Current: t,
@@ -125,7 +125,7 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     }
     GetTabDataMap()
     {
-        return this.z30
+        return this.Z30
     }
 }
 exports.GuQinActivityData = GuQinActivityData;

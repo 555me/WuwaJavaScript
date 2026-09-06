@@ -12,9 +12,9 @@ class SkillButtonIndexData
     {
         this.IsNormalButtonTypeList = !1;
         this.ButtonTypeList = [];
-        this.ButtonIndexConfig = void 0;
-        this.ButtonIndexConfigId = -1;
+        this.ButtonIndexConfigList = [];
         this.ButtonIndexIsDesktop = !1;
+        this.DefaultButtonTypeList = [];
         this.ButtonIndexTagIdList = [];
         this.ButtonIndexTagIdSet = new Set;
         this.ButtonIndexTypeList = [];
@@ -28,7 +28,7 @@ class SkillButtonIndexData
     {
         this.IsNormalButtonTypeList = !1;
         var i, s;
-        h = t.Entity.GetComponent(222);
+        h = t.Entity.GetComponent(225);
         let o = 0;
         for (const e of this.ButtonIndexTagIdList)
         {
@@ -43,60 +43,77 @@ class SkillButtonIndexData
         }
         for ([i, s] of this.ButtonTypeTagMap)
             if (h.HasTag(i)) return void(this.ButtonTypeList = s);
-        this.ButtonTypeList = this.ButtonIndexIsDesktop ? this.ButtonIndexConfig.DesktopButtonTypeList : this.ButtonIndexConfig.PadButtonTypeList;
+        this.ButtonTypeList = this.DefaultButtonTypeList;
         this.IsNormalButtonTypeList = !0
     }
     RefreshSkillButtonIndexByTag(t, i)
     {
-        !this.IsNormalButtonTypeList || (this.IsNormalButtonTypeList = !1; this.ButtonIndexTagIdSet.has(i)) ? this.RefreshSkillButtonIndex(t) : (i = this.ButtonTypeTagMap.get(i)) ? this.ButtonTypeList = i : (this.ButtonTypeList = this.ButtonIndexIsDesktop ? this.ButtonIndexConfig.DesktopButtonTypeList : this.ButtonIndexConfig.PadButtonTypeList; this.IsNormalButtonTypeList = !0)
+        !this.IsNormalButtonTypeList || (this.IsNormalButtonTypeList = !1; this.ButtonIndexTagIdSet.has(i)) ? this.RefreshSkillButtonIndex(t) : (i = this.ButtonTypeTagMap.get(i)) ? this.ButtonTypeList = i : (this.ButtonTypeList = this.DefaultButtonTypeList; this.IsNormalButtonTypeList = !0)
+    }
+    UpdateSkillButtonIndexConfigList(t, i)
+    {
+        this.ButtonIndexIsDesktop = i;
+        this.ButtonIndexConfigList.length = 0;
+        this.ButtonIndexConfigList.push(...t);
+        this.ButtonIndexConfigList.sort((t, i) => t.Id - i.Id);
+        this.yoS()
     }
     UpdateSkillButtonIndexConfig(t, i)
     {
-        if ((this.ButtonIndexConfigId !== t?.Id || this.ButtonIndexIsDesktop !== i) && (this.ButtonIndexConfig = t; this.ButtonIndexConfigId = this.ButtonIndexConfig?.Id ?? -1; this.ButtonIndexIsDesktop = i; this.ButtonIndexTagIdList.length = 0; this.ButtonIndexTagIdSet.clear(); this.ButtonIndexTypeList.length = 0, t))
-        {
-            for (const r of t.TagList)
+        this.ButtonIndexIsDesktop = i;
+        this.ButtonIndexConfigList.length = 0, t && this.ButtonIndexConfigList.push(t);
+        this.yoS()
+    }
+    UpdateIsDesktop(t)
+    {
+        this.ButtonIndexIsDesktop !== t && (this.ButtonIndexIsDesktop = t; this.yoS())
+    }
+    yoS()
+    {
+        if (this.ButtonIndexTagIdList.length = 0; this.ButtonIndexTagIdSet.clear(); this.ButtonIndexTypeList.length = 0; this.ButtonTypeTagMap.clear(); this.DefaultButtonTypeList.length = 0, !(this.ButtonIndexConfigList.length <= 0))
+            for (const o of this.ButtonIndexConfigList)
             {
-                var s = [];
-                for (const a of r.ArrayString)
+                for (const e of o.TagList)
                 {
-                    var h = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
-                    h ? (s.push(h); this.ButtonIndexTagIdSet.add(h)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "技能按钮索引配置了不存在的Tag", ["tag", a], ["Id";
-this.ButtonIndexConfigId])
+                    var t = [];
+                    for (const r of e.ArrayString)
+                    {
+                        var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r);
+                        i ? (t.push(i); this.ButtonIndexTagIdSet.add(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "技能按钮索引配置了不存在的Tag", ["tag", r], ["Id", o.Id])
+                    }
+                    if (0 === t.length)
+                    {
+                        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "技能按钮索引组合Tag出现空元素，请确认改数组最后一个元素后面没有逗号", ["Id", o.Id]);
+                        break
+                    }
+                    this.ButtonIndexTagIdList.push(t)
                 }
-                if (0 === s.length)
-                {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "技能按钮索引组合Tag出现空元素，请确认改数组最后一个元素后面没有逗号", ["Id";
-this.ButtonIndexConfigId]);
-                    break
-                }
-                this.ButtonIndexTagIdList.push(s)
-            }
-            var o, e;
-            for (const n of i ? t.TagDesktopButtonTypeList : t.TagPadButtonTypeList) this.ButtonIndexTypeList.push(n.ArrayInt);
-            this.ButtonIndexTagIdList.length !== this.ButtonIndexTypeList.length && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "技能按钮索引组合Tag和按钮索引数组的数量不匹配", ["Id";
-this.ButtonIndexConfigId], ["TagLength";
+                var s, h;
+                for (const n of this.ButtonIndexIsDesktop ? o.TagDesktopButtonTypeList : o.TagPadButtonTypeList) this.ButtonIndexTypeList.push(n.ArrayInt);
+                this.ButtonIndexTagIdList.length !== this.ButtonIndexTypeList.length && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "技能按钮索引组合Tag和按钮索引数组的数量不匹配", ["Id", o.Id], ["TagLength";
 this.ButtonIndexTagIdList.length], ["ButtonLength";
 this.ButtonIndexTypeList.length]);
-            this.ButtonTypeTagMap.clear();
-            for ([o, e] of i ? t.DesktopButtonTypeMap : t.PadButtonTypeMap) this.ButtonTypeTagMap.set(o, e.ArrayInt)
-        }
+                for ([s, h] of this.ButtonIndexIsDesktop ? o.DesktopButtonTypeMap : o.PadButtonTypeMap) this.ButtonTypeTagMap.set(s, h.ArrayInt);
+                if (this.DefaultButtonTypeList.length <= 0)
+                    for (const a of this.ButtonIndexIsDesktop ? o.DesktopButtonTypeList : o.PadButtonTypeList) this.DefaultButtonTypeList.push(a)
+            }
     }
     RefreshMotorPadSkillButtonIndex(t, i)
     {
         this.IsRoundJoystick = i;
         var s, h;
-        o = t.Entity.GetComponent(222);
+        o = t.Entity.GetComponent(225);
         for ([s, h] of this.IsRoundJoystick ? this.MotorJoystickPadButtonTypeTagMap : this.MotorPadButtonTypeTagMap)
             if (o.HasTag(s)) return void(this.MotorPadButtonTypeList = h)
     }
     InitMotorPadSkillButtonIndexConfig()
     {
-        if (this.ButtonIndexConfig)
+        this.MotorPadButtonTypeTagMap.clear();
+        this.MotorJoystickPadButtonTypeTagMap.clear();
+        for (const o of this.ButtonIndexConfigList)
         {
-            this.MotorPadButtonTypeTagMap.clear();
-            this.MotorJoystickPadButtonTypeTagMap.clear();
-            for (var [t, i] of this.ButtonIndexConfig.MotorPadButtonTypeMap) this.MotorPadButtonTypeTagMap.set(t, i.ArrayInt);
-            for (var [s, h] of this.ButtonIndexConfig.MotorJoystickPadButtonTypeMap) this.MotorJoystickPadButtonTypeTagMap.set(s, h.ArrayInt)
+            for (var [t, i] of o.MotorPadButtonTypeMap) this.MotorPadButtonTypeTagMap.set(t, i.ArrayInt);
+            for (var [s, h] of o.MotorJoystickPadButtonTypeMap) this.MotorJoystickPadButtonTypeTagMap.set(s, h.ArrayInt)
         }
     }
 }

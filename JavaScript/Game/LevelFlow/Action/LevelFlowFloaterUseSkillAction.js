@@ -24,7 +24,7 @@ class LevelFlowFloaterUseSkillAction extends LevelFlowActionBase_1.LevelFlowActi
     {
         var e, o;
         l = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
-        t = l.GetComponent(247);
+        t = l.GetComponent(250);
         t && t.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())) && e.Entity ? (o = e.Entity.GetComponent(44)) ? (o.BeginSkillAsync(this.wmo,
         {
             Reason: "LevelFlowUseSkillAction"

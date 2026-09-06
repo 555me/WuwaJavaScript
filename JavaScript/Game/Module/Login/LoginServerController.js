@@ -9,12 +9,14 @@ UE = require("ue");
 Json_1 = require("../../../Core/Common/Json");
 Log_1 = require("../../../Core/Common/Log");
 Http_1 = require("../../../Core/Http/Http");
+BaseConfigController_1 = require("../../../Launcher/BaseConfig/BaseConfigController");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 PublicUtil_1 = require("../../Common/PublicUtil");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiControllerBase_1 = require("../../Ui/Base/UiControllerBase");
+LoginDefine_1 = require("./Data/LoginDefine");
 LoginServerModel_1 = require("./LoginServerModel");
 ICMP_TIME_OUT = 2;
 class LoginServerController extends UiControllerBase_1.UiControllerBase
@@ -41,6 +43,11 @@ class LoginServerController extends UiControllerBase_1.UiControllerBase
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "尝试ping", ["ipAddress", e.PingUrl]), UE.KuroStaticLibrary.IcmpPing(e.PingUrl, ICMP_TIME_OUT, LoginServerController.IcmpPingCallBack)
         }))
+    }
+    static PingGAR()
+    {
+        var e = BaseConfigController_1.BaseConfigController.GetGARUrl();
+        e && "" !== e && UE.KuroStaticLibrary.IcmpPing(e, ICMP_TIME_OUT, LoginServerController.IcmpPingCallBack)
     }
     static TryGetServerPlayerInfo()
     {
@@ -71,7 +78,8 @@ LoginServerController.TEi = (e, r, o, n, t, l, i) =>
 };
 LoginServerController.D3t = (e, r) =>
 {
-    ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && ModelManager_1.ModelManager.LoginServerModel.RefreshIpPing(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpCallBack", ["ipAddress", e], ["time", r])
+    var o;
+    e === BaseConfigController_1.BaseConfigController.GetGARUrl() ? ((o = new LoginDefine_1.GARPingResult).IpAddress = e; o.Time = r; o = JSON.stringify(o); ModelManager_1.ModelManager.LoginModel.GarPingResults = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpGARCallBack", ["ipAddress", e], ["time", r])) : (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && ModelManager_1.ModelManager.LoginServerModel.RefreshIpPing(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpCallBack", ["ipAddress", e], ["time", r]))
 };
 LoginServerController.LEi = (e, r, o) =>
 {

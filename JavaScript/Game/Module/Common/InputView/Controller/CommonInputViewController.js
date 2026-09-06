@@ -169,6 +169,21 @@ class CommonInputViewController extends UiControllerBase_1.UiControllerBase
         };
         UiManager_1.UiManager.OpenView("MotorcycleDiyNameInputView", e)
     }
+    static OpenRenameFormationInputView(e; t = ""; n = t)
+    {
+        e = {
+            TitleTextArgs: new LguiUtil_1.TableTextArgNew("Team_EditNameBox"),
+            ConfirmFunc: e,
+            InputText: t,
+            DefaultText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PrefabTextItem_3848209236_Text") ?? "",
+            IsCheckNone: !1,
+            NeedFunctionButton: !1,
+            BottomTipsText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Team_EditName") ?? "", n),
+            BottomTipsColor: "000000",
+            NeedCheckBlank: !0
+        };
+        UiManager_1.UiManager.OpenView("CommonSingleInputView", e)
+    }
 }
 exports.CommonInputViewController = CommonInputViewController;
 //# sourceMappingURL=CommonInputViewController.js.map

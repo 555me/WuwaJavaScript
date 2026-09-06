@@ -8,8 +8,8 @@ const UE = require("ue");
 MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
-UiManager_1 = require("../../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewMapTravel extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -22,7 +22,7 @@ class ActivitySubViewMapTravel extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ExpComponent = void 0;
         this.eje = () =>
         {
-            UiManager_1.UiManager.OpenView("MapTravelMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "MapTravelMainView")
         }
     }
     OnRegisterComponent()

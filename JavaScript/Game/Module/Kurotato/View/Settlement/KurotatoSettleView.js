@@ -133,7 +133,7 @@ this.Y_p()])
         this.W_p();
         this.cGu();
         this.OWt();
-        this.twv()
+        this.sBv()
     }
     sdC()
     {
@@ -202,7 +202,7 @@ this.Y_p()])
         this.GetButton(1)?.RootUIComp.SetUIActive(this.uk0);
         this.GetItem(15)?.SetUIActive(!1)
     }
-    twv()
+    sBv()
     {
         var e;
         this.uk0 ? AudioSystem_1.AudioSystem.PostEvent("play_ui_tudou_settlement_start") : (e = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass ?? !1, AudioSystem_1.AudioSystem.PostEvent(e ? "play_ui_tudou_settlement_success_start" : "play_ui_tudou_settlement_fail_start"))

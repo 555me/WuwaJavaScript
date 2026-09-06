@@ -16,7 +16,7 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 
 function openSignActivityRewardPreviewWhenLocked(e)
 {
-    if (26 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e))
+    if (28 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e))
     {
         var t = ItemMotorPreviewByItemId_1.configItemMotorPreviewByItemId.GetConfig(e);
         if (t && 0 < t.PreviewId) return void ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(t.PreviewId)

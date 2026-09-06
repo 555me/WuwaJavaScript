@@ -18,7 +18,7 @@ class NewcomerSignInItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this._Ne = void 0;
-        this.Vev = void 0;
+        this.Erv = void 0;
         this.CNe = void 0;
         this.CanGetReward = !1;
         this.ETt = 0;
@@ -29,7 +29,7 @@ class NewcomerSignInItem extends GridProxyAbstract_1.GridProxyAbstract
         this.ssp = () =>
         {
             var t;
-            this.CNe && (this.CNe.GetRewardStateByDay(this.GridIndex) === Protocol_1.Aki.Protocol.zps.CMs ? ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(this.CNe.Id; this.GridIndex) : (t = this.Vev ? this.Vev.get(this.GridIndex + 1) : void 0) && 1 === t.PreviewType ? RoleController_1.RoleController.OpenRoleMainView(1, 0, t.PreviewList) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ETt))
+            this.CNe && (this.CNe.GetRewardStateByDay(this.GridIndex) === Protocol_1.Aki.Protocol.zps.CMs ? ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(this.CNe.Id; this.GridIndex) : (t = this.Erv ? this.Erv.get(this.GridIndex + 1) : void 0) && 1 === t.PreviewType ? RoleController_1.RoleController.OpenRoleMainView(1, 0, t.PreviewList) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ETt))
         }
     }
     OnRegisterComponent()
@@ -82,7 +82,7 @@ this.kqe]]
     }
     SetGrandRewardConfigMap(t)
     {
-        this.Vev = t
+        this.Erv = t
     }
 }
 exports.NewcomerSignInItem = NewcomerSignInItem;

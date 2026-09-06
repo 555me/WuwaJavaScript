@@ -41,11 +41,12 @@ class SeqCameraThings
 exports.SeqCameraThings = SeqCameraThings;
 class CameraSpecificLockTarget
 {
-    constructor(t, e, i)
+    constructor(t, e, i; a = 0)
     {
         this.Type = t;
         this.Id = e;
         this.Priority = i;
+        this.Group = a;
         this.MarkDelete = !1
     }
     IsValid()
@@ -55,9 +56,9 @@ class CameraSpecificLockTarget
 }
 class CameraSpecificLockEntity extends(exports.CameraSpecificLockTarget = CameraSpecificLockTarget)
 {
-    constructor(t, e, i)
+    constructor(t, e, i; a = 0)
     {
-        super(0, i, e);
+        super(0, i, e, a);
         this.EntityId = t;
         this.Priority = e;
         this.Id = i
@@ -70,9 +71,9 @@ class CameraSpecificLockEntity extends(exports.CameraSpecificLockTarget = Camera
 exports.CameraSpecificLockEntity = CameraSpecificLockEntity;
 class CameraSpecificLocLocation extends CameraSpecificLockTarget
 {
-    constructor(t, e, i)
+    constructor(t, e, i; a = 0)
     {
-        super(1, i, e);
+        super(1, i, e, a);
         this.Location = t;
         this.Priority = e;
         this.Id = i

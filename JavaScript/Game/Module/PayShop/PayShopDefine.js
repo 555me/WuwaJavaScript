@@ -65,7 +65,7 @@ exports.payShopTagTypeToResourceId = {
 };
 exports.payShopTagTypeToExtraConstructor = new Map([[12, TotalTopUpPayShopTagItem_1.TotalTopUpPayShopTagItem]]);
 exports.giftBagShopSpecialTabList = [exports.CARNIVAL_TABID, exports.LEVELUP_BACKPACK_TABID];
-exports.payShopNeedCheckBtnItemTypeSet = new Set([28, 26]);
+exports.payShopNeedCheckBtnItemTypeSet = new Set([30, 28]);
 exports.payShopNeedOrnamentRoleIconShopSet = new Set([6]);
 exports.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID = 1;
 //# sourceMappingURL=PayShopDefine.js.map

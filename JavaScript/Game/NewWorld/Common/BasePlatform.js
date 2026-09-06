@@ -46,7 +46,7 @@ class BasePlatform
     RequestEnterOrLeave(t)
     {
         var e, r;
-        this.EntityHandle?.Valid ? (e = Protocol_1.Aki.Protocol.sRu.create(); r = this.EntityHandle.CreatureDataId; e.F4n = MathUtils_1.MathUtils.NumberToLong(r); e.phl = t, Net_1.Net.Call(17528, e; t =>
+        this.EntityHandle?.Valid ? (e = Protocol_1.Aki.Protocol.sRu.create(); r = this.EntityHandle.CreatureDataId; e.F4n = MathUtils_1.MathUtils.NumberToLong(r); e.phl = t, Net_1.Net.Call(22526, e; t =>
         {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 32, "[BasePlatform.RequestEnterOrLeave] EntityHandle无效")
     }
 }
@@ -88,7 +88,7 @@ class SceneItemBasePlatform extends BasePlatform
         this.Z2u = [];
         this.W$o = !1;
         this.IsDeltaBaseSpeedNeedZ = !0;
-        var t = this.EntityHandle?.Entity.GetComponent(219);
+        var t = this.EntityHandle?.Entity.GetComponent(222);
         e = t?.GetInteractionMainActor();
         if (e)
         {
@@ -126,19 +126,19 @@ class SceneItemBasePlatform extends BasePlatform
         if (this.EntityHandle?.Valid)
         {
             var s;
-            i = this.EntityHandle.Entity.GetComponent(219);
-            o = e?.GetComponent(193)?.CharacterMovement;
+            i = this.EntityHandle.Entity.GetComponent(222);
+            o = e?.GetComponent(196)?.CharacterMovement;
             let t = !1;
             if (this.W$o ? (h = i?.GetMainCollisionActor()) && o && (a = (0, puerts_1.$ref)(void 0); s = (0, puerts_1.$ref)(void 0), h.D_GetActorBounds(!1, a, s), (h = Vector_1.Vector.Create()).FromUeVector((0, puerts_1.$unref)(a)), (a = Vector_1.Vector.Create()).FromUeVector((0, puerts_1.$unref)(s)), a.Z += o.GetMaxJumpHeight(); t = this.qQu(r, a, h)) : (this.CacheLocation.DeepCopy(i.ActorLocationProxy); s = Vector_1.Vector.DistSquared(r; this.CacheLocation); t = s < this.LeaveSphereRadiusSq), t) return !1;
             var a, h;
-            n = e?.GetComponent(222);
+            n = e?.GetComponent(225);
             if (0 < this.Z2u.length)
             {
                 for (const f of this.Z2u) n?.RemoveTag(f);
                 this.RequestEnterOrLeave(!1)
             }
-            this.W$o && ((a = e?.GetComponent(247)) && (a.IsAttachToMoveSceneItem = !1), a?.IsOnVehicle || ((h = e?.GetComponent(50)) && (h.NeedRootMotionWhenAttached = !1), e?.GetComponent(3)?.Owner?.K2_DetachFromActor(1, 1, 1), o && (o.bKuroStopUpdateBasedMovement = !1)), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, e, !1));
-            i = this.EntityHandle.Entity?.GetComponent(355);
+            this.W$o && ((a = e?.GetComponent(250)) && (a.IsAttachToMoveSceneItem = !1), a?.IsOnVehicle || ((h = e?.GetComponent(50)) && (h.NeedRootMotionWhenAttached = !1), e?.GetComponent(3)?.Owner?.K2_DetachFromActor(1, 1, 1), o && (o.bKuroStopUpdateBasedMovement = !1)), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, e, !1));
+            i = this.EntityHandle.Entity?.GetComponent(359);
             i && i.OnCharacterLeave(e.Id)
         }
         return !0
@@ -151,16 +151,16 @@ class SceneItemBasePlatform extends BasePlatform
     {
         if (this.EntityHandle.Valid)
         {
-            var r = this.EntityHandle.Entity.GetComponent(219);
+            var r = this.EntityHandle.Entity.GetComponent(222);
             s = (e?.GetOwner())?.GetEntityNoBlueprint();
-            i = s?.GetComponent(222);
+            i = s?.GetComponent(225);
             if (0 < this.Z2u.length)
             {
                 for (const a of this.Z2u) i?.AddTag(a);
                 this.RequestEnterOrLeave(!0)
             }
-            this.W$o && ((o = s?.GetComponent(50)) && (o.NeedRootMotionWhenAttached = !0), (o = s?.GetComponent(247)) && (o.IsAttachToMoveSceneItem = !0), s?.GetComponent(3)?.Owner?.K2_AttachToActor(r?.Owner, void 0, 1, 1, 1, !0); e.bKuroStopUpdateBasedMovement = !0, EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, t, !0));
-            var o = this.EntityHandle?.Entity?.GetComponent(355);
+            this.W$o && ((o = s?.GetComponent(50)) && (o.NeedRootMotionWhenAttached = !0), (o = s?.GetComponent(250)) && (o.IsAttachToMoveSceneItem = !0), s?.GetComponent(3)?.Owner?.K2_AttachToActor(r?.Owner, void 0, 1, 1, 1, !0); e.bKuroStopUpdateBasedMovement = !0, EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, t, !0));
+            var o = this.EntityHandle?.Entity?.GetComponent(359);
             o && o.OnCharacterStandOn(t.Id)
         }
     }
@@ -176,7 +176,7 @@ class VehicleBasePlatform extends BasePlatform
         this.CacheLocation = Vector_1.Vector.Create();
         this.Z2u = [];
         this.IsDeltaBaseSpeedNeedZ = !0;
-        var t = this.EntityHandle?.Entity.GetComponent(219);
+        var t = this.EntityHandle?.Entity.GetComponent(222);
         e = t?.GetInteractionMainActor();
         if (e)
         {
@@ -204,11 +204,11 @@ class VehicleBasePlatform extends BasePlatform
     }
     TransformFromRelativeSpace(t, e, r, s)
     {
-        (this.EntityHandle?.Entity.GetComponent(252)).SkeletalMesh.D_TransformFromBoneSpace(this.BoneName, t, e, r, s)
+        (this.EntityHandle?.Entity.GetComponent(255)).SkeletalMesh.D_TransformFromBoneSpace(this.BoneName, t, e, r, s)
     }
     TransformToRelativeSpace(t, e, r, s)
     {
-        (this.EntityHandle?.Entity.GetComponent(252)).SkeletalMesh.D_TransformToBoneSpace(this.BoneName, t, e, r, s)
+        (this.EntityHandle?.Entity.GetComponent(255)).SkeletalMesh.D_TransformToBoneSpace(this.BoneName, t, e, r, s)
     }
     GetTransform()
     {
@@ -217,11 +217,11 @@ class VehicleBasePlatform extends BasePlatform
     CheckLeave(t, e)
     {
         if (!this.EntityHandle?.Valid) return !0;
-        var r = this.EntityHandle.Entity.GetComponent(252);
+        var r = this.EntityHandle.Entity.GetComponent(255);
         r = (this.CacheLocation.DeepCopy(r.ActorLocationProxy), Vector_1.Vector.DistSquared(e; this.CacheLocation));
         if (r > this.LeaveSphereRadiusSq)
         {
-            var s = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(222);
+            var s = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(225);
             if (0 < this.Z2u.length)
             {
                 for (const i of this.Z2u) s?.RemoveTag(i);
@@ -235,8 +235,8 @@ class VehicleBasePlatform extends BasePlatform
     {
         if (this.EntityHandle.Valid)
         {
-            this.EntityHandle.Entity.GetComponent(129)?.SetTakeOverTick(!0);
-            var r = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(222);
+            this.EntityHandle.Entity.GetComponent(131)?.SetTakeOverTick(!0);
+            var r = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(225);
             if (0 < this.Z2u.length)
             {
                 for (const s of this.Z2u) r?.AddTag(s);
@@ -261,7 +261,7 @@ class BasePlatformController
             var r = e.Entity.GetComponent(1);
             if (r.OwnedBasePlatform) return r.OwnedBasePlatform;
             let t = void 0;
-            return e.Entity.GetComponent(219) ? t = new SceneItemBasePlatform(e) : e.Entity.GetComponent(3) ? t = new CharacterBasePlatform(e) : e.Entity.GetComponent(252) && (t = new VehicleBasePlatform(e));
+            return e.Entity.GetComponent(222) ? t = new SceneItemBasePlatform(e) : e.Entity.GetComponent(3) ? t = new CharacterBasePlatform(e) : e.Entity.GetComponent(255) && (t = new VehicleBasePlatform(e));
             r.OwnedBasePlatform = t
         }
     }

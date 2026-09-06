@@ -17,8 +17,8 @@ class RoverlikeLootTipsView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.R$v = void 0;
-        this.L$v = void 0;
+        this.Buy = void 0;
+        this.kuy = void 0;
         this.DOt = void 0;
         this.IFc = () =>
         {
@@ -39,8 +39,8 @@ this.IFc]]
     OnStart()
     {
         var e = this.GetItem(3).GetOwner();
-        this.R$v = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.zbe, e);
-        this.L$v = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.zbe, e)
+        this.Buy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.zbe, e);
+        this.kuy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.zbe, e)
     }
     OnBeforeShow()
     {
@@ -54,9 +54,9 @@ this.IFc]]
     C4e(e)
     {
         var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetLootConfig(e.ConfigId);
-        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name); this.DOt?.Refresh(i.Icon); this.R$v?.RefreshByData(this.w$v(e.LootLv - 1, i.MaxLevel)); this.L$v?.RefreshByData(this.w$v(e.LootLv, i.MaxLevel)))
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name); this.DOt?.Refresh(i.Icon); this.Buy?.RefreshByData(this.Guy(e.LootLv - 1, i.MaxLevel)); this.kuy?.RefreshByData(this.Guy(e.LootLv, i.MaxLevel)))
     }
-    w$v(e, i)
+    Guy(e, i)
     {
         var t = Math.max(0, e);
         r = [];

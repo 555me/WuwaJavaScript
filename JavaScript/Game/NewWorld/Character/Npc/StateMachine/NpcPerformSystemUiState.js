@@ -226,13 +226,13 @@ this.Htr], ["FinishDeliverySequence", t]); this.PlayMontage(
 this.ConfigId], ["Path";
 this.o7f.UpgradeSequencePath])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
-        this.Yhv = (t, e) =>
+        this._cv = (t, e) =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 94, "[DollGrabMachineDelivery]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["isAlreadyFirst", t], ["isComplete", e]);
             let i = void 0;
             s = void 0;
             !t && e ? (i = this.o7f?.FirstDollFlow; s = this.o7f?.FirstDollMontageInfo) : t && e ? (i = this.o7f?.SubsequentDollFlow; s = this.o7f?.SubsequentDollMontageInfo) : t || e ? t && !e && (i = this.o7f?.SubsequentDollPartFlow; s = this.o7f?.SubsequentDollPartMontageInfo) : (i = this.o7f?.FirstDollPartFlow; s = this.o7f?.FirstDollPartMontageInfo);
-            this.zhv(i, s)
+            this.ucv(i, s)
         }
     }
     get SystemUiViewName()
@@ -257,7 +257,7 @@ this.o7f.UpgradeSequencePath])), EventSystem_1.EventSystem.Emit(EventDefine_1.EE
     }
     OnEnter(t)
     {
-        this.PerformComp?.SightTarget(ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera.DisplayComponent.CineCamera, 4);
+        this.PerformComp?.SightTarget(ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera.DisplayComponent.CineCamera, 5);
         this.uKo && "ForgingRootView" !== this.uKo && (this.o7f?.TryLoadAllMontage(), UiManager_1.UiManager.IsViewShow(this.uKo) ? this._Ko = !0 : (this._Ko = !1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe)); this.Ore(); this.gir(!0); this.n7f(); this.u7f(); this.c7f())
     }
     OnUpdate(t)
@@ -268,7 +268,7 @@ this.o7f.UpgradeSequencePath])), EventSystem_1.EventSystem.Emit(EventDefine_1.EE
     {
         this.gir(!1);
         this.SetNpcAndChildEnable();
-        this.PerformComp?.SightTarget(void 0, 4)
+        this.PerformComp?.SightTarget(void 0, 5)
     }
     OnDestroy()
     {
@@ -417,11 +417,11 @@ this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
     }
     Ore()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Yhv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this._cv)
     }
     kre()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Yhv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this._cv)
     }
     Fdp()
     {
@@ -526,7 +526,7 @@ this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
             AnimStateParam: this.o7f?.ShopSuccessMontageInfo?.State
         }); this.$tr = Time_1.Time.WorldTimeSeconds; this.Xtr = t.SequenceLength; this.Qtr = Time_1.Time.WorldTimeSeconds; this.Ktr = t.SequenceLength + STAND_BY_MONTAGE_CD)
     }
-    zhv(t, e)
+    ucv(t, e)
     {
         t && this.uKo && this._ir(t; this.uKo, !0), e && (e.Duration && 0 < e.Duration ? (TimerSystem_1.TimerSystem.Delay(() =>
         {

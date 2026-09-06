@@ -13,6 +13,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 SkipTaskManager_1 = require("../../../SkipInterface/SkipTaskManager");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
+ActivityController_1 = require("../../ActivityController");
 ActivityManager_1 = require("../../ActivityManager");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
@@ -28,23 +29,26 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
         this.loc = void 0;
         this.OnBtnJump = () =>
         {
-            var e = this.loc?.RecommendAreaList;
-            if (e?.length)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                var i = this.GetJumpExploreInfo();
-                if (i)
+                var e = this.loc?.RecommendAreaList;
+                if (e?.length)
                 {
-                    var t = i.AreaId;
-                    if (!ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(t))
+                    var i = this.GetJumpExploreInfo();
+                    if (i)
                     {
-                        e = e.indexOf(t);
-                        e = this.loc?.SourceList[e];
-                        if (e) return void SkipTaskManager_1.SkipTaskManager.RunByConfigId(e)
+                        var t = i.AreaId;
+                        if (!ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(t))
+                        {
+                            e = e.indexOf(t);
+                            e = this.loc?.SourceList[e];
+                            if (e) return void SkipTaskManager_1.SkipTaskManager.RunByConfigId(e)
+                        }
+                        e = i.GetRecommendExploreItemDataList(!1)?.find(e => !e.IsCompleted());
+                        SkipTaskManager_1.SkipTaskManager.Run(23, t, e?.ExploreType)
                     }
-                    e = i.GetRecommendExploreItemDataList(!1)?.find(e => !e.IsCompleted());
-                    SkipTaskManager_1.SkipTaskManager.Run(23, t, e?.ExploreType)
                 }
-            }
+            })
         };
         this.Bqe = () =>
         {

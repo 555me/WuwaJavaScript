@@ -78,11 +78,11 @@ class GameplayAbilityVisionBase
     }
     get AttributeComponent()
     {
-        return this.Entity.GetComponent(187)
+        return this.Entity.GetComponent(190)
     }
     get GameplayTagComponent()
     {
-        return this.Entity.GetComponent(222)
+        return this.Entity.GetComponent(225)
     }
     get SkillComponent()
     {
@@ -90,11 +90,11 @@ class GameplayAbilityVisionBase
     }
     get BuffComponent()
     {
-        return this.Entity.GetComponent(189)
+        return this.Entity.GetComponent(192)
     }
     get MoveComponent()
     {
-        return this.Entity.GetComponent(193)
+        return this.Entity.GetComponent(196)
     }
     get AudioComponent()
     {
@@ -102,7 +102,7 @@ class GameplayAbilityVisionBase
     }
     get TeamComponent()
     {
-        return this.Entity.GetComponent(104)
+        return this.Entity.GetComponent(105)
     }
     get CueComponent()
     {

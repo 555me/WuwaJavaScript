@@ -168,7 +168,7 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
         return super.OnStart();
         this.ActorComp = this.Entity.GetComponent(3);
         this.ExploreComponent = this.Entity.GetComponent(61);
-        this.Lie = this.Entity.GetComponent(222);
+        this.Lie = this.Entity.GetComponent(225);
         this.Mkg = this.ActorComp.IsRoleAndCtrlByMe;
         this.Mkg ? (this.Lie.ListenForTagAddOrRemove(283451623, (t, e) =>
         {
@@ -281,7 +281,7 @@ this.Gfg], ["Reason", t]);
         for (const E of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
             if (!E.Entity.GetComponent(0)?.GetRemoveState() && E.CheckCondition() && E.WasRecentlyRenderOnScreen() && this.x1h(E.MatchRoleOption) && !E.IsInCd)
             {
-                var c = E.Entity.GetComponent(148);
+                var c = E.Entity.GetComponent(150);
                 if (!(E.DisableInBornState && c?.IsInState(0) || c?.IsInState(3) || E.IsHookDisabled || E === this.CurrentInteractingTarget?.Point && 0 === this.CurrentInteractingTarget.PortalPairId && this.CurrentInteractingTarget.PortalA2B))
                 {
                     if (E.UseRangeComponent)
@@ -329,9 +329,9 @@ this.Gfg], ["Reason", t]);
         if (!t) return [!1, void 0];
         var n = ModelManager_1.ModelManager.PortalModel.GetPortal(t);
         if (!n || !n.Portal1Enable || !n.Portal2Enable) return [!1, void 0];
-        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(233);
+        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(236);
         if (!s) return [!1, void 0];
-        var o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(s.GetPairCreatureDataId())?.Entity?.GetComponent(233);
+        var o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(s.GetPairCreatureDataId())?.Entity?.GetComponent(236);
         if (!o) return [!1, void 0];
         this.chh.FromUeTransform(e ? n.PortalWorldTransform1 : n.PortalWorldTransform2);
         var h = this.chh;
@@ -354,7 +354,7 @@ this.Gfg], ["Reason", t]);
         for (const d of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
             if (!d.Entity.GetComponent(0)?.GetRemoveState() && d.CheckCondition() && d.WasRecentlyRenderOnScreen() && this.x1h(d.MatchRoleOption) && !d.IsInCd)
             {
-                var M = d.Entity.GetComponent(148);
+                var M = d.Entity.GetComponent(150);
                 if (!(d.DisableInBornState && M?.IsInState(0) || M?.IsInState(3) || "FixedPointHook" !== d.GetHookInteractType() || d.IsHookDisabled || d === this.CurrentInteractingTarget?.Point && t === this.CurrentInteractingTarget.PortalPairId && e === this.CurrentInteractingTarget.PortalA2B))
                 {
                     M = Vector_1.Vector.DistSquared(d.HookLocation, c);
@@ -436,7 +436,7 @@ this.Gfg], ["Reason", t]);
     {
         if (ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable())
         {
-            if (this.NextLegal && this.NextTarget) return (n = this.NextTarget.Point.Entity.GetComponent(352))?.Valid && n.GetCanBeWatchSelect() ? n : void 0;
+            if (this.NextLegal && this.NextTarget) return (n = this.NextTarget.Point.Entity.GetComponent(356))?.Valid && n.GetCanBeWatchSelect() ? n : void 0;
             if (this.bsr)
             {
                 var n = ModelManager_1.ModelManager.CameraModel?.MainModel.CurrentCameraActor;
@@ -459,8 +459,8 @@ this.Gfg], ["Reason", t]);
                     for (const I of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
                         if ("SunSpiritLauncher" === I.GetHookInteractType() && !I.Entity.GetComponent(0)?.GetRemoveState())
                         {
-                            var l = I.Entity.GetComponent(352);
-                            if (l?.Valid && l.GetCanBeWatchSelect() && I.WasRecentlyRenderOnScreen() && this.x1h(I.MatchRoleOption) && !I.Entity.GetComponent(148)?.IsInState(3) && !I.IsHookDisabled)
+                            var l = I.Entity.GetComponent(356);
+                            if (l?.Valid && l.GetCanBeWatchSelect() && I.WasRecentlyRenderOnScreen() && this.x1h(I.MatchRoleOption) && !I.Entity.GetComponent(150)?.IsInState(3) && !I.IsHookDisabled)
                             {
                                 if (I.UseRangeComponent)
                                 {
@@ -530,7 +530,7 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
         c = s * s;
         let l = !0;
         for (const C of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
-            if (!C.Entity.GetComponent(0)?.GetRemoveState() && C.CheckHookEnableCondition() && C.WasRecentlyRenderOnScreen() && !C.IsInCd && !C.Entity.GetComponent(148)?.IsInState(3) && (C !== this.CurrentInteractingTarget?.Point || 0 !== this.CurrentInteractingTarget.PortalPairId || !this.CurrentInteractingTarget.PortalA2B))
+            if (!C.Entity.GetComponent(0)?.GetRemoveState() && C.CheckHookEnableCondition() && C.WasRecentlyRenderOnScreen() && !C.IsInCd && !C.Entity.GetComponent(150)?.IsInState(3) && (C !== this.CurrentInteractingTarget?.Point || 0 !== this.CurrentInteractingTarget.PortalPairId || !this.CurrentInteractingTarget.PortalA2B))
             {
                 var m = this.$Ws;
                 if (C.HookLocation.Subtraction(t, m), e.RotateVector(m, m), !(m.X <= 0 || m.X > i))
@@ -555,7 +555,7 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
     {
         if (t)
         {
-            var o = e.Entity.GetComponent(219)?.Owner;
+            var o = e.Entity.GetComponent(222)?.Owner;
             if (!o) return !0;
             var h = e.IsIgnorePlayerCollision;
             for (let n = 0; n < s.Actors.Num(); n++)
@@ -588,13 +588,13 @@ this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
     }
     SetDataFromOldRole(t)
     {
-        t = t.Entity.GetComponent(111);
+        t = t.Entity.GetComponent(112);
         this.uSf = t.uSf
     }
 };
 RoleSceneInteractComponent.f7r = !1;
 RoleSceneInteractComponent.TraceDebug = !1;
 RoleSceneInteractComponent.DebugLog = !1;
-RoleSceneInteractComponent = RoleSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(111)], RoleSceneInteractComponent);
+RoleSceneInteractComponent = RoleSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(112)], RoleSceneInteractComponent);
 exports.RoleSceneInteractComponent = RoleSceneInteractComponent;
 //# sourceMappingURL=RoleSceneInteractComponent.js.map

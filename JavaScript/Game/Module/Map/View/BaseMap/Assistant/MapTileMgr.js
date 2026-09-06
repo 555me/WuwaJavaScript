@@ -110,6 +110,7 @@ class MapTileMgr
         this.TotalTileSize = Vector2D_1.Vector2D.Create();
         this.x1g = !0;
         this.ipC = new Map;
+        this.mYS = new Map;
         this.tAi = () =>
         {
             this.o1g.forEach(i =>
@@ -130,7 +131,7 @@ class MapTileMgr
                     this.nzs(this.qUi[i], t, e)
                 }
         };
-        this.u90 = () =>
+        this.R90 = () =>
         {
             this.RPn = -1
         };
@@ -156,8 +157,8 @@ class MapTileMgr
                     0 <= t && t < this.qUi.length && (t = this.qUi[t]; 2 === this.Ata ? this.Cil(t, e.ChannelV2, i) : this.sAi(t, e.Channel, i))
                 }
         };
-        this.uF0 = void 0;
-        this.cF0 = void 0;
+        this.iF0 = void 0;
+        this.rF0 = void 0;
         this.Ata = i.MapVersion;
         2 === this.Ata && (this.yua = ResourceSystem_1.ResourceSystem.Load(DTPATH_AREA_ID_TO_MASK_CODE, UE.DataTable, "Ui.MapUi"); this.Iua = ResourceSystem_1.ResourceSystem.Load(DTPATH_FOG_AREA_ID, UE.DataTable, "Ui.MapUi"));
         this.kUi = i.MapRootItem;
@@ -214,12 +215,22 @@ class MapTileMgr
     }
     async OnChangeTilesAsync(i, t, e)
     {
-        return this.z3t !== t || this.Cfc !== e ? (this._Ui = i; this.z3t = t; this.Cfc = e; this.vfc(); this.yfc(); this.aAi(); this.OnMapSetUp(); this.LoadMapBorder()) : (MapLogger_1.MapLogger.Debug(64, "地图系统->切换地图地块失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
+        if (!(this.z3t !== t || this.Cfc !== e)) return MapLogger_1.MapLogger.Debug(64, "地图系统->切换地图地块失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
 this.z3t], ["instanceId", t], ["MapId", i], ["MapGravity";
 this.Cfc], ["gravity", e]), new Promise(i =>
         {
             i()
-        }))
+        });
+        this._Ui = i;
+        this.z3t = t;
+        this.Cfc = e, await this.RebuildTilesAsync()
+    }
+    async RebuildTilesAsync()
+    {
+        this.vfc();
+        this.yfc();
+        this.aAi();
+        this.OnMapSetUp(), await this.LoadMapBorder()
     }
     vfc()
     {
@@ -280,13 +291,14 @@ this.Cfc], ["gravity", e]), new Promise(i =>
         this.qUi = void 0;
         this.J__ = void 0;
         this.GUi = void 0;
+        this.mYS.clear();
         this.vKs = void 0;
         this.Yfe = !0
     }
     dde()
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogChange; this.Vhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogFullUpdate; this.Hhl);
-        1 === this.PUi && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90));
+        1 === this.PUi && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.R90));
         this.OUi = new LevelConditionRegistry_1.ConditionPassCallback(this.tAi);
         for (const t of ConfigManager_1.ConfigManager.MapConfig.GetMapBorderConfigList())
         {
@@ -297,7 +309,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     Cde()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapOpenFogChange; this.Vhl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapOpenFogFullUpdate; this.Hhl);
-        1 === this.PUi && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90));
+        1 === this.PUi && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.R90));
         for (const t of ConfigManager_1.ConfigManager.MapConfig.GetMapBorderConfigList())
         {
             var i = t.ConditionId;
@@ -335,12 +347,16 @@ this.Cfc], ["gravity", e]), new Promise(i =>
         this.OpenFogSet = new Set;
         for (var [i] of ModelManager_1.ModelManager.MapModel.GetAllUnlockedFogs()) this.OpenFogSet.add(i)
     }
+    static gYS(i, t)
+    {
+        return !t || !i || 0 === i.length || i.some(i => t.includes(i))
+    }
     Efc()
     {
         var i = ConfigManager_1.ConfigManager.MapConfig.GetAllTileConfigByMapId(this._Ui);
-        this.AUi.splice(0; this.AUi.length);
+        t = (this.AUi.splice(0; this.AUi.length); 2 === this.PUi ? ModelManager_1.ModelManager.WorldMapModel.GetDisplayAreaList(this._Ui) : void 0);
         for (const r of i)
-            if (!StringUtils_1.StringUtils.IsEmpty(r.MapTilePath) && this.Cfc === r.GravityFlip)
+            if (!StringUtils_1.StringUtils.IsEmpty(r.MapTilePath) && this.Cfc === r.GravityFlip && MapTileMgr.gYS(r.TileLoadFilterByArea, t))
             {
                 var e = ModelManager_1.ModelManager.MapModel.CheckUnlockMapBlockIds(r.Block; this.Cfc; this._Ui);
                 s = r.MapTilePath.split("/");
@@ -397,18 +413,20 @@ this.Cfc], ["gravity", e]), new Promise(i =>
         }
         return [t, i]
     }
+    static S1M(i, t)
+    {
+        return [Math.max(i, -1), 1 - Math.min(t, 1)]
+    }
     Tfc(i)
     {
-        var t = i.MaxX;
-        e = 1 - i.MinX;
-        s = Math.max(t, e);
-        a = i.MaxY;
-        i = 1 - i.MinY;
-        h = Math.max(a, i);
-        this.kUi.SetWidth(2 * s * MapDefine_1.DETAIL_TILE_REALSIZE);
-        this.kUi.SetHeight(2 * h * MapDefine_1.DETAIL_TILE_REALSIZE);
-        this.MapOffset.Set(Math.max(0, t - e) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, e - t) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, i - a) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, a - i) * MapDefine_1.DETAIL_TILE_REALSIZE * 2);
-        this.FakeOffset = MapDefine_1.DETAIL_TILE_REALSIZE * FAKE_TILE_COUNT
+        var [t, e] = MapTileMgr.S1M(i.MaxX, i.MinX), [s, a] = MapTileMgr.S1M(i.MaxY, i.MinY);
+        h = Math.max(t, e);
+        _ = Math.max(s, a);
+        this.kUi.SetWidth(2 * h * MapDefine_1.DETAIL_TILE_REALSIZE);
+        this.kUi.SetHeight(2 * _ * MapDefine_1.DETAIL_TILE_REALSIZE);
+        this.MapOffset.Set(Math.max(0, t - e) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, e - t) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, a - s) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, s - a) * MapDefine_1.DETAIL_TILE_REALSIZE * 2);
+        this.FakeOffset = MapDefine_1.DETAIL_TILE_REALSIZE * FAKE_TILE_COUNT;
+        2 === this.PUi && void 0 !== ModelManager_1.ModelManager.WorldMapModel.GetDisplayAreaList(this._Ui) && this.UpdateDraggableParams(i)
     }
     lAi()
     {
@@ -569,6 +587,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     }
     ozs(e, s, a, i, t)
     {
+        this.mYS.delete(e);
         var h = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(s.toString() + "_" + a.toString(); this._Ui; this.Cfc);
         if (!h || StringUtils_1.StringUtils.IsEmpty(h.MapTilePath)) e.SetColor(this.ish);
         else
@@ -580,6 +599,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                     _ = _.MiniMapTilePath.find(i => i.includes(s + "_" + a));
                     if (_)
                     {
+                        this.mYS.set(e, _);
                         _ = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(_);
                         if (StringUtils_1.StringUtils.IsEmpty(_)) Log_1.Log.CheckError() && Log_1.Log.Error("Map", 35, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", ["x", s], ["y", a], ["MultiMapId", i], ["AreaId", t]);
                         e.SetColor(this.ish);
@@ -787,7 +807,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                     _ = Number(h[2]);
                     r = Number(h[3]);
                     const M = this.GUi[t - 1];
-                    a && M.SetColor(this.ish);
+                    this.mYS.set(M, o), a && M.SetColor(this.ish);
                     M.SetAnchorOffsetX((_ - .5) * MapDefine_1.DETAIL_TILE_SPACE);
                     M.SetAnchorOffsetY((r - .5) * MapDefine_1.DETAIL_TILE_SPACE);
                     M.SetHierarchyIndex(t);
@@ -962,7 +982,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     nsh(i, t; e = 0)
     {
         var s, a;
-        i && i.texture && ((a = i.texture.GetName()) === MAP_TILE_COMMON ? i.SetColor(this.ish) : (s = this.hsh(a); 2 === this.Ata ? this.ipC.has(a) && this.ipC.get(a).some(i =>
+        i && i.texture && ((s = i.texture.GetName()) === MAP_TILE_COMMON ? i.SetColor(this.ish) : (s = this.hsh(s); 2 === this.Ata ? (a = this.mYS.get(i)) && this.ipC.has(a) && this.ipC.get(a).some(i =>
         {
             return (ConfigManager_1.ConfigManager.MapConfig.GetMapFogByAreaId(i) ?? []).some(i => this.OpenFogSet?.has(i.Fog))
         }) && i.SetColor(ColorUtils_1.ColorUtils.ColorWhile) : s ? (t?.IsValid() && i.SetCustomMaterialTextureParameter(FOG_TEXTURE_NAME, t); a = this.lsh(s); i.SetColor(a)) : i.SetColor(this.ish)))
@@ -1048,39 +1068,46 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     }
     GetMapSizeOverride()
     {
-        return this.uF0
+        return this.iF0
     }
     GetContentCenterOffset()
     {
-        return this.cF0
+        return this.rF0
     }
     UpdateDraggableParams(i)
     {
         var t = i.MaxX - i.MinX + 1;
         e = i.MaxY - i.MinY + 1;
-        t = (this.uF0 = Vector2D_1.Vector2D.Create(t * MapDefine_1.DETAIL_TILE_REALSIZE, e * MapDefine_1.DETAIL_TILE_REALSIZE), ((i.MaxX + i.MinX) / 2 - .5) * MapDefine_1.DETAIL_TILE_REALSIZE);
+        t = (this.iF0 = Vector2D_1.Vector2D.Create(t * MapDefine_1.DETAIL_TILE_REALSIZE, e * MapDefine_1.DETAIL_TILE_REALSIZE), ((i.MaxX + i.MinX) / 2 - .5) * MapDefine_1.DETAIL_TILE_REALSIZE);
         e = ((i.MaxY + i.MinY) / 2 - .5) * MapDefine_1.DETAIL_TILE_REALSIZE;
-        this.cF0 = Vector2D_1.Vector2D.Create(-t, -e);
+        this.rF0 = Vector2D_1.Vector2D.Create(-t, -e);
         this.MapOffset.Set(0, 0, 0, 0);
         this.FakeOffset = MapDefine_1.DETAIL_TILE_REALSIZE * FAKE_TILE_COUNT
     }
     ResetDraggableParams()
     {
-        this.uF0 = void 0;
-        this.cF0 = void 0;
+        this.iF0 = void 0;
+        this.rF0 = void 0;
         this.Tfc(this.xUi)
     }
     OnCalTotalTileNum()
     {
-        this.xUi = {
+        this.xUi = 0 < this.AUi.length ?
+        {
+            MaxX: Number.MIN_SAFE_INTEGER,
+            MinX: Number.MAX_SAFE_INTEGER,
+            MaxY: Number.MIN_SAFE_INTEGER,
+            MinY: Number.MAX_SAFE_INTEGER
+        } :
+        {
             MaxX: -1,
             MinX: 1,
             MaxY: -1,
             MinY: 1
         };
-        for (const h of this.AUi)
+        for (const _ of this.AUi)
         {
-            var i = this.bUi(h.MapTileName);
+            var i = this.bUi(_.MapTileName);
             t = i.X;
             i = i.Y;
             this.xUi.MaxX = Math.max(t; this.xUi.MaxX);
@@ -1088,12 +1115,9 @@ this.Cfc], ["gravity", e]), new Promise(i =>
             this.xUi.MaxY = Math.max(i; this.xUi.MaxY);
             this.xUi.MinY = Math.min(i; this.xUi.MinY)
         }
-        var e = this.xUi.MaxX;
-        s = 1 - this.xUi.MinX;
+        var [e, s] = MapTileMgr.S1M(this.xUi.MaxX; this.xUi.MinX), [a, h] = MapTileMgr.S1M(this.xUi.MaxY; this.xUi.MinY);
         e = Math.max(e, s);
-        s = this.xUi.MaxY;
-        a = 1 - this.xUi.MinY;
-        s = Math.max(s, a);
+        s = Math.max(a, h);
         this.TotalTileSize.Set(2 * e * MapDefine_1.DETAIL_TILE_REALSIZE, 2 * s * MapDefine_1.DETAIL_TILE_REALSIZE)
     }
 }

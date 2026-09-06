@@ -67,7 +67,7 @@ class FunctionView extends UiViewBase_1.UiViewBase
         {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowReturnLoginConfirmBox()
         };
-        this.amy = e =>
+        this.T6y = e =>
         {
             var t = new LogReportDefine_1.OnClickFunctionItemLogEvent;
             t.i_id = e;
@@ -75,11 +75,11 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.Q7t = () =>
         {
-            this.amy(2), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice()
+            this.T6y(2), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice()
         };
         this.X7t = () =>
         {
-            this.amy(1), FunctionController_1.FunctionController.OpenFunctionRelateView(10020)
+            this.T6y(1), FunctionController_1.FunctionController.OpenFunctionRelateView(10020)
         };
         this.$7t = () =>
         {
@@ -87,11 +87,11 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.Y7t = () =>
         {
-            this.amy(5), UiManager_1.UiManager.OpenView("TimeOfDaySecondView")
+            this.T6y(5), UiManager_1.UiManager.OpenView("TimeOfDaySecondView")
         };
         this.J7t = () =>
         {
-            this.amy(4), FunctionController_1.FunctionController.OpenFunctionRelateView(10019)
+            this.T6y(4), FunctionController_1.FunctionController.OpenFunctionRelateView(10019)
         };
         this.z7t = () =>
         {
@@ -99,7 +99,7 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.Z7t = () =>
         {
-            this.amy(3), FunctionController_1.FunctionController.OpenFunctionRelateView(10049)
+            this.T6y(3), FunctionController_1.FunctionController.OpenFunctionRelateView(10049)
         };
         this.eHt = () =>
         {
@@ -146,7 +146,7 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.bCc = () =>
         {
-            this.amy(6), ControllerHolder_1.ControllerHolder.PreDownloadController.OnPreDownloadBtnClick(!1)
+            this.T6y(6), ControllerHolder_1.ControllerHolder.PreDownloadController.OnPreDownloadBtnClick(!1)
         };
         this.sHt = () =>
         {

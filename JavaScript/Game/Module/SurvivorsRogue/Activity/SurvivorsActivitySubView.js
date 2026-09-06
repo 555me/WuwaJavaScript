@@ -13,6 +13,7 @@ ActivityDescriptionTypeA_1 = require("../../Activity/ActivityContent/UniversalCo
 ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityRewardList");
 ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class SurvivorsActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -38,9 +39,12 @@ class SurvivorsActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.DFe = () =>
         {
-            var i;
-            this.ActivityBaseData.SaveCacheState(0, 0) || this.ActivityBaseData.RefreshActivityRedDot();
-            this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("SurvivorsRogueMainView") : 0 < (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", i)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.ActivityBaseData.SaveCacheState(0, 0) || this.ActivityBaseData.RefreshActivityRedDot();
+                this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("SurvivorsRogueMainView") : 0 < (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", i)
+            })
         }
     }
     OnRegisterComponent()

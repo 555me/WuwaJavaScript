@@ -14,6 +14,7 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../Ui/UiManager");
 ButtonItem_1 = require("../../../../Common/Button/ButtonItem");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
@@ -42,8 +43,11 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.tWt = () =>
         {
-            var e;
-            this.ActivityBaseData && (this.ActivityBaseData.GetPreGuideQuestFinishState() ? ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMainRootView() : 0 < (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e;
+                this.ActivityBaseData && (this.ActivityBaseData.GetPreGuideQuestFinishState() ? ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMainRootView() : 0 < (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", e))
+            })
         };
         this.s6C = () =>
         {

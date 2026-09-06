@@ -18,6 +18,7 @@ ScrollingTipsController_1 = require("../../../../ScrollingTips/ScrollingTipsCont
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 WorldMapController_1 = require("../../../../WorldMap/WorldMapController");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivityFunctionalArea_1 = require("../../UniversalComponents/Functional/ActivityFunctionalArea");
 class ActivityMowingRiskSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -43,11 +44,14 @@ class ActivityMowingRiskSubView extends ActivitySubViewBase_1.ActivitySubViewBas
         };
         this.U2e = () =>
         {
-            var e = new UiAsyncTask_1.UiAsyncTask("ActivityMowingRiskSubView.OnClickBtnEnterAsync", async () =>
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                await this.XN_()
-            });
-            this.RunAsyncTask(e)
+                var e = new UiAsyncTask_1.UiAsyncTask("ActivityMowingRiskSubView.OnClickBtnEnterAsync", async () =>
+                {
+                    await this.XN_()
+                });
+                this.RunAsyncTask(e)
+            })
         }
     }
     OnRegisterComponent()

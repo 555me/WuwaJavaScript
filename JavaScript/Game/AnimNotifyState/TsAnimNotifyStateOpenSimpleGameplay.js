@@ -57,7 +57,7 @@ class TsAnimNotifyStateOpenSimpleGameplay extends TsAnimNotifyStateBase_1.defaul
     CreateState(i, a, t)
     {
         let e = this.StateMap.get(i);
-        return e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] CreateState时发现旧状态残留，先清理"); this.CleanupAllInteractions(i); e.IsListening = !0; e.BoundActionNames = []; e.ExternalInteractIds = []; e.Owner = t; e.IsGameplayOpened = !1; e.StartServerTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp()) : (e = {
+        return e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] CreateState时发现旧状态残留，先清理"); this.CleanupAllInteractions(i); e.IsListening = !0; e.BoundActionNames = []; e.ExternalInteractIds = []; e.Owner = t; e.IsGameplayOpened = !1; e.StartServerTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp()) : (e = {
             IsListening: !0,
             BoundActionNames: [],
             ExternalInteractIds: [],
@@ -118,7 +118,7 @@ class TsAnimNotifyStateOpenSimpleGameplay extends TsAnimNotifyStateBase_1.defaul
     }
     MapExternalInteractIcon(t)
     {
-        return 0 !== t && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 未知的外部交互图标类型，回退为 Dialog", ["IconType", t]), "Dialog"
+        return 0 !== t && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 未知的外部交互图标类型，回退为 Dialog", ["IconType", t]), "Dialog"
     }
     BindInputActionFromInfo(t, e)
     {
@@ -152,7 +152,7 @@ class TsAnimNotifyStateOpenSimpleGameplay extends TsAnimNotifyStateBase_1.defaul
     OnInteractTriggered(t)
     {
         var e = this.GetState(t);
-        e && (e.IsListening ? e.IsGameplayOpened ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 收到交互触发，但玩法已开启，防止重复触发") : (this.CleanupAllInteractions(t); e.IsListening = !1; e.IsGameplayOpened = !0; this.OpenSimpleGameplay(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 收到交互触发，但当前未处于监听状态"))
+        e && (e.IsListening ? e.IsGameplayOpened ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 收到交互触发，但玩法已开启，防止重复触发") : (this.CleanupAllInteractions(t); e.IsListening = !1; e.IsGameplayOpened = !0; this.OpenSimpleGameplay(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 收到交互触发，但当前未处于监听状态"))
     }
     FinalizeGameplay(t)
     {
@@ -163,8 +163,8 @@ class TsAnimNotifyStateOpenSimpleGameplay extends TsAnimNotifyStateBase_1.defaul
     OpenSimpleGameplay(t)
     {
         var e = ansGameplayTypeMap.get(this.GameplayType);
-        void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 未知的玩法类型", ["GameplayType";
-this.GameplayType]); this.FinalizeGameplay(t)) : "DaemonHack" === e ? this.OpenDaemonHackGameplay(t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 暂不支持的玩法类型", ["Type", e]); this.FinalizeGameplay(t))
+        void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 未知的玩法类型", ["GameplayType";
+this.GameplayType]); this.FinalizeGameplay(t)) : "DaemonHack" === e ? this.OpenDaemonHackGameplay(t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 暂不支持的玩法类型", ["Type", e]); this.FinalizeGameplay(t))
     }
     OpenDaemonHackGameplay(e)
     {
@@ -175,13 +175,13 @@ this.GameplayType]); this.FinalizeGameplay(t)) : "DaemonHack" === e ? this.OpenD
             this.OnGameplayResult(e, t), ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OnUiGameplayFinish(i)
         }, !1; t =>
         {
-            t ? (AudioSystem_1.AudioSystem.PostEvent("play_vo_luxi_idle_idle02_minigame01"), (t = this.GetState(e)) && (t.StartServerTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 打开玩法界面失败，可能是参数错误或其他原因", ["ConfigId", i]); this.FinalizeGameplay(e))
+            t ? (AudioSystem_1.AudioSystem.PostEvent("play_vo_luxi_idle_idle02_minigame01"), (t = this.GetState(e)) && (t.StartServerTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 打开玩法界面失败，可能是参数错误或其他原因", ["ConfigId", i]); this.FinalizeGameplay(e))
         })
     }
     OnGameplayResult(t, e)
     {
         var i = this.GetResultSkillId(t, e);
-        i <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 玩法结果无对应技能", ["success", e]); this.FinalizeGameplay(t)) : this.CastResultSkill(t, i)
+        i <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 玩法结果无对应技能", ["success", e]); this.FinalizeGameplay(t)) : this.CastResultSkill(t, i)
     }
     GetResultSkillId(t, e)
     {
@@ -210,11 +210,11 @@ this.GameplayType]); this.FinalizeGameplay(t)) : "DaemonHack" === e ? this.OpenD
         {
             var i;
             a = this.GetState(t)?.Owner?.CharacterActorComponent;
-            a?.Valid && a.Entity ? (i = a.Entity.GetComponent(44)) ? await i.BeginSkillAsync(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 释放结果技能", ["SkillId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 无法获取BaseSkillComponent") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[TsAnimNotifyStateOpenSimpleGameplay] 触发ANS的Actor为空或已失效，无法释放结果技能")
+            a?.Valid && a.Entity ? (i = a.Entity.GetComponent(44)) ? await i.BeginSkillAsync(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 释放结果技能", ["SkillId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 无法获取BaseSkillComponent") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[TsAnimNotifyStateOpenSimpleGameplay] 触发ANS的Actor为空或已失效，无法释放结果技能")
         }
         catch (t)
         {
-            t instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[...] 释放结果技能异常", ["SkillId", e], ["msg", t.message]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 105, "[...] 释放结果技能异常，未知错误类型", ["SkillId", e], ["error", t])
+            t instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[...] 释放结果技能异常", ["SkillId", e], ["msg", t.message]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 106, "[...] 释放结果技能异常，未知错误类型", ["SkillId", e], ["error", t])
         }
         finally
         {

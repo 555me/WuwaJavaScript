@@ -74,11 +74,11 @@ class TowerDefenseLevelView extends UiTickViewBase_1.UiTickViewBase
         this.Qyi = void 0;
         this.JhC = void 0;
         this.cs1 = void 0;
-        this.MQv = void 0;
+        this.eCy = void 0;
         this.$pt = void 0;
         this.Pth = void 0;
-        this.EQv = 0;
-        this.B1y = "";
+        this.tCy = 0;
+        this.cGy = "";
         this.YYe = () =>
         {
             this.cs1?.RefreshChallengeBtnMatchingState();
@@ -102,19 +102,18 @@ class TowerDefenseLevelView extends UiTickViewBase_1.UiTickViewBase
                     this.Vli();
                     break;
                 case 4:
-                    this.Pth?.SetUiActive(!1);
-                    ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0, UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
+                    this.Pth?.SetUiActive(!1), ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0), UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
             }
         };
-        this.IQv = e =>
+        this.iCy = e =>
         {
             var t;
-            e <= 0 || e === this.EQv || (this.EQv = e; t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e)?.InstanceId ?? 0; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = t, ModelManager_1.ModelManager.TowerDefenseModel.SetLevelHasClickByInstanceId(t); this.JhC?.GetScrollItemList().forEach(e =>
+            e <= 0 || e === this.tCy || (this.tCy = e; t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e)?.InstanceId ?? 0; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = t, ModelManager_1.ModelManager.TowerDefenseModel.SetLevelHasClickByInstanceId(t); this.JhC?.GetScrollItemList().forEach(e =>
             {
                 e.RefreshSelectionVisual(), e.RefreshRedDot()
             }); this.cs1?.SetUiActive(!0); this.cs1?.RefreshItem(t); this.zW1(e); this.$pt?.StopSequenceByKey("Switch"); this.$pt?.PlayLevelSequenceByName("Switch"))
         };
-        this.TQv = e => e === this.EQv
+        this.rCy = e => e === this.tCy
     }
     OnRegisterComponent()
     {
@@ -139,16 +138,16 @@ class TowerDefenseLevelView extends UiTickViewBase_1.UiTickViewBase
         t = (this.Qyi = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), t, () =>
         {
             this.CloseMe()
-        }, !0), e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.cs1 = new TowerDefenceLevelDetailPanel_1.TowerDefenseLevelDetailPanel, e.push(this.cs1.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())); this.MQv = new TowerDefenseRewardEntranceItem, e.push(this.MQv.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())); this.Pth = new InstanceDungeonMatchingCountDown_1.InstanceDungeonMatchingCountDown, e.push(this.Pth.CreateByResourceIdAsync("UiItem_OnlineApplyUILayer_Prefab"; this.GetItem(1))), await Promise.all(e); this.Pth.GetOriginalItem()?.SetAnchorOffsetY(MATCHING_ITEM_OFFSET); this.Pth.SetUiActive(!1); this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()); this.Qyi.SetTabRootActive(!1); this.Qyi.SetTabComponentShowState(!1); this.Qyi.SetHelpButtonShowState(!1); this.Qyi.SetTitle(TowerDefenceController_1.TowerDefenseController.GetActivitySubViewTitle()); this.yLv());
-        e = (this.EQv = TowerDefenceController_1.TowerDefenseController.GetDefaultSelectStageId(), await this.JhC.RefreshByDataAsync(t, !0); this.diy(t); this.MQv.RefreshItem(), 0 < this.EQv);
-        this.cs1.SetUiActive(e), e && (t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(this.EQv)?.InstanceId ?? 0; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = t; this.cs1.RefreshItem(t), ModelManager_1.ModelManager.TowerDefenseModel.SetLevelHasClickByInstanceId(t); this.JhC.GetScrollItemList().forEach(e =>
+        }, !0), e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.cs1 = new TowerDefenceLevelDetailPanel_1.TowerDefenseLevelDetailPanel, e.push(this.cs1.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())); this.eCy = new TowerDefenseRewardEntranceItem, e.push(this.eCy.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())); this.Pth = new InstanceDungeonMatchingCountDown_1.InstanceDungeonMatchingCountDown, e.push(this.Pth.CreateByResourceIdAsync("UiItem_OnlineApplyUILayer_Prefab"; this.GetItem(1))), await Promise.all(e); this.Pth.GetOriginalItem()?.SetAnchorOffsetY(MATCHING_ITEM_OFFSET); this.Pth.SetUiActive(!1); this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()); this.Qyi.SetTabRootActive(!1); this.Qyi.SetTabComponentShowState(!1); this.Qyi.SetHelpButtonShowState(!1); this.Qyi.SetTitle(TowerDefenceController_1.TowerDefenseController.GetActivitySubViewTitle()); this.axv());
+        e = (this.tCy = TowerDefenceController_1.TowerDefenseController.GetDefaultSelectStageId(), await this.JhC.RefreshByDataAsync(t, !0); this.wTy(t); this.eCy.RefreshItem(), 0 < this.tCy);
+        this.cs1.SetUiActive(e), e && (t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(this.tCy)?.InstanceId ?? 0; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = t; this.cs1.RefreshItem(t), ModelManager_1.ModelManager.TowerDefenseModel.SetLevelHasClickByInstanceId(t); this.JhC.GetScrollItemList().forEach(e =>
         {
             e.RefreshRedDot()
-        }); this.zW1(this.EQv))
+        }); this.zW1(this.tCy))
     }
     OnBeforeShow()
     {
-        this.MQv?.RefreshItem()
+        this.eCy?.RefreshItem()
     }
     OnAfterShow()
     {
@@ -181,7 +180,7 @@ class TowerDefenseLevelView extends UiTickViewBase_1.UiTickViewBase
             e.RefreshOnTick()
         })
     }
-    yLv()
+    axv()
     {
         var e = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
         if (!e) return [];
@@ -198,15 +197,15 @@ class TowerDefenseLevelView extends UiTickViewBase_1.UiTickViewBase
         const r = [];
         return t.forEach((e, t) =>
         {
-            e.sort((e, t) => this.RQv(e, t));
+            e.sort((e, t) => this.oCy(e, t));
             var i = new TowerDefenseGroupData;
             i.GroupId = t;
             i.SubStageIds = e;
-            i.OnClickSubLevel = this.IQv;
-            i.IsSelectedGetter = this.TQv, r.push(i)
+            i.OnClickSubLevel = this.iCy;
+            i.IsSelectedGetter = this.rCy, r.push(i)
         }), r
     }
-    RQv(e, t)
+    oCy(e, t)
     {
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e);
         t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t);
@@ -215,11 +214,11 @@ class TowerDefenseLevelView extends UiTickViewBase_1.UiTickViewBase
     zW1(e)
     {
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e)?.BgPath ?? "";
-        e && e !== this.B1y && (this.B1y = e; this.SetTextureByPath(e; this.GetTexture(0)))
+        e && e !== this.cGy && (this.cGy = e; this.SetTextureByPath(e; this.GetTexture(0)))
     }
-    diy(e)
+    wTy(e)
     {
-        this.EQv <= 0 || (e = e.findIndex(e => e.SubStageIds.includes(this.EQv))) < 0 || (e = this.JhC?.GetItemByIndex(e)) && this.GetScrollViewWithScrollbar(2).ScrollToTopLater(e, !1)
+        this.tCy <= 0 || (e = e.findIndex(e => e.SubStageIds.includes(this.tCy))) < 0 || (e = this.JhC?.GetItemByIndex(e)) && this.GetScrollViewWithScrollbar(2).ScrollToTopLater(e, !1)
     }
 }
 exports.TowerDefenseLevelView = TowerDefenseLevelView;
@@ -229,20 +228,20 @@ class TowerDefenseLevelItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.Imf = void 0;
-        this.LQv = !1;
-        this.wQv = !1;
-        this.bQv = !1;
+        this.nCy = !1;
+        this.sCy = !1;
+        this.aCy = !1;
         this.Pe = void 0;
         this.kqe = e =>
         {
             var t, i;
-            this.PQv() ? this.RefreshSelectionVisual() : (t = this.GetExtendToggle(0); this.wQv ? this.AQv() ? t?.SetToggleStateForce(1, !1) : 0 < (i = this.Pe?.SubStageIds[0] ?? 0) && this.Pe.OnClickSubLevel(i) : this.AQv() ? (this.bQv = !this.bQv, t?.SetToggleStateForce(this.bQv ? 1 : 0, !1); this.UQv(this.bQv)) : (this.bQv = !0, 0 < (i = this.DQv()) && this.Pe.OnClickSubLevel(i)))
+            this.hCy() ? this.RefreshSelectionVisual() : (t = this.GetExtendToggle(0); this.sCy ? this.lCy() ? t?.SetToggleStateForce(1, !1) : 0 < (i = this.Pe?.SubStageIds[0] ?? 0) && this.Pe.OnClickSubLevel(i) : this.lCy() ? (this.aCy = !this.aCy, t?.SetToggleStateForce(this.aCy ? 1 : 0, !1); this._Cy(this.aCy)) : (this.aCy = !0, 0 < (i = this.uCy()) && this.Pe.OnClickSubLevel(i)))
         };
-        this.gke = () => !this.PQv();
+        this.gke = () => !this.hCy();
         this.yMa = () =>
         {
             var e;
-            this.PQv() && (e = this.wQv ? TowerDefenceDefine_1.LEVEL_TEXT_BOSS_RUSH_LOCKED : TowerDefenceDefine_1.LEVEL_TEXT_LEVEL_LOCKED_TIP, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e))
+            this.hCy() && (e = this.sCy ? TowerDefenceDefine_1.LEVEL_TEXT_BOSS_RUSH_LOCKED : TowerDefenceDefine_1.LEVEL_TEXT_LEVEL_LOCKED_TIP, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e))
         }
     }
     OnRegisterComponent()
@@ -259,16 +258,16 @@ this.kqe]]
     Refresh(e)
     {
         this.Pe = e;
-        this.xQv(e);
-        this.wQv ? this.UQv(!1) : (this.Imf || (this.Imf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), () => new TowerDefenseSubLevelItem; this.GetItem(12).GetOwner())); this.Imf.RefreshByData(this.BQv(e)); this.bQv = this.AQv());
+        this.cCy(e);
+        this.sCy ? this._Cy(!1) : (this.Imf || (this.Imf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), () => new TowerDefenseSubLevelItem; this.GetItem(12).GetOwner())); this.Imf.RefreshByData(this.dCy(e)); this.aCy = this.lCy());
         this.RefreshSelectionVisual()
     }
     RefreshSelectionVisual()
     {
-        var e = this.PQv();
-        t = this.AQv();
+        var e = this.hCy();
+        t = this.lCy();
         i = this.GetExtendToggle(0);
-        this.wQv ? e ? i?.SetToggleStateForce(2, !1) : i?.SetToggleStateForce(t ? 1 : 0, !1) : (t || (this.bQv = !1), e ? i?.SetToggleStateForce(2, !1) : i?.SetToggleStateForce(t && this.bQv ? 1 : 0, !1); this.UQv(t && this.bQv); this.Imf?.GetLayoutItemList().forEach(e =>
+        this.sCy ? e ? i?.SetToggleStateForce(2, !1) : i?.SetToggleStateForce(t ? 1 : 0, !1) : (t || (this.aCy = !1), e ? i?.SetToggleStateForce(2, !1) : i?.SetToggleStateForce(t && this.aCy ? 1 : 0, !1); this._Cy(t && this.aCy); this.Imf?.GetLayoutItemList().forEach(e =>
         {
             e.RefreshSelectionVisual()
         }))
@@ -285,40 +284,40 @@ this.kqe]]
             e.RefreshRedDot()
         }))
     }
-    PQv()
+    hCy()
     {
         return !this.Pe || !this.Pe.SubStageIds.some(e => TowerDefenceController_1.TowerDefenseController.CheckStageUnlockById(e))
     }
-    AQv()
+    lCy()
     {
         return !!this.Pe && this.Pe.SubStageIds.some(e => this.Pe.IsSelectedGetter(e))
     }
     RefreshOnTick()
     {
         var e, t;
-        this.Pe && !this.wQv && ((t = (e = this.Pe.SubStageIds).some(e => TowerDefenceController_1.TowerDefenseController.CheckStageUnlockById(e))) !== this.LQv ? this.Refresh(this.Pe) : t || this.Iwn(e, !1))
+        this.Pe && !this.sCy && ((t = (e = this.Pe.SubStageIds).some(e => TowerDefenceController_1.TowerDefenseController.CheckStageUnlockById(e))) !== this.nCy ? this.Refresh(this.Pe) : t || this.Iwn(e, !1))
     }
-    xQv(e)
+    cCy(e)
     {
         var t = e.SubStageIds;
-        e = (this.wQv = 0 < t.length && ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t[0]).BossRush; this.GetItem(1)?.SetUIActive(!this.wQv); this.GetItem(2)?.SetUIActive(this.wQv), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTitleConfig(e.GroupId));
-        e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e?.CommonText ?? ""), ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(TowerDefenseLevelItem.GQv(this.DisplayIndex + 1)));
+        e = (this.sCy = 0 < t.length && ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t[0]).BossRush; this.GetItem(1)?.SetUIActive(!this.sCy); this.GetItem(2)?.SetUIActive(this.sCy), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTitleConfig(e.GroupId));
+        e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e?.CommonText ?? ""), ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(TowerDefenseLevelItem.gCy(this.DisplayIndex + 1)));
         i = this.GetTexture(4);
         r = this.GetTexture(16);
-        i?.SetUIActive(!this.wQv), r?.SetUIActive(this.wQv);
-        this.TrySetTextureByPath(e; this.wQv ? r : i);
-        this.kQv();
-        this.wQv ? this.qQv(t[0]) : this.OQv(t)
+        i?.SetUIActive(!this.sCy), r?.SetUIActive(this.sCy);
+        this.TrySetTextureByPath(e; this.sCy ? r : i);
+        this.mCy();
+        this.sCy ? this.fCy(t[0]) : this.CCy(t)
     }
-    kQv()
+    mCy()
     {
-        var e = this.wQv;
+        var e = this.sCy;
         t = this.GetUiExtendToggleTextureTransition(e ? 17 : 13);
-        t = (t && this.FQv(t, e ? HARD_INDEX_UNCHECKED_COLOR : NORMAL_INDEX_UNCHECKED_COLOR, e ? HARD_INDEX_CHECKED_COLOR : NORMAL_INDEX_CHECKED_COLOR); this.GetUiExtendToggleTextTransition(14));
-        t = (t && this.NQv(t, e ? HARD_TITLE_UNCHECKED_COLOR : NORMAL_TITLE_UNCHECKED_COLOR, e ? HARD_TITLE_CHECKED_COLOR : NORMAL_TITLE_CHECKED_COLOR); this.GetUiExtendToggleTextTransition(15));
-        t && this.NQv(t, e ? HARD_DESC_UNCHECKED_COLOR : NORMAL_DESC_UNCHECKED_COLOR, e ? HARD_DESC_CHECKED_COLOR : NORMAL_DESC_CHECKED_COLOR)
+        t = (t && this.pCy(t, e ? HARD_INDEX_UNCHECKED_COLOR : NORMAL_INDEX_UNCHECKED_COLOR, e ? HARD_INDEX_CHECKED_COLOR : NORMAL_INDEX_CHECKED_COLOR); this.GetUiExtendToggleTextTransition(14));
+        t = (t && this.vCy(t, e ? HARD_TITLE_UNCHECKED_COLOR : NORMAL_TITLE_UNCHECKED_COLOR, e ? HARD_TITLE_CHECKED_COLOR : NORMAL_TITLE_CHECKED_COLOR); this.GetUiExtendToggleTextTransition(15));
+        t && this.vCy(t, e ? HARD_DESC_UNCHECKED_COLOR : NORMAL_DESC_UNCHECKED_COLOR, e ? HARD_DESC_CHECKED_COLOR : NORMAL_DESC_CHECKED_COLOR)
     }
-    FQv(e, t, i)
+    pCy(e, t, i)
     {
         var r = e.TransitionColors;
         t = UE.Color.FromHex(t);
@@ -331,23 +330,23 @@ this.kqe]]
         r.CheckedPressedColor = i;
         e.TransitionColors = r
     }
-    NQv(e, t, i)
+    vCy(e, t, i)
     {
         var r = e.TransitionState;
-        r.UnCheckUnHoverState = this.VQv(r.UnCheckUnHoverState, t);
-        r.UnCheckHoverState = this.VQv(r.UnCheckHoverState, t);
-        r.UnCheckPressedState = this.VQv(r.UnCheckPressedState, t);
-        r.CheckUnHoverState = this.VQv(r.CheckUnHoverState, i);
-        r.CheckHoverState = this.VQv(r.CheckHoverState, i);
-        r.CheckPressedState = this.VQv(r.CheckPressedState, i);
+        r.UnCheckUnHoverState = this.yCy(r.UnCheckUnHoverState, t);
+        r.UnCheckHoverState = this.yCy(r.UnCheckHoverState, t);
+        r.UnCheckPressedState = this.yCy(r.UnCheckPressedState, t);
+        r.CheckUnHoverState = this.yCy(r.CheckUnHoverState, i);
+        r.CheckHoverState = this.yCy(r.CheckHoverState, i);
+        r.CheckPressedState = this.yCy(r.CheckPressedState, i);
         e.TransitionState = r
     }
-    VQv(e, t)
+    yCy(e, t)
     {
         return e.bSetFontColor = !0;
         e.FontColor = UE.Color.FromHex(t), e
     }
-    OQv(e)
+    CCy(e)
     {
         var t = e.some(e => TowerDefenceController_1.TowerDefenseController.CheckStageUnlockById(e));
         i = e.some(e =>
@@ -355,16 +354,16 @@ this.kqe]]
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e)?.InstanceId ?? 0;
             return ModelManager_1.ModelManager.TowerDefenseModel.CheckTowerDefenseInstanceHasRedDot(e)
         });
-        r = !(this.LQv = t);
+        r = !(this.nCy = t);
         this.GetItem(8)?.SetUIActive(r);
         this.GetItem(9)?.SetUIActive(!1);
         this.GetItem(7)?.SetUIActive(!r);
         this.GetItem(10)?.SetUIActive(i);
         this.Iwn(e, t)
     }
-    qQv(e)
+    fCy(e)
     {
-        this.LQv = !1;
+        this.nCy = !1;
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e)?.InstanceId ?? 0;
         i = TowerDefenceController_1.TowerDefenseController.CheckStageUnlockById(e);
         t = ModelManager_1.ModelManager.TowerDefenseModel.CheckTowerDefenseInstanceHasRedDot(t);
@@ -376,12 +375,12 @@ this.kqe]]
         var i = this.GetText(6);
         i && (t ? (t = e.filter(e => TowerDefenceController_1.TowerDefenseController.CheckStagePassedById(e)).length; i.SetText(t + "/" + e.length)) : (e = 0 < (t = 0 < e.length ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e[0])?.InstanceId ?? 0 : 0) ? TowerDefenceController_1.TowerDefenseController.BuildInstanceCountDownText(t) : void 0; i.SetText(e ?? "")))
     }
-    static GQv(e)
+    static gCy(e)
     {
         e = Math.max(1, e);
         return "T_ComRomeText_" + (e < 10 ? "0" + e : "" + e)
     }
-    BQv(i)
+    dCy(i)
     {
         return i.SubStageIds.map(e =>
         {
@@ -391,12 +390,12 @@ this.kqe]]
             t.IsSelectedGetter = i.IsSelectedGetter, t
         })
     }
-    DQv()
+    uCy()
     {
         var e;
         return this.Pe ? (e = this.Pe.SubStageIds).find(e => 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e).Difficulty) ?? e[0] ?? 0 : 0
     }
-    UQv(e)
+    _Cy(e)
     {
         this.GetVerticalLayout(11)?.RootUIComp.SetUIActive(e)
     }
@@ -437,32 +436,32 @@ this.kqe]]
         s = TowerDefenceController_1.TowerDefenseController.CheckStagePassedById(e.StageId);
         t = (this.GetItem(5)?.SetUIActive(!r); this.GetItem(6)?.SetUIActive(r && s), t?.InstanceId ?? 0);
         t = (this.GetItem(7)?.SetUIActive(ModelManager_1.ModelManager.TowerDefenseModel.CheckTowerDefenseInstanceHasRedDot(t)); this.GetText(4));
-        t && (i ? r ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "TowerDefence_GPint", TowerDefenceController_1.TowerDefenseController.GetRecordByStageId(e.StageId)) : (e = TowerDefenceController_1.TowerDefenseController.BuildStageLockedHintById(e.StageId)) ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.TextId, ...e.Args ?? []) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, TowerDefenceDefine_1.LEVEL_TEXT_SUB_LEVEL_LOCKED) : this.miy(t, r, s));
-        this.kQv(i);
+        t && (i ? r ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "TowerDefence_GPint", TowerDefenceController_1.TowerDefenseController.GetRecordByStageId(e.StageId)) : (e = TowerDefenceController_1.TowerDefenseController.BuildStageLockedHintById(e.StageId)) ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.TextId, ...e.Args ?? []) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, TowerDefenceDefine_1.LEVEL_TEXT_SUB_LEVEL_LOCKED) : this.LTy(t, r, s));
+        this.mCy(i);
         this.RefreshSelectionVisual()
     }
-    miy(e, t, i)
+    LTy(e, t, i)
     {
         t ? i ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, TowerDefenceDefine_1.LEVEL_TEXT_SUB_LEVEL_PASSED) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, TowerDefenceDefine_1.LEVEL_TEXT_SUB_LEVEL_UNPASSED) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, TowerDefenceDefine_1.LEVEL_TEXT_SUB_LEVEL_LOCKED)
     }
-    kQv(e)
+    mCy(e)
     {
         var t = this.GetUiExtendToggleTextTransition(8);
-        t = (t && this.NQv(t, e ? SUB_NORMAL_TITLE_UNCHECKED_COLOR : SUB_HARD_TITLE_UNCHECKED_COLOR, e ? SUB_NORMAL_TITLE_CHECKED_COLOR : SUB_HARD_TITLE_CHECKED_COLOR); this.GetUiExtendToggleTextTransition(9));
-        t && this.NQv(t, e ? SUB_NORMAL_DESC_UNCHECKED_COLOR : SUB_HARD_DESC_UNCHECKED_COLOR, e ? SUB_NORMAL_DESC_CHECKED_COLOR : SUB_HARD_DESC_CHECKED_COLOR)
+        t = (t && this.vCy(t, e ? SUB_NORMAL_TITLE_UNCHECKED_COLOR : SUB_HARD_TITLE_UNCHECKED_COLOR, e ? SUB_NORMAL_TITLE_CHECKED_COLOR : SUB_HARD_TITLE_CHECKED_COLOR); this.GetUiExtendToggleTextTransition(9));
+        t && this.vCy(t, e ? SUB_NORMAL_DESC_UNCHECKED_COLOR : SUB_HARD_DESC_UNCHECKED_COLOR, e ? SUB_NORMAL_DESC_CHECKED_COLOR : SUB_HARD_DESC_CHECKED_COLOR)
     }
-    NQv(e, t, i)
+    vCy(e, t, i)
     {
         var r = e.TransitionState;
-        r.UnCheckUnHoverState = this.VQv(r.UnCheckUnHoverState, t);
-        r.UnCheckHoverState = this.VQv(r.UnCheckHoverState, t);
-        r.UnCheckPressedState = this.VQv(r.UnCheckPressedState, t);
-        r.CheckUnHoverState = this.VQv(r.CheckUnHoverState, i);
-        r.CheckHoverState = this.VQv(r.CheckHoverState, i);
-        r.CheckPressedState = this.VQv(r.CheckPressedState, i);
+        r.UnCheckUnHoverState = this.yCy(r.UnCheckUnHoverState, t);
+        r.UnCheckHoverState = this.yCy(r.UnCheckHoverState, t);
+        r.UnCheckPressedState = this.yCy(r.UnCheckPressedState, t);
+        r.CheckUnHoverState = this.yCy(r.CheckUnHoverState, i);
+        r.CheckHoverState = this.yCy(r.CheckHoverState, i);
+        r.CheckPressedState = this.yCy(r.CheckPressedState, i);
         e.TransitionState = r
     }
-    VQv(e, t)
+    yCy(e, t)
     {
         return e.bSetFontColor = !0;
         e.FontColor = UE.Color.FromHex(t), e

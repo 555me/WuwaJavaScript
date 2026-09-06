@@ -63,6 +63,10 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     {
         return this.Config?.BaseConfig.SelectOptionConfig.AttachConfig
     }
+    VerifyConfig()
+    {
+        return !0
+    }
 }
 exports.CommonQteSelectOptionContext = CommonQteSelectOptionContext;
 //# sourceMappingURL=CommonQteSelectOptionContext.js.map

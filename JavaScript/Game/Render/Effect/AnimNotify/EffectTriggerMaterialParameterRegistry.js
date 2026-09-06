@@ -30,7 +30,7 @@ class EffectTriggerMaterialParameterRegistry
     static nq0(a)
     {
         if (!(a < 0 || a > this.MaxSlotIndex)) return a;
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 105, "EffectTriggerMaterialParameterRegistry ResolveSlot index无效 index=" + a)
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 106, "EffectTriggerMaterialParameterRegistry ResolveSlot index无效 index=" + a)
     }
     static yXC(a)
     {

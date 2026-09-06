@@ -33,7 +33,7 @@ let MonsterWeaknessComponent = class MonsterWeaknessComponent extends EntityComp
     }
     OnStart()
     {
-        return this.vzi = this.Entity.GetComponent(214)?.GetInteractController(), !0
+        return this.vzi = this.Entity.GetComponent(217)?.GetInteractController(), !0
     }
     OnEnd()
     {

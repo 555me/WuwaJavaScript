@@ -11,6 +11,7 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 UiManager_1 = require("../../../../../Ui/UiManager");
 SkipTaskManager_1 = require("../../../../SkipInterface/SkipTaskManager");
 GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../../UniversalComponents/Content/ActivityRewardList");
@@ -32,9 +33,12 @@ class ScratchTicketActivityView extends ActivitySubViewBase_1.ActivitySubViewBas
         this.Lol = void 0;
         this.DFe = () =>
         {
-            var i;
-            this.Lol.ActivityHasClick() || this.Lol.ClickRedDot();
-            this.Lol.GetPreGuideQuestFinishState() ? 0 === (i = this.Lol.GetScratchCardActivityConfig()).JumpId ? UiManager_1.UiManager.OpenView("ScratchTicketMainView"; this.Lol) : SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId) : UiManager_1.UiManager.OpenView("QuestView"; this.Lol.GetUnFinishPreGuideQuestId())
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.Lol.ActivityHasClick() || this.Lol.ClickRedDot();
+                this.Lol.GetPreGuideQuestFinishState() ? 0 === (i = this.Lol.GetScratchCardActivityConfig()).JumpId ? UiManager_1.UiManager.OpenView("ScratchTicketMainView"; this.Lol) : SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId) : UiManager_1.UiManager.OpenView("QuestView"; this.Lol.GetUnFinishPreGuideQuestId())
+            })
         };
         this.hnl = () => new ScratchTicketProgressItem_1.ScratchTicketProgressItem;
         this.n8a = () => new ScratchTicketConditionItem_1.ScratchTicketConditionItem

@@ -126,9 +126,9 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         this.sxr = void 0;
         this.x7a = !1;
         this.P7a = void 0;
-        this.Iqv = void 0;
+        this.m$v = void 0;
         this.w7a = void 0;
-        this.Tqv = 0;
+        this.g$v = 0;
         this.jKl = !1;
         this.HKl = void 0;
         this.ioh = Vector_1.Vector.Create();
@@ -201,11 +201,11 @@ this.EIe.GetPbDataId()], ["OtherActorPathName", UE.KismetSystemLibrary.GetPathNa
         this._rp = !1;
         this.B7a = () =>
         {
-            for (this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) && TimerSystem_1.TimerSystem.Remove(this.w7a); this.w7a = void 0; this.Iqv?.Clear(), [this.Iqv;
+            for (this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) && TimerSystem_1.TimerSystem.Remove(this.w7a); this.w7a = void 0; this.m$v?.Clear(), [this.m$v;
 this.P7a] = [this.P7a;
-this.Iqv]; this.Iqv && !this.Iqv.Empty;)
+this.m$v]; this.m$v && !this.m$v.Empty;)
             {
-                var t = this.Iqv.Pop();
+                var t = this.m$v.Pop();
                 switch (t.Type)
                 {
                     case EventDefine_1.EEventName.OnActorInOutRangeLocal:
@@ -218,12 +218,12 @@ this.Iqv]; this.Iqv && !this.Iqv.Empty;)
                         this.drp(t.IsEnter, !0)
                 }
             }
-            this.P7a && !this.P7a.Empty ? (this.Tqv++; this.Tqv % PENDING_EMIT_REENTRY_ERROR_THRESHOLD == 0 && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[RangeComponent] 检测到进出范围反复自触发(单帧死循环已被双缓冲拦截)，请策划检查配置(比如触发器，进出范围都触发移动，且正好骑在触发器边界)", ["ConfigId";
+            this.P7a && !this.P7a.Empty ? (this.g$v++; this.g$v % PENDING_EMIT_REENTRY_ERROR_THRESHOLD == 0 && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[RangeComponent] 检测到进出范围反复自触发(单帧死循环已被双缓冲拦截)，请策划检查配置(比如触发器，进出范围都触发移动，且正好骑在触发器边界)", ["ConfigId";
 this.EIe?.GetPbDataId()], ["CreatureDataId";
 this.EIe?.GetCreatureDataId()], ["连续自喂帧数";
-this.Tqv], ["残留事件数";
+this.g$v], ["残留事件数";
 this.P7a.Size], ["残留事件类型";
-this.P7a.Front?.Type])) : this.Tqv = 0
+this.P7a.Front?.Type])) : this.g$v = 0
         };
         this.Xen = (t, e) =>
         {
@@ -316,7 +316,7 @@ this.P7a.Front?.Type])) : this.Tqv = 0
     {
         this.EIe = this.Entity.GetComponent(0);
         this.Hte = this.Entity.GetComponent(1);
-        this.Men = this.Entity.GetComponent(178);
+        this.Men = this.Entity.GetComponent(181);
         var t = this.EIe?.GetPbEntityInitData();
         return !!t && (this.XKs(t) ? (this.YKs(t); this.b7a(t); this.ooh(t); this.WKl(t), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RangeComponent] 初始化网络节省配置完成", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
@@ -541,19 +541,19 @@ this.EIe.GetPlayerId()]); this.aln.OnAddToSubsystem.Add(this.Rhl));
                 this.Ken(!1)
         }
     }
-    FCy()
+    ZKy()
     {
         return UE.ObjectPool.D_SpawnActor(Info_1.Info.World, UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, 1)
     }
     cP1(t)
     {
-        this.Ien = this.FCy();
+        this.Ien = this.ZKy();
         this.Den = !0;
         var e = this.fP1(t);
         if (!e) return !1;
         if (this._P1.push(e); this.Uen)
         {
-            this.F0a = this.FCy();
+            this.F0a = this.ZKy();
             e = this.gP1(t);
             if (!e) return !1;
             this.uP1 = [e]
@@ -562,7 +562,7 @@ this.EIe.GetPlayerId()]); this.aln.OnAddToSubsystem.Add(this.Rhl));
     }
     dP1(t)
     {
-        this.Ien = this.FCy();
+        this.Ien = this.ZKy();
         this.Ien?.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
         this.Den = !0;
         this._P1 = [];
@@ -575,7 +575,7 @@ this.EIe.GetPlayerId()]); this.aln.OnAddToSubsystem.Add(this.Rhl));
         }
         if (this.Uen)
         {
-            this.F0a = this.FCy();
+            this.F0a = this.ZKy();
             this.F0a?.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.uP1 = [];
             for (const h of t.CombinationShapes)
@@ -613,13 +613,13 @@ this.EIe.GetPlayerId()])
     }
     Jua(t, e)
     {
-        if (this.Ien = this.FCy(); this.Den = !0; this.yen = this.Ien?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("MeshComp")), !this.yen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp创建失败", ["CreatureDataId";
+        if (this.Ien = this.ZKy(); this.Den = !0; this.yen = this.Ien?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("MeshComp")), !this.yen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()], ["PlayerId";
 this.EIe.GetPlayerId()]), !1;
         if (this.yen.SetCollisionEnabled(0); this.yen.SetStaticMesh(e); this.yen.SetHiddenInGame(!0); this.yen.SetVisibility(!1); this.Uen)
         {
-            if (this.F0a = this.FCy(); this.Pen = this.F0a?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("ExpandedExitMeshComp")), !this.Pen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp(ExpandedExit)创建失败", ["CreatureDataId";
+            if (this.F0a = this.ZKy(); this.Pen = this.F0a?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("ExpandedExitMeshComp")), !this.Pen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp(ExpandedExit)创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()], ["PlayerId";
 this.EIe.GetPlayerId()]), !1;
@@ -873,7 +873,7 @@ this.Ven], ["RangeActor世界坐标", Vector_1.Vector.Create(this.Ien?.D_K2_GetA
             if (s?.Valid)
             {
                 if (this.DP1(s)) return;
-                var h = s.Entity?.GetComponent(219);
+                var h = s.Entity?.GetComponent(222);
                 if (h && !h.IsReadyForOverlap && (t === h?.Owner || t === h.GetMainCollisionActor())) return
             }
             switch (this.bjo?.Type)
@@ -1184,7 +1184,7 @@ this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["RangeCompTransformList", n], [
                 }
                 i = Protocol_1.Aki.Protocol.Ugs.create();
                 i.zWn = this.EIe.GetCreatureDataId();
-                i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(23423, i; t =>
+                i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(26712, i; t =>
                 {
                     if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                     {
@@ -1219,7 +1219,7 @@ this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId
             e = Protocol_1.Aki.Protocol.Ags.create();
             e.zWn = this.EIe.GetCreatureDataId();
             e.HKs = i;
-            e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(17555, e; t =>
+            e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(23148, e; t =>
             {
                 if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                 {
@@ -1247,7 +1247,7 @@ this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId
         var s = Protocol_1.Aki.Protocol.v$s.create();
         s.zWn = this.EIe.GetCreatureDataId();
         s.JKs = t;
-        s.zKs = e, Net_1.Net.Call(29177, s, i)
+        s.zKs = e, Net_1.Net.Call(29050, s, i)
     }
     IsOverlappingPlayer()
     {

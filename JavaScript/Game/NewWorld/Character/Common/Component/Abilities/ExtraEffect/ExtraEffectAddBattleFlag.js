@@ -59,7 +59,7 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
     }
     static Fod(e, t, s, a)
     {
-        var r = e.GetComponent(189);
+        var r = e.GetComponent(192);
         e = r?.BuffEffectManager;
         if (e)
             for (const i of e.FilterById(76))
@@ -76,7 +76,7 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
                             i.KXo.includes(t.SkillId) && (e = i.Execute(s));
                             break;
                         case 3:
-                            i.wNc.includes(t.SkillInfo.SkillGenre) && (e = i.Execute(s))
+                            t.SkillGenres.some(e => i.wNc.includes(e)) && (e = i.Execute(s))
                     }
                     e && a.push(e)
                 }

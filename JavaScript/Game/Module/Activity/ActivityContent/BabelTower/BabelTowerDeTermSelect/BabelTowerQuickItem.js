@@ -17,46 +17,46 @@ class BabelTowerQuickItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.v60 = void 0;
+        this.S60 = void 0;
         this.kwl = 0;
-        this.vz0 = -1;
-        this.yz0 = -1;
+        this.TZ0 = -1;
+        this.RZ0 = -1;
         this.OnQuickSelectApplied = void 0;
         this.OnQuickSelectCleared = void 0;
-        this.y60 = () =>
+        this.M60 = () =>
         {
             var t = new QuickOptionItem;
-            return t.OnQuickOptionClickWithIndex = this.bj0, t
+            return t.OnQuickOptionClickWithIndex = this.zj0, t
         };
-        this.bj0 = (t, i) =>
+        this.zj0 = (t, i) =>
         {
             var e;
-            0 <= this.vz0 && this.vz0 !== i && (e = (this.v60?.UnsafeGetGridProxy(this.vz0))?.GetQuickToggle()) && e.SetToggleStateForce(0, !1);
-            this.yz0 = this.vz0;
-            this.vz0 = i;
+            0 <= this.TZ0 && this.TZ0 !== i && (e = (this.S60?.UnsafeGetGridProxy(this.TZ0))?.GetQuickToggle()) && e.SetToggleStateForce(0, !1);
+            this.RZ0 = this.TZ0;
+            this.TZ0 = i;
             ModelManager_1.ModelManager.BabelTowerModel.CurrentQuickIndex = i;
             this.OnQuickSelectApplied?.(t)
         }
     }
     GetSelectedQuickIndex()
     {
-        return this.vz0
+        return this.TZ0
     }
     GetPrevSelectedQuickIndex()
     {
-        return this.yz0
+        return this.RZ0
     }
     GetFirstQuickItem()
     {
-        if (this.v60) return this.v60.UnsafeGetGridProxy(0, !0)?.GetRootItem()
+        if (this.S60) return this.S60.UnsafeGetGridProxy(0, !0)?.GetRootItem()
     }
     BindLateUpdate(t)
     {
-        this.v60?.BindLateUpdate(t)
+        this.S60?.BindLateUpdate(t)
     }
     UnBindLateUpdate()
     {
-        this.v60?.UnBindLateUpdate()
+        this.S60?.UnBindLateUpdate()
     }
     OnRegisterComponent()
     {
@@ -66,7 +66,7 @@ class BabelTowerQuickItem extends UiPanelBase_1.UiPanelBase
     {
         var t = this.GetLoopScrollViewComponent(1);
         i = this.GetItem(2);
-        t && i && (i = i.GetOwner()) && (this.v60 = new LoopScrollView_1.LoopScrollView(t, i; this.y60))
+        t && i && (i = i.GetOwner()) && (this.S60 = new LoopScrollView_1.LoopScrollView(t, i; this.M60))
     }
     SetLevelId(t)
     {
@@ -77,32 +77,32 @@ class BabelTowerQuickItem extends UiPanelBase_1.UiPanelBase
     RefreshQuickList()
     {
         var t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(this.kwl);
-        t && 0 !== t.length ? (this.GetItem(3)?.SetUIActive(!1); this.v60?.RefreshByData([...t])) : (this.GetItem(3)?.SetUIActive(!0); this.v60?.RefreshByData([]))
+        t && 0 !== t.length ? (this.GetItem(3)?.SetUIActive(!1); this.S60?.RefreshByData([...t])) : (this.GetItem(3)?.SetUIActive(!0); this.S60?.RefreshByData([]))
     }
     RefreshQuickListWithSelection()
     {
         var t, i;
-        this.vz0 < 0 || (i = (t = this.v60?.UnsafeGetGridProxy(this.vz0))?.GetCurrentData(), t && i && t.Refresh(i, !0; this.vz0))
+        this.TZ0 < 0 || (i = (t = this.S60?.UnsafeGetGridProxy(this.TZ0))?.GetCurrentData(), t && i && t.Refresh(i, !0; this.TZ0))
     }
     ClearSelection()
     {
         var t;
-        0 <= this.vz0 && (t = (this.v60?.UnsafeGetGridProxy(this.vz0))?.GetQuickToggle()) && t.SetToggleStateForce(0, !1);
-        this.yz0 = this.vz0;
-        this.vz0 = -1;
+        0 <= this.TZ0 && (t = (this.S60?.UnsafeGetGridProxy(this.TZ0))?.GetQuickToggle()) && t.SetToggleStateForce(0, !1);
+        this.RZ0 = this.TZ0;
+        this.TZ0 = -1;
         ModelManager_1.ModelManager.BabelTowerModel.CurrentQuickIndex = -1;
         this.OnQuickSelectCleared?.()
     }
     ClearSelectionWithoutCallback()
     {
         var t;
-        0 <= this.vz0 && (t = (this.v60?.UnsafeGetGridProxy(this.vz0))?.GetQuickToggle()) && t.SetToggleStateForce(0, !1);
-        this.yz0 = this.vz0;
-        this.vz0 = -1
+        0 <= this.TZ0 && (t = (this.S60?.UnsafeGetGridProxy(this.TZ0))?.GetQuickToggle()) && t.SetToggleStateForce(0, !1);
+        this.RZ0 = this.TZ0;
+        this.TZ0 = -1
     }
     PlayContentAnimController()
     {
-        this.v60?.ResetGridController()
+        this.S60?.ResetGridController()
     }
 }
 exports.BabelTowerQuickItem = BabelTowerQuickItem;
@@ -115,7 +115,7 @@ class QuickOptionItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnQuickOptionClickWithIndex = void 0;
         this.$8i = void 0;
         this.RS = !1;
-        this.Pj0 = t =>
+        this.Jj0 = t =>
         {
             var i;
             this.RS ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelQuickLevelUnlock"), (i = this.GetExtendToggle(0)) && i.SetToggleStateForce(0, !1)) : 1 === t && this.OnQuickOptionClickWithIndex?.(this.$8i; this.GridIndex)
@@ -125,7 +125,7 @@ class QuickOptionItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         return this.$8i
     }
-    Wev(t)
+    Lrv(t)
     {
         for (const i of t.BuffGroup)
             if (1 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(i)?.State) return !0;
@@ -135,7 +135,7 @@ class QuickOptionItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIArtText], [5, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.Pj0]]
+this.Jj0]]
     }
     GetQuickToggle()
     {
@@ -145,14 +145,14 @@ this.Pj0]]
     {
         this.QuickId = t.Id;
         this.$8i = t;
-        this.RS = this.Wev(t);
+        this.RS = this.Lrv(t);
         this.RootItem?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Des);
-        this.Aj0(t, i);
+        this.Zj0(t, i);
         t = this.GetExtendToggle(0);
         t && t.SetToggleStateForce(i ? 1 : 0, !1);
         this.GetItem(5)?.SetUIActive(this.RS)
     }
-    Aj0(i, t)
+    Zj0(i, t)
     {
         var e = this.GetArtText(4);
         if (e)
@@ -165,10 +165,10 @@ this.Pj0]]
             }
             e.SetText((t < 10 ? "0" : "") + t);
             var e = ModelManager_1.ModelManager.BabelTowerModel.CalculateDifficultyConfigByStarNum(i.ActivityId, t);
-            e && (e = UE.Color.FromHex(e.TextBgColor); this.GetSprite(1)?.SetColor(e); this.Bsv(i.DifficultyTextKey))
+            e && (e = UE.Color.FromHex(e.TextBgColor); this.GetSprite(1)?.SetColor(e); this.zlv(i.DifficultyTextKey))
         }
     }
-    Bsv(t)
+    zlv(t)
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)
     }

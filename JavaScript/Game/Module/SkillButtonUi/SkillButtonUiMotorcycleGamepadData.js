@@ -267,11 +267,12 @@ this.CurButtonTypeList]);
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid)
         {
-            var e = t.Entity.CheckGetComponent(222);
-            t = (this.ShootEnable = e.HasTag(-1785184580); this.CurStateTagId = 0; this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData?.ButtonIndexConfig?.GamepadButtonTypeMap);
+            var e = t.Entity.CheckGetComponent(225);
+            t = (this.ShootEnable = e.HasTag(-1785184580); this.CurStateTagId = 0; this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData);
             if (t)
-                for (var [i, s] of t)
-                    if (e.HasTag(i)) return this.CurStateTagId = i, void(this.StateButtonTypeList = s.ArrayInt)
+                for (const n of t.ButtonIndexConfigList)
+                    for (var [i, s] of n.GamepadButtonTypeMap)
+                        if (e.HasTag(i)) return this.CurStateTagId = i, void(this.StateButtonTypeList = s.ArrayInt)
         }
     }
     GetButtonTypeByActionName(t)

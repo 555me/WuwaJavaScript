@@ -15,8 +15,6 @@ TEXTNOTFOUNT = "text not found";
 DB = "lang_multi_text.db";
 TABLE = "MultiText";
 COMMAND = "select content from `MultiText` where id = ?";
-SUB_DB_NAMES = ["lang_multi_text_1sthalf.db"];
-COMMAND_WITH_REDIRECT_DB = "select content,redirectdbindex from `MultiText` where id = ?";
 logPair = [["数据库", DB], ["表名", TABLE], ["语句", COMMAND]];
 langCache = new Map;
 initStat = Stats_1.Stat.CreateNoFlameGraph("configMultiTextLang.Init");
@@ -25,45 +23,37 @@ LOCAL_TEXT_STAT_PREFIX = "configMultiTextLang.GetLocalTextNew(";
 
 function ClearMultiTextLangStatementIdsAndCache()
 {
-    ConfigCommon_1.ConfigCommon.ClearLangAllStatementId(TABLE, DB);
-    for (const o of SUB_DB_NAMES) ConfigCommon_1.ConfigCommon.ClearLangAllStatementId(TABLE, o);
-    langCache.clear()
+    ConfigCommon_1.ConfigCommon.ClearLangAllStatementId(TABLE, DB), langCache.clear()
 }
 exports.configMultiTextLang = {
     Init: () =>
     {
-        initStat?.Start(), ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND_WITH_REDIRECT_DB), initStat?.Stop()
+        initStat?.Start(), ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND), initStat?.Stop()
     },
-    GetLocalText: (o; t = 0) =>
+    GetLocalText: (e; t = 0) =>
     {},
-    GetLocalTextNew: (o; t = void 0) =>
+    GetLocalTextNew: (e; t = void 0) =>
     {
-        if (LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return e = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(t), TABLE + `|${o}|` + e;
+        if (LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return o = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(t), TABLE + `|${e}|` + o;
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getLocalTextStat?.Start();
-        var e = Stats_1.Stat.CreateNoFlameGraph("" + LOCAL_TEXT_STAT_PREFIX + o + `, ${t})`);
-        e?.Start();
-        let n = langCache.get(o);
-        n || (n = new Map, langCache.set(o, n));
+        var o = Stats_1.Stat.CreateNoFlameGraph("" + LOCAL_TEXT_STAT_PREFIX + e + `, ${t})`);
+        o?.Start();
+        let n = langCache.get(e);
+        n || (n = new Map, langCache.set(e, n));
         var i = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(t);
-        let C = n.get(i);
-        if (C) return e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C;
-        let a = ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND_WITH_REDIRECT_DB, i);
-        g = ConfigCommon_1.ConfigCommon.CheckStatement(a) && ConfigCommon_1.ConfigCommon.BindString(a, 1, o, ...logPair, ["Id", o]) && 0 < ConfigCommon_1.ConfigCommon.Step(a, !0, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", o]);
-        if (g)
+        let a = n.get(i);
+        if (a) return o?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a;
+        var g = ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND, i);
+        if (r = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindString(g, 1, e, ...logPair, ["Id", e]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", e]))
         {
-            var [m, _] = ConfigCommon_1.ConfigCommon.GetValueInt(a, 1, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", o]);
-            if (m)
+            var C = void 0;
+            if ([r, C] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", e]), r)
             {
-                0 < _ && (m = ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, SUB_DB_NAMES[_ - 1], COMMAND, i), (g = ConfigCommon_1.ConfigCommon.CheckStatement(m) && ConfigCommon_1.ConfigCommon.BindString(m, 1, o, ...logPair, ["Id", o]) && 0 < ConfigCommon_1.ConfigCommon.Step(m, !0, ...logPair, ["子数据库", SUB_DB_NAMES[_ - 1]], ["传入语言", t], ["查询语言", i], ["文本Id", o])) ? (ConfigCommon_1.ConfigCommon.Reset(a); a = m) : ConfigCommon_1.ConfigCommon.Reset(m));
-                _ = void 0;
-                if ([g, _] = ConfigCommon_1.ConfigCommon.GetValue(a, 0, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", o]), g)
-                {
-                    var m = DeserializeConfig_1.DeserializeConfig.ParseStringRange(_, 0, _.byteLength, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", o]);
-                    if (m.Success) return C = m.Value, ConfigCommon_1.ConfigCommon.Reset(a), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), StringUtils_1.StringUtils.IsEmpty(C) && t !== CommonDefine_1.CHS && (_ = exports.configMultiTextLang.GetLocalTextNew(o, CommonDefine_1.CHS), StringUtils_1.StringUtils.IsEmpty(_) || (m = void 0 === t ? "" : "|" + t; C = TEXTNOTFOUNT + "|" + o + m)), n.set(i, C), C
-                }
+                var r = DeserializeConfig_1.DeserializeConfig.ParseStringRange(C, 0, C.byteLength, ...logPair, ["传入语言", t], ["查询语言", i], ["文本Id", e]);
+                if (r.Success) return a = r.Value, ConfigCommon_1.ConfigCommon.Reset(g), o?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), StringUtils_1.StringUtils.IsEmpty(a) && t !== CommonDefine_1.CHS && (C = exports.configMultiTextLang.GetLocalTextNew(e, CommonDefine_1.CHS), StringUtils_1.StringUtils.IsEmpty(C) || (r = void 0 === t ? "" : "|" + t; a = TEXTNOTFOUNT + "|" + e + r)), n.set(i, a), a
             }
         }
-        ConfigCommon_1.ConfigCommon.Reset(a), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
+        ConfigCommon_1.ConfigCommon.Reset(g), o?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }
 };
 exports.ClearMultiTextLangStatementIdsAndCache = ClearMultiTextLangStatementIdsAndCache;

@@ -39,7 +39,7 @@ class KurotatoFormulaUtil
                 i = this.RD0(e, r, a);
                 break;
             case 6:
-                i = this.S40(e, r, a);
+                i = this.E40(e, r, a);
                 break;
             default:
                 return 0
@@ -146,7 +146,7 @@ class KurotatoFormulaUtil
     {
         return this.pn0(t.Prop1, r, a) * t.ParamInt1 / PERMYRIAD_RATIO
     }
-    static S40(t, r, a)
+    static E40(t, r, a)
     {
         var e = this.pn0(t.Prop1, r, a);
         return 0 === t.ParamInt1 ? e : e * (1 + this.pn0(t.Prop2, r, a) / t.ParamInt1)

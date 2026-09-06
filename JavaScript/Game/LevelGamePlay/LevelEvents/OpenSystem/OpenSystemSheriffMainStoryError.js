@@ -15,18 +15,18 @@ class OpenSystemSheriffMainStoryError extends OpenSystemBase_1.OpenSystemBase
     constructor()
     {
         super(...arguments);
-        this.x70 = void 0;
-        this.B70 = e =>
+        this.X70 = void 0;
+        this.Y70 = e =>
         {
-            "SheriffMapPanel" === e && this.x70?.SetResult()
+            "SheriffMapPanel" === e && this.X70?.SetResult()
         }
     }
     async ExecuteOpenView(e, r)
     {
-        return this.x70 = new CustomPromise_1.CustomPromise, ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap(
+        return this.X70 = new CustomPromise_1.CustomPromise, ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap(
         {
             IsError: !0
-        }), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnWorldMapExtraUiOpen; this.B70), await this.x70.Promise, (this.x70 = void 0) !== await UiManager_1.UiManager.OpenViewAsync("SheriffErrorView")
+        }), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnWorldMapExtraUiOpen; this.Y70), await this.X70.Promise, (this.X70 = void 0) !== await UiManager_1.UiManager.OpenViewAsync("SheriffErrorView")
     }
     GetViewName(e)
     {

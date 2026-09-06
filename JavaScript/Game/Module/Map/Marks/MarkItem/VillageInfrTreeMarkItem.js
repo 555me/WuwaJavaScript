@@ -31,6 +31,10 @@ class VillageInfrTreeMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     {
         return new VillageInfrTreeMarkItemView_1.VillageInfrTreeMarkItemView(this)
     }
+    GetMarkItemViewType()
+    {
+        return 36
+    }
     GamePlayIsFinish()
     {
         var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByMarkId(this.MarkId);

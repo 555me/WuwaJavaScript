@@ -41,11 +41,11 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25674, VillageInfrController.Ymf), Net_1.Net.Register(18256, VillageInfrController.y9C), Net_1.Net.Register(19871, VillageInfrController.S9C), Net_1.Net.Register(21303, VillageInfrController.qdp), Net_1.Net.Register(25707, VillageInfrController.K$p)
+        Net_1.Net.Register(21917, VillageInfrController.Ymf), Net_1.Net.Register(17953, VillageInfrController.y9C), Net_1.Net.Register(26200, VillageInfrController.S9C), Net_1.Net.Register(18202, VillageInfrController.qdp), Net_1.Net.Register(26813, VillageInfrController.K$p)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25674), Net_1.Net.UnRegister(18256), Net_1.Net.UnRegister(19871), Net_1.Net.UnRegister(21303), Net_1.Net.UnRegister(25707)
+        Net_1.Net.UnRegister(21917), Net_1.Net.UnRegister(17953), Net_1.Net.UnRegister(26200), Net_1.Net.UnRegister(18202), Net_1.Net.UnRegister(26813)
     }
     OnAddEvents()
     {
@@ -58,44 +58,44 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
     static async RequestInfrV2Info()
     {
         var e = Protocol_1.Aki.Protocol.V5C.create();
-        e = await Net_1.Net.CallAsync(24789, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24146) && (ModelManager_1.ModelManager.VillageInfrModel.SetData(e.F3m), !0)
+        e = await Net_1.Net.CallAsync(21305, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17321) && (ModelManager_1.ModelManager.VillageInfrModel.SetData(e.F3m), !0)
     }
     static async RequestInfrV2LevelUp()
     {
         var e = Protocol_1.Aki.Protocol.j5C.create();
-        e = await Net_1.Net.CallAsync(19690, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28670)
+        e = await Net_1.Net.CallAsync(20713, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26991)
     }
     static async RequestInfrV2TreeBuild(e)
     {
         var r = Protocol_1.Aki.Protocol.W5C.create();
-        e = (r.s5n = e, await Net_1.Net.CallAsync(23565, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 23599)
+        e = (r.s5n = e, await Net_1.Net.CallAsync(21969, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28890)
     }
     static async RequestInfrV2ManualSwitchTraceTree(e)
     {
         var r = Protocol_1.Aki.Protocol.X5C.create();
-        r = (r.fcf = e, await Net_1.Net.CallAsync(21894, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 18555) && (ModelManager_1.ModelManager.VillageInfrModel.SetTraceTreeId(e), !0)
+        r = (r.fcf = e, await Net_1.Net.CallAsync(27880, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 28071) && (ModelManager_1.ModelManager.VillageInfrModel.SetTraceTreeId(e), !0)
     }
     static async RequestInfrV2ManualCancelTraceTree()
     {
         var e = Protocol_1.Aki.Protocol.z5C.create();
-        e = await Net_1.Net.CallAsync(25689, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 29512)
+        e = await Net_1.Net.CallAsync(16247, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28628)
     }
     static async RequestInfrV2ScoreReward()
     {
         var e;
         r = ModelManager_1.ModelManager.VillageInfrModel.GetCanReceiveScoreRewardIds();
-        return 0 !== r.length && ((e = Protocol_1.Aki.Protocol.t8C.create()).yfg = r, !!(e = await Net_1.Net.CallAsync(24975, e))) && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29070), !1) : (ModelManager_1.ModelManager.VillageInfrModel.AddScoreRewardData(r), !0))
+        return 0 !== r.length && ((e = Protocol_1.Aki.Protocol.t8C.create()).yfg = r, !!(e = await Net_1.Net.CallAsync(17050, e))) && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23928), !1) : (ModelManager_1.ModelManager.VillageInfrModel.AddScoreRewardData(r), !0))
     }
     static async RequestInfrV2TaskReward(e)
     {
         var r = Protocol_1.Aki.Protocol.r8C.create();
-        r = (r.B6n = e, await Net_1.Net.CallAsync(25984, r));
-        return !!r && (r.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 18475), !1) : (ModelManager_1.ModelManager.VillageInfrModel.SetTaskReceive(e), !0))
+        r = (r.B6n = e, await Net_1.Net.CallAsync(24745, r));
+        return !!r && (r.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 26303), !1) : (ModelManager_1.ModelManager.VillageInfrModel.SetTaskReceive(e), !0))
     }
     static async OpenVillageInfrMainView(e)
     {

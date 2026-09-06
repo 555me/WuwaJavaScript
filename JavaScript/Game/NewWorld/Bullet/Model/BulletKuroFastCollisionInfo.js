@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.BulletKuroFastCollisionInfo = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
+QueryTypeDefine_1 = require("../../../../Core/Define/QueryTypeDefine");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 BulletPatternComponent_1 = require("../../Character/Common/Component/Skill/BulletPatternComponent");
 class BulletKuroFastCollisionInfo
@@ -13,28 +14,34 @@ class BulletKuroFastCollisionInfo
     constructor()
     {
         this.D10 = void 0;
-        this.t90 = void 0
+        this.WorldBulletComponent = void 0;
+        this.jmS = !1
     }
-    RegisterCollision(o, l)
+    RegisterCollision(t, o)
     {
-        if (this.UnregisterCollision(), o.CollisionInfo.CollisionComponent)
+        if (this.UnregisterCollision(), t.CollisionInfo.CollisionComponent)
         {
-            var e = o.CollisionInfo.CollisionComponent;
-            if (e)
+            var i = t.CollisionInfo.CollisionComponent;
+            if (i)
             {
-                l.Add(e);
-                this.D10 = e;
-                l = o.Actor;
-                let t = l.GetComponentByClass(UE.WorldBulletComponent.StaticClass());
-                (t = t || l.AddComponentByClass(UE.WorldBulletComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) ? (t.bEnable = !0; t.WorldBulletType = o.BulletDataMain.Logic.Type; this.t90 = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo创建WorldBulletComponent失败", ["BulletEntityId", o.BulletEntityId], ["BulletRowName", o.BulletRowName])
+                o.Add(i);
+                o.SetAgentChannelAndMask(i, QueryTypeDefine_1.KuroCollisionChannel.BulletSpecial, 1 << QueryTypeDefine_1.KuroCollisionChannel.Bullet | 1 << QueryTypeDefine_1.KuroCollisionChannel.BulletSpecial);
+                this.D10 = i;
+                o = t.Actor;
+                let e = o.GetComponentByClass(UE.WorldBulletComponent.StaticClass());
+                (e = e || o.AddComponentByClass(UE.WorldBulletComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) ? (this.jmS = !1; e.bEnable = !1; e.WorldBulletType = t.BulletDataMain.Logic.Type; this.WorldBulletComponent = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo创建WorldBulletComponent失败", ["BulletEntityId", t.BulletEntityId], ["BulletRowName", t.BulletRowName])
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo只支持CollisionComponent", ["BulletEntityId", o.BulletEntityId], ["BulletRowName", o.BulletRowName])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo只支持CollisionComponent", ["BulletEntityId", t.BulletEntityId], ["BulletRowName", t.BulletRowName])
     }
     UnregisterCollision()
     {
-        var t;
-        this.D10 && ((t = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm()) && t.Remove(this.D10); this.D10 = void 0; this.t90) && (this.t90.bEnable = !1)
+        var e;
+        this.D10 && ((e = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm()) && e.Remove(this.D10); this.D10 = void 0; this.WorldBulletComponent) && (this.WorldBulletComponent.bEnable = !1; this.WorldBulletComponent = void 0)
+    }
+    SetWorldBulletComponentEnable(e)
+    {
+        this.WorldBulletComponent && this.jmS !== e && (this.jmS = e; this.WorldBulletComponent.bEnable = e)
     }
     Clear()
     {

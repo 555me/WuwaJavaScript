@@ -201,7 +201,7 @@ this.EIe.GetPbDataId()]), !1
     }
     OnStart()
     {
-        if (this.mBe = this.Entity.CheckGetComponent(148); this.Lie = this.Entity.CheckGetComponent(213); this.Hte = this.Entity.CheckGetComponent(219), !this.mBe || !this.Lie || !this.Hte) return !1;
+        if (this.mBe = this.Entity.CheckGetComponent(150); this.Lie = this.Entity.CheckGetComponent(216); this.Hte = this.Entity.CheckGetComponent(222), !this.mBe || !this.Lie || !this.Hte) return !1;
         switch (this.Lo.Control.Type)
         {
             case "CaptureStrategicPoint":
@@ -211,7 +211,7 @@ this.EIe.GetPbDataId()]), !1
                 break;
             case "ChargingDevice":
             case "TimedStrikeDevice":
-                this.$br = this.Entity.CheckGetComponent(169);
+                this.$br = this.Entity.CheckGetComponent(172);
                 this.$br && this.$br.RegisterComponent(this; this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln);
                 break;
             case "MatchTargetChargingDevice":
@@ -268,7 +268,7 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     L1n()
     {
         var t = Protocol_1.Aki.Protocol.zls.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(24077, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(17360, t; t =>
         {})
     }
     g1n()
@@ -629,13 +629,13 @@ this.U0n], ["ToAnimState", e]);
     MoC(t, e, i)
     {
         var s = new MatchTargetChargingOverlapActorInfo;
-        i = (s.EntityHandle = e; s.ArrayIndex = i, e.Entity?.GetComponent(219));
+        i = (s.EntityHandle = e; s.ArrayIndex = i, e.Entity?.GetComponent(222));
         r = (s.ActorLocation.DeepCopy(i.ActorLocationProxy), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(i.GetSceneInteractionLevelHandleId()));
         if (r)
             for (let t = 0; t < r.Num(); t++) s.AllOverlapActors.push(r.Get(t));
         return s
     }
 };
-SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(144)], SceneItemProgressControlComponent);
+SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(146)], SceneItemProgressControlComponent);
 exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
 //# sourceMappingURL=SceneItemProgressControlComponent.js.map

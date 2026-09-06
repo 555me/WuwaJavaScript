@@ -98,9 +98,9 @@ this.fKp(e)])
     OnStart()
     {
         this.Pqe();
-        this.gO0()
+        this.XF0()
     }
-    gO0()
+    XF0()
     {
         var e = this.GetSpine(8);
         e?.IsValid() && e.SetAnimation(0, "idle", !0)

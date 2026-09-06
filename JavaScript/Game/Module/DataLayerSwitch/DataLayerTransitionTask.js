@@ -64,8 +64,8 @@ class DataLayersTransitionTask
         this.h3f = void 0;
         this.l3f = void 0;
         this.xhf = void 0;
-        this.t_y = new Set;
-        this.i_y = new Set;
+        this.AGy = new Set;
+        this.UGy = new Set;
         this.BOe = ++DataLayersTransitionTask.O6f
     }
     Bhf()
@@ -100,9 +100,9 @@ this.ToDeactivateDataLayerNames]);
     vKi()
     {
         this.ToActivateDataLayerNames && (this.h3f = UE.NewSet(UE.BuiltinName); this.u3f(this.ToActivateDataLayerNames; this.h3f));
-        this.ToDeactivateDataLayerNames && (this.l3f = UE.NewSet(UE.BuiltinName); this.u3f(this.ToDeactivateDataLayerNames; this.l3f)), (new StepSequence_1.StepSequence).AddStep(() => this.r_y()).AddStep(t => this.o_y(t)).AddStep(() => this.rqf()).AddStep(() => this.oqf()).AddStep(() => this.nqf()).AddStep(() => this.sqf()).AddStep(() => this.aqf()).AddStep(() => this.hqf()).AddStep(() => this.n_y()).AddStep(() => this.s_y()).AddStep(() => this.a_y()).SetOnAbort(() => this.h_y()).SetFinally(() => this.StopTask(!0)).Run(this.AbortSignal)
+        this.ToDeactivateDataLayerNames && (this.l3f = UE.NewSet(UE.BuiltinName); this.u3f(this.ToDeactivateDataLayerNames; this.l3f)), (new StepSequence_1.StepSequence).AddStep(() => this.xGy()).AddStep(t => this.BGy(t)).AddStep(() => this.rqf()).AddStep(() => this.oqf()).AddStep(() => this.nqf()).AddStep(() => this.sqf()).AddStep(() => this.aqf()).AddStep(() => this.hqf()).AddStep(() => this.kGy()).AddStep(() => this.GGy()).AddStep(() => this.qGy()).SetOnAbort(() => this.OGy()).SetFinally(() => this.StopTask(!0)).Run(this.AbortSignal)
     }
-    async r_y()
+    async xGy()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 40, "[DataLayersTransitionTask] TransitionPartLoadResources", ["TaskId";
 this.BOe]);
@@ -113,7 +113,7 @@ this.BOe]);
                 const e = this.MatPathForActivating;
                 t.push(new Promise(a =>
                 {
-                    this.l_y(e, UE.KuroSceneMatModifyDataAsset; t =>
+                    this.FGy(e, UE.KuroSceneMatModifyDataAsset; t =>
                     {
                         this.MatDataForActivatingLoaded = !0;
                         this.MatDataForActivating = t, a()
@@ -127,7 +127,7 @@ this.BOe]);
                 const i = this.MatPathForDeactivating;
                 t.push(new Promise(a =>
                 {
-                    this.l_y(i, UE.KuroSceneMatModifyDataAsset; t =>
+                    this.FGy(i, UE.KuroSceneMatModifyDataAsset; t =>
                     {
                         this.MatDataForDeactivatingLoaded = !0;
                         this.MatDataForDeactivating = t, a()
@@ -141,7 +141,7 @@ this.BOe]);
                 const s = this.SeqPath;
                 t.push(new Promise(a =>
                 {
-                    this.l_y(s, UE.LevelSequence; t =>
+                    this.FGy(s, UE.LevelSequence; t =>
                     {
                         this.SeqDataLoaded = !0;
                         this.SeqData = t, a()
@@ -151,17 +151,17 @@ this.BOe]);
         else this.SeqDataLoaded = !0;
         0 < t.length && await Promise.all(t)
     }
-    l_y(t, a, e)
+    FGy(t, a, e)
     {
         let i = ResourceSystem_1.ResourceSystem.InvalidId;
         s = !1;
         (i = ResourceSystem_1.ResourceSystem.LoadAsync(t, a; t =>
         {
             s = !0;
-            this.t_y.delete(i), e(t)
-        })) === ResourceSystem_1.ResourceSystem.InvalidId || s || this.t_y.add(i)
+            this.AGy.delete(i), e(t)
+        })) === ResourceSystem_1.ResourceSystem.InvalidId || s || this.AGy.add(i)
     }
-    o_y(t)
+    BGy(t)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 40, "[DataLayersTransitionTask] TransitionPartCheckBeforeTransition", ["TaskId";
 this.BOe]);
@@ -170,11 +170,11 @@ this.BOe], ["ToActivateDataLayerNames";
 this.ToActivateDataLayerNames], ["ToDeactivateDataLayerNames";
 this.ToDeactivateDataLayerNames]), t.Stop())
     }
-    h_y()
+    OGy()
     {
-        for (const t of this.t_y) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
-        this.t_y.clear();
-        for (const a of [...this.i_y]) a();
+        for (const t of this.AGy) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
+        this.AGy.clear();
+        for (const a of [...this.UGy]) a();
         this.ToActivateDataLayerNames?.size && this.Ohf(this.ToActivateDataLayerNames, !0);
         this.ToDeactivateDataLayerNames?.size && this.Ohf(this.ToDeactivateDataLayerNames, !1);
         this.Bhf()?.ResetMaterialsByDataLayer(this.h3f);
@@ -220,7 +220,7 @@ this.ToDeactivateDataLayerNames], ["MatDataForActivating", UE.KismetSystemLibrar
         this.MatDataForActivating?.IsValid() && this.Bhf()?.ModifyMaterialsByDataLayer(this.h3f; this.MatDataForActivating, !1);
         this.MatDataForDeactivating?.IsValid() && this.Bhf()?.ModifyMaterialsByDataLayer(this.l3f; this.MatDataForDeactivating, !0)
     }
-    __y(r, n, h, L)
+    NGy(r, n, h, L)
     {
         return new Promise(t =>
         {
@@ -228,10 +228,10 @@ this.ToDeactivateDataLayerNames], ["MatDataForActivating", UE.KismetSystemLibrar
             i = !1;
             const s = () =>
             {
-                i || (i = !0; this.i_y.delete(s), a && TimerSystem_1.TimerSystem.Has(a) && TimerSystem_1.TimerSystem.Remove(a), e && TimerSystem_1.TimerSystem.Has(e) && TimerSystem_1.TimerSystem.Remove(e), t())
+                i || (i = !0; this.UGy.delete(s), a && TimerSystem_1.TimerSystem.Has(a) && TimerSystem_1.TimerSystem.Remove(a), e && TimerSystem_1.TimerSystem.Has(e) && TimerSystem_1.TimerSystem.Remove(e), t())
             };
             var o;
-            this.i_y.add(s), (a = TimerSystem_1.TimerSystem.Forever(() =>
+            this.UGy.add(s), (a = TimerSystem_1.TimerSystem.Forever(() =>
             {
                 n() && s()
             }, h)) ? (o = L * CommonDefine_1.MILLIONSECOND_PER_SECOND) <= 0 || (o < TimerSystem_1.MIN_TIME ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, `[DataLayersTransitionTask] ${r}:超时时间不≤0但又过短,强行结束`, ["TaskId";
@@ -244,7 +244,7 @@ this.BOe]), s())) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, `[Da
 this.BOe]), s())
         })
     }
-    u_y()
+    VGy()
     {
         const t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         a = t?.ActorLocationProxy;
@@ -276,9 +276,9 @@ this.BOe]);
                     o && this.u3f(t, h), e && LoadModeManager_1.LoadModeManager.SetLoadModeByReason(i, "DataLayerTransition");
                     try
                     {
-                        const L = this.u_y();
+                        const L = this.VGy();
                         let t = !a;
-                        await this.__y("等待DataLayer流送", () => L() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 40, "[DataLayersTransitionTask] 等待DataLayer流送提前结束(玩家漂移)", ["TaskId";
+                        await this.NGy("等待DataLayer流送", () => L() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 40, "[DataLayersTransitionTask] 等待DataLayer流送提前结束(玩家漂移)", ["TaskId";
 this.BOe]), !0) : !!(t = t || n.IsStreamingCompletedForLayers2(void 0, !1; this.WaitDataLayerStreamingRadius, !1, void 0, !1)) && r.IsStreamingCompletedForLayers2(o ? h : void 0, !1; this.WaitDataLayerStreamingRadius, !1, void 0, !1), 100, s)
                     }
                     finally
@@ -310,7 +310,7 @@ this.ToDeactivateDataLayerNames]);
         this.Bhf()?.ResetMaterialsByDataLayer(this.h3f);
         this.Bhf()?.ResetMaterialsByDataLayer(this.l3f)
     }
-    n_y()
+    kGy()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 40, "[DataLayersTransitionTask] TransitionPartClearCustomCullFlag", ["TaskId";
 this.BOe], ["ShouldClearCustomCullFlag";
@@ -320,7 +320,7 @@ this.ShouldClearCustomCullFlag]);
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.CustomCullFlag 0")
         }, +CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
-    async s_y()
+    async GGy()
     {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 40, "[DataLayersTransitionTask] TransitionPartRenderAssetsCheck", ["TaskId";
 this.BOe], ["ShouldCheckRenderAssets";
@@ -338,9 +338,9 @@ this.ShouldCheckRenderAssets]); this.ShouldCheckRenderAssets)
 this.BOe]);
                         ModelManager_1.ModelManager.GameModeModel.RenderAssetDone = !1;
                         const i = new UE.WorldPartitionStreamingQuerySource(t.op_ToVector(); this.RenderAssetsCheckRadius, !1, !1, void 0, !1, !0, void 0);
-                        s = this.u_y();
+                        s = this.VGy();
                         let a = !1;
-                        await this.__y("检查渲染资源", () =>
+                        await this.NGy("检查渲染资源", () =>
                         {
                             var t;
                             return s() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 40, "[DataLayersTransitionTask] 检查渲染资源提前结束(玩家漂移)", ["TaskId";
@@ -357,7 +357,7 @@ this.BOe])
             ModelManager_1.ModelManager.GameModeModel.RenderAssetDone = !0
         }
     }
-    a_y()
+    qGy()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 40, "[DataLayersTransitionTask] TransitionPartFixBornLocation", ["TaskId";
 this.BOe], ["ShouldEmitFixBornLocation";
@@ -407,19 +407,19 @@ class DataLayerTransitionAbortSignal
 {
     constructor()
     {
-        this.c_y = new CustomPromise_1.CustomPromise
+        this.HGy = new CustomPromise_1.CustomPromise
     }
     get Aborted()
     {
-        return this.c_y.IsFulfilled()
+        return this.HGy.IsFulfilled()
     }
     get Promise()
     {
-        return this.c_y.Promise
+        return this.HGy.Promise
     }
     Abort()
     {
-        this.c_y.SetResult(!0)
+        this.HGy.SetResult(!0)
     }
 }
 //# sourceMappingURL=DataLayerTransitionTask.js.map

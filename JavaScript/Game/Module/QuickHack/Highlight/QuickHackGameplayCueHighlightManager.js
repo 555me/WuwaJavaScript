@@ -36,14 +36,14 @@ class QuickHackGameplayCueHighlightManager extends QuickHackHighlightManager_1.Q
         for ([e, a] of s)
             if (!t.delete(e) && (h.push(e), e?.Valid))
             {
-                var r = e.Entity.GetComponent(243);
+                var r = e.Entity.GetComponent(246);
                 if (r)
                     for (const c of a) r.RemoveCueByHandle(c)
             } for (const l of h) s.delete(l);
         for (const n of t)
             if (n?.Valid)
             {
-                var o = n.Entity.GetComponent(243);
+                var o = n.Entity.GetComponent(246);
                 if (o)
                 {
                     var f = [];
@@ -66,7 +66,7 @@ class QuickHackGameplayCueHighlightManager extends QuickHackHighlightManager_1.Q
         for (var [t, s] of i)
             if (t?.Valid)
             {
-                var e = t.Entity.GetComponent(243);
+                var e = t.Entity.GetComponent(246);
                 if (e)
                     for (const a of s) e.RemoveCueByHandle(a)
             } i.clear()

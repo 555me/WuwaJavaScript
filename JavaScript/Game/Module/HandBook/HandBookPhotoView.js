@@ -20,7 +20,7 @@ class HandBookPhotoView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.Wei = void 0;
         this.Kei = 0;
-        this.s3v = void 0;
+        this.gfy = void 0;
         this.tNe = () =>
         {
             this.Wei && 0 !== this.Kei && (this.Kei = this.Kei - 1; this.bl())
@@ -45,16 +45,16 @@ this.lyt]]
     }
     async OnBeforeStartAsync()
     {
-        this.s3v = new ShareBtnItem_1.ShareBtnItem, await this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
+        this.gfy = new ShareBtnItem_1.ShareBtnItem, await this.gfy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
     }
     OnStart()
     {
         this.Wei = this.OpenParam;
-        this.Wei && (this.Kei = this.Wei.Index; this.Qei(this.Kei); this.a3v())
+        this.Wei && (this.Kei = this.Wei.Index; this.Qei(this.Kei); this.ffy())
     }
-    a3v()
+    ffy()
     {
-        this.s3v && (this.s3v.SetShareActionId(15); this.s3v.SetClickCallBack(() =>
+        this.gfy && (this.gfy.SetShareActionId(15); this.gfy.SetClickCallBack(() =>
         {
             var t = this.Wei.HandBookType;
             let i = 0;

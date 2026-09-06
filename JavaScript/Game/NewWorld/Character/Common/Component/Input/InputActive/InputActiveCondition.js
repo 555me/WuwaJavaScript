@@ -60,7 +60,7 @@ class InputActiveCondition
         this.P7g = [];
         this.A7g = !1;
         this.tZ = !1;
-        this.D7g = void 0, t && i && s ? (this.Lie = t; this.osn = i; this.B7 = s; this.tZ = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "InputActiveCondition 缺少参数")
+        this.D7g = void 0, t && i && s ? (this.Lie = t; this.osn = i; this.B7 = s; this.tZ = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "InputActiveCondition 缺少参数")
     }
     SetActiveCondition(t)
     {
@@ -88,7 +88,7 @@ class InputActiveCondition
                             this.ldt.push(e)
                         }
                     }
-                    else 1 === o.ConditionType && (0 === o.AttributeId1 ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "InputActiveCondition 属性1的id不能配0") : (i = (t, i, s) =>
+                    else 1 === o.ConditionType && (0 === o.AttributeId1 ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "InputActiveCondition 属性1的id不能配0") : (i = (t, i, s) =>
                     {
                         this.CZo(h, o)
                     }; this.osn.AddListener(o.AttributeId1, i); this.R7g.push(new AttributeListenerHandle(o.AttributeId1, i)), 0 < o.AttributeId2 && (this.osn.AddListener(o.AttributeId2, i); this.R7g.push(new AttributeListenerHandle(o.AttributeId2, i)))))
@@ -101,7 +101,7 @@ class InputActiveCondition
                 this.B7(this.A7g)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "InputActiveCondition 未正确初始化")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "InputActiveCondition 未正确初始化")
     }
     Clear()
     {

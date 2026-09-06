@@ -81,15 +81,16 @@ this.kqe]]
     LocateSelf(t = !0)
     {
         var e = this.GetExtendToggle(0).GetRootComponent();
-        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocatingHelper?.LocateToNode(e, t), !this.Pe.IsTracking && 2 !== this.Pe.State || this.Hea.PlayLevelSequenceByName("Jumpy")
+        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocatingHelper?.LocateToNode(e, t), !this.Pe.IsTracking && 2 !== this.Pe.DisplayState || this.Hea.PlayLevelSequenceByName("Jumpy")
     }
     nOe(t)
     {
-        this.GetItem(4).SetUIActive(!t.IsTracking && 1 === t.State);
-        this.GetItem(1).SetUIActive(!t.IsTracking && 4 === t.State);
-        this.GetItem(2).SetUIActive(!t.IsTracking && 2 === t.State);
+        var e = t.DisplayState;
+        this.GetItem(4).SetUIActive(!t.IsTracking && 1 === e);
+        this.GetItem(1).SetUIActive(!t.IsTracking && 4 === e);
+        this.GetItem(2).SetUIActive(!t.IsTracking && 2 === e);
         this.GetItem(3).SetUIActive(t.IsTracking);
-        this.GetItem(5).SetUIActive(!t.IsTracking && 3 === t.State);
+        this.GetItem(5).SetUIActive(!t.IsTracking && 3 === e);
         this.SetSpriteByPath(t.TypeIconPath; this.GetSprite(6), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.Config.Name)
     }
     async rwd(t)

@@ -233,14 +233,15 @@ this.q1g]]
     Ayl(i)
     {
         var t = UiCameraManager_1.UiCameraManager.Get();
-        t = (this.A8i = t.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1), ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(i));
-        this.A8i.InitDataByConfig(t);
+        t = (this.A8i = t.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1); this.C0t.GetCurrentSkinData().GetItemId());
+        i = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfigBySkin(i, t);
+        this.A8i.InitDataByConfig(i);
         this.A8i.SetNeedFloorReflection(!0);
-        i = this.dmo.D_K2_GetActorLocation();
-        t = this.C0t.GetCurrentSkinData().GetRoleId();
-        t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t).RoleBody;
-        t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(t);
-        this.A8i.UpdateData(i, t.镜头浮动最大高度, t.镜头浮动最低高度, t.镜头浮动最长臂长, t.镜头浮动最短臂长);
+        t = this.dmo.D_K2_GetActorLocation();
+        i = this.C0t.GetCurrentSkinData().GetRoleId();
+        i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i).RoleBody;
+        i = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(i);
+        this.A8i.UpdateData(t, i.镜头浮动最大高度, i.镜头浮动最低高度, i.镜头浮动最长臂长, i.镜头浮动最短臂长);
         this.A8i.Activate();
         this.A8i.ResumeTick()
     }

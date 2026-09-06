@@ -23,7 +23,7 @@ class OverShoulderInputLayer extends InputLayer_1.InputLayer
     }
     GetLayerType()
     {
-        return 12
+        return 13
     }
     HandlePress(e, r)
     {

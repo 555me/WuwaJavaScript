@@ -43,7 +43,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
                 ++e)
             {
                 var n;
-                a = (n = o[e]).host, [_, s] = this._F0(a);
+                a = (n = o[e]).host, [_, s] = this.gF0(a);
                 _ = (a = _; 2 === r && e === o.length - 1);
                 if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关(不开启测速)", ["index", e], ["retryIndex", r], ["host", a], ["port", n.port], ["hasHttp", s], ["showConfirmBox", _]); i = await this.P2p(t, a, n.port, _, !1)) break e
             }
@@ -56,7 +56,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
         n = [];
         for (const d of e)
         {
-            var [a] = this._F0(d.host);
+            var [a] = this.gF0(d.host);
             n.push(new LoginGateWayDetection_1.LoginGateWayDetection(a, d.port, o, i))
         }
         let _ = !1;
@@ -73,7 +73,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
                 {
                     var g = l[e];
                     u = g.Host;
-                    g = g.Port, [L, c] = this._F0(u);
+                    g = g.Port, [L, c] = this.gF0(u);
                     u = L;
                     L = 2 === r && e === l.length - 1;
                     if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "LoginProcedure-连接网关(开启测速)", ["index", e], ["retryIndex", r], ["TimeoutMs", i], ["host", u], ["port", g], ["hasHttp", c], ["showConfirmBox", L]); _ = await this.P2p(t, u, g, L, !0, n)) return _
@@ -81,21 +81,21 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
         }
         return _
     }
-    static _F0(e)
+    static gF0(e)
     {
         return e.startsWith(HTTP_PREFIX_STRING) ? [e.substring(HTTP_PREFIX_STRING.length), !0] : e.startsWith(HTTPS_PREFIX_STRING) ? [e.substring(HTTPS_PREFIX_STRING.length), !0] : [e, !1]
     }
-    static POv(e)
+    static yWv(e)
     {
         return /^(\d{1,3}\.){3}\d{1,3}$/.test(e)
     }
-    static AOv(e)
+    static SWv(e)
     {
         return e.includes(":") && !e.includes("://")
     }
-    static async UOv(e)
+    static async MWv(e)
     {
-        if (this.POv(e) || this.AOv(e)) return e;
+        if (this.yWv(e) || this.SWv(e)) return e;
         var r = new Promise(o =>
         {
             const i = (e, r) =>
@@ -121,8 +121,8 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
         ModelManager_1.ModelManager.LoginModel.SetReconnectInfo(e, r, t), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.ConvRet);
         ModelManager_1.ModelManager.LoginModel.SelectedUdpHost = r;
         ModelManager_1.ModelManager.LoginModel.UdpHostPickByDetection = i;
-        o = await this.UOv(r);
-        if (ModelManager_1.ModelManager.LoginModel.ResolvedIp = o; ModelManager_1.ModelManager.LoginModel.ConnectFamily = this.AOv(o) ? 6 : 4; ModelManager_1.ModelManager.LoginModel.UdpPort = t, n)
+        o = await this.MWv(r);
+        if (ModelManager_1.ModelManager.LoginModel.ResolvedIp = o; ModelManager_1.ModelManager.LoginModel.ConnectFamily = this.SWv(o) ? 6 : 4; ModelManager_1.ModelManager.LoginModel.UdpPort = t, n)
         {
             var _ = {};
             for (const s of n) _[s.Host + ":" + s.Port] = s.GetPingCosts();

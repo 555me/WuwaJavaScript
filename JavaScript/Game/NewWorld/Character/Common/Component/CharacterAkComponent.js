@@ -94,7 +94,7 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
             var t;
             this.IsRole = this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player;
             this.IsP1 = !1, (this.IsRole && this.Hte?.IsAutonomousProxy || this.Ovr?.IsConcomitantEntity && (t = this.Ovr.GetSummonerId(); t = ModelManager_1.ModelManager.CreatureModel?.GetEntityId(t)) && EntitySystem_1.EntitySystem.GetComponent(t, 55)?.IsP1) && (this.IsP1 = !0);
-            this.IsRole && (this.Lie = this.Entity.GetComponent(222); this.IsP1) && (this.WFr = new FoleySynthController_1.FoleySynthController(this.Hte, this; this.Lie); this.WFr.Init(this.HFr));
+            this.IsRole && (this.Lie = this.Entity.GetComponent(225); this.IsP1) && (this.WFr = new FoleySynthController_1.FoleySynthController(this.Hte, this; this.Lie); this.WFr.Init(this.HFr));
             this.YFr()
         }
         YFr()

@@ -98,7 +98,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
         i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
         if (i)
         {
-            let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.TreeConfigId : 0;
+            let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? this.TreeConfigId : 0;
             0 === t && (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId); t = e?.RelatedQuestId ?? 0);
             e = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
             e = e ? i.MarkPic : i.MarkAcceptablePic;
@@ -146,7 +146,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     GetTitleText()
     {
         var t = ModelManager_1.ModelManager.QuestNewModel;
-        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest)
+        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall)
         {
             var e = t.GetQuestName(this.TreeConfigId);
             if (!StringUtils_1.StringUtils.IsEmpty(e)) return e
@@ -158,7 +158,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
             e = t.GetQuestConfig(e?.RelatedQuestId ?? 0);
             if (e?.TidName) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.TidName) ?? void 0
         }
-        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return t.GetQuestNameFromConfig(this.TreeConfigId)
+        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) return t.GetQuestNameFromConfig(this.TreeConfigId)
     }
     lRi(t)
     {

@@ -70,7 +70,7 @@ class TimeTrackControlModel extends ModelBase_1.ModelBase
     awe()
     {
         var t;
-        this.zxe && void 0 !== this.Zxe && (t = this.zxe.Entity.GetComponent(149)) && (this.ewe = t.GetTimeTrackControlConfig(this.Zxe))
+        this.zxe && void 0 !== this.Zxe && (t = this.zxe.Entity.GetComponent(151)) && (this.ewe = t.GetTimeTrackControlConfig(this.Zxe))
     }
     GetConfigStatesCounts()
     {

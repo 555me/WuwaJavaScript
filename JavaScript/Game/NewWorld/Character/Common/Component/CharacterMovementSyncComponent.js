@@ -129,7 +129,7 @@ let CharacterMovementSyncComponent = class CharacterMovementSyncComponent extend
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.Nce = this.Entity.GetComponent(70); this.MHr = this.Entity.GetComponent(39); this.rJo = this.Entity.GetComponent(115); this.uwl = this.Entity.GetComponent(247); this.ez1 = this.Entity.GetComponent(53), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene), !0)
+        return !!super.OnStart() && (this.Nce = this.Entity.GetComponent(70); this.MHr = this.Entity.GetComponent(39); this.rJo = this.Entity.GetComponent(117); this.uwl = this.Entity.GetComponent(250); this.ez1 = this.Entity.GetComponent(53), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene), !0)
     }
     OnEnd()
     {

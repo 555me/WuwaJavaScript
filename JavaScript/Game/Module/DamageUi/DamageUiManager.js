@@ -104,11 +104,19 @@ class DamageUiManager
                 {
                     if (this.nXd)
                     {
-                        var _;
-                        U = Math.floor(Math.abs(e));
-                        l = DamageUiManager.Q2t(i, g, e, n);
+                        var _ = Math.floor(Math.abs(e));
+                        U = DamageUiManager.Q2t(i, g, e, n);
                         let a = o;
-                        return StringUtils_1.StringUtils.IsEmpty(o) || (_ = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(o); a = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(_) ?? " "), void this.nXd.AddDamageInfo(new UE.DamageInfo(U, l, t, h, s, g, a, 0))
+                        StringUtils_1.StringUtils.IsEmpty(o) || (l = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(o); a = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(l) ?? " ");
+                        var l = new UE.DamageInfo;
+                        return l.Damage = _;
+                        l.DamageConfigId = U;
+                        l.DamagePosition = t;
+                        l.bOwnPlayer = h;
+                        l.bCrit = s;
+                        l.bCure = g;
+                        l.DamageText = a;
+                        l.ExpiredTime = 0, void this.nXd.AddDamageInfo(l)
                     }
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "产生性能伤害飘字时，缺少ueDamageUiManager")
                 }
@@ -161,7 +169,7 @@ class DamageUiManager
             var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
             if (i?.Valid)
             {
-                var t = i.Entity?.GetComponent(194)?.CurrentTimeScale ?? 1;
+                var t = i.Entity?.GetComponent(197)?.CurrentTimeScale ?? 1;
                 for (const n of DamageUiManager.$2t) n.SetTimeScale(t)
             }
         }
@@ -210,6 +218,11 @@ class DamageUiManager
     static ScreenPositionToLguiPosition(a)
     {
         return UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(a)
+    }
+    static ConvertUiItemToLguiPosition(a)
+    {
+        a = a.GetLGUISpaceCenterAbsolutePosition();
+        return new UE.Vector2D(a.X, a.Y)
     }
     static RemoveDamageView(a)
     {
@@ -272,7 +285,7 @@ class DamageUiManager
     }
     static InitUeDamageUiManager(a)
     {
-        this.Bem && a.InitDamageConfig(this.Bem), a.InitAllRes(UiLayer_1.UiLayer.GetBattleViewUnit(0); this.aXd; this.hXd; this.HideDamageCritEffect ? 1 : 20, Info_1.Info.IsMobilePlatform());
+        this.Bem && a.InitDamageConfig(this.Bem), a.InitAllRes(this.flM(); this.aXd; this.hXd; this.HideDamageCritEffect ? 1 : 20, Info_1.Info.IsMobilePlatform());
         for (const t of this.k2t)
         {
             var e, i;
@@ -314,6 +327,13 @@ class DamageUiManager
     {
         var a = this.OYC();
         return a ? DamageUiDefine_1.inst2DamageView.get(a) ?? DamageUiDefine_1.DEFAULT_DAMAGE_VIEW : DamageUiDefine_1.DEFAULT_DAMAGE_VIEW
+    }
+    static flM()
+    {
+        let a = DamageUiDefine_1.DefaultDamageParent;
+        var e = this.OYC();
+        e = (void 0 !== e && void 0 !== (e = DamageUiDefine_1.inst2DamageParent.get(e)) && (a = e), UiLayer_1.UiLayer.GetLayerUnit(a.Layer, a.Index));
+        return e ?? UiLayer_1.UiLayer.GetBattleViewUnit(0)
     }
     static OYC()
     {

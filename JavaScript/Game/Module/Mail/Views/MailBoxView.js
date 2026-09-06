@@ -176,34 +176,34 @@ class MailBoxView extends UiViewBase_1.UiViewBase
         this.eIi = void 0;
         this.tIi = void 0;
         this.iIi = void 0;
-        this.Uzv = void 0;
-        this.cry = void 0;
-        this.Yjv = i =>
+        this.rvy = void 0;
+        this.zRy = void 0;
+        this.nuy = i =>
         {
             if (this.SelectedMailData)
             {
                 i = 1 === i;
                 const t = i ? 0 : 1;
-                this.zjv(this.SelectedMailData, i, () =>
+                this.suy(this.SelectedMailData, i, () =>
                 {
                     this.GetExtendToggle(22).SetToggleState(t, !1)
                 })
             }
         };
-        this.Jjv = (t, e) =>
+        this.auy = (t, e) =>
         {
             var i = !e.IsFavorite;
-            this.zjv(e, i, () =>
+            this.suy(e, i, () =>
             {
                 var i = ModelManager_1.ModelManager.MailModel.GetMailInstanceById(e.Id);
                 i && this.Xyi.GetScrollItemFromIndex(t)?.Update(i, t)
             })
         };
-        this.Zjv = (t, i) =>
+        this.huy = (t, i) =>
         {
             this.BSi.RefreshAllDropDownItem();
             var e = ModelManager_1.ModelManager.MailModel.GetMailInstanceById(t);
-            e && this.Jyi && (4 !== this.zyi || i ? (0 <= (i = this.Jyi.findIndex(i => i.Id === t)) && (this.Jyi[i] = e; this.Xyi.GetScrollItemFromIndex(i)?.Update(e, i)); this.SelectedMailData?.Id === t && (this.SelectedMailData = e; this.LIi(e); this.e$v(e); this.RIi(e))) : (i = this.BSi.GetDropDownItemObject(this.BSi.GetSelectedIndex()); this.sIi(i); e = Math.min(this.Kyi ?? 0, Math.max(0; this.Jyi.length - 1)); this.aIi(this.Jyi, e); this.SelectedMailData = this.Jyi[e]; this.SelectedMailData && this.hIi(e; this.SelectedMailData)))
+            e && this.Jyi && (4 !== this.zyi || i ? (0 <= (i = this.Jyi.findIndex(i => i.Id === t)) && (this.Jyi[i] = e; this.Xyi.GetScrollItemFromIndex(i)?.Update(e, i)); this.SelectedMailData?.Id === t && (this.SelectedMailData = e; this.LIi(e); this.luy(e); this.RIi(e))) : (i = this.BSi.GetDropDownItemObject(this.BSi.GetSelectedIndex()); this.sIi(i); e = Math.min(this.Kyi ?? 0, Math.max(0; this.Jyi.length - 1)); this.aIi(this.Jyi, e); this.SelectedMailData = this.Jyi[e]; this.SelectedMailData && this.hIi(e; this.SelectedMailData)))
         };
         this.qSi = (i, t) =>
         {
@@ -232,7 +232,7 @@ class MailBoxView extends UiViewBase_1.UiViewBase
             if (4 === this.zyi) MailController_1.MailController.ShowMailFloatTipsByTextKey("Text_NoDeletedMailsTips_Text");
             else
             {
-                const t = this.Dzv();
+                const t = this.ovy();
                 var i;
                 t.length <= 0 ? MailController_1.MailController.ShowMailFloatTipsByTextKey("Text_NoDeletedMailsTips_Text") : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(49)).FunctionMap.set(2, () =>
                 {
@@ -275,7 +275,7 @@ class MailBoxView extends UiViewBase_1.UiViewBase
         {
             var e = this.Jyi.findIndex(i => i.Id === t);
             this.Xyi.GetScrollItemFromIndex(e).Update(this.Jyi[e], e), ModelManager_1.ModelManager.MailModel.SetCurrentSelectMailId(t);
-            this.SelectedMailData && (this.LIi(this.SelectedMailData); this.e$v(this.SelectedMailData)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件界面：选择邮件", ["mailId", t])
+            this.SelectedMailData && (this.LIi(this.SelectedMailData); this.luy(this.SelectedMailData)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件界面：选择邮件", ["mailId", t])
         };
         this.nIi = i =>
         {
@@ -372,7 +372,7 @@ this.Jyi?.length]);
     {
         this.vIi();
         this.MIi();
-        this.t$v();
+        this._uy();
         this.EIi();
         this.SIi();
         this.yIi();
@@ -386,7 +386,7 @@ this.Jyi?.length]);
     }
     OnBeforeShow()
     {
-        this.i$v(), ModelManager_1.ModelManager.MailModel.ReloadMailList();
+        this.uuy(), ModelManager_1.ModelManager.MailModel.ReloadMailList();
         var i = ConfigManager_1.ConfigManager.MailConfig.GetFilterTypeList();
         t = Math.max(0, i.indexOf(this.zyi));
         if (this.Jyi && this.SelectedMailData)
@@ -402,15 +402,15 @@ this.Jyi?.length]);
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectedMail; this.rIi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PickingAttachment; this.nIi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MailFavoriteChanged; this.Zjv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DeletingMail; this.lIi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DeletingMailPassively; this._Ii), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddingNewMail; this.uIi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectedMail; this.rIi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PickingAttachment; this.nIi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MailFavoriteChanged; this.huy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DeletingMail; this.lIi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DeletingMailPassively; this._Ii), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddingNewMail; this.uIi)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectedMail; this.rIi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PickingAttachment; this.nIi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MailFavoriteChanged; this.Zjv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DeletingMail; this.lIi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DeletingMailPassively; this._Ii), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddingNewMail; this.uIi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectedMail; this.rIi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PickingAttachment; this.nIi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MailFavoriteChanged; this.huy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DeletingMail; this.lIi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DeletingMailPassively; this._Ii), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddingNewMail; this.uIi)
     }
     OnBeforeDestroy()
     {
-        this.GetExtendToggle(22)?.OnStateChange.Remove(this.Yjv), this?.Qyi.Destroy(), this?.BSi.Destroy(), this?.$yi.Destroy();
+        this.GetExtendToggle(22)?.OnStateChange.Remove(this.nuy), this?.Qyi.Destroy(), this?.BSi.Destroy(), this?.$yi.Destroy();
         this.Xyi.ClearChildren();
         this.iIi.Clear()
     }
@@ -431,7 +431,7 @@ this.Jyi?.length]);
         this.Xyi = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(2); this.GetItem(3), new MailDynamicScrollItemNew_1.MailDynamicScrollItemNew, (i, t, e) =>
         {
             var s = new MailScrollItemNew_1.MailScrollItemNew;
-            return s.BindSelectCall(this.hIi), s.BindGetSelectedIndexFunction(this.CIi), s.BindFavoriteClickCall(this.Jjv), s
+            return s.BindSelectCall(this.hIi), s.BindGetSelectedIndexFunction(this.CIi), s.BindFavoriteClickCall(this.auy), s
         }), await this.Xyi.Init()
     }
     MIi()
@@ -440,61 +440,61 @@ this.Jyi?.length]);
         this.$yi.ClickDelegate = this.cIi;
         this.GetItem(14).SetUIActive(!1)
     }
-    t$v()
+    _uy()
     {
         var i = this.GetExtendToggle(22);
-        i.SetToggleState(0, !1), i.RootUIComp.SetUIActive(!1), i.OnStateChange.Add(this.Yjv)
+        i.SetToggleState(0, !1), i.RootUIComp.SetUIActive(!1), i.OnStateChange.Add(this.nuy)
     }
-    e$v(i)
+    luy(i)
     {
         var t = this.GetExtendToggle(22);
         e = i.CanShowFavoriteControl();
         t.RootUIComp.SetUIActive(e), e && t.SetToggleState(i.IsFavorite ? 1 : 0, !1)
     }
-    i$v()
+    uuy()
     {
         var i = 1 === this.zyi && ModelManager_1.ModelManager.MailModel.IsMailSpaceNearFull();
-        this.GetItem(23).SetUIActive(i), i && (i = this.xzv(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_MailMaxTips_Text"))
+        this.GetItem(23).SetUIActive(i), i && (i = this.nvy(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_MailMaxTips_Text"))
     }
-    xzv()
+    nvy()
     {
-        if (this.Uzv) return this.Uzv;
+        if (this.rvy) return this.rvy;
         var t = this.GetItem(23);
         if (t)
         {
             var i = t.GetOwner()?.GetComponentByClass(UE.UIText.StaticClass());
-            if (i) return this.Uzv = i;
+            if (i) return this.rvy = i;
             var e = t.GetAttachUIChildren().Num();
             for (let i = 0; i < e; i++)
             {
                 var s = t.GetAttachUIChild(i)?.GetOwner()?.GetComponentByClass(UE.UIText.StaticClass());
-                if (s) return this.Uzv = s
+                if (s) return this.rvy = s
             }
         }
     }
-    dry()
+    JRy()
     {
         var i;
-        t = this.mry();
+        t = this.ZRy();
         t && (i = 4 === this.zyi ? "Text_NoCollectedMail_Text" : "Text_NoMail_Text", LguiUtil_1.LguiUtil.SetLocalTextNew(t, i))
     }
-    mry()
+    ZRy()
     {
-        if (this.cry) return this.cry;
+        if (this.zRy) return this.zRy;
         var t = this.GetItem(21);
         if (t)
         {
             var i = t.GetOwner()?.GetComponentByClass(UE.UIText.StaticClass());
-            if (i) return this.cry = i;
+            if (i) return this.zRy = i;
             var e = t.GetAttachUIChildren().Num();
             for (let i = 0; i < e; i++)
             {
                 var s = t.GetAttachUIChild(i)?.GetOwner()?.GetComponentByClass(UE.UIText.StaticClass());
-                if (s) return this.cry = s
+                if (s) return this.zRy = s
             }
         }
     }
-    zjv(i, t, e)
+    suy(i, t, e)
     {
         var s;
         t && !i.IsFavorite && ModelManager_1.ModelManager.MailModel.IsFavoriteMailFull() ? (MailController_1.MailController.ShowMailFloatTipsByTextKey("Text_CollectedMailMaxTips_Text"), e?.()) : !t && i.NeedExpiredUnfavoriteConfirm() ? ((s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(548)).FunctionMap.set(1, () =>
@@ -518,7 +518,7 @@ this.Jyi?.length]);
             return i.Onwner = this, i
         })
     }
-    Dzv()
+    ovy()
     {
         var i = this.Jyi;
         t = [];
@@ -537,8 +537,8 @@ this.Jyi?.length]);
     {
         this.IIi();
         this.Kyi = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件界面：刷新列表 RefreshMailScrollList", ["selectedIndex", t], ["mailList长度", i?.length]);
-        this.Xyi.RefreshByData(i), 0 < i.length ? (this.GetItem(20).SetUIActive(!0); this.GetItem(21).SetUIActive(!1); this.tIi.SetActive(!0); this.eIi.SetActive(1 === this.zyi || 4 === this.zyi); this.TIi(i[t], t)) : (this.GetItem(20).SetUIActive(!1); this.GetItem(21).SetUIActive(!0); this.dry(); this.tIi.SetActive(!1); this.eIi.SetActive(!1); this.Kyi = 0);
-        this.i$v()
+        this.Xyi.RefreshByData(i), 0 < i.length ? (this.GetItem(20).SetUIActive(!0); this.GetItem(21).SetUIActive(!1); this.tIi.SetActive(!0); this.eIi.SetActive(1 === this.zyi || 4 === this.zyi); this.TIi(i[t], t)) : (this.GetItem(20).SetUIActive(!1); this.GetItem(21).SetUIActive(!0); this.JRy(); this.tIi.SetActive(!1); this.eIi.SetActive(!1); this.Kyi = 0);
+        this.uuy()
     }
     async TIi(i, t)
     {
@@ -583,7 +583,7 @@ this.Jyi?.length]);
         this.LIi(i);
         this.DIi(i);
         this.RIi(i);
-        this.e$v(i);
+        this.luy(i);
         this.GetItem(6).SetUIActive(2 === i.GetMailLevel());
         this.iIi.StopSequenceByKey("Switch", !1, !0);
         this.iIi.PlayLevelSequenceByName("Switch")

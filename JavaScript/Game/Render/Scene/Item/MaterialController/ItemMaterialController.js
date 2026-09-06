@@ -98,6 +98,7 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
         this.ModelParameters = void 0;
         this.CachedMaterials = [];
         this.CachedDecalMaterials = [];
+        this.CachedOriginTexPar = [];
         this.LifeTimeController = new EffectLifeTimeController_1.EffectLifeTimeController(t.StartTime, t.LoopTime, t.EndTime, 0, () =>
         {
             this.Destroy()
@@ -180,10 +181,40 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
                 --i)
             {
                 var r = h.GetKey(i);
-                n = h.Get(r);
-                this.ModelParameters?.CollectLinearColorCurve(r, n)
+                o = h.Get(r);
+                this.ModelParameters?.CollectLinearColorCurve(r, o)
             }
         }
+    }
+    ApplyCustomTexPar()
+    {
+        if (this.Data?.CustomTexParMap)
+        {
+            var t = this.Data.RevertCustomTexParOnDestroy;
+            e = this.Data.CustomTexParMap;
+            for (let i = e.Num() - 1; 0 <= i;
+                --i)
+            {
+                var s = e.GetKey(i);
+                h = e.Get(s);
+                if (h?.IsValid())
+                {
+                    for (const r of this.CachedMaterials)
+                        for (const o of r[2]) o?.IsValid() && (t && this.CachedOriginTexPar.push([o, s, o.K2_GetTextureParameterValue(s)]); o.SetTextureParameterValue(s, h));
+                    for (const n of this.CachedDecalMaterials) n[2]?.IsValid() && (t && this.CachedOriginTexPar.push([n[2], s, n[2].K2_GetTextureParameterValue(s)]), n[2].SetTextureParameterValue(s, h))
+                }
+            }
+        }
+    }
+    RevertCustomTexPar()
+    {
+        for (let i = this.CachedOriginTexPar.length - 1; 0 <= i;
+            --i)
+        {
+            var [t, e, s] = this.CachedOriginTexPar[i];
+            t?.IsValid() && s?.IsValid() && t.SetTextureParameterValue(e, s)
+        }
+        this.CachedOriginTexPar.length = 0
     }
     UpdateParameters(i)
     {
@@ -198,6 +229,7 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
     Play()
     {
         this.LifeTimeController.Play();
+        this.ApplyCustomTexPar();
         this.UpdateParameters(!0)
     }
     Update(i)
@@ -206,6 +238,7 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
     }
     Destroy()
     {
+        this.RevertCustomTexPar();
         this.LifeTimeController = void 0
     }
     Stop(i = !1)

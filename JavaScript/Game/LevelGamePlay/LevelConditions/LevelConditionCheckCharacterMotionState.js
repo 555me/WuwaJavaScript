@@ -16,24 +16,24 @@ class LevelConditionCheckCharacterMotionState extends LevelGeneralBase_1.LevelCo
     constructor()
     {
         super(...arguments);
-        this.jYv = new Map
+        this.opy = new Map
     }
-    $Yv(e)
+    npy(e)
     {
         return e ? e.replace(/^\[/, "").replace(/\]$/, "").split(",").map(String) : []
     }
-    WYv(e)
+    spy(e)
     {
-        let t = this.jYv.get(e.Id);
-        return t || (t = this.$Yv(e.LimitParams?.get("MotionState")); this.jYv.set(e.Id, t)), t
+        let t = this.opy.get(e.Id);
+        return t || (t = this.npy(e.LimitParams?.get("MotionState")); this.opy.set(e.Id, t)), t
     }
     Check(e, t)
     {
         var a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (!a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 88, "[CheckPlayerMotionState]无法获取当前角色"), !1;
-        var i = a.Entity.GetComponent(190);
+        var i = a.Entity.GetComponent(193);
         if (!i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 88, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件"), !1;
-        var r = this.WYv(e);
+        var r = this.spy(e);
         if (0 === r.length) return !1;
         let n = !1;
         s = !1;
@@ -76,7 +76,7 @@ class LevelConditionCheckCharacterMotionState extends LevelGeneralBase_1.LevelCo
             }
             if (s)
             {
-                var o = a.Entity.GetComponent(222);
+                var o = a.Entity.GetComponent(225);
                 if (!o) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 88, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件"), !1;
                 switch (_)
                 {
@@ -107,31 +107,31 @@ class LevelConditionCheckCharacterMotionState extends LevelGeneralBase_1.LevelCo
     }
     static RegisterEvents(e)
     {
-        0 === this.KYv.size && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.QYv = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity);
-        this.KYv.add(e);
-        this.XYv(e)
+        0 === this.apy.size && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.hpy = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity);
+        this.apy.add(e);
+        this.lpy(e)
     }
     static UnRegisterEvents(e)
     {
-        this.KYv.delete(e) && (this.YYv(e); 0 === this.KYv.size) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.QYv = void 0)
+        this.apy.delete(e) && (this._py(e); 0 === this.apy.size) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.hpy = void 0)
     }
-    static XYv(e)
+    static lpy(e)
     {
-        var t = this.QYv;
+        var t = this.hpy;
         t && (EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, e), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnPositionStateChanged, e), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnPositionSubStateChanged, e))
     }
-    static YYv(e)
+    static _py(e)
     {
-        var t = this.QYv;
+        var t = this.hpy;
         t && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, e), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnPositionStateChanged, e), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnPositionSubStateChanged, e))
     }
 }
-exports.LevelConditionCheckCharacterMotionState = LevelConditionCheckCharacterMotionState, (_a = LevelConditionCheckCharacterMotionState).KYv = new Set;
-LevelConditionCheckCharacterMotionState.QYv = void 0;
+exports.LevelConditionCheckCharacterMotionState = LevelConditionCheckCharacterMotionState, (_a = LevelConditionCheckCharacterMotionState).apy = new Set;
+LevelConditionCheckCharacterMotionState.hpy = void 0;
 LevelConditionCheckCharacterMotionState.xie = e =>
 {
-    for (const t of _a.KYv) _a.YYv(t);
-    _a.QYv = e?.Entity;
-    for (const a of _a.KYv) _a.XYv(a)
+    for (const t of _a.apy) _a._py(t);
+    _a.hpy = e?.Entity;
+    for (const a of _a.apy) _a.lpy(a)
 };
 //# sourceMappingURL=LevelConditionCheckCharacterMotionState.js.map

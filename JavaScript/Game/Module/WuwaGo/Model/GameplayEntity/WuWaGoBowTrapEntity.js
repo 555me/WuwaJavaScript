@@ -12,13 +12,13 @@ class BowTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRo
     constructor(t)
     {
         super(t);
-        this.l30 = 0;
-        this.l30 = t.PeekLastShootRound()
+        this.u30 = 0;
+        this.u30 = t.PeekLastShootRound()
     }
     Restore()
     {
         super.Restore();
-        this.Entity.MarkShotInRound(this.l30)
+        this.Entity.MarkShotInRound(this.u30)
     }
 }
 class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase
@@ -27,7 +27,7 @@ class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
     {
         super(IComponent_1.EWuWaGoEntityType.BowTrap, t, e, o);
         this.sv0 = Vector_1.Vector.Create();
-        this.l30 = -1;
+        this.u30 = -1;
         this.sv0 = WuWaGoBowTrapEntity.av0(o)
     }
     get Direction()
@@ -42,19 +42,19 @@ class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
     }
     CanShootInRound(t)
     {
-        return "关卡.Common.状态.激活" === this.State && this.l30 !== t
+        return "关卡.Common.状态.激活" === this.State && this.u30 !== t
     }
     MarkShotInRound(t)
     {
-        this.l30 !== t && (this.MarkRollbackDirty(); this.l30 = t)
+        this.u30 !== t && (this.MarkRollbackDirty(); this.u30 = t)
     }
     PeekLastShootRound()
     {
-        return this.l30
+        return this.u30
     }
     Destroy()
     {
-        this.l30 = -1, super.Destroy()
+        this.u30 = -1, super.Destroy()
     }
     CaptureRollback()
     {
@@ -62,7 +62,7 @@ class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
     }
     RestoreInitialStateForGameOver()
     {
-        this.l30 = -1;
+        this.u30 = -1;
         this.RestoreInitialStateWithStateChanged()
     }
     OnStateChanged(t)

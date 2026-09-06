@@ -35,16 +35,16 @@ class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase
                 var a = EntitySystem_1.EntitySystem.Get(e.EntityId);
                 if (a?.Valid)
                     if (t.Targets && 0 !== t.Targets.length)
-                        if (a.GetComponent(219)?.Owner)
+                        if (a.GetComponent(222)?.Owner)
                         {
-                            var r = a.GetComponent(178);
+                            var r = a.GetComponent(181);
                             if (r)
                             {
                                 var n = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass());
                                 i = t.SyncChildActor || !1;
-                                for (const b of t.Targets)
+                                for (const g of t.Targets)
                                 {
-                                    var l = b.PathName;
+                                    var l = g.PathName;
                                     s = l.split(".");
                                     if (s.length < PATH_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "[SetActorVisible]actor路径错误", ["RefPath", l]);
                                     else
@@ -126,8 +126,8 @@ this.ActionGuid], ["Context", o]), void 0 !== t.CollisionEnabled ? u.SetActorEna
                                                             var L = u.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
                                                             for (let e = 0; e < L.Num(); e++)
                                                             {
-                                                                var g = L.Get(e);
-                                                                g.IsValid() && g.SetSimulatePhysics(t.Enable)
+                                                                var b = L.Get(e);
+                                                                b.IsValid() && b.SetSimulatePhysics(t.Enable)
                                                             }
                                                         }
                                                         break;
@@ -144,7 +144,10 @@ this.ActionGuid], ["Context", o]), void 0 !== t.CollisionEnabled ? u.SetActorEna
                                                         });
                                                         break;
                                                     case "KuroAttachGroupActor":
-                                                        u instanceof UE.KuroAttachGroupActor && u.SetGroupHidden(!t.Enable)
+                                                        u instanceof UE.KuroAttachGroupActor && u.SetGroupHidden(!t.Enable);
+                                                        break;
+                                                    case "LoopTeleportVolume":
+                                                        u instanceof UE.KuroLoopTeleportVolume && ControllerHolder_1.ControllerHolder.LoopTeleportVolumeController.SetVolumeEnabled(u, t.Enable)
                                                 }
                                             }
                                             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[SetActorVisible]目标actor不存在", ["RefPath", l])

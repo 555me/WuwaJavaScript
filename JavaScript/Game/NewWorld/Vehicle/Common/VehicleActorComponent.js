@@ -154,7 +154,7 @@ this.CreatureData.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(259); this.VehicleMoveComp = this.Entity.GetComponent(254); this.DebugMovementComp = this.Entity.GetComponent(33), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(262); this.VehicleMoveComp = this.Entity.GetComponent(257); this.DebugMovementComp = this.Entity.GetComponent(33), !0)
     }
     OnActivate()
     {
@@ -195,14 +195,14 @@ e.GetCreatureDataId()], ["ModelId", t])
     }
     OnChangeTimeDilation(t)
     {
-        var e = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     SetMoveAutonomous(t; e = "")
     {
         CombatLog_1.CombatLog.Info("Control"; this.Entity, "设置移动主控", [e, t]);
         super.SetMoveAutonomous(t);
-        e = this.Entity.GetComponent(253);
+        e = this.Entity.GetComponent(256);
         e && (e.MainAnimInstance?.SetStateMachineNetMode(!t), e.SpecialAnimInstance?.SetStateMachineNetMode(!t))
     }
     cFr()
@@ -326,7 +326,7 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
     }
     FixBornLocation(t = void 0; e = "FixBornLocation")
     {
-        this.Entity.GetComponent(251)?.FixBornLocation(t, e)
+        this.Entity.GetComponent(254)?.FixBornLocation(t, e)
     }
     EnterFirstPersonMode()
     {}
@@ -335,6 +335,6 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
 };
 VehicleActorComponent.TmpVector = Vector_1.Vector.Create(0, 0, 0);
 VehicleActorComponent.TmpQuat = Quat_1.Quat.Create();
-VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(252)], VehicleActorComponent);
+VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(255)], VehicleActorComponent);
 exports.VehicleActorComponent = VehicleActorComponent;
 //# sourceMappingURL=VehicleActorComponent.js.map

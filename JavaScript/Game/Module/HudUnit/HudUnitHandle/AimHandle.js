@@ -80,7 +80,7 @@ class AimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
                                     l = t.Entity.GetComponent(0);
                                     m = l?.GetEntityType();
                                     if (m === Protocol_1.Aki.Protocol.kks.Proto_Npc) return void this.noi.SetAimStatus(1);
-                                    if (m === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) return void(void 0 === t.Entity.GetComponent(169) || 7 !== l.GetBaseInfo().Camp ? this.noi.SetAimStatus(1) : this.noi.SetAimStatus(2));
+                                    if (m === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) return void(void 0 === t.Entity.GetComponent(172) || 7 !== l.GetBaseInfo().Camp ? this.noi.SetAimStatus(1) : this.noi.SetAimStatus(2));
                                     if (m === Protocol_1.Aki.Protocol.kks.Proto_Animal) return void((_ = t.Entity.GetComponent(2)) && LockOnUtils_1.LockOnUtils.CheckFriendCamp(_.Actor.Camp) ? this.noi.SetAimStatus(1) : this.noi.SetAimStatus(2));
                                     if (m !== Protocol_1.Aki.Protocol.kks.Proto_Monster) return void this.noi.SetAimStatus(1);
                                     var v = n.Get(e);
@@ -144,7 +144,7 @@ class AimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             {
                 let t = !1;
                 e = !0;
-                this.VRn ? t = !0 : (i = s.Entity.GetComponent(190); s = s.Entity.GetComponent(222); i = i.DirectionState, !(t = i === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this._oi && (t = s.HasTag(aimTagId)), s.HasTag(jmxjTagId) && (e = !1));
+                this.VRn ? t = !0 : (i = s.Entity.GetComponent(193); s = s.Entity.GetComponent(225); i = i.DirectionState, !(t = i === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this._oi && (t = s.HasTag(aimTagId)), s.HasTag(jmxjTagId) && (e = !1));
                 this.noi.SetArrowLineVisible(e);
                 this.noi.SetTargetVisible(t, !1)
             }

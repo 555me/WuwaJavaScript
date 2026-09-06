@@ -105,8 +105,8 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(1);
-        this.xJr = this.Entity.GetComponent(132);
-        this.BJr = this.Entity.GetComponent(214);
+        this.xJr = this.Entity.GetComponent(134);
+        this.BJr = this.Entity.GetComponent(217);
         var t, e;
         i = this.Hte?.CreatureData?.GetPbEntityInitData();
         return !!i && ((e = (i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent"))?.PointIconConfig?.MaxShowDistance) && (t = this.Entity.GameBudgetManagedToken; this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(); this.Jq1.Init(e, t, () =>
@@ -275,6 +275,6 @@ this.Kr]);
     }
 };
 InteractionSpotComponent.uoe = void 0;
-InteractionSpotComponent = InteractionSpotComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], InteractionSpotComponent);
+InteractionSpotComponent = InteractionSpotComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(335)], InteractionSpotComponent);
 exports.InteractionSpotComponent = InteractionSpotComponent;
 //# sourceMappingURL=InteractionSpotComponent.js.map

@@ -65,8 +65,8 @@ this.YP]]
     }
     RefreshView()
     {
-        var e = ModelManager_1.ModelManager.WorldMapModel.ActivityListData;
-        0 === e.length ? this.GetRootItem().SetUIActive(!1) : (this.krh ? this.GetRootItem().SetUIActive(!0) : this.GetRootItem().SetUIActive(!1); e = e[0]; this.GetText(1).SetText(e.CurrentNum + "/" + e.TotalNum); e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(e.Id); this.SetSpriteByPath(e.IconPath; this.GetSprite(7), !1); this.RefreshRedPoint())
+        var e;
+        0 !== this.ShowMode || 0 === (e = ModelManager_1.ModelManager.WorldMapModel.ActivityListData).length ? this.GetRootItem().SetUIActive(!1) : (this.GetRootItem().SetUIActive(this.krh); e = e[0]; this.GetText(1).SetText(e.CurrentNum + "/" + e.TotalNum); e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(e.Id); this.SetSpriteByPath(e.IconPath; this.GetSprite(7), !1); this.RefreshRedPoint())
     }
     RefreshRedPoint()
     {

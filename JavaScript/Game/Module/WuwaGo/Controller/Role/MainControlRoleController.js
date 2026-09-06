@@ -36,11 +36,11 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
         this.vd0 = void 0;
         this.An0 = void 0;
         this.Un0 = void 0;
-        this.uW0 = !1;
-        this.cW0 = !1;
-        this.mW0 = void 0;
+        this.BW0 = !1;
+        this.kW0 = !1;
+        this.qW0 = void 0;
         this.m4p = new UE.KuroHitResult;
-        this.gW0 = Vector_1.Vector.Create();
+        this.OW0 = Vector_1.Vector.Create();
         this.T00 = Vector_1.Vector.Create();
         this.ZR0 = void 0;
         this.eL0 = 0;
@@ -54,53 +54,53 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
         this.hL0 = Vector_1.Vector.Create();
         this.lL0 = Vector_1.Vector.Create();
         this._L0 = Vector_1.Vector.Create();
-        this.fH0 = void 0;
+        this.UH0 = void 0;
         this.kn0 = () =>
         {
             this.An0?.SetResult()
         };
-        this.eCv = (t, i, e) =>
+        this.pSv = (t, i, e) =>
         {
             this.Nqe(e);
             this.ns0(e)
         };
-        this.pW0 = (t, i) =>
+        this.VW0 = (t, i) =>
         {
-            this.GameMode.IsRollbackRestoring || ((t = this.vW0(t, i)) ? this.yW0(t) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "玩家点击未命中 LinkGrid"))
+            this.GameMode.IsRollbackRestoring || ((t = this.HW0(t, i)) ? this.jW0(t) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "玩家点击未命中 LinkGrid"))
         };
-        this.SW0 = (t, i) =>
+        this.$W0 = (t, i) =>
         {
-            this.GameMode.IsRollbackRestoring || (i = 0 === (t = this.vW0(t, i))?.Id ? void 0 : t; this.mL0(i); this.gL0(i))
+            this.GameMode.IsRollbackRestoring || (i = 0 === (t = this.HW0(t, i))?.Id ? void 0 : t; this.mL0(i); this.gL0(i))
         };
-        this.MW0 = (t, i) =>
+        this.WW0 = (t, i) =>
         {
             var e;
-            this.GameMode.IsRollbackRestoring || (e = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId)) && this.Un0?.length && (t = this.EW0(t, i, e)) && this.yW0(t)
+            this.GameMode.IsRollbackRestoring || (e = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId)) && this.Un0?.length && (t = this.KW0(t, i, e)) && this.jW0(t)
         };
-        this.IW0 = () =>
+        this.QW0 = () =>
         {
             var t;
-            this.GameMode.IsRollbackRestoring || (t = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId)) && this.R00(t) && this.TW0(t)
+            this.GameMode.IsRollbackRestoring || (t = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId)) && this.R00(t) && this.XW0(t)
         };
         this.ML0 = async t => (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "执行动作", ["hitGrid", t.Coordinate]), t.IsOccupied && !await this.TryAttackOnGrid(t) ? (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "攻击失败"), 0) : (await this.Ed0(t) || await this.Pn0.MoveToGrid(t), 2));
         this.Pn0 = new MoveCapability_1.MoveCapability(t);
         this.vd0 = new ClimbCapability_1.ClimbCapability(t);
-        this.mW0 = new ScreenPositionTraceCapability_1.ScreenPositionTraceCapability;
-        this.mW0.GetLineTrace(!1, QueryTypeDefine_1.KuroTraceTypeQuery.AcrossBlock);
-        this.mW0.Activate()
+        this.qW0 = new ScreenPositionTraceCapability_1.ScreenPositionTraceCapability;
+        this.qW0.GetLineTrace(!1, QueryTypeDefine_1.KuroTraceTypeQuery.AcrossBlock);
+        this.qW0.Activate()
     }
     OnCreate()
     {
-        return !!super.OnCreate() && (this.Role.AddStandGridChangedListener(this.eCv), !0)
+        return !!super.OnCreate() && (this.Role.AddStandGridChangedListener(this.pSv), !0)
     }
     OnDestroy()
     {
-        this.Role.RemoveStandGridChangedListener(this.eCv);
-        this.wW0(!1);
-        this.mW0?.Deactivate();
-        this.mW0 = void 0;
+        this.Role.RemoveStandGridChangedListener(this.pSv);
+        this.JW0(!1);
+        this.qW0?.Deactivate();
+        this.qW0 = void 0;
         this.uL0(!0);
-        this.CH0("Destroy");
+        this.DH0("Destroy");
         this.vd0.ExitClimbIdle();
         this.An0?.SetResult();
         this.An0 = void 0;
@@ -113,8 +113,8 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
         this.Un0 = this.qn0(), await this.Md0();
         this.GameMode.BeginPlayerActionTracking();
         this.An0 = new CustomPromise_1.CustomPromise;
-        this.wW0(!0), await this.An0?.Promise;
-        this.wW0(!1);
+        this.JW0(!0), await this.An0?.Promise;
+        this.JW0(!1);
         this.uL0(!0);
         this.cL0()
     }
@@ -132,24 +132,24 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
     {
         t?.EntityType === IComponent_1.EWuWaGoEntityType.EndGrid && ControllerHolder_1.ControllerHolder.WuWaGoController.EndGameplay(!0)
     }
-    wW0(t)
+    JW0(t)
     {
-        this.uW0 !== t && (this.uW0 = t; this.Role.IsAcceptingInput = t; this.GameMode.NotifyMainControlInputAcceptingChanged(t), t ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserPickScreen; this.pW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserPreviewScreen; this.SW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserPickDirection; this.MW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserUseInteraction; this.IW0)) : (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserPickScreen; this.pW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserPreviewScreen; this.SW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserPickDirection; this.MW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserUseInteraction; this.IW0)); this.bW0())
+        this.BW0 !== t && (this.BW0 = t; this.Role.IsAcceptingInput = t; this.GameMode.NotifyMainControlInputAcceptingChanged(t), t ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserPickScreen; this.VW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserPreviewScreen; this.$W0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserPickDirection; this.WW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserUseInteraction; this.QW0)) : (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserPickScreen; this.VW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserPreviewScreen; this.$W0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserPickDirection; this.WW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserUseInteraction; this.QW0)); this.ZW0())
     }
     SetInputAcceptingFromExternal(t)
     {
-        this.wW0(t)
+        this.JW0(t)
     }
-    async yW0(t)
+    async jW0(t)
     {
-        await this.PW0(async () => this.ML0(t))
+        await this.eK0(async () => this.ML0(t))
     }
-    async PW0(i)
+    async eK0(i)
     {
-        if (this.uW0)
+        if (this.BW0)
         {
-            this.CH0("RunPlayerInputAction");
-            this.wW0(!1);
+            this.DH0("RunPlayerInputAction");
+            this.JW0(!1);
             this.cL0();
             this.uL0(!1);
             let t = 0;
@@ -161,7 +161,7 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
             {
                 0 === t ? this.GameMode.ResetPlayerActionCaptures() : 1 === t && this.GameMode.FlushPendingPlayerActionTracking()
             }
-            2 === t ? this.kn0() : (await this.Md0(); this.wW0(!0))
+            2 === t ? this.kn0() : (await this.Md0(); this.JW0(!0))
         }
     }
     async Ed0(t)
@@ -170,13 +170,13 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
         e = ModelManager_1.ModelManager.WuWaGoModel.GetGridById(this.Role.StandGridId);
         return !!e && !(t.IsOccupied && t.OccupiedUnitId !== this.Role.Id || (e = "Vertical" === e.GridShape; i = "Vertical" === t.GridShape, !e && i ? (await this.vd0.GroundToWall(t), 0) : e && !i ? (await this.vd0.WallToGround(t), 0) : !e || !i || (await this.vd0.MoveOnWall(t), 0)))
     }
-    async TW0(e)
+    async XW0(e)
     {
-        await this.PW0(async () =>
+        await this.eK0(async () =>
         {
             var t;
             i = this.w00(e);
-            return i ? (t = this.pH0(i); i = GameplayEntityActionExecutor_1.GameplayEntityActionExecutor.ExecutePullRodImmediately(this.GameMode, i), await Promise.all([t, i]); this.Un0 = this.qn0(), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "拉杆实体不存在", ["gridId", e.Id]), 0)
+            return i ? (t = this.xH0(i); i = GameplayEntityActionExecutor_1.GameplayEntityActionExecutor.ExecutePullRodImmediately(this.GameMode, i), await Promise.all([t, i]); this.Un0 = this.qn0(), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "拉杆实体不存在", ["gridId", e.Id]), 0)
         })
     }
     async PlayHintMoveAsync(t)
@@ -189,64 +189,64 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
     {
         var t;
         i = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId);
-        i && this.R00(i) && (i = this.w00(i)) && (t = this.pH0(i); i = GameplayEntityActionExecutor_1.GameplayEntityActionExecutor.ExecutePullRodImmediately(this.GameMode, i), await Promise.all([t, i]))
+        i && this.R00(i) && (i = this.w00(i)) && (t = this.xH0(i); i = GameplayEntityActionExecutor_1.GameplayEntityActionExecutor.ExecutePullRodImmediately(this.GameMode, i), await Promise.all([t, i]))
     }
-    async pH0(t)
+    async xH0(t)
     {
         var i = WuWaGoGlobal_1.WuWaGoGlobal.GetMainControlPullRodMontageByState(t.State);
         if (i)
         {
             var e = ModelManager_1.ModelManager.WuWaGoModel?.GameData.OriginTransform;
-            o = (this.Role.IsActorValid() && t.IsActorValid() && e && (o = t.GetFacingTargetWorldPosition()) && (WuWaGoUtil_1.WuWaGoUtil.ComputeFaceTowardsRotations(this.Role, o, e, MainControlRoleController.Kz0, MainControlRoleController.Qz0); this.Role.SetActorWorldRotation(MainControlRoleController.Kz0); this.Role.SetRotator(MainControlRoleController.Qz0)), "关卡.Common.状态.常态" === t.State ? "Open" : "关卡.Common.状态.激活" === t.State ? "Close" : "Unknown");
+            o = (this.Role.IsActorValid() && t.IsActorValid() && e && (o = t.GetFacingTargetWorldPosition()) && (WuWaGoUtil_1.WuWaGoUtil.ComputeFaceTowardsRotations(this.Role, o, e, MainControlRoleController.ZZ0, MainControlRoleController.eev); this.Role.SetActorWorldRotation(MainControlRoleController.ZZ0); this.Role.SetRotator(MainControlRoleController.eev)), "关卡.Common.状态.常态" === t.State ? "Open" : "关卡.Common.状态.激活" === t.State ? "Close" : "Unknown");
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "播放主控拉杆交互动画", ["state", t.State], ["action", o], ["montage";
 i.GetName()]);
-            this.CH0("ReplayPullRodMontage");
-            this.fH0 = i;
+            this.DH0("ReplayPullRodMontage");
+            this.UH0 = i;
             try
             {
                 await WuWaGoUtil_1.WuWaGoUtil.PlayMontageOnActor(this.Role, i)
             }
             finally
             {
-                this.fH0 === i && (this.fH0 = void 0)
+                this.UH0 === i && (this.UH0 = void 0)
             }
         }
         else Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "当前拉杆状态未配置对应主控交互动画，跳过播放", ["state", t.State])
     }
-    CH0(t)
+    DH0(t)
     {
         var i;
-        e = this.fH0;
-        e && (i = WuWaGoUtil_1.WuWaGoUtil.GetActorAnimInstance(this.Role, "StopPullRodInteractMontage"); this.fH0 = void 0, i) && (i.GetCurrentActiveMontage() === e || i.Montage_IsPlaying(e)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "打断主控拉杆交互动画", ["reason", t], ["montage";
-e.GetName()]), i.Montage_Stop(MainControlRoleController.yH0, e))
+        e = this.UH0;
+        e && (i = WuWaGoUtil_1.WuWaGoUtil.GetActorAnimInstance(this.Role, "StopPullRodInteractMontage"); this.UH0 = void 0, i) && (i.GetCurrentActiveMontage() === e || i.Montage_IsPlaying(e)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "打断主控拉杆交互动画", ["reason", t], ["montage";
+e.GetName()]), i.Montage_Stop(MainControlRoleController.kH0, e))
     }
-    bW0()
+    ZW0()
     {
-        var t = this.AW0();
-        t !== this.cW0 && (this.cW0 = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable, t))
+        var t = this.tK0();
+        t !== this.kW0 && (this.kW0 = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable, t))
     }
-    AW0()
+    tK0()
     {
         var t;
-        return !!this.uW0 && !!(t = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId)) && this.R00(t)
+        return !!this.BW0 && !!(t = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId)) && this.R00(t)
     }
-    vW0(t, i)
+    HW0(t, i)
     {
-        if (this.mW0 && this.Un0?.length)
+        if (this.qW0 && this.Un0?.length)
         {
             var e = (ModelManager_1.ModelManager.WuWaGoModel?.GameData)?.OriginTransform;
             if (e)
             {
-                this.gW0.Set(t, i, 0);
+                this.OW0.Set(t, i, 0);
                 t = (0, puerts_1.$ref)(this.m4p);
-                if (this.mW0.GetHitResultAtScreenPosition(this.gW0, t, "WuWaGo.Raycast"))
+                if (this.qW0.GetHitResultAtScreenPosition(this.OW0, t, "WuWaGo.Raycast"))
                 {
                     var o = (0, puerts_1.$unref)(t);
                     r = o.Actors.Num();
                     for (let t = 0; t < r; t++)
                     {
                         var a = o.Actors.Get(t);
-                        if (a?.IsValid() && (a.IsA(UE.BP_WuWaGo_LandBox_C.StaticClass()) || a.IsA(UE.BP_WuWaGo_WallBox_C.StaticClass()) || this.DW0(a)))
+                        if (a?.IsValid() && (a.IsA(UE.BP_WuWaGo_LandBox_C.StaticClass()) || a.IsA(UE.BP_WuWaGo_WallBox_C.StaticClass()) || this.rK0(a)))
                         {
                             WuWaGoUtil_1.WuWaGoUtil.ConvertWorldPositionToCoordinate(e, Vector_1.Vector.Create(a.D_K2_GetActorLocation()); this.T00), WuWaGoUtil_1.WuWaGoUtil.SnapVectorToHalf(this.T00);
                             a = this.Un0.find(t => t.Coordinate.Equals(this.T00));
@@ -257,7 +257,7 @@ e.GetName()]), i.Montage_Stop(MainControlRoleController.yH0, e))
             }
         }
     }
-    EW0(t, i, e)
+    KW0(t, i, e)
     {
         if (this.Un0?.length)
         {
@@ -270,19 +270,19 @@ e.GetName()]), i.Montage_Stop(MainControlRoleController.yH0, e))
                 if (s)
                 {
                     var n, h, l;
-                    _ = this.xW0(e, s);
+                    _ = this.oK0(e, s);
                     if (_)
                     {
                         let t = void 0;
                         i = 0;
-                        for (const u of this.Un0) u.Id !== e.Id && (n = this.xW0(u, s)) && (l = n.X - _.X; n = n.Y - _.Y, (h = Math.sqrt(l * l + n * n)) < 1 || (l = (l * r + n * a) / h) > i && (i = l; t = u));
+                        for (const u of this.Un0) u.Id !== e.Id && (n = this.oK0(u, s)) && (l = n.X - _.X; n = n.Y - _.Y, (h = Math.sqrt(l * l + n * n)) < 1 || (l = (l * r + n * a) / h) > i && (i = l; t = u));
                         return t
                     }
                 }
             }
         }
     }
-    xW0(t, i)
+    oK0(t, i)
     {
         var e = Global_1.Global.CharacterController;
         if (e)
@@ -304,7 +304,7 @@ e.GetName()]), i.Montage_Stop(MainControlRoleController.yH0, e))
             if (void 0 !== t && void 0 !== (t = t.GetAttachParentActor()) && t.IsA(UE.BP_BaseItem_C.StaticClass())) return t
         }
     }
-    DW0(t)
+    rK0(t)
     {
         return void 0 !== this.QA0(t)
     }
@@ -439,7 +439,7 @@ this.Role.StandGridId]);
     OnRollbackRestore()
     {
         super.OnRollbackRestore();
-        this.wW0(!1);
+        this.JW0(!1);
         this.uL0(!0);
         this.cL0();
         this.Role.IsClimbing ? this.vd0.EnterClimbIdle() : this.vd0.ExitClimbIdle();
@@ -456,7 +456,7 @@ this.Role.StandGridId]);
     {
         return ModelManager_1.ModelManager.WuWaGoModel.GameData.GetGameplayEntityByGrid(t, IComponent_1.EWuWaGoEntityType.PullRod) instanceof WuWaGoPullRodEntity_1.WuWaGoPullRodEntity
     }
-}(exports.MainControlRoleController = MainControlRoleController).Kz0 = Rotator_1.Rotator.Create();
-MainControlRoleController.Qz0 = Rotator_1.Rotator.Create();
-MainControlRoleController.yH0 = .1;
+}(exports.MainControlRoleController = MainControlRoleController).ZZ0 = Rotator_1.Rotator.Create();
+MainControlRoleController.eev = Rotator_1.Rotator.Create();
+MainControlRoleController.kH0 = .1;
 //# sourceMappingURL=MainControlRoleController.js.map

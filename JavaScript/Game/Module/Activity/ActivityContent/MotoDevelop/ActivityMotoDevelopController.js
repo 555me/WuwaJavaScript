@@ -56,11 +56,11 @@ class ActivityMotorDevelopController extends ActivityControllerBase_1.ActivityCo
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22945; this.OnMotorDevelopTaskUpdateNotify)
+        Net_1.Net.Register(15550; this.OnMotorDevelopTaskUpdateNotify)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22945)
+        Net_1.Net.UnRegister(15550)
     }
     static GetActivityData()
     {
@@ -71,9 +71,9 @@ class ActivityMotorDevelopController extends ActivityControllerBase_1.ActivityCo
     static RewardReceiveRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol.Gkg;
-        t.BVn = e, Net_1.Net.Call(15734, t; e =>
+        t.BVn = e, Net_1.Net.Call(27103, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27353), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityMotorDevelopController.ActivityId))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28453), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityMotorDevelopController.ActivityId))
         })
     }
 }(exports.ActivityMotorDevelopController = ActivityMotorDevelopController).ActivityId = 0;

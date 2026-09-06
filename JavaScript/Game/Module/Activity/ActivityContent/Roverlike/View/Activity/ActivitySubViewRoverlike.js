@@ -9,7 +9,7 @@ EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
-UiManager_1 = require("../../../../../../Ui/UiManager");
+ActivityController_1 = require("../../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../../View/SubView/ActivitySubViewGeneralInfo");
 RoverlikeRewardButton_1 = require("./Components/RoverlikeRewardButton");
@@ -28,8 +28,7 @@ class ActivitySubViewRoverlike extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.aqp = () =>
         {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("RoverlikeMainView"; this.ActivityBaseData) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "RoverlikeMainView")
         }
     }
     OnRegisterComponent()
@@ -53,7 +52,7 @@ this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), 0 < 
     OnBeforeShow()
     {
         this.OnRefreshView();
-        this.R0y();
+        this.MrS();
         this.QuestRewardBtn?.BindRedDot();
         this.ShopRewardBtn?.BindRedDot(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
@@ -70,21 +69,21 @@ this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), 0 < 
         this.CommonInfoPanel?.SetFunctionRedDotVisible(this.mGC());
         this.ZDo()
     }
-    R0y()
+    MrS()
     {
         var e = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        this.L0y(this.GetSpine(3), e);
-        this.L0y(this.GetSpine(4), !e)
+        this.ErS(this.GetSpine(3), e);
+        this.ErS(this.GetSpine(4), !e)
     }
-    L0y(e, i)
+    ErS(e, t)
     {
-        e && (e.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(i), i) && e.SetAnimation(0, "idle", !0)
+        e && (e.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(t), t) && e.SetAnimation(0, "idle", !0)
     }
     ZDo()
     {
         var e;
-        i = this.ActivityBaseData;
-        i && (e = i.GetQuestProgress(); this.QuestRewardBtn?.SetProgressNumText(e.Finished, e.Total); e = i.GetShopProgress(); this.ShopRewardBtn?.SetProgressNumText(e.Spent, e.Total))
+        t = this.ActivityBaseData;
+        t && (e = t.GetQuestProgress(); this.QuestRewardBtn?.SetProgressNumText(e.Finished, e.Total); e = t.GetShopProgress(); this.ShopRewardBtn?.SetProgressNumText(e.Spent, e.Total))
     }
     mGC()
     {

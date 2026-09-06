@@ -67,7 +67,7 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase
         this.kTp = e =>
         {
             var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ITp.LevelId);
-            t = this.ZGv(t);
+            t = this.Sjv(t);
             i = t.map(t => (
             {
                 CardType: t.Type,
@@ -217,7 +217,7 @@ this.OTp]]
         this.L10();
         this.d0g();
         this.w10();
-        this.CSv();
+        this.fLv();
         this.b10();
         this.NTp()
     }
@@ -248,17 +248,17 @@ this.OTp]]
     d0g()
     {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
-        t = this.ZGv(t);
+        t = this.Sjv(t);
         this.GetItem(21)?.SetUIActive(0 < t.length), 0 < t.length && this.T8e?.RefreshByData(t, () =>
         {
             this.T8e?.ScrollToLeft(0)
         }, !0)
     }
-    ZGv(t)
+    Sjv(t)
     {
-        return [...this.eqv(t.UnLockedWeapons, 0), ...this.eqv(t.UnLockedItems, 1)]
+        return [...this.Mjv(t.UnLockedWeapons, 0), ...this.Mjv(t.UnLockedItems, 1)]
     }
-    eqv(t, e)
+    Mjv(t, e)
     {
         const i = ConfigManager_1.ConfigManager.KurotatoConfig;
         o = t => 0 === e ? i.GetWeaponConfigByWeaponId(t)?.Quality ?? 0 : i.GetItemConfigByItemId(t)?.Quality ?? 0;
@@ -282,14 +282,14 @@ this.OTp]]
         e = 0 < t.length;
         this.DTp?.SetUiActive(e && !this.ATp.IsEndless), e && this.DTp?.Refresh(t[0])
     }
-    CSv()
+    fLv()
     {
         var t;
         e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
-        e = this.pSv(e.Characters);
+        e = this.CLv(e.Characters);
         this.GetItem(24)?.SetUIActive(0 !== e), 0 !== e && (e = this.CNe.GetKurotatoRoleData(e); t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.RealRoleSkinId); this.SetTextureByPath(t.RoleHeadIconLarge; this.GetTexture(25)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(26), e.Name))
     }
-    pSv(t)
+    CLv(t)
     {
         if (0 === t.length) return 0;
         if (1 === t.length) return t[0];

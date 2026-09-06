@@ -9,6 +9,7 @@ Log_1 = require("../../../Core/Common/Log");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine");
 GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender");
+GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 MenuDefine_1 = require("./MenuDefine");
@@ -86,11 +87,24 @@ class MenuData
     }
     get OptionsNameListInternal()
     {
-        return this.rSl.OptionsName
+        return this.QTS(this.rSl.OptionsName)
     }
     get OptionsValueListInternal()
     {
-        return this.rSl.OptionsValue
+        return this.QTS(this.rSl.OptionsValue)
+    }
+    QTS(e)
+    {
+        let i;
+        if (this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY) i = GameSettingsManager_1.GameSettingsManager.GetMaxQualityLevelByResourceTier();
+        else
+        {
+            if (this.FunctionId !== GameSettingsDefine_1.EFunction.IMAGEDETAIL) return e;
+            i = GameSettingsManager_1.GameSettingsManager.GetMaxImageDetailByResourceTier()
+        }
+        if (void 0 === i) return e;
+        const n = this.rSl.OptionsValue;
+        return e.filter((e, t) => n[t] <= i)
     }
     get SubImage()
     {

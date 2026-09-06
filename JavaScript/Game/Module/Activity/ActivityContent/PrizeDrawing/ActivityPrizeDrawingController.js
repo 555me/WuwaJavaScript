@@ -66,11 +66,11 @@ class ActivityPrizeDrawingController extends ActivityControllerBase_1.ActivityCo
     async GachaRequest()
     {
         var e = Protocol_1.Aki.Protocol.ROd.create();
-        e = (e.w6n = this.ActivityId, await Net_1.Net.CallAsync(16823, e));
+        e = (e.w6n = this.ActivityId, await Net_1.Net.CallAsync(16766, e));
         if (e)
         {
             if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return this.ActivityData?.OnAwardsUpdate(e), e;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17119)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15175)
         }
     }
 }

@@ -24,7 +24,7 @@ class KurotatoBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase
     OnInitData()
     {
         var t;
-        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity; this.sDe && (t = this.sDe.Entity; this.LSo = t.GetComponent(225); this.TSo = t.GetComponent(45)); this.ESo = this.TSo.GetSkillInfo(this.wmo); this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
+        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity; this.sDe && (t = this.sDe.Entity; this.LSo = t.GetComponent(228); this.TSo = t.GetComponent(45)); this.ESo = this.TSo.GetSkillInfo(this.wmo); this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
     }
     RefreshSkillCd()
     {

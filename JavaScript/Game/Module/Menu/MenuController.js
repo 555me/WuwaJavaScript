@@ -10,6 +10,7 @@ Info_1 = require("../../../Core/Common/Info");
 Log_1 = require("../../../Core/Common/Log");
 MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
 PackageUpdateController_1 = require("../../../Launcher/PackageUpdate/PackageUpdateController");
+HotFixManager_1 = require("../../../Launcher/Ui/HotFix/HotFixManager");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 LocalStorage_1 = require("../../Common/LocalStorage");
@@ -177,7 +178,8 @@ class MenuController extends UiControllerBase_1.UiControllerBase
         i = (0 === i && (a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RayTracing); i = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RayTracedReflection); e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RayTracedGI); t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RayTracedShadow); n.ray_tracing = a ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE; n.rt_reflection = i ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE; n.rt_global_illumination = e ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE; n.rt_shadow = t ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE), Info_1.Info.IsPcPlatform() && (a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.Vulkan); n.vulkan = a ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE), Info_1.Info.IsPcPlatform() && (GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlss3GpuDevice() ? (i = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.NVIDIADLSSFG); n.pc_frame_interpolation = i ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE) : GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsrDevice() ? (e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FSR3_FG); n.pc_frame_interpolation = e ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE) : GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXeFGSupported() && (t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.XESS2_FG); n.pc_frame_interpolation = t ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE)), Info_1.Info.IsMobilePlatform() && (a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.AdrenoFME); n.mob_frame_interpolation = a ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE), GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.IRX));
         n.self_dev_interpolation = i ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE;
         n.game_language = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.TextLanguage) ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE;
-        n.game_voice = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage) ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE, Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 65, "上报设置系统埋点数据[Data Collect Done]"), LogReportController_1.LogReportController.LogReport(n)
+        n.game_voice = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage) ?? LogReportDefine_1.SETTING_LOG_DEFAULT_VALUE;
+        n.i_asset_grade = HotFixManager_1.HotFixManager.GetLocalResourceQualityTier(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 65, "上报设置系统埋点数据[Data Collect Done]"), LogReportController_1.LogReportController.LogReport(n)
     }
     static BeforeViewClose()
     {
@@ -300,7 +302,11 @@ MenuController.EUe = () =>
 MenuController.OpenViewFuncMap = new Map;
 MenuController.ewi = () =>
 {
-    UiManager_1.UiManager.OpenView("LogUploadView", 2)
+    UiManager_1.UiManager.OpenView("LogUploadView",
+    {
+        OpenSourceType: 2,
+        AutoStartUpload: !1
+    })
 };
 MenuController.twi = () =>
 {

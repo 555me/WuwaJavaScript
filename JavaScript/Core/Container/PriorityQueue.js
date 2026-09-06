@@ -41,6 +41,11 @@ class PriorityQueue
     {
         return this.y7.has(t)
     }
+    ForEach(t)
+    {
+        for (const i of this.S7)
+            if (!t(i)) return
+    }
     Push(t)
     {
         var i = this.S7.push(t) - 1;

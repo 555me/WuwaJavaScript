@@ -34,11 +34,11 @@ class ActivityCorniceMeetingController extends ActivityControllerBase_1.Activity
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17082; this.vSn)
+        Net_1.Net.Register(16495; this.vSn)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17082)
+        Net_1.Net.UnRegister(16495)
     }
     OnCreateSubPageComponent(e)
     {
@@ -67,9 +67,9 @@ class ActivityCorniceMeetingController extends ActivityControllerBase_1.Activity
         });
         var t = new Protocol_1.Aki.Protocol.mem;
         t.w6n = e;
-        t.gem = r, Net_1.Net.Call(27427, t; e =>
+        t.gem = r, Net_1.Net.Call(28733, t; e =>
         {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27427);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28733);
             else
             {
                 var t, r;
@@ -86,9 +86,9 @@ class ActivityCorniceMeetingController extends ActivityControllerBase_1.Activity
     static CorniceMeetingChallengeTransRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol.Cf_;
-        t._ps = e, Net_1.Net.Call(20494, t; e =>
+        t._ps = e, Net_1.Net.Call(29837, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20494)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29837)
         })
     }
 }(exports.ActivityCorniceMeetingController = ActivityCorniceMeetingController).ActivityId = 0;

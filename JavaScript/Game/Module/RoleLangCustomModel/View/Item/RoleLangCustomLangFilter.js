@@ -25,7 +25,7 @@ class RoleLangCustomLangFilter extends UiPanelBase_1.UiPanelBase
         {
             var t = new RoleLangCustomFilterTabItem;
             return t.OnClickedCallback = this.Pl0;
-            t.CheckIsSelected = this.z70, t
+            t.CheckIsSelected = this.d90, t
         };
         this.sui = t =>
         {
@@ -38,7 +38,7 @@ class RoleLangCustomLangFilter extends UiPanelBase_1.UiPanelBase
             this.GetExtendToggle(0).SetToggleState(0, !0);
             this.OnToggleChange?.(t)
         };
-        this.z70 = t => t === this.CurrentSelectedId;
+        this.d90 = t => t === this.CurrentSelectedId;
         this.sO1 = () =>
         {
             this.GetExtendToggle(0).SetToggleState(0, !0)

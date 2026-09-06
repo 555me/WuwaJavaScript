@@ -12,8 +12,26 @@ GlobalData_1 = require("../GlobalData");
 ConfigManager_1 = require("../Manager/ConfigManager");
 UiConfig_1 = require("./Define/UiConfig");
 UiResourceLoadModule_1 = require("./UiResourceLoadModule");
+class PendingUiTransitionLoad
+{
+    constructor()
+    {
+        this.ResourceId = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.StateKeys = [];
+        this.MaxStateKey = 0;
+        this.Cancelled = !1;
+        this.Completion = new CustomPromise_1.CustomPromise
+    }
+}
 class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
 {
+    constructor()
+    {
+        super(...arguments);
+        this.olM = new Map;
+        this.nlM = 9;
+        this.slM = 5
+    }
     SetSpriteByPathSync(t, i, n, s; e = void 0; o = "js_undefined")
     {
         if (GlobalData_1.GlobalData.World && (i && i.IsValid()))
@@ -63,50 +81,32 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     {
         t.IsValid() && (5 === i ? t.SetAllTransitionSprite(e) : t.SetStateSprite(i, e))
     }
-    async SetSpriteTransitionByPath(e, i; n = 5; t = "js_undefined")
+    async SetSpriteTransitionByPath(e, t; i = 5; n = "js_undefined")
     {
-        if (GlobalData_1.GlobalData.World && i && i.IsValid())
-        {
-            this.CancelResource(i);
-            var s = this.Qym(e);
-            if (s) this.Xym(s, i, n);
-            else
-            {
-                const o = new CustomPromise_1.CustomPromise;
-                s = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUISpriteData_BaseObject, (e, t) =>
-                {
-                    o.SetResult();
-                    this.DeleteResourceHandle(i);
-                    this.Xym(e, i, n)
-                }, 102, t);
-                this.SetResourceId(i, s), await o.Promise
-            }
-        }
+        var s, o;
+        GlobalData_1.GlobalData.World && t && t.IsValid() && (s = [i], (o = this.Qym(e)) ? (this.alM(t, s; this.slM); this.Xym(o, t, i)) : (o = await this.hlM(t, e, UE.LGUISpriteData_BaseObject, s; this.slM, n)) && this.Xym(o, t, i))
     }
     Yym(e, t; i = 9)
     {
         t.IsValid() && (9 === i ? t.SetAllStateSprite(e) : t.SetStateSprite(i, e))
     }
-    async SetExtendToggleSpriteTransitionByPath(e, n, s; t = "js_undefined")
+    async SetExtendToggleSpriteTransitionByPath(e, t, i; n = "js_undefined")
     {
-        if (GlobalData_1.GlobalData.World && n && n.IsValid())
+        if (GlobalData_1.GlobalData.World && t && t.IsValid())
         {
-            this.CancelResource(n);
-            var i = this.Qym(e);
-            if (i)
+            var i = i ?? [9];
+            s = this.llM(i);
+            o = this.Qym(e);
+            if (o)
             {
-                if (s)
-                    for (const o of s) this.Yym(i, n, o)
+                this.alM(t, s; this.nlM);
+                for (const r of i) this.Yym(o, t, r)
             }
             else
             {
-                const a = new CustomPromise_1.CustomPromise;
-                e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUISpriteData_BaseObject, (e, t) =>
-                {
-                    if (a.SetResult(); this.DeleteResourceHandle(n), s)
-                        for (const i of s) this.Yym(e, n, i)
-                }, 102, t);
-                this.SetResourceId(n, e), await a.Promise
+                var a = await this.hlM(t, e, UE.LGUISpriteData_BaseObject, s; this.nlM, n);
+                if (a && t.IsValid())
+                    for (const _ of i) this.Yym(a, t, _)
             }
         }
     }
@@ -161,50 +161,89 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
             this.SetResourceId(i, e), await n.Promise
         }
     }
-    async SetTextureTransitionByPath(e, i; n = 5; t = "js_undefined")
+    async SetTextureTransitionByPath(e, t; i = 5; n = "js_undefined")
     {
-        if (GlobalData_1.GlobalData.World && i && i.IsValid())
+        GlobalData_1.GlobalData.World && t && t.IsValid() && (e = await this.hlM(t, e, UE.Texture, [i]; this.slM, n)) && t.IsValid() && (5 === i ? t.SetAllStateTexture(e) : t.SetStateTexture(i, e))
+    }
+    async SetExtendToggleTextureTransitionByPath(e, t; i = 9; n = "js_undefined")
+    {
+        GlobalData_1.GlobalData.World && t && t.IsValid() && (e = await this.hlM(t, e, UE.Texture, [i]; this.nlM, n)) && t.IsValid() && (9 === i ? t.SetAllTransitionStateTexture(e) : t.SetTargetStateTexture(i, e))
+    }
+    async SetExtendToggleTextureTransitionGroupByPath(e, t, i; n = "js_undefined")
+    {
+        if (GlobalData_1.GlobalData.World && t && t.IsValid())
         {
-            this.CancelResource(i);
-            const s = new CustomPromise_1.CustomPromise;
-            e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, (e, t) =>
+            var s = await this.hlM(t, e, UE.Texture; this.llM(i); this.nlM, n);
+            if (s && t.IsValid())
             {
-                s.SetResult();
-                this.DeleteResourceHandle(i), i.IsValid() && (5 === n ? i.SetAllStateTexture(e) : i.SetStateTexture(n, e))
-            }, 102, t);
-            this.SetResourceId(i, e), await s.Promise
+                let e = !1;
+                for (const o of i)
+                    if (9 === o)
+                    {
+                        e = !0;
+                        break
+                    } if (e) t.SetAllTransitionStateTexture(s);
+                else
+                    for (const a of i) t.SetTargetStateTexture(a, s)
+            }
         }
     }
-    async SetExtendToggleTextureTransitionByPath(e, i; n = 9; t = "js_undefined")
+    async hlM(t, e, i, n, s; o = "js_undefined")
     {
-        if (GlobalData_1.GlobalData.World && i && i.IsValid())
+        this.alM(t, n, s);
+        const a = new PendingUiTransitionLoad;
+        return a.StateKeys = n;
+        a.MaxStateKey = s;
+        this._lM(t, a);
+        a.ResourceId = ResourceSystem_1.ResourceSystem.LoadAsync(e, i; e =>
         {
-            this.CancelResource(i);
-            const s = new CustomPromise_1.CustomPromise;
-            e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, (e, t) =>
+            this.ulM(t, a), a.Cancelled ? a.Completion.SetResult(void 0) : a.Completion.SetResult(e)
+        }, 102, o), a.Completion.Promise
+    }
+    llM(t)
+    {
+        var i = new Array(t.length);
+        for (let e = 0; e < t.length; e++) i[e] = t[e];
+        return i
+    }
+    clM(e, t, i, n)
+    {
+        for (const s of e)
+        {
+            if (s === t) return !0;
+            for (const o of i)
+                if (o === n || s === o) return !0
+        }
+        for (const a of i)
+            if (a === n) return !0;
+        return !1
+    }
+    alM(e, t, i)
+    {
+        var n = this.olM.get(e);
+        if (n)
+        {
+            for (let e = n.length - 1; 0 <= e; e--)
             {
-                s.SetResult();
-                this.DeleteResourceHandle(i), i.IsValid() && (9 === n ? i.SetAllTransitionStateTexture(e) : i.SetTargetStateTexture(n, e))
-            }, 102, t);
-            this.SetResourceId(i, e), await s.Promise
+                var s = n[e];
+                this.clM(s.StateKeys, s.MaxStateKey, t, i) && (this.dlM(s), n.splice(e, 1))
+            }
+            0 === n.length && this.olM.delete(e)
         }
     }
-    async SetExtendToggleTextureTransitionGroupByPath(e, i, n; t = "js_undefined")
+    _lM(e, t)
     {
-        if (GlobalData_1.GlobalData.World && i && i.IsValid())
-        {
-            this.CancelResource(i);
-            const s = new CustomPromise_1.CustomPromise;
-            e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, (t, e) =>
-            {
-                s.SetResult();
-                this.DeleteResourceHandle(i), i.IsValid() && (n.includes(9) ? i.SetAllTransitionStateTexture(t) : n.forEach(e =>
-                {
-                    i.SetTargetStateTexture(e, t)
-                }))
-            }, 102, t);
-            this.SetResourceId(i, e), await s.Promise
-        }
+        let i = this.olM.get(e);
+        i || (i = []; this.olM.set(e, i)), i.push(t)
+    }
+    ulM(e, t)
+    {
+        var i = this.olM.get(e);
+        i && (0 <= (t = i.indexOf(t)) && i.splice(t, 1); 0 === i.length) && this.olM.delete(e)
+    }
+    dlM(e)
+    {
+        e.Cancelled = !0, e.ResourceId !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.ResourceId), e.Completion.SetResult(void 0)
     }
     async SetTextureCustomMaterialAsync(e, t; i = "js_undefined")
     {
@@ -333,6 +372,12 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     Qym(e)
     {
         return UE.LGUIManagerActor.GetDynamicSpriteAtlasMgr(GlobalData_1.GlobalData.World)?.GetSpriteData(e)
+    }
+    Clear()
+    {
+        for (const e of this.olM.values())
+            for (const t of e) this.dlM(t);
+        this.olM.clear(), super.Clear()
     }
 }
 exports.UiImageSettingModule = UiImageSettingModule;

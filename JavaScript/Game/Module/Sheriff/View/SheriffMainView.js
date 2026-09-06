@@ -55,7 +55,7 @@ class SheriffMainView extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         };
-        this.CBv = () =>
+        this.o6v = () =>
         {
             this.RefreshDialogBeforeSelectClue()
         };
@@ -72,7 +72,7 @@ class SheriffMainView extends UiViewBase_1.UiViewBase
                 this.CloseMe()
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(i))
         };
-        this.pBv = i =>
+        this.n6v = i =>
         {
             this.RefreshHintButton(i)
         }
@@ -101,8 +101,8 @@ this.BR0]]
         this.Proxy.OnCheckClueDetailCallback = this.UR0;
         this.Proxy.OnConclusionInfoCallback = this.DR0;
         this.Proxy.OnGameplayAllEndCallback = this.xR0;
-        this.Proxy.OnClickedReplayDialog = this.CBv;
-        this.Proxy.OnRefreshHintButton = this.pBv;
+        this.Proxy.OnClickedReplayDialog = this.o6v;
+        this.Proxy.OnRefreshHintButton = this.n6v;
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(this.J2i);
         this.CaptionItem.SetHelpBtnActive(!1);

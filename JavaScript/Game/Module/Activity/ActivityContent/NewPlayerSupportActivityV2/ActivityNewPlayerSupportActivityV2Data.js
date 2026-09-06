@@ -46,7 +46,7 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     }
     get NbLivenessEndShowTime()
     {
-        return MathUtils_1.MathUtils.LongToNumber(this.fU0?.w40 ?? 0)
+        return MathUtils_1.MathUtils.LongToNumber(this.fU0?.P40 ?? 0)
     }
     get NewPlayerPoolFinalGachaRoleId()
     {
@@ -143,7 +143,7 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     }
     GetLivenessEntranceRedDotState()
     {
-        return this.$iv()
+        return this.esv()
     }
     GetExDataRedPointShowState()
     {
@@ -183,25 +183,25 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     {
         return ModelManager_1.ModelManager.TrialRoleModel.GetDataListByType(4).some(e => ModelManager_1.ModelManager.TrialRoleModel.GetTrialRoleUnlockRedDotById(e.TrialRoleGroupId))
     }
-    $iv()
+    esv()
     {
-        return this.Wiv() && !this.TU0(CACHE_KEY_LIVENESS_CLICKED)
+        return this.tsv() && !this.TU0(CACHE_KEY_LIVENESS_CLICKED)
     }
-    Wiv()
+    tsv()
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10023005)
     }
     MU0()
     {
-        return this.Kiv(this.Cwm?.WeekCardContinueDays; this.Cwm?.WeekCardIds, 0 < this.NbWeekCardEndShowTime) && !this.TU0(CACHE_KEY_WEEK_CARD_CLICKED)
+        return this.isv(this.Cwm?.WeekCardContinueDays; this.Cwm?.WeekCardIds, 0 < this.NbWeekCardEndShowTime) && !this.TU0(CACHE_KEY_WEEK_CARD_CLICKED)
     }
     EU0()
     {
-        return this.Kiv(this.Cwm?.PayGiftsContinueDays; this.Cwm?.PayGifts, 0 < this.NbGiftPackEndShowTime) && !this.TU0(CACHE_KEY_GIFT_PACK_CLICKED)
+        return this.isv(this.Cwm?.PayGiftsContinueDays; this.Cwm?.PayGifts, 0 < this.NbGiftPackEndShowTime) && !this.TU0(CACHE_KEY_GIFT_PACK_CLICKED)
     }
     IU0()
     {
-        return this.Kiv(this.Cwm?.GachaContinueDays; this.Cwm?.GachaIds, 0 < this.NbGachaEndShowTime) && !this.TU0(CACHE_KEY_GACHA_CLICKED)
+        return this.isv(this.Cwm?.GachaContinueDays; this.Cwm?.GachaIds, 0 < this.NbGachaEndShowTime) && !this.TU0(CACHE_KEY_GACHA_CLICKED)
     }
     vU0(e)
     {
@@ -211,7 +211,7 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     {
         return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0)
     }
-    Kiv(e, t, i)
+    isv(e, t, i)
     {
         return !!this.CheckIfInShowTime() && (!!i || !(void 0 === e || void 0 === t || t.length <= 0) && this.RU0() >= Math.max(e, 1))
     }

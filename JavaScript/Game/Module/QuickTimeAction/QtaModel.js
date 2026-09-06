@@ -67,7 +67,7 @@ class QtaModel extends ModelBase_1.ModelBase
             const e = new CustomPromise_1.CustomPromise;
             ResourceSystem_1.ResourceSystem.LoadAsync(DT_QTA_PATH, UE.DataTable; t =>
             {
-                t ? this.jOC = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Qta初始资源加载失败", ["path", DT_QTA_PATH]);
+                t ? this.jOC = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "Qta初始资源加载失败", ["path", DT_QTA_PATH]);
                 e.SetResult(!!t)
             }, 100), t.push(e.Promise)
         }
@@ -84,7 +84,7 @@ class QtaModel extends ModelBase_1.ModelBase
     GetQtaConfig(t)
     {
         var e = this.KOC.get(t);
-        return e || ((e = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.jOC, t.toString())) ? this.KOC.set(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "找不到Qta配置", ["QtaId", t]), e)
+        return e || ((e = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.jOC, t.toString())) ? this.KOC.set(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "找不到Qta配置", ["QtaId", t]), e)
     }
     GetQtaHandleId()
     {
@@ -186,7 +186,7 @@ class QtaModel extends ModelBase_1.ModelBase
         return ResourceSystem_1.ResourceSystem.LoadAsync(i, o; t =>
         {
             var e;
-            t ? (e = this.GetQtaUiResource(s, !0)) && (o.StaticClass().IsChildOf(UE.LGUITexturePackerSpriteData.StaticClass()) ? e.Icon = t : o.StaticClass().IsChildOf(UE.BP_QtaCustomizationBase_C.StaticClass()) && (e.Da = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Qta资源加载失败", ["qtaId", s], ["path", i]);
+            t ? (e = this.GetQtaUiResource(s, !0)) && (o.StaticClass().IsChildOf(UE.LGUITexturePackerSpriteData.StaticClass()) ? e.Icon = t : o.StaticClass().IsChildOf(UE.BP_QtaCustomizationBase_C.StaticClass()) && (e.Da = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "Qta资源加载失败", ["qtaId", s], ["path", i]);
             r.SetResult(!!t)
         }, 100), r.Promise
     }
@@ -196,7 +196,7 @@ class QtaModel extends ModelBase_1.ModelBase
         return ResourceSystem_1.ResourceSystem.LoadAsync(o, r; t =>
         {
             var e;
-            t ? ((e = this.GetQtaPromptResource(s, i, !0)) && (r.StaticClass().IsChildOf(UE.EffectScreenPlayData_C.StaticClass()) ? e.ScreenEffect1 = t : r.StaticClass().IsChildOf(UE.EffectModelPostProcess_C.StaticClass()) ? (e.ScreenEffect2 = t; e.ScreenEffect2Path = o) : r.StaticClass().IsChildOf(UE.CameraShakeBase.StaticClass()) ? e.CameraShake = t : r.StaticClass().IsChildOf(UE.KuroForceFeedbackEffect.StaticClass()) && (e.GamepadShake = t)); a.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Qta资源加载失败", ["qtaId", s], ["path", o]); a.SetResult(!1))
+            t ? ((e = this.GetQtaPromptResource(s, i, !0)) && (r.StaticClass().IsChildOf(UE.EffectScreenPlayData_C.StaticClass()) ? e.ScreenEffect1 = t : r.StaticClass().IsChildOf(UE.EffectModelPostProcess_C.StaticClass()) ? (e.ScreenEffect2 = t; e.ScreenEffect2Path = o) : r.StaticClass().IsChildOf(UE.CameraShakeBase.StaticClass()) ? e.CameraShake = t : r.StaticClass().IsChildOf(UE.KuroForceFeedbackEffect.StaticClass()) && (e.GamepadShake = t)); a.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "Qta资源加载失败", ["qtaId", s], ["path", o]); a.SetResult(!1))
         }, 100), a.Promise
     }
     ClearPreloadCache(t)

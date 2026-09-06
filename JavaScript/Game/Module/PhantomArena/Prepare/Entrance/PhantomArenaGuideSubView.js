@@ -10,6 +10,7 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 PhantomArenaGuideController_1 = require("../../PhantomArenaGuideController");
@@ -26,8 +27,11 @@ class PhantomArenaGuideSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.p5t = e =>
         {
-            var i = this.ActivityBaseData.GetQuestId();
-            ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(i) ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance() : UiManager_1.UiManager.OpenView("QuestView", i)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e = this.ActivityBaseData.GetQuestId();
+                ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e) ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance() : UiManager_1.UiManager.OpenView("QuestView", e)
+            })
         };
         this.YDo = () =>
         {

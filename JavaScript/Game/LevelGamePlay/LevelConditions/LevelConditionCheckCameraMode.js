@@ -12,20 +12,20 @@ class LevelConditionCheckCameraMode extends LevelGeneralBase_1.LevelConditionBas
     constructor()
     {
         super(...arguments);
-        this.jYv = new Map
+        this.opy = new Map
     }
-    $Yv(e)
+    npy(e)
     {
         return e ? e.replace(/^\[/, "").replace(/\]$/, "").split(",").map(Number) : []
     }
-    WYv(e)
+    spy(e)
     {
-        let r = this.jYv.get(e.Id);
-        return r || (r = this.$Yv(e.LimitParams?.get("Mode")); this.jYv.set(e.Id, r)), r
+        let r = this.opy.get(e.Id);
+        return r || (r = this.npy(e.LimitParams?.get("Mode")); this.opy.set(e.Id, r)), r
     }
     Check(e, r)
     {
-        var a = this.WYv(e);
+        var a = this.spy(e);
         if (0 === a.length) return !1;
         var o = ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode;
         t = a.includes(o);

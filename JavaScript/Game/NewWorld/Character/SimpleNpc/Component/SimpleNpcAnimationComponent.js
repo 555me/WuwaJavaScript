@@ -45,7 +45,7 @@ let SimpleNpcAnimationComponent = class SimpleNpcAnimationComponent extends Base
     }
     static get Dependencies()
     {
-        return [211, 0]
+        return [214, 0]
     }
     x3r()
     {
@@ -61,7 +61,7 @@ this.Entity.Id]); this.g3r = void 0; this.ActorComp.Actor.Mesh.VisibilityBasedAn
     }
     OnStart()
     {
-        return this.ActorComp = this.Entity.CheckGetComponent(211);
+        return this.ActorComp = this.Entity.CheckGetComponent(214);
         this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.InitBaseInfo(); this.CheckNpcAnimationAssets(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity";
 this.Entity.Id]), !1)
     }
@@ -88,7 +88,7 @@ this.Entity.Id]), !1)
         0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 58, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
 this.Entity.Id]);
         this.p3r = -1;
-        this.Entity.GetComponent(204)?.AnyIdleLoopMontagePlaying || this.MainAnimInstanceInternal?.IsValid() && (this.MontageManager.StopMontage(
+        this.Entity.GetComponent(207)?.AnyIdleLoopMontagePlaying || this.MainAnimInstanceInternal?.IsValid() && (this.MontageManager.StopMontage(
         {
             Method: 0,
             BlendOutTime: 0
@@ -148,6 +148,6 @@ this.IsPlayer], ["CanResponseInput", !1], ["Delta", t]); this.SightDirect.Set(0,
         }(0, puerts_1.$unref)(h)
     }
 };
-SimpleNpcAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], SimpleNpcAnimationComponent);
+SimpleNpcAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(215)], SimpleNpcAnimationComponent);
 exports.SimpleNpcAnimationComponent = SimpleNpcAnimationComponent;
 //# sourceMappingURL=SimpleNpcAnimationComponent.js.map

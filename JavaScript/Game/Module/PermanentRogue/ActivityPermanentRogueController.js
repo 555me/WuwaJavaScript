@@ -31,9 +31,9 @@ class ActivityPermanentRogueController extends ActivityControllerBase_1.Activity
         this.RequestEnterDungeon = e =>
         {
             var t = new Protocol_1.Aki.Protocol.EEc;
-            t.r6n = e, Net_1.Net.Call(20589, t; e =>
+            t.r6n = e, Net_1.Net.Call(16991, t; e =>
             {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23210)
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15616)
             })
         }
     }
@@ -63,11 +63,11 @@ class ActivityPermanentRogueController extends ActivityControllerBase_1.Activity
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25030, ActivityPermanentRogueController.R6c), Net_1.Net.Register(17498, ActivityPermanentRogueController.A6c), Net_1.Net.Register(28438, ActivityPermanentRogueController.P6c), Net_1.Net.Register(15116, ActivityPermanentRogueController.Is1), Net_1.Net.Register(28271, ActivityPermanentRogueController.x6c), Net_1.Net.Register(23985, ActivityPermanentRogueController.em1), Net_1.Net.Register(20470, ActivityPermanentRogueController.Fw1)
+        Net_1.Net.Register(25481, ActivityPermanentRogueController.R6c), Net_1.Net.Register(18189, ActivityPermanentRogueController.A6c), Net_1.Net.Register(29732, ActivityPermanentRogueController.P6c), Net_1.Net.Register(27739, ActivityPermanentRogueController.Is1), Net_1.Net.Register(15356, ActivityPermanentRogueController.x6c), Net_1.Net.Register(23383, ActivityPermanentRogueController.em1), Net_1.Net.Register(25233, ActivityPermanentRogueController.Fw1)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25030), Net_1.Net.UnRegister(17498), Net_1.Net.UnRegister(28438), Net_1.Net.UnRegister(15116), Net_1.Net.UnRegister(28271), Net_1.Net.UnRegister(23985), Net_1.Net.UnRegister(20470)
+        Net_1.Net.UnRegister(25481), Net_1.Net.UnRegister(18189), Net_1.Net.UnRegister(29732), Net_1.Net.UnRegister(27739), Net_1.Net.UnRegister(15356), Net_1.Net.UnRegister(23383), Net_1.Net.UnRegister(25233)
     }
     OnAddEvents()
     {
@@ -93,9 +93,9 @@ class ActivityPermanentRogueController extends ActivityControllerBase_1.Activity
     RequestIllustrationAward(l)
     {
         var e = new Protocol_1.Aki.Protocol.khc;
-        e.GNc = l, Net_1.Net.Call(23703, e; t =>
+        e.GNc = l, Net_1.Net.Call(28613, e; t =>
         {
-            if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26934);
+            if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23918);
             else
             {
                 t.wQ1 && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_EchoLimit_Text");
@@ -114,22 +114,22 @@ class ActivityPermanentRogueController extends ActivityControllerBase_1.Activity
     static async RequestRogueResTalentSkillLevel(e)
     {
         var t = new Protocol_1.Aki.Protocol.Mhc;
-        t = (t.r5n = e, await Net_1.Net.CallAsync(16214, t));
-        t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19698) : (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetActivityData().UpgradeSkill(e, t.F6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResTalentLevelUp, e))
+        t = (t.r5n = e, await Net_1.Net.CallAsync(18391, t));
+        t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15225) : (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetActivityData().UpgradeSkill(e, t.F6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResTalentLevelUp, e))
     }
     static async RequestRogueResLastInstInfo()
     {
         var e = new Protocol_1.Aki.Protocol.bEc;
-        e = await Net_1.Net.CallAsync(24868, e);
-        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16490), e
+        e = await Net_1.Net.CallAsync(18322, e);
+        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29600), e
     }
     static RequestRogueResEndingReward(t, o, e)
     {
         var n = new Protocol_1.Aki.Protocol.bhc;
         n.UHn = t;
-        n.c5n = e, Net_1.Net.Call(18217, n; e =>
+        n.c5n = e, Net_1.Net.Call(25016, n; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16241) : (ModelManager_1.ModelManager.ActivityPermanentRogueModel.SetEndingAwardData(o); e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingAwardViewData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueSeasonRedDotUpdate, t))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24880) : (ModelManager_1.ModelManager.ActivityPermanentRogueModel.SetEndingAwardData(o); e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingAwardViewData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueSeasonRedDotUpdate, t))
         })
     }
     static async OpenSeasonMainView()
@@ -147,9 +147,9 @@ ActivityPermanentRogueController.R6c = e =>
 ActivityPermanentRogueController.RequestTaskAward = t =>
 {
     var e = new Protocol_1.Aki.Protocol.Uhc;
-    e.v9n = t, Net_1.Net.Call(15929, e; e =>
+    e.v9n = t, Net_1.Net.Call(24996, e; e =>
     {
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15499) : (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetActivityData().SetTaskRewardGot(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueRewardUpdate))
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24954) : (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetActivityData().SetTaskRewardGot(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueRewardUpdate))
     })
 };
 ActivityPermanentRogueController.A6c = e =>

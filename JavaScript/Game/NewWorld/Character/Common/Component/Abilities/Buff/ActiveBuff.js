@@ -78,7 +78,7 @@ class ActiveBuffInternal
     {
         if (this.IsActive())
         {
-            const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(222);
+            const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(225);
             i?.Valid && this.Config.GrantedTags?.forEach(t =>
             {
                 i.TagContainer.UpdateExactTag(2, t, -this.StackCount)
@@ -133,7 +133,7 @@ class ActiveBuffInternal
     }
     GetInstigatorBuffComponent()
     {
-        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(189)
+        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(192)
     }
     GetInstigatorActorComponent()
     {
@@ -141,11 +141,11 @@ class ActiveBuffInternal
     }
     GetInstigatorAttributeSet()
     {
-        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(187)
+        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(190)
     }
     GetOwnerAttributeSet()
     {
-        return this.oQo?.GetEntity()?.GetComponent(187)
+        return this.oQo?.GetEntity()?.GetComponent(190)
     }
     get Id()
     {
@@ -321,7 +321,7 @@ this.Id]); t = this.GetOwner()?.TimeDilation ?? 1) : t = this.GetOwnerBuffCompon
     {
         if (this.mQo === t) return !1;
         this.mQo = t;
-        const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(222);
+        const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(225);
         if (!i) return CombatLog_1.CombatLog.Error("Buff"; this.GetOwner(), "buff更改激活状态时无法获取到持有者", ["handle";
 this.Handle], ["buffId";
 this.Id], ["持有者";
@@ -357,7 +357,7 @@ this.oQo?.GetDebugName()]), !1;
     {
         var e = this.Config;
         const s = this.StackCountInternal;
-        h = (this.StackCountInternal = i; this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(222));
+        h = (this.StackCountInternal = i; this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(225));
         h ? (0 === t && 0 === e.StackPeriodResetPolicy && this.SetPeriod(); this.ResetModifiers(); this.mQo && e.GrantedTags?.forEach(t =>
         {
             GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t) && h.TagContainer.UpdateExactTag(2, t, i - s)
@@ -374,7 +374,7 @@ this.oQo?.GetDebugName()])
     {
         ActiveBuffInternal.y__.Start();
         this.StateModifiers.length = 0;
-        var t = this.GetOwner()?.GetComponent(187);
+        var t = this.GetOwner()?.GetComponent(190);
         if (0 < this.dQo.length && t)
         {
             for (const i of this.dQo) t.RemoveModifier(i[0], i[1]);
@@ -417,7 +417,7 @@ this.InstigatorId]), h ? e ? AbilityUtils_1.AbilityUtils.GetAttrValue(e, i, s) :
     {
         ActiveBuffInternal.E__.Start();
         var e = this.StackCountInternal ?? 1;
-        s = this.GetOwner()?.GetComponent(187);
+        s = this.GetOwner()?.GetComponent(190);
         if (s)
         {
             let t = 0;

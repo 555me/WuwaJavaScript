@@ -34,7 +34,7 @@ class RequirementPayload
     constructor()
     {
         this.SkillId = -1;
-        this.SkillGenre = -1;
+        this.SkillGenres = [];
         this.BattleFlags = [];
         this.CalculateType = -1;
         this.DamageType = -1;

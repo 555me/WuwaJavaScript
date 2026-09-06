@@ -12,7 +12,7 @@ DynamicFlowController_1 = require("../../../NewWorld/Character/Common/Component/
 BehaviorTreeDefines_1 = require("./BehaviorTreeDefines");
 class BehaviorTreeParamsUtils
 {
-    static f4v(e)
+    static OYv(e)
     {
         switch (e)
         {
@@ -236,7 +236,8 @@ class BehaviorTreeParamsUtils
         {
             var r = {
                 TurnMode: t.Target.Type,
-                TurnSpeed: 200
+                TurnSpeed: 200,
+                UseLookAtForSmallAngle: !0 === t.UseLookAtForSmallAngle
             };
             switch (t.Target.Type)
             {
@@ -383,6 +384,10 @@ class BehaviorTreeParamsUtils
     {
         return {}
     }
+    static ParseTsDecoratorBlackboardActorsLocationParams(e, a)
+    {
+        return {}
+    }
     static ParseTsDecoratorBlackboardStringCompareParams(e, a)
     {
         return {
@@ -416,7 +421,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 WeatherStateId: e.WeatherId
@@ -427,7 +432,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 StartTime:
@@ -447,7 +452,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 TimePeriod: e.TimePeriod
@@ -458,7 +463,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 LevelPlayId: e.LevelId,
@@ -470,7 +475,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 StatusEntityId: e.EntityId,
@@ -482,7 +487,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 QuestId: e.QuestId,
@@ -500,7 +505,7 @@ class BehaviorTreeParamsUtils
             };
             if (e.Compare)
             {
-                e = this.f4v(e.Compare);
+                e = this.OYv(e.Compare);
                 if (void 0 === e) return;
                 t.CheckType = e
             }
@@ -511,7 +516,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.f4v(e.Compare);
+            var t = this.OYv(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 SourcePbDataId: this.Sca(e.TargetA),
@@ -522,7 +527,7 @@ class BehaviorTreeParamsUtils
     }
     static ParseTsDecoratorVarCompareParams(e, a)
     {
-        var t = this.f4v(e.Compare);
+        var t = this.OYv(e.Compare);
         if (void 0 !== t)
         {
             var r = this.Eca(e.Var1, a);
@@ -551,78 +556,78 @@ class BehaviorTreeParseRegistry
 {
     constructor()
     {
-        this.C4v = new Map;
-        this.p4v = new Map;
-        this.v4v = new Map
+        this.FYv = new Map;
+        this.NYv = new Map;
+        this.VYv = new Map
     }
     static Instance()
     {
-        return this.cj || (this.cj = new BehaviorTreeParseRegistry; this.cj.y4v());
+        return this.cj || (this.cj = new BehaviorTreeParseRegistry; this.cj.HYv());
         this.cj
     }
     RegisterNode(e, a)
     {
-        this.C4v.set(e, a)
+        this.FYv.set(e, a)
     }
     RegisterActionMapping(e, a)
     {
-        this.p4v.set(e, a)
+        this.NYv.set(e, a)
     }
     RegisterConditionMapping(e, a)
     {
-        this.v4v.set(e, a)
+        this.VYv.set(e, a)
     }
     GetNodeEntry(e)
     {
-        return this.C4v.get(e)
+        return this.FYv.get(e)
     }
     GetNodeByAction(e)
     {
-        return this.p4v.get(e)
+        return this.NYv.get(e)
     }
     GetNodeByCondition(e)
     {
-        return this.v4v.get(e)
+        return this.VYv.get(e)
     }
     GetClassPath(e)
     {
-        return this.C4v.get(e)?.classPath
+        return this.FYv.get(e)?.classPath
     }
     GetActionClassPath(e)
     {
-        e = this.p4v.get(e);
-        if (void 0 !== e) return this.C4v.get(e)?.classPath
+        e = this.NYv.get(e);
+        if (void 0 !== e) return this.FYv.get(e)?.classPath
     }
     GetConditionClassPath(e)
     {
-        e = this.v4v.get(e);
-        if (void 0 !== e) return this.C4v.get(e)?.classPath
+        e = this.VYv.get(e);
+        if (void 0 !== e) return this.FYv.get(e)?.classPath
     }
     ParseNode(e, a, t, r)
     {
-        var s = this.C4v.get(e);
+        var s = this.FYv.get(e);
         if (s) return s.parse(a, t, r);
         Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseNode 不支持的节点类型", ["Node", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
     ParseAction(e, a, t, r)
     {
-        var s = this.p4v.get(e);
+        var s = this.NYv.get(e);
         if (void 0 !== s) return this.ParseNode(s, a, t, r);
         Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseAction 不支持的Action类型", ["Action", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
     ParseCondition(e, a, t)
     {
-        var r = this.v4v.get(e);
+        var r = this.VYv.get(e);
         if (void 0 !== r) return this.ParseNode(r, a, t);
         Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseCondition 不支持的Condition类型", ["Condition", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
-    y4v()
+    HYv()
     {
-        this.S4v();
-        this.M4v();
-        this.E4v()
+        this.jYv();
+        this.$Yv();
+        this.WYv()
     }
-    S4v()
+    jYv()
     {
         const s = BehaviorTreeParamsUtils;
         this.RegisterNode(0,
@@ -771,83 +776,89 @@ class BehaviorTreeParseRegistry
         });
         this.RegisterNode(24,
         {
+            classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorBlackboardActorsLocation.TsDecoratorBlackboardActorsLocation_C",
+            nodeType: 1,
+            parse: (e, a) => s.ParseTsDecoratorBlackboardActorsLocationParams(e, a)
+        });
+        this.RegisterNode(25,
+        {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorBlackboardStringCompare.TsDecoratorBlackboardStringCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardStringCompareParams(e, a)
         });
-        this.RegisterNode(25,
+        this.RegisterNode(26,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorBlackboardIntCompare.TsDecoratorBlackboardIntCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardIntCompareParams(e, a)
         });
-        this.RegisterNode(26,
+        this.RegisterNode(27,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorBlackboardValuesCompare.TsDecoratorBlackboardValuesCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorBlackboardValuesCompareParams(e, a)
         });
-        this.RegisterNode(27,
+        this.RegisterNode(28,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorWeatherStateCheck.TsDecoratorWeatherStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorWeatherStateCheckParams(e, a)
         });
-        this.RegisterNode(28,
+        this.RegisterNode(29,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorTimeSpanCheck.TsDecoratorTimeSpanCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorTimeSpanCheckParams(e, a)
         });
-        this.RegisterNode(29,
+        this.RegisterNode(30,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorTimePeriodCheck.TsDecoratorTimePeriodCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorTimePeriodCheckParams(e, a)
         });
-        this.RegisterNode(30,
+        this.RegisterNode(31,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorLevelPlayStateCheck.TsDecoratorLevelPlayStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorLevelPlayStateCheckParams(e, a)
         });
-        this.RegisterNode(31,
+        this.RegisterNode(32,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorEntityStateCheck.TsDecoratorEntityStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorEntityStateCheckParams(e, a)
         });
-        this.RegisterNode(32,
+        this.RegisterNode(33,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/TsDecoratorQuestStateCheck.TsDecoratorQuestStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorQuestStateCheckParams(e, a)
         });
-        this.RegisterNode(33,
+        this.RegisterNode(34,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorQuestStepStateCheck.TsDecoratorQuestStepStateCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorQuestStepStateCheckParams(e, a)
         });
-        this.RegisterNode(34,
+        this.RegisterNode(35,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorVarCompare.TsDecoratorVarCompare_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorVarCompareParams(e, a)
         });
-        this.RegisterNode(35,
+        this.RegisterNode(36,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorDistanceCheck.TsDecoratorDistanceCheck_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorDistanceCheckParams(e, a)
         });
-        this.RegisterNode(36,
+        this.RegisterNode(37,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorDoOnce.TsDecoratorDoOnce_C",
             nodeType: 1,
             parse: (e, a) => s.ParseTsDecoratorDoOnceParams(e, a)
         });
-        this.RegisterNode(37,
+        this.RegisterNode(38,
         {
             classPath: "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Service/TsServiceAnimalPerception.TsServiceAnimalPerception_C",
             nodeType: 2,
@@ -855,7 +866,7 @@ class BehaviorTreeParseRegistry
             {})
         })
     }
-    M4v()
+    $Yv()
     {
         this.RegisterActionMapping("Log", 0);
         this.RegisterActionMapping("SetVar", 5);
@@ -874,17 +885,17 @@ class BehaviorTreeParseRegistry
         this.RegisterActionMapping("EnableEntityLookAt", 20);
         this.RegisterActionMapping("DisableEntityLookAt", 21)
     }
-    E4v()
+    WYv()
     {
-        this.RegisterConditionMapping("CompareVar", 34);
-        this.RegisterConditionMapping("CompareQuestState", 32);
-        this.RegisterConditionMapping("CompareEntityState", 31);
-        this.RegisterConditionMapping("HourToHour", 28);
-        this.RegisterConditionMapping("CompareWeather", 27);
-        this.RegisterConditionMapping("CompareTimePeriod", 29);
-        this.RegisterConditionMapping("CheckLevelPlayState", 30);
-        this.RegisterConditionMapping("CheckChildQuestFinished", 33);
-        this.RegisterConditionMapping("CheckEntityDistance", 35)
+        this.RegisterConditionMapping("CompareVar", 35);
+        this.RegisterConditionMapping("CompareQuestState", 33);
+        this.RegisterConditionMapping("CompareEntityState", 32);
+        this.RegisterConditionMapping("HourToHour", 29);
+        this.RegisterConditionMapping("CompareWeather", 28);
+        this.RegisterConditionMapping("CompareTimePeriod", 30);
+        this.RegisterConditionMapping("CheckLevelPlayState", 31);
+        this.RegisterConditionMapping("CheckChildQuestFinished", 34);
+        this.RegisterConditionMapping("CheckEntityDistance", 36)
     }
 }(exports.BehaviorTreeParseRegistry = BehaviorTreeParseRegistry).cj = void 0;
 //# sourceMappingURL=BehaviorTreeParamsParser.js.map

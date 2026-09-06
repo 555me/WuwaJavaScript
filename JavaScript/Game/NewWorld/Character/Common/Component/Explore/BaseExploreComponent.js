@@ -86,13 +86,13 @@ this.Entity.Id]); this.FocusTargetInternal = void 0);
     }
     static get Dependencies()
     {
-        return [1, 44, 222]
+        return [1, 44, 225]
     }
     OnStart()
     {
         return this.ActorComponent = this.Entity.GetComponent(1);
         this.SkillComponent = this.Entity.GetComponent(44);
-        this.TagComponent = this.Entity.GetComponent(222);
+        this.TagComponent = this.Entity.GetComponent(225);
         this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "OnExploreComponentStart", ["ClientEntityId";
 this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), !0
     }
@@ -214,7 +214,7 @@ this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagCom
     SendHookTargetRequest(e, i, t)
     {
         var o;
-        e?.Valid && this.ActorComponent.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "SendHookTargetRequest", ["EntityConfigId", e.EntityConfigId], ["CompositeSession", t ?? "None"]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, e), Net_1.Net.Call(25400, o; t =>
+        e?.Valid && this.ActorComponent.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "SendHookTargetRequest", ["EntityConfigId", e.EntityConfigId], ["CompositeSession", t ?? "None"]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, e), Net_1.Net.Call(18814, o; t =>
         {
             switch (t?.Q4n)
             {
@@ -238,11 +238,11 @@ this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagCom
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "SendHookEndRequest", ["EntityConfigId", t.EntityConfigId], ["CompositeSession", e ?? "None"]);
             e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e); i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(21445, i; t =>
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e); i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(28147, i; t =>
                 {}), t.WillBeDestroyedAfterHook)
             {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
-                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19137, i; t =>
+                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17312, i; t =>
                 {})
             }
             else t.WillBeHideAfterHook && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1; this.LogKey + "SendHookEndRequest", !0)

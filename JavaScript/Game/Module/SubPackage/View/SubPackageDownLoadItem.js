@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.SubPackageDownLoadItem = void 0;
 const UE = require("ue");
+MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+RecallConfigByRecallId_1 = require("../../../../Core/Define/ConfigQuery/RecallConfigByRecallId");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
@@ -13,6 +15,7 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../Util/LguiUtil");
+SubPackageDefine_1 = require("../SubPackageDefine");
 class SubPackageDownLoadItem extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -47,7 +50,7 @@ class SubPackageDownLoadItem extends UiPanelBase_1.UiPanelBase
         this.Data = t;
         this.XFm?.SetUiActive(!1);
         this.YFm?.SetUiActive(!1);
-        this.zFm?.SetUiActive(!1), t.Type ? (this.XFm?.SetUiActive(!0); this.XFm?.RefreshItem(t.Type)) : t.VersionId ? (this.YFm?.SetUiActive(!0); this.YFm?.RefreshItem(t.VersionId, t.IsShowItem)) : t.SubPackageId && (this.zFm?.SetUiActive(!0); this.zFm?.RefreshItem(t.SubPackageId))
+        this.zFm?.SetUiActive(!1), t.Type ? (this.XFm?.SetUiActive(!0); this.XFm?.RefreshItem(t.Type)) : t.VersionId ? (this.YFm?.SetUiActive(!0); this.YFm?.RefreshItem(t.VersionId, t.IsShowItem)) : t.SubPackageId && (this.zFm?.SetUiActive(!0); this.zFm?.RefreshItem(t.SubPackageId, t.IsDynamicRecall))
     }
     async WZt()
     {
@@ -189,7 +192,7 @@ this.oNm]]
         if (t)
         {
             for (const e of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(this.JFm) ?? []) this.eNm.push(e.Id);
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Title);
+            this.eNm.push(...ModelManager_1.ModelManager.SubPackageDownLoadModel.GetDynamicRecallItemsByVersion(this.JFm)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Title);
             this.SetTextureByPath(t.Pic; this.GetTexture(0));
             this.GetItem(7).SetUIActive(t.IsRecommend);
             this.Type = t.Type;
@@ -231,9 +234,9 @@ this.oNm]]
             i = BigInt(0);
             for (const l of this.eNm)
             {
-                var o;
-                a = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(l);
-                a && 5 !== (o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(l)) && 4 !== o && (t += ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(l), i += a)
+                var a;
+                o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(l);
+                o && 5 !== (a = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(l)) && 4 !== a && (t += ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(l), i += o)
             }
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "ResDownLoadVersion_DownLoadingTips", ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(t) + "/" + ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(i), ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(e))
         }
@@ -306,11 +309,9 @@ this.oNm]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.hNm)
     }
-    RefreshItem(t)
+    RefreshItem(t; i = !1)
     {
-        this.sNm = t;
-        t = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(this.sNm);
-        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Title); this.RefreshState(); this.Qbe())
+        this.sNm = t, i ? (i = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig((0, SubPackageDefine_1.recallIdFromDynamic)(t))?.QuestName ?? ""; t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "SubPackageDownLoad_RecallVideoTitle", t); this.RefreshState(); this.Qbe()) : (i = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(this.sNm)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Title); this.RefreshState(); this.Qbe())
     }
     RefreshState()
     {
@@ -329,9 +330,9 @@ this.oNm]]
     }
     Qbe()
     {
-        var t = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(this.sNm);
-        i = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(this.sNm);
-        t <= 0 || 5 === this.ac ? this.GetText(1).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(i)) : this.GetText(1).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(t) + "/" + ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(i))
+        var t, i;
+        e = this.GetText(1);
+        5 === this.ac ? e.SetUIActive(!1) : (e.SetUIActive(!0); t = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(this.sNm); i = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(this.sNm), t <= 0 ? e.SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(i)) : e.SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(t) + "/" + ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(i)))
     }
     RefreshDownLoadStateByTime()
     {

@@ -16,34 +16,34 @@ class NewbieMainTabItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.f40 = void 0;
+        this.p40 = void 0;
         this.OnClickTab = void 0;
-        this.C40 = () =>
+        this.v40 = () =>
         {
-            this.f40 && this.OnClickTab?.(this.f40)
+            this.p40 && this.OnClickTab?.(this.p40)
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UITextureTransitionComponent]];
         this.BtnBindInfo = [[0;
-this.C40]]
+this.v40]]
     }
     Refresh(e, i, s)
     {
-        this.f40 = e;
+        this.p40 = e;
         this.GetItem(4).SetUIActive(e.IsNew);
         this.Qbe(e);
         this.Aqe(e);
         this.UR1(e);
-        this.p40(e.State);
-        this.gnv(e);
-        this.fnv(e);
+        this.y40(e.State);
+        this.Thv(e);
+        this.Rhv(e);
         var a = this.GetText(2);
         LguiUtil_1.LguiUtil.SetLocalTextNew(a, e.TabConfig.TitleText);
         a.SetChangeColor(1 === e.TabConfig.Type, a.changeColor);
         this.SetSpriteByPath(e.TabConfig.TitleIcon; this.GetSprite(1), !1);
-        this.v40(e)
+        this.S40(e)
     }
     Qbe(e)
     {
@@ -64,16 +64,16 @@ this.C40]]
         var s;
         i && ((e = this.GetTexture(15)) && (s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i[0]); this.SetTextureByPath(s, e)); s = new UiAsyncTask_1.UiAsyncTask("RefreshBgTextureTransition", async () =>
         {
-            await this.Vmv(i)
+            await this.U0v(i)
         }); this.RunAsyncTask(s))
     }
-    async Vmv(e)
+    async U0v(e)
     {
         var i, s, a;
         t = this.GetUiTextureTransitionComponent(16);
         t && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e[0]); s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e[1]); a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e[2]); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e[3]), await this.SetTextureTransitionByPath(i, t, 0), await this.SetTextureTransitionByPath(s, t, 1), await this.SetTextureTransitionByPath(a, t, 2), await this.SetTextureTransitionByPath(e, t, 3))
     }
-    p40(e)
+    y40(e)
     {
         this.GetItem(11).SetUIActive(2 === e);
         this.GetItem(13).SetUIActive(3 === e);
@@ -81,22 +81,22 @@ this.C40]]
         this.GetItem(14).SetUIActive(0 === e);
         this.GetItem(7).SetUIActive(0 === e)
     }
-    fnv(e)
+    Rhv(e)
     {
         var i;
         1 === e.State && (i = this.GetText(9); 1 === e.TabConfig.Type ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewPlayer_TaskAwards_001") : 2 === e.TabConfig.Type && LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewPlayer_TaskAwards_008"))
     }
-    gnv(e)
+    Thv(e)
     {
         var i;
         2 === e.State && (i = this.GetText(12); 2 === e.TabConfig.Type ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewPlayer_TaskAwards_014") : 1 === e.TabConfig.Type && LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewPlayer_TaskAwards_007"))
     }
-    v40(e)
+    S40(e)
     {
         var i;
-        1 === e.State && (1 === (i = e.TabConfig).Type ? this.y40(e) : 2 === i.Type && (i = ModelManager_1.ModelManager.NewbieMainModel.GetAcceptedTaskCount(i.Id, e.TabData), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "NewPlayer_TaskAwards_009", i)))
+        1 === e.State && (1 === (i = e.TabConfig).Type ? this.M40(e) : 2 === i.Type && (i = ModelManager_1.ModelManager.NewbieMainModel.GetAcceptedTaskCount(i.Id, e.TabData), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "NewPlayer_TaskAwards_009", i)))
     }
-    y40(e)
+    M40(e)
     {
         var i = this.GetText(10);
         s = e.ProgressingTask?.QuestType;

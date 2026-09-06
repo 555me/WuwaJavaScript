@@ -31,20 +31,20 @@ class ActivitySubViewNewcomerJourney extends ActivitySubViewBase_1.ActivitySubVi
         this.TaskLayout = void 0;
         this.RewardLayout = void 0;
         this.boh = void 0;
-        this.MO0 = void 0;
-        this.SY0 = !1;
-        this.EO0 = () =>
+        this.GF0 = void 0;
+        this.RJ0 = !1;
+        this.OF0 = () =>
         {
             this.boh && this.boh.GetCanGetCharacter() && UiManager_1.UiManager.OpenView("NewcomerJourneyChoseRoleView", void 0, (e, i) =>
             {
                 this.AddChild(UiManager_1.UiManager.GetView(i))
             })
         };
-        this.IO0 = () =>
+        this.FF0 = () =>
         {
-            this.boh && this.MO0 && this.boh.GetChapterCanGetReward(this.MO0.Id) && (ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController.GetChapterReward(this.boh.Id; this.MO0.Id); this.SY0 = !0)
+            this.boh && this.GF0 && this.boh.GetChapterCanGetReward(this.GF0.Id) && (ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController.GetChapterReward(this.boh.Id; this.GF0.Id); this.RJ0 = !0)
         };
-        this.TO0 = () =>
+        this.NF0 = () =>
         {
             var e;
             this.boh && (e = this.boh.GetPreviewCharacterList(), RoleController_1.RoleController.OpenRoleMainView(1, 0, e))
@@ -57,9 +57,9 @@ class ActivitySubViewNewcomerJourney extends ActivitySubViewBase_1.ActivitySubVi
         };
         this.l6c = (e, i) =>
         {
-            this.MO0 = e;
+            this.GF0 = e;
             this.TabLayout?.GetGenericLayout()?.SelectGridProxy(i);
-            this.RO0(!0)
+            this.VF0(!0)
         };
         this.VOe = () =>
         {
@@ -72,7 +72,7 @@ class ActivitySubViewNewcomerJourney extends ActivitySubViewBase_1.ActivitySubVi
             return e.ShowReceivedCallBack = () =>
             {
                 var e;
-                return !(!this.boh || !this.MO0) && (e = this.MO0.Id; this.boh.GetChapterRewardHasGet(e))
+                return !(!this.boh || !this.GF0) && (e = this.GF0.Id; this.boh.GetChapterRewardHasGet(e))
             }, e
         }
     }
@@ -80,15 +80,15 @@ class ActivitySubViewNewcomerJourney extends ActivitySubViewBase_1.ActivitySubVi
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIScrollViewWithScrollbarComponent], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIText], [18, UE.UIText], [19, UE.UITexture], [20, UE.UIItem], [21, UE.UITexture], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.EO0], [10;
-this.IO0], [14;
-this.TO0]]
+this.OF0], [10;
+this.FF0], [14;
+this.NF0]]
     }
     OnSetData()
     {
         this.boh = this.ActivityBaseData
     }
-    wO0()
+    jF0()
     {
         var e = this.boh.GetCharacterHasGet();
         i = this.boh.GetCanGetCharacter();
@@ -97,7 +97,7 @@ this.TO0]]
         this.GetButton(0)?.SetSelfInteractive(i);
         this.GetItem(23).SetUIActive(!e && !i);
         this.GetItem(20).SetUIActive(e);
-        this.xhv()
+        this.Quv()
     }
     async OnBeforeStartAsync()
     {
@@ -109,22 +109,22 @@ this.TO0]]
     {
         var e = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(this.boh.Id);
         e && this.GetText(17).ShowTextNew(e.Name);
-        this.Bhv(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "NewPlayer_Adventure_001"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "NewPlayer_Adventure_002");
-        this.wO0()
+        this.Xuv(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "NewPlayer_Adventure_001"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "NewPlayer_Adventure_002");
+        this.jF0()
     }
-    Bhv()
+    Xuv()
     {
         var e;
         i = this.GetTexture(19);
         i && (e = 1 === (ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ?? 2) ? NEWCOMER_LOGO_MALE_RESOURCE_ID : NEWCOMER_LOGO_FEMALE_RESOURCE_ID; e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetTextureByPath(e, i)
     }
-    xhv()
+    Quv()
     {
         var e;
         i = this.GetTexture(21);
         i && (e = this.boh.GetCanGetCharacter() ? NEWCOMER_TIP_REWARD_RESOURCE_ID : NEWCOMER_TIP_NORMAL_RESOURCE_ID; e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetTextureByPath(e, i)
     }
-    MY0()
+    LJ0()
     {
         var i = this.boh.GetChapterList();
         let t = -1;
@@ -150,10 +150,10 @@ this.TO0]]
         }
         return t
     }
-    RO0(e)
+    VF0(e)
     {
         var i, t;
-        this.MO0 && (i = this.MO0.Id; t = this.boh.GetChapterRewardList(i); this.RewardLayout.RefreshByData(t); t = this.boh.GetChapterIsLock(i); this.GetScrollViewWithScrollbar(3).RootUIComp.SetUIActive(!t); this.GetItem(15).SetUIActive(t); this.GetText(6).SetUIActive(!t), t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16); this.MO0.LockedDesc); this.GetItem(9).SetUIActive(!0); this.GetItem(22).SetUIActive(!1); this.SetButtonUiActive(10, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "NewPlayer_Adventure_004")) : (t = this.boh.GetChapterTaskList(i); this.TaskLayout.RefreshByData(t, e ? () => this.TaskLayout?.PlayTurnAnimation() : void 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); this.MO0.ChapterTitle); t = this.boh.GetChapterCompleteNum(i); e = this.MO0.RewardUnlockCount; this.GetText(6).SetText(t + "/" + e); this.GetItem(9).SetUIActive(t < e); t = this.boh.GetChapterCanGetReward(i); this.SetButtonUiActive(10, t); e = this.boh.GetChapterRewardHasGet(i); this.GetItem(22).SetUIActive(e)))
+        this.GF0 && (i = this.GF0.Id; t = this.boh.GetChapterRewardList(i); this.RewardLayout.RefreshByData(t); t = this.boh.GetChapterIsLock(i); this.GetScrollViewWithScrollbar(3).RootUIComp.SetUIActive(!t); this.GetItem(15).SetUIActive(t); this.GetText(6).SetUIActive(!t), t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16); this.GF0.LockedDesc); this.GetItem(9).SetUIActive(!0); this.GetItem(22).SetUIActive(!1); this.SetButtonUiActive(10, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "NewPlayer_Adventure_004")) : (t = this.boh.GetChapterTaskList(i); this.TaskLayout.RefreshByData(t, e ? () => this.TaskLayout?.PlayTurnAnimation() : void 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); this.GF0.ChapterTitle); t = this.boh.GetChapterCompleteNum(i); e = this.GF0.RewardUnlockCount; this.GetText(6).SetText(t + "/" + e); this.GetItem(9).SetUIActive(t < e); t = this.boh.GetChapterCanGetReward(i); this.SetButtonUiActive(10, t); e = this.boh.GetChapterRewardHasGet(i); this.GetItem(22).SetUIActive(e)))
     }
     OnSequenceStart(e)
     {
@@ -164,14 +164,14 @@ this.TO0]]
         const i = this.boh.GetChapterList();
         this.TabLayout.RefreshByData(i, () =>
         {
-            let e = this.MO0 ? this.MO0.Sort - 1 : -1;
-            e < 0 && (e = this.MY0());
-            this.SY0 && (e = (e = this.boh.GetLastUnLockChapterIndex() - 1) < 0 ? 0 : e; this.SY0 = !1);
-            this.MO0 = i[e];
+            let e = this.GF0 ? this.GF0.Sort - 1 : -1;
+            e < 0 && (e = this.LJ0());
+            this.RJ0 && (e = (e = this.boh.GetLastUnLockChapterIndex() - 1) < 0 ? 0 : e; this.RJ0 = !1);
+            this.GF0 = i[e];
             this.TabLayout.LateScrollToLeft(e);
             this.TabLayout.SelectGridProxy(e);
-            this.RO0(!1);
-            this.wO0()
+            this.VF0(!1);
+            this.jF0()
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.ActivityBaseData.Id)
     }
     OnTimer(e)

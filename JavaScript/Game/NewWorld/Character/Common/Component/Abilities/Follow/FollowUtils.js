@@ -4,60 +4,73 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.FollowUtils = void 0;
-const IComponent_1 = require("../../../../../../../UniverseEditor/Interface/IComponent");
+const Log_1 = require("../../../../../../../Core/Common/Log");
+EntitySystem_1 = require("../../../../../../../Core/Entity/EntitySystem");
+IComponent_1 = require("../../../../../../../UniverseEditor/Interface/IComponent");
 ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
 IFollow_1 = require("./IFollow");
 class FollowUtils
 {
-    static GetPlayerFollowHandler(o, l)
+    static GetPlayerFollowHandler(o, e)
     {
-        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(242)?.GetOrCreateHandler(l)
+        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(245)?.GetOrCreateHandler(e)
     }
     static GetPlayerFollowShooter(o)
     {
         return FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.GetFollowShooter()
     }
-    static SetPlayerFollowShooterEnable(o, l; e = 1; r = "")
+    static SetPlayerFollowShooterEnable(o, e; l = 1; r = "")
     {
         o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter);
-        return !!o && o.SetFollowShooterEnable(l, e, "FollowUtils: " + r)
+        return !!o && o.SetFollowShooterEnable(e, l, "FollowUtils: " + r)
     }
     static IsFollowShooterEnable(o)
     {
         return !!FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.IsFollowShooterEnable()
     }
-    static GetPlayerFollowVehicle(o, l)
+    static GetPlayerFollowVehicle(o, e)
     {
-        o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.Vehicle)?.GetPlayerFollowVehicle(l);
+        o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.Vehicle)?.GetPlayerFollowVehicle(e);
         if (o) return ModelManager_1.ModelManager.CreatureModel.GetEntity(o)
     }
-    static IsFollowingPlayer(o, l)
+    static GetPlayerFollowChair(o)
+    {
+        o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.Chair)?.GetChairCreatureDataId();
+        if (o) return ModelManager_1.ModelManager.CreatureModel.GetEntity(o)
+    }
+    static SummonChairByOwnerEntity(o)
+    {
+        var e;
+        l = EntitySystem_1.EntitySystem.Get(o);
+        return l?.Valid ? (l = l.GetComponent(0)?.GetPlayerId() ?? 0) ? (e = FollowUtils.GetPlayerFollowHandler(l, IFollow_1.EPlayerFollowerHandlerType.Chair)) ? (e.SummonChair(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[Chair] 找不到ChairHandler", ["PlayerId", l]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[Chair] 施法者无有效PlayerId", ["ownerEntityId", o]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[Chair] 无法找到施法者实体", ["ownerEntityId", o]), !1)
+    }
+    static IsFollowingPlayer(o, e)
     {
         for (const r in IFollow_1.EPlayerFollowerHandlerType)
             if (!isNaN(Number(r)))
             {
-                var e = Number(r);
-                if (FollowUtils.GetPlayerFollowHandler(l, e)?.HasFollower(o)) return !0
+                var l = Number(r);
+                if (FollowUtils.GetPlayerFollowHandler(e, l)?.HasFollower(o)) return !0
             } return !1
     }
     static IsFollowShooter(o)
     {
-        return o.Entity ? !!o.Entity?.GetComponent(240) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
+        return o.Entity ? !!o.Entity?.GetComponent(243) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
     }
     static IsFollowShooterByEntity(o)
     {
-        return !!o.GetComponent(240)
+        return !!o.GetComponent(243)
     }
     static ShouldForwardToFrontChar(o)
     {
-        o = o.GetComponent(240);
+        o = o.GetComponent(243);
         if (o.IsAutonomousProxy)
         {
-            var l;
-            e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.EntityHandle?.Entity;
-            if (e) return l = e.GetComponent(0).GetRoleId();
-            o.GetApplyTriggerRoles().includes(l) ? e : void 0
+            var e;
+            l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.EntityHandle?.Entity;
+            if (l) return e = l.GetComponent(0).GetRoleId();
+            o.GetApplyTriggerRoles().includes(e) ? l : void 0
         }
     }
 }

@@ -38,7 +38,7 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
         this.wf = !1;
         this.Yp0 = (t, e, i) =>
         {
-            this.u30(i)
+            this.d30(i)
         }
     }
     get IsCompleted()
@@ -92,7 +92,7 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     {
         e && e.AddOccupiedUnitChangedListener(this.Yp0)
     }
-    u30(t)
+    d30(t)
     {
         this.yv0 !== t && (this.MarkRollbackDirty(); this.Sv0 = this.yv0; this.yv0 = t; this.wf = !0)
     }

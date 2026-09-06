@@ -19,7 +19,9 @@ BattleUiSpecialRoleDataFuLuoLuo_1 = require("./SpecialRoleData/BattleUiSpecialRo
 BattleUiSpecialRoleDataLuoSeLa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuoSeLa");
 BattleUiSpecialRoleDataLuPa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuPa");
 BattleUiSpecialRoleDataQingXiao_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataQingXiao");
-specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa], [1413, BattleUiSpecialRoleDataQingXiao_1.BattleUiSpecialRoleDataQingXiao]]);
+BattleUiSpecialRoleDataSuoMing_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataSuoMing");
+BattleUiSpecialRoleDataXinYueHu_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataXinYueHu");
+specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa], [1413, BattleUiSpecialRoleDataQingXiao_1.BattleUiSpecialRoleDataQingXiao], [1312, BattleUiSpecialRoleDataSuoMing_1.BattleUiSpecialRoleDataSuoMing], [1311, BattleUiSpecialRoleDataXinYueHu_1.BattleUiSpecialRoleDataXinYueHu]]);
 class BattleUiRoleData
 {
     constructor()
@@ -125,12 +127,12 @@ class BattleUiRoleData
     {
         this.EntityHandle = t;
         this.IsCurEntity = i;
-        this.AttributeComponent = t.Entity.GetComponent(187);
-        this.GameplayTagComponent = t.Entity.GetComponent(222);
-        this.RoleElementComponent = t.Entity.GetComponent(102);
-        this.BuffComponent = t.Entity.GetComponent(189);
+        this.AttributeComponent = t.Entity.GetComponent(190);
+        this.GameplayTagComponent = t.Entity.GetComponent(225);
+        this.RoleElementComponent = t.Entity.GetComponent(103);
+        this.BuffComponent = t.Entity.GetComponent(192);
         this.ShieldComponent = t.Entity.GetComponent(83);
-        this.RoleQteComponent = t.Entity.GetComponent(109);
+        this.RoleQteComponent = t.Entity.GetComponent(110);
         this.CreatureDataComponent = t.Entity.GetComponent(0);
         this.BaseDeathComponent = t.Entity.GetComponent(17);
         this.ActorComp = t.Entity.GetComponent(3);
@@ -184,6 +186,7 @@ class BattleUiRoleData
         for (const i of BattleUiRoleData.HideElementTagList) this.ListenForTagSignificantChanged(i; this.r$e);
         this.ListenForTagSignificantChanged(1008164187; this.n$e);
         this.ListenForTagSignificantChanged(166024319; this.s$e);
+        this.ListenForTagSignificantChanged(2014048239; this.s$e);
         this.ListenForTagSignificantChanged(1674960297; this.h$e);
         this.ListenForTagSignificantChanged(-426018619; this.l$e);
         this.ListenForTagSignificantChanged(-640833006; this.wGa, !0);

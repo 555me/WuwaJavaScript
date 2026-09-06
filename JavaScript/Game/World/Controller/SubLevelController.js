@@ -45,11 +45,11 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(22134, SubLevelController.b0r), Net_1.Net.Register(28678, SubLevelController.q0r)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(23168, SubLevelController.b0r), Net_1.Net.Register(22380, SubLevelController.q0r)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22134), Net_1.Net.UnRegister(28678), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(23168), Net_1.Net.UnRegister(22380), super.OnUnRegisterNetEvent()
     }
     static RegisterAssistant()
     {

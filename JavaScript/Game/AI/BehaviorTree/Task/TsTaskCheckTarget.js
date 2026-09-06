@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
+Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 GlobalData_1 = require("../../../GlobalData");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
@@ -24,12 +25,16 @@ class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default
         this.NeedCheckAutonomous = !1;
         this.CheckCampRelevance = 0;
         this.CheckCamp = 0;
+        this.SelectTargetPriority = 2;
         this.CheckTags = void 0;
+        this.KeepTarget = !1;
         this.IsInitTsVariables = !1;
         this.TsCheckSight = !1;
         this.TsNeedCheckAutonomous = !1;
         this.TsCheckCampRelevance = 0;
         this.TsCheckCamp = 0;
+        this.TsSelectTargetPriority = 2;
+        this.TsKeepTarget = !1;
         this.DistanceRange = void 0;
         this.AngleRange = void 0;
         this.HeightRange = void 0;
@@ -44,6 +49,8 @@ class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default
         this.TsNeedCheckAutonomous = !1;
         this.TsCheckCampRelevance = 0;
         this.TsCheckCamp = 0;
+        this.TsSelectTargetPriority = 2;
+        this.TsKeepTarget = !1;
         this.DistanceRange = void 0;
         this.AngleRange = void 0;
         this.HeightRange = void 0;
@@ -52,7 +59,7 @@ class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckSight = this.CheckSight; this.TsNeedCheckAutonomous = this.NeedCheckAutonomous; this.TsCheckCampRelevance = this.CheckCampRelevance; this.TsCheckCamp = this.CheckCamp)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckSight = this.CheckSight; this.TsNeedCheckAutonomous = this.NeedCheckAutonomous; this.TsCheckCampRelevance = this.CheckCampRelevance; this.TsCheckCamp = this.CheckCamp; this.TsSelectTargetPriority = this.SelectTargetPriority; this.TsKeepTarget = this.KeepTarget)
     }
     static SwapAndClearTmpTargets()
     {
@@ -70,47 +77,64 @@ this.CheckHeight])
     }
     ReceiveTickAI(s, t, e)
     {
-        var i = s.AiController;
-        if (i)
+        var r = s.AiController;
+        if (r)
         {
-            var r = i.CharActorComp;
-            if (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(r.Entity.Id, "TargetArray"), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(r.Entity.Id, "Target"), TsTaskCheckTarget.TmpTargets ? (TsTaskCheckTarget.TmpTargets.clear(), TsTaskCheckTarget.TmpTargets2.clear()) : (TsTaskCheckTarget.TmpTargets = new Set; TsTaskCheckTarget.TmpTargets2 = new Set); this.RelevanceAndCamp(i, r); 0 === TsTaskCheckTarget.TmpTargets.size) this.FinishExecute(!1);
+            var i = r.CharActorComp;
+            h = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(i.Entity.Id, "Target");
+            if (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(i.Entity.Id, "TargetArray"), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(i.Entity.Id, "Target"), TsTaskCheckTarget.TmpTargets ? (TsTaskCheckTarget.TmpTargets.clear(), TsTaskCheckTarget.TmpTargets2.clear()) : (TsTaskCheckTarget.TmpTargets = new Set; TsTaskCheckTarget.TmpTargets2 = new Set); this.RelevanceAndCamp(r, i); 0 === TsTaskCheckTarget.TmpTargets.size) this.FinishExecute(!1);
             else if (this.Tags(); 0 === TsTaskCheckTarget.TmpTargets.size) this.FinishExecute(!1);
             else
             {
                 if (this.TsCheckSight)
                 {
                     TsTaskCheckTarget.SwapAndClearTmpTargets();
-                    for (const h of TsTaskCheckTarget.TmpTargets2) MathUtils_1.MathUtils.LocationInRangeArray(r.FloorLocation, r.ActorRotationProxy, h.FloorLocation, r.ScaledRadius + h.ScaledRadius; this.DistanceRange; this.AngleRange; this.HeightRange) && TsTaskCheckTarget.TmpTargets.add(h)
+                    for (const o of TsTaskCheckTarget.TmpTargets2) MathUtils_1.MathUtils.LocationInRangeArray(i.FloorLocation, i.ActorRotationProxy, o.FloorLocation, i.ScaledRadius + o.ScaledRadius; this.DistanceRange; this.AngleRange; this.HeightRange) && TsTaskCheckTarget.TmpTargets.add(o)
                 }
                 var a = new Array;
-                for (const T of TsTaskCheckTarget.TmpTargets)(!this.TsNeedCheckAutonomous || T.Entity.GetComponent(3)?.IsAutonomousProxy) && a.push(T.Entity.Id);
-                0 === a.length ? this.FinishExecute(!1) : (ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValuesByEntity(r.Entity.Id, "TargetArray", a); i = Math.floor(MathUtils_1.MathUtils.GetRandomRange(0, a.length - 1)), ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(r.Entity.Id, "Target", a[i]); this.FinishExecute(!0))
+                T = new Array;
+                for (const k of TsTaskCheckTarget.TmpTargets) this.TsNeedCheckAutonomous && !k.IsAutonomousProxy || (a.push(k.Entity.Id), T.push(k));
+                if (0 === a.length) this.FinishExecute(!1);
+                else
+                {
+                    ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValuesByEntity(i.Entity.Id, "TargetArray", a);
+                    let s = h;
+                    this.TsKeepTarget && s && a.includes(s) || (s = this.SelectTarget(i, T)), ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(i.Entity.Id, "Target", s);
+                    this.FinishExecute(!0)
+                }
             }
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 s.GetClass().GetName()]);
         this.FinishExecute(!1)
     }
+    SelectTarget(e, s)
+    {
+        if (2 === this.TsSelectTargetPriority) return MathUtils_1.MathUtils.GetRandomItem(s).Entity.Id;
+        if (s.sort((s, t) => Vector_1.Vector.DistSquared(e.FloorLocation, s.FloorLocation) - Vector_1.Vector.DistSquared(e.FloorLocation, t.FloorLocation)); 0 === this.TsSelectTargetPriority)
+            for (const t of s)
+                if (t.IsAutonomousProxy) return t.Entity.Id;
+        return s[0].Entity.Id
+    }
     RelevanceAndCamp(s, t)
     {
         if (0 < (this.TsCheckCampRelevance & SELF_MASK) && TsTaskCheckTarget.TmpTargets.add(t), 0 < (this.TsCheckCampRelevance & ALLY_MASK))
         {
             var e;
-            i = s.CharAiDesignComp.Entity.Id;
-            for (const h of s.AiPerception.Allies) h !== i && (e = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(h)) && TsTaskCheckTarget.TmpTargets.add(e)
+            r = s.CharAiDesignComp.Entity.Id;
+            for (const a of s.AiPerception.Allies) a !== r && (e = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(a)) && TsTaskCheckTarget.TmpTargets.add(e)
         }
         if (0 < (this.TsCheckCampRelevance & ENEMY_MASK))
             for (const T of s.AiPerception.AllEnemies)
             {
-                var r = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(T);
-                r && TsTaskCheckTarget.TmpTargets.add(r)
+                var i = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(T);
+                i && TsTaskCheckTarget.TmpTargets.add(i)
             }
         if (0 < (this.TsCheckCampRelevance & NEUTRAL_MASK))
             for (const o of s.AiPerception.Neutrals)
             {
-                var a = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(o);
-                a && TsTaskCheckTarget.TmpTargets.add(a)
+                var h = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(o);
+                h && TsTaskCheckTarget.TmpTargets.add(h)
             }
         if (13 !== this.TsCheckCamp)
         {
@@ -135,20 +159,20 @@ s.GetClass().GetName()]);
         if (this.CheckTagsCopy.length)
         {
             TsTaskCheckTarget.SwapAndClearTmpTargets();
-            for (const h of TsTaskCheckTarget.TmpTargets2)
+            for (const a of TsTaskCheckTarget.TmpTargets2)
             {
-                var i = h.Entity.GetComponent(222);
-                if (i?.Valid)
+                var r = a.Entity.GetComponent(225);
+                if (r?.Valid)
                 {
                     let s = !0;
-                    for (var [r, a] of this.CheckTagsCopy)
-                        if (i.HasTag(r?.TagId) !== a)
+                    for (var [i, h] of this.CheckTagsCopy)
+                        if (r.HasTag(i?.TagId) !== h)
                         {
                             s = !1;
                             break
-                        } s && TsTaskCheckTarget.TmpTargets.add(h)
+                        } s && TsTaskCheckTarget.TmpTargets.add(a)
                 }
-                else this.NeedOneTag || TsTaskCheckTarget.TmpTargets.add(h)
+                else this.NeedOneTag || TsTaskCheckTarget.TmpTargets.add(a)
             }
         }
     }

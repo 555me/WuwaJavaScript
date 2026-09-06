@@ -11,6 +11,7 @@ LocalStorage_1 = require("../../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
@@ -27,8 +28,11 @@ class BossPilingSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.iGu = () =>
         {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BossPilingMainView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BossPilingQuestClicked, !0), UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BossPilingMainView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BossPilingQuestClicked, !0), UiManager_1.UiManager.OpenView("QuestView", e))
+            })
         }
     }
     OnRegisterComponent()

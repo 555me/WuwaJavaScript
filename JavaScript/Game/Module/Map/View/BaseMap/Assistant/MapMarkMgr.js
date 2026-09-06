@@ -60,7 +60,7 @@ WorldPosition:${e.WorldPosition.ToString()}
         };
         this.xll = (e, t, i) =>
         {
-            e.SetChildrenAdditionalRenderOrder(MapMarkMgr.wtv(t, i, !1, !1))
+            e.SetChildrenAdditionalRenderOrder(MapMarkMgr.uov(t, i, !1, !1))
         };
         this.CreateDynamicMark = (e; t = !0) =>
         {
@@ -153,7 +153,6 @@ WorldPosition:${e.WorldPosition.ToString()}
         };
         this.zpe = (e, t) =>
         {
-            this.ylh.RemoveNeedUpdateMark(t.Id);
             this.RemoveMarkItem(7, t.Id)?.Destroy()
         };
         this.MapType = e.MapType;
@@ -208,14 +207,14 @@ this.Cfc], ["gravity", i])
     DUi(e, t)
     {
         var i = e.Holder;
-        i && this.MapType === i.MapType && void 0 !== t && e.GetRootItem() && (e.GetRootItem().SetUIParent(t); e.SetScale(this.lUi); t = MapMarkMgr.wtv(i.MarkType; i.ShowPriority, i.IsTracked, i.MarkItemEntity.ViewLifeCircle.IsSelected); e.GetRootItem().SetChildrenAdditionalRenderOrder(t))
+        i && this.MapType === i.MapType && void 0 !== t && e.GetRootItem() && (e.GetRootItem().SetUIParent(t); e.SetScale(this.lUi); t = MapMarkMgr.uov(i.MarkType; i.ShowPriority, i.IsTracked, i.MarkItemEntity.ViewLifeCircle.IsSelected); e.GetRootItem().SetChildrenAdditionalRenderOrder(t))
     }
     RUi(e, t)
     {
         var i = e.Holder;
         i && this.MapType === i.MapType && e.GetRootItem() && t === e.GetRootItem().GetParentAsUIItem() && e.SetScale(this.lUi)
     }
-    static wtv(e, t, i, r)
+    static uov(e, t, i, r)
     {
         return r ? 2e5 : i ? 1e5 : 11 === e ? 3e3 : t
     }
@@ -359,12 +358,12 @@ this.Cfc], ["gravity", i])
     RefreshMarkRenderOrderBySelect(e, t, i)
     {
         t = this.GetMarkItem(e, t);
-        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.wtv(e; t.ShowPriority, t.IsTracked, i), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
+        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.uov(e; t.ShowPriority, t.IsTracked, i), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
     }
     RefreshMarkRenderOrderByTrack(e, t, i)
     {
         t = this.GetMarkItem(e, t);
-        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.wtv(e; t.ShowPriority, i, t.MarkItemEntity.ViewLifeCircle.IsSelected), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
+        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.uov(e; t.ShowPriority, i, t.MarkItemEntity.ViewLifeCircle.IsSelected), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
     }
 }
 exports.MapMarkMgr = MapMarkMgr;

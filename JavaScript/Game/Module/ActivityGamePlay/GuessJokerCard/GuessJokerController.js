@@ -18,9 +18,9 @@ class GuessJokerController extends UiControllerBase_1.UiControllerBase
         var e = Protocol_1.Aki.Protocol.gXm.create();
         e.gG_ = o;
         const t = String(TimeUtil_1.TimeUtil.GetServerTimeStamp());
-        e.g7n = t, Net_1.Net.Call(17136, e; e =>
+        e.g7n = t, Net_1.Net.Call(28688, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19103) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.EnterGame(e.RWn, o, t), ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), r?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24323) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.EnterGame(e.RWn, o, t), ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), r?.()))
         })
     }
     static RequestJokerGuessRematch(o, r)
@@ -28,9 +28,9 @@ class GuessJokerController extends UiControllerBase_1.UiControllerBase
         var e = Protocol_1.Aki.Protocol.gXm.create();
         e.gG_ = o;
         const t = String(TimeUtil_1.TimeUtil.GetServerTimeStamp());
-        e.g7n = t, Net_1.Net.Call(17136, e; e =>
+        e.g7n = t, Net_1.Net.Call(28688, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19103) : ModelManager_1.ModelManager.GuessJokerGamePlayModel.RematchGame(e.RWn, o, t).then(() =>
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24323) : ModelManager_1.ModelManager.GuessJokerGamePlayModel.RematchGame(e.RWn, o, t).then(() =>
             {
                 ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), r?.()
             }))
@@ -41,34 +41,34 @@ class GuessJokerController extends UiControllerBase_1.UiControllerBase
         var r = Protocol_1.Aki.Protocol.pXm.create();
         t = new Protocol_1.Aki.Protocol.$Xm;
         t.Yru = e;
-        r.OXm = t, Net_1.Net.Call(20430, r; e =>
+        r.OXm = t, Net_1.Net.Call(17130, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16965) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), o?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15319) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), o?.()))
         })
     }
     static RequestJokerGuessDrawCard(e, o)
     {
         var r = Protocol_1.Aki.Protocol.yXm.create();
-        r.GXm = e, Net_1.Net.Call(19622, r; e =>
+        r.GXm = e, Net_1.Net.Call(21109, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29317) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra); e = e.NNg, o?.(e)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20858) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra); e = e.NNg, o?.(e)))
         })
     }
     static JokerGuessUseSkillRequest(e, o, r)
     {
         var t = Protocol_1.Aki.Protocol.MXm.create();
         t.r5n = e;
-        t.NXm = o ? 0 : 1, Net_1.Net.Call(26263, t; e =>
+        t.NXm = o ? 0 : 1, Net_1.Net.Call(23048, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23175) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), r?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26805) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateTaskData(e.wra), r?.()))
         })
     }
     static JokerGuessRewardRequest(o, r)
     {
         var e = Protocol_1.Aki.Protocol.U4g.create();
-        e.gG_ = o, Net_1.Net.Call(18350, e; e =>
+        e.gG_ = o, Net_1.Net.Call(24268, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27046) : (e = ModelManager_1.ModelManager.SpringManorModel.ActivityData) && (e.UpdateLevelGetReward(o), r?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22205) : (e = ModelManager_1.ModelManager.SpringManorModel.ActivityData) && (e.UpdateLevelGetReward(o), r?.()))
         })
     }
     static OpenGuessJokerFloatTipsView(e, o)

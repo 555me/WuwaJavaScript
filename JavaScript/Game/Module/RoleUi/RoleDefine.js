@@ -59,12 +59,14 @@ exports.trialRoleHexColor = {
 exports.roleViewSourceHideRoleChange = {
     [0]: !1,
     1: !0,
-    2: !0
+    2: !0,
+    3: !0
 };
 exports.roleViewSourceHideHomeInInstance = {
     [0]: !1,
     1: !1,
-    2: !0
+    2: !0,
+    3: !0
 };
 class RoleDataWithBranch
 {

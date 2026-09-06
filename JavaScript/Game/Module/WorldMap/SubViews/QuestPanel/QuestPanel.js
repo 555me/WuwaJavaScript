@@ -86,15 +86,9 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     OnShowWorldMapSecondaryUi(e)
     {
-        this.FRe = e.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? e.TreeConfigId : 0;
-        this.Z2o = e.NodeId;
-        this.u2o = e;
-        this.LayoutContext.MarkItem = e;
-        this.iFo();
-        this.Zno(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIcon(this.LayoutContext);
-        this.UpdateRightDownIconActive();
-        e = this.UpdateQuickGoto();
-        this.LayoutContext?.SetConfirmBtnActive(!e)
+        var t = e.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || e.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall;
+        t = (this.FRe = t ? e.TreeConfigId : 0; this.Z2o = e.NodeId; this.u2o = e; this.LayoutContext.MarkItem = e; this.iFo(); this.Zno(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIcon(this.LayoutContext); this.UpdateRightDownIconActive(); this.UpdateQuickGoto());
+        this.LayoutContext?.SetConfirmBtnActive(!t)
     }
     OnCloseWorldMapSecondaryUi()
     {
@@ -121,12 +115,16 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && (e = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(e.TreeId, t), (t = this.tFo.AddItemByKey(QUEST_CONDIGION_KEY)).SetHelpButtonVisible(!1); t.SetLeftText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("TowerProcess") ?? ""); t.SetRightText(e))
     }
+    u5y()
+    {
+        return void 0 === this.u2o || this.u2o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall
+    }
     rso()
     {
         this.Wno.length = 0;
         var e = ModelManager_1.ModelManager.QuestNewModel;
         e = e.GetDisplayRewardCommonInfo(this.FRe) ?? e.GetDisplayRewardCommonInfoFromQuestConfig(this.FRe);
-        e ? (this.Wno = e; this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0); this.eFo.RebuildRewardsByData(this.Wno)) : this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1)
+        e && this.u5y() ? (this.Wno = e; this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0); this.eFo.RebuildRewardsByData(this.Wno)) : this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1)
     }
     Zno()
     {

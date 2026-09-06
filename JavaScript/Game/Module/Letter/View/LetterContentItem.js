@@ -25,7 +25,7 @@ class LetterContentItem extends GridProxyAbstract_1.GridProxyAbstract
         this.qC0 = 0;
         this.GC0 = -1;
         this.sye = !1;
-        this.lkv = !1;
+        this.H8v = !1;
         this.Otr = void 0;
         this.Rlg = () =>
         {
@@ -40,7 +40,7 @@ class LetterContentItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(t, i, e)
     {
         var o, s, r;
-        this.GC0 !== t.Id && (this.GC0 = t.Id; this.sye = !1; this.lkv = !1; this.Otr = void 0; this.FC0(); o = this.GetText(0)) && (t.TidTalk ? LguiUtil_1.LguiUtil.SetLocalTextNew(o, t.TidTalk) : o.SetText(""); o.SetAlpha("InnerVoice" === t.Style?.Type ? .67 : 1); s = (r = o.GetOwner())?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()); r = r?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), s && r ? (this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
+        this.GC0 !== t.Id && (this.GC0 = t.Id; this.sye = !1; this.H8v = !1; this.Otr = void 0; this.FC0(); o = this.GetText(0)) && (t.TidTalk ? LguiUtil_1.LguiUtil.SetLocalTextNew(o, t.TidTalk) : o.SetText(""); o.SetAlpha("InnerVoice" === t.Style?.Type ? .67 : 1); s = (r = o.GetOwner())?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()); r = r?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), s && r ? (this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
         {
             TextComponent: o,
             TextAnimComp: s,
@@ -52,7 +52,7 @@ class LetterContentItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     ForceComplete()
     {
-        this.sye && (this.xC0?.JumpToEnd(); this.y5r?.StopAudio(); this.NC0(); this.kC0 = 0; this.sye = !1; this._kv())
+        this.sye && (this.xC0?.JumpToEnd(); this.y5r?.StopAudio(); this.NC0(); this.kC0 = 0; this.sye = !1; this.j8v())
     }
     IsInProtectTime()
     {
@@ -64,14 +64,14 @@ class LetterContentItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     IsFinished()
     {
-        return this.lkv
+        return this.H8v
     }
     SetOnFinished(t)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] ContentItem.SetOnFinished", ["TalkId";
 this.GC0], ["HasFiredFinished";
-this.lkv]);
-        this.lkv ? t() : this.Otr = t
+this.H8v]);
+        this.H8v ? t() : this.Otr = t
     }
     GetKey(t)
     {
@@ -85,17 +85,17 @@ this.lkv]);
     {
         this.NC0();
         t = Math.max(0, Math.floor(t * CommonDefine_1.MILLIONSECOND_PER_SECOND));
-        t <= 0 ? (this.sye = !1; this._kv()) : this.BC0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        t <= 0 ? (this.sye = !1; this.j8v()) : this.BC0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.BC0 = void 0;
             this.sye = !1;
-            this._kv()
+            this.j8v()
         }, t)
     }
-    _kv()
+    j8v()
     {
         var t;
-        this.lkv || (this.lkv = !0; t = this.Otr; this.Otr = void 0, t?.())
+        this.H8v || (this.H8v = !0; t = this.Otr; this.Otr = void 0, t?.())
     }
     NC0()
     {

@@ -153,11 +153,11 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         this.I3r = (t, i) =>
         {
             var e, s;
-            t?.Valid ? (e = t.GetComponent(89); this.vQr(); this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0); t = (i = t.GetComponent(222)).HasTag(this.oQr); s = this.Lie.HasTag(this.oQr); this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr); this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1); this.SoarWing && e.SoarWing && (this.$gl(); this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
+            t?.Valid ? (e = t.GetComponent(89); this.vQr(); this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0); t = (i = t.GetComponent(225)).HasTag(this.oQr); s = this.Lie.HasTag(this.oQr); this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr); this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1); this.SoarWing && e.SoarWing && (this.$gl(); this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
         };
         this.EQr = (t, i) =>
         {
-            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(190).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
+            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(193).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
         };
         this.SQr = (t, i) =>
         {
@@ -212,7 +212,7 @@ this.SoarWing?.SkeletalMesh?.GetName()], ["NewClass", t?.GetName()])
             this.AQr()
         };
         this.rc_ = new Set;
-        this.ccy = new Set;
+        this.E3y = new Set;
         this.mfu = void 0;
         this.$gl = () =>
         {
@@ -259,7 +259,7 @@ this.SoarWing?.SkeletalMesh?.GetName()], ["NewClass", t?.GetName()])
     }
     OnStart()
     {
-        if (this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.GetComponent(192); this.Lie = this.Entity.GetComponent(222); this.y5r = this.Entity.GetComponent(57); this.I5r = this.Entity.GetComponent(190); this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player; this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity); this.iQr = 0; this.AiItemMarkId = 0, !this.ActorComp) return !1;
+        if (this.ActorComp = this.Entity.CheckGetComponent(3); this.oRe = this.Entity.GetComponent(195); this.Lie = this.Entity.GetComponent(225); this.y5r = this.Entity.GetComponent(57); this.I5r = this.Entity.GetComponent(193); this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player; this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity); this.iQr = 0; this.AiItemMarkId = 0, !this.ActorComp) return !1;
         this.Sba();
         this.PQr();
         this.xQr();
@@ -656,23 +656,23 @@ this.WeaponEquipInfo.WeaponBreachLevel])
             }
         }
         return this.iQr = i, 0 < this.ActorComp.CreatureData.GetWeaponSkinId() ? this.Lie?.AddTag(skinTag) : this.Lie?.RemoveTag(skinTag);
-        this.Ccy(t), !0
+        this.I3y(t), !0
     }
-    Ccy(t)
+    I3y(t)
     {
         if (this.Xjt)
         {
-            var i = this.Entity.GetComponent(227);
+            var i = this.Entity.GetComponent(230);
             if (i)
             {
                 var e = new Set(t);
-                for (const s of this.ccy) e.has(s) || (i.RemoveBuff(s, -1, "武器皮肤buff移除", -1n); this.ccy.delete(s));
-                for (const h of e) this.ccy.has(h) || (i.AddBuff(h,
+                for (const s of this.E3y) e.has(s) || (i.RemoveBuff(s, -1, "武器皮肤buff移除", -1n); this.E3y.delete(s));
+                for (const h of e) this.E3y.has(h) || (i.AddBuff(h,
                 {
                     InstigatorId: i.CreatureDataId,
                     PreMessageId: -1n,
                     Reason: "武器皮肤buff添加"
-                }); this.ccy.add(h))
+                }); this.E3y.add(h))
             }
         }
     }
@@ -944,6 +944,62 @@ this.ActorComp.Actor.GetName()]), !1;
     Nqc(t)
     {
         !t || t.SceneInteractWeaponType <= 0 || t.UpdateSceneInteractEnable(0 !== this._Pr)
+    }
+    SetEquipWeaponModelsLoaded(i, t)
+    {
+        if (t && i.length !== this.QKr.CharacterWeapons.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 68, "角色配置武器(Loaded)失败 蓝图武器component数量与资源数量不配置", ["Id";
+this.tQr], ["Resources", i]), !1;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 68, "开始设置武器模型(Loaded)", ["ResourceCount", i.length], ["WeaponCount";
+this.QKr.CharacterWeapons.length], ["Resources", i]);
+        let e = 1;
+        for (let t = 0; t < this.iQr;
+            ++t) this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(e), e += 1;
+        let s = 0;
+        var h = Math.min(i.length; this.QKr.CharacterWeapons.length);
+        this.Jsh = !1;
+        for (let t = 0; t < h;
+            ++t)
+        {
+            var o = i[t];
+            a = (this.Jsh = this.Jsh || noHideEffectWeaponIds.has(o.ModelId); this.QKr.CharacterWeapons[s].Mesh);
+            if (a instanceof UE.SkeletalMeshComponent)
+            {
+                var r = 1 + s;
+                n = o.Mesh;
+                _ = o.AnimClass;
+                if (n)
+                {
+                    var f = a.GetNumMaterials();
+                    for (let t = 0; t < f;
+                        ++t) a.SetMaterial(t, void 0);
+                    var c = n.Materials;
+                    d = c.Num();
+                    a.SetAnimClass(void 0);
+                    a.SetSkeletalMesh(n);
+                    for (let t = 0; t < d;
+                        ++t) a.SetMaterial(t; c.Get(t).MaterialInterface);
+                    _ && a.SetAnimClass(_);
+                    this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(r, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 68, "设置武器模型完成(Loaded)", ["modelId", o.ModelId], ["WeaponIndex", s], ["weaponCount", h]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharacterWeaponLoaded; a.GetName())
+                }
+            }++s
+        }
+        return this.iQr = s, 0 < this.ActorComp.CreatureData.GetWeaponSkinId() ? this.Lie?.AddTag(skinTag) : this.Lie?.RemoveTag(skinTag), !0
+    }
+    ClearEquipWeaponModels()
+    {
+        let i = 1;
+        e = 0;
+        for (let t = 0; t < this.iQr;
+            ++t)
+        {
+            this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(i), i += 1;
+            var s = this.QKr.CharacterWeapons[e].Mesh;
+            s instanceof UE.SkeletalMeshComponent && (s.SetSkeletalMesh(void 0); s.SetAnimClass(void 0)), ++e
+        }
+        this.iQr = 0;
+        this.Jsh = !1;
+        this.gQr = !1;
+        this.Lie?.RemoveTag(skinTag)
     }
 };
 CharacterWeaponComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(89)], CharacterWeaponComponent);

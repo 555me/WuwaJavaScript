@@ -37,7 +37,7 @@ class GameplayCueManipulateInteract extends GameplayCueBase_1.GameplayCueBase
     {
         var e = this.EntityHandle.Entity;
         t = e.GetComponent(74);
-        return t || (e.GetComponent(240) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(74) : void 0)
+        return t || (e.GetComponent(243) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(74) : void 0)
     }
 }
 exports.GameplayCueManipulateInteract = GameplayCueManipulateInteract;

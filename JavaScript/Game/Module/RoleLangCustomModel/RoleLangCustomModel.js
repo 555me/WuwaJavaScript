@@ -41,8 +41,8 @@ class RoleLangCustomModel extends ModelBase_1.ModelBase
         this.nl0 = new Map;
         this.sl0 = !1;
         this.al0 = !1;
-        this.uwv = void 0;
-        this.cwv = new UiMask_1.UiMask;
+        this.Rkv = void 0;
+        this.wkv = new UiMask_1.UiMask;
         this.OnClickedConfirmClose = () =>
         {
             this.al0 = !0;
@@ -111,16 +111,16 @@ class RoleLangCustomModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-        return this.uwv = new RoleLangCustomUpdateManager_1.RoleLangCustomUpdateManager;
-        this.uwv.Init(), !0
+        return this.Rkv = new RoleLangCustomUpdateManager_1.RoleLangCustomUpdateManager;
+        this.Rkv.Init(), !0
     }
     OnClear()
     {
-        return this.uwv.Clear(), !0
+        return this.Rkv.Clear(), !0
     }
     GetUpdateManager()
     {
-        return this.uwv
+        return this.Rkv
     }
     CheckPackageAudioDownloading(e)
     {
@@ -153,7 +153,7 @@ class RoleLangCustomModel extends ModelBase_1.ModelBase
         a = LanguageSystem_1.LanguageSystem.PackageAudio;
         o = LanguageSystem_1.LanguageSystem.GetLanguageTypeByAudioCode(a);
         t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleVoiceMap) ?? new Map;
-        t = this.Huy(t);
+        t = this.YFy(t);
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 78, "PlayerVoice CheckAndApplyPlayerVoiceAll 进入", ["coverAll", e], ["CanSetCustom";
 this.CanSetCustom], ["StartLoadingInited";
 this.XDp], ["NeedCoverAllPlayer";
@@ -179,7 +179,7 @@ this.NeedCoverAllPlayer], ["packageAudioCode", a], ["packageLangType", o], ["rol
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 78, "PlayerVoice CheckAndApplyPlayerVoiceAll 完成", ["allRoleCount", a.length], ["coverRoleCount", i.length], ["coverRoleList", JSON.stringify(i)], ["fallbackLangType", r]), 0 < i.length && this.SystemSettingLogReport(r, 2; i.length === a.length)
         }
     }
-    Huy(e)
+    YFy(e)
     {
         let a = !1;
         var o, t;
@@ -189,7 +189,7 @@ this.NeedCoverAllPlayer], ["packageAudioCode", a], ["packageLangType", o], ["rol
     }
     CheckAudioPackageValid(e)
     {
-        return !UE.KuroLauncherLibrary.NeedHotPatch() || !ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.IsVoiceDownloadEnable() || 2 === this.uwv.GetDownloadStatus(e)
+        return !UE.KuroLauncherLibrary.NeedHotPatch() || !ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.IsVoiceDownloadEnable() || 2 === this.Rkv.GetDownloadStatus(e)
     }
     ApplyPlayerVoiceAll()
     {
@@ -273,10 +273,10 @@ this.NeedCoverAllPlayer], ["packageAudioCode", e], ["packageLangType", a]); this
                     break
                 }
             }
-        return e ? CloudGameManager_1.CloudGameManager.IsCloudGame ? (this.OnClickedConfirmConfirm(), !0) : (this.cwv.SetMask(RoleLangCustomModel.dwv, !0), UiManager_1.UiManager.OpenView("RoleLangNetConfirmPop", o, (e, a) =>
+        return e ? CloudGameManager_1.CloudGameManager.IsCloudGame ? (this.OnClickedConfirmConfirm(), !0) : (this.wkv.SetMask(RoleLangCustomModel.Lkv, !0), UiManager_1.UiManager.OpenView("RoleLangNetConfirmPop", o, (e, a) =>
         {
             !o && UiManager_1.UiManager.GetViewByName("RoleRootView") ? UiManager_1.UiManager.GetViewByName("RoleRootView").AddChildViewById(a) : o && UiManager_1.UiManager.GetViewByName("RoleLangCustomView") && UiManager_1.UiManager.GetViewByName("RoleLangCustomView").AddChildViewById(a);
-            this.cwv.SetMask(RoleLangCustomModel.dwv, !1)
+            this.wkv.SetMask(RoleLangCustomModel.Lkv, !1)
         }), !1) : this.al0 = !0
     }
     CheckNoResourceInfo()
@@ -386,11 +386,11 @@ this.NeedCoverAllPlayer], ["packageAudioCode", e], ["packageLangType", a]); this
     }
     GetDownloadStatus(e)
     {
-        return UE.KuroLauncherLibrary.NeedHotPatch() && ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.IsVoiceDownloadEnable() ? this.uwv.GetDownloadStatus(e) : 2
+        return UE.KuroLauncherLibrary.NeedHotPatch() && ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.IsVoiceDownloadEnable() ? this.Rkv.GetDownloadStatus(e) : 2
     }
     GetDownloadProgress(e, a)
     {
-        return this.uwv.GetDownloadProgress(
+        return this.Rkv.GetDownloadProgress(
         {
             RoleId: e,
             LangIndex: a
@@ -398,31 +398,31 @@ this.NeedCoverAllPlayer], ["packageAudioCode", e], ["packageLangType", a]); this
     }
     StartDownloading(e)
     {
-        this.uwv.StartDownload(e)
+        this.Rkv.StartDownload(e)
     }
     PauseDownloading(e)
     {
-        this.uwv.PauseDownload(e)
+        this.Rkv.PauseDownload(e)
     }
     StartDownloadingList(e)
     {
-        this.uwv.StartDownloadList(e)
+        this.Rkv.StartDownloadList(e)
     }
     PauseDownloadingList()
     {
-        this.uwv.PauseDownloadList()
+        this.Rkv.PauseDownloadList()
     }
     IsListDownloading()
     {
-        return this.uwv.IsListDownloading()
+        return this.Rkv.IsListDownloading()
     }
     DeletePackageList(e)
     {
-        this.uwv.DeletePackageList(e)
+        this.Rkv.DeletePackageList(e)
     }
     CheckSpaceEnough(e)
     {
-        var e = this.uwv.GetPackageName(e);
+        var e = this.Rkv.GetPackageName(e);
         a = UE.KuroLauncherLibrary.GameSavedDir();
         o = (0, puerts_1.$ref)(0n);
         a = (UE.KuroLauncherLibrary.GetTotalAndFreeSpace(a, o), (0, puerts_1.$unref)(o));
@@ -443,5 +443,5 @@ this.NeedCoverAllPlayer], ["packageAudioCode", e], ["packageLangType", a]); this
         t.i_way = a;
         t.i_cover = o ? 1 : 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
     }
-}(exports.RoleLangCustomModel = RoleLangCustomModel).dwv = "RoleLangNetConfirmPop";
+}(exports.RoleLangCustomModel = RoleLangCustomModel).Lkv = "RoleLangNetConfirmPop";
 //# sourceMappingURL=RoleLangCustomModel.js.map

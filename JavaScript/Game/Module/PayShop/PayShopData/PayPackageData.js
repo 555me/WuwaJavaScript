@@ -83,7 +83,7 @@ class PayPackageData
         this.CloudGameDesc = t.gxs ?? "";
         this.LabelId = t.uLu ?? 0;
         this.PromotionShow = t.cLu ?? 0;
-        this.NeedConsoleRulePrompt = t.TPv ?? !1;
+        this.NeedConsoleRulePrompt = t.DOv ?? !1;
         this.CurrencyDiscountTags.clear();
         for (const s of Object.keys(t.rTd))
         {
@@ -91,13 +91,13 @@ class PayPackageData
             this.CurrencyDiscountTags.set(s, i)
         }
         this.DisclaimerText = t.Wzd;
-        this.ShopId = this.o80(t.tjn);
+        this.ShopId = this.u80(t.tjn);
         this.MFi(), void 0 === this.vFi ? this.vFi = new PayShopGoods_1.PayShopGoods(this.ShopId) : this.vFi.SetPayShopId(this.ShopId);
         this.vFi.SetGoodsData(this.pql());
         this.vFi.SetPayGiftId(this.Id);
         this.ShowInSkinTab() && this.vFi.GetGoodsData()?.SetShowAfterSoldOut(!0)
     }
-    o80(t)
+    u80(t)
     {
         if (void 0 !== t && 0 !== t)
         {

@@ -14,7 +14,7 @@ UiSequencePlayer_1 = require("../../Ui/Base/UiSequencePlayer");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 UiManager_1 = require("../../Ui/UiManager");
 FilterSortEntrance_1 = require("../Common/FilterSort/FilterSortEntrance");
-EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../Formation/FormationDefine");
 RoleDefine_1 = require("../RoleUi/RoleDefine");
 RoleUtils_1 = require("../RoleUi/RoleUtils");
 ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController");
@@ -61,7 +61,7 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase
         {
             var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             t = new Array;
-            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++)
+            for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; i++)
             {
                 var s = e.get(i);
                 s && t.push(s.GetDataId())
@@ -125,7 +125,7 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase
                     }
             }
             else if (1 === i.State)
-                for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++)
+                for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; i++)
                     if (!e.has(i))
                     {
                         e.set(i, s), t.add(s.GetDataId());
@@ -141,7 +141,7 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase
                 t = i;
                 i = t.GetRoleId();
                 if (ModelManager_1.ModelManager.MowingTowerModel.OtherHalfAreaRoleList?.includes(i)) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("EditBattleTeamCannotSwitchOtherArea"), !1;
-                if (ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM) return this.Data?.OnRoleSelectFull ? this.Data?.OnRoleSelectFull() : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), !1;
+                if (ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= FormationDefine_1.FORMATION_MAX_SLOT_COUNT) return this.Data?.OnRoleSelectFull ? this.Data?.OnRoleSelectFull() : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), !1;
                 if (!this.Data?.CanUseSpecialTrialRole && RoleUtils_1.RoleUtils.IsSpecialTrialRole(t.GetDataId())) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PrefabTextItem_1024721374_Text"), !1;
                 i = this.Data?.CanSelectRole;
                 if (i)
@@ -156,7 +156,7 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase
         {
             var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             s = new Array;
-            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++) t.has(i) && s.push(t.get(i));
+            for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; i++) t.has(i) && s.push(t.get(i));
             for (const a of i) s.includes(a) || s.push(a);
             var i = 0 < s.length;
             r = (this.GetItem(11).SetUIActive(!i); this.GetButton(3).RootUIComp.SetUIActive(i), "" !== this.Data.YellowTipText);
@@ -194,7 +194,7 @@ this.$lo]]
             this.GetButton(4)?.RootUIComp.SetUIActive(!1);
             this.GetItem(13)?.SetUIActive(!0);
             this.LoadingSequencePlayer?.PlaySequence("Progressing")
-        }, EditFormationDefine_1.DELAY_SHOW_LOADING));
+        }, FormationDefine_1.DELAY_SHOW_LOADING_MS));
         this.AutoCloseLoading()
     }
     AutoCloseLoading()
@@ -202,7 +202,7 @@ this.$lo]]
         this.AutoCloseTimer || (this.AutoCloseTimer = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             UiManager_1.UiManager.ResetToBattleView()
-        }, EditFormationDefine_1.AUTO_CLOSE_EDIT_FORMATION))
+        }, FormationDefine_1.AUTO_CLOSE_FORMATION_MS))
     }
     OnStart()
     {
@@ -224,7 +224,7 @@ this.$lo]]
         t = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap);
         s = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
         if (e)
-            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && !(i > e.length); i++)
+            for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT && !(i > e.length); i++)
             {
                 var r = e[i - 1];
                 for (const o of this.RoleList)
@@ -261,7 +261,7 @@ this.$lo]]
         {
             var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             t = new Array;
-            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++)
+            for (let i = 1; i <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; i++)
             {
                 var s = e.get(i);
                 s && t.push(s.GetDataId())

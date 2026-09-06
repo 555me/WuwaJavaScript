@@ -9,6 +9,7 @@ StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+UiManager_1 = require("../../../Ui/UiManager");
 CommonItemSmallItemGrid_1 = require("../../Common/ItemGrid/CommonItemSmallItemGrid");
 ItemDefines_1 = require("../../Item/Data/ItemDefines");
 PowerController_1 = require("../../Power/PowerController");
@@ -67,6 +68,15 @@ this.Bke]]
     {
         var t = this.ConfirmBoxData?.CanExecuteCloseFunc;
         t && !t(this.SelectedIndex) ? (t = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && t() : this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
+    }
+    d8y()
+    {
+        var t = {
+            OpenSourceType: 2,
+            AutoStartUpload: !0,
+            ErrorCode: this.ConfirmBoxData?.ErrorCode
+        };
+        UiManager_1.UiManager.OpenView("LogUploadView", t)
     }
     vqt()
     {
@@ -166,11 +176,11 @@ this.Bke]]
     Mqt()
     {
         const e = this.OpenParam;
-        e.HasToggle || 1 === ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(e.ConfigId)?.ToggleType && (e.HasToggle = !0; e.ToggleTextKey = "Text_Confirmation_Box_Prompt"; e.SetToggleFunction(t =>
+        e.HasToggle || (1 === (t = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(e.ConfigId))?.ToggleType ? (e.HasToggle = !0; e.ToggleTextKey = "Text_Confirmation_Box_Prompt"; e.SetToggleFunction(t =>
         {
             var i = ModelManager_1.ModelManager.ConfirmBoxModel;
             i && (t ? i.NotShowAgainSet.add(e.ConfigId) : i.NotShowAgainSet.delete(e.ConfigId))
-        }));
+        })) : 2 === t?.ToggleType && (e.HasToggle = !0; e.ToggleTextKey = "PrefabTextItem_136241376_Text"));
         var t = this.GetExtendToggle(6);
         i = this.GetText(7);
         t.RootUIComp.SetUIActive(e.HasToggle);
@@ -181,7 +191,8 @@ this.Bke]]
         this.dbt();
         this.PropScrollView?.ClearChildren();
         this.vqt();
-        var t = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex);
+        var t = 1 === this.GetExtendToggle(6)?.GetToggleState();
+        t = (2 === this.Config?.ToggleType && t && this.d8y(); this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex));
         t && t();
         this.ConfirmBoxData?.DestroyFunction?.();
         this.NXs?.Destroy();

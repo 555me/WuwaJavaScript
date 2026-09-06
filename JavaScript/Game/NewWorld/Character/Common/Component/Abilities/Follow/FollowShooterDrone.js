@@ -44,7 +44,7 @@ class FollowShooterDrone
         var e = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1);
         if (e?.Valid && e.Entity?.Valid)
         {
-            var s = e.Entity.CheckGetComponent(222);
+            var s = e.Entity.CheckGetComponent(225);
             if (!s) return;
             for (let o = 0; e = a.AutoShootGameplayTagContainer.GameplayTags.Num(); o < e;
                 ++o)
@@ -63,7 +63,7 @@ class FollowShooterDrone
     {
         let t = void 0;
         "number" == typeof o ? t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o) : o?.IsA(UE.Actor.StaticClass()) && (t = ActorUtils_1.ActorUtils.GetEntityByActor(o, !1));
-        var r = t?.Entity?.CheckGetComponent(222);
+        var r = t?.Entity?.CheckGetComponent(225);
         if (!r) return !1;
         for (let o = 0; o < e.StopUpdateRotationWhileHasTags.GameplayTags.Num();
             ++o)
@@ -147,7 +147,7 @@ class FollowShooterDrone
     {
         var o = EntitySystem_1.EntitySystem.Get(o);
         i = o?.CheckGetComponent(1)?.Owner;
-        l = o?.CheckGetComponent(222);
+        l = o?.CheckGetComponent(225);
         const n = o?.CheckGetComponent(44);
         if (i?.IsValid() && e?.IsValid() && 0 !== t.length && r?.IsValid() && l && n)
         {

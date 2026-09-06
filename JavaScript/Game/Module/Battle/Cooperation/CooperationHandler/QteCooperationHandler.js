@@ -14,9 +14,9 @@ class QteCooperationHandler
 r.GetCreatureDataId()]), SceneTeamController_1.SceneTeamController.TryUseMultiQte(r.EntityHandle), !0;
         var e = e.EntityHandle;
         r = r.EntityHandle;
-        o = e.Entity.GetComponent(109);
-        t = r.Entity.GetComponent(109);
-        n = e.Entity.GetComponent(222);
+        o = e.Entity.GetComponent(110);
+        t = r.Entity.GetComponent(110);
+        n = e.Entity.GetComponent(225);
         if (!o || !t) return !1;
         var a = t.GetQteTagData();
         if (!a) return !1;

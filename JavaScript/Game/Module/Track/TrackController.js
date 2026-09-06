@@ -53,12 +53,12 @@ exports.TrackController = TrackController, (_a = TrackController).gRo = r =>
 {
     if (r)
     {
-        var t = r.GetComponent(175);
+        var t = r.GetComponent(178);
         if (t?.Valid && "Compass" !== t.TrackConfigType)
         {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData();
             a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent");
-            e = r.GetComponent(213);
+            e = r.GetComponent(216);
             if (!e || !e.HasTag(1196894179))
             {
                 let e = 3;

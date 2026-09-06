@@ -9,13 +9,16 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
+PhantomStackUtil_1 = require("../../../Inventory/PhantomStackUtil");
 class VisionRefineMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
     constructor()
     {
         super(...arguments);
         this.CheckSelectByView = void 0;
+        this.CheckFocusByView = void 0;
         this.CheckWarningByView = void 0;
+        this.GetSelectedCountByView = void 0;
         this.GetRefineType = void 0;
         this.ZBt = () =>
         {
@@ -33,25 +36,25 @@ class VisionRefineMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMe
         super.OnBeforeDestroy();
         this.GetItemGridExtendToggle().FocusListenerDelegate.Unbind()
     }
-    OnRefresh(e, i, t)
+    OnRefresh(e, t, i)
     {
         this.Data = e;
         this.MRu(e)
     }
-    MRu(i)
+    MRu(t)
     {
-        var t = i.GetUniqueId();
-        r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t);
+        var i = t.GetUniqueId();
+        r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i);
         if (r)
         {
-            var e = i.GetItemDataType();
+            var e = t.GetItemDataType();
             s = {
                 Type: 4,
-                Data: i,
-                ItemConfigId: i.GetConfigId(),
-                IsLockVisible: i.GetIsLock(),
-                IsDeprecate: i.GetIsDeprecated(),
-                StarLevel: i.GetQuality()
+                Data: t,
+                ItemConfigId: t.GetConfigId(),
+                IsLockVisible: t.GetIsLock(),
+                IsDeprecate: t.GetIsDeprecated(),
+                StarLevel: t.GetQuality()
             };
             switch (e)
             {
@@ -70,11 +73,11 @@ class VisionRefineMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMe
                     l.IsOmitBottomText = !0;
                     l.IsDisable = !r.GetVisionIfCanRefine(d);
                     let e = !1;
-                    this.CheckSelectByView && (e = this.CheckSelectByView(i)), 0 !== d && !e && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t) && (o = r.GetUniqueId(); n = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(o); a = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(o); l.VisionRoleHeadInfo = {
+                    this.CheckSelectByView && (e = this.CheckSelectByView(t)), 0 !== d && !e && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(i) && (o = r.GetUniqueId(); n = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(o); a = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(o); l.VisionRoleHeadInfo = {
                         RoleConfigId: n,
                         VisionUniqueId: o
                     }; l.IsMainVisionVisible = a);
-                    this.SetSelected(e, !0);
+                    this.SetSelected(this.CheckFocusByView?.(t) ?? e, !0);
                     var h = e && r.GetVisionIfCanRefine(d);
                     switch (d)
                     {
@@ -95,10 +98,16 @@ class VisionRefineMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMe
                             l.IsWarning = !1;
                             l.IsGreenSelected = h
                     }
+                    l.StackDisplayInfo = {
+                        StackCount: t.GetStackCount(),
+                        SelectedCount: this.GetSelectedCountByView?.(t) ?? 0,
+                        AlwaysShowSelected: !1,
+                        CanStack: PhantomStackUtil_1.PhantomStackUtil.CanStackWithSameSpec(r)
+                    };
                     break
                 }
                 default:
-                    s.BottomText = i.GetCount().toString()
+                    s.BottomText = t.GetCount().toString()
             }
             this.Apply(s)
         }

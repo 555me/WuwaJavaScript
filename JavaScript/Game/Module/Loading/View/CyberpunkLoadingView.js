@@ -13,8 +13,8 @@ class CyberpunkLoadingView extends LoadingViewBase_1.LoadingViewBase
     constructor()
     {
         super(...arguments);
-        this.Yev = 0;
-        this.zev = Rotator_1.Rotator.Create(0, 0, 0)
+        this.Arv = 0;
+        this.Urv = Rotator_1.Rotator.Create(0, 0, 0)
     }
     OnRegisterComponent()
     {
@@ -29,13 +29,13 @@ class CyberpunkLoadingView extends LoadingViewBase_1.LoadingViewBase
     OnTick(e)
     {
         super.OnTick(e);
-        this.Jev(e)
+        this.Drv(e)
     }
-    Jev(e)
+    Drv(e)
     {
-        this.Yev = (this.Yev + ICON_ROTATION_SPEED * e / 1e3) % 360;
+        this.Arv = (this.Arv + ICON_ROTATION_SPEED * e / 1e3) % 360;
         e = this.GetSprite(1);
-        e && (this.zev.Yaw = this.Yev; e.SetUIRelativeRotation(this.zev.ToUeRotator()))
+        e && (this.Urv.Yaw = this.Arv; e.SetUIRelativeRotation(this.Urv.ToUeRotator()))
     }
 }
 exports.CyberpunkLoadingView = CyberpunkLoadingView;

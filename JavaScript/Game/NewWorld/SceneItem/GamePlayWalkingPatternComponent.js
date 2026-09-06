@@ -93,8 +93,8 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219);
-        this.mBe = this.Entity.GetComponent(148);
+        return this.Hte = this.Entity.GetComponent(222);
+        this.mBe = this.Entity.GetComponent(150);
         this.HFl = this.Disable("GamePlayWalkingPatternComponent 默认关闭Tick");
         this.i3l();
         this.r3l();
@@ -231,12 +231,12 @@ this.Lo.EndEntityId])
         var i = Protocol_1.Aki.Protocol.L0_.create();
         i.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         i.F4n = this.Hte.CreatureData.GetCreatureDataId();
-        i.Eps = t ?? this.Vsh, Net_1.Net.Call(15377, i; t =>
+        i.Eps = t ?? this.Vsh, Net_1.Net.Call(24720, i; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27333)
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18680)
         }), void 0 === this.HFl && (this.HFl = this.Disable("GamePlayWalkingPatternComponent 请求完成后关闭Tick"))
     }
 };
-GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(306)], GamePlayWalkingPatternComponent);
+GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(309)], GamePlayWalkingPatternComponent);
 exports.GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent;
 //# sourceMappingURL=GamePlayWalkingPatternComponent.js.map

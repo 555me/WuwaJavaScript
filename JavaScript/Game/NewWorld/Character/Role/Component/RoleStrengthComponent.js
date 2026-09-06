@@ -53,7 +53,7 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
         };
         this.Qhc = () =>
         {
-            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(208)?.Drowning()
+            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(211)?.Drowning()
         };
         this.QTl = (t, e) =>
         {
@@ -94,9 +94,9 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.$zo = this.Entity.CheckGetComponent(189);
-        this.Xte = this.Entity.CheckGetComponent(222);
-        this.HBr = this.Entity.CheckGetComponent(190);
+        this.$zo = this.Entity.CheckGetComponent(192);
+        this.Xte = this.Entity.CheckGetComponent(225);
+        this.HBr = this.Entity.CheckGetComponent(193);
         this.u1t = this.Entity.CheckGetComponent(0);
         this.Crn = -1;
         this.vrn(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.Wqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged; this.frn), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(1; this.grn, 0, 0, "Strength.RoleStrengthComponent"), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(10; this.QTl, 0, 0, "Strength.RoleStrengthComponent");
@@ -158,6 +158,6 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     }
 };
 RoleStrengthComponent.ForbidStrengthRecoveryTimeExtra = .5;
-RoleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(112)], RoleStrengthComponent);
+RoleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(114)], RoleStrengthComponent);
 exports.RoleStrengthComponent = RoleStrengthComponent;
 //# sourceMappingURL=RoleStrengthComponent.js.map

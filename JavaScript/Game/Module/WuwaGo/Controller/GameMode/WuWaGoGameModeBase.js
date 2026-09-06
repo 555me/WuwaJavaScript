@@ -51,17 +51,17 @@ class WuWaGoGameModeBase
         this.AllEntityControllers = new Map;
         this.AllGridControllers = new Map;
         this.IL0 = new Set;
-        this.dW0 = !1;
-        this.Orv = void 0;
-        this.Frv = !1;
-        this.qWv = !1;
-        this.HSy = void 0;
+        this.GW0 = !1;
+        this.Qsv = void 0;
+        this.Xsv = !1;
+        this.Rdy = !1;
+        this.TvS = void 0;
         this.OQe = 0;
-        this.aev = void 0;
-        this.bfv = !1;
-        this.Piy = new Map;
-        this.Aiy = void 0;
-        this.Pfv = (t, e) =>
+        this.Giv = void 0;
+        this.Kyv = !1;
+        this.jTy = new Map;
+        this.$Ty = void 0;
+        this.Qyv = (t, e) =>
         {
             for (const i of this.AllRoleControllers.values())
                 if (i.Role.GetActorAsObject() === t) return void i.Role.AddMaterialHandle(e)
@@ -69,15 +69,15 @@ class WuWaGoGameModeBase
         this.Jze = t =>
         {
             var e = this.AllRoleControllers.get(t);
-            if (e && (!this.Frv || e.Role.IsMonster)) return e.Role.IsMonster ? this.DeactivatedDeadRoleControllers.has(e) ? void 0 : (this.nW0(e), void this.DeactivatedDeadRoleControllers.add(e)) : void(this.IsDamageBatchActive() ? this.Aiy = t : this.Uiy(e.Role))
+            if (e && (!this.Xsv || e.Role.IsMonster)) return e.Role.IsMonster ? this.DeactivatedDeadRoleControllers.has(e) ? void 0 : (this.bW0(e), void this.DeactivatedDeadRoleControllers.add(e)) : void(this.IsDamageBatchActive() ? this.$Ty = t : this.WTy(e.Role))
         };
-        this.Diy = (t, e) =>
+        this.KTy = (t, e) =>
         {
-            t ? this.Piy.set(e, (this.Piy.get(e) ?? 0) + 1) : void 0 === (t = this.Piy.get(e)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "收到未开始的批处理伤害机关结束事件", ["reason", e]) : (t <= 1 ? this.Piy.delete(e) : this.Piy.set(e, t - 1); this.IsDamageBatchActive() || this.xiy())
+            t ? this.jTy.set(e, (this.jTy.get(e) ?? 0) + 1) : void 0 === (t = this.jTy.get(e)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "收到未开始的批处理伤害机关结束事件", ["reason", e]) : (t <= 1 ? this.jTy.delete(e) : this.jTy.set(e, t - 1); this.IsDamageBatchActive() || this.QTy())
         };
         this.jB0 = (t, e) =>
         {
-            "WuWaGoPopupView" === t && this.lev()
+            "WuWaGoPopupView" === t && this.Oiv()
         }
     }
     get RuntimeGameData()
@@ -90,11 +90,11 @@ class WuWaGoGameModeBase
     }
     get IsCinematicPlaying()
     {
-        return this.Frv
+        return this.Xsv
     }
     get IsDeathSequenceActive()
     {
-        return this.bfv
+        return this.Kyv
     }
     async Start(t)
     {
@@ -109,9 +109,9 @@ class WuWaGoGameModeBase
         });
         this.LZs();
         this.is0(t);
-        this.tv0(t), t.UnlockAllEntities(), await this.jSy(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.dbv();
-        this.Nrv();
-        this.LW0();
+        this.tv0(t), t.UnlockAllEntities(), await this.RvS(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.L2v();
+        this.Ysv();
+        this.zW0();
         this.OnStart()
     }
     End()
@@ -120,13 +120,13 @@ class WuWaGoGameModeBase
         try
         {
             UiManager_1.UiManager.CloseView("WuWaGoView");
-            this.$Sy();
+            this.LvS();
             this.DZs();
-            this.lev();
-            this.bfv = !1;
-            this.Piy.clear();
-            this.Aiy = void 0;
-            this.sW0();
+            this.Oiv();
+            this.Kyv = !1;
+            this.jTy.clear();
+            this.$Ty = void 0;
+            this.PW0();
             for (var [, t] of this.AllRoleControllers) t.Destroy();
             this.AllRoleControllers.clear();
             for (var [, e] of this.AllEntityControllers) e.Destroy();
@@ -151,64 +151,64 @@ class WuWaGoGameModeBase
         this.RollbackManager?.TickYield();
         this.RollbackManager?.IsRestoring || (this.OnTick(t); this.TL0(t))
     }
-    async jSy()
+    async RvS()
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel;
         e = (t.IsTeamReady || (e = t.LoadTeamPromise?.Promise) && await Promise.race([e.catch(() =>
         {}), TimerSystem_1.TimerSystem.Wait(DISABLE_ENTITY_WAIT_TIMEOUT_MS)]); t.GetCurrentEntity?.Entity);
-        e && (this.HSy = e; this.OQe = e.Disable(WUWAGO))
+        e && (this.TvS = e; this.OQe = e.Disable(WUWAGO))
     }
-    $Sy()
+    LvS()
     {
-        this.HSy && (this.HSy.Enable(this.OQe, WUWAGO); this.HSy = void 0; this.OQe = 0)
+        this.TvS && (this.TvS.Enable(this.OQe, WUWAGO); this.TvS = void 0; this.OQe = 0)
     }
     OnTick(t)
     {}
     LZs()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.Diy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Pfv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.KTy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Qyv)
     }
     DZs()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.Diy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Pfv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.KTy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Qyv)
     }
     IsDamageBatchActive()
     {
-        return 0 < this.Piy.size
+        return 0 < this.jTy.size
     }
-    xiy()
+    QTy()
     {
-        var t = this.Aiy;
-        void 0 !== t && (this.Aiy = void 0; t = this.AllRoleControllers.get(t)) && !t.Role.IsMonster && t.Role.IsDead && this.Uiy(t.Role)
+        var t = this.$Ty;
+        void 0 !== t && (this.$Ty = void 0; t = this.AllRoleControllers.get(t)) && !t.Role.IsMonster && t.Role.IsDead && this.WTy(t.Role)
     }
-    Uiy(t)
+    WTy(t)
     {
-        this.bfv || (t.DeathCount++; this.LW0(); this.RollbackManager.FlushPendingPlayerActionTracking(); this.bfv = !0; this.Afv().finally(() =>
+        this.Kyv || (t.DeathCount++; this.zW0(); this.RollbackManager.FlushPendingPlayerActionTracking(); this.Kyv = !0; this.Xyv().finally(() =>
         {
-            this.bfv = !1
+            this.Kyv = !1
         }))
     }
-    async Afv()
+    async Xyv()
     {
         var t = new CustomPromise_1.CustomPromise;
-        this.aev = t, UiManager_1.UiManager.OpenView("WuWaGoPopupView");
+        this.Giv = t, UiManager_1.UiManager.OpenView("WuWaGoPopupView");
         this.RollbackManager && await this.RollbackManager.RollbackToLastStepAsync(), await t.Promise
     }
-    lev()
+    Oiv()
     {
-        this.aev && (this.aev.SetResult(void 0); this.aev = void 0)
+        this.Giv && (this.Giv.SetResult(void 0); this.Giv = void 0)
     }
-    nW0(t)
+    bW0(t)
     {
         this.RoundManager.RemoveController(t);
         this.IL0.delete(t), t.Role.SetStandGrid(void 0), t.Role.SetHiddenInGame(!0)
     }
-    sW0()
+    PW0()
     {
-        for (const t of this.DeactivatedDeadRoleControllers) this.aW0(t);
+        for (const t of this.DeactivatedDeadRoleControllers) this.AW0(t);
         this.DeactivatedDeadRoleControllers.clear()
     }
-    aW0(t)
+    AW0(t)
     {
         var e = t.Role;
         this.AllRoleControllers.delete(e.Id);
@@ -222,7 +222,7 @@ class WuWaGoGameModeBase
             var t;
             i.Role.IsDead || (t = this.rv0(i.Role.Type); this.RoundManager.RegisterUnit(t, i); this.RL0(i), i.Role.SetHiddenInGame(!1); this.DeactivatedDeadRoleControllers.delete(i))
         }
-        for (var [, e] of this.AllRoleControllers) !e.Role.IsMonster || this.DeactivatedDeadRoleControllers.has(e) || e.Role.IsDead && (this.nW0(e); this.DeactivatedDeadRoleControllers.add(e))
+        for (var [, e] of this.AllRoleControllers) !e.Role.IsMonster || this.DeactivatedDeadRoleControllers.has(e) || e.Role.IsDead && (this.bW0(e); this.DeactivatedDeadRoleControllers.add(e))
     }
     NotifyAllControllersRollbackRestore()
     {
@@ -235,15 +235,15 @@ class WuWaGoGameModeBase
     }
     async PlayPlayTipCinematicAsync()
     {
-        if (!this.Frv)
+        if (!this.Xsv)
         {
-            var e = this.Orv?.HintSteps;
+            var e = this.Qsv?.HintSteps;
             if (e && 0 !== e.length)
             {
-                const r = this.xEv();
+                const r = this.uPv();
                 if (r)
                 {
-                    this.Hrv(!0);
+                    this.Jsv(!0);
                     this.GameData.TipCount++;
                     var t = RollbackManager_1.RollbackManager.CaptureAllUnits(this.GameData);
                     try
@@ -253,7 +253,7 @@ class WuWaGoGameModeBase
                         let t = Promise.resolve();
                         const o = async (t, e) =>
                         {
-                            this.qWv || (await t(); this.qWv) || e && await this.RoundManager.RunResolutionPhaseAsync()
+                            this.Rdy || (await t(); this.Rdy) || e && await this.RoundManager.RunResolutionPhaseAsync()
                         };
                         for (const s of e)
                             if (s.Type === IComponent_1.EWuWaGoHintStepType.Move)
@@ -270,7 +270,7 @@ class WuWaGoGameModeBase
                     finally
                     {
                         await this.RollbackManager.RestoreCapturesAsync(t);
-                        this.Hrv(!1)
+                        this.Jsv(!1)
                     }
                 }
             }
@@ -278,7 +278,7 @@ class WuWaGoGameModeBase
     }
     RequestInterruptPlayTipCinematic()
     {
-        this.Frv && (this.qWv = !0)
+        this.Xsv && (this.Rdy = !0)
     }
     async RollbackToLastStepAsync()
     {
@@ -291,7 +291,7 @@ class WuWaGoGameModeBase
     NotifyArrivedSavePoint(t)
     {
         var e;
-        this.Frv || (e = this.GameData.GetGameplayEntityByPbDataId(t.EntityPbDataId); this.Orv = e instanceof WuWaGoTraversalGridEntity_1.WuWaGoTraversalGridEntity ? e : void 0; t.EntityType === IComponent_1.EWuWaGoEntityType.SaveGrid && (this.RollbackManager.ResetForSavePoint(); this.sW0()); this.LW0())
+        this.Xsv || (e = this.GameData.GetGameplayEntityByPbDataId(t.EntityPbDataId); this.Qsv = e instanceof WuWaGoTraversalGridEntity_1.WuWaGoTraversalGridEntity ? e : void 0; t.EntityType === IComponent_1.EWuWaGoEntityType.SaveGrid && (this.RollbackManager.ResetForSavePoint(); this.PW0()); this.zW0())
     }
     IsRollbackAvailable()
     {
@@ -332,28 +332,28 @@ class WuWaGoGameModeBase
     }
     SetMainControlInputAccepting(t)
     {
-        this.xEv()?.SetInputAcceptingFromExternal(t)
+        this.uPv()?.SetInputAcceptingFromExternal(t)
     }
-    LW0()
+    zW0()
     {
-        var t = this.UW0();
-        t !== this.dW0 && (this.dW0 = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable, t))
+        var t = this.iK0();
+        t !== this.GW0 && (this.GW0 = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable, t))
     }
-    UW0()
+    iK0()
     {
         var t;
-        return !this.Frv && !((this.GameData.MainControlRole?.DeathCount ?? 0) < (WuWaGoGlobal_1.WuWaGoGlobal.Setting?.TipButtonShowDeadCount ?? 0) || !(t = this.Orv?.HintSteps)) && 0 < t.length
+        return !this.Xsv && !((this.GameData.MainControlRole?.DeathCount ?? 0) < (WuWaGoGlobal_1.WuWaGoGlobal.Setting?.TipButtonShowDeadCount ?? 0) || !(t = this.Qsv?.HintSteps)) && 0 < t.length
     }
-    Hrv(t)
+    Jsv(t)
     {
-        this.Frv !== t && ((this.Frv = t) && (this.qWv = !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged, t); this.LW0())
+        this.Xsv !== t && ((this.Xsv = t) && (this.Rdy = !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged, t); this.zW0())
     }
-    Nrv()
+    Ysv()
     {
         for (const t of this.GameData.GetGameplayEntitiesByType(IComponent_1.EWuWaGoEntityType.StartGrid))
-            if (t instanceof WuWaGoTraversalGridEntity_1.WuWaGoTraversalGridEntity) return this.Orv = t, void this.RollbackManager.CaptureSavePointSnapshot()
+            if (t instanceof WuWaGoTraversalGridEntity_1.WuWaGoTraversalGridEntity) return this.Qsv = t, void this.RollbackManager.CaptureSavePointSnapshot()
     }
-    xEv()
+    uPv()
     {
         for (var [, t] of this.AllRoleControllers)
             if (t instanceof MainControlRoleController_1.MainControlRoleController) return t
@@ -387,11 +387,11 @@ class WuWaGoGameModeBase
             for (var [, e] of this.AllRoleControllers)
                 if (e instanceof WuWaGoMonsterControllerBase_1.WuWaGoMonsterControllerBase)
                 {
-                    if (this.plv()) return;
-                    if (await e.ExecutePostMovableFloorAttackJudgement(); this.plv()) return
+                    if (this.Dcv()) return;
+                    if (await e.ExecutePostMovableFloorAttackJudgement(); this.Dcv()) return
                 }
     }
-    plv()
+    Dcv()
     {
         var t = this.GameData.MainControlRole;
         return !(t && !t.IsDead) || (this.GameData.GetGridById(t.StandGridId)?.IsEndPoint ?? !1)
@@ -529,7 +529,7 @@ class WuWaGoGameModeBase
             })
         })])
     }
-    async dbv()
+    async L2v()
     {
         const e = WuWaGoGlobal_1.WuWaGoGlobal.Setting;
         e && await Promise.all(this.GameData.AllRoles.map(async t => t.ApplyPetrifyMaterial(e)))

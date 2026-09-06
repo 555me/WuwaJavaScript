@@ -74,8 +74,8 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
         this.NfC = [];
         this.N_C = new Map;
         this.IsRequestedRecommendLineUp = !1;
-        this.yhv = new Map;
-        this.Shv = new Map
+        this.vuv = new Map;
+        this.yuv = new Map
     }
     PhraseEx(e)
     {
@@ -542,14 +542,14 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     {
         return this.N_C.get(e)?.get(t) ?? []
     }
-    Mhv(e)
+    Suv(e)
     {
-        var t = this.Shv.get(e);
-        return t || ((t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigListByGroupId(e)) && 0 !== t.length ? (t = [...t].sort((e, t) => e.Target - t.Target); this.Shv.set(e, t), t) : [])
+        var t = this.yuv.get(e);
+        return t || ((t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigListByGroupId(e)) && 0 !== t.length ? (t = [...t].sort((e, t) => e.Target - t.Target); this.yuv.set(e, t), t) : [])
     }
-    Ehv(e, t, r, i, s)
+    Muv(e, t, r, i, s)
     {
-        var n = this.Mhv(e);
+        var n = this.Suv(e);
         let a = 0;
         o = 0;
         h = 0;
@@ -586,14 +586,14 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     {
         var e, r;
         i = new Map;
-        for ([e, r] of this.yhv) i.set(e, r.CurrentMedalId);
-        if (this.yhv.clear(), t)
+        for ([e, r] of this.vuv) i.set(e, r.CurrentMedalId);
+        if (this.vuv.clear(), t)
         {
             let e = !1;
             for (const a of t)
             {
-                var s = this.Ehv(a.cov, a.UHn, a.bN_, a.nvs, MathUtils_1.MathUtils.LongToNumber(a.i4m));
-                n = (this.yhv.set(s.GroupId, s), i.get(s.GroupId) ?? 0);
+                var s = this.Muv(a.Sav, a.UHn, a.bN_, a.nvs, MathUtils_1.MathUtils.LongToNumber(a.i4m));
+                n = (this.vuv.set(s.GroupId, s), i.get(s.GroupId) ?? 0);
                 s.CurrentMedalId > n && (e = !0)
             }
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
@@ -601,12 +601,12 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     }
     GetMedalGroupData(e)
     {
-        var t = this.yhv.get(e);
-        return t || (0 !== (t = this.Mhv(e)).length ? (t = t[0]; this.Ehv(e, t.SeasonId, t.CycleId, 0, 0)) : void 0)
+        var t = this.vuv.get(e);
+        return t || (0 !== (t = this.Suv(e)).length ? (t = t[0]; this.Muv(e, t.SeasonId, t.CycleId, 0, 0)) : void 0)
     }
     GetAllMedalGroupData()
     {
-        return Array.from(this.yhv.values())
+        return Array.from(this.vuv.values())
     }
 }
 exports.WheelTowerData = WheelTowerData;

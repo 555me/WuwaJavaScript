@@ -28,10 +28,10 @@ class LevelEventClientPlayFlow extends LevelGeneralBase_1.LevelEventBase
             if (ConfigManager_1.ConfigManager.FlowConfig.GetFlowIsClientFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId)) switch (t.Type)
             {
                 case 5:
-                    t.IsClientTrigger ? this.xsy(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "非客户端触发器触发了客户端剧情(不播放)，请检查配置", ["Params", e], ["Context", t]); this.FinishExecute(!0));
+                    t.IsClientTrigger ? this.vAy(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "非客户端触发器触发了客户端剧情(不播放)，请检查配置", ["Params", e], ["Context", t]); this.FinishExecute(!0));
                     break;
                 case 1:
-                    this.xsy(t);
+                    this.vAy(t);
                     break;
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "ClientPlayFlow 没有支持的类型 " + t.Type, ["Params", e], ["Context", t]);
@@ -41,7 +41,7 @@ class LevelEventClientPlayFlow extends LevelGeneralBase_1.LevelEventBase
         this.FinishExecute(!0);
         else this.FinishExecute(!0)
     }
-    xsy(e)
+    vAy(e)
     {
         this.IsAsync ? (FlowController_1.FlowController.StartFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId, e); this.FinishExecute(!0)) : (this.SXd = FlowController_1.FlowController.StartFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId, e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe))
     }

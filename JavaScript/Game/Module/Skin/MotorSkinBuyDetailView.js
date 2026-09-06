@@ -150,7 +150,7 @@ this.V7f]]
             TotalTopUpDefine_1.TotalTopUpUtil.Debug("检查主奖励道具", ["ItemId", h[0].ItemId]);
             var r = h[0].ItemId;
             n = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r);
-            27 === n ? i = r : 25 === n ? e = r : 21 === n ? o.push(r) : 26 === n && s.push(r)
+            29 === n ? i = r : 27 === n ? e = r : 21 === n ? o.push(r) : 28 === n && s.push(r)
         }
         i ? MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(i) : (t = {
             FrameId: e,

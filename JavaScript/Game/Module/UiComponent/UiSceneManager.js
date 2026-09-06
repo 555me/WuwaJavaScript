@@ -41,7 +41,7 @@ class UiSceneManager
         GlobalData_1.GlobalData.SetUiState(0);
         UiSceneManager.CurUiSceneId = "", EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetModuleAfterResetToBattleView, UiSceneManager.fWi)
     }
-    static ZAv(e)
+    static vNv(e)
     {
         var a = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld());
         n = ConfigManager_1.ConfigManager.UiViewConfig.GetSceneConfig(e);
@@ -54,13 +54,13 @@ class UiSceneManager
             a.CurrentShowScenePath = UiSceneManager.GlobalGiMainScene, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 87, "当前应用到GlobalGI的场景路径", ["sceneId", e], ["GlobalGiMainScene", UiSceneManager.GlobalGiMainScene])
         }
     }
-    static eUv()
+    static yNv()
     {
         var e = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld());
         a = RenderModuleController_1.RenderModuleController.GetKuroUiSceneLoadOffset();
         for (const n of UiSceneManager.CurUiScenePathSet) e.PreloadUiScene(n, a.op_ToVector())
     }
-    static tUv()
+    static SNv()
     {
         var e = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld());
         for (const a of UiSceneManager.CurUiScenePathSet)
@@ -71,7 +71,7 @@ class UiSceneManager
             } e.EndUiSceneRendering(), UiSceneManager.CurUiScenePathSet.clear();
         UiSceneManager.GlobalGiMainScene = ""
     }
-    static iUv()
+    static MNv()
     {
         var e = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld());
         for (const a of UiSceneManager.CurUiScenePathSet)
@@ -81,27 +81,27 @@ class UiSceneManager
                 break
             } e.StartUiSceneRendering()
     }
-    static rUv(e)
+    static ENv(e)
     {
         return !!GlobalData_1.GlobalData.World && !(GlobalData_1.GlobalData.IsUiSceneLoading || 0 === ConfigManager_1.ConfigManager.UiViewConfig.GetScenePathList(e).length && (Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 87, "检查ui场景id配置，场景列表不存在", ["sceneId", e]), 1))
     }
-    static oUv(e)
+    static INv(e)
     {
         var e = ConfigManager_1.ConfigManager.UiViewConfig.GetSceneConfig(e);
         void 0 !== e && (e = new UE.VectorDouble(e.WorldOffset.X, e.WorldOffset.Y, e.WorldOffset.Z), RenderModuleController_1.RenderModuleController.SetKuroUiSceneLoadOffset(e))
     }
-    static RSy(e)
+    static WdS(e)
     {
-        return !!UiSceneManager.LSy.has(e) && (void 0 === UiSceneManager.wSy && (UiSceneManager.wSy = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.clv.enable")), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.clv.enable 0"), !0)
+        return !!UiSceneManager.KdS.has(e) && (void 0 === UiSceneManager.QdS && (UiSceneManager.QdS = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.clv.enable")), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.clv.enable 0"), !0)
     }
-    static bSy()
+    static XdS()
     {
-        void 0 !== UiSceneManager.wSy && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.clv.enable " + UiSceneManager.wSy); UiSceneManager.wSy = void 0)
+        void 0 !== UiSceneManager.QdS && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.clv.enable " + UiSceneManager.QdS); UiSceneManager.QdS = void 0)
     }
     static OpenUiScene(e, a)
     {
         var n, r;
-        return !!UiSceneManager.rUv(e) && (UiSceneManager.CurUiSceneId === e ? a?.() : (n = UiSceneManager.RSy(e); this.oUv(e); r = RenderModuleController_1.RenderModuleController.GetKuroUiSceneLoadOffset(), UiSceneManager.ZAv(e), n || UiSceneManager.bSy(), UiSceneManager.eUv(), UiSceneManager.fry(); UiSceneManager.CurUiSceneId = e, RenderModuleController_1.RenderModuleController.UiSceneOffsetTransform.SetLocation(r); RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset = r; RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !0; this.LoadSuccessFunction = a, GlobalData_1.GlobalData.SetUiState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneStartLoad)), !0)
+        return !!UiSceneManager.ENv(e) && (UiSceneManager.CurUiSceneId === e ? a?.() : (n = UiSceneManager.WdS(e); this.INv(e); r = RenderModuleController_1.RenderModuleController.GetKuroUiSceneLoadOffset(), UiSceneManager.vNv(e), n || UiSceneManager.XdS(), UiSceneManager.yNv(), UiSceneManager.ewy(); UiSceneManager.CurUiSceneId = e, RenderModuleController_1.RenderModuleController.UiSceneOffsetTransform.SetLocation(r); RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset = r; RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !0; this.LoadSuccessFunction = a, GlobalData_1.GlobalData.SetUiState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneStartLoad)), !0)
     }
     static SwitchUiScene(e, a)
     {
@@ -144,25 +144,25 @@ class UiSceneManager
     {
         UiSceneManager.gxo()
     }
-    static nUv()
+    static TNv()
     {
         this.gxo()
     }
     static gxo()
     {
-        StringUtils_1.StringUtils.IsEmpty(UiSceneManager.CurUiSceneId) || (UiSceneManager.CurUiSceneId = "", GlobalData_1.GlobalData.World && (UiSceneManager.Cry(); RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !1; RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1, UiSceneManager.tUv(), UiSceneManager.bSy(), GlobalData_1.GlobalData.SetUiState(0)); this.SwitchUiSceneFunction && (this.SwitchUiSceneFunction(!1); this.SwitchUiSceneFunction = void 0); this.LoadSuccessFunction = void 0, Info_1.Info.IsPcOrGamepadPlatform()) || (GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOBILERESOLUTION), UE.LGUIBPLibrary.FreeUnusedResourcesInRenderTargetPool(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "退出UI场景时，还原r.ScreenPercentage为初始值，并调用FreeUnusedResourcesInRenderTargetPool清理RT"))
+        StringUtils_1.StringUtils.IsEmpty(UiSceneManager.CurUiSceneId) || (UiSceneManager.CurUiSceneId = "", GlobalData_1.GlobalData.World && (UiSceneManager.twy(); RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !1; RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1, UiSceneManager.SNv(), UiSceneManager.XdS(), GlobalData_1.GlobalData.SetUiState(0)); this.SwitchUiSceneFunction && (this.SwitchUiSceneFunction(!1); this.SwitchUiSceneFunction = void 0); this.LoadSuccessFunction = void 0, Info_1.Info.IsPcOrGamepadPlatform()) || (GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOBILERESOLUTION), UE.LGUIBPLibrary.FreeUnusedResourcesInRenderTargetPool(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "退出UI场景时，还原r.ScreenPercentage为初始值，并调用FreeUnusedResourcesInRenderTargetPool清理RT"))
     }
     static Tick()
     {
         var e;
-        GlobalData_1.GlobalData.IsUiSceneLoading && (0 === (e = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld()).GetAllUiSceneLoadingState()) || 1 === e ? GlobalData_1.GlobalData.SetUiState(1) : 2 !== e || RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering ? 3 === e ? (GlobalData_1.GlobalData.SetUiState(2); this.LoadSuccessFunction?.(), Info_1.Info.IsPcOrGamepadPlatform() || (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.Sharpness 1.0"), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformLowest() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 80") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 100"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "进入UI场景时，将r.ScreenPercentage设置为100")), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLoaded); RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1) : GlobalData_1.GlobalData.SetUiState(1) : (UiSceneManager.iUv(); RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !0, GlobalData_1.GlobalData.SetUiState(1)))
+        GlobalData_1.GlobalData.IsUiSceneLoading && (0 === (e = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld()).GetAllUiSceneLoadingState()) || 1 === e ? GlobalData_1.GlobalData.SetUiState(1) : 2 !== e || RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering ? 3 === e ? (GlobalData_1.GlobalData.SetUiState(2); this.LoadSuccessFunction?.(), Info_1.Info.IsPcOrGamepadPlatform() || (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.Sharpness 1.0"), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformLowest() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 80") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 100"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "进入UI场景时，将r.ScreenPercentage设置为100")), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLoaded); RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1) : GlobalData_1.GlobalData.SetUiState(1) : (UiSceneManager.MNv(); RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !0, GlobalData_1.GlobalData.SetUiState(1)))
     }
-    static fry()
+    static ewy()
     {
         var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
         e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !0, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !1), e.GlobalPostProcessVolume) && (e.GlobalPostProcessVolume.bIsUISceneRendering = !0)
     }
-    static Cry()
+    static twy()
     {
         var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
         e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !1, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !0), e.GlobalPostProcessVolume) && (e.GlobalPostProcessVolume.bIsUISceneRendering = !1)
@@ -327,6 +327,14 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
             if (n.Model.CheckGetComponent(14).Position === a) return n
         }
     }
+    static SetRoleFormationActorsVisibleExcept(e, a)
+    {
+        for (const r of this.QpC)
+        {
+            var n = r.Model?.CheckGetComponent(14)?.Position === e || a;
+            r.Model && UiModelUtil_1.UiModelUtil.SetVisible(r.Model, n)
+        }
+    }
     static XpC()
     {
         for (const a of this.QpC)
@@ -461,7 +469,7 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
     }
     static InitAdamSmasherSkeletalHandle()
     {
-        void 0 !== UiSceneManager.zt0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 100, "[AdamSmasherSkeletalHandle]重复初始化") : UiSceneManager.zt0 = UiSceneManager.fxo(25)
+        void 0 !== UiSceneManager.zt0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 101, "[AdamSmasherSkeletalHandle]重复初始化") : UiSceneManager.zt0 = UiSceneManager.fxo(25)
     }
     static HasAdamSmasherSkeletalHandle()
     {
@@ -471,7 +479,7 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
     {
         var e = UiSceneManager.zt0;
         if (e) return e;
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 100, "[AdamSmasherSkeletalHandle]未初始化")
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 101, "[AdamSmasherSkeletalHandle]未初始化")
     }
     static DestroyAdamSmasherSkeletalHandle()
     {
@@ -562,6 +570,12 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
         var n = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BP_UIShowRoom"), 1);
         n ? (e = (0, puerts_1.$ref)(e), n.AddShowActor(e, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "当前场景找不到反射地板蓝图类BP_UIShowRoom")
     }
+    static SetUiShowRoomFloorReflection(e)
+    {
+        var a;
+        n = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BP_UIShowRoom"), 1);
+        n ? (a = n.PlanarReflection; n = n.FloorMesh, a && n && (e ? a.ClearHiddenComponents() : a.HideComponent(n))) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 110, "当前场景找不到反射地板蓝图类BP_UIShowRoom")
+    }
     static async LoadScene(e, a)
     {
         UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !0, 10), RenderUtil_1.RenderUtil.BeginPSOSyncMode(), await ControllerHolder_1.ControllerHolder.WorldController.StartWorldOriginInUiMode();
@@ -572,11 +586,11 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
             this.Ixo(), a();
             n.SetResult(void 0)
         }) || (a(); n.SetResult(void 0)), await n.Promise, UiSceneManager.exg(), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !0, 10);
-        UiSceneManager.Npy = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.EnableKuroTranslucentPrePassStencilFixed"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilFixed 1"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInLoadScene)
+        UiSceneManager.ntS = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.EnableKuroTranslucentPrePassStencilFixed"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilFixed 1"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInLoadScene)
     }
     static async ExitScene()
     {
-        await ControllerHolder_1.ControllerHolder.WorldController.EndWorldOriginInUiMode(), RenderModuleController_1.RenderModuleController.ResetKuroUiSceneLoadOffset(), UiSceneManager.txg(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilFixed " + UiSceneManager.Npy), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!1, !1), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !1, 10), RenderUtil_1.RenderUtil.EndPSOSyncMode(), UiSceneManager.CloseUiScene(), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInExitScene)
+        await ControllerHolder_1.ControllerHolder.WorldController.EndWorldOriginInUiMode(), RenderModuleController_1.RenderModuleController.ResetKuroUiSceneLoadOffset(), UiSceneManager.txg(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilFixed " + UiSceneManager.ntS), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!1, !1), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !1, 10), RenderUtil_1.RenderUtil.EndPSOSyncMode(), UiSceneManager.CloseUiScene(), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInExitScene)
     }
     static exg()
     {
@@ -631,8 +645,8 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
     {
         SkeletalObserverManager_1.SkeletalObserverManager.ClearAllSkeletalObserver(), UiSceneRoleActorManager_1.UiSceneRoleActorManager.ClearAllUiSceneRoleActor(), UiSceneDangoActorManager_1.UiSceneDangoActorManager.ClearAllUiSceneDangoActor(), DangoAbyssActorManager_1.DangoAbyssActorManager.ClearAllDangoSkeletalObserverHandle(), UiSceneManager.DestroyGachaItemObserver(), UiSceneManager.DestroyHandBookObserver(), UiSceneManager.DestroyHandBookVision(), UiSceneManager.DestroyPhantomObserver(), UiSceneManager.DestroyAllRoleSystemRoleActor(), UiSceneManager.XpC(), UiSceneManager.DestroyAllWeaponObserver(), UiSceneManager.DestroyAllWeaponScabbardObserver(), UiSceneManager.DestroyHuluObserver()
     }
-}(exports.UiSceneManager = UiSceneManager).LSy = new Set(["Instance_ChouKa_01", "UL_UIMap_ChallengeUI", "UL_UIMap_Bosslevel", "UL_UIMap_DaoGuanUI", "UL_UIMap_HologramUI"]);
-UiSceneManager.wSy = void 0;
+}(exports.UiSceneManager = UiSceneManager).KdS = new Set(["Instance_ChouKa_01", "UL_UIMap_ChallengeUI", "UL_UIMap_Bosslevel", "UL_UIMap_DaoGuanUI", "UL_UIMap_HologramUI"]);
+UiSceneManager.QdS = void 0;
 UiSceneManager.CurUiSceneId = "";
 UiSceneManager.CurUiScenePathSet = new Set;
 UiSceneManager.GlobalGiMainScene = "";
@@ -640,7 +654,7 @@ UiSceneManager.LoadSuccessFunction = void 0;
 UiSceneManager.SwitchUiSceneFunction = void 0;
 UiSceneManager.fWi = () =>
 {
-    UiSceneManager.nUv()
+    UiSceneManager.TNv()
 };
 UiSceneManager.pxo = new Stack_1.Stack;
 UiSceneManager.vxo = new Stack_1.Stack;
@@ -664,7 +678,7 @@ UiSceneManager.PBa = Vector_1.Vector.Create();
 UiSceneManager.AYe = new UE.Vector2D;
 UiSceneManager.Jkc = void 0;
 UiSceneManager.HWm = void 0;
-UiSceneManager.Npy = 0;
+UiSceneManager.ntS = 0;
 UiSceneManager.jwg = 0;
 UiSceneManager.Txo = 0;
 UiSceneManager.Lxo = 0;

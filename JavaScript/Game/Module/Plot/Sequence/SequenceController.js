@@ -26,6 +26,7 @@ SequenceAssistant_1 = require("./Assistant/SequenceAssistant");
 UiAssistant_1 = require("./Assistant/UiAssistant");
 SeqNpcPerformStateManager_1 = require("./NpcPerformState/SeqNpcPerformStateManager");
 SequenceDefine_1 = require("./SequenceDefine");
+SequenceModel_1 = require("./SequenceModel");
 DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S = 10;
 class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase
     {
@@ -40,7 +41,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
         }
         static OnTick(t)
         {
-            0 < this.jio.DisableMotionBlurFrame && (this.jio.DisableMotionBlurFrame--; 0 === this.jio.DisableMotionBlurFrame) && this.Wio.SetMotionBlurState(!0), 0 < this.jio.BeginSwitchFrame && (this.jio.BeginSwitchFrame--; 0 === this.jio.BeginSwitchFrame) && (this.Kio ? (this.Kio.EndSwitchPose(), ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(this.jio.Config?.Path)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "SwitchPose 失败!"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 39, "SwitchPose 结束");
+            this.jio.PlayOptions && this.Yio.UpdateFollowSequencePlayerCameraAnchor(), 0 < this.jio.DisableMotionBlurFrame && (this.jio.DisableMotionBlurFrame--; 0 === this.jio.DisableMotionBlurFrame) && this.Wio.SetMotionBlurState(!0), 0 < this.jio.BeginSwitchFrame && (this.jio.BeginSwitchFrame--; 0 === this.jio.BeginSwitchFrame) && (this.Kio ? (this.Kio.EndSwitchPose(), ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(this.jio.Config?.Path)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "SwitchPose 失败!"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 39, "SwitchPose 结束");
             this.FlushDialogueState();
             this.Xio && this.CheckSeqStreamingData()
         }
@@ -82,9 +83,9 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             return this.Assistants.get(6)
         }
-        static Play(t, e, s; i = !0; r = !0; o = !1; a = 1; n = !1; h = !1)
+        static Play(t, e, i; s = !1)
         {
-            this.jio.IsPlaying ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("重复播放剧情Sequence，当前一次只能播放一段"), s(!1)) : t ? (e && 0 < e.length ? this.Kio.PreLoadMouthAssetName = e : this.Kio.PreLoadMouthAssetName.length = 0; this.jio.Config = t; this.jio.IsViewTargetControl = i; this.jio.IsSubtitleUiUse = r; this.jio.IsWaitRenderData = o; this.jio.PlayRate = a; this.jio.IsSeamless = n; this.jio.IsControlEntity = h; this.jio.FinishCallback = s, t.SeqBlendAnim && ControllerHolder_1.ControllerHolder.PlotBlendController.SetupInfo(t.SeqBlendAnim, t.Path); this.un(t =>
+            this.jio.IsPlaying ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("重复播放剧情Sequence，当前一次只能播放一段"), i(!1)) : t ? (e && 0 < e.length ? this.Kio.PreLoadMouthAssetName = e : this.Kio.PreLoadMouthAssetName.length = 0; this.jio.Config = t; e = ModelManager_1.ModelManager.PlotModel.PlotConfig; this.jio.PlayOptions = new SequenceModel_1.SequencePlayOptions(e.CameraMode, e.EntityControlOptions, !0, !0 === ControllerHolder_1.ControllerHolder.FlowController.GetCurrentContext()?.IsWaitRenderData, 1); this.jio.IsSeamless = s; this.jio.FinishCallback = i, t.SeqBlendAnim && ControllerHolder_1.ControllerHolder.PlotBlendController.SetupInfo(t.SeqBlendAnim, t.Path); this.un(t =>
             {
                 this.jio.IsEnding || (t ? this.Zio(t =>
                 {
@@ -96,7 +97,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
                         }) : (this.ioo(); this.Bto(!1)))
                     }) : (this.ioo(); this.Bto(!1)))
                 }) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("资源加载失败，不播放Sequence"); this.ioo(); this.Bto(!1)))
-            })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("播放剧情Sequence配置为空"), s(!1))
+            })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("播放剧情Sequence配置为空"), i(!1))
         }
         static LoadData(t, e)
         {
@@ -116,55 +117,55 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
             {
                 this.jio.State = 1;
                 var t = this.zio.LoadPromise();
-                s = this.Kio.BeginLoadMouthAssetPromise();
-                const i = new CustomPromise_1.CustomPromise;
+                i = this.Kio.BeginLoadMouthAssetPromise();
+                const s = new CustomPromise_1.CustomPromise;
                 r = new CustomPromise_1.CustomPromise;
                 o = new CustomPromise_1.CustomPromise;
-                this.iW0 = o;
+                this.RW0 = o;
                 this.Qio.Load(t =>
                 {
-                    t ? (this.zio.PreloadUi(r); this.rW0(o); this.Kio.Load(t =>
+                    t ? (this.zio.PreloadUi(r); this.LW0(o); this.Kio.Load(t =>
                     {
                         t ? this.$io.Load(t =>
                         {
-                            t ? this.jio.IsWaitRenderData ? (this.Xio = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：开始检查完成"); this.CheckSeqStreamingData()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：不检查完成"); this.CheckSeqStreamingData(); i.SetResult(!0)) : i.SetResult(!1)
-                        }) : i.SetResult(!1)
-                    })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("Sequence加载失败"); i.SetResult(!1); r.SetResult(!1); o.SetResult(!1))
-                }), Promise.all([t, s, i.Promise, r.Promise, o.Promise]).then(t =>
+                            t ? this.jio.IsWaitRenderData ? (this.Xio = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：开始检查完成"); this.CheckSeqStreamingData()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：不检查完成"); this.CheckSeqStreamingData(); s.SetResult(!0)) : s.SetResult(!1)
+                        }) : s.SetResult(!1)
+                    })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("Sequence加载失败"); s.SetResult(!1); r.SetResult(!1); o.SetResult(!1))
+                }), Promise.all([t, i, s.Promise, r.Promise, o.Promise]).then(t =>
                 {
                     t = t[0] && t[1] && t[2] && t[3] && t[4];
-                    this.iW0 === o && (this.iW0 = void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[剧情加载等待] Sequence加载-完成", ["result", t]), e(t)
+                    this.RW0 === o && (this.RW0 = void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[剧情加载等待] Sequence加载-完成", ["result", t]), e(t)
                 })
             }
         }
-        static rW0(e)
+        static LW0(e)
         {
-            var s = this.jio.SequenceData;
-            if (s?.IsForceStreamSceneActor)
+            var i = this.jio.SequenceData;
+            if (i?.IsForceStreamSceneActor)
             {
-                s = s.GeneratedData?.ActorRefs;
-                if (s && 0 !== s.Num())
+                i = i.GeneratedData?.ActorRefs;
+                if (i && 0 !== i.Num())
                 {
-                    const i = UE.KuroSequenceRuntimeFunctionLibrary.RequestActorExternalStreaming(GlobalData_1.GlobalData.World, s);
-                    if (i)
+                    const s = UE.KuroSequenceRuntimeFunctionLibrary.RequestActorExternalStreaming(GlobalData_1.GlobalData.World, i);
+                    if (s)
                     {
-                        this.jio.ForceStreamHandle = i;
-                        s = s.Num();
-                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor-开始", ["count", s]);
+                        this.jio.ForceStreamHandle = s;
+                        i = i.Num();
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor-开始", ["count", i]);
                         let t = void 0;
                         const r = () =>
                         {
-                            i.OnCompleted.Remove(r), t && TimerSystem_1.TimerSystem.Has(t) && TimerSystem_1.TimerSystem.Remove(t), e.IsPending() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor-完成", ["loaded";
-i.GetLoadedCount()], ["requested";
-i.GetRequestedCount()]); e.SetResult(!0))
+                            s.OnCompleted.Remove(r), t && TimerSystem_1.TimerSystem.Has(t) && TimerSystem_1.TimerSystem.Remove(t), e.IsPending() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor-完成", ["loaded";
+s.GetLoadedCount()], ["requested";
+s.GetRequestedCount()]); e.SetResult(!0))
                         };
-                        i.OnCompleted.Add(r), 0 < this.oW0 && (t = TimerSystem_1.TimerSystem.Delay(() =>
+                        s.OnCompleted.Add(r), 0 < this.wW0 && (t = TimerSystem_1.TimerSystem.Delay(() =>
                         {
                             t = void 0, e.IsPending() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[剧情加载等待] 强制流送Actor-超时", ["timeoutMs";
-this.oW0], ["loaded";
-i.GetLoadedCount()], ["requested";
-i.GetRequestedCount()]); e.SetResult(!0))
-                        }; this.oW0))
+this.wW0], ["loaded";
+s.GetLoadedCount()], ["requested";
+s.GetRequestedCount()]); e.SetResult(!0))
+                        }; this.wW0))
                     }
                     else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor跳过：非PartitionedWorld或子系统不可用");
                     e.SetResult(!0)
@@ -173,7 +174,7 @@ i.GetRequestedCount()]); e.SetResult(!0))
             }
             else e.SetResult(!0)
         }
-        static Zio(s)
+        static Zio(i)
         {
             this.jio.State = 2;
             this.Jio.PreAllPlay();
@@ -185,7 +186,7 @@ i.GetRequestedCount()]); e.SetResult(!0))
                 {
                     const e = () =>
                     {
-                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 39, "[SequencePlay] 开始演出"), t ? (this.Wio.PreAllPlay(); this.Yio.PreAllPlay(); this.$io.PreAllPlay(), s(t)) : s(!1)
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 39, "[SequencePlay] 开始演出"), t ? (this.Wio.PreAllPlay(); this.Yio.PreAllPlay(); this.$io.PreAllPlay(), i(t)) : i(!1)
                     };
                     this.jio.ShouldDelayToNextFrame ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "[SequencePlay] 延迟播放"), TimerSystem_1.TimerSystem.Next(() =>
                     {
@@ -238,13 +239,13 @@ i.GetRequestedCount()]); e.SetResult(!0))
                 var t = e * CommonDefine_1.MILLIONSECOND_PER_SECOND;
                 if (0 < t)
                 {
-                    const s = new CustomPromise_1.CustomPromise;
+                    const i = new CustomPromise_1.CustomPromise;
                     t = TimerSystem_1.TimerSystem.Delay(() =>
                     {
                         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 46, "Sequence间等待子关卡切换超时", ["timeoutS", e]);
-                        s.SetResult(void 0)
+                        i.SetResult(void 0)
                     }, t);
-                    await Promise.race([ControllerHolder_1.ControllerHolder.PlotController.CheckSwitchSubLevel(), s.Promise]), t && TimerSystem_1.TimerSystem.Has(t) && TimerSystem_1.TimerSystem.Remove(t)
+                    await Promise.race([ControllerHolder_1.ControllerHolder.PlotController.CheckSwitchSubLevel(), i.Promise]), t && TimerSystem_1.TimerSystem.Has(t) && TimerSystem_1.TimerSystem.Remove(t)
                 }
                 else await ControllerHolder_1.ControllerHolder.PlotController.CheckSwitchSubLevel();
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Sequence间等待子关卡切换完成")
@@ -258,8 +259,8 @@ i.GetRequestedCount()]); e.SetResult(!0))
             this.Jio.AllStop();
             this.zio.AllStop();
             var t = this.Kio.AllStopPromise();
-            s = this.Yio.AllStopPromise();
-            this.Yio.AllStop(), Promise.all([t, s]).then(t =>
+            i = this.Yio.AllStopPromise();
+            this.Yio.AllStop(), Promise.all([t, i]).then(t =>
             {
                 t ? (this.Qio.AllStop(); this.ioo(), e(!0)) : e(!1)
             })
@@ -268,7 +269,7 @@ i.GetRequestedCount()]); e.SetResult(!0))
         {
             if (!this.jio.IsEnding)
             {
-                this.iW0 && (this.iW0.SetResult(!1); this.iW0 = void 0);
+                this.RW0 && (this.RW0.SetResult(!1); this.RW0 = void 0);
                 this.jio.ForceStreamHandle && (this.jio.ForceStreamHandle.Cancel(); this.jio.ForceStreamHandle = void 0);
                 this.jio.State = 5;
                 this.Wio.End();
@@ -280,12 +281,12 @@ i.GetRequestedCount()]); e.SetResult(!0))
                 this.Yio.End();
                 var t = (0, puerts_1.$ref)(UE.NewArray(UE.KuroPostProcessVolume));
                 e = (UE.GameplayStatics.GetAllActorsOfClass(GlobalData_1.GlobalData.World, UE.KuroPostProcessVolume.StaticClass(), t), (0, puerts_1.$unref)(t));
-                s = e.Num();
-                i = new UE.FName("SequencePostProcess");
-                for (let t = 0; t < s; t++)
+                i = e.Num();
+                s = new UE.FName("SequencePostProcess");
+                for (let t = 0; t < i; t++)
                 {
                     var r = e.Get(t);
-                    r.ActorHasTag(i) && (r.Settings = new UE.PostProcessSettings)
+                    r.ActorHasTag(s) && (r.Settings = new UE.PostProcessSettings)
                 }
                 this.jio.State = 0
             }
@@ -353,13 +354,13 @@ i.GetRequestedCount()]); e.SetResult(!0))
             {
                 this.$io.ShowLogo(t)
             }
-            static OpenUiView(t, e; s = !0; i = !1)
+            static OpenUiView(t, e; i = !0; s = !1)
             {
-                this.$io.OpenBackgroundImage(t, e, s, i)
+                this.$io.OpenBackgroundImage(t, e, i, s)
             }
-            static OpenUiViewForArray(t, e; s = !1)
+            static OpenUiViewForArray(t, e; i = !1)
             {
-                this.$io.OpenBackgroundImageInArray(t, e, s)
+                this.$io.OpenBackgroundImageInArray(t, e, i)
             }
             static PlayUiLevelSequence(t)
             {
@@ -390,9 +391,9 @@ i.GetRequestedCount()]); e.SetResult(!0))
                 this.jio.DisableMotionBlurFrame = 2;
                 this.Wio.SetMotionBlurState(!1)
             }
-            static AdditionSeqPlay(t, e, s, i)
+            static AdditionSeqPlay(t, e, i, s)
             {
-                this.$io.AdditionSeqPlay(t, e, s, i)
+                this.$io.AdditionSeqPlay(t, e, i, s)
             }
             static AdditionSeqEnd()
             {
@@ -410,8 +411,8 @@ i.GetRequestedCount()]); e.SetResult(!0))
             }
         }(exports.SequenceController = SequenceController).IsTickEvenPausedInternal = !0;
         SequenceController.Xio = void 0;
-        SequenceController.iW0 = void 0;
+        SequenceController.RW0 = void 0;
         SequenceController.jio = void 0;
-        SequenceController.oW0 = DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND;
+        SequenceController.wW0 = DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND;
         SequenceController.GmForceCollectExtraTexture = !1;
         //# sourceMappingURL=SequenceController.js.map

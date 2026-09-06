@@ -129,7 +129,7 @@ this.p1g.Init(), ControllerHolder_1.ControllerHolder.PayShopController.SendReque
     {
         var e, i;
         t = this.OpenParam;
-        t && t.NpcEntityId && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.NpcName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.NpcDesc); i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.NpcEntityId)) && (e = i.Entity.GetComponent(203); i = i.Entity.GetComponent(49), e?.PlayPerformMontage(2,
+        t && t.NpcEntityId && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.NpcName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.NpcDesc); i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.NpcEntityId)) && (e = i.Entity.GetComponent(206); i = i.Entity.GetComponent(49), e?.PlayPerformMontage(2,
         {
             MontagePath: i?.GetMontageResPathByName(t.NpcStartMontagePath)
         }))

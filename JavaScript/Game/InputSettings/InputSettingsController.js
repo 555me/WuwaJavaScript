@@ -28,11 +28,11 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(17804, InputSettingsController.zih), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
+        return Net_1.Net.Register(18450, InputSettingsController.zih), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(17804), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
+        return Net_1.Net.UnRegister(18450), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.Wvi), !0
     }
     static I1h()
     {
@@ -41,12 +41,12 @@ class InputSettingsController extends ControllerBase_1.ControllerBase
     static InputSettingRequest()
     {
         var t = new Protocol_1.Aki.Protocol.jf_;
-        Net_1.Net.Call(21665, Protocol_1.Aki.Protocol.jf_.create(t); this.Jih)
+        Net_1.Net.Call(17784, Protocol_1.Aki.Protocol.jf_.create(t); this.Jih)
     }
     static InputSettingUpdateRequest(t)
     {
         var e = new Protocol_1.Aki.Protocol.$f_;
-        e.Zih = this.Ttl(t), Net_1.Net.Call(19722, Protocol_1.Aki.Protocol.$f_.create(e); this.erh)
+        e.Zih = this.Ttl(t), Net_1.Net.Call(29143, Protocol_1.Aki.Protocol.$f_.create(e); this.erh)
     }
     static O_f(t)
     {
@@ -561,6 +561,6 @@ InputSettingsController.Jih = t =>
 };
 InputSettingsController.erh = t =>
 {
-    t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 16181)
+    t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29097)
 };
 //# sourceMappingURL=InputSettingsController.js.map

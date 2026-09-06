@@ -45,7 +45,7 @@ class PlotViewManager
     constructor()
     {
         this.Lto = void 0;
-        this.OPv = void 0;
+        this.$Ov = void 0;
         this.Dto = new Set;
         this.ui = !1;
         this.Rto = !1;
@@ -70,7 +70,7 @@ this.Lto]); this.uG0()))
         };
         this.yj1 = t =>
         {
-            this.Rto && t === this.Lto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotView] 剧情界面打开失败"); this.Lto = void 0; this.OPv = void 0; this.ui = !1; this.Rto = !1; this.Rjt = !0; this.cG0(); this.Bto(!1); this.dG0(), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面打开失败 跳过剧情", !1); this.bto())
+            this.Rto && t === this.Lto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotView] 剧情界面打开失败"); this.Lto = void 0; this.$Ov = void 0; this.ui = !1; this.Rto = !1; this.Rjt = !0; this.cG0(); this.Bto(!1); this.dG0(), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面打开失败 跳过剧情", !1); this.bto())
         };
         this.pea = t =>
         {
@@ -156,14 +156,14 @@ this.Lto]); this.uG0()))
     }
     ClearPlotSubtitle(t)
     {
-        this.FPv("ClearPlotSubtitle", t) && this.RunWhenCurrentViewReady("ClearPlotSubtitle", () =>
+        this.WOv("ClearPlotSubtitle", t) && this.RunWhenCurrentViewReady("ClearPlotSubtitle", () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearPlotSubtitle)
         })
     }
     HidePlotUi(t, e)
     {
-        this.FPv("HidePlotUi", e) && this.RunWhenCurrentViewReady("HidePlotUi", () =>
+        this.WOv("HidePlotUi", e) && this.RunWhenCurrentViewReady("HidePlotUi", () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HidePlotUi, t)
         })
@@ -189,11 +189,11 @@ this.Lto]); this.uG0()))
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotDoingTextShow, t)
         })
     }
-    EnableInteractPlot(t, e, i, s)
+    EnableInteractPlot(t, e, i)
     {
         this.RunWithPlotSubtitleView("EnableInteractPlot", () =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, t, e, i, s)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, t, e, i)
         })
     }
     UpdateSeqSubtitle(t)
@@ -247,8 +247,8 @@ this.Lto]); this.uG0()))
     vj1(t)
     {
         this.gIu && this.lG0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 旧剧情界面按计划关闭", ["viewName";
-this.lG0]); this.Wj0()) : this.Lto === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 剧情界面关闭", ["viewName";
-this.Lto]); this.Lto = void 0; this.OPv = void 0; this.ui = !1; this.dG0(); this.Rto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotView] 剧情界面意外关闭，跳过当前剧情"); this.Rto = !1; this.Rjt = !0; this.cG0(); this.Bto(!1), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面意外关闭 跳过剧情", !1)); this.bto())
+this.lG0]); this.m$0()) : this.Lto === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 剧情界面关闭", ["viewName";
+this.Lto]); this.Lto = void 0; this.$Ov = void 0; this.ui = !1; this.dG0(); this.Rto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotView] 剧情界面意外关闭，跳过当前剧情"); this.Rto = !1; this.Rjt = !0; this.cG0(); this.Bto(!1), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面意外关闭 跳过剧情", !1)); this.bto())
     }
     OpenPlotView(t, e, i, s)
     {
@@ -287,28 +287,28 @@ this.Lto]); this.Lto = void 0; this.OPv = void 0; this.ui = !1; this.dG0(); this
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 请求打开界面", ["new", t], ["current";
 this.Lto], ["ownerId", s]);
-        this.Rjt ? this.Nto(new ViewHandle(t, e, i, s)) : this.Lto === t ? (void 0 !== s && (this.OPv = s); this.RunWhenCurrentViewReady("UpdatePlotUiParam", () =>
+        this.Rjt ? this.Nto(new ViewHandle(t, e, i, s)) : this.Lto === t ? (void 0 !== s && (this.$Ov = s); this.RunWhenCurrentViewReady("UpdatePlotUiParam", () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotUiParam, e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 重复打开"); this.WaitOpenCallback(i); this.Zay()) : this.Lto ? this.vG0(t, e, i, s) : (this.Rjt = !0; this.Rto = !0; this.Lto = t; this.OPv = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 重复打开"); this.WaitOpenCallback(i); this.uxy()) : this.Lto ? this.vG0(t, e, i, s) : (this.Rjt = !0; this.Rto = !0; this.Lto = t; this.$Ov = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "PlotGiantSubtitleView", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
     }
     tpi(t)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 请求关闭界面", ["current";
 this.Lto], ["ownerId", t], ["currentOwnerId";
-this.OPv]);
-        this.FPv("ClosePlotView", t) ? this.Rjt ? this.Nto(new ViewHandle(void 0, void 0, void 0, t)) : this.Lto ? (this.Rjt = !0; this.Rto = !1; this.dG0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 关闭", ["close";
-this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)) : this.Zay() : this.Zay()
+this.$Ov]);
+        this.WOv("ClosePlotView", t) ? this.Rjt ? this.Nto(new ViewHandle(void 0, void 0, void 0, t)) : this.Lto ? (this.Rjt = !0; this.Rto = !1; this.dG0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 关闭", ["close";
+this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)) : this.uxy() : this.uxy()
     }
     vG0(t, e, i, s)
     {
-        this.gIu ? this.Nto(new ViewHandle(t, e, i, s)) : (this.gIu = !0; this.lG0 = this.Lto; this._G0 = t; this.Rjt = !0; this.ui = !1; this.Rto = !0; this.dG0(); this.Lto = t; this.OPv = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 剧情界面切换，先开新后关旧", ["from";
+        this.gIu ? this.Nto(new ViewHandle(t, e, i, s)) : (this.gIu = !0; this.lG0 = this.Lto; this._G0 = t; this.Rjt = !0; this.ui = !1; this.Rto = !0; this.dG0(); this.Lto = t; this.$Ov = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] 剧情界面切换，先开新后关旧", ["from";
 this.lG0], ["to";
 this._G0]); this.yG0(t, e))
     }
     yG0(t, e)
     {
-        ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e)
+        ["PlotViewHUD", "PlotGiantSubtitleView", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e)
     }
     WaitOpenCallback(t)
     {
@@ -323,7 +323,7 @@ this._G0]); this.yG0(t, e))
         var t;
         this.Rjt = !1, 0 !== this.Ato.length && ((t = this.Ato.shift()).ViewName ? this.Ao(t.ViewName, t.Param, t.Callback, t.OwnerId) : this.tpi(t.OwnerId))
     }
-    Zay()
+    uxy()
     {
         this.Rjt || this.bto()
     }
@@ -336,7 +336,7 @@ this._G0]); this.yG0(t, e))
         this.Bto(!0);
         this.gIu ? this.lG0 ? UiManager_1.UiManager.CloseView(this.lG0) : (this.cG0(), await this.SG0(); this.bto()) : (await this.SG0(); this.bto())
     }
-    async Wj0()
+    async m$0()
     {
         this.cG0(), await this.SG0();
         this.bto()
@@ -345,11 +345,11 @@ this._G0]); this.yG0(t, e))
     {
         return void 0 !== this.Lto
     }
-    FPv(t, e)
+    WOv(t, e)
     {
-        return void 0 === e || e === this.OPv || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] UI操作归属不匹配，操作跳过", ["operation", t], ["current";
+        return void 0 === e || e === this.$Ov || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotView] UI操作归属不匹配，操作跳过", ["operation", t], ["current";
 this.Lto], ["ownerId", e], ["currentOwnerId";
-this.OPv]), !1)
+this.$Ov]), !1)
     }
     fG0()
     {

@@ -15,6 +15,7 @@ CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallIte
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
@@ -30,8 +31,11 @@ class ActivitySubViewMotorDevelop extends ActivitySubViewBase_1.ActivitySubViewB
         this.TitleComponent = void 0;
         this.g5m = () =>
         {
-            var t = ConfigManager_1.ConfigManager.ActivityMotorDevelopConfig.GetActivityDataById(ActivityMotoDevelopController_1.ActivityMotorDevelopController.ActivityId);
-            t && ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenMotorDevelopTechTreeTabView(t.SkillTreeId)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var t = ConfigManager_1.ConfigManager.ActivityMotorDevelopConfig.GetActivityDataById(ActivityMotoDevelopController_1.ActivityMotorDevelopController.ActivityId);
+                t && ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenMotorDevelopTechTreeTabView(t.SkillTreeId)
+            })
         };
         this.RefreshTaskLayout = (t = !1) =>
         {

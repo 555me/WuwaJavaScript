@@ -100,12 +100,16 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
     {
         return !0 === this.nx?.CanSkip
     }
+    GetCurrentContext()
+    {
+        return this.nx
+    }
     GetInteractPoint()
     {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t)
         {
-            var i = t.GetComponent(214);
+            var i = t.GetComponent(217);
             if (i) return i.GetInteractController()?.GetInteractPoint()
         }
     }
@@ -114,7 +118,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t)
         {
-            var i = t.GetComponent(214);
+            var i = t.GetComponent(217);
             if (i) return i.GetInteractController()?.GetCameraOffsetConfig()
         }
     }
@@ -145,7 +149,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
     GXi()
     {
         var t;
-        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "注释的行为 ", ["", t.Name]); this.GXi()) : (this.B40(t) && this.k40(t); this.Aj_(t))
+        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "注释的行为 ", ["", t.Name]); this.GXi()) : (this.q40(t) && this.G40(t); this.Aj_(t))
     }
     Aj_(t)
     {
@@ -153,11 +157,11 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         e = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(t.Name);
         e ? (this.DXi = t; this.nx.CurActionId = t.ActionId; i = e.GetAction(), (this.RXi = i).Runner = this; i.Callback = this.qXi, i.Execute(t; this.nx, e.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "无客户端实现的剧情行为 ", ["", t.Name]); this.GXi())
     }
-    B40(t)
+    q40(t)
     {
         return !(!this.nx?.IsSegmentSkipping || "SetPlotMode" !== t.Name) && !0 === t.Params.NoSkip
     }
-    k40(t)
+    G40(t)
     {
         this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id";
 this.nx.FormatId], ["ActionId", t.ActionId]); t = this.nx.IsFadeSkip; this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackground = !1; this.nx.IsSegmentSkipping = !1; this.nx.IsFadeSkip = !1, ControllerHolder_1.ControllerHolder.PlotController.HideUi(!1; this.nx.FlowIncId), t) && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME))
@@ -274,9 +278,9 @@ this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackgrou
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 普通对话");
         this.FlowShowTalk.Skip()
     }
-    HandleInputBeforePlay(t = "LevelC")
+    HandleInputBeforePlay(t = "LevelC"; i = !1)
     {
-        "LevelD" !== t && "Prompt" !== t && "ControlEntity" !== t ? (ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Start Plot"), InputDistributeController_1.InputDistributeController.RefreshInputTag(); this.nx?.SeamlessPlot && PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionRunner.HandleInputBeforePlay")) : ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1
+        "LevelD" !== t && "Prompt" !== t && "ControlEntity" !== t ? (ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Start Plot"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), (this.nx?.SeamlessPlot || i) && PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionRunner.HandleInputBeforePlay")) : ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1
     }
     WXi()
     {
@@ -308,7 +312,7 @@ this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackgrou
     RecordTalkItem(t)
     {
         var i = t.Type;
-        i && "Talk" !== i || !(i = t.TidTalk) || void 0 === (i = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(i)) || StringUtils_1.StringUtils.IsBlank(i) || this.nx?.TalkHistory.push(
+        i && "Talk" !== i || this.FlowSequence.IsCurrentSubtitle(t.Id) || !(i = t.TidTalk) || void 0 === (i = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(i)) || StringUtils_1.StringUtils.IsBlank(i) || this.nx?.TalkHistory.push(
         {
             TalkItem: t,
             IsOption: !1

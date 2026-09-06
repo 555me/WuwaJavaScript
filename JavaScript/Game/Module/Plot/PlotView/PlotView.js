@@ -19,6 +19,8 @@ StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../Common/TimeUtil");
+GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine");
+GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager");
 InputEnums_1 = require("../../../Input/InputEnums");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
@@ -59,14 +61,16 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase
         this.heo = 0;
         this.leo = !1;
         this._eo = void 0;
+        this.rKy = void 0;
+        this.oKy = 0;
         this.ueo = void 0;
         this.deo = void 0;
         this.Fuc = void 0;
         this.geo = void 0;
         this.xPC = !0;
-        this.Yhy = void 0;
-        this.zhy = void 0;
-        this.Jhy = void 0;
+        this.cBy = void 0;
+        this.dBy = void 0;
+        this.mBy = void 0;
         this.izC = !1;
         this.rzC = void 0;
         this.Hnt = void 0;
@@ -91,11 +95,11 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase
         this.Beo = !1;
         this.x8i = void 0;
         this.vya = void 0;
-        this.T2v = !1;
+        this.h9v = !1;
         this.Etl = (t, i) =>
         {
-            var s;
-            this.pUv(), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.SubtitleLevel && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() && (s = this.GetItem(45)) && s.SetAnchorOffsetY(this.I$p(i))
+            var e;
+            this.qNv(), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.SubtitleLevel && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() && (e = this.GetItem(45)) && e.SetAnchorOffsetY(this.I$p(i))
         };
         this.ORf = () =>
         {
@@ -116,14 +120,14 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase
         {
             if (InputManager_1.InputManager.IsImmersiveMouseModeEnabled())
             {
-                if (i) this.cV0();
+                if (i) this.mV0();
                 else if (!this.Lrt) return void(this.izC = !0);
                 !i && 0 === ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState || this.xPC === i || this.ozC(i)
             }
         };
-        this.Zhy = () =>
+        this.gBy = () =>
         {
-            this.ely()
+            this.fBy()
         };
         this.Dvo = t =>
         {
@@ -175,22 +179,23 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase
             this.Oeo();
             this.Beo = !0;
             this.GetSprite(9).SetUIActive(this.Beo);
-            this.ely()
+            this.fBy();
+            this.nKy()
         };
         this.keo = t =>
         {
             this.Feo();
-            this.T2v = !1;
+            this.h9v = !1;
             this.leo = !1;
             this.vya?.Remove();
             this.vya = void 0;
             var i = (t.CaptionParams?.StartTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND;
-            let s = !1;
-            "SystemOption" === t.Type && (s = t.OptionConfig.KeepPreTalkItem ?? !1), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && i > TimerSystem_1.MIN_TIME ? (s || this.gto(!1); this.ito(); this.vya = TimerSystem_1.TimerSystem.Delay(() =>
+            let e = !1;
+            "SystemOption" === t.Type && (e = t.OptionConfig.KeepPreTalkItem ?? !1), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && i > TimerSystem_1.MIN_TIME ? (e || this.gto(!1); this.ito(); this.vya = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 this.vya = void 0;
                 this.geo.UpdatePlotSubtitle(t), "Option" === t.Type || "SystemOption" === t.Type ? this.Jeo() : this.Veo(t)
-            }, i)) : (this.geo.UpdatePlotSubtitle(t), "Option" === t.Type || "SystemOption" === t.Type ? (s || this.gto(!1); this.ito(); this.Jeo()) : this.Veo(t))
+            }, i)) : (this.geo.UpdatePlotSubtitle(t), "Option" === t.Type || "SystemOption" === t.Type ? (e || this.gto(!1); this.ito(); this.Jeo()) : this.Veo(t))
         };
         this.Heo = () =>
         {
@@ -242,7 +247,7 @@ this.geo.GetPlotContentAnimDuration()])
                 case 2:
                     t = 0
             }
-            ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = t, 0 !== (ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayStateCache = t) && this.T2v && (this.Yeo(!1); this.Jeo());
+            ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = t, 0 !== (ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayStateCache = t) && this.h9v && (this.Yeo(!1); this.Jeo());
             this.geo.OnAutoPlayStateChanged();
             this.Oeo()
         };
@@ -272,7 +277,7 @@ this.geo.GetPlotContentAnimDuration()])
         };
         this.$Ge = t =>
         {
-            "PlotReviewView" === t && (AudioSystem_1.AudioSystem.PostEvent(PlotDefine_1.PLOT_REVIEW_EXIT_AUDIO_EVENT); this.Lrt = !0; this.pha(); this.HQc(!1); this.ely())
+            "PlotReviewView" === t && (AudioSystem_1.AudioSystem.PostEvent(PlotDefine_1.PLOT_REVIEW_EXIT_AUDIO_EVENT); this.Lrt = !0; this.pha(); this.HQc(!1); this.fBy())
         };
         this.Qzi = t =>
         {
@@ -286,11 +291,11 @@ this.geo.GetPlotContentAnimDuration()])
         {
             0 !== i.TouchType || this.Lrt || (this.Lrt = !0; this.pha(); this.nzC())
         };
-        this.tto = async (t, i, s, e) =>
+        this.tto = async (t, i, e, s) =>
         {
             this.ito();
             this.Aeo = t;
-            this.weo = i, t ? i ? await this.FadeInBgPhoto(s, e) : await this.FadeInBgPhotoMiddle(s, e) : (this.weo = !0, await this.FadeOutBgPhoto(); this.weo = !1, await this.FadeOutBgPhotoMiddle(), e && e())
+            this.weo = i, t ? i ? await this.FadeInBgPhoto(e, s) : await this.FadeInBgPhotoMiddle(e, s) : (this.weo = !0, await this.FadeOutBgPhoto(); this.weo = !1, await this.FadeOutBgPhotoMiddle(), s && s())
         };
         this.oto = async (t, i) =>
         {
@@ -340,7 +345,7 @@ this.geo.GetPlotContentAnimDuration()])
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UILayoutBase], [8, UE.UIItem], [9, UE.UISprite], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIText], [18, UE.UIButtonComponent], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UISprite], [22, UE.UITexture], [23, UE.UITexture], [24, UE.UIItem], [25, UE.UITexture], [26, UE.UISprite], [27, UE.UIScrollViewComponent], [28, UE.UIItem], [29, UE.UIItem], [30, UE.UIItem], [31, UE.UIItem], [32, UE.UIItem], [33, UE.UIButtonComponent], [34, UE.UISliderComponent], [35, UE.UIItem], [36, UE.UIItem], [37, UE.UIItem], [38, UE.UIItem], [39, UE.UIItem], [40, UE.UIItem], [41, UE.UIItem], [42, UE.UIText], [43, UE.UIItem], [44, UE.UIItem], [45, UE.UIItem], [46, UE.UIItem], [47, UE.UITexture], [48, UE.UIText], [49, UE.UISliderComponent], [50, UE.UIText], [51, UE.UIItem], [52, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UILayoutBase], [8, UE.UIItem], [9, UE.UISprite], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIText], [18, UE.UIButtonComponent], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UISprite], [22, UE.UITexture], [23, UE.UITexture], [24, UE.UIItem], [25, UE.UITexture], [26, UE.UISprite], [27, UE.UIScrollViewComponent], [28, UE.UIItem], [29, UE.UIItem], [30, UE.UIItem], [31, UE.UIItem], [32, UE.UIItem], [33, UE.UIButtonComponent], [34, UE.UISliderComponent], [35, UE.UIItem], [36, UE.UIItem], [37, UE.UIItem], [38, UE.UIItem], [39, UE.UIItem], [40, UE.UIItem], [41, UE.UIItem], [42, UE.UIText], [43, UE.UIItem], [44, UE.UIItem], [45, UE.UIItem], [46, UE.UIItem], [47, UE.UITexture], [48, UE.UIText], [49, UE.UISliderComponent], [50, UE.UIText], [51, UE.UIItem], [52, UE.UIItem], [53, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.OnBtnAutoClick], [18;
 this.Zeo], [33;
@@ -367,6 +372,8 @@ this.DZ_]]
         this.Fuc = new PlotReviewComponent_1.PlotReviewComponent(this.GetButton(33); this.DZ_);
         this.Fuc.EnableReviewButton(!1);
         this._eo = this.GetItem(19);
+        this.rKy = this.GetItem(53);
+        this.oKy = this.GetItem(3).GetAnchorOffsetY();
         this.Yeo(!1);
         this.Cto(!1);
         this.Neo();
@@ -436,12 +443,12 @@ this.DZ_]]
         this.vya = void 0;
         this.GetItem(32).SetUIActive(!1);
         this.CloseChildView();
-        this.cV0()
+        this.mV0()
     }
     OnBeforeDestroy()
     {
         this.geo.Clear();
-        this.cV0();
+        this.mV0();
         this.RemoveScreenEffectPlotRoot();
         this.InteractController = void 0;
         this.Ieo = void 0;
@@ -454,7 +461,7 @@ this.DZ_]]
     OnAddEventListener()
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotConfigChanged; this.Neo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotSubtitle; this.keo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowPlotSubtitleOptions; this.Heo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePortraitVisible; this.Weo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerPlotInteraction; this.Keo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HidePlotUi; this.Qzi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotViewBgFadePhoto; this.tto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen; this.oto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotStartShowTalk; this.Dvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerPlotForward; this.K5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerPlotRight; this.$5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerPlotZoom; this.X5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewOpening; this.tu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewClosed; this.EI1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnImmersiveInputStateChange; this.BPC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ORf), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto);
-        this.deo.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableSkipPlot; this.Zhy);
+        this.deo.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableSkipPlot; this.gBy);
         var t = this.GetButton(1).RootUIComp.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
         t = (t && (t.OnPointerBeginDragCallBack.Bind(this.w8i), t.OnPointerDragCallBack.Bind(this.B8i), t.OnPointerEndDragCallBack.Bind(this.b8i), t.OnPointerUpCallBack.Bind(this.OnBtnSubtitleSkipClick), t.OnPointerScrollCallBack.Bind(this.N8i)); this.GetItem(3));
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(5), 0, 1, 3, t)
@@ -462,7 +469,7 @@ this.DZ_]]
     OnRemoveEventListener()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged; this.Neo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle; this.keo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions; this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible; this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerPlotInteraction; this.Keo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi; this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewBgFadePhoto; this.tto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen; this.oto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk; this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerPlotForward; this.K5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerPlotRight; this.$5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerPlotZoom; this.X5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening; this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed; this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnImmersiveInputStateChange; this.BPC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.ORf);
-        this.deo.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableSkipPlot; this.Zhy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto);
+        this.deo.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableSkipPlot; this.gBy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.eto);
         var t = this.GetButton(1).RootUIComp.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
         t && (t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), t.OnPointerScrollCallBack.Unbind()), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
     }
@@ -474,7 +481,7 @@ this.DZ_]]
         this.LyC(this.xPC);
         this.geo?.OnImmersiveInputStateChange()
     }
-    cV0()
+    mV0()
     {
         this.izC = !1, void 0 !== this.rzC && TimerSystem_1.TimerSystem.Has(this.rzC) && TimerSystem_1.TimerSystem.Remove(this.rzC);
         this.rzC = void 0
@@ -490,9 +497,9 @@ this.DZ_]]
     Est(t)
     {
         var i = [];
-        s = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
-        e = s.Num();
-        for (let t = 0; t < e; t++) i.push(s.Get(t));
+        e = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        s = e.Num();
+        for (let t = 0; t < s; t++) i.push(e.Get(t));
         this.Hnt || (this.Hnt = new Map);
         this.Hnt.set(t, i)
     }
@@ -511,17 +518,17 @@ this.DZ_]]
     LyC(t)
     {
         var i = ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause;
-        t && i ? (this.Yhy = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)) : (this.Yhy = !1; this.StopTweenAnim(40); this.StopTweenAnim(51); this.bnt(41); this.bnt(52));
-        this.deo && (i = this.deo.IsSkipButtonEnabled(), t && i ? (this.zhy = !0; this.StopTweenAnim(37); this.bnt(36)) : (this.zhy = !1; this.StopTweenAnim(36); this.bnt(37)));
-        this.Fuc && (i = this.Fuc.IsReviewButtonEnabled(), t && i ? (this.Jhy = !0; this.StopTweenAnim(39); this.bnt(38)) : (this.Jhy = !1; this.StopTweenAnim(38); this.bnt(39)))
+        t && i ? (this.cBy = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)) : (this.cBy = !1; this.StopTweenAnim(40); this.StopTweenAnim(51); this.bnt(41); this.bnt(52));
+        this.deo && (i = this.deo.IsSkipButtonEnabled(), t && i ? (this.dBy = !0; this.StopTweenAnim(37); this.bnt(36)) : (this.dBy = !1; this.StopTweenAnim(36); this.bnt(37)));
+        this.Fuc && (i = this.Fuc.IsReviewButtonEnabled(), t && i ? (this.mBy = !0; this.StopTweenAnim(39); this.bnt(38)) : (this.mBy = !1; this.StopTweenAnim(38); this.bnt(39)))
     }
-    ely()
+    fBy()
     {
-        this.xPC && (ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause && !1 === this.Yhy && (this.Yhy = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)); this.deo?.IsSkipButtonEnabled() && !1 === this.zhy && (this.zhy = !0; this.StopTweenAnim(37); this.bnt(36)); this.Fuc?.IsReviewButtonEnabled()) && !1 === this.Jhy && (this.Jhy = !0; this.StopTweenAnim(39); this.bnt(38))
+        this.xPC && (ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause && !1 === this.cBy && (this.cBy = !0; this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)); this.deo?.IsSkipButtonEnabled() && !1 === this.dBy && (this.dBy = !0; this.StopTweenAnim(37); this.bnt(36)); this.Fuc?.IsReviewButtonEnabled()) && !1 === this.mBy && (this.mBy = !0; this.StopTweenAnim(39); this.bnt(38))
     }
     HQc(t)
     {
-        t ? (this.geo.MuteTimeLimitedOption = !0; ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = 0; this.seo?.Pause(); this.Oeo(); this.geo.OnAutoPlayStateChanged()) : (this.geo.MuteTimeLimitedOption = !1, (t = ModelManager_1.ModelManager.PlotModel.PlotConfig).AutoPlayState = t.AutoPlayStateCache; this.Oeo(); this.geo.OnAutoPlayStateChanged(), TimerSystem_1.TimerSystem.Has(this.seo) && this.seo.IsPause() && this.seo?.Resume(), 0 !== t.AutoPlayState && this.T2v && (this.Yeo(!1); this.Jeo()))
+        t ? (this.geo.MuteTimeLimitedOption = !0; ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = 0; this.seo?.Pause(); this.Oeo(); this.geo.OnAutoPlayStateChanged()) : (this.geo.MuteTimeLimitedOption = !1, (t = ModelManager_1.ModelManager.PlotModel.PlotConfig).AutoPlayState = t.AutoPlayStateCache; this.Oeo(); this.geo.OnAutoPlayStateChanged(), TimerSystem_1.TimerSystem.Has(this.seo) && this.seo.IsPause() && this.seo?.Resume(), 0 !== t.AutoPlayState && this.h9v && (this.Yeo(!1); this.Jeo()))
     }
     OnTick(t)
     {
@@ -563,15 +570,15 @@ this.DZ_]]
         this.GetItem(14)?.SetUIActive(0 === t.AutoPlayState);
         this.GetItem(15)?.SetUIActive(1 === t.AutoPlayState);
         this.GetItem(16)?.SetUIActive(2 === t.AutoPlayState);
-        this.pUv()
+        this.qNv()
     }
-    pUv()
+    qNv()
     {
         var t, i;
-        s = this.GetText(50);
-        s && (t = ModelManager_1.ModelManager.PlotModel.PlotConfig; i = Info_1.Info.IsInGamepad() && t.CanPause; s.SetUIActive(i), i) && (i = this.vUv(t.AutoPlayState); s.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? i))
+        e = this.GetText(50);
+        e && (t = ModelManager_1.ModelManager.PlotModel.PlotConfig; i = Info_1.Info.IsInGamepad() && t.CanPause; e.SetUIActive(i), i) && (i = this.ONv(t.AutoPlayState); e.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? i))
     }
-    vUv(t)
+    ONv(t)
     {
         switch (t)
         {
@@ -589,9 +596,9 @@ this.DZ_]]
     {
         this.ito();
         var t = ModelManager_1.ModelManager.PlotModel.PlotConfig.SubtitleLevel;
-        s = this.GetItem(45);
-        e = this.GetScrollView(27)?.GetRootComponent()?.GetOwner()?.GetComponentByClass(UE.UISizeControlByOther.StaticClass());
-        if ("LevelC" === t && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() ? (this.gto(!1, !1); this.GetItem(3).SetAlpha(1), e && (e.MinHeight = NEW_LEVEL_B_STYLE_TEXT_SCROLL_MIN_HEIGHT; e.MaxHeight = NEW_LEVEL_B_STYLE_TEXT_SCROLL_MAX_HEIGHT), s && s.SetAnchorOffsetY(this.I$p(Info_1.Info.InputControllerMainType))) : (this.gto(!0), e && (e.MinHeight = LEGACY_TEXT_SCROLL_MIN_HEIGHT; e.MaxHeight = LEGACY_TEXT_SCROLL_MAX_HEIGHT), s && s.SetAnchorOffsetY(0)); this.geo.IsInteraction || !ModelManager_1.ModelManager.PlotModel.PlotConfig.CanInteractive) this.Yeo(!0);
+        e = this.GetItem(45);
+        s = this.GetScrollView(27)?.GetRootComponent()?.GetOwner()?.GetComponentByClass(UE.UISizeControlByOther.StaticClass());
+        if ("LevelC" === t && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() ? (this.gto(!1, !1); this.GetItem(3).SetAlpha(1), s && (s.MinHeight = NEW_LEVEL_B_STYLE_TEXT_SCROLL_MIN_HEIGHT; s.MaxHeight = NEW_LEVEL_B_STYLE_TEXT_SCROLL_MAX_HEIGHT), e && e.SetAnchorOffsetY(this.I$p(Info_1.Info.InputControllerMainType))) : (this.gto(!0), s && (s.MinHeight = LEGACY_TEXT_SCROLL_MIN_HEIGHT; s.MaxHeight = LEGACY_TEXT_SCROLL_MAX_HEIGHT), e && e.SetAnchorOffsetY(0)); this.nKy(); this.geo.IsInteraction || !ModelManager_1.ModelManager.PlotModel.PlotConfig.CanInteractive) this.Yeo(!0);
         this.Cto(!1);
         this.leo = !0;
         else
@@ -616,14 +623,14 @@ this.DZ_]]
         const i = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.seo === i && (this.seo = void 0);
-            this.T2v = !0, 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && (this.Yeo(!1); this.Jeo())
+            this.h9v = !0, 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && (this.Yeo(!1); this.Jeo())
         }, Math.max(this.geo.PlayDelayTime, t));
         this.seo = i
     }
     Jeo()
     {
         this.leo = !1;
-        this.T2v = !1;
+        this.h9v = !1;
         this.Feo();
         this.geo.IsInteraction ? this.Qeo() : ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
     }
@@ -640,11 +647,20 @@ this.DZ_]]
     Yeo(t)
     {
         ModelManager_1.ModelManager.PlotModel.CanClick = t;
-        this._eo?.SetUIActive(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NavigationRefreshPlotNextPage, t)
+        var i = ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive();
+        this._eo?.SetUIActive(t && !i);
+        this.rKy?.SetUIActive(t && i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NavigationRefreshPlotNextPage, t)
     }
     Cto(t)
     {
+        t = t && !ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive();
         this.GetItem(20).SetUIActive(t)
+    }
+    nKy()
+    {
+        var t;
+        i = this.GetItem(3);
+        i && (t = 0 < GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.FlowAdaptation); t = ModelManager_1.ModelManager.PlotModel.IsNewSubtitleStyleActive() && t; i.SetAnchorOffsetY(this.oKy + (t ? PlotDefine_1.NEW_STYLE_PLOT_TEXT_OFFSET_Y : 0)))
     }
     Feo()
     {
@@ -781,12 +797,12 @@ this.DZ_]]
     }
     async OpenChildView(t, i)
     {
-        var s, e;
+        var e, s;
         t = SpineBackgroundById_1.configSpineBackgroundById.GetConfig(t);
         let h = void 0;
         n = void 0;
         n = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? (h = StringUtils_1.StringUtils.IsEmpty(t.UiPrefabIdMaleVariant) ? t.UiPrefabId : t.UiPrefabIdMaleVariant, StringUtils_1.StringUtils.IsEmpty(t.AnimationNameMaleVariant) ? t.AnimationName : t.AnimationNameMaleVariant) : (h = t.UiPrefabId, t.AnimationName);
-        this.fUl && this.UQl === h ? this.fUl.PlaySpineAnimation(n, i) : (t = this.GetItem(31); s = this.fUl, await (e = new PlotChildView_1.PlotChildView).OpenAsync(t, h, n, i); this.fUl = e; this.UQl = h, s && await s.CloseAsync())
+        this.fUl && this.UQl === h ? this.fUl.PlaySpineAnimation(n, i) : (t = this.GetItem(31); e = this.fUl, await (s = new PlotChildView_1.PlotChildView).OpenAsync(t, h, n, i); this.fUl = s; this.UQl = h, e && await e.CloseAsync())
     }
     async CloseChildView()
     {

@@ -37,7 +37,7 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
     }
     OnStart()
     {
-        return this.DGa = this.Entity.GetComponent(153), !0
+        return this.DGa = this.Entity.GetComponent(155), !0
     }
     get Index()
     {
@@ -66,6 +66,6 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
         this.xGa.length = 0
     }
 };
-SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(291)], SceneItemPickInteractComponent);
+SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(294)], SceneItemPickInteractComponent);
 exports.SceneItemPickInteractComponent = SceneItemPickInteractComponent;
 //# sourceMappingURL=SceneItemPickInteractComponent.js.map

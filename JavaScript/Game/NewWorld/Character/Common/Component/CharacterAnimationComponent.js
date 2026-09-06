@@ -14,7 +14,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.CharacterAnimationComponent = exports.SightCameraData = exports.MIN_BUFFER_TIME_LENGTH = void 0;
+exports.CharacterAnimationComponent = exports.SightCameraData = exports.SightLockData = exports.MIN_BUFFER_TIME_LENGTH = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 Info_1 = require("../../../../../Core/Common/Info");
@@ -85,6 +85,20 @@ MODEL_BUFFER_SMOOTH_FACTOR = .75;
 limitBlendSpaceY = [-30, 30];
 limitBlendSpaceX = [-90, 90];
 PROFILE_KEY = "CharacterAnimationComponent_Performance";
+class SightLockData
+{
+    constructor(t, i, s, h, e, r, o)
+    {
+        this.ClampYawLimit = t;
+        this.ClampPitchLimit = i;
+        this.PitchLimit = s;
+        this.YawLimit = h;
+        this.AssistLimit = e;
+        this.SightDirectInSightBone = r;
+        this.UpAxisInSightBone = o
+    }
+}
+exports.SightLockData = SightLockData;
 class PerformanceConditionParams
 {
     constructor(t, i)
@@ -139,6 +153,10 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.o3r = Vector_1.Vector.Create();
         this.r3r = 0;
         this.n3r = Vector_1.Vector.Create();
+        this.lRS = Vector_1.Vector.Create();
+        this.WuM = Vector_1.Vector.Create();
+        this._RS = !1;
+        this.uRS = !1;
         this.s3r = void 0;
         this.iym = void 0;
         this.OMf = !1;
@@ -191,16 +209,16 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.pth = !1;
         this.JTc = !1;
         this.ZTc = Vector_1.Vector.Create();
-        this.PJv = !1;
-        this.AJv = void 0;
-        this.UJv = 0;
+        this.iyy = !1;
+        this.ryy = void 0;
+        this.oyy = 0;
         this.m2c = !1;
         this.X9h = TURN_SPEED;
         this.MRp = TURN_RATIO;
         this.I3r = (t, i) =>
         {
             var s;
-            t?.Valid && (s = t.GetComponent(192))?.Valid && (i ? this.T3r() : t.GetComponent(222)?.HasTag(715234113) || ((i = this.Mesh.GetAnimInstance()) !== (t = this.GetAnimInstance()) && i.SyncAnimStates(void 0); this.SpecialAnimInstance && this.SpecialAnimInstance.CurrentSkeleton?.IsValid() && this.SpecialAnimInstance?.SyncAnimStates(void 0), s.SpecialAnimInstance && s.SpecialAnimInstance.CurrentSkeleton?.IsValid() && s.SpecialAnimInstance?.SyncAnimStates(void 0), UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(s.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? (t.替换角色时同步动作数据(s.MainAnimInstance); this.lCa(t)) : t?.SyncAnimStates(void 0), (i = this.Entity.GetComponent(56))?.ClearOrders(), i?.AnimationStateInitPush(); this.T3r()))
+            t?.Valid && (s = t.GetComponent(195))?.Valid && (i ? this.T3r() : t.GetComponent(225)?.HasTag(715234113) || ((i = this.Mesh.GetAnimInstance()) !== (t = this.GetAnimInstance()) && i.SyncAnimStates(void 0); this.SpecialAnimInstance && this.SpecialAnimInstance.CurrentSkeleton?.IsValid() && this.SpecialAnimInstance?.SyncAnimStates(void 0), s.SpecialAnimInstance && s.SpecialAnimInstance.CurrentSkeleton?.IsValid() && s.SpecialAnimInstance?.SyncAnimStates(void 0), UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(s.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? (t.替换角色时同步动作数据(s.MainAnimInstance); this.lCa(t)) : t?.SyncAnimStates(void 0), (i = this.Entity.GetComponent(56))?.ClearOrders(), i?.AnimationStateInitPush(); this.T3r()))
         };
         this.L3r = () =>
         {
@@ -209,7 +227,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
             this.StartAnimInstance();
             this.jIu();
             this.Entity.GetComponent(56)?.RebuildAnimationStates();
-            this.Entity.GetComponent(129)?.RefreshCharacterAnimInstance()
+            this.Entity.GetComponent(131)?.RefreshCharacterAnimInstance()
         };
         this.bpr = t =>
         {
@@ -380,7 +398,7 @@ this.Entity.Id]); this.g3r = void 0; this.p3r = -1)
 this.Entity.Id]), !1;
         if (this.ActorComp.Actor.Mesh.SkeletalMesh)
         {
-            if (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.Gce = this.Entity.GetComponent(50); this.bre = this.Entity.GetComponent(53); this.Lie = this.Entity.GetComponent(222); this.zFr = this.Entity.GetComponent(89); this.ph_ = this.Entity.GetComponent(52); this.c8g = this.Entity.GetComponent(41); this.uwl = this.Entity.GetComponent(247); this.EDa = this.Mesh?.KuroAnimInstanceLod ?? 0; this.Mesh && (this.Mesh.KuroLodMask = ModelManager_1.ModelManager.CreatureModel.KuroLodMask), Info_1.Info.EnableForceTick || (this.ZFr = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()); this.ZFr?.IsValid() || (this.ZFr = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)); this.ZFr.SetComponentTickEnabled(!0)); this.GetAnimInstanceFromMesh(), !this.MainAnimInstanceInternal) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "缺少MainAnimInstance", ["Entity";
+            if (this.Actor = this.ActorComp.Actor; this.Mesh = this.Actor.Mesh; this.Gce = this.Entity.GetComponent(50); this.bre = this.Entity.GetComponent(53); this.Lie = this.Entity.GetComponent(225); this.zFr = this.Entity.GetComponent(89); this.ph_ = this.Entity.GetComponent(52); this.c8g = this.Entity.GetComponent(41); this.uwl = this.Entity.GetComponent(250); this.EDa = this.Mesh?.KuroAnimInstanceLod ?? 0; this.Mesh && (this.Mesh.KuroLodMask = ModelManager_1.ModelManager.CreatureModel.KuroLodMask), Info_1.Info.EnableForceTick || (this.ZFr = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()); this.ZFr?.IsValid() || (this.ZFr = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)); this.ZFr.SetComponentTickEnabled(!0)); this.GetAnimInstanceFromMesh(), !this.MainAnimInstanceInternal) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "缺少MainAnimInstance", ["Entity";
 this.Entity.Id], ["pbDataId";
 this.ActorComp.CreatureData.GetPbDataId()]), !1;
             if (this.InitBaseInfo(); this.Ore(); this.CheckNpcAnimationAssets(); this.Mesh.DoesSocketExist(CharacterAnimationComponent_1.CameraPosition) ? (this.v3r = 0; this.M3r.FromUeVector(this.Mesh.D_GetSocketTransform(CharacterAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(CharacterAnimationComponent_1.HitCase) ? this.v3r = 1 : this.v3r = 2; this.ActorComp.IsRoleAndCtrlByMe)
@@ -401,7 +419,7 @@ this.ActorComp.CreatureData.GetPbDataId()]), !1;
             }
             this.RotateBonesToTargetMgr = new RotateBonesToTargetManager_1.RotateBonesToTargetManager(this.ActorComp);
             this.JTc = this.Actor.GetName().includes("DengDengDoll");
-            this.PJv = this.Actor.GetName().includes("BP_Luosela");
+            this.iyy = this.Actor.GetName().includes("BP_Luosela");
             this.ResetSightSpeedRate()
         }
         return !0
@@ -448,7 +466,7 @@ this.BufferOriginTransform]); this.h3r.Set(0, 0, -this.ActorComp.ScaledHalfHeigh
     }
     OnActivate()
     {
-        if (this.StartAnimInstance(), AnimController_1.AnimController.RegisterUpdateAnimInfoEntity(this.Entity.Id); this.PJv)
+        if (this.StartAnimInstance(), AnimController_1.AnimController.RegisterUpdateAnimInfoEntity(this.Entity.Id); this.iyy)
         {
             var i = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
             for (let t = 0; t < i.Num(); t++)
@@ -456,7 +474,7 @@ this.BufferOriginTransform]); this.h3r.Set(0, 0, -this.ActorComp.ScaledHalfHeigh
                 var s = i.Get(t);
                 if ("WeaponCase0" === s.GetName())
                 {
-                    this.AJv = s;
+                    this.ryy = s;
                     break
                 }
             }
@@ -472,7 +490,7 @@ this.BufferOriginTransform]); this.h3r.Set(0, 0, -this.ActorComp.ScaledHalfHeigh
 this.ActorComp?.ActorScaleProxy]); this.h3r.FromUeVector(this.Mesh.GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT).GetScale3D()); this.h3r.Equals(Vector_1.Vector.OneVectorProxy) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "DengDengDoll Log2", ["Root";
 this.h3r]); this.h3r.FromUeVector(this.Mesh.GetSocketTransform(CharacterAnimationComponent_1.ebc).GetScale3D()); this.h3r.Equals(this.ZTc) || (this.ZTc.DeepCopy(this.h3r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "DengDengDoll Log3", ["DD_Bip001Pelvis";
 this.h3r])));
-        this.PJv && this.AJv && this.UJv < 10 && (i = this.AJv; this.h3r.FromUeVector(i.GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT).GetScale3D()); this.h3r.X < .999 || this.h3r.Y < .999 || this.h3r.Z < .999) && (this.UJv = this.UJv + 1; s = i.GetAttachParent(); h = i.GetAttachSocketName(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Test", 6, "Luosela WeaponCase0 形变调查", ["RootScale";
+        this.iyy && this.ryy && this.oyy < 10 && (i = this.ryy; this.h3r.FromUeVector(i.GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT).GetScale3D()); this.h3r.X < .999 || this.h3r.Y < .999 || this.h3r.Z < .999) && (this.oyy = this.oyy + 1; s = i.GetAttachParent(); h = i.GetAttachSocketName(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Test", 6, "Luosela WeaponCase0 形变调查", ["RootScale";
 this.h3r], ["WeaponCase0_World", i.K2_GetComponentScale()], ["WeaponCase0_Local", i.RelativeScale3D], ["AttachTarget", s?.GetName() ?? "None"], ["AttachSocket", h.toString()], ["AttachSocketBone_World", s?.GetSocketTransform(h, 0).GetScale3D()], ["AttachSocketBone_Local", s?.GetSocketTransform(h, 2).GetScale3D()], ["AttachTargetScale", s?.K2_GetComponentScale()], ["AllAnimsDebugText";
 i.GetAnimInstance()?.GetMainAnimsDebugText()]), 0 < this.ri_ && (this.ri_ = this.ri_ - 1; this.ri_ <= 0) && this.CancelForceDisableAnimOptimization(1);
         this.yDa();
@@ -494,7 +512,7 @@ i.GetAnimInstance()?.GetMainAnimsDebugText()]), 0 < this.ri_ && (this.ri_ = this
         this.Mesh && (this.Mesh.bBanMontage = !0), 0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 58, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
 this.Entity.Id]);
         this.p3r = -1;
-        this.Entity.GetComponent(204)?.AnyIdleLoopMontagePlaying || (this.MainAnimInstanceInternal?.IsValid() && (this.MainAnimInstanceInternal.Montage_Stop(0); this.vJ.AddHoldEntity("CharacterAnimationComponent.OnDisable"); 0 === this.B$a) && (this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0; this.OnPostEndAnimNotify)); this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy); this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy)), super.OnDisable(t)
+        this.Entity.GetComponent(207)?.AnyIdleLoopMontagePlaying || (this.MainAnimInstanceInternal?.IsValid() && (this.MainAnimInstanceInternal.Montage_Stop(0); this.vJ.AddHoldEntity("CharacterAnimationComponent.OnDisable"); 0 === this.B$a) && (this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0; this.OnPostEndAnimNotify)); this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy); this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy)), super.OnDisable(t)
     }
     yDa()
     {
@@ -668,7 +686,7 @@ this.ActorComp?.Actor.GetName()], ["timeLength", i]))
     }
     b3r(t)
     {
-        this.EnableSightDirectInternal && (this.IsPlayer ? this.ActorComp.IsAutonomousProxy ? this.N3r(t) && this.O3r(t) : (this.k3r(this.n3r); this.O3r(t)) : (!this.ph_?.IsInPlot && ModelManager_1.ModelManager.PerformModel.HasSightTarget(this.Entity.Id) ? this.eX_(this.n3r) : this.Uwm(this.h3r) ? this.F3r(this.n3r) : this.V3r(this.n3r); this.Cif(t); this.O3r(t)))
+        this.EnableSightDirectInternal && !this.uRS && (this.IsPlayer ? this.ActorComp.IsAutonomousProxy ? this.N3r(t) && this.O3r(t) : (this.k3r(this.n3r); this.O3r(t)) : (!this.ph_?.IsInPlot && ModelManager_1.ModelManager.PerformModel.HasSightTarget(this.Entity.Id) ? this.eX_(this.n3r) : this.Uwm(this.h3r) ? this.F3r(this.n3r) : this.V3r(this.n3r); this.Cif(t); this.O3r(t)))
     }
     N3r(t)
     {
@@ -716,6 +734,13 @@ this.ActorComp?.Actor.GetName()], ["timeLength", i]))
     SetSightBoneLimit(t, i, s, h, e, r, o)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "设置角色头部注视，有效角度范围", ["yawMin", t], ["yawMax", i], ["pitchMin", s], ["pitchMax", h]), i < t || h < s ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "Invalid SetSightBoneLimit", ["yawMin", t], ["yawMax", i], ["pitchMin", s], ["pitchMax", h]) : UE.KuroStaticLibrary.IsObjectClassByName(this.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && this.MainAnimInstanceInternal.SetSightLockConfig(t, i, s, h, e, r, o)
+    }
+    GetSightLockData()
+    {
+        var t;
+        i = this.MainAnimInstanceInternal;
+        if (i && UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE)) return i = i;
+        t = this.GetSightLimit(), new SightLockData(t[0], t[1], [i.SightLockPitchMin, i.SightLockPitchMax], [i.SightLockYawMin, i.SightLockYawMax], i.SightLockAssitLimit, new UE.Vector(i.SightDirectInSightBone.X, i.SightDirectInSightBone.Y, i.SightDirectInSightBone.Z), new UE.Vector(i.UpAxisInSightBone.X, i.UpAxisInSightBone.Y, i.UpAxisInSightBone.Z))
     }
     RestoreSightBoneLimit()
     {
@@ -834,6 +859,38 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
         t.FromUeVector(Global_1.Global.CharacterCameraManager.GetActorForwardVector());
         this.j3r(t)
     }
+    vQy(t)
+    {
+        return !(!this._RS || (this.Kxr.DeepCopy(this.lRS); this.m3r.DeepCopy(this.WuM); this.Kxr.Subtraction(this.m3r, t), t.ContainsNaN()) || t.IsNearlyZero() || (t.Normalize(); this.j3r(t), t.ContainsNaN()))
+    }
+    EnableSelfieSight()
+    {
+        this._RS = !1;
+        this.uRS = !0
+    }
+    DisableSelfieSight()
+    {
+        this._RS = !1;
+        this.uRS = !1
+    }
+    SetSelfieCameraWorldLocation(t)
+    {
+        var i;
+        this.Mesh && (i = this.Mesh.D_GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.BIP_001_HEAD); this.lRS.DeepCopy(t); this.WuM.FromUeVector(i); this._RS = !0)
+    }
+    ClearSelfieCameraWorldLocation()
+    {
+        this._RS = !1
+    }
+    GetSightDirectForLogicParams()
+    {
+        var t = this.uRS;
+        return this.cRS(), [this.SightDirect, t]
+    }
+    cRS()
+    {
+        this.uRS && this.Mesh && this.vQy(this.n3r) && (this.az.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()); this.az.Inverse(this.az); this.az.RotateVector(this.n3r; this.n3r); this.n3r.ContainsNaN() || (this.SightDirect.DeepCopy(this.n3r); this.SightDirect2.DeepCopy(this.n3r); this.SightDirectIsEqual = !0))
+    }
     K3r(t)
     {
         this.Kxr.FromUeVector(t);
@@ -857,7 +914,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
     HideBone(t, i; s = !0)
     {
         CombatLog_1.CombatLog.Info("Animation"; this.Entity, "骨骼隐藏", ["boneName", t], ["hide", i], ["sync", s]);
-        this.Mesh.IsBoneHiddenByName(t) !== i && (i ? this.Mesh.HideBoneByName(t, 0) : this.Mesh.UnHideBoneByName(t); this.zFr?.HideWeaponsWhenHideBones(i, t), ModelManager_1.ModelManager.GameModeModel.IsMulti) && this.ActorComp.IsAutonomousProxy && s && ((s = Protocol_1.Aki.Protocol.Me_.create()).nWn = Protocol_1.Aki.Protocol.nWn.create(); s.nWn.sWn = t.toString(); s.nWn.aWn = !i, CombatMessage_1.CombatNet.Send(24360; this.Entity, s))
+        this.Mesh.IsBoneHiddenByName(t) !== i && (i ? this.Mesh.HideBoneByName(t, 0) : this.Mesh.UnHideBoneByName(t); this.zFr?.HideWeaponsWhenHideBones(i, t), ModelManager_1.ModelManager.GameModeModel.IsMulti) && this.ActorComp.IsAutonomousProxy && s && ((s = Protocol_1.Aki.Protocol.Me_.create()).nWn = Protocol_1.Aki.Protocol.nWn.create(); s.nWn.sWn = t.toString(); s.nWn.aWn = !i, CombatMessage_1.CombatNet.Send(19234; this.Entity, s))
     }
     static BoneVisibleChangeNotify(t, i)
     {}
@@ -887,7 +944,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
                 this.DefaultVisibilityBasedAnimTickOption = 0;
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
-                var a = this.Entity.GetComponent(240);
+                var a = this.Entity.GetComponent(243);
                 a = this.Entity.GetComponent(0).GetSummonerId() || a?.Valid;
                 this.DefaultVisibilityBasedAnimTickOption = a ? 1 : 3;
                 break;
@@ -1008,6 +1065,10 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
     {
         this.iym = t
     }
+    SetHumanIkMode(t)
+    {
+        this.MainAnimInstanceRole && (this.MainAnimInstanceRole.IKMode = t)
+    }
     GetSightCameraData()
     {
         return this.iym
@@ -1028,6 +1089,6 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
 CharacterAnimationComponent.CameraPosition = new UE.FName("CameraPosition");
 CharacterAnimationComponent.HitCase = new UE.FName("HitCase");
 CharacterAnimationComponent.ebc = new UE.FName("DD_Bip001Pelvis"), __decorate([CombatMessage_1.CombatNet.Listen("YFn", !0)], CharacterAnimationComponent, "BoneVisibleChangeNotify", null);
-CharacterAnimationComponent = CharacterAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(192)], CharacterAnimationComponent);
+CharacterAnimationComponent = CharacterAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(195)], CharacterAnimationComponent);
 exports.CharacterAnimationComponent = CharacterAnimationComponent;
 //# sourceMappingURL=CharacterAnimationComponent.js.map

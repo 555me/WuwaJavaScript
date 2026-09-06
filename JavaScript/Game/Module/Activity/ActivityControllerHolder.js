@@ -8,6 +8,8 @@ class ActivityControllerHolder
 {
     static Clear()
     {
+        this.FarmGoldController = void 0;
+        this.ActivityTimePointRewardController = void 0;
         this.ActivitySolarSpeedController = void 0;
         this.ActivityInviteNewbieController = void 0;
         this.HonamiStoryController = void 0;
@@ -47,10 +49,16 @@ class ActivityControllerHolder
         this.NewbieMainController = void 0;
         this.SheriffController = void 0;
         this.RoverlikeActivityController = void 0;
+        this.ActivityDangoBrawlController = void 0;
+        this.ActivityMatchThreeController = void 0;
         this.GuQinActivityController = void 0
     }
-}(exports.ActivityControllerHolder = ActivityControllerHolder).ActivitySolarSpeedController = void 0;
+}(exports.ActivityControllerHolder = ActivityControllerHolder).FarmGoldController = void 0;
+ActivityControllerHolder.ActivityTimePointRewardController = void 0;
+ActivityControllerHolder.ActivitySolarSpeedController = void 0;
 ActivityControllerHolder.DangoAbyssActivityController = void 0;
+ActivityControllerHolder.ActivityDangoBrawlController = void 0;
+ActivityControllerHolder.ActivityMatchThreeController = void 0;
 ActivityControllerHolder.ActivityInviteNewbieController = void 0;
 ActivityControllerHolder.HonamiStoryController = void 0;
 ActivityControllerHolder.ActivityRegressController = void 0;

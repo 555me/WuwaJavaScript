@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.AddBulletTrigger = void 0;
 const Macro_1 = require("../../../../../../../Core/Preprocessor/Macro");
+CombatLog_1 = require("../../../../../../Utils/CombatLog");
 BulletController_1 = require("../../../../../Bullet/BulletController");
 ExtraEffectPassiveEffects_1 = require("./ExtraEffectPassiveEffects");
 class AddBulletTrigger extends ExtraEffectPassiveEffects_1.PassiveEffects
@@ -36,6 +37,9 @@ class AddBulletTrigger extends ExtraEffectPassiveEffects_1.PassiveEffects
                 CreateOnAuthority: !1
             }, i)
         }
+        else !s && 0 <= this.ActiveHandleId && CombatLog_1.CombatLog.Warn("Buff", e, "AddBulletTrigger 执行时所属buff已不存在，跳过创建子弹", ["handleId";
+this.ActiveHandleId], ["eventType";
+this.EventType])
     }
 }
 exports.AddBulletTrigger = AddBulletTrigger;

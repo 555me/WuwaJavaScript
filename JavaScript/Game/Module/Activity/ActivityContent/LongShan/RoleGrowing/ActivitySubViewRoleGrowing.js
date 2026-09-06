@@ -7,7 +7,7 @@ exports.ActivitySubViewRoleGrowing = void 0;
 const UE = require("ue");
 EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
-UiManager_1 = require("../../../../../Ui/UiManager");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewRoleGrowing extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -19,7 +19,7 @@ class ActivitySubViewRoleGrowing extends ActivitySubViewBase_1.ActivitySubViewBa
         this.CommonInfoPanel = void 0;
         this.UOe = () =>
         {
-            UiManager_1.UiManager.OpenView("RoleGrowingMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "RoleGrowingMainView")
         };
         this.AOe = () =>
         {

@@ -23,7 +23,7 @@ class BulletLogicReboundController extends BulletLogicController_1.BulletLogicCo
         super(t, e);
         this.n$t = void 0;
         this.a7o = void 0;
-        this.n$t = e.GetComponent(184);
+        this.n$t = e.GetComponent(187);
         this.a7o = this.Bullet.GetBulletInfo()
     }
     OnInit()
@@ -60,6 +60,7 @@ class BulletLogicReboundController extends BulletLogicController_1.BulletLogicCo
                 }, i);
                 s?.Valid && (s = s.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect && BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(this.a7o, s)
             }
+            this.LogicController.DestroyOtherBullet && BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1)
         }
     }
 }

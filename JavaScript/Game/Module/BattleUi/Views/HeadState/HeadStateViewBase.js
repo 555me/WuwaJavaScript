@@ -346,6 +346,10 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     {
         return this.Q1t
     }
+    TryGetFollowData(t)
+    {
+        return !(this.X1t.Z < 0 || (t.Location.Set(this.Y1t.X; this.Y1t.Y; this.Y1t.Z); t.Scale = this.X1t.Z, 0))
+    }
     BindCallback()
     {
         this.HeadStateData.BindOnShieldChanged(this.OnShieldChanged);

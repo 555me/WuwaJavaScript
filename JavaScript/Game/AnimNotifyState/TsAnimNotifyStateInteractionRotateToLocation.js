@@ -40,7 +40,7 @@ class TsAnimNotifyStateInteractionRotateToLocation extends TsAnimNotifyStateBase
     K2_NotifyTick(t, e, r)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity?.GetComponent(193)) && (t.SmoothCharacterRotationByValue(0; this.Rotator, 0; this.RotateSpeed, r, "TsAnimNotifyStateInteractionRotateToLocation"), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity?.GetComponent(196)) && (t.SmoothCharacterRotationByValue(0; this.Rotator, 0; this.RotateSpeed, r, "TsAnimNotifyStateInteractionRotateToLocation"), !0)
     }
     GetNotifyName()
     {

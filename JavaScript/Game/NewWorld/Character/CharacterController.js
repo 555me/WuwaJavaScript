@@ -32,7 +32,7 @@ class CharacterController extends ControllerBase_1.ControllerBase
     {
         var t;
         e = new Date;
-        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e); t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t; t = await Net_1.Net.CallAsync(23519, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
+        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e); t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t; t = await Net_1.Net.CallAsync(15505, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
     }
     static InitData(t, e, r)
     {
@@ -129,8 +129,8 @@ e.GetPbDataId()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Creat
     }
     static GetActorComponent(t)
     {
-        let e = t.Entity.GetComponent(219);
-        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(252)
+        let e = t.Entity.GetComponent(222);
+        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(255)
     }
     static GetTsBaseCharacterByEntity(t)
     {

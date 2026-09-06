@@ -450,7 +450,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
     SetItemQuality(t)
     {
         var e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t.ItemConfigId);
-        10 === e || 11 === e || 14 === e || 18 === e ? this.SetSkinQualityByParameters(t) : 13 === e ? this.JO1(t) : 17 === e ? this.ccm(t) : 29 === e || 30 === e ? this.s$p(t) : (this.SetSkinQuality(void 0); this.jpl(t))
+        10 === e || 11 === e || 14 === e || 18 === e ? this.SetSkinQualityByParameters(t) : 13 === e ? this.JO1(t) : 17 === e ? this.ccm(t) : 31 === e || 32 === e ? this.s$p(t) : (this.SetSkinQuality(void 0); this.jpl(t))
     }
     SetSkinQualityByParameters(t)
     {
@@ -518,7 +518,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
             BottomText: t.BottomText
         };
         let i = !1;
-        e && (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e); i = 10 === e || 11 === e || 14 === e || 18 === e || 28 === e), i && this.SetBottomTextVisible(!1);
+        e && (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e); i = 10 === e || 11 === e || 14 === e || 18 === e || 30 === e), i && this.SetBottomTextVisible(!1);
         this.RefreshComponent(SmallItemGridSkinComponent_1.SmallItemGridSkinComponent, i, i ? t : void 0)
     }
     RefreshSkinByDefault(t, e)
@@ -526,7 +526,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         t = {
             QualityId: t
         };
-        10 !== e && 11 !== e && 14 !== e && 18 !== e && 28 !== e || this.SetBottomTextVisible(!1);
+        10 !== e && 11 !== e && 14 !== e && 18 !== e && 30 !== e || this.SetBottomTextVisible(!1);
         this.RefreshComponent(SmallItemGridSkinComponent_1.SmallItemGridSkinComponent, !0, t)
     }
     SetEmptySlotVisible(t)

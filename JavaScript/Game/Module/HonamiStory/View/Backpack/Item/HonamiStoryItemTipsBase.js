@@ -320,7 +320,7 @@ i.GetItemId()]), !1;
     _df()
     {
         if (Info_1.Info.IsInGamepad()) this.GetItem(24)?.SetUIActive(!1);
-        else
+        else if (this.ItemData)
         {
             var t = 2 === this.ItemData.GetItemType();
             s = void 0 === UiManager_1.UiManager.GetViewByName("HonamiStoryBackpackView");

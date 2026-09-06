@@ -170,7 +170,7 @@ this.koc]]
         var e;
         i = this.joc.InstanceId;
         t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(i)?.FightFormationId;
-        t = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(t);
+        t = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(t);
         r = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         o = [];
         a = BabelTowerController_1.BabelTowerController.GetBabelTowerData().RoleLockData.get(this.joc.BabelTowerLevelId) ?? [];
@@ -191,7 +191,7 @@ this.koc]]
         _ = [];
         for (const u of h) 0 !== u && _.push(u);
         t = MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3, _, void 0; this.mEc; this.X4t, void 0, r, [], "BabelTeamTips_1");
-        return ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(i), t
+        return ModelManager_1.ModelManager.BattleTeamModel.Context.SetInstanceDungeonId(i), t
     }
     $Sn()
     {

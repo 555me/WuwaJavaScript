@@ -22,33 +22,33 @@ class RoverlikeBattleTopPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.KUv = void 0;
+        this.J3v = void 0;
         this.CurrencyItem = void 0;
-        this.SRv = [];
+        this.hUv = [];
         this.SPe = void 0;
-        this.coy = !1;
-        this.doy = !1;
-        this.moy = 0;
-        this.goy = new Map;
-        this.foy = e =>
+        this.sLy = !1;
+        this.aLy = !1;
+        this.hLy = 0;
+        this.lLy = new Map;
+        this._Ly = e =>
         {
-            "Trail" === e && (this.m50(!0); this.doy = !0)
+            "Trail" === e && (this.f50(!0); this.aLy = !0)
         };
-        this.g$v = () =>
+        this.Iuy = () =>
         {
             this.CurrencyItem?.InitCurrency();
-            this.f$v();
-            this.xRv()
+            this.Tuy();
+            this.SUv()
         };
-        this.C$v = () =>
+        this.Ruy = () =>
         {
-            this.xRv()
+            this.SUv()
         };
         this.$lo = () =>
         {
             ControllerHolder_1.ControllerHolder.RoverlikeController.OpenGameInfoView()
         };
-        this.p$v = () =>
+        this.wuy = () =>
         {
             ControllerHolder_1.ControllerHolder.RoverlikeController.OpenGameInfoView("RoverlikeDetailBlessTabView")
         };
@@ -62,20 +62,20 @@ class RoverlikeBattleTopPanel extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.$lo], [1;
-this.p$v], [6;
+this.wuy], [6;
 this.plo]]
     }
     async OnBeforeStartAsync()
     {
         this.CurrencyItem = new RoverlikeTopCurrencyItem_1.RoverlikeTopCurrencyItem, await this.CurrencyItem.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-        this.f$v()
+        this.Tuy()
     }
     OnStart()
     {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.SPe.BindSequenceCloseEvent(this.foy);
-        this.KUv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new RoverlikeBlessingSlotItem_1.RoverlikeBlessingSlotItem);
-        this.xRv()
+        this.SPe.BindSequenceCloseEvent(this._Ly);
+        this.J3v = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new RoverlikeBlessingSlotItem_1.RoverlikeBlessingSlotItem);
+        this.SUv()
     }
     SetCurrencyEnableClick(e)
     {
@@ -83,57 +83,57 @@ this.plo]]
     }
     SetRefreshEnabled(e)
     {
-        this.coy = e
+        this.sLy = e
     }
     StartShow()
     {
-        this.xRv();
+        this.SUv();
         this.CurrencyItem?.BeginShow();
-        this.coy && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeGainDataUpdate; this.C$v), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityDataInitComplete; this.g$v)
+        this.sLy && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeGainDataUpdate; this.Ruy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityDataInitComplete; this.Iuy)
     }
     EndShow()
     {
         this.CurrencyItem?.BeginHide();
-        this.coy && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeGainDataUpdate; this.C$v), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityDataInitComplete; this.g$v)
+        this.sLy && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeGainDataUpdate; this.Ruy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityDataInitComplete; this.Iuy)
     }
-    f$v()
+    Tuy()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
-        this.SRv = e?.GetParamConfig().SlotList ?? []
+        this.hUv = e?.GetParamConfig().SlotList ?? []
     }
-    xRv()
+    SUv()
     {
-        var e = this.Coy();
-        e = 0 < e.ChangedSlots.length || e.Count > this.moy;
-        this.coy && this.doy && e ? this.SPe?.IsPlayingSequence("Trail") || this.SPe?.PlayOrReplaySequenceByName("Trail") : (this.m50(!1); this.doy = !0)
+        var e = this.uLy();
+        e = 0 < e.ChangedSlots.length || e.Count > this.hLy;
+        this.sLy && this.aLy && e ? this.SPe?.IsPlayingSequence("Trail") || this.SPe?.PlayOrReplaySequenceByName("Trail") : (this.f50(!1); this.aLy = !0)
     }
-    m50(e)
+    f50(e)
     {
-        var t = this.Coy();
-        i = (this.KUv.RefreshByData(t.DataList); this.GetText(4));
+        var t = this.uLy();
+        i = (this.J3v.RefreshByData(t.DataList); this.GetText(4));
         if (0 < t.Count ? (i.SetText("+" + t.Count); i.SetUIActive(!0)) : i.SetUIActive(!1), e)
         {
-            for (const r of t.ChangedSlots) this.KUv?.GetLayoutItemByKey(r)?.PlaySelectAnim();
-            t.Count > this.moy && this.SPe?.PlayOrReplaySequenceByName("Num")
+            for (const r of t.ChangedSlots) this.J3v?.GetLayoutItemByKey(r)?.PlaySelectAnim();
+            t.Count > this.hLy && this.SPe?.PlayOrReplaySequenceByName("Num")
         }
-        for (const s of t.DataList) this.goy.set(s.SlotId, s.Id);
-        this.moy = t.Count
+        for (const s of t.DataList) this.lLy.set(s.SlotId, s.Id);
+        this.hLy = t.Count
     }
-    Coy()
+    uLy()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetBlessList() ?? [];
         t = new Map;
         for (const a of e)
         {
             var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(a.ConfigId);
-            i && this.SRv.includes(i.SlotId) && t.set(i.SlotId, a.ConfigId)
+            i && this.hUv.includes(i.SlotId) && t.set(i.SlotId, a.ConfigId)
         }
         var r = [];
         s = [];
-        for (const h of this.SRv)
+        for (const h of this.hUv)
         {
             var o = t.get(h) ?? 0;
-            o !== (this.goy.get(h) ?? 0) && s.push(h);
+            o !== (this.lLy.get(h) ?? 0) && s.push(h);
             const n = {
                 Id: o,
                 SlotId: h
@@ -143,18 +143,18 @@ this.plo]]
         const n = {
             DataList: r,
             ChangedSlots: s,
-            Count: this.poy()
+            Count: this.cLy()
         };
         return n
     }
-    poy()
+    cLy()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.InstanceData;
         let t = 0;
         for (const r of e?.GetBlessList() ?? [])
         {
             var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(r.ConfigId);
-            i && !this.SRv.includes(i.SlotId) && t++
+            i && !this.hUv.includes(i.SlotId) && t++
         }
         for (const s of e?.GetItemList() ?? []) 0 < s.ItemRemainingRooms && t++;
         return t += e?.GetRoleEnhanceList().length ?? 0
@@ -163,11 +163,11 @@ this.plo]]
     {
         this.ClearHighlight();
         e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e);
-        e && this.KUv?.GetLayoutItemByKey(e.SlotId)?.SetSelectOn(!0)
+        e && this.J3v?.GetLayoutItemByKey(e.SlotId)?.SetSelectOn(!0)
     }
     ClearHighlight()
     {
-        for (const e of this.KUv?.GetLayoutItemList() ?? []) e.SetSelectOn(!1)
+        for (const e of this.J3v?.GetLayoutItemList() ?? []) e.SetSelectOn(!1)
     }
 }
 exports.RoverlikeBattleTopPanel = RoverlikeBattleTopPanel;

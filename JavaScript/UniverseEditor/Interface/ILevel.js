@@ -18,5 +18,5 @@ exports.LEGACY_WP_LEVELID = new Set([exports.AKI_WORLD_LEVELID, exports.AKI_WORL
 exports.LEGACY_NOT_WP_LEVELID = new Set([799]);
 exports.isWpContentPath = isWpContentPath;
 exports.TEMPLATE_LEVELID = 41;
-exports.ENTITY_DEPLOY_SUB_LEVEL_TAG = ["Gameplay", "Audio", "Quest", "NPC"];
+exports.ENTITY_DEPLOY_SUB_LEVEL_TAG = ["Gameplay", "Audio", "Quest", "NPC", "VehicleTestLevel"];
 //# sourceMappingURL=ILevel.js.map

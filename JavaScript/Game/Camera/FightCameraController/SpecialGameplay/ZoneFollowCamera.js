@@ -96,7 +96,7 @@ class ZoneFollowCamera
     ApplyInitialTransform()
     {
         var t;
-        this.Ic?.IsValid() && (t = this.FS0(); this.SS0 ? this.NS0(t) : (t.Addition(this.MS0; this.TS0); this.RS0.DeepCopy(this.ES0)); this.kS0.DeepCopy(t); this.qS0 = !0; this.Ic.D_K2_SetActorLocationAndRotation(this.TS0.ToUeVector(); this.RS0.ToUeRotator(), !1, void 0, !1); this.Ic.CameraComponent.SetFieldOfView(this.tP0 ?? 90); this.E_e = this.tP0 ?? 90, void 0 === this.tP0) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "ApplyInitialTransform", [" TargetFov is undefined, using default FOV", "90"])
+        this.Ic?.IsValid() && (t = this.FS0(); this.SS0 ? this.NS0(t) : (t.Addition(this.MS0; this.TS0); this.RS0.DeepCopy(this.ES0)); this.kS0.DeepCopy(t); this.qS0 = !0; this.Ic.D_K2_SetActorLocationAndRotation(this.TS0.ToUeVector(); this.RS0.ToUeRotator(), !1, void 0, !1); this.Ic.CameraComponent.SetFieldOfView(this.tP0 ?? 90); this.E_e = this.tP0 ?? 90, void 0 === this.tP0) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "ApplyInitialTransform", [" TargetFov is undefined, using default FOV", "90"])
     }
     UpdateExternalPlayerPosition(t)
     {

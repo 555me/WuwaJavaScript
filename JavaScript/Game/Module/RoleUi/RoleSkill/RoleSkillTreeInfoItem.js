@@ -48,7 +48,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase
         this.Gmo = void 0;
         this.lqe = void 0;
         this.p9t = void 0;
-        this.Uj0 = !1;
+        this.e$0 = !1;
         this.Nmo = void 0;
         this.RoleBackgroundMusicSwitchItem = void 0;
         this.vmo = !1;
@@ -71,16 +71,16 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase
         this.dIp = 0;
         this.mIp = 0;
         this.gIp = 0;
-        this.lz0 = 0;
-        this._z0 = -1;
-        this.uz0 = void 0;
+        this.mZ0 = 0;
+        this.gZ0 = -1;
+        this.fZ0 = void 0;
         this.OnCommonItemCountAnyChange = () =>
         {
-            this.Uj0 || this.Refresh()
+            this.e$0 || this.Refresh()
         };
         this.OnSkillTreeNodeLevelUp = () =>
         {
-            this.Uj0 = !1;
+            this.e$0 = !1;
             this.Refresh()
         };
         this.pFe = () =>
@@ -243,7 +243,7 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
                     SelectedItemList: this.Rgm(),
                     BeforeCompose: () =>
                     {
-                        this.Uj0 = !0
+                        this.e$0 = !0
                     },
                     ClickConfirm: () =>
                     {
@@ -276,7 +276,7 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
                 SelectedItemList: this.Rgm(),
                 BeforeCompose: () =>
                 {
-                    this.Uj0 = !0
+                    this.e$0 = !0
                 },
                 ClickConfirm: () =>
                 {
@@ -291,13 +291,13 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
     }
     Pgm()
     {
-        this.Uj0 = !0;
+        this.e$0 = !0;
         var t = this.bmo.NodeType;
         1 === t || 2 === t ? RoleController_1.RoleController.SendPbUpLevelSkillRequest(this.GWd.RoleId; this.GWd.SkillNodeId) : RoleController_1.RoleController.SendRoleActivateSkillRequest(this.GWd.RoleId; this.GWd.SkillNodeId)
     }
     IIp(t)
     {
-        this.Uj0 = !0, RoleController_1.RoleController.SendRoleSkillQuickLevelUpRequest(this.GWd.RoleId; this.GWd.SkillNodeId, t)
+        this.e$0 = !0, RoleController_1.RoleController.SendRoleSkillQuickLevelUpRequest(this.GWd.RoleId; this.GWd.SkillNodeId, t)
     }
     Rgm()
     {
@@ -305,7 +305,7 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
     }
     Update(t)
     {
-        this.Uj0 = !1;
+        this.e$0 = !1;
         this.GWd = t;
         this.bmo = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(this.GWd.SkillNodeId);
         this.wmo = this.bmo.SkillId;
@@ -475,9 +475,9 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
         this.iki = 0;
         this.mIp = 0;
         this.gIp = 0;
-        this.lz0 = 0;
-        this._z0 = -1;
-        this.uz0 = void 0;
+        this.mZ0 = 0;
+        this.gZ0 = -1;
+        this.fZ0 = void 0;
         this.TIp(!1)
     }
     cdo()
@@ -506,12 +506,12 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
     {
         var i, e, s, h, r, a;
         o = this.GetItem(40);
-        o && (1 === t || 3 === t ? (o.SetUIActive(!1); this.lz0 = 0; this._z0 = -1; this.uz0 = void 0) : (this.LIp(); t = this.dIp > this.mIp; o.SetUIActive(!0); o = t ? this.mIp + 1 : this.mIp; i = t ? this.dIp : this.mIp + 1; e = this.cz0(); s = t && this.lz0 === this.GWd.SkillNodeId && this._z0 === this.mIp && this.dz0(this.uz0, e); h = this.iki; r = {
+        o && (1 === t || 3 === t ? (o.SetUIActive(!1); this.mZ0 = 0; this.gZ0 = -1; this.fZ0 = void 0) : (this.LIp(); t = this.dIp > this.mIp; o.SetUIActive(!0); o = t ? this.mIp + 1 : this.mIp; i = t ? this.dIp : this.mIp + 1; e = this.CZ0(); s = t && this.mZ0 === this.GWd.SkillNodeId && this.gZ0 === this.mIp && this.pZ0(this.fZ0, e); h = this.iki; r = {
             MaxNumber: i,
             ValueChangeFunction: this.pIp
-        }; a = t && o !== i ? o : o - 1; this.LZc?.Init(r); this.LZc?.SetMinValue(a); this.LZc?.Refresh(i), t ? (this.LZc?.SetMinTextShowState(!(r = o === i)); a = "number" == typeof h && !isNaN(h); t = s && a ? Math.min(Math.max(h, o), i) : o; this.iki = t; this.LZc?.ChangeValue(t, !1), r && (this.LZc?.SelectMax(); this.LZc?.SetSliderAndButtonInteractive(!1)); this.vIp()) : (this.LZc?.SetMinTextShowState(!1); this.LZc?.SelectMax(); this.LZc?.SetSliderAndButtonInteractive(!1); this.iki = o); this.EIp(); this.lz0 = this.GWd.SkillNodeId; this._z0 = this.mIp; this.uz0 = e))
+        }; a = t && o !== i ? o : o - 1; this.LZc?.Init(r); this.LZc?.SetMinValue(a); this.LZc?.Refresh(i), t ? (this.LZc?.SetMinTextShowState(!(r = o === i)); a = "number" == typeof h && !isNaN(h); t = s && a ? Math.min(Math.max(h, o), i) : o; this.iki = t; this.LZc?.ChangeValue(t, !1), r && (this.LZc?.SelectMax(); this.LZc?.SetSliderAndButtonInteractive(!1)); this.vIp()) : (this.LZc?.SetMinTextShowState(!1); this.LZc?.SelectMax(); this.LZc?.SetSliderAndButtonInteractive(!1); this.iki = o); this.EIp(); this.mZ0 = this.GWd.SkillNodeId; this.gZ0 = this.mIp; this.fZ0 = e))
     }
-    cz0()
+    CZ0()
     {
         var i = new Set;
         for (let t = this.mIp + 1; t <= this.gIp; t++)
@@ -524,7 +524,7 @@ this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUt
         for (const h of i) t.set(h, ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(h));
         return t
     }
-    dz0(t, i)
+    pZ0(t, i)
     {
         if (!t || !i) return !1;
         if (t.size !== i.size) return !1;

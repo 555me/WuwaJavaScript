@@ -21,52 +21,13 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase
     {
         return !!e?.Axd?.HT0
     }
-    static async OpenSpecialTransitionLoadingByFadeScreen(a, o, t)
-    {
-        if (ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams()) Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "OpenSpecialTransitionLoadingByFadeScreen打开失败，params已存在");
-        else
-        {
-            let e = void 0;
-            var n = a.FadeInEffect?.FadeInEffect;
-            n?.Type === IAction_1.EFadeBackgroundFadeInEffectType.Black ? e = {
-                FadeColor: n.FadeColor,
-                FadeInTime: n.FadeInTime,
-                FadeOutTime: n.FadeOutTime
-            } : n?.Type === IAction_1.EFadeBackgroundFadeInEffectType.ScreenEffect && (e = {
-                ScreenEffect: n.ScreenEffect
-            });
-            let i = void 0;
-            n = a.FadeOutEffect?.FadeOutEffect;
-            n = (n?.Type === IAction_1.EFadeBackgroundFadeOutEffectType.Black ? i = {
-                FadeColor: n.FadeColor,
-                FadeInTime: n.FadeInTime,
-                FadeOutTime: n.FadeOutTime
-            } : n?.Type === IAction_1.EFadeBackgroundFadeOutEffectType.ScreenEffect && (i = {
-                ScreenEffect: n.ScreenEffect
-            }),
-            {
-                ViewParams:
-                {
-                    SpineId: a.Type === IAction_1.EFadeBackgroundType.Spine ? a.SpineId : void 0,
-                    BgPath: a.Type === IAction_1.EFadeBackgroundType.BackgroundImage ? a.BackgroundImage : void 0
-                },
-                FlowParams:
-                {
-                    FadeInEffect: e,
-                    FadeOutEffect: i,
-                    KeepTime: o
-                }
-            });
-            await this.OpenSpecialTransitionLoading(n, !0), t && t()
-        }
-    }
     static async OpenSpecialTransitionLoadingByTeleportPb(e, i)
     {
-        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在") : (e = this.pov(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
+        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在") : (e = this.Rav(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
     }
     static async OpenSpecialTransitionLoadingByConfig(e, i)
     {
-        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "OpenSpecialTransitionLoadingByConfig打开失败，params已存在") : (e = this.pfv(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
+        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "OpenSpecialTransitionLoadingByConfig打开失败，params已存在") : (e = this.kyv(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
     }
     static async OpenSpecialTransitionLoading(e, i)
     {
@@ -143,15 +104,15 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase
     static async PlayFadeInEffectBeforeLeavingLevel(e)
     {
         var i;
-        e = this.pov(e).FlowParams.FadeInEffect;
+        e = this.Rav(e).FlowParams.FadeInEffect;
         e?.ScreenEffect && (e = e.ScreenEffect; i = new CustomPromise_1.CustomPromise, ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(e, "Teleport", i), await i.Promise, (i = ModelManager_1.ModelManager.ScreenEffectModel.PathToHandleMap.get(e)?.EffectData) && i.Start ? await TimerSystem_1.TimerSystem.Wait(1e3 * i.Start) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Loading", 75, "SpecialTransition:无法等待特效Start"))
     }
     static CloseFadeInEffectAfterOpeningLoading(e)
     {
-        var e = this.pov(e).FlowParams.FadeInEffect;
+        var e = this.Rav(e).FlowParams.FadeInEffect;
         e?.ScreenEffect && (e = e.ScreenEffect, ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffectByPath(e))
     }
-    static pov(e)
+    static Rav(e)
     {
         let i = void 0;
         var a = e.Axd?.jxd;
@@ -199,7 +160,7 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase
             LoadingType: r
         }
     }
-    static pfv(e)
+    static kyv(e)
     {
         let i = void 0;
         var a = e.FadeInEffect?.FadeInEffect;

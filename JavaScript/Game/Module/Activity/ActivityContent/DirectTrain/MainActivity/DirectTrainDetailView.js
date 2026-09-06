@@ -106,7 +106,7 @@ this.Cu0?.SubActivityId], ["helpId", i]), i <= 0 || ControllerHolder_1.Controlle
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         var i = this.GetItem(12);
         t = [this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
-        i = (i && (this.vu0 = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(this.vu0.CreateThenShowByActorAsync(i.GetOwner()))), t.push(this.Bbv()), await Promise.all(t); this.lqe.SetCloseCallBack(this.$Ge); this.lqe.SetHelpCallBack(this.fFo); this.vu0?.SetUiActive(!1); this.kyg = new ButtonItem_1.ButtonItem(this.GetButton(10).RootUIComp); this.kyg.SetFunction(this.Qho); this.GetHorizontalLayout(8));
+        i = (i && (this.vu0 = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(this.vu0.CreateThenShowByActorAsync(i.GetOwner()))), t.push(this.oGv()), await Promise.all(t); this.lqe.SetCloseCallBack(this.$Ge); this.lqe.SetHelpCallBack(this.fFo); this.vu0?.SetUiActive(!1); this.kyg = new ButtonItem_1.ButtonItem(this.GetButton(10).RootUIComp); this.kyg.SetFunction(this.Qho); this.GetHorizontalLayout(8));
         i && (this.B7t = new GenericLayout_1.GenericLayout(i; this.Mu0));
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
@@ -120,7 +120,7 @@ this.Cu0?.SubActivityId], ["helpId", i]), i <= 0 || ControllerHolder_1.Controlle
         this.Cu0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] DetailView OnBeforeShow", ["subActivityId";
 this.Cu0.SubActivityId]), ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.RequestThroughTrainFinishViewAsync(this.Cu0.SubActivityId); ModelManager_1.ModelManager.ActivityDirectTrainModel.AlreadyStartView = !0, SplashScreenController_1.SplashScreenController.FinishCurTask(3), ModelManager_1.ModelManager.DirectTrainModel?.MarkSubActivityAsRead(this.Cu0.SubActivityId); this.lqe?.SetTitle(this.Cu0.Name); this.GetText(2).SetText(this.Cu0.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); this.Cu0.VersionTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); this.Cu0.SubTitle); this.Cu0.ButtonText && this.kyg?.SetLocalTextNew(this.Cu0.ButtonText); this.Svt(); this.Iu0())
     }
-    async Bbv()
+    async oGv()
     {
         var i, t;
         this.Cu0?.BgPrefabResourceId && (i = this.GetItem(1)) && (t = this.Cu0.BgPrefabResourceId; this.pu0 && this.yu0 === t || await this.Ye0(t, i))

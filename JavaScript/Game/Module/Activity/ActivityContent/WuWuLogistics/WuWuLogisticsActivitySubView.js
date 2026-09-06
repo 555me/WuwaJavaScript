@@ -11,8 +11,8 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 LevelGeneralCommons_1 = require("../../../../LevelGamePlay/LevelGeneralCommons");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
-UiManager_1 = require("../../../../Ui/UiManager");
 ButtonItem_1 = require("../../../Common/Button/ButtonItem");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -31,8 +31,7 @@ class WuWuLogisticsActivitySubView extends ActivitySubViewBase_1.ActivitySubView
         this.Qkp = void 0;
         this.cnp = () =>
         {
-            var t;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("WuWuLogisticsMissionView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            ActivityController_1.ActivityController.JumpAndLogToView(this.ActivityBaseData, "WuWuLogisticsMissionView")
         };
         this.Fsp = () =>
         {

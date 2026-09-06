@@ -124,11 +124,11 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
     }
     OnRegisterNetEvent()
     {
-        PhantomArenaController.jSf || (Net_1.Net.Register(22650; this.TA1), Net_1.Net.Register(20790; this.jau), Net_1.Net.Register(27087; this.RA1), Net_1.Net.Register(21829; this.LA1), Net_1.Net.Register(25433; this.wA1), Net_1.Net.Register(21474; this.AA1), Net_1.Net.Register(19759; this.PA1), Net_1.Net.Register(20705; this.yV1), Net_1.Net.Register(22871; this.Pou); PhantomArenaController.jSf = !0)
+        PhantomArenaController.jSf || (Net_1.Net.Register(20648; this.TA1), Net_1.Net.Register(26160; this.jau), Net_1.Net.Register(18038; this.RA1), Net_1.Net.Register(22202; this.LA1), Net_1.Net.Register(25204; this.wA1), Net_1.Net.Register(19146; this.AA1), Net_1.Net.Register(26654; this.PA1), Net_1.Net.Register(16880; this.yV1), Net_1.Net.Register(26339; this.Pou); PhantomArenaController.jSf = !0)
     }
     OnUnRegisterNetEvent()
     {
-        PhantomArenaController.jSf && (Net_1.Net.UnRegister(22650), Net_1.Net.UnRegister(20790), Net_1.Net.UnRegister(27087), Net_1.Net.UnRegister(21829), Net_1.Net.UnRegister(25433), Net_1.Net.UnRegister(21474), Net_1.Net.UnRegister(19759), Net_1.Net.UnRegister(20705), Net_1.Net.UnRegister(22871); PhantomArenaController.jSf = !1)
+        PhantomArenaController.jSf && (Net_1.Net.UnRegister(20648), Net_1.Net.UnRegister(26160), Net_1.Net.UnRegister(18038), Net_1.Net.UnRegister(22202), Net_1.Net.UnRegister(25204), Net_1.Net.UnRegister(19146), Net_1.Net.UnRegister(26654), Net_1.Net.UnRegister(16880), Net_1.Net.UnRegister(26339); PhantomArenaController.jSf = !1)
     }
     OnAddEvents()
     {
@@ -150,9 +150,9 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
     static TaskRewardRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.ff1;
-        e.gps = o, Net_1.Net.Call(17660, e; e =>
+        e.gps = o, Net_1.Net.Call(29515, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26934) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateTaskByIds([o]))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23918) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateTaskByIds([o]))
         })
     }
     static TaskAllRewardRequest(e)
@@ -162,9 +162,9 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
         {
             const o = ModelManager_1.ModelManager.PhantomArenaModel.GetAllCanReceiveTaskIdsByTabId(e.ActivityId, e.TaskType);
             e = new Protocol_1.Aki.Protocol.KJm;
-            e.gps = o, Net_1.Net.Call(18391, e; e =>
+            e.gps = o, Net_1.Net.Call(23196, e; e =>
             {
-                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26151) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateTaskByIds(o))
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29535) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateTaskByIds(o))
             })
         }
     }
@@ -172,43 +172,43 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
     {
         var e = new Protocol_1.Aki.Protocol.d8u;
         e.Mg1 = o;
-        e.w6n = r, Net_1.Net.Call(20242, e; e =>
+        e.w6n = r, Net_1.Net.Call(26911, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25575) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateMasterLevelByConfigIds(o, r))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21948) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateMasterLevelByConfigIds(o, r))
         })
     }
     static BadgeRewardRequest(o, e)
     {
         var r = new Protocol_1.Aki.Protocol.Mf1;
         r.w6n = e;
-        r.Lg1 = o, Net_1.Net.Call(18589, r; e =>
+        r.Lg1 = o, Net_1.Net.Call(25505, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26934) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateBadgeRewardByIds(o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23918) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateBadgeRewardByIds(o))
         })
     }
     static CardOutLookUpRequest(o, r)
     {
         var e = new Protocol_1.Aki.Protocol.Tf1;
-        e.J7n = o, Net_1.Net.Call(21931, e; e =>
+        e.J7n = o, Net_1.Net.Call(28432, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhantomArenaModel.OnCardOutlookUnlock(o), ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.push(o), PhantomArenaController.PostUnlockView(), r?.(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20313))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhantomArenaModel.OnCardOutlookUnlock(o), ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.push(o), PhantomArenaController.PostUnlockView(), r?.(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21447))
         })
     }
     static CardRewardRequest(o, e)
     {
         var r = new Protocol_1.Aki.Protocol.Lf1;
         r.w6n = e;
-        r.I51 = o, Net_1.Net.Call(23070, r; e =>
+        r.I51 = o, Net_1.Net.Call(21697, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26934) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateCardRewardByIds(o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23918) : ModelManager_1.ModelManager.PhantomArenaModel.UpdateCardRewardByIds(o))
         })
     }
     static RoleRewardRequest(o, r)
     {
         var e = new Protocol_1.Aki.Protocol.Pf1;
-        e.xg1 = o, Net_1.Net.Call(17862, e; e =>
+        e.xg1 = o, Net_1.Net.Call(26163, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhantomArenaModel.OnRoleReward(o), r?.(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20313))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhantomArenaModel.OnRoleReward(o), r?.(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21447))
         })
     }
     static CardGroupAddRequest(e, o, r, t)
@@ -216,19 +216,19 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
         var n = new Protocol_1.Aki.Protocol.Df1;
         n.H8n = e;
         n.Ug1 = o;
-        n.w6n = r, Net_1.Net.Call(18103, n; e =>
+        n.w6n = r, Net_1.Net.Call(19376, n; e =>
         {
             var o;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? e.OC1 ? (o = e.OC1, ModelManager_1.ModelManager.PhantomArenaModel.AddProtocolDeckInfo(o, r), t?.(o.c5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "创建卡组时服务器返回数据为空") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27488))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? e.OC1 ? (o = e.OC1, ModelManager_1.ModelManager.PhantomArenaModel.AddProtocolDeckInfo(o, r), t?.(o.c5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "创建卡组时服务器返回数据为空") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17478))
         })
     }
     static CardGroupDeleteRequest(o, r, t)
     {
         var e = new Protocol_1.Aki.Protocol.$41;
         e.c5n = o;
-        e.w6n = r, Net_1.Net.Call(20922, e; e =>
+        e.w6n = r, Net_1.Net.Call(22811, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhantomArenaModel.UpdateDeckList(e.OC1, r), ModelManager_1.ModelManager.PhantomArenaModel.SetLastUsedCardDeckServerId(e.dK1, r), t?.(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24534))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhantomArenaModel.UpdateDeckList(e.OC1, r), ModelManager_1.ModelManager.PhantomArenaModel.SetLastUsedCardDeckServerId(e.dK1, r), t?.(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29932))
         })
     }
     static CardGroupUpdateRequest(r, e, t, n)
@@ -236,25 +236,25 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
         var o = new Protocol_1.Aki.Protocol.kf1;
         o.c5n = r;
         o.Ug1 = e;
-        o.w6n = t, Net_1.Net.Call(19209, o; e =>
+        o.w6n = t, Net_1.Net.Call(20057, o; e =>
         {
             var o;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.OC1) ? (ModelManager_1.ModelManager.PhantomArenaModel.UpdateProtocolDeckInfo(o, t), n?.(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "更新卡组时服务器返回数据为空") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24620))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.OC1) ? (ModelManager_1.ModelManager.PhantomArenaModel.UpdateProtocolDeckInfo(o, t), n?.(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "更新卡组时服务器返回数据为空") : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26320))
         })
     }
     static CardUnlockRequest(o, r)
     {
         var e = new Protocol_1.Aki.Protocol.Q41;
-        e.J7n = o, Net_1.Net.Call(26533, e; e =>
+        e.J7n = o, Net_1.Net.Call(25809, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28106) : r?.(o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16683) : r?.(o))
         })
     }
     static async ReChallengeRequestAsync(e)
     {
         var o = new Protocol_1.Aki.Protocol.p1u;
-        e = (o.e8n = e, await Net_1.Net.CallAsync(19364, o));
-        if (e) return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18121), e
+        e = (o.e8n = e, await Net_1.Net.CallAsync(23304, o));
+        if (e) return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25507), e
     }
     static PostUnlockView()
     {
@@ -310,9 +310,9 @@ class PhantomArenaController extends ActivityControllerBase_1.ActivityController
     static RequestCheckCardSkillUnlock(o, r)
     {
         var e, t;
-        o.GetFieldCardSlot() && (e = new Protocol_1.Aki.Protocol.aGm; t = o.GetCardIdList(); e.mGm = t, Net_1.Net.Call(16286, e; e =>
+        o.GetFieldCardSlot() && (e = new Protocol_1.Aki.Protocol.aGm; t = o.GetCardIdList(); e.mGm = t, Net_1.Net.Call(15765, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15798) : (o.SetFieldCardConditionProgress(e.cGm, e.uGm), r(e)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18934) : (o.SetFieldCardConditionProgress(e.cGm, e.uGm), r(e)))
         }))
     }
     static CreateTempActivityData()
@@ -329,7 +329,7 @@ PhantomArenaController.u5g = 0;
 PhantomArenaController.CardGroupNameRequest = async (e, o, r) =>
 {
     var t = new Protocol_1.Aki.Protocol.qf1;
-    e = (t.H8n = e; t.c5n = o; t.w6n = r, await Net_1.Net.CallAsync(16731, t));
-    return e ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22084) : (o = e.OC1) ? ModelManager_1.ModelManager.PhantomArenaModel.UpdateProtocolDeckInfo(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "卡组重命名时服务器返回数据为空"), e.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
+    e = (t.H8n = e; t.c5n = o; t.w6n = r, await Net_1.Net.CallAsync(25885, t));
+    return e ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18227) : (o = e.OC1) ? ModelManager_1.ModelManager.PhantomArenaModel.UpdateProtocolDeckInfo(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "卡组重命名时服务器返回数据为空"), e.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
 };
 //# sourceMappingURL=PhantomArenaController.js.map

@@ -71,6 +71,10 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     {
         return this.cYt(2).HasFlow(t, i, e)
     }
+    static GetCurrentContext()
+    {
+        return this.cYt(2)?.GetCurrentContext()
+    }
     static BackgroundFlow(t; i = !0; e = !1; s = !1)
     {
         this.cYt(2).BackgroundActions(t, i, e, s)
@@ -173,9 +177,9 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     {
         this.cYt(2).TriggerCountDownSkip(t)
     }
-    static CheckDisableInput(t)
+    static CheckDisableInput(t, i)
     {
-        this.cYt(2).HandleInputBeforePlay(t)
+        this.cYt(2).HandleInputBeforePlay(t, i)
     }
     static GetNextAction(t = !0)
     {

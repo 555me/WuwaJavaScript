@@ -59,14 +59,14 @@ class BattlePassRewardView extends UiTabViewBase_1.UiTabViewBase
         {
             e ? this.vVt.RefreshGridProxy(e) : this.vVt.RefreshAllGridProxies();
             this.R2i();
-            this.LNv()
+            this.rXv()
         };
         this.Esi = () =>
         {
             this.p2i = !0;
             this.vVt.RefreshByData(ModelManager_1.ModelManager.BattlePassModel.RewardDataList);
             this.R2i();
-            this.LNv()
+            this.rXv()
         };
         this.R2i = () =>
         {
@@ -74,7 +74,7 @@ class BattlePassRewardView extends UiTabViewBase_1.UiTabViewBase
             e = this.vVt.TryGetCachedData(e);
             e && (e = e.Level - 1, 0 !== (e = ModelManager_1.ModelManager.BattlePassModel.GetNextStageLevel(e))) && this.E2i.GetGirdLevel() !== e && this.E2i.Refresh(ModelManager_1.ModelManager.BattlePassModel.GetRewardData(e), !1, 0)
         };
-        this.LNv = () =>
+        this.rXv = () =>
         {
             var e = this.E2i.GetGirdLevel();
             0 < e && this.E2i.Refresh(ModelManager_1.ModelManager.BattlePassModel.GetRewardData(e), !1, 0)

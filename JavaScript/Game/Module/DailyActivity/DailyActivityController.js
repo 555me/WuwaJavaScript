@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DailyActivityController = void 0;
-const Protocol_1 = require("../../../Core/Define/Net/Protocol");
+const Log_1 = require("../../../Core/Common/Log");
+Protocol_1 = require("../../../Core/Define/Net/Protocol");
 Net_1 = require("../../../Core/Net/Net");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -19,11 +20,11 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18596, DailyActivityController.Ukt), Net_1.Net.Register(16981, DailyActivityController.Akt), Net_1.Net.Register(25101, DailyActivityController.Pkt)
+        Net_1.Net.Register(15921, DailyActivityController.Ukt), Net_1.Net.Register(27908, DailyActivityController.Akt), Net_1.Net.Register(20808, DailyActivityController.Pkt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18596), Net_1.Net.UnRegister(16981), Net_1.Net.UnRegister(25101)
+        Net_1.Net.UnRegister(15921), Net_1.Net.UnRegister(27908), Net_1.Net.UnRegister(20808)
     }
     static OnAddEvents()
     {
@@ -36,27 +37,27 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase
     static async RequestDailyActivityData()
     {
         var e = Protocol_1.Aki.Protocol.tss.create();
-        e = await Net_1.Net.CallAsync(29540, e);
+        e = await Net_1.Net.CallAsync(25906, e);
         return !!e && (ModelManager_1.ModelManager.DailyActivityModel.RefreshDailyActivityData(e.Bxs), !0)
     }
     static async RequestDailyActivityTaskRewardAsync(e)
     {
         var t = Protocol_1.Aki.Protocol.sss.create();
-        e = (t.B6n = e, await Net_1.Net.CallAsync(20978, t));
+        e = (t.B6n = e, await Net_1.Net.CallAsync(23058, t));
         if (e)
         {
             if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15793)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18488)
         }
         return !1
     }
     static RequestDailyActivityReward(e, t)
     {
-        var r = Protocol_1.Aki.Protocol.hss.create();
-        r.BVn = e, Net_1.Net.Call(18185, r; e =>
+        var r;
+        0 === e.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DailyActivity", 38, "RequestDailyActivityReward GoalIds is empty") : ((r = Protocol_1.Aki.Protocol.hss.create()).BVn = e, Net_1.Net.Call(29270, r; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn), t?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24855))
-        })
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn), t?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20024))
+        }))
     }
 }(exports.DailyActivityController = DailyActivityController).xkt = () =>
 {

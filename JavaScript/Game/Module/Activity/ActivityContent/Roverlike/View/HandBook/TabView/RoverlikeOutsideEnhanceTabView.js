@@ -15,11 +15,11 @@ class RoverlikeOutsideEnhanceTabView extends RoverlikeOutsideTabViewBase_1.Rover
     {
         super(...arguments);
         this.Layout = RoverlikeOutsideTabViewBase_1.OUTSIDE_LAYOUT_COMPACT;
-        this.BNv = void 0
+        this.YQv = void 0
     }
     async CreateDetailCardAsync()
     {
-        this.BNv = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem, await this.BNv.CreateThenShowByActorAsync(this.GetSlotItem(12).GetOwner())
+        this.YQv = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem, await this.YQv.CreateThenShowByActorAsync(this.GetSlotItem(12).GetOwner())
     }
     GetDetailItemComponent()
     {
@@ -31,7 +31,7 @@ class RoverlikeOutsideEnhanceTabView extends RoverlikeOutsideTabViewBase_1.Rover
             ConfigId: e.ConfigId,
             AllowToggleInteract: !1
         };
-        this.BNv?.Refresh(e, !1, 0)
+        this.YQv?.Refresh(e, !1, 0)
     }
     BuildScrollDataList()
     {
@@ -45,7 +45,7 @@ class RoverlikeOutsideEnhanceTabView extends RoverlikeOutsideTabViewBase_1.Rover
                 this.PushTitleIconWithText(o.ElementIcon, o.Element);
                 for (const a of i)
                 {
-                    var t = RoverlikeGainEntry_1.RoverlikeGainEntry.Create(Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance, a.Id);
+                    var t = RoverlikeGainEntry_1.RoverlikeGainEntry.Create(Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance, a.Id);
                     t = this.PushGrid(t);
                     r < 0 && (r = t)
                 }

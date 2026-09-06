@@ -69,7 +69,7 @@ class KurotatoPopupItemDetailView extends UiViewBase_1.UiViewBase
         {
             this.Xw0()
         };
-        this.k80 = t =>
+        this.J80 = t =>
         {
             this.Xw0(t)
         };
@@ -139,11 +139,11 @@ this.ih0()])
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.k80)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.k80)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80)
     }
     OnStart()
     {
@@ -163,16 +163,16 @@ this.ih0()])
             SelectId: t.IncId
         }));
         t = t.map(t => t.SellPrice);
-        void 0 === e && this.nnv(i) && this.snv(t) || (this.Gha = i; this.I3u = t, void 0 !== e && 0 <= (i = this.Gha.findIndex(t => 0 === t.CardType && t.SelectId === e)) && (this.Xy = i); this.Xy = Math.min(this.Xy, Math.max(this.Gha.length - 1, 0)); this.AdC(e))
+        void 0 === e && this.ghv(i) && this.fhv(t) || (this.Gha = i; this.I3u = t, void 0 !== e && 0 <= (i = this.Gha.findIndex(t => 0 === t.CardType && t.SelectId === e)) && (this.Xy = i); this.Xy = Math.min(this.Xy, Math.max(this.Gha.length - 1, 0)); this.AdC(e))
     }
-    nnv(e)
+    ghv(e)
     {
         if (this.Gha.length !== e.length) return !1;
         for (let t = 0; t < e.length; t++)
             if (this.Gha[t].CardType !== e[t].CardType || this.Gha[t].SelectId !== e[t].SelectId) return !1;
         return !0
     }
-    snv(e)
+    fhv(e)
     {
         if (this.I3u.length !== e.length) return !1;
         for (let t = 0; t < e.length; t++)

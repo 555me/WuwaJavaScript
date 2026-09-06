@@ -33,13 +33,9 @@ e.GetViewId()]) : (this.Gcr.splice(i, 1), await this.CloseViewImplementAsync(e))
             --e)
         {
             var s = this.Gcr[e];
-            s.IsExistInLeaveLevel = !0, s.Info.IsPermanent || (s.IsDestroyOrDestroying || this.TryCatchViewDestroyCompatible(s), i.push(s))
+            s.IsExistInLeaveLevel = !0, s.Info.IsPermanent || (this.Gcr.splice(e, 1), i.push(s))
         }
-        for (const o of i)
-        {
-            var e = this.Gcr.indexOf(o);
-            this.Gcr.splice(e, 1)
-        }
+        for (const e of i) e.IsDestroyOrDestroying || this.TryCatchViewDestroyCompatible(e)
     }
     CloseAllView()
     {

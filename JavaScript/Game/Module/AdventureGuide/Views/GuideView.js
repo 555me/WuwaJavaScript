@@ -33,7 +33,8 @@ class AdventureGuideViewOpenData
         this.OpenTabViewName = void 0;
         this.OpenParam = void 0;
         this.NewSoundDetectTracingIdList = [];
-        this.SkipAdventureManualRequest = !1
+        this.SkipAdventureManualRequest = !1;
+        this.JumpToGridId = void 0
     }
 }
 exports.AdventureGuideViewOpenData = AdventureGuideViewOpenData;
@@ -65,7 +66,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
             var o = this.TabComponent.GetTabItemByIndex(e);
             this.TabViewComponent.ToggleCallBack(t, i, o; this.T6e);
             this.I6e = e;
-            this.Gsv()
+            this.t1v()
         };
         this.yqe = e =>
         {
@@ -171,7 +172,7 @@ this.R5p]]
         this.TabComponent.SetCanChange(this.CanToggleChange);
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(2)), await this.RebuildTabItem()
     }
-    Gsv()
+    t1v()
     {
         var e = this.TabDataList[this.I6e].ChildViewName;
         this.GetButton(6)?.RootUIComp.SetUIActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) && "NewSoundAreaView" === e)

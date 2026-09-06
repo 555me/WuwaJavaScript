@@ -118,7 +118,7 @@ this.TagData]
         i = [];
         s = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.LevelId);
         s = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s.InstIds[0]).FightFormationId;
-        r = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(s);
+        r = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(s);
         for (const h of t) 0 !== h.GetRoleId() && (e = MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(h, !1, r.RecommendFormation.includes(h.GetRoleId())), i.push(e));
         var a = [];
         for (const l of r.TrialRole)

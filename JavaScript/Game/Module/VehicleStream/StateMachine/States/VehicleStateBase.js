@@ -93,7 +93,7 @@ class VehicleStateBase
                     o = e.Entity.GetComponent(0);
                     if (o && o?.GetCreatureDataId() !== this.BlackBoard.CreatureDataId)
                     {
-                        const r = e.Entity.GetComponent(355);
+                        const r = e.Entity.GetComponent(359);
                         !r && (o = o.GetEntityType(), void 0 === a || (0, VehicleStreamDefine_1.checkObstacleDetectionTypeMatch)(a, o)) && (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i.HitResult, t; this.HitLocation); this.TmpTransform.InverseTransformPosition(this.HitLocation; this.LocalHitPoint), (n = (this.LocalHitPoint.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER) <= 0 ? o === Protocol_1.Aki.Protocol.kks.Proto_Player && this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, 2 * VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER, !0) : this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, n; this.YLe(e.CreatureDataId)))
                     }
                 }

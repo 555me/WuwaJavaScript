@@ -53,23 +53,23 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.vio = void 0;
         this.aNp = 0;
         this.qua = new Set;
-        this.V0y = !1;
+        this.UsS = !1;
         this.hzl = new Map;
-        this.W80 = void 0;
-        this.K80 = void 0;
-        this.Q80 = !1;
-        this.X80 = !1;
-        this.ntv = void 0;
-        this.Y80 = () =>
+        this.E70 = void 0;
+        this.I70 = void 0;
+        this.T70 = !1;
+        this.R70 = !1;
+        this.Frv = void 0;
+        this.L70 = () =>
         {
             var e;
-            t = this.W80;
+            t = this.E70;
             i = this.Model.CurLevelSeqActor?.SequencePlayer;
-            void 0 !== t && 3 === this.Model.State && i && (e = i.GetCurrentTime().Time.FrameNumber.Value; this.Q80 || (e < t ? this.z80() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence加速到达目标", ["curFrame", e], ["targetFrame", t]); this.J80(), i.Play())))
+            void 0 !== t && 3 === this.Model.State && i && (e = i.GetCurrentTime().Time.FrameNumber.Value; this.T70 || (e < t ? this.w70() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence加速到达目标", ["curFrame", e], ["targetFrame", t]); this.b70(), i.Play())))
         };
-        this.Z80 = () =>
+        this.P70 = () =>
         {
-            this.Q80 && !this.Model.IsPaused && this.e70()
+            this.T70 && !this.Model.IsPaused && this.A70()
         }
     }
     Load(t)
@@ -137,7 +137,7 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
     EachStop()
     {
         ControllerHolder_1.ControllerHolder.SequenceController.FlushDialogueState();
-        this.J80();
+        this.b70();
         this.fio = !1;
         this.Model.CurLevelSeqActor.SequencePlayer.OnStop.Clear();
         this.vio = void 0;
@@ -153,14 +153,14 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
     End()
     {
         this.Cio !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Cio); this.Cio = ResourceSystem_1.ResourceSystem.InvalidId);
-        this.fio && (this.J80(); this.Model.CurLevelSeqActor.SequencePlayer.OnStop.Clear(); this.Model.CurLevelSeqActor.SequencePlayer.GoToEndAndStop(0); this.Model.CurLevelSeqActor.ResetBindings(), ActorSystem_1.ActorSystem.Put("SequenceAssistant.End"; this.Model.CurLevelSeqActor); this.Model.CurLevelSeqActor = void 0);
+        this.fio && (this.b70(); this.Model.CurLevelSeqActor.SequencePlayer.OnStop.Clear(); this.Model.CurLevelSeqActor.SequencePlayer.GoToEndAndStop(0); this.Model.CurLevelSeqActor.ResetBindings(), ActorSystem_1.ActorSystem.Put("SequenceAssistant.End"; this.Model.CurLevelSeqActor); this.Model.CurLevelSeqActor = void 0);
         this.gio && this.gio.Remove();
         this.Model.RelativeTransform = void 0;
         this.Model.DurationOffset = 0;
         this.fio = !1;
         this.Aio();
         this.qua.clear();
-        this.V0y = !1;
+        this.UsS = !1;
         this.hzl.clear()
     }
     gR1()
@@ -395,23 +395,23 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
     }
     JumpToNextSubtitleOrChildSeq()
     {
-        this.t70(!1)
+        this.U70(!1)
     }
     AccelerateToNextSubtitleOrChildSeq(e)
     {
-        this.ntv = e;
-        this.t70(!0)
+        this.Frv = e;
+        this.U70(!0)
     }
     ClearAccelerateCallback()
     {
-        this.ntv = void 0
+        this.Frv = void 0
     }
-    t70(e)
+    U70(e)
     {
         var t, i, r;
-        this.Model.IsPaused ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "JumpSequence Cache"); this.Model.NeedJumpWhenResume = !0) : (this.Model.NeedJumpWhenResume = !1; i = (t = this.Model.CurLevelSeqActor.SequencePlayer).GetCurrentTime().Time.FrameNumber.Value, void 0 === (r = this.i70(i)) ? e && this.J80() : r === this.Model.CurEndFrame ? (this.J80(); this.r70(i, t)) : i < r && r < this.Model.CurEndFrame ? e ? this.o70(i, r, t) : (this.J80(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence跳至下一句", ["curFrame", i], ["targetFrame", r]); this.xio(r)) : e && this.J80())
+        this.Model.IsPaused ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "JumpSequence Cache"); this.Model.NeedJumpWhenResume = !0) : (this.Model.NeedJumpWhenResume = !1; i = (t = this.Model.CurLevelSeqActor.SequencePlayer).GetCurrentTime().Time.FrameNumber.Value, void 0 === (r = this.D70(i)) ? e && this.b70() : r === this.Model.CurEndFrame ? (this.b70(); this.x70(i, t)) : i < r && r < this.Model.CurEndFrame ? e ? this.B70(i, r, t) : (this.b70(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence跳至下一句", ["curFrame", i], ["targetFrame", r]); this.xio(r)) : e && this.b70())
     }
-    i70(e)
+    D70(e)
     {
         let t = MAX_FRAME;
         for (const o of this.Model.CurSubtitleStartFrames)
@@ -433,7 +433,7 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
         var s = this.Model.GetType();
         return 0 === (r = 1 === s ? t : Math.min(t, i)) || r === MAX_FRAME || r >= this.Model.CurEndFrame ? this.Model.CurEndFrame : r
     }
-    r70(e, t)
+    x70(e, t)
     {
         const i = this.Model.CurEndFrame;
         this.Model.WillFinish() ? (this.Model.CurEndFrame - e) / this.Model.CurFrameRate > this.Model.EndLeastTime && (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "SequenceJumpToEnd", void 0; this.Model.EndLeastTime), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1); this.gio = TimerSystem_1.TimerSystem.Delay(() =>
@@ -442,52 +442,52 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
             this.gio = void 0, t.GoToEndAndStop(0)
         }; this.Model.EndLeastTime * TimeUtil_1.TimeUtil.InverseMillisecond)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence跳至结束", ["curFrame", e], ["targetFrame", i]), t.OnStop.Clear(), t.GoToEndAndStop(0); this.vio && (ControllerHolder_1.ControllerHolder.SequenceController.FlushDialogueState(); this.Model.TwiceAnimFlag = !0; this.vio(); this.Model.TwiceAnimFlag = !1))
     }
-    o70(e, t, i)
+    B70(e, t, i)
     {
-        void 0 === this.K80 && (this.K80 = i.GetPlayRate());
-        this.W80 = t;
-        this.Q80 = !1;
-        this.n70(i);
-        var r = this.K80 * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate;
-        i.SetPlayRate(r), i.PlayTo(this.s70(t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence加速至下一句", ["curFrame", e], ["targetFrame", t], ["recoverPlayRate";
-this.K80], ["acceleratePlayRate", r])
+        void 0 === this.I70 && (this.I70 = i.GetPlayRate());
+        this.E70 = t;
+        this.T70 = !1;
+        this.k70(i);
+        var r = this.I70 * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate;
+        i.SetPlayRate(r), i.PlayTo(this.q70(t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence加速至下一句", ["curFrame", e], ["targetFrame", t], ["recoverPlayRate";
+this.I70], ["acceleratePlayRate", r])
     }
-    n70(e)
+    k70(e)
     {
-        this.X80 || (this.X80 = !0, e.OnPause.Add(this.Y80), e.OnPlay.Add(this.Z80))
+        this.R70 || (this.R70 = !0, e.OnPause.Add(this.L70), e.OnPlay.Add(this.P70))
     }
-    a70()
+    G70()
     {
         var e;
-        this.X80 && ((e = this.Model.CurLevelSeqActor?.SequencePlayer)?.OnPause.Remove(this.Y80), e?.OnPlay.Remove(this.Z80); this.X80 = !1)
+        this.R70 && ((e = this.Model.CurLevelSeqActor?.SequencePlayer)?.OnPause.Remove(this.L70), e?.OnPlay.Remove(this.P70); this.R70 = !1)
     }
-    J80()
+    b70()
     {
-        var e = this.K80;
-        this.W80 = void 0;
-        this.K80 = void 0;
-        this.Q80 = !1;
-        this.ntv?.();
-        this.ntv = void 0;
-        this.a70(), void 0 !== e && this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e)
+        var e = this.I70;
+        this.E70 = void 0;
+        this.I70 = void 0;
+        this.T70 = !1;
+        this.Frv?.();
+        this.Frv = void 0;
+        this.G70(), void 0 !== e && this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e)
     }
-    z80()
+    w70()
     {
-        var e = this.K80;
-        void 0 !== this.W80 && void 0 !== e && (this.Q80 = !0; this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e))
+        var e = this.I70;
+        void 0 !== this.E70 && void 0 !== e && (this.T70 = !0; this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e))
     }
-    e70()
+    A70()
     {
-        var e = this.W80;
-        t = this.K80;
+        var e = this.E70;
+        t = this.I70;
         i = this.Model.CurLevelSeqActor?.SequencePlayer;
-        void 0 !== e && void 0 !== t && i && (e <= i.GetCurrentTime().Time.FrameNumber.Value ? this.J80() : (this.Q80 = !1; i.SetPlayRate(t * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate), i.PlayTo(this.s70(e))))
+        void 0 !== e && void 0 !== t && i && (e <= i.GetCurrentTime().Time.FrameNumber.Value ? this.b70() : (this.T70 = !1; i.SetPlayRate(t * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate), i.PlayTo(this.q70(e))))
     }
     xio(e; t = 0; i = !0)
     {
-        3 === this.Model.State && (i ? this.Model.CurLevelSeqActor.SequencePlayer.SetPlaybackPositionWithNoEval(this.s70(e, t)) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"); this.Model.CurLevelSeqActor.SequencePlayer.SetPlaybackPosition(this.s70(e, t)), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "SequenceJumpToFrame", ["frame", e])
+        3 === this.Model.State && (i ? this.Model.CurLevelSeqActor.SequencePlayer.SetPlaybackPositionWithNoEval(this.q70(e, t)) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"); this.Model.CurLevelSeqActor.SequencePlayer.SetPlaybackPosition(this.q70(e, t)), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "SequenceJumpToFrame", ["frame", e])
     }
-    s70(e; t = 0)
+    q70(e; t = 0)
     {
         e = new UE.FrameNumber(e);
         e = new UE.FrameTime(e, 0);
@@ -495,15 +495,15 @@ this.K80], ["acceleratePlayRate", r])
     }
     PauseSequence(e)
     {
-        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (this.Model.CurLevelSeqActor.SequencePlayer.IsPlaying() && (this.z80(); this.Model.CurLevelSeqActor.SequencePlayer.PauseOnNextFrame()); this.Model.PauseFrame = this.Model.CurLevelSeqActor.SequencePlayer.GetCurrentTime().Time.FrameNumber.Value; this.Model.IsPaused = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Pause", ["reason", e], ["PauseFrame";
+        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (this.Model.CurLevelSeqActor.SequencePlayer.IsPlaying() && (this.w70(); this.Model.CurLevelSeqActor.SequencePlayer.PauseOnNextFrame()); this.Model.PauseFrame = this.Model.CurLevelSeqActor.SequencePlayer.GetCurrentTime().Time.FrameNumber.Value; this.Model.IsPaused = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Pause", ["reason", e], ["PauseFrame";
 this.Model.PauseFrame]), e && this.qua.add(e))
     }
     ResumeSequence(e, t)
     {
-        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (this.V0y ||= !0 === t, e && this.qua.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Resume", ["reason", e], ["reasonSet";
+        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (this.UsS ||= !0 === t, e && this.qua.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Resume", ["reason", e], ["reasonSet";
 this.qua], ["NeedJump";
 this.Model.NeedJumpWhenResume], ["goToNextFrame";
-this.V0y]), 0 < this.qua.size || (t = this.V0y; this.V0y = !1; this.Model.CurLevelSeqActor.SequencePlayer.IsPaused() && this.Model.CurLevelSeqActor.SequencePlayer.Play(); this.Model.IsPaused = !1; this.Model.NeedJumpWhenResume ? this.t70(!1) : (t && void 0 !== this.Model.PauseFrame && this.xio(this.Model.PauseFrame + 1, void 0, !1); this.e70()); this.Model.PauseFrame = void 0))
+this.UsS]), 0 < this.qua.size || (t = this.UsS; this.UsS = !1; this.Model.CurLevelSeqActor.SequencePlayer.IsPaused() && this.Model.CurLevelSeqActor.SequencePlayer.Play(); this.Model.IsPaused = !1; this.Model.NeedJumpWhenResume ? this.U70(!1) : (t && void 0 !== this.Model.PauseFrame && this.xio(this.Model.PauseFrame + 1, void 0, !1); this.A70()); this.Model.PauseFrame = void 0))
     }
     Rio()
     {

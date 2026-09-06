@@ -102,8 +102,8 @@ let SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = cl
     tEn(e)
     {
         var t, i;
-        n = e.Entity?.GetComponent(137);
-        n && (t = n.SetTimeScale(1, 0, void 0; this.Lo.StopTime + TOLERANCE_TIME, 8), (i = e.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? e.Entity.GetComponent(213)?.AddTag(-1201477412) : e.Entity.GetComponent(227)?.AddBuff(TIME_STOP_BUFF_ID,
+        n = e.Entity?.GetComponent(139);
+        n && (t = n.SetTimeScale(1, 0, void 0; this.Lo.StopTime + TOLERANCE_TIME, 8), (i = e.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? e.Entity.GetComponent(216)?.AddTag(-1201477412) : e.Entity.GetComponent(230)?.AddBuff(TIME_STOP_BUFF_ID,
         {
             InstigatorId: this.u1t.GetCreatureDataId(),
             Level: 1,
@@ -118,13 +118,13 @@ let SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = cl
     ZMn(e)
     {
         var t = this.$Mn.get(e);
-        t && (t.TimeScaleComponent.RemoveTimeScale(t.TimeScaleId), t.IsSceneItem ? e.Entity.GetComponent(213)?.RemoveTag(-1201477412) : e.Entity.GetComponent(227)?.RemoveBuff(TIME_STOP_BUFF_ID, -1, "TimeStopMachine"))
+        t && (t.TimeScaleComponent.RemoveTimeScale(t.TimeScaleId), t.IsSceneItem ? e.Entity.GetComponent(216)?.RemoveTag(-1201477412) : e.Entity.GetComponent(230)?.RemoveBuff(TIME_STOP_BUFF_ID, -1, "TimeStopMachine"))
     }
     iEn()
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.eEn) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.eEn)
     }
 };
-SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(231)], SceneItemTimeStopMachineComponent);
+SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(234)], SceneItemTimeStopMachineComponent);
 exports.SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent;
 //# sourceMappingURL=SceneItemTimeStopMachineComponent.js.map

@@ -13,11 +13,33 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData
     constructor()
     {
         super(...arguments);
-        this.HHa = 0
+        this.HHa = 0;
+        this.qXS = 1;
+        this.eVC = 0
     }
-    SetFetterGroupId(e)
+    SetFetterGroupId(t)
     {
-        this.HHa = e
+        this.HHa = t
+    }
+    SetStackCount(t)
+    {
+        this.qXS = t
+    }
+    GetStackCount()
+    {
+        return this.qXS
+    }
+    IsStack()
+    {
+        return 1 < this.qXS
+    }
+    SetAddTime(t)
+    {
+        this.eVC = t
+    }
+    GetAddTime()
+    {
+        return this.eVC
     }
     GetConfig()
     {
@@ -47,15 +69,15 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData
     {
         return 1
     }
-    OnSetFunctionValue(e)
+    OnSetFunctionValue(t)
     {
-        var t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.UniqueId);
-        t && t.OnFunctionValueChange(e)
+        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.UniqueId);
+        e && e.OnFunctionValueChange(t)
     }
     GetDefaultDownText()
     {
-        var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("VisionLevel");
-        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
+        var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("VisionLevel");
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? ""
     }
     GetRedDotDisableRule()
     {
@@ -63,14 +85,14 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData
     }
     GetFetterGroupConfig()
     {
-        var e;
-        return 0 !== this.HHa ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.HHa) : void 0 !== (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.UniqueId)) ? e.GetFetterGroupConfig() : void 0
+        var t;
+        return 0 !== this.HHa ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.HHa) : void 0 !== (t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.UniqueId)) ? t.GetFetterGroupConfig() : void 0
     }
-    GetItemViewDataInfo(e)
+    GetItemViewDataInfo(t)
     {
-        var t, r;
+        var e, r;
         a = this.GetConfig();
-        if (a) return t = ModelManager_1.ModelManager.InventoryModel;
+        if (a) return e = ModelManager_1.ModelManager.InventoryModel;
         r = this.GetUniqueId(),
         {
             ConfigId: a.ItemId,
@@ -78,11 +100,11 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData
             QualityId: a.QualityId,
             IsLock: this.GetIsLock(),
             IsDeprecate: this.GetIsDeprecated(),
-            IsNewItem: t.IsNewAttributeItem(r),
+            IsNewItem: e.IsNewAttributeItem(r),
             ItemDataType: this.ItemDataType,
             ItemDataBase: this,
-            HasRedDot: t.IsAttributeItemHasRedDot(r),
-            ItemOperationMode: e,
+            HasRedDot: e.IsAttributeItemHasRedDot(r),
+            ItemOperationMode: t,
             IsSelectOn: !1,
             SelectOnNum: 0,
             StackId: 0

@@ -24,13 +24,13 @@ class PressureTriggerController extends GameplayEntityControllerBase_1.GameplayE
     }
     async OnExecuteAction()
     {
-        await Promise.resolve(), await this._ry()
+        await Promise.resolve(), await this.WRy()
     }
     OnAfterExecuteAction()
     {
-        this._ry()
+        this.WRy()
     }
-    async _ry()
+    async WRy()
     {
         var e, t;
         this.S00.ConsumeDirtyFlag() && (e = this.GameMode.GameplayEntityLinkService.ConsumePressureTriggerGroupChange(this.S00.EntityPbDataId)) && ([e, t] = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "压力板触发", ["entityId";

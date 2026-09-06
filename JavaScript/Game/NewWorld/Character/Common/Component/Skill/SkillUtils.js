@@ -25,6 +25,22 @@ BlackboardController_1 = require("../../../../../World/Controller/BlackboardCont
 CharacterUtils_1 = require("../../../CharacterUtils");
 class SkillUtils
 {
+    static GetSkillGenres(t)
+    {
+        if (!t) return [];
+        if (t.SkillGenreGroup && 0 < t.SkillGenreGroup.Num())
+        {
+            var i = [];
+            for (let e = 0; e < t.SkillGenreGroup.Num(); e++) i.push(t.SkillGenreGroup.Get(e));
+            return i
+        }
+        return [t.SkillGenre]
+    }
+    static HasSkillGenre(e, t)
+    {
+        var i = e.SkillGenreGroup;
+        return i && 0 < i.Num() ? i.Contains(t) : e.SkillGenre === t
+    }
     static GetSkillRotateDirect(t, i, e, r)
     {
         if (r.Reset(), t?.Valid && i)
@@ -36,37 +52,37 @@ class SkillUtils
                 if (o?.Valid)
                 {
                     var a, s;
-                    _ = l.ActorLocationProxy;
+                    n = l.ActorLocationProxy;
                     switch (i.Type)
                     {
                         case 0:
-                            o.SkillTarget?.Valid && (n = o.SkillTarget.Entity.CheckGetComponent(1); n = o.GetCurrentSkillRotateTargetDirect(n, _), r.DeepCopy(n));
+                            o.SkillTarget?.Valid && (_ = o.SkillTarget.Entity.CheckGetComponent(1); _ = o.GetCurrentSkillRotateTargetDirect(_, n), r.DeepCopy(_));
                             break;
                         case 1:
-                            var n = i.Target;
-                            SkillUtils.Lz.DeepCopy(n), SkillUtils.Lz.SubtractionEqual(_), r.DeepCopy(SkillUtils.Lz);
+                            var _ = i.Target;
+                            SkillUtils.Lz.DeepCopy(_), SkillUtils.Lz.SubtractionEqual(n), r.DeepCopy(SkillUtils.Lz);
                             break;
                         case 2:
-                            n = i.Target;
-                            r.DeepCopy(n);
+                            _ = i.Target;
+                            r.DeepCopy(_);
                             break;
                         case 3:
                         case 6:
                         {
                             let e = void 0;
                             if (!(e = 3 === i.Type ? BlackboardController_1.BlackboardController.GetEntityIdByEntity(t.Entity.Id, i.Target) : BlackboardController_1.BlackboardController.GetIntValueByEntity(t.Entity.Id, i.Target))) break;
-                            n = EntitySystem_1.EntitySystem.Get(e)?.CheckGetComponent(1);
-                            if (!n?.Valid) break;
-                            SkillUtils.Lz.DeepCopy(n.ActorLocationProxy), SkillUtils.Lz.SubtractionEqual(_), r.DeepCopy(SkillUtils.Lz);
+                            _ = EntitySystem_1.EntitySystem.Get(e)?.CheckGetComponent(1);
+                            if (!_?.Valid) break;
+                            SkillUtils.Lz.DeepCopy(_.ActorLocationProxy), SkillUtils.Lz.SubtractionEqual(n), r.DeepCopy(SkillUtils.Lz);
                             break
                         }
                         case 4:
-                            n = BlackboardController_1.BlackboardController.GetVectorValueByEntity(t.Entity.Id, i.Target);
-                            n && (SkillUtils.Lz.DeepCopy(n), SkillUtils.Lz.SubtractionEqual(_), r.DeepCopy(SkillUtils.Lz));
+                            _ = BlackboardController_1.BlackboardController.GetVectorValueByEntity(t.Entity.Id, i.Target);
+                            _ && (SkillUtils.Lz.DeepCopy(_), SkillUtils.Lz.SubtractionEqual(n), r.DeepCopy(SkillUtils.Lz));
                             break;
                         case 5:
-                            n = BlackboardController_1.BlackboardController.GetVectorValueByEntity(t.Entity.Id, i.Target);
-                            n && r.DeepCopy(n);
+                            _ = BlackboardController_1.BlackboardController.GetVectorValueByEntity(t.Entity.Id, i.Target);
+                            _ && r.DeepCopy(_);
                             break;
                         case 7:
                             r.DeepCopy(l.ActorForwardProxy)
@@ -106,23 +122,23 @@ class SkillUtils
     static BeginAbsoluteTimeStop(e, t, i; r = 0)
     {
         var l, o, a;
-        ModelManager_1.ModelManager.GameModeModel?.IsMulti || (l = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (o = l.Entity, CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(l)) && (!!(a = o.GetComponent(0))?.IsRole() || !!a?.IsAutoRole() ? ControllerHolder_1.ControllerHolder.TimeController.AddLock(e, i, r) ? (CombatLog_1.CombatLog.Info("Skill", o, "开启大招时停"); this.Pbd(l), (a = Protocol_1.Aki.Protocol.Qe_.create()).A6n = 100 * r; a.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(24520, o, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t)) : CombatLog_1.CombatLog.Error("Skill", o, "重复调用动画和子弹冻结功能，将不做处理") : CombatLog_1.CombatLog.Error("Skill", o, "只有角色才能使用动画和子弹冻结功能"))
+        ModelManager_1.ModelManager.GameModeModel?.IsMulti || (l = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (o = l.Entity, CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(l)) && (!!(a = o.GetComponent(0))?.IsRole() || !!a?.IsAutoRole() ? ControllerHolder_1.ControllerHolder.TimeController.AddLock(e, i, r) ? (CombatLog_1.CombatLog.Info("Skill", o, "开启大招时停"); this.Pbd(l), (a = Protocol_1.Aki.Protocol.Qe_.create()).A6n = 100 * r; a.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(23930, o, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t)) : CombatLog_1.CombatLog.Error("Skill", o, "重复调用动画和子弹冻结功能，将不做处理") : CombatLog_1.CombatLog.Error("Skill", o, "只有角色才能使用动画和子弹冻结功能"))
     }
     static EndAbsoluteTimeStop(e)
     {
         var t;
-        ControllerHolder_1.ControllerHolder.TimeController.RemoveLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束大招时停"); this.Abd(e), (e = Protocol_1.Aki.Protocol.Qe_.create()).A6n = 100; e.n5n = 0, CombatMessage_1.CombatNet.Send(24520, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0))
+        ControllerHolder_1.ControllerHolder.TimeController.RemoveLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束大招时停"); this.Abd(e), (e = Protocol_1.Aki.Protocol.Qe_.create()).A6n = 100; e.n5n = 0, CombatMessage_1.CombatNet.Send(23930, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0))
     }
     static BeginTimeStopRequest(e, t; i = 0)
     {
         var r;
         l = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
-        l?.Valid && (r = l.Entity, ModelManager_1.ModelManager.GameModeModel?.IsMulti || CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(l) && (ControllerHolder_1.ControllerHolder.TimeController.AddTimeStopRequestLock(e, i) ? (CombatLog_1.CombatLog.Info("Skill", r, "开启副本时停"); this.Pbd(l), (e = Protocol_1.Aki.Protocol.Fe_.create()).A6n = 100 * i; e.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(26196, r, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !0, t), EventSystem_1.EventSystem.EmitWithTarget(r, EventDefine_1.EEventName.OnTimeStopRequest, !0, t)) : CombatLog_1.CombatLog.Error("Skill", r, "重复进入副本时停，将不做处理")))
+        l?.Valid && (r = l.Entity, ModelManager_1.ModelManager.GameModeModel?.IsMulti || CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(l) && (ControllerHolder_1.ControllerHolder.TimeController.AddTimeStopRequestLock(e, i) ? (CombatLog_1.CombatLog.Info("Skill", r, "开启副本时停"); this.Pbd(l), (e = Protocol_1.Aki.Protocol.Fe_.create()).A6n = 100 * i; e.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(19986, r, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !0, t), EventSystem_1.EventSystem.EmitWithTarget(r, EventDefine_1.EEventName.OnTimeStopRequest, !0, t)) : CombatLog_1.CombatLog.Error("Skill", r, "重复进入副本时停，将不做处理")))
     }
     static EndTimeStopRequest(e)
     {
         var t;
-        ControllerHolder_1.ControllerHolder.TimeController.RemoveTimeStopRequestLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束副本时停"); this.Abd(e), (e = Protocol_1.Aki.Protocol.Fe_.create()).A6n = 100; e.n5n = 0, CombatMessage_1.CombatNet.Send(26196, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnTimeStopRequest, !1, 0))
+        ControllerHolder_1.ControllerHolder.TimeController.RemoveTimeStopRequestLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束副本时停"); this.Abd(e), (e = Protocol_1.Aki.Protocol.Fe_.create()).A6n = 100; e.n5n = 0, CombatMessage_1.CombatNet.Send(19986, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnTimeStopRequest, !1, 0))
     }
     static IsTsActor(e)
     {

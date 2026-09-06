@@ -19,11 +19,11 @@ class QuestMultiLineTipsPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.Si_ = void 0;
         this.$Yt = void 0;
-        this.unv = void 0;
+        this.Shv = void 0;
         this.$pt = void 0;
         this.Twp = () =>
         {
-            this.unv?.() || (this.PlayCloseAndHideAsync(), AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_com_close"))
+            this.Shv?.() || (this.PlayCloseAndHideAsync(), AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_com_close"))
         }
     }
     OnRegisterComponent()
@@ -57,7 +57,7 @@ this.Twp]]
     }
     SetHideSelfBtnInterceptor(i)
     {
-        this.unv = i
+        this.Shv = i
     }
     async ShowAndPlayStartAsync()
     {

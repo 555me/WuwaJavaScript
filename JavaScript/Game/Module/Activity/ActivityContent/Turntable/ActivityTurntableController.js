@@ -46,11 +46,11 @@ class ActivityTurntableController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22233; this.ZTl)
+        Net_1.Net.Register(26417; this.ZTl)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22233)
+        Net_1.Net.UnRegister(26417)
     }
     OnAddEvents()
     {
@@ -81,11 +81,11 @@ class ActivityTurntableController extends ActivityControllerBase_1.ActivityContr
     static RequestTurntableRun(a)
     {
         var e = new Protocol_1.Aki.Protocol.sfs;
-        e.w6n = a, Net_1.Net.Call(26095, e; e =>
+        e.w6n = a, Net_1.Net.Call(15475, e; e =>
         {
             if (e)
             {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18579);
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26481);
                 var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(a);
                 if (t)
                 {

@@ -43,7 +43,7 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     OnStart()
     {
         return this.ZPr = this.Entity.GetComponent(7);
-        this.pyp = this.Entity.GetComponent(371);
+        this.pyp = this.Entity.GetComponent(375);
         this.fxr = new Array;
         this.ZPr.Valid
     }

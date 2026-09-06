@@ -15,7 +15,7 @@ class TransitionPopupView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.fzv = !1;
+        this.Ppy = !1;
         this.IsLimitOperation = !1;
         this.r1t = 0
     }
@@ -29,7 +29,7 @@ class TransitionPopupView extends UiViewBase_1.UiViewBase
         i = this.OpenParam;
         t = this.GetText(0);
         r = this.GetText(1);
-        i.Style ? (this.P9e(t, i.Style.TitleText); this.P9e(r, i.Style.ContentText)) : (e = void 0 !== i.BoardId ? TransitionPopupById_1.configTransitionPopupById.GetConfig(i.BoardId) : void 0) ? (this.P9e(t, e.Title); this.P9e(r, e.ContentText)) : (t?.SetUIActive(!1), r?.SetUIActive(!1)), i.InPlot || (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, void 0, 1); this.fzv = !0; this.IsLimitOperation = !0);
+        i.Style ? (this.P9e(t, i.Style.TitleText); this.P9e(r, i.Style.ContentText)) : (e = void 0 !== i.BoardId ? TransitionPopupById_1.configTransitionPopupById.GetConfig(i.BoardId) : void 0) ? (this.P9e(t, e.Title); this.P9e(r, e.ContentText)) : (t?.SetUIActive(!1), r?.SetUIActive(!1)), i.InPlot || (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, void 0, 1); this.Ppy = !0; this.IsLimitOperation = !0);
         this.r1t = i.Duration ?? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TransitionPopupTime
     }
     P9e(e, i)
@@ -45,9 +45,9 @@ class TransitionPopupView extends UiViewBase_1.UiViewBase
     }
     OnAfterDestroy()
     {
-        this.fzv && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(16, 1);
+        this.Ppy && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(16, 1);
         this.IsLimitOperation = !1;
-        this.fzv = !1
+        this.Ppy = !1
     }
 }
 exports.TransitionPopupView = TransitionPopupView;

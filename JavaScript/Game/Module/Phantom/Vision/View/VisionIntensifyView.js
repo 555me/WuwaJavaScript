@@ -36,6 +36,10 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase
         this.ko_ = 0;
         this.PTt = [];
         this.I6e = 0;
+        this.wXS = (e, i) =>
+        {
+            this.aji === e && void 0 !== ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i) && (this.aji = i; this.OpenParam.UniqueId = i)
+        };
         this.lji = e =>
         {
             this.TabComponent.SetCloseBtnShowState(e)
@@ -105,11 +109,11 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshVisionIntensifyViewBackBtnState; this.lji), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomLevelUp; this.uji), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump; this._ji)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshVisionIntensifyViewBackBtnState; this.lji), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomLevelUp; this.uji), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomStackMerge; this.wXS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump; this._ji)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshVisionIntensifyViewBackBtnState; this.lji), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomLevelUp; this.uji), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump; this._ji)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshVisionIntensifyViewBackBtnState; this.lji), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomLevelUp; this.uji), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomStackMerge; this.wXS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump; this._ji)
     }
     cji(e)
     {

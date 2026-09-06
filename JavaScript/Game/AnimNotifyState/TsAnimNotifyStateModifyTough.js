@@ -38,7 +38,7 @@ class TsAnimNotifyStateModifyTough extends TsAnimNotifyStateBase_1.default
             var t = t.CharacterActorComponent?.Entity;
             r = t?.CheckGetComponent(21);
             i = ToughCalcRatioById_1.configToughCalcRatioById.GetConfig(e);
-            void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "韧性系数计算表对应id非法", ["id", e], ["animationName", o?.GetName()]) : t && r && r?.Valid && (r.AddToughModifier("ToughRate", i.RatioNormal), r.AddToughModifier("ToughRateOnCounter", i.RatioSpecial), r.ActorComponent.IsAutonomousProxy) && CombatMessage_1.CombatNet.Send(21213, t, Protocol_1.Aki.Protocol.ve_.create(
+            void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "韧性系数计算表对应id非法", ["id", e], ["animationName", o?.GetName()]) : t && r && r?.Valid && (r.AddToughModifier("ToughRate", i.RatioNormal), r.AddToughModifier("ToughRateOnCounter", i.RatioSpecial), r.ActorComponent.IsAutonomousProxy) && CombatMessage_1.CombatNet.Send(24319, t, Protocol_1.Aki.Protocol.ve_.create(
             {
                 s5n: MathUtils_1.MathUtils.BigIntToLong(e),
                 n5n: a

@@ -37,13 +37,13 @@ let VehicleActionComponent = VehicleActionComponent_1 = class VehicleActionCompo
     }
     static get Dependencies()
     {
-        return [340, 46, 252]
+        return [343, 46, 255]
     }
     OnStart()
     {
-        return this.VehicleCatapultComponent = this.Entity.CheckGetComponent(340);
+        return this.VehicleCatapultComponent = this.Entity.CheckGetComponent(343);
         this.VehicleSkillComponent = this.Entity.CheckGetComponent(46);
-        this.VehicleActorComponent = this.Entity.CheckGetComponent(252), !0
+        this.VehicleActorComponent = this.Entity.CheckGetComponent(255), !0
     }
     async StartBounce(t)
     {
@@ -99,6 +99,6 @@ VehicleActionComponent.TmpVector3 = Vector_1.Vector.Create();
 VehicleActionComponent.TmpRotator = Rotator_1.Rotator.Create();
 VehicleActionComponent.TmpQuat = Quat_1.Quat.Create();
 VehicleActionComponent.CatapultResult = new ActionUtils_1.CatapultToTargetResult;
-VehicleActionComponent = VehicleActionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(284)], VehicleActionComponent);
+VehicleActionComponent = VehicleActionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(287)], VehicleActionComponent);
 exports.VehicleActionComponent = VehicleActionComponent;
 //# sourceMappingURL=VehicleActionComponent.js.map

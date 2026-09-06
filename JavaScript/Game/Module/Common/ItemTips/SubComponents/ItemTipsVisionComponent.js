@@ -53,7 +53,7 @@ class TipsVisionComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubComponen
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIItem], [9, UE.UITexture], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIVerticalLayout]]
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIItem], [9, UE.UITexture], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIVerticalLayout], [13, UE.UIItem], [14, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
@@ -75,11 +75,11 @@ class TipsVisionComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubComponen
         {
             var t = this.Pe;
             i = (this.GetText(0).SetText(t.Cost.toString()); this.GetText(1).SetUIActive(void 0 !== t.UpgradeLevel); this.GetText(1).SetText(t.UpgradeLevel), t.IncId && (this.wxt.Refresh(t.IncId, t.CanClickLockButton); this.wxt.SetDeprecateToggleVisible(t.CanDeprecate())); this.wxt?.SetUiActive(0 < t.IncId); this.Bxt.RebuildLayoutByDataNew(t.AttributeData), t.VisionDetailInfoComponentData.DataBase);
-            i && 0 < i.GetFetterGroupId() ? (this.bxt.Update(i.GetFetterGroupConfig()); this.bxt.SetUiActive(!0)) : this.bxt.SetUiActive(!1);
-            this.Gxt(t.VisionDetailInfoComponentData);
-            this.Pxt(t.GetWayData);
-            this.xxt(t.LimitTimeTxt);
-            this.Nxt(t)
+            i = (i && 0 < i.GetFetterGroupId() ? (this.bxt.Update(i.GetFetterGroupConfig()); this.bxt.SetUiActive(!0)) : this.bxt.SetUiActive(!1); this.Gxt(t.VisionDetailInfoComponentData); this.Pxt(t.GetWayData); this.xxt(t.LimitTimeTxt); this.Nxt(t), t.CanStack);
+            e = i && 0 < t.SelectedCount;
+            s = this.GetText(14);
+            s?.SetUIActive(i), s && i && (e ? LguiUtil_1.LguiUtil.SetLocalTextNew(s, "PhantomStack_AmountPickedTips", t.SelectedCount + "/" + t.StackCount) : LguiUtil_1.LguiUtil.SetLocalTextNew(s, "PhantomStack_AmountTips", t.StackCount));
+            this.GetItem(13)?.SetUIActive(!1)
         };
         this.Pe = t, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(t);
         this.InAsyncLoading() ? this.OperationMap.set("Refresh", i) : i()

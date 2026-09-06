@@ -83,7 +83,7 @@ class LevelEventSceneItemMove extends LevelGeneralBase_1.LevelEventBase
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
             if (t?.Valid)
             {
-                var i = t.Entity.GetComponent(143);
+                var i = t.Entity.GetComponent(145);
                 switch (this.CRe = i; this.OPt.MoveConfig.Type)
                 {
                     case IAction_1.EMoveSceneItemType.MoveToPoint:

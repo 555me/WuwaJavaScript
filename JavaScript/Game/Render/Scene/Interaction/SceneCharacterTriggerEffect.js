@@ -71,7 +71,7 @@ t.GetName()])
     }
     Enable()
     {
-        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(190); this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "TriggerEffect Enabled", ["Owner";
+        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(193); this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "TriggerEffect Enabled", ["Owner";
 this.Owner.GetName()])
     }
     Disable()
@@ -87,7 +87,7 @@ this.Owner.GetName()])
     {
         if (!this.IsReady) return !1;
         let t = Vector_1.Vector.Create(0, 0, -1);
-        var e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(193);
+        var e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(196);
         return e && (t = e.GravityDirect), 500 < this.VelocityHistory.GetMaxVelocityDirection(t)
     }
     bXp()
@@ -105,7 +105,7 @@ this.Owner.GetName()])
                     EffectSystem_1.EffectSystem.HandleSeekToTime(this.BushEffectHandle; this.CurrentVelocity.Size(), !1);
                     var i = EffectSystem_1.EffectSystem.GetEffectActor(this.BushEffectHandle);
                     s = (EffectSystem_1.EffectSystem.GetEffectModel(this.BushEffectHandle), new UE.VectorDouble(this.Owner.D_K2_GetActorLocation().X; this.Owner.D_K2_GetActorLocation().Y; this.Data.TriggerHitPoint.Z));
-                    s = (i.D_K2_SetActorLocation(s, !1, void 0, !0); this.Owner.CharacterActorComponent?.Entity?.GetComponent(193));
+                    s = (i.D_K2_SetActorLocation(s, !1, void 0, !0); this.Owner.CharacterActorComponent?.Entity?.GetComponent(196));
                     if (!s) return;
                     var s = Vector_1.Vector.Create(-s.GravityDirect.X, -s.GravityDirect.Y, -s.GravityDirect.Z).ToUeVector(!0);
                     a = this.Owner.D_GetActorForwardVector();
@@ -127,7 +127,7 @@ this.Data.BushIEParam.SpawnSizeScale]), EffectSystem_1.EffectSystem.SetEffectPar
                 let t = BUSH_OUT_EFFCT;
                 1 === this.CacheData.BushIEParam.BushEffectTypeIndex && (t = BUSH_OUT_EFFCT_INDEX1);
                 h = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(this.Owner; this.EmptyUeTransform, t, "[SceneCharacterFootprintEffect.SpawnRainFootEffect]");
-                s = this.Owner.CharacterActorComponent?.Entity?.GetComponent(193);
+                s = this.Owner.CharacterActorComponent?.Entity?.GetComponent(196);
                 if (s)
                 {
                     i = Vector_1.Vector.Create(-s.GravityDirect.X, -s.GravityDirect.Y, -s.GravityDirect.Z);
@@ -161,7 +161,7 @@ this.CacheData.BushIEParam.SpawnBoxOffset]), EffectSystem_1.EffectSystem.SetEffe
                 s = EffectSystem_1.EffectSystem.GetEffectActor(a);
                 s && this.Data.HitBushActor.IsValid() && (s.K2_AttachToActor(this.Data.HitBushActor, void 0, 1, 1, 1, !1), s.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !0));
                 let e = 1;
-                h = this.Owner.CharacterActorComponent?.Entity?.GetComponent(189);
+                h = this.Owner.CharacterActorComponent?.Entity?.GetComponent(192);
                 i = (h && h.HasBuff(640018019) && (e = 3), new EffectParameterNiagara_1.EffectParameterNiagara);
                 i.UserParameterFloat = [];
                 i.UserParameterVector = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("LUTIndex");
@@ -181,11 +181,11 @@ this.Data.BushIEParam.SpawnBoxOffset])), EffectSystem_1.EffectSystem.SetEffectPa
         if (this.IsReady && this.bXp() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X)
         {
             var h = new UE.VectorDouble(this.Owner.D_K2_GetActorLocation().X; this.Owner.D_K2_GetActorLocation().Y; this.Owner.D_K2_GetActorLocation().Z);
-            h = (this.EmptyUeTransform.SetLocation(h); this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat()); this.Owner.CharacterActorComponent?.Entity?.GetComponent(193));
+            h = (this.EmptyUeTransform.SetLocation(h); this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat()); this.Owner.CharacterActorComponent?.Entity?.GetComponent(196));
             if (h)
             {
                 var h = this.OwnerStateComponent?.MoveState;
-                _ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(222);
+                _ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225);
                 let t = SOARING_TREE_EFFCT;
                 e = (1 === this.CacheData.BushIEParam.TreeEffectTypeIndex && (t = SOARING_TREE_EFFCT_SPECIAL), 0);
                 i = 0;

@@ -58,6 +58,11 @@ class RouletteComponentAssembly extends RouletteComponent_1.RouletteComponentBas
             for (const e of this.RouletteGridList)
                 if (e.Data.Id === t) return e
     }
+    GetGridByType(t)
+    {
+        for (const e of this.RouletteGridList)
+            if (e.Data.GridType === t) return e
+    }
     SetCurrentGridByData(t)
     {
         this.CurrentGridIndex = t.GridIndex;

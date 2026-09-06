@@ -86,7 +86,7 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     static get Dependencies()
     {
-        return [190]
+        return [193]
     }
     OnTargetDeadOrRemoved()
     {
@@ -98,9 +98,9 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this.Hte = this.Entity.GetComponent(3);
         this.CreatureComp = this.Entity.GetComponent(0);
         this.SetLockOnConfig(this.CreatureComp.GetRoleConfig()?.LockOnDefaultId ?? 0; this.CreatureComp.GetRoleConfig()?.LockOnLookOnId ?? 0);
-        this.HBr = this.Entity.GetComponent(190);
+        this.HBr = this.Entity.GetComponent(193);
         this.RSo = this.Entity.GetComponent(70);
-        this.m1t = this.Entity.GetComponent(189), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r);
+        this.m1t = this.Entity.GetComponent(192), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r);
         this.Cer.push(this.TagComponent.ListenForTagAddOrRemove(483118073; this.a$r));
         this.Cer.push(this.TagComponent.ListenForTagAddOrRemove(-1927721461; this.aMp)), !0
     }
@@ -276,7 +276,7 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     g$r()
     {
         var t = this.IsHardLock;
-        this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 28335 : 18304; this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()); this.l$r = t)
+        this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 28007 : 19441; this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()); this.l$r = t)
     }
     RefreshCurrentLockState(t; i = "")
     {
@@ -285,7 +285,7 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     SpeedUpCleanTarget()
     {
-        var t = this.Entity.GetComponent(193);
+        var t = this.Entity.GetComponent(196);
         return !(!(t?.Valid && t.Speed > FightCameraLogicComponent_1.CLEAN_TARGET_SPEED_THRESHOLD) || this.TagComponent.HasTag(-1371021686))
     }
     ResetTarget()
