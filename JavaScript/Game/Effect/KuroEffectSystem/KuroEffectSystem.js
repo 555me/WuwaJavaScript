@@ -29,6 +29,7 @@ CharRenderingComponent_1 = require("../../Render/Character/Manager/CharRendering
 EffectModelNiagara_1 = require("../../Render/Effect/Data/EffectModelNiagara");
 CustomMap_1 = require("../../World/Define/CustomMap");
 GameBudgetAllocatorConfigCreator_1 = require("../../World/Define/GameBudgetAllocatorConfigCreator");
+EEffectStoppingTimeSource_1 = require("../EEffectStoppingTimeSource");
 EffectAudioContext_1 = require("../EffectContext/EffectAudioContext");
 EffectContext_1 = require("../EffectContext/EffectContext");
 EffectRuntimeGhostEffectContext_1 = require("../EffectContext/EffectRuntimeGhostEffectContext");
@@ -167,14 +168,14 @@ this.constructor.name], ["error", e])
     {
         var i = Info_1.Info.IsPlayInEditor || r;
         if (r || !PublicUtil_1.PublicUtil.UseDbConfig())
-            for (const c of this.rmc)
+            for (const a of this.rmc)
             {
                 var o = new cpp_1.FEffectSpecData;
-                if (o.Id = c.Id, i && (o.Path = new UE.FName(c.Path)); o.SpecType = c.SpecType; o.EffectRegularType = c.EffectRegularType; o.LifeTime = c.LifeTime, e.push(o), 0 < c.Children.length)
+                if (o.Id = a.Id, i && (o.Path = new UE.FName(a.Path)); o.SpecType = a.SpecType; o.EffectRegularType = a.EffectRegularType; o.LifeTime = a.LifeTime, e.push(o), 0 < a.Children.length)
                 {
                     var f = new FEffectSpecChildData;
-                    f.Id = c.Id;
-                    for (const s of c.Children) f.Children.push(s);
+                    f.Id = a.Id;
+                    for (const s of a.Children) f.Children.push(s);
                     t.push(f)
                 }
             }
@@ -184,10 +185,10 @@ this.constructor.name], ["error", e])
                 var n = new cpp_1.FEffectSpecData;
                 if (n.Id = _.Id; n.SpecType = _.SpecType; n.EffectRegularType = _.EffectRegularType; n.LifeTime = _.LifeTime, e.push(n), 0 < _.Children.length)
                 {
-                    var a = new FEffectSpecChildData;
-                    a.Id = _.Id;
-                    for (const p of _.Children) a.Children.push(p);
-                    t.push(a)
+                    var c = new FEffectSpecChildData;
+                    c.Id = _.Id;
+                    for (const p of _.Children) c.Children.push(p);
+                    t.push(c)
                 }
             }
     }
@@ -207,10 +208,10 @@ this.constructor.name], ["error", e])
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "Close Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickDeltaTime -1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.SpawnAlignment 0")
     }
-    SpawnEffectWithActor(e, t, r, i; o = !0, f; n = !0; a = 3)
+    SpawnEffectWithActor(e, t, r, i; o = !0, f; n = !0; c = 3)
     {
-        var c = f ? this.Bmc(f) : void 0;
-        e = cpp_1.FEffectSystem.SpawnEffectWithActor(e, t, r, i, o, c, n, a);
+        var a = f ? this.Bmc(f) : void 0;
+        e = cpp_1.FEffectSystem.SpawnEffectWithActor(e, t, r, i, o, a, n, c);
         return this.IsValid(e) ? this.emc.Contains(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffectWithActor 生成了一个已经存在的effectId", ["id", e]), 0) : ((t = new KuroEffectHandle_1.KuroEffectHandle).Init(f); this.emc.Set(e, t), t.OnAfterSpawn(e), e) : 0
     }
     RemoveKuroEffectHandle(e)
@@ -233,15 +234,15 @@ this.constructor.name], ["error", e])
     {
         return cpp_1.FEffectSystem.GetEffectLruSize()
     }
-    SpawnUnloopedEffect(e, t, r, i, o; f = 3, n, a, c; s = !1; _ = !1)
+    SpawnUnloopedEffect(e, t, r, i, o; f = 3, n, c, a; s = !1; _ = !1)
     {
         var p;
-        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(o, n, a, c); c = o ? this.Bmc(o) : void 0; o = cpp_1.FEffectSystem.SpawnUnloopedEffect(e, t, r, i, c, f, s, _, n ? p.OnBeforeInitCallback : void 0, a ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(o)) ? this.emc.Contains(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnUnloopedEffect 生成了一个已经存在的effectId", ["id", o]), 0) : (this.emc.Set(o, p), p.OnAfterSpawn(o), o) : 0
+        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(o, n, c, a); a = o ? this.Bmc(o) : void 0; o = cpp_1.FEffectSystem.SpawnUnloopedEffect(e, t, r, i, a, f, s, _, n ? p.OnBeforeInitCallback : void 0, c ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(o)) ? this.emc.Contains(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnUnloopedEffect 生成了一个已经存在的effectId", ["id", o]), 0) : (this.emc.Set(o, p), p.OnAfterSpawn(o), o) : 0
     }
-    SpawnEffect(e, t, r, i, o; f = 3, n, a, c; s = !1; _ = !1)
+    SpawnEffect(e, t, r, i, o; f = 3, n, c, a; s = !1; _ = !1)
     {
         var p;
-        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(o, n, a, c); c = o ? this.Bmc(o) : void 0; o = cpp_1.FEffectSystem.SpawnEffect(e, t, r, i, c, f, s, _, n ? p.OnBeforeInitCallback : void 0, a ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(o)) ? this.emc.Contains(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffect 生成了一个已经存在的effectId", ["id", o]), 0) : (this.emc.Set(o, p), p.OnAfterSpawn(o), o) : 0
+        return (this.Zdc || Info_1.Info.IsPlayInEditor) && ((p = new KuroEffectHandle_1.KuroEffectHandle).Init(o, n, c, a); a = o ? this.Bmc(o) : void 0; o = cpp_1.FEffectSystem.SpawnEffect(e, t, r, i, a, f, s, _, n ? p.OnBeforeInitCallback : void 0, c ? p.OnEffectInitCallback : void 0, p.OnBeforePlayCallback, p.OnInitCallbackClear, p); this.IsValid(o)) ? this.emc.Contains(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "[特效框架]SpawnEffect 生成了一个已经存在的effectId", ["id", o]), 0) : (this.emc.Set(o, p), p.OnAfterSpawn(o), o) : 0
     }
     DynamicRegisterSpawnCallback(e, t)
     {
@@ -373,21 +374,25 @@ this.constructor.name], ["error", e])
     {
         cpp_1.FEffectSystem.SetEffectIgnoreVisibilityOptimize(e, t)
     }
-    SetEffectStoppingTime(e, t)
+    SetEffectStoppingTime(e, t; r = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        cpp_1.FEffectSystem.SetEffectStoppingTime(e, t)
+        cpp_1.FEffectSystem.SetEffectStoppingTime(e, t, r)
     }
-    GlobalStoppingPlayTime()
+    SetEffectStoppingTimeFromEntity(e, t; r = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        return cpp_1.FEffectSystem.GlobalStoppingPlayTime()
+        cpp_1.FEffectSystem.SetEffectStoppingTimeFromEntity(e, t, r)
     }
-    GlobalStoppingTime()
+    GlobalStoppingPlayTime(e = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        return cpp_1.FEffectSystem.GlobalStoppingTime()
+        return cpp_1.FEffectSystem.GlobalStoppingPlayTime(e)
     }
-    SetGlobalStoppingTime(e, t)
+    GlobalStoppingTime(e = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        cpp_1.FEffectSystem.SetGlobalStoppingTime(e, t)
+        return cpp_1.FEffectSystem.GlobalStoppingTime(e)
+    }
+    SetGlobalStoppingTime(e, t; r = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
+    {
+        cpp_1.FEffectSystem.SetGlobalStoppingTime(e, t, r)
     }
     AttachToEffectSkeletalMesh(e, t, r, i)
     {

@@ -45,6 +45,11 @@ class DangoBrawlCombineView extends UiViewBase_1.UiViewBase
         this.f2S = void 0;
         this.C2S = void 0;
         this.p2S = void 0;
+        this.RgM = 1;
+        this.LgM = 3;
+        this.PgM = 304;
+        this.bgM = 720;
+        this.DgM = 10;
         this.v2S = () =>
         {
             this.CloseMe()
@@ -126,15 +131,21 @@ this.DDl()]);
         t.sort(DangoBrawlCombineView.A2S), e.sort(DangoBrawlCombineView.A2S);
         let a = void 0;
         r = void 0;
-        this._2S && 0 < t.length && (i = this.c2S && this.s2S === this.d2S; a = Object.assign(new DangoBrawlCombineViewTitleItem_1.DangoBrawlCombineViewTitleData,
+        this._2S && 0 < t.length && (i = this.c2S && this.s2S === this.d2S; a = Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewTitleData,
         {
             Title: i ? DangoBrawlDefine_1.EDangoBrawlTextKey.CombineIntoSelfTitleQuick : DangoBrawlDefine_1.EDangoBrawlTextKey.CombineIntoSelfTitle,
-            RowDataList: this.U2S(t)
+            RowDataList: this.U2S(t),
+            LoopLimitNum: this.RgM,
+            LoopMaxHeight: this.PgM,
+            LoopItemInterval: this.DgM
         }));
-        this.u2S && 0 < e.length && (r = Object.assign(new DangoBrawlCombineViewTitleItem_1.DangoBrawlCombineViewTitleData,
+        this.u2S && 0 < e.length && (r = Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewTitleData,
         {
             Title: DangoBrawlDefine_1.EDangoBrawlTextKey.CombineSelfIntoOtherTitle,
-            RowDataList: this.U2S(e)
+            RowDataList: this.U2S(e),
+            LoopLimitNum: this.LgM,
+            LoopMaxHeight: this.bgM,
+            LoopItemInterval: this.DgM
         }));
         this.C2S = a;
         this.p2S = r
@@ -217,9 +228,9 @@ this.DDl()]);
         s = [];
         let n = !0;
         h = !1;
-        for (const c of t)
+        for (const w of t)
         {
-            var l = this.O2S(c, e, o, a);
+            var l = this.O2S(w, e, o, a);
             void 0 === l ? (n = !1, s.push(Object.assign(new DangoBrawlInterface_1.CombineItem,
             {
                 Uid: 0,
@@ -230,14 +241,14 @@ this.DDl()]);
                 Source: l[2]
             })), l[2] === DangoBrawlDefine_1.EDragSourceKind.Shop && (h = !0))
         }
-        let w;
-        return w = n ? h ? ECombineSortTier.NeedsShop : ECombineSortTier.Ready : ECombineSortTier.NotReady, Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineRowData,
+        let c;
+        return c = n ? h ? ECombineSortTier.NeedsShop : ECombineSortTier.Ready : ECombineSortTier.NotReady, Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineRowData,
         {
             ComposeId: i.Id,
             ResultItemId: i.ResultItemId,
             SourceItems: [...s],
-            CanCombine: w === ECombineSortTier.Ready && r,
-            SortTier: w,
+            CanCombine: c === ECombineSortTier.Ready && r,
+            SortTier: c,
             ResultQuality: ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(i.ResultItemId)?.Quality ?? 0
         })
     }
@@ -270,7 +281,7 @@ this.f2S.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]);
     static q2S(i, t)
     {
         var e;
-        void 0 !== i && (i.SetUiActive(e = void 0 !== t), e) && i.Refresh(t)
+        void 0 !== i && (e = void 0 !== t && 0 < t.RowDataList.length; i.SetUiActive(e), e) && i.Refresh(t)
     }
     E2S()
     {

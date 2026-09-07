@@ -39,36 +39,6 @@ class PhotoLensPart
         this.Yaw = t.Yaw;
         this.Roll = t.Roll
     }
-    SaveDataToProto(t)
-    {
-        t.zBc = Math.trunc(this.Fov);
-        t.D7n = this.MoveOffsetX;
-        t.A7n = this.MoveOffsetY;
-        t.L7n = this.MoveOffsetZ;
-        t._Oy = this.Pitch;
-        t.uOy = this.Yaw;
-        t.cOy = this.Roll
-    }
-    LoadDataFromProto(t)
-    {
-        this.Fov = t.zBc;
-        this.MoveOffsetX = t.D7n;
-        this.MoveOffsetY = t.A7n;
-        this.MoveOffsetZ = t.L7n;
-        this.Pitch = t._Oy;
-        this.Yaw = t.uOy;
-        this.Roll = t.cOy
-    }
-    CopyFrom(t)
-    {
-        this.Fov = t.Fov;
-        this.MoveOffsetX = t.MoveOffsetX;
-        this.MoveOffsetY = t.MoveOffsetY;
-        this.MoveOffsetZ = t.MoveOffsetZ;
-        this.Pitch = t.Pitch;
-        this.Yaw = t.Yaw;
-        this.Roll = t.Roll
-    }
     Capture()
     {
         var t = PhotographController_1.PhotographController.GetPhotoCameraComponent(0);

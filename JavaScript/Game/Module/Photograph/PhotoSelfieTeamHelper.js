@@ -42,7 +42,7 @@ class PhotoSelfieTeamHelper
         });
         return ControllerHolder_1.ControllerHolder.PhotographController.MarkSelfPortraitSwitching(), Net_1.Net.Call(25316, e; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25392), ControllerHolder_1.ControllerHolder.PhotographController.UnmarkSelfPortraitSwitching(), o.FinishWait(!1)) : o.RestartTimeout() : (ControllerHolder_1.ControllerHolder.PhotographController.UnmarkSelfPortraitSwitching(), o.FinishWait(!1))
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.G9n, []), ControllerHolder_1.ControllerHolder.PhotographController.UnmarkSelfPortraitSwitching(), o.FinishWait(!1)) : o.RestartTimeout() : (ControllerHolder_1.ControllerHolder.PhotographController.UnmarkSelfPortraitSwitching(), o.FinishWait(!1))
         }), t
     }
 }

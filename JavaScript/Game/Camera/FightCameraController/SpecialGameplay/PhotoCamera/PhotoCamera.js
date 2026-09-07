@@ -276,9 +276,18 @@ class PhotoCamera
     async ApplyTemplate(t)
     {
         if (this.wBi || !t || !this.W1y) return !1;
+        t = await this.pgM(t);
+        if (!t) return !1;
+        this.GetComponent(0)?.RefreshFromTemplate();
+        var i = t.CommonConfig;
+        for (const e of this.OnTemplateDepthOfFieldChanged) e(i.InitFocusDistance, i.InitAperture);
+        return this.Q1y?.(), !0
+    }
+    async pgM(t)
+    {
+        var i, e;
         t = await this.FwS(t);
-        if (this.wBi || !t || !this.W1y) return !1;
-        var i = this.W1y.CommonConfig;
+        if (!this.wBi && t && this.W1y) return i = this.W1y.CommonConfig;
         e = t.CommonConfig;
         i.CenterLocationSocketName = e.CenterLocationSocketName;
         i.InitCenterOffset = e.InitCenterOffset;
@@ -287,10 +296,11 @@ class PhotoCamera
         i.InitFov = e.InitFov;
         i.InitFocusDistance = e.InitFocusDistance;
         i.InitAperture = e.InitAperture;
-        this.UdM(this.W1y, t);
-        this.GetComponent(0)?.RefreshFromTemplate();
-        for (const o of this.OnTemplateDepthOfFieldChanged) o(e.InitFocusDistance, e.InitAperture);
-        return this.Q1y?.(), !0
+        this.UdM(this.W1y, t), t
+    }
+    ApplyDefaultTemplate(t)
+    {
+        !this.wBi && this.xQh && (this.W1y = PhotoCamera.NwS(this.xQh); this.UdM(this.W1y; this.xQh); this.AwS = t; this.GetComponent(0)?.RefreshFromTemplate(); this.AwS = void 0; this.Q1y?.())
     }
     ApplyDepthOfField(t, i)
     {
@@ -318,22 +328,24 @@ class PhotoCamera
         t = t.CommonConfig;
         t.IsInheritPrevModeCamera && (this.BwS = i; this.GwS.FromUeVector(t.InheritCameraLocalOffset); this.VirtualCamera.WorldRotation.Quaternion(this.OwS); this.OwS.RotateVector(this.GwS; this.xwS); this.xwS.AdditionEqual(this.VirtualCamera.WorldLocation); this.kwS = !0)
     }
-    async SwitchMode(t)
+    async SwitchMode(t, i)
     {
         if (this.wBi || this.K1y || this.z1y) return this.AwS = void 0, !1;
         if (this.$1y === t && this.W1y) return !(this.AwS = void 0);
         this.K1y = !0;
-        var i = await this.lUr(t);
-        if (this.wBi || !i) return this.K1y = !1;
+        var e = await this.lUr(t);
+        if (this.wBi || !e) return this.K1y = !1;
         this.AwS = void 0, !1;
-        var e = this.$1y;
-        if (this.$1y = t; this.xQh = i; this.W1y = PhotoCamera.NwS(i); this.UdM(this.W1y, i); this.W1y.NeedLeaveSitDownBeforeEnter && (await this.CcM(); this.wBi)) return this.AwS = void 0, !1;
-        if (this.K1y = !1; this.VwS(this.W1y, e); this.i_y(e, t); this.AwS = void 0; this.r_y(e, t))
+        var o = this.$1y;
+        if (this.$1y = t; this.xQh = e; this.W1y = PhotoCamera.NwS(e); this.UdM(this.W1y, e), i && (await this.pgM(i); this.wBi || !this.W1y)) return this.K1y = !1;
+        this.AwS = void 0, !1;
+        if (this.W1y.NeedLeaveSitDownBeforeEnter && (await this.CcM(); this.wBi)) return this.AwS = void 0, !1;
+        if (this.K1y = !1; this.VwS(this.W1y, o); this.i_y(o, t); this.AwS = void 0; this.r_y(o, t))
         {
-            i = this.Nbp.get(5);
-            if (this.z1y = !0, await i.Blend(); this.z1y = !1; this.wBi) return !0
+            e = this.Nbp.get(5);
+            if (this.z1y = !0, await e.Blend(); this.z1y = !1; this.wBi) return !0
         }
-        return this.o_y(e, t);
+        return this.o_y(o, t);
         this.n_y(t);
         this.Q1y?.(), !0
     }

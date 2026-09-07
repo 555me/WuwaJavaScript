@@ -12,35 +12,14 @@ class PhotoOptionPart
     {
         this.SetUpValueMap = new Map
     }
-    SaveDataToProto(t)
-    {
-        t.dOy = Math.trunc(this.fde(4));
-        t.mOy = Math.trunc(this.fde(5));
-        t.gOy = Math.trunc(this.fde(7))
-    }
-    LoadDataFromProto(t)
-    {
-        this.SetUpValueMap.set(4, t.dOy);
-        this.SetUpValueMap.set(5, t.mOy);
-        this.SetUpValueMap.set(7, t.gOy)
-    }
-    fde(t)
-    {
-        return this.SetUpValueMap.get(t) ?? 0
-    }
-    CopyFrom(t)
-    {
-        this.SetUpValueMap.clear();
-        for (var [o, r] of t.SetUpValueMap) this.SetUpValueMap.set(o, r)
-    }
     Capture()
     {
         this.SetUpValueMap.clear();
-        for (var [t, o] of ModelManager_1.ModelManager.PhotographModel.GetAllPhotographOption()) PhotographController_1.PhotographController.IsLocalStorageSetup(t) || this.SetUpValueMap.set(t, o)
+        for (var [o, r] of ModelManager_1.ModelManager.PhotographModel.GetAllPhotographOption()) PhotographController_1.PhotographController.IsLocalStorageSetup(o) || this.SetUpValueMap.set(o, r)
     }
-    TryGetValue(t)
+    TryGetValue(o)
     {
-        return this.SetUpValueMap.get(t)
+        return this.SetUpValueMap.get(o)
     }
     Apply()
     {}

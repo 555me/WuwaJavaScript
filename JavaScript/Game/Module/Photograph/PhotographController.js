@@ -32,6 +32,8 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 LocalStorage_1 = require("../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
 TimeUtil_1 = require("../../Common/TimeUtil");
+EEffectStoppingTimeSource_1 = require("../../Effect/EEffectStoppingTimeSource");
+EffectSystem_1 = require("../../Effect/EffectSystem");
 Global_1 = require("../../Global");
 GlobalData_1 = require("../../GlobalData");
 ConfigManager_1 = require("../../Manager/ConfigManager");
@@ -161,11 +163,11 @@ class PhotographController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate; this.Gre), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck; this.CWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeWakeUp; this.gWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemNotAllow; this.pWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpawnPlayer; this.QFa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleTriggerInit; this.Woh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsMemoryFragmentMainViewRequestScreenshot; this.SCg), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate; this.Gre), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck; this.CWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeWakeUp; this.gWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemNotAllow; this.pWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpawnPlayer; this.QFa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleTriggerInit; this.Woh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartFlow; this.$an), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsMemoryFragmentMainViewRequestScreenshot; this.SCg), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck; this.CWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate; this.Gre), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp; this.gWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemNotAllow; this.pWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpawnPlayer; this.QFa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleTriggerInit; this.Woh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsMemoryFragmentMainViewRequestScreenshot; this.SCg), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck; this.CWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate; this.Gre), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp; this.gWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemNotAllow; this.pWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpawnPlayer; this.QFa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleTriggerInit; this.Woh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartFlow; this.$an), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsMemoryFragmentMainViewRequestScreenshot; this.SCg), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiCamRotate; this.tIv);
         this.m$e()
     }
     static OnTick(t)
@@ -672,12 +674,12 @@ this.xMa.get(t)?.BehaviorNode?.NodeId], ["NewBehaviorTree", e?.NodeId]) : (this.
     }
     static SetPauseActionBuff(t)
     {
-        var e;
-        o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        o && (o = o.GetComponent(192)) && (e = CommonParamById_1.configCommonParamById.GetIntConfig("CameraTimeStopBuffID"), t ? (t = {
-            InstigatorId: o.CreatureDataId,
+        var e, o;
+        i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
+        i && (e = i.GetComponent(192)) && (o = CommonParamById_1.configCommonParamById.GetIntConfig("CameraTimeStopBuffID"), t ? (t = {
+            InstigatorId: e.CreatureDataId,
             Reason: "拍照暂停动作"
-        }, o.AddBuffLocal(e, t)) : o.RemoveBuff(e, -1, "拍照恢复动作"))
+        }, e.AddBuffLocal(o, t), EffectSystem_1.EffectSystem.SetGlobalStoppingTime(!0, 0, EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.TakePhotoPaused), EffectSystem_1.EffectSystem.SetEffectStoppingTimeFromEntity(i.Id, !0, EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.TakePhotoPaused)) : (e.RemoveBuff(o, -1, "拍照恢复动作"), EffectSystem_1.EffectSystem.SetEffectStoppingTimeFromEntity(i.Id, !1, EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.TakePhotoPaused), EffectSystem_1.EffectSystem.SetGlobalStoppingTime(!1, 0, EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.TakePhotoPaused)))
     }
     static CtM(t)
     {
@@ -919,6 +921,29 @@ this.xMa.get(t)?.BehaviorNode?.NodeId], ["NewBehaviorTree", e?.NodeId]) : (this.
     {
         this.OtM(4);
         this.OtM(5)
+    }
+    static CaptureDepthOfField(t)
+    {
+        t.clear();
+        this.TgM(t, 4);
+        this.TgM(t, 5);
+        this.TgM(t, 3)
+    }
+    static RestoreDepthOfField(t)
+    {
+        this.wgM(t, 4);
+        this.wgM(t, 5);
+        this.wgM(t, 3)
+    }
+    static TgM(t, e)
+    {
+        var o;
+        this.utM.has(e) && void 0 !== (o = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(e)) && t.set(e, o)
+    }
+    static wgM(t, e)
+    {
+        t = t.get(e);
+        void 0 !== t && this.utM.has(e) && this.SetPhotographOption(e, t)
     }
     static ktM()
     {
@@ -1639,11 +1664,14 @@ PhotographController.pWi = () =>
 };
 PhotographController.xie = (t, e) =>
 {
-    0 < _a._tM ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "自拍切主角:本次换人由拍照发起,不关闭拍照", ["PendingCount", _a._tM]) : (ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "意外关闭拍照界面,原因:切换主角", ["NewEntityId", t.Id], ["OldEntityId", e?.Id]), _a.stM() ? _a.ClosePhotoCamera() : _a.ClosePhotograph())
+    0 < _a._tM ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "自拍切主角:本次换人由拍照发起,不关闭拍照", ["PendingCount", _a._tM]), _a.m$e(), _a.c$e()) : (ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "意外关闭拍照界面,原因:切换主角", ["NewEntityId", t.Id], ["OldEntityId", e?.Id]), _a.stM() ? _a.ClosePhotoCamera() : _a.ClosePhotograph())
 };
 PhotographController.Jze = t =>
 {
     ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "意外关闭拍照界面,原因:角色死亡", ["CharId", t]), _a.stM() ? _a.ClosePhotoCamera() : _a.ClosePhotograph()
+}, PhotographController.$an = t =>
+{
+    ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "意外关闭拍照界面,原因:剧情开始", ["FlowIncId", t]), _a.stM() ? _a.ClosePhotoCamera() : _a.ClosePhotograph()
 };
 PhotographController.OnInputUiLookInOut = (t, e) =>
 {

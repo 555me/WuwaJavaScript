@@ -16,6 +16,7 @@ Object.defineProperty(exports, "__esModule",
 exports.PhotoCameraBlendComponent = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise");
+CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/CommonParamById");
 Quat_1 = require("../../../../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
@@ -24,6 +25,7 @@ PhotoCameraDefine_1 = require("../PhotoCameraDefine");
 PhotoCameraComponentBase_1 = require("./PhotoCameraComponentBase");
 MODE_BLEND_TIME = 2;
 DOLLY_ZOOM = !0;
+DEFAULT_DOLLY_CONVERGE_POWER = 2;
 let PhotoCameraBlendComponent = class PhotoCameraBlendComponent extends PhotoCameraComponentBase_1.PhotoCameraComponentBase
 {
     constructor()
@@ -84,8 +86,8 @@ let PhotoCameraBlendComponent = class PhotoCameraBlendComponent extends PhotoCam
     }
     OnTick(t)
     {
-        var i, s;
-        this.f6 && (i = this.Host.VirtualCamera; this.ZRf += t; t = MathUtils_1.MathUtils.Clamp(this.ZRf / this.r1t, 0, 1), Vector_1.Vector.Lerp(this.xly; this.Bly, t; this.jly), i.CameraCenter.DeepCopy(this.jly), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy; this.$ly, t; this.az); this.az.RotateVector(this.kly; this.mZv); s = MathUtils_1.MathUtils.Lerp(this.Gly; this.Oly, t); this.mZv.Multiply(s; this.jRc); this.jRc.Addition(this.jly, i.DesiredWorldLocation); this.Jly(i.DesiredWorldLocation; this.jly; this.Wly), Quat_1.Quat.Slerp(this.Vly; this.Hly, t; this.Qly); this.Qly.Multiply(this.Wly; this.Yly); this.Yly.Rotator(i.DesiredWorldRotation), DOLLY_ZOOM && s > MathUtils_1.MathUtils.KindaSmallNumber ? i.Fov = 2 * Math.atan(this.Nly / s) * MathUtils_1.MathUtils.RadToDeg : i.Fov = MathUtils_1.MathUtils.Lerp(this.si1; this.Fly, t), (s = this.Host.CurrentConfig?.CommonConfig.FovRange) && (i.Fov = MathUtils_1.MathUtils.Clamp(i.Fov, s.X, s.Y)), 1 <= t) && this.li1()
+        var i, s, h;
+        this.f6 && (i = this.Host.VirtualCamera; this.ZRf += t; t = MathUtils_1.MathUtils.Clamp(this.ZRf / this.r1t, 0, 1), Vector_1.Vector.Lerp(this.xly; this.Bly, t; this.jly), i.CameraCenter.DeepCopy(this.jly), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy; this.$ly, t; this.az); this.az.RotateVector(this.kly; this.mZv); h = MathUtils_1.MathUtils.Lerp(this.Gly; this.Oly, t); this.mZv.Multiply(h; this.jRc); this.jRc.Addition(this.jly, i.DesiredWorldLocation); this.Jly(i.DesiredWorldLocation; this.jly; this.Wly), Quat_1.Quat.Slerp(this.Vly; this.Hly, t; this.Qly); this.Qly.Multiply(this.Wly; this.Yly); this.Yly.Rotator(i.DesiredWorldRotation), DOLLY_ZOOM && h > MathUtils_1.MathUtils.KindaSmallNumber ? (h = 2 * Math.atan(this.Nly / h) * MathUtils_1.MathUtils.RadToDeg; s = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCameraDollyConvergePower") ?? DEFAULT_DOLLY_CONVERGE_POWER; s = Math.pow(t, s); i.Fov = MathUtils_1.MathUtils.Lerp(h; this.Fly, s)) : i.Fov = MathUtils_1.MathUtils.Lerp(this.si1; this.Fly, t), (h = this.Host.CurrentConfig?.CommonConfig.FovRange) && (i.Fov = MathUtils_1.MathUtils.Clamp(i.Fov, h.X, h.Y)), 1 <= t) && this.li1()
     }
     OnDestroy()
     {

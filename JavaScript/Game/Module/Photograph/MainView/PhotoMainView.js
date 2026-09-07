@@ -34,8 +34,6 @@ UiLayer_1 = require("../../../Ui/UiLayer");
 WeatherController_1 = require("../../Weather/WeatherController");
 PhotographDefine_1 = require("../PhotographDefine");
 PhotoJoystickOwnerController_1 = require("../PhotoJoystickOwnerController");
-PhotoSelfieTeamHelper_1 = require("../PhotoSelfieTeamHelper");
-PhotoCameraSnapshot_1 = require("../Snapshot/PhotoCameraSnapshot");
 PhotoSaveMarkItem_1 = require("../View/PhotoSaveMarkItem");
 PhotoLeftPanel_1 = require("./Item/PhotoLeftPanel");
 PhotoRightPanel_1 = require("./Item/PhotoRightPanel");
@@ -232,7 +230,7 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.GeM = () =>
         {
-            this.OeM()
+            ControllerHolder_1.ControllerHolder.PhotographController.ClosePhotoCamera()
         };
         this.FeM = t =>
         {
@@ -335,17 +333,13 @@ this.NlM]]
     {
         ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner = this.cuM;
         this.cuM.OnOwnerChanged.add(this._uM);
-        this.cuM.InitNavigationFocusState(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroEnableScreenFilter 1");
-        var t = await ControllerHolder_1.ControllerHolder.PhotoSnapshotController.RequestLastPhotoSnapshotAsync();
-        ControllerHolder_1.ControllerHolder.PhotoSnapshotController.RestoreSnapShotFromSaved(t);
-        let i = (t ? ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeTypeById(t.ModeId) : void 0) ?? 0;
-        1 !== i || await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() || (i = 0);
-        var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(i);
-        t = ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(t);
-        t = (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterPhotoCamera(i, t?.GetPendingLens()), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(i, t?.Options), t?.Apply(), ControllerHolder_1.ControllerHolder.PhotoSnapshotController.SharedEnv?.Apply(); this.yil.SetMode(i), ControllerHolder_1.ControllerHolder.PhotographController.CloseBlackScreen(); this.iF1 = new PhotoSaveMarkItem_1.PhotoSaveMarkItem; this.iF1.CreateByActorAsync(this.GetItem(1).GetOwner()));
-        e = (this.tf0 = new PhotoLeftPanel_1.PhotoLeftPanel; this.tf0.SetViewModel(this.yil); this.tf0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
-        s = (this.JAu = new PhotoRightPanel_1.PhotoRightPanel; this.JAu.SetViewModel(this.yil); this.JAu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
-        await Promise.all([t, e, s]);
+        this.cuM.InitNavigationFocusState(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroEnableScreenFilter 1"), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterPhotoCamera(0, void 0), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(0, void 0);
+        this.yil.SetMode(0), ControllerHolder_1.ControllerHolder.PhotographController.CloseBlackScreen();
+        this.iF1 = new PhotoSaveMarkItem_1.PhotoSaveMarkItem;
+        var t = this.iF1.CreateByActorAsync(this.GetItem(1).GetOwner());
+        i = (this.tf0 = new PhotoLeftPanel_1.PhotoLeftPanel; this.tf0.SetViewModel(this.yil); this.tf0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
+        e = (this.JAu = new PhotoRightPanel_1.PhotoRightPanel; this.JAu.SetViewModel(this.yil); this.JAu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
+        await Promise.all([t, i, e]);
         this.GetItem(14)?.SetUIActive(!1);
         this.OdM()
     }
@@ -468,8 +462,8 @@ this.NlM]]
     WlM(t)
     {
         var i, e, s;
-        r = this.GetButton(12)?.RootUIComp;
-        r && (this.blM && this.KlM(); s = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCursorMoveSpeed") ?? 1; i = r.GetLGUISpaceAbsolutePosition(); e = MathUtils_1.MathUtils.Clamp(i.X + this.LlM * s * t; this.DlM; this.AlM); s = MathUtils_1.MathUtils.Clamp(i.Y + this.PlM * s * t; this.UlM; this.BlM); r.SetLGUISpaceAbsolutePosition(new UE.Vector(e, s, i.Z)))
+        h = this.GetButton(12)?.RootUIComp;
+        h && (this.blM && this.KlM(); s = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoCursorMoveSpeed") ?? 1; i = h.GetLGUISpaceAbsolutePosition(); e = MathUtils_1.MathUtils.Clamp(i.X + this.LlM * s * t; this.DlM; this.AlM); s = MathUtils_1.MathUtils.Clamp(i.Y + this.PlM * s * t; this.UlM; this.BlM); h.SetLGUISpaceAbsolutePosition(new UE.Vector(e, s, i.Z)))
     }
     KlM()
     {
@@ -507,25 +501,6 @@ this.NlM]]
         this.GetItem(17)?.SetUIActive(s && i);
         this.GetItem(18)?.SetUIActive(t && !i);
         this.GetItem(19)?.SetUIActive(t && i)
-    }
-    async OeM()
-    {
-        var t = this.XeM();
-        t && await ControllerHolder_1.ControllerHolder.PhotoSnapshotController.RequestSavePhotoSnapshotAsync(t), await ControllerHolder_1.ControllerHolder.PhotographController.ClosePhotoCamera()
-    }
-    XeM()
-    {
-        var t = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera();
-        i = t?.CurrentMode;
-        if (t && void 0 !== i) return t.IsInheritMode ? this.YeM(t) : (t = PhotoCameraSnapshot_1.PhotoCameraSnapshot.Create(ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(i), 3)).ModeId <= 0 ? void(Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "相机快照:当前模式在PhotoMode表里查不到Id,本次不保存", ["Mode", i])) : (t.Capture(), t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "相机快照:退出时取不到相机,本次不保存")
-    }
-    YeM(t)
-    {
-        var i, e;
-        t = t.InheritedFromMode;
-        if (void 0 !== t) return i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(t), (e = ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(i)) || Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "相机快照:继承模式退出时来源模式没有会话快照,本次不保存", ["FallbackMode", t], ["ModeId", i]), e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "相机快照:继承模式退出时取不到来源模式,本次不保存")
     }
     async VeM()
     {
@@ -572,17 +547,17 @@ this.NlM]]
                 s = (ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8)?.ApplyFrame(i, e.WidthRatio, e.HeightRatio, !this.IeM); this.GetItem(10));
                 s?.SetUIActive(2 === t);
                 2 === t && s && (s.SetWidth(e.WidthPixel); s.SetHeight(e.HeightPixel); s.SetUIRelativeRotation(new UE.Rotator(0, 360 * i.RotationAngle, 0)));
-                const r = this.GetTexture(11);
-                if (5 !== t) r?.SetUIActive(!1);
-                else if (r)
+                const h = this.GetTexture(11);
+                if (5 !== t) h?.SetUIActive(!1);
+                else if (h)
                 {
-                    const h = ++this.EeM;
+                    const r = ++this.EeM;
                     o = e.WidthPixel * i.WidthRatio;
                     n = e.HeightPixel * i.LengthRatio;
                     l = 360 * i.RotationAngle;
-                    this.SetTextureByPath(i.TexturePath, r, void 0; t =>
+                    this.SetTextureByPath(i.TexturePath, h, void 0; t =>
                     {
-                        t && h === this.EeM && (r.SetWidth(o); r.SetHeight(n); r.SetUIRelativeRotation(new UE.Rotator(0, l, 0)); r.SetUIActive(!0))
+                        t && r === this.EeM && (h.SetWidth(o); h.SetHeight(n); h.SetUIRelativeRotation(new UE.Rotator(0, l, 0)); h.SetUIActive(!0))
                     })
                 }
                 this.TeM = !0
@@ -596,16 +571,16 @@ this.NlM]]
     }
     IJo()
     {
-        var t, i, e, s, r, h, o;
+        var t, i, e, s, h, r, o;
         n = this.GetText(13);
-        n && (t = !Info_1.Info.IsBuildShipping && ControllerHolder_1.ControllerHolder.PhotographController.ShowPhotoDebugInfo; n.SetUIActive(t), t) && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode); i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; e = FilterSettingById_1.configFilterSettingById.GetConfig(i); s = PhotoLightById_1.configPhotoLightById.GetConfig(this.yil.CurrentLightId); r = PhotoWindDirectionById_1.configPhotoWindDirectionById.GetConfig(this.yil.CurrentWindId); h = ModelManager_1.ModelManager.WeatherModel.CurrentWeatherId; o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(225); n.SetText(`拍照调试信息(引擎下默认打开)
+        n && (t = !Info_1.Info.IsBuildShipping && ControllerHolder_1.ControllerHolder.PhotographController.ShowPhotoDebugInfo; n.SetUIActive(t), t) && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode); i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; e = FilterSettingById_1.configFilterSettingById.GetConfig(i); s = PhotoLightById_1.configPhotoLightById.GetConfig(this.yil.CurrentLightId); h = PhotoWindDirectionById_1.configPhotoWindDirectionById.GetConfig(this.yil.CurrentWindId); r = ModelManager_1.ModelManager.WeatherModel.CurrentWeatherId; o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(225); n.SetText(`拍照调试信息(引擎下默认打开)
 输入GM ShowPhotoDebugInfo#0 可关闭
 模式:${this.ldM(t?.Name)},FOV:${ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()?.VirtualCamera.Fov.toFixed(1)??"-"}
 滤镜:${this.ldM(e?.NameTextId)}(${this._dM(this.udM(i))}),强度:${this.cdM(i)}
 灯光:${this.ldM(s?.Name)}(${this._dM(this.ddM(s))}),方向:${this.yil.CurrentLightDirection}
 时间:${ModelManager_1.ModelManager.TimeOfDayModel.GameTime.HourMinuteString}
-天气:${this.mdM(h)}(${this._dM(WeatherController_1.WeatherController.IsWeatherPreviewing)}),天气Id:${h},天气禁用:${ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().IsWeatherForbidden}
-植被风向:${this.ldM(r?.Name)}(${this._dM(this.gdM(r))}),强度:${this.yil.CurrentWindStrength}
+天气:${this.mdM(r)}(${this._dM(WeatherController_1.WeatherController.IsWeatherPreviewing)}),天气Id:${r},天气禁用:${ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().IsWeatherForbidden}
+植被风向:${this.ldM(h?.Name)}(${this._dM(this.gdM(h))}),强度:${this.yil.CurrentWindStrength}
 禁用休闲动作:${o?.HasTag(698343876)??!1},时停:` + this.yil.IsPauseAction))
     }
     udM(t)

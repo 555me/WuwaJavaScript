@@ -278,7 +278,10 @@ class DangoBrawlCombineViewTitleData
     constructor()
     {
         this.Title = "";
-        this.RowDataList = []
+        this.RowDataList = [];
+        this.LoopLimitNum = 0;
+        this.LoopMaxHeight = 0;
+        this.LoopItemInterval = 0
     }
 }
 exports.DangoBrawlCombineViewTitleData = DangoBrawlCombineViewTitleData;

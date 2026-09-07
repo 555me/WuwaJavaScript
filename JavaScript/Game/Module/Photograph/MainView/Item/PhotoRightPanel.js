@@ -24,7 +24,6 @@ LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
 ScreenShotManager_1 = require("../../../ScreenShot/ScreenShotManager");
 TimeOfDayModel_1 = require("../../../TimeOfDay/TimeOfDayModel");
 PhotoSelfieTeamHelper_1 = require("../../PhotoSelfieTeamHelper");
-PhotoCameraSnapshot_1 = require("../../Snapshot/PhotoCameraSnapshot");
 FOV_AXIS_VALUE = .1;
 FOV_SYNC_TOLERANCE = .01;
 class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
@@ -195,9 +194,10 @@ this.reM]]
                 try
                 {
                     this.T_y(t);
-                    var r = this.yil.PlaySwitchModeAnimAsync(t);
-                    s = await (1 === t ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
-                    await r, s ? (this.ceM(e, i, t), await e.SwitchMode(t); 1 === i && 1 !== t && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.T_y(i)
+                    var r;
+                    s = this.yil.PlaySwitchModeAnimAsync(t);
+                    h = await (1 === t ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
+                    await s, h ? (r = this.ceM(e, i, t), await e.SwitchMode(t, r); 1 === i && 1 !== t && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.T_y(i)
                 }
                 finally
                 {
@@ -218,23 +218,18 @@ this.reM]]
     {
         this.deM(t);
         var r = ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(i));
-        t.SetPendingLens(this.meM(i) ? void 0 : r?.GetPendingLens());
+        return t.SetPendingLens(this.meM(i) ? void 0 : r?.GetPendingLens());
         this.T_y(i), ControllerHolder_1.ControllerHolder.PhotographController.ResetUnsupportedFunction(e, i), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(i, r?.Options), r?.Apply();
-        this.yil.SetMode(i)
+        this.yil.SetMode(i), r?.Template?.TemplateDaPath
     }
     meM(t)
     {
         return 3 === t
     }
-    deM(e)
+    deM(t)
     {
-        var i = e.CurrentMode;
-        if (void 0 !== i && !e.IsInheritMode)
-        {
-            e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(i);
-            let t = ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(e);
-            t || (t = PhotoCameraSnapshot_1.PhotoCameraSnapshot.Create(e, 11), ControllerHolder_1.ControllerHolder.PhotoSnapshotController.SetSessionSnapshot(e, t)), t.Capture()
-        }
+        var e = t.CurrentMode;
+        void 0 === e || t.IsInheritMode || (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(e), ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetOrCreateSessionSnapshot(t).Capture())
     }
     T_y(t)
     {
