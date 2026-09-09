@@ -24,7 +24,7 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
         super(...arguments);
         this.StrengthAttributeId = 10;
         this.mii = !0;
-        this.uRl = !0;
+        this.IsFullState = !0;
         this.IsFlying = !1;
         this.IsSpeedUp = !1;
         this.IsLock = !1;
@@ -192,7 +192,7 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
         s = this.Sni;
         h = i / s > this.yni;
         h = (this.fRl(h, t), s <= i);
-        this.uRl === h && !t || (this.uRl = h; this.RefreshVisible())
+        this.IsFullState === h && !t || (this.IsFullState = h; this.RefreshVisible())
     }
     fRl(t; i = !1)
     {
@@ -200,7 +200,7 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase
     }
     RefreshVisible()
     {
-        var t = !this.IsHideTag && (this.IsFlying || !this.uRl) && this.IsEnableStrengthItem;
+        var t = !this.IsHideTag && (this.IsFlying || !this.IsFullState) && this.IsEnableStrengthItem;
         this.SetActive(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "翱翔体力条显隐", ["visible", t])
     }
     RefreshSpeedUp()

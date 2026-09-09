@@ -249,19 +249,21 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
     }
     Lhh()
     {
-        const i = this.GetDynamicPortalCreatorCreatureDataId();
-        var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
-        if (!(t?.IsInit ?? this.Thh) && 0 !== i)
+        const r = this.GetDynamicPortalCreatorCreatureDataId();
+        var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
+        if (!(t?.IsInit ?? this.Thh) && 0 !== r)
         {
-            let e = !1;
-            t = WaitEntityTask_1.WaitEntityTask.Create("SceneItemPortalComponent.WaitDynamicPortalCreatorInit", i; t =>
+            let i = !1;
+            t = WaitEntityTask_1.WaitEntityTask.Create("SceneItemPortalComponent.WaitDynamicPortalCreatorInit", r; t =>
             {
                 this.Thh = void 0;
-                e = !0, t ? (this.xka(); this.I6a()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "传送门: 等待PortalCreator出错", ["CreatureDataId";
+                i = !0;
+                var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
+                t && e?.IsInit ? (this.xka(); this.I6a()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "传送门: 等待PortalCreator出错", ["CreatureDataId";
 this.Wpo], ["PbDataId";
-this.wDe], ["DynamicPortalCreatorCreatureDataId", i])
-            });
-            e || (this.Thh = t)
+this.wDe], ["DynamicPortalCreatorCreatureDataId", r])
+            }, void 0, !1);
+            i || (this.Thh = t)
         }
     }
     U6a()

@@ -211,6 +211,10 @@ class DynamicScrollView
     {
         await this.uNo(t, i, s)
     }
+    IsValid()
+    {
+        return this.XGo?.IsValid() ?? !1
+    }
     ScrollToItemIndexForNavigation(t; i = 0, s)
     {
         this.XGo.ScrollToItemIndexForNavigation(t)

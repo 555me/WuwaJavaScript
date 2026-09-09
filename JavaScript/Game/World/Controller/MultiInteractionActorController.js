@@ -18,7 +18,8 @@ class MultiInteractionActorController extends ControllerBase_1.ControllerBase
             for (; t < MAX_DESTROY_TIME;)
             {
                 if (this.Vfr.Size <= 0) return;
-                this.Vfr.Pop().DestroySelf(), t++
+                var r = this.Vfr.Pop();
+                r?.IsValid() && (r.DestroySelf(), t++)
             }
         }
     }
