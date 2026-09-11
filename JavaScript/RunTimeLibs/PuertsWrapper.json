@@ -35341,27 +35341,6 @@
 				"Functions": []
 			},
 			{
-				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
-				"JsName": "TapUpdateStaticLibrary",
-				"ObfuscationName": "TapUpdateStaticLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "UpdateGame",
-						"ObfuscationName": "UpdateGame",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Init",
-						"ObfuscationName": "Init",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/KuroGameScreenshot.GameScreenshotTask",
 				"JsName": "GameScreenshotTask",
 				"ObfuscationName": "GameScreenshotTask",
@@ -35581,6 +35560,27 @@
 					{
 						"FunctionName": "Play",
 						"ObfuscationName": "Play",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
+				"JsName": "TapUpdateStaticLibrary",
+				"ObfuscationName": "TapUpdateStaticLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "UpdateGame",
+						"ObfuscationName": "UpdateGame",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Init",
+						"ObfuscationName": "Init",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -37353,29 +37353,6 @@
 					{
 						"FunctionName": "AddComponentToActor",
 						"ObfuscationName": "AddComponentToActor",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
-				"JsName": "FileSystemOperation",
-				"ObfuscationName": "FileSystemOperation",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
-				"JsName": "KuroAutomationBlueprintLibrary",
-				"ObfuscationName": "KuroAutomationBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "CallMemoryOverrun",
-						"ObfuscationName": "CallMemoryOverrun",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -41017,6 +40994,29 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
+				"JsName": "KuroAutomationBlueprintLibrary",
+				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "CallMemoryOverrun",
+						"ObfuscationName": "CallMemoryOverrun",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
+				"JsName": "FileSystemOperation",
+				"ObfuscationName": "FileSystemOperation",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG",
 				"JsName": "StreamlineLibraryDLSSG",
 				"ObfuscationName": "StreamlineLibraryDLSSG",
@@ -41051,14 +41051,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
-				"JsName": "KuroAiEdLibrary",
-				"ObfuscationName": "KuroAiEdLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroGameplayUI.DamageUiManager",
@@ -41168,6 +41160,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
+				"JsName": "KuroAiEdLibrary",
+				"ObfuscationName": "KuroAiEdLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			}
 		],
 		"ReflectionClassArray": [
