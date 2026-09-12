@@ -54,11 +54,11 @@ class FormationController extends UiControllerBase_1.UiControllerBase
     }
     static OpenBattleTeamView(e; o = !1; r = !0; a = !1; t = void 0)
     {
-        var i = ModelManager_1.ModelManager.BattleTeamModel;
-        let n = t;
-        o || (i.NeedEntrance = r), void 0 === n && (n = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(e)), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e) ? (i.Context.SetInstanceDungeonId(e), i.Context.IsMultiInstanceDungeon && ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "打开战前编队时，数据已经被清理，操作中止"), i.Context.SetInstanceDungeonId(void 0)) : (t = {
+        var n = ModelManager_1.ModelManager.BattleTeamModel;
+        let i = t;
+        o || (n.NeedEntrance = r), void 0 === i && (i = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(e)), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e) ? (n.Context.SetInstanceDungeonId(e), n.Context.IsMultiInstanceDungeon && ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "打开战前编队时，数据已经被清理，操作中止"), n.Context.SetInstanceDungeonId(void 0)) : (t = {
             IsHideTitle: a,
-            CanUseSpecialTrailRole: n
+            CanUseSpecialTrailRole: i
         }, UiManager_1.UiManager.OpenView("BattleTeam2DView", t))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "[BattleTeam]找不到副本数据，不能打开战前编队")
     }
     static CloseBattleTeamView()
@@ -93,6 +93,11 @@ class FormationController extends UiControllerBase_1.UiControllerBase
     {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.UseFormation3DView, e)
     }
+    static TakeFormationViewOpenStartTimeMs()
+    {
+        var e = FormationController.GgM;
+        return FormationController.GgM = void 0, e
+    }
     static OpenRenameFormationInputView(o, r)
     {
         var e = ModelManager_1.ModelManager.FormationModel.GetFormationData(o)?.Name ?? "";
@@ -103,14 +108,19 @@ class FormationController extends UiControllerBase_1.UiControllerBase
             return e === Protocol_1.Aki.Protocol.Q4n.KRs && r?.(), e
         }, e, a)
     }
-}(exports.FormationController = FormationController).CanOpenView = e =>
+}(exports.FormationController = FormationController).GgM = void 0;
+FormationController.CanOpenView = e =>
 {
     var o;
     return !(!UiManager_1.UiManager.IsViewOpen("Formation2DView") && !UiManager_1.UiManager.IsViewOpen("Formation3DView") && 0 !== (o = FormationValidators_1.canOpenFormationViewChain.Run()) && ((0, FormationValidators_1.applyOpenViewBlockReason)(o), 1))
 };
-FormationController.OpenFormationView = (e = void 0; o = void 0) =>
+FormationController.OpenFormationView = (e = void 0; r = void 0) =>
 {
-    var r = FormationController.GetUseFormation3DView() ? "Formation3DView" : "Formation2DView";
-    UiManager_1.UiManager.OpenView(r, e, o)
+    var o = FormationController.GetUseFormation3DView() ? "Formation3DView" : "Formation2DView";
+    const a = Date.now();
+    UiManager_1.UiManager.IsViewOpen(o) || (FormationController.GgM = a), UiManager_1.UiManager.OpenView(o, e, (e, o) =>
+    {
+        FormationController.GgM === a && (FormationController.GgM = void 0), r?.(e, o)
+    })
 };
 //# sourceMappingURL=FormationController.js.map

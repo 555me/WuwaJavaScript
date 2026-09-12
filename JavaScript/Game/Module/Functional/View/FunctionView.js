@@ -250,7 +250,7 @@ this.bCc]]
         e = e.GetSpacing();
         t = t.X + e.X;
         e = this.THt().HorizontalGridNum * t;
-        this.GetItem(10)?.SetWidth(e)
+        e <= 0 || this.GetItem(10)?.SetWidth(e)
     }
     OnAddEventListener()
     {
@@ -415,16 +415,20 @@ this.bCc]]
     {
         this.j7t = this.THt();
         this.IHt(this.j7t.OffsetWidth);
-        var e = ModelManager_1.ModelManager.FunctionModel.GetShowFunctionIdList();
-        t = e.length;
-        this.ypt = [];
-        let i = 0;
-        for (; t > i + this.j7t.TotalGridNumber;) this.ypt.push(e.slice(i, i + this.j7t.TotalGridNumber)), i += this.j7t.TotalGridNumber;
-        this.ypt.push(e.slice(i, t));
-        var r = Math.ceil(t / this.j7t.TotalGridNumber);
-        this.B7t.RefreshTab(r);
+        var t = ModelManager_1.ModelManager.FunctionModel.GetShowFunctionIdList();
+        i = t.length;
+        r = Math.max(1; this.j7t.TotalGridNumber);
+        if (this.ypt = []; 0 === i) this.ypt.push([]);
+        else
+        {
+            let e = 0;
+            for (; e + r < i;) this.ypt.push(t.slice(e, e + r)), e += r;
+            this.ypt.push(t.slice(e, i))
+        }
+        var e = this.ypt.length;
+        this.B7t.RefreshTab(e);
         this.ovt.SetBoundDistance(0);
-        this.ovt.ReloadView(r; this.ypt)
+        this.ovt.ReloadView(e; this.ypt)
     }
     LHt(i)
     {
@@ -503,16 +507,19 @@ this.j7t.TotalGridNumber]);
         t = t.GetPadding();
         n = e.GetWidth();
         e = e.GetHeight();
-        o = (n - t.Left - t.Right) % (i.X + r.X);
-        s = o >= i.X ? 1 : 0;
-        n = Math.floor((n - t.Left - t.Right) / (i.X + r.X)) + s;
-        s = (e - t.Top - t.Bottom) % (i.Y + r.Y) > i.Y ? 1 : 0;
-        e = Math.floor((e - t.Top - t.Bottom) / (i.Y + r.Y)) + s;
+        n = n - t.Left - t.Right;
+        o = Math.floor((n + r.X) / (i.X + r.X));
+        n = n - (0 < o ? o * i.X + (o - 1) * r.X : 0);
+        e = e - t.Top - t.Bottom;
+        t = Math.floor((e + r.Y) / (i.Y + r.Y));
+        e = 0 < o ? n : 0;
+        i = Math.max(1, o);
+        r = Math.max(1, t);
         return {
-            TotalGridNumber: n * e,
-            OffsetWidth: o >= i.X ? o - i.X : o + r.X,
-            HorizontalGridNum: n,
-            VerticalGridNum: e
+            TotalGridNumber: i * r,
+            OffsetWidth: e,
+            HorizontalGridNum: i,
+            VerticalGridNum: r
         }
     }
     PF1()

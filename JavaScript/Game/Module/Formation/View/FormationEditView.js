@@ -113,6 +113,7 @@ class FormationEditView extends UiViewBase_1.UiViewBase
                 var h = t < i.length ? i[t] : 0;
                 s.SetEditingRoleId(this.fHy, t + 1, h, !1)
             }
+            this.OpenParam?.QuickSelectConfirmCallback?.(this.fHy);
             this.CHy?.(this.fHy);
             this.M3e()
         };

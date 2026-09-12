@@ -131,7 +131,7 @@ class SlotPresenter3D extends SlotPresenterBase
     }
     async RefreshAndWaitModelLoaded(e, t)
     {
-        return this.GetByPosition(e)?.RefreshAndWaitModelLoaded(t) ?? Promise.resolve()
+        return this.GetByPosition(e)?.RefreshAndWaitModelLoaded(t)
     }
 }
 exports.SlotPresenter3D = SlotPresenter3D;

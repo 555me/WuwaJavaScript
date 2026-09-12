@@ -156,14 +156,13 @@ this.OnClickEditFormName]]
     }
     async RefreshAllRoleViewAsync(i, t)
     {
-        if (ModelManager_1.ModelManager.FormationModel.GetEditingRoleIdList(i).length <= 0) this.Presenter.ResetAll();
-        else
-        {
-            var a;
-            n = [];
-            for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++) t && !t.includes(e) || ((a = this.Provider.BuildSlotDisplayData(i, e)).ConfigId <= 0 ? this.Presenter.Reset(e) : n.push(this.Presenter.RefreshAndWaitModelLoaded(e, a)));
-            await Promise.all(n)
-        }
+        if (ModelManager_1.ModelManager.FormationModel.GetEditingRoleIdList(i).length <= 0) return this.Presenter.ResetAll(), 0;
+        var a;
+        e = Date.now();
+        n = [];
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++) t && !t.includes(e) || ((a = this.Provider.BuildSlotDisplayData(i, e)).ConfigId <= 0 ? this.Presenter.Reset(e) : n.push(this.Presenter.RefreshAndWaitModelLoaded(e, a)));
+        var r = await Promise.all(n);
+        return r.some(e => void 0 === e) ? void 0 : 0 < (r = Math.max(0, ...r.map(e => e ?? 0))) ? r - e : 0
     }
     GetRoleSelectViewData()
     {

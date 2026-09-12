@@ -2791,7 +2791,9 @@ Team3DSwitchLogData = (PhotographTakePhotoLogData = __decorate([CheckEventIdUniq
         this.event_id = "1939";
         this.i_type = 0;
         this.i_formation_id = 0;
-        this.i_cost_time = 0
+        this.i_cost_time = 0;
+        this.i_use_time = 0;
+        this.s_roles = ""
     }
 });
 RecallQuestClickLogEvent = (Team3DSwitchLogData = __decorate([CheckEventIdUnique("1939")], Team3DSwitchLogData); exports.Team3DSwitchLogData = Team3DSwitchLogData, class RecallQuestClickLogEvent extends PlayerCommonLogData

@@ -147,64 +147,65 @@ this.OnClickChooseButton]]
     }
     Refresh(t)
     {
-        this.fLy();
+        this.ConfigId === t.ConfigId && this.SkinId === t.SkinId || this.fLy();
         this.Hwc(t)
     }
-    async RefreshAndWaitModelLoaded(e)
+    async RefreshAndWaitModelLoaded(t)
     {
-        return this.fLy(), e.ConfigId ? new Promise(t =>
+        return this.fLy(), t.ConfigId ? new Promise(i =>
         {
-            const i = () =>
+            let e = !0;
+            this.gLy = t =>
             {
-                this.gLy === i && (this.gLy = void 0), t()
+                this.gLy = void 0, i(void 0 === t ? void 0 : e ? 0 : t)
             };
-            this.gLy = i;
-            this.Hwc(e, i)
-        }) : (this.Hwc(e), Promise.resolve())
+            this.Hwc(t);
+            e = !1
+        }) : (this.Hwc(t), 0)
     }
-    Hwc(t, i)
+    Hwc(t)
     {
-        var e, s, h;
-        t.ConfigId ? (h = this.ConfigId !== t.ConfigId || this.SkinId !== t.SkinId; this.AaS && this.DaS && this.ConfigId !== t.ConfigId && this.bco(); this.AaS = !1; e = this.ConfigId !== t.ConfigId && !this.mPy; s = ++this.waS; h = this.e6y || h && !this.Z5y; this.e6y = !1, (e || h) && this.$qy(); this.UaS(t, h, e, s, i)) : this.ResetRole()
+        var i, e, s;
+        t.ConfigId ? (s = this.ConfigId !== t.ConfigId || this.SkinId !== t.SkinId; this.AaS && this.DaS && this.ConfigId !== t.ConfigId && this.bco(); this.AaS = !1; i = this.ConfigId !== t.ConfigId && !this.mPy; e = ++this.waS; s = this.e6y || s && !this.Z5y; this.e6y = !1, (i || s) && this.$qy(); this.UaS(t, s, i, e)) : this.ResetRole()
     }
-    UaS(i, s, h, o, r)
+    UaS(h, o, r, n)
     {
-        this.ConfigId = i.ConfigId;
-        this.SkinId = i.SkinId;
-        this.PlayerInternal = i.PlayerId;
-        this.OnlineIndex = i.OnlineIndex;
-        this.IsSelfSlot = i.IsSelf;
-        this.IsThirdPartyVisibleInternal = i.IsThirdPartyVisible;
+        this.ConfigId = h.ConfigId;
+        this.SkinId = h.SkinId;
+        this.PlayerInternal = h.PlayerId;
+        this.OnlineIndex = h.OnlineIndex;
+        this.IsSelfSlot = h.IsSelf;
+        this.IsThirdPartyVisibleInternal = h.IsThirdPartyVisible;
         this.z4y();
         this.GetItem(4).SetUIActive(!0);
         this.GetSprite(6).SetUIActive(!1);
-        this.pOv(i.IsDead);
-        this.yOv(i.ConfigId, i.CanUseSpecialTrialRole);
+        this.pOv(h.IsDead);
+        this.yOv(h.ConfigId, h.CanUseSpecialTrialRole);
         this.GetItem(3).SetUIActive(!1);
-        this.wyt(i.OnlineIndex, i.PlayerId, i.IsSelf);
-        this.RefreshThirdPartyItem(i.ThirdPartyOnlineId);
-        this.LEy(i.ConfigId, i.SkillBranch);
-        this.Hxt(i.ConfigId);
-        this.RefreshName(i.Name);
-        this.RefreshLevel(i.Level);
-        this.J4y(i.ConfigId, i.SkinId), SlotExtensionRegistry_1.SlotExtensionRegistry.InvokeRefresh(this.Extensions, i);
-        var t = i.IsSelf ? void 0 : i.Equip;
-        const n = this.dVi.Model.CheckGetComponent(24);
-        t && (e = t.DressList.length ? t.DressList.map(t => UiModelUtil_1.UiModelUtil.BuildOrnamentModelContext(i.SkinId, t)) : [
+        this.wyt(h.OnlineIndex, h.PlayerId, h.IsSelf);
+        this.RefreshThirdPartyItem(h.ThirdPartyOnlineId);
+        this.LEy(h.ConfigId, h.SkillBranch);
+        this.Hxt(h.ConfigId);
+        this.RefreshName(h.Name);
+        this.RefreshLevel(h.Level);
+        this.J4y(h.ConfigId, h.SkinId), SlotExtensionRegistry_1.SlotExtensionRegistry.InvokeRefresh(this.Extensions, h);
+        var t = h.IsSelf ? void 0 : h.Equip;
+        const a = this.dVi.Model.CheckGetComponent(24);
+        t && (i = t.DressList.length ? t.DressList.map(t => UiModelUtil_1.UiModelUtil.BuildOrnamentModelContext(h.SkinId, t)) : [
         {
             ModelId: 0,
             HideInUi: !0,
             OrnamentUiBuff: [],
             EquipTags: []
-        }], n?.SetPendingContexts(e));
-        var e = this.dVi.Model.CheckGetComponent(16);
-        a = (this.Nqy = !0, () =>
+        }], a?.SetPendingContexts(i));
+        var i = this.dVi.Model.CheckGetComponent(16);
+        e = (this.Nqy = !0, () =>
         {
-            var t, i;
-            e = this.dVi?.Model;
-            this.IsDestroyOrDestroying || !e || o !== this.waS ? r?.(void 0) : (this.Nqy = !1, n?.HasPendingContexts() && n.RefreshModels(n.ConsumePendingContexts()), (t = e.CheckGetComponent(1))?.MainMeshComponent?.Play(!0); 1 === this.Position && (i = CommonParamById_1.configCommonParamById.GetIntConfig("Formation3DPos1ReflectOffset"); i = new UE.Vector(0, 0, i), e.CheckGetComponent(0)?.SetPlanarReflectionRenderOffset(!0, i)), UiModelUtil_1.UiModelUtil.SetVisible(e, !this.mPy), h && !this.mPy && UiRoleUtils_1.UiRoleUtils.PlayRoleChangeEffect(this.dVi), r?.(t?.MainMeshComponent), s && this.Qqy(); this.Hqy())
+            var t, i, e;
+            s = this.dVi?.Model;
+            this.gLy && this.ConfigId === h.ConfigId && this.SkinId === h.SkinId && 1 !== (t = s?.CheckGetComponent(0)?.GetModelLoadState()) && (e = s?.CheckGetComponent(13); e = h.IsSelf ? e?.RoleDataId : e?.RoleConfigId; i = s?.CheckGetComponent(1)?.MainMeshComponent; t = !this.IsDestroyOrDestroying && 2 === t && i && e === h.ConfigId; this.gLy(t ? Date.now() : void 0)), !this.IsDestroyOrDestroying && s && n === this.waS && (this.Nqy = !1, a?.HasPendingContexts() && a.RefreshModels(a.ConsumePendingContexts()), s.CheckGetComponent(1)?.MainMeshComponent?.Play(!0); 1 === this.Position && (i = CommonParamById_1.configCommonParamById.GetIntConfig("Formation3DPos1ReflectOffset"); e = new UE.Vector(0, 0, i), s.CheckGetComponent(0)?.SetPlanarReflectionRenderOffset(!0, e)), UiModelUtil_1.UiModelUtil.SetVisible(s, !this.mPy), r && !this.mPy && UiRoleUtils_1.UiRoleUtils.PlayRoleChangeEffect(this.dVi), o && this.Qqy(); this.Hqy())
         });
-        i.IsSelf ? e.LoadModelByRoleDataId(i.ConfigId, i.SkinId, !0, a) : e.LoadModelByRoleConfigId(i.ConfigId, i.SkinId, !0, a), t && 0 < t.WeaponId && (e = this.dVi.Model.CheckGetComponent(19), (a = new FormationData_1.TeammateWeaponSnapshotData(t.WeaponId, t.WeaponBreachLevel)).SetRoleId(i.ConfigId); t = 0 < t.WeaponSkinId ? t.WeaponSkinId : WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, e?.SetWeaponByWeaponData(a, t))
+        h.IsSelf ? i.LoadModelByRoleDataId(h.ConfigId, h.SkinId, !0, e) : i.LoadModelByRoleConfigId(h.ConfigId, h.SkinId, !0, e), t && 0 < t.WeaponId && (i = this.dVi.Model.CheckGetComponent(19), (e = new FormationData_1.TeammateWeaponSnapshotData(t.WeaponId, t.WeaponBreachLevel)).SetRoleId(h.ConfigId); t = 0 < t.WeaponSkinId ? t.WeaponSkinId : WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, i?.SetWeaponByWeaponData(e, t))
     }
     ResetRole()
     {
@@ -242,8 +243,7 @@ this.OnClickChooseButton]]
     }
     fLy()
     {
-        var t = this.gLy;
-        this.gLy = void 0, t?.()
+        (0; this.gLy)?.(void 0)
     }
     t6y(t)
     {
