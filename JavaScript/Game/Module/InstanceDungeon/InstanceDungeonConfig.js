@@ -34,7 +34,7 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
             return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : ModelManager_1.ModelManager.BabelTowerModel?.CheckInBattleBabelTower() ? !UiManager_1.UiManager.IsViewOpen("BabelTowerHardLevelInfoViewNew") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? !this.uec() : ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() ? !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView") : !ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && !AdamSmasherController_1.AdamSmasherController.IsInAdamSmasherDungeon() || !this.uec()
         };
         this.mec = () => this.cec();
-        this.uec = () => !(!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") && (!UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("AdamSmasherFormationView")))
+        this.uec = () => !!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") || !!(UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") || UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || UiManager_1.UiManager.IsViewOpen("AdamSmasherFormationView") || UiManager_1.UiManager.IsViewOpen("TowerChallengeFormationView"))
     }
     OnInit()
     {

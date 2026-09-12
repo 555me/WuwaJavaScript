@@ -85,11 +85,13 @@ class TowerFormationRoleScrollItem extends UiPanelBase_1.UiPanelBase
     {
         var r = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         const i = new Map;
-        for (const n of r) i.set(n[1].GetDataId(), n[0]);
-        var t = [];
+        for (const a of r) i.set(a[1].GetDataId(), a[0]);
+        var t = ModelManager_1.ModelManager.TowerModel;
         o = [];
-        for (const s of e)(i.has(s.GetDataId()) ? t : o).push(s);
-        return t.sort((e, r) => i.get(e.GetDataId()) - i.get(r.GetDataId())), [...t, ...o]
+        n = [];
+        s = [];
+        for (const l of e)(i.has(l.GetDataId()) ? o : t.IsRoleCostEnough(l.GetDataId()) ? n : s).push(l);
+        return o.sort((e, r) => i.get(e.GetDataId()) - i.get(r.GetDataId())), [...o, ...n, ...s]
     }
     t7_()
     {

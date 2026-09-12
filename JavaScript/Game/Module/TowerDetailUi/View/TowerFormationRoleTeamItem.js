@@ -46,22 +46,23 @@ this.ya_]]
     {
         return this.GetExtendToggle(0)
     }
-    Refresh(d)
+    Refresh(h)
     {
-        const h = (this.fGt = d).GetRoleIdListWithTrial(!1);
+        const l = (this.fGt = h).GetRoleIdListWithTrial(!1);
         this.Vlo.forEach((e, t) =>
         {
-            var r, o, i, a, s, n;
-            t = h[t];
-            t ? (n = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t); r = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(t); o = (i = ModelManager_1.ModelManager.TowerModel).GetRoleRemainCost(t, i.CurrentSelectDifficulties); a = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(i.CurrentSelectFloor)?.Cost ?? 0; a = (i = i.GetFloorIncludeRole(t, i.CurrentSelectFloor)) ? o : o - a; s = 0 <= (s = this.DtS(t)) ? s + 1 : void 0; n = {
+            var r, o, i, a, s, n, d;
+            t = l[t];
+            t ? (d = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t); r = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(t); o = (n = ModelManager_1.ModelManager.TowerModel).GetRoleRemainCost(t, n.CurrentSelectDifficulties); a = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(n.CurrentSelectFloor)?.Cost ?? 0; a = (i = n.GetFloorIncludeRole(t, n.CurrentSelectFloor)) ? o : o - a; s = 0 <= (s = this.DtS(t)) ? s + 1 : void 0; n = n.IsRoleCostEnough(t); d = {
                 Type: 2,
                 ItemConfigId: t,
-                SkinId: d.GetRoleDataById(t)?.RoleSkinId ?? 0,
+                SkinId: h.GetRoleDataById(t)?.RoleSkinId ?? 0,
                 BottomTextId: "Text_LevelShow_Text",
-                BottomTextParameter: [n.GetLevelData().GetLevel()],
-                ElementId: n.GetRoleConfig().ElementId,
-                IsTrialRoleVisible: n.IsTrialRole(),
+                BottomTextParameter: [d.GetLevelData().GetLevel()],
+                ElementId: d.GetRoleConfig().ElementId,
+                IsTrialRoleVisible: d.IsTrialRole(),
                 Index: s,
+                IsDisable: !n,
                 SkillBranchIndex: -1 < r ? r : void 0,
                 ShowCostData:
                 {
@@ -70,12 +71,12 @@ this.ya_]]
                     BeforeCost: i ? void 0 : o,
                     BeforeColor: i ? void 0 : o >= TowerData_1.HIGH_COST ? TowerData_1.highColor : TowerData_1.lowColor
                 }
-            }, e.Apply(n); e.SetSelected(ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t), !0)) : e.Apply(
+            }, e.Apply(d); e.SetSelected(ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t), !0)) : e.Apply(
             {
                 Type: 6
             })
         });
-        this.GetText(1).SetText(d.FormationId.toString())
+        this.GetText(1).SetText(h.FormationId.toString())
     }
     DtS(e)
     {

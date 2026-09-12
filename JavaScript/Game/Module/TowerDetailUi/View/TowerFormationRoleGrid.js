@@ -18,10 +18,11 @@ class TowerFormationRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         d = ModelManager_1.ModelManager.TowerModel;
         n = d.GetRoleRemainCost(t, d.CurrentSelectDifficulties);
         l = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(d.CurrentSelectFloor)?.Cost ?? 0;
-        d = d.GetFloorIncludeRole(t, d.CurrentSelectFloor);
-        l = d ? n : n - l;
-        s = this.DtS(t);
-        s = 0 <= s ? s + 1 : void 0;
+        s = d.GetFloorIncludeRole(t, d.CurrentSelectFloor);
+        l = s ? n : n - l;
+        M = this.DtS(t);
+        M = 0 <= M ? M + 1 : void 0;
+        d = d.IsRoleCostEnough(t);
         a = {
             Type: 2,
             ItemConfigId: t,
@@ -32,18 +33,19 @@ class TowerFormationRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMedium
             ElementId: e.GetRoleConfig().ElementId,
             Data: e,
             IsRecommendVisible: !1,
-            Index: s,
+            Index: M,
+            IsDisable: !d,
             ShowCostData:
             {
                 Cost: l,
                 Color: l >= TowerData_1.HIGH_COST ? TowerData_1.highColor : TowerData_1.lowColor,
-                BeforeCost: d ? void 0 : n,
-                BeforeColor: d ? void 0 : n >= TowerData_1.HIGH_COST ? TowerData_1.highColor : TowerData_1.lowColor
+                BeforeCost: s ? void 0 : n,
+                BeforeColor: s ? void 0 : n >= TowerData_1.HIGH_COST ? TowerData_1.highColor : TowerData_1.lowColor
             },
             SkillBranchIndex: -1 < i ? i : void 0
         };
-        l = (this.Apply(a), e.IsTrialRole() ? this.SetLevelAndLock() : (s = !e || !ModelManager_1.ModelManager.BattleTeamModel.Context.CanAddRoleToEditTeam(t); this.SetLevelAndLock(void 0, s)), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t));
-        this.SetSelected(l, !0)
+        d = (this.Apply(a), e.IsTrialRole() ? this.SetLevelAndLock() : (M = !e || !ModelManager_1.ModelManager.BattleTeamModel.Context.CanAddRoleToEditTeam(t); this.SetLevelAndLock(void 0, M)), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t));
+        this.SetSelected(d, !0)
     }
     OnForceSelected()
     {
