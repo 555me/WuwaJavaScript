@@ -4,10 +4,12 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.FormationController = void 0;
-const Info_1 = require("../../../../Core/Common/Info");
+const UE = require("ue");
+Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
 Protocol_1 = require("../../../../Core/Define/Net/Protocol");
+ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 LocalStorage_1 = require("../../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
@@ -26,7 +28,7 @@ class FormationController extends UiControllerBase_1.UiControllerBase
 {
     static OnClear()
     {
-        return ModelManager_1.ModelManager.BattleTeamModel.ResetAllSlots(), !0
+        return this.$gM(), ModelManager_1.ModelManager.BattleTeamModel.ResetAllSlots(), !0
     }
     static OnAddEvents()
     {
@@ -52,14 +54,14 @@ class FormationController extends UiControllerBase_1.UiControllerBase
     {
         UiManager_1.UiManager.RemoveOpenViewCheckFunction("Formation2DView", FormationController.CanOpenView), UiManager_1.UiManager.RemoveOpenViewCheckFunction("Formation3DView", FormationController.CanOpenView)
     }
-    static OpenBattleTeamView(e; o = !1; r = !0; a = !1; t = void 0)
+    static OpenBattleTeamView(e; o = !1; r = !0; t = !1; a = void 0)
     {
-        var n = ModelManager_1.ModelManager.BattleTeamModel;
-        let i = t;
-        o || (n.NeedEntrance = r), void 0 === i && (i = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(e)), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e) ? (n.Context.SetInstanceDungeonId(e), n.Context.IsMultiInstanceDungeon && ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "打开战前编队时，数据已经被清理，操作中止"), n.Context.SetInstanceDungeonId(void 0)) : (t = {
-            IsHideTitle: a,
-            CanUseSpecialTrailRole: i
-        }, UiManager_1.UiManager.OpenView("BattleTeam2DView", t))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "[BattleTeam]找不到副本数据，不能打开战前编队")
+        var i = ModelManager_1.ModelManager.BattleTeamModel;
+        let n = a;
+        o || (i.NeedEntrance = r), void 0 === n && (n = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(e)), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e) ? (i.Context.SetInstanceDungeonId(e), i.Context.IsMultiInstanceDungeon && ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "打开战前编队时，数据已经被清理，操作中止"), i.Context.SetInstanceDungeonId(void 0)) : (a = {
+            IsHideTitle: t,
+            CanUseSpecialTrailRole: n
+        }, UiManager_1.UiManager.OpenView("BattleTeam2DView", a))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "[BattleTeam]找不到副本数据，不能打开战前编队")
     }
     static CloseBattleTeamView()
     {
@@ -85,6 +87,33 @@ class FormationController extends UiControllerBase_1.UiControllerBase
     {
         ModelManager_1.ModelManager.BattleTeamModel.ChangeMainRoleData(), ModelManager_1.ModelManager.FormationModel.ChangeEditedMainRole()
     }
+    static PreloadFormationUi()
+    {
+        if (this.GetUseFormation3DView())
+        {
+            var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_TeamB");
+            if (e && (this.WgM !== e || !this.KgM?.IsValid() && this.QgM === ResourceSystem_1.ResourceSystem.InvalidId))
+            {
+                this.$gM();
+                this.WgM = e;
+                let o = !1;
+                e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PrefabAsset; e =>
+                {
+                    o = !0;
+                    this.QgM = ResourceSystem_1.ResourceSystem.InvalidId;
+                    this.KgM = e
+                }, 101, "Ui.FormationUi");
+                o || (this.QgM = e)
+            }
+        }
+        else this.$gM()
+    }
+    static $gM()
+    {
+        this.QgM !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.QgM); this.QgM = ResourceSystem_1.ResourceSystem.InvalidId);
+        this.KgM = void 0;
+        this.WgM = ""
+    }
     static GetUseFormation3DView()
     {
         return !Info_1.Info.IsLowMemoryDevice && (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.UseFormation3DView, DEFAULT_USE_FORMATION_3D_VIEW) ?? DEFAULT_USE_FORMATION_3D_VIEW)
@@ -101,14 +130,17 @@ class FormationController extends UiControllerBase_1.UiControllerBase
     static OpenRenameFormationInputView(o, r)
     {
         var e = ModelManager_1.ModelManager.FormationModel.GetFormationData(o)?.Name ?? "";
-        a = StringUtils_1.StringUtils.IsEmpty(e) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FormationDefine_1.FORMATION_DEFAULT_NAME_TEXT_KEY) ?? "" : e;
+        t = StringUtils_1.StringUtils.IsEmpty(e) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FormationDefine_1.FORMATION_DEFAULT_NAME_TEXT_KEY) ?? "" : e;
         CommonInputViewController_1.CommonInputViewController.OpenRenameFormationInputView(async e =>
         {
             e = await FormationNetHandler_1.FormationNetHandler.RenameFormationRequest(o, e);
             return e === Protocol_1.Aki.Protocol.Q4n.KRs && r?.(), e
-        }, e, a)
+        }, e, t)
     }
 }(exports.FormationController = FormationController).GgM = void 0;
+FormationController.KgM = void 0;
+FormationController.WgM = "";
+FormationController.QgM = ResourceSystem_1.ResourceSystem.InvalidId;
 FormationController.CanOpenView = e =>
 {
     var o;
@@ -117,10 +149,10 @@ FormationController.CanOpenView = e =>
 FormationController.OpenFormationView = (e = void 0; r = void 0) =>
 {
     var o = FormationController.GetUseFormation3DView() ? "Formation3DView" : "Formation2DView";
-    const a = Date.now();
-    UiManager_1.UiManager.IsViewOpen(o) || (FormationController.GgM = a), UiManager_1.UiManager.OpenView(o, e, (e, o) =>
+    const t = Date.now();
+    UiManager_1.UiManager.IsViewOpen(o) || (FormationController.GgM = t), UiManager_1.UiManager.OpenView(o, e, (e, o) =>
     {
-        FormationController.GgM === a && (FormationController.GgM = void 0), r?.(e, o)
+        FormationController.GgM === t && (FormationController.GgM = void 0), r?.(e, o)
     })
 };
 //# sourceMappingURL=FormationController.js.map

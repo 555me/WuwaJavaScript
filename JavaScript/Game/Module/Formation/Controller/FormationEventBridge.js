@@ -15,11 +15,11 @@ class FormationEventBridge
 {
     static RegisterAll()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, FormationEventBridge.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, FormationEventBridge.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, FormationEventBridge.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PrewarFormationChanged, FormationEventBridge.Q3t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PrewarReadyChanged, FormationEventBridge.X3t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DissolvePrewar, FormationEventBridge.$3t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp, FormationEventBridge.TQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange, FormationEventBridge.A$_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, FormationEventBridge.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, FormationEventBridge.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, FormationEventBridge.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, FormationEventBridge.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PrewarFormationChanged, FormationEventBridge.Q3t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PrewarReadyChanged, FormationEventBridge.X3t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DissolvePrewar, FormationEventBridge.$3t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp, FormationEventBridge.TQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange, FormationEventBridge.A$_)
     }
     static UnregisterAll()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, FormationEventBridge.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, FormationEventBridge.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, FormationEventBridge.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PrewarFormationChanged, FormationEventBridge.Q3t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PrewarReadyChanged, FormationEventBridge.X3t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DissolvePrewar, FormationEventBridge.$3t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp, FormationEventBridge.TQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkinChange, FormationEventBridge.A$_)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, FormationEventBridge.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, FormationEventBridge.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, FormationEventBridge.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, FormationEventBridge.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PrewarFormationChanged, FormationEventBridge.Q3t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PrewarReadyChanged, FormationEventBridge.X3t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DissolvePrewar, FormationEventBridge.$3t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp, FormationEventBridge.TQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkinChange, FormationEventBridge.A$_)
     }
     static sqv(e, t)
     {
@@ -32,7 +32,11 @@ class FormationEventBridge
         }
         r && n.Context.IsMultiInstanceDungeon && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(n.OwnRoleConfigIdList[0])
     }
-}(exports.FormationEventBridge = FormationEventBridge).xkt = () =>
+}(exports.FormationEventBridge = FormationEventBridge).FWe = () =>
+{
+    FormationController_1.FormationController.PreloadFormationUi()
+};
+FormationEventBridge.xkt = () =>
 {
     FormationNetHandler_1.FormationNetHandler.GetFormationDataRequest()
 };
