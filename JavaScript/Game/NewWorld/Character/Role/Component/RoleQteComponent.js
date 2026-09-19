@@ -75,10 +75,10 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
         };
         this.Ion = (t, e) =>
         {
-            e ? this.IsInQte = !0 : (this.IsInQte = !1; this.m1t.RemoveBuffByTag(-52094810, "QTE结束移除"), ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(this.Entity.Id,
+            e ? this.IsInQte = !0 : (this.IsInQte = !1; this.m1t.RemoveBuffByTag(-52094810, "QTE结束移除"), void 0 !== (e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(this.Entity.Id,
             {
                 ParamType: 1
-            })?.IsControl() || this.gon.DisableRoleWithEffect()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInQteChanged; this.Entity.Id; this.IsInQte)
+            })) && e.IsMyRole() && !e.IsControl() && this.gon.DisableRoleWithEffect()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInQteChanged; this.Entity.Id; this.IsInQte)
         };
         this.iGn = (t, e) =>
         {
