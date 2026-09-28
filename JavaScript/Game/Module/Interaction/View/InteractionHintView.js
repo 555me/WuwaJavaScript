@@ -457,7 +457,7 @@ this.UWv(i)]);
             for (let t = 0; t < this.dtp.length; t++)
             {
                 var i = this.dtp[t];
-                if (i.IsLongPressType && i.IsCompleted())
+                if (i instanceof InteractionProcessor_1.LongPressInteractionProcessor && i.ResolvePendingSuccessAfterEntityUpdate(), i.IsLongPressType && i.IsCompleted())
                 {
                     this.InteractPawn(t, !0), i.Reset();
                     break

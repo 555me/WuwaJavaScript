@@ -86,13 +86,13 @@ this.Svo], ["StartPosition", i])
         this.SeekAudio = () =>
         {
             var i;
-            this.sye && (i = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Svo, MathUtils_1.MathUtils.IsNearlyEqual(i; this.Cce, 40) || (this.Cce = i, MusicSubtitleManager_1.MusicSubtitleManager.Seek(this.zyt; this.Cce), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 同步音频时间", ["CurrentTime";
+            this.sye && ModelManager_1.ModelManager.SequenceModel.IsPlaying && (i = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Svo, MathUtils_1.MathUtils.IsNearlyEqual(i; this.Cce, 40) || (this.Cce = i, MusicSubtitleManager_1.MusicSubtitleManager.Seek(this.zyt; this.Cce), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 同步音频时间", ["CurrentTime";
 this.Cce], ["AudioStartTime";
 this.Svo])))
         };
         this.ResetAudioStartTime = () =>
         {
-            this.sye && (this.TIC(); this.sIS())
+            this.sye && ModelManager_1.ModelManager.SequenceModel.IsPlaying && (this.TIC(); this.sIS())
         }
     }
     OnRegisterComponent()
@@ -159,7 +159,7 @@ this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND])
     }
     sIS()
     {
-        this.Svo = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Cce, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 重置音频开始时间", ["AudioStartTime";
+        ModelManager_1.ModelManager.SequenceModel.IsPlaying && (this.Svo = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Cce, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 重置音频开始时间", ["AudioStartTime";
 this.Svo])
     }
 }

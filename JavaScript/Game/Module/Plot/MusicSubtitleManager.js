@@ -90,13 +90,12 @@ this.ZES?.Event]);
     static iIS(t, i)
     {
         var e;
-        this.ZES === t && (0 === i ? (this.ZES = void 0; e = t.Listener; t.Listener = void 0, e?.OnAudioEnd(t.Event)) : 3 !== i || t.HasHandledDuration || (t.HasHandledDuration = !0; t.AudioStartTime = cpp_1.KuroTime.GetMilliseconds64(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕正式开始", ["delayTime", t.AudioStartTime - t.RequestTime]); this.oIS(t)))
+        this.ZES === t && (0 === i ? (this.ZES = void 0; e = t.Listener; t.Listener = void 0, e?.OnAudioEnd(t.Event)) : 3 !== i || t.HasHandledDuration || (t.HasHandledDuration = !0; t.AudioStartTime = cpp_1.KuroTime.GetMilliseconds64(); e = t.AudioStartTime - t.RequestTime, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕正式开始", ["delayTime", e]), e > AUDIO_START_SYNC_THRESHOLD ? (i = Math.trunc(e); this.Seek(t.RequestId, i); t.AudioStartTime = t.RequestTime; this.oIS(t, i)) : this.oIS(t)))
     }
-    static oIS(t)
+    static oIS(t, i)
     {
-        var i;
-        e = t.Listener;
-        e && void 0 !== t.AudioStartTime && (i = AudioSystem_1.AudioSystem.GetSourcePlayPosition(t.Handle) ?? cpp_1.KuroTime.GetMilliseconds64() - t.AudioStartTime, e.OnAudioStart(i > AUDIO_START_SYNC_THRESHOLD ? i : 0, t.Event))
+        var e = t.Listener;
+        e && void 0 !== t.AudioStartTime && (i = i ?? AudioSystem_1.AudioSystem.GetSourcePlayPosition(t.Handle) ?? cpp_1.KuroTime.GetMilliseconds64() - t.AudioStartTime, e.OnAudioStart(i, t.Event))
     }
 }(exports.MusicSubtitleManager = MusicSubtitleManager).ZES = void 0;
 MusicSubtitleManager.eIS = void 0;

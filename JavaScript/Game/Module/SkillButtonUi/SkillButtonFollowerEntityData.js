@@ -22,7 +22,7 @@ class SkillButtonFollowerEntityData extends SkillButtonEntityDataBase_1.SkillBut
         this.NotOccupyTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
         this.wXe = void 0;
         this.oyo = !1;
-        this.ryo = 5;
+        this.ryo = 6;
         this.GXe = () =>
         {
             this.wXe = void 0;

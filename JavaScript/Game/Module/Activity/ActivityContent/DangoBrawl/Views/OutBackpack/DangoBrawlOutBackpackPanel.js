@@ -18,6 +18,7 @@ DangoBrawlOutBackpackItemData_1 = require("../../Datas/DangoBrawlOutBackpackItem
 DangoBrawlOutBackpackBag_1 = require("./DangoBrawlOutBackpackBag");
 DangoBrawlOutBackpackBagItem_1 = require("./DangoBrawlOutBackpackBagItem");
 DangoBrawlOutBackpackFocusMap_1 = require("./DangoBrawlOutBackpackFocusMap");
+DangoBrawlOutBackpackTouchInput_1 = require("./DangoBrawlOutBackpackTouchInput");
 class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -39,6 +40,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
         this.avM = !1;
         this.Xpt = void 0;
         this.qGe = [];
+        this.nPM = new DangoBrawlOutBackpackTouchInput_1.DangoBrawlOutBackpackTouchInput;
         this.OnItemClick = void 0;
         this.OnItemDeselect = void 0;
         this.l4S = t =>
@@ -216,12 +218,12 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     async ETv(t)
     {
         var a = await this.XFS();
-        void 0 !== a && (a.BindExData(t; this.dB; this.Giy); a.OnClickItem = this.l4S; this.YFS(a, t.MyConfigId); this.mTv.push(a); this.dhM.Bind(a); a.SetItemActive(!0), a.RefreshView())
+        void 0 !== a && (a.BindExData(t; this.dB; this.Giy), a.BindTouchInput(this.nPM); a.OnClickItem = this.l4S; this.YFS(a, t.MyConfigId); this.mTv.push(a); this.dhM.Bind(a); a.SetItemActive(!0), a.RefreshView())
     }
     async ITv(t)
     {
         var a = await this.zFS();
-        void 0 !== a && (a.BindExData(t; this.dB; this.qiy); a.OnClickItem = this.l4S; this.YFS(a, t.MyConfigId); this.gTv.push(a); this.dhM.Bind(a); a.SetItemActive(!0), a.RefreshView(); this.avM) && a.RefreshWeaponQualityFx()
+        void 0 !== a && (a.BindExData(t; this.dB; this.qiy), a.BindTouchInput(this.nPM); a.OnClickItem = this.l4S; this.YFS(a, t.MyConfigId); this.gTv.push(a); this.dhM.Bind(a); a.SetItemActive(!0), a.RefreshView(); this.avM) && a.RefreshWeaponQualityFx()
     }
     async XFS()
     {
@@ -254,6 +256,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     {
         this.Xpt = void 0;
         this.dhM.Clear();
+        this.nPM.Reset();
         for (const t of this.mTv) t.OnClickItem = void 0, t.ResetOnInit();
         this.kFS.Push(t);
         for (const a of this.gTv) a.OnClickItem = void 0, a.ResetOnInit();

@@ -673,7 +673,7 @@ this.fJi])
     }
     async EndTemplateNew(t)
     {
-        this.IsInTemplate && (GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !0, "PlotTemplate"); this.LJi.Stop(); this.yia.CleanAction(!1); this.m8a.CleanAction(!1); this.YKv.CleanAction(!1); this.j30(); this.jJy = void 0; this.$Jy = void 0; this.hJi.forEach(t =>
+        this.IsInTemplate && (this.z2_.CleanAction(!1); this.Y2_ && await this.Y2_, GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !0, "PlotTemplate"); this.LJi.Stop(); this.yia.CleanAction(!1); this.m8a.CleanAction(!1); this.YKv.CleanAction(!1); this.j30(); this.jJy = void 0; this.$Jy = void 0; this.hJi.forEach(t =>
         {
             TimerSystem_1.TimerSystem.Remove(t)
         }); this.hJi.clear(); this.lJi.forEach(t =>

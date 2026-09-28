@@ -212,11 +212,11 @@ this.ChairCreatureDataId], ["RemoveType", e]); this.IsLocalOwner() && (this.IsCh
     {
         return !!this.EdM(e) && this.vLM
     }
-    SetChairSpaceOccupied(e, i)
+    SetChairSpaceOccupied(e, i, t, r)
     {
-        var t;
-        this.EdM(e) && (t = this.vLM; this.vLM = i, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.SetChairSpaceOccupied] 椅子空间占用状态", ["ChairId", e.Id], ["ChairCreatureDataId";
-this.ChairCreatureDataId], ["Occupied", i], ["Previous", t])
+        var o;
+        this.EdM(e) && (o = this.vLM; this.vLM = i; t = t?.IsValid() ? t : void 0; r = r?.IsValid() ? r : void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.SetChairSpaceOccupied] 椅子空间占用状态", ["ChairId", e.Id], ["ChairCreatureDataId";
+this.ChairCreatureDataId], ["Occupied", i], ["Previous", o], ["TriggerActor", t], ["TriggerActorName", t?.GetName()], ["TriggerActorClass", t?.GetClass().GetName()], ["CurrentOccupantActor", r], ["CurrentOccupantActorName", r?.GetName()], ["CurrentOccupantActorClass", r?.GetClass().GetName()])
     }
     AddFollowerReceiver()
     {
@@ -268,6 +268,10 @@ this.ChairCreatureDataId], ["Occupied", i], ["Previous", t])
         }
     }
     ExitSitDownDueToOverlap()
+    {
+        this.BgS()
+    }
+    ExitSitDownDueToPlayerMove()
     {
         this.BgS()
     }

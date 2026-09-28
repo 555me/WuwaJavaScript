@@ -12,6 +12,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 FarmGoldData_1 = require("../../Activity/ActivityContent/FarmGold/FarmGoldData");
 ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 MultiTeamRoleSelectView_1 = require("../../RoleSelect/MultiTeamRoleSelectView");
+RoleUtils_1 = require("../../RoleUi/RoleUtils");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
 class InstanceDungeonEntranceFlowFarmGold extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase
@@ -25,9 +26,9 @@ class InstanceDungeonEntranceFlowFarmGold extends InstanceDungeonEntranceFlowBas
             if (!o.includes(e))
             {
                 let r = e;
-                for (const t of ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(this.PuM).TrialRole)
+                for (const n of ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(this.PuM).TrialRole)
                 {
-                    var a = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(t);
+                    var a = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(n);
                     if (a?.Id === e)
                     {
                         r = a.ParentId;
@@ -35,11 +36,13 @@ class InstanceDungeonEntranceFlowFarmGold extends InstanceDungeonEntranceFlowBas
                     }
                 }
                 if (r !== e && o.includes(r)) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushSameFormation"), !1;
-                for (const n of o)
+                var l = ModelManager_1.ModelManager.RoleModel;
+                for (const i of o)
                 {
-                    let e = n;
-                    var l = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(n);
-                    if ((e = l ? l.ParentId : e) === r) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushSameFormation"), !1
+                    let e = i;
+                    RoleUtils_1.RoleUtils.IsTrialRole(i) && (t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(i); e = t.ParentId);
+                    var t = l.IsMainRole(e) && l.IsMainRole(r);
+                    if (e === r || t) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushSameFormation"), !1
                 }
             }
             return !0
@@ -65,24 +68,15 @@ class InstanceDungeonEntranceFlowFarmGold extends InstanceDungeonEntranceFlowBas
         a = (this.PuM = o.FightFormationId, ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(o.FightFormationId));
         for (const _ of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== _.GetRoleId() && r.push(MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(_, !1, a.RecommendFormation.includes(_.GetRoleId())));
         var t = [];
-        for (const c of a.TrialRole)
+        for (const M of a.TrialRole)
         {
-            var n = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(c);
+            var n = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(M);
             n = n ? ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n.Id) : void 0;
             n && t.push(MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(n, !1, !1))
         }
         var o = [],
             [i, s] = (0 < t.length && o.push(MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushTrailRole", t)), o.push(MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushNormalRole", r)); e.GetBattleSelectRolesAndTags(l));
-        for (let e = 0; e < i.length; e++)
-        {
-            var M = i[e];
-            if (ModelManager_1.ModelManager.RoleModel.IsMainRole(M) && void 0 === ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(M))
-            {
-                i[e] = 0, s[e] = 0;
-                break
-            }
-        }
-        o = MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3, i, () =>
+        i = (this.tPM(i, s), MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3, i, () =>
         {
             this.RevertStep(), ModelManager_1.ModelManager.RoleModel.ClearGamePlayRoleEdit("FarmGold")
         }; e => 0 !== e.filter(e => 0 < e).length || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_NoRole_Text"), !1), (r, o) =>
@@ -94,11 +88,26 @@ class InstanceDungeonEntranceFlowFarmGold extends InstanceDungeonEntranceFlowBas
             {
                 e || this.RevertStep()
             }), ModelManager_1.ModelManager.RoleModel.ClearGamePlayRoleEdit("FarmGold")
-        }, void 0, o, void 0, "", "Activity_103300004_StartFight");
+        }, void 0, o, void 0, "", "Activity_103300004_StartFight"));
         return ModelManager_1.ModelManager.BattleTeamModel.Context.SetInstanceDungeonId(l);
-        o.SetMultiTeamTagData(MultiTeamRoleSelectView_1.MultiTeamTagDataItem.Phrase(s, "FarmGold"));
-        o.RoleViewSource = 3;
-        o.IfCanSelectCheck = this.nG_, o
+        i.SetMultiTeamTagData(MultiTeamRoleSelectView_1.MultiTeamTagDataItem.Phrase(s, "FarmGold"));
+        i.RoleViewSource = 3;
+        i.IfCanSelectCheck = this.nG_, i
+    }
+    tPM(r, o)
+    {
+        if (r && 0 !== r.length)
+        {
+            var a = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+            l = ModelManager_1.ModelManager.RoleModel;
+            t = ConfigManager_1.ConfigManager.RoleConfig;
+            for (let e = 0; e < r.length; e++)
+            {
+                var n;
+                i = r[e];
+                i <= 0 || (l.IsMainRole(i) && !l.GetRoleInstanceById(i) || RoleUtils_1.RoleUtils.IsTrialRole(i) && (i = t.GetTrialRoleConfig(i)) && (n = i.ParentId, l.IsMainRole(n)) && i.Gender !== a) && (r[e] = 0, o[e] = 0)
+            }
+        }
     }
 }
 exports.InstanceDungeonEntranceFlowFarmGold = InstanceDungeonEntranceFlowFarmGold;

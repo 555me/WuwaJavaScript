@@ -14,9 +14,12 @@ ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
 UiManager_1 = require("../../../../../../Ui/UiManager");
 MediaPlayer_1 = require("../../../../../Common/MediaPlayer");
 HelpController_1 = require("../../../../../Help/HelpController");
+LogReportController_1 = require("../../../../../LogReport/LogReportController");
+LogReportDefine_1 = require("../../../../../LogReport/LogReportDefine");
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 ActivityController_1 = require("../../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../../View/SubView/ActivitySubViewBase");
+TotalTopUpData_1 = require("../../TotalTopUpData");
 TotalTopUpDefine_1 = require("../../TotalTopUpDefine");
 TotalTopUp37RewardListPanel_1 = require("./TotalTopUp37RewardListPanel");
 TotalTopUp37VideoFullScreenView_1 = require("./TotalTopUp37VideoFullScreenView");
@@ -69,7 +72,7 @@ class TotalTopUp37View extends ActivitySubViewBase_1.ActivitySubViewBase
         this.kQS = () =>
         {
             var i;
-            this.bQS.length <= 0 || (this.RQS = !1; this.EuM(VIDEO_VOLUME_NORMAL, "进全屏"); this.SuM || (this.SuM = !0; this.vQS(this.IuM()); this.Ysi()), (i = new TotalTopUp37VideoFullScreenView_1.TotalTopUp37VideoFullScreenParam).ResourcePath = this.bQS; i.OnClose = this.GQS, UiManager_1.UiManager.OpenView("TotalTopUp37VideoFullScreenView", i))
+            this.bQS.length <= 0 || (this.gPM(); this.RQS = !1; this.EuM(VIDEO_VOLUME_NORMAL, "进全屏"); this.SuM || (this.SuM = !0; this.vQS(this.IuM()); this.Ysi()), (i = new TotalTopUp37VideoFullScreenView_1.TotalTopUp37VideoFullScreenParam).ResourcePath = this.bQS; i.OnClose = this.GQS, UiManager_1.UiManager.OpenView("TotalTopUp37VideoFullScreenView", i))
         };
         this.OQS = () =>
         {
@@ -378,6 +381,12 @@ this.FR1]), AudioSystem_1.AudioSystem.ExecuteAction(this.FR1, 2,
     {
         var t = this.qQS().length;
         return t <= 0 ? 0 : (i % t + t) % t
+    }
+    gPM()
+    {
+        var i, t;
+        e = this.ActivityBaseData;
+        e instanceof TotalTopUpData_1.TotalTopUpData && (i = e.PageViewModel?.RotationList?.[this.EQS]) && ((t = new LogReportDefine_1.TotalTopUpVideoOpenLogData).i_activity_id = e.Id; t.i_reward_id = i.Id, LogReportController_1.LogReportController.LogReport(t))
     }
     OnBeforeDestroy()
     {

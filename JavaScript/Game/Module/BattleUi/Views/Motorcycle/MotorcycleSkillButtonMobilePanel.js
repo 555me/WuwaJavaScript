@@ -34,7 +34,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase
         };
         this.uZe = t =>
         {
-            4 !== t && 3 !== t && (this.nUg = !0)
+            5 !== t && 4 !== t && (this.nUg = !0)
         };
         this.mZe = () =>
         {

@@ -33,7 +33,7 @@ class DangoBrawlRecommendUtil
     {
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlChallengeById(t);
         a = a - 1;
-        return !(!t || a < 0) && void 0 !== (t = t.RecommendQuality.get(a)) && e.Quality >= t
+        return !(!t || a < 0 || a >= t.recommendqualityLength()) && void 0 !== (t = t.recommendquality(a)?.value()) && e.Quality >= t
     }
 }
 exports.DangoBrawlRecommendUtil = DangoBrawlRecommendUtil;

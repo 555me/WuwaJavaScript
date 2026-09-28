@@ -329,7 +329,7 @@ this.zYS.CreateByActorAsync(this.GetItem(25).GetOwner())]), HotKeyComponentUtil_
         this.GetExtendToggle(20).CanExecuteChange.Bind(() => 2 !== this.hfm);
         this.GetExtendToggle(21).CanExecuteChange.Bind(() => 3 !== this.hfm);
         var t = ModelManager_1.ModelManager.PhoneMsgModel;
-        i = (this.OAf = t.CurrentUsingChatDialogId; this.GAf = t.CurrentUsingChatBgId; this.KYS = t.CurrentUsingChatThemeId; this.XYS = t.CurrentUsingChatCharmId; this.Flf(); this.Nlf(); this.ZYS(); this.JYS(); this.Kev());
+        i = (this.OAf = t.CurrentUsingChatDialogId; this.GAf = t.CurrentUsingChatBgId; this.KYS = t.CurrentUsingChatThemeId; this.XYS = t.CurrentUsingChatCharmId; this.Flf(); this.Nlf(); this.ZYS(); this.JYS(), 0 < this.Plf.length && this.Llf.RefreshByData(new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Plf)); this.Kev());
         i = (i || (this.$YS[0].Data.IsSelected = !0; this.QYS = 0; this.ezS()), ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf));
         i && (this.SetTextureByPath(i.ChatBgPathBig; this.GetTexture(10)); this.zYS.SetChatBg(i.ChatBgPathBig));
         this.zYS.RefreshThemeId(t.CurrentUsingChatThemeId);

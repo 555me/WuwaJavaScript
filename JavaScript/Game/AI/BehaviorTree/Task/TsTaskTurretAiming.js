@@ -408,7 +408,7 @@ this.TsAimLineEffectPath]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Be
     }
     StopAimLineEffect()
     {
-        this.EffectHandle && (TsEffectFunctionLibrary_1.default.EffectHandleIsValid(this.EffectHandle) && TsEffectFunctionLibrary_1.default.StopEffect(this.EffectHandle, this, "TsTaskTurretAiming StopAimLineEffect", !0, !0); this.EffectHandle = void 0)
+        this.EffectHandle && (TsEffectFunctionLibrary_1.default.EffectHandleIsValid(this.EffectHandle) && TsEffectFunctionLibrary_1.default.StopAndDestroyEffect(this.EffectHandle, this, "TsTaskTurretAiming StopAimLineEffect", !0); this.EffectHandle = void 0)
     }
     UpdateAimLineEffect(t)
     {

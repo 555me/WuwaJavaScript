@@ -422,7 +422,7 @@ this.CurButtonTypeList]), !0
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "移除手柄改键原因", ["EGamepadChangeKeyReason", t]);
         this._oh.delete(t);
-        0 === this._oh.size && (this.Qyo && (this.Qyo = !1; this.RefreshBaseConfigByUserSetting()); this.IsAim() !== this.Wyo && this.lIo(); this.RefreshButtonData(), Info_1.Info.IsInGamepad()) && ModelManager_1.ModelManager.SkillButtonUiModel?.GetCurSkillButtonEntityData()?.RefreshSkillButtonData(3)
+        0 === this._oh.size && (this.Qyo && (this.Qyo = !1; this.RefreshBaseConfigByUserSetting()); this.IsAim() !== this.Wyo && this.lIo(); this.RefreshButtonData(), Info_1.Info.IsInGamepad()) && ModelManager_1.ModelManager.SkillButtonUiModel?.GetCurSkillButtonEntityData()?.RefreshSkillButtonData(4)
     }
     AddAllowChangeKeyReason(t)
     {

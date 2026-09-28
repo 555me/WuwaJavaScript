@@ -54,7 +54,7 @@ class SkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.uZe = t =>
         {
-            4 !== t && 3 !== t && (this.cZe(); this.wet(); this.Aet(); this.Bnm())
+            5 !== t && 4 !== t && (this.cZe(); this.wet(); this.Aet(); this.Bnm())
         };
         this.mZe = () =>
         {

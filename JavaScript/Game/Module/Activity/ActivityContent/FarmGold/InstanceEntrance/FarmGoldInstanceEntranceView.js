@@ -80,7 +80,8 @@ this.O2m]]
         this.U3e();
         this.wsc();
         this.eel.RefreshView();
-        this.GetButton(18).GetRootComponent().SetUIActive(!1)
+        this.GetButton(18).GetRootComponent().SetUIActive(!1);
+        this._rm()
     }
     U3e()
     {
@@ -95,6 +96,13 @@ this.O2m]]
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         });
         this.lqe.SetHomeBtnShowState(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
+    }
+    _rm()
+    {
+        this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
+        {
+            ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.IfLeaveInstanceDungeonWhenMainViewClose && (ActivityControllerHolder_1.ActivityControllerHolder.FarmGoldController.IfLeaveInstanceDungeonWhenMainViewClose = !1, await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon())
+        })
     }
     wsc()
     {

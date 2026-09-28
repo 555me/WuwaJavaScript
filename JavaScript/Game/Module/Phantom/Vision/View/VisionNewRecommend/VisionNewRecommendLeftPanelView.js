@@ -65,7 +65,7 @@ class VisionNewRecommendLeftPanelView extends UiPanelBase_1.UiPanelBase
     SelectDefaultFetterItem()
     {
         var e;
-        this.MSr.IsFromRoleDev ? (this.MSr.IsFromRoleDevFirstSelect = !0; e = this.MSr.GetSelectedPlanIdCallBack(this.MSr.CurrentSelectRoleId); this.wey?.GetLayoutItemByKey(e) ? this.wey?.SelectGridProxyByKey(e, !0) : this.Ley?.GetLayoutItemByKey(e) && this.Ley?.SelectGridProxyByKey(e, !0)) : ((e = this.MSr.GetUsageRecommendInfoList()) && 0 < e.length ? this.Ley : this.wey)?.SelectGridProxy(0, !0)
+        this.MSr.IsFromRoleDev ? (this.MSr.IsFromRoleDevFirstSelect = !0; e = this.MSr.GetSelectedPlanIdCallBack(this.MSr.CurrentSelectRoleId); this.Ley?.GetLayoutItemByKey(e) ? this.Ley?.SelectGridProxyByKey(e, !0) : this.wey?.GetLayoutItemByKey(e) && this.wey?.SelectGridProxyByKey(e, !0)) : ((e = this.MSr.GetUsageRecommendInfoList()) && 0 < e.length ? this.Ley : this.wey)?.SelectGridProxy(0, !0)
     }
     RefreshRoleInfo()
     {

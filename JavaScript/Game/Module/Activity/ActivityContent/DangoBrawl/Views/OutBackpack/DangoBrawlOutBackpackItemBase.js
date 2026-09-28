@@ -10,7 +10,6 @@ ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem");
 Vector_1 = require("../../../../../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../../../../../Core/Utils/Math/Vector2D");
 ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
-InputMappingsDefine_1 = require("../../../../../../Ui/InputDistribute/InputMappingsDefine");
 DangoBrawlDefine_1 = require("../../DangoBrawlDefine");
 DangoBrawlItemViewBase_1 = require("../DangoBrawlItemViewBase");
 class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemViewBase
@@ -28,6 +27,11 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
         this.r4S = Vector_1.Vector.Create();
         this.o4S = 0;
         this.n4S = void 0;
+        this.nPM = void 0;
+        this.Ngo = t =>
+        {
+            Info_1.Info.IsInTouch() && this.nPM?.OnPointerDown(this, t)
+        };
         this.GFo = t =>
         {
             void 0 !== this.MyItemData && this.CanSelect && this.TLM(t) && (this.RootItem?.SetAsLastHierarchy(); this.d0y(!0); this.OnClickItem?.(this))
@@ -62,12 +66,17 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
         this.GridSize = i;
         this.Offset.Set(e.X, e.Y)
     }
+    BindTouchInput(t)
+    {
+        this.nPM = t
+    }
     ResetOnInit()
     {
         this.IsSelected = !1;
         this.d0y(!1);
         this.ApplyIconScale(1);
-        this.SetItemActive(!1)
+        this.SetItemActive(!1);
+        this.nPM = void 0
     }
     ApplyIconScale(t)
     {
@@ -80,7 +89,11 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
     SetSelected(t)
     {
         var i;
-        this.CanSelect && (i = this.IsSelected; this.IsSelected = t; this.d0y(t), t ? (this.RootItem?.SetAsLastHierarchy(), i || this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.ItemDrop)) : i && this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.ItemUnSelect))
+        this.CanSelect && (i = this.IsSelected, (this.IsSelected = t) !== i && this.sPM(t ? DangoBrawlDefine_1.DangoBrawlSeqKey.ItemUnSelect : DangoBrawlDefine_1.DangoBrawlSeqKey.ItemDrop); this.d0y(t), t ? (this.RootItem?.SetAsLastHierarchy(), i || this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.ItemDrop)) : i && this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.ItemUnSelect))
+    }
+    sPM(t)
+    {
+        this.SequencePlayer?.StopSequenceByKey(t, !1, !0)
     }
     SetCanSelect(t)
     {
@@ -111,23 +124,23 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
             var i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(t.MyConfigId);
             if (void 0 !== i)
             {
-                const o = t.MyConfigId;
+                const h = t.MyConfigId;
                 t = i.IconRaycast;
-                if ((o !== this.o4S || t !== this.n4S) && t)
+                if ((h !== this.o4S || t !== this.n4S) && t)
                 {
-                    const h = [];
-                    this.CollectIconTextures(h), 0 !== h.length && (this.s4S(!1); this.o4S = o; this.n4S = t, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUIVertsData, (t, i) =>
+                    const o = [];
+                    this.CollectIconTextures(o), 0 !== o.length && (this.s4S(!1); this.o4S = h; this.n4S = t, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUIVertsData, (t, i) =>
                     {
-                        if (void 0 !== t && t.IsValid() && void 0 !== this.MyItemData && o === this.MyItemData.MyConfigId)
+                        if (void 0 !== t && t.IsValid() && void 0 !== this.MyItemData && h === this.MyItemData.MyConfigId)
                         {
                             var e = void 0 === t.SourceAsset ? "" : UE.KismetSystemLibrary.GetPathName(t.SourceAsset);
-                            for (const s of h)
+                            for (const s of o)
                                 if (void 0 !== s && s.IsValid())
                                 {
                                     const r = s;
                                     this.SetTextureByPath(e, r, void 0; t =>
                                     {
-                                        t && void 0 !== this.MyItemData && o === this.MyItemData.MyConfigId && (r?.SetSizeFromTexture(), r?.SetUIActive(!0))
+                                        t && void 0 !== this.MyItemData && h === this.MyItemData.MyConfigId && (r?.SetSizeFromTexture(), r?.SetUIActive(!0))
                                     })
                                 }(this.DraggableComponent?.GetOwner()?.GetComponentByClass(UE.UIRaycastRangeComponent.StaticClass()))?. SetVertsData(t)
                         }
@@ -154,16 +167,24 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
     m0y()
     {
         var t = this.DraggableComponent;
-        void 0 !== t && (t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerCancelCallBack.Bind(this.GFo))
+        void 0 !== t && (t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerCancelCallBack.Bind(this.GFo))
     }
     g0y()
     {
         var t = this.DraggableComponent;
-        void 0 !== t && (t.OnPointerUpCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind())
+        void 0 !== t && (t.OnPointerDownCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind())
     }
     TLM(t)
     {
-        return Info_1.Info.IsInKeyBoard() ? 2 !== t?.mouseButtonType : !Info_1.Info.IsInTouch() || void 0 === t || t.pointerID === InputMappingsDefine_1.touchIdMappings.Touch1
+        return Info_1.Info.IsInKeyBoard() ? this.aPM(t) : !Info_1.Info.IsInTouch() || this.hPM(t)
+    }
+    aPM(t)
+    {
+        return 2 !== t?.mouseButtonType
+    }
+    hPM(t)
+    {
+        return this.nPM?.TryAcceptPointerUp(this, t) ?? !0
     }
 }
 exports.DangoBrawlOutBackpackItemBase = DangoBrawlOutBackpackItemBase;

@@ -123,7 +123,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     }
     ClearSkillButtonFollowerEntityData()
     {
-        this.Gxa && (this.Gxa.IsEnable && this.Gxa.SetEnable(!1); this.Gxa.Clear(); this.Gxa = void 0)
+        this.Gxa && (this.Gxa.IsEnable && this.Gxa.SetEnable(!1); this.Gxa.Clear(); this.Gxa = void 0; this.uIo?.RefreshSkillButtonData(3))
     }
     CreateSkillButtonVehicleEntityData(t, i)
     {
@@ -242,7 +242,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     OnAimStateChanged()
     {
         this.xet();
-        this.GamepadData?.RefreshAimState() && this.uIo?.RefreshSkillButtonData(4)
+        this.GamepadData?.RefreshAimState() && this.uIo?.RefreshSkillButtonData(5)
     }
     xet()
     {

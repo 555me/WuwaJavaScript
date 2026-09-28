@@ -23,7 +23,7 @@ class SkillButtonVehicleEntityData extends SkillButtonEntityDataBase_1.SkillButt
         this.wXe = void 0;
         this.Vvp = new Set;
         this.oyo = !1;
-        this.ryo = 5;
+        this.ryo = 6;
         this.GXe = () =>
         {
             this.wXe = void 0;

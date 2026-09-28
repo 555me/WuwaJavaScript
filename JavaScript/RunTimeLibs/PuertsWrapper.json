@@ -42500,6 +42500,14 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
+				"JsName": "KuroAiEdLibrary",
+				"ObfuscationName": "KuroAiEdLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroGameplayUI.DamageBatchView",
 				"JsName": "DamageBatchView",
 				"ObfuscationName": "DamageBatchView",
@@ -42634,14 +42642,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
-				"JsName": "KuroAiEdLibrary",
-				"ObfuscationName": "KuroAiEdLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			}
 		],
 		"ReflectionClassArray": [
@@ -64755,14 +64755,14 @@
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "EffectHandleIsValid",
-						"ObfuscationName": "EffectHandleIsValid",
+						"FunctionName": "StopAndDestroyEffect",
+						"ObfuscationName": "StopAndDestroyEffect",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "StopEffect",
-						"ObfuscationName": "StopEffect",
+						"FunctionName": "EffectHandleIsValid",
+						"ObfuscationName": "EffectHandleIsValid",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -88560,6 +88560,36 @@
 					{
 						"PropertyName": "TickGroundCheckIntervalMs",
 						"ObfuscationName": "TickGroundCheckIntervalMs",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "OverlapDuration",
+						"ObfuscationName": "OverlapDuration",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "CheckGroundMobility",
+						"ObfuscationName": "CheckGroundMobility",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "EnableTickCheckPlayerMovement",
+						"ObfuscationName": "EnableTickCheckPlayerMovement",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "TickCheckPlayerMovementLength",
+						"ObfuscationName": "TickCheckPlayerMovementLength",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "TickPlayerMoveCheckIntervalMs",
+						"ObfuscationName": "TickPlayerMoveCheckIntervalMs",
 						"IsWrapper": true,
 						"IsCache": false
 					}

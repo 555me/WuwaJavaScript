@@ -19,6 +19,7 @@ DangoBrawlSmallTips_1 = require("../ItemTips/DangoBrawlSmallTips");
 DangoBrawlOutBackpackBag_1 = require("../OutBackpack/DangoBrawlOutBackpackBag");
 DangoBrawlOutBackpackBagItem_1 = require("../OutBackpack/DangoBrawlOutBackpackBagItem");
 DangoBrawlOutBackpackFocusMap_1 = require("../OutBackpack/DangoBrawlOutBackpackFocusMap");
+DangoBrawlOutBackpackTouchInput_1 = require("../OutBackpack/DangoBrawlOutBackpackTouchInput");
 class DangoBrawlOccupationBackpackPanel extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -44,6 +45,7 @@ class DangoBrawlOccupationBackpackPanel extends UiPanelBase_1.UiPanelBase
         this.VFS = [];
         this.HFS = [];
         this.qGe = [];
+        this.nPM = new DangoBrawlOutBackpackTouchInput_1.DangoBrawlOutBackpackTouchInput;
         this.iGS = void 0;
         this.rGS = void 0;
         this.wcM = void 0;
@@ -137,6 +139,7 @@ this.LGS]]
     {
         this.HGS();
         this.ClearItemSelected();
+        this.nPM.Reset();
         this.jFS();
         this.$FS(this.kFS);
         this.$FS(this.GFS)
@@ -147,26 +150,26 @@ this.LGS]]
     }
     SetItemSelected(t, i)
     {
-        for (const o of this.mTv)
+        for (const h of this.mTv)
         {
-            var a = o.MyItemData;
+            var a = h.MyItemData;
             if (void 0 !== a && a.MyConfigId === t)
             {
                 var a = a.LeftTopPos;
                 s = a.ColIndex;
                 a = a.RowIndex;
-                if (s === i.ColIndex && a === i.RowIndex) return void this.Ynu(o)
+                if (s === i.ColIndex && a === i.RowIndex) return void this.Ynu(h)
             }
         }
-        for (const h of this.gTv)
+        for (const o of this.gTv)
         {
-            var e = h.MyItemData;
+            var e = o.MyItemData;
             if (void 0 !== e && e.MyConfigId === t)
             {
                 var e = e.LeftTopPos;
                 r = e.ColIndex;
                 e = e.RowIndex;
-                if (r === i.ColIndex && e === i.RowIndex) return void this.Ynu(h)
+                if (r === i.ColIndex && e === i.RowIndex) return void this.Ynu(o)
             }
         }
     }
@@ -268,16 +271,16 @@ this.LGS]]
                     for (const v of e.PanelPosList)
                     {
                         var r = e.LeftTopPos.RowIndex + v.RowIndex;
-                        o = e.LeftTopPos.ColIndex + v.ColIndex;
-                        a.add(DangoBrawlOccupationBackpackPanel.AvM(r, o))
+                        h = e.LeftTopPos.ColIndex + v.ColIndex;
+                        a.add(DangoBrawlOccupationBackpackPanel.AvM(r, h))
                     }
             }
-            var h = 0 < a.size;
+            var o = 0 < a.size;
             for (const p of t)
                 for (const B of p.Cells)
                 {
                     var n = DangoBrawlOccupationBackpackPanel.AvM(B.RowIndex, B.ColIndex);
-                    s.set(n, p), h || a.add(n)
+                    s.set(n, p), o || a.add(n)
                 }
             for (const _ of t)
             {
@@ -296,21 +299,21 @@ this.LGS]]
             r = e?.GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass());
             if (void 0 !== s && void 0 !== e && void 0 !== r?.NavigationMode && r.IsCanFocus())
             {
-                var o = [];
+                var h = [];
                 let t = 0;
                 i = 0;
                 for (const n of s.PanelPosList)
                 {
-                    var h = new DangoBrawlInterface_1.PanelPos(s.LeftTopPos.RowIndex + n.RowIndex, s.LeftTopPos.ColIndex + n.ColIndex);
-                    o.push(h), t += h.RowIndex, i += h.ColIndex
+                    var o = new DangoBrawlInterface_1.PanelPos(s.LeftTopPos.RowIndex + n.RowIndex, s.LeftTopPos.ColIndex + n.ColIndex);
+                    h.push(o), t += o.RowIndex, i += o.ColIndex
                 }
-                0 !== o.length && a.push(
+                0 !== h.length && a.push(
                 {
                     Actor: e,
-                    Cells: o,
+                    Cells: h,
                     Listener: r,
-                    CenterRow: t / o.length,
-                    CenterCol: i / o.length,
+                    CenterRow: t / h.length,
+                    CenterCol: i / h.length,
                     StableOrder: 0
                 })
             }
@@ -325,17 +328,17 @@ this.LGS]]
     }
     UvM(s, t, e, r)
     {
-        const o = 0 === t || 1 === t;
-        var h = new Map;
+        const h = 0 === t || 1 === t;
+        var o = new Map;
         n = 0 === t ? -1 : 1 === t ? 1 : 0;
         c = 2 === t ? -1 : 3 === t ? 1 : 0;
         l = new Set;
         for (const i of s.Cells) l.add(DangoBrawlOccupationBackpackPanel.AvM(i.RowIndex, i.ColIndex));
         var v = new Set;
-        for (const f of s.Cells)
+        for (const u of s.Cells)
         {
-            let i = f.RowIndex + n;
-            a = f.ColIndex + c;
+            let i = u.RowIndex + n;
+            a = u.ColIndex + c;
             for (; l.has(DangoBrawlOccupationBackpackPanel.AvM(i, a));) i += n, a += c;
             var p = DangoBrawlOccupationBackpackPanel.AvM(i, a);
             if (!v.has(p))
@@ -350,8 +353,8 @@ this.LGS]]
                     if (void 0 !== B)
                     {
                         if (B === s) break;
-                        var _ = h.get(B);
-                        void 0 === _ ? h.set(B,
+                        var _ = o.get(B);
+                        void 0 === _ ? o.set(B,
                         {
                             Item: B,
                             MinGap: t,
@@ -363,10 +366,10 @@ this.LGS]]
                 }
             }
         }
-        return [...h.values()].sort((t, i) =>
+        return [...o.values()].sort((t, i) =>
         {
             var a = t.MinGap - i.MinGap;
-            return 0 != a || 0 != (a = i.HitCount - t.HitCount) ? a : 0 != (a = o ? Math.abs(t.Item.CenterCol - s.CenterCol) - Math.abs(i.Item.CenterCol - s.CenterCol) : Math.abs(t.Item.CenterRow - s.CenterRow) - Math.abs(i.Item.CenterRow - s.CenterRow)) ? a : 0 != (a = o ? Math.abs(t.Item.CenterRow - s.CenterRow) - Math.abs(i.Item.CenterRow - s.CenterRow) : Math.abs(t.Item.CenterCol - s.CenterCol) - Math.abs(i.Item.CenterCol - s.CenterCol)) ? a : t.Item.StableOrder - i.Item.StableOrder
+            return 0 != a || 0 != (a = i.HitCount - t.HitCount) ? a : 0 != (a = h ? Math.abs(t.Item.CenterCol - s.CenterCol) - Math.abs(i.Item.CenterCol - s.CenterCol) : Math.abs(t.Item.CenterRow - s.CenterRow) - Math.abs(i.Item.CenterRow - s.CenterRow)) ? a : 0 != (a = h ? Math.abs(t.Item.CenterRow - s.CenterRow) - Math.abs(i.Item.CenterRow - s.CenterRow) : Math.abs(t.Item.CenterCol - s.CenterCol) - Math.abs(i.Item.CenterCol - s.CenterCol)) ? a : t.Item.StableOrder - i.Item.StableOrder
         })[0]?.Item
     }
     static AvM(t, i)
@@ -387,12 +390,12 @@ this.LGS]]
     async ETv(t)
     {
         var i = await this.XFS(t.MyConfigId);
-        void 0 !== i && (i.BindExData(t; this.dB; this.Giy); i.OnClickItem = this.OnClickItem; this.YFS(i, t.MyConfigId); this.mTv.push(i); this.dhM.Bind(i), DangoBrawlOccupationBackpackPanel.xvM(i); i.SetItemActive(!0), i.RefreshView())
+        void 0 !== i && (i.BindExData(t; this.dB; this.Giy), i.BindTouchInput(this.nPM); i.OnClickItem = this.OnClickItem; this.YFS(i, t.MyConfigId); this.mTv.push(i); this.dhM.Bind(i), DangoBrawlOccupationBackpackPanel.xvM(i); i.SetItemActive(!0), i.RefreshView())
     }
     async ITv(t)
     {
         var i = await this.zFS(t.MyConfigId);
-        void 0 !== i && (i.BindExData(t; this.dB; this.qiy); i.OnClickItem = this.OnClickItem; this.YFS(i, t.MyConfigId); this.gTv.push(i); this.dhM.Bind(i), DangoBrawlOccupationBackpackPanel.xvM(i); i.SetItemActive(!0), i.RefreshView())
+        void 0 !== i && (i.BindExData(t; this.dB; this.qiy), i.BindTouchInput(this.nPM); i.OnClickItem = this.OnClickItem; this.YFS(i, t.MyConfigId); this.gTv.push(i); this.dhM.Bind(i), DangoBrawlOccupationBackpackPanel.xvM(i); i.SetItemActive(!0), i.RefreshView())
     }
     YFS(t, i)
     {
@@ -532,6 +535,7 @@ this.rGS.CreateByActorAsync(this.GetItem(19).GetOwner())]);
     {
         this.SSf = void 0;
         this.dhM.Clear();
+        this.nPM.Reset();
         this.BvM(this.mTv);
         this.BvM(this.gTv);
         for (const t of this.mTv) t.OnClickItem = void 0, t.ResetOnInit();

@@ -111,6 +111,7 @@ class LongPressInteractionProcessor extends InteractionProcessor
         this.rxy = void 0;
         this.sRS = void 0;
         this.dGv = !1;
+        this.JLM = !1;
         this.ISS = void 0;
         this.TSS = void 0;
         this.sE0 = () =>
@@ -125,7 +126,7 @@ class LongPressInteractionProcessor extends InteractionProcessor
             var t;
             this.IsPressing && (t = this.xXt; this.ntp += TimerSystem_1.MIN_TIME; this.xXt = MathUtils_1.MathUtils.Clamp(this.ntp / this.r1t, 0, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnLongPressTick", ["Duration";
 this.r1t], ["Progress";
-this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionLongPressProgressChange; this.xXt); this.aRS(t; this.xXt), 1 <= this.xXt) && (this.dGv = !1; this.TriggerComplete(); this.mGv(this.rxy); this.RSS(); this.LSS(), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0); this.zSp(); this.JSp(); this.XXv(); this.RWv(); this.ZSp())
+this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionLongPressProgressChange; this.xXt); this.aRS(t; this.xXt), 1 <= this.xXt) && (this.LSS(); this.JLM = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=等待完成校验")
         };
         this.Yxn = i;
         this.r1t = e.PressDuration * TimeUtil_1.TimeUtil.InverseMillisecond;
@@ -164,7 +165,7 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
     }
     OnRelease()
     {
-        this.oE0 ? this.hE0() : this.OnReset(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnRelease", ["Reset", !this.oE0])
+        this.JLM || (this.oE0 ? this.hE0() : this.OnReset(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 80, "[LongPressInteractionProcessor] OnRelease", ["Reset", !this.oE0]))
     }
     hE0()
     {
@@ -183,6 +184,7 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
     }
     OnReset()
     {
+        this.JLM = !1;
         this.gGv();
         this.RSS();
         this.ntp = 0;
@@ -194,6 +196,15 @@ this.xXt]); this.Entity && EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
         this.JSp();
         this.XXv();
         this.RWv()
+    }
+    ZLM()
+    {
+        var t = this.Entity;
+        return !!t && ModelManager_1.ModelManager.InteractionModel.GetInteractEntityIds().includes(t.Id)
+    }
+    ResolvePendingSuccessAfterEntityUpdate()
+    {
+        this.JLM && (this.ZLM() ? (this.JLM = !1; this.dGv = !1; this.TriggerComplete(); this.mGv(this.rxy); this.RSS(); this.LSS(), void 0 !== this.htp && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(this.htp); this.htp = void 0); this.zSp(); this.JSp(); this.XXv(); this.RWv(); this.ZSp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 阶段=完成校验通过")) : this.Reset())
     }
     aRS(t, s)
     {

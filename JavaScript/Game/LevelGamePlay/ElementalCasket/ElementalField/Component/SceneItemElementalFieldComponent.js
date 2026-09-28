@@ -143,7 +143,7 @@ this.Entity.Id]));
     DSy()
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id);
-        e = (void 0 !== e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.CRM), ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterField(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterFieldNeedPlayerDetectable(this.Entity.Id); this.amy);
+        e = (void 0 !== e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.CRM) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.CRM), ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterField(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterFieldNeedPlayerDetectable(this.Entity.Id); this.amy);
         e && (this.amy = void 0, e.IsValid()) && e.K2_DestroyComponent(e)
     }
     SyncShapeTransform()

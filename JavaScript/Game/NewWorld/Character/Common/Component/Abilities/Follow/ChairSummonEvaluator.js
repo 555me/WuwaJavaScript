@@ -58,7 +58,7 @@ class ChairSummonEvaluator
         o = o?.GetComponent(196);
         a = e.GetComponent(1);
         i = a?.Owner;
-        return _ && o && a && i ? (i = Vector_1.Vector.Create(o.GravityUp); o = Vector_1.Vector.Create(a.ActorLocationProxy), (t = Vector_1.Vector.Create(i)).MultiplyEqual(r.SummonHeightOffset), o.SubtractionEqual(t); t = a.ActorRotationProxy.Yaw; a = this.ogS(); this.ngS(a, t, o, i, r); this.agS(_, e, i, r, a)) : "缺少玩家或椅子的组件(ActorComponent/MoveComponent)"
+        return _ && o && a && i ? (i = Vector_1.Vector.Create(o.GravityUp); o = Vector_1.Vector.Create(a.ActorLocationProxy), (t = Vector_1.Vector.Create(i)).MultiplyEqual(r.SummonHeightOffset), o.SubtractionEqual(t); t = a.ActorRotationProxy.Yaw; a = this.ogS(); this.ngS(a, t, o, i, r); this.agS(_, e, i, r, a, !1)) : "缺少玩家或椅子的组件(ActorComponent/MoveComponent)"
     }
     igS(e, r)
     {
@@ -73,7 +73,7 @@ class ChairSummonEvaluator
         var _;
         a = this.ogS();
         i = (a.Yaw = r.ActorRotationProxy.Yaw - o.ChairFrontYawOffset, Vector_1.Vector.Create(r.ActorLocationProxy)), [n, c] = (0, SkillBehaviorMisc_1.traceGroundWithGravity)(r, i, !1);
-        return n && c ? (n = Vector_1.Vector.Create(c), (c = Vector_1.Vector.Create(t)).MultiplyEqual(r.ScaledHalfHeight), n.SubtractionEqual(c), (_ = Vector_1.Vector.Create(r.ActorLocationProxy)).SubtractionEqual(c), (c = Vector_1.Vector.Create(n)).SubtractionEqual(_), (_ = c.DotProduct(t)) > o.MaxSummonHeightUp ? a.FailReason = "落点比玩家高出过多(防坐下卡点)" : _ < -o.MaxSummonHeightDown ? a.FailReason = "落点比玩家低出过多(悬崖下/深坑)" : (c = this.GyM(r, e, i, n, t, o)) ? a.FailReason = c : (this.ngS(a, a.Yaw, n, t, o), (_ = this.agS(r, e, t, o, a)) ? a.FailReason = _ : this.OyM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(TraceType)" : this.qyM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(ObjectType)" : this.iwM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(Profile)" : (i = Vector_1.Vector.Create(n), (c = Vector_1.Vector.Create(t)).MultiplyEqual(o.SummonHeightOffset), i.AdditionEqual(c), a.FinalLocation.Set(i.X, i.Y, i.Z); a.Success = !0))) : a.FailReason = "地检未命中地面", a
+        return n && c ? (n = Vector_1.Vector.Create(c), (c = Vector_1.Vector.Create(t)).MultiplyEqual(r.ScaledHalfHeight), n.SubtractionEqual(c), (_ = Vector_1.Vector.Create(r.ActorLocationProxy)).SubtractionEqual(c), (c = Vector_1.Vector.Create(n)).SubtractionEqual(_), (_ = c.DotProduct(t)) > o.MaxSummonHeightUp ? a.FailReason = "落点比玩家高出过多(防坐下卡点)" : _ < -o.MaxSummonHeightDown ? a.FailReason = "落点比玩家低出过多(悬崖下/深坑)" : (c = this.GyM(r, e, i, n, t, o)) ? a.FailReason = c : (this.ngS(a, a.Yaw, n, t, o), (_ = this.agS(r, e, t, o, a, o.CheckGroundMobility)) ? a.FailReason = _ : this.OyM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(TraceType)" : this.qyM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(ObjectType)" : this.iwM(r, e, n, t, o) ? a.FailReason = "椅子占用空间被阻挡(Profile)" : (i = Vector_1.Vector.Create(n), (c = Vector_1.Vector.Create(t)).MultiplyEqual(o.SummonHeightOffset), i.AdditionEqual(c), a.FinalLocation.Set(i.X, i.Y, i.Z); a.Success = !0))) : a.FailReason = "地检未命中地面", a
     }
     GyM(r, t, o, _, a, i)
     {
@@ -127,33 +127,43 @@ class ChairSummonEvaluator
             h.MultiplyEqual(-s), h.AdditionEqual(C), e.DownRayLines.push([m, h])
         }
     }
-    agS(e, r, t, o, _)
+    agS(e, r, t, o, _, a)
     {
         cpp_1.FKuroPerfSightHelper.BeginExtTag(PERF_TAG_DOWN_RAY);
-        var a, i;
-        n = this.zTM ??= new UE.TraceLineElement;
-        c = (n.WorldContextObject = GlobalData_1.GlobalData.World; n.bIsSingle = !0; n.bIgnoreSelf = !0; n.bIsProfile = !1; n.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible); this.rwM(n); this.$RM(r));
-        let E = Number.POSITIVE_INFINITY;
-        l = Number.NEGATIVE_INFINITY;
-        s = void 0;
-        for ([a, i] of _.DownRayLines)
+        var i, n;
+        c = this.zTM ??= new UE.TraceLineElement;
+        E = (c.WorldContextObject = GlobalData_1.GlobalData.World; c.bIsSingle = !0; c.bIgnoreSelf = !0; c.bIsProfile = !1; c.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible); this.rwM(c); this.$RM(r));
+        let l = Number.POSITIVE_INFINITY;
+        s = Number.NEGATIVE_INFINITY;
+        C = void 0;
+        for ([i, n] of _.DownRayLines)
         {
-            n.ActorsToIgnore.Empty(), n.ActorsToIgnore.Add(e.Actor);
-            for (const h of c) n.ActorsToIgnore.Add(h);
-            TraceElementCommon_1.TraceElementCommon.SetStartLocation(n, a), TraceElementCommon_1.TraceElementCommon.SetEndLocation(n, i);
-            var C = TraceElementCommon_1.TraceElementCommon.LineTrace(n, TRACE_KEY_DOWN_RAY);
-            m = n.HitResult;
-            if (!C || !m?.bBlockingHit)
+            c.ActorsToIgnore.Empty(), c.ActorsToIgnore.Add(e.Actor);
+            for (const T of E) c.ActorsToIgnore.Add(T);
+            TraceElementCommon_1.TraceElementCommon.SetStartLocation(c, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(c, n);
+            var m = TraceElementCommon_1.TraceElementCommon.LineTrace(c, TRACE_KEY_DOWN_RAY);
+            h = c.HitResult;
+            if (!m || !h?.bBlockingHit)
             {
-                n.ClearCacheData(!0);
-                s = "向下五点射线: 存在未命中地面的点(悬空)";
+                c.ClearCacheData(!0);
+                C = "向下五点射线: 存在未命中地面的点(悬空)";
                 break
             }
-            C = Vector_1.Vector.Create();
-            m = (TraceElementCommon_1.TraceElementCommon.GetHitLocation(m, 0, C), C.DotProduct(t));
-            m < E && (E = m), m > l && (l = m)
+            if (a)
+            {
+                m = h.Components.Get(0);
+                if (m && 2 === m.Mobility)
+                {
+                    c.ClearCacheData(!0);
+                    C = "向下五点射线: 地面为可移动物体(Movable)";
+                    break
+                }
+            }
+            m = Vector_1.Vector.Create();
+            h = (TraceElementCommon_1.TraceElementCommon.GetHitLocation(h, 0, m), m.DotProduct(t));
+            h < l && (l = h), h > s && (s = h)
         }
-        return void 0 === s && l - E > o.GroundFlatTolerance && (s = "向下五点射线: 地面不平整(五点高度差过大)"), n.ClearCacheData(!0), cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_DOWN_RAY), s
+        return void 0 === C && s - l > o.GroundFlatTolerance && (C = "向下五点射线: 地面不平整(五点高度差过大)"), c.ClearCacheData(!0), cpp_1.FKuroPerfSightHelper.EndExtTag(PERF_TAG_DOWN_RAY), C
     }
     $RM(e)
     {
@@ -293,7 +303,7 @@ class ChairSummonEvaluator
                         c.push(e)
                 }
             }
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[ChairSummonEvaluator] 椅子占用空间检测命中Actor", ["TraceKey", e], ["Actor", o], ["ActorName";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[ChairSummonEvaluator] 椅子占用空间检测命中Actor", ["TraceKey", e], ["Actor", o], ["ActorName";
 o.GetName()], ["ActorClass";
 o.GetClass().GetName()], ["Component", _], ["ComponentName";
 _.GetName()], ["HitItem", a], ["CollisionEnabled", r.CollisionEnabled], ["CollisionObjectType", r.ObjectType], ["BlockChannels", i.join(",")], ["OverlapChannels", n.join(",")], ["IgnoreChannels", c.join(",")])

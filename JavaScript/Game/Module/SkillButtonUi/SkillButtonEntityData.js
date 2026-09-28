@@ -63,7 +63,7 @@ class SkillButtonEntityData extends SkillButtonEntityDataBase_1.SkillButtonEntit
         this.iyo = !1;
         this.I9g = !1;
         this.oyo = !1;
-        this.ryo = 5;
+        this.ryo = 6;
         this.GXe = () =>
         {
             if (this.kxm) this.kxm = !1;

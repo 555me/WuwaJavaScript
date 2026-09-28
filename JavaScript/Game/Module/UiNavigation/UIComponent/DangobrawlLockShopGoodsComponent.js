@@ -46,7 +46,7 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     OnRelease(e)
     {
         var t = this.CurrentHovered;
-        t?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || t.Id <= 0 || (this.shM() && AudioSystem_1.AudioSystem.PostEvent(DangoBrawlDefine_1.DangoBrawlAudioEvent.BackpackShopItemUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopToggleLock, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangobrawlLockShopGoodsHotKeyNotify))
+        t?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || t.Id <= 0 || (AudioSystem_1.AudioSystem.PostEvent(DangoBrawlDefine_1.DangoBrawlAudioEvent.BackpackShopItemUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopToggleLock, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangobrawlLockShopGoodsHotKeyNotify))
     }
 }
 exports.DangobrawlLockShopGoodsComponent = DangobrawlLockShopGoodsComponent;
