@@ -34,62 +34,62 @@ class RoverlikeLevelSelectView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.GLl = void 0;
-        this.GYv = void 0;
+        this.I1v = void 0;
         this.m_i = void 0;
-        this.Pyv = 0;
-        this.KPv = void 0;
-        this.QPv = void 0;
-        this.hXv = void 0;
-        this.piy = void 0;
-        this.viy = () =>
+        this.ERv = 0;
+        this.iFv = void 0;
+        this.rFv = void 0;
+        this.Wgy = void 0;
+        this.ATy = void 0;
+        this.UTy = () =>
         {
-            this.iAv()
+            this.uFv()
         };
-        this.LCy = () =>
+        this.yWy = () =>
         {
-            this.iAv()
+            this.uFv()
         };
         this.EPd = () =>
         {
-            this.Byv()
+            this.wRv()
         };
         this.Qnu = e =>
         {
-            this.Ayv(e)
+            this.IRv(e)
         };
         this.BH1 = () =>
         {
-            const e = this.Uyv();
+            const e = this.TRv();
             var t;
-            e && e.Unlocked ? this.Xoy() ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(555)).FunctionMap.set(2, () =>
+            e && e.Unlocked ? this.hby() ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(555)).FunctionMap.set(2, () =>
             {
-                this.Yoy(e)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.Yoy(e) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LevelSelect_LockedTip")
+                this.lby(e)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.lby(e) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LevelSelect_LockedTip")
         };
         this.j_1 = e =>
         {
-            var t = this.Uyv();
+            var t = this.TRv();
             t && t.Unlocked && (t = {
-                DefaultRoleTypeId: this.qqv(),
-                InstId: this.Pyv,
-                OnConfirm: this.Oqv
+                DefaultRoleTypeId: this.L$v(),
+                InstId: this.ERv,
+                OnConfirm: this.b$v
             }, UiManager_1.UiManager.OpenView("RoverlikeRoleSelectView", t))
         };
-        this.Oqv = e =>
+        this.b$v = e =>
         {
-            this.m_i?.SetSelectedRoleTypeId(this.Pyv, e);
-            this.Fqv()
+            this.m_i?.SetSelectedRoleTypeId(this.ERv, e);
+            this.P$v()
         };
-        this.Dyv = e =>
+        this.RRv = e =>
         {
-            var t = this.Uyv();
-            t && t.Unlocked && (this.qYv() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectView(this.m_i?.SelectedLootId ?? 0; this.Nqv) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint"))
+            var t = this.TRv();
+            t && t.Unlocked && (this.Q0y() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectView(this.m_i?.SelectedLootId ?? 0; this.D$v) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint"))
         };
-        this.Nqv = (e, t) =>
+        this.D$v = (e, t) =>
         {
             ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueOutGameLootChangeRequest(e, t; e =>
             {
-                e && this.iAv()
+                e && this.uFv()
             })
         };
         this.AMo = () =>
@@ -107,18 +107,18 @@ class RoverlikeLevelSelectView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.KPv = new RoverlikeSelectButton_1.RoverlikeSelectButton;
-        this.QPv = new RoverlikeSelectButton_1.RoverlikeSelectButton;
-        this.hXv = new RoverlikeCommonButton;
-        this.piy = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectUnlockPanel, await Promise.all([this.KPv.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
-this.QPv.CreateThenShowByActorAsync(this.GetItem(9).GetOwner());
-this.hXv.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
-this.piy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
-        this.piy.SetFunctionButtonActive(!1)
+        this.iFv = new RoverlikeSelectButton_1.RoverlikeSelectButton;
+        this.rFv = new RoverlikeSelectButton_1.RoverlikeSelectButton;
+        this.Wgy = new RoverlikeCommonButton;
+        this.ATy = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectUnlockPanel, await Promise.all([this.iFv.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
+this.rFv.CreateThenShowByActorAsync(this.GetItem(9).GetOwner());
+this.Wgy.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
+this.ATy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
+        this.ATy.SetFunctionButtonActive(!1)
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.viy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.LCy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.UTy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.yWy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
     }
     OnStart()
     {
@@ -126,35 +126,35 @@ this.piy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
         this.lqe.SetCloseCallBack(this.AMo);
         var e = this.CNe;
         this.m_i = e?.LevelSelectData;
-        this.m_i && (e?.MarkLevelUnlockRedDotRead(); this.XPv(); this.xyv(); this.DdC(); this.Byv())
+        this.m_i && (e?.MarkLevelUnlockRedDotRead(); this.oFv(); this.LRv(); this.DdC(); this.wRv())
     }
-    XPv()
+    oFv()
     {
-        this.KPv?.SetClickCallback(this.Dyv);
-        this.QPv?.SetClickCallback(this.j_1);
-        this.hXv?.SetClickCallback(this.BH1);
-        this.KPv?.SetStarListActive(!0);
-        this.QPv?.SetStarListActive(!1)
+        this.iFv?.SetClickCallback(this.RRv);
+        this.rFv?.SetClickCallback(this.j_1);
+        this.Wgy?.SetClickCallback(this.BH1);
+        this.iFv?.SetStarListActive(!0);
+        this.rFv?.SetStarListActive(!1)
     }
     Refresh()
     {
-        this.Byv()
+        this.wRv()
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.viy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.LCy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.UTy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.yWy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
     }
     OnBeforeDestroy()
     {
-        this.m_i && (this.m_i.LastSelectedInstId = this.Pyv);
+        this.m_i && (this.m_i.LastSelectedInstId = this.ERv);
         this.GLl = void 0;
-        this.GYv = void 0;
-        this.KPv = void 0;
-        this.QPv = void 0;
-        this.hXv = void 0;
-        this.piy = void 0
+        this.I1v = void 0;
+        this.iFv = void 0;
+        this.rFv = void 0;
+        this.Wgy = void 0;
+        this.ATy = void 0
     }
-    xyv()
+    LRv()
     {
         var e = this.GetScrollViewWithScrollbar(1).GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass());
         this.GLl = new GenericLayout_1.GenericLayout(e, () =>
@@ -165,26 +165,26 @@ this.piy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
     }
     DdC()
     {
-        this.GYv = new RoverlikeLevelInfoList_1.RoverlikeLevelInfoList(this.GetScrollViewWithScrollbar(5))
+        this.I1v = new RoverlikeLevelInfoList_1.RoverlikeLevelInfoList(this.GetScrollViewWithScrollbar(5))
     }
-    Byv()
+    wRv()
     {
         this.GLl && this.m_i && this.GLl.RefreshByData(this.m_i.GetItemDataList(), () =>
         {
-            this.Pyv <= 0 ? this.kyv(!0) : this.Ayv(this.Pyv, !0)
+            this.ERv <= 0 ? this.bRv(!0) : this.IRv(this.ERv, !0)
         })
     }
-    kyv(e = !1)
+    bRv(e = !1)
     {
         var t = this.m_i?.GetDefaultSelectInstId() ?? 0;
-        0 < t && this.Ayv(t, e)
+        0 < t && this.IRv(t, e)
     }
-    Ayv(e; t = !1)
+    IRv(e; t = !1)
     {
         var i, s, r;
-        e <= 0 || !this.GLl || !this.m_i || (i = this.m_i.GetItemData(e)) && (s = 0 < this.Pyv && this.Pyv !== e, void 0 !== (r = this.GLl.GetGridIndexByKey(e)) && this.GLl.SelectGridProxy(r, !1); this.Pyv = e, t && this.YPv(e); this._$c(i), s) && this.PlayOrReplaySequence("Switch")
+        e <= 0 || !this.GLl || !this.m_i || (i = this.m_i.GetItemData(e)) && (s = 0 < this.ERv && this.ERv !== e, void 0 !== (r = this.GLl.GetGridIndexByKey(e)) && this.GLl.SelectGridProxy(r, !1); this.ERv = e, t && this.nFv(e); this._$c(i), s) && this.PlayOrReplaySequence("Switch")
     }
-    YPv(t)
+    nFv(t)
     {
         this.GLl && this.GLl.BindLateUpdate(() =>
         {
@@ -196,116 +196,116 @@ this.piy.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
             this.GLl?.UnBindLateUpdate()
         })
     }
-    Uyv()
+    TRv()
     {
-        if (!(this.Pyv <= 0)) return this.m_i?.GetItemData(this.Pyv)
+        if (!(this.ERv <= 0)) return this.m_i?.GetItemData(this.ERv)
     }
     _$c(e)
     {
         var t, i;
-        e && (i = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(e.InstId); t = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetBlessRoleConfigListByUnlockInsId(e.InstId) ?? []; this.Gyv(e, i); this.MOg(e, t); this.zPv(i); this.JPv(t); this.GetItem(14)?.SetUIActive(e.Passed); this.GetItem(18)?.SetUIActive(0 < t.length), (i = this.GetText(8))?.SetChangeColor(e.Passed, i.changeColor); this.yiy(e.Unlocked); this.qyv(e.Unlocked))
+        e && (i = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(e.InstId); t = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetBlessRoleConfigListByUnlockInsId(e.InstId) ?? []; this.PRv(e, i); this.MOg(e, t); this.sFv(i); this.aFv(t); this.GetItem(14)?.SetUIActive(e.Passed); this.GetItem(18)?.SetUIActive(0 < t.length), (i = this.GetText(8))?.SetChangeColor(e.Passed, i.changeColor); this.xTy(e.Unlocked); this.ARv(e.Unlocked))
     }
-    yiy(e)
+    xTy(e)
     {
-        this.piy?.GetRootItem().SetUIActive(!e), e || this.piy?.RefreshUnlockDesc("RoverRogue_StageLockedHint")
+        this.ATy?.GetRootItem().SetUIActive(!e), e || this.ATy?.RefreshUnlockDesc("RoverRogue_StageLockedHint")
     }
-    Gyv(e, t)
+    PRv(e, t)
     {
         var i = Math.min(Math.max((t?.Difficulty ?? 1) - 1, 0), 2);
         i = tierTextColors[i];
-        this.GetText(4)?.SetText(this.Oyv(t?.SortId ?? 0));
+        this.GetText(4)?.SetText(this.DRv(t?.SortId ?? 0));
         this.GetText(4)?.SetColor(i);
-        this.GetText(3)?.SetText("/" + this.Oyv(this.m_i?.GetMaxLevelSortId() ?? 0))
+        this.GetText(3)?.SetText("/" + this.DRv(this.m_i?.GetMaxLevelSortId() ?? 0))
     }
     MOg(e, t)
     {
         var i = this.GetText(8);
-        i && (3 <= t.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_GodUnlock_Triple"; this.ZPv(t[0]); this.ZPv(t[1]); this.ZPv(t[2])) : 2 === t.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_GodUnlock_Double"; this.ZPv(t[0]); this.ZPv(t[1])) : 1 === t.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_GodUnlock_Single"; this.ZPv(t[0])) : i.SetText(""))
+        i && (3 <= t.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_GodUnlock_Triple"; this.hFv(t[0]); this.hFv(t[1]); this.hFv(t[2])) : 2 === t.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_GodUnlock_Double"; this.hFv(t[0]); this.hFv(t[1])) : 1 === t.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoverRogue_GodUnlock_Single"; this.hFv(t[0])) : i.SetText(""))
     }
-    ZPv(e)
+    hFv(e)
     {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.BlessRoleName) ?? ""
     }
-    zPv(e)
+    sFv(e)
     {
-        this.GYv?.RefreshByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), e.LevelName)
+        this.I1v?.RefreshByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), e.LevelName)
     }
-    JPv(e)
+    aFv(e)
     {
-        this.tAv(16, 7, e[0]);
-        this.tAv(12, 13, e[1]);
-        this.tAv(20, 21, e[2])
+        this._Fv(16, 7, e[0]);
+        this._Fv(12, 13, e[1]);
+        this._Fv(20, 21, e[2])
     }
-    tAv(e, t, i)
+    _Fv(e, t, i)
     {
         e = this.GetItem(e);
         i && i.RoleIcon ? (e?.SetUIActive(!0), (t = this.GetTexture(t)) && (t.SetUIActive(!0); this.SetTextureByPath(i.RoleIcon, t))) : e?.SetUIActive(!1)
     }
-    qyv(e)
+    ARv(e)
     {
-        this.hXv?.GetRootItem().SetUIActive(e), e && (e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.Pyv); this.hXv?.RefreshByDifficulty(e?.Difficulty ?? 1));
-        this.iAv()
+        this.Wgy?.GetRootItem().SetUIActive(e), e && (e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.ERv); this.Wgy?.RefreshByDifficulty(e?.Difficulty ?? 1));
+        this.uFv()
     }
-    iAv()
+    uFv()
     {
-        var e = !this.qYv();
-        this.KPv?.SetLock(e, !0), e ? (this.KPv?.SetLocalTextNew("RoverRogue_LootUnlockHint"); this.KPv?.SetImage(""); this.KPv?.SetStars(0, 0)) : (e = 0 < (e = this.m_i?.SelectedLootId ?? 0) ? ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(e) : void 0) ? (this.KPv?.SetLocalTextNew(e.Name); this.KPv?.SetImage(e.Icon); this.nly(e.MaxLevel)) : (this.KPv?.SetLocalTextNew("RoverRogue_DefaultLoot"); this.KPv?.SetImage(""); this.KPv?.SetStars(0, 0));
-        this.Fqv()
+        var e = !this.Q0y();
+        this.iFv?.SetLock(e, !0), e ? (this.iFv?.SetLocalTextNew("RoverRogue_LootUnlockHint"); this.iFv?.SetImage(""); this.iFv?.SetStars(0, 0)) : (e = 0 < (e = this.m_i?.SelectedLootId ?? 0) ? ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(e) : void 0) ? (this.iFv?.SetLocalTextNew(e.Name); this.iFv?.SetImage(e.Icon); this.SBy(e.MaxLevel)) : (this.iFv?.SetLocalTextNew("RoverRogue_DefaultLoot"); this.iFv?.SetImage(""); this.iFv?.SetStars(0, 0));
+        this.P$v()
     }
-    nly(e)
+    SBy(e)
     {
-        this.KPv?.SetStars(ControllerHolder_1.ControllerHolder.RoverlikeController.GetEquippedLootLevel(), e)
+        this.iFv?.SetStars(ControllerHolder_1.ControllerHolder.RoverlikeController.GetEquippedLootLevel(), e)
     }
-    qYv()
+    Q0y()
     {
         return !0 === this.CNe?.IsLootFeatureUnlocked()
     }
-    Fqv()
+    P$v()
     {
-        this.QPv?.SetLock(!1, !0);
-        var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(this.qqv());
-        e?.Element ? (this.QPv?.SetLocalTextNew(e.Element); this.QPv?.SetImage(e.ElementIcon)) : (this.QPv?.SetLocalTextNew("RoverRogue_DefaultElement"); this.QPv?.SetImage(""));
-        this.zoy()
+        this.rFv?.SetLock(!1, !0);
+        var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(this.L$v());
+        e?.Element ? (this.rFv?.SetLocalTextNew(e.Element); this.rFv?.SetImage(e.ElementIcon)) : (this.rFv?.SetLocalTextNew("RoverRogue_DefaultElement"); this.rFv?.SetImage(""));
+        this._by()
     }
-    zoy()
+    _by()
     {
         var e = this.GetItem(19);
-        e && e.SetUIActive(this.Xoy())
+        e && e.SetUIActive(this.hby())
     }
-    lXv()
+    Kgy()
     {
-        return ((ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.Pyv))?.RoverList.length ?? 0) <= 1
+        return ((ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.ERv))?.RoverList.length ?? 0) <= 1
     }
-    qqv()
+    L$v()
     {
         var e;
-        return this.lXv() ? this.lJv() : 0 < (e = this.m_i?.GetSelectedRoleTypeId(this.Pyv) ?? 0) ? e : 0 < (e = ModelManager_1.ModelManager.RoverlikeModel?.GetLastPassRoleTypeId() ?? 0) && ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(e) ? e : ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfigList()[0]?.Id ?? 0
+        return this.Kgy() ? this.Bvy() : 0 < (e = this.m_i?.GetSelectedRoleTypeId(this.ERv) ?? 0) ? e : 0 < (e = ModelManager_1.ModelManager.RoverlikeModel?.GetLastPassRoleTypeId() ?? 0) && ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(e) ? e : ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfigList()[0]?.Id ?? 0
     }
-    lJv()
+    Bvy()
     {
         var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfigList()[0]?.Id ?? 0;
-        t = (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.Pyv)?.RoverList ?? [])[0] ?? 0;
+        t = (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.ERv)?.RoverList ?? [])[0] ?? 0;
         return t <= 0 ? e : t ?? e
     }
-    Oyv(e)
+    DRv(e)
     {
         e = 0 < e ? e : 0;
         return e < 10 ? "0" + String(e) : String(e)
     }
-    Xoy()
+    hby()
     {
         var e = this.m_i?.SelectedLootId ?? 0;
         e = (0 < e ? ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(e) : void 0)?.ApplyRoleType ?? 0;
-        return 0 !== e && e !== this.qqv()
+        return 0 !== e && e !== this.L$v()
     }
-    Yoy(t)
+    lby(t)
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.GetMainRoleId();
-        const i = this.qqv();
+        const i = this.L$v();
         var s = this.m_i?.SelectedLootId ?? 0;
         ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueStartRequest(t.InstId, e, i, !1, s; e =>
         {
-            e ? ModelManager_1.ModelManager.RoverlikeModel.SetCurrentRunRoleTypeId(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "RoverlikeLevelSelectView 前往失败", ["InstId", t.InstId])
+            e ? ModelManager_1.ModelManager.RoverlikeModel.SetCurrentRunRoleTypeId(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, "RoverlikeLevelSelectView 前往失败", ["InstId", t.InstId])
         })
     }
 }

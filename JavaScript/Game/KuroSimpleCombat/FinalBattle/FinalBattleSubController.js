@@ -66,7 +66,7 @@ class FinalBattleSubController extends KscSubControllerBase_1.KscSubControllerBa
     {
         var r, o;
         l = this.GetModel().GetEntity(e.CreatureDataId);
-        l && (r = Protocol_1.Aki.Protocol.RWc.create(), (o = Protocol_1.Aki.Protocol.Gks.create()).X = e.Location.X; o.Y = e.Location.Y; o.Z = e.Location.Z; r.DJc = o; 1 === l.EntityType ? ((o = Protocol_1.Aki.Protocol.xH0.create()).F4n = e.CreatureDataId; r.AH0 = o) : 2 === l.EntityType && ((o = Protocol_1.Aki.Protocol.BH0.create()).F4n = e.CreatureDataId; r.UH0 = o), t[e.CreatureDataId] = r)
+        l && (r = Protocol_1.Aki.Protocol.RWc.create(), (o = Protocol_1.Aki.Protocol.Gks.create()).X = e.Location.X; o.Y = e.Location.Y; o.Z = e.Location.Z; r.DJc = o; 1 === l.EntityType ? ((o = Protocol_1.Aki.Protocol.YH0.create()).F4n = e.CreatureDataId; r.KH0 = o) : 2 === l.EntityType && ((o = Protocol_1.Aki.Protocol.zH0.create()).F4n = e.CreatureDataId; r.QH0 = o), t[e.CreatureDataId] = r)
     }
     SyncPlayerTransform()
     {

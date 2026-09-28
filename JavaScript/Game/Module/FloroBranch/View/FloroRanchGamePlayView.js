@@ -55,7 +55,7 @@ class FloroRanchGamePlayView extends UiViewBase_1.UiViewBase
         this.f3u = void 0;
         this.tM1 = void 0;
         this.Zge = 0;
-        this.$V0 = void 0;
+        this.KV0 = void 0;
         this.Yuu = new Map;
         this.zuu = new Map;
         this.Juu = new Map;
@@ -283,7 +283,7 @@ this.Vzc]]
         i < 0 || s <= i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 79, "ToyItem index is out of range: " + i) : ((s = new FloroRanchUiToyItem_1.FloroRanchUiToyItem).BindClickCallback(() =>
         {
             this.kdu(i)
-        }); t = this.GetItem(22); e = this.GetItem(21); t = LguiUtil_1.LguiUtil.CopyItem(t, e), await s.CreateThenShowByActorAsync(t.GetOwner()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 108, "charsiew : [CreateToyItem] : ---------------", ["point", i]); this.Juu.set(i, s))
+        }); t = this.GetItem(22); e = this.GetItem(21); t = LguiUtil_1.LguiUtil.CopyItem(t, e), await s.CreateThenShowByActorAsync(t.GetOwner()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 109, "charsiew : [CreateToyItem] : ---------------", ["point", i]); this.Juu.set(i, s))
     }
     async BindSpineItem(i)
     {
@@ -414,12 +414,18 @@ this.Vzc]]
         t ? this.C3u(r) : i && this.p3u(r), s ? this.y3u(r) : e && this.S3u(r);
         this.wOu()
     }
+    QpM(i, e)
+    {
+        i.IsPlayingSequence(e) && i.StopSequenceByKey(e)
+    }
     S3u(i = !0)
     {
+        this.QpM(this.f3u, "Start");
         this.f3u.PlayLevelSequenceByName("Close"), i || (this.f3u.EndSequenceLastFrame("Close"); this.d3u?.SetUiActive(!1))
     }
     p3u(i = !0)
     {
+        this.QpM(this.m3u, "Start");
         this.m3u.PlayLevelSequenceByName("Close"), i || (this.m3u.EndSequenceLastFrame("Close"); this.c3u?.SetUiActive(!1))
     }
     y3u(i = !0)
@@ -427,6 +433,7 @@ this.Vzc]]
         var e = this.IOu.SubEntityData;
         e = (this.d3u.RefreshInfoTipByEntity(e); this.IOu.MainEntityData);
         this.iVu(!!e ? FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_SHORT : FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_HIGHER);
+        this.QpM(this.f3u, "Close");
         this.f3u.PlayLevelSequenceByName("Start"), i || this.f3u.EndSequenceLastFrame("Start");
         this.MLt()
     }
@@ -440,6 +447,7 @@ this.Vzc]]
             RemoveCallback: this.zpe,
             CurrencyData: void 0
         });
+        this.QpM(this.m3u, "Close");
         this.m3u.PlayLevelSequenceByName("Start"), i || this.m3u.EndSequenceLastFrame("Start");
         this.MLt()
     }
@@ -485,7 +493,7 @@ this.Vzc]]
     }
     PlayFloroAudio(i)
     {
-        0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), void 0 !== this.$V0 && TimerSystem_1.GameplayTimerSystem.Has(this.$V0) && (TimerSystem_1.GameplayTimerSystem.Remove(this.$V0); this.$V0 = void 0);
+        0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), void 0 !== this.KV0 && TimerSystem_1.GameplayTimerSystem.Has(this.KV0) && (TimerSystem_1.GameplayTimerSystem.Remove(this.KV0); this.KV0 = void 0);
         var e;
         t = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRandomAudioDataByType(i; this.CNe.GetVoiceCharacterType());
         s = t.GetAudioText();
@@ -497,10 +505,10 @@ this.Vzc]]
             {
                 0 === i && this.GetItem(47)?.SetUIActive(!1)
             }
-        }) : this.$V0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        }) : this.KV0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.GetItem(47)?.SetUIActive(!1);
-            this.$V0 = void 0
+            this.KV0 = void 0
         }, FloroRanchDefine_1.FLORO_RANCH_CHAT_PANEL_HIDE_DELAY); 0 === i) && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.RoleEntity) && e.GetUiItemComponent().PlaySkillAnim()
     }
     gXc()

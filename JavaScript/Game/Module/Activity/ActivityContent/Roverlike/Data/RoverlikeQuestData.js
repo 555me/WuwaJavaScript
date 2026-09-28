@@ -10,74 +10,74 @@ class RoverlikeQuestData
     constructor()
     {
         this.ActivityId = 0;
-        this.d9v = new Map
+        this.fny = new Map
     }
     Reset()
     {
         this.ActivityId = 0;
-        this.d9v.clear()
+        this.fny.clear()
     }
     PhraseEx(t, o)
     {
         this.ActivityId = t;
-        this.d9v.clear();
+        this.fny.clear();
         this.UpdateTasks(o.nAu ?? [])
     }
     UpdateTasks(t)
     {
-        for (const o of t) this.d9v.set(o.s5n, o)
+        for (const o of t) this.fny.set(o.s5n, o)
     }
     GetTask(t)
     {
-        return this.d9v.get(t)
+        return this.fny.get(t)
     }
     GetAllTakeableTaskIds()
     {
         var t = [];
-        for (const o of this.d9v.values()) o.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish && t.push(o.s5n);
+        for (const o of this.fny.values()) o.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish && t.push(o.s5n);
         return t
     }
     MarkTaken(t)
     {
-        t = this.d9v.get(t);
+        t = this.fny.get(t);
         t && (t.H6n = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken)
     }
     GetSortedTaskIdList()
     {
-        var t = [...this.d9v.keys()];
+        var t = [...this.fny.keys()];
         return t.sort((t, o) =>
         {
-            var r = this.m9v(t);
-            e = this.m9v(o);
+            var r = this.Cny(t);
+            e = this.Cny(o);
             return r !== e ? r - e : t - o
         }), t
     }
     GetTakenCount()
     {
         let t = 0;
-        for (const o of this.d9v.values()) o.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken && t++;
+        for (const o of this.fny.values()) o.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken && t++;
         return t
     }
     GetTotalCount()
     {
-        return this.d9v.size
+        return this.fny.size
     }
     IsAllTaken()
     {
-        if (this.d9v.size <= 0) return !1;
-        for (const t of this.d9v.values())
+        if (this.fny.size <= 0) return !1;
+        for (const t of this.fny.values())
             if (t.H6n !== Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken) return !1;
         return !0
     }
     HasRedDot()
     {
-        for (const t of this.d9v.values())
+        for (const t of this.fny.values())
             if (t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish) return !0;
         return !1
     }
-    m9v(t)
+    Cny(t)
     {
-        t = this.d9v.get(t)?.H6n;
+        t = this.fny.get(t)?.H6n;
         return t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken ? 2 : 1
     }
 }

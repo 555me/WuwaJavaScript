@@ -9,6 +9,7 @@ TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../Common/TimeUtil");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../Ui/UiManager");
@@ -20,7 +21,7 @@ class FunctionResDownLoadItem extends UiPanelBase_1.UiPanelBase
         this.TDe = void 0;
         this.jF1 = () =>
         {
-            UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
+            ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Download_BanDownloadSystem") : UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
         };
         this.AF1 = () =>
         {

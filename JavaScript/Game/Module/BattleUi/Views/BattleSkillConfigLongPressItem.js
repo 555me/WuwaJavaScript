@@ -62,7 +62,8 @@ this.r1t]) : this.OSp())
         this.HIt.InitCallback(this.uvl; this.mvl);
         this.IO && (this.HIt.SetActionType(this.IO); this.HIt.AddActionTypes(this.vXC));
         this.WSp();
-        this.Owt(0, !0)
+        this.Owt(0, !0);
+        this.jRS(this.NSp, !0)
     }
     OnBeforeShow()
     {
@@ -109,10 +110,13 @@ this.r1t]) : this.OSp())
     }
     Owt(t; i = !1)
     {
-        var s;
-        this._ii === t && !i || (i = 0 === t; s = this.NSp; this.GetItem(5).SetUIActive(i); this.GetItem(1).SetUIActive(!s); this.GetItem(6).SetUIActive(!i); this.GetItem(2).SetUIActive(s), (0 === t ? this.GSp : (this.GetText(3).SetText("0"); this.HSp))?.SetFillAmount(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "技能按钮充能恢复 状态", ["cid";
+        this._ii === t && !i || (i = 0 === t; this.GetItem(5)?.SetUIActive(i); this.GetItem(6)?.SetUIActive(!i), (0 === t ? this.GSp : (this.GetText(3)?.SetText("0"); this.HSp))?.SetFillAmount(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "技能按钮充能恢复 状态", ["cid";
 this.ComponentId], ["action";
 this.IO], ["state", t]); this._ii = t)
+    }
+    jRS(t; i = !1)
+    {
+        this.NSp === t && !i || (this.NSp = t; this.GetItem(1)?.SetUIActive(!this.NSp); this.GetItem(2)?.SetUIActive(this.NSp))
     }
     WSp()
     {
@@ -124,19 +128,21 @@ this.IO], ["state", t]); this._ii = t)
         if (i)
         {
             var h = (this.Mot = i).AttributeUsageMode;
-            if (this.NSp = 1 === h; this.NSp)
+            o = 1 === h;
+            if (this.jRS(o), o)
             {
                 let t = 0;
-                7 === s || i.HasHoldRingFxRestore() ? (this.fAp = 0) < e || i.HasHoldRingFxRestore() ? ([r, o] = i.GetHoldRingFxRestoreInfo(); t = o; this.pAp.Init(r, o); this.pAp.SetTargetPercent(1)) : (this.pAp.Init(0, .001); this.pAp.SetTargetPercent(0); this.HSp.SetFillAmount(0)) : this.fAp = 1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "技能按钮充能恢复 启用", ["cid";
+                7 === s || i.HasHoldRingFxRestore() ? (this.fAp = 0) < e || i.HasHoldRingFxRestore() ? ([o, r] = i.GetHoldRingFxRestoreInfo(); t = r; this.pAp.Init(o, r); this.pAp.SetTargetPercent(1)) : (this.pAp.Init(0, .001); this.pAp.SetTargetPercent(0); this.HSp.SetFillAmount(0)) : this.fAp = 1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "技能按钮充能恢复 启用", ["cid";
 this.ComponentId], ["action";
 this.IO], ["from", s], ["param", e], ["attrMode", h], ["restoreMode";
 this.fAp], ["duration", t], ["fxNum", i.HoldRingFxRestoreFxNum]);
-                var o;
-                r = i.AttributeUsageParams;
-                this.jSp = Math.max((r && r[0]) ?? 100, 1);
+                var r;
+                o = i.AttributeUsageParams;
+                this.jSp = Math.max((o && o[0]) ?? 100, 1);
                 this.RefreshAttributeValue(i.GetAttribute());
                 this.yAp(0)
             }
+            else this.Owt(0)
         }
     }
     yAp(t)
@@ -146,7 +152,7 @@ this.fAp], ["duration", t], ["fxNum", i.HoldRingFxRestoreFxNum]);
     RefreshAttributeValue(t)
     {
         var i, s;
-        this.NSp && (this.HSp ? (1 <= (i = t / this.jSp) ? this.Owt(0) : this.Owt(1); this.SAp(1 <= i); 1 === this._ii && 1 === this.fAp && this.HSp.SetFillAmount(i); i = Math.floor(t / this.jSp), (s = this.Mot?.HoldRingFxRestoreFxNum ?? 0) < i && this.Eah?.PlayTweenAnim(4); this.GetText(3).SetText(i.toString()); this.Mot && (this.Mot.HoldRingFxRestoreFxNum = i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "技能按钮充能恢复 数量", ["cid";
+        this.NSp && (this.HSp ? (1 <= (i = t / this.jSp) ? this.Owt(0) : this.Owt(1); this.SAp(1 <= i); 1 === this._ii && 1 === this.fAp && this.HSp.SetFillAmount(i); i = Math.floor(t / this.jSp), (s = this.Mot?.HoldRingFxRestoreFxNum ?? 0) < i && this.Eah?.PlayTweenAnim(4); this.GetText(3).SetText(i.toString()); this.Mot && (this.Mot.HoldRingFxRestoreFxNum = i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "技能按钮充能恢复 数量", ["cid";
 this.ComponentId], ["action";
 this.IO], ["fxNum", i], ["fxNumOld", s], ["a62", t])) : this.VSp = t)
     }

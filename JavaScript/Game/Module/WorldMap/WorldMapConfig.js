@@ -76,6 +76,22 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase
     {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig(e)
     }
+    GetBoxAreaList(e)
+    {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig(1 === e ? "OutBoxAreaList" : "BoxAreaList")
+    }
+    IsOutBoxArea(e)
+    {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("OutBoxAreaList")?.includes(e) ?? !1
+    }
+    IsBoxArea(e)
+    {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("BoxAreaList")?.includes(e) ?? !1
+    }
+    IsOtherBoxArea(e)
+    {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("OtherBoxAreaList")?.includes(e) ?? !1
+    }
     GetCustomMarks()
     {
         return CustomMarkAll_1.configCustomMarkAll.GetConfigList()

@@ -55,6 +55,7 @@ class InputSettingsManager
         this.RefreshCombinationActionKeys();
         this.RefreshCombinationAxisKeys();
         this.j_f();
+        this.RebuildCurrentCombinationRuntimeMappings();
         this.ConvertInputActionSort();
         this.psh();
         this.vsh()
@@ -96,82 +97,193 @@ class InputSettingsManager
     {
         Platform_1.Platform.IsPcPlatform() && (UE.KuroStaticLibrary.UnBindDeviceLangChangeDelegate(), (0, puerts_1.releaseManualReleaseDelegate)(InputSettingsManager.vZa))
     }
-    static yZa(t, i, n)
+    static yZa(t, i, e)
     {
-        if ("Default" === t && "French" === i) return this.fZa.get(n) || n;
-        if ("French" === t && "Default" === i) return this.pZa.get(n) || n;
-        let e = n;
-        return "Default" !== t && (t = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(t); e = t.GetOtherToNormalPcKeysMap(n)), "Default" !== i && (t = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(i); e = t.GetNormalToOtherPcKeysMap(e)), e
+        if ("Default" === t && "French" === i) return this.fZa.get(e) || e;
+        if ("French" === t && "Default" === i) return this.pZa.get(e) || e;
+        let n = e;
+        return "Default" !== t && (t = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(t); n = t.GetOtherToNormalPcKeysMap(e)), "Default" !== i && (t = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(i); n = t.GetNormalToOtherPcKeysMap(n)), n
     }
-    static EZa(i, n, t)
+    static EZa(i, e)
     {
-        for (const g of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig())
+        for (const o of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig())
         {
-            var e = g.ActionName;
-            a = this.GetActionBinding(e);
-            if (a)
-                if (t && !this.V$C.has(e)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在Action, 不进行键位切换", ["ActionName", e]);
-                else
-                    for (var [s, r] of a.GetCopyKeyNameListToBindingTypeMap())
-                    {
-                        var o = [];
-                        let t = !1;
-                        for (const p of r) InputSettings_1.InputSettings.GetKey(p)?.IsKeyboardKey ? (t = !0, o.push(this.yZa(i, n, p))) : o.push(p);
-                        t && InputSettingsManager.SetActionKeysByBindingType(e, o, s)
-                    }
+            var n = o.ActionName;
+            t = this.GetActionBinding(n);
+            if (t)
+                for (var [a, s] of t.GetCopyKeyNameListToBindingTypeMap())
+                {
+                    var r = [];
+                    let t = !1;
+                    for (const g of s) InputSettings_1.InputSettings.GetKey(g)?.IsKeyboardKey ? (t = !0, r.push(this.yZa(i, e, g))) : r.push(g);
+                    t && InputSettingsManager.SetActionKeysByBindingType(n, r, a)
+                }
         }
     }
-    static IZa(i, n, t)
+    static IZa(i, e)
     {
-        for (const u of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllAxisMappingConfig())
+        for (const p of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllAxisMappingConfig())
         {
-            var e = u.AxisName;
-            a = this.GetAxisBinding(e);
-            if (a)
-                if (t && !this.H$C.has(e)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在Axis, 不进行键位切换", ["AxisName", e]);
-                else
-                    for (var [s, r] of a.GetCopyKeyNameListToBindingTypeMap())
-                    {
-                        var o, g;
-                        p = new Map;
-                        let t = !1;
-                        for ([o, g] of r) InputSettings_1.InputSettings.GetKey(o)?.IsKeyboardKey ? (t = !0, p.set(this.yZa(i, n, o), g)) : p.set(o, g);
-                        t && InputSettingsManager.SetAxisKeys(e, p, s)
-                    }
+            var n = p.AxisName;
+            t = this.GetAxisBinding(n);
+            if (t)
+                for (var [a, s] of t.GetCopyKeyNameListToBindingTypeMap())
+                {
+                    var r, o;
+                    g = new Map;
+                    let t = !1;
+                    for ([r, o] of s) InputSettings_1.InputSettings.GetKey(r)?.IsKeyboardKey ? (t = !0, g.set(this.yZa(i, e, r), o)) : g.set(r, o);
+                    t && InputSettingsManager.SetAxisKeys(n, g, a)
+                }
         }
     }
-    static QXm(t, i, n)
+    static QXm(t, i)
     {
         var e = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllCombinationActionConfig();
         if (e)
-            for (const _ of e)
+            for (const c of e)
             {
-                var a = _.ActionName;
-                s = this.GetCombinationActionBindingByActionName(a);
-                if (s)
-                    if (n && !this.j$C.has(a)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在组合Action, 不进行键位切换", ["ActionName", a]);
-                    else
-                        for (var [r, o] of s.GetCopyKeyMapToBindingTypeMap())
-                            for (var [g, p] of o)
-                            {
-                                var u = InputSettings_1.InputSettings.GetKey(g);
-                                c = InputSettings_1.InputSettings.GetKey(p);
-                                (u?.IsKeyboardKey || c?.IsKeyboardKey) && (u = this.yZa(t, i, g); c = this.yZa(t, i, p); u === g && c === p || (InputSettingsManager.RemoveCombinationActionKeyMap(a, g, p, r), InputSettingsManager.AddCombinationActionKeyMap(a, u, c, r)))
-                            }
+                var n = c.ActionName;
+                a = this.GetCombinationActionBindingByActionName(n);
+                if (a)
+                    for (var [s, r] of a.GetCopyKeyMapToBindingTypeMap())
+                        for (var [o, g] of r)
+                        {
+                            var p = InputSettings_1.InputSettings.GetKey(o);
+                            u = InputSettings_1.InputSettings.GetKey(g);
+                            (p?.IsKeyboardKey || u?.IsKeyboardKey) && (p = this.yZa(t, i, o); u = this.yZa(t, i, g); p === o && u === g || (InputSettingsManager.RemoveCombinationActionKeyMap(n, o, g, s), InputSettingsManager.AddCombinationActionKeyMap(n, p, u, s)))
+                        }
             }
     }
-    static ChangeActionAndAxisPcKeys(t; i = !1)
+    static ChangeActionAndAxisPcKeys(t)
     {
-        var n;
-        this.frh !== t && (n = this.frh, Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "识别到键盘设备切换", ["上次键盘设备语种", n], ["当前键盘设备语种", t]), ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.AddAllowChangeKeyReason("OnDeviceLangChange"); this.frh = t; this.EZa(n, t, i); this.IZa(n, t, i); this.QXm(n, t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeviceLangChange), ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.RemoveAllowChangeKeyReason("OnDeviceLangChange"), Net_1.Net.IsServerConnected()) && ControllerHolder_1.ControllerHolder.InputSettingsController?.InputSettingUpdateRequest(!1)
+        var i;
+        this.frh !== t && (i = this.frh, Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "识别到键盘设备切换", ["上次键盘设备语种", i], ["当前键盘设备语种", t]), ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.AddAllowChangeKeyReason("OnDeviceLangChange"); this.frh = t; this.EZa(i, t); this.IZa(i, t); this.QXm(i, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeviceLangChange), ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.RemoveAllowChangeKeyReason("OnDeviceLangChange"), Net_1.Net.IsServerConnected()) && ControllerHolder_1.ControllerHolder.InputSettingsController?.InputSettingUpdateRequest()
     }
-    static ResetDefaultInputKey()
+    static ConvertAppliedServerKeyboardOverrides(t, i)
     {
-        this.ClearAllKeys();
+        if (!Platform_1.Platform.IsPcPlatform() || t === i) return this.DeviceLang = i, !1;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "服务端存储的键盘布局与本地布局不一致，转换服务端键盘覆盖项", ["服务端存储布局", t], ["本地布局", i]), ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.AddAllowChangeKeyReason("OnDeviceLangChange");
+        try
+        {
+            this.KfM(t, i);
+            this.QfM(t, i);
+            this.XfM(t, i);
+            this.YfM(t, i)
+        }
+        finally
+        {
+            this.DeviceLang = i, ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.RemoveAllowChangeKeyReason("OnDeviceLangChange")
+        }
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeviceLangChange), !0
+    }
+    static zfM(t, i, e)
+    {
+        return InputSettings_1.InputSettings.GetKey(e)?.IsKeyboardKey ? this.yZa(t, i, e) : e
+    }
+    static KfM(i, e)
+    {
+        for (var [t, n] of this.JfM)
+        {
+            var a = this.GetActionBinding(t);
+            if (a)
+                for (const g of n)
+                {
+                    var s = [];
+                    r = (a.GetPcKeyNameListByBindingType(s, g), []);
+                    let t = !1;
+                    for (const p of s)
+                    {
+                        var o = this.zfM(i, e, p);
+                        o !== p && (t = !0), r.push(o)
+                    }
+                    t && a.SetKeyboardKeys(r, g)
+                }
+        }
+    }
+    static QfM(i, e)
+    {
+        for (var [t, n] of this.ZfM)
+        {
+            var a = this.GetAxisBinding(t);
+            if (a)
+                for (const u of n)
+                {
+                    var s, r;
+                    o = new Map;
+                    g = (a.GetPcKeyScaleMap(o, u), new Map);
+                    let t = !1;
+                    for ([s, r] of o)
+                    {
+                        var p = this.zfM(i, e, s);
+                        p !== s && (t = !0), g.set(p, r)
+                    }
+                    t && a.SetKeyboardKeys(g, u)
+                }
+        }
+    }
+    static XfM(i, e)
+    {
+        for (var [t, n] of this.eCM)
+        {
+            var a = this.GetCombinationActionBindingByActionName(t);
+            if (a)
+                for (const c of n)
+                {
+                    var s, r;
+                    o = new Map;
+                    g = (a.GetPcKeyNameMap(o, c), new Map);
+                    let t = !1;
+                    for ([s, r] of o)
+                    {
+                        var p = this.zfM(i, e, s);
+                        u = this.zfM(i, e, r);
+                        p === s && u === r || (t = !0), g.set(p, u)
+                    }
+                    t && a.ReplaceKeyboardKeyMap(c, g)
+                }
+        }
+    }
+    static YfM(i, e)
+    {
+        for (var [t, n] of this.tCM)
+        {
+            var a = this.GetCombinationAxisBindingByAxisName(t);
+            if (a)
+                for (const c of n)
+                {
+                    var s, r;
+                    o = new Map;
+                    g = (a.GetPcKeyNameMap(o, c), new Map);
+                    let t = !1;
+                    for ([s, r] of o)
+                    {
+                        var p = this.zfM(i, e, r);
+                        u = this.zfM(i, e, s);
+                        p === r && u === s || (t = !0), g.set(u, p)
+                    }
+                    t && a.ReplaceKeyboardKeyMap(c, g)
+                }
+        }
+    }
+    static RebuildDefaultInputSnapshot()
+    {
+        this.iCM(), InputSettings_1.InputSettings.ClearCombinationActionMappings(), InputSettings_1.InputSettings.ClearCombinationAxisMappings();
         this.RefreshAllActionKeys();
         this.RefreshAllAxisKeys();
         this.RefreshCombinationActionKeys();
-        this.RefreshCombinationAxisKeys(), InputSettings_1.InputSettings.SaveKeyMappings()
+        this.RefreshCombinationAxisKeys();
+        this.j_f();
+        this.SwitchKeysByBindingType(this.CurrentBindingType)
+    }
+    static iCM()
+    {
+        this.qEe?.ResetAllActionBindingStates();
+        this.GEe?.ResetAllAxisBindingStates()
+    }
+    static ResetDefaultInputKey()
+    {
+        this.RebuildDefaultInputSnapshot(), InputSettings_1.InputSettings.SaveKeyMappings()
     }
     static ClearAllKeys()
     {
@@ -189,13 +301,13 @@ class InputSettingsManager
             this.Ksh(t, i, i.ExclusiveType)
         }
     }
-    static Ksh(t, i, n)
+    static Ksh(t, i, e)
     {
-        let e = [];
-        e = InputSettingsManager.CheckUseFrenchKeyboard ? i.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetActionPcKeys(i);
+        let n = [];
+        n = InputSettingsManager.CheckUseFrenchKeyboard ? i.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetActionPcKeys(i);
         i = i.GamepadKeys;
-        i = e.concat(i);
-        InputSettingsManager.SetActionKeysByBindingType(t, i, n)
+        i = n.concat(i);
+        InputSettingsManager.SetActionKeysByBindingType(t, i, e)
     }
     static RefreshAllAxisKeys()
     {
@@ -205,32 +317,32 @@ class InputSettingsManager
             this.$sh(t, i, i.ExclusiveType)
         }
     }
-    static $sh(t, i, n)
+    static $sh(t, i, e)
     {
-        let e = new Map;
-        e = InputSettingsManager.CheckUseFrenchKeyboard ? i.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetAxisPcKeys(i);
+        let n = new Map;
+        n = InputSettingsManager.CheckUseFrenchKeyboard ? i.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetAxisPcKeys(i);
         var a, s, r, o;
         i = i.GamepadKeys;
         g = new Map;
-        for ([a, s] of e) g.set(a, s);
+        for ([a, s] of n) g.set(a, s);
         for ([r, o] of i) g.set(r, o);
-        InputSettingsManager.SetAxisKeys(t, g, n)
+        InputSettingsManager.SetAxisKeys(t, g, e)
     }
     static ResetActionKeyByName(t, i)
     {
-        var n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(t);
-        n ? this.Ksh(t, n, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "Action按键配置不存在", ["ActionName", t])
+        var e = ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(t);
+        e ? this.Ksh(t, e, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "Action按键配置不存在", ["ActionName", t])
     }
     static ResetAxisKeyByName(t, i)
     {
-        var n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAxisMappingConfigByAxisName(t);
-        n ? this.$sh(t, n, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "Axis按键配置不存在", ["AxisName", t])
+        var e = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAxisMappingConfigByAxisName(t);
+        e ? this.$sh(t, e, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "Axis按键配置不存在", ["AxisName", t])
     }
-    static ResetCombinationActionKeyByName(t, i, n)
+    static ResetCombinationActionKeyByName(t, i, e)
     {
-        var e, a, s, r;
-        for ([e, a] of [...this.kEe.get(t) ?? []]) this.RemoveCombinationActionKeyMap(t, e, a, n);
-        InputSettingsManager.IsOriginalCombinationActionName(t, i) && ((i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t)) ? (s = this.Spm.get(1); r = this.Spm.get(2), InputSettingsManager.KXm(i, s, r, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "组合Action按键配置不存在", ["ActionName", t]))
+        var n, a, s, r;
+        for ([n, a] of [...this.kEe.get(t) ?? []]) this.RemoveCombinationActionKeyMap(t, n, a, e);
+        InputSettingsManager.IsOriginalCombinationActionName(t, i) && ((i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t)) ? (s = this.Spm.get(1); r = this.Spm.get(2), InputSettingsManager.KXm(i, s, r, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "组合Action按键配置不存在", ["ActionName", t]))
     }
     static GetBindTypeByExclusiveType(t)
     {
@@ -238,8 +350,8 @@ class InputSettingsManager
     }
     static GetExclusiveTypeByBindingType(t)
     {
-        for (var [i, n] of this.$_f)
-            if (n === t) return i;
+        for (var [i, e] of this.$_f)
+            if (e === t) return i;
         return 0
     }
     static GetActionBinding(t)
@@ -259,8 +371,8 @@ class InputSettingsManager
         var i = t.GetCurrentPlatformKey();
         if (i)
         {
-            var n = i.GetKeyIconPath();
-            if (!StringUtils_1.StringUtils.IsEmpty(n)) return n;
+            var e = i.GetKeyIconPath();
+            if (!StringUtils_1.StringUtils.IsEmpty(e)) return e;
             Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "此按键配置了空的图标路径", ["KeyName";
 i.GetKeyName()])
         }
@@ -271,21 +383,21 @@ t.GetActionName()], ["KeyName", void 0])
     {
         return this.qEe.GetActionBindingByActionMappingType(t)
     }
-    static SetActionKeysByBindingType(t, i, n)
+    static SetActionKeysByBindingType(t, i, e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "设置Action按键", ["actionName", t]);
-        this.qEe.SetKeys(t, i, n)
+        this.qEe.SetKeys(t, i, e)
     }
     static SetActionKeys(t, i)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "设置Action按键", ["actionName", t]);
-        var n = this.qEe.GetActionBinding(t);
-        n ? this.qEe.SetKeys(t, i, n.CurrentBindingType) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Action按键时，找不到对应Action", ["actionName", t])
+        var e = this.qEe.GetActionBinding(t);
+        e ? this.qEe.SetKeys(t, i, e.CurrentBindingType) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Action按键时，找不到对应Action", ["actionName", t])
     }
-    static RefreshActionKeys(t, i, n)
+    static RefreshActionKeys(t, i, e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "刷新Action按键", ["actionName", t]);
-        this.qEe.RefreshKeysByActionMappings(t, i, n)
+        this.qEe.RefreshKeysByActionMappings(t, i, e)
     }
     static GetAxisBinding(t)
     {
@@ -304,8 +416,8 @@ t.GetActionName()], ["KeyName", void 0])
         var i = t.GetCurrentPlatformKey();
         if (i)
         {
-            var n = i.GetKeyIconPath();
-            if (!StringUtils_1.StringUtils.IsEmpty(n)) return n;
+            var e = i.GetKeyIconPath();
+            if (!StringUtils_1.StringUtils.IsEmpty(e)) return e;
             Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "此按键配置了空的图标路径", ["KeyName", i.KeyName])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "Axis找不到对应按键", ["AxisName";
@@ -313,25 +425,25 @@ t.GetAxisName()], ["KeyName", void 0])
     }
     static ContainAxisKeyByType(t, i)
     {
-        for (const n of this.GEe.GetAxisBindingByAxisMappingType(t))
-            if (n.HasKey(i)) return {
+        for (const e of this.GEe.GetAxisBindingByAxisMappingType(t))
+            if (e.HasKey(i)) return {
                 IsContain: !0,
-                ContainAxisBinding: n
+                ContainAxisBinding: e
             };
         return {
             IsContain: !1,
             ContainAxisBinding: void 0
         }
     }
-    static SetAxisKeys(t, i, n)
+    static SetAxisKeys(t, i, e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "设置Axis按键", ["axisName", t]);
-        this.GEe.SetKeys(t, i, n)
+        this.GEe.SetKeys(t, i, e)
     }
-    static RefreshAxisKeys(t, i, n)
+    static RefreshAxisKeys(t, i, e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "刷新Axis按键", ["axisName", t]);
-        this.GEe.RefreshKeys(t, i, n)
+        this.GEe.RefreshKeys(t, i, e)
     }
     static RefreshCombinationActionKeys()
     {
@@ -347,76 +459,76 @@ t.GetAxisName()], ["KeyName", void 0])
         if (t)
         {
             this.JvC.clear();
-            for (const e of t) this.JvC.add(e.ActionName);
+            for (const n of t) this.JvC.add(n.ActionName);
             var i = new Set;
-            n = new Set;
-            for (const a of t) InputSettingsManager.KXm(a, i, n, a.ExclusiveType);
+            e = new Set;
+            for (const a of t) InputSettingsManager.KXm(a, i, e, a.ExclusiveType);
             this.Spm.set(1, i);
-            this.Spm.set(2, n)
+            this.Spm.set(2, e)
         }
     }
-    static KXm(t, i, n, e)
+    static KXm(t, i, e, n)
     {
         var a, s, r, o;
         g = t.ActionName;
         let p = new Map;
-        for ([a, s] of p = InputSettingsManager.CheckUseFrenchKeyboard ? t.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetCombinationActionPcKeys(t)) this.AddCombinationActionKeyMap(g, a, s, e)?.SetKeyboardVersionMap(t.KeyboardVersionMap), i.add(g);
-        for ([r, o] of t.GamepadKeys) this.AddCombinationActionKeyMap(g, r, o, e)?.SetGamepadVersionMap(t.GamepadVersionMap), n.add(g)
+        for ([a, s] of p = InputSettingsManager.CheckUseFrenchKeyboard ? t.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetCombinationActionPcKeys(t)) this.AddCombinationActionKeyMap(g, a, s, n)?.SetKeyboardVersionMap(t.KeyboardVersionMap), i.add(g);
+        for ([r, o] of t.GamepadKeys) this.AddCombinationActionKeyMap(g, r, o, n)?.SetGamepadVersionMap(t.GamepadVersionMap), e.add(g)
     }
-    static SetCombinationActionKeyboardKeys(t, i, n)
+    static SetCombinationActionKeyboardKeys(t, i, e)
     {
-        var e = this.GetCombinationActionBindingByActionName(t);
-        if (e)
+        var n = this.GetCombinationActionBindingByActionName(t);
+        if (n)
         {
             var a, s, r, o;
             g = new Map;
-            e.GetPcKeyNameMap(g, n);
-            for ([a, s] of g) InputSettingsManager.RemoveCombinationActionKeyMap(t, a, s, n);
-            for ([r, o] of i) InputSettingsManager.AddCombinationActionKeyMap(t, r, o, n);
-            return e
+            n.GetPcKeyNameMap(g, e);
+            for ([a, s] of g) InputSettingsManager.RemoveCombinationActionKeyMap(t, a, s, e);
+            for ([r, o] of i) InputSettingsManager.AddCombinationActionKeyMap(t, r, o, e);
+            return n
         }
     }
-    static SetOrAddCombinationActionKeyboardKeys(t, i, n)
+    static SetOrAddCombinationActionKeyboardKeys(t, i, e)
     {
-        var e, a;
+        var n, a;
         s = this.GetCombinationActionBindingByActionName(t);
         if (s)
         {
             var r, o;
             g = new Map;
-            s.GetPcKeyNameMap(g, n);
-            for ([r, o] of g) InputSettingsManager.RemoveCombinationActionKeyMap(t, r, o, n)
+            s.GetPcKeyNameMap(g, e);
+            for ([r, o] of g) InputSettingsManager.RemoveCombinationActionKeyMap(t, r, o, e)
         }
-        for ([e, a] of i) InputSettingsManager.AddCombinationActionKeyMap(t, e, a, n);
+        for ([n, a] of i) InputSettingsManager.AddCombinationActionKeyMap(t, n, a, e);
         return s
     }
-    static SetCombinationActionGamepadKeys(t, i, n)
+    static SetCombinationActionGamepadKeys(t, i, e)
     {
-        var e = this.GetCombinationActionBindingByActionName(t);
-        if (e)
+        var n = this.GetCombinationActionBindingByActionName(t);
+        if (n)
         {
             var a, s;
             r = new Map;
-            e.GetGamepadKeyNameMapByBindingType(r, n);
-            for ([a, s] of r) InputSettingsManager.RemoveCombinationActionKeyMap(t, a, s, n);
+            n.GetGamepadKeyNameMapByBindingType(r, e);
+            for ([a, s] of r) InputSettingsManager.RemoveCombinationActionKeyMap(t, a, s, e);
             if (0 < i.size)
-                for (var [o, g] of i) InputSettingsManager.AddCombinationActionKeyMap(t, o, g, n);
-            else InputSettingsManager.AddCombinationActionKeyMapEmptyData(t, n);
-            return e
+                for (var [o, g] of i) InputSettingsManager.AddCombinationActionKeyMap(t, o, g, e);
+            else InputSettingsManager.AddCombinationActionKeyMapEmptyData(t, e);
+            return n
         }
     }
-    static SetOrAddCombinationActionGamepadKeys(t, i, n)
+    static SetOrAddCombinationActionGamepadKeys(t, i, e)
     {
-        var e, a;
+        var n, a;
         s = this.GetCombinationActionBindingByActionName(t);
         if (s)
         {
             var r, o;
             g = new Map;
-            s.GetGamepadKeyNameMapByBindingType(g, n);
-            for ([r, o] of g) InputSettingsManager.RemoveCombinationActionKeyMap(t, r, o, n)
+            s.GetGamepadKeyNameMapByBindingType(g, e);
+            for ([r, o] of g) InputSettingsManager.RemoveCombinationActionKeyMap(t, r, o, e)
         }
-        for ([e, a] of i) InputSettingsManager.AddCombinationActionKeyMap(t, e, a, n);
+        for ([n, a] of i) InputSettingsManager.AddCombinationActionKeyMap(t, n, a, e);
         return s
     }
     static ConvertInputActionSort()
@@ -444,51 +556,105 @@ t.GetAxisName()], ["KeyName", void 0])
     }
     static ClearCombinationActionKeyMap()
     {
-        var t, i;
-        for ([t, i] of new Map(this.kEe))
-        {
-            var n = this.GetCombinationActionBindingByActionName(t);
-            if (n)
-                for (const e of i) InputSettingsManager.RemoveCombinationActionKeyMap(t, e[0], e[1], n.CurrentBindingType)
-        }
         this.NEe?.Clear();
-        this.kEe.clear()
+        this.kEe.clear(), InputSettings_1.InputSettings.ClearCombinationActionMappings();
+        this.Ykn()
     }
-    static AddCombinationActionKeyMap(t, i, n, e)
+    static ReplaceCombinationActionDeviceKeyMap(t, i, e, n)
     {
-        var a = this.FEe(t, i, n, e);
-        e = this.kEe.get(t);
-        s = [i, n];
-        if (e)
+        var a = this.TryGetCombinationActionBinding(t);
+        a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "整体替换组合Action按键", ["ActionName", t], ["InputControllerType", i], ["bindingType", e], ["keyMap", n]); 2 === i ? a.ReplaceGamepadKeyMap(e, n) : a.ReplaceKeyboardKeyMap(e, n); this.Ykn())
+    }
+    static ReplaceCombinationAxisDeviceKeyMap(t, i, e, n)
+    {
+        var a = this.GetCombinationAxisBindingByAxisName(t);
+        a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "整体替换组合Axis按键", ["AxisName", t], ["InputControllerType", i], ["bindingType", e], ["keyMap", n]); 2 === i ? a.ReplaceGamepadKeyMap(e, n) : a.ReplaceKeyboardKeyMap(e, n))
+    }
+    static RebuildCurrentCombinationRuntimeMappings()
+    {
+        var t = this.rCM();
+        i = this.oCM();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "组合键运行时按键映射重建完成", ["BindingType";
+this.CurrentBindingType], ["CombinationActionKeyPairCount", t], ["CombinationAxisKeyPairCount", i])
+    }
+    static rCM()
+    {
+        InputSettings_1.InputSettings.ClearCombinationActionMappings();
+        this.NEe.ClearKeyNameIndex();
+        this.kEe.clear();
+        let t = 0;
+        for (const r of this.NEe.GetCombinationActionBindingMap().values())
         {
-            for (var [r, o] of e)
-                if (r === i && o === n) return a;
-            e.push(s)
+            var i = r.GetActionName();
+            if (i)
+            {
+                var e, n;
+                a = new Map;
+                s = (r.GetKeyMapByBindingType(a; this.CurrentBindingType), []);
+                for ([e, n] of a) this.NEe.AddKeyNameIndex(r, e, n), InputSettings_1.InputSettings.NewInputCombinationActionKey(i, e, n), s.push([e, n]);
+                0 < s.length && this.kEe.set(i, s), t += s.length
+            }
+        }
+        return this.Ykn(), t
+    }
+    static oCM()
+    {
+        InputSettings_1.InputSettings.ClearCombinationAxisMappings();
+        this.OEe.ClearKeyNameIndex();
+        let t = 0;
+        for (const r of this.OEe.GetCombinationAxisBindingMap().values())
+        {
+            var i = r.GetAxisName();
+            if (i)
+            {
+                var e, n;
+                a = new Map;
+                r.GetKeyMap(a; this.CurrentBindingType);
+                for ([e, n] of a)
+                {
+                    var s = r.GetSourceAxisValueByBindingType(e; this.CurrentBindingType);
+                    void 0 !== s && Number.isFinite(s) ? (this.OEe.AddKeyNameIndex(r, e, n), InputSettings_1.InputSettings.NewInputCombinationAxisKey(i, n, e, s), t++) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "重建组合Axis运行时映射时，副键找不到有效的轴输入值", ["AxisName", i], ["secondaryKeyName", e], ["bindingType";
+this.CurrentBindingType])
+                }
+            }
+        }
+        return t
+    }
+    static AddCombinationActionKeyMap(t, i, e, n)
+    {
+        var a = this.FEe(t, i, e, n);
+        n = this.kEe.get(t);
+        s = [i, e];
+        if (n)
+        {
+            for (var [r, o] of n)
+                if (r === i && o === e) return a;
+            n.push(s)
         }
         else this.kEe.set(t, [s]);
         return this.Ykn(), a
     }
     static AddCombinationActionKeyMapEmptyData(t, i)
     {
-        var n = this.TryGetCombinationActionBinding(t);
-        n && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "添加组合键按键空数据", ["ActionName", t], ["bindingType", i]), n.AddKeyEmptyData(i); this.Ykn())
+        var e = this.TryGetCombinationActionBinding(t);
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "添加组合键按键空数据", ["ActionName", t], ["bindingType", i]), e.AddKeyEmptyData(i); this.Ykn())
     }
-    static FEe(t, i, n, e)
+    static FEe(t, i, e, n)
     {
         t = this.TryGetCombinationActionBinding(t);
         if (t) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "添加组合键按键", ["ActionName";
-t.GetActionName()], ["mainKeyName", i], ["secondaryKeyName", n], ["bindingType", e]);
-        this.NEe?.AddKey(t, i, n, e), InputSettings_1.InputSettings.NewInputCombinationActionKey(t.GetActionName(), i, n), t
+t.GetActionName()], ["mainKeyName", i], ["secondaryKeyName", e], ["bindingType", n]);
+        this.NEe?.AddKey(t, i, e, n), InputSettings_1.InputSettings.NewInputCombinationActionKey(t.GetActionName(), i, e), t
     }
     static TryGetCombinationActionBinding(t)
     {
         let i = this.GetCombinationActionBindingByActionName(t);
-        var n, e;
-        return i || (n = this.JvC.has(t); e = this.I2g.has(t), (i = this.NEe.NewCombinationActionBinding(t, 0, n || !e)).InitializeBindingType(InputSettingsManager.CurrentBindingType)), i
+        var e, n;
+        return i || (e = this.JvC.has(t); n = this.I2g.has(t), (i = this.NEe.NewCombinationActionBinding(t, 0, e || !n)).InitializeBindingType(InputSettingsManager.CurrentBindingType)), i
     }
-    static RemoveCombinationActionKeyMap(t, i, n, e)
+    static RemoveCombinationActionKeyMap(t, i, e, n)
     {
-        this.VEe(t, i, n, e);
+        this.VEe(t, i, e, n);
         var a = this.kEe.get(t);
         if (a)
         {
@@ -496,7 +662,7 @@ t.GetActionName()], ["mainKeyName", i], ["secondaryKeyName", n], ["bindingType",
             for (let t = 0; t < a.length; t++)
             {
                 var r = a[t];
-                r[0] === i && r[1] === n && s.push(t)
+                r[0] === i && r[1] === e && s.push(t)
             }
             for (const o of s) a.splice(o, 1);
             a.length <= 0 && this.kEe.delete(t)
@@ -504,110 +670,106 @@ t.GetActionName()], ["mainKeyName", i], ["secondaryKeyName", n], ["bindingType",
         else this.kEe.delete(t);
         this.Ykn()
     }
-    static VEe(t, i, n, e)
+    static VEe(t, i, e, n)
     {
         t = this.GetCombinationActionBindingByActionName(t);
         t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "删除组合键按键", ["ActionName";
-t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", n], ["bindingType", e]); this.NEe?.RemoveKey(t, i, n, e), InputSettings_1.InputSettings.RemoveCombinationActionMapping(t.GetActionName(), i, n))
+t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", e], ["bindingType", n]); this.NEe?.RemoveKey(t, i, e, n), InputSettings_1.InputSettings.RemoveCombinationActionMapping(t.GetActionName(), i, e))
     }
-    static AddCombinationAxisKeyMap(t, i, n, e)
+    static AddCombinationAxisKeyMap(t, i, e, n)
     {
-        return this.W_f(t, i, n, e)
+        return this.W_f(t, i, e, n)
     }
-    static W_f(t, i, n, e)
-    {
-        var a = this.GetCombinationAxisBindingByAxisName(t);
-        if (a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "添加组合键按键", ["AxisName", t], ["mainKeyName", n], ["secondaryKeyName", i]);
-        this.OEe?.AddKeyMap(a, i, n, e), InputSettings_1.InputSettings.NewInputCombinationActionKey(t, n, i), a
-    }
-    static RemoveCombinationAxisKeyMap(t, i, n, e)
-    {
-        this.Q_f(t, i, n, e)
-    }
-    static Q_f(t, i, n, e)
+    static W_f(t, i, e, n)
     {
         var a = this.GetCombinationAxisBindingByAxisName(t);
-        a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "删除组合键按键", ["AxisName", t], ["RemoveMainKey", n], ["RemoveSecondaryKeyName", i]); this.OEe?.RemoveKeyMap(a, i, n, e), InputSettings_1.InputSettings.RemoveCombinationAxisMapping(t, n, i))
+        if (a)
+        {
+            var s = a.GetSourceAxisValueByBindingType(i, n);
+            if (void 0 !== s && Number.isFinite(s)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "添加组合键按键", ["AxisName", t], ["mainKeyName", e], ["secondaryKeyName", i]);
+            this.OEe?.AddKeyMap(a, i, e, n), InputSettings_1.InputSettings.NewInputCombinationAxisKey(t, e, i, s), a;
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 96, "添加组合Axis按键时，副键找不到有效的轴输入值", ["AxisName", t], ["secondaryKeyName", i], ["bindingType", n])
+        }
+    }
+    static RemoveCombinationAxisKeyMap(t, i, e, n)
+    {
+        this.Q_f(t, i, e, n)
+    }
+    static Q_f(t, i, e, n)
+    {
+        var a = this.GetCombinationAxisBindingByAxisName(t);
+        a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "删除组合键按键", ["AxisName", t], ["RemoveMainKey", e], ["RemoveSecondaryKeyName", i]); this.OEe?.RemoveKeyMap(a, i, e, n), InputSettings_1.InputSettings.RemoveCombinationAxisMapping(t, e, i))
     }
     static K_f(t, i)
     {
-        var n, e;
+        var e, n;
         a = t.GetActionName();
         a = ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(a);
-        a && (n = InputSettingsManager.GetBindTypeByExclusiveType(i.ExclusiveType), 1 !== i.InputControllerType && 0 !== i.InputControllerType || (e = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetActionPcKeys(a); 0 === n ? t.SetKeyboardKeysWithoutOriginal(e) : t.SetKeyboardKeys(e, n)), 2 !== i.InputControllerType && 0 !== i.InputControllerType || (0 === n ? t.SetGamepadKeysWithoutOriginal(a.GamepadKeys) : t.SetGamepadKeys(a.GamepadKeys, n)))
+        a && (e = InputSettingsManager.GetBindTypeByExclusiveType(i.ExclusiveType), 1 !== i.InputControllerType && 0 !== i.InputControllerType || (n = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetActionPcKeys(a); 0 === e ? t.SetKeyboardKeysWithoutOriginal(n) : t.SetKeyboardKeys(n, e)), 2 !== i.InputControllerType && 0 !== i.InputControllerType || (0 === e ? t.SetGamepadKeysWithoutOriginal(a.GamepadKeys) : t.SetGamepadKeys(a.GamepadKeys, e)))
     }
     static X_f(t, i)
     {
-        var n, e;
+        var e, n;
         a = t.GetAxisName();
         a = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAxisMappingConfigByAxisName(a);
-        a && (n = InputSettingsManager.GetBindTypeByExclusiveType(i.ExclusiveType), 1 !== i.InputControllerType && 0 !== i.InputControllerType || (e = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetAxisPcKeys(a); 0 === n ? t.SetKeyboardKeysWithoutOriginal(e) : t.SetKeyboardKeys(e, n)), 2 !== i.InputControllerType && 0 !== i.InputControllerType || (0 === n ? t.SetGamepadKeysWithoutOriginal(a.GamepadKeys) : t.SetGamepadKeys(a.GamepadKeys, n)))
+        a && (e = InputSettingsManager.GetBindTypeByExclusiveType(i.ExclusiveType), 1 !== i.InputControllerType && 0 !== i.InputControllerType || (n = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetAxisPcKeys(a); 0 === e ? t.SetKeyboardKeysWithoutOriginal(n) : t.SetKeyboardKeys(n, e)), 2 !== i.InputControllerType && 0 !== i.InputControllerType || (0 === e ? t.SetGamepadKeysWithoutOriginal(a.GamepadKeys) : t.SetGamepadKeys(a.GamepadKeys, e)))
     }
-    static Y_f(t, i, n, e)
+    static Y_f(t, i, e, n)
     {
-        var a, s, r, o;
-        g = new Map;
-        p = t.GetActionName();
-        e ? t.GetGamepadKeyNameMapByBindingType(g, i) : t.GetPcKeyNameMap(g, i);
-        for ([a, s] of g) InputSettingsManager.RemoveCombinationActionKeyMap(p, a, s, i);
-        for ([r, o] of n) InputSettingsManager.AddCombinationActionKeyMap(p, r, o, i)
+        n ? t.ReplaceGamepadKeyMap(i, e) : t.ReplaceKeyboardKeyMap(i, e);
+        this.Ykn()
     }
     static z_f(t, i)
     {
-        var n = t.GetActionName();
-        e = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(n);
-        if (e)
+        var e = t.GetActionName();
+        n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(e);
+        if (n)
         {
             const s = InputSettingsManager.GetBindTypeByExclusiveType(i.ExclusiveType);
             if (1 === i.InputControllerType || 0 === i.InputControllerType)
             {
-                var a = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetCombinationActionPcKeys(e);
+                var a = LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(this.CurrentDeviceLang).GetCombinationActionPcKeys(n);
                 if (0 === s)
                     for (const s of InputBindingDefine_1.inputBindingTypesArray) 0 !== s && InputSettingsManager.Y_f(t, s, a, !1);
                 else InputSettingsManager.Y_f(t, s, a, !1)
             }
             if (2 === i.InputControllerType || 0 === i.InputControllerType)
             {
-                const i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(n);
+                const i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(e);
                 if (0 === s)
                     for (const s of InputBindingDefine_1.inputBindingTypesArray) 0 !== s && InputSettingsManager.Y_f(t, s, i.GamepadKeys, !0);
                 else InputSettingsManager.Y_f(t, s, i.GamepadKeys, !0)
             }
         }
     }
-    static J_f(t, i, n, e)
+    static J_f(t, i, e, n)
     {
-        var a, s, r, o;
-        g = new Map;
-        p = t.GetAxisName();
-        e ? t.GetGamepadKeyNameMap(g, i) : t.GetPcKeyNameMap(g, i);
-        for ([a, s] of g) InputSettingsManager.RemoveCombinationAxisKeyMap(p, a, s, i);
-        for ([r, o] of n) InputSettingsManager.AddCombinationAxisKeyMap(p, r, o, i)
+        n ? t.ReplaceGamepadKeyMap(i, e) : t.ReplaceKeyboardKeyMap(i, e)
     }
     static Z_f(t, i)
     {
-        var n = t.GetAxisName();
-        e = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationAxisConfigByAxisName(n);
-        if (e)
+        var e = t.GetAxisName();
+        n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationAxisConfigByAxisName(e);
+        if (n)
         {
             const a = InputSettingsManager.GetBindTypeByExclusiveType(i.ExclusiveType);
             if (1 === i.InputControllerType || 0 === i.InputControllerType)
                 if (0 === a)
-                    for (const a of InputBindingDefine_1.inputBindingTypesArray) 0 !== a && InputSettingsManager.J_f(t, a, e.PcKeyMap, !1);
-                else InputSettingsManager.J_f(t, a, e.PcKeyMap, !1);
+                    for (const a of InputBindingDefine_1.inputBindingTypesArray) 0 !== a && InputSettingsManager.J_f(t, a, n.PcKeyMap, !1);
+                else InputSettingsManager.J_f(t, a, n.PcKeyMap, !1);
             if (2 === i.InputControllerType || 0 === i.InputControllerType)
             {
-                const i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationAxisConfigByAxisName(n);
+                const i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationAxisConfigByAxisName(e);
                 if (0 === a)
                     for (const a of InputBindingDefine_1.inputBindingTypesArray) 0 !== a && InputSettingsManager.J_f(t, a, i.GamepadKeyMap, !0);
                 else InputSettingsManager.J_f(t, a, i.GamepadKeyMap, !0)
             }
         }
     }
-    static ZvC(t, i, n)
+    static ZvC(t, i, e)
     {
-        let e = t.get(i);
-        e || (e = new Set, t.set(i, e)), e.add(n)
+        let n = t.get(i);
+        n || (n = new Set, t.set(i, n)), n.add(e)
     }
     static eyC(t)
     {
@@ -617,11 +779,11 @@ t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", n], ["bindi
     static j_f()
     {
         this.tyC.clear();
-        for (const n of KeySettingAll_1.configKeySettingAll.GetConfigList())
+        for (const e of KeySettingAll_1.configKeySettingAll.GetConfigList())
         {
             var t;
-            i = n.ActionOrAxisName;
-            StringUtils_1.StringUtils.IsBlank(i) || (1 === n.ActionOrAxis ? ((t = InputSettingsManager.GetCombinationActionBindingByActionName(i)) && InputSettingsManager.z_f(t, n), (t = InputSettingsManager.GetActionBinding(i)) && InputSettingsManager.K_f(t, n); this.eyC(n)) : ((t = InputSettingsManager.GetCombinationAxisBindingByAxisName(i)) && InputSettingsManager.Z_f(t, n), (i = InputSettingsManager.GetAxisBinding(i)) && InputSettingsManager.X_f(i, n)))
+            i = e.ActionOrAxisName;
+            StringUtils_1.StringUtils.IsBlank(i) || (1 === e.ActionOrAxis ? ((t = InputSettingsManager.GetCombinationActionBindingByActionName(i)) && InputSettingsManager.z_f(t, e), (t = InputSettingsManager.GetActionBinding(i)) && InputSettingsManager.K_f(t, e); this.eyC(e)) : ((t = InputSettingsManager.GetCombinationAxisBindingByAxisName(i)) && InputSettingsManager.Z_f(t, e), (i = InputSettingsManager.GetAxisBinding(i)) && InputSettingsManager.X_f(i, e)))
         }
     }
     static GetCombinationActionBindingByKeyName(t, i)
@@ -642,22 +804,23 @@ t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", n], ["bindi
     }
     static IsCombinationAction(t, i)
     {
-        var n = this.GetCombinationActionBindingByKeyName(t, i);
-        e = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.KeyBindingType ?? 0;
-        if (n && !(n.size <= 0))
-            for (var [, a] of n)
-                if (a.HasKey(t, i, e)) return !0;
+        var e = this.GetCombinationActionBindingByKeyName(t, i);
+        n = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.KeyBindingType ?? 0;
+        if (e && !(e.size <= 0))
+            for (var [, a] of e)
+                if (a.HasKey(t, i, n)) return !0;
         return !1
     }
     static RefreshCombinationAxisKeys()
     {
+        this.mrh();
         var t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllCombinationAxisConfig();
         if (t)
             for (const i of t) this.OEe?.NewCombinationAxisBinding(i)
     }
     static mrh()
     {
-        this.OEe?.Clear()
+        this.OEe?.Clear(), InputSettings_1.InputSettings.ClearCombinationAxisMappings()
     }
     static GetCombinationAxisBindingByKeyName(t, i)
     {
@@ -686,36 +849,36 @@ t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", n], ["bindi
     }
     static GetActionKeyDisplayData(t, i)
     {
-        var n = Global_1.Global.CharacterController.GetCurrentPlatformCustomActionKeyNameList(i);
-        if (n) return t.RefreshInput(i, n), !0;
-        n = InputSettingsManager.GetCombinationActionBindingByActionName(i);
-        if (n)
+        var e = Global_1.Global.CharacterController.GetCurrentPlatformCustomActionKeyNameList(i);
+        if (e) return t.RefreshInput(i, e), !0;
+        e = InputSettingsManager.GetCombinationActionBindingByActionName(i);
+        if (e)
         {
-            var e = new Map;
-            if (n.GetCurrentPlatformKeyNameMap(e), e && 0 < e.size) return t.RefreshCombinationInput(i, e), !0
+            var n = new Map;
+            if (e.GetCurrentPlatformKeyNameMap(n), n && 0 < n.size) return t.RefreshCombinationInput(i, n), !0
         }
-        n = InputSettingsManager.GetActionBinding(i);
-        if (n)
+        e = InputSettingsManager.GetActionBinding(i);
+        if (e)
         {
-            e = [];
-            if (n.GetCurrentPlatformKeyNameList(e); 1 === e.length && "Gamepad_Invalid" === e[0]) return !1;
-            if (0 < e.length) return t.RefreshInput(i, e), !0
+            n = [];
+            if (e.GetCurrentPlatformKeyNameList(n); 1 === n.length && "Gamepad_Invalid" === n[0]) return !1;
+            if (0 < n.length) return t.RefreshInput(i, n), !0
         }
         return !1
     }
     static GetAxisKeyDisplayData(t, i)
     {
-        var n = InputSettingsManager.GetCombinationAxisBindingByAxisName(i);
-        if (n)
+        var e = InputSettingsManager.GetCombinationAxisBindingByAxisName(i);
+        if (e)
         {
-            var e = new Map;
-            if (n.GetCurrentPlatformKeyNameMap(e), e && 0 < e.size) return t.RefreshCombinationInput(i, e), !0
+            var n = new Map;
+            if (e.GetCurrentPlatformKeyNameMap(n), n && 0 < n.size) return t.RefreshCombinationInput(i, n), !0
         }
-        n = InputSettingsManager.GetAxisBinding(i);
-        if (n)
+        e = InputSettingsManager.GetAxisBinding(i);
+        if (e)
         {
-            e = [];
-            if (n.GetCurrentPlatformKeyNameList(e), 0 < e.length) return t.RefreshInput(i, e), !0
+            n = [];
+            if (e.GetCurrentPlatformKeyNameList(n), 0 < n.length) return t.RefreshInput(i, n), !0
         }
         return !1
     }
@@ -725,16 +888,17 @@ t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", n], ["bindi
         this.NEe.SwitchKeysByBindingType(t), InputSettingsManager.ogg.Stop(), InputSettingsManager.ngg.Start();
         this.OEe.SwitchKeysByBindingType(t), InputSettingsManager.ngg.Stop(), InputSettingsManager.igg.Start();
         this.qEe.SwitchKeysByBindingType(t), InputSettingsManager.igg.Stop(), InputSettingsManager.rgg.Start();
-        this.GEe.SwitchKeysByBindingType(t), InputSettingsManager.rgg.Stop(), ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(2)
+        this.GEe.SwitchKeysByBindingType(t), InputSettingsManager.rgg.Stop();
+        this.RebuildCurrentCombinationRuntimeMappings(), ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(2)
     }
     static IsOriginalCombinationActionName(t, i)
     {
         i = this.Spm.get(i);
         return !!i && i.has(t)
     }
-    static IsNotInSettingsCombinationAction(t, i, n)
+    static IsNotInSettingsCombinationAction(t, i, e)
     {
-        return !(!this.IsOriginalCombinationActionName(t, n) || (i = (i = this.tyC.get(i)) && i.get(n)) && i.has(t))
+        return !(!this.IsOriginalCombinationActionName(t, e) || (i = (i = this.tyC.get(i)) && i.get(e)) && i.has(t))
     }
     static Ykn()
     {
@@ -760,23 +924,33 @@ t.GetActionName()], ["RemoveMainKey", i], ["RemoveSecondaryKeyName", n], ["bindi
     {
         return !(!this.Jkn || (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.CombineAction; this.kEe); this.Jkn = !1))
     }
-    static AddServerExistingAction(t)
+    static nCM(t, i, e)
     {
-        this.V$C.add(t)
+        let n = t.get(i);
+        n || (n = new Set, t.set(i, n)), n.add(e)
     }
-    static AddServerExistingAxisName(t)
+    static MarkAppliedKeyboardActionOverride(t, i)
     {
-        this.H$C.add(t)
+        this.nCM(this.JfM, t, i)
     }
-    static AddServerExistingCombinationActionName(t)
+    static MarkAppliedKeyboardAxisOverride(t, i)
     {
-        this.j$C.add(t)
+        this.nCM(this.ZfM, t, i)
     }
-    static ClearServerExistingData()
+    static MarkAppliedKeyboardCombinationActionOverride(t, i)
     {
-        this.V$C.clear();
-        this.H$C.clear();
-        this.j$C.clear()
+        this.nCM(this.eCM, t, i)
+    }
+    static MarkAppliedKeyboardCombinationAxisOverride(t, i)
+    {
+        this.nCM(this.tCM, t, i)
+    }
+    static ClearAppliedServerOverrides()
+    {
+        this.JfM.clear();
+        this.ZfM.clear();
+        this.eCM.clear();
+        this.tCM.clear()
     }
 }
 exports.InputSettingsManager = InputSettingsManager, (_a = InputSettingsManager).qEe = void 0;
@@ -803,5 +977,9 @@ InputSettingsManager.vZa = () =>
 {
     var t = InputSettings_1.InputSettings.GetKeyboardPrimaryLangId();
     _a.CurrentDeviceLang = t, _a.ChangeActionAndAxisPcKeys(t)
-}, InputSettingsManager.V$C = new Set, InputSettingsManager.H$C = new Set, InputSettingsManager.j$C = new Set;
+};
+InputSettingsManager.JfM = new Map;
+InputSettingsManager.ZfM = new Map;
+InputSettingsManager.eCM = new Map;
+InputSettingsManager.tCM = new Map;
 //# sourceMappingURL=InputSettingsManager.js.map

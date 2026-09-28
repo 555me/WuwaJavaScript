@@ -49,7 +49,7 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         {
             var i;
             e = r.Entity;
-            e?.Valid && this.zel(e, !1) && ((i = e.GetComponent(299)).StartInhalation(this.Entity); this.Yel.add(i); i = e.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.开始吸取污染物.Broadcast(i.GetPbDataId())
+            e?.Valid && this.zel(e, !1) && ((i = e.GetComponent(302)).StartInhalation(this.Entity); this.Yel.add(i); i = e.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.开始吸取污染物.Broadcast(i.GetPbDataId())
         }
         for (const n of this.Yel)
         {
@@ -59,9 +59,9 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
     }
     zel(t, i)
     {
-        var e = t.GetComponent(299);
-        o = t.GetComponent(219);
-        r = t.GetComponent(213);
+        var e = t.GetComponent(302);
+        o = t.GetComponent(222);
+        r = t.GetComponent(216);
         if (void 0 === e || void 0 === o || void 0 === r) return !1;
         if (r.HasTag(-991879492)) return !1;
         if (this.Yel.has(e) && !i) return !1;
@@ -99,6 +99,6 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         }
     }
 };
-RoleInhalationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], RoleInhalationComponent);
+RoleInhalationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(304)], RoleInhalationComponent);
 exports.RoleInhalationComponent = RoleInhalationComponent;
 //# sourceMappingURL=RoleInhalationComponent.js.map

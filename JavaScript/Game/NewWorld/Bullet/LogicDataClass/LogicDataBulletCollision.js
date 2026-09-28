@@ -10,6 +10,7 @@ class LogicDataBulletCollision extends LogicDataBase_1.default
     {
         super(...arguments);
         this.DestroyType = 0;
+        this.BulletPosition = 0;
         this.BulletRowName = void 0;
         this.EffectCollision = void 0;
         this.PositionOffset = void 0;

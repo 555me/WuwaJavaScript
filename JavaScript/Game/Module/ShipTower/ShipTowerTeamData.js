@@ -7,7 +7,7 @@ exports.ShipTowerTeamData = void 0;
 const Log_1 = require("../../../Core/Common/Log");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
-EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../Formation/FormationDefine");
 ShipTowerDefine_1 = require("./ShipTowerDefine");
 class ShipTowerTeamData
 {
@@ -35,7 +35,7 @@ class ShipTowerTeamData
         this.TeamName = e;
         i = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameUp : ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameDown;
         this.AreaName = i;
-        for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 0; e < FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var o = {
                 RoleId: 0,
@@ -116,7 +116,7 @@ class ShipTowerTeamData
     }
     GetRoleIndexInAllTeam(e)
     {
-        return this.Index * EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM + e
+        return this.Index * FormationDefine_1.FORMATION_MAX_SLOT_COUNT + e
     }
     UpdateOtherTeamRoleToShipTowerModel()
     {

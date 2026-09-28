@@ -15,7 +15,8 @@ class LogicDataRebound extends LogicDataBase_1.default
         this.RotationOffset = void 0;
         this.ScreenShake = void 0;
         this.CameraModified = void 0;
-        this.ReboundBitMask = 0
+        this.ReboundBitMask = 0;
+        this.DestroyOtherBullet = !1
     }
     Constructor()
     {

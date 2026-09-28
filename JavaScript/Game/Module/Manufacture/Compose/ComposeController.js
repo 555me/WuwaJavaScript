@@ -60,17 +60,17 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25470; e =>
+        Net_1.Net.Register(19611; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10277_服务端主动推送合成数据更新"), ModelManager_1.ModelManager.ComposeModel.UpdateComposeDataList(e.nGs), ModelManager_1.ModelManager.ComposeModel.HideComposeDataList(e._Gs)
-        }), Net_1.Net.Register(25970; e =>
+        }), Net_1.Net.Register(17684; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10280_服务端主动推送合成等级数据更新"), ModelManager_1.ModelManager.ComposeModel.UpdateComposeInfo(e.aGs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateComposeInfo)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25470), Net_1.Net.UnRegister(25970)
+        Net_1.Net.UnRegister(19611), Net_1.Net.UnRegister(17684)
     }
     static JIi(e)
     {
@@ -80,9 +80,9 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10273_客户端请求合成系统相关数据(异步刷新)");
         var e = new Protocol_1.Aki.Protocol.tCs;
-        e = await Net_1.Net.CallAsync(22909, e);
+        e = await Net_1.Net.CallAsync(21275, e);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10273_返回请求合成系统相关数据(异步刷新)");
-        e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ComposeController.JIi(e) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28128, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("ComposeCarryOnView") && UiManager_1.UiManager.CloseView("ComposeCarryOnView"))
+        e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ComposeController.JIi(e) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15373, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("ComposeCarryOnView") && UiManager_1.UiManager.CloseView("ComposeCarryOnView"))
     }
     static async SendSynthesisItemRequestBatchNew(e, o)
     {
@@ -110,20 +110,20 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
         if (t.vmm.length <= 0) o?.();
         else
         {
-            const _ = await Net_1.Net.CallAsync(24549, Protocol_1.Aki.Protocol.gmm.create(t));
+            const _ = await Net_1.Net.CallAsync(26865, Protocol_1.Aki.Protocol.gmm.create(t));
             if (_.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs)
             {
-                const i = [];
+                const l = [];
                 Object.keys(_.bMs).forEach(e =>
                 {
-                    i.push(
+                    l.push(
                     {
                         L8n: Number(e),
                         UVn: _.bMs[e]
                     })
-                }), ComposeController.zfm(i, o)
+                }), ComposeController.zfm(l, o)
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "批量合成被服务端拒绝", ["code", _.Cvs], ["batchItems", ComposeController.HCy(t.vmm)]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_.Cvs, 26739), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "批量合成被服务端拒绝", ["code", _.Cvs], ["batchItems", ComposeController.aXy(t.vmm)]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_.Cvs, 20888), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
         }
     }
     static async SendSynthesisItemRequestNew(e, o, t, r)
@@ -135,7 +135,7 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
             m9n: o,
             pmm: t.filter(e => 0 < e.UVn)
         }];
-        const n = await Net_1.Net.CallAsync(24549, Protocol_1.Aki.Protocol.gmm.create(a));
+        const n = await Net_1.Net.CallAsync(26865, Protocol_1.Aki.Protocol.gmm.create(a));
         if (n.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs)
         {
             const s = [];
@@ -148,12 +148,12 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
                 })
             }), ComposeController.zfm(s, r)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "纯化合成被服务端拒绝", ["itemId", e], ["count", o], ["code", n.Cvs], ["costItems", ComposeController.jCy(a.vmm[0].pmm)]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Cvs, 26739), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "纯化合成被服务端拒绝", ["itemId", e], ["count", o], ["code", n.Cvs], ["costItems", ComposeController.hXy(a.vmm[0].pmm)]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Cvs, 20888), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
     }
     static async SendSynthesisItemRequest(e, o, t)
     {
         var r = new Protocol_1.Aki.Protocol.rCs;
-        a = (r.s5n = e; r.Q6n = o; r.m9n = t; r.AVn = ModelManager_1.ModelManager.ComposeModel.CurrentInteractCreatureDataLongId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10275_请求合成道具"), await Net_1.Net.CallAsync(26102, Protocol_1.Aki.Protocol.rCs.create(r)));
+        a = (r.s5n = e; r.Q6n = o; r.m9n = t; r.AVn = ModelManager_1.ModelManager.ComposeModel.CurrentInteractCreatureDataLongId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10275_请求合成道具"), await Net_1.Net.CallAsync(17552, Protocol_1.Aki.Protocol.rCs.create(r)));
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10275_请求合成道具返回"); a.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs)
         {
             let e = void 0;
@@ -161,17 +161,17 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
             var n = a.MPs;
             0 !== a.EPs.length && n.push(...a.EPs), ComposeController.zfm(n)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "合成道具被服务端拒绝", ["id", e], ["roleId", o], ["count", t], ["interactEntityId", r.AVn], ["code", a.Cvs]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Cvs, 21903), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "合成道具被服务端拒绝", ["id", e], ["roleId", o], ["count", t], ["interactEntityId", r.AVn], ["code", a.Cvs]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Cvs, 24016), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
     }
-    static jCy(e)
+    static hXy(e)
     {
         return e.map(e => e.L8n + "x" + e.UVn).join(",")
     }
-    static HCy(e)
+    static aXy(e)
     {
-        return e.map(e => `${e.s5n}x${e.m9n}{${ComposeController.jCy(e.pmm)}}`).join("|")
+        return e.map(e => `${e.s5n}x${e.m9n}{${ComposeController.hXy(e.pmm)}}`).join("|")
     }
-    static $Cy(e)
+    static lXy(e)
     {
         var o, t;
         r = [];
@@ -194,75 +194,76 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
             MaxProgress: s.Completeness
         }; _ = [n]);
         t.LastExp = r;
-        const i = [];
+        const l = [];
         for (const m of e)
         {
-            var l = m.L8n;
+            var i = m.L8n;
             C = m.UVn;
-            l = new RewardItemData_1.RewardItemData(l, C);
-            i.push(l)
+            i = new RewardItemData_1.RewardItemData(i, C);
+            l.push(i)
         }
         o ? o() : ComposeController.PlayCompositeWorkingDisplay(() =>
         {
-            ComposeController.ZIi(SUCCESS_AUDIO_ID), ComposeController.PlayCompositeLoopDisplay(), ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, _)
-        }) || ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, _), ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)
+            ComposeController.ZIi(SUCCESS_AUDIO_ID), ComposeController.PlayCompositeLoopDisplay(), ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, l, _)
+        }) || ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, l, _), ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)
     }
     static async SendExchangeItemRequest(e, o, t, r)
     {
-        var a, n, s;
-        _ = new Protocol_1.Aki.Protocol.Np_;
-        _ = (_.Mjl = e; _.Ejl = o; _.Ijl = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求置换"), await Net_1.Net.CallAsync(29830, Protocol_1.Aki.Protocol.Np_.create(_)));
+        var a, n, s, _;
+        l = new Protocol_1.Aki.Protocol.Np_;
+        l = (l.Mjl = e; l.Ejl = o; l.Ijl = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求置换"), await Net_1.Net.CallAsync(16956, Protocol_1.Aki.Protocol.Np_.create(l)));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求置换返回");
-        _.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (a = []; n = e; s = t / ComposeDefine_1.EXCHANGE_COUNT; n = new RewardItemData_1.RewardItemData(n, s), a.push(n), r ? r() : ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, a, void 0); s = {
+        l.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (n = []; s = e; _ = t / (a = ModelManager_1.ModelManager.ComposeModel.GetExchangeCountByTargetId(e)); s = new RewardItemData_1.RewardItemData(s, _), n.push(s), r ? r() : ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, n, void 0); _ = {
             L8n: e,
-            UVn: t / ComposeDefine_1.EXCHANGE_COUNT
-        }, ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList([s]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "置换被服务端拒绝", ["targetId", e], ["consumeItemId", o], ["consumeCount", t], ["code", _.Cvs]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_.Cvs, 21903), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail))
+            UVn: t / a
+        }, ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList([_]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "置换被服务端拒绝", ["targetId", e], ["consumeItemId", o], ["consumeCount", t], ["code", l.Cvs]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(l.Cvs, 24016), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail))
     }
     static async SendBatchMaterialReplaceRequest(o, t, r)
     {
         var e, a;
-        n = {};
-        let s = 0;
-        for ([e, a] of t) n[e.toString()] = a, s += a / ComposeDefine_1.EXCHANGE_COUNT;
-        var _ = {
+        n = ModelManager_1.ModelManager.ComposeModel.GetExchangeCountByTargetId(o);
+        s = {};
+        let _ = 0;
+        for ([e, a] of t) s[e.toString()] = a, _ += a / n;
+        var l = {
             Mjl: o,
-            uGm: s,
-            tpc: n
+            uGm: _,
+            tpc: s
         };
         i = new Protocol_1.Aki.Protocol.lQp;
-        _ = (i.uQp = [_], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换"), await Net_1.Net.CallAsync(18042, Protocol_1.Aki.Protocol.lQp.create(i)));
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换返回"); _.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs)
+        l = (i.uQp = [l], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换"), await Net_1.Net.CallAsync(23293, Protocol_1.Aki.Protocol.lQp.create(i)));
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换返回"); l.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs)
         {
             let e = 0;
-            for (var [, l] of t) e += l / ComposeDefine_1.EXCHANGE_COUNT;
+            for (var [, C] of t) e += C / n;
             var i = [];
-            C = new RewardItemData_1.RewardItemData(o, e);
-            C = (i.push(C), r ? r() : ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, void 0),
+            m = new RewardItemData_1.RewardItemData(o, e);
+            m = (i.push(m), r ? r() : ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, void 0),
             {
                 L8n: o,
                 UVn: e
             });
-            ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList([C]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)
+            ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList([m]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "批量置换被服务端拒绝", ["targetId", o], ["targetNum", s], ["code", _.Cvs], ["consumeItems", ComposeController.$Cy(t)]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_.Cvs, 20895), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 91, "批量置换被服务端拒绝", ["targetId", o], ["targetNum", _], ["code", l.Cvs], ["consumeItems", ComposeController.lXy(t)]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(l.Cvs, 27844), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
     }
     static SendSynthesisLevelRewardRequest()
     {
         var e;
-        ComposeController.eTi ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "已经请求过10278_领取制药等级奖励，等待返回") : (e = new Protocol_1.Aki.Protocol.sCs; ComposeController.eTi = !0, Net_1.Net.Call(19170, Protocol_1.Aki.Protocol.sCs.create(e); e =>
+        ComposeController.eTi ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "已经请求过10278_领取制药等级奖励，等待返回") : (e = new Protocol_1.Aki.Protocol.sCs; ComposeController.eTi = !0, Net_1.Net.Call(17671, Protocol_1.Aki.Protocol.sCs.create(e); e =>
         {
             ComposeController.eTi = !1;
-            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10278_领取制药等级奖励返回"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpgradeComposeLevel)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23187)
+            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10278_领取制药等级奖励返回"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpgradeComposeLevel)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26239)
         }))
     }
     static SendSynthesisFormulaUnlockRequest(t)
     {
         var e = new Protocol_1.Aki.Protocol.lCs;
-        e.s5n = t, Net_1.Net.Call(21563, Protocol_1.Aki.Protocol.lCs.create(e); e =>
+        e.s5n = t, Net_1.Net.Call(23907, Protocol_1.Aki.Protocol.lCs.create(e); e =>
         {
             var o;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "10281_制药配方解锁请求返回");
-            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ComposeModel.UnlockReagentProductionData(e.s5n), ModelManager_1.ModelManager.ComposeModel.UnlockStructureData(e.s5n); o = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t); o = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(o.Name), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ComposeStudy", o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateComposeFormula)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18698)
+            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ComposeModel.UnlockReagentProductionData(e.s5n), ModelManager_1.ModelManager.ComposeModel.UnlockStructureData(e.s5n); o = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t); o = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(o.Name), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ComposeStudy", o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateComposeFormula)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17641)
         })
     }
     static CheckIsBuff(e, o)
@@ -500,7 +501,7 @@ class ComposeController extends UiControllerBase_1.UiControllerBase
         if (this.YIi)
         {
             var e = EntitySystem_1.EntitySystem.Get(this.YIi);
-            if (e) return e.GetComponent(213)
+            if (e) return e.GetComponent(216)
         }
     }
 }(exports.ComposeController = ComposeController).iTi = void 0;

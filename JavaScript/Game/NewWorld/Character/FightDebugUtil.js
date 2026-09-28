@@ -19,17 +19,120 @@ PreloadControllerNew_1 = require("../../World/Controller/PreloadControllerNew");
 GameModePromise_1 = require("../../World/Define/GameModePromise");
 class FightDebugUtil
 {
+    static LoadSkillFightDtDebug(t; e = 0)
+    {
+        var o = [];
+        if (0 < e)
+        {
+            var r = EntitySystem_1.EntitySystem.Get(e);
+            if (!r) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "【debug】未找到指定entity", ["entityId", e]));
+            o.push(r)
+        }
+        else
+            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.IsInit && a.Entity && o.push(a.Entity);
+        for (const i of o) this.LoadSkillFightDtNewPreload(i, t).then(() =>
+        {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "测试加载技能DT完成", ["entityId", i.Id], ["loadType", t])
+        }; e =>
+        {
+            Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "加载技能DT失败", ["entityId", i.Id], ["loadType", t], ["error", e], ["stack", e instanceof Error ? e.stack : "no stack"])
+        })
+    }
+    static async LoadSkillFightDtNewPreload(e, t)
+    {
+        var o = e.Id;
+        if (this.KoS.has(o)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "【debug】跳过重复加载技能DT(进行中)", ["entityId", o], ["loadType", t]);
+        else
+        {
+            this.KoS.add(o);
+            try
+            {
+                var r = e.GetComponent(0);
+                a = e.GetComponent(44);
+                i = e.GetComponent(228);
+                n = e.GetComponent(229);
+                l = e.GetComponent(240);
+                s = e.GetComponent(1);
+                g = ModelManager_1.ModelManager.PreloadModelNew.GetEntityAssetElement(r.GetCreatureDataId());
+                if (g)
+                {
+                    var _ = UE.KismetSystemLibrary.Conv_ClassToSoftClassReference(s.Owner.GetClass());
+                    d = UE.KismetSystemLibrary.Conv_SoftClassReferenceToString(_);
+                    f = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(d);
+                    if (f)
+                    {
+                        var c = new Set(a.GetAllSkillId());
+                        R = new Set(a.GetAllBulletId());
+                        for (const T of c) l?.RemoveSkill(T);
+                        for (const I of R) l?.RemoveBullet(I);
+                        a.ClearFightDataTables(0, 4), a.ClearFightDataTables(1, 4), a.ClearFightDataTables(2, 4);
+                        var y = new Set;
+                        u = new Set;
+                        v = 0 === t ? f.SkillDataTable.ToAssetPathName() : f.SkillDataTableMap.Get(t)?.ToAssetPathName();
+                        if (v && 0 < v.length && "None" !== v)
+                        {
+                            var L = ResourceSystem_1.ResourceSystem.Load(v, UE.DataTable);
+                            if (L)
+                            {
+                                a.AddFightDataTable(0, L, 4);
+                                a.SetDebugFightDataTable(0, t, L);
+                                var m = new Array;
+                                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(L, m);
+                                for (const F of m)
+                                {
+                                    var h = Number(F);
+                                    Number.isSafeInteger(h) && y.add(h)
+                                }
+                            }
+                        }
+                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "【debug】找不到指定类型技能DT", ["entityId", o], ["loadType", t]);
+                        var D;
+                        w = 0 === t ? f.HitEffectTable.ToAssetPathName() : f.HitEffectTableMap.Get(t)?.ToAssetPathName();
+                        C = (w && 0 < w.length && "None" !== w && (D = ResourceSystem_1.ResourceSystem.Load(w, UE.DataTable), a.AddFightDataTable(2, D, 4)); 0 === t ? f.BulletDataTable.ToAssetPathName() : f.BulletDataTableMap.Get(t)?.ToAssetPathName());
+                        if (C && 0 < C.length && "None" !== C)
+                        {
+                            var E = ResourceSystem_1.ResourceSystem.Load(C, UE.DataTable);
+                            if (E)
+                            {
+                                a.AddFightDataTable(1, E, 4);
+                                var N = new Array;
+                                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(E, N);
+                                for (const B of N) u.add(BigInt(B))
+                            }
+                        }
+                        for (const q of u) l?.QueueBulletLoadDebug(q);
+                        var S = new GameModePromise_1.GameModePromise;
+                        P = (PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(g.MainAsset, g.LoadPriority, !1, S), await S.Promise, []);
+                        for (const p of y)
+                        {
+                            PreloadControllerNew_1.PreloadControllerNew.RemoveSkill(g, p);
+                            var b;
+                            M = PreloadControllerNew_1.PreloadControllerNew.CollectAllSkillAssetsBySkillIdForDebug(g, p, [t]);
+                            U = (M && (b = new GameModePromise_1.GameModePromise, PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(M, 105, !1, b), P.push(b.Promise)); a.GetSkillInfo(p));
+                            U && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "【debug】加载指定类型的技能", ["skillId", p], ["loadType", t]), a.GiveSkillDebug(p), n?.AddSkillTriggerDebug(p, U), i?.InitSkillCdBySkillInfo(p, U))
+                        }
+                        await Promise.all(P)
+                    }
+                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 36, "找不到当前角色的FightInfo配置", ["actorPath", d])
+                }
+            }
+            finally
+            {
+                this.KoS.delete(o)
+            }
+        }
+    }
     static LoadFightDtDebug(e = 0)
     {
         var t = [];
         if (0 < e)
         {
-            var r = EntitySystem_1.EntitySystem.Get(e);
-            if (!r) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "【debug】未找到指定的entity", ["entityId", e]));
-            t.push(r)
+            var o = EntitySystem_1.EntitySystem.Get(e);
+            if (!o) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "【debug】未找到指定的entity", ["entityId", e]));
+            t.push(o)
         }
         else
-            for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity && t.push(o.Entity);
+            for (const r of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) r.IsInit && r.Entity && t.push(r.Entity);
         for (const a of t) this.LoadFightDtNewPreload(a).then(() =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "测试加载战斗DT完成", ["entityId", a.Id])
@@ -52,12 +155,12 @@ class FightDebugUtil
             this.B2p.add(t);
             try
             {
-                var r = e.GetComponent(0);
-                o = e.GetComponent(44);
-                a = e.GetComponent(225);
-                i = e.GetComponent(226);
+                var o = e.GetComponent(0);
+                r = e.GetComponent(44);
+                a = e.GetComponent(228);
+                i = e.GetComponent(229);
                 n = e.GetComponent(1);
-                l = ModelManager_1.ModelManager.PreloadModelNew.GetEntityAssetElement(r.GetCreatureDataId());
+                l = ModelManager_1.ModelManager.PreloadModelNew.GetEntityAssetElement(o.GetCreatureDataId());
                 if (l)
                 {
                     var s = UE.KismetSystemLibrary.Conv_ClassToSoftClassReference(n.Owner.GetClass());
@@ -65,42 +168,42 @@ class FightDebugUtil
                     _ = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(g);
                     if (_)
                     {
-                        var u = [];
+                        var d = [];
                         for (let e = 0; e < _.SkillDataTableMap.Num();
-                            ++e) u.push(_.SkillDataTableMap.GetKey(e));
-                        o.SetDebugFightDataTable(0, 0; o.GetFightDataTable(0, 1)), o.ClearFightDataTables(0, 4), o.ClearFightDataTables(1, 4), o.ClearFightDataTables(2, 4);
+                            ++e) d.push(_.SkillDataTableMap.GetKey(e));
+                        r.SetDebugFightDataTable(0, 0; r.GetFightDataTable(0, 1)), r.ClearFightDataTables(0, 4), r.ClearFightDataTables(1, 4), r.ClearFightDataTables(2, 4);
                         for (let e = 0; e < _.SkillDataTableMap.Num();
                             ++e)
                         {
-                            var d, f;
-                            c = _.SkillDataTableMap.GetKey(e);
-                            y = _.SkillDataTableMap.Get(c)?.ToAssetPathName();
-                            v = (y && 0 < y.length && "None" !== y && (d = ResourceSystem_1.ResourceSystem.Load(y, UE.DataTable), o.AddFightDataTable(0, d, 4); o.SetDebugFightDataTable(0, c, d)), _?.HitEffectTableMap.Get(c)?.ToAssetPathName());
-                            v && 0 < v.length && "None" !== v && (f = ResourceSystem_1.ResourceSystem.Load(v, UE.DataTable), o.AddFightDataTable(2, f, 4))
+                            var f, c;
+                            y = _.SkillDataTableMap.GetKey(e);
+                            u = _.SkillDataTableMap.Get(y)?.ToAssetPathName();
+                            v = (u && 0 < u.length && "None" !== u && (f = ResourceSystem_1.ResourceSystem.Load(u, UE.DataTable), r.AddFightDataTable(0, f, 4); r.SetDebugFightDataTable(0, y, f)), _?.HitEffectTableMap.Get(y)?.ToAssetPathName());
+                            v && 0 < v.length && "None" !== v && (c = ResourceSystem_1.ResourceSystem.Load(v, UE.DataTable), r.AddFightDataTable(2, c, 4))
                         }
-                        var h = new GameModePromise_1.GameModePromise;
-                        m = (PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(l.MainAsset, l.LoadPriority, !1, h), await h.Promise, new Set(o.GetAllSkillId(4)));
-                        for (const P of m)
+                        var L = new GameModePromise_1.GameModePromise;
+                        m = (PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(l.MainAsset, l.LoadPriority, !1, L), await L.Promise, new Set(r.GetAllSkillId(4)));
+                        for (const S of m)
                         {
-                            PreloadControllerNew_1.PreloadControllerNew.RemoveSkill(l, P), PreloadControllerNew_1.PreloadControllerNew.CollectAllSkillAssetsBySkillIdForDebug(l, P, u);
-                            var D = o.GetSkillInfo(P);
-                            D && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【debug】加载技能", ["skillId", P]), o.GiveSkillDebug(P), i?.AddSkillTriggerDebug(P, D), a?.InitSkillCdBySkillInfo(P, D))
+                            PreloadControllerNew_1.PreloadControllerNew.RemoveSkill(l, S), PreloadControllerNew_1.PreloadControllerNew.CollectAllSkillAssetsBySkillIdForDebug(l, S, d);
+                            var h = r.GetSkillInfo(S);
+                            h && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【debug】加载技能", ["skillId", S]), r.GiveSkillDebug(S), i?.AddSkillTriggerDebug(S, h), a?.InitSkillCdBySkillInfo(S, h))
                         }
                         for (let e = 0; e < _.BulletDataTableMap.Num(); e++)
                         {
-                            var C = _.BulletDataTableMap.GetKey(e);
-                            E = _?.BulletDataTableMap.Get(C)?.ToAssetPathName();
-                            if (E && 0 < E.length && "None" !== E)
+                            var D = _.BulletDataTableMap.GetKey(e);
+                            w = _?.BulletDataTableMap.Get(D)?.ToAssetPathName();
+                            if (w && 0 < w.length && "None" !== w)
                             {
-                                var L = ResourceSystem_1.ResourceSystem.Load(E, UE.DataTable);
-                                if (L)
+                                var C = ResourceSystem_1.ResourceSystem.Load(w, UE.DataTable);
+                                if (C)
                                 {
-                                    o?.AddFightDataTable(1, L, 4);
-                                    var M = new Array;
-                                    DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(L, M);
-                                    for (const w of M)
+                                    r?.AddFightDataTable(1, C, 4);
+                                    var E = new Array;
+                                    DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(C, E);
+                                    for (const P of E)
                                     {
-                                        var N = BigInt(w);
+                                        var N = BigInt(P);
                                         PreloadControllerNew_1.PreloadControllerNew.CollectAssetByBulletId(l, N)
                                     }
                                 }
@@ -120,10 +223,11 @@ class FightDebugUtil
     static SetFightDtTypeForDebug(e = 0)
     {
         var t;
-        e !== this.DtSkillTypeForDebug && (this.DtSkillTypeForDebug = e, (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@ChangeInstFightInfoDtType " + e, Net_1.Net.Call(25544, Protocol_1.Aki.Protocol.Gzn.create(t), () =>
+        e !== this.DtSkillTypeForDebug && (this.DtSkillTypeForDebug = e, (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@ChangeInstFightInfoDtType " + e, Net_1.Net.Call(27797, Protocol_1.Aki.Protocol.Gzn.create(t), () =>
         {}), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetFightDtTypeForDebug))
     }
 }(exports.FightDebugUtil = FightDebugUtil).DtSkillTypeForDebug = 0;
 FightDebugUtil.B2p = new Set;
+FightDebugUtil.KoS = new Set;
 FightDebugUtil.x2p = new Set;
 //# sourceMappingURL=FightDebugUtil.js.map

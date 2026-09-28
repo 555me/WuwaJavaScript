@@ -23,7 +23,7 @@ class SubPackageDownLoadClearTipsView extends UiViewBase_1.UiViewBase
         };
         this.L3e = () =>
         {
-            ControllerHolder_1.ControllerHolder.SubPackageController.DeleteUnneededResource(!0);
+            ControllerHolder_1.ControllerHolder.SubPackageController.DeleteUnneededResource(!1);
             this.CloseMe()
         };
         this.kqe = e =>

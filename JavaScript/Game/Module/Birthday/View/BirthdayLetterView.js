@@ -163,12 +163,12 @@ this.ODo]]
                 let t = !1;
                 return (e, i) =>
                 {
-                    3 === e ? (t = !0; this.Hdv(i.Duration / CommonDefine_1.MILLIONSECOND_PER_SECOND)) : 0 !== e || t || (i = CommonParamById_1.configCommonParamById.GetFloatConfig("BirthdayLetterDefaultDuration") ?? 10; this.Hdv(i))
+                    3 === e ? (t = !0; this.jpv(i.Duration / CommonDefine_1.MILLIONSECOND_PER_SECOND)) : 0 !== e || t || (i = CommonParamById_1.configCommonParamById.GetFloatConfig("BirthdayLetterDefaultDuration") ?? 10; this.jpv(i))
                 }
             })()
         }))
     }
-    Hdv(e)
+    jpv(e)
     {
         this.gCt(e);
         this.FI1();

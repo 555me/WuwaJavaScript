@@ -15,16 +15,17 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
         r = this.Params;
         if (!r) return 1;
         let o = void 0;
-        return r.EntityId ? o = this.gig(r.EntityId, r.Flow) : (e = this.CharacterPlanComponent.Entity.GetComponent(1)?.CreatureData.GetCreatureDataId()) && (o = this.Cig(e, r.Flow)), o ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(o), 0) : 1
+        return r.EntityId ? o = this.gig(r.EntityId, r) : (e = this.CharacterPlanComponent.Entity.GetComponent(1)?.CreatureData.GetCreatureDataId()) && (o = this.Cig(e, r)), o ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(o), 0) : 1
     }
     gig(e, r)
     {
         var o = new DynamicFlowController_1.CharacterDynamicFlowData;
         r = {
             EntityIds: [e],
-            Flow: r,
+            Flow: r.Flow,
             WaitTime: 0,
-            RedDot: !1
+            RedDot: !1,
+            IsAudioOccludedByScene: r.IsAudioOccludedByScene
         };
         const l = new DynamicFlowController_1.DynamicFlowActorInfo;
         return l.PbDataId = e;
@@ -41,8 +42,9 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
         var o = new DynamicFlowController_1.CharacterDynamicFlowData;
         r = {
             EntityIds: [],
-            Flow: r,
-            WaitTime: 0
+            Flow: r.Flow,
+            WaitTime: 0,
+            IsAudioOccludedByScene: r.IsAudioOccludedByScene
         };
         const l = new DynamicFlowController_1.DynamicFlowActorInfo;
         return l.CreatureId = e;

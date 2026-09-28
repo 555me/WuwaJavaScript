@@ -17,7 +17,7 @@ class RoleDevPhantomVisionSuitItemData
         this.EMh = 0;
         this.O7d = 0;
         this.JGi = 0;
-        this.esy = [];
+        this.lDy = [];
         this.q7d = 0;
         this.uTm = ""
     }
@@ -59,7 +59,7 @@ class RoleDevPhantomVisionSuitItemData
     }
     get RecommendGroupIds()
     {
-        return this.esy
+        return this.lDy
     }
     get ItemType()
     {
@@ -106,7 +106,7 @@ class RoleDevPhantomVisionSuitItemData
     {
         this.O7d = t;
         this.JGi = e;
-        this.esy = s
+        this.lDy = s
     }
 }
 exports.RoleDevPhantomVisionSuitItemData = RoleDevPhantomVisionSuitItemData;

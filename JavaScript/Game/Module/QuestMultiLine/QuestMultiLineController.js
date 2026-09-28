@@ -34,8 +34,8 @@ class QuestMultiLineController extends ControllerBase_1.ControllerBase
             gCp: e,
             fCp: t
         });
-        t = await Net_1.Net.CallAsync(23616, e);
-        t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24662) : ModelManager_1.ModelManager.QuestMultiLineModel.RefreshOneBranchPage(t.CCp))
+        t = await Net_1.Net.CallAsync(20377, e);
+        t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 16841) : ModelManager_1.ModelManager.QuestMultiLineModel.RefreshOneBranchPage(t.CCp))
     }
     static async OpenQuestMultiLineView(e = 0; t = !1; r = !1)
     {
@@ -58,17 +58,17 @@ class QuestMultiLineController extends ControllerBase_1.ControllerBase
     }
     static uqd()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), Net_1.Net.Register(20646; this.fbp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), Net_1.Net.Register(15721; this.fbp)
     }
     static gbp()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), Net_1.Net.UnRegister(20646)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), Net_1.Net.UnRegister(15721)
     }
     static async RequestQuestBranchData()
     {
         var e = Protocol_1.Aki.Protocol.oCp.create();
-        e = await Net_1.Net.CallAsync(23494, e);
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26678) : e.mCp && ModelManager_1.ModelManager.QuestMultiLineModel.SetData(e.mCp))
+        e = await Net_1.Net.CallAsync(29163, e);
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24229) : e.mCp && ModelManager_1.ModelManager.QuestMultiLineModel.SetData(e.mCp))
     }
 }
 exports.QuestMultiLineController = QuestMultiLineController, (_a = QuestMultiLineController).fbp = e =>

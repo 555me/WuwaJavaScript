@@ -255,7 +255,7 @@ class LevelGamePlayUtils
             case 1:
             case 5:
                 var a = this.GetEntityHandle(void 0, e);
-                r = a?.Entity?.GetComponent(137);
+                r = a?.Entity?.GetComponent(139);
                 a?.Valid && r && (t = r.CurrentTimeScale * r.TimeDilation);
                 break;
             case 6:
@@ -328,12 +328,12 @@ class LevelGamePlayUtils
         var a = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
         if (a?.Valid)
         {
-            var r = a.GetComponent(190);
+            var r = a.GetComponent(193);
             i = a.GetComponent(45);
             n = a.GetComponent(3);
             o = a.GetComponent(70);
-            s = a.GetComponent(222);
-            a = a.GetComponent(193);
+            s = a.GetComponent(225);
+            a = a.GetComponent(196);
             l = [-1697149502, -541178966, -542518289, -732810197, -1802431900, -1752099043, 581080458, -469423249, -2140742267, -1013832153];
             if (e)
             {

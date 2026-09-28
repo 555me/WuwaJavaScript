@@ -10,9 +10,9 @@ FishingShipMarkItemView_1 = require("../MarkItemView/FishingShipMarkItemView");
 ServerMarkItem_1 = require("./ServerMarkItem");
 class FishingShipMarkItem extends ServerMarkItem_1.ServerMarkItem
 {
-    constructor(e, r, i, t)
+    constructor(e, r, t, i)
     {
-        super(e, r, i, t);
+        super(e, r, t, i);
         this.gNa = void 0
     }
     get MarkConfig()
@@ -30,6 +30,10 @@ class FishingShipMarkItem extends ServerMarkItem_1.ServerMarkItem
     get InstanceDungeonId()
     {
         return this.ServerMarkInfo.InstanceDungeonId
+    }
+    get TrackAreaId()
+    {
+        return 0
     }
     GetMultiMapId()
     {

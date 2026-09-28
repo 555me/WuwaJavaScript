@@ -273,6 +273,16 @@ exports.ELevelGeneralCondition = void 0,
         e.CheckRoverlikeInstPassed = "CheckRoverlikeInstPassed";
         e.CheckSubPackageDownLoadBtnShow = "CheckSubPackageDownLoadBtnShow";
         e.CheckFightSpecialEnergyFull = "CheckFightSpecialEnergyFull";
-        e.CheckNewbieGuideV2 = "CheckNewbieGuideV2"
+        e.CheckNewbieGuideV2 = "CheckNewbieGuideV2";
+        e.CheckFormationViewDimension = "CheckFormationViewDimension";
+        e.CheckGiantCanChangeMood = "CheckGiantCanChangeMood";
+        e.CheckInMatchThreeLevel = "CheckInMatchThreeLevel";
+        e.CheckMatchThreeLevelUnlocked = "CheckMatchThreeLevelUnlocked";
+        e.CheckMatchThreeSmallSkillCharged = "CheckMatchThreeSmallSkillCharged";
+        e.CheckMatchThreeBoardHasComponent = "CheckMatchThreeBoardHasComponent";
+        e.OnDangoBrawlBackpackAddItem = "OnDangoBrawlBackpackAddItem";
+        e.CheckDangoBrawlLevelRound = "CheckDangoBrawlLevelRound";
+        e.OnDangoBrawlHasCombinableItem = "OnDangoBrawlHasCombinableItem";
+        e.CheckDangoBrawlLevelPassed = "CheckDangoBrawlLevelPassed"
     }(ELevelGeneralCondition = exports.ELevelGeneralCondition || (exports.ELevelGeneralCondition = {}));
 //# sourceMappingURL=LevelGeneralDefine.js.map

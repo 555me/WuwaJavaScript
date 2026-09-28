@@ -4,11 +4,11 @@ __decorate = this && this.__decorate || function (t, e, o, r)
 {
     var i;
     n = arguments.length;
-    s = n < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, o) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, o, r);
+    a = n < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, o) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, o, r);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(i = t[a]) && (s = (n < 3 ? i(s) : 3 < n ? i(e, o, s) : i(e, o)) || s);
-    return 3 < n && s && Object.defineProperty(e, o, s), s
+        for (var s = t.length - 1; 0 <= s; s--)(i = t[s]) && (a = (n < 3 ? i(a) : 3 < n ? i(e, o, a) : i(e, o)) || a);
+    return 3 < n && a && Object.defineProperty(e, o, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -21,11 +21,11 @@ Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 IComponent_1 = require("../../UniverseEditor/Interface/IComponent");
+EventDefine_1 = require("../Common/Event/EventDefine");
+EventSystem_1 = require("../Common/Event/EventSystem");
 TimeUtil_1 = require("../Common/TimeUtil");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
-EventSystem_1 = require("../Common/Event/EventSystem");
-EventDefine_1 = require("../Common/Event/EventDefine");
 DEFAULT_ROTATION_LERP_SPEED = .1;
 let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVisualComponent extends EntityComponent_1.EntityComponent
 {
@@ -34,7 +34,8 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         super(...arguments);
         this.Lo = void 0;
         this.Hte = void 0;
-        this.pUf = Vector_1.Vector.Create(1, 0, 0)
+        this.pUf = Vector_1.Vector.Create(1, 0, 0);
+        this.zSy = new Map
     }
     OnInitData(t)
     {
@@ -43,12 +44,19 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
+        return this.Hte = this.Entity.GetComponent(222), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
     }
     OnTick(t)
     {
         if (this.Lo)
-            for (const e of this.Lo.Configs) e.Type === IComponent_1.EProceduralVisualType.LookAt && this.shf(t, e)
+            for (const e of this.Lo.Configs) switch (e.Type)
+            {
+                case IComponent_1.EProceduralVisualType.LookAt:
+                    this.shf(t, e);
+                    break;
+                case IComponent_1.EProceduralVisualType.SearchlightRotate:
+                    this.JSy(t, e)
+            }
     }
     b4C(t, e, o)
     {
@@ -59,20 +67,20 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         if (this.Hte && i)
         {
             var n = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition; this.Hte?.Owner);
-            s = i.RotateNode;
+            a = i.RotateNode;
             let o = void 0;
-            if (o = s ? this.Hte.GetReferenceActor(s) : this.Hte.Owner)
+            if (o = a ? this.Hte.GetReferenceActor(a) : this.Hte.Owner)
             {
                 let t = DEFAULT_ROTATION_LERP_SPEED;
                 i.MaxAngleSpeed && 0 < i.MaxAngleSpeed && (t = i.MaxAngleSpeed / TimeUtil_1.TimeUtil.InverseMillisecond);
-                s = Rotator_1.Rotator.Create();
+                a = Rotator_1.Rotator.Create();
                 if (!n)
                 {
                     if (i.InvalidProcess === IComponent_1.ELookAtInvalidProcess.DoNothing) return;
                     n = Rotator_1.Rotator.Create();
                     this.pUf.Rotation(n), o !== this.Hte.Owner && this.pUf.DeepCopy(this.Hte.ActorForwardProxy);
-                    const l = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
-                    return (this.b4C(i.RotateMode, l, n), l.Equals2(n)) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(l, n, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), void EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
+                    const _ = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
+                    return (this.b4C(i.RotateMode, _, n), _.Equals2(n)) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(_, n, r, t, a), o.K2_SetActorRotation(a.ToUeRotator(), !0), void EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
                 }
                 n = Vector_1.Vector.Create();
                 let e = void 0;
@@ -86,18 +94,68 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                 }
                 if (e)
                 {
-                    var a = e.GetComponent(1);
-                    a && n.DeepCopy(a.ActorLocation), n.SubtractionEqual(this.Hte.ActorLocationProxy);
+                    var s = e.GetComponent(1);
+                    s && n.DeepCopy(s.ActorLocation), n.SubtractionEqual(this.Hte.ActorLocationProxy);
                     n.Z = 0, n.Normalize();
-                    const l = Rotator_1.Rotator.Create();
-                    n.Rotation(l);
-                    a = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
-                    this.b4C(i.RotateMode, a, l), a.Equals2(l) || (MathUtils_1.MathUtils.RotatorInterpConstantTo(a, l, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
+                    const _ = Rotator_1.Rotator.Create();
+                    n.Rotation(_);
+                    s = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
+                    this.b4C(i.RotateMode, s, _), s.Equals2(_) || (MathUtils_1.MathUtils.RotatorInterpConstantTo(s, _, r, t, a), o.K2_SetActorRotation(a.ToUeRotator(), !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
                 }
             }
         }
     }
+    JSy(r, i)
+    {
+        if (this.Hte && i && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition; this.Hte?.Owner))
+        {
+            var n = i.RotateNode;
+            n = n ? this.Hte.GetReferenceActor(n) : this.Hte.Owner;
+            if (n)
+            {
+                var a = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
+                if (a)
+                {
+                    a = a.GetComponent(1);
+                    if (a)
+                    {
+                        var s = Vector_1.Vector.Create();
+                        a = (s.DeepCopy(this.Hte.ActorLocationProxy), s.SubtractionEqual(a.ActorLocationProxy); i.Axis === IComponent_1.ESearchlightRotateAxis.Yaw);
+                        _ = Rotator_1.Rotator.Create();
+                        s = (s.Rotation(_), Rotator_1.Rotator.NormalizeAxis(a ? _.Yaw : _.Pitch));
+                        let t = DEFAULT_ROTATION_LERP_SPEED;
+                        i.MaxAngleSpeed && 0 < i.MaxAngleSpeed && (t = i.MaxAngleSpeed / TimeUtil_1.TimeUtil.InverseMillisecond);
+                        var _ = Rotator_1.Rotator.Create(n.K2_GetActorRotation());
+                        l = a ? _.Yaw : _.Pitch;
+                        let e = this.zSy.get(i);
+                        e || (e = {
+                            SnappedIndex: void 0,
+                            AppliedAngle: l
+                        }; this.zSy.set(i, e));
+                        l = this.ZSy(i.SnapConfigs, s);
+                        let o = s;
+                        void 0 !== l && (o = i.SnapConfigs[l].Angle);
+                        e.SnappedIndex = l;
+                        s = Rotator_1.Rotator.NormalizeAxis(o - e.AppliedAngle);
+                        i = t * r;
+                        l = (Math.abs(s) <= i ? e.AppliedAngle = Rotator_1.Rotator.NormalizeAxis(o) : e.AppliedAngle = Rotator_1.Rotator.NormalizeAxis(e.AppliedAngle + Math.sign(s) * i), Rotator_1.Rotator.Create(_));
+                        a ? l.Yaw = e.AppliedAngle : l.Pitch = e.AppliedAngle, l.Equals2(_) || (n.K2_SetActorRotation(l.ToUeRotator(), !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
+                    }
+                }
+            }
+        }
+    }
+    ZSy(e, o)
+    {
+        if (e && 0 !== e.length)
+            for (let t = 0; t < e.length; t++)
+            {
+                var r = e[t];
+                i = Math.abs(r.Range);
+                if (Math.abs(Rotator_1.Rotator.NormalizeAxis(o - r.Angle)) <= i) return t
+            }
+    }
 };
-ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], ProceduralVisualComponent);
+ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], ProceduralVisualComponent);
 exports.ProceduralVisualComponent = ProceduralVisualComponent;
 //# sourceMappingURL=ProceduralVisualComponent.js.map

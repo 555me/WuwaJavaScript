@@ -99,7 +99,7 @@ class InstanceDungeonEntranceRootView extends UiTickViewBase_1.UiTickViewBase
                         if (RoleController_1.RoleController.IsInRoleTrial()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit");
                         else
                         {
-                            ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1;
+                            ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!1);
                             const n = ModelManager_1.ModelManager.PowerModel.IsPowerEnough(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstancePowerCost(this.NUe));
                             var t, e;
                             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceLevelTooLow(this.NUe) ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(200)).FunctionMap.set(2, () =>

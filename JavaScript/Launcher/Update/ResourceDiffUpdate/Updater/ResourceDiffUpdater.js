@@ -4,9 +4,11 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.ResourceDiffUpdater = exports.ResourceDiffUpdateUiEvent = exports.ResourceUpdateViewAgent = void 0;
-const DiffUpdate_1 = require("../../../DiffPatch/Update/DiffUpdate");
+const ResPackageInfo_1 = require("../../../DiffPatch/Data/ResPackageInfo");
+DiffUpdate_1 = require("../../../DiffPatch/Update/DiffUpdate");
 UpdateEvent_1 = require("../../../DiffPatch/Update/UpdateEvent");
 UrlPrefixDownload_1 = require("../../../Download/UrlPrefixDownload");
+RemoteConfig_1 = require("../../../RemoteConfig");
 LauncherLog_1 = require("../../../Util/LauncherLog");
 class ResourceUpdateViewAgent
 {
@@ -136,13 +138,17 @@ this.Name]); this.UpdateStatus = 5)
 this.Name]) : LauncherLog_1.LauncherLog.Error("analysis manifests exception.", ["error", t])
         }
     }
+    EnumeratePacksWithActiveTierChild()
+    {
+        return ResPackageInfo_1.ResPackageInfo.EnumerateWithTierChild(this.ResPackageInfos, RemoteConfig_1.RemoteInfo.ActiveTier)
+    }
     CalculateSizeInfo()
     {
         if (1 !== this.UpdateStatus)
         {
-            var [e, i, s, a] = this.DiffUpdater.CalcNeedSizeInfo();
+            var [e, i, s, a] = this.DiffUpdater.CalcNeedSizeInfo(RemoteConfig_1.RemoteInfo.ActiveTier);
             let t = BigInt(0);
-            for (const r of this.ResPackageInfos) t += r.CalculateSavedSizeAndTotalSize()[1];
+            for (const r of this.EnumeratePacksWithActiveTierChild()) t += r.CalculateSavedSizeAndTotalSize()[1];
             s === a ? this.UpdateStatus = 4 : i < e ? (this.ViewInfoInternal.NotEnoughSpace = !0; this.UpdateStatus = 6) : (this.ViewInfoInternal.NotEnoughSpace = !1; this.UpdateStatus = 0);
             this.ViewInfoInternal.UpdatePatchProgress(0n, s, a, 0n);
             this.ViewInfoInternal.TotalSize = t
@@ -173,7 +179,7 @@ this.Name]) : LauncherLog_1.LauncherLog.Error("update resource exception.", ["er
         }
         finally
         {
-            1 === this.UpdateStatus && ([, , r, o] = this.DiffUpdater.CalcNeedSizeInfo(); r === o ? this.UpdateStatus = 4 : (this.ViewInfoInternal.NotEnoughSpace && (this.UpdateStatus = 6); this.UpdateStatus = 5));
+            1 === this.UpdateStatus && ([, , r, o] = this.DiffUpdater.CalcNeedSizeInfo(RemoteConfig_1.RemoteInfo.ActiveTier); r === o ? this.UpdateStatus = 4 : (this.ViewInfoInternal.NotEnoughSpace && (this.UpdateStatus = 6); this.UpdateStatus = 5));
             h = new Date;
             if (this.SpendTimeInternal += .001 * (h.getTime() - e.getTime()); this.InvokeDownloadFinishCallback(), !t) throw new Error("update resource failed. " + this.Name)
         }
@@ -187,7 +193,7 @@ this.Name]);
     }
     IsCompleteDownloaded()
     {
-        for (const t of this.ResPackageInfos)
+        for (const t of this.EnumeratePacksWithActiveTierChild())
             if (!t.IsCompleteDownload()) return !1;
         return !0
     }
@@ -199,7 +205,7 @@ this.Name]);
     {
         this.UpdateStatus = 3;
         this.Stop();
-        for (const t of this.ResPackageInfos) t.DeleteLocalFiles()
+        for (const t of this.EnumeratePacksWithActiveTierChild()) t.DeleteLocalFiles()
     }
     AddOnDownloadFinish(t)
     {

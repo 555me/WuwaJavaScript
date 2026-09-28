@@ -19,9 +19,9 @@ class PlotCaptionImageController extends ControllerBase_1.ControllerBase
     static async OpenAsync(e, t, o)
     {
         var i;
-        e ? this.lbo ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[PlotCaptionController] 上一次报幕未结束") : (i = new PlotCaptionImagePanel_1.PlotCaptionImagePanel; this.lbo = i; this.IsInPlotCaption = !0, await i.CreateThenShowByResourceIdAsync(e, UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.CG)), await i.PlaySequenceAsync(o?.UiStartAnimName ?? "Start"); this.Xov(t, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotCaptionController] OpenAsync 参数缺失", ["uiPrefabId", e])
+        e ? this.lbo ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[PlotCaptionController] 上一次报幕未结束") : (i = new PlotCaptionImagePanel_1.PlotCaptionImagePanel; this.lbo = i; this.IsInPlotCaption = !0, await i.CreateThenShowByResourceIdAsync(e, UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.CG)), await i.PlaySequenceAsync(o?.UiStartAnimName ?? "Start"); this.shv(t, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 75, "[PlotCaptionController] OpenAsync 参数缺失", ["uiPrefabId", e])
     }
-    static async Xov(e, t)
+    static async shv(e, t)
     {
         this.lbo ? (0 < e && await this.JU0(e), await this.lbo.PlaySequenceAsync(t?.UiEndAnimName ?? "Close"); this.ZU0()) : this.IsInPlotCaption = !1
     }

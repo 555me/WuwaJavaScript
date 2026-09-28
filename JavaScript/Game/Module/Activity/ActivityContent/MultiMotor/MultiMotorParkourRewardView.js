@@ -29,7 +29,7 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
             this.Ny1.RefreshAllGridProxies();
             this.Ooh()
         };
-        this.g90 = () =>
+        this.A90 = () =>
         {
             this.Ny1.RefreshAllGridProxies();
             this.Ooh()
@@ -62,11 +62,11 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorRefresh; this.g90)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorRefresh; this.A90)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorRefresh; this.g90)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorRefresh; this.A90)
     }
     async OnBeforeStartAsync()
     {

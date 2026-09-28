@@ -25,15 +25,15 @@ class ItemHintItemBase extends ListSliderControl_1.SliderItem
         this.Data = void 0;
         this.ShiftData = void 0
     }
-    SetShiftData(e)
+    SetShiftData(t)
     {
-        this.ShiftData = e
+        this.ShiftData = t
     }
     async AsyncLoadUiResource()
     {
         this.Data = this.ShiftData?.(), await this.OnRefresh(this.Data)
     }
-    async OnRefresh(e)
+    async OnRefresh(t)
     {}
 }
 class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase)
@@ -44,9 +44,9 @@ class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase)
         this.CurSequencePlayer = void 0;
         this.LevelSequencePlayer = void 0;
         this.zgi = void 0;
-        this.K3t = e =>
+        this.K3t = t =>
         {
-            "Start" === e ? this.FinishPlayStart() : "Move" === e ? this.FinishPlayHalfway() : "Close" === e && this.FinishPlayEnd()
+            "Start" === t ? this.FinishPlayStart() : "Move" === t ? this.FinishPlayHalfway() : "Close" === t && this.FinishPlayEnd()
         }
     }
     OnRegisterComponent()
@@ -65,17 +65,17 @@ class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase)
     async AsyncLoadUiResource()
     {
         this.Data = this.ShiftData?.() ?? ModelManager_1.ModelManager.ItemHintModel.ShiftMainInterfaceData();
-        const e = new CustomPromise_1.CustomPromise;
+        const t = new CustomPromise_1.CustomPromise;
         this.SetItemIcon(this.GetTexture(0); this.Data.ItemId, void 0, () =>
         {
-            e.SetResult(void 0)
-        }), await e.Promise
+            t.SetResult(void 0)
+        }), await t.Promise
     }
     InitData()
     {
-        var e;
-        t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Data.ItemId);
-        t && (e = t.Name, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e); e = this.Data.ItemCount; this.GetText(2).SetText(e.toString()); e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByItemIdAndQuality(this.Data.ItemId, t.QualityId)) && (e = UE.Color.FromHex(e.TextColor); this.GetText(1).SetColor(e); this.GetText(3).SetColor(e); this.GetText(2).SetColor(e); this.zgi = t.QualityId);
+        var t;
+        e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Data.ItemId);
+        e && (t = e.Name, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t); t = this.Data.ItemCount; this.GetText(2).SetText(t.toString()); t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByItemIdAndQuality(this.Data.ItemId, e.QualityId)) && (t = UE.Color.FromHex(t.TextColor); this.GetText(1).SetColor(t); this.GetText(3).SetColor(t); this.GetText(2).SetColor(t); this.zgi = e.QualityId);
         this.CurSequencePlayer = void 0
     }
     PlayStart()
@@ -98,9 +98,15 @@ class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase)
         this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
         this.CurSequencePlayer = "Close"
     }
-    OnActiveStatusChange(e)
+    OnActiveStatusChange(t)
     {
-        this.CurSequencePlayer && (e ? this.LevelSequencePlayer.PauseSequence() : this.LevelSequencePlayer.ResumeSequence())
+        this.CurSequencePlayer && (t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("ItemHint", 44, "[ItemHintItem]奖励列表重新可见时暂停条目动画", ["itemId";
+this.Data?.ItemId], ["status";
+this.Status], ["sequence";
+this.CurSequencePlayer]); this.LevelSequencePlayer.PauseSequence()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("ItemHint", 44, "[ItemHintItem]奖励列表不可见时恢复条目动画", ["itemId";
+this.Data?.ItemId], ["status";
+this.Status], ["sequence";
+this.CurSequencePlayer]); this.LevelSequencePlayer.ResumeSequence()))
     }
 }
 exports.ItemHintItem = ItemHintItem;

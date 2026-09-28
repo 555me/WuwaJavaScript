@@ -24,10 +24,10 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         this.STg = "";
         this.aVp = new Map;
         this.hVp = void 0;
-        this.qsv = void 0;
+        this.i1v = void 0;
         this.PQp = void 0;
         this.Hu0 = void 0;
-        this.Osv = void 0;
+        this.r1v = void 0;
         this.DQp = [];
         this.xQp = new Set;
         this.BQp = void 0;
@@ -163,9 +163,9 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
             {
                 var e;
                 t = i.Id;
-                this.aVp.has(t) || 4 !== (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(t)).TypeId && 0 !== e.TypeId && (RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "跨版本前瞻角色未配置RoleDevProsProject", ["id", t]) : 2 === e.TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "在前瞻时间内的当前版本前瞻角色未配置RoleDevProsProject", ["id", t]) : RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) || ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(t) ? this.dVp(i.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "非前瞻的热门角色未配置RoleDevProject", ["id", t]))
+                this.aVp.has(t) || 4 !== (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(t)).TypeId && 0 !== e.TypeId && (RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "跨版本前瞻角色未配置RoleDevProsProject", ["id", t]) : 2 === e.TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "在前瞻时间内的当前版本前瞻角色未配置RoleDevProsProject", ["id", t]) : RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) || ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(t) ? this.dVp(i.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "非前瞻的热门角色未配置RoleDevProject", ["id", t]))
             }
-            for (const o of this.uVp()) this.aVp.has(o) || (ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(o) ? this.dVp(o) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "角色未配置RoleDevProject", ["id", o]))
+            for (const o of this.uVp()) this.aVp.has(o) || (ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(o) ? this.dVp(o) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "角色未配置RoleDevProject", ["id", o]))
         }
     }
     dVp(e)
@@ -198,7 +198,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     GetItemGroupRequirementState(e, t)
     {
         var i = e.Items?.filter(e => !RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e.ItemId));
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "---------\x3e 计算道具组状态", ["Type", e.Type], ["Items", i.map(e => e.ItemId + ":" + e.Count)]), !i || 0 === i.length) return 0;
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "---------\x3e 计算道具组状态", ["Type", e.Type], ["Items", i.map(e => e.ItemId + ":" + e.Count)]), !i || 0 === i.length) return 0;
         var o = ModelManager_1.ModelManager.InventoryModel;
         r = ModelManager_1.ModelManager.ComposePopupModel;
         n = ConfigManager_1.ConfigManager.RoleDevConfig;
@@ -222,7 +222,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
                 NeededPoints: p * d,
                 AvailablePoints: p * f
             };
-            s.push(g), l.set(u.ItemId, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "计算道具可用点数/所需点数", ["ItemId", u.ItemId], ["HaveCount", h], ["GiftCount", _], ["AvailablePoints", g.AvailablePoints], ["NeededPoints", g.NeededPoints])
+            s.push(g), l.set(u.ItemId, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "计算道具可用点数/所需点数", ["ItemId", u.ItemId], ["HaveCount", h], ["GiftCount", _], ["AvailablePoints", g.AvailablePoints], ["NeededPoints", g.NeededPoints])
         }
         if (v) return 0;
         s.sort((e, t) => e.QualityId - t.QualityId);
@@ -231,8 +231,8 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
             {
                 if (D.NeededPoints <= 0) return 2;
                 if (D.AvailablePoints >= D.NeededPoints) D.AvailablePoints -= D.NeededPoints;
-                else if (!this.Mo0(D, l, t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "---------\x3e 无法从材料中补齐，返回不满足状态", ["ItemId", D.ItemId]), 2
-            } return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "---------\x3e 从材料中补齐，返回可补齐状态"), 1
+                else if (!this.Mo0(D, l, t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "---------\x3e 无法从材料中补齐，返回不满足状态", ["ItemId", D.ItemId]), 2
+            } return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 99, "---------\x3e 从材料中补齐，返回可补齐状态"), 1
     }
     Mo0(e, t, i)
     {
@@ -284,9 +284,9 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     GetItemRequirementState(e, t)
     {
         var i, o, r;
-        return RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e) || (i = ModelManager_1.ModelManager.InventoryModel; o = ModelManager_1.ModelManager.ComposePopupModel; r = ConfigManager_1.ConfigManager.RoleDevConfig, t <= (i = i.GetItemCountByConfigId(e))) ? 0 : t <= i + (o = o.GetMaxGiftExchangeCount(e)) || (r = r.GetItemJumpGroupConfig(e)) && !(r.SynthesisValue <= 0) && (r = r.SynthesisValue * (t - i - o); t = new Set([e]); this.Lvv(e, r, t) <= 0) ? 1 : 2
+        return RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e) || (i = ModelManager_1.ModelManager.InventoryModel; o = ModelManager_1.ModelManager.ComposePopupModel; r = ConfigManager_1.ConfigManager.RoleDevConfig, t <= (i = i.GetItemCountByConfigId(e))) ? 0 : t <= i + (o = o.GetMaxGiftExchangeCount(e)) || (r = r.GetItemJumpGroupConfig(e)) && !(r.SynthesisValue <= 0) && (r = r.SynthesisValue * (t - i - o); t = new Set([e]); this.QIv(e, r, t) <= 0) ? 1 : 2
     }
-    Lvv(e, t, i)
+    QIv(e, t, i)
     {
         var o, r, n, a;
         s = ModelManager_1.ModelManager.ComposePopupModel;
@@ -298,7 +298,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         for (const _ of e)
         {
             if (h <= 0) break;
-            i.has(_.ItemId) || (i.add(_.ItemId), !(o = v.GetItemJumpGroupConfig(_.ItemId))) || o.SynthesisValue <= 0 || (n = l.GetItemCountByConfigId(_.ItemId); a = s.GetMaxGiftExchangeCount(_.ItemId); r = this.GetDevelopRoleNeedItemCount(_.ItemId); n = Math.max(0, n + a - r) * o.SynthesisValue; a = Math.min(n, h), 0 < (h -= a) && (h = this.Lvv(_.ItemId, h, i)))
+            i.has(_.ItemId) || (i.add(_.ItemId), !(o = v.GetItemJumpGroupConfig(_.ItemId))) || o.SynthesisValue <= 0 || (n = l.GetItemCountByConfigId(_.ItemId); a = s.GetMaxGiftExchangeCount(_.ItemId); r = this.GetDevelopRoleNeedItemCount(_.ItemId); n = Math.max(0, n + a - r) * o.SynthesisValue; a = Math.min(n, h), 0 < (h -= a) && (h = this.QIv(_.ItemId, h, i)))
         }
         return h
     }
@@ -513,7 +513,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     InvalidateNeedItemCache()
     {
         this.hVp = void 0;
-        this.qsv = void 0;
+        this.i1v = void 0;
         this.Hu0 = void 0;
         this.PQp = void 0;
         this.ClearWorldDropTip(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged)
@@ -621,17 +621,17 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     mVp()
     {
-        return this.hVp || this.Nsv();
+        return this.hVp || this.n1v();
         this.hVp
     }
     GetNeedItemChainItemSet()
     {
-        return this.qsv || this.Nsv();
-        this.qsv
+        return this.i1v || this.n1v();
+        this.i1v
     }
-    Vsv()
+    s1v()
     {
-        if (this.Osv) return this.Osv;
+        if (this.r1v) return this.r1v;
         var t = new Map;
         e = ConfigManager_1.ConfigManager.RoleDevConfig.GetAllItemJumpGroupConfigs();
         if (e)
@@ -641,9 +641,9 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
                 let e = t.get(i);
                 e || (e = [], t.set(i, e)), e.push(o.ItemId)
             }
-        return this.Osv = t
+        return this.r1v = t
     }
-    Nsv()
+    n1v()
     {
         var e = new Map;
         t = new Set;
@@ -669,7 +669,7 @@ i.GetSkillPlanNeedItems()])
             }
             if (0 < l.size)
             {
-                var h = this.Vsv();
+                var h = this.s1v();
                 for (const D of l)
                 {
                     var _ = h.get(D);
@@ -687,7 +687,7 @@ i.GetSkillPlanNeedItems()])
             }
         }
         this.hVp = e;
-        this.qsv = t
+        this.i1v = t
     }
     NQp()
     {

@@ -25,23 +25,23 @@ class RoverlikeSubViewBlessingSuitSelect extends RoverlikeActionSubViewBase_1.Ro
         this.tFe = void 0;
         this.m0o = [];
         this.m8t = void 0;
-        this.qRv = [];
-        this.ORv = 0;
-        this.FRv = new Map;
+        this.TUv = [];
+        this.RUv = 0;
+        this.wUv = new Map;
         this.OWm = () =>
         {
-            this.qRv.length <= 1 || (this.ORv = (this.ORv + 1) % this.qRv.length; this.NRv())
+            this.TUv.length <= 1 || (this.RUv = (this.RUv + 1) % this.TUv.length; this.LUv())
         };
         this.qWm = () =>
         {
-            this.qRv.length <= 1 || (this.ORv = (this.ORv - 1 + this.qRv.length) % this.qRv.length; this.NRv())
+            this.TUv.length <= 1 || (this.RUv = (this.RUv - 1 + this.TUv.length) % this.TUv.length; this.LUv())
         };
         this.Htu = () =>
         {
             this.TryInteractAction(() =>
             {
                 var e;
-                t = this.qRv[this.ORv];
+                t = this.TUv[this.RUv];
                 t && (e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController.GetCurrentActivityData()) && ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueBlessGroupSelectRequest(e.Id, t.SuitId; e =>
                 {
                     e && ControllerHolder_1.ControllerHolder.RoverlikeController.FinishActionSubView(this.IncId)
@@ -50,7 +50,7 @@ class RoverlikeSubViewBlessingSuitSelect extends RoverlikeActionSubViewBase_1.Ro
         };
         this.T81 = e =>
         {
-            this.HRv() !== e.RoleId && void 0 !== (e = this.FRv.get(e.RoleId)) && (this.ORv = e; this.NRv())
+            this.PUv() !== e.RoleId && void 0 !== (e = this.wUv.get(e.RoleId)) && (this.RUv = e; this.LUv())
         };
         this.mvt = () => new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem;
         this.uyi = () =>
@@ -58,7 +58,7 @@ class RoverlikeSubViewBlessingSuitSelect extends RoverlikeActionSubViewBase_1.Ro
             var e = new RoverlikeBlessingRoleItem_1.RoverlikeBlessingRoleItem;
             return e.BindOnRoleClick(this.T81), e
         };
-        this.Rpy = () =>
+        this.xZy = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeBlessingSuitSelect")
         }
@@ -85,20 +85,20 @@ this.qWm]]
         this.y5c = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.mvt);
         this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4); this.uyi; this.GetItem(5).GetOwner())
     }
-    NRv()
+    LUv()
     {
         this.zlo();
-        this.VRv()
+        this.bUv()
     }
-    $Av()
+    rNv()
     {
         var t = new Set;
         this.m0o = [];
-        this.FRv.clear();
-        for (let e = 0; e < this.qRv.length; e++)
+        this.wUv.clear();
+        for (let e = 0; e < this.TUv.length; e++)
         {
-            var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessGroupConfig(this.qRv[e].SuitId);
-            i && !t.has(i.BlessRoleId) && (t.add(i.BlessRoleId); this.FRv.set(i.BlessRoleId, e); i = {
+            var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessGroupConfig(this.TUv[e].SuitId);
+            i && !t.has(i.BlessRoleId) && (t.add(i.BlessRoleId); this.wUv.set(i.BlessRoleId, e); i = {
                 RoleId: i.BlessRoleId,
                 IsSelected: !1
             }; this.m0o.push(i))
@@ -117,17 +117,17 @@ this.qWm]]
     }
     zlo()
     {
-        var e = this.HRv();
+        var e = this.PUv();
         0 < e && this.tFe?.SelectGridProxyByKey(e, !1)
     }
-    HRv()
+    PUv()
     {
-        var e = this.qRv[this.ORv];
+        var e = this.TUv[this.RUv];
         return e ? ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessGroupConfig(e.SuitId)?.BlessRoleId ?? 0 : 0
     }
-    VRv()
+    bUv()
     {
-        var e = this.qRv[this.ORv];
+        var e = this.TUv[this.RUv];
         if (e)
         {
             var t = [];
@@ -136,13 +136,13 @@ this.qWm]]
                 BlessId: i,
                 AllowToggleInteract: !1
             });
-            this.y5c.RefreshByData(t; this.Rpy, !0)
+            this.y5c.RefreshByData(t; this.xZy, !0)
         }
     }
     OnRefreshSubView()
     {
         var e = this.OpenParam;
-        e && 0 !== e.SuitDataList.length && (this.qRv = e.SuitDataList; this.ORv = e.SelectedIndex; this.$Av(); this.VRv())
+        e && 0 !== e.SuitDataList.length && (this.TUv = e.SuitDataList; this.RUv = e.SelectedIndex; this.rNv(); this.bUv())
     }
 }
 exports.RoverlikeSubViewBlessingSuitSelect = RoverlikeSubViewBlessingSuitSelect;

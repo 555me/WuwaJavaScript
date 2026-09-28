@@ -111,7 +111,7 @@ this.GPd()])
         this.GetItem(5).SetUIActive(this.POp);
         this.GetButton(7).RootUIComp.SetUIActive(this.POp)
     }
-    cyv()
+    aRv()
     {
         return 1 === this.GetExtendToggle(6).ToggleState
     }
@@ -160,7 +160,7 @@ this.GPd()])
     bn0()
     {
         var i;
-        this.POp ? this.cyv() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(496)).FunctionMap.set(2, () =>
+        this.POp ? this.aRv() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(496)).FunctionMap.set(2, () =>
         {
             ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoRoleRecord().then(i =>
             {

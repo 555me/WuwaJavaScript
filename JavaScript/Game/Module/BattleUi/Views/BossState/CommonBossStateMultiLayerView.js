@@ -108,7 +108,7 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     OnActivate()
     {
         super.OnActivate();
-        this._Wv();
+        this.pdy();
         this.Ife()
     }
     OnDeactivate()
@@ -120,17 +120,17 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     {
         this.b$a && this.Destroy()
     }
-    uWv()
+    vdy()
     {
         var t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 113, "yjjdebug", ["worldLevel", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 116, "yjjdebug", ["worldLevel", t]);
         var t = (this.GetEntity()?.GetComponent(0))?.GetMonsterComponent();
         return t?.LifeMaxCustomizationId && (t = LifeMaxCustomizationById_1.configLifeMaxCustomizationById.GetConfig(t.LifeMaxCustomizationId)) && 0 < t.CustomColorSet.length ? t.CustomColorSet : CommonParamById_1.configCommonParamById.GetStringArrayConfig("BossHpBarMultiLayer_Colors")
     }
-    _Wv()
+    pdy()
     {
         var t;
-        s = this.uWv();
+        s = this.vdy();
         i = CommonParamById_1.configCommonParamById.GetStringConfig("BossHpBarMultiLayer_WhiteBar");
         e = (this.iKC = s.length; this.tKC = 0 < s.length && !s[0].startsWith("/Game/"), UE.Color.FromHex("ffffffff"));
         for (let i = 0; i < s.length; i++) this.tKC ? this.rKC.push(UE.Color.FromHex(s[i])) : (this.uKC.SetColor(e); this.SetHpBarColor(e); t = ResourceSystem_1.ResourceSystem.LoadAsync(s[i], UE.LGUISpriteData_BaseObject; t =>
@@ -171,24 +171,24 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
                 this.eKC = s.SingleTubeLife * s.LifeCount;
                 else
                 {
-                    if (1 !== s.LifeCustomType) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 113, "Boss多管血条:非法的血量定制类型 ", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId], ["LifeCustomType", s.LifeCustomType]));
+                    if (1 !== s.LifeCustomType) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 116, "Boss多管血条:非法的血量定制类型 ", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId], ["LifeCustomType", s.LifeCustomType]));
                     var e = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel - 1;
-                    if (s.LifeCountAttr.length <= e || s.SingleTubeLifeArr.length <= e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 113, "Boss多管血条:血量定制类型 1, 血量信息数组长度不合法", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId]));
+                    if (s.LifeCountAttr.length <= e || s.SingleTubeLifeArr.length <= e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 116, "Boss多管血条:血量定制类型 1, 血量信息数组长度不合法", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId]));
                     this.zWC = s.SingleTubeLifeArr[e];
                     this.eKC = s.SingleTubeLifeArr[e] * s.LifeCountAttr[e]
                 }
                 s = this.CKC(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
                 e = this.CKC(CharacterAttributeTypes_1.EAttributeId.l5n);
-                e < this.zWC && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 97, "Boss多管血条:分段值大于了最大血值:", ["";
+                e < this.zWC && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 98, "Boss多管血条:分段值大于了最大血值:", ["";
 this.zWC], ["", e]); this.zWC = e);
                 this.sKC = Math.ceil(s / this.zWC);
                 this.aKC = this.sKC;
                 this.fKC();
                 this.RefreshHpAndShield(!1)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Boss多管血条:id没有对应配置 ", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "Boss多管血条:id没有对应配置 ", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Boss多管血条:缺少配表id", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "Boss多管血条:缺少配表id", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()])
     }
     CKC(t)
     {
@@ -248,7 +248,7 @@ i = s <= e ? s / e : i]
                 this.hKC.SetDuration(t * (-1 == s ? e : 1 - e));
                 this.hKC.UpdateSpeed(!0)
             }
-            1 === this.YWC && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, `Boss多管血条:Multi CheckSegment t:${t} n:${i} dt:${this.lKC} cp:` + this.CurrentBarPercent)
+            1 === this.YWC && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, `Boss多管血条:Multi CheckSegment t:${t} n:${i} dt:${this.lKC} cp:` + this.CurrentBarPercent)
         }
     }
     fKC()
@@ -264,7 +264,7 @@ i = s <= e ? s / e : i]
         this.tKC ? (this.uKC.SetColor(this.rKC[-1 == i ? e : s]); this.SetHpBarColor(this.rKC[-1 == i ? s : e])) : (this.oKC[e] && this.oKC[e].IsValid() && (this.uKC.SetSprite(this.oKC[e]); this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0))); this.SetHpBarSprite(this.oKC[s]));
         this.uKC.SetUIActive(1 < t);
         this.uKC.SetFillAmount(1);
-        1 === this.YWC ? super.SetHpBarPercent(-1 == i ? 1 : 0) : super.SetHpBarPercent(this.CurrentBarPercent), LguiUtil_1.LguiUtil.SetLocalTextNew(this.cKC, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, `Boss多管血条:管数更新 [${t}] ${i} cur/next:${s}/` + e)
+        1 === this.YWC ? super.SetHpBarPercent(-1 == i ? 1 : 0) : super.SetHpBarPercent(this.CurrentBarPercent), LguiUtil_1.LguiUtil.SetLocalTextNew(this.cKC, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, `Boss多管血条:管数更新 [${t}] ${i} cur/next:${s}/` + e)
     }
     yKC(t, i)
     {
@@ -281,7 +281,7 @@ i = s <= e ? s / e : i]
     SKC(t)
     {
         var i;
-        this.hKC.Update(t) ? (this.X$p -= t; t = this.hKC.GetCurPercent(); super.SetHpBarPercent(t), (-1 == (i = this.aKC < this.sKC ? -1 : 1) && t <= 0 || 1 == i && 1 <= t) && (this.pKC(); this.sKC !== this.aKC ? (this.hKC.SetTargetPercent(-1 == i ? 0 : 1); this.hKC.SetCurrentPercent(-1 == i ? 1 : 0); this.hKC.SetDuration(this.Q$p)) : (t = this.$lt(); this.hKC.SetTargetPercent(t); this.hKC.SetCurrentPercent(-1 == i ? 1 : 0); this.hKC.SetDuration(this.Q$p * (-1 == i ? 1 - t : t))); this.hKC.UpdateSpeed(!0))) : 1 === this.YWC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss多管血条:Single"); this.YWC = 0; this.RefreshHpAndShield(!1))
+        this.hKC.Update(t) ? (this.X$p -= t; t = this.hKC.GetCurPercent(); super.SetHpBarPercent(t), (-1 == (i = this.aKC < this.sKC ? -1 : 1) && t <= 0 || 1 == i && 1 <= t) && (this.pKC(); this.sKC !== this.aKC ? (this.hKC.SetTargetPercent(-1 == i ? 0 : 1); this.hKC.SetCurrentPercent(-1 == i ? 1 : 0); this.hKC.SetDuration(this.Q$p)) : (t = this.$lt(); this.hKC.SetTargetPercent(t); this.hKC.SetCurrentPercent(-1 == i ? 1 : 0); this.hKC.SetDuration(this.Q$p * (-1 == i ? 1 - t : t))); this.hKC.UpdateSpeed(!0))) : 1 === this.YWC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "Boss多管血条:Single"); this.YWC = 0; this.RefreshHpAndShield(!1))
     }
     Tick(t)
     {

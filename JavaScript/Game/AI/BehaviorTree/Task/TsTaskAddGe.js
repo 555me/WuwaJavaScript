@@ -31,7 +31,7 @@ class TsTaskAddGe extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var a;
         i = s.AiController;
-        i ? ((a = i.CharActorComp.Entity.CheckGetComponent(189)).AddBuffFromAi(i.AiCombatMessageId, Number(this.TsGeId),
+        i ? ((a = i.CharActorComp.Entity.CheckGetComponent(192)).AddBuffFromAi(i.AiCombatMessageId, Number(this.TsGeId),
         {
             InstigatorId: a.CreatureDataId,
             Reason: "行为树TsTaskAddGe节点"

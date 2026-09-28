@@ -65,6 +65,10 @@ class AutoPilotLine
         this.Wgf();
         this.uHf()
     }
+    SetUiActive(t)
+    {
+        this.d8m?.SetUiActive(t)
+    }
     Destroy()
     {
         this.d8m && (this.d8m.SkipDestroyActor = !1; this.d8m.Destroy(); this.d8m = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateAutoPilotLine; this.lHf)

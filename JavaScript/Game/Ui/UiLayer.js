@@ -67,6 +67,10 @@ class UiLayer
         if (i) return e >= i.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "索引大于生成单元节点列表,返回当前最大值节点"), i[i.length - 1]) : i[e];
         Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "索引大于生成单元节点列表,返回当前最大值节点")
     }
+    static GetLayerUnit(i, e)
+    {
+        return i === UiLayerType_1.ELayerType.HUD ? void 0 === this.yCr || e < 0 || e >= this.yCr.length ? void(Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "[GetLayerUnit] HUD 层单元下标越界或未加载", ["index", e])) : this.yCr[e] : this.GetFloatUnit(i, e)
+    }
     static async pGl(i)
     {
         var e = UiLayer.GetLayerRootUiItem(i);

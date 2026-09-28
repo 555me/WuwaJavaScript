@@ -106,7 +106,7 @@ this.qW1]]
     {
         var e;
         i = ModelManager_1.ModelManager.RoleModel.GetRoleList();
-        const o = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? [];
+        const o = ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList ?? [];
         s = [];
         for (const t of o) t > RoleDefine_1.ROBOT_DATA_MIN_ID && s.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t)?.ParentId ?? 0);
         for (const r of i) ModelManager_1.ModelManager.RoleModel.IsMainRole(r.GetRoleId()) || (e = {

@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.NpcFlowLogic = exports.AudioDelegate = void 0;
-const puerts_1 = require("puerts");
-AudioController_1 = require("../../../../../Core/Audio/AudioController");
+exports.NpcFlowLogic = void 0;
+const AudioController_1 = require("../../../../../Core/Audio/AudioController");
+AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem");
 Log_1 = require("../../../../../Core/Common/Log");
 ExternalSourceSettingById_1 = require("../../../../../Core/Define/ConfigQuery/ExternalSourceSettingById");
 InterjectionByTimberIdAndUniversalToneId_1 = require("../../../../../Core/Define/ConfigQuery/InterjectionByTimberIdAndUniversalToneId");
@@ -19,59 +19,17 @@ CharacterFlowLogic_1 = require("../../Common/Component/Flow/CharacterFlowLogic")
 NpcRedDotFlowLogic_1 = require("./NpcRedDotFlowLogic");
 DEFAULT_WAIT_TIME = 3;
 LOAD_AUDIO_TIME = 1;
-PLAY_FLAG = 8;
-BREAK_TIME = 1;
-class AudioDelegate
-{
-    constructor()
-    {
-        this.AudioDelegate = void 0;
-        this.AudioDelegateEnable = !1;
-        this.Callback = void 0;
-        this.Entity = void 0;
-        this.Config = void 0;
-        this.ExtraDuration = 0;
-        this.sZi = (i, t) =>
-        {
-            this.AudioDelegateEnable ? 3 === i && this.Callback(t.Duration + this.ExtraDuration; this.Entity; this.Config) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 27, "冒泡音频回调没移除成功")
-        }
-    }
-    Init(i, t, e; o = 0)
-    {
-        this.Callback = i;
-        this.Entity = t;
-        this.Config = e;
-        this.ExtraDuration = o
-    }
-    Clear()
-    {
-        this.Disable();
-        this.Callback = void 0;
-        this.Entity = void 0;
-        this.Config = void 0
-    }
-    Enable()
-    {
-        this.AudioDelegateEnable || (this.AudioDelegate = (0, puerts_1.toManualReleaseDelegate)(this.sZi); this.AudioDelegateEnable = !0)
-    }
-    Disable()
-    {
-        void 0 !== this.AudioDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.sZi); this.AudioDelegate = void 0);
-        this.AudioDelegateEnable = !1
-    }
-    ManualExec(i)
-    {
-        this.Callback(i; this.Entity; this.Config)
-    }
-}
-exports.AudioDelegate = AudioDelegate;
+BREAK_TIME = 1e3;
 class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
 {
     constructor()
     {
         super(...arguments);
-        this.Per = new AudioController_1.PlayResult;
-        this.YZt = new AudioDelegate;
+        this.KcM = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
+        this.QcM = 0;
+        this.XcM = void 0;
+        this.Ivo = void 0;
+        this.YcM = 0;
         this.xer = !1;
         this.wer = void 0;
         this.lei = (i, t, e) =>
@@ -103,7 +61,7 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     {
         if (!i) return !1;
         this.MZi(t?.TalkAkEvent);
-        this.xer = !1, t.Montage && i.GetComponent(201)?.TryPlayMontage(t.Montage.ActionMontage.Path);
+        this.xer = !1, t.Montage && i.GetComponent(204)?.TryPlayMontage(t.Montage.ActionMontage.Path);
         var e = t.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk) : void 0;
         if (e) this.Ber(e, t, i);
         else
@@ -111,18 +69,18 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
             if (t.UniversalTone)
             {
                 var e = t.UniversalTone.UniversalToneId;
-                o = t.UniversalTone.TimberId || i.GetComponent(201)?.GetTimberId();
+                o = t.UniversalTone.TimberId || i.GetComponent(204)?.GetTimberId();
                 if (o && e)
                 {
-                    var s = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(o, e);
-                    if (s) return this.ber(s, t, i), !0
+                    var r = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(o, e);
+                    if (r) return this.ber(r, t, i), !0
                 }
                 Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "通用语气配置无法获取，策划检查配置捏", ["entity", i.Id], ["timberId", o], ["universalToneId", e])
             }
-            s = this.GetFlowText(t.TidTalk);
+            r = this.GetFlowText(t.TidTalk);
             o = (this.WaitSecondsRemain = this.GetWaitSeconds(t); this.WaitSecondsRemain + .05);
             this.IsWaitForDialogueUi = !0;
-            i.GetComponent(90).SetDialogueText(s, o; this.RedDotLogic.GetRedDotActive()).finally(() =>
+            i.GetComponent(90).SetDialogueText(r, o; this.RedDotLogic.GetRedDotActive()).finally(() =>
             {
                 this.IsWaitForDialogueUi = !1
             })
@@ -131,19 +89,56 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     }
     Ber(i, t, e)
     {
-        this.xer = !0;
-        this.WaitSecondsRemain = LOAD_AUDIO_TIME;
         var o = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(i.ExternalSourceSetting);
-        s = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(i);
-        this.YZt.Init(this.lei, e, t, i.TailTime < 0 ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.BubbleAudioEndDelay : i.TailTime);
-        this.YZt.Enable(), AudioController_1.AudioController.PostEventByExternalSources(o.BubbleEvent; this.ActorComp?.Owner, s, o.BubbleSrc; this.Per, void 0, PLAY_FLAG; this.YZt.AudioDelegate)
+        this.zcM(e, t, i.TailTime < 0 ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.BubbleAudioEndDelay : i.TailTime);
+        const r = this.QcM;
+        this.KcM = this.JcM((0, AudioSystem_1.parseAudioEventPath)(o.BubbleEvent),
+        {
+            ExternalSourceName: o.BubbleSrc,
+            ExternalSourceMediaName: PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(i),
+            CallbackMask: 8,
+            CallbackHandler: (i, t) =>
+            {
+                this.ZcM(r, i, t)
+            }
+        })
     }
     ber(i, t, e)
     {
+        this.zcM(e, t);
+        const o = this.QcM;
+        this.KcM = this.JcM((0, AudioSystem_1.parseAudioEventPath)(i.AkEvent),
+        {
+            CallbackMask: 8,
+            CallbackHandler: (i, t) =>
+            {
+                this.ZcM(o, i, t)
+            }
+        })
+    }
+    zcM(i, t; e = 0)
+    {
         this.xer = !0;
         this.WaitSecondsRemain = LOAD_AUDIO_TIME;
-        this.YZt.Init(this.lei, e, t);
-        this.YZt.Enable(), AudioController_1.AudioController.PostEvent(i.AkEvent; this.ActorComp?.Owner; this.Per, PLAY_FLAG; this.YZt.AudioDelegate)
+        this.QcM += 1;
+        this.XcM = i;
+        this.Ivo = t;
+        this.YcM = e
+    }
+    ZcM(i, t, e)
+    {
+        i === this.QcM && 3 === t && (i = e.Duration; this.lei(i + this.YcM; this.XcM; this.Ivo))
+    }
+    JcM(i, t)
+    {
+        var e;
+        o = this.ActorComp?.Owner;
+        return o?.IsValid() ? (e = this.edM(o)) ? AudioSystem_1.AudioSystem.PostEvent(i, e, t) : AudioSystem_1.AudioSystem.PostEvent(i, o, t) : AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
+    }
+    edM(i)
+    {
+        i = AudioSystem_1.AudioSystem.GetAkComponent(i);
+        if (i?.IsValid()) return i.bEnableOcclusion = this.IsAudioOccludedByScene, i
     }
     MZi(i)
     {
@@ -152,13 +147,16 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     }
     Tick(i)
     {
-        !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= i; this.WaitSecondsRemain <= 0 && (this.xer ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 27, "冒泡音频加载超时"); this.xer = !1; this.ClearAudio(); this.YZt.ManualExec(0)) : this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
+        !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= i; this.WaitSecondsRemain <= 0 && (this.xer ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 27, "冒泡音频加载超时"); this.ClearAudio(); this.lei(0; this.XcM; this.Ivo)) : this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
     }
     ClearAudio()
     {
         this.xer = !1;
-        this.YZt && this.YZt.Disable();
-        this.Per && AudioController_1.AudioController.StopEvent(this.Per, !0, BREAK_TIME * TimeUtil_1.TimeUtil.InverseMillisecond)
+        this.QcM += 1;
+        this.KcM !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.KcM, 0,
+        {
+            TransitionDuration: BREAK_TIME
+        }); this.KcM = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
     }
 }
 exports.NpcFlowLogic = NpcFlowLogic;

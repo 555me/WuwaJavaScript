@@ -66,7 +66,7 @@ class ForgingController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22507; e =>
+        Net_1.Net.Register(18614; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10270_服务端主动推送锻造数据更新");
             var r = ModelManager_1.ModelManager.ForgingModel;
@@ -82,24 +82,24 @@ class ForgingController extends UiControllerBase_1.UiControllerBase
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22507)
+        Net_1.Net.UnRegister(18614)
     }
     static SendForgeInfoRequest()
     {
         var e;
-        ForgingController.iLi ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "已经请求过10266_锻造系统相关数据，等待返回") : (ForgingController.iLi = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10266_客户端请求锻造系统相关数据"); e = new Protocol_1.Aki.Protocol.srs, Net_1.Net.Call(27432, Protocol_1.Aki.Protocol.srs.create(e); e =>
+        ForgingController.iLi ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "已经请求过10266_锻造系统相关数据，等待返回") : (ForgingController.iLi = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10266_客户端请求锻造系统相关数据"); e = new Protocol_1.Aki.Protocol.srs, Net_1.Net.Call(23896, Protocol_1.Aki.Protocol.srs.create(e); e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10266_返回请求锻造系统相关数据");
             ForgingController.iLi = !1;
-            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ForgingModel.SaveLimitRefreshTime(e.APs), ForgingController.tLi(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GetForgingData)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18525, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("ForgingRootView") && UiManager_1.UiManager.CloseView("ForgingRootView"))
+            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ForgingModel.SaveLimitRefreshTime(e.APs), ForgingController.tLi(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GetForgingData)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28293, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("ForgingRootView") && UiManager_1.UiManager.CloseView("ForgingRootView"))
         }))
     }
     static async SendForgeInfoRequestAsync()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10266_客户端请求锻造系统相关数据(异步刷新)");
         var e = new Protocol_1.Aki.Protocol.srs;
-        e = await Net_1.Net.CallAsync(27432, e);
-        e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ForgingModel.SaveLimitRefreshTime(e.APs), ForgingController.tLi(e)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18525, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("ForgingRootView") && UiManager_1.UiManager.CloseView("ForgingRootView"))
+        e = await Net_1.Net.CallAsync(23896, e);
+        e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ForgingModel.SaveLimitRefreshTime(e.APs), ForgingController.tLi(e)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28293, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("ForgingRootView") && UiManager_1.UiManager.CloseView("ForgingRootView"))
     }
     static SendForgeItemRequest(e, r, o)
     {
@@ -107,7 +107,7 @@ class ForgingController extends UiControllerBase_1.UiControllerBase
         t.s5n = e;
         t.Q6n = r;
         t.m9n = o;
-        t.AVn = ModelManager_1.ModelManager.ForgingModel.CurrentInteractCreatureDataLongId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10268_请求锻造道具"), Net_1.Net.Call(28973, Protocol_1.Aki.Protocol.hrs.create(t); e =>
+        t.AVn = ModelManager_1.ModelManager.ForgingModel.CurrentInteractCreatureDataLongId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10268_请求锻造道具"), Net_1.Net.Call(22375, Protocol_1.Aki.Protocol.hrs.create(t); e =>
         {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10268_请求锻造道具返回"); e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs)
             {
@@ -125,17 +125,17 @@ class ForgingController extends UiControllerBase_1.UiControllerBase
                 }
                 ForgingController.oLi(SUCCESS_AUDIO_ID), ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2003, !0, o), ModelManager_1.ModelManager.ForgingModel.UpdateForgingItemList(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForgingSuccess)
             }
-            else EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForgingFail), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18761)
+            else EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForgingFail), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 27784)
         })
     }
     static SendForgeFormulaUnlockRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.urs;
-        e.s5n = o, Net_1.Net.Call(20643, Protocol_1.Aki.Protocol.urs.create(e); e =>
+        e.s5n = o, Net_1.Net.Call(21366, Protocol_1.Aki.Protocol.urs.create(e); e =>
         {
             var r;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "10271_请求解锁配方返回");
-            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o); r = ConfigManager_1.ConfigManager.ForgingConfig.GetLocalText(r.Name), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ComposeStudy", r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateForgingFormula)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28537)
+            e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o); r = ConfigManager_1.ConfigManager.ForgingConfig.GetLocalText(r.Name), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ComposeStudy", r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateForgingFormula)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18480)
         })
     }
     static CheckIsBuff(e, r)
@@ -297,7 +297,7 @@ class ForgingController extends UiControllerBase_1.UiControllerBase
         if (e)
         {
             e = EntitySystem_1.EntitySystem.Get(e);
-            if (e) return e.GetComponent(213)
+            if (e) return e.GetComponent(216)
         }
     }
 }

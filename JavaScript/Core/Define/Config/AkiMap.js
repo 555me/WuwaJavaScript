@@ -84,6 +84,10 @@ class AkiMap
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.fogfullunlockdungeonlistLength(); this.fogfullunlockdungeonlist, this)
     }
+    get ExtraMapScale()
+    {
+        return this.extramapscale()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -215,6 +219,11 @@ class AkiMap
     {
         var t = this.J7.__offset(this.z7, 38);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    extramapscale()
+    {
+        var t = this.J7.__offset(this.z7, 40);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.AkiMap = AkiMap;

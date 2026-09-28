@@ -44,7 +44,7 @@ let DurabilityComponent = class DurabilityComponent extends EntityComponent_1.En
         var t = this.u1t.GetPbEntityInitData();
         t = (0, IComponent_1.getComponent)(t.ComponentsData, "DestructibleItem");
         return t.DurabilityStateConfig?.NonDestructable || (this.DeadActions = t.DestructionActions);
-        this.Entity.GetComponent(136).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange), !0
+        this.Entity.GetComponent(138).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange), !0
     }
     OnStart()
     {
@@ -63,6 +63,6 @@ let DurabilityComponent = class DurabilityComponent extends EntityComponent_1.En
         0 !== this.ac || 0 < this.u1t.GetDurabilityValue() || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemDurabilityEmpty; this.Entity); this.ac = 1)
     }
 };
-DurabilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(116)], DurabilityComponent);
+DurabilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], DurabilityComponent);
 exports.DurabilityComponent = DurabilityComponent;
 //# sourceMappingURL=DurablityComponent.js.map

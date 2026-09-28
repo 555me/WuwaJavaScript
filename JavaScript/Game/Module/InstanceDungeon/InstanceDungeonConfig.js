@@ -21,6 +21,7 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiManager_1 = require("../../Ui/UiManager");
 AdamSmasherController_1 = require("../Activity/ActivityContent/CyberPunk/AdamSmasher/AdamSmasherController");
+limitViewNameMapping = new Map([["EditFormationView", ["Formation2DView", "Formation3DView"]], ["EditBattleTeamView", ["BattleTeam2DView"]]]);
 class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
 {
     constructor()
@@ -33,7 +34,7 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
             return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : ModelManager_1.ModelManager.BabelTowerModel?.CheckInBattleBabelTower() ? !UiManager_1.UiManager.IsViewOpen("BabelTowerHardLevelInfoViewNew") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? !this.uec() : ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() ? !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView") : !ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && !AdamSmasherController_1.AdamSmasherController.IsInAdamSmasherDungeon() || !this.uec()
         };
         this.mec = () => this.cec();
-        this.uec = () => !(!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") && (!UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("AdamSmasherFormationView")))
+        this.uec = () => !!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") || !!(UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") || UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || UiManager_1.UiManager.IsViewOpen("AdamSmasherFormationView") || UiManager_1.UiManager.IsViewOpen("TowerChallengeFormationView"))
     }
     OnInit()
     {
@@ -82,7 +83,7 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
     CheckViewShield(e, n)
     {
         e = this.GetConfig(e);
-        return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n) && (!this._ec.has(n) || this._ec.get(n)())
+        return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n || limitViewNameMapping.get(e)?.includes(n)) && (!this._ec.has(n) || this._ec.get(n)())
     }
     GetUnlockCondition(e)
     {

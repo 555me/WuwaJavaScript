@@ -181,7 +181,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         this.Ipn = (t, e, i) =>
         {
             var s = e.Entity.GetComponent(0);
-            this.u1t?.RelationId === s.GetPbDataId() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ipn), e.Entity.GetComponent(219).GetIsSceneInteractionLoadCompleted() ? (this.Tpn(e; this.u1t.PbRelationMatchCfgIndex); this.Lpn(e)) : EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.b8_))
+            this.u1t?.RelationId === s.GetPbDataId() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ipn), e.Entity.GetComponent(222).GetIsSceneInteractionLoadCompleted() ? (this.Tpn(e; this.u1t.PbRelationMatchCfgIndex); this.Lpn(e)) : EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.b8_))
         };
         this.b8_ = () =>
         {
@@ -322,7 +322,7 @@ this.inn.GetTagNames()]), -1611484717 === t ? (this.inn.RemoveTag(-938118674); t
         this.jCn = Rotator_1.Rotator.Create();
         this.Wnr = Vector_1.Vector.Create();
         this.qHr = Rotator_1.Rotator.Create();
-        this.Entity.GetComponent(169).AddComponentHitCondition(this; this.kpn);
+        this.Entity.GetComponent(172).AddComponentHitCondition(this; this.kpn);
         t = this.Config.DestroyCfg;
         if (t)
             for (const e of t.Conditions) switch (e.Type)
@@ -347,29 +347,29 @@ this.inn.GetTagNames()]), -1611484717 === t ? (this.inn.RemoveTag(-938118674); t
     {
         var e = t.Entity.GetComponent(0);
         i = this.u1t.GetPbDataId();
-        e.OccupiedGridInfo.has(i) && (e = e.OccupiedGridInfo.get(i), (i = this.Entity.GetComponent(153)).PutDownIndex = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.l8n.N5n, e.l8n.F5n); i.Rotation = e.l8n.V5n; i = t.Entity.GetComponent(176).GetSocketRotator(this.Entity); this.ActorComp.SetActorRotation(i.ToUeRotator()))
+        e.OccupiedGridInfo.has(i) && (e = e.OccupiedGridInfo.get(i), (i = this.Entity.GetComponent(155)).PutDownIndex = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.l8n.N5n, e.l8n.F5n); i.Rotation = e.l8n.V5n; i = t.Entity.GetComponent(179).GetSocketRotator(this.Entity); this.ActorComp.SetActorRotation(i.ToUeRotator()))
     }
     Tpn(t, e)
     {
         this.TargetActorComponent = t.Entity.GetComponent(1);
-        t = t.Entity.GetComponent(176);
+        t = t.Entity.GetComponent(179);
         t && (this.ActivatedOutlet = t, (this.ActivatedOutlet.EntityInSocket = this).ActivatedOutlet.MatchCfgIndex = e; e = t.GetMatchSequence(this.Entity), StringUtils_1.StringUtils.IsEmpty(e) || (this.MatchSequence = e); this.CastTargetLocation = t.GetSocketLocation(this.Entity); this.ActivatedOutlet.ChangeSilentTag(); this.SetState(10, "CheckOutlet"); this.ActorComp.SetActorRotation(this.ActivatedOutlet.GetSocketRotator(this.Entity).ToUeRotator()))
     }
     OnStart()
     {
-        this.ActorComp = this.Entity.GetComponent(219);
+        this.ActorComp = this.Entity.GetComponent(222);
         this.ActorComp.Owner.Tags.Add(CONTROL_OBJECT_TAG);
         this.ActorComp.Owner.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE);
         this.ActorComp.GetPrimitiveComponent().SetUseCCD(!0);
-        this.inn = this.Entity.GetComponent(213);
+        this.inn = this.Entity.GetComponent(216);
         this.inn.AddTag(-1299967416);
         this.TargetActorComponent = void 0;
         this.TargetOutletComponent = void 0;
         this.jCn.DeepCopy(this.ActorComp.ActorRotationProxy);
         this.Wnr.DeepCopy(this.ActorComp.ActorLocationProxy);
-        this.mBe = this.Entity.GetComponent(148);
-        this.PropComp = this.Entity.GetComponent(145);
-        this._pn = this.Entity.GetComponent(173);
+        this.mBe = this.Entity.GetComponent(150);
+        this.PropComp = this.Entity.GetComponent(147);
+        this._pn = this.Entity.GetComponent(176);
         this.epn = this.u1t.ControllerId;
         this.epn !== INVALID_ID && this.u1t.IsShowingHandFx && this.Fpn(this.epn, !0);
         var t = this.u1t.GetPbEntityInitData();
@@ -394,7 +394,7 @@ this.inn.GetTagNames()]);
                 this.LoadingBaseConfigFinish = !0;
                 this.ManipulateBaseConfig = t;
                 this.j1l = this.ManipulateBaseConfig.未锁定目标时不可投掷;
-                this.Entity.GetComponent(136).SetLogicRange(this.ManipulateBaseConfig.被感知范围);
+                this.Entity.GetComponent(138).SetLogicRange(this.ManipulateBaseConfig.被感知范围);
                 this.IsHoldingUsePhysics = this.ManipulateBaseConfig.控物保持使用物理;
                 var t = this.ActorComp.GetPrimitiveComponent();
                 e = this.ManipulateBaseConfig.物体质量;
@@ -442,7 +442,7 @@ this.inn.GetTagNames()]);
                         this.CastFreeState = i;
                         this.jDl = new SceneItemManipulableCastProjectileState_1.SceneItemManipulatableCastProjectileState(this, void 0; this.e0g)
                 }
-                t = this.Entity.GetComponent(153);
+                t = this.Entity.GetComponent(155);
                 e = (t?.Valid ? this.WDl = new SceneItemManipulableMatchJigsawBaseState_1.SceneItemManipulableMatchJigsawBaseState(this) : this.WDl = new SceneItemManipulableMatchOutletState_1.SceneItemManipulableMatchOutletState(this); this.QDl = new SceneItemManipulableDropState_1.SceneItemManipulableDropState(this); this.Cpn && this.QDl.SetEnterCallback(() =>
                 {
                     this.Rpn()
@@ -510,7 +510,7 @@ this.Config?.BaseCfg.CommonConfig])
     {
         var t, e;
         this.ActivatedOutlet = void 0;
-        this.u1t.RelationId && (e = (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId))?.Entity?.GetComponent(219), t?.IsInit && e?.GetIsSceneInteractionLoadCompleted() ? (this.Tpn(t; this.u1t.PbRelationMatchCfgIndex); this.Lpn(t)) : t?.IsInit || e?.GetIsSceneInteractionLoadCompleted() ? t?.IsInit && !e?.GetIsSceneInteractionLoadCompleted() && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.b8_), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 32, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", ["被控物Id";
+        this.u1t.RelationId && (e = (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId))?.Entity?.GetComponent(222), t?.IsInit && e?.GetIsSceneInteractionLoadCompleted() ? (this.Tpn(t; this.u1t.PbRelationMatchCfgIndex); this.Lpn(t)) : t?.IsInit || e?.GetIsSceneInteractionLoadCompleted() ? t?.IsInit && !e?.GetIsSceneInteractionLoadCompleted() && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.b8_), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 32, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", ["被控物Id";
 this.u1t.GetPbDataId()], ["底座Id";
 this.u1t.RelationId]) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ipn), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[ManipulatableComp] 被控物比底座先加载完成", ["被控物Id";
 this.u1t.GetPbDataId()], ["底座Id";
@@ -519,7 +519,7 @@ this.u1t.RelationId])))
     jpn()
     {
         var t;
-        e = this.Entity.GetComponent(140);
+        e = this.Entity.GetComponent(142);
         this.FinishCheckInitAttach || (e && this.CurrentState === this.Sbo ? ((t = new SceneItemDynamicAttachTargetComponent_1.AttachParam).PosAttachType = 2; t.PosAttachOffset = this.u1t.PbDynAttachRelPos; t.PosAbsolute = !1; t.RotAttachType = 2; t.RotAttachOffset = this.u1t.PbDynAttachRelRot; t.RotAbsolute = !1; this.u1t.PbDynAttachEntityConfigId ? e.RegEntityTarget(this.u1t.PbDynAttachEntityConfigId; this.u1t.PbDynAttachEntityActorKey, t, "[ManipulatableComp] CheckInitAttach") : this.u1t.PbDynAttachRefActorKey?.length && e.RegRefActorTarget(this.u1t.PbDynAttachRefActorKey, t, "[ManipulatableComp] CheckInitAttach"); this.FinishCheckInitAttach = !0; this.EnableDynamicAttach = !0, e.IsRegTarget() || this.TryReqAttachToFloor()) : (this.FinishCheckInitAttach = !0; this.EnableDynamicAttach = !0))
     }
     OnForceTick(t)
@@ -562,7 +562,7 @@ this.u1t.RelationId])))
     }
     Wpn(t)
     {
-        10 === this.GetState() && (this.TargetActorComponent = void 0; this.TargetOutletComponent = void 0; this.ActivatedOutlet = t.GetComponent(176); this.ActorComp?.Valid) && (this.ActorComp.PhysicsMode = 0)
+        10 === this.GetState() && (this.TargetActorComponent = void 0; this.TargetOutletComponent = void 0; this.ActivatedOutlet = t.GetComponent(179); this.ActorComp?.Valid) && (this.ActorComp.PhysicsMode = 0)
     }
     AfterRequestMatch(t, e)
     {
@@ -575,13 +575,13 @@ this.u1t.RelationId])))
     TryPlayMismatchSequence(t)
     {
         var e, i, s;
-        t = t.GetComponent(176);
+        t = t.GetComponent(179);
         h = t.GetMismatchSequence(this.Entity);
         void 0 !== h && t?.Valid && (this.PlayingMatchSequence = !0, void 0 === this.upn && this.Qpn(); t = this.upn.DefaultInstanceData; e = this.ActorComp.ActorLocationProxy; s = this.ActorComp.ActorRotationProxy; i = this.ActorComp.ActorScale; s = Transform_1.Transform.Create(s.Quaternion(void 0), e, i); t.TransformOrigin = s.ToUeTransformOld(); this.upn) && (this.IsCanBeHeld = !1; this.NeedRemoveControllerId = !0; this.Xpn(h))
     }
     ShouldPlayMismatchSequence(t)
     {
-        t = t.GetComponent(176);
+        t = t.GetComponent(179);
         return !(void 0 === t.GetMismatchSequence(this.Entity) || !t?.Valid)
     }
     Xpn(t)
@@ -621,7 +621,7 @@ this.u1t.RelationId])))
         this.rpn && (TimerSystem_1.TimerSystem.Remove(this.rpn); this.rpn = void 0);
         this.NeedRemoveControllerId && this.bpn();
         this.Gpn();
-        this.Config.BaseCfg.InitialGravity && (this.ActorComp.PhysicsMode = 3), e && ((h = Protocol_1.Aki.Protocol.ums.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()); h.cKn = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(24660, h; t =>
+        this.Config.BaseCfg.InitialGravity && (this.ActorComp.PhysicsMode = 3), e && ((h = Protocol_1.Aki.Protocol.ums.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()); h.cKn = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(16218, h; t =>
         {
             switch (t.Q4n)
             {
@@ -629,7 +629,7 @@ this.u1t.RelationId])))
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25977)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18432)
             }
         })), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset)
     }
@@ -647,15 +647,15 @@ this.u1t.RelationId])))
     {
         void 0 !== this.MatchSequence && (this.MatchSequence = void 0), (this.TargetOutletComponent ?? this.ActivatedOutlet) && (t = (this.TargetOutletComponent ?? this.ActivatedOutlet).GetMatchSequence(this.Entity), StringUtils_1.StringUtils.IsEmpty(t) || (this.MatchSequence = t));
         var t = ModelManager_1.ModelManager.ManipulaterModel.GetTargetPartLocation();
-        e = this.TargetActorComponent?.Entity.GetComponent(163);
+        e = this.TargetActorComponent?.Entity.GetComponent(165);
         let i = Vector_1.Vector.Create();
-        i = this.TargetOutletComponent?.Valid ? this.TargetActorComponent.Entity.GetComponent(152)?.Valid ? this.TargetOutletComponent.GetCurrentLockLocation() : this.TargetOutletComponent.GetSocketLocation(this.Entity) : e?.Valid ? e.GetHitPoint() : t !== Vector_1.Vector.ZeroVectorProxy ? t : this.TargetActorComponent.ActorLocationProxy;
+        i = this.TargetOutletComponent?.Valid ? this.TargetActorComponent.Entity.GetComponent(154)?.Valid ? this.TargetOutletComponent.GetCurrentLockLocation() : this.TargetOutletComponent.GetSocketLocation(this.Entity) : e?.Valid ? e.GetHitPoint() : t !== Vector_1.Vector.ZeroVectorProxy ? t : this.TargetActorComponent.ActorLocationProxy;
         this.CastTargetLocation = i
     }
     CalcCastTargetPointWithEntity(t)
     {
         var e = t.GetComponent(1);
-        t = t.GetComponent(176);
+        t = t.GetComponent(179);
         return t ? t.GetSocketLocation(this.Entity) : Vector_1.Vector.Create(e.ActorLocationProxy)
     }
     GetDrawStartLocation()
@@ -724,7 +724,7 @@ this.u1t.RelationId])))
         var t, e;
         this.epn === INVALID_ID ? this.IsCanBeHeld = !0 : (t = this.u1t?.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t); e.xWn = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[Manipulate] RequestRemoveControllerId", ["location";
 this.ActorComp?.ActorLocationProxy], ["id";
-this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.Call(24151, e; t =>
+this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.Call(24899, e; t =>
         {
             switch (this.IsRequestingRemoveControllerId = !1, t.Q4n)
             {
@@ -737,7 +737,7 @@ this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.C
                     this.IsCanBeHeld = !0;
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25977)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18432)
             }
         }))
     }
@@ -877,7 +877,7 @@ this.u1t?.GetPbDataId()], ["NewState", a]);
         var t = this.u1t?.GetCreatureDataId();
         e = Protocol_1.Aki.Protocol.nms.create();
         e.F4n = MathUtils_1.MathUtils.NumberToLong(t);
-        this.Config?.DestroyCfg?.StopPhysicAfterDestroyed && this.ActorComp.GetPrimitiveComponent()?.SetSimulatePhysics(!1), Net_1.Net.Call(24213, e; t =>
+        this.Config?.DestroyCfg?.StopPhysicAfterDestroyed && this.ActorComp.GetPrimitiveComponent()?.SetSimulatePhysics(!1), Net_1.Net.Call(22559, e; t =>
         {
             switch (t.Q4n)
             {
@@ -886,7 +886,7 @@ this.u1t?.GetPbDataId()], ["NewState", a]);
                     this.a_n && (TimerSystem_1.TimerSystem.Remove(this.a_n); this.a_n = void 0);
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23205)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24018)
             }
         })
     }
@@ -934,21 +934,21 @@ this.u1t?.GetPbDataId()])
     TryAddSpecLockTag()
     {
         var t;
-        this.Entity.GetComponent(153) && (t = void 0 !== this.ActivatedOutlet ? 2142861976 : -628734864; this.inn.HasTag(t) || this.inn.AddTag(t))
+        this.Entity.GetComponent(155) && (t = void 0 !== this.ActivatedOutlet ? 2142861976 : -628734864; this.inn.HasTag(t) || this.inn.AddTag(t))
     }
     TryRemoveSpecLockTag()
     {
         var t;
-        this.Entity.GetComponent(153) && (this.inn.HasTag(t = 2142861976) && this.inn.RemoveTag(t); this.inn.HasTag(t = -628734864)) && this.inn.RemoveTag(t)
+        this.Entity.GetComponent(155) && (this.inn.HasTag(t = 2142861976) && this.inn.RemoveTag(t); this.inn.HasTag(t = -628734864)) && this.inn.RemoveTag(t)
     }
     TryReqAttachToFloor()
     {
-        var t = this.Entity.GetComponent(140);
+        var t = this.Entity.GetComponent(142);
         if (t && this.ActorComp?.Owner?.IsValid() && this.ActorComp.GetIsSceneInteractionLoadCompleted() && !t.IsRegTarget())
         {
             var e, i, s;
             h = this.Ypn(0, -5);
-            if (h) return [s, i] = this.Jpn(h), s?.IsValid() && i ? i.length <= 0 ? void 0 : (s = s; this.ActorComp.ResetAllCachedTime(); e = (s = this.ActorComp.ActorTransform.GetRelativeTransform(s.D_GetTransform())).GetLocation(); s = s.Rotator(), void t.RequestAttachRefActor(i, e, s)) : ([i, e] = this.zpn(h), void(i && (s = i.GetComponent(219); i = i.GetComponent(0).GetPbDataId(), s) && i && (h = e ? h : s.Owner; this.ActorComp.ResetAllCachedTime(); h = (s = this.ActorComp.ActorTransform.GetRelativeTransform(h.D_GetTransform())).GetLocation(); s = s.Rotator(), t.RequestAttachEntity(i, e, h, s))))
+            if (h) return [s, i] = this.Jpn(h), s?.IsValid() && i ? i.length <= 0 ? void 0 : (s = s; this.ActorComp.ResetAllCachedTime(); e = (s = this.ActorComp.ActorTransform.GetRelativeTransform(s.D_GetTransform())).GetLocation(); s = s.Rotator(), void t.RequestAttachRefActor(i, e, s)) : ([i, e] = this.zpn(h), void(i && (s = i.GetComponent(222); i = i.GetComponent(0).GetPbDataId(), s) && i && (h = e ? h : s.Owner; this.ActorComp.ResetAllCachedTime(); h = (s = this.ActorComp.ActorTransform.GetRelativeTransform(h.D_GetTransform())).GetLocation(); s = s.Rotator(), t.RequestAttachEntity(i, e, h, s))))
         }
     }
     ResetManipulatableState()
@@ -999,7 +999,7 @@ this.u1t?.GetPbDataId()])
     zpn(e)
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByChildActor(e);
-        i = t?.Entity?.GetComponent(219);
+        i = t?.Entity?.GetComponent(222);
         if (!i?.Owner?.IsValid()) return [void 0, void 0];
         var s = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllKeyRefActors(i.GetSceneInteractionLevelHandleId());
         let h = void 0;
@@ -1037,6 +1037,6 @@ this.u1t?.GetPbDataId()])
         return !this.Oc1 || !t?.MoveComp || (t.MoveComp.IsStandardGravity ? this.Oc1.Equals(Vector_1.Vector.DownVectorProxy) : this.Oc1.Equals(t.ActorGravityDirectProxy))
     }
 };
-SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(171)], SceneItemManipulatableComponent);
+SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(174)], SceneItemManipulatableComponent);
 exports.SceneItemManipulatableComponent = SceneItemManipulatableComponent;
 //# sourceMappingURL=SceneItemManipulatableComponent.js.map

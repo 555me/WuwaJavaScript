@@ -25,22 +25,22 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase
         this.eVi = new KurotatoCardInfoItem_1.KurotatoCardInfoItem;
         this.ldC = new ButtonItem_1.ButtonItem;
         this._dC = new ButtonItem_1.ButtonItem;
-        this.Qey = !1;
+        this.nIy = !1;
         this.udC = () =>
         {
-            this.Qey = !1;
+            this.nIy = !1;
             this.jcC();
             this.a_0()
         };
         this.cdC = () =>
         {
-            this.Xey(!1)
+            this.sIy(!1)
         };
         this.mdC = () =>
         {
-            this.Xey(!0)
+            this.sIy(!0)
         };
-        this.fSv = (e, t) =>
+        this.gLv = (e, t) =>
         {
             e ? this.OcC.ShowAttrPreview(t) : this.OcC.ClearAttrPreview()
         }
@@ -80,7 +80,7 @@ this.gdC()])
     async Y5i()
     {
         await this.eVi.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
-        this.eVi.SetAttrPreviewCb(this.fSv)
+        this.eVi.SetAttrPreviewCb(this.gLv)
     }
     async nQm()
     {
@@ -134,9 +134,9 @@ this.gdC()])
         e = e.GetChestRewardCount();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1132806154_Text", t.toString(), e.toString())
     }
-    async Xey(e)
+    async sIy(e)
     {
-        this.Qey || (this.Qey = !0, await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(e)) || (this.Qey = !1)
+        this.nIy || (this.nIy = !0, await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(e)) || (this.nIy = !1)
     }
 }
 exports.KurotatoBoxDropMainView = KurotatoBoxDropMainView;

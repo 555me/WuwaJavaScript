@@ -19,17 +19,17 @@ class RoleRollbackCapture extends WuWaGoBaseUnit_1.ActorWorldRollbackCapture
     {
         super(t);
         this.ZAg = 0;
-        this.FW0 = 0;
-        this.NW0 = void 0;
+        this._K0 = 0;
+        this.uK0 = void 0;
         this.hwe = void 0;
-        this.$W0 = !1;
+        this.gK0 = !1;
         this.ZAg = t.Hp;
-        this.FW0 = t.StandGridId;
-        this.NW0 = Vector_1.Vector.Create();
-        this.NW0.DeepCopy(t.Coordinate);
+        this._K0 = t.StandGridId;
+        this.uK0 = Vector_1.Vector.Create();
+        this.uK0.DeepCopy(t.Coordinate);
         this.hwe = Rotator_1.Rotator.Create();
         this.hwe.DeepCopy(t.Rotator);
-        this.$W0 = t.IsClimbing
+        this.gK0 = t.IsClimbing
     }
     get Role()
     {
@@ -39,9 +39,9 @@ class RoleRollbackCapture extends WuWaGoBaseUnit_1.ActorWorldRollbackCapture
     {
         this.Role.SetHp(this.ZAg);
         this.Role.SetRotator(this.hwe);
-        this.Role.SetIsClimbing(this.$W0);
-        var t = this.FW0 === WuWaGoDefine_1.INVALID_UNIT_ID ? void 0 : ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.FW0);
-        this.Role.SetStandGrid(t), t || this.Role.SetCoordinate(this.NW0);
+        this.Role.SetIsClimbing(this.gK0);
+        var t = this._K0 === WuWaGoDefine_1.INVALID_UNIT_ID ? void 0 : ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this._K0);
+        this.Role.SetStandGrid(t), t || this.Role.SetCoordinate(this.uK0);
         this.RestoreActorWorldTransform();
         this.Role.ClearMaterialHandles()
     }
@@ -53,12 +53,12 @@ class WuWaGoRole extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     {
         super(i, e);
         this.Type = t;
-        this.Zz0 = 1;
-        this.eJ0 = !1;
+        this.sev = 1;
+        this.aev = !1;
         this.hs0 = WuWaGoDefine_1.INVALID_UNIT_ID;
         this.M20 = new Set;
-        this.rCv = [];
-        this.qPv = new Map;
+        this.SSv = [];
+        this.jOv = new Map;
         this.ActorInner = void 0
     }
     GetActorRaw()
@@ -104,15 +104,15 @@ class WuWaGoRole extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     get Hp()
     {
-        return this.Zz0
+        return this.sev
     }
     get IsClimbing()
     {
-        return this.eJ0
+        return this.aev
     }
     get IsDead()
     {
-        return 0 === this.Zz0
+        return 0 === this.sev
     }
     get IsMonster()
     {
@@ -142,24 +142,24 @@ this.Id], ["InitPosition", i]), !1)
         this.ActorInner?.IsValid() && WuWaGoFactory_1.WuWaGoFactory.DestroyRole(this.ActorInner);
         this.ActorInner = void 0;
         this.M20.clear();
-        this.Zz0 = 1
+        this.sev = 1
     }
     AddMaterialHandle(t)
     {
-        this.rCv.push(t)
+        this.SSv.push(t)
     }
     ClearMaterialHandles()
     {
-        if (0 !== this.rCv.length)
+        if (0 !== this.SSv.length)
         {
             var t = this.ActorInner?.CharRenderingComponent;
             if (t?.IsValid())
             {
-                for (const e of this.rCv) t.RemoveMaterialControllerData(e);
-                for (var [i] of this.qPv) t.RemoveMaterialControllerData(i)
+                for (const e of this.SSv) t.RemoveMaterialControllerData(e);
+                for (var [i] of this.jOv) t.RemoveMaterialControllerData(i)
             }
-            this.rCv.length = 0;
-            this.qPv.clear()
+            this.SSv.length = 0;
+            this.jOv.clear()
         }
     }
     async ApplyPetrifyMaterial(i)
@@ -169,29 +169,29 @@ this.Id], ["InitPosition", i]), !1)
         if (r?.IsValid())
         {
             let t = 0;
-            for (const a of [i.PetrifyDissolveEffect_0, i.PetrifyDissolveEffect_1]) a && 0 <= (s = r.AddMaterialControllerData(a)) && (e = a.LoopTime; this.qPv.set(s, e?.End ?? 0); s = (e?.Start ?? 0) + (e?.Loop ?? 0); t = Math.max(t, s));
-            await WuWaGoRole.pbv(t);
+            for (const a of [i.PetrifyDissolveEffect_0, i.PetrifyDissolveEffect_1]) a && 0 <= (s = r.AddMaterialControllerData(a)) && (e = a.LoopTime; this.jOv.set(s, e?.End ?? 0); s = (e?.Start ?? 0) + (e?.Loop ?? 0); t = Math.max(t, s));
+            await WuWaGoRole.U2v(t);
             i = this.ActorInner?.Mesh;
             i?.IsValid() && (i.bPauseAnims = !0)
         }
     }
     async PlayPetrifyDissolve()
     {
-        if (0 !== this.qPv.size)
+        if (0 !== this.jOv.size)
         {
             var i = this.ActorInner?.CharRenderingComponent;
             if (i?.IsValid())
             {
                 let t = 0;
-                for (var [e, s] of this.qPv) i.RemoveMaterialControllerDataWithEnding(e);
+                for (var [e, s] of this.jOv) i.RemoveMaterialControllerDataWithEnding(e);
                 t = Math.max(t, s);
-                this.qPv.clear(), await WuWaGoRole.pbv(t)
+                this.jOv.clear(), await WuWaGoRole.U2v(t)
             }
             var t = this.ActorInner?.Mesh;
             t?.IsValid() && (t.bPauseAnims = !1)
         }
     }
-    static async pbv(i)
+    static async U2v(i)
     {
         i <= 0 || await new Promise(t =>
         {
@@ -215,11 +215,11 @@ this.Id], ["InitPosition", i]), !1)
     SetHp(t)
     {
         t = Math.max(0, t);
-        this.Zz0 !== t && (this.MarkRollbackDirty(); this.Zz0 = t)
+        this.sev !== t && (this.MarkRollbackDirty(); this.sev = t)
     }
     SetIsClimbing(t)
     {
-        this.eJ0 !== t && (this.MarkRollbackDirty(); this.eJ0 = t)
+        this.aev !== t && (this.MarkRollbackDirty(); this.aev = t)
     }
     AddStandGridChangedListener(t)
     {

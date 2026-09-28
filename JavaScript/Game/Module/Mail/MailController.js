@@ -40,7 +40,7 @@ class MailController extends UiControllerBase_1.UiControllerBase
     }
     static OnRemoveOpenViewCheckFunction()
     {
-        UiManager_1.UiManager.RemoveOpenViewCheckFunction("EditFormationView", MailController.CanOpenView)
+        UiManager_1.UiManager.RemoveOpenViewCheckFunction("Formation2DView", MailController.CanOpenView)
     }
     static OnAddEvents()
     {
@@ -52,11 +52,11 @@ class MailController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23473; this.Cyi), Net_1.Net.Register(26857; this.gyi), Net_1.Net.Register(29563; this.fyi)
+        Net_1.Net.Register(25021; this.Cyi), Net_1.Net.Register(16201; this.gyi), Net_1.Net.Register(29640; this.fyi)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23473), Net_1.Net.UnRegister(26857), Net_1.Net.UnRegister(29563)
+        Net_1.Net.UnRegister(25021), Net_1.Net.UnRegister(16201), Net_1.Net.UnRegister(29640)
     }
     static SelectedMail(e)
     {
@@ -65,17 +65,17 @@ class MailController extends UiControllerBase_1.UiControllerBase
     static RequestReadMail(e, o)
     {
         var r = new Protocol_1.Aki.Protocol.Nss;
-        r.s5n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：RequestReadMail 未阅读邮件，申请阅读", ["mailId", e]), Net_1.Net.Call(28556, Protocol_1.Aki.Protocol.Nss.create(r); e =>
+        r.s5n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：RequestReadMail 未阅读邮件，申请阅读", ["mailId", e]), Net_1.Net.Call(29441, Protocol_1.Aki.Protocol.Nss.create(r); e =>
         {
             var r;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23264) : (r = ModelManager_1.ModelManager.MailModel.GetMailInstanceById(e.s5n)) && (r.ReadTime = MathUtils_1.MathUtils.LongToNumber(e.ebs); r.ExpiryTime = MathUtils_1.MathUtils.LongToNumber(e.jb_), r.IsIntervalMail && (r.IntervalExpiryTime = r.ExpiryTime), ModelManager_1.ModelManager.MailModel.SetMailStatusByStatusCode(e.Y4n, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：阅读选中，状态码", ["response.State", e.Y4n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectedMail, e.s5n, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchUnfinishedFlag)); r = Protocol_1.Aki.Protocol.Fss.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnReadMailResponse, r))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28318) : (r = ModelManager_1.ModelManager.MailModel.GetMailInstanceById(e.s5n)) && (r.ReadTime = MathUtils_1.MathUtils.LongToNumber(e.ebs); r.ExpiryTime = MathUtils_1.MathUtils.LongToNumber(e.jb_), r.IsIntervalMail && (r.IntervalExpiryTime = r.ExpiryTime), ModelManager_1.ModelManager.MailModel.SetMailStatusByStatusCode(e.Y4n, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：阅读选中，状态码", ["response.State", e.Y4n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectedMail, e.s5n, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchUnfinishedFlag)); r = Protocol_1.Aki.Protocol.Fss.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnReadMailResponse, r))
         })
     }
     static RequestPickAttachment(e, o)
     {
         var r = new Protocol_1.Aki.Protocol.Vss;
         t = CommonParamById_1.configCommonParamById.GetIntConfig("mail_take_limit");
-        r.I7n = e.slice(0, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：RequestPickAttachment 申请领取附件", ["attachmentIds", r.I7n]), Net_1.Net.Call(26154, Protocol_1.Aki.Protocol.Vss.create(r); r =>
+        r.I7n = e.slice(0, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：RequestPickAttachment 申请领取附件", ["attachmentIds", r.I7n]), Net_1.Net.Call(24199, Protocol_1.Aki.Protocol.Vss.create(r); r =>
         {
             if (r)
             {
@@ -91,7 +91,7 @@ class MailController extends UiControllerBase_1.UiControllerBase
                         case 1e4:
                             e = "MailOutOfDate"
                     }
-                    "" !== e ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 17764)
+                    "" !== e ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 27409)
                 }
                 else ModelManager_1.ModelManager.MailModel.SetLastPickedAttachments(r.lbs, o);
                 r = Protocol_1.Aki.Protocol.$ss.encode(r).finish().slice().buffer;
@@ -102,10 +102,10 @@ class MailController extends UiControllerBase_1.UiControllerBase
     static RequestMailFavorite(e, o, t, a)
     {
         var r;
-        ModelManager_1.ModelManager.MailModel.CanRequestMailFavorite(e, o) ? ((r = new Protocol_1.Aki.Protocol.J7v).s5n = e; r.t9v = o, Net_1.Net.Call(25757, Protocol_1.Aki.Protocol.J7v.create(r); e =>
+        ModelManager_1.ModelManager.MailModel.CanRequestMailFavorite(e, o) ? ((r = new Protocol_1.Aki.Protocol.zoy).s5n = e; r.eny = o, Net_1.Net.Call(20098, Protocol_1.Aki.Protocol.zoy.create(r); e =>
         {
             var r;
-            (e ? (r = MathUtils_1.MathUtils.LongToNumber(e.jb_), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17539), t) : (ModelManager_1.ModelManager.MailModel.ApplyMailFavoriteResponse(e.s5n, o, e.Y4n, r), a)) : t)?.()
+            (e ? (r = MathUtils_1.MathUtils.LongToNumber(e.jb_), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26065), t) : (ModelManager_1.ModelManager.MailModel.ApplyMailFavoriteResponse(e.s5n, o, e.Y4n, r), a)) : t)?.()
         })) : t?.()
     }
     static RequestDeleteFavoriteMail(e)
@@ -119,11 +119,11 @@ class MailController extends UiControllerBase_1.UiControllerBase
     static RequestDeleteMail(e)
     {
         var r = new Protocol_1.Aki.Protocol.Hss;
-        r.I7n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：RequestDeleteMail请求删除邮件", ["mailId", e]), Net_1.Net.Call(20158, Protocol_1.Aki.Protocol.Hss.create(r); e =>
+        r.I7n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件控制器：RequestDeleteMail请求删除邮件", ["mailId", e]), Net_1.Net.Call(18443, Protocol_1.Aki.Protocol.Hss.create(r); e =>
         {
             if (e)
             {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19962);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20393);
                 else if (0 < e._bs.length)
                 {
                     for (const r of e._bs) ModelManager_1.ModelManager.MailModel.DeleteMail(r);
@@ -140,10 +140,10 @@ class MailController extends UiControllerBase_1.UiControllerBase
         o = e.GetSubContentJumpParam();
         e = e.GetSubContentJumpParam2();
         t = ConfigManager_1.ConfigManager.MailConfig.GetMailToConfigById(r);
-        if (t) return this.ysy(t.JumpId, o, e) ? void 0 : void SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId);
-        this.zty(r, o, e) || FunctionController_1.FunctionController.OpenFunctionRelateView(r)
+        if (t) return this.hAy(t.JumpId, o, e) ? void 0 : void SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId);
+        this.uTy(r, o, e) || FunctionController_1.FunctionController.OpenFunctionRelateView(r)
     }
-    static ysy(e, r, o)
+    static hAy(e, r, o)
     {
         e = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(e);
         if (!e) return !1;
@@ -156,9 +156,9 @@ class MailController extends UiControllerBase_1.UiControllerBase
         e = Number(e.Val2);
         r = 0 < r ? r : isNaN(e) ? 0 : e;
         e = 0 < o ? o : 0;
-        return r <= 0 && e <= 0 ? (UiManager_1.UiManager.OpenView("InventoryView"), !0) : this.tiy(r, e)
+        return r <= 0 && e <= 0 ? (UiManager_1.UiManager.OpenView("InventoryView"), !0) : this.gTy(r, e)
     }
-    static zty(e, r, o)
+    static uTy(e, r, o)
     {
         if (r <= 0 && o <= 0) return !1;
         switch (e)
@@ -168,7 +168,7 @@ class MailController extends UiControllerBase_1.UiControllerBase
             case 10053:
                 return 0 < r ? (ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(r), !0) : !1;
             case 10010:
-                return 0 < r ? (this.Jty(r, o), !0) : !1;
+                return 0 < r ? (this.cTy(r, o), !0) : !1;
             case 10022:
                 return 0 < r ? (UiManager_1.UiManager.OpenView("TutorialView",
                 {
@@ -180,16 +180,16 @@ class MailController extends UiControllerBase_1.UiControllerBase
                     SelectedTabType: r
                 }), !0) : !1;
             case 10002:
-                return this.tiy(r, o);
+                return this.gTy(r, o);
             case 10023:
             case 10003:
             case 10001:
-                return this.Hiy(e, r, o);
+                return this.sRy(e, r, o);
             default:
                 return !1
         }
     }
-    static Hiy(e, r, o)
+    static sRy(e, r, o)
     {
         if (r <= 0) return !1;
         let t = void 0;
@@ -224,12 +224,12 @@ class MailController extends UiControllerBase_1.UiControllerBase
                 return !1
         }
     }
-    static Jty(e, r)
+    static cTy(e, r)
     {
         var o;
         ModelManager_1.ModelManager.FunctionModel.IsOpen(10010) ? 1 === e && 0 < r ? ((o = new PayShopViewData_1.PayShopViewData).PayShopId = 1; o.RecommendId = r, UiManager_1.UiManager.IsViewOpen("PayShopRootView") && UiManager_1.UiManager.CloseView("PayShopRootView"), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(o)) : ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(e, r) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable")
     }
-    static tiy(r, e)
+    static gTy(r, e)
     {
         var o;
         return !(r <= 0 && e <= 0 || (0 < r && 0 <= (o = ModelManager_1.ModelManager.InventoryModel.GetOpenIdMainTypeConfig().findIndex(e => e.Id === r)) && ModelManager_1.ModelManager.InventoryModel.SetSelectedTypeIndex(o), 0 < e ? UiManager_1.UiManager.OpenView("InventoryView", e) : UiManager_1.UiManager.OpenView("InventoryView"), 0))

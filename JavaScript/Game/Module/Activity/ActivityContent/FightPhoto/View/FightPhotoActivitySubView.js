@@ -8,6 +8,7 @@ const UE = require("ue");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../Ui/UiManager");
 ScrollingTipsController_1 = require("../../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class FightPhotoActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -23,8 +24,11 @@ class FightPhotoActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBas
         };
         this.tWt = () =>
         {
-            var i;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("FightPhotoLoadingView"; this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("FightPhotoLoadingView"; this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         }
     }
     OnRegisterComponent()
@@ -48,8 +52,8 @@ this.g6e]]
         this.GetText(1)?.SetText(this.ActivityBaseData.GetFinishedLevelNum().toString());
         this.GetText(2)?.SetText("/" + this.ActivityBaseData.GetTotalLevelNum().toString());
         var i = this.ActivityBaseData.GetFinishedTaskNum();
-        e = this.ActivityBaseData.GetTotalTaskNum();
-        this.GetText(4)?.SetText(i + "/" + e);
+        t = this.ActivityBaseData.GetTotalTaskNum();
+        this.GetText(4)?.SetText(i + "/" + t);
         this.GetItem(5)?.SetUIActive(this.ActivityBaseData.IsTaskHasRedDot());
         this.CommonInfoPanel?.SetFunctionRedDotVisible(this.ActivityBaseData.IsLevelHasRedDot())
     }

@@ -24,11 +24,11 @@ class PlayerInfoController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29300, PlayerInfoController.dXi), Net_1.Net.Register(25010, PlayerInfoController.CXi)
+        Net_1.Net.Register(15380, PlayerInfoController.dXi), Net_1.Net.Register(20778, PlayerInfoController.CXi)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29300), Net_1.Net.UnRegister(25010)
+        Net_1.Net.UnRegister(15380), Net_1.Net.UnRegister(20778)
     }
     static gXi()
     {

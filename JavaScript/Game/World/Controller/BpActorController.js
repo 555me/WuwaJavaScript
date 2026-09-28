@@ -126,18 +126,18 @@ e === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"], ["IsMainPlaye
     {
         var r;
         if (o?.IsValid()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] RegisterBpActor", ["BPI_SceneBp";
-o.GetName()], ["GroupTag", t]), t.op_Equality(Media_Actor_Group) ? o ? (o.SetActorTickEnabled(!1), void this.VSa.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController MediaActor 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Extra) ? o ? (o.SetActorTickEnabled(!1), void this.gzl.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController MediaActor_Extra 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Special) ? (r = o) ? (r.SetActorTickEnabled(!1); this.RBC.add(r), void this.ikp()) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] RegisterBpActor 失败: Actor类型错误")) : t.op_Equality(Scene_Capture_3To2_Group) ? (r = o) instanceof UE.BP_SceneCapture_3To2_C ? void this.dsv(r) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 106, "[BpActorController] SceneCapture_3To2 Actor类型错误", ["SceneBpActor";
+o.GetName()], ["GroupTag", t]), t.op_Equality(Media_Actor_Group) ? o ? (o.SetActorTickEnabled(!1), void this.VSa.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController MediaActor 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Extra) ? o ? (o.SetActorTickEnabled(!1), void this.gzl.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController MediaActor_Extra 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Special) ? (r = o) ? (r.SetActorTickEnabled(!1); this.RBC.add(r), void this.ikp()) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] RegisterBpActor 失败: Actor类型错误")) : t.op_Equality(Scene_Capture_3To2_Group) ? (r = o) instanceof UE.BP_SceneCapture_3To2_C ? void this.Mlv(r) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 107, "[BpActorController] SceneCapture_3To2 Actor类型错误", ["SceneBpActor";
 o.GetName()])) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "SceneBp 注册失败,没有对应的处理类型"));
         Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController sceneBp 是空的")
     }
-    static async dsv(t)
+    static async Mlv(t)
     {
         var o;
         r = t.RTSoft.ToAssetPathName();
-        r && "None" !== r ? (o = await new LoadAsyncPromise_1.LoadAsyncPromise(r, UE.TextureRenderTarget2D).Promise, t.IsValid() ? o?.IsValid() ? (t.RT = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 106, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载完成", ["Actor";
+        r && "None" !== r ? (o = await new LoadAsyncPromise_1.LoadAsyncPromise(r, UE.TextureRenderTarget2D).Promise, t.IsValid() ? o?.IsValid() ? (t.RT = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 107, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载完成", ["Actor";
 t.GetName()], ["RTSoft", r], ["RT";
-o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 106, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载失败", ["Actor";
-t.GetName()], ["RTSoft", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 106, "[BpActorController] RTSoft加载完成后BP_SceneCapture_3To2_C已失效", ["RTSoft", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 106, "[BpActorController] BP_SceneCapture_3To2_C未配置RTSoft", ["Actor";
+o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 107, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载失败", ["Actor";
+t.GetName()], ["RTSoft", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 107, "[BpActorController] RTSoft加载完成后BP_SceneCapture_3To2_C已失效", ["RTSoft", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 107, "[BpActorController] BP_SceneCapture_3To2_C未配置RTSoft", ["Actor";
 t.GetName()])
     }
     static UnregisterBpActor(t, o)

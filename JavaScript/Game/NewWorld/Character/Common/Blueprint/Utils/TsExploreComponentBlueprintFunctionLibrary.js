@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 const UE = require("ue");
 Log_1 = require("../../../../../../Core/Common/Log");
 EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem");
+Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 class TsExploreComponentBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
 {
     Constructor()
@@ -113,6 +114,11 @@ class TsExploreComponentBlueprintFunctionLibrary extends UE.BlueprintFunctionLib
     {
         var e = EntitySystem_1.EntitySystem.GetComponent(t, 62);
         e?.Valid && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车设置钩锁打断标志", ["MotorcycleEntityId", t], ["ExploreComponent", e?.Valid]); e.SetIsHookEndByInterruptProxy(r))
+    }
+    static GetManipulateInteractTargetLocation(t)
+    {
+        t = (EntitySystem_1.EntitySystem.GetComponent(t, 74)?.GetCurrentTarget)?.Entity.GetComponent(1);
+        return t ? t.ActorLocation : Vector_1.Vector.ZeroVectorDouble
     }
 }
 exports.default = TsExploreComponentBlueprintFunctionLibrary;

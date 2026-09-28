@@ -13,17 +13,17 @@ class ActorWorldRollbackCapture
     {
         this.Unit = t;
         this.QTc = void 0;
-        this.HW0 = void 0;
-        this.jW0 = !1;
+        this.dK0 = void 0;
+        this.mK0 = !1;
         this.QTc = Vector_1.Vector.Create();
-        this.HW0 = Rotator_1.Rotator.Create();
+        this.dK0 = Rotator_1.Rotator.Create();
         var r = t.GetWorldLocation();
         t = t.GetWorldRotation();
-        r && t && (this.QTc.Set(r.X, r.Y, r.Z); this.HW0.Set(t.Pitch, t.Yaw, t.Roll); this.jW0 = !0)
+        r && t && (this.QTc.Set(r.X, r.Y, r.Z); this.dK0.Set(t.Pitch, t.Yaw, t.Roll); this.mK0 = !0)
     }
     RestoreActorWorldTransform()
     {
-        return !!this.jW0 && (this.Unit.SetActorWorldTransform(this.QTc; this.HW0), !0)
+        return !!this.mK0 && (this.Unit.SetActorWorldTransform(this.QTc; this.dK0), !0)
     }
 }
 exports.ActorWorldRollbackCapture = ActorWorldRollbackCapture;
@@ -31,28 +31,28 @@ class WuWaGoBaseUnit
 {
     constructor(t, r)
     {
-        this.tJ0 = t;
-        this.iJ0 = r;
+        this.hev = t;
+        this.lev = r;
         this.Id = 0;
         this.Id = ++WuWaGoBaseUnit.ls0
     }
     get Coordinate()
     {
-        return this.tJ0
+        return this.hev
     }
     get Rotator()
     {
-        return this.iJ0
+        return this.lev
     }
     SetCoordinate(t)
     {
         this.MarkRollbackDirty();
-        this.tJ0.DeepCopy(t)
+        this.hev.DeepCopy(t)
     }
     SetRotator(t)
     {
         this.MarkRollbackDirty();
-        this.iJ0.DeepCopy(t)
+        this.lev.DeepCopy(t)
     }
     MarkRollbackDirty()
     {

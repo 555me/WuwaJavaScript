@@ -14,6 +14,7 @@ UiManager_1 = require("../../../../../../Ui/UiManager");
 ConfirmBoxController_1 = require("../../../../../ConfirmBox/ConfirmBoxController");
 ConfirmBoxDefine_1 = require("../../../../../ConfirmBox/ConfirmBoxDefine");
 ScrollingTipsController_1 = require("../../../../../ScrollingTips/ScrollingTipsController");
+UiNavigationNewController_1 = require("../../../../../UiNavigation/New/UiNavigationNewController");
 GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew");
@@ -26,8 +27,8 @@ class BranchLineItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Pe = void 0;
         this.TAn = () =>
         {
-            var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId);
-            0 === e ? this.jpa(this.Pe.JumpBuildingId) : 1 === e ? ControllerHolder_1.ControllerHolder.QuestNewController.TryTrackAndOpenWorldMap(this.Pe.TaskId) : 2 === e && UiManager_1.UiManager.OpenView("QuestView"; this.Pe.TaskId), ModelManager_1.ModelManager.MoonChasingModel.ReadQuestIdUnlockFlag(this.Pe.TaskId) && this.BNe()
+            var e;
+            this.Pe && (0 === (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId)) ? this.jpa(this.Pe.JumpBuildingId) : 1 === e ? ControllerHolder_1.ControllerHolder.QuestNewController.TryTrackAndOpenWorldMap(this.Pe.TaskId) : 2 === e && UiManager_1.UiManager.OpenView("QuestView"; this.Pe.TaskId), ModelManager_1.ModelManager.MoonChasingModel.ReadQuestIdUnlockFlag(this.Pe.TaskId)) && this.BNe()
         }
     }
     OnRegisterComponent()
@@ -42,8 +43,9 @@ this.TAn]]
     }
     jpa(e)
     {
-        if (3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId)) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MoonChasingTaskJumpToBuildingFinish");
-        else if (e <= 0)
+        if (this.Pe)
+            if (3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId)) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MoonChasingTaskJumpToBuildingFinish");
+            else if (e <= 0)
         {
             const r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(204);
             void ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(r)
@@ -61,20 +63,18 @@ this.TAn]]
     }
     P5e()
     {
-        var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(this.Pe.TaskId);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TidName)
+        var e;
+        this.Pe && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(this.Pe.TaskId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TidName))
     }
     _Oe()
     {
-        var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId);
-        this.GetItem(2).SetUIActive(0 === e);
-        0 === e ? this.GetTexture(5).SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5).SetColor(UE.Color.FromHex("#FFFFFFFF"));
-        this.GetItem(1).SetUIActive(3 === e)
+        var e;
+        this.Pe && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId); this.GetItem(2).SetUIActive(0 === e); 0 === e ? this.GetTexture(5).SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5).SetColor(UE.Color.FromHex("#FFFFFFFF")); this.GetItem(1).SetUIActive(3 === e))
     }
     Aqe()
     {
-        var e = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.Pe.AssociateRole);
-        this.SetTextureByPath(e.HeadIcon; this.GetTexture(5))
+        var e;
+        this.Pe && (e = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.Pe.AssociateRole); this.SetTextureByPath(e.HeadIcon; this.GetTexture(5)))
     }
     BNe()
     {
@@ -124,7 +124,8 @@ class TaskBranchLineModule extends UiPanelBase_1.UiPanelBase
     {
         this.qUt.BindLateUpdate(e =>
         {
-            this.Lbt ? this.Lbt = !1 : (0 !== this.Jva && this.qUt.ScrollToLeft(this.Jva); this.qUt.UnBindLateUpdate())
+            var i;
+            this.Lbt ? this.Lbt = !1 : (0 !== this.Jva && (this.qUt.ScrollToLeft(this.Jva); i = this.qUt.GetItemByKey(this.Jva), UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0)); this.qUt.UnBindLateUpdate())
         })
     }
     SetSelectTaskId(e)

@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PopupTypeMiddleItem = void 0;
 const UE = require("ue");
+LguiUtil_1 = require("../../Module/Util/LguiUtil");
 CommonPopViewBehaviourBase_1 = require("./CommonPopViewBehaviourBase");
 class PopupTypeMiddleItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase
 {
@@ -31,8 +32,10 @@ this.OnClickCloseBtn]]
     {}
     OnSetHelpButtonActive(e)
     {}
-    OnSetTitleByTextIdAndArg(e)
-    {}
+    OnSetTitleByTextIdAndArg(e, ...t)
+    {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e, ...t)
+    }
     OnRefreshCost(e)
     {
         e.forEach(e =>

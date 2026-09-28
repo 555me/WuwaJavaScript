@@ -228,8 +228,8 @@ let UeMovementTickManageComponent = UeMovementTickManageComponent_1 = class UeMo
     {
         return this.Hte = this.Entity.GetComponent(3);
         this.Msn = this.Entity.GetComponent(50);
-        this.tr_ = this.Entity.GetComponent(251);
-        this.o4o = this.Hte.Owner.GetComponentByClass(UE.CharacterMovementComponent.StaticClass()), !!this.o4o && (this.Esn = this.Entity.GetComponent(33); this.SkelTickMgr = this.Entity.GetComponent(129); this.o4o.SetKuroOnlyTickOutside(!0); this.o4o.SetComponentTickEnabled(!1); this.oRe = this.Entity.GetComponent(192); this.ForbiddenTickPose = 1 < this.Entity.GetTickInterval() || UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming; this.Isn = Time_1.Time.Frame; this.utl = !1; this.TickMode = UeMovementTickController.EnabledMovementParallel ? 1 : 2, ModelManager_1.ModelManager.SundryModel.RoleFallingDebugLogOn && this.Hte.IsRoleAndCtrlByMe && this.SetVelocityInfoCacheEnable(!0), !0)
+        this.tr_ = this.Entity.GetComponent(254);
+        this.o4o = this.Hte.Owner.GetComponentByClass(UE.CharacterMovementComponent.StaticClass()), !!this.o4o && (this.Esn = this.Entity.GetComponent(33); this.SkelTickMgr = this.Entity.GetComponent(131); this.o4o.SetKuroOnlyTickOutside(!0); this.o4o.SetComponentTickEnabled(!1); this.oRe = this.Entity.GetComponent(195); this.ForbiddenTickPose = 1 < this.Entity.GetTickInterval() || UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming; this.Isn = Time_1.Time.Frame; this.utl = !1; this.TickMode = UeMovementTickController.EnabledMovementParallel ? 1 : 2, ModelManager_1.ModelManager.SundryModel.RoleFallingDebugLogOn && this.Hte.IsRoleAndCtrlByMe && this.SetVelocityInfoCacheEnable(!0), !0)
     }
     OnEnd()
     {
@@ -283,7 +283,7 @@ this.Entity.Id]);
                     for (const o of this.tr_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(33))?.MarkDebugRecord("载具移动组件更新前", void 0, !0);
                 this.Msn.ConsumeForceFallingSpeed();
                 var i, e;
-                s = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
+                s = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
                 !this.Msn.NeedRootMotionWhenAttached && this.Msn.IsSpecialMove || (this.Msn && (this.Msn.GetAndConsumeAddMove(t * MathUtils_1.MathUtils.MillisecondToSecond * s, UeMovementTickManageComponent_1.Lz, UeMovementTickManageComponent_1.Gue), UeMovementTickManageComponent_1.Lz.IsNearlyZero() || (3 === this.o4o.MovementMode ? this.Hte.AddActorWorldOffset(UeMovementTickManageComponent_1.Lz.ToUeVector(), "AddMove", !0) : this.o4o.SetAddMove(UeMovementTickManageComponent_1.Lz.ToUeVector())), UeMovementTickManageComponent_1.Gue.IsNearlyZero() || this.Hte?.AddActorLocalRotation(UeMovementTickManageComponent_1.Gue.ToUeRotator(), "叠加旋转", !1)); i = 1 < this.Entity.GetTickInterval(); this.ForbiddenTickPose = i || this.Frozen || UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming; this.Qzl = 0, (e = this.oRe?.Actor?.Mesh) && e.bEnableUpdateRateOptimizations && this.oRe?.MainAnimInstance?.HasKuroRootMotionAnim() && 2 !== this.Hte?.Actor.BasedMovement?.MovementBase?.Mobility && (e.GetAnimUpdateRateParameters(this.prl), !(e = (0, puerts_1.$unref)(this.prl)).bSkipUpdate) && e.UpdateRate > this.Entity.GetTickInterval() && (this.Qzl = e.UpdateRate * t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation / Math.max(1; this.Entity.GetTickInterval())), i && this.oRe?.Valid && this.Hte.Owner.WasRecentlyRenderedOnScreen() && (this.Qzl = Math.max(t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation; this.Qzl)); this.Qzl <= CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH || !this.oRe ? this.o4o.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond * s) : (this.Kzl = this.oRe.GetMeshTransform(); this.$zl.DeepCopy(this.Hte.ActorLocationProxy); this.Xzl.DeepCopy(this.Hte.ActorRotationProxy); this.o4o.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond * s); this.Hte.ResetAllCachedTime()));
                 this.$k_ = !0
             }
@@ -361,6 +361,6 @@ this.Hte?.Actor.GetName()], ["Reason", i])
 };
 UeMovementTickManageComponent.Lz = Vector_1.Vector.Create();
 UeMovementTickManageComponent.Gue = Rotator_1.Rotator.Create();
-UeMovementTickManageComponent = UeMovementTickManageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], UeMovementTickManageComponent);
+UeMovementTickManageComponent = UeMovementTickManageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], UeMovementTickManageComponent);
 exports.UeMovementTickManageComponent = UeMovementTickManageComponent;
 //# sourceMappingURL=UeMovementTickManageComponent.js.map

@@ -21,8 +21,8 @@ class PullRodController extends GameplayEntityControllerBase_1.GameplayEntityCon
     {
         super(...arguments);
         this.wBi = !1;
-        this._W0 = 0;
-        this.HCv = void 0
+        this.xW0 = 0;
+        this.tMv = void 0
     }
     get M00()
     {
@@ -40,14 +40,14 @@ class PullRodController extends GameplayEntityControllerBase_1.GameplayEntityCon
     }
     OnRollbackRestore()
     {
-        this._W0++
+        this.xW0++
     }
     PrepareInteractPresentation(t)
     {
-        this.HCv = void 0;
+        this.tMv = void 0;
         var e;
         r = this.$A0();
-        r?.GetIsSceneInteractionLoadCompleted() && (r = r.GetInteractionMainActor())?.IsValid() && (t = this.Dnv(r, t)) && (e = this.xnv(t), (t = t.Sequence?.Sequence)?.IsValid()) && (this.HCv = {
+        r?.GetIsSceneInteractionLoadCompleted() && (r = r.GetInteractionMainActor())?.IsValid() && (t = this.Vhv(r, t)) && (e = this.Hhv(t), (t = t.Sequence?.Sequence)?.IsValid()) && (this.tMv = {
             SceneActor: r,
             Sequence: t,
             PlayRate: e
@@ -55,24 +55,24 @@ class PullRodController extends GameplayEntityControllerBase_1.GameplayEntityCon
     }
     async WaitForInteractPresentation()
     {
-        var t = this.HCv;
-        if (this.HCv = void 0, !t) return !0;
-        t = this.Bnv(t);
+        var t = this.tMv;
+        if (this.tMv = void 0, !t) return !0;
+        t = this.jhv(t);
         if (t <= 0) return !0;
-        var e = this._W0;
+        var e = this.xW0;
         let r = t;
-        for (; !this.wBi && e === this._W0 && 0 < r;)
+        for (; !this.wBi && e === this.xW0 && 0 < r;)
         {
             var a = Math.max(TimerSystem_1.MIN_TIME, Math.min(r, PULL_ROD_PRESENTATION_POLL_INTERVAL_MS));
             if (1 === await WuWaGoTimeStop_1.WuWaGoTimeStop.Wait(a)) return !1;
             r -= a
         }
-        return !this.wBi && e === this._W0
+        return !this.wBi && e === this.xW0
     }
-    xnv(t)
+    Hhv(t)
     {
         var e = PLAY_RATE_FIX;
-        return e *= this.FJ0(), t.Sequence && (t.Sequence.PlayRate = e), e
+        return e *= this._tv(), t.Sequence && (t.Sequence.PlayRate = e), e
     }
     async OnExecuteAction()
     {
@@ -84,11 +84,11 @@ this.M00.State]), await GameplayEntityActionExecutor_1.GameplayEntityActionExecu
     }
     $A0()
     {
-        return this.M00.EntityHandle?.Entity?.GetComponent(219)
+        return this.M00.EntityHandle?.Entity?.GetComponent(222)
     }
-    Dnv(t, e)
+    Vhv(t, e)
     {
-        e = this.knv(e);
+        e = this.$hv(e);
         if (void 0 !== e)
         {
             var r = t.GetCurrentState();
@@ -97,19 +97,19 @@ this.M00.State]), await GameplayEntityActionExecutor_1.GameplayEntityActionExecu
             if (t) return t
         }
     }
-    knv(t)
+    $hv(t)
     {
         var e = (this.M00.EntityHandle?.Entity)?.GetComponent(0);
         if (e) return t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t), (t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) ? e.GetModelConfig().场景交互物状态列表.Get(t) : void 0
     }
-    Bnv(t)
+    jhv(t)
     {
         var e = t.SceneActor;
         r = t.Sequence;
         t = t.PlayRate;
         return !e.IsValid() || !r.IsValid() || t <= 0 || void 0 === (e = e.GetActiveSequenceRemainTime(r)) || !Number.isFinite(e) || e <= 0 || (r = e * MILLISECONDS_PER_SECOND / t, !Number.isFinite(r)) || r <= 0 ? 0 : (e = Math.ceil(r), Math.min(e, PULL_ROD_PRESENTATION_TIMEOUT_MS))
     }
-    FJ0()
+    _tv()
     {
         var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MontagePlayRate;
         return void 0 !== t && 0 < t ? t : 1

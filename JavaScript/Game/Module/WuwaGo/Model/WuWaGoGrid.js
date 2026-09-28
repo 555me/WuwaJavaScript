@@ -29,18 +29,18 @@ class GridRollbackCapture
     constructor(t)
     {
         this._Ne = t;
-        this.rJ0 = void 0;
-        this.rJ0 = Vector_1.Vector.Create();
-        this.rJ0.DeepCopy(t.Coordinate)
+        this._ev = void 0;
+        this._ev = Vector_1.Vector.Create();
+        this._ev.DeepCopy(t.Coordinate)
     }
     Restore()
     {
         var t, i;
         e = ModelManager_1.ModelManager.WuWaGoModel?.GameData;
-        (e = e && e.OriginTransform) && !(t = this._Ne.Coordinate).Equals(this.rJ0) && ((i = this._Ne.Applique)?.IsValid() && WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.SnapMoveTargetsByGridCoordinateDelta(e, t; this.rJ0, [
+        (e = e && e.OriginTransform) && !(t = this._Ne.Coordinate).Equals(this._ev) && ((i = this._Ne.Applique)?.IsValid() && WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.SnapMoveTargetsByGridCoordinateDelta(e, t; this._ev, [
         {
             Actor: i
-        }]); this._Ne.SetCoordinate(this.rJ0))
+        }]); this._Ne.SetCoordinate(this._ev))
     }
 }
 class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
@@ -53,10 +53,10 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
         this.GearLinkConfig = a;
         this.AttachedCubeCoordinate = o;
         this.Od0 = [];
-        this.$N0 = [];
+        this.t30 = [];
         this.ds0 = [];
-        this.WN0 = [];
-        this.KN0 = !1;
+        this.i30 = [];
+        this.r30 = !1;
         this.Fd0 = void 0;
         this.cs0 = void 0;
         this.ms0 = WuWaGoDefine_1.INVALID_UNIT_ID;
@@ -64,7 +64,7 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
         this.I20 = new Set;
         this.gs0 = WuWaGoDefine_1.INVALID_PB_DATA_ID;
         this.fs0 = void 0;
-        this.w70 = [];
+        this.j70 = [];
         this.Actionable = !1;
         this.MoveAbility = !1
     }
@@ -86,7 +86,7 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     get SceneItemMoveComponent()
     {
-        return this.EntityHandle?.Entity?.GetComponent(143)
+        return this.EntityHandle?.Entity?.GetComponent(145)
     }
     get IsOccupied()
     {
@@ -110,11 +110,11 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     get HasAttachedGameplayEntity()
     {
-        return 0 < this.w70.length
+        return 0 < this.j70.length
     }
     get AttachedGameplayEntityPbDataIds()
     {
-        return this.w70
+        return this.j70
     }
     get IsEndPoint()
     {
@@ -126,11 +126,11 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     get GearLinkDirections()
     {
-        return this.WN0
+        return this.i30
     }
     get HasGearPath()
     {
-        return this.KN0
+        return this.r30
     }
     get WallFrame()
     {
@@ -145,10 +145,10 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     InitOpeningDirections()
     {
-        this.QN0(this.GridLinkConfig.GridLinkType; this.Od0);
-        this.KN0 = this.XN0(this.GearLinkConfig?.GridLinkType; this.$N0)
+        this.o30(this.GridLinkConfig.GridLinkType; this.Od0);
+        this.r30 = this.n30(this.GearLinkConfig?.GridLinkType; this.t30)
     }
-    QN0(t, i)
+    o30(t, i)
     {
         i.length = 0;
         t = baseOpeningPatterns.get(t);
@@ -163,7 +163,7 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
             }
         }
     }
-    XN0(t, i)
+    n30(t, i)
     {
         if (i.length = 0, !t) return !1;
         t = baseOpeningPatterns.get(t);
@@ -185,19 +185,19 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     {
         this.cs0?.IsValid() && WuWaGoFactory_1.WuWaGoFactory.DestroyApplique(this.cs0);
         this.ds0.length = 0;
-        this.WN0.length = 0;
+        this.i30.length = 0;
         this.Lv0.clear();
         this.I20.clear();
         this.ms0 = WuWaGoDefine_1.INVALID_UNIT_ID;
         this.Od0.length = 0;
-        this.$N0.length = 0;
-        this.KN0 = !1;
+        this.t30.length = 0;
+        this.r30 = !1;
         this.Fd0 = void 0;
         this.cs0?.IsValid() && WuWaGoFactory_1.WuWaGoFactory.DestroyApplique(this.cs0);
         this.cs0 = void 0;
         this.gs0 = WuWaGoDefine_1.INVALID_PB_DATA_ID;
         this.fs0 = void 0;
-        this.w70.length = 0
+        this.j70.length = 0
     }
     async Cs0()
     {
@@ -216,15 +216,15 @@ this.Id], ["InitPosition", i]), !1;
     }
     BuildLinks(t)
     {
-        if (this.ds0.length = 0; this.WN0.length = 0; this.Fd0 = void 0, 0 !== this.Od0.length || 0 !== this.$N0.length) switch (this.GridShape)
+        if (this.ds0.length = 0; this.i30.length = 0; this.Fd0 = void 0, 0 !== this.Od0.length || 0 !== this.t30.length) switch (this.GridShape)
         {
             case "Horizontal":
                 this.Nd0(t; this.Od0; this.ds0);
-                this.Nd0(t; this.$N0; this.WN0, !0);
+                this.Nd0(t; this.t30; this.i30, !0);
                 break;
             case "Vertical":
                 this.Fd0 = this.Hd0(t; this.Coordinate);
-                this.Fd0 ? (this.Vd0(t; this.Od0; this.ds0); this.Vd0(t; this.$N0; this.WN0, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "VerticalGrid 坐标非法或两侧均无归属cube,放弃构建link", ["id";
+                this.Fd0 ? (this.Vd0(t; this.Od0; this.ds0); this.Vd0(t; this.t30; this.i30, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "VerticalGrid 坐标非法或两侧均无归属cube,放弃构建link", ["id";
 this.Id], ["coordinate";
 this.Coordinate.ToString()])
         }
@@ -259,17 +259,17 @@ this.Coordinate.ToString()])
     {
         if (this.AttachedCubeCoordinate)
         {
-            var e = this.kF0(i; this.AttachedCubeCoordinate);
+            var e = this.aO0(i; this.AttachedCubeCoordinate);
             if (e) return e
         }
         if (this.IsEntityGrid)
         {
-            e = this.qF0(i);
+            e = this.hO0(i);
             if (e) return e
         }
-        return this.GF0(t, i)
+        return this.lO0(t, i)
     }
-    kF0(t, i)
+    aO0(t, i)
     {
         var e = i.X - t.X;
         i = i.Y - t.Y;
@@ -287,7 +287,7 @@ this.Coordinate.ToString()])
             OwnerOffsetY: .5 * r * a
         }
     }
-    qF0(t)
+    hO0(t)
     {
         var i = .5 == t.X - Math.floor(t.X);
         t = .5 == t.Y - Math.floor(t.Y);
@@ -308,7 +308,7 @@ this.Coordinate.ToString()])
             }
         }
     }
-    GF0(i, e)
+    lO0(i, e)
     {
         var t = .5 == e.X - Math.floor(e.X);
         r = .5 == e.Y - Math.floor(e.Y);
@@ -392,7 +392,7 @@ this.Coordinate.ToString()])
     }
     AttachGameplayEntity(t)
     {
-        this.w70.includes(t) || this.w70.push(t)
+        this.j70.includes(t) || this.j70.push(t)
     }
 }(exports.WuWaGoGrid = WuWaGoGrid).$d0 = Vector_1.Vector.Create();
 WuWaGoGrid.vB0 = 16;

@@ -28,7 +28,7 @@ class TsDecoratorCheckNpcArrivedRideLocation extends UE.BTDecorator_BlueprintBas
     PerformConditionCheckAI(e, r)
     {
         var o = e.AiController;
-        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
         e = o.CharActorComp;
         if (!e) return !1;

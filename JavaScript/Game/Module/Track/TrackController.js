@@ -53,12 +53,12 @@ exports.TrackController = TrackController, (_a = TrackController).gRo = r =>
 {
     if (r)
     {
-        var t = r.GetComponent(175);
+        var t = r.GetComponent(178);
         if (t?.Valid && "Compass" !== t.TrackConfigType)
         {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData();
             a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent");
-            e = r.GetComponent(213);
+            e = r.GetComponent(216);
             if (!e || !e.HasTag(1196894179))
             {
                 let e = 3;
@@ -93,7 +93,13 @@ TrackController.mIe = (e, r) =>
         for (const a of ModelManager_1.ModelManager.TrackModel.GetTracksByType(1)?.values() ?? [])
         {
             var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(a.Id);
-            if (29 === t?.ObjectType && 1 === t?.RelativeType && t.RelativeId === e) return void TrackController.EndTrack(1, a.Id)
+            if (29 === t?.ObjectType && 1 === t?.RelativeType && t.RelativeId === e) return void ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
+            {
+                MarkType: 29,
+                MarkId: a.Id,
+                Track: !1,
+                TrackMode: 1
+            })
         }
         for (const o of ModelManager_1.ModelManager.TrackModel.GetTracksByType(2)?.values() ?? [])
         {

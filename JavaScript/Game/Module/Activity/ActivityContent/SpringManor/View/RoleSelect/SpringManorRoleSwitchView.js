@@ -14,7 +14,7 @@ UiViewBase_1 = require("../../../../../../Ui/Base/UiViewBase");
 UiLayer_1 = require("../../../../../../Ui/UiLayer");
 ButtonItem_1 = require("../../../../../Common/Button/ButtonItem");
 FilterSortEntrance_1 = require("../../../../../Common/FilterSort/FilterSortEntrance");
-EditFormationDefine_1 = require("../../../../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../../../../Formation/FormationDefine");
 RoleUtils_1 = require("../../../../../RoleUi/RoleUtils");
 LoopScrollView_1 = require("../../../../../Util/ScrollView/LoopScrollView");
 ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder");
@@ -35,8 +35,8 @@ class SpringManorRoleSwitchView extends UiViewBase_1.UiViewBase
         this.Tp = !1;
         this.qAt = () =>
         {
-            var i, e;
-            0 !== this.HI1 && (ModelManager_1.ModelManager.SpringManorModel.IsRoleDead(this.HI1) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_300038_Text") : void 0 === (e = ModelManager_1.ModelManager.EditFormationModel?.GetCurrentFormationData) ? Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "检查试用角色时无当前编队数据！") : (i = e.GetRoleIdList; e = e.GetCurrentRolePosition - 1, RoleUtils_1.RoleUtils.HasMultiTrialRole(this.HI1, i, e) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamMultiTrialRole") : (this.E5t(), ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.ChangeRoleRequest(this.HI1).then(() =>
+            var e, i;
+            0 !== this.HI1 && (ModelManager_1.ModelManager.SpringManorModel.IsRoleDead(this.HI1) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_300038_Text") : void 0 === (i = ModelManager_1.ModelManager.FormationModel?.CurrentFormationData) ? Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "检查试用角色时无当前编队数据！") : (e = i.RoleIdList; i = i.CurrentRolePosition - 1, RoleUtils_1.RoleUtils.HasMultiTrialRole(this.HI1, e, i) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamMultiTrialRole") : (this.E5t(), ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.ChangeRoleRequest(this.HI1).then(() =>
             {
                 this.svi()
             }))))
@@ -45,12 +45,12 @@ class SpringManorRoleSwitchView extends UiViewBase_1.UiViewBase
         {
             this.svi()
         };
-        this.Hlo = (i, e) =>
+        this.Hlo = (e, i) =>
         {
             var t = new Array;
             r = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(this.HI1);
             r && t.push(r);
-            for (const o of i) t.includes(o) || t.push(o);
+            for (const o of e) t.includes(o) || t.push(o);
             r = 0 < t.length;
             this.GetItem(11).SetUIActive(!r);
             this.ZAt?.SetUiActive(r);
@@ -61,17 +61,17 @@ class SpringManorRoleSwitchView extends UiViewBase_1.UiViewBase
         };
         this.cHe = () =>
         {
-            var i = new SpringManorRoleGridItem_1.SpringManorRoleGridItem;
-            return i.BindOnExtendToggleStateChanged(this.ToggleFunction), i.BindOnCanExecuteChange(this.CanExecuteChange), i
+            var e = new SpringManorRoleGridItem_1.SpringManorRoleGridItem;
+            return e.BindOnExtendToggleStateChanged(this.ToggleFunction), e.BindOnCanExecuteChange(this.CanExecuteChange), e
         };
-        this.ToggleFunction = i =>
+        this.ToggleFunction = e =>
         {
-            var e = i.Data;
-            e = (this.HI1 = e.GetDataId(), i.MediumItemGrid);
-            this.RoleScrollView?.SelectGridProxy(e.GridIndex);
+            var i = e.Data;
+            i = (this.HI1 = i.GetDataId(), e.MediumItemGrid);
+            this.RoleScrollView?.SelectGridProxy(i.GridIndex);
             this.Og()
         };
-        this.CanExecuteChange = (i, e, t) => 1 !== t
+        this.CanExecuteChange = (e, i, t) => 1 !== t
     }
     OnRegisterComponent()
     {
@@ -91,8 +91,8 @@ this.W7t]]
         this.GetText(18)?.ShowTextNew("Spring26_RoleSwitch_Loading");
         this.ZAt?.SetShowText("Spring26_ChangeRoleBtn_Text");
         this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(10).GetOwner(); this.cHe);
-        var i = this.GetItem(8);
-        this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(i; this.Hlo);
+        var e = this.GetItem(8);
+        this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(e; this.Hlo);
         this.FilterSortEntrance.UpdateData(5, ModelManager_1.ModelManager.RoleModel.GetRoleDataList(!0));
         this.LoadingSequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(13))
     }
@@ -102,8 +102,8 @@ this.W7t]]
     }
     Og()
     {
-        var i = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetCurrentRoleConfigId === this.HI1;
-        this.ZAt?.GetBtn()?.SetSelfInteractive(0 !== this.HI1 && !i)
+        var e = ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.CurrentRoleConfigId === this.HI1;
+        this.ZAt?.GetBtn()?.SetSelfInteractive(0 !== this.HI1 && !e)
     }
     E5t()
     {
@@ -112,11 +112,11 @@ this.W7t]]
             this.GetButton(4)?.RootUIComp.SetUIActive(!1);
             this.GetItem(13)?.SetUIActive(!0);
             this.LoadingSequencePlayer?.PlaySequence("Progressing")
-        }, EditFormationDefine_1.DELAY_SHOW_LOADING));
+        }, FormationDefine_1.DELAY_SHOW_LOADING_MS));
         this.AutoCloseTimer || (this.AutoCloseTimer = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.svi()
-        }, EditFormationDefine_1.AUTO_CLOSE_EDIT_FORMATION))
+        }, FormationDefine_1.AUTO_CLOSE_FORMATION_MS))
     }
     OnBeforeDestroy()
     {

@@ -21,11 +21,11 @@ class GachaShareSwitchItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.axv = void 0;
-        this.hxv = void 0;
+        this.t5v = void 0;
+        this.i5v = void 0;
         this.kqe = () =>
         {
-            this.hxv?.(this.axv; this.GridIndex)
+            this.i5v?.(this.t5v; this.GridIndex)
         }
     }
     OnRegisterComponent()
@@ -36,14 +36,14 @@ this.kqe]]
     }
     SetToggleClickCallback(t)
     {
-        this.hxv = t
+        this.i5v = t
     }
     OnStart()
     {}
     Refresh(t, i, s)
     {
         var e;
-        this.axv = t;
+        this.t5v = t;
         this.GridIndex = s, void 0 !== t.TenGachaInfo ? (this.GetItem(1).SetUIActive(!0); this.GetTexture(3).SetUIActive(!1); this.GetTexture(2).SetUIActive(!1)) : (s = t.GachaInfo.e9n.L8n; this.GetItem(1).SetUIActive(!1); t = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(s); this.GetTexture(3).SetUIActive(1 === t); this.GetTexture(2).SetUIActive(2 === t); 1 === t ? (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s).Card; this.SetTextureByPath(e; this.GetTexture(3))) : 2 === t && (e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(s).Icon; this.SetTextureByPath(e; this.GetTexture(2))); this.GetExtendToggle(0)?.SetToggleState(i ? 1 : 0))
     }
     OnSelected(t)

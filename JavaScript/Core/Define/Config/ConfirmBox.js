@@ -52,6 +52,10 @@ class ConfirmBox
     {
         return this.needclose()
     }
+    get NeedUpload()
+    {
+        return this.needupload()
+    }
     get TimeDilation()
     {
         return this.timedilation()
@@ -60,14 +64,14 @@ class ConfirmBox
     {
         return this.toggletype()
     }
-    __init(t, i)
+    __init(t, e)
     {
         return this.z7 = t;
-        this.J7 = i, this
+        this.J7 = e, this
     }
-    static getRootAsConfirmBox(t, i)
+    static getRootAsConfirmBox(t, e)
     {
-        return (i || new ConfirmBox).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ConfirmBox).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -76,31 +80,31 @@ class ConfirmBox
     }
     title(t)
     {
-        var i = this.J7.__offset(this.z7, 6);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        var e = this.J7.__offset(this.z7, 6);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     content(t)
     {
-        var i = this.J7.__offset(this.z7, 8);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     secondarycontent(t)
     {
-        var i = this.J7.__offset(this.z7, 10);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     GetButtontextAt(t)
     {
         return this.buttontext(t)
     }
-    buttontext(t, i)
+    buttontext(t, e)
     {
-        var e = this.J7.__offset(this.z7, 12);
-        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     buttontextLength()
     {
@@ -132,14 +136,19 @@ class ConfirmBox
         var t = this.J7.__offset(this.z7, 22);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    timedilation()
+    needupload()
     {
         var t = this.J7.__offset(this.z7, 24);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    timedilation()
+    {
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     toggletype()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

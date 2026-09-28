@@ -29,27 +29,27 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Pe = void 0;
-        this.$wv = void 0;
-        this.Wwv = void 0;
-        this.Kwv = void 0;
+        this.s2v = void 0;
+        this.a2v = void 0;
+        this.h2v = void 0;
         this.lqe = void 0;
         this.ANe = void 0;
-        this.Qwv = [];
-        this.Xwv = [];
+        this.l2v = [];
+        this._2v = [];
         this.H3e = void 0;
         this.W2e = () =>
         {
             var i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return i.ShowReceivedCallBack = () => this.Kwv.Rewarded, i
+            return i.ShowReceivedCallBack = () => this.h2v.Rewarded, i
         };
         this.EzC = i =>
         {
             if (i === this.Pe.Id)
             {
-                for (const t of this.Qwv) t.RefreshDisplay(t === this.$wv);
-                i = this.$wv?.Data;
-                i && this.Rfy(i);
-                this.Kwv && this.Hqe()
+                for (const t of this.l2v) t.RefreshDisplay(t === this.s2v);
+                i = this.s2v?.Data;
+                i && this.cHy(i);
+                this.h2v && this.Hqe()
             }
         };
         this.AMo = () =>
@@ -60,34 +60,34 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(655)
         };
-        this.M1y = () =>
+        this.Z2y = () =>
         {
             var i;
-            Info_1.Info.IsInGamepad() && (i = this.$wv) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i.GetRootItem(), !0, !0)
+            Info_1.Info.IsInGamepad() && (i = this.s2v) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i.GetRootItem(), !0, !0)
         };
         this.XA1 = (i, t) =>
         {
-            this.$wv?.SetToggleState(0, !0);
-            this.$wv = i;
-            this.Wwv = void 0;
+            this.s2v?.SetToggleState(0, !0);
+            this.s2v = i;
+            this.a2v = void 0;
             let s = 0;
-            for (let i = 0; i < t.TaskList.length; i++) this.Xwv[i].SetToggleState(0, !0), 0 < t.TaskList[i].GetStatus() && (s = i);
-            this.Rfy(t);
-            this.Xwv[s].SetToggleState(1, !0);
+            for (let i = 0; i < t.TaskList.length; i++) this._2v[i].SetToggleState(0, !0), 0 < t.TaskList[i].GetStatus() && (s = i);
+            this.cHy(t);
+            this._2v[s].SetToggleState(1, !0);
             this.UiViewSequence?.PlayOrReplaySequenceByName("Switch")
         };
-        this.Ywv = (i, t) =>
+        this.u2v = (i, t) =>
         {
-            this.Wwv?.SetToggleState(0, !0);
-            this.Wwv = i;
-            this.Kwv = t;
+            this.a2v?.SetToggleState(0, !0);
+            this.a2v = i;
+            this.h2v = t;
             this.Hqe();
             this.UiViewSequence?.PlayOrReplaySequenceByName("Switch2")
         };
         this.Hqe = () =>
         {
             var i, t;
-            s = this.Kwv.GetConfig();
+            s = this.h2v.GetConfig();
             e = [];
             for ([i, t] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(s.RewardId).DropPreview)
             {
@@ -100,41 +100,41 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
             }
             this.H3e?.RefreshByData(e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(10), s.Title), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(11), s.Desc);
             this.TrySetTextureByPath(s.BgPath; this.GetTexture(18));
-            s = this.Kwv.GetStatus();
-            this.GetItem(14).SetUIActive(this.Kwv.Rewarded);
+            s = this.h2v.GetStatus();
+            this.GetItem(14).SetUIActive(this.h2v.Rewarded);
             this.GetItem(15).SetUIActive(1 === s);
-            this.GetButton(16).RootUIComp.SetUIActive(2 === s && !this.Kwv.Rewarded);
+            this.GetButton(16).RootUIComp.SetUIActive(2 === s && !this.h2v.Rewarded);
             this.ANe?.PanelActivate?.SetUiActive(2 === s);
             this.ANe?.FunctionButton?.SetUiActive(2 !== s);
-            this.ANe?.FunctionButton?.SetRedDotVisible(this.Kwv.GetIsUnlockRedDot())
+            this.ANe?.FunctionButton?.SetRedDotVisible(this.h2v.GetIsUnlockRedDot())
         };
-        this.zwv = () =>
+        this.c2v = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.GuQinActivityController.RequestReward(this.Kwv; this.wcy)
+            ActivityControllerHolder_1.ActivityControllerHolder.GuQinActivityController.RequestReward(this.h2v; this.b4y)
         };
-        this.wcy = () =>
+        this.b4y = () =>
         {
             this.Hqe();
             this.BNe()
         };
         this.dxl = () =>
         {
-            var i = this.Kwv.GetConfig().QuestId;
-            this.Pe.RemoveNewQuestRedDot(this.Kwv.Id);
+            var i = this.h2v.GetConfig().QuestId;
+            this.Pe.RemoveNewQuestRedDot(this.h2v.Id);
             this.BNe(), UiManager_1.UiManager.OpenView("QuestView", i)
         };
         this.BNe = () =>
         {
-            for (const i of this.Qwv) i.RefreshRedDot();
-            for (const t of this.Xwv) t.RefreshRedDot();
-            this.ANe?.FunctionButton?.SetRedDotVisible(this.Kwv.GetIsUnlockRedDot())
+            for (const i of this.l2v) i.RefreshRedDot();
+            for (const t of this._2v) t.RefreshRedDot();
+            this.ANe?.FunctionButton?.SetRedDotVisible(this.h2v.GetIsUnlockRedDot())
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UIHorizontalLayout], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIButtonComponent], [17, UE.UIItem], [18, UE.UITexture], [19, UE.UIItem]];
         this.BtnBindInfo = [[16;
-this.zwv]]
+this.c2v]]
     }
     async OnBeforeStartAsync()
     {
@@ -149,13 +149,13 @@ this.zwv]]
         {
             var s = new GuQinActivityMainViewToggleItem;
             e = this.Pe.GetTabDataMap().get(i);
-            e && (s.Refresh(e); s.SelectCallback = this.XA1; s.FocusBackCallback = this.M1y; this.Qwv.push(s), t.push(s.CreateThenShowByActorAsync(this.GetItem(1 + i).GetOwner())))
+            e && (s.Refresh(e); s.SelectCallback = this.XA1; s.FocusBackCallback = this.Z2y; this.l2v.push(s), t.push(s.CreateThenShowByActorAsync(this.GetItem(1 + i).GetOwner())))
         }
         for (let i = 0; i < SUB_TOGGLE_COUNT; i++)
         {
             var h = new GuQinActivityMainViewSubToggleItem;
-            h.SelectCallback = this.Ywv;
-            this.Xwv.push(h), t.push(h.CreateThenShowByActorAsync(this.GetItem(8 + i).GetOwner()))
+            h.SelectCallback = this.u2v;
+            this._2v.push(h), t.push(h.CreateThenShowByActorAsync(this.GetItem(8 + i).GetOwner()))
         }
         this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), t.push(this.ANe.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())), await Promise.all(t);
         this.ANe.FunctionButton?.SetFunction(this.dxl);
@@ -171,7 +171,7 @@ this.zwv]]
             for (const h of e.TaskList) 1 === h.GetStatus() && (t = s)
         }
         0 <= t && (i = t);
-        this.Qwv[i].SetToggleState(1, !0)
+        this.l2v[i].SetToggleState(1, !0)
     }
     OnAddEventListener()
     {
@@ -181,9 +181,9 @@ this.zwv]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.EzC)
     }
-    Rfy(t)
+    cHy(t)
     {
-        for (let i = 0; i < t.TaskList.length; i++) this.Xwv[i].Refresh(t.TaskList[i]);
+        for (let i = 0; i < t.TaskList.length; i++) this._2v[i].Refresh(t.TaskList[i]);
         var i;
         t.TaskList.length < SUB_TOGGLE_COUNT ? this.GetItem(5).SetUIActive(!1) : (this.GetItem(5).SetUIActive(!0); i = t.TaskList[0].GetConfig().OpenDay; this.GetText(6).SetText(i.toString()); this.GetText(7).SetText((i + 3).toString()))
     }

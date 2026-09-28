@@ -15,7 +15,8 @@ var ETutorialType;
     t[t.Enemy = 2] = "Enemy";
     t[t.System = 3] = "System";
     t[t.Adventure = 4] = "Adventure";
-    t[t.BuffOnEnemy = 5] = "BuffOnEnemy"
+    t[t.BuffOnEnemy = 5] = "BuffOnEnemy";
+    t[t.Recall = 6] = "Recall"
 }(ETutorialType = exports.ETutorialType || (exports.ETutorialType = {}));
 class TutorialUtils
 {
@@ -63,8 +64,7 @@ class TutorialSaveData
     get IsExcludedFromWiki()
     {
         var t;
-        return void 0 === this.vKl && void 0 !== (t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(this.TutorialId)?.ExcludeFromWiki) && (this.vKl = t);
-        this.vKl ?? !1
+        return this.TutorialData?.TutorialType === ETutorialType.Recall || (void 0 === this.vKl && void 0 !== (t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(this.TutorialId)?.ExcludeFromWiki) && (this.vKl = t); this.vKl ?? !1)
     }
     get TutorialData()
     {

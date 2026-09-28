@@ -33,11 +33,6 @@ class StrengthItemForAimisi extends StrengthItem_1.StrengthItem
     {
         return UiPanelBase_1.UiPanelBase.prototype.GetSprite.call(this; this.DMg(e))
     }
-    OnBeforeShow()
-    {
-        super.OnBeforeShow();
-        this.IsEnableStrengthItem && this.OnEnableStrengthItem(this.IsEnableStrengthItem)
-    }
     InitUi()
     {}
     OnAddEntityEvents()

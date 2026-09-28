@@ -30,29 +30,29 @@ class BirthdayController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23660; e =>
+        Net_1.Net.Register(19209; e =>
         {
             ModelManager_1.ModelManager.BirthdayModel.UpdateBirthdayInfo(e)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23660)
+        Net_1.Net.UnRegister(19209)
     }
     static TrySelectBirthDayCardRoleRequest(r, t)
     {
         var e;
-        ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(t) || ((e = Protocol_1.Aki.Protocol.GS1.create()).mjn = r; e.HS1 = t, Net_1.Net.Call(19252, e; e =>
+        ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(t) || ((e = Protocol_1.Aki.Protocol.GS1.create()).mjn = r; e.HS1 = t, Net_1.Net.Call(25746, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21704) : ModelManager_1.ModelManager.BirthdayModel.SetSelectedRole(r, t))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16190) : ModelManager_1.ModelManager.BirthdayModel.SetSelectedRole(r, t))
         }))
     }
     static TryBirthDayRewardRequest(e)
     {
         var r;
-        return void 0 === ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(e) && ((r = Protocol_1.Aki.Protocol.NS1.create()).HS1 = e, Net_1.Net.Call(20626, r; e =>
+        return void 0 === ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(e) && ((r = Protocol_1.Aki.Protocol.NS1.create()).HS1 = e, Net_1.Net.Call(20245, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25985) : ModelManager_1.ModelManager.BirthdayModel.SetIsReceiveBirthdayReward(!0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21898) : ModelManager_1.ModelManager.BirthdayModel.SetIsReceiveBirthdayReward(!0))
         }), !0)
     }
     static TryOpenBirthdayView(e = !1)

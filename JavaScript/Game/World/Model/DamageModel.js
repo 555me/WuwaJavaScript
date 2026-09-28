@@ -17,41 +17,41 @@ class DamageModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.z9l = void 0;
-        this.Ibv = void 0
+        this.O2v = void 0
     }
-    static bbv()
+    static j2v()
     {
         return Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame
     }
     OnInit()
     {
-        return DamageModel.bbv() && (this.Pbv(), Info_1.Info.IsPlayInEditor) && (this.Ibv = () =>
+        return DamageModel.j2v() && (this.$2v(), Info_1.Info.IsPlayInEditor) && (this.O2v = () =>
         {
             this.OnConfigReload()
-        }, ConfigReloadHub_1.ConfigReloadHub.RegisterReloadCallback(DamageModel.Abv; this.Ibv)), !0
+        }, ConfigReloadHub_1.ConfigReloadHub.RegisterReloadCallback(DamageModel.W2v; this.O2v)), !0
     }
-    Pbv()
+    $2v()
     {
         const a = new Map;
         var e = Info_1.Info.IsPlayInEditor ? DamageByAll_1.configDamageByAll.GetConfigList(!1) : DamageByAll_1.configDamageByAll.GetConfigList();
         e ? e.forEach(e =>
         {
             a.set(e.Id, e)
-        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 103, "[Damage] 全量预热失败：GetConfigList 返回空，二级缓存未建立");
-        this.z9l = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 103, `[热更][${DamageModel.Abv}] 全量预热完成`, ["二级缓存条数", a.size])
+        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[Damage] 全量预热失败：GetConfigList 返回空，二级缓存未建立");
+        this.z9l = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, `[热更][${DamageModel.W2v}] 全量预热完成`, ["二级缓存条数", a.size])
     }
     OnConfigReload()
     {
-        DamageModel.bbv() && (this.Pbv(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Battle", 103, `[热更][${DamageModel.Abv}] 配置热更回调：已清空并重建全量二级缓存`)
+        DamageModel.j2v() && (this.$2v(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Battle", 104, `[热更][${DamageModel.W2v}] 配置热更回调：已清空并重建全量二级缓存`)
     }
     GetDamageConfigById(e)
     {
-        return DamageModel.bbv() ? 0 < e ? this.z9l.get(e) : void 0 : 0 < e ? DamageById_1.configDamageById.GetConfig(e) : void 0
+        return DamageModel.j2v() ? 0 < e ? this.z9l.get(e) : void 0 : 0 < e ? DamageById_1.configDamageById.GetConfig(e) : void 0
     }
     OnClear()
     {
-        return this.Ibv && (ConfigReloadHub_1.ConfigReloadHub.UnregisterReloadCallback(DamageModel.Abv; this.Ibv); this.Ibv = void 0);
+        return this.O2v && (ConfigReloadHub_1.ConfigReloadHub.UnregisterReloadCallback(DamageModel.W2v; this.O2v); this.O2v = void 0);
         this.z9l?.clear(), !0
     }
-}(exports.DamageModel = DamageModel).Abv = "db_damage.db";
+}(exports.DamageModel = DamageModel).W2v = "db_damage.db";
 //# sourceMappingURL=DamageModel.js.map

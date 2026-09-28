@@ -69,7 +69,7 @@ class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase
             this.IDn = e;
             var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.NUe, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
             o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.NUe);
-            o = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(o.FightFormationId);
+            o = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(o.FightFormationId);
             s = 0 < this.dya && this.dya > e.GetLevelData().GetLevel() ? this.dya : e.GetLevelData().GetLevel();
             r = e.GetDataId();
             n = void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r);
@@ -93,7 +93,7 @@ class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase
         {
             var e = this.OpenParam;
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
-            ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e.FightFormationId).LimitRole.includes(this.IDn.GetRoleId()) ? ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.IDn.GetDataId()) ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow() : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Dont_Have_Role") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Roguelike_SelectRole_CannotUse")
+            ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e.FightFormationId).LimitRole.includes(this.IDn.GetRoleId()) ? ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.IDn.GetDataId()) ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow() : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Dont_Have_Role") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Roguelike_SelectRole_CannotUse")
         };
         this.olo = e =>
         {
@@ -169,7 +169,7 @@ i = await RoguelikeController_1.RoguelikeController.RoguelikeTrialRoleInfoReques
     {
         var e = this.OpenParam;
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
-        const s = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e.FightFormationId);
+        const s = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e.FightFormationId);
         e = this.GetTrailRoleInstanceList(this.yDn);
         0 < e.length && this.zho.push(new RoguelikeSelectRoleData(0, e; this.dya; this.Cya; this.UQ, s.LimitRole));
         const r = s.LimitRole;

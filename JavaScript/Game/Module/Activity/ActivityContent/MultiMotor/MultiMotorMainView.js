@@ -21,7 +21,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 UiTickViewBase_1 = require("../../../../Ui/Base/UiTickViewBase");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
-EditFormationDefine_1 = require("../../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../../Formation/FormationDefine");
 LguiIntTween_1 = require("../../../Util/Lgui/LguiIntTween");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
@@ -37,7 +37,7 @@ class MultiMotorMainView extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.m_i = void 0;
         this.IT1 = new Map;
-        this.pO0 = new Set;
+        this.pF0 = new Set;
         this.LerpCurve = void 0;
         this.DefaultOffsetY = 0;
         this.GridItemHeight = 0;
@@ -165,9 +165,9 @@ class MultiMotorMainView extends UiTickViewBase_1.UiTickViewBase
             {
                 var i;
                 e = this.IT1.get(s);
-                e || this.pO0.has(s) ? (e?.RefreshRankNumber(h); i = this.DefaultOffsetY - (h - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), e?.RefreshOffsetY(i)) : (this.pO0.add(s); e = this.IT1.size + this.pO0.size - 1; this.Nn1(s, e).then(() =>
+                e || this.pF0.has(s) ? (e?.RefreshRankNumber(h); i = this.DefaultOffsetY - (h - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), e?.RefreshOffsetY(i)) : (this.pF0.add(s); e = this.IT1.size + this.pF0.size - 1; this.Nn1(s, e).then(() =>
                 {
-                    this.pO0.delete(s);
+                    this.pF0.delete(s);
                     var t;
                     i = this.IT1.get(s);
                     i && (i.RefreshRankNumber(h); t = this.DefaultOffsetY - (h - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), i.RefreshOffsetY(t))
@@ -210,10 +210,10 @@ class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase
         this.C_0 = void 0;
         this.p_0 = void 0;
         this.v_0 = void 0;
-        this.Euv = 0;
-        this.Iuv = 0;
-        this.Tuv = 0;
-        this.Ruv = 0;
+        this.pfv = 0;
+        this.vfv = 0;
+        this.yfv = 0;
+        this.Sfv = 0;
         this.Yi0 = (t, i) =>
         {
             if (t === this.PlayerId)
@@ -247,7 +247,7 @@ class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase
         this.OffsetTween = new LguiIntTween_1.LguiIntTween;
         this.OffsetTween.BindUpdateTween(this.M4m);
         var t = this.GetSprite(8);
-        this.Euv = t.GetAnchorOffsetX();
+        this.pfv = t.GetAnchorOffsetX();
         this.g_0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9));
         this.f_0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(6));
         this.C_0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(7));
@@ -297,10 +297,10 @@ class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase
         this.GetItem(7)?.SetUIActive(!0);
         this.C_0.PlayLevelSequenceByName("Get");
         var i = this.GetSprite(8);
-        i.SetAnchorOffsetX(this.Euv);
-        this.Iuv = this.Euv - i.Width;
-        this.Tuv = 0;
-        this.Ruv = 1e3 * t;
+        i.SetAnchorOffsetX(this.pfv);
+        this.vfv = this.pfv - i.Width;
+        this.yfv = 0;
+        this.Sfv = 1e3 * t;
         this.v_0 = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.v_0 = void 0;
@@ -309,7 +309,7 @@ class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase
     }
     TickAccelerateCountdown(t)
     {
-        this.Ruv <= 0 || (this.Tuv = Math.min(this.Tuv + t; this.Ruv); t = this.Tuv / this.Ruv; t = this.Euv + t * (this.Iuv - this.Euv); this.GetSprite(8)?.SetAnchorOffsetX(t); this.Tuv >= this.Ruv && (this.Ruv = 0))
+        this.Sfv <= 0 || (this.yfv = Math.min(this.yfv + t; this.Sfv); t = this.yfv / this.Sfv; t = this.pfv + t * (this.vfv - this.pfv); this.GetSprite(8)?.SetAnchorOffsetX(t); this.yfv >= this.Sfv && (this.Sfv = 0))
     }
     ShowFinishState()
     {
@@ -349,9 +349,9 @@ class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase
         else Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 5, "联机摩托跑酷，属性排行Item初始化失败,有可能是玩家已退出玩法", ["PlayerId";
 this.PlayerId], ["RankNumber";
 this.Xi0]);
-        this.hav()
+        this.X1v()
     }
-    hav()
+    X1v()
     {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_RankRoleHeadEmpty");
         this.SetTextureByPath(t; this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PrefabTextItem_2689870187_Text");
@@ -363,7 +363,7 @@ this.Xi0]);
     Zi0(t)
     {
         let i = void 0;
-        i = this.Ji0 ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+        i = this.Ji0 ? FormationDefine_1.SELF_ONLINE_INDEX_SPRITE : FormationDefine_1.OTHER_ONLINE_INDEX_SPRITE;
         t = StringUtils_1.StringUtils.Format(i, t.toString());
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         this.SetSpriteByPath(t; this.GetSprite(2), !1)

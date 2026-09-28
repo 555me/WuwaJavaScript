@@ -75,11 +75,11 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25317; this.g3_), Net_1.Net.Register(27403; this.C3_)
+        Net_1.Net.Register(19512; this.g3_), Net_1.Net.Register(25201; this.C3_)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25317), Net_1.Net.UnRegister(27403)
+        Net_1.Net.UnRegister(19512), Net_1.Net.UnRegister(25201)
     }
     OnAddEvents()
     {
@@ -97,8 +97,8 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
     async RequestTeamParkourRewardRequest(e)
     {
         var r = Proto_TeamParkourRewardRequest.create();
-        r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId; r.N6n = e, await Net_1.Net.CallAsync(28370, r));
-        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 16896), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
+        r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId; r.N6n = e, await Net_1.Net.CallAsync(19176, r));
+        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 16986), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
     }
     SyncCurrentChosenLevelId(e)
     {

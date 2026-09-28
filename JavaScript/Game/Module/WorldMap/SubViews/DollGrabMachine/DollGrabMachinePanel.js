@@ -24,15 +24,15 @@ class DollGrabMachinePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondar
     }
     async OnBeforeStartAsync()
     {
-        await super.OnBeforeStartAsync(), await Promise.all([this.Gvv();
-this.qvv()])
+        await super.OnBeforeStartAsync(), await Promise.all([this.oTv();
+this.nTv()])
     }
-    async Gvv()
+    async oTv()
     {
         this.h9f = new RewardItemBar_1.RewardItemBar, await this.h9f.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
         this.h9f.SetTitleNewTxt("")
     }
-    async qvv()
+    async nTv()
     {
         this.eel = new TipsListView_1.InstanceDungeonCostTip, await this.eel.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
     }

@@ -321,6 +321,10 @@ class RoleInfo
     {
         return this.spilovercompensate(t)?.value()
     }
+    get InstantAttributeBlend()
+    {
+        return this.instantattributeblend()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -801,6 +805,11 @@ class RoleInfo
     {
         var t = this.J7.__offset(this.z7, 144);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    instantattributeblend()
+    {
+        var t = this.J7.__offset(this.z7, 146);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.RoleInfo = RoleInfo;

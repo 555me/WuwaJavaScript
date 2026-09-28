@@ -10,7 +10,7 @@ class LevelEventInteractFan extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, t)
     {
-        e && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 166)) && (e.ExecuteInteract(); this.FinishExecute(!0))
+        e && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 169)) && (e.ExecuteInteract(); this.FinishExecute(!0))
     }
 }
 exports.LevelEventInteractFan = LevelEventInteractFan;

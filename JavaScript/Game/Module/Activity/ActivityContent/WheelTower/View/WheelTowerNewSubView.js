@@ -12,6 +12,7 @@ TimeUtil_1 = require("../../../../../Common/TimeUtil");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../Ui/UiManager");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
@@ -32,20 +33,23 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.OBg = !1;
         this.VWu = () =>
         {
-            ModelManager_1.ModelManager.WheelTowerModel.ActivityData.IsTowerUnlocked() ? UiManager_1.UiManager.OpenView("WheelTowerMainView") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_TowerLocked")
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ModelManager_1.ModelManager.WheelTowerModel.ActivityData.IsTowerUnlocked() ? UiManager_1.UiManager.OpenView("WheelTowerMainView") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_TowerLocked")
+            })
         };
         this.q_C = () =>
         {
-            UiManager_1.UiManager.OpenView("WheelTowerSeasonRewardView", void 0, (e, i) =>
+            UiManager_1.UiManager.OpenView("WheelTowerSeasonRewardView", void 0, (e, t) =>
             {
-                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
+                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
             })
         };
         this.hoc = () =>
         {
-            UiManager_1.UiManager.OpenView("WheelTowerLimitRewardView", void 0, (e, i) =>
+            UiManager_1.UiManager.OpenView("WheelTowerLimitRewardView", void 0, (e, t) =>
             {
-                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
+                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
             })
         }
     }
@@ -56,9 +60,9 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     async OnBeforeStartAsync()
     {
         var e = [];
-        i = this.GetItem(0);
-        i = (this.P4c = new WheelTowerSubViewGeneralInfo; this.P4c.SetData(this.ActivityBaseData), e.push(this.P4c.CreateThenShowByActorAsync(i.GetOwner())); this.GetItem(4));
-        this.uuf = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.uuf.CreateThenShowByActorAsync(i.GetOwner()));
+        t = this.GetItem(0);
+        t = (this.P4c = new WheelTowerSubViewGeneralInfo; this.P4c.SetData(this.ActivityBaseData), e.push(this.P4c.CreateThenShowByActorAsync(t.GetOwner())); this.GetItem(4));
+        this.uuf = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.uuf.CreateThenShowByActorAsync(t.GetOwner()));
         this.lXg = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.lXg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), e.push(this.GBg()), e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestMedalInfo()), await Promise.all(e)
     }
     OnStart()
@@ -82,8 +86,8 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     OnRefreshView()
     {
         var e = this.ActivityBaseData?.IsUnLock();
-        i = this.ActivityBaseData?.IsInCycle();
-        e && i ? (this.Kwn(); this.WGd(); this.SXg(); this.P4c?.RefreshView()) : this.FBg()
+        t = this.ActivityBaseData?.IsInCycle();
+        e && t ? (this.Kwn(); this.WGd(); this.SXg(); this.P4c?.RefreshView()) : this.FBg()
     }
     OnTimer(e)
     {
@@ -92,8 +96,8 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     VBg()
     {
-        var e, i, t;
-        return !(this.OBg || (e = this.ActivityBaseData.CycleBeginTime; i = this.ActivityBaseData.CycleEndTime, -1 === e && -1 === i) || !(i < TimeUtil_1.TimeUtil.GetServerTime()) && (e = this.ActivityBaseData?.IsUnLock(); i = this.ActivityBaseData?.IsInCycleTime() ?? !1; t = this.ActivityBaseData?.IsInCycle(), !e || !i || t))
+        var e, t, i;
+        return !(this.OBg || (e = this.ActivityBaseData.CycleBeginTime; t = this.ActivityBaseData.CycleEndTime, -1 === e && -1 === t) || !(t < TimeUtil_1.TimeUtil.GetServerTime()) && (e = this.ActivityBaseData?.IsUnLock(); t = this.ActivityBaseData?.IsInCycleTime() ?? !1; i = this.ActivityBaseData?.IsInCycle(), !e || !t || i))
     }
     NBg()
     {
@@ -124,9 +128,9 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     Kwn()
     {
-        var e, i;
-        t = this.ActivityBaseData?.IsUnLock() ?? !1;
-        this.uuf?.SetUiActive(t), t && (e = (t = ModelManager_1.ModelManager.WheelTowerModel).ActivityData.GetReceivedSeasonRewardIds().length; i = t.ActivityData.GetSeasonTaskList().length; this.lXg?.SetSubText(e + "/" + i); this.lXg?.SetRedDotVisible(t.ActivityData.ShouldShowSeasonRewardRedDot()); e = t.ActivityData.GetCurrentRewardProgress(); i = t.ActivityData.GetTotalRewardProgress(); this.uuf?.SetSubText(e + "/" + i); this.uuf?.SetRedDotVisible(this.ActivityBaseData.ShouldShowRewardRedDot()))
+        var e, t;
+        i = this.ActivityBaseData?.IsUnLock() ?? !1;
+        this.uuf?.SetUiActive(i), i && (e = (i = ModelManager_1.ModelManager.WheelTowerModel).ActivityData.GetReceivedSeasonRewardIds().length; t = i.ActivityData.GetSeasonTaskList().length; this.lXg?.SetSubText(e + "/" + t); this.lXg?.SetRedDotVisible(i.ActivityData.ShouldShowSeasonRewardRedDot()); e = i.ActivityData.GetCurrentRewardProgress(); t = i.ActivityData.GetTotalRewardProgress(); this.uuf?.SetSubText(e + "/" + t); this.uuf?.SetRedDotVisible(this.ActivityBaseData.ShouldShowRewardRedDot()))
     }
     WGd()
     {

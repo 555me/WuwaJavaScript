@@ -7,39 +7,39 @@ exports.BattleTopPanelHookCenter = void 0;
 const ModelManager_1 = require("../../../../Manager/ModelManager");
 class BattleTopPanelHookCenter
 {
-    get kSv()
+    get FLv()
     {
         return ModelManager_1.ModelManager.BattleUiModel.TopPanelHooks
     }
     async OnInitAsync(e)
     {
         var o = [];
-        for (const t of this.kSv) o.push(t.OnInitAsync(e));
+        for (const t of this.FLv) o.push(t.OnInitAsync(e));
         await Promise.all(o)
     }
     OnShow(e)
     {
-        for (const o of this.kSv) o.OnShow(e)
+        for (const o of this.FLv) o.OnShow(e)
     }
     OnHide(e)
     {
-        for (const o of this.kSv) o.OnHide(e)
+        for (const o of this.FLv) o.OnHide(e)
     }
     OnAddEventListener(e)
     {
-        for (const o of this.kSv) o.OnAddEventListener(e)
+        for (const o of this.FLv) o.OnAddEventListener(e)
     }
     OnRemoveEventListener(e)
     {
-        for (const o of this.kSv) o.OnRemoveEventListener(e)
+        for (const o of this.FLv) o.OnRemoveEventListener(e)
     }
     OnRefresh(e)
     {
-        for (const o of this.kSv) o.OnRefresh(e)
+        for (const o of this.FLv) o.OnRefresh(e)
     }
     OnReset(e)
     {
-        for (const o of this.kSv) o.OnReset(e);
+        for (const o of this.FLv) o.OnReset(e);
         this.Clear()
     }
     Clear()

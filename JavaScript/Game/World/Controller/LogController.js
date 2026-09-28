@@ -16,6 +16,7 @@ LauncherNetworkDetectionDefine_1 = require("../../../Launcher/NetworkDetection/L
 Global_1 = require("../../Global");
 ModelManager_1 = require("../../Manager/ModelManager");
 FormationDataController_1 = require("../../Module/Abilities/FormationDataController");
+LoginDefine_1 = require("../../Module/Login/Data/LoginDefine");
 LogReportController_1 = require("../../Module/LogReport/LogReportController");
 LogReportDefine_1 = require("../../Module/LogReport/LogReportDefine");
 CharacterGasDebugComponent_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterGasDebugComponent");
@@ -23,7 +24,7 @@ LOG_SWITCH = !1;
 FRAMING_LOG_NUM = 20;
 class DebugInfo extends Json_1.JsonObjBase
 {
-    constructor(o, e, t, r, l, a, n, g, s, _, i, L)
+    constructor(o, e, t, r, l, n, a, g, _, i, s, L)
     {
         super();
         this.场景模式 = o;
@@ -31,12 +32,12 @@ class DebugInfo extends Json_1.JsonObjBase
         this.场景号 = t;
         this.时间流速 = r;
         this.玩家Id = l;
-        this.玩家位置 = a;
-        this.是否联机 = n;
+        this.玩家位置 = n;
+        this.是否联机 = a;
         this.编队玩家 = g;
-        this.队伍buff = s;
-        this.队伍属性 = _;
-        this.编队角色 = i;
+        this.队伍buff = _;
+        this.队伍属性 = i;
+        this.编队角色 = s;
         this.技能按钮 = L
     }
 }
@@ -53,11 +54,11 @@ class LogController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(24229; this.SLn), !0
+        return Net_1.Net.Register(19792; this.SLn), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(24229), !0
+        return Net_1.Net.UnRegister(19792), !0
     }
     static qfr(o)
     {
@@ -143,21 +144,21 @@ class LogController extends ControllerBase_1.ControllerBase
         {
             var e = new SkillButtonDebugInfo(l.EntityHandle?.Id ?? 0, []);
             if (l.SkillButtonDataMap)
-                for (const a of l.SkillButtonDataMap.values()) e.Button.push(a.GetDebugInfo());
+                for (const n of l.SkillButtonDataMap.values()) e.Button.push(n.GetDebugInfo());
             o.push(e)
         }
         var t = ModelManager_1.ModelManager.SkillButtonUiModel.GetCurSkillButtonFollowerEntityData();
         if (t?.IsEnable && t.SkillButtonDataMap)
         {
             var r = new SkillButtonDebugInfo(t.EntityHandle?.Id ?? 0, []);
-            for (const n of t.SkillButtonDataMap.values()) r.Button.push(n.GetDebugInfo());
+            for (const a of t.SkillButtonDataMap.values()) r.Button.push(a.GetDebugInfo());
             o.push(r)
         }
         return o
     }
     static OutputDebugInfo(o = !0)
     {
-        var e = new DebugInfo(Protocol_1.Aki.Protocol.i4s[ModelManager_1.ModelManager.GameModeModel.InstanceType], ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId, Time_1.Time.TimeDilation, ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), [Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.X.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Y.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Z.toFixed(2)], ModelManager_1.ModelManager.GameModeModel.IsMulti, ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer(), FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()).GetComponent(216).GetAllBuffs().map(o => String(o.Id)), CharacterGasDebugComponent_1.CharacterGasDebugComponent.GetFormationAttributeDebugStrings().replace(/\n/g, ",").replace(/\s/g, ""), ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems().map(o => (
+        var e = new DebugInfo(Protocol_1.Aki.Protocol.i4s[ModelManager_1.ModelManager.GameModeModel.InstanceType], ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId ?? 0, Time_1.Time.TimeDilation, ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), [Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.X.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Y.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Z.toFixed(2)], ModelManager_1.ModelManager.GameModeModel.IsMulti, ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer(), FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()).GetComponent(219).GetAllBuffs().map(o => String(o.Id)), CharacterGasDebugComponent_1.CharacterGasDebugComponent.GetFormationAttributeDebugStrings().replace(/\n/g, ",").replace(/\s/g, ""), ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems().map(o => (
         {
             EntityHandleId: o.EntityHandle?.Id,
             ConfigId: o.GetConfigId,
@@ -170,12 +171,12 @@ class LogController extends ControllerBase_1.ControllerBase
         {
             var e, t, r;
             l = o.Entity;
-            a = l?.GetComponent(3);
-            n = l?.GetComponent(227);
-            l && a && n && (e = l.GetComponent(0); t = l.GetComponent(222); r = l.GetComponent(187); l = l.GetComponent(115), g += `
+            n = l?.GetComponent(3);
+            a = l?.GetComponent(230);
+            l && n && a && (e = l.GetComponent(0); t = l.GetComponent(225); r = l.GetComponent(190); l = l.GetComponent(117), g += `
 ***********
-实体信息: EntityHandleId: ${o.Id}, CreatureDataId: ${e?.GetCreatureDataId()}, PbDataId: ${e?.GetPbDataId()}, Type: ${e?.GetEntityType()}, 位置: ${[a?.ActorLocationProxy.X.toFixed(2),a?.ActorLocationProxy.Y.toFixed(2),a?.ActorLocationProxy.Z.toFixed(2)]}, IsInFighting: ${l?.IsInFighting}
-Buff信息: ${n?.GetAllBuffs().map(o=>`${o.Id} ${o.Handle} `+o.StackCount+(o.IsActive()?"":"(非激活)")).join("|")}
+实体信息: EntityHandleId: ${o.Id}, CreatureDataId: ${e?.GetCreatureDataId()}, PbDataId: ${e?.GetPbDataId()}, Type: ${e?.GetEntityType()}, 位置: ${[n?.ActorLocationProxy.X.toFixed(2),n?.ActorLocationProxy.Y.toFixed(2),n?.ActorLocationProxy.Z.toFixed(2)]}, IsInFighting: ${l?.IsInFighting}
+Buff信息: ${a?.GetAllBuffs().map(o=>`${o.Id} ${o.Handle} `+o.StackCount+(o.IsActive()?"":"(非激活)")).join("|")}
 属性信息: ${r?.GetDebugString()}
 Tag信息: ` + t?.TagContainer.GetExactTagsDebugString().replace(/\n/g, ",").replace(/\s/g, ""))
         }), g += `
@@ -185,11 +186,11 @@ Tag信息: ` + t?.TagContainer.GetExactTagsDebugString().replace(/\n/g, ",").rep
     }
     static RequestOutputDebugInfo()
     {
-        var o = new Protocol_1.Aki.Protocol.Debug.FZn;
-        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(16223, o; o =>
+        var o;
+        ModelManager_1.ModelManager.LoginModel?.IsLoginStatus(LoginDefine_1.ELoginStatus.EnterGameRet) && ((o = new Protocol_1.Aki.Protocol.Debug.FZn).GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(28615, o; o =>
         {
             o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 38, "[Debug]服务器端战斗状态信息打印")
-        })
+        }))
     }
 }(exports.LogController = LogController).Gfr = TickSystem_1.TickSystem.InvalidId;
 LogController.Ofr = new Array;

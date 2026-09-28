@@ -66,7 +66,7 @@ this.xXt]); this.xXt += e / HIT_CD; this.xXt = Math.min(this.xXt, 1); this.cNg.S
     OnStart()
     {
         return this.vtn = this.Entity.GetComponent(94);
-        this.Hte = this.Entity.GetComponent(219);
+        this.Hte = this.Entity.GetComponent(222);
         this.vtn && this.Hte ? (this.mNg = FNameUtil_1.FNameUtil.GetDynamicFName("Passable"); this.fNg = FNameUtil_1.FNameUtil.GetDynamicFName("HitPositionWS"); this.gNg = FNameUtil_1.FNameUtil.GetDynamicFName("DiffusionProgress"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[QuantumDoorComp] 组件缺失"), !1)
     }
     OnEnd()
@@ -95,6 +95,6 @@ this.xXt]); this.xXt += e / HIT_CD; this.xXt = Math.min(this.xXt, 1); this.cNg.S
         return !(!e || !e.IsFollowShooterEnable()) && (e.GetFollowShooter()?.Entity?.GetComponent(0))?.SummonCfgId === FOLLOW_SHOOTER_ID
     }
 };
-SceneItemQuantumDoorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(361)], SceneItemQuantumDoorComponent);
+SceneItemQuantumDoorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneItemQuantumDoorComponent);
 exports.SceneItemQuantumDoorComponent = SceneItemQuantumDoorComponent;
 //# sourceMappingURL=SceneItemQuantumDoorComponent.js.map

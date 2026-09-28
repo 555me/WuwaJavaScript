@@ -75,7 +75,7 @@ this.OPt.TargetVehicle.Type]);
     {
         if (Global_1.Global.BaseCharacter)
         {
-            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247)?.VehicleEntity;
+            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(250)?.VehicleEntity;
             if (e) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 51, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         }
@@ -99,12 +99,12 @@ this.OPt.TargetVehicle.Type]);
             {
                 case "EnterPathMoving":
                     var e = this.OPt.SplineEntityId;
-                    t = this.Jh.GetComponent(123);
+                    t = this.Jh.GetComponent(125);
                     t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e; this.OPt.ControlType.Pattern);
                     break;
                 case "ExitPathMoving":
                     t = this.OPt.SplineEntityId;
-                    e = this.Jh.GetComponent(123);
+                    e = this.Jh.GetComponent(125);
                     e?.ResetExtraMoveParams(), e?.EndSplineMove(t);
                     break;
                 default:

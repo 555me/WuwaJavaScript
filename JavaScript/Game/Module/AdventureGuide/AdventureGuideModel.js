@@ -329,7 +329,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
             var o = i ? n : 0;
             return this.HandleInstanceDungeonEntranceJump(r, n, o, () =>
             {
-                this.swv(e.Conf.Id, n)
+                this.Skv(e.Conf.Id, n)
             }), !0
         }
         if (2 === t)
@@ -338,14 +338,14 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
             o = i ? a : 0;
             if (ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e.Conf.MarkId)) return this.HandleInstanceDungeonEntranceJump(r, a, o, () =>
             {
-                this.swv(e.Conf.Id, a)
+                this.Skv(e.Conf.Id, a)
             }), !0
         }
         return !1
     }
     HandleInstanceDungeonEntranceJump(e, t; r = 0, i)
     {
-        0 < e ? (0 < r && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = r), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e)) : (i?.(), ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(t, !1, !1))
+        0 < e ? (0 < r && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = r), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e)) : (i?.(), ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(t, !1, !1))
     }
     HandleGachaRoleDevelopEntranceJump(e)
     {
@@ -359,12 +359,12 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = r
         })
     }
-    swv(e, t)
+    Skv(e, t)
     {
         e = {
-            WLv: e
+            Uxv: e
         };
-        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.KLv = e;
+        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.xxv = e;
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = t
     }
     GetAllDetectMonsters()
@@ -503,7 +503,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
     }
     UpdateByAdventureManualResponse(e)
     {
-        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 27833);
+        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23292);
         else
         {
             this.P4l = !0;

@@ -53,9 +53,9 @@ class TsAnimNotifyStateEnterVehicleFixOffset extends TsAnimNotifyStateBase_1.def
         var s = r.Entity;
         a = NpcVehicleRiderController_1.NpcVehicleRiderController.GetEnterVehicleDirection(s.Id);
         if (void 0 === a) return !1;
-        var n = s.GetComponent(204)?.EnterVehiclePerformMap.get(a);
+        var n = s.GetComponent(207)?.EnterVehiclePerformMap.get(a);
         if (!n) return !1;
-        var f = s.GetComponent(247)?.VehicleEntity?.GetComponent(3);
+        var f = s.GetComponent(250)?.VehicleEntity?.GetComponent(3);
         if (!f?.Valid) return !1;
         TsAnimNotifyStateEnterVehicleFixOffset.Initialize();
         var o = f.ActorQuatProxy;
@@ -69,7 +69,7 @@ class TsAnimNotifyStateEnterVehicleFixOffset extends TsAnimNotifyStateBase_1.def
         _ = TsAnimNotifyStateEnterVehicleFixOffset.TmpVector3;
         N = (m ? _.DeepCopy(m.RootPos) : _.FromUeVector(r.GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.ROOT)), c.Subtraction(_, o.DeltaPos), N.Rotator(TsAnimNotifyStateEnterVehicleFixOffset.TmpRotator1).Yaw);
         V = (m || r.ActorRotationProxy).Yaw;
-        N = (o.DeltaYaw = MathUtils_1.MathUtils.WrapAngle(N - V); s.GetComponent(192));
+        N = (o.DeltaYaw = MathUtils_1.MathUtils.WrapAngle(N - V); s.GetComponent(195));
         V = N?.MainAnimInstance;
         V = (V && (N = i - l, TsAnimNotifyStateEnterVehicleFixOffset.InitChannel(o.ChX, V, CharacterNameDefines_1.CharacterNameDefines.ROOT_X, N, o.DeltaPos.X), TsAnimNotifyStateEnterVehicleFixOffset.InitChannel(o.ChY, V, CharacterNameDefines_1.CharacterNameDefines.ROOT_Y, N, o.DeltaPos.Y), TsAnimNotifyStateEnterVehicleFixOffset.InitChannel(o.ChZ, V, CharacterNameDefines_1.CharacterNameDefines.ROOT_Z, N, o.DeltaPos.Z), TsAnimNotifyStateEnterVehicleFixOffset.InitChannel(o.ChLook, V, CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, N, o.DeltaYaw)), TsAnimNotifyStateEnterVehicleFixOffset.CachedMap.set(e, o), TsAnimNotifyStateEnterVehicleFixOffset);
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[EnterVehicleFixOffset] Begin", ["EntityId", s.Id], ["Direction", a], ["TotalDuration", V.FmtNum(i)], ["载具Pos", V.FmtVec(h)], ["载具Rot", V.FmtRot(f.ActorRotationProxy)], ["配置Offset", V.FmtVec(n.Offset)], ["配置IdealRot", V.FmtRot(n.IdealRotationOffset)], ["理想起点Pos", V.FmtVec(c)]), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[EnterVehicleFixOffset] Begin", ["EntityId", s.Id], ["运行时Pos", V.FmtVec(r.ActorLocationProxy)], ["基线RootPos", V.FmtVec(_)], ["用缓存", m ? 1 : 0], ["startTime", V.FmtNum(l)], ["载具RootPos", V.FmtVec(h)], ["运行时Rot", V.FmtRot(r.ActorRotationProxy)], ["位置偏差DeltaPos", V.FmtVec(o.DeltaPos)], ["旋转偏差DeltaYaw", V.FmtNum(o.DeltaYaw)], ["通道X.Range", V.FmtNum(o.ChX.Range)], ["通道Y.Range", V.FmtNum(o.ChY.Range)], ["通道Z.Range", V.FmtNum(o.ChZ.Range)], ["通道Look.Range", V.FmtNum(o.ChLook.Range)]), !0
@@ -108,7 +108,7 @@ class TsAnimNotifyStateEnterVehicleFixOffset extends TsAnimNotifyStateBase_1.def
     static ApplyIncrement(e, t, i, r)
     {
         var s, a;
-        n = e.Entity.GetComponent(192)?.MainAnimInstance;
+        n = e.Entity.GetComponent(195)?.MainAnimInstance;
         f = TsAnimNotifyStateEnterVehicleFixOffset.StepApplied(t.ChX, n, CharacterNameDefines_1.CharacterNameDefines.ROOT_X, t.DeltaPos.X, i, t.TotalDuration, r);
         o = TsAnimNotifyStateEnterVehicleFixOffset.StepApplied(t.ChY, n, CharacterNameDefines_1.CharacterNameDefines.ROOT_Y, t.DeltaPos.Y, i, t.TotalDuration, r);
         h = TsAnimNotifyStateEnterVehicleFixOffset.StepApplied(t.ChZ, n, CharacterNameDefines_1.CharacterNameDefines.ROOT_Z, t.DeltaPos.Z, i, t.TotalDuration, r);

@@ -11,10 +11,10 @@ class DataLayerSwitchContext
     constructor()
     {
         this.oEr = !1;
-        this.z1y = !1;
-        this.J1y = 0;
-        this.Z1y = !1;
-        this.e_y = void 0;
+        this.LGy = !1;
+        this.bGy = 0;
+        this.PGy = !1;
+        this.DGy = void 0;
         this.sIl = void 0;
         this.aIl = void 0
     }
@@ -24,39 +24,39 @@ class DataLayerSwitchContext
     }
     get DataLayerStreaming()
     {
-        return this.z1y
+        return this.LGy
     }
     get CurrentSwitchInstId()
     {
-        return this.J1y
+        return this.bGy
     }
     get DataLayerSwitchAborted()
     {
-        return this.Z1y
+        return this.PGy
     }
     get DataLayerSwitchAbortPromise()
     {
-        return this.e_y
+        return this.DGy
     }
     ResetDataLayerSwitchAbort()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DataLayerSwitchContext:重置打断标志并新建打断信号");
-        this.Z1y = !1;
-        this.e_y = new CustomPromise_1.CustomPromise
+        this.PGy = !1;
+        this.DGy = new CustomPromise_1.CustomPromise
     }
     AbortDataLayerSwitch()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DataLayerSwitchContext:打断DataLayer切换", ["InstId";
-this.J1y], ["已打断";
-this.Z1y]);
-        this.Z1y = !0;
-        this.e_y?.SetResult(!0)
+this.bGy], ["已打断";
+this.PGy]);
+        this.PGy = !0;
+        this.DGy?.SetResult(!0)
     }
     InitDataLayerStreamingData()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DataLayerSwitchContext:初始化流送数据", ["InstId";
-this.J1y]);
-        this.z1y = !0;
+this.bGy]);
+        this.LGy = !0;
         this.sIl = new CustomPromise_1.CustomPromise;
         this.aIl = new CustomPromise_1.CustomPromise
     }
@@ -71,8 +71,8 @@ this.J1y]);
     ClearDataLayerStreamingData()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DataLayerSwitchContext:清理流送数据", ["InstId";
-this.J1y]);
-        this.z1y = !1;
+this.bGy]);
+        this.LGy = !1;
         this.sIl?.SetResult(!0);
         this.aIl?.SetResult(!0)
     }
@@ -80,14 +80,14 @@ this.J1y]);
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DataLayerSwitchContext:开始DataLayer切换", ["InstId", t]);
         this.oEr = !0;
-        this.J1y = t
+        this.bGy = t
     }
     FinishDataLayerSwitch()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DataLayerSwitchContext:结束DataLayer切换", ["InstId";
-this.J1y]);
+this.bGy]);
         this.oEr = !1;
-        this.J1y = 0
+        this.bGy = 0
     }
 }
 exports.DataLayerSwitchContext = DataLayerSwitchContext;

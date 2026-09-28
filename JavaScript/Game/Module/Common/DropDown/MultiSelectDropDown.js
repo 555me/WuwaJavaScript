@@ -25,10 +25,10 @@ class MultiSelectDropDown extends UiPanelBase_1.UiPanelBase
         this.CreateTitleItem = s;
         this.eGe = void 0;
         this.ypt = void 0;
-        this.kVv = new Set;
+        this.mey = new Set;
         this.lLt = void 0;
-        this.GVv = void 0;
-        this.qVv = void 0;
+        this.gey = void 0;
+        this.fey = void 0;
         this.eYp = void 0;
         this.uLt = 2;
         this.cLt = !1;
@@ -38,7 +38,7 @@ class MultiSelectDropDown extends UiPanelBase_1.UiPanelBase
         this.CLt = void 0;
         this.gLt = void 0;
         this.rPr = void 0;
-        this.OVv = !1;
+        this.Cey = !1;
         this.ije = () =>
         {
             var t = this.GetItem(1);
@@ -58,14 +58,14 @@ class MultiSelectDropDown extends UiPanelBase_1.UiPanelBase
         };
         this.ELt = t =>
         {
-            this.OVv || (this.kVv.has(t) ? this.kVv.delete(t) : this.kVv.add(t); this.qVv?.(t; this.kVv.has(t)); this.qEi())
+            this.Cey || (this.mey.has(t) ? this.mey.delete(t) : this.mey.add(t); this.fey?.(t; this.mey.has(t)); this.qEi())
         };
         this.SLt = () => !0;
         this.vLt = () =>
         {
             this.GetItem(1).SetUIActive(!1);
             this.TLt();
-            this.GVv?.(Array.from(this.kVv).sort((t, i) => t - i))
+            this.gey?.(Array.from(this.mey).sort((t, i) => t - i))
         };
         this.RLt = () =>
         {
@@ -104,12 +104,23 @@ this.ije]]
         this.ypt = t;
         this.CLt = i;
         this.eGe.RebuildLayoutByDataNew(t);
-        this.kVv.clear();
-        this.OVv = !0;
-        for (const h of s) this.kVv.add(h);
+        this.mey.clear();
+        this.Cey = !0;
+        for (const h of s) this.mey.add(h);
         this.eGe.GetLayoutItemByKey(h)?.SetToggle(!0);
-        this.OVv = !1;
+        this.Cey = !1;
         this.qEi()
+    }
+    RefreshAllDropDownItem()
+    {
+        if (this.ypt)
+        {
+            this.eGe.RebuildLayoutByDataNew(this.ypt);
+            this.Cey = !0;
+            for (const t of this.mey) this.eGe.GetLayoutItemByKey(t)?.SetToggle(!0);
+            this.Cey = !1;
+            this.qEi()
+        }
     }
     async MLt()
     {
@@ -125,7 +136,7 @@ this.ije]]
     qEi()
     {
         var t = [];
-        for (const i of this.kVv) t.push(this.CLt(this.ypt[i]));
+        for (const i of this.mey) t.push(this.CLt(this.ypt[i]));
         this.gLt.ShowMultiSelectTitle(t)
     }
     ALt()
@@ -151,23 +162,23 @@ this.ije]]
     }
     GetSelectedIndices()
     {
-        return this.kVv
+        return this.mey
     }
     SetSelectedIndices(t)
     {
-        this.OVv = !0;
-        for (const i of this.kVv) this.eGe.GetLayoutItemByKey(i)?.SetToggle(!1);
-        this.kVv.clear();
-        for (const s of t) this.kVv.add(s);
+        this.Cey = !0;
+        for (const i of this.mey) this.eGe.GetLayoutItemByKey(i)?.SetToggle(!1);
+        this.mey.clear();
+        for (const s of t) this.mey.add(s);
         this.eGe.GetLayoutItemByKey(s)?.SetToggle(!0);
-        this.OVv = !1;
+        this.Cey = !1;
         this.qEi()
     }
     ToggleItem(t, i)
     {
-        this.OVv = !0, i ? this.kVv.add(t) : this.kVv.delete(t);
+        this.Cey = !0, i ? this.mey.add(t) : this.mey.delete(t);
         this.eGe.GetLayoutItemByKey(t)?.SetToggle(i);
-        this.OVv = !1;
+        this.Cey = !1;
         this.qEi()
     }
     SetShowType(t)
@@ -176,11 +187,11 @@ this.ije]]
     }
     SetOnCloseCall(t)
     {
-        this.GVv = t
+        this.gey = t
     }
     SetOnItemToggleCall(t)
     {
-        this.qVv = t
+        this.fey = t
     }
     SetOnOpenCall(t)
     {

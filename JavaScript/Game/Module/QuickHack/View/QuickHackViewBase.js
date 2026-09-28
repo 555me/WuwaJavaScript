@@ -186,7 +186,7 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
     {
         var i = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo();
         if (i && void 0 !== i.HackType)
-            for (const t of i.Targets) return t.Entity?.GetComponent(372)?.GetUploadTime() ?? 0;
+            for (const t of i.Targets) return t.Entity?.GetComponent(376)?.GetUploadTime() ?? 0;
         return 0
     }
     iFC(i; t = !1)

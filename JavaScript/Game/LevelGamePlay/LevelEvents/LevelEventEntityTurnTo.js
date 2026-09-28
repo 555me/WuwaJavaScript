@@ -13,6 +13,7 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
+NpcTurnToLookAtUtils_1 = require("../../NewWorld/Character/Npc/Logics/NpcTurnToLookAtUtils");
 class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
 {
     constructor()
@@ -37,51 +38,34 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteWhenEntitiesReady()
     {
-        var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.EntityId);
-        if (t?.IsInit)
+        var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.EntityId);
+        if (o?.IsInit)
         {
-            var o = t.Entity.GetComponent(52);
-            if (o)
+            var r, i, s, n, a;
+            h = o.Entity.GetComponent(52);
+            if (h)
             {
                 let e = void 0;
+                t = void 0;
                 switch (this.pDe.Target.Type)
                 {
                     case 2:
-                    {
-                        const n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.Target.EntityId)?.Entity?.GetComponent(1);
-                        n && (e = Vector_1.Vector.Create(n.ActorLocationProxy));
-                        break
-                    }
+                        var v = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.Target.EntityId)?.Entity?.GetComponent(1);
+                        v && (e = Vector_1.Vector.Create(v.ActorLocationProxy); t = v);
+                        break;
                     case 3:
                         (e = Vector_1.Vector.Create()).FromConfigVector(this.pDe.Target.Pos);
+                        t = e;
                         break;
                     case 4:
-                    {
-                        const n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
-                        n && (e = Vector_1.Vector.Create(n.ActorLocationProxy));
-                        break
-                    }
+                        v = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
+                        v && (e = Vector_1.Vector.Create(v.ActorLocationProxy); t = v)
                 }
-                if (e)
-                {
-                    const n = t.Entity.GetComponent(1);
-                    var r = Vector_1.Vector.Create();
-                    i = Rotator_1.Rotator.Create();
-                    r = (e.Subtraction(n.ActorLocationProxy, r), r.ToOrientationRotator(i); i.Pitch = 0; i.Roll = 0, Protocol_1.Aki.Protocol.ecs.create());
-                    s = Protocol_1.Aki.Protocol.Zks.create();
-                    s.F4n = t.CreatureDataId;
-                    s.P5n = n.ActorLocationProxy;
-                    s.g8n = i;
-                    r.iVn = [s], Net_1.Net.Send(22126, r);
-                    this.IsAsync ? (o.PerformTurn(2,
-                    {
-                        TargetLocation: e
-                    }); this.FinishExecute(!0)) : (this.sDe = t, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.zpe), o.PerformTurn(2,
-                    {
-                        TargetLocation: e
-                    }, void 0; this.ej_))
-                }
-                else this.FinishExecute(!0)
+                e ? (a = o.Entity.GetComponent(3); r = o.Entity.GetComponent(207), (r = !0 === this.pDe.UseLookAtForSmallAngle && !!a && !!r && NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.ShouldUseLookAtForSmallAngle(a, e)) || (a = o.Entity.GetComponent(1); s = Vector_1.Vector.Create(); i = Rotator_1.Rotator.Create(), e.Subtraction(a.ActorLocationProxy, s), s.ToOrientationRotator(i); i.Pitch = 0; i.Roll = 0; s = Protocol_1.Aki.Protocol.ecs.create(), (n = Protocol_1.Aki.Protocol.Zks.create()).F4n = o.CreatureDataId; n.P5n = a.ActorLocationProxy; n.g8n = i; s.iVn = [n], Net_1.Net.Send(18037, s)); a = {
+                    TargetLocation: e,
+                    UseLookAtForThisTurn: r,
+                    SightTarget: t ?? e
+                }; this.IsAsync ? (h.PerformTurn(2, a); this.FinishExecute(!0)) : (this.sDe = o, EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe), h.PerformTurn(2, a, void 0; this.ej_))) : this.FinishExecute(!0)
             }
             else this.FinishExecute(!0)
         }

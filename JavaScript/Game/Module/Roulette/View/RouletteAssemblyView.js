@@ -17,10 +17,7 @@ UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
 SortEntrance_1 = require("../../Common/FilterSort/Sort/View/SortEntrance");
-PhantomInteractController_1 = require("../../Phantom/PhantomInteract/PhantomInteractController");
-PhantomInteractModel_1 = require("../../Phantom/PhantomInteract/PhantomInteractModel");
 SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
-UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewController");
 LguiUtil_1 = require("../../Util/LguiUtil");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 RouletteDefine_1 = require("../Data/RouletteDefine");
@@ -82,7 +79,7 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         this.$Jp = () =>
         {
             var t;
-            this.Mfo.IsGridDisplaying(this.SelectAssemblyGridIndex) && (t = this.Mfo.UnsafeGetGridProxy(this.SelectAssemblyGridIndex)?.GetRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0)
+            this.Mfo.IsGridDisplaying(this.SelectAssemblyGridIndex) && (t = this.Mfo.UnsafeGetGridProxy(this.SelectAssemblyGridIndex)?.GetRootItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0)
         };
         this.cHe = () =>
         {
@@ -178,7 +175,7 @@ this.ts1.CurrentRouletteType]), ControllerHolder_1.ControllerHolder.RouletteCont
         };
         this.CUf = () =>
         {
-            PhantomInteractController_1.PhantomInteractController.OpenPhantomVisionEditView()
+            ControllerHolder_1.ControllerHolder.PhantomInteractController.OpenPhantomVisionEditView()
         }
     }
     get pfo()
@@ -340,7 +337,7 @@ this.ts1.AssemblyGridDataMap]));
         this.pfo.Reset();
         let t = void 0;
         var i;
-        void 0 === (t = this.ts1.OpenParam.SelectGridId ? this.pfo.GetGridByValidId(this.ts1.OpenParam.SelectGridId) : t) && (i = this.ts1.OpenParam.SelectGridIndex ?? 0; t = this.pfo.GetGridByIndex(i));
+        void 0 === (t = this.ts1.OpenParam.SelectGridId ? this.pfo.GetGridByValidId(this.ts1.OpenParam.SelectGridId) : t) && this.ts1.OpenParam.LocateEquippableSpecialItem && (t = this.pfo.GetGridByType(2)) && (this.Efo = 13), void 0 === t && (i = this.ts1.OpenParam.SelectGridIndex ?? 0; t = this.pfo.GetGridByIndex(i));
         t.SetGridToggleState(!0, !1);
         t.SetGridEquipped(!0);
         this.wfo(t.Data), Info_1.Info.IsInGamepad() ? this.Afo = 0 : this.Afo = 1
@@ -457,7 +454,7 @@ this.ts1.AssemblyGridDataMap]));
         i.Title = t.Name;
         i.CanSetItemNum = ModelManager_1.ModelManager.RouletteModel.GetExploreSkillShowSetNumById(t.Id);
         i.NeedItemMap = e.Cost;
-        i.ShowPhantomInteractEquipment = PhantomInteractModel_1.PhantomInteractModel.CheckIsPhantomInteractExploreTool(t.Id);
+        i.ShowPhantomInteractEquipment = ModelManager_1.ModelManager.PhantomInteractModel.CheckIsPhantomInteractExploreTool(t.Id);
         const s = new Set;
         return e.Authorization.forEach((t, i) =>
         {

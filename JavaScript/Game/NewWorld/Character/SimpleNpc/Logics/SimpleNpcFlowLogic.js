@@ -175,6 +175,10 @@ class SimpleNpcFlowLogic
     {
         return .5
     }
+    TryGetHeadStateFollowData(t)
+    {
+        return !1
+    }
 }
 exports.SimpleNpcFlowLogic = SimpleNpcFlowLogic;
 //# sourceMappingURL=SimpleNpcFlowLogic.js.map

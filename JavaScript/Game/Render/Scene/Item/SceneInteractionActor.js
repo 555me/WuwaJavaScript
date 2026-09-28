@@ -85,6 +85,7 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor
         super(...arguments);
         this.LevelName = "";
         this.HandleId = 0;
+        this.EntityId = 0;
         this.PbDataId = 0;
         this.OnInitCallback = void 0;
         this.States = void 0;
@@ -379,14 +380,14 @@ this.LevelName], ["BindingName", e]))
                 for (const a of this.ActiveEffectInfoMap.values()) a.IsInheritTimeDilation && EffectSystem_1.EffectSystem.IsValid(a.EffectId) && EffectSystem_1.EffectSystem.SetTimeScale(a.EffectId, e)
         }
     }
-    Init(t, i, e, s)
+    Init(t, i, e, s; h = 0)
     {
-        if (this.PbDataId = t; this.HandleId = i; this.LevelName = e; this.OnInitCallback = s; this.CurrentStateKey = 21; this.NextState = void 0; this.CurrentState = void 0; this.InTransition = !1; this.IsPlayBack = !1; this.Active = !0; this.CharacterForOrgan?.IsValid() && (this.CharRenderingComponent = this.CharacterForOrgan.D_AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1; this.D_GetTransform(), !1); this.CharRenderingComponent.Init(this.CharacterForOrgan.RenderType); this.CharRenderingKey = 0); this.CharRenderingComponents = new Map; this.SkeletalMeshActors)
+        if (this.PbDataId = t; this.HandleId = i; this.EntityId = h; this.LevelName = e; this.OnInitCallback = s; this.CurrentStateKey = 21; this.NextState = void 0; this.CurrentState = void 0; this.InTransition = !1; this.IsPlayBack = !1; this.Active = !0; this.CharacterForOrgan?.IsValid() && (this.CharRenderingComponent = this.CharacterForOrgan.D_AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1; this.D_GetTransform(), !1); this.CharRenderingComponent.Init(this.CharacterForOrgan.RenderType); this.CharRenderingKey = 0); this.CharRenderingComponents = new Map; this.SkeletalMeshActors)
             for (let t = 0; t < this.SkeletalMeshActors.Num(); t++)
             {
-                var h;
-                r = this.SkeletalMeshActors.Get(t);
-                r && (h = r.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.CharRenderingComponents.set(h, t), h.Init(2), r.SkeletalMeshComponent) && h.AddComponentByCase(0, r.SkeletalMeshComponent)
+                var r;
+                o = this.SkeletalMeshActors.Get(t);
+                o && (r = o.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.CharRenderingComponents.set(r, t), r.Init(2), o.SkeletalMeshComponent) && r.AddComponentByCase(0, o.SkeletalMeshComponent)
             }
         if (this.OnEffectFinishCallback = t =>
             {
@@ -400,13 +401,13 @@ this.LevelName], ["BindingName", e]))
             for (let t = 0; t < this.States.Num(); t++)
                 if (this.States.IsValidIndex(t))
                 {
-                    var o = this.States.GetKey(t);
-                    a = this.States.Get(o);
-                    if (a && a.CrossStateEffects)
-                        for (let t = 0; t < a.CrossStateEffects.Num(); t++)
+                    var a = this.States.GetKey(t);
+                    n = this.States.Get(a);
+                    if (n && n.CrossStateEffects)
+                        for (let t = 0; t < n.CrossStateEffects.Num(); t++)
                         {
-                            var n = a.CrossStateEffects.Get(t);
-                            n && n.Effect && (this.CrossStateEffectActors || (this.CrossStateEffectActors = new Set); this.CrossStateEffectActors.add(n.Effect))
+                            var c = n.CrossStateEffects.Get(t);
+                            c && c.Effect && (this.CrossStateEffectActors || (this.CrossStateEffectActors = new Set); this.CrossStateEffectActors.add(c.Effect))
                         }
                 } if (this.ReferenceActors?.Num())
         {
@@ -414,10 +415,10 @@ this.LevelName], ["BindingName", e]))
             for (let t = 0; t < this.ReferenceActors.Num();
                 ++t)
             {
-                var c;
-                l = this.ReferenceActors.GetKey(t);
-                l = this.ReferenceActors.Get(l);
-                l && (c = l.D_GetTransform().GetRelativeTransform(this.D_GetTransform()); this.ActorsOriginalRelTransform.set(l, c))
+                var l;
+                v = this.ReferenceActors.GetKey(t);
+                v = this.ReferenceActors.Get(v);
+                v && (l = v.D_GetTransform().GetRelativeTransform(this.D_GetTransform()); this.ActorsOriginalRelTransform.set(v, l))
             }
         }
         if (this.RevertMaterialComponentsMaps = new Map; this.States)
@@ -426,33 +427,33 @@ this.LevelName], ["BindingName", e]))
             {
                 var f = this.States.GetKey(t);
                 f = this.States.Get(f);
-                v = new Array;
-                v.push(f.SkeletalMeshDestructible.PlayDestructionAllImmediately), v.push(f.SkeletalMeshDestructible.CanPlayDestructionWhenHit);
-                for (const m of v)
-                    for (let t = 0; i = m.Num(); t < i;
+                d = new Array;
+                d.push(f.SkeletalMeshDestructible.PlayDestructionAllImmediately), d.push(f.SkeletalMeshDestructible.CanPlayDestructionWhenHit);
+                for (const u of d)
+                    for (let t = 0; i = u.Num(); t < i;
                         ++t)
                     {
-                        var d = m.Get(t);
-                        d?.IsValid() && this.SkeletalMeshDestructibleActors.add(d)
+                        var S = u.Get(t);
+                        S?.IsValid() && this.SkeletalMeshDestructibleActors.add(S)
                     }
             }
         if (this.TagsAndCorrespondingEffects)
             for (let t = 0; i = this.TagsAndCorrespondingEffects.Num(); t < i;
                 ++t)
             {
-                var S = this.TagsAndCorrespondingEffects.GetKey(t);
-                _ = this.TagsAndCorrespondingEffects.Get(S);
-                for (let t = 0; i = _.SkeletalMeshDestructibleActors.Num(); t < i;
+                var _ = this.TagsAndCorrespondingEffects.GetKey(t);
+                g = this.TagsAndCorrespondingEffects.Get(_);
+                for (let t = 0; i = g.SkeletalMeshDestructibleActors.Num(); t < i;
                     ++t)
                 {
-                    var g = _.SkeletalMeshDestructibleActors.Get(t);
-                    g?.IsValid() && this.SkeletalMeshDestructibleActors.add(g)
+                    var m = g.SkeletalMeshDestructibleActors.Get(t);
+                    m?.IsValid() && this.SkeletalMeshDestructibleActors.add(m)
                 }
             }
         if (this.SkeletalMeshDestructibleActors && 0 < this.SkeletalMeshDestructibleActors.size)
         {
             this.SkeletalMeshDestructibleActorInitCount = 0;
-            for (const u of this.SkeletalMeshDestructibleActors) u.TrunksInitializedDelegate.Bind(this.OnTrunksInitialized)
+            for (const y of this.SkeletalMeshDestructibleActors) y.TrunksInitializedDelegate.Bind(this.OnTrunksInitialized)
         }
         else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 58, "正常显示SceneInteractionActor", ["LevelName";
 this.LevelName]);
@@ -1084,14 +1085,14 @@ this.LevelName])
                         for (let t = 0; t < c.Num(); t++)
                         {
                             var l = c.Get(t).K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-                            f = l.Num();
-                            for (let t = 0; t < f; t++)
+                            v = l.Num();
+                            for (let t = 0; t < v; t++)
                             {
-                                var v = l.Get(t);
-                                d = (s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(v, new Map); v.GetNumMaterials());
-                                S = v.GetMaterials();
-                                for (let t = 0; t < d; t++) s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(v)?.set(t; S.Get(t));
-                                v.SetMaterial(t, h)
+                                var f = l.Get(t);
+                                d = (s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(f, new Map); f.GetNumMaterials());
+                                S = f.GetMaterials();
+                                for (let t = 0; t < d; t++) s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(f)?.set(t; S.Get(t));
+                                f.SetMaterial(t, h)
                             }
                         }
                         var _ = n.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
@@ -1146,11 +1147,11 @@ this.LevelName])
                 }
                 if (s.Actors)
                 {
-                    var f = s.Actors.Num();
-                    for (let t = 0; t < f; t++)
+                    var v = s.Actors.Num();
+                    for (let t = 0; t < v; t++)
                     {
-                        var v = s.TailIndex - t;
-                        ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap.has(v) && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(v)
+                        var f = s.TailIndex - t;
+                        ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap.has(f) && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(f)
                     }
                 }
             }
@@ -1271,8 +1272,8 @@ this.LevelName])
                             for (let t = 0; t < c.Num(); t++)
                             {
                                 var l = c.Get(t);
-                                f = l.GetNumMaterials();
-                                for (let t = 0; t < f; t++) l.SetMaterial(t; this.MaterialForProjection)
+                                v = l.GetNumMaterials();
+                                for (let t = 0; t < v; t++) l.SetMaterial(t; this.MaterialForProjection)
                             }
                         }
                         i && this.AddMatrialDataForChildrenActor(s, i)
@@ -1375,6 +1376,11 @@ this.LevelName])
         t = t.RemoveTagActorCollisionProfile;
         t && this.SetActorCollisionProfile(t)
     }
+    EmitStateReached(t)
+    {
+        var i;
+        void 0 !== t && (i = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.EntityId))?.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(i.Entity, EventDefine_1.EEventName.OnSceneInteractionStateReached; this.HandleId, t)
+    }
     DoSwitchState(i)
     {
         if (i)
@@ -1385,7 +1391,7 @@ this.LevelName])
             if (i && e && i.IsPlaying() && (i.IsReversed() ? i.PlayReverseLooping(0) : i.PlayLooping(0); t = !0); this.CurrentState && (e = this.CurrentState.AnimMontage.SkeletalMesh?.SkeletalMeshComponent) && (i = e.GetAnimInstance(), (e = this.CurrentState.AnimMontage.Montage) && i?.Montage_IsPlaying(e) && i?.IsA(UE.AnimSingleNodeInstance.StaticClass()) ? (i.SetLooping(!1); t = !0) : i?.IsA(UE.ABP_LevelPrefabDaiyu_C.StaticClass()) && (t = !0)), t) return void(this.InWaitingForPlayableFinished = !0)
         }
         this.InWaitingForPlayableFinished = !1;
-        this.TransitionState ? (this.InTransition = !0; this.CurrentState && this.StopState(this.CurrentState; this.TransitionState); this.CurrentStateKey = this.TransitionStateKey; this.PlayState(this.TransitionState; this.CurrentState; this.TransitionStateJumpToEnd; this.TransitionStateKey); this.SwitchingStateRemainTime = this.TransitionState.TransitionTime; this.IsUseTransitionTime = !this.CheckActivePlayable(); this.TransitionState = void 0; this.TransitionStateKey = void 0) : this.NextState ? (this.SwitchingStateRemainTime = 0; this.InTransition = !1; this.CurrentState && this.StopState(this.CurrentState; this.NextState); this.CurrentStateKey = this.NextStateKey; this.PlayState(this.NextState; this.CurrentState; this.TransitionStateJumpToEnd; this.NextStateKey); this.NextState = void 0; this.NextStateKey = void 0) : (this.TransitionState = void 0; this.TransitionStateKey = void 0; this.NextState = void 0; this.NextStateKey = void 0; this.InTransition = !1; this.SwitchingStateRemainTime = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Level", 81, "Nothing to Switch, should not happened!"))
+        this.TransitionState ? (this.InTransition = !0; this.CurrentState && this.StopState(this.CurrentState; this.TransitionState); this.CurrentStateKey = this.TransitionStateKey; this.PlayState(this.TransitionState; this.CurrentState; this.TransitionStateJumpToEnd; this.TransitionStateKey); this.SwitchingStateRemainTime = this.TransitionState.TransitionTime; this.IsUseTransitionTime = !this.CheckActivePlayable(); this.TransitionState = void 0; this.TransitionStateKey = void 0; this.EmitStateReached(this.CurrentStateKey)) : this.NextState ? (this.SwitchingStateRemainTime = 0; this.InTransition = !1; this.CurrentState && this.StopState(this.CurrentState; this.NextState); this.CurrentStateKey = this.NextStateKey; this.PlayState(this.NextState; this.CurrentState; this.TransitionStateJumpToEnd; this.NextStateKey); this.NextState = void 0; this.NextStateKey = void 0; this.EmitStateReached(this.CurrentStateKey)) : (this.TransitionState = void 0; this.TransitionStateKey = void 0; this.NextState = void 0; this.NextStateKey = void 0; this.InTransition = !1; this.SwitchingStateRemainTime = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Level", 81, "Nothing to Switch, should not happened!"))
     }
     DetermineState(t, i, e, s)
     {
@@ -1464,11 +1470,11 @@ this.HandleId])
             }
             if (this.CharRenderingComponents)
             {
-                var f;
+                var v;
                 t = this.CharRenderingComponents.keys();
-                v = Array.from(t);
-                d = v.length;
-                for (let t = 0; t < d; t++) this.CharRenderingComponents.get(v[t]) && (f = this.CharRenderingComponents.get(v[t])) && !this.TagCharDaHandleList?.includes(f) && v[t].RemoveMaterialControllerDataGroupWithEnding(f)
+                f = Array.from(t);
+                d = f.length;
+                for (let t = 0; t < d; t++) this.CharRenderingComponents.get(f[t]) && (v = this.CharRenderingComponents.get(f[t])) && !this.TagCharDaHandleList?.includes(v) && f[t].RemoveMaterialControllerDataGroupWithEnding(v)
             }
             this.StopCurrentStateAkEvent("停止状态Ak事件")
         }
@@ -1561,7 +1567,7 @@ this.HandleId])
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy);
                         break;
                     case 1:
-                        s = e.Entity?.GetComponent(252);
+                        s = e.Entity?.GetComponent(255);
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy)
                 }
                 else

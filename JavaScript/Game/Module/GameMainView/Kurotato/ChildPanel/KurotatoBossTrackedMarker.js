@@ -120,14 +120,14 @@ class KurotatoBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     OnTick(t)
     {
         var i;
-        this.TickEnabled && Global_1.Global.CharacterController && this.TrackedEntity && (i = this.TrackedEntity.KscEntity) && (this.UpdateTargetPosition(i.D_K2_GetActorLocation()); this.ryv(t))
+        this.TickEnabled && Global_1.Global.CharacterController && this.TrackedEntity && (i = this.TrackedEntity.KscEntity) && (this.UpdateTargetPosition(i.D_K2_GetActorLocation()); this.JTv(t))
     }
-    ryv(t)
+    JTv(t)
     {
         var i;
-        !this.AttrMap && (this.AttrMap = this.TrackedEntity?.KscEntity?.GetSkillComp()?.AttrSet_?.Attrs_, !this.AttrMap) || this.MaxHp <= 0 || (i = MathUtils_1.MathUtils.Clamp(this.CurHp / this.MaxHp, 0, 1); this.CurrentBarPercent < 0 ? this.oyv(i) : i >= this.CurrentBarPercent ? (i !== this.CurrentBarPercent && this.oyv(i); this.HpBarLerpTime = -1) : ((this.HpBarLerpTime < 0 || i !== this.TargetBarPercent) && (this.SourceBarPercent = this.CurrentBarPercent; this.TargetBarPercent = i; this.HpBarLerpTime = 0); this.HpBarLerpTime += t; this.HpBarLerpTime >= this.HpBarLerpDuration ? (this.oyv(this.TargetBarPercent); this.HpBarLerpTime = -1) : (i = this.HpBarLerpTime / this.HpBarLerpDuration; this.oyv(MathUtils_1.MathUtils.Lerp(this.SourceBarPercent; this.TargetBarPercent, i)))))
+        !this.AttrMap && (this.AttrMap = this.TrackedEntity?.KscEntity?.GetSkillComp()?.AttrSet_?.Attrs_, !this.AttrMap) || this.MaxHp <= 0 || (i = MathUtils_1.MathUtils.Clamp(this.CurHp / this.MaxHp, 0, 1); this.CurrentBarPercent < 0 ? this.ZTv(i) : i >= this.CurrentBarPercent ? (i !== this.CurrentBarPercent && this.ZTv(i); this.HpBarLerpTime = -1) : ((this.HpBarLerpTime < 0 || i !== this.TargetBarPercent) && (this.SourceBarPercent = this.CurrentBarPercent; this.TargetBarPercent = i; this.HpBarLerpTime = 0); this.HpBarLerpTime += t; this.HpBarLerpTime >= this.HpBarLerpDuration ? (this.ZTv(this.TargetBarPercent); this.HpBarLerpTime = -1) : (i = this.HpBarLerpTime / this.HpBarLerpDuration; this.ZTv(MathUtils_1.MathUtils.Lerp(this.SourceBarPercent; this.TargetBarPercent, i)))))
     }
-    oyv(t)
+    ZTv(t)
     {
         this.CurrentBarPercent = t;
         this.TextureHpBar.SetFillAmount(t)

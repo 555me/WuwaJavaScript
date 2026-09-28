@@ -70,7 +70,7 @@ this.ya_]]
                 }))
             }); this.GetText(1).SetText(o.FormationId.toString()), a)
         {
-            const i = this.Vlo.map((e, t) => o.GetRoleIdList[t]);
+            const i = this.Vlo.map((e, t) => o.RoleIdList[t]);
             a = this.StageData.TeamDataList.some(e => e.GetRoleIdListEdit().every((e, t) => e === i[t]))
         }
         this.GetSprite(5)?.SetUIActive(a)

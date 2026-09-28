@@ -13,10 +13,10 @@ class PayShopUtil
     {
         switch (e)
         {
-            case 28:
+            case 30:
                 RoleController_1.RoleController.OpenOrnamentPreviewView(o);
                 break;
-            case 26:
+            case 28:
                 var r = ItemMotorPreviewByItemId_1.configItemMotorPreviewByItemId.GetConfig(o);
                 r && MotorcycleDiyController_1.MotorcycleDiyController.OpenMotorGeneralPreviewView(r.PreviewId)
         }

@@ -18,17 +18,17 @@ class ActivityRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
         this.H3e = void 0;
         this.HLn = void 0;
         this.NHe = 0;
-        this.zlv = !1;
+        this.gdv = !1;
         this.jWt = () =>
         {
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = () => this.zlv, t
+            return t.ShowReceivedCallBack = () => this.gdv, t
         };
         this.Wpa = () =>
         {
             this.HLn?.OnClickJump(this.NHe)
         };
-        this.d50 = () =>
+        this.g50 = () =>
         {
             this.HLn?.OnClickPreOpen(this.NHe)
         }
@@ -42,7 +42,7 @@ class ActivityRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UISprite], [16, UE.UIItem], [17, UE.UISprite], [18, UE.UIItem]];
         this.BtnBindInfo = [[11;
 this.Wpa], [12;
-this.d50]]
+this.g50]]
     }
     OnStart()
     {
@@ -52,16 +52,16 @@ this.d50]]
     {
         this.NHe = t;
         t = this.HLn?.GetItemDisplayData(t);
-        t && this.m50(t)
+        t && this.f50(t)
     }
-    m50(t)
+    f50(t)
     {
         this.GetText(3).SetText(t.Title);
         var i;
         s = this.GetText(4);
-        s = (void 0 === t.SubTitle ? s.SetUIActive(!1) : (s.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(s, t.SubTitle.Key, ...t.SubTitle.Args)); this.Mnv(t); this.GetItem(5));
+        s = (void 0 === t.SubTitle ? s.SetUIActive(!1) : (s.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(s, t.SubTitle.Key, ...t.SubTitle.Args)); this.Uhv(t); this.GetItem(5));
         t.Tag ? (s.SetUIActive(!0); this.SetSpriteByPath(t.Tag.BgSpritePath; this.GetSprite(6), !1); i = this.GetSprite(7), t.Tag.IconSpritePath ? (i.SetUIActive(!0); this.SetSpriteByPath(t.Tag.IconSpritePath, i, !1); i.SetColor(t.Tag.IconColor ?? fallbackTagColor)) : i.SetUIActive(!1); i = this.GetText(8), t.Tag.TextLocalize ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Tag.TextLocalize.Key, ...t.Tag.TextLocalize.Args) : i.SetText(t.Tag.Text ?? ""); i.SetColor(t.Tag.IconColor ?? fallbackTagColor)) : s.SetUIActive(!1);
-        this.zlv = t.ShowDownMask;
+        this.gdv = t.ShowDownMask;
         3 === t.Tag?.Style ? this.H3e?.RefreshByData(t.RewardList, () =>
         {
             for (const t of this.H3e.GetLayoutItemList()) t.SetBottomTextVisible(!1)
@@ -73,7 +73,7 @@ this.d50]]
         this.GetItem(13).SetUIActive(t.ShowDownMask);
         this.GetItem(14).SetUIActive(!t.IsMainQuestFinished)
     }
-    Mnv(t)
+    Uhv(t)
     {
         const i = this.GetSprite(1);
         s = this.GetTexture(2);

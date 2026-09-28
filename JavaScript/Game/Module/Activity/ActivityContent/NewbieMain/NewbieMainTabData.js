@@ -9,24 +9,24 @@ class NewbieMainTabData
     constructor(e)
     {
         this.TabId = 0;
-        this.g40 = new Set;
+        this.C40 = new Set;
         this.TabId = e
     }
     SetCompletedTaskIds(e)
     {
-        this.g40 = new Set(e)
+        this.C40 = new Set(e)
     }
     IsTaskCompleted(e)
     {
-        return this.g40.has(e)
+        return this.C40.has(e)
     }
     GetCompletedTaskIds()
     {
-        return this.g40
+        return this.C40
     }
     GetCompletedTaskCount()
     {
-        return this.g40.size
+        return this.C40.size
     }
 }
 exports.NewbieMainTabData = NewbieMainTabData;

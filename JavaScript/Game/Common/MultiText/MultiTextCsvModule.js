@@ -17,7 +17,7 @@ class MultiTextCsvModule
         this.Ude = new Set;
         this.Ade = new Map
     }
-    Sry(e)
+    rwy(e)
     {
         return e.replace(/<a href=(?<Term>[^>]+)><\/a>/g, (...e) =>
         {
@@ -41,7 +41,7 @@ class MultiTextCsvModule
                     const o = new Map;
                     r.forEach((e, t) =>
                     {
-                        1 < t && (e = this.Sry(e.replace(/\\n/g, "\n")), o.set(i[t], e ?? "test/NoLocalTextNoLocalTextNoLocalText"))
+                        1 < t && (e = this.rwy(e.replace(/\\n/g, "\n")), o.set(i[t], e ?? "test/NoLocalTextNoLocalTextNoLocalText"))
                     });
                     this.Ade.set(s, o)
                 }
@@ -63,7 +63,7 @@ class MultiTextCsvModule
                     const l = new Map;
                     n.forEach((e, t) =>
                     {
-                        r < t && (e = this.Sry(e.replace(/\\n/g, "\n")), l.set(o[t], e ?? "test/NoLocalTextNoLocalTextNoLocalText"))
+                        r < t && (e = this.rwy(e.replace(/\\n/g, "\n")), l.set(o[t], e ?? "test/NoLocalTextNoLocalTextNoLocalText"))
                     });
                     this.Ade.set(a, l)
                 }

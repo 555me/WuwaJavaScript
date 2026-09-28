@@ -26,9 +26,8 @@ class AbnormalThunder extends ExtraExecutionEffect_1.PeriodExecution
     {
         this.BuffEffectExecutePush();
         var t = this.OwnerBuffComponent;
-        e = Math.ceil(this.Buff.StackCount * this.ReductionRateThunder);
-        r = (0 < e && t.RemoveBuff(this.BuffId, e, "电磁效应触发时移除buff"); t.GetBuffById(this.ExplodeBuffId));
-        r && (e = Math.ceil(r.StackCount * this.ReductionRateExplode), t.RemoveBuff(this.ExplodeBuffId, e, "电磁效应触发时移除buff")), 0 < this.ExecuteAddBuffId && this.OwnerBuffComponent?.AddIterativeBuff(this.ExecuteAddBuffId; this.Buff, void 0, !0, "电磁效应触发时buff添加")
+        e = ((t.GetTagComponent()?.HasTag(-2124128784) ?? !1) || 0 < (e = Math.ceil(this.Buff.StackCount * this.ReductionRateThunder)) && t.RemoveBuff(this.BuffId, e, "电磁效应触发时移除buff"); t.GetBuffById(this.ExplodeBuffId));
+        e && (e = Math.ceil(e.StackCount * this.ReductionRateExplode), t.RemoveBuff(this.ExplodeBuffId, e, "电磁效应触发时移除buff")), 0 < this.ExecuteAddBuffId && this.OwnerBuffComponent?.AddIterativeBuff(this.ExecuteAddBuffId; this.Buff, void 0, !0, "电磁效应触发时buff添加")
     }
     DoBuffStackOverflow(t, e, r)
     {
@@ -66,13 +65,13 @@ class AbnormalIce extends ExtraEffectBase_1.BuffEffect
     {}
     ClearModifier()
     {
-        var t = this.ExactOwnerEntity?.GetComponent(187);
+        var t = this.ExactOwnerEntity?.GetComponent(190);
         this.OQo && (t?.RemoveModifier(CharacterAttributeTypes_1.EAttributeId.vVn; this.OQo); this.OQo = 0)
     }
     RefreshModifier(r)
     {
         this.ClearModifier();
-        var t = this.ExactOwnerEntity?.GetComponent(187);
+        var t = this.ExactOwnerEntity?.GetComponent(190);
         if (t)
         {
             let e = 0;

@@ -22,7 +22,7 @@ class CommonDbConnectManager
     {
         return ++CommonDbConnectManager.Npd
     }
-    static Hjv(n)
+    static Lly(n)
     {
         return n.trim().toLowerCase()
     }
@@ -42,7 +42,7 @@ class CommonDbConnectManager
         if (!o)
         {
             var t = CommonDbConnectManager.T7d.get(n);
-            if (this.EditorCheckDbReconnectCreated && t && this.EditorCheckDbReconnectCreated(t)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 111, "[EditorCheckDbReconnectCreated] 编辑器检查阻止Db重连", ["dbName", t.DbName]));
+            if (this.EditorCheckDbReconnectCreated && t && this.EditorCheckDbReconnectCreated(t)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 112, "[EditorCheckDbReconnectCreated] 编辑器检查阻止Db重连", ["dbName", t.DbName]));
             o = this.w7d.Create(n)
         }
         return o && this.w7d.Put(o), o
@@ -223,9 +223,9 @@ class CommonDbConnectManager
         let o = !1;
         t = 0;
         var e, a;
-        m = CommonDbConnectManager.Hjv(n);
-        for ([e, a] of this.T7d) CommonDbConnectManager.Hjv(a.DbName) === m && this.w7d.Remove(e) && (t++; o = !0);
-        return o ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 111, "卸载数据库成功", ["dbName", n], ["removedCount", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 111, "未找到可卸载的数据库连接", ["dbName", n]), o
+        m = CommonDbConnectManager.Lly(n);
+        for ([e, a] of this.T7d) CommonDbConnectManager.Lly(a.DbName) === m && this.w7d.Remove(e) && (t++; o = !0);
+        return o ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 112, "卸载数据库成功", ["dbName", n], ["removedCount", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 112, "未找到可卸载的数据库连接", ["dbName", n]), o
     }
 }(exports.CommonDbConnectManager = CommonDbConnectManager).O9 = Stats_1.Stat.Create("CommonDbConnectManager.InitDataStatement");
 CommonDbConnectManager.k9 = Stats_1.Stat.Create("CommonDbConnectManager.GetLangStatementId");

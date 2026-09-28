@@ -224,7 +224,7 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     {
         var e;
         t = 0 !== (this.ZZf = t);
-        this.A8m !== t && (this.A8m = t; e = ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(247))?.VehicleEntity?.GetComponent(222), t ? e?.HasTag(AutoPilotDefine_1.autoPilotTag) || e?.AddTag(AutoPilotDefine_1.autoPilotTag) : e?.HasTag(AutoPilotDefine_1.autoPilotTag) && e?.RemoveTag(AutoPilotDefine_1.autoPilotTag), AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_moto_autopilot_tips_enter" : "play_ui_moto_autopilot_tips_exit"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotStateChange, t))
+        this.A8m !== t && (this.A8m = t; e = ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(250))?.VehicleEntity?.GetComponent(225), t ? e?.HasTag(AutoPilotDefine_1.autoPilotTag) || e?.AddTag(AutoPilotDefine_1.autoPilotTag) : e?.HasTag(AutoPilotDefine_1.autoPilotTag) && e?.RemoveTag(AutoPilotDefine_1.autoPilotTag), AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_moto_autopilot_tips_enter" : "play_ui_moto_autopilot_tips_exit"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotStateChange, t))
     }
     GetIsInMovieMode()
     {
@@ -306,7 +306,7 @@ class AutoPilotModel extends ModelBase_1.ModelBase
             var t = this.MapIdToCirclePathMap.get(ModelManager_1.ModelManager.MapModel.CurrentWorldMapConfigId);
             if (t)
             {
-                var e = this.VehicleEntity?.GetComponent(364);
+                var e = this.VehicleEntity?.GetComponent(368);
                 if (e?.GetIsOnNearestRoadway())
                 {
                     var i = (e?.GetNearestRoadway())?.Roadway;

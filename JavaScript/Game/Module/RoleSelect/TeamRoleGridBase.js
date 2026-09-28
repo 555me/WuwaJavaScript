@@ -49,7 +49,7 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
             SkillBranchIndex: M < 0 ? void 0 : M
         };
         this.Apply(this.GetRoleParameters(d, o));
-        this.ExtraRefreshFunc(o), o.IsTrialRole() ? this.SetLevelAndLock() : (r = !o || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(i); this.SetLevelAndLock(void 0, r));
+        this.ExtraRefreshFunc(o), o.IsTrialRole() ? this.SetLevelAndLock() : (r = !o || !ModelManager_1.ModelManager.BattleTeamModel.Context.CanAddRoleToEditTeam(i); this.SetLevelAndLock(void 0, r));
         a = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i);
         this.SetSelected(a, !0)
     }

@@ -117,7 +117,7 @@ this.Id], ["activityId", i]));
         this.ShowRecommendTag = t.S9u;
         this.IsShowHaveNum = t.kBp;
         this.IsBuyMaxButton = t.qBp;
-        this.ConfirmLimitCount = t.CHv;
+        this.ConfirmLimitCount = t.Ssy;
         this.MFi();
         this.bw0()
     }
@@ -400,7 +400,7 @@ this.Id], ["activityId", i]));
     }
     bw0()
     {
-        0 < this.ww0 && 0 !== this.UpdateType && Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 107, "版本礼包不应同时配置周期刷新", ["goodsId";
+        0 < this.ww0 && 0 !== this.UpdateType && Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 108, "版本礼包不应同时配置周期刷新", ["goodsId";
 this.Id], ["versionGroupId";
 this.ww0], ["updateType";
 this.UpdateType])

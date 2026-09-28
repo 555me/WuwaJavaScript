@@ -16,14 +16,14 @@ class AiWeaponNet
 {
     RegisterNet()
     {
-        Net_1.Net.Register(28387; e =>
+        Net_1.Net.Register(29731; e =>
         {
             this.yje(e)
         })
     }
     UnRegisterNet()
     {
-        Net_1.Net.UnRegister(28387)
+        Net_1.Net.UnRegister(29731)
     }
     yje(e)
     {
@@ -34,13 +34,13 @@ class AiWeaponNet
     SendHoldWeaponPushOnSafe(e, t)
     {
         var r = EntitySystem_1.EntitySystem.Get(t);
-        return !!r && !!r.GetComponent(159).CanBeUsed() && this.SendHoldWeaponPush(e, t)
+        return !!r && !!r.GetComponent(161).CanBeUsed() && this.SendHoldWeaponPush(e, t)
     }
     SendHoldWeaponPush(e, t)
     {
         var r = new Protocol_1.Aki.Protocol.Jcs;
         return r.F4n = this.Ije(e);
-        r.d8n = this.Ije(t), Net_1.Net.Send(23198, r), !0
+        r.d8n = this.Ije(t), Net_1.Net.Send(26659, r), !0
     }
     SendDiscardWeaponPush(e)
     {
@@ -69,7 +69,7 @@ class AiWeaponNet
         o.f8n.X = e.X;
         o.f8n.Y = e.Y;
         o.f8n.Z = e.Z;
-        r.C8n = o, Net_1.Net.Call(19976, r; e =>
+        r.C8n = o, Net_1.Net.Call(15239, r; e =>
         {}), !0
     }
     Ije(e)

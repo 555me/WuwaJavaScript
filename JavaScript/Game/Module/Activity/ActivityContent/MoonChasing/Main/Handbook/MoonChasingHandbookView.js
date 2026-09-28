@@ -14,7 +14,6 @@ CommonRewardPopup_1 = require("../../../../../Common/CommonRewardPopup");
 LoopScrollView_1 = require("../../../../../Util/ScrollView/LoopScrollView");
 ActivityMoonChasingController_1 = require("../../Activity/ActivityMoonChasingController");
 HandbookDisplayGrid_1 = require("./HandbookDisplayGrid");
-HandbookRewardPanel_1 = require("./HandbookRewardPanel");
 class MoonChasingHandbookView extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -22,7 +21,6 @@ class MoonChasingHandbookView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.u7s = void 0;
-        this.KTt = void 0;
         this.S2t = void 0;
         this.c7s = () => new HandbookDisplayGrid_1.HandbookDisplayGrid;
         this.m7s = e =>
@@ -31,8 +29,7 @@ class MoonChasingHandbookView extends UiViewBase_1.UiViewBase
         };
         this.OnTrackMoonHandbookUpdate = () =>
         {
-            this.S2t.SetActive(!1);
-            this.KTt.RefreshLayout()
+            this.S2t.SetActive(!1)
         }
     }
     OnRegisterComponent()
@@ -47,15 +44,12 @@ class MoonChasingHandbookView extends UiViewBase_1.UiViewBase
             this.CloseMe()
         });
         this.u7s = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.c7s);
-        var e = this.GetItem(4);
-        this.KTt = new HandbookRewardPanel_1.HandbookRewardPanel, await this.KTt.CreateThenShowByActorAsync(e.GetOwner());
         this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.RootItem)
     }
     OnBeforeShow()
     {
         this.v4e();
-        this.d7s();
-        this.KTt.RefreshLayout(), ActivityMoonChasingController_1.ActivityMoonChasingController.CheckIsActivityClose()
+        this.d7s(), ActivityMoonChasingController_1.ActivityMoonChasingController.CheckIsActivityClose()
     }
     OnAddEventListener()
     {

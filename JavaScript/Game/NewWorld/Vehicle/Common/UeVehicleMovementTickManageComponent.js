@@ -57,7 +57,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
     }
     static get Dependencies()
     {
-        return [252]
+        return [255]
     }
     get ForbiddenTickPose()
     {
@@ -73,7 +73,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
     }
     OnStart()
     {
-        if (this.ActorComp = this.Entity.GetComponent(252); this.VehicleMoveComp = this.Entity.GetComponent(254); this.AnimComp = this.Entity.GetComponent(253); this.VehiclePerformComp = this.Entity.GetComponent(251); this.DebugComp = this.Entity.GetComponent(33); this.SkelTickMgr = this.Entity.GetComponent(129); this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
+        if (this.ActorComp = this.Entity.GetComponent(255); this.VehicleMoveComp = this.Entity.GetComponent(257); this.AnimComp = this.Entity.GetComponent(256); this.VehiclePerformComp = this.Entity.GetComponent(254); this.DebugComp = this.Entity.GetComponent(33); this.SkelTickMgr = this.Entity.GetComponent(131); this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
         this.VehicleMovement.SetKuroOnlyTickOutside(!0);
         this.VehicleMovement.SetComponentTickEnabled(!1);
         var e = this.ActorComp.Owner.GetComponentByClass(UE.CharacterMovementComponent.StaticClass());
@@ -176,6 +176,6 @@ this.ActorComp?.Actor.GetName()]);
         return !0
     }
 };
-UeVehicleMovementTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(265)], UeVehicleMovementTickManageComponent);
+UeVehicleMovementTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(268)], UeVehicleMovementTickManageComponent);
 exports.UeVehicleMovementTickManageComponent = UeVehicleMovementTickManageComponent;
 //# sourceMappingURL=UeVehicleMovementTickManageComponent.js.map

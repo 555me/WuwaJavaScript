@@ -92,7 +92,7 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
                     {
                         var l = Protocol_1.Aki.Protocol.a$C.create();
                         l._XC = i;
-                        l.TVn = n, l.d$C = r, l.c$C = s.SwitchToTargetState, Net_1.Net.Call(22410, l; t =>
+                        l.TVn = n, l.d$C = r, l.c$C = s.SwitchToTargetState, Net_1.Net.Call(21028, l; t =>
                         {
                             t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: OnLightUpPointLight: Failed", ["ErrorCode", t?.Q4n], ["EntityId";
 this.Entity.Id], ["SourcePbDataId", o], ["TargetPbDataId", e])
@@ -108,7 +108,7 @@ this.Entity.Id], ["SourcePbDataId", o], ["TargetPbDataId", e])
         {
             var e;
             this.u1t && ((e = Protocol_1.Aki.Protocol.l$C.create()).d$C = this.u1t.GetCreatureDataId(); e.eKn = t; e.kWC = !o; this.dYC?.has(t) ? this.dYC?.set(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged: SplinePbDataId not found", ["PbDataId";
-this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o]), Net_1.Net.Send(26746, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Level", 73, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged", ["PbDataId";
+this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o]), Net_1.Net.Send(21867, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Level", 73, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged", ["PbDataId";
 this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o])
         }
     }
@@ -151,7 +151,7 @@ this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o])
     jdp()
     {
         var t;
-        Global_1.Global.BaseCharacter && this.u1t && (t = this.Hdp; this.Hdp = this.EYC.IsPositionPolluted(this.EYC.MaxFlowerRadius, Global_1.Global.BaseCharacter.D_K2_GetActorLocation()); this.Hdp !== t) && ((t = Protocol_1.Aki.Protocol.Zsp.create()).d$C = this.u1t.GetCreatureDataId(); t.rap = this.Hdp ? Protocol_1.Aki.Protocol.sap.Proto_EnterAction : Protocol_1.Aki.Protocol.sap.Proto_ExitAction, Net_1.Net.Call(27207, t; t =>
+        Global_1.Global.BaseCharacter && this.u1t && (t = this.Hdp; this.Hdp = this.EYC.IsPositionPolluted(this.EYC.MaxFlowerRadius, Global_1.Global.BaseCharacter.D_K2_GetActorLocation()); this.Hdp !== t) && ((t = Protocol_1.Aki.Protocol.Zsp.create()).d$C = this.u1t.GetCreatureDataId(); t.rap = this.Hdp ? Protocol_1.Aki.Protocol.sap.Proto_EnterAction : Protocol_1.Aki.Protocol.sap.Proto_ExitAction, Net_1.Net.Call(16885, t; t =>
         {
             t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateIsRunning && t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: CheckPlayerInPollutionRange: Failed", ["ErrorCode", t?.Q4n], ["EntityId";
 this.Entity.Id])
@@ -179,7 +179,7 @@ this.Entity.Id])
                         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
                         if (e?.Valid && e?.Entity?.Valid)
                         {
-                            var i = e?.Entity?.CheckGetComponent(148);
+                            var i = e?.Entity?.CheckGetComponent(150);
                             if (i)
                             {
                                 var n = e?.Entity?.CheckGetComponent(1);
@@ -310,6 +310,6 @@ FlowerPollutionComponent.uYC = "WaitEntitiesActivate";
 FlowerPollutionComponent.PYC = "AddFlowerPollutionComponent";
 FlowerPollutionComponent.IYC = "AsyncTasksDone";
 FlowerPollutionComponent.cYC = "WaitSelfEntityStart";
-FlowerPollutionComponent = FlowerPollutionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(360)], FlowerPollutionComponent);
+FlowerPollutionComponent = FlowerPollutionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(364)], FlowerPollutionComponent);
 exports.FlowerPollutionComponent = FlowerPollutionComponent;
 //# sourceMappingURL=FlowerPollutionComponent.js.map

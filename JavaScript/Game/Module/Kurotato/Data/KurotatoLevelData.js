@@ -83,7 +83,7 @@ class KurotatoLevelData
     }
     get IsArchiveSpecialWave()
     {
-        return 1 === this.xs0?.NYv
+        return 1 === this.xs0?.z0y
     }
     set ArchivedData(t)
     {

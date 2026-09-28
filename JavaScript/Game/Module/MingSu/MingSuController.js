@@ -69,23 +69,23 @@ class MingSuController extends UiControllerBase_1.UiControllerBase
     static SendOpenDragonPoolRequest(e, n)
     {
         var o = new Protocol_1.Aki.Protocol.Chs;
-        o.k7n = e, Net_1.Net.Call(29297, Protocol_1.Aki.Protocol.Chs.create(o); e =>
+        o.k7n = e, Net_1.Net.Call(21659, Protocol_1.Aki.Protocol.Chs.create(o); e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolDropItems(e.jE_), n && n()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29355))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolDropItems(e.jE_), n && n()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24543))
         })
     }
     static SendOpenDarkCoastDeliveryRequest(n, o)
     {
         var e = new Protocol_1.Aki.Protocol.Nf_;
-        e.k7n = n, Net_1.Net.Call(22572, Protocol_1.Aki.Protocol.Nf_.create(e); e =>
+        e.k7n = n, Net_1.Net.Call(29597, Protocol_1.Aki.Protocol.Nf_.create(e); e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolDropItems(e.jE_), ModelManager_1.ModelManager.MingSuModel.RefreshDarkCoastGuardInfo(n, e.$E_, e.WE_), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevelGains(n, e.HE_), o && o()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25351))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolDropItems(e.jE_), ModelManager_1.ModelManager.MingSuModel.RefreshDarkCoastGuardInfo(n, e.$E_, e.WE_), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevelGains(n, e.HE_), o && o()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20782))
         })
     }
     static async SendDarkCoastDeliveryRequestAsync()
     {
         var e = new Protocol_1.Aki.Protocol.Nf_;
-        e = (e.k7n = MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID, await Net_1.Net.CallAsync(22572, Protocol_1.Aki.Protocol.Nf_.create(e), UiDefine_1.UI_REQUEST_TIMEOUT));
+        e = (e.k7n = MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID, await Net_1.Net.CallAsync(29597, Protocol_1.Aki.Protocol.Nf_.create(e), UiDefine_1.UI_REQUEST_TIMEOUT));
         return !!e && !(!e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs || (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolDropItems(e.jE_), ModelManager_1.ModelManager.MingSuModel.RefreshDarkCoastGuardInfo(MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID, e.$E_, e.WE_), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevelGains(MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID, e.HE_), 0))
     }
     static SendHandInMingSuRequest(i)
@@ -93,20 +93,20 @@ class MingSuController extends UiControllerBase_1.UiControllerBase
         Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "HandInMingSuRequest", ["dragonPoolId", i]);
         var e = new Protocol_1.Aki.Protocol.uhs;
         e.k7n = i;
-        e.AVn = ModelManager_1.ModelManager.MingSuModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(16086, Protocol_1.Aki.Protocol.uhs.create(e); e =>
+        e.AVn = ModelManager_1.ModelManager.MingSuModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(23496, Protocol_1.Aki.Protocol.uhs.create(e); e =>
         {
             var n, o, r;
-            e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]HandInMingSuResponse", ["dragonPoolId", i], ["提交数量", e.KSs], ["提交后的等级", e.F6n], ["提交后已领取的等级", e.HE_]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ((r = ModelManager_1.ModelManager.MingSuModel.GetDragonPoolInstanceById(e.k7n)) && (n = e.F6n; o = r.GetDragonPoolLevel(); r = r.GetDragonPoolMaxLevel(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]广播等级提升事件", ["dragonPoolId", i], ["currentLevel", o], ["newLevel", n], ["maxLevel", r]), r <= n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]当提交物品等级升至满级时", ["dragonPoolId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemLevelMax)) : o < n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]当提交物品等级提升时", ["dragonPoolId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemLevelUp)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]当提交物品成功时", ["dragonPoolId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemSuccess))), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolActiveStatus(e.k7n, e.HE_), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevel(e.k7n, e.F6n), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolHadCoreCount(e.k7n, e.KSs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateDragonPoolView)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28038), ItemRewardController_1.ItemRewardController.Close()))
+            e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]HandInMingSuResponse", ["dragonPoolId", i], ["提交数量", e.KSs], ["提交后的等级", e.F6n], ["提交后已领取的等级", e.HE_]); e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ((r = ModelManager_1.ModelManager.MingSuModel.GetDragonPoolInstanceById(e.k7n)) && (n = e.F6n; o = r.GetDragonPoolLevel(); r = r.GetDragonPoolMaxLevel(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]广播等级提升事件", ["dragonPoolId", i], ["currentLevel", o], ["newLevel", n], ["maxLevel", r]), r <= n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]当提交物品等级升至满级时", ["dragonPoolId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemLevelMax)) : o < n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]当提交物品等级提升时", ["dragonPoolId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemLevelUp)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "[CollectionItemDisplay]当提交物品成功时", ["dragonPoolId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemSuccess))), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolActiveStatus(e.k7n, e.HE_), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevel(e.k7n, e.F6n), ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolHadCoreCount(e.k7n, e.KSs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateDragonPoolView)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23593), ItemRewardController_1.ItemRewardController.Close()))
         })
     }
     static SendMingSuHandRewardRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.Lf_;
         e.k7n = o;
-        e.AVn = ModelManager_1.ModelManager.MingSuModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(21773, Protocol_1.Aki.Protocol.Lf_.create(e); e =>
+        e.AVn = ModelManager_1.ModelManager.MingSuModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(28128, Protocol_1.Aki.Protocol.Lf_.create(e); e =>
         {
             var n;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevelGains(o, e.HE_); n = ModelManager_1.ModelManager.MingSuModel.GetDragonPoolInstanceById(o).GetActivityRewardViewData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, n)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17272))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MingSuModel.RefreshDragonPoolLevelGains(o, e.HE_); n = ModelManager_1.ModelManager.MingSuModel.GetDragonPoolInstanceById(o).GetActivityRewardViewData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, n)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16113))
         })
     }
 }(exports.MingSuController = MingSuController).Lbi = () =>

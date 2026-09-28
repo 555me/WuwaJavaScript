@@ -16,6 +16,8 @@ LauncherFileLib_1 = require("../../Util/LauncherFileLib");
 LauncherLanguageLib_1 = require("../../Util/LauncherLanguageLib");
 LauncherLog_1 = require("../../Util/LauncherLog");
 LauncherSerialize_1 = require("../../Util/LauncherSerialize");
+LauncherStorageLib_1 = require("../../Util/LauncherStorageLib");
+LauncherDeviceTierLib_1 = require("../../Util/LauncherDeviceTierLib");
 PatchManifest_1 = require("./PatchManifest");
 RequireFileInfo_1 = require("./RequireFileInfo");
 ResVersionInfo_1 = require("./ResVersionInfo");
@@ -62,6 +64,7 @@ class ResPackageInfo
         this.V2C = [];
         this.H2C = !1;
         this.SpaceModel = new PackageSpaceModel;
+        this.JSS = new Map;
         this.tgc.Init();
         this.rgc = this.tgc.LatestVersion;
         this.vgc = this.rgc !== this.tgc.RecordVersion
@@ -73,22 +76,46 @@ class ResPackageInfo
         var t = AppUtil_1.AppUtil.GetAppVersion();
         e = RemoteConfig_1.RemoteInfo.NewConfig.ResVersions.get("launcher");
         if (!e) throw new Error("远程版本配置中，没有launcher的信息");
-        var i, s, n, r;
+        var i, s, r, n;
         a = BaseConfigController_1.BaseConfigController.GetResUri();
         e = (ResPackageInfo.Sgc = new ResPackageInfo(a, new ResVersionInfo_1.LauncherVersionInfo(t, e.Version, e.IndexSha1)), RemoteConfig_1.RemoteInfo.NewConfig.ResVersions.get("resource"));
         if (!e) throw new Error("远程版本配置中，没有resource的信息");
         ResPackageInfo.Mgc = new ResPackageInfo(a, new ResVersionInfo_1.ResourceVersionInfo(t, e.Version, e.IndexSha1));
-        for (const h of LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines())
-            if (!ResPackageInfo.Egc.has(h.AudioCode))
+        for (const u of LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines())
+            if (!ResPackageInfo.Egc.has(u.AudioCode))
             {
-                var o = RemoteConfig_1.RemoteInfo.NewConfig.ResVersions.get(h.AudioCode);
-                if (!o) throw new Error(`远程版本配置中，没有多语言${h.AudioCode}的信息`);
-                o = new ResPackageInfo(a, new ResVersionInfo_1.LanguageVersionInfo(t, o.Version, o.IndexSha1, h.AudioCode));
-                ResPackageInfo.Egc.set(h.AudioCode, o)
-            } for ([i, s] of RemoteConfig_1.RemoteInfo.NewConfig.ResVersions) i.startsWith("Option_") && (n = i.replace("Option_", ""); r = new ResPackageInfo(a, new ResVersionInfo_1.OptionalDownloadVersionInfo(t, s.Version, s.IndexSha1, n)), ResPackageInfo.QBm.set(n, r));
-        ResPackageInfo.Ztv = void 0;
+                var o = RemoteConfig_1.RemoteInfo.NewConfig.ResVersions.get(u.AudioCode);
+                if (!o) throw new Error(`远程版本配置中，没有多语言${u.AudioCode}的信息`);
+                o = new ResPackageInfo(a, new ResVersionInfo_1.LanguageVersionInfo(t, o.Version, o.IndexSha1, u.AudioCode));
+                ResPackageInfo.Egc.set(u.AudioCode, o)
+            } for ([i, s] of RemoteConfig_1.RemoteInfo.NewConfig.ResVersions) i.startsWith("Option_") && (r = i.replace("Option_", ""); n = new ResPackageInfo(a, new ResVersionInfo_1.OptionalDownloadVersionInfo(t, s.Version, s.IndexSha1, r)), ResPackageInfo.QBm.set(r, n));
+        ResPackageInfo.Gov = void 0;
+        var h, f;
         e = RemoteConfig_1.RemoteInfo.NewConfig.ResVersions.get("ManifestAggregated");
-        e && (ResPackageInfo.Ztv = new ResPackageInfo(a, new ResVersionInfo_1.AggregatedManifestVersionInfo(t, e.Version, e.IndexSha1)))
+        e && (ResPackageInfo.Gov = new ResPackageInfo(a, new ResVersionInfo_1.AggregatedManifestVersionInfo(t, e.Version, e.IndexSha1)));
+        ResPackageInfo.DvS.length = 0;
+        for ([h, f] of RemoteConfig_1.RemoteInfo.NewTierConfig)
+        {
+            var c = ResPackageInfo.BuildTierPacks(f, (0, LauncherDeviceTierLib_1.TierToLabel)(h));
+            if (h === RemoteConfig_1.RemoteInfo.ActiveTier)
+            {
+                for (const l of c) ResPackageInfo.DvS.push(l);
+                LauncherLog_1.LauncherLog.Info("已构建分级档位包", ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(h)], ["count", c.length])
+            }
+        }
+    }
+    static BuildTierPacks(e, t)
+    {
+        var i, s, r, n, a;
+        o = [];
+        h = AppUtil_1.AppUtil.GetAppVersion();
+        f = BaseConfigController_1.BaseConfigController.GetResUri();
+        c = (0, LauncherDeviceTierLib_1.LabelToTier)(t);
+        u = e.ResVersions.get("resource");
+        l = (u && (u = new ResPackageInfo(f, new ResVersionInfo_1.TierResourceVersionInfo(h, u.Version, u.IndexSha1, t)), o.push(u), ResPackageInfo.Mgc?.SetTierPackageInfo(c, u)), new Set);
+        for (const g of LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines()) l.has(g.AudioCode) || (i = e.ResVersions.get(g.AudioCode)) && (l.add(g.AudioCode); i = new ResPackageInfo(f, new ResVersionInfo_1.TierLanguageVersionInfo(h, i.Version, i.IndexSha1, g.AudioCode, t)), o.push(i), ResPackageInfo.Egc.get(g.AudioCode)?.SetTierPackageInfo(c, i));
+        for ([s, r] of e.ResVersions) s.startsWith("Option_") && (n = s.replace("Option_", ""); a = new ResPackageInfo(f, new ResVersionInfo_1.TierOptionalDownloadVersionInfo(h, r.Version, r.IndexSha1, n, t)), o.push(a), ResPackageInfo.QBm.get(n)?.SetTierPackageInfo(c, a));
+        return o
     }
     static get LauncherInfo()
     {
@@ -97,6 +124,26 @@ class ResPackageInfo
     static get ResourceInfo()
     {
         return ResPackageInfo.Mgc
+    }
+    static GetAllTierInfos()
+    {
+        return ResPackageInfo.DvS
+    }
+    static GetAllTierableBaseInfos()
+    {
+        return [ResPackageInfo.Mgc, ...ResPackageInfo.Egc.values(), ...ResPackageInfo.QBm.values()]
+    }
+    static EnumerateWithTierChild(e, t)
+    {
+        var i = [];
+        s = new Set;
+        for (const n of e)
+        {
+            s.has(n) || (s.add(n), i.push(n));
+            var r = n.GetTierPackageInfo(t);
+            r && !s.has(r) && (s.add(r), i.push(r))
+        }
+        return i
     }
     static get OptionalDownLoadInfo()
     {
@@ -136,41 +183,41 @@ class ResPackageInfo
     }
     static get AggregatedManifestInfo()
     {
-        return ResPackageInfo.Ztv
+        return ResPackageInfo.Gov
     }
     static get RoleVoiceInfos()
     {
-        return ResPackageInfo.eiv
+        return ResPackageInfo.qov
     }
     static GetAllRoleVoiceInfos()
     {
-        return Array.from(ResPackageInfo.eiv.values())
+        return Array.from(ResPackageInfo.qov.values())
     }
     static GetRoleVoiceInfo(e)
     {
-        return ResPackageInfo.eiv.get(e)
+        return ResPackageInfo.qov.get(e)
     }
     static BuildAggregatedItems(e, t)
     {
-        ResPackageInfo.Ztv && (e = LauncherSerialize_1.LauncherJson.Parse(e); t = t ? LauncherSerialize_1.LauncherJson.Parse(t) : void 0, ResPackageInfo.tiv(e, t))
+        ResPackageInfo.Gov && (e = LauncherSerialize_1.LauncherJson.Parse(e); t = t ? LauncherSerialize_1.LauncherJson.Parse(t) : void 0, ResPackageInfo.Oov(e, t))
     }
-    static tiv(t, i)
+    static Oov(t, i)
     {
-        ResPackageInfo.eiv.clear();
+        ResPackageInfo.qov.clear();
         var s = AppUtil_1.AppUtil.GetAppVersion();
-        n = BaseConfigController_1.BaseConfigController.GetResUri();
-        r = ResPackageInfo.Ztv.ResourceVersionInfo.LatestVersion;
-        e = ResPackageInfo.Ztv.ResourceVersionInfo.ManifestHash;
+        r = BaseConfigController_1.BaseConfigController.GetResUri();
+        n = ResPackageInfo.Gov.ResourceVersionInfo.LatestVersion;
+        e = ResPackageInfo.Gov.ResourceVersionInfo.ManifestHash;
         a = new Map;
-        e && a.set(r, e);
+        e && a.set(n, e);
         for (const h of Object.keys(t))
             if (h.startsWith("role_lang_"))
             {
-                var o = new ResPackageInfo(n, new ResVersionInfo_1.RoleVoiceItemVersionInfo(s, r, a, h));
+                var o = new ResPackageInfo(r, new ResVersionInfo_1.RoleVoiceItemVersionInfo(s, n, a, h));
                 let e = i?.[h];
                 !e && i && ((e = new PatchManifest_1.PatchManifestJson).DiffPatch = new PatchManifest_1.PatchManifest);
-                o.SetManifest(t[h], e), o.CollectAllFiles(), ResPackageInfo.eiv.set(h, o)
-            } LauncherLog_1.LauncherLog.Info("BuildRoleVoiceItems done.", ["count", ResPackageInfo.eiv.size])
+                o.SetManifest(t[h], e), o.CollectAllFiles(), ResPackageInfo.qov.set(h, o)
+            } LauncherLog_1.LauncherLog.Info("BuildRoleVoiceItems done.", ["count", ResPackageInfo.qov.size])
     }
     static GetResSaveDir()
     {
@@ -241,6 +288,22 @@ class ResPackageInfo
         this.sgc = e;
         this.agc = t
     }
+    SetTierPackageInfo(e, t)
+    {
+        this.JSS.set(e, t)
+    }
+    GetTierPackageInfo(e)
+    {
+        if (e !== LauncherDeviceTierLib_1.ETier.None) return this.JSS.get(e)
+    }
+    HasTierPackageInfo(e)
+    {
+        return e !== LauncherDeviceTierLib_1.ETier.None && this.JSS.has(e)
+    }
+    GetAllTierPackageInfos()
+    {
+        return [...this.JSS.values()]
+    }
     EnumerateExpectedTargetFiles(e)
     {
         if (this.sgc && this.sgc.DiffPatch)
@@ -248,12 +311,12 @@ class ResPackageInfo
             var t = this.tgc.GetPackageVersion();
             i = this.tgc.GetResType();
             s = this.tgc.LatestVersion;
-            n = this.sgc.DiffPatch.BaseFiles;
-            if (n)
-                for (const r of n) r.Hash && e(r.Name, r.Hash, r.Size, ResPackageInfo.KSr.GetResFilePath(t, LauncherEnum_1.BASE_RES_DIR, i, r.Name));
-            n = this.sgc.DiffPatch.PatchFiles;
-            if (n)
-                for (const a of n) a.Hash && e(a.Name, a.Hash, a.Size, ResPackageInfo.KSr.GetResFilePath(t, s, i, a.Name))
+            r = this.sgc.DiffPatch.BaseFiles;
+            if (r)
+                for (const n of r) n.Hash && e(n.Name, n.Hash, n.Size, ResPackageInfo.KSr.GetResFilePath(t, LauncherEnum_1.BASE_RES_DIR, i, n.Name));
+            r = this.sgc.DiffPatch.PatchFiles;
+            if (r)
+                for (const a of r) a.Hash && e(a.Name, a.Hash, a.Size, ResPackageInfo.KSr.GetResFilePath(t, s, i, a.Name))
         }
     }
     IsAggregatedManifest()
@@ -268,22 +331,22 @@ this.igc]); this.tgc.NeedRecordMount())
         {
             var t = new Map;
             let e = "::Mount::\n";
-            var i, s, n;
-            r = [];
+            var i, s, r;
+            n = [];
             for ([i] of this.G2C)
             {
                 var a = [i.substring(i.lastIndexOf("/")), i];
-                r.push(a)
+                n.push(a)
             }
-            r.sort(([e], [t]) => e < t ? -1 : t < e ? 1 : 0);
-            for ([, s] of r)
+            n.sort(([e], [t]) => e < t ? -1 : t < e ? 1 : 0);
+            for ([, s] of n)
             {
                 var o = this.G2C.get(s);
                 o && (e += `${s},${o.MountOrder},${o.Pak.GetHash()},${o.Sig?o.Sig.GetHash():""},,\n`, o.Pak.IsChunk0or1) && t.set(s, `${o.Pak.GetHash()},${o.Sig?o.Sig.GetHash():""},,`)
             }
             e += "::Del::\n";
-            for ([, n] of this.F2C) n.Pak && (e += n.Pak.FilePath + `
-`), n.Sig && (e += n.Sig.FilePath + `
+            for ([, r] of this.F2C) r.Pak && (e += r.Pak.FilePath + `
+`), r.Sig && (e += r.Sig.FilePath + `
 `);
             var h = ResPackageInfo.KSr.GetMountManifestPath(this.tgc.GetPackageVersion(); this.tgc.GetMountFileName());
             if (0 < t.size)
@@ -317,13 +380,13 @@ this.igc]);
             UE.KuroStaticLibrary.SaveStringToFile(e, h)
         }
         this.tgc.UpdateVersionRecord();
-        var p = `${UE.KuroLauncherLibrary.GameSavedDir()}Resources/${this.tgc.GetPackageVersion()}/${this.tgc.GetResType()}/`;
-        I = UE.KuroStaticLibrary.GetDirectories(p);
-        d = I.Num();
-        for (let e = 0; e < d; e++)
+        var I = `${UE.KuroLauncherLibrary.GameSavedDir()}Resources/${this.tgc.GetPackageVersion()}/${this.tgc.GetResType()}/`;
+        p = UE.KuroStaticLibrary.GetDirectories(I);
+        P = p.Num();
+        for (let e = 0; e < P; e++)
         {
-            var v = I.Get(e);
-            v.toLowerCase() !== LauncherEnum_1.BASE_RES_DIR.toLowerCase() && v !== this.tgc.LatestVersion && (UE.KuroLauncherLibrary.DeleteDirectory(p + v); this.HadDeletion = !0)
+            var v = p.Get(e);
+            v.toLowerCase() !== LauncherEnum_1.BASE_RES_DIR.toLowerCase() && v !== this.tgc.LatestVersion && (UE.KuroLauncherLibrary.DeleteDirectory(I + v); this.HadDeletion = !0)
         }
         h = `${UE.KuroLauncherLibrary.GameSavedDir()}Resources/${this.tgc.GetPackageVersion()}/Diff/` + this.tgc.GetResType();
         UE.BlueprintPathsLibrary.DirectoryExists(h) && (UE.KuroLauncherLibrary.DeleteDirectory(h); this.HadDeletion = !0)
@@ -352,7 +415,18 @@ this.igc]);
         for ([t, i] of this.G2C) i.Pak || (LauncherLog_1.LauncherLog.Error("manifest miss pak file info.", ["file", t]), e++), "PS4" === s || "PS5" === s || "XSX" === s || i.Sig || (LauncherLog_1.LauncherLog.Error("manifest miss sig file info.", ["file", t]), e++);
         if (0 < e) throw new Error("manifest miss file info. count:" + e)
     }
-    AnalyzeRequireFiles(e = !1)
+    AnalyzeRequireFiles(e = !1; t = LauncherDeviceTierLib_1.ETier.None)
+    {
+        var i = this.AnalyzeSelfRequireFiles(e);
+        s = this.GetTierPackageInfo(t);
+        return s ? (e = s.AnalyzeSelfRequireFiles(e); e = ResPackageInfo.ZSS(i, e); this.SpaceModel.DownloadSize += s.SpaceModel.DownloadSize; this.SpaceModel.SavedSize += s.SpaceModel.SavedSize; this.SpaceModel.PatchPeak += s.SpaceModel.PatchPeak; this.SpaceModel.PatchNetDelta += s.SpaceModel.PatchNetDelta; this.SpaceModel.CopySize += s.SpaceModel.CopySize, e) : (t !== LauncherDeviceTierLib_1.ETier.None && LauncherLog_1.LauncherLog.Info("AnalyzeRequireFiles 无对应档位子包, 按 base 分析.", ["res";
+this.tgc.GetResType()], ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(t)]), i)
+    }
+    static ZSS(e, t)
+    {
+        return [[...e[0], ...t[0]], e[1] + t[1], e[2] + t[2], e[3] + t[3], e[4] + t[4], e[5] + t[5], e[6] + t[6], e[7] + t[7], e[8] + t[8]]
+    }
+    AnalyzeSelfRequireFiles(e = !1)
     {
         if (this.IsAggregatedManifest()) return this.SpaceModel.Reset(), [[], 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0];
         if (!this.sgc || !this.sgc.DiffPatch) return LauncherLog_1.LauncherLog.Warn("AnalyzeRequireFiles skipped: Manifest not loaded yet.", ["res";
@@ -366,8 +440,8 @@ this.igc]);
         this.Igc(this.sgc.DiffPatch.BaseDiffMap; this.tgc.RecordPackageVersion; this.tgc.GetPackageVersion(), !0, e);
         this.Igc(this.MustRevertVersion() ? this.agc.DiffPatch.RevertMap : this.sgc.DiffPatch.CurDiffMap; this.tgc.RecordVersion; this.tgc.LatestVersion, !1, e; this.MustRevertVersion());
         this.W2C();
-        var [e, t, i, s, n, r, a, o, h] = this.K2C();
-        return [e, t, i, s, n, r, a, o, h]
+        var [e, t, i, s, r, n, a, o, h] = this.K2C();
+        return [e, t, i, s, r, n, a, o, h]
     }
     NeedPatch()
     {
@@ -387,20 +461,20 @@ this.igc]), [!0, TsPatchApi_1.EKuroPatchResult.HPATCH_SUCCESS, []];
         var t;
         i = new TsPatchApi_1.TsPatchApi;
         s = new Map;
-        n = [];
-        r = 0;
+        r = [];
+        n = 0;
         a = new Set;
         for (const f of this.N2C)
             if (!f.PatchSuccess && f.DiffFile)
             {
-                [r, a] = await i.Patch(f.DiffFile.FilePath, f.OldDir, f.NewDir, e), r !== TsPatchApi_1.EKuroPatchResult.HPATCH_SUCCESS && LauncherLog_1.LauncherLog.Error("patch res 出错", ["ret", r]);
+                [n, a] = await i.Patch(f.DiffFile.FilePath, f.OldDir, f.NewDir, e), n !== TsPatchApi_1.EKuroPatchResult.HPATCH_SUCCESS && LauncherLog_1.LauncherLog.Error("patch res 出错", ["ret", n]);
                 for (const c of f.OldModify) !c.IsChunk0or1 && UE.BlueprintPathsLibrary.FileExists(c.FilePath) && UE.KuroLauncherLibrary.DeleteFile(c.FilePath);
                 UE.KuroLauncherLibrary.DeleteFile(f.DiffFile.FilePath);
                 f.PatchSuccess = !0;
                 for (const u of a) f.AllDestFiles.delete(u);
                 for (var [o, h] of f.AllDestFiles) s.set(o, h)
-            } for ([, t] of s) n.push(t), UE.BlueprintPathsLibrary.FileExists(t.FilePath) && UE.KuroLauncherLibrary.DeleteFile(t.FilePath);
-        return [!0, TsPatchApi_1.EKuroPatchResult.HPATCH_SUCCESS, n]
+            } for ([, t] of s) r.push(t), UE.BlueprintPathsLibrary.FileExists(t.FilePath) && UE.KuroLauncherLibrary.DeleteFile(t.FilePath);
+        return [!0, TsPatchApi_1.EKuroPatchResult.HPATCH_SUCCESS, r]
     }
     MoveFiles()
     {
@@ -419,10 +493,10 @@ this.igc]);
     {
         var e, t, i;
         s = [];
-        n = [];
+        r = [];
         for ([, e] of this.F2C) e.Pak && s.push(e.Pak.FilePath);
-        for ([, t] of this.G2C) t.Pak && (i = [t.Pak.FilePath, t.Pak.GetHash(), t.MountOrder], n.push(i));
-        return [s, n]
+        for ([, t] of this.G2C) t.Pak && (i = [t.Pak.FilePath, t.Pak.GetHash(), t.MountOrder], r.push(i));
+        return [s, r]
     }
     DeleteLocalFiles()
     {
@@ -434,6 +508,26 @@ this.igc]);
         UE.BlueprintPathsLibrary.FileExists(t) && UE.KuroLauncherLibrary.DeleteFile(t);
         for ([, e] of this.G2C) e.Pak && (UE.KuroPakMountStatic.UnmountPak(e.Pak.FilePath), e.Pak.DeleteAll()), e.Sig && e.Sig.DeleteAll();
         this.ClearRecord()
+    }
+    static GetPlatformName()
+    {
+        return ResPackageInfo.KSr.GetPlatform()
+    }
+    DeleteTierLocalFiles()
+    {
+        var e = this.tgc.GetResType();
+        t = this.tgc.GetMountFileName();
+        i = new Set([this.tgc.GetPackageVersion()]);
+        s = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadConfig, "");
+        r = (s && i.add(s), []);
+        for (const h of i)
+        {
+            var n;
+            a = `${UE.KuroLauncherLibrary.GameSavedDir()}Resources/${h}/${e}/`;
+            o = `${UE.KuroLauncherLibrary.GameSavedDir()}Resources/${h}/Diff/${e}/`;
+            LauncherLog_1.LauncherLog.Info("删除档位包本地资源", ["res", e], ["dir", a]), UE.KuroLauncherLibrary.DeleteDirectory(a), UE.KuroLauncherLibrary.DeleteDirectory(o), 0 < t.length && (n = ResPackageInfo.KSr.GetMountManifestPath(h, t), UE.BlueprintPathsLibrary.FileExists(n)) && UE.KuroLauncherLibrary.DeleteFile(n), r.push(a, o)
+        }
+        return r
     }
     CalculateSavedSizeAndTotalSize()
     {
@@ -456,9 +550,9 @@ this.igc]), void 0 === this.sgc)
             this.CollectAllFiles()
         }
         let s = 0n;
-        n = 0n;
-        for (var [, r] of this.G2C) r.Pak && (n += r.Pak.ExpectSize, s += r.Pak.GetLocalSize()), r.Sig && (n += r.Sig.ExpectSize, s += r.Sig.GetLocalSize());
-        return [s, n]
+        r = 0n;
+        for (var [, n] of this.G2C) n.Pak && (r += n.Pak.ExpectSize, s += n.Pak.GetLocalSize()), n.Sig && (r += n.Sig.ExpectSize, s += n.Sig.GetLocalSize());
+        return [s, r]
     }
     IsCompleteUpdate()
     {
@@ -495,40 +589,40 @@ this.igc]), void 0 === this.sgc)
         var t = [];
         let i = 0n;
         s = 0n;
-        n = 0n;
         r = 0n;
+        n = 0n;
         a = 0n;
         o = 0n;
         h = 0n;
         f = 0;
         for (const R of this.N2C)
         {
-            i += R.DiffFile.ExpectSize, s += R.DiffFile.GetLocalSize(), o += R.DiffFile.ExpectSize, h += R.DiffFile.GetLocalSize(), R.DiffFile.IsCompleteFile() || t.push(R.DiffFile.GetRequireInfo()), f++, r += R.CopySize;
+            i += R.DiffFile.ExpectSize, s += R.DiffFile.GetLocalSize(), o += R.DiffFile.ExpectSize, h += R.DiffFile.GetLocalSize(), R.DiffFile.IsCompleteFile() || t.push(R.DiffFile.GetRequireInfo()), f++, n += R.CopySize;
             let e = 0n;
             for (var [, c] of R.AllDestFiles) e += c.GetSelfSize();
             var u = R.NewRefSize - e;
-            a += u, n < a && (n = a), a -= R.DiffFile.ExpectSize;
-            for (const p of R.OldModify) a -= p.GetSelfSize()
+            a += u, r < a && (r = a), a -= R.DiffFile.ExpectSize;
+            for (const I of R.OldModify) a -= I.GetSelfSize()
         }
-        for (const I of this.O2C) i += I.ExpectSize, s += I.GetLocalSize(), t.push(I.GetRequireInfo());
+        for (const p of this.O2C) i += p.ExpectSize, s += p.GetLocalSize(), t.push(p.GetRequireInfo());
         let e = 0n;
-        e = 0n <= a ? r : 0n <= (g = r + a) ? g : 0n;
+        e = 0n <= a ? n : 0n <= (g = n + a) ? g : 0n;
         var l;
-        g = i + n + e;
-        _ = i - s + n + e;
+        g = i + r + e;
+        _ = i - s + r + e;
         this.SpaceModel.DownloadSize = i;
         this.SpaceModel.SavedSize = s;
-        this.SpaceModel.PatchPeak = n;
+        this.SpaceModel.PatchPeak = r;
         this.SpaceModel.PatchNetDelta = a;
-        this.SpaceModel.CopySize = r;
+        this.SpaceModel.CopySize = n;
         let L = 0n;
         for ([, l] of this.G2C) L += l.Pak.ExpectSize, o += l.Pak.ExpectSize, h += l.Pak.GetLocalSize(), f++, l.Sig && (L += l.Sig.ExpectSize, o += l.Sig.ExpectSize, h += l.Sig.GetLocalSize(), f++);
         return [t, s, i, _, g, L, o, h, f]
     }
     Q2C(e, t, i; s = 0)
     {
-        let n = i.get(e);
-        n || ((n = new RequireFileInfo_1.PakFilePair).MountOrder = s, i.set(e, n)), t.FilePath.endsWith(".pak") && (n.Pak = t), t.FilePath.endsWith(".sig") && (n.Sig = t), t.FilePath.endsWith(".utoc") && (n.Utoc = t), t.FilePath.endsWith(".ucas") && (n.Ucas = t)
+        let r = i.get(e);
+        r || ((r = new RequireFileInfo_1.PakFilePair).MountOrder = s, i.set(e, r)), t.FilePath.endsWith(".pak") && (r.Pak = t), t.FilePath.endsWith(".sig") && (r.Sig = t), t.FilePath.endsWith(".utoc") && (r.Utoc = t), t.FilePath.endsWith(".ucas") && (r.Ucas = t)
     }
     X2C(e, t)
     {
@@ -536,12 +630,12 @@ this.igc]), void 0 === this.sgc)
     }
     j2C(e, t, i, s)
     {
-        var n = t === LauncherEnum_1.BASE_RES_DIR ? 4 : this.tgc.GetMountOrder();
+        var r = t === LauncherEnum_1.BASE_RES_DIR ? 4 : this.tgc.GetMountOrder();
         for (const o of s)
         {
-            var r = new RequireFileInfo_1.DestFileInfo(o.Name, "" + e + o.Name, o.Size, ResPackageInfo.KSr.GetResFileRoute(this.ygc, i, o.Name), o.Hash);
+            var n = new RequireFileInfo_1.DestFileInfo(o.Name, "" + e + o.Name, o.Size, ResPackageInfo.KSr.GetResFileRoute(this.ygc, i, o.Name), o.Hash);
             a = this.X2C(t, o.Name);
-            this.Q2C(a, r; this.G2C, n)
+            this.Q2C(a, n; this.G2C, r)
         }
     }
     Y2C(e, t)
@@ -569,8 +663,8 @@ this.igc]), void 0 === this.sgc)
         s = i.Num();
         for (let e = 0; e < s; e++)
         {
-            var n = i.Get(e);
-            this.z2C(n, "" + t + n)
+            var r = i.Get(e);
+            this.z2C(r, "" + t + r)
         }
     }
     Z2C(e)
@@ -582,22 +676,22 @@ this.igc]), void 0 === this.sgc)
         if (e)
             for (var [t, i] of this.G2C) t.includes(`/${LauncherEnum_1.BASE_RES_DIR}/`) && this.Z2C(i);
         else
-            for (var [s, n] of this.G2C) s.includes(`/${LauncherEnum_1.BASE_RES_DIR}/`) || this.Z2C(n)
+            for (var [s, r] of this.G2C) s.includes(`/${LauncherEnum_1.BASE_RES_DIR}/`) || this.Z2C(r)
     }
     tkC(e, t, i, s)
     {
-        var n = s ? this.tgc.GetPackageVersion() : this.tgc.LatestVersion;
-        r = s ? LauncherEnum_1.BASE_RES_DIR : n;
-        e.DiffFile && 0n < e.DiffFile.Size && (n = ResPackageInfo.KSr.GetDiffFilePath(this.tgc.GetPackageVersion(), s ? LauncherEnum_1.BASE_RES_DIR : n; this.tgc.GetResType(), e.DiffFile.Name), LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile(n));
+        var r = s ? this.tgc.GetPackageVersion() : this.tgc.LatestVersion;
+        n = s ? LauncherEnum_1.BASE_RES_DIR : r;
+        e.DiffFile && 0n < e.DiffFile.Size && (r = ResPackageInfo.KSr.GetDiffFilePath(this.tgc.GetPackageVersion(), s ? LauncherEnum_1.BASE_RES_DIR : r; this.tgc.GetResType(), e.DiffFile.Name), LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile(r));
         for (const l of e.NewFiles)
         {
-            var a = this.Y2C(r, l);
+            var a = this.Y2C(n, l);
             a.IsCompleteFile() || (a.DeleteSelf(); this.O2C.push(a))
         }
         for (const g of e.ModFiles)
         {
             this.igc || (s ? LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile("" + t + g) : this.z2C(g, "" + t + g));
-            var o = this.Y2C(r, g);
+            var o = this.Y2C(n, g);
             o.IsCompleteFile() || (o.DeleteSelf(); this.O2C.push(o))
         }
         if (!this.igc)
@@ -606,25 +700,25 @@ this.igc]), void 0 === this.sgc)
             for (const L of e.SameFiles)
             {
                 var h;
-                f = this.Y2C(r, L.DestFile);
+                f = this.Y2C(n, L.DestFile);
                 c = "" + t + L.SrcFile;
                 u = new RequireFileInfo_1.LocalFileInfo(L.SrcFile, c, f.ExpectSize);
                 s ? f.IsCompleteFile() ? u.DeleteAll() : UE.BlueprintPathsLibrary.FileExists(c) ? (h = "" + i + L.DestFile, UE.KuroLauncherLibrary.MoveFile(h, c)) : f.IsCompleteFile() || (f.DeleteSelf(); this.O2C.push(f)) : f.IsCompleteFile() ? u.IsChunk0or1 || (h = L.SrcFile.substring(0, L.SrcFile.lastIndexOf(".")); this.Q2C(h, u; this.F2C)) : u.IsCompleteFile() ? this.V2C.push(new RequireFileInfo_1.MoveParams(u, f)) : f.IsCompleteFile() || (f.DeleteSelf(); this.O2C.push(f))
             }
         }
     }
-    Igc(e, i, s, n; t = !1; r = !1)
+    Igc(e, i, s, r; t = !1; n = !1)
     {
         var a = i === s;
-        if (LauncherLog_1.LauncherLog.Info("begin analyze and print the info", ["bIsBase", n], ["oldVersion", i], ["latestVersion", s], ["isSameVer", a], ["bForceDownload", t], ["bIsPreDownload";
+        if (LauncherLog_1.LauncherLog.Info("begin analyze and print the info", ["bIsBase", r], ["oldVersion", i], ["latestVersion", s], ["isSameVer", a], ["bForceDownload", t], ["bIsPreDownload";
 this.igc], ["map", e]), a) LauncherLog_1.LauncherLog.Info("collect all files if local is miss", ["res";
 this.tgc.GetResType()], ["preDownload";
 this.igc]);
-        this.ekC(n);
+        this.ekC(r);
         else
         {
-            var o = ResPackageInfo.KSr.GetResFileDir(this.tgc.GetPackageVersion(), n ? LauncherEnum_1.BASE_RES_DIR : s; this.tgc.GetResType());
-            h = ResPackageInfo.KSr.GetResFileDir(n ? i : this.tgc.GetPackageVersion(), n ? LauncherEnum_1.BASE_RES_DIR : i; this.tgc.GetResType());
+            var o = ResPackageInfo.KSr.GetResFileDir(this.tgc.GetPackageVersion(), r ? LauncherEnum_1.BASE_RES_DIR : s; this.tgc.GetResType());
+            h = ResPackageInfo.KSr.GetResFileDir(r ? i : this.tgc.GetPackageVersion(), r ? LauncherEnum_1.BASE_RES_DIR : i; this.tgc.GetResType());
             a = e.get(i) ?? [];
             e = a.length <= 0 || t;
             if (LauncherLog_1.LauncherLog.Info("1st. use bin patch or not?", ["useDiff", !e], ["diffCount", a.length], ["forceDownload", t], ["res";
@@ -633,79 +727,79 @@ this.igc]), e)
                 if (a.length <= 0) LauncherLog_1.LauncherLog.Info("there is no diff info at remote. clear old dir and collect all new files.", ["res";
 this.tgc.GetResType()], ["preDownload";
 this.igc]);
-            this.J2C(h, n);
-            this.ekC(n);
+            this.J2C(h, r);
+            this.ekC(r);
             else
             {
                 LauncherLog_1.LauncherLog.Info("force download, clear diff and collect miss files.", ["res";
 this.tgc.GetResType()], ["preDownload";
 this.igc]);
-                for (const w of a) this.tkC(w, h, o, n)
+                for (const k of a) this.tkC(k, h, o, r)
             }
             else
-                for (const k of a)
-                    if ("boolean" != typeof k.Group || k.Group)
+                for (const w of a)
+                    if ("boolean" != typeof w.Group || w.Group)
                     {
                         let e = 0;
                         var f = new Map;
                         c = [];
                         if (UE.BlueprintPathsLibrary.DirectoryExists(h))
-                            for (const E of k.ModFiles)
+                            for (const E of w.ModFiles)
                             {
-                                var u = this.Y2C(n ? LauncherEnum_1.BASE_RES_DIR : s, E);
+                                var u = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, E);
                                 u = (f.set(E, u), "" + h + E);
                                 u = new RequireFileInfo_1.LocalFileInfo(E, u, 0n);
                                 u.IsCompleteFile() && (e++, u.IsChunk0or1 || c.push(u))
                             }
-                        if (p = 0 < e, LauncherLog_1.LauncherLog.Info("2nd. use bin patch or not in each group?", ["useDiff", p], ["group", k.GroupName], ["res";
+                        if (I = 0 < e, LauncherLog_1.LauncherLog.Info("2nd. use bin patch or not in each group?", ["useDiff", I], ["group", w.GroupName], ["res";
 this.tgc.GetResType()], ["preDownload";
-this.igc]), p)
+this.igc]), I)
                         {
-                            for (const m of k.NewFiles)
+                            for (const m of w.NewFiles)
                             {
-                                var l = this.Y2C(n ? LauncherEnum_1.BASE_RES_DIR : s, m);
+                                var l = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, m);
                                 f.set(m, l)
                             }
                             let t = 0n;
                             if (!this.igc)
                             {
-                                for (const U of k.DelFiles)
+                                for (const U of w.DelFiles)
                                 {
                                     var g = "" + h + U;
                                     this.z2C(U, g)
                                 }
-                                for (const F of k.SameFiles)
+                                for (const D of w.SameFiles)
                                 {
-                                    var _ = this.Y2C(n ? LauncherEnum_1.BASE_RES_DIR : s, F.DestFile);
-                                    L = "" + h + F.SrcFile;
-                                    R = new RequireFileInfo_1.LocalFileInfo(F.SrcFile, L, _.ExpectSize);
+                                    var _ = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, D.DestFile);
+                                    L = "" + h + D.SrcFile;
+                                    R = new RequireFileInfo_1.LocalFileInfo(D.SrcFile, L, _.ExpectSize);
                                     _.IsCompleteFile() ? R.DeleteAll() : R.IsCompleteFile() ? (this.V2C.push(new RequireFileInfo_1.MoveParams(R, _)), (0, RequireFileInfo_1.isChunk0or1)(L) && (t += _.ExpectSize)) : (R.DeleteAll(), _.DeleteSelf(); this.O2C.push(_))
                                 }
                             }
-                            if (k.DiffFile && 0n < k.DiffFile.Size)
+                            if (w.DiffFile && 0n < w.DiffFile.Size)
                             {
-                                var p = ResPackageInfo.KSr.GetDiffFilePath(this.tgc.GetPackageVersion(), n ? LauncherEnum_1.BASE_RES_DIR : s; this.tgc.GetResType(), k.DiffFile.Name);
-                                I = ResPackageInfo.KSr.GetResFileRoute(this.ygc, r ? i : s, k.DiffFile.Name);
-                                p = new RequireFileInfo_1.DestFileInfo(k.DiffFile.Name, p, k.DiffFile.Size, I, k.DiffFile.Hash);
+                                var I = ResPackageInfo.KSr.GetDiffFilePath(this.tgc.GetPackageVersion(), r ? LauncherEnum_1.BASE_RES_DIR : s; this.tgc.GetResType(), w.DiffFile.Name);
+                                p = ResPackageInfo.KSr.GetResFileRoute(this.ygc, n ? i : s, w.DiffFile.Name);
+                                I = new RequireFileInfo_1.DestFileInfo(w.DiffFile.Name, I, w.DiffFile.Size, p, w.DiffFile.Hash);
                                 let e = 0n;
-                                var d;
+                                var P;
                                 v = new Array;
-                                for ([, d] of f) d.IsCompleteFile() || (e += d.ExpectSize, v.push(d));
-                                if (!p.IsCompleteFile() && e <= k.DiffFile.Size)
+                                for ([, P] of f) P.IsCompleteFile() || (e += P.ExpectSize, v.push(P));
+                                if (!I.IsCompleteFile() && e <= w.DiffFile.Size)
                                 {
-                                    for (const M of v) this.O2C.push(M);
+                                    for (const b of v) this.O2C.push(b);
                                     if (!this.igc)
-                                        for (const D of c) !D.IsChunk0or1 && UE.BlueprintPathsLibrary.FileExists(D.FilePath) && UE.KuroLauncherLibrary.DeleteFile(D.FilePath)
+                                        for (const F of c) !F.IsChunk0or1 && UE.BlueprintPathsLibrary.FileExists(F.FilePath) && UE.KuroLauncherLibrary.DeleteFile(F.FilePath)
                                 }
-                                else this.N2C.push(new RequireFileInfo_1.PatchParams(p, h, o, c, f, t, k.NewRefSize))
+                                else this.N2C.push(new RequireFileInfo_1.PatchParams(I, h, o, c, f, t, w.NewRefSize))
                             }
                             else
-                                for (var [, P] of f) this.O2C.push(P)
+                                for (var [, d] of f) this.O2C.push(d)
                         }
                         else LauncherLog_1.LauncherLog.Info("cant use diff, clear diff and collect miss files.", ["res";
 this.tgc.GetResType()], ["preDownload";
 this.igc]);
-                        this.tkC(k, h, o, n)
+                        this.tkC(w, h, o, r)
                     }
         }
     }
@@ -720,6 +814,7 @@ ResPackageInfo.Sgc = void 0;
 ResPackageInfo.Mgc = void 0;
 ResPackageInfo.Egc = new Map;
 ResPackageInfo.QBm = new Map;
-ResPackageInfo.Ztv = void 0;
-ResPackageInfo.eiv = new Map;
+ResPackageInfo.Gov = void 0;
+ResPackageInfo.qov = new Map;
+ResPackageInfo.DvS = [];
 //# sourceMappingURL=ResPackageInfo.js.map

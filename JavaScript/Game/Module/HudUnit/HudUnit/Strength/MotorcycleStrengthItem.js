@@ -203,9 +203,13 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase
     {
         this.mii === t && !i || (this.mii = t, (i = this.GetSprite(1)).SetChangeColor(!t, i.changeColor), (i = this.GetSprite(2)).SetChangeColor(!t, i.changeColor))
     }
+    OnEnableByHighPriority(t)
+    {
+        this.Lri()
+    }
     Lri()
     {
-        var t = !this.bld && (this.Rjt || this.Rhm && !this.uRl);
+        var t = !this.bld && (this.Rjt || this.Rhm && !this.uRl) && this.EnableByHighPriority;
         i = !this.bld && this.Ruc.GetTargetVisible();
         i = t || i;
         this.TargetActive !== i && this.SetActive(i);
@@ -237,7 +241,7 @@ this.uRl])
     {
         var t;
         this.rtf = void 0;
-        this.ClearMotorcycleTagTask(), (this.u5f || this.c5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle; this.rtf?.Valid ? (this.d5f = this.rtf.Entity.GetComponent(222); this.m5f = this.d5f?.HasTag(autoAcceleratorTagId) ?? !1; this.f5f = this.d5f?.HasTag(autoNitrogenTagId) ?? !1; this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoAcceleratorTagId; this.C5f); this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoNitrogenTagId; this.p5f)) : this.d5f = void 0)
+        this.ClearMotorcycleTagTask(), (this.u5f || this.c5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle; this.rtf?.Valid ? (this.d5f = this.rtf.Entity.GetComponent(225); this.m5f = this.d5f?.HasTag(autoAcceleratorTagId) ?? !1; this.f5f = this.d5f?.HasTag(autoNitrogenTagId) ?? !1; this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoAcceleratorTagId; this.C5f); this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoNitrogenTagId; this.p5f)) : this.d5f = void 0)
     }
     ListenForMotorcycleTagAddOrRemove(t, i, s)
     {
@@ -253,7 +257,7 @@ this.uRl])
     {
         if (this.u5f || this.c5f)
         {
-            var i = this.rtf?.Entity?.GetComponent(270);
+            var i = this.rtf?.Entity?.GetComponent(273);
             if (i)
             {
                 if (this.c5f)

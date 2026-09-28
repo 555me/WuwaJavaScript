@@ -11,10 +11,9 @@ GlobalConfigFromCsvByName_1 = require("../../../../../Core/Define/ConfigQuery/Gl
 ControllerBase_1 = require("../../../../../Core/Framework/ControllerBase");
 Net_1 = require("../../../../../Core/Net/Net");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+BehaviorTreeDefines_1 = require("../../../../LevelGamePlay/LevelAi/BehaviorTree/BehaviorTreeDefines");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-TimeOfDayDefine_1 = require("../../../../Module/TimeOfDay/TimeOfDayDefine");
-TimeOfDayModel_1 = require("../../../../Module/TimeOfDay/TimeOfDayModel");
 class PatrolSavedData
 {
     constructor()
@@ -50,40 +49,40 @@ class BehaviorTreeSavedData
     {
         this.Path = "";
         this.BtRecord = void 0;
-        this.h8v = 0
+        this.sry = 0
     }
     GetNextRecord()
     {
-        if (this.IsValid()) return this.BtRecord.Items.Get(this.h8v)
+        if (this.IsValid()) return this.BtRecord.Items.Get(this.sry)
     }
     ConsumeRecord()
     {
-        if (this.IsValid()) return this.BtRecord.Items.Get(this.h8v++)
+        if (this.IsValid()) return this.BtRecord.Items.Get(this.sry++)
     }
     IsValid()
     {
         var e = this.BtRecord?.Items.Num() ?? 0;
-        return "" !== this.Path && 0 !== e && this.h8v < e
+        return "" !== this.Path && 0 !== e && this.sry < e
     }
     DeepCopy()
     {
         var t = new BehaviorTreeSavedData;
-        if (t.Path = this.Path; t.h8v = this.h8v; this.BtRecord)
+        if (t.Path = this.Path; t.sry = this.sry; this.BtRecord)
         {
             t.BtRecord = new UE.BtSaveLoadRecord;
             var a = this.BtRecord.Items.Num();
             for (let e = 0; e < a; e++)
             {
-                var i = new UE.BtSaveLoadRecordItem;
-                r = this.BtRecord.Items.Get(e);
-                s = (i.RunBehaviorNodeId = r.RunBehaviorNodeId, r.SavedNodeMap.Num());
+                var r = new UE.BtSaveLoadRecordItem;
+                i = this.BtRecord.Items.Get(e);
+                s = (r.RunBehaviorNodeId = i.RunBehaviorNodeId, i.SavedNodeMap.Num());
                 for (let e = 0; e < s; e++)
                 {
-                    var o = r.SavedNodeMap.GetKey(e);
-                    l = r.SavedNodeMap.Get(o);
-                    i.SavedNodeMap.Add(o, l)
+                    var o = i.SavedNodeMap.GetKey(e);
+                    h = i.SavedNodeMap.Get(o);
+                    r.SavedNodeMap.Add(o, h)
                 }
-                t.BtRecord.Items.Add(i)
+                t.BtRecord.Items.Add(r)
             }
         }
         return t
@@ -97,17 +96,19 @@ class TimetableSavedData
         this.TimetableConfig = void 0;
         this.BehaviorTreeData = new BehaviorTreeSavedData;
         this.PatrolData = void 0;
+        this.SavedSelectedBTPath = "";
         this.TimetableConfig = e
     }
     DeepCopy()
     {
         var e = new TimetableSavedData(this.TimetableConfig);
         return e.BehaviorTreeData = this.BehaviorTreeData.DeepCopy();
-        e.PatrolData = this.PatrolData?.DeepCopy(), e
+        e.PatrolData = this.PatrolData?.DeepCopy();
+        e.SavedSelectedBTPath = this.SavedSelectedBTPath, e
     }
     IsValid()
     {
-        return !(!this.TimetableConfig || this.TimetableConfig.BehaviorTreePath !== this.BehaviorTreeData.Path || !this.BehaviorTreeData.IsValid() && !this.PatrolData?.IsValid())
+        return !(!this.TimetableConfig || this.SavedSelectedBTPath !== this.BehaviorTreeData.Path || !this.BehaviorTreeData.IsValid() && !this.PatrolData?.IsValid())
     }
 }
 exports.TimetableSavedData = TimetableSavedData;
@@ -116,15 +117,9 @@ class TimetableConfigData
     constructor()
     {
         this.BehaviorTreePath = "";
+        this.CommonBtOverride = void 0;
         this.StartTime = 0;
-        this.EndTime = 0;
         this.SplineId = 0
-    }
-    IsMatchTime(e)
-    {
-        var t = [this.StartTime * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR;
-this.EndTime * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR];
-        return TimeOfDayModel_1.TodDayTime.CheckInMinuteSpan(e.Minute, t)
     }
 }
 exports.TimetableConfigData = TimetableConfigData;
@@ -133,11 +128,11 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         var e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("Schedule.MaxDelayTime")?.Value;
-        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(15679; this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(17617; this.OnTimeScheduleEndNotify), !0
+        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(20242; this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(25662; this.OnTimeScheduleEndNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(15679), Net_1.Net.UnRegister(17617), !0
+        return Net_1.Net.UnRegister(20242), Net_1.Net.UnRegister(25662), !0
     }
     static GetTimeScheduleByCreatureId(e)
     {
@@ -158,15 +153,14 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase
         e = ConfigManager_1.ConfigManager.TimeScheduleConfig.GetTimeScheduleData(e);
         if (e)
         {
-            var t;
+            var t = new TimetableConfigData;
             a = ConfigManager_1.ConfigManager.AiBehaviorTreeConfig.GetAiBehaviorTreeData(e.BehaviorTree);
-            if (a?.BtPath && "" !== a.BtPath) return (t = new TimetableConfigData).BehaviorTreePath = a.BtPath;
-            a = e.SplineEntityUid.lastIndexOf("_");
+            a = (t.BehaviorTreePath = a?.BtPath ?? "",
+            {});
+            if (BehaviorTreeDefines_1.BehaviorTreeDefines.TryParseCommonBtOverride(e.CommonBtOverride, a) && (t.CommonBtOverride = a), "" !== t.BehaviorTreePath || t.CommonBtOverride) return a = e.SplineEntityUid.lastIndexOf("_");
             t.SplineId = Number(e.SplineEntityUid.substring(a + 1));
             a = e.StartTime.indexOf(":");
-            t.StartTime = Number(e.StartTime.substring(0, a));
-            a = e.EndTime.indexOf(":");
-            t.EndTime = Number(e.EndTime.substring(0, a)), t
+            t.StartTime = Number(e.StartTime.substring(0, a)), t
         }
     }
     static SaveTimetableSavedData(e, t)
@@ -191,26 +185,6 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase
     {
         return this.MaxDelaySwitchTime
     }
-    static TestSwitchSchedule(e, t)
-    {
-        var a = this.ParseTimeScheduleFromId(e);
-        if (a)
-            for (const r of t)
-            {
-                this.TimeScheduleCache.set(r, a);
-                var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
-                i?.Entity?.IsInit && i.Entity.GetComponent(202)?.SwitchTimetable(a, "Test")
-            }
-    }
-    static TestSwitchSchedule2(e, t)
-    {
-        for (const i of t)
-        {
-            this.TimeScheduleCache.set(i, e);
-            var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
-            a?.Entity?.IsInit && a.Entity.GetComponent(202)?.SwitchTimetable(e, "Test")
-        }
-    }
 }
 exports.NpcTimetableController = NpcTimetableController, (_a = NpcTimetableController).MaxDelaySwitchTime = 0;
 NpcTimetableController.TimetableSavedDataMap = new Map;
@@ -220,11 +194,11 @@ NpcTimetableController.OnTimeScheduleTriggerNotify = e =>
 {
     var t = _a.GetTimetableConfigData(e.FhC);
     if (t)
-        for (const i of e.PSs)
+        for (const r of e.PSs)
         {
-            var a = MathUtils_1.MathUtils.LongToNumber(i);
+            var a = MathUtils_1.MathUtils.LongToNumber(r);
             a = (_a.TimeScheduleCache.set(a, t), _a.ClearTimetableSavedData(a, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(a));
-            a?.Entity?.IsInit && a.Entity.GetComponent(202)?.SwitchTimetable(t, "Notify", !0)
+            a?.Entity?.IsInit && a.Entity.GetComponent(205)?.SwitchTimetable(t, "Notify", !0)
         }
 };
 NpcTimetableController.OnTimeScheduleEndNotify = e =>
@@ -233,7 +207,7 @@ NpcTimetableController.OnTimeScheduleEndNotify = e =>
     {
         var t = MathUtils_1.MathUtils.LongToNumber(a);
         t = (_a.TimeScheduleCache.delete(t), _a.ClearTimetableSavedData(t, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(t));
-        t?.Entity?.IsInit && t.Entity.GetComponent(202)?.StopTimetable("Notify", !0)
+        t?.Entity?.IsInit && t.Entity.GetComponent(205)?.StopTimetable("Notify", !0)
     }
 };
 //# sourceMappingURL=NpcTimetableController.js.map

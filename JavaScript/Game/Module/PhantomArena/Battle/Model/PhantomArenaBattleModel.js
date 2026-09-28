@@ -153,7 +153,7 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
     {
         var t = 1 / t;
         e = Global_1.Global.BaseCharacter;
-        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 137)) && e.SetForeverTimeScale(14, t)
+        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 139)) && e.SetForeverTimeScale(14, t)
     }
     SetIsInBattle(t)
     {

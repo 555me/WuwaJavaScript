@@ -16,16 +16,16 @@ class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
         super(...arguments);
         this.yqu = void 0;
         this.wqu = void 0;
-        this.OnCharacterMorphTypeChanged = (e, i, t) =>
+        this.OnCharacterMorphTypeChanged = (e, t, i) =>
         {
-            0 === i && this.ActorComp?.IsRoleAndCtrlByMe && (this.jm(); this.wqu = TimerSystem_1.TimerSystem.Delay(() =>
+            0 === t && this.ActorComp?.IsRoleAndCtrlByMe && (this.jm(); this.wqu = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 this.yqu?.RefreshStarScarMaterial();
                 this.wqu = void 0
             }, UPDATE_MATERIAL_DELAY));
-            this.RefreshNoUpdateMeshes(i)
+            this.RefreshNoUpdateMeshes(t)
         };
-        this.G5u = (e, i, t) =>
+        this.G5u = (e, t, i) =>
         {
             this.ActorComp?.IsRoleAndCtrlByMe && (this.F5u(), 1 !== this.ActorComp.Actor.DitherEffectController?.CurrentDitherValue) && this.ActorComp.Actor.CharRenderingComponent?.SetDitherEffect(1, 1)
         }
@@ -50,19 +50,23 @@ class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     {
         return "KatixiyaChangeRoleResetMorphTags"
     }
-    get Morph0SubMeshConfigKey()
+    GetSubMeshConfigKey(e)
     {
-        return "KatixiyaMorph0SubMeshList"
-    }
-    get Morph1SubMeshConfigKey()
-    {
-        return "KatixiyaMorph1SubMeshList"
+        switch (e)
+        {
+            case 0:
+                return "KatixiyaMorph0SubMeshList";
+            case 1:
+                return "KatixiyaMorph1SubMeshList";
+            default:
+                return ""
+        }
     }
     OnStart()
     {
         super.OnStart();
         var e = this.SpecialSkillComponent.Entity;
-        this.yqu = e.GetComponent(103), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.G5u)
+        this.yqu = e.GetComponent(104), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.G5u)
     }
     OnEnd()
     {
@@ -83,10 +87,10 @@ class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
             e = e.GetLoadedMontages();
             if (e)
             {
-                var i = this.AnimComp?.MainAnimInstance;
-                if (i)
-                    for (const t of e)
-                        if (i.Montage_IsPlaying(t))
+                var t = this.AnimComp?.MainAnimInstance;
+                if (t)
+                    for (const i of e)
+                        if (t.Montage_IsPlaying(i))
                         {
                             this.SkillComp?.StopGroup1Skill("形态变化时存在正在播放的技能动画");
                             break

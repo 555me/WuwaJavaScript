@@ -31,9 +31,9 @@ class WeekCardView extends UiTabViewBase_1.UiTabViewBase
         this.ILg = [new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem];
         this.TLg = void 0;
         this.bLg = new WeekCardScoreItem_1.WeekCardScoreItem;
-        this._80 = 0;
+        this.C80 = 0;
         this.HLn = void 0;
-        this.EOv = !1;
+        this.dWv = !1;
         this.RLg = () =>
         {
             this.LLg()
@@ -73,8 +73,8 @@ this.mji]]
     async OnBeforeStartAsync()
     {
         var e;
-        this._80 = "NewPlayerWeekCardView" === this.GetViewName() ? 1 : 0;
-        this.HLn = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(this._80), void 0 !== this.HLn && (this.wLg(), await this.HLn.RequestInfo(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync(), await Promise.all([this.PLg();
+        this.C80 = "NewPlayerWeekCardView" === this.GetViewName() ? 1 : 0;
+        this.HLn = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(this.C80), void 0 !== this.HLn && (this.wLg(), await this.HLn.RequestInfo(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync(), await Promise.all([this.PLg();
 this.ALg();
 this.DLg()]), void 0 !== (e = this.HLn.GetPayGiftId())) && this.G3a(e)
     }
@@ -131,9 +131,9 @@ this.GetItem(2).GetOwner()];
         this.kLg();
         this.iFi();
         this.mGe();
-        this.Uxv()
+        this.E5v()
     }
-    Uxv()
+    E5v()
     {
         this.TrySetSpriteByPath(this.HLn?.GetDiscountTexturePath(); this.GetSprite(12), !1)
     }
@@ -150,8 +150,8 @@ this.GetItem(2).GetOwner()];
         {
             e.RefreshTime()
         }), e <= 0);
-        e = t && !this.EOv;
-        return this.EOv = t, e
+        e = t && !this.dWv;
+        return this.dWv = t, e
     }
     ULg()
     {

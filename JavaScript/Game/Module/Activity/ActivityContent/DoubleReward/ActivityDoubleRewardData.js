@@ -29,16 +29,11 @@ class ActivityDoubleRewardData extends ActivityData_1.ActivityBaseData
     GetExDataRedPointShowState()
     {
         var e;
-        return 0 !== this.LeftUpCount && (e = this.ARn(), 1 !== ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0))
+        return 0 !== this.LeftUpCount && (e = TimeUtil_1.TimeUtil.GetCurrentCrossDayIndex(), 1 !== ModelManager_1.ModelManager.ActivityModel.GetActivityCacheDataByKey(this.Id, 0, e))
     }
     GetExDataFinishShowState()
     {
         return 0 === this.LeftUpCount
-    }
-    ARn()
-    {
-        var e = new Date;
-        return e.getHours() < TimeUtil_1.TimeUtil.CrossDayHour && e.setDate(e.getDate() - 1), e.setHours(TimeUtil_1.TimeUtil.CrossDayHour, 0, 0, 0), e.getTime()
     }
     NeedSelfControlFirstRedPoint()
     {
@@ -46,8 +41,8 @@ class ActivityDoubleRewardData extends ActivityData_1.ActivityBaseData
     }
     ReadDailyRedDot()
     {
-        var e = this.ARn();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, e, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        var e = TimeUtil_1.TimeUtil.GetCurrentCrossDayIndex();
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityDataByKey(this.Id, e, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     get LeftUpCount()
     {

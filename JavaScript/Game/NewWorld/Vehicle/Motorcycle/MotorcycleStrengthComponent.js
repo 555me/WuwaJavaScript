@@ -29,38 +29,38 @@ let MotorcycleStrengthComponent = class MotorcycleStrengthComponent extends Enti
         super(...arguments);
         this.TagComp = void 0;
         this.Mrm = !1;
-        this._lv = !1;
+        this.Tcv = !1;
         this.Pni = (t, e, i) =>
         {
-            this.Mrm ? e > BANNED_SPRINT_THRESHOLD_MAX && this.iav(!1) : e < BANNED_SPRINT_THRESHOLD_MIN && this.iav(!0)
+            this.Mrm ? e > BANNED_SPRINT_THRESHOLD_MAX && this.Q1v(!1) : e < BANNED_SPRINT_THRESHOLD_MIN && this.Q1v(!0)
         };
         this.cFm = (t, e) =>
         {
             var i = Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint();
-            void 0 !== e && e.Id === i ? (this.ulv(), (e = FormationAttributeController_1.FormationAttributeController.GetValue(14)) < BANNED_SPRINT_THRESHOLD_MIN ? this.iav(!0) : e > BANNED_SPRINT_THRESHOLD_MAX && this.iav(!1)) : void 0 !== t && t.Id === i && (this.clv(); this.iav(!1))
+            void 0 !== e && e.Id === i ? (this.Rcv(), (e = FormationAttributeController_1.FormationAttributeController.GetValue(14)) < BANNED_SPRINT_THRESHOLD_MIN ? this.Q1v(!0) : e > BANNED_SPRINT_THRESHOLD_MAX && this.Q1v(!1)) : void 0 !== t && t.Id === i && (this.Lcv(); this.Q1v(!1))
         }
     }
-    iav(t)
+    Q1v(t)
     {
         this.Mrm !== t && ((this.Mrm = t) ? this.TagComp?.AddTag(1541213379) : this.TagComp?.RemoveTag(1541213379))
     }
-    ulv()
+    Rcv()
     {
-        this._lv || (this._lv = !0, FormationAttributeController_1.FormationAttributeController.AddValueListener(14; this.Pni))
+        this.Tcv || (this.Tcv = !0, FormationAttributeController_1.FormationAttributeController.AddValueListener(14; this.Pni))
     }
-    clv()
+    Lcv()
     {
-        this._lv && (this._lv = !1, FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14; this.Pni))
+        this.Tcv && (this.Tcv = !1, FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14; this.Pni))
     }
     OnStart()
     {
-        return this.TagComp = this.Entity.GetComponent(222), !!this.TagComp && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0)
+        return this.TagComp = this.Entity.GetComponent(225), !!this.TagComp && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0)
     }
     OnEnd()
     {
-        return this.clv(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0
+        return this.Lcv(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), !0
     }
 };
-MotorcycleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(280)], MotorcycleStrengthComponent);
+MotorcycleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], MotorcycleStrengthComponent);
 exports.MotorcycleStrengthComponent = MotorcycleStrengthComponent;
 //# sourceMappingURL=MotorcycleStrengthComponent.js.map

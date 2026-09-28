@@ -56,8 +56,8 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
     }
     OnStart()
     {
-        return this.m1t = this.Entity.CheckGetComponent(189);
-        this.Xte = this.Entity.CheckGetComponent(222), !0
+        return this.m1t = this.Entity.CheckGetComponent(192);
+        this.Xte = this.Entity.CheckGetComponent(225), !0
     }
     OnActivate()
     {

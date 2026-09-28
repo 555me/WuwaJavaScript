@@ -22,15 +22,19 @@ class BulletActionAfterInit extends BulletActionBase_1.BulletActionBase
     OnExecute()
     {
         var e, t, o, l;
-        r = this.BulletInfo;
-        i = r.BulletDataMain;
-        n = r.Attacker;
-        i = i.Execution.SendGameplayEventTagToAttackerOnStart;
-        i && i.TagName !== StringUtils_1.NONE_STRING && (l = r.AttackerActorComp?.Owner)?.IsValid() && ((e = new UE.GameplayEventData).OptionalObject = r.Actor, UE.AbilitySystemBlueprintLibrary.SendGameplayEventToActor(l, i, e)), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.EmitWithTarget(n, EventDefine_1.EEventName.BulletCreate, r);
-        r.IsInit = !0, r.BulletInitParams.FromRemote ? (r.ContextIdSubmitted = !0, BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(n, "创建被同步子弹", ...BulletLog_1.BulletLog.ToPairs(r))) : (l = {
-            cVn: r.BulletEntityId,
+        i = this.BulletInfo;
+        r = i.BulletDataMain;
+        n = i.Attacker;
+        r = r.Execution.SendGameplayEventTagToAttackerOnStart;
+        r && r.TagName !== StringUtils_1.NONE_STRING && (l = i.AttackerActorComp?.Owner)?.IsValid() && ((e = new UE.GameplayEventData).OptionalObject = i.Actor, UE.AbilitySystemBlueprintLibrary.SendGameplayEventToActor(l, r, e)), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.EmitWithTarget(n, EventDefine_1.EEventName.BulletCreate, i);
+        i.IsInit = !0, i.BulletInitParams.FromRemote ? (i.ContextIdSubmitted = !0, BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(n, "创建被同步子弹", ...BulletLog_1.BulletLog.ToPairs(i))) : (l = {
+            cVn: i.BulletEntityId,
             W5n: ModelManager_1.ModelManager.CreatureModel.GetPlayerId()
-        }, ModelManager_1.ModelManager.BulletModel.RegisterBullet(l, r.BulletEntityId); i = 1 !== r.BulletInitParams.SyncType; e = r.GetActorLocation(); t = r.MoveInfo.BeginSpeedRotator, (o = Protocol_1.Aki.Protocol.ee_.create()).uVn = l; o.Mjn = MathUtils_1.MathUtils.NumberToLong(Number(r.BulletRowName)); o.r5n = r.BulletInitParams.SkillId; o.P5n = e; o.g8n = t; o.Sjn = ModelManager_1.ModelManager.BulletModel.GetBulletHandleById(r.BulletInitParams.ParentId); o.Ejn = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(r.BulletInitParams.BaseTransformId)); o.yjn = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(r.BulletInitParams.BaseVelocityId)); l = EntitySystem_1.EntitySystem.GetComponent(r.TargetId, 0)?.GetCreatureDataId() ?? 0; o.CVn = MathUtils_1.MathUtils.NumberToLong(l); o.Ijn = i; o.Ljn = r.RandomPosOffset; o.Djn = r.RandomInitSpeedOffset; this.lra(o); r.ContextIdSubmitted = !0, CombatMessage_1.CombatNet.Send(23111, n, o, r.PreContextId, r.ContextId), BulletConstant_1.BulletConstant.OpenCreateLog && (i ? BulletLog_1.BulletLog.Debug(n, "创建本地子弹", ...BulletLog_1.BulletLog.ToPairs(r)) : BulletLog_1.BulletLog.Debug(n, "创建同步子弹", ["skillId", r.BulletInitParams.SkillId], ["Location", e], ["Rotation", t], ["TargetId", l], ...BulletLog_1.BulletLog.ToPairs(r)))), r.ActionLogicComponent.OnAfterInit()
+        }, ModelManager_1.ModelManager.BulletModel.RegisterBullet(l, i.BulletEntityId); r = 1 !== i.BulletInitParams.SyncType; e = i.GetActorLocation(); t = i.MoveInfo.BeginSpeedRotator, (o = Protocol_1.Aki.Protocol.ee_.create()).uVn = l; o.Mjn = MathUtils_1.MathUtils.NumberToLong(Number(i.BulletRowName)); o.r5n = i.BulletInitParams.SkillId; o.P5n = e; o.g8n = t; o.Sjn = ModelManager_1.ModelManager.BulletModel.GetBulletHandleById(i.BulletInitParams.ParentId), void 0 !== (l = BulletActionAfterInit.cxy(i.BulletInitParams.BaseTransformId)) && (o.Ejn = MathUtils_1.MathUtils.NumberToLong(l)), void 0 !== (l = BulletActionAfterInit.cxy(i.BulletInitParams.BaseVelocityId)) && (o.yjn = MathUtils_1.MathUtils.NumberToLong(l)), void 0 !== (l = BulletActionAfterInit.cxy(i.TargetId)) && (o.CVn = MathUtils_1.MathUtils.NumberToLong(l)); o.Ijn = r; o.Ljn = i.RandomPosOffset; o.Djn = i.RandomInitSpeedOffset; this.lra(o); i.ContextIdSubmitted = !0, CombatMessage_1.CombatNet.Send(15442, n, o, i.PreContextId, i.ContextId), BulletConstant_1.BulletConstant.OpenCreateLog && (r ? BulletLog_1.BulletLog.Debug(n, "创建本地子弹", ...BulletLog_1.BulletLog.ToPairs(i)) : BulletLog_1.BulletLog.Debug(n, "创建同步子弹", ["skillId", i.BulletInitParams.SkillId], ["Location", e], ["Rotation", t], ["TargetId", l], ...BulletLog_1.BulletLog.ToPairs(i)))), i.ActionLogicComponent.OnAfterInit()
+    }
+    static cxy(e)
+    {
+        return EntitySystem_1.EntitySystem.GetComponent(e, 0)?.GetCreatureDataId()
     }
     lra(e)
     {

@@ -95,12 +95,12 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         this.b5r = Vector_1.Vector.Create();
         this.wq_ = void 0;
         this.Rq_ = void 0;
-        this.vkv = void 0;
+        this.z8v = void 0;
         this.t0u = void 0;
-        this.ykv = void 0;
+        this.J8v = void 0;
         this.IsOnExposedSurface = !0;
-        this.Skv = Vector_1.Vector.Create();
-        this.Mkv = Vector_1.Vector.Create();
+        this.Z8v = Vector_1.Vector.Create();
+        this.e7v = Vector_1.Vector.Create();
         this.Dq_ = void 0;
         this.Bq_ = (t, e, i, s) =>
         {
@@ -123,16 +123,16 @@ this.Hte?.ActorLocationProxy], ["start";
 this._ae], ["end";
 this.uae]))
         };
-        this.Ekv = void 0;
-        this.Ikv = (t, e, i, s) =>
+        this.t7v = void 0;
+        this.i7v = (t, e, i, s) =>
         {
-            if (!(this.Ekv && i < this.Ekv.Frame || this.Ekv && i === this.Ekv.Frame && s < this.Ekv.Index))
+            if (!(this.t7v && i < this.t7v.Frame || this.t7v && i === this.t7v.Frame && s < this.t7v.Index))
                 if (t && e?.HitResult?.bBlockingHit)
                 {
-                    TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0; this.Skv);
+                    TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0; this.Z8v);
                     let t = !1;
                     0 < e.HitResult.Actors.Num() && (i = e.HitResult.Actors.Get(0).GetLevel()) && !i.bIsPartitioned && (t = !0);
-                    s = Math.abs(this.Skv.Z - this.Mkv.Z);
+                    s = Math.abs(this.Z8v.Z - this.e7v.Z);
                     this.IsOnExposedSurface = s <= SNOW_FOOTPRINT_EPSILON && !t
                 }
             else this.IsOnExposedSurface = !0
@@ -141,7 +141,7 @@ this.uae]))
         this.r0u = (t, e, i, s) =>
         {
             this.Krg.Start();
-            this.i0u && i < this.i0u.Frame || this.i0u && i === this.i0u.Frame && s < this.i0u.Index ? this.o0u() : t ? (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0; this.kTn); this.Mkv.DeepCopy(this.kTn); this.o0u()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect Footprint Failed", ["location";
+            this.i0u && i < this.i0u.Frame || this.i0u && i === this.i0u.Frame && s < this.i0u.Index ? this.o0u() : t ? (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0; this.kTn); this.e7v.DeepCopy(this.kTn); this.o0u()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect Footprint Failed", ["location";
 this.Hte?.ActorLocationProxy], ["start";
 this._ae], ["end";
 this.uae]);
@@ -150,7 +150,7 @@ this.uae]);
     }
     static get Dependencies()
     {
-        return [3, 57, 192, 190, 0]
+        return [3, 57, 195, 193, 0]
     }
     OnInit(t)
     {
@@ -161,10 +161,10 @@ this.uae]);
         super.OnStart();
         var t = this.Entity.GetComponent(3);
         if (!t?.Valid) return !1;
-        if (!this.Entity.GetComponent(192)?.Valid) return !1;
+        if (!this.Entity.GetComponent(195)?.Valid) return !1;
         if (!this.Entity.GetComponent(57)?.Valid) return !1;
         if (!this.Entity.GetComponent(0)?.Valid) return !1;
-        var e = this.Entity.GetComponent(190);
+        var e = this.Entity.GetComponent(193);
         if (!e?.Valid) return !1;
         this.Hte = t;
         this.I5r = e;
@@ -196,13 +196,13 @@ this.uae]);
         return this.wq_ = (0, puerts_1.toManualReleaseDelegate)(this.Bq_);
         this.Rq_ = (0, puerts_1.toManualReleaseDelegate)(this.qq_);
         this.t0u = (0, puerts_1.toManualReleaseDelegate)(this.r0u);
-        this.vkv = (0, puerts_1.toManualReleaseDelegate)(this.Ikv);
-        this.ykv = UE.NewObject(UE.TraceLineElement.StaticClass());
-        this.ykv.bIsSingle = !0;
-        this.ykv.bTraceComplex = !1;
-        this.ykv.bIgnoreSelf = !0;
-        this.ykv.WorldContextObject = this.Hte.Actor;
-        this.ykv.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), !0
+        this.z8v = (0, puerts_1.toManualReleaseDelegate)(this.i7v);
+        this.J8v = UE.NewObject(UE.TraceLineElement.StaticClass());
+        this.J8v.bIsSingle = !0;
+        this.J8v.bTraceComplex = !1;
+        this.J8v.bIgnoreSelf = !0;
+        this.J8v.WorldContextObject = this.Hte.Actor;
+        this.J8v.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), !0
     }
     OnEnd()
     {
@@ -212,9 +212,9 @@ this.uae]);
         this.w5r.clear();
         this.vzd.clear(), (0, puerts_1.releaseManualReleaseDelegate)(this.Bq_), (0, puerts_1.releaseManualReleaseDelegate)(this.qq_);
         this.wq_ = void 0;
-        this.Rq_ = void 0, (this.t0u = void 0, puerts_1.releaseManualReleaseDelegate)(this.Ikv);
-        this.vkv = void 0;
-        this.ykv?.Dispose(), !(this.ykv = void 0)
+        this.Rq_ = void 0, (this.t0u = void 0, puerts_1.releaseManualReleaseDelegate)(this.i7v);
+        this.z8v = void 0;
+        this.J8v?.Dispose(), !(this.J8v = void 0)
     }
     OnTick(t)
     {
@@ -227,7 +227,7 @@ this.uae]);
         this.Hte.ActorUpProxy.Multiply(this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint ? -SPRINT_FOOTEFFECT_DETECT_HEIGHT : -NORMAL_FOOTEFFECT_DETECT_HEIGHT; this.uae);
         this.uae.AdditionEqual(this._ae), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.R5r; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.R5r; this.uae), TraceElementCommon_1.TraceElementCommon.AsyncSphereTrace(this.R5r, PROFILE_KEY, e)
     }
-    Tkv()
+    r7v()
     {
         var t = ControllerHolder_1.ControllerHolder.SeasonController;
         e = ModelManager_1.ModelManager.SeasonModel;
@@ -249,12 +249,12 @@ this.uae]);
         e = AudioUtils_1.AudioUtils.QueryFoliageAudioPhysicalMaterial(i.ToUeVector(); this.Entity);
         let r = void 0;
         return e.IsHitFoliage && e.PhysicalMaterial && (o = e.PhysicalMaterial);
-        3 === this.Tkv() && this.IsOnExposedSurface ? r = "SnowSurface" : o?.IsValid() && (r = o.SurfaceType === MATERIAL_ID_WAT || o.SurfaceType === MATERIAL_ID_SHR ? "DirtSurface" : UE.KuroAudioMaterialSettings.GetFootstepTextureName(o.SurfaceType).toString());
+        3 === this.r7v() && this.IsOnExposedSurface ? r = "SnowSurface" : o?.IsValid() && (r = o.SurfaceType === MATERIAL_ID_WAT || o.SurfaceType === MATERIAL_ID_SHR ? "DirtSurface" : UE.KuroAudioMaterialSettings.GetFootstepTextureName(o.SurfaceType).toString());
         r = r || "DirtSurface"
     }
     PostFootstepVoice()
     {
-        Time_1.Time.Now - this.e0u < FOOTPRINT_DETECT_DURATION ? this.o0u() : (this.e0u = Time_1.Time.Now; this._ae.DeepCopy(this.Hte.ActorLocationProxy); this.Hte.ActorUpProxy.Multiply(-NORMAL_FOOTEFFECT_DETECT_HEIGHT - this.Hte.ScaledHalfHeight; this.uae); this.uae.AdditionEqual(this._ae), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.R5r; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.R5r; this.uae); this.i0u = TraceElementCommon_1.TraceElementCommon.AsyncSphereTrace(this.R5r, PROFILE_KEY; this.t0u); 3 === this.Tkv() ? (this.Hte.ActorUpProxy.Multiply(SNOW_DETECT_SKY_HEIGHT; this.Lz); this.Lz.AdditionEqual(this.Hte.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.ykv; this.Lz), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.ykv; this.uae); this.Ekv = TraceElementCommon_1.TraceElementCommon.AsyncLineTrace(this.ykv, PROFILE_KEY; this.vkv)) : this.IsOnExposedSurface = !1)
+        Time_1.Time.Now - this.e0u < FOOTPRINT_DETECT_DURATION ? this.o0u() : (this.e0u = Time_1.Time.Now; this._ae.DeepCopy(this.Hte.ActorLocationProxy); this.Hte.ActorUpProxy.Multiply(-NORMAL_FOOTEFFECT_DETECT_HEIGHT - this.Hte.ScaledHalfHeight; this.uae); this.uae.AdditionEqual(this._ae), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.R5r; this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.R5r; this.uae); this.i0u = TraceElementCommon_1.TraceElementCommon.AsyncSphereTrace(this.R5r, PROFILE_KEY; this.t0u); 3 === this.r7v() ? (this.Hte.ActorUpProxy.Multiply(SNOW_DETECT_SKY_HEIGHT; this.Lz); this.Lz.AdditionEqual(this.Hte.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.J8v; this.Lz), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.J8v; this.uae); this.t7v = TraceElementCommon_1.TraceElementCommon.AsyncLineTrace(this.J8v, PROFILE_KEY; this.z8v)) : this.IsOnExposedSurface = !1)
     }
     YQc(t)
     {
@@ -271,7 +271,7 @@ this.uae]);
     }
     Mzd()
     {
-        var i = this.Entity?.GetComponent(222);
+        var i = this.Entity?.GetComponent(225);
         if (i)
         {
             let t = void 0;
@@ -335,7 +335,7 @@ this.uae]);
         var t = this.n0u();
         this.Xrg.Stop();
         this.Yrg.Start();
-        this.Entity.GetComponent(206)?.PostFootstepAudio(t);
+        this.Entity.GetComponent(209)?.PostFootstepAudio(t);
         this.Yrg.Stop()
     }
     k5r()

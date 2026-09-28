@@ -60,7 +60,7 @@ class TsTaskFindNearestInteractiveTarget extends TsTaskAbortImmediatelyBase_1.de
                     default:
                         t = !1
                 }
-                t && i.Entity.GetComponent(117)?.IsInit && (i = Vector_1.Vector.Dist(e.ActorLocationProxy, i.ActorLocationProxy)) < r && (r = i; s = o.Id)
+                t && i.Entity.GetComponent(119)?.IsInit && (i = Vector_1.Vector.Dist(e.ActorLocationProxy, i.ActorLocationProxy)) < r && (r = i; s = o.Id)
             } return s
     }
 }

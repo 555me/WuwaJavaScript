@@ -119,7 +119,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS
                     (t = f.Model.CheckGetComponent(6)).AddAns("UiEffectAnsContext", r);
                     this.ParamsMap.set(e, new AnimNotifyStateEffectParams(void 0, r, !1, !1, h))
                 }
-                else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 98, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer";
+                else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 99, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer";
 e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             }
         }
@@ -128,7 +128,7 @@ e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             if (this.ParamsMap.has(e)) return !1;
             if (this.DisableOnVehicle && f instanceof TsBaseCharacter_1.default)
             {
-                s = f.GetEntityNoBlueprint()?.GetComponent(247);
+                s = f.GetEntityNoBlueprint()?.GetComponent(250);
                 if (s?.IsOnVehicle && "Motorcycle" === s.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", e?.GetName()], ["outer", f?.GetName()], ["animation", i?.GetName()]), !1
             }
             r = this.SpawnEffectInternal(e, i);
@@ -142,7 +142,7 @@ e.GetOwner()?.GetName()], ["animation", i?.GetName()])
     SpawnEffectInternal(t, e; i = !1)
     {
         var s = t.GetOwner();
-        if ((s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default) && !this.GameplayTagsCheck(s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 51, "AnimNotifyStateEffect：特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer";
+        if (s && !this.GameplayTagsCheck(s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 51, "AnimNotifyStateEffect：特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer";
 t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
         s = t.GetOwner();
         let f = void 0;
@@ -168,7 +168,7 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
     AttachEffectToSelfCentered(t, e)
     {
         var i;
-        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(44)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(324))?.Valid && i.AddEffect(e))
+        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(44)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(327))?.Valid && i.AddEffect(e))
     }
     AttachEffectToWeapon(t, e, i)
     {
@@ -189,7 +189,7 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
         n = t.GetOwner();
         if (this.DisableOnVehicle && n instanceof TsBaseCharacter_1.default)
         {
-            var n = n.GetEntityNoBlueprint()?.GetComponent(247);
+            var n = n.GetEntityNoBlueprint()?.GetComponent(250);
             if (n?.IsOnVehicle && "Motorcycle" === n.VehicleType) return this.StopEffectInternal(t, e, `[动画:${e.GetName()}，AnimNotifyStateEffect StopEffectOnVehicle ]`)
         }
         if (this.NotRealAttach && this.SocketName !== AnimNotifyStateEffect.NameNone && (n = EffectSystem_1.EffectSystem.GetTotalPassTime(f); e = EffectSystem_1.EffectSystem.GetEffectActor(f); r = t.D_GetSocketTransform(this.SocketName, 0), (this.AttachLocationOnly || this.AttachLocationTime > n) && (h = UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.Location), e.D_K2_SetActorLocation(r.TransformPosition(h), !1, void 0, !1)); this.AttachRotationTime > n) && e.K2_SetActorRotation(r.TransformRotation(this.Rotation.Quaternion()).Rotator(), !1); this.SyncEventTimeToEffectTime && (s.HasSeekTo && (s.HasSeekTo = !1, EffectSystem_1.EffectSystem.FreezeHandle(f, !1, !0)), EffectSystem_1.EffectSystem.IsHandleFreeze(f)) && EffectSystem_1.EffectSystem.HandleSeekToTime(f; this.CurrentTimeLength, !1, !0) && !s.ContinuousSeek)
@@ -228,7 +228,7 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
                 if (f?.Valid && f.Entity?.Valid && !f.Entity.IsInit) return !1
             }
             if (!(i instanceof TsBaseCharacter_1.default)) return 0 !== this.SpawnEffectInternal(t, e, !0);
-            if (!((i.CharacterActorComponent?.Entity)?.GetComponent(222))?.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(this.WithOutTag))) return 0 !== this.SpawnEffectInternal(t, e, !0)
+            if (!((i.CharacterActorComponent?.Entity)?.GetComponent(225))?.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(this.WithOutTag))) return 0 !== this.SpawnEffectInternal(t, e, !0)
         }
         return this.StopEffectInternal(t, e, `[动画:${e.GetName()}，AnimNotifyStateEffect.K2_NotifyEnd]`)
     }
@@ -239,8 +239,16 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
     }
     GameplayTagsCheck(t)
     {
-        const e = t.GetEntityNoBlueprint()?.GetComponent(222);
-        return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => e.HasTag(t))
+        if (t instanceof TsBaseCharacter_1.default || t instanceof TsBaseVehicle_1.default)
+        {
+            const i = t.GetEntityNoBlueprint()?.GetComponent(225);
+            return i ? TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => i.HasTag(t)) : !0
+        }
+        if (!this.TagCheckWithOwner) return !0;
+        let e = 0;
+        if (t.IsA(UE.TsEffectActor_C.StaticClass()) ? e = t.OwnerEntityId : t.IsA(UE.EffectSystemActor.StaticClass()) && (e = t.GetOwnerEntityId()); 0 === e) return !0;
+        const i = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e)?.Entity?.GetComponent(225);
+        return !i || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => i.HasTag(t))
     }
     K2_PostChangeProperty(t)
     {

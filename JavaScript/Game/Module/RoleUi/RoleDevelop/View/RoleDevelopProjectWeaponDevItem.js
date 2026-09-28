@@ -43,7 +43,7 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e.GetItemId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
         this.Bqe = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem;
-        this.SSy = () => !1;
+        this.wdS = () => !1;
         this.jVp = () =>
         {
             var e, t;
@@ -76,7 +76,7 @@ this.y8i]]
         this.HVp = new SmallItemGrid_1.SmallItemGrid;
         this.HVp.Initialize(this.GetItem(4).GetOwner());
         this.HVp.BindOnExtendToggleClicked(this.jVp);
-        this.HVp.BindOnCanExecuteChange(this.SSy)
+        this.HVp.BindOnCanExecuteChange(this.wdS)
     }
     async Oa1()
     {

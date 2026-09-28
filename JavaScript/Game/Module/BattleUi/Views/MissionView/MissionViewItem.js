@@ -285,7 +285,7 @@ class ShortcutKeyController
                 s = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!s)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 109, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 110, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -296,7 +296,7 @@ class ShortcutKeyController
                     i = s.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 109, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 110, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     s = i.GetKeyIconPath();

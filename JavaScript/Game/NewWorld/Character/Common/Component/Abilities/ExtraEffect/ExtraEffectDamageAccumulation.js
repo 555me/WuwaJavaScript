@@ -94,7 +94,7 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect
             {
                 let t = 0;
                 var e;
-                (t = this.ine ? (e = this.lXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; this.OwnerEntity.GetComponent(187)?.GetBaseValue(this.ine) * e) : this.lXo) < this.rXo && this.mXo();
+                (t = this.ine ? (e = this.lXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND; this.OwnerEntity.GetComponent(190)?.GetBaseValue(this.ine) * e) : this.lXo) < this.rXo && this.mXo();
                 break
             }
             default:
@@ -118,7 +118,7 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect
         var t = this.OwnerBuffComponent.GetBuffByHandle(this.ActiveHandleId);
         if (t?.IsValid())
         {
-            var e = this.OwnerBuffComponent.GetEntity()?.CheckGetComponent(227);
+            var e = this.OwnerBuffComponent.GetEntity()?.CheckGetComponent(230);
             for (const s of this.aXo) e.AddIterativeBuff(s, t, void 0, !0, `因为其它buff额外效果而移除（前置buff Id=${this.BuffId};
  handle=${this.ActiveHandleId}）`)
         }

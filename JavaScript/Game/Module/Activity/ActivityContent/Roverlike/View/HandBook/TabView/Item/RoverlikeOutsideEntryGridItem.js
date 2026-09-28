@@ -39,7 +39,7 @@ class RoverlikeOutsideEntryGridItem extends MediumItemGrid_1.MediumItemGrid
             IsLockVisible: i,
             IsDisable: i
         };
-        i = (this.qHv(i, e); this.Apply(i); this.IsGridSelected?.(e; this.GridIndex) ?? !1);
+        i = (this.Vsy(i, e); this.Apply(i); this.IsGridSelected?.(e; this.GridIndex) ?? !1);
         this.SetToggleStateInternal(i)
     }
     Clear()
@@ -51,19 +51,19 @@ class RoverlikeOutsideEntryGridItem extends MediumItemGrid_1.MediumItemGrid
         e = e ? 1 : 0;
         this.GetItemGridExtendToggle().SetToggleState(e, !1)
     }
-    qHv(e, i)
+    Vsy(e, i)
     {
         switch (i.Type)
         {
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainBless:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainBless:
                 var t = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(i.ConfigId);
                 t && (r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(t.Quality)) && (e.SpriteIconPath = t.Icon; e.BottomTextId = t.Name; e.QualityIcon = r.ItemGridSprite);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance:
                 t = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoleEnhanceConfig(i.ConfigId);
                 t && (e.SpriteIconPath = t.Icon; e.BottomTextId = t.Name; e.IsQualityHidden = !0);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem:
                 var r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(i.ConfigId);
                 r && (t = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(r.Quality)) && (e.BottomTextId = r.Name; e.IconPath = r.Icon; e.QualityIcon = t.ItemGridSprite)
         }

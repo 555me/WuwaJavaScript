@@ -13,8 +13,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 FilterSortEntrance_1 = require("../../Common/FilterSort/FilterSortEntrance");
 TabComponent_1 = require("../../Common/TabComponent/TabComponent");
-EditFormationController_1 = require("../../EditFormation/EditFormationController");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationController_1 = require("../../Formation/Controller/FormationController");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 ShipTowerRoleGrid_1 = require("./ShipTowerRoleGrid");
@@ -79,7 +79,7 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
             r = e.Data;
             e = 1 === e.State;
             if (e)
-                for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+                for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
                 {
                     const o = this.e7_.GetRoleIndexInAllTeam(e);
                     if (!i.has(o))
@@ -105,7 +105,7 @@ this.Ns_.Id])
         };
         this.bZc = () =>
         {
-            EditFormationController_1.EditFormationController.OpenEditFormationView(!1)
+            FormationController_1.FormationController.OpenFormationView(!1)
         }
     }
     async Init(e, i)
@@ -193,7 +193,7 @@ this.bZc]]
     }
     t7_()
     {
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var i = this.e7_.GetRoleIndexInAllTeam(e);
             if (!ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.has(i)) return !1

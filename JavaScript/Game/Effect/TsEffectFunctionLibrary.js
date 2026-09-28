@@ -13,13 +13,13 @@ class TsEffectFunctionLibrary extends UE.BlueprintFunctionLibrary
 {
     Constructor()
     {}
-    static SpawnEffect(e, t, f, c, n, a; o = !1)
+    static SpawnEffect(e, t, f, c, n, o; a = !1)
     {
         if (t?.IsValid())
             if (n)
             {
                 var i;
-                if (!(n.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return i = `[蓝图:${t.GetName()}] ` + n, EffectSystem_1.EffectSystem.SpawnEffect(e, c, f, i, new EffectContext_1.EffectContext(void 0, t, o)) ?? 0;
+                if (!(n.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return i = `[蓝图:${t.GetName()}] ` + n, EffectSystem_1.EffectSystem.SpawnEffect(e, c, f, i, new EffectContext_1.EffectContext(void 0, t, a)) ?? 0;
                 Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.SpawnEffectWithActor的Reason字符串长度必须大于等于限制字符数量", ["蓝图对象";
 t.GetName()], ["Reason", n], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT])
             }
@@ -27,13 +27,31 @@ t.GetName()], ["Reason", n], ["限制的字符数量", EffectSystem_1.EFFECT_REA
 t.GetName()], ["Reason", n]);
         else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "TsEffectFunctionLibrary.SpawnEffect失败，因为CallObject无效", ["Path", f], ["Reason", n])
     }
+    static SpawnEffectAttachToBone(e, t, f, c, n, o, a, i; s = !1)
+    {
+        if (f?.IsValid())
+            if (!f.DoesSocketExist(c) && f.GetBoneIndex(c) < 0) Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 106, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为SocketName无效", ["Path", n], ["SocketName", c], ["Reason", a]);
+            else if (t?.IsValid())
+            if (a)
+            {
+                var r;
+                if (!(a.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return r = `[蓝图:${t.GetName()}] ` + a;
+                e = EffectSystem_1.EffectSystem.SpawnEffect(e, o, n, r, new EffectContext_1.EffectContext(void 0, t, s), 3), EffectSystem_1.EffectSystem.IsValid(e) ? (EffectSystem_1.EffectSystem.GetEffectActor(e).K2_AttachToComponent(f, c, 0, 0, 0, !1), e ?? 0) : 0;
+                Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 106, "TsEffectFunctionLibrary.SpawnEffectAttachToBone的Reason字符串长度必须大于等于限制字符数量", ["蓝图对象";
+t.GetName()], ["Reason", a], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT])
+            }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 106, "TsEffectFunctionLibrary.SpawnEffectAttachToBone的Reason不能使用undefined", ["蓝图对象";
+t.GetName()], ["Reason", a]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 106, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为CallObject无效", ["Path", n], ["Reason", a]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 106, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为SkeletalMeshComponent无效", ["Path", n], ["Reason", a])
+    }
     static SpawnEffectUI(e, t, f, c, n)
     {
         if (t?.IsValid())
             if (n)
             {
-                var a;
-                if (!(n.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return a = `[蓝图:${t.GetName()}] ` + n, EffectSystem_1.EffectSystem.SpawnEffect(e, c, f, a, new EffectContext_1.EffectContext(void 0, t), 1) ?? 0;
+                var o;
+                if (!(n.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return o = `[蓝图:${t.GetName()}] ` + n, EffectSystem_1.EffectSystem.SpawnEffect(e, c, f, o, new EffectContext_1.EffectContext(void 0, t), 1) ?? 0;
                 Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.SpawnEffectUI的Reason字符串长度必须大于等于限制字符数量", ["蓝图对象";
 t.GetName()], ["Reason", n], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT])
             }
@@ -41,15 +59,15 @@ t.GetName()], ["Reason", n], ["限制的字符数量", EffectSystem_1.EFFECT_REA
 t.GetName()], ["Reason", n]);
         else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "TsEffectFunctionLibrary.SpawnEffectUI失败，因为CallObject无效", ["Path", f], ["Reason", n])
     }
-    static SpawnEffectWithActor(e, t, f, c, n, a, o; i = !1)
+    static SpawnEffectWithActor(e, t, f, c, n, o, a; i = !1)
     {
-        var r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(e);
-        if (2 === r || 4 === r)
+        var s = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(e);
+        if (2 === s || 4 === s)
             if (f?.IsValid())
                 if (t?.IsValid())
                     if (n)
                     {
-                        if (!(n.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return r = `[蓝图:${t.GetName()}] ` + n, EffectSystem_1.EffectSystem.SpawnEffectWithActor(e, f, c, r, !0, new EffectContext_1.EffectContext(void 0, t, i), !1, o.valueOf());
+                        if (!(n.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT)) return s = `[蓝图:${t.GetName()}] ` + n, EffectSystem_1.EffectSystem.SpawnEffectWithActor(e, f, c, s, !0, new EffectContext_1.EffectContext(void 0, t, i), !1, a.valueOf());
                         Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.SpawnEffectWithActor的Reason字符串长度必须大于等于限制字符数量", ["蓝图对象";
 t.GetName()], ["Reason", n], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT])
                     }
@@ -70,10 +88,18 @@ f.GetName()], ["Reason", n]);
     }
     static StopEffect(e, t, f, c, n)
     {
-        var a;
+        var o;
         return t?.IsValid() ? f ? f.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.StopEffect的Reason字符串长度必须大于等于限制字符数量", ["蓝图对象";
-t.GetName()], ["Reason", f], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT]), !1) : e ? (a = `[蓝图:${t.GetName()}] ` + f, EffectSystem_1.EffectSystem.StopEffectById(e, a, c)) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "特效句柄无效", ["CallObject";
+t.GetName()], ["Reason", f], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT]), !1) : e ? (o = `[蓝图:${t.GetName()}] ` + f, EffectSystem_1.EffectSystem.StopEffectById(e, o, c)) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "特效句柄无效", ["CallObject";
 t.GetName()], ["Reason", f], ["Handle", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.StopEffect的Reason不能使用undefined", ["蓝图对象";
+t.GetName()], ["Reason", f], ["Handle", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "CallObject无效", ["Reason", f], ["Handle", e]), !1)
+    }
+    static StopAndDestroyEffect(e, t, f, c)
+    {
+        var n;
+        return t?.IsValid() ? f ? f.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.StopAndDestroyEffect的Reason字符串长度必须大于等于限制字符数量", ["蓝图对象";
+t.GetName()], ["Reason", f], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT]), !1) : e ? (n = `[蓝图:${t.GetName()}] ` + f, EffectSystem_1.EffectSystem.StopEffectById(e, n, c, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "特效句柄无效", ["CallObject";
+t.GetName()], ["Reason", f], ["Handle", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.StopAndDestroyEffect的Reason不能使用undefined", ["蓝图对象";
 t.GetName()], ["Reason", f], ["Handle", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "CallObject无效", ["Reason", f], ["Handle", e]), !1)
     }
     static PlayEffect(e, t, f)
@@ -83,72 +109,72 @@ t.GetName()], ["Reason", f], ["限制的字符数量", EffectSystem_1.EFFECT_REA
 t.GetName()], ["Reason", f], ["Handle", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TsEffectFunctionLibrary.PlayEffect的Reason不能使用undefined", ["蓝图对象";
 t.GetName()], ["Reason", f], ["Handle", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "CallObject无效", ["Reason", f], ["Handle", e]), !1)
     }
-    static SetEffectParameterNiagara(e, t, f, c, n, a)
+    static SetEffectParameterNiagara(e, t, f, c, n, o)
     {
         if (e)
         {
-            var o = new EffectParameterNiagara_1.EffectParameterNiagara;
+            var a = new EffectParameterNiagara_1.EffectParameterNiagara;
             if (t)
             {
                 var i = (0, puerts_1.$unref)(t);
-                r = i.Num();
-                if (0 < r)
+                s = i.Num();
+                if (0 < s)
                 {
-                    o.UserParameterFloat = [];
-                    for (let e = 0; e < r;
-                        ++e) o.UserParameterFloat.push([i.Get(e).Name;
+                    a.UserParameterFloat = [];
+                    for (let e = 0; e < s;
+                        ++e) a.UserParameterFloat.push([i.Get(e).Name;
 i.Get(e).Value])
                 }
             }
             if (f)
             {
-                var s = (0, puerts_1.$unref)(f);
-                E = s.Num();
+                var r = (0, puerts_1.$unref)(f);
+                E = r.Num();
                 if (0 < E)
                 {
-                    o.UserParameterColor = [];
+                    a.UserParameterColor = [];
                     for (let e = 0; e < E;
-                        ++e) o.UserParameterColor.push([s.Get(e).Name;
-s.Get(e).Value])
+                        ++e) a.UserParameterColor.push([r.Get(e).Name;
+r.Get(e).Value])
                 }
             }
             if (c)
             {
                 var _ = (0, puerts_1.$unref)(c);
-                y = _.Num();
-                if (0 < y)
+                L = _.Num();
+                if (0 < L)
                 {
-                    o.UserParameterVector = [];
-                    for (let e = 0; e < y;
-                        ++e) o.UserParameterVector.push([_.Get(e).Name;
+                    a.UserParameterVector = [];
+                    for (let e = 0; e < L;
+                        ++e) a.UserParameterVector.push([_.Get(e).Name;
 _.Get(e).Value])
                 }
             }
             if (n)
             {
-                var L = (0, puerts_1.$unref)(n);
-                S = L.Num();
+                var y = (0, puerts_1.$unref)(n);
+                S = y.Num();
                 if (0 < S)
                 {
-                    o.MaterialParameterFloat = [];
+                    a.MaterialParameterFloat = [];
                     for (let e = 0; e < S;
-                        ++e) o.MaterialParameterFloat.push([L.Get(e).Name;
-L.Get(e).Value])
+                        ++e) a.MaterialParameterFloat.push([y.Get(e).Name;
+y.Get(e).Value])
                 }
             }
-            if (a)
+            if (o)
             {
-                var g = (0, puerts_1.$unref)(a);
+                var g = (0, puerts_1.$unref)(o);
                 l = g.Num();
                 if (0 < l)
                 {
-                    o.MaterialParameterColor = [];
+                    a.MaterialParameterColor = [];
                     for (let e = 0; e < l;
-                        ++e) o.MaterialParameterColor.push([g.Get(e).Name;
+                        ++e) a.MaterialParameterColor.push([g.Get(e).Name;
 g.Get(e).Value])
                 }
             }
-            EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, o)
+            EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, a)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "特效句柄无效")
     }
@@ -172,13 +198,13 @@ g.Get(e).Value])
                 return
         }
     }
-    static AttachEffectActorToActor(e, t, f, c, n, a, o)
+    static AttachEffectActorToActor(e, t, f, c, n, o, a)
     {
-        EffectSystem_1.EffectSystem.IsValid(e) && t && EffectSystem_1.EffectSystem.GetEffectActor(e).K2_AttachToActor(t, f, c, n, a, o)
+        EffectSystem_1.EffectSystem.IsValid(e) && t && EffectSystem_1.EffectSystem.GetEffectActor(e).K2_AttachToActor(t, f, c, n, o, a)
     }
-    static AttachEffectActorToComponent(e, t, f, c, n, a, o)
+    static AttachEffectActorToComponent(e, t, f, c, n, o, a)
     {
-        EffectSystem_1.EffectSystem.IsValid(e) && t && EffectSystem_1.EffectSystem.GetEffectActor(e).K2_AttachToComponent(t, f, c, n, a, o)
+        EffectSystem_1.EffectSystem.IsValid(e) && t && EffectSystem_1.EffectSystem.GetEffectActor(e).K2_AttachToComponent(t, f, c, n, o, a)
     }
     static SetEffectActorRelativeLocation(e, t, f, c)
     {

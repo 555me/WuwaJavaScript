@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.LoadingController = exports.LevelUpController = exports.LevelPlayController = exports.LevelLoadingController = exports.LanguageController = exports.KuroPerformanceController = exports.JoinTeamController = exports.ItemRewardController = exports.ItemHintController = exports.ItemExchangeController = exports.ItemDeliverController = exports.SpecialItemController = exports.ItemController = exports.InventoryGiftController = exports.InventoryController = exports.InteractionController = exports.InstanceDungeonGuideController = exports.InstanceDungeonEntranceController = exports.InstanceDungeonController = exports.ExchangeRewardController = exports.InfoDisplayController = exports.InfluenceReputationController = exports.HudUnitController = exports.HideActorController = exports.HelpController = exports.HandBookController = exports.GuideController = exports.GenericPromptController = exports.GeneralLogicTreeController = exports.GamePingController = exports.GamepadController = exports.GachaController = exports.FunctionController = exports.FullScreenEffectController = exports.FriendController = exports.FragmentMemoryController = exports.FastJsObjectController = exports.ExploreProgressController = exports.ExploreLevelController = exports.ErrorCodeController = exports.EditFormationController = exports.EditBattleTeamController = exports.DeadReviveController = exports.DamageUiController = exports.DailyActivityController = exports.CursorController = exports.CookController = exports.ControlScreenController = exports.ConfirmBoxController = exports.CommonInputViewController = void 0;
-exports.PayShopController = exports.PayGiftController = exports.MonthCardController = exports.BattlePassController = exports.PayItemController = exports.OnlineController = exports.MoveTriggerController = exports.MotionController = exports.MingSuController = exports.MenuController = exports.MarqueeController = exports.MapExploreToolController = exports.MapController = exports.ForgingController = exports.ComposeController = exports.MailController = exports.LordGymController = exports.LogReportController = exports.LoginServerController = exports.LoginController = void 0;
+exports.LoginServerController = exports.LoginController = exports.LoadingController = exports.LevelUpController = exports.LevelPlayController = exports.LevelLoadingController = exports.LanguageController = exports.KuroPerformanceController = exports.JoinTeamController = exports.ItemRewardController = exports.ItemHintController = exports.ItemExchangeController = exports.ItemDeliverController = exports.SpecialItemController = exports.ItemController = exports.InventoryGiftController = exports.InventoryController = exports.InteractionController = exports.InstanceDungeonGuideController = exports.InstanceDungeonEntranceController = exports.InstanceDungeonController = exports.ExchangeRewardController = exports.InfoDisplayController = exports.InfluenceReputationController = exports.HudUnitController = exports.HideActorController = exports.HelpController = exports.HandBookController = exports.GuideController = exports.GenericPromptController = exports.GeneralLogicTreeController = exports.GamePingController = exports.GamepadController = exports.GachaController = exports.FunctionController = exports.FullScreenEffectController = exports.FriendController = exports.FragmentMemoryController = exports.FastJsObjectController = exports.ExploreProgressController = exports.ExploreLevelController = exports.ErrorCodeController = exports.DeadReviveController = exports.DamageUiController = exports.DailyActivityController = exports.CursorController = exports.CookController = exports.ControlScreenController = exports.ConfirmBoxController = exports.CommonInputViewController = void 0;
+exports.PayShopController = exports.PayGiftController = exports.MonthCardController = exports.BattlePassController = exports.PayItemController = exports.OnlineController = exports.MoveTriggerController = exports.MotionController = exports.MingSuController = exports.MenuController = exports.MarqueeController = exports.MapExploreToolController = exports.MapController = exports.ForgingController = exports.ComposeController = exports.MailController = exports.LordGymController = exports.LogReportController = void 0;
 var CommonInputViewController_1 = require("../Module/Common/InputView/Controller/CommonInputViewController");
 ConfirmBoxController_1 = (Object.defineProperty(exports, "CommonInputViewController",
 {
@@ -62,28 +62,12 @@ DeadReviveController_1 = (Object.defineProperty(exports, "DamageUiController",
         return DamageUiController_1.DamageUiController
     }
 }), require("../Module/DeadRevive/DeadReviveController"));
-EditBattleTeamController_1 = (Object.defineProperty(exports, "DeadReviveController",
+ErrorCodeController_1 = (Object.defineProperty(exports, "DeadReviveController",
 {
     enumerable: !0,
     get: function ()
     {
         return DeadReviveController_1.DeadReviveController
-    }
-}), require("../Module/EditBattleTeam/EditBattleTeamController"));
-EditFormationController_1 = (Object.defineProperty(exports, "EditBattleTeamController",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return EditBattleTeamController_1.EditBattleTeamController
-    }
-}), require("../Module/EditFormation/EditFormationController"));
-ErrorCodeController_1 = (Object.defineProperty(exports, "EditFormationController",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return EditFormationController_1.EditFormationController
     }
 }), require("../Module/ErrorCode/ErrorCodeController"));
 ExploreLevelController_1 = (Object.defineProperty(exports, "ErrorCodeController",

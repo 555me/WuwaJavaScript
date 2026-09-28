@@ -55,10 +55,10 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
         this.q_g = void 0;
         this.DetectedTargetLegalOnceFlag = !0;
         this.CCg = new Set;
-        this.NSy = void 0;
+        this.EvS = void 0;
         this.tvg = 0;
         this.j8 = 0;
-        this.kZ0 = new MotorcyclePlatformRotationDriver_1.MotorcyclePlatformRotationDriver;
+        this.civ = new MotorcyclePlatformRotationDriver_1.MotorcyclePlatformRotationDriver;
         this.pDg = void 0;
         this.PullingTargetEntityId = void 0;
         this.SimulatePullingTarget = void 0;
@@ -75,7 +75,7 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
         this.NEf = e =>
         {
             if (this.ActorComponent?.IsAutonomousProxy && MotorcycleHookDetectRestriction_1.motorcycleHookSkillIds.has(e))
-                if (e === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT && (this.NSy = void 0); this.FocusTarget?.Valid)
+                if (e === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT && (this.EvS = void 0); this.FocusTarget?.Valid)
                 {
                     this.IsHookEndByInterrupt = !1;
                     this.SimulateInteractingTarget = void 0;
@@ -96,17 +96,17 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
                         Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 80, "(摩托车)探索组件请求服务器返回错误码", ["EntityConfigId", i.EntityConfigId])
                     }, t?.Name);
                     this.CCg.add(e);
-                    this.GZ0(e)
+                    this.miv(e)
                 }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", e])
         };
         this.BJe = (e, t, i) =>
         {
-            t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && i && ((i = this.InteractingTarget)?.Valid ? (this.kZ0.Begin(this, i); this.CCg.add(t); this.GZ0(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 101, "摩托弹射钩锁进入平台 idle 时,关联的钩锁目标失效或未缓存", ["SkillId", t], ["hasInteractingTarget", !!this.InteractingTarget], ["interactingTargetValid", !!this.InteractingTarget?.Valid]))
+            t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && i && ((i = this.InteractingTarget)?.Valid ? (this.civ.Begin(this, i); this.CCg.add(t); this.miv(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 102, "摩托弹射钩锁进入平台 idle 时,关联的钩锁目标失效或未缓存", ["SkillId", t], ["hasInteractingTarget", !!this.InteractingTarget], ["interactingTargetValid", !!this.InteractingTarget?.Valid]))
         };
-        this.VSy = (e, t) =>
+        this.IvS = (e, t) =>
         {
-            t === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT && (this.NSy = e, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 101, "(摩托车)弹射技能即将被新技能打断", ["NewSkillId", e], ["InterruptedSkillId", t])
+            t === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT && (this.EvS = e, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 102, "(摩托车)弹射技能即将被新技能打断", ["NewSkillId", e], ["InterruptedSkillId", t])
         };
         this.bJe = (e, t) =>
         {
@@ -116,7 +116,7 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
                 {
                     if (!this.PullingTarget) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", t]))
                 }
-                else if (t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE) this.InteractingTarget || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 101, "摩托脱离弹射钩锁平台时，关联探索组件当前目标为空, 请检查技能Id配置", ["SkillId", t]);
+                else if (t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE) this.InteractingTarget || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 102, "摩托脱离弹射钩锁平台时，关联探索组件当前目标为空, 请检查技能Id配置", ["SkillId", t]);
                 else if (!this.InteractingTarget) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", t]));
                 this.Rug(t, "OnSkillEnd")
             }
@@ -131,10 +131,10 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)探索组件当前交互目标实体被移除");
                 this.InteractingTarget = void 0;
-                this.kZ0.End();
+                this.civ.End();
                 this.IsHookEndByInterrupt = !0;
                 for (const i of this.CCg) i !== InputDefine_1.SKILL_ID_MOTORCYCLE_PULL_COLLECTION && (this.SkillComponent?.EndSkill(i, "(摩托车)探索组件当前交互目标实体被移除"), Log_1.Log.CheckError()) && Log_1.Log.Error("Vehicle", 80, "(摩托车)探索组件当前交互目标点在技能释放过程中被删除，请检查配置", ["EntityConfigId", t.Entity.GetComponent(0)?.GetPbDataId()], ["SkillId", i]);
-                this.OZ0(0)
+                this.fiv(0)
             }
         };
         this.ntg = e =>
@@ -160,7 +160,7 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
     }
     static get Dependencies()
     {
-        return [...super.Dependencies, 251]
+        return [...super.Dependencies, 254]
     }
     OnInitData()
     {
@@ -178,7 +178,7 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
         this.LogKey = "(摩托车)探索组件";
         this.rtg.InitForMotorcycle(this);
         this.q_g = ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(3), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.IVf);
-        this.VehiclePerformComponent = this.Entity.GetComponent(251);
+        this.VehiclePerformComponent = this.Entity.GetComponent(254);
         this.VehiclePerformComponent.Driver && this.VehiclePerformComponent.Driver === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity && this.OnExploreComponentEnable("(摩托车)探索组件OnStart时驾驶位为主控角色"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.NEf), !0
     }
     OnEnd()
@@ -191,18 +191,18 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
     }
     OnExploreComponentEnable(e)
     {
-        return !!super.OnExploreComponentEnable(e) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget; this.VSy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.q_g?.ChangeRouletteActivateStatus(!0), !0)
+        return !!super.OnExploreComponentEnable(e) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget; this.IvS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.q_g?.ChangeRouletteActivateStatus(!0), !0)
     }
     OnExploreComponentDisable(e)
     {
-        return !!super.OnExploreComponentDisable(e) && (this.stg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget; this.VSy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.NSy = void 0; this.q_g?.ChangeRouletteActivateStatus(!1); this.kZ0.End(), !0)
+        return !!super.OnExploreComponentDisable(e) && (this.stg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget; this.IvS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.EvS = void 0; this.q_g?.ChangeRouletteActivateStatus(!1); this.civ.End(), !0)
     }
     OnExploreComponentTick(e)
     {
         this.oZg();
         this.atg();
         this.IsLockingTarget && !this.FocusTarget?.Valid && this.CancelLockTarget("FocusTarget is Invalid", !0);
-        this.kZ0.Tick(e)
+        this.civ.Tick(e)
     }
     CheckAllowLevelEventHighlightSkill()
     {
@@ -221,7 +221,7 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
         if (0 === e)
         {
             if (!this.FocusTargetLegal || !this.FocusTarget) return 0;
-            if (!this.IsLockingTarget && (ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.IsDisabled() || this.RXv())) return 0;
+            if (!this.IsLockingTarget && (ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.IsDisabled() || this.T0y())) return 0;
             switch (this.FocusTarget?.GetHookInteractConfig()?.Type)
             {
                 case "MotorPullInteract":
@@ -294,7 +294,7 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
         s.r6n = e;
         s.F4n = t, i && (s.lnf = i);
         const n = this.PullingTarget;
-        Net_1.Net.Call(29647, s; e =>
+        Net_1.Net.Call(17206, s; e =>
         {
             e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 80, "RequestBatchCollect失败", ["Q4n", e.Q4n]); n === this.PullingTarget && (this.PullingTarget = void 0), o?.())
         })
@@ -313,14 +313,14 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
     {
         this.IsLockingTarget || (this.rtg.ClearDetectionData(); this.DetectedTargetLegalOnceFlag = !0; this.SetFocusTarget(void 0); this.CurrentIconTagId = void 0; this.CurrentIconHighlightTagId = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)探索组件清理已探测钩锁目标", ["Reason", e]))
     }
-    LXv(e)
+    R0y(e)
     {
         return ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.IsTypeDisabled(e)
     }
-    RXv()
+    T0y()
     {
         var e = this.FocusTarget?.GetHookInteractType();
-        return void 0 !== e && this.LXv(e)
+        return void 0 !== e && this.R0y(e)
     }
     oZg()
     {
@@ -330,7 +330,7 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
             let e = !1;
             if (!this.TagComponent?.HasAnyTag(this.DisableAutoDetectTags))
             {
-                var t = (FollowUtils_1.FollowUtils.GetPlayerFollowShooter(this.j8)?.Entity?.CheckGetComponent(240))?.FollowShooterConfig?.LockOnConfig.AutoDetectEnableTagContainer;
+                var t = (FollowUtils_1.FollowUtils.GetPlayerFollowShooter(this.j8)?.Entity?.CheckGetComponent(243))?.FollowShooterConfig?.LockOnConfig.AutoDetectEnableTagContainer;
                 if (!t || 0 === t.GameplayTags.Num()) return;
                 e = !!this.rtg.DetectEntityByRestrictTags(this.AutoDetectDistance, 511, t)
             }
@@ -351,11 +351,11 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
     {
         this.A5g && (EffectSystem_1.EffectSystem.StopEffectById(this.A5g, e, !0); this.A5g = void 0)
     }
-    GZ0(e)
+    miv(e)
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.Fm) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)探索组件添加RemoveEntity事件监听", ["SkillId", e]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.Fm))
     }
-    OZ0(e)
+    fiv(e)
     {
         0 < this.CCg.size || !EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.Fm) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)探索组件移除RemoveEntity事件监听", ["SkillId", e]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.Fm))
     }
@@ -372,17 +372,17 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
             {
                 if (t === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT)
                 {
-                    var o = this.Entity.GetComponent(340);
-                    o = this.NSy === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && o?.GetHasReachedTarget() && this.InteractingTarget?.Valid;
-                    if (this.NSy = void 0, o) return;
+                    var o = this.Entity.GetComponent(343);
+                    o = this.EvS === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && o?.GetHasReachedTarget() && this.InteractingTarget?.Valid;
+                    if (this.EvS = void 0, o) return;
                     e = this.InteractingTarget
                 }
-                else t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE ? (e = this.InteractingTarget; this.kZ0.End()) : e = this.InteractingTarget;
+                else t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE ? (e = this.InteractingTarget; this.civ.End()) : e = this.InteractingTarget;
                 this.InteractingTarget = void 0
             }
             e?.Valid && (e.ChangeHookPointState(0), (o = ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession) && o.Config.EntrySkillId === t ? this.IsHookEndByInterrupt ? (this.SendHookEndRequest(e, o.Config.Name); ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)复合探索技能被打断, 入口技能保底发送Exit并清除会话", ["SkillId", t], ["CompositeName", o.Config.Name])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)复合探索技能: 入口技能正常结束, 跳过SendHookEndRequest", ["SkillId", t], ["CompositeName", o.Config.Name]) : this.SendHookEndRequest(e));
             this.CancelLockTarget("DoSkillEnd", !1);
-            this.OZ0(t)
+            this.fiv(t)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 80, "(摩托车)探索组件技能重复触发结束处理函数", ["SkillId", t], ["Reason", i])
     }

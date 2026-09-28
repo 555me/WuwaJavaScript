@@ -20,7 +20,7 @@ class TsAnimNotifyChangeAcceleration extends TsAnimNotifyBase_1.default
     K2_Notify(e, s)
     {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity?.GetComponent(193)) && (e.AccelerationLerpTime = this.Time; e.AccelerationChangeMoveState = this.MoveState), !0
+        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity?.GetComponent(196)) && (e.AccelerationLerpTime = this.Time; e.AccelerationChangeMoveState = this.MoveState), !0
     }
     GetNotifyName()
     {

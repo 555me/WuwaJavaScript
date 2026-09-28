@@ -120,6 +120,9 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
             case 4:
                 e = t.Target?.Valid ? t.TargetActorComp : void 0;
                 break;
+            case 12:
+                e = this.dxy(t);
+                break;
             case 1:
                 e = BulletUtil_1.BulletUtil.GetCurrentRole(t);
                 break;
@@ -133,6 +136,11 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
         }
         return e
     }
+    dxy(t)
+    {
+        var e = t.Target?.Valid ? t.TargetActorComp : void 0;
+        return e?.Valid && (t.ParentBulletLastLocation.FromUeVector(e.ActorLocationProxy); t.HasParentBulletLastLocation = !0), e
+    }
     vu1(t)
     {
         var e = t.Target;
@@ -144,10 +152,28 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
     }
     QWo(t)
     {
-        var e, l, o, r, a;
-        i = t.MoveInfo;
-        _ = this.KWo(t);
-        _?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), i.FollowTargetBottom ? (r = (l = _.Entity.GetComponent(193)).ActorComp.ActorLocation; a = Math.min(i.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET); o = l.GetHeightAboveGround(a); e.Set(r.X, r.Y, r.Z - Math.min(a, o) - l.ActorComp.HalfHeight)) : (r = t.BulletDataMain?.Move.TrackTargetBone; a = BulletUtil_1.BulletUtil.GetTargetLocation(_, FNameUtil_1.FNameUtil.GetDynamicFName(r) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(a)), i.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, i.SpeedFollowTarget, i.LocationFollowTarget); t.SetActorLocation(i.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
+        var e = t.MoveInfo;
+        l = this.KWo(t);
+        if (!e.FollowTargetBottom || l?.Valid)
+        {
+            var o = BulletPool_1.BulletPool.CreateVector();
+            if (e.FollowTargetBottom)
+            {
+                var r = l.Entity.GetComponent(196);
+                a = r.ActorComp.ActorLocation;
+                i = Math.min(e.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET);
+                _ = r.GetHeightAboveGround(i);
+                o.Set(a.X, a.Y, a.Z - Math.min(i, _) - r.ActorComp.HalfHeight)
+            }
+            else
+            {
+                a = t.BulletDataMain?.Move.TrackTargetBone;
+                i = BulletUtil_1.BulletUtil.GetTargetLocation(l, FNameUtil_1.FNameUtil.GetDynamicFName(a) ?? FNameUtil_1.FNameUtil.EMPTY, t);
+                if (!i) return void BulletPool_1.BulletPool.RecycleVector(o);
+                o.FromUeVector(i)
+            }
+            e.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, o, e.SpeedFollowTarget, e.LocationFollowTarget); t.SetActorLocation(e.LocationFollowTarget)) : t.SetActorLocation(o), BulletPool_1.BulletPool.RecycleVector(o)
+        }
     }
     VWo(t)
     {
@@ -165,7 +191,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
             let t = void 0;
             if (1 < o)
             {
-                o = r?.Entity?.GetComponent(193);
+                o = r?.Entity?.GetComponent(196);
                 if (!o?.Valid) return;
                 var a = BulletPool_1.BulletPool.CreateVector();
                 i = BulletPool_1.BulletPool.CreateVector();
@@ -181,7 +207,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
                 o = e.BulletDataMain?.Move.TrackTargetBone;
                 t = BulletUtil_1.BulletUtil.GetTargetLocation(r, StringUtils_1.StringUtils.IsNothing(o) ? e.SkillBoneName : FNameUtil_1.FNameUtil.GetDynamicFName(o), e)
             }
-            t && (r?.Entity.GetComponent(222)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
+            t && (r?.Entity.GetComponent(225)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
         }
     }
     XWo(e, l)
@@ -337,7 +363,7 @@ t.GetActorLocation()]), BulletPool_1.BulletPool.RecycleVector(u);
             K8n: void 0,
             uVn: l,
             CVn: MathUtils_1.MathUtils.NumberToLong(o)
-        }, CombatMessage_1.CombatNet.Send(20730, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]); t.TargetIdLast = e))
+        }, CombatMessage_1.CombatNet.Send(21952, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]); t.TargetIdLast = e))
     }
 }(exports.BulletMoveSystem = BulletMoveSystem).gW = Stats_1.Stat.Create("BulletMoveTick");
 //# sourceMappingURL=BulletMoveSystem.js.map

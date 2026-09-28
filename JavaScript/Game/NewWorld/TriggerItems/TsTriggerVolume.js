@@ -145,7 +145,7 @@ class TsTriggerVolume extends UE.KuroEffectActor
     }
     HandleAreaEnter(e, t)
     {
-        e === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 7, "[AreaController.EnterOverlap_TstriggerVolume] 进入区域", ["LeaveArea";
+        e === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 7, "[AreaController.EnterOverlap_TstriggerVolume] 进入区域", ["EnterArea";
 this.AreaId]), AreaController_1.AreaController.EnterAreaRequest(ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId; this.AreaId, !0, "AreaController.EnterOverlap_TstriggerVolume"))
     }
     HandleAreaLeave(e, t)

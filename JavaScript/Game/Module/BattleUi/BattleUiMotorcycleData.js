@@ -29,9 +29,9 @@ class BattleUiMotorcycleData
         this.Vef = !0;
         this.AXe = !1;
         this.O7g = !1;
-        this.oX0 = !1;
+        this.AX0 = !1;
         this.IsPressJoyStick = !1;
-        this.Jxv = void 0;
+        this.j5v = void 0;
         this.MotorcycleEntityId = 0;
         this.NYg = 0;
         this.MotorcycleEntityHandle = void 0;
@@ -122,27 +122,27 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     }
     EnterVehicle(t)
     {
-        t.PassengerEntity?.Id === this.Jxv?.Id && this.Zxv()
+        t.PassengerEntity?.Id === this.j5v?.Id && this.$5v()
     }
     LeaveVehicle(t)
     {
-        this.IsDriving && this.Zxv()
+        this.IsDriving && this.$5v()
     }
     OnChangeRole(t, i)
     {
-        this.Jxv = t;
-        this.Zxv()
+        this.j5v = t;
+        this.$5v()
     }
-    Zxv()
+    $5v()
     {
         var t;
-        !this.Jxv?.Valid || !(t = this.Jxv.Entity.GetComponent(247)) || "Motorcycle" !== t.VehicleType || 0 === (t = t.VehicleEntity?.Id ?? 0) ? this.E6l() : this.M6l(t)
+        !this.j5v?.Valid || !(t = this.j5v.Entity.GetComponent(250)) || "Motorcycle" !== t.VehicleType || 0 === (t = t.VehicleEntity?.Id ?? 0) ? this.E6l() : this.M6l(t)
     }
     M6l(t)
     {
         if (this.MotorcycleEntityId !== t)
         {
-            if (this.E6l(); this.MotorcycleEntityId = t; this.MotorcycleEntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MotorcycleEntityId); this.MotorcycleEntityHandle?.Valid && (this.MotorcycleTagComponent = this.MotorcycleEntityHandle.Entity.GetComponent(222)); this.H6f = ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController?.CheckInMotorParkourDungeon() ?? !1; this.MotorcycleTagComponent)
+            if (this.E6l(); this.MotorcycleEntityId = t; this.MotorcycleEntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MotorcycleEntityId); this.MotorcycleEntityHandle?.Valid && (this.MotorcycleTagComponent = this.MotorcycleEntityHandle.Entity.GetComponent(225)); this.H6f = ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController?.CheckInMotorParkourDungeon() ?? !1; this.MotorcycleTagComponent)
             {
                 for (const i of nitrogenTagIds) this.mdt(this.MotorcycleTagComponent, i; this.$6f);
                 this.H6f && this.mdt(this.MotorcycleTagComponent, parkourTagId; this.Q6f);
@@ -217,11 +217,11 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     }
     SetIsRoundJoystickButtonLayout(t)
     {
-        this.oX0 !== t && (this.oX0 = t, ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndexOnJoystickChange(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged; this.O7g))
+        this.AX0 !== t && (this.AX0 = t, ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndexOnJoystickChange(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged; this.O7g))
     }
     GetIsRoundJoystickButtonLayout()
     {
-        return this.oX0
+        return this.AX0
     }
     get AutoAcceleratorSettingEnable()
     {
@@ -269,7 +269,7 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     OzC()
     {
         var t = this.MotorcycleEntityHandle;
-        t?.Valid && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf); t = t.Entity.GetComponent(271).MotorSubState; this.IsMotorSoaring = 5 === t)
+        t?.Valid && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf); t = t.Entity.GetComponent(274).MotorSubState; this.IsMotorSoaring = 5 === t)
     }
     FzC()
     {

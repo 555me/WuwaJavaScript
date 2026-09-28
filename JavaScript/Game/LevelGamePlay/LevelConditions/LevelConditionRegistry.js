@@ -104,8 +104,7 @@ this.ConditionGroupId])
         if (!this.hLe.delete(e)) return !1;
         if (0 < this.hLe.size) return !1;
         for (const t of this.aLe) t.Destroy();
-        this.aLe.delete(t);
-        return !0
+        return this.aLe.clear(), !0
     }
 }
 class LevelConditionRegistry
@@ -140,7 +139,7 @@ class LevelConditionRegistry
     {
         var t;
         i = e?.GetComponent(0);
-        i && (t = i.GetPbDataId(); this.cLe.has(t) ? e?.GetComponent(134)?.SetGuideRange(this.cLe.get(t)) : (t = i.GetPbEntityInitData()?.BlueprintType) && this.uLe.has(t) && e?.GetComponent(134)?.SetGuideRange(this.uLe.get(t)))
+        i && (t = i.GetPbDataId(); this.cLe.has(t) ? e?.GetComponent(136)?.SetGuideRange(this.cLe.get(t)) : (t = i.GetPbEntityInitData()?.BlueprintType) && this.uLe.has(t) && e?.GetComponent(136)?.SetGuideRange(this.uLe.get(t)))
     }
 }(exports.LevelConditionRegistry = LevelConditionRegistry)._Le = new Map;
 LevelConditionRegistry.uLe = new Map;

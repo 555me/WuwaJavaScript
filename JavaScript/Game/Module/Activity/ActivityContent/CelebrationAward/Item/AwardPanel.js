@@ -11,7 +11,7 @@ ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
-ActivityTimePointRewardController_1 = require("../../TimePointReward/ActivityTimePointRewardController");
+ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 AnniversaryCelebrationDefine_1 = require("../AnniversaryCelebrationDefine");
 AwardItem_1 = require("./AwardItem");
 REWARD_COUNT = 3;
@@ -25,7 +25,7 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase
         this.TWC = [];
         this.FVc = () =>
         {
-            1 === this.Pe.RewardState && ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.LOe; this.Pe.Id)
+            1 === this.Pe.RewardState && ActivityControllerHolder_1.ActivityControllerHolder.ActivityTimePointRewardController.GetRewardById(this.LOe; this.Pe.Id)
         };
         this.RWC = () =>
         {
@@ -79,8 +79,8 @@ this.FVc]]
     {
         var t = 0 === i.RewardState;
         r = 1 === i.RewardState;
-        n = 2 === i.RewardState;
-        r = (this.GetItem(10).SetUIActive(t); this.GetItem(11).SetUIActive(r); this.GetItem(12).SetUIActive(n); this.GetItem(13).SetUIActive(n); this.GetItem(14).SetUIActive(n); this.GetItem(8).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e); this.GetItem(6).SetUIActive(t); this.GetItem(4).SetUIActive(t), t && (n = i.RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(); this.w11(n), n <= 1) && (i.HasUnlock = !0), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i.Id));
+        o = 2 === i.RewardState;
+        r = (this.GetItem(10).SetUIActive(t); this.GetItem(11).SetUIActive(r); this.GetItem(12).SetUIActive(o); this.GetItem(13).SetUIActive(o); this.GetItem(14).SetUIActive(o); this.GetItem(8).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e); this.GetItem(6).SetUIActive(t); this.GetItem(4).SetUIActive(t), t && (o = i.RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(); this.w11(o), o <= 1) && (i.HasUnlock = !0), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i.Id));
         if (r)
         {
             for (let e = 0; e < REWARD_COUNT; e++) this.TWC[e].RefreshState(i);

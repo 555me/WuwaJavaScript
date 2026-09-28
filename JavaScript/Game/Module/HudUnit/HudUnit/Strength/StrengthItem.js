@@ -158,9 +158,8 @@ class StrengthItem extends StrengthItemBase_1.StrengthItemBase
     {
         this.RoleData && (this.ERl(); this.IRl(); this.Ani(); this.$Sc = this.RoleData.GameplayTagComponent?.HasTag(-69562997) ?? !1)
     }
-    OnEnableStrengthItem(t)
+    OnEnableByHighPriority(t)
     {
-        t ? (this.OnAddEvents(); this.xni(); this.wni(); this.Bni(); this.Ani(); this.qni(); this.Uuc(!0); this.Buc()) : this.OnRemoveEvents();
         this.Lri()
     }
     Tick(t)
@@ -444,7 +443,7 @@ class StrengthItem extends StrengthItemBase_1.StrengthItemBase
     }
     Lri()
     {
-        this.SetActive((this.xuc || this.Puc) && this.IsEnableStrengthItem)
+        this.SetActive((this.xuc || this.Puc) && this.EnableByHighPriority)
     }
     Uuc(t = !1)
     {

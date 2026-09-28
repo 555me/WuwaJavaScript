@@ -21,7 +21,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
         if (t && t instanceof BulletHitActorData_1.BulletHitActorData && t.Entity && t.Entity.GetComponent(0).IsSceneItem())
         {
             var e = t.Entity;
-            if (e?.GetComponent(171) && this.CheckCondition(e))
+            if (e?.GetComponent(174) && this.CheckCondition(e))
             {
                 var l = this.Bullet.GetBulletInfo();
                 r = l.Attacker;
@@ -48,7 +48,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
     CheckCondition(t)
     {
         var e = this.h7o;
-        l = t?.GetComponent(213);
+        l = t?.GetComponent(216);
         if (!l) return !1;
         var r = e.ExistTagsCondition.GameplayTags;
         i = r.Num();

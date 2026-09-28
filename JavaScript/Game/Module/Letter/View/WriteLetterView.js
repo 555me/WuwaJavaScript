@@ -20,10 +20,10 @@ class WriteLetterView extends UiViewBase_1.UiViewBase
         this.dp0 = void 0;
         this.Xxn = void 0;
         this.wB0 = !1;
-        this.RMv = !1;
-        this.LMv = !1;
-        this.gkv = !1;
-        this.ROv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
+        this.jwv = !1;
+        this.$wv = !1;
+        this.X8v = !1;
+        this.fWv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
         this.BTC = () =>
         {
             var t = new LetterOptionItem_1.LetterOptionItem;
@@ -42,21 +42,21 @@ class WriteLetterView extends UiViewBase_1.UiViewBase
         this.Y8d = () =>
         {
             this.dp0?.SkipToFinish();
-            this.k8v()
+            this.xry()
         };
-        this.fkv = () =>
+        this.Y8v = () =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] View.OnLastShowTalkFinished 被调用", ["AlreadyReached";
-this.gkv]);
-            this.gkv || (this.gkv = !0; this.Ibi(this.dp0?.GetCurrentTalkItem()))
+this.X8v]);
+            this.X8v || (this.X8v = !0; this.Ibi(this.dp0?.GetCurrentTalkItem()))
         };
         this.fFo = () =>
         {};
         this.gp0 = () =>
         {
-            this.LMv && this.k8v()
+            this.$wv && this.xry()
         };
-        this.wMv = () =>
+        this.Wwv = () =>
         {
             this.dp0?.Advance()
         }
@@ -68,24 +68,24 @@ this.gkv]);
 this.Y8d], [9;
 this.fFo], [10;
 this.gp0], [11;
-this.wMv]]
+this.Wwv]]
     }
     async OnBeforeStartAsync()
     {
-        this.ROv.Suppress();
+        this.fWv.Suppress();
         var t = this.GetLayoutBase(6);
         e = this.GetItem(7);
-        t = (t && e && (this.Xxn = new GenericLayout_1.GenericLayout(t; this.BTC; e.GetOwner())); this.GetItem(5)?.SetUIActive(!1); this.GetButton(9)?.RootUIComp.SetUIActive(!1); this.dp0 = new LetterPanel_1.LetterPanel, await this.dp0.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()); this.dp0.SetOnCurrentTalkChanged(this.mp0); this.dp0.SetOnLastShowTalkFinished(this.fkv); this.OpenParam);
+        t = (t && e && (this.Xxn = new GenericLayout_1.GenericLayout(t; this.BTC; e.GetOwner())); this.GetItem(5)?.SetUIActive(!1); this.GetButton(9)?.RootUIComp.SetUIActive(!1); this.dp0 = new LetterPanel_1.LetterPanel, await this.dp0.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()); this.dp0.SetOnCurrentTalkChanged(this.mp0); this.dp0.SetOnLastShowTalkFinished(this.Y8v); this.OpenParam);
         t ? (this._p0(t.LetterStyle); this.dp0.Initialize(t)) : (this._p0(0), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[WriteLetterView] OpenParam缺失"))
     }
     OnBeforeDestroy()
     {
         var t, e;
-        this.ROv.Restore(), !this.wB0 && (void 0 !== (e = (t = this.OpenParam)?.LetterId) && WriteLetterController_1.WriteLetterController.RequestWriteLetterSaveContent(e); e = t?.GameplayId) && (this.wB0 = !0, WriteLetterController_1.WriteLetterController.RequestWriteLetterComplete(e))
+        this.fWv.Restore(), !this.wB0 && (void 0 !== (e = (t = this.OpenParam)?.LetterId) && WriteLetterController_1.WriteLetterController.RequestWriteLetterSaveContent(e); e = t?.GameplayId) && (this.wB0 = !0, WriteLetterController_1.WriteLetterController.RequestWriteLetterComplete(e))
     }
-    async k8v()
+    async xry()
     {
-        await this.ROv.Restore();
+        await this.fWv.Restore();
         this.CloseMe()
     }
     _p0(t)
@@ -100,12 +100,12 @@ this.wMv]]
     {
         var t = t?.Options;
         e = 0 < (t?.length ?? 0) && !!this.Xxn;
-        (this.dp0?.IsAllShowTalkExhausted() ?? !1) && this.gkv ? (this.dp0?.SetNextButtonVisible(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!1); this.RMv || (this.RMv = !0; this.sFe())) : (this.dp0?.SetNextButtonVisible(!e); this.GetButton(11)?.RootUIComp.SetUIActive(!e)), t && 0 !== t.length && this.Xxn ? (this.GetItem(5)?.SetUIActive(!0); this.Xxn.RefreshByData(t.slice())) : this.GetItem(5)?.SetUIActive(!1)
+        (this.dp0?.IsAllShowTalkExhausted() ?? !1) && this.X8v ? (this.dp0?.SetNextButtonVisible(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!1); this.jwv || (this.jwv = !0; this.sFe())) : (this.dp0?.SetNextButtonVisible(!e); this.GetButton(11)?.RootUIComp.SetUIActive(!e)), t && 0 !== t.length && this.Xxn ? (this.GetItem(5)?.SetUIActive(!0); this.Xxn.RefreshByData(t.slice())) : this.GetItem(5)?.SetUIActive(!1)
     }
     async sFe()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] View.PlaySwitchSequence 开始"), await this.PlaySequenceAsync("Switch"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] View.PlaySwitchSequence 完成");
-        this.LMv = !0
+        this.$wv = !0
     }
 }
 exports.WriteLetterView = WriteLetterView;

@@ -14,12 +14,12 @@ class LevelEventMotorSoarInWindField extends LevelGeneralBase_1.LevelEventBase
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 6, "[MotorSoarInWindField]触发"), 5 !== i.Type) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "[MotorSoarInWindField]必须使用Trigger触发");
         else if (i.OtherEntityId)
         {
-            let e = EntitySystem_1.EntitySystem.GetComponent(i.OtherEntityId, 283);
+            let e = EntitySystem_1.EntitySystem.GetComponent(i.OtherEntityId, 286);
             if (!e)
             {
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "[MotorSoarInWindField]的触发者必须带有WindFieldComp", ["EntityId", i.OtherEntityId]);
-                var r = EntitySystem_1.EntitySystem.GetComponent(i.OtherEntityId, 247);
-                if (!(e = r?.VehicleEntity?.GetComponent(283))) return
+                var r = EntitySystem_1.EntitySystem.GetComponent(i.OtherEntityId, 250);
+                if (!(e = r?.VehicleEntity?.GetComponent(286))) return
             }
             var n = i.TriggerEntityId;
             r = EntitySystem_1.EntitySystem.GetComponent(n, 1);

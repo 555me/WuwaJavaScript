@@ -232,6 +232,26 @@ class InputActionBinding
         this.iEe && (this.iEe.length = 0);
         this.rEe && (this.rEe.length = 0), InputSettings_1.InputSettings.ClearActionMapping(this.ZMe)
     }
+    ResetKeyStateToConfigBaseline()
+    {
+        this.tEe.length = 0;
+        this.iEe.length = 0;
+        this.rEe.length = 0;
+        this.E_f.clear();
+        this.I_f.clear();
+        this.T_f.clear();
+        this.CurrentBindingType = this.Lo?.ExclusiveType ?? 0;
+        this.xWf = this.CurrentBindingType;
+        this.ResetVersionMapsFromConfig(), InputSettings_1.InputSettings.ClearActionMapping(this.ZMe)
+    }
+    ResetVersionMapsFromConfig()
+    {
+        if (this.S_f.clear(); this.M_f.clear(); this.Lo)
+        {
+            for (var [t, i] of this.Lo.KeyboardVersionMap) this.S_f.set(t, i);
+            for (var [e, s] of this.Lo.GamepadVersionMap) this.M_f.set(e, s)
+        }
+    }
     GetActionMappingConfig()
     {
         return this.Lo

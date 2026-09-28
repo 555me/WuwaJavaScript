@@ -115,7 +115,7 @@ this.EIe?.GetPbDataId()], ["State", s.State])
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId";
+        if (this.Hte = this.Entity.GetComponent(222), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
         if (!this.Hte.Owner) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
@@ -127,8 +127,8 @@ this.EIe?.GetPbDataId()]), !1;
             this.wMn.SetTickingMoveEnable(!1);
             this.H7u && this.wMn.SetKuroOnlyTickOutside(!0)
         }
-        return this.mBe = this.Entity.GetComponent(148);
-        this.mBe ? (this.Lie = this.Entity.GetComponent(213); this.Lie ? (this.B4u = this.Entity.GetComponent(335), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId";
+        return this.mBe = this.Entity.GetComponent(150);
+        this.mBe ? (this.Lie = this.Entity.GetComponent(216); this.Lie ? (this.B4u = this.Entity.GetComponent(338), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
@@ -257,6 +257,6 @@ this.EIe?.GetPbDataId()])
         }
     }
 };
-SceneItemRotatorComponent = SceneItemRotatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(182)], SceneItemRotatorComponent);
+SceneItemRotatorComponent = SceneItemRotatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(185)], SceneItemRotatorComponent);
 exports.SceneItemRotatorComponent = SceneItemRotatorComponent;
 //# sourceMappingURL=SceneItemRotatorComponent.js.map

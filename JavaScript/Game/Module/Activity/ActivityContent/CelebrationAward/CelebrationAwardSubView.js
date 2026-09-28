@@ -15,8 +15,8 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 SmallItemGrid_1 = require("../../../Common/SmallItemGrid/SmallItemGrid");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
-ActivityTimePointRewardController_1 = require("../TimePointReward/ActivityTimePointRewardController");
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class CelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
@@ -32,7 +32,7 @@ class CelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.L11 = () =>
         {
             var i = this.ActivityTimePointRewardData.GetRewardDataList();
-            1 === i[0].RewardState && ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, i[0].Id)
+            1 === i[0].RewardState && ActivityControllerHolder_1.ActivityControllerHolder.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, i[0].Id)
         };
         this.u6e = i =>
         {

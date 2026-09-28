@@ -25,11 +25,11 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(15605; this.NSv)
+        Net_1.Net.Register(26135; this.jLv)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(15605)
+        Net_1.Net.UnRegister(26135)
     }
     static OpenWriteLetter(e)
     {
@@ -50,7 +50,7 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
         a = WriteLetterById_1.configWriteLetterById.GetConfig(e);
         return a ? (o = a.GetFlowAt(0); i = a.GetFlowAt(1); r = a.GetFlowAt(2), o && i && r ? (o = this.bv0(o, i, r)) ? (i = {
             LetterId: e,
-            Items: this.ikv(o.FlowListName, o.FlowId, o.StateId),
+            Items: this.k8v(o.FlowListName, o.FlowId, o.StateId),
             LetterStyle: this.Pv0(a.Style)
         }, t ? UiManager_1.UiManager.OpenViewByPlot("LetterBackupDisplayView", i) : UiManager_1.UiManager.OpenView("LetterBackupDisplayView", i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7, "[WriteLetterController] 写信Flow解析失败", ["WriteLetterId", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7, "[WriteLetterController] 写信配置Flow为空", ["WriteLetterId", e]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7, "[WriteLetterController] 写信配置不存在", ["WriteLetterId", e]), !1)
     }
@@ -70,11 +70,11 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
             if (t && r && e)
             {
                 t = this.bv0(t, r, e);
-                if (t) return this.ikv(t.FlowListName, t.FlowId, t.StateId)
+                if (t) return this.k8v(t.FlowListName, t.FlowId, t.StateId)
             }
         }
     }
-    static ikv(e, t, r)
+    static k8v(e, t, r)
     {
         e = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e, t, r);
         if (!e) return [];
@@ -88,7 +88,7 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
     {
         var t = Protocol_1.Aki.Protocol.wJn.create();
         t.a5n = e;
-        t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_WriteLetter, Net_1.Net.Call(24544, t; e =>
+        t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_WriteLetter, Net_1.Net.Call(20564, t; e =>
         {})
     }
     static RecordWriteLetterContent(e, t)
@@ -100,7 +100,7 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
     {
         var e;
         r = ModelManager_1.ModelManager.WriteLetterModel;
-        r && r.HasLetterContent(t) && (r = r.GetLetterContentPb(t)) && ((e = Protocol_1.Aki.Protocol.Mp0.create()).Up0 = [r], Net_1.Net.Call(22081, e; e =>
+        r && r.HasLetterContent(t) && (r = r.GetLetterContentPb(t)) && ((e = Protocol_1.Aki.Protocol.Mp0.create()).Up0 = [r], Net_1.Net.Call(25919, e; e =>
         {
             e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 7, "[WriteLetterController] 保存信件内容失败", ["LetterId", t], ["ErrorId", e.BEs])
         }))
@@ -127,7 +127,7 @@ class WriteLetterController extends ControllerBase_1.ControllerBase
             LetterStyle: 0
         }
     }
-}(exports.WriteLetterController = WriteLetterController).NSv = e =>
+}(exports.WriteLetterController = WriteLetterController).jLv = e =>
 {
     ModelManager_1.ModelManager.WriteLetterModel?.SetLetterContentsFromProto(e.Up0)
 };

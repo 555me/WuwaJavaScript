@@ -42,10 +42,10 @@ class LevelConditionCheckPlayerEnterClientTriggerDir extends LevelGeneralBase_1.
                 o = 3;
                 break;
             case "DrivingVehicle":
-                var s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.CheckGetComponent(247);
+                var s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.CheckGetComponent(250);
                 if (!s || !s.VehicleEntity?.Valid) return !1;
                 i = s.VehicleEntity;
-                o = 252
+                o = 255
         }
         else i = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(r, t)?.Entity;
         if (!i?.Valid || !o) return !1;

@@ -10,7 +10,7 @@ class LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer extends LevelGen
 {
     CheckNew(e, t)
     {
-        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 320))) && e.CheckPlayerGravityDirectionAsSelf()
+        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 323))) && e.CheckPlayerGravityDirectionAsSelf()
     }
 }
 exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer = LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer;

@@ -26,7 +26,7 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
         this.sZp = void 0;
         this.aZp = 0;
         this.Cua = 0;
-        this.Zzv = void 0;
+        this.Evy = void 0;
         this.fqe = (t, e) =>
         {
             return new KurotatoTabItem_1.KurotatoTabItem
@@ -51,7 +51,7 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
         };
         this.lZp = () =>
         {
-            this.sZp && (this.aZp = 0 === this.aZp ? 1 : 0; this.eJv(); this.pqe(this.Cua))
+            this.sZp && (this.aZp = 0 === this.aZp ? 1 : 0; this.Ivy(); this.pqe(this.Cua))
         }
     }
     OnRegisterComponent()
@@ -62,7 +62,7 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
     {
         this.sZp = this.OpenParam;
         this.sZp && (this.aZp = this.sZp.DefaultIndex), await Promise.all([this.EdC();
-this.tJv()])
+this.Tvy()])
     }
     async EdC()
     {
@@ -86,20 +86,20 @@ this.tJv()])
         });
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), await this.Ivt.RefreshTabItemByLengthAsync(this.pua.length)
     }
-    async tJv()
+    async Tvy()
     {
-        this.Zzv = new ButtonItem_1.ButtonItem;
-        this.Zzv.SetFunction(this.lZp), await this.Zzv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.Evy = new ButtonItem_1.ButtonItem;
+        this.Evy.SetFunction(this.lZp), await this.Evy.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     OnBeforeShow()
     {
         var t = void 0 !== this.sZp && 1 < this.sZp.InstInfos.length;
-        this.Zzv?.SetActive(t), t && this.eJv();
+        this.Evy?.SetActive(t), t && this.Ivy();
         this.Ivt?.SelectToggleByIndex(0, !0)
     }
-    eJv()
+    Ivy()
     {
-        this.Zzv?.SetLocalTextNew(0 === this.aZp ? "Kurotato_Save_Old" : "Kurotato_Save_New")
+        this.Evy?.SetLocalTextNew(0 === this.aZp ? "Kurotato_Save_Old" : "Kurotato_Save_New")
     }
     hZp()
     {

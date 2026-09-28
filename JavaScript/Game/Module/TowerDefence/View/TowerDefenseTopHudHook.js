@@ -9,16 +9,16 @@ class TowerDefenseTopHudHook
 {
     constructor()
     {
-        this.xSv = [3, 2]
+        this.qLv = [3, 2]
     }
     async OnInitAsync(e)
     {
         await Promise.resolve();
-        this.BSv(!0)
+        this.OLv(!0)
     }
     OnShow()
     {
-        this.BSv(!0)
+        this.OLv(!0)
     }
     OnHide()
     {}
@@ -28,17 +28,17 @@ class TowerDefenseTopHudHook
     {}
     OnRefresh()
     {
-        this.BSv(!0)
+        this.OLv(!0)
     }
     OnReset()
     {
-        this.BSv(!1)
+        this.OLv(!1)
     }
-    BSv(e)
+    OLv(e)
     {
         var s = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData;
         if (s)
-            for (const o of this.xSv) s.SetChildVisible(8, o, !e)
+            for (const o of this.qLv) s.SetChildVisible(8, o, !e)
     }
 }
 exports.TowerDefenseTopHudHook = TowerDefenseTopHudHook;

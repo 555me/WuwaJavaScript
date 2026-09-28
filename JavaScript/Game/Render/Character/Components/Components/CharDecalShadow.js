@@ -48,7 +48,10 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase
     }
     Destroy()
     {
-        this.ohr?.K2_DestroyActor(), CharDecalShadow.hhr.delete(this)
+        this.ohr?.K2_DestroyActor(), CharDecalShadow.hhr.delete(this);
+        this.ohr = void 0;
+        this.rhr = void 0;
+        this.nhr = void 0
     }
     lhr()
     {
@@ -133,7 +136,7 @@ this.GetRenderingComponent()?.GetCachedOwnerName()]), (this.Grm = e) ? (this.Upd
     SetDecalShadowOpacity(e)
     {
         this.shr = e;
-        this.rhr && this.Frm && this.Grm && (e < MathUtils_1.MathUtils.KindaSmallNumber ? this.rhr.SetVisibility(!1) : (this.rhr.SetVisibility(!0); this.nhr.SetScalarParameterValue(materialParameterNameOpacity, e)))
+        this.rhr && this.rhr.IsValid() && this.Frm && this.Grm && (e < MathUtils_1.MathUtils.KindaSmallNumber ? this.rhr.SetVisibility(!1) : (this.rhr.SetVisibility(!0); this.nhr.SetScalarParameterValue(materialParameterNameOpacity, e)))
     }
     SetRealTimeShadowOpacity(e)
     {

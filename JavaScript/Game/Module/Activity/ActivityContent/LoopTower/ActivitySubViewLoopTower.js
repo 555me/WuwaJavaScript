@@ -18,6 +18,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 TowerController_1 = require("../../../TowerDetailUi/TowerController");
 TowerData_1 = require("../../../TowerDetailUi/TowerData");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -36,7 +37,10 @@ class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase
         this._fe = !0;
         this.ONe = () =>
         {
-            TowerController_1.TowerController.OpenTowerView()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                TowerController_1.TowerController.OpenTowerView()
+            })
         };
         this.Ita = () =>
         {

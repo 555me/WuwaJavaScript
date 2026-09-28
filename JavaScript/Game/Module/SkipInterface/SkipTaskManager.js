@@ -74,5 +74,5 @@ class SkipTaskManager
         this.IIo.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SkipInterface", 16, "[Clear] 清理所有跳转任务")
     }
 }(exports.SkipTaskManager = SkipTaskManager).IIo = new Map;
-SkipTaskManager.EIo = new Set(["RoleRootView", "RoleDevelopRootView", "CalabashRootView", "SkinBuyDetailView", "FlySkinBuyDetailView", "SkinRootView", "MotorcycleRootView", "Spring26AtmosphereLevelView", "FurnitureAreaSelectView", "CumulativeShopTaskView", "AdventureGuideView", "ActivityRecommendView", "RoleOrnamentShowView", "CommonActivityView", "GachaMainView"]);
+SkipTaskManager.EIo = new Set(["RoleRootView", "RoleDevelopRootView", "CalabashRootView", "SkinBuyDetailView", "FlySkinBuyDetailView", "SkinRootView", "MotorcycleRootView", "Spring26AtmosphereLevelView", "FurnitureAreaSelectView", "CumulativeShopTaskView", "AdventureGuideView", "ActivityRecommendView", "RoleOrnamentShowView", "CommonActivityView", "GachaMainView", "MoonChasingTaskView", "BuildingTipsInfoView"]);
 //# sourceMappingURL=SkipTaskManager.js.map

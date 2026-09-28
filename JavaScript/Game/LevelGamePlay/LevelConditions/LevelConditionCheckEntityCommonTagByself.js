@@ -44,7 +44,7 @@ class LevelConditionCheckEntityCommonTagBySelf extends LevelGeneralBase_1.LevelC
             o = t;
             t = EntitySystem_1.EntitySystem.Get(o.GetEntityId());
             if (!t) return !1;
-            var i = t.GetComponent(213);
+            var i = t.GetComponent(216);
             if (!i) return !1;
             for (const s of n.TagIds)
                 if (!i.HasTag(s)) return !1

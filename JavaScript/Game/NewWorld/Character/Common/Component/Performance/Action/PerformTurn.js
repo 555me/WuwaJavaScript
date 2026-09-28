@@ -9,6 +9,7 @@ AiContollerLibrary_1 = require("../../../../../../AI/Controller/AiContollerLibra
 EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 PerformActionBase_1 = require("./PerformActionBase");
+NpcTurnToLookAtUtils_1 = require("../../../../Npc/Logics/NpcTurnToLookAtUtils");
 TURN_MAX_TIME = 3e3;
 class PerformTurn extends PerformActionBase_1.PerformActionBase
 {
@@ -23,7 +24,8 @@ class PerformTurn extends PerformActionBase_1.PerformActionBase
         {
             this.Mj_ = void 0;
             var t = this.PerformComp.Entity.GetComponent(3);
-            this.Param.TargetLocation ? AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(t; this.Param.TargetLocation; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds) : this.Param.Direction && AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.Param.Direction; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds)
+            if (this.Param.TargetLocation) return 1 === NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.TurnToTargetOrLookAtForSmallAngle(this.PerformComp.Entity, t; this.Param.TargetLocation; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds; this.Param.UseLookAtForThisTurn; this.Param.SightTarget) ? void this.FinishExecute() : void this.NsS();
+            this.Param.Direction ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.Param.Direction; this.Param.TurnSpeed ?? 0; this.Param.ContainZ; this.Param.MinTurnTimeSeconds); this.NsS()) : this.FinishExecute()
         };
         this.Ij_ = () =>
         {
@@ -33,11 +35,11 @@ class PerformTurn extends PerformActionBase_1.PerformActionBase
     OnExecute()
     {
         var t;
-        this.PerformComp.Entity.GetComponent(3) ? ((t = this.PerformComp.Entity.GetComponent(49)).GetMontageManager(this.Group).IsMontagePlaying() ? (t.GetMontageManager(this.Group).StopMontage(
+        this.PerformComp.Entity.GetComponent(3) ? (t = this.PerformComp.Entity.GetComponent(49)).GetMontageManager(this.Group).IsMontagePlaying() ? (t.GetMontageManager(this.Group).StopMontage(
         {
             Method: 0,
             BlendOutTime: .5
-        }); this.Mj_ = TimerSystem_1.TimerSystem.Delay(this.Ej_, 250)) : this.Ej_(); this.Jh = this.PerformComp.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.Ij_); this.Sj_ = TimerSystem_1.TimerSystem.Delay(this.Ij_, TURN_MAX_TIME)) : this.FinishExecute()
+        }); this.Mj_ = TimerSystem_1.TimerSystem.Delay(this.Ej_, 250)) : this.Ej_() : this.FinishExecute()
     }
     OnReset()
     {
@@ -47,6 +49,11 @@ class PerformTurn extends PerformActionBase_1.PerformActionBase
         this.Jh = void 0;
         this.Mj_?.Remove();
         this.Mj_ = void 0
+    }
+    NsS()
+    {
+        this.Jh = this.PerformComp.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.Ij_);
+        this.Sj_ = TimerSystem_1.TimerSystem.Delay(this.Ij_, TURN_MAX_TIME)
     }
 }
 exports.PerformTurn = PerformTurn;

@@ -10,6 +10,7 @@ UE = require("ue");
 AudioController_1 = require("../../Core/Audio/AudioController");
 LanguageSystem_1 = require("../../Core/Common/LanguageSystem");
 EffectEnvironment_1 = require("../../Core/Effect/EffectEnvironment");
+HotFixManager_1 = require("../../Launcher/Ui/HotFix/HotFixManager");
 LocalStorage_1 = require("../Common/LocalStorage");
 LocalStorageDefine_1 = require("../Common/LocalStorageDefine");
 GlobalData_1 = require("../GlobalData");
@@ -42,6 +43,10 @@ GameSettingsDumpUtils.DumpImageQuality = () =>
 GameSettingsDumpUtils.DumpDisplayMode = () =>
 {
     return "GetFullscreenMode: " + UE.GameUserSettings.GetGameUserSettings().GetFullscreenMode()
+};
+GameSettingsDumpUtils.DumpResourceStandard = () =>
+{
+    return `ResourceStandard tier: ${HotFixManager_1.HotFixManager.LocalResourceQualityTier}, label: ` + (HotFixManager_1.HotFixManager.GetLocalResourceQualityTierLabel() ?? "none")
 };
 GameSettingsDumpUtils.DumpResolution = () =>
 {
@@ -190,4 +195,6 @@ GameSettingsDumpUtils.DumpVegetationDither = () => "";
 GameSettingsDumpUtils.DumpVegetationDensity = () => "";
 GameSettingsDumpUtils.DumpAutoExposure = () => _a.JMc("r.Kuro.AutoExposurePlayerCustom");
 GameSettingsDumpUtils.DumpLoadingRangeScaleLevel = () => _a.JMc("wp.Runtime.PlannedLoadingRangeScaleExtra");
+GameSettingsDumpUtils.DumpHarmonySuperResolution = () => _a.JMc("r.Kuro.HarmonySuperResolution");
+GameSettingsDumpUtils.DumpHarmonyRayTracingBoost = () => _a.JMc("r.Kuro.HarmonyRayTracingBoost");
 //# sourceMappingURL=GameSettingsDumpUtils.js.map

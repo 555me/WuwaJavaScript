@@ -29,7 +29,7 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.OnRoleSelect = void 0;
         this.OnMaxSelectReached = void 0;
-        this.kiv = void 0;
+        this.$nv = void 0;
         this.adi = void 0;
         this.Vlo = [];
         this.ypt = [];
@@ -50,7 +50,7 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.kiv = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(0));
+        this.$nv = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(0));
         var e = this.GetItem(1);
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e; this.Gua)
     }
@@ -73,11 +73,11 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     kDt()
     {
-        this.ypt = this.qiv();
+        this.ypt = this.Knv();
         var e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ypt);
         e.ScrollToGridIndex = 0;
         e.PlayGridAnim = !0;
-        this.kiv?.RefreshByData(e)
+        this.$nv?.RefreshByData(e)
     }
     GetTrialRoleList()
     {
@@ -87,7 +87,7 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
     {
         return this.Vlo.find(e => e.GetDataId() === t)
     }
-    qiv()
+    Knv()
     {
         var e = [];
         t = this.Vlo.filter(e => e.IsTrialRole());
@@ -145,7 +145,7 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
     RefreshRoleGridProxy(e)
     {
         e = this.GetGridIndexByRoleId(e);
-        e < 0 || this.kiv?.RefreshProxyByData(e; this.ypt[e])
+        e < 0 || this.$nv?.RefreshProxyByData(e; this.ypt[e])
     }
     RefreshSelectedRoleGridProxies()
     {
@@ -153,7 +153,7 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
         for (let e = 0; e < this.ypt.length; e++)
         {
             var i = this.ypt[e];
-            1 === i.GetTemplateIndex() && (i.Data?.RoleData && t.has(i.Data.RoleData.GetDataId())) && this.kiv?.RefreshProxyByData(e, i)
+            1 === i.GetTemplateIndex() && (i.Data?.RoleData && t.has(i.Data.RoleData.GetDataId())) && this.$nv?.RefreshProxyByData(e, i)
         }
     }
 }
@@ -191,7 +191,7 @@ class RoleListItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         super(...arguments);
         this.Data = void 0;
         this.pAd = new MediumItemGrid_1.MediumItemGrid;
-        this.mKv = (e, t, i) =>
+        this.Kmy = (e, t, i) =>
         {
             if (0 !== i) return !0;
             var r;
@@ -202,22 +202,22 @@ class RoleListItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
             o = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
             return o.size >= MAX_SELECT_ROLE_COUNT && !o.has(s) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), i.OnMaxSelectReached?.(), !1) : (r = ModelManager_1.ModelManager.RoleModel.GetRoleList(); i = i.GetTrialRoleList(), ![...r, ...i].filter(e => o.has(e.GetDataId())).some(e => e.GetRoleId() === l && e.GetDataId() !== s) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamSameRole"), !1))
         };
-        this.Oiv = e =>
+        this.Qnv = e =>
         {
             var t, i, r;
             s = this.Data.OwnerPanel;
-            s && (e = 1 === e.State; t = this.Data.RoleData.GetDataId(); i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet, e ? i.has(t) || (i.add(t), s.SelectedConfigIds.add(t); e = i.size; r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(e, r ?? this.Data.RoleData), s.OnRoleSelect?.(this.Data.RoleData, !0)) : i.has(t) && (i.delete(t), s.SelectedConfigIds.delete(t); this.akv(i), s.OnRoleSelect?.(this.Data.RoleData, !1)))
+            s && (e = 1 === e.State; t = this.Data.RoleData.GetDataId(); i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet, e ? i.has(t) || (i.add(t), s.SelectedConfigIds.add(t); e = i.size; r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(e, r ?? this.Data.RoleData), s.OnRoleSelect?.(this.Data.RoleData, !0)) : i.has(t) && (i.delete(t), s.SelectedConfigIds.delete(t); this.N8v(i), s.OnRoleSelect?.(this.Data.RoleData, !1)))
         }
     }
     OnStart()
     {
         this.pAd.Initialize(this.RootActor);
         this.pAd.SetToggleInteractive(!0);
-        this.pAd.BindOnCanExecuteChange(this.mKv);
-        this.pAd.BindOnExtendToggleStateChanged(this.Oiv);
+        this.pAd.BindOnCanExecuteChange(this.Kmy);
+        this.pAd.BindOnExtendToggleStateChanged(this.Qnv);
         this.pAd.SetUseFixedAsync(!0)
     }
-    akv(e)
+    N8v(e)
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = (t.clear(); this.Data?.OwnerPanel);

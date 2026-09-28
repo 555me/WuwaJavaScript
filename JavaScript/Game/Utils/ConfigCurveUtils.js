@@ -15,34 +15,34 @@ class ConfigCurveUtils
     }
     static pgr(e, s)
     {
-        switch (this.Zgv || (this.Zgv = new UE.SBaseCurve); this.Zgv.FloatCurve = void 0, e.Type)
+        switch (this.Cyv || (this.Cyv = new UE.SBaseCurve); this.Cyv.FloatCurve = void 0, e.Type)
         {
             case 1:
-                this.Zgv.CurveType = 1;
+                this.Cyv.CurveType = 1;
                 break;
             case 2:
-                this.Zgv.CurveType = 2;
+                this.Cyv.CurveType = 2;
                 break;
             case 3:
-                this.Zgv.CurveType = 3;
+                this.Cyv.CurveType = 3;
                 break;
             case 4:
-                this.Zgv.CurveType = 4;
+                this.Cyv.CurveType = 4;
                 break;
             case 5:
-                this.Zgv.CurveType = 5;
+                this.Cyv.CurveType = 5;
                 break;
             case 6:
-                this.Zgv.CurveType = 6;
+                this.Cyv.CurveType = 6;
                 break;
             case 16:
-                this.Zgv.CurveType = 16, s ? this.Zgv.FloatCurve = s : e.CurveAsset && (Log_1.Log.CheckError() && Log_1.Log.Error("Game", 105, "ConfigCurveUtils 资产曲线加载失败,回退到默认线性曲线", ["Path", e.CurveAsset]); this.Zgv.CurveType = 0);
+                this.Cyv.CurveType = 16, s ? this.Cyv.FloatCurve = s : e.CurveAsset && (Log_1.Log.CheckError() && Log_1.Log.Error("Game", 106, "ConfigCurveUtils 资产曲线加载失败,回退到默认线性曲线", ["Path", e.CurveAsset]); this.Cyv.CurveType = 0);
                 break;
             default:
-                this.Zgv.CurveType = 0
+                this.Cyv.CurveType = 0
         }
-        return this.Zgv.N = e.N;
-        this.Zgv
+        return this.Cyv.N = e.N;
+        this.Cyv
     }
-}(exports.ConfigCurveUtils = ConfigCurveUtils).Zgv = void 0;
+}(exports.ConfigCurveUtils = ConfigCurveUtils).Cyv = void 0;
 //# sourceMappingURL=ConfigCurveUtils.js.map

@@ -41,7 +41,7 @@ class WheelTowerTeamSelectView extends UiViewBase_1.UiViewBase
         {
             const o = [];
             for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) o.push(0);
-            e = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(e);
+            e = ModelManager_1.ModelManager.FormationModel.GetFormationData(e);
             let i = 0;
             e?.GetRoleDataMapWithTrial(!1).forEach(e =>
             {

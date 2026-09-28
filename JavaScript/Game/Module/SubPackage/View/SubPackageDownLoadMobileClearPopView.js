@@ -59,7 +59,7 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase
                     if (ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.y1p]; this.S1p), 0 < this.NB0.size)
                     {
                         for (const e of this.NB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(e);
-                        this.BKv()
+                        this.mgy()
                     }
                     ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips"), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.ClearBlockReLogin);
                     this.CloseMe(), UiManager_1.UiManager.IsViewShow("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadFreeSpaceTipsView"), UiManager_1.UiManager.IsViewShow("SubPackageDownLoadView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadView")
@@ -70,7 +70,7 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase
                 if (this.S1p && ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([]; this.S1p), 0 < this.NB0.size)
                 {
                     for (const i of this.NB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(i);
-                    this.BKv()
+                    this.mgy()
                 }
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips");
                 this.CloseMe()
@@ -154,7 +154,7 @@ this.T1p]]
         }
         return e.length <= 0 && e.push(""), e
     }
-    BKv()
+    mgy()
     {
         LocalStorage_1.LocalStorage.HasPlayerId() && ModelManager_1.ModelManager.RoleLangCustomModel?.CheckAndApplyPlayerVoiceAll()
     }

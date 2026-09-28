@@ -8,7 +8,6 @@ const puerts_1 = require("puerts");
 UE = require("ue");
 CustomPromise_1 = require("../../../Core/Common/CustomPromise");
 Log_1 = require("../../../Core/Common/Log");
-Vector_1 = require("../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
@@ -46,13 +45,16 @@ class MovieModeAspectView extends UiPanelBase_1.UiPanelBase
             Progress: 0
         };
         this.z1f = 0;
-        this.Ayp = [UiLayerType_1.ELayerType.HUD, UiLayerType_1.ELayerType.Normal, UiLayerType_1.ELayerType.Plot, UiLayerType_1.ELayerType.BattleFloat, UiLayerType_1.ELayerType.Pop, UiLayerType_1.ELayerType.Float];
+        this.Ayp = [UiLayerType_1.ELayerType.HUD, UiLayerType_1.ELayerType.Normal, UiLayerType_1.ELayerType.Plot, UiLayerType_1.ELayerType.BattleFloat, UiLayerType_1.ELayerType.Pop, UiLayerType_1.ELayerType.Float, UiLayerType_1.ELayerType.Loading];
+        this.VaM = [UiLayerType_1.ELayerType.Loading];
         this.Uyp = void 0;
+        this.HaM = [];
+        this.jaM = void 0;
         this.XBp = !1;
         this.Dyp = new Map;
         this.J_ = t =>
         {
-            this.r1t >= this.cwr ? this.yDe() : (this.r1t += t; this.qte += t * this.Ist; this.qte = this.a1e ? Math.max(this.qte; this.W1f) : Math.min(this.qte; this.W1f); this.J1f(this.qte); this.Y1f.IsFadeIn = this.a1e; this.Y1f.IsWidthBlend = this.Pld; this.Y1f.Offset = this.Pld ? this.K1f - this.qte : this.X1f - this.qte; this.Y1f.Progress = this.Y1f.Offset / this.z1f, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.Y1f))
+            this.r1t >= this.cwr ? this.yDe() : (this.r1t += t; this.qte += t * this.Ist; this.qte = this.a1e ? Math.max(this.qte; this.W1f) : Math.min(this.qte; this.W1f); this.J1f(this.qte); this.$aM(); this.Y1f.IsFadeIn = this.a1e; this.Y1f.IsWidthBlend = this.Pld; this.Y1f.Offset = this.Pld ? this.K1f - this.qte : this.X1f - this.qte; this.Y1f.Progress = this.Y1f.Offset / this.z1f, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.Y1f))
         }
     }
     OnRegisterComponent()
@@ -69,8 +71,10 @@ class MovieModeAspectView extends UiPanelBase_1.UiPanelBase
         this.wld?.SetAlpha(1);
         this.GetRootItem().GetRenderCanvas().bPostTickUpdate = !0;
         this.GetRootItem().SetRaycastTarget(!1);
-        this.Uyp = this.OpenParam.AdaptUiLayers ?? this.Ayp, Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "设置适配的UI层级", ["AdaptUiLayers";
-this.Uyp.map(t => UiLayerType_1.ELayerType[t])]);
+        this.Uyp = this.OpenParam.AdaptUiLayers ?? this.Ayp;
+        this.HaM = this.Uyp.filter(t => this.VaM.includes(t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "设置适配的UI层级", ["AdaptUiLayers";
+this.Uyp.map(t => UiLayerType_1.ELayerType[t])], ["RealtimeLayers";
+this.HaM.map(t => UiLayerType_1.ELayerType[t])]);
         this.XBp = this.OpenParam.IsBanAdaptation ?? !1;
         this.xyp()
     }
@@ -136,25 +140,48 @@ this.cwr]); this.cwr <= 0 ? (this.qte = this.W1f; this.J1f(this.qte); this.Y1f.I
     }
     kyp(t)
     {
-        if (this.Uyp)
-            if (this.XBp) Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "没有黑边,不需要适配UI");
-            else
+        this.Uyp && (this.XBp ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "没有黑边,不需要适配UI") : this.WaM(this.Uyp, t ? this.KaM() : 0))
+    }
+    KaM()
+    {
+        return this.Pld ? this.K1f - this.qte : this.X1f - this.qte
+    }
+    WaM(t, i)
+    {
+        var s = UiLayer_1.UiLayer.UiRootItem;
+        if (s)
+        {
+            var h = this.Pld ? i : 0;
+            i = this.Pld ? 0 : i;
+            h = s.GetWidth() - 2 * h;
+            i = s.GetHeight() - 2 * i;
+            e = (0, puerts_1.$ref)(0);
+            r = (0, puerts_1.$ref)(0);
+            o = (0, puerts_1.$ref)(0);
+            this.jaM ??= s.GetCanvasScaler();
+            this.jaM?.CalculateAdaptedSizeAndScale(h, i, e, r, o);
+            const a = (0, puerts_1.$unref)(e);
+            _ = (0, puerts_1.$unref)(r);
+            h = (0, puerts_1.$unref)(o);
+            i = s.RelativeScale3D;
+            const n = new UE.Vector(i.X * h, i.Y * h, i.Z * h);
+            t.forEach(t =>
             {
-                const _ = t && this.Pld ? this.K1f - this.qte : 0;
-                n = !t || this.Pld ? 0 : this.X1f - this.qte;
-                this.Uyp.forEach(t =>
-                {
-                    var i, s, h, e, r, o;
-                    a = UiLayer_1.UiLayer.GetLayerRootUiItem(t);
-                    a ? (o = UiLayer_1.UiLayer.UiRootItem.GetWidth() - 2 * _; s = UiLayer_1.UiLayer.UiRootItem.GetHeight() - 2 * n; i = Vector_1.Vector.Create(UiLayer_1.UiLayer.UiRootItem.RelativeScale3D); r = (0, puerts_1.$ref)(void 0); h = (0, puerts_1.$ref)(void 0); e = (0, puerts_1.$ref)(void 0), UiLayer_1.UiLayer.UiRootItem?.GetCanvasScaler()?.CalculateAdaptedSizeAndScale(o, s, r, h, e); o = (0, puerts_1.$unref)(r); s = (0, puerts_1.$unref)(h); r = (0, puerts_1.$unref)(e), i.MultiplyEqual(r); a.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector); a.SetWidth(o); a.SetHeight(s); a.SetUIItemScale(i.ToUeVectorOld()); h = a.GetStretchTop(); e = a.GetStretchBottom(); r = a.GetStretchLeft(); o = a.GetStretchRight(); a.SetStretchTop(h + (this.Dyp.get(t)?.StretchTop ?? 0)); a.SetStretchBottom(e + (this.Dyp.get(t)?.StretchBottom ?? 0)); a.SetStretchLeft(r + (this.Dyp.get(t)?.StretchLeft ?? 0)); a.SetStretchRight(o + (this.Dyp.get(t)?.StretchRight ?? 0))) : Log_1.Log.CheckError() && Log_1.Log.Error("MovieMode", 88, "获取UI层失败", ["layer", UiLayerType_1.ELayerType[t]])
-                })
-            }
+                var i, s, h, e;
+                r = UiLayer_1.UiLayer.GetLayerRootUiItem(t);
+                r ? (r.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector); r.SetWidth(a); r.SetHeight(_); r.SetUIItemScale(n); i = r.GetStretchTop(); s = r.GetStretchBottom(); h = r.GetStretchLeft(); e = r.GetStretchRight(); r.SetStretchTop(i + (this.Dyp.get(t)?.StretchTop ?? 0)); r.SetStretchBottom(s + (this.Dyp.get(t)?.StretchBottom ?? 0)); r.SetStretchLeft(h + (this.Dyp.get(t)?.StretchLeft ?? 0)); r.SetStretchRight(e + (this.Dyp.get(t)?.StretchRight ?? 0))) : Log_1.Log.CheckError() && Log_1.Log.Error("MovieMode", 88, "获取UI层失败", ["layer", UiLayerType_1.ELayerType[t]])
+            })
+        }
+    }
+    $aM()
+    {
+        0 === this.HaM.length || this.XBp || this.WaM(this.HaM; this.KaM())
     }
     Byp(i)
     {
         this.Uyp && !this.OpenParam.IsIgnoreUiLayerVisible && this.Uyp.forEach(t =>
         {
-            UiLayer_1.UiLayer.GetLayerRootUiItem(t)?.SetUIActive(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "设置UI层可见状态", ["layer", UiLayerType_1.ELayerType[t]], ["bVisible", i])
+            this.HaM.includes(t) || (UiLayer_1.UiLayer.GetLayerRootUiItem(t)?.SetUIActive(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "设置UI层可见状态", ["layer", UiLayerType_1.ELayerType[t]], ["bVisible", i]))
         })
     }
     xyp()
@@ -174,6 +201,10 @@ this.cwr]); this.cwr <= 0 ? (this.qte = this.W1f; this.J1f(this.qte); this.Y1f.I
                 StretchBottom: i
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "保存UI层安全区信息", ["layer", UiLayerType_1.ELayerType[t]], ["stretchLeft", s], ["stretchRight", h], ["stretchTop", e], ["stretchBottom", i])
         })
+    }
+    IsHorizontalBlackBarsVisible()
+    {
+        return !this.XBp && !this.Y1f.IsWidthBlend && 0 < this.Y1f.Offset
     }
     GetAspectOffset()
     {

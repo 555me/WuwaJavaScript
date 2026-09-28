@@ -15,6 +15,7 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase");
 UiManager_1 = require("../../../Ui/UiManager");
 TotalTopUpPayAdditiveTagItem_1 = require("../../Activity/ActivityContent/TotalTopUp/View/TotalTopUpPayAdditiveTagItem");
+ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 ButtonAndTextItem_1 = require("../../Common/Button/ButtonAndTextItem");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 UiTabSequence_1 = require("../../DynamicTab/UiTabViewBehavior/UiTabSequence");
@@ -58,11 +59,11 @@ this.dtt]]
     }
     async OnBeforeStartAsync()
     {
-        this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem;
-        var e = this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag"; this.GetItem(12));
-        e = (this.G3a(), await Promise.all([ControllerHolder_1.ControllerHolder.PayGiftController.SendPayGiftInfoRequestAsync(), ControllerHolder_1.ControllerHolder.MonthCardController.RequestMonthCardData();
-this.U3g(), e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce());
-        e && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync()
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetCurrentTagResourcesId() ?? "";
+        let t = Promise.resolve();
+        "" !== e && (this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem; t = this.D3g.CreateByResourceIdAsync(e; this.GetItem(12)));
+        this.G3a(), await Promise.all([ControllerHolder_1.ControllerHolder.PayGiftController.SendPayGiftInfoRequestAsync(), ControllerHolder_1.ControllerHolder.MonthCardController.RequestMonthCardData();
+this.U3g(), t]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync()
     }
     async U3g()
     {
@@ -88,7 +89,7 @@ this.U3g(), e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().
         this.iFi();
         this.BV_();
         this.GetText(9).ShowTextNew("MonthCardDes_1"), (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer()).PlayLevelSequenceByName("Loop");
-        this.D3g.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)
+        this.D3g?.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)
     }
     G3a()
     {

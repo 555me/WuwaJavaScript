@@ -14,9 +14,9 @@ class CatmullRomCurve
 {
     constructor(t)
     {
-        if (this.uwe = []; this.VV0 = 0, t.length < 2) throw new Error("Catmull-Rom 曲线至少需要 2 个控制点");
+        if (this.uwe = []; this.jV0 = 0, t.length < 2) throw new Error("Catmull-Rom 曲线至少需要 2 个控制点");
         this.uwe = t.map(t => Vector_1.Vector.Create(t.X, t.Y, 0));
-        this.VV0 = this.uwe.length - 1
+        this.jV0 = this.uwe.length - 1
     }
     GetPointCount()
     {
@@ -24,17 +24,17 @@ class CatmullRomCurve
     }
     GetSegmentCount()
     {
-        return this.VV0
+        return this.jV0
     }
     GetPoint(t)
     {
         if (t < 0 || 1 < t) throw new Error("参数 t 必须在 [0, 1] 范围内");
         if (2 === this.uwe.length) return a = this.uwe[0];
         r = this.uwe[1], Vector_1.Vector.Create(a.X + (r.X - a.X) * t, a.Y + (r.Y - a.Y) * t, 0);
-        var r = this.VV0;
+        var r = this.jV0;
         let e = Math.floor(t * r);
         var a = t * r - (e = e >= r ? r - 1 : e);
-        return this.HV0(e, a)
+        return this.$V0(e, a)
     }
     GetDerivative(t)
     {
@@ -50,7 +50,7 @@ class CatmullRomCurve
         for (let t = 0; t <= r; t++) e.push(this.GetPoint(t / r));
         return e
     }
-    HV0(t, r)
+    $V0(t, r)
     {
         var e = this.uwe;
         a = e.length - 1;
@@ -62,14 +62,14 @@ class CatmullRomCurve
         t = e + Math.pow(this.nJo(_, i), CENTRIPETAL_ALPHA);
         h = t + Math.pow(this.nJo(i, a), CENTRIPETAL_ALPHA);
         r = e + (t - e) * r;
-        E = this.jV0(E, _, 0, e, r);
-        _ = this.jV0(_, i, e, t, r);
-        i = this.jV0(i, a, t, h, r);
-        a = this.jV0(E, _, 0, t, r);
-        E = this.jV0(_, i, e, h, r);
-        return this.jV0(a, E, e, t, r)
+        E = this.WV0(E, _, 0, e, r);
+        _ = this.WV0(_, i, e, t, r);
+        i = this.WV0(i, a, t, h, r);
+        a = this.WV0(E, _, 0, t, r);
+        E = this.WV0(_, i, e, h, r);
+        return this.WV0(a, E, e, t, r)
     }
-    jV0(t, r, e, a, _)
+    WV0(t, r, e, a, _)
     {
         var i = a - e;
         return Math.abs(i) < PARAM_DENOMINATOR_EPSILON ? Vector_1.Vector.Create(t.X, t.Y, 0) : (a = (a - _) / i; _ = (_ - e) / i, Vector_1.Vector.Create(a * t.X + _ * r.X, a * t.Y + _ * r.Y, 0))

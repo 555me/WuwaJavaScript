@@ -31,7 +31,7 @@ class ActivitySubViewNewPlayerSupportActivityV2 extends ActivitySubViewBase_1.Ac
         {
             e === this.CNe?.Id && this.Saf()
         };
-        this.h70 = e =>
+        this.a70 = e =>
         {
             10023005 === e && this.Saf()
         };
@@ -39,20 +39,20 @@ class ActivitySubViewNewPlayerSupportActivityV2 extends ActivitySubViewBase_1.Ac
         {
             var e;
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(2);
-            this.l70() ? (this.CNe?.MarkLivenessEntranceClicked(), (e = new GuideView_1.AdventureGuideViewOpenData).OpenTabViewName = "DailyActivityTabView"; e.SkipAdventureManualRequest = !0, UiManager_1.UiManager.OpenView("AdventureGuideView", e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NewPlayer_Experience_002")
+            this.h70() ? (this.CNe?.MarkLivenessEntranceClicked(), (e = new GuideView_1.AdventureGuideViewOpenData).OpenTabViewName = "DailyActivityTabView"; e.SkipAdventureManualRequest = !0, UiManager_1.UiManager.OpenView("AdventureGuideView", e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NewPlayer_Experience_002")
         };
-        this.I3v = () =>
+        this.JXv = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(3);
             this.CNe?.MarkGiftPackEntranceClicked();
             this.UU_()?.OpenAdventureV2View()
         };
-        this.T3v = () =>
+        this.ZXv = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(4);
             this.CNe?.MarkWeekCardEntranceClicked(), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTabResolver(ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ResolveWeekCardShopJumpParam)
         };
-        this.R3v = () =>
+        this.eYv = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(5);
             this.CNe?.MarkGachaEntranceClicked();
@@ -73,9 +73,9 @@ class ActivitySubViewNewPlayerSupportActivityV2 extends ActivitySubViewBase_1.Ac
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UITexture], [10, UE.UITexture], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.Ath], [3;
-this.I3v], [4;
-this.T3v], [5;
-this.R3v], [6;
+this.JXv], [4;
+this.ZXv], [5;
+this.eYv], [6;
 this.sm1]]
     }
     OnStart()
@@ -87,11 +87,11 @@ this.sm1]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.h70)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.a70)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.h70)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.a70)
     }
     OnTimer(e)
     {
@@ -105,8 +105,8 @@ this.sm1]]
     {
         this.tEC();
         this.PU0();
+        this.l70();
         this._70();
-        this.u70();
         this.UU0()
     }
     tEC()
@@ -129,9 +129,9 @@ this.sm1]]
         r = t ? this.xU0(r?.RolePathResourceId) ?? e?.FormationRoleCard ?? "" : this.BU0();
         this.UR1(t, i, s);
         this.Zke(t, r);
-        this.c70(t, e)
+        this.u70(t, e)
     }
-    c70(e, t)
+    u70(e, t)
     {
         var i = this.GetText(12);
         i && (i.SetGameRichText(!0); i.SetRichText(!0), e && t ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewPlayer_Trial_002", e)) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NewPlayer_Trial_001"))
@@ -165,36 +165,36 @@ this.sm1]]
     UU0()
     {
         this.GetItem(13)?.SetUIActive(this.CNe?.GetTrialRoleEntranceRedDotState() ?? !1);
-        this.Qiv(2; this.CNe?.GetLivenessEntranceRedDotState() ?? !1);
-        this.Qiv(3; this.CNe?.GetGiftPackEntranceRedDotState() ?? !1);
-        this.Qiv(4; this.CNe?.GetWeekCardEntranceRedDotState() ?? !1);
-        this.Qiv(5; this.CNe?.GetGachaEntranceRedDotState() ?? !1)
-    }
-    _70()
-    {
-        var e = this.m70(5, 1);
-        t = this.m70(5, 2);
-        e?.SetUIActive(!0), t?.SetUIActive(!1)
-    }
-    u70()
-    {
-        var e = this.l70();
-        t = this.m70(2, 1);
-        i = this.m70(2, 2);
-        r = this.g70(2, 3);
-        (t || i) && (t?.SetUIActive(e), i?.SetUIActive(!e)), r && (e ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, "NewPlayer_Experience_004") : LguiUtil_1.LguiUtil.SetLocalTextNew(r, "NewPlayer_Experience_003"));
-        this.f70(!e)
+        this.rsv(2; this.CNe?.GetLivenessEntranceRedDotState() ?? !1);
+        this.rsv(3; this.CNe?.GetGiftPackEntranceRedDotState() ?? !1);
+        this.rsv(4; this.CNe?.GetWeekCardEntranceRedDotState() ?? !1);
+        this.rsv(5; this.CNe?.GetGachaEntranceRedDotState() ?? !1)
     }
     l70()
     {
+        var e = this.d70(5, 1);
+        t = this.d70(5, 2);
+        e?.SetUIActive(!0), t?.SetUIActive(!1)
+    }
+    _70()
+    {
+        var e = this.h70();
+        t = this.d70(2, 1);
+        i = this.d70(2, 2);
+        r = this.m70(2, 3);
+        (t || i) && (t?.SetUIActive(e), i?.SetUIActive(!e)), r && (e ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, "NewPlayer_Experience_004") : LguiUtil_1.LguiUtil.SetLocalTextNew(r, "NewPlayer_Experience_003"));
+        this.g70(!e)
+    }
+    h70()
+    {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10023005)
     }
-    f70(e)
+    g70(e)
     {
         var t = this.GetButton(2);
         t?.SetSelfInteractive?.(!0), t?.SetEnable?.(!0), t?.SetLivenessLock?.(e), t?.RefreshLivenessLock?.(e), t?.SetShowLock?.(e)
     }
-    C70(t)
+    f70(t)
     {
         t = this.GetButton(t)?.GetOwner();
         if (t?.IsValid())
@@ -203,19 +203,19 @@ this.sm1]]
             if (e?.IsValid() || (t = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(t, 0), (e = t ? LguiUtil_1.LguiUtil.GetComponentsRegistry(t) : void 0)?.IsValid()) || (t = t ? LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(t, 0) : void 0; e = t ? LguiUtil_1.LguiUtil.GetComponentsRegistry(t) : void 0), e?.IsValid()) return e
         }
     }
-    m70(e, t)
+    d70(e, t)
     {
-        e = this.C70(e);
+        e = this.f70(e);
         if (e && !(t >= e.Components.Num())) return e.Components.Get(t)?.GetComponentByClass(UE.UIItem.StaticClass())
     }
-    g70(e, t)
+    m70(e, t)
     {
-        e = this.C70(e);
+        e = this.f70(e);
         if (e && !(t >= e.Components.Num())) return e.Components.Get(t)?.GetComponentByClass(UE.UIText.StaticClass())
     }
-    Qiv(e, t)
+    rsv(e, t)
     {
-        var i = this.m70(e, 4);
+        var i = this.d70(e, 4);
         i ? i.SetUIActive(t) : this.GetButton(e)?.SetRedDotVisible?.(t)
     }
     GetGuideUiItemAndUiItemForShowEx(e)

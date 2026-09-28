@@ -63,7 +63,7 @@ class BuffItemContainer
     }
     RefreshBuff(t)
     {
-        this.ClearAll(), t?.IsInit ? (this.m1t = t.Entity.GetComponent(189); this.vkn = t.Entity.GetComponent(207); t = t.Entity.GetComponent(23); this.Fah(t); this.YLe && (t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(244)) && this.Fah(t)) : (this.m1t = void 0; this.vkn = void 0)
+        this.ClearAll(), t?.IsInit ? (this.m1t = t.Entity.GetComponent(192); this.vkn = t.Entity.GetComponent(210); t = t.Entity.GetComponent(23); this.Fah(t); this.YLe && (t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(247)) && this.Fah(t)) : (this.m1t = void 0; this.vkn = void 0)
     }
     Fah(t)
     {

@@ -28,9 +28,9 @@ class RoleOrnamentModel extends ModelBase_1.ModelBase
         this.fcp = new Map;
         this.Ccp = new Set;
         this.pcp = new Set;
-        this.x30 = !1;
-        this.B30 = void 0;
-        this.k30 = [];
+        this.k30 = !1;
+        this.q30 = void 0;
+        this.G30 = [];
         this.fFC = (e, n) =>
         {
             e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e);
@@ -57,34 +57,34 @@ class RoleOrnamentModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-        return this.x30 = !1;
-        this.B30 = void 0, !(this.k30.length = 0)
+        return this.k30 = !1;
+        this.q30 = void 0, !(this.G30.length = 0)
     }
     GetIsCommonItemFinished()
     {
-        return this.x30
+        return this.k30
     }
     SetCommonItemFinished()
     {
-        this.x30 = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 98, "普通道具初始化完成")
+        this.k30 = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 99, "普通道具初始化完成")
     }
     SetPendingOrnamentIdsForInit(e)
     {
-        this.B30 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 98, "暂存饰品初始化数据", ["ids", e])
+        this.q30 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 99, "暂存饰品初始化数据", ["ids", e])
     }
     TakePendingOrnamentIdsForInit()
     {
-        var e = this.B30;
-        return (this.B30 = void 0) !== e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 98, "消费暂存饰品初始化数据", ["ids", e]), e
+        var e = this.q30;
+        return (this.q30 = void 0) !== e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 99, "消费暂存饰品初始化数据", ["ids", e]), e
     }
     AddPendingOrnamentUnlockBatch(e)
     {
-        this.k30.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 98, "暂存饰品解锁批次", ["ids", e])
+        this.G30.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 99, "暂存饰品解锁批次", ["ids", e])
     }
     TakeAllPendingOrnamentUnlockBatches()
     {
-        var e = this.k30.splice(0);
-        return 0 < e.length && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 98, "消费暂存饰品解锁批次", ["count", e.length]), e
+        var e = this.G30.splice(0);
+        return 0 < e.length && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 99, "消费暂存饰品解锁批次", ["count", e.length]), e
     }
     UpdateOwnOrnament(e)
     {
@@ -118,12 +118,12 @@ class RoleOrnamentModel extends ModelBase_1.ModelBase
     }
     GetRoleOrnamentData(n)
     {
-        if (28 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(n))
+        if (30 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(n))
         {
             let e = this.uFC.get(n);
             return e || (e = new RoleOrnamentData_1.RoleOrnamentData(n); this.uFC.set(n, e)), e
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 98, "无效的饰品道具id", ["id", n])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 99, "无效的饰品道具id", ["id", n])
     }
     GetSkinAllOrnaments(e, n)
     {

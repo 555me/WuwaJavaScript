@@ -11,6 +11,7 @@ Log_1 = require("../../Core/Common/Log");
 Lru_1 = require("../../Core/Container/Lru");
 EffectEnvironment_1 = require("../../Core/Effect/EffectEnvironment");
 GlobalData_1 = require("../GlobalData");
+EEffectStoppingTimeSource_1 = require("./EEffectStoppingTimeSource");
 KuroEffectSystem_1 = require("./KuroEffectSystem/KuroEffectSystem");
 TsEffectSystem_1 = require("./TsEffectSystem");
 EFFECT_BLACK_LIST = (exports.EFFECT_REASON_LENGTH_LIMIT = 4; exports.EFFECT_LIFETIME_FLOAT_TO_INT = 1e4, new Set(["/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_ClusterStuff/Dust/DA_Fx_Sc3_Cluster_Dust_PMMD.DA_Fx_Sc3_Cluster_Dust_PMMD"]));
@@ -59,25 +60,25 @@ class EffectSystem
     {
         return !this.Ndc && this.jdc.InitHandleWhenEnable(t)
     }
-    static SpawnChildEffect(t, i, s, e, h; a = !0, r, c, n)
+    static SpawnChildEffect(t, i, e, s, h; a = !0, c, r, n)
     {
-        if (!this.Ndc) return this.jdc.SpawnChildEffect(t, i, s, e, h, a, r, c, n)
+        if (!this.Ndc) return this.jdc.SpawnChildEffect(t, i, e, s, h, a, c, r, n)
     }
     static AddRemoveHandle(t, i)
     {
         this.Ndc || this.jdc.AddRemoveHandle(t, i)
     }
-    static StopEffect(t, i, s, e)
+    static StopEffect(t, i, e, s)
     {
-        return !this.Ndc && this.jdc.StopEffect(t, i, s, e)
+        return !this.Ndc && this.jdc.StopEffect(t, i, e, s)
     }
     static CreateEffectLru(t)
     {
         return this.Ndc ? new Lru_1.Lru(t) : this.jdc.CreateEffectLru(t)
     }
-    static SpawnEffectWithActor(t, i, s, e; h = !0, a; r = !0; c = 3)
+    static SpawnEffectWithActor(t, i, e, s; h = !0, a; c = !0; r = 3)
     {
-        return this.Ndc ? this.Vdc.SpawnEffectWithActor(t, i, s, e, h, a, r, c) : this.jdc.SpawnEffectWithActor(t, void 0, i, s, e, h, a, void 0, void 0, r, void 0, c, void 0, !0)
+        return this.Ndc ? this.Vdc.SpawnEffectWithActor(t, i, e, s, h, a, c, r) : this.jdc.SpawnEffectWithActor(t, void 0, i, e, s, h, a, void 0, void 0, c, void 0, r, void 0, !0)
     }
     static RemoveKuroEffectHandle(t)
     {
@@ -99,13 +100,13 @@ class EffectSystem
     {
         return (this.Ndc ? this.Vdc : this.jdc).GetEffectLruSize()
     }
-    static SpawnUnloopedEffect(t, i, s, e, h; a = 3, r, c, n; f = !1; o = !1)
+    static SpawnUnloopedEffect(t, i, e, s, h; a = 3, c, r, n; f = !1; o = !1)
     {
-        return s && EFFECT_BLACK_LIST.has(s) ? 0 : (this.Ndc ? this.Vdc : this.jdc).SpawnUnloopedEffect(t, i, s, e, h, a, r, c, n, f, o)
+        return e && EFFECT_BLACK_LIST.has(e) ? 0 : (this.Ndc ? this.Vdc : this.jdc).SpawnUnloopedEffect(t, i, e, s, h, a, c, r, n, f, o)
     }
-    static SpawnEffect(t, i, s, e, h; a = 3, r, c, n; f = !1; o = !1)
+    static SpawnEffect(t, i, e, s, h; a = 3, c, r, n; f = !1; o = !1)
     {
-        return s && EFFECT_BLACK_LIST.has(s) ? 0 : (this.Ndc ? this.Vdc : this.jdc).SpawnEffect(t, i, s, e, h, a, r, c, n, f, o)
+        return e && EFFECT_BLACK_LIST.has(e) ? 0 : (this.Ndc ? this.Vdc : this.jdc).SpawnEffect(t, i, e, s, h, a, c, r, n, f, o)
     }
     static DynamicRegisterSpawnCallback(t, i)
     {
@@ -115,13 +116,13 @@ class EffectSystem
     {
         (this.Ndc ? this.Vdc : this.jdc).ForceCheckPendingInit(t)
     }
-    static SetEffectHidden(t, i; s = void 0; e = !1)
+    static SetEffectHidden(t, i; e = void 0; s = !1)
     {
-        (this.Ndc ? this.Vdc : this.jdc).SetEffectHidden(t, i, s, e)
+        (this.Ndc ? this.Vdc : this.jdc).SetEffectHidden(t, i, e, s)
     }
-    static StopEffectById(t, i, s, e)
+    static StopEffectById(t, i, e, s)
     {
-        return (this.Ndc ? this.Vdc : this.jdc).StopEffectById(t, i, s, e)
+        return (this.Ndc ? this.Vdc : this.jdc).StopEffectById(t, i, e, s)
     }
     static IsValid(t)
     {
@@ -151,9 +152,9 @@ class EffectSystem
     {
         return (this.Ndc ? this.Vdc : this.jdc).GetSureNiagaraComponent(t)
     }
-    static ReplayEffect(t, i; s = void 0)
+    static ReplayEffect(t, i; e = void 0)
     {
-        (this.Ndc ? this.Vdc : this.jdc).ReplayEffect(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).ReplayEffect(t, i, e)
     }
     static IsPlaying(t)
     {
@@ -163,13 +164,13 @@ class EffectSystem
     {
         (this.Ndc ? this.Vdc : this.jdc).SetHandleLifeCycle(t, i)
     }
-    static SetTimeScale(t, i; s = !1)
+    static SetTimeScale(t, i; e = !1)
     {
-        (this.Ndc ? this.Vdc : this.jdc).SetTimeScale(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).SetTimeScale(t, i, e)
     }
-    static SetAdditionTimeScale(t, i, s)
+    static SetAdditionTimeScale(t, i, e)
     {
-        this.Ndc && this.Vdc.SetAdditionTimeScale(t, i, s)
+        this.Ndc && this.Vdc.SetAdditionTimeScale(t, i, e)
     }
     static SetAdditionTimeScaleEnable(t, i)
     {
@@ -179,21 +180,21 @@ class EffectSystem
     {
         return !!this.Ndc && this.Vdc.GetAdditionTimeScaleEnable(t)
     }
-    static FreezeHandle(t, i; s = !1)
+    static FreezeHandle(t, i; e = !1)
     {
-        (this.Ndc ? this.Vdc : this.jdc).FreezeHandle(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).FreezeHandle(t, i, e)
     }
     static IsHandleFreeze(t)
     {
         return (this.Ndc ? this.Vdc : this.jdc).IsHandleFreeze(t)
     }
-    static HandleSeekToTime(t, i, s; e = !1)
+    static HandleSeekToTime(t, i, e; s = !1)
     {
-        return (this.Ndc ? this.Vdc : this.jdc).HandleSeekToTime(t, i, s, e)
+        return (this.Ndc ? this.Vdc : this.jdc).HandleSeekToTime(t, i, e, s)
     }
-    static HandleSeekToTimeWithProcess(t, i; s = !1; e = -1)
+    static HandleSeekToTimeWithProcess(t, i; e = !1; s = -1)
     {
-        (this.Ndc ? this.Vdc : this.jdc).HandleSeekToTimeWithProcess(t, i, s, e)
+        (this.Ndc ? this.Vdc : this.jdc).HandleSeekToTimeWithProcess(t, i, e, s)
     }
     static GetSeekToTargetTime(t)
     {
@@ -207,17 +208,17 @@ class EffectSystem
     {
         return (this.Ndc ? this.Vdc : this.jdc).GetPath(t)
     }
-    static SetEffectDataByNiagaraParam(t, i, s)
+    static SetEffectDataByNiagaraParam(t, i, e)
     {
-        (this.Ndc ? this.Vdc : this.jdc).SetEffectDataByNiagaraParam(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).SetEffectDataByNiagaraParam(t, i, e)
     }
     static SetEffectParameterNiagara(t, i)
     {
         (this.Ndc ? this.Vdc : this.jdc).SetEffectParameterNiagara(t, i)
     }
-    static SetEffectDataFloatConstParam(t, i, s)
+    static SetEffectDataFloatConstParam(t, i, e)
     {
-        (this.Ndc ? this.Vdc : this.jdc).SetEffectDataFloatConstParam(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).SetEffectDataFloatConstParam(t, i, e)
     }
     static SetEffectExtraState(t, i)
     {
@@ -227,41 +228,45 @@ class EffectSystem
     {
         (this.Ndc ? this.Vdc : this.jdc).SetEffectIgnoreVisibilityOptimize(t, i)
     }
-    static SetEffectStoppingTime(t, i)
+    static SetEffectStoppingTime(t, i; e = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        (this.Ndc ? this.Vdc : this.jdc).SetEffectStoppingTime(t, i)
+        this.Ndc ? this.Vdc.SetEffectStoppingTime(t, i, e) : e !== EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "SetEffectStoppingTime source 仅在 C++ EffectSystem 下生效", ["source", e]) : this.jdc.SetEffectStoppingTime(t, i)
     }
-    static get GlobalStoppingPlayTime()
+    static SetEffectStoppingTimeFromEntity(t, i; e = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        return this.Ndc ? this.Vdc.GlobalStoppingPlayTime() : this.jdc.GlobalStoppingPlayTime
+        this.Ndc ? this.Vdc.SetEffectStoppingTimeFromEntity(t, i, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "SetEffectStoppingTimeFromEntity 仅在 C++ EffectSystem 下生效", ["entityId", t])
     }
-    static get GlobalStoppingTime()
+    static GlobalStoppingPlayTime(t = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        return this.Ndc ? this.Vdc.GlobalStoppingTime() : this.jdc.GlobalStoppingTime
+        return this.Ndc ? this.Vdc.GlobalStoppingPlayTime(t) : t !== EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "GlobalStoppingPlayTime source 仅在 C++ EffectSystem 下生效", ["source", t]), 0) : this.jdc.GlobalStoppingPlayTime
     }
-    static SetGlobalStoppingTime(t, i)
+    static GlobalStoppingTime(t = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        (this.Ndc ? this.Vdc : this.jdc).SetGlobalStoppingTime(t, i)
+        return this.Ndc ? this.Vdc.GlobalStoppingTime(t) : t !== EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "GlobalStoppingTime source 仅在 C++ EffectSystem 下生效", ["source", t]), !1) : this.jdc.GlobalStoppingTime
     }
-    static AttachToEffectSkeletalMesh(t, i, s, e)
+    static SetGlobalStoppingTime(t, i; e = EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused)
     {
-        (this.Ndc ? this.Vdc : this.jdc).AttachToEffectSkeletalMesh(t, i, s, e)
+        this.Ndc ? this.Vdc.SetGlobalStoppingTime(t, i, e) : e !== EEffectStoppingTimeSource_1.EEffectStoppingTimeSource.ScenePaused ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "SetGlobalStoppingTime source 仅在 C++ EffectSystem 下生效", ["source", e]) : this.jdc.SetGlobalStoppingTime(t, i)
+    }
+    static AttachToEffectSkeletalMesh(t, i, e, s)
+    {
+        (this.Ndc ? this.Vdc : this.jdc).AttachToEffectSkeletalMesh(t, i, e, s)
     }
     static AttachSkeletalMesh(t, i)
     {
         (this.Ndc ? this.Vdc : this.jdc).AttachSkeletalMesh(t, i)
     }
-    static CollectMaterialFloatCurve(t, i, s)
+    static CollectMaterialFloatCurve(t, i, e)
     {
-        (this.Ndc ? this.Vdc : this.jdc).CollectMaterialFloatCurve(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).CollectMaterialFloatCurve(t, i, e)
     }
-    static CollectMaterialVectorCurve(t, i, s)
+    static CollectMaterialVectorCurve(t, i, e)
     {
-        (this.Ndc ? this.Vdc : this.jdc).CollectMaterialVectorCurve(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).CollectMaterialVectorCurve(t, i, e)
     }
-    static CollectMaterialLinearColorCurve(t, i, s)
+    static CollectMaterialLinearColorCurve(t, i, e)
     {
-        (this.Ndc ? this.Vdc : this.jdc).CollectMaterialLinearColorCurve(t, i, s)
+        (this.Ndc ? this.Vdc : this.jdc).CollectMaterialLinearColorCurve(t, i, e)
     }
     static GetEffectModel(t)
     {
@@ -307,9 +312,9 @@ class EffectSystem
     {
         return (this.Ndc ? this.Vdc : this.jdc).GetLastStopTime(t)
     }
-    static UpdateBodyEffect(t, i, s, e)
+    static UpdateBodyEffect(t, i, e, s)
     {
-        (this.Ndc ? this.Vdc : this.jdc).UpdateBodyEffect(t, i, s, e)
+        (this.Ndc ? this.Vdc : this.jdc).UpdateBodyEffect(t, i, e, s)
     }
     static RegisterSyncTimeScaleHandle(t, i)
     {
@@ -351,10 +356,10 @@ class EffectSystem
     {
         return (this.Ndc ? this.Vdc : this.jdc).GetPlayerEffectLruSize(t)
     }
-    static SetEffectStartRecording(t, i, s, e)
+    static SetEffectStartRecording(t, i, e, s)
     {
-        this.Ndc && this.Vdc.SetEffectStartRecording(t, i, s, e);
-        this.jdc.SetEffectStartRecording(t, i, s, e)
+        this.Ndc && this.Vdc.SetEffectStartRecording(t, i, e, s);
+        this.jdc.SetEffectStartRecording(t, i, e, s)
     }
     static RefreshEffectSpecData(t)
     {

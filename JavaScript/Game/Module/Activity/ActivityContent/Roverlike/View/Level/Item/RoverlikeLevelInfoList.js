@@ -11,21 +11,21 @@ class RoverlikeLevelInfoList
 {
     constructor(e)
     {
-        this.aXv = [];
+        this.$gy = [];
         e = e.GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass());
         this.MKi = new GenericLayout_1.GenericLayout(e, () => new RoverlikeLevelInfoItem_1.RoverlikeLevelInfoItem)
     }
     RefreshByConfig(e)
     {
-        e = this.eAv(e);
-        const t = this._Xv(this.aXv, e);
-        this.aXv = e;
+        e = this.lFv(e);
+        const t = this.Qgy(this.$gy, e);
+        this.$gy = e;
         this.MKi.RefreshByData(e, () =>
         {
-            this.uXv(t)
+            this.Xgy(t)
         })
     }
-    eAv(e)
+    lFv(e)
     {
         var t = [];
         if (e)
@@ -53,7 +53,7 @@ class RoverlikeLevelInfoList
         }
         return t
     }
-    _Xv(t, r)
+    Qgy(t, r)
     {
         var i = [];
         if (0 !== t.length)
@@ -61,18 +61,18 @@ class RoverlikeLevelInfoList
             {
                 var o = r[e];
                 s = t[e];
-                s && s.TextId === o.TextId && this.cXv(s.Params, o.Params) || i.push(e)
+                s && s.TextId === o.TextId && this.Ygy(s.Params, o.Params) || i.push(e)
             }
         return i
     }
-    cXv(t, r)
+    Ygy(t, r)
     {
         if (t.length !== r.length) return !1;
         for (let e = 0; e < t.length; e++)
             if (t[e] !== r[e]) return !1;
         return !0
     }
-    uXv(e)
+    Xgy(e)
     {
         for (const t of e) this.MKi.GetLayoutItemByIndex(t)?.PlayRefreshAnim()
     }

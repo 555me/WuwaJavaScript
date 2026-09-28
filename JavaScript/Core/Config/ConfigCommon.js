@@ -227,13 +227,13 @@ class ConfigCommon
     }
     static ClearAllConfigCache()
     {
-        Info_1.Info.IsPlayInEditor || Info_1.Info.IsInEditorTick() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 111, "清空所有配置缓存"), ConfigCommon.G9.Clear()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Config", 111, "ClearAllConfigCache 仅在编辑器模式下生效")
+        Info_1.Info.IsPlayInEditor || Info_1.Info.IsInEditorTick() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 112, "清空所有配置缓存"), ConfigCommon.G9.Clear()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Config", 112, "ClearAllConfigCache 仅在编辑器模式下生效")
     }
     static UnloadDbTable(o)
     {
-        if (!Info_1.Info.IsPlayInEditor && !Info_1.Info.IsInEditorTick()) return Log_1.Log.CheckError() && Log_1.Log.Error("Config", 111, "UnloadDbTable 仅在编辑器模式下生效"), !1;
+        if (!Info_1.Info.IsPlayInEditor && !Info_1.Info.IsInEditorTick()) return Log_1.Log.CheckError() && Log_1.Log.Error("Config", 112, "UnloadDbTable 仅在编辑器模式下生效"), !1;
         let n = !1;
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 111, "卸载数据库表", ["dbName", o]), ConfigCommon.P7d ? n = CommonDbConnectManager_1.CommonDbConnectManager.UnloadDb(o) : Log_1.Log.CheckError() && Log_1.Log.Error("Config", 111, "非动态链接，无法卸载数据库表"), n
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 112, "卸载数据库表", ["dbName", o]), ConfigCommon.P7d ? n = CommonDbConnectManager_1.CommonDbConnectManager.UnloadDb(o) : Log_1.Log.CheckError() && Log_1.Log.Error("Config", 112, "非动态链接，无法卸载数据库表"), n
     }
 }(exports.ConfigCommon = ConfigCommon).N9 = void 0;
 ConfigCommon.F9 = new Map;

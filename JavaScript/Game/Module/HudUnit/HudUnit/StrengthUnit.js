@@ -11,14 +11,8 @@ Vector_1 = require("../../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 HudUnitBase_1 = require("../HudUnitBase");
+StrengthUnitData_1 = require("../HudUnitData/StrengthUnitData");
 HudUnitUtils_1 = require("../Utils/HudUnitUtils");
-FlyStrengthItem_1 = require("./Strength/FlyStrengthItem");
-FlyStrengthItemForMotorcycle_1 = require("./Strength/FlyStrengthItemForMotorcycle");
-FlyStrengthItemForQingXiao_1 = require("./Strength/FlyStrengthItemForQingXiao");
-MotorcycleStrengthItem_1 = require("./Strength/MotorcycleStrengthItem");
-StrengthItem_1 = require("./Strength/StrengthItem");
-StrengthItemForAimisi_1 = require("./Strength/StrengthItemForAimisi");
-strengthItemConfigMap = new Map([[1, StrengthItem_1.StrengthItem], [2, FlyStrengthItem_1.FlyStrengthItem], [3, FlyStrengthItemForMotorcycle_1.FlyStrengthItemForMotorcycle], [4, MotorcycleStrengthItem_1.MotorcycleStrengthItem], [5, StrengthItemForAimisi_1.StrengthItemForAimisi], [6, FlyStrengthItemForQingXiao_1.FlyStrengthItemForQingXiao]]);
 MAX_DELTA_TIME = 200;
 MIN_DELTA_OFFSET = .5;
 MAX_POS_OFFSET = 500;
@@ -26,16 +20,13 @@ ITEM_OFFSET_X_BASE = 157;
 ITEM_OFFSET_X_INTERVAL = 105;
 normalIndex = [0, 1];
 swapIndex = [1, 0];
-specialNormalIndex = [2, 1];
-specialSwapIndex = [1, 2];
-special2NormalIndex = [3, 1];
-special2SwapIndex = [1, 3];
 FIRST_PERSON_OFFSETX = 600;
 class StrengthUnit extends HudUnitBase_1.HudUnitBase
 {
     constructor()
     {
         super(...arguments);
+        this.Data = new StrengthUnitData_1.StrengthUnitData;
         this.jma = new Vector2D_1.Vector2D;
         this.Wst = void 0;
         this.n$t = void 0;
@@ -44,20 +35,15 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase
         this.Aii = 0;
         this.Pii = 0;
         this.x5e = [];
-        this.NRl = new Map;
         this.FRl = !1;
-        this.UMg = !0;
         this.VRl = [0, 0];
         this.HHg = !1;
         this.QTp = !1;
         this.XTp = [0, 0];
         this.HRl = t =>
         {
-            this.jRl();
-            this.UpdateMotorBarState(this.Mmp)
-        };
-        this.Mmp = !1;
-        this.Rhm = !1
+            this.jRl()
+        }
     }
     OnRegisterComponent()
     {
@@ -68,11 +54,9 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase
         super.OnStart();
         this.x5e.push(this.GetItem(0));
         this.x5e.push(this.GetItem(1));
-        this.x5e.push(this.GetItem(0));
-        this.x5e.push(this.GetItem(0));
         this.InitTweenAnim(2);
         this.InitTweenAnim(3);
-        this.AddStrengthItem(1, 0);
+        this.AddStrengthItem(1);
         var t = CommonParamById_1.configCommonParamById.GetFloatArrayConfig("OverShoulderViewStrengthUnitPos");
         t && (this.XTp[0] = t[0] ?? 0; this.XTp[1] = t[1] ?? 0)
     }
@@ -80,7 +64,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase
     {
         this.Wst = void 0;
         this.n$t = void 0;
-        for (const t of this.NRl.values()) this.AddChild(t);
+        for (const t of this.Data.InfoMap.values()) t.StrengthItem && this.AddChild(t.StrengthItem);
         super.OnBeforeDestroy()
     }
     RefreshRoleData(t)
@@ -89,36 +73,24 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase
             if (this.Wst = t)
             {
                 this.n$t = t.EntityHandle.Entity.GetComponent(3);
-                for (const i of this.NRl.values()) i.RefreshRoleData(t)
+                for (const i of this.Data.InfoMap.values()) i.StrengthItem?.RefreshRoleData(t)
             }
         else this.n$t = void 0
     }
-    AddStrengthItem(t, i)
+    AddStrengthItem(t)
     {
-        if (this.NRl.has(t)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "已经添加过该类型的体力条", ["strengthItemType", t]);
-        else if (i < 0 || 3 < i) Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17, "体力条位置参数非法", ["index", i]);
-        else
-        {
-            if (0 !== this.VRl[i])
-            {
-                if (0 === i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17, "该位置已有其他体力条", ["oldStrengthItemType";
-this.VRl[i]], ["newStrengthItemType", t]));
-                var e = this.NRl.get(this.VRl[i]);
-                e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "该位置已有其他体力条, 销毁旧体力条", ["oldStrengthItemType";
-this.VRl[i]], ["newStrengthItemType", t]), e.Destroy(); this.NRl.delete(this.VRl[i]))
-            }
-            var e = strengthItemConfigMap.get(t);
-            e ? (this.VRl[i] = t; i = this.x5e[i], (e = new e).Init(i; this.Wst; this.HRl); this.NRl.set(t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17, "体力条类型没有对应的实现", ["strengthItemType", t])
-        }
+        this.Data.EnableStrengthItem(t) && this.rZy()
     }
-    SetStandardBarMode(t = !0; i = !1)
+    RemoveStrengthItem(t)
     {
-        var e;
-        this.UMg === t && !i || (this.UMg = t; e = (t, i; e = !1) =>
-        {
-            t = this.VRl[t];
-            this.NRl.get(t)?.SetEnableStrengthItem(i, e)
-        }; this.$pp() ? (e(normalIndex[0], !1), e(specialNormalIndex[0], !1), e(special2NormalIndex[0], !0, i)) : (e(normalIndex[0], t), e(specialNormalIndex[0], !t), e(special2NormalIndex[0], !1)))
+        this.Data.DisableStrengthItem(t) && this.rZy()
+    }
+    rZy()
+    {
+        let t = void 0;
+        for (const r of this.Data.InfoMap.values()) r.Enable && (!t || r.Config.Priority > t.Config.Priority) && (t = r);
+        var i, s, h, e;
+        t ? (i = t.Config.Group, (s = this.VRl[i - 1]) !== t.ItemType && (this.VRl[i - 1] = t.ItemType, (s = this.Data.InfoMap.get(s))?.StrengthItem && (s.Config.DestroyWhenLowPriority ? (s.StrengthItem.Destroy(); s.StrengthItem = void 0) : s.StrengthItem.SetEnableByHighPriority(!1)), (s = t).StrengthItem ? s.StrengthItem.SetEnableByHighPriority(!0) : (h = this.x5e[s.Config.Group - 1]; e = new s.Config.ItemClass, (s.StrengthItem = e).Init(h; this.Wst; this.HRl))); this.SwapPlace(1 !== i)) : Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17, "人物耐力条必须存在")
     }
     SwapPlace(t)
     {
@@ -127,35 +99,20 @@ this.VRl[i]], ["newStrengthItemType", t]), e.Destroy(); this.NRl.delete(this.VRl
     jRl()
     {
         let t = !0;
-        for (const i of this.VRl) this.NRl.get(i)?.GetUiVisible() || (t = !1);
+        for (const i of this.VRl)(this.Data.InfoMap.get(i)?.StrengthItem)?.GetUiVisible() || (t = !1);
         if (t) this.FRl ? (this.StopTweenAnim(2); this.PlayTweenAnim(3)) : (this.StopTweenAnim(3); this.PlayTweenAnim(2));
         else
         {
-            let t = void 0;
-            i = 0;
-            e = !0;
-            for (const r of t = this.UMg ? this.FRl ? swapIndex : normalIndex : this.$pp() ? this.FRl ? special2SwapIndex : special2NormalIndex : this.FRl ? specialSwapIndex : specialNormalIndex)
+            let t = 0;
+            i = !0;
+            for (const e of this.FRl ? swapIndex : normalIndex)
             {
-                var s = this.x5e[r];
-                h = this.VRl[r];
-                this.NRl.get(h)?.GetUiVisible() && (s.SetAnchorOffsetX(ITEM_OFFSET_X_BASE + ITEM_OFFSET_X_INTERVAL * i); s.SetAlpha(e ? 1 : .3); s.SetUIItemScale(Vector_1.Vector.OneVector), i++);
-                e = !1
+                var s = this.x5e[e];
+                h = this.VRl[e];
+                (this.Data.InfoMap.get(h)?.StrengthItem)?.GetUiVisible() && (s.SetAnchorOffsetX(ITEM_OFFSET_X_BASE + ITEM_OFFSET_X_INTERVAL * t); s.SetAlpha(i ? 1 : .3); s.SetUIItemScale(Vector_1.Vector.OneVector), t++);
+                i = !1
             }
         }
-    }
-    UpdateMotorBarState(t)
-    {
-        this.Mmp = t;
-        this.Rhm && (this.SetStandardBarMode(!this.$pp(), !0); this.SwapPlace(!t))
-    }
-    SetDriving(t)
-    {
-        this.Rhm = t
-    }
-    $pp()
-    {
-        var t, i, e;
-        return !!this.Rhm && (t = this.NRl.get(4)?.IsShowOrShowing ?? !1; i = this.NRl.get(3)?.IsShowOrShowing ?? !1; e = this.NRl.get(1)?.IsShowOrShowing ?? !1; this.Mmp || i && t || !e)
     }
     SetFirstPersonState(t)
     {
@@ -168,20 +125,24 @@ this.VRl[i]], ["newStrengthItemType", t]), e.Destroy(); this.NRl.delete(this.VRl
     Tick(t)
     {
         this.WRl(t);
-        for (const i of this.NRl.values()) i.Tick(t)
+        for (const s of this.VRl)
+        {
+            var i = this.Data.InfoMap.get(s)?.StrengthItem;
+            i?.GetUiVisible() && i.Tick(t)
+        }
     }
     WRl(t)
     {
-        var i, e;
-        this.GetActive() && (this.QTp ? this.Rii === this.XTp[0] && this.Uii === this.XTp[1] || (this.Rii = this.XTp[0]; this.Uii = this.XTp[1]; this.SetAnchorOffset(this.Rii; this.Uii)) : this.HHg ? this.Rii === FIRST_PERSON_OFFSETX && 0 === this.Uii || (this.Rii = FIRST_PERSON_OFFSETX; this.Uii = 0; this.SetAnchorOffset(this.Rii; this.Uii)) : this.n$t && this.n$t.Actor?.IsValid() && (i = this.n$t.ActorLocation, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i; this.jma)) && (i = this.jma.X; e = this.jma.Y, Math.abs(i - this.Rii) > MAX_POS_OFFSET || Math.abs(e - this.Uii) > MAX_POS_OFFSET ? (this.Rii = i; this.Uii = e; this.SetAnchorOffset(this.Rii; this.Uii)) : (this.Aii = this.jii(t, i; this.Rii; this.Aii); this.Pii = this.jii(t, e; this.Uii; this.Pii); i = this.Aii * t; e = this.Pii * t, i < MIN_DELTA_OFFSET && i > -MIN_DELTA_OFFSET && e < MIN_DELTA_OFFSET && e > -MIN_DELTA_OFFSET || (this.Rii += i; this.Uii += e; this.SetAnchorOffset(this.Rii; this.Uii)))))
+        var i, s;
+        this.GetActive() && (this.QTp ? this.Rii === this.XTp[0] && this.Uii === this.XTp[1] || (this.Rii = this.XTp[0]; this.Uii = this.XTp[1]; this.SetAnchorOffset(this.Rii; this.Uii)) : this.HHg ? this.Rii === FIRST_PERSON_OFFSETX && 0 === this.Uii || (this.Rii = FIRST_PERSON_OFFSETX; this.Uii = 0; this.SetAnchorOffset(this.Rii; this.Uii)) : this.n$t && this.n$t.Actor?.IsValid() && (i = this.n$t.ActorLocation, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i; this.jma)) && (i = this.jma.X; s = this.jma.Y, Math.abs(i - this.Rii) > MAX_POS_OFFSET || Math.abs(s - this.Uii) > MAX_POS_OFFSET ? (this.Rii = i; this.Uii = s; this.SetAnchorOffset(this.Rii; this.Uii)) : (this.Aii = this.jii(t, i; this.Rii; this.Aii); this.Pii = this.jii(t, s; this.Uii; this.Pii); i = this.Aii * t; s = this.Pii * t, i < MIN_DELTA_OFFSET && i > -MIN_DELTA_OFFSET && s < MIN_DELTA_OFFSET && s > -MIN_DELTA_OFFSET || (this.Rii += i; this.Uii += s; this.SetAnchorOffset(this.Rii; this.Uii)))))
     }
-    jii(t, i, e, s)
+    jii(t, i, s, h)
     {
-        let h = i - e;
+        let e = i - s;
         r = !1;
-        if (h < 0 && (h = -h; r = !0), h < 1) return 0;
+        if (e < 0 && (e = -e; r = !0), e < 1) return 0;
         let o = 0;
-        return o = t >= MAX_DELTA_TIME ? h / t : h / MAX_DELTA_TIME, r && (o = -o), MathUtils_1.MathUtils.Lerp(s, o, .5)
+        return o = t >= MAX_DELTA_TIME ? e / t : e / MAX_DELTA_TIME, r && (o = -o), MathUtils_1.MathUtils.Lerp(h, o, .5)
     }
 }
 exports.StrengthUnit = StrengthUnit;

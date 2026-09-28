@@ -21,8 +21,8 @@ class WheelTowerSeasonMedalEntryItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Kav = void 0;
-        this.Qav = void 0;
+        this.W_v = void 0;
+        this.K_v = void 0;
         this.Yda = () =>
         {
             UiManager_1.UiManager.CloseView("WheelTowerSeasonRewardView"), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.OpenSeasonMedalView()
@@ -36,9 +36,9 @@ this.Yda]]
     }
     async OnBeforeStartAsync()
     {
-        this.Kav = new WheelTowerSeasonMedalPreviewItem;
-        this.Qav = new WheelTowerSeasonMedalPreviewItem, await Promise.all([this.Kav.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-this.Qav.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
+        this.W_v = new WheelTowerSeasonMedalPreviewItem;
+        this.K_v = new WheelTowerSeasonMedalPreviewItem, await Promise.all([this.W_v.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+this.K_v.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
     }
     Refresh(t)
     {
@@ -54,20 +54,20 @@ this.Qav.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
             let e = !1;
             i = !1;
             s ? void 0 === t || o || (i = !0) : e = !0;
-            this.Kav.Refresh(r, e, leftHighlightColor), void 0 !== t && this.Qav.Refresh(t, i, rightHighlightColor);
-            this.Xav(e, i, void 0 !== t);
+            this.W_v.Refresh(r, e, leftHighlightColor), void 0 !== t && this.K_v.Refresh(t, i, rightHighlightColor);
+            this.Q_v(e, i, void 0 !== t);
             s = e ? r : i ? t : t ?? r;
-            this.Yav(s)
+            this.X_v(s)
         }
     }
-    Xav(e, i, t)
+    Q_v(e, i, t)
     {
         var r;
         s = this.GetItem(2);
         o = this.GetItem(1);
         s && o && (r = e ? ACTIVE_SCALE : DIM_SCALE; s.SetUIRelativeScale3D(new UE.Vector(r, r, 1)), t) && (r = i ? ACTIVE_SCALE : DIM_SCALE; o.SetUIRelativeScale3D(new UE.Vector(r, r, 1)), e ? (s.SetHierarchyIndex(1); o.SetHierarchyIndex(0)) : i && (o.SetHierarchyIndex(1); s.SetHierarchyIndex(0)))
     }
-    Yav(e)
+    X_v(e)
     {
         var i = WheelTowerUtil_1.WheelTowerUtil.GetLastMedalConfigByGroupId(e.GroupId);
         i = (i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Name, "S" + e.SeasonId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Desc)), Math.max(e.CurrentTarget, 1));

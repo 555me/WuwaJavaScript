@@ -43,28 +43,33 @@ class PathDrivenTrackRuntimeBuilder
         this.H7p = new Map;
         this.j7p = new Map
     }
-    async BuildTrackSetAsync(e, t, i)
+    async BuildTrackSetAsync(e, t, i, r, n, o)
     {
         this.CancelBuild();
-        var r = this.V7p;
-        i = this.$7p(t, i);
-        o = new Set;
-        for (const s of i)
-            for (const u of s.CurvePaths) o.add(u);
-        if (0 < o.size && await Promise.all(Array.from(o; e => this.FJC(e))); r === this.V7p)
+        var a = this.V7p;
+        r = this.$7p(t, i, r, n);
+        if (o && r.length !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 链式轨道存在无效样条段，整体构建失败", ["PbDataId", t], ["ConfigCount", i.length], ["ValidCount", r.length]);
+        else
         {
-            var n = new PathDrivenTrackRuntimeSet(e);
-            for (const v of i)
+            var s = new Set;
+            for (const l of r)
+                for (const c of l.CurvePaths) s.add(c);
+            if (0 < s.size && await Promise.all(Array.from(s, async e => this.FJC(e))); a === this.V7p)
             {
-                var a = this.W7p(e, t, v);
-                a && n.AddTrack(a)
+                var u = new PathDrivenTrackRuntimeSet(e);
+                for (const h of r)
+                {
+                    var v = this.W7p(e, t, h);
+                    if (v) u.AddTrack(v);
+                    else if (o) return Log_1.Log.CheckError() && Log_1.Log.Error("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 链式轨道样条段构建失败，整体构建失败", ["PbDataId", t], ["SplineEntityId", h.SplineEntityId]), void u.Release()
+                }
+                if (a === this.V7p)
+                {
+                    if (!(u.TrackList.length <= 0)) return u;
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 没有可用的样条轨道", ["PbDataId", t])
+                }
+                u.Release()
             }
-            if (r === this.V7p)
-            {
-                if (!(n.TrackList.length <= 0)) return n;
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 没有可用的样条轨道", ["PbDataId", t])
-            }
-            n.Release()
         }
     }
     CancelBuild()
@@ -77,42 +82,42 @@ class PathDrivenTrackRuntimeBuilder
     {
         return this.CancelBuild(), !0
     }
-    $7p(e, t)
+    $7p(e, t, i, r)
     {
-        var i = [];
-        for (const o of t)
+        var n = [];
+        for (const a of t)
         {
-            var r = this.Q7p(e, o);
-            r && i.push(r)
+            var o = this.Q7p(e, a, i, r);
+            o && n.push(o)
         }
-        return i
+        return n
     }
-    Q7p(e, t)
+    Q7p(e, t, i, r)
     {
-        var i = ModelManager_1.ModelManager.CreatureModel;
-        if (i)
+        var n = ModelManager_1.ModelManager.CreatureModel;
+        if (n)
         {
-            i = i.GetCompleteEntityData(t);
-            i = (i ? (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent") : void 0)?.Option;
-            if (i)
-                if (i.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement && i.Type !== IComponent_1.ESplineType.Patrol) Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 当前仅支持变量速样条和Patrol样条", ["PbDataId", e], ["SplineEntityId", t], ["SplineType", i.Type]);
+            n = n.GetCompleteEntityData(t);
+            n = (n ? (0, IComponent_1.getComponent)(n.ComponentsData, "SplineComponent") : void 0)?.Option;
+            if (n)
+                if (n.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement && n.Type !== IComponent_1.ESplineType.Patrol) Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 当前仅支持变量速样条和Patrol样条", ["PbDataId", e], ["SplineEntityId", t], ["SplineType", n.Type]);
                 else
                 {
-                    var r = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
-                    if (SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseSplineDataToGeneralConfig(i, r))
+                    var o = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
+                    if (SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseSplineDataToGeneralConfig(n, o))
                     {
-                        if (r.IsLookDir = !0; 1 === r.MoveCount && !r.IsClosedLoop) return {
+                        if (o.IsLookDir = r, i || 1 === o.MoveCount && !o.IsClosedLoop) return {
                             SplineEntityId: t,
-                            SplineMoveConfig: r,
-                            CurvePaths: this.X7p(r)
+                            SplineMoveConfig: o,
+                            CurvePaths: this.X7p(o)
                         };
-                        Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 当前不支持闭环、往返或重复样条", ["PbDataId", e], ["SplineEntityId", t], ["MoveCount", r.MoveCount], ["IsClosedLoop", r.IsClosedLoop])
+                        Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 非闭环生成模式不支持闭环、往返或重复样条", ["PbDataId", e], ["SplineEntityId", t], ["MoveCount", o.MoveCount], ["IsClosedLoop", o.IsClosedLoop])
                     }
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 解析样条配置失败", ["PbDataId", e], ["SplineEntityId", t])
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 解析样条配置失败", ["PbDataId", e], ["SplineEntityId", t])
                 }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 找不到样条配置", ["PbDataId", e], ["SplineEntityId", t])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 找不到样条配置", ["PbDataId", e], ["SplineEntityId", t])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", ["PbDataId", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", ["PbDataId", e])
     }
     W7p(e, t, i)
     {
@@ -122,32 +127,32 @@ class PathDrivenTrackRuntimeBuilder
             r = r.LoadAndGetSplineComponent(i.SplineEntityId, e, 1);
             if (r?.IsValid())
             {
-                var o = this.Y7p(t, i.CurvePaths);
-                if (o)
+                var n = this.Y7p(t, i.CurvePaths);
+                if (n)
                 {
-                    o = this.z7p(r, i.SplineMoveConfig, o);
-                    if (o)
+                    n = this.z7p(r, i.SplineMoveConfig, n);
+                    if (n)
                     {
-                        if (!(o.TimeSec <= 0)) return {
+                        if (!(n.TimeSec <= 0)) return {
                             SplineEntityId: i.SplineEntityId,
                             SplineComponent: r,
-                            MoveParamTemplate: o
+                            MoveParamTemplate: n
                         };
-                        this.J7p(e, i.SplineEntityId), Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 样条移动参数非法", ["PbDataId", t], ["SplineEntityId", i.SplineEntityId], ["TimeSec", o.TimeSec])
+                        this.J7p(e, i.SplineEntityId), Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 样条移动参数非法", ["PbDataId", t], ["SplineEntityId", i.SplineEntityId], ["TimeSec", n.TimeSec])
                     }
-                    else this.J7p(e, i.SplineEntityId), Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 创建样条移动参数失败", ["PbDataId", t], ["SplineEntityId", i.SplineEntityId])
+                    else this.J7p(e, i.SplineEntityId), Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 创建样条移动参数失败", ["PbDataId", t], ["SplineEntityId", i.SplineEntityId])
                 }
                 else this.J7p(e, i.SplineEntityId)
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 加载样条失败", ["PbDataId", t], ["SplineEntityId", i.SplineEntityId])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 加载样条失败", ["PbDataId", t], ["SplineEntityId", i.SplineEntityId])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", ["PbDataId", t])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", ["PbDataId", t])
     }
     z7p(e, t, i)
     {
         var r = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData();
-        o = new SceneItemMoveComponent_1.SceneItemSplineMoveAtConstantTimeParam(e);
-        return SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigAndRuntimeDataToSplineMoveParam(e, t, r, i, o) ? o : void 0
+        n = new SceneItemMoveComponent_1.SceneItemSplineMoveAtConstantTimeParam(e);
+        return SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigAndRuntimeDataToSplineMoveParam(e, t, r, i, n) ? n : void 0
     }
     X7p(e)
     {
@@ -162,12 +167,12 @@ class PathDrivenTrackRuntimeBuilder
         for (const r of e)
         {
             let e = this.H7p.get(r);
-            if (void 0 !== e || this.H7p.has(r) || (e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(r, UE.CurveFloat); this.H7p.set(r, e)), !e?.IsValid()) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 101, "[PathDrivenTrackRuntimeBuilder] 加载样条曲线失败", ["PbDataId", t], ["CurvePath", r]));
+            if (void 0 !== e || this.H7p.has(r) || (e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(r, UE.CurveFloat); this.H7p.set(r, e)), !e?.IsValid()) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenTrackRuntimeBuilder] 加载样条曲线失败", ["PbDataId", t], ["CurvePath", r]));
             i.set(r, e)
         }
         return i
     }
-    FJC(t)
+    async FJC(t)
     {
         var e = this.H7p.get(t);
         if (void 0 !== e || this.H7p.has(t)) return Promise.resolve(e);

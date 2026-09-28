@@ -52,6 +52,14 @@ class SpecialItem
     {
         return this.needshownum()
     }
+    get PreviewModelId()
+    {
+        return this.previewmodelid()
+    }
+    get PreviewMontage()
+    {
+        return this.previewmontage()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -154,6 +162,17 @@ class SpecialItem
     {
         var t = this.J7.__offset(this.z7, 22);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    previewmodelid()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    previewmontage(t)
+    {
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.SpecialItem = SpecialItem;

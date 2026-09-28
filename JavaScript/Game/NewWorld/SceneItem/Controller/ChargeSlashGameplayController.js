@@ -30,7 +30,7 @@ class ChargeSlashGameplayController extends ControllerBase_1.ControllerBase
                 if (t && t.Entity)
                     if (t.IsInit && t.Entity.IsInit)
                     {
-                        const o = t.Entity.GetComponent(330);
+                        const o = t.Entity.GetComponent(333);
                         if (o)
                         {
                             const s = Math.max(Math.random() * e, SMALLEST_RANDOM_TIME);
@@ -56,7 +56,7 @@ class ChargeSlashGameplayController extends ControllerBase_1.ControllerBase
             for (const t of a.TargetEntityIds)
             {
                 var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-                e && e.Entity ? e.IsInit && e.Entity.IsInit ? (e = e.Entity.GetComponent(330)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 32, "StopChargeSlash", ["pbDataId", t]); this.v51.has(t) ? (TimerSystem_1.TimerSystem.Remove(this.v51.get(t)); this.v51.delete(t)) : e.StopPerformance()) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] Entity has no curveControlComp", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] entity is not init", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] cannont find entity", ["pbDataId", t])
+                e && e.Entity ? e.IsInit && e.Entity.IsInit ? (e = e.Entity.GetComponent(333)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 32, "StopChargeSlash", ["pbDataId", t]); this.v51.has(t) ? (TimerSystem_1.TimerSystem.Remove(this.v51.get(t)); this.v51.delete(t)) : e.StopPerformance()) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] Entity has no curveControlComp", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] entity is not init", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] cannont find entity", ["pbDataId", t])
             }
         else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] interactConfig is null")
     }

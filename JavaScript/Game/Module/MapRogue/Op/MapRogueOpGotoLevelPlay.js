@@ -32,7 +32,7 @@ class MapRogueOpGotoLevelPlay extends MapRogueOp_1.MapRogueOp
                 r = s.mL_;
                 var e = Vector_1.Vector.Create(s.iPs, s.rPs, s.gqs);
                 t = new UE.Rotator(0, s.fqs, 0);
-                a = (await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(15, 3, "MapRogueOpGotoLevelPlay_OnRogueSubLevelNotify"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, []);
+                a = (await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(15, 3, "MapRogueOpGotoLevelPlay_OnRogueSubLevelNotify", 0), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, []);
                 const i = new CustomPromise_1.CustomPromise;
                 return ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(o, r, 0, e, t; e =>
                 {

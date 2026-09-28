@@ -38,7 +38,7 @@ class TsTaskStopActorFxEmote extends TsTaskAbortImmediatelyBase_1.default
             }
             else this.FinishExecute(!1)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "[TsTaskStopActorFxEmote] 错误的Controller类型", ["Type";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "[TsTaskStopActorFxEmote] 错误的Controller类型", ["Type";
 e.GetClass().GetName()]);
         this.FinishExecute(!1)
     }

@@ -49,13 +49,9 @@ class RhythmSubLevel
     {
         return this.jsonid()
     }
-    get RatingJud1()
+    get RatingJudNew()
     {
-        return this.ratingjud1()
-    }
-    get RatingJud2()
-    {
-        return this.ratingjud2()
+        return GameUtils_1.GameUtils.ConvertToArray(this.ratingjudnewLength(); this.ratingjudnew, this)
     }
     get LockTips()
     {
@@ -118,21 +114,28 @@ class RhythmSubLevel
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ratingjud1(t)
+    GetRatingjudnewAt(t)
+    {
+        return this.ratingjudnew(t)
+    }
+    ratingjudnew(t)
     {
         var i = this.J7.__offset(this.z7, 18);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    ratingjud2(t)
+    ratingjudnewLength()
     {
-        var i = this.J7.__offset(this.z7, 20);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    ratingjudnewArray()
+    {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     locktips(t)
     {
-        var i = this.J7.__offset(this.z7, 22);
+        var i = this.J7.__offset(this.z7, 20);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -142,17 +145,17 @@ class RhythmSubLevel
     }
     guide(t)
     {
-        var i = this.J7.__offset(this.z7, 24);
+        var i = this.J7.__offset(this.z7, 22);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     guideLength()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     guideArray()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

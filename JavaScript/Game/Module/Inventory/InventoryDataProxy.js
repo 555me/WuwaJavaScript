@@ -46,6 +46,10 @@ class NormalInventoryDataProxy extends(exports.InventoryDataProxy = InventoryDat
     {
         return this.jio.GetItemCountByConfigIdBase(t, e)
     }
+    GetCommonItemCount(t, e)
+    {
+        return this.jio.GetCommonItemCountBase(t, e)
+    }
 }
 exports.NormalInventoryDataProxy = NormalInventoryDataProxy;
 //# sourceMappingURL=InventoryDataProxy.js.map

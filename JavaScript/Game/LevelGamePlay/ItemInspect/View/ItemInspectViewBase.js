@@ -27,8 +27,8 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
         this.iQc = !1;
         this.H_i = 0;
         this.rQc = 0;
-        this.Aay = Vector2D_1.Vector2D.Create();
-        this.Uay = t =>
+        this.qUy = Vector2D_1.Vector2D.Create();
+        this.OUy = t =>
         {
             this.HandleDragInteractSuccess(t)
         };
@@ -81,11 +81,11 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
         };
         this.MWi = (t, e) =>
         {
-            Info_1.Info.IsInGamepad() && (this.Aay.X = e; this.Bay())
+            Info_1.Info.IsInGamepad() && (this.qUy.X = e; this.NUy())
         };
         this.vWi = (t, e) =>
         {
-            Info_1.Info.IsInGamepad() && (this.Aay.Y = e; this.Bay())
+            Info_1.Info.IsInGamepad() && (this.qUy.Y = e; this.NUy())
         }
     }
     ExecuteModifyTipText(t, e)
@@ -93,6 +93,10 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
         e()
     }
     ExecuteTriggerDialogues(t, e)
+    {
+        e()
+    }
+    ExecuteTriggerVoiceDialogues(t, e)
     {
         e()
     }
@@ -105,7 +109,7 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
         this.YCo = t;
         this.kzu();
         this.aot = !0;
-        ModelManager_1.ModelManager.ItemInspectModel.OnDragInteractSuccess = this.Uay
+        ModelManager_1.ModelManager.ItemInspectModel.OnDragInteractSuccess = this.OUy
     }
     ClearDrag()
     {
@@ -116,7 +120,7 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
         this.tQc = !1;
         this.H_i = 0;
         this.rQc = 0;
-        this.Aay.Reset();
+        this.qUy.Reset();
         ModelManager_1.ModelManager.ItemInspectModel.OnDragInteractSuccess = void 0
     }
     SetInputEnable(t)
@@ -150,9 +154,9 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
     {
         t ? this.iQc || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "ItemInspect 绑定手柄输入"), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi); this.iQc = !0) : this.iQc && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "ItemInspect 解绑手柄输入"), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.MWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.vWi); this.iQc = !1)
     }
-    Bay()
+    NUy()
     {
-        this.aot && ControllerHolder_1.ControllerHolder.ItemInspectController.IsCurrentStageDragInteraction() ? ControllerHolder_1.ControllerHolder.ItemInspectController.ReceiveDragGamepadInput(this.Aay.X; this.Aay.Y) : ControllerHolder_1.ControllerHolder.ItemInspectController.ReceiveDragGamepadInput(0, 0)
+        this.aot && ControllerHolder_1.ControllerHolder.ItemInspectController.IsCurrentStageDragInteraction() ? ControllerHolder_1.ControllerHolder.ItemInspectController.ReceiveDragGamepadInput(this.qUy.X; this.qUy.Y) : ControllerHolder_1.ControllerHolder.ItemInspectController.ReceiveDragGamepadInput(0, 0)
     }
     aQc()
     {

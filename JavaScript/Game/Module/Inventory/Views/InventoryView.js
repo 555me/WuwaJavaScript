@@ -21,6 +21,7 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 UiManager_1 = require("../../../Ui/UiManager");
 CommonCurrencyItem_1 = require("../../Common/CommonCurrencyItem");
 FilterSortEntrance_1 = require("../../Common/FilterSort/FilterSortEntrance");
+ItemTipsDefine_1 = require("../../Common/ItemTips/ItemTipsDefine");
 ItemTipsUtilTool_1 = require("../../Common/ItemTips/ItemTipsUtilTool");
 ItemTipsWithButton_1 = require("../../Common/ItemTips/ItemTipsWithButton");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
@@ -38,9 +39,11 @@ LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 InventoryDefine_1 = require("../InventoryDefine");
 CommonItemData_1 = require("../ItemData/CommonItemData");
 ItemViewData_1 = require("../ItemViewData");
+PhantomStackUtil_1 = require("../PhantomStackUtil");
 InventoryMediumItemGrid_1 = require("./InventoryMediumItemGrid");
 ItemExpiredAutoConvertTipsViewDefine_1 = require("./ItemExpiredAutoConvertTipsViewDefine");
 ItemViewDefine_1 = require("./ItemViewDefine");
+PhantomStackCountPopupView_1 = require("./PhantomStackCountPopupView");
 class InventoryView extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -64,6 +67,7 @@ class InventoryView extends UiViewBase_1.UiViewBase
         this.TipsButtonRelationMap = void 0;
         this.TipsButtonIndexMap = void 0;
         this.Cdi = void 0;
+        this.ccM = void 0;
         this.gdi = 0;
         this.WGe = void 0;
         this.fdi = !1;
@@ -78,24 +82,17 @@ class InventoryView extends UiViewBase_1.UiViewBase
         {
             this.Sdi()
         };
-        this.ydi = e =>
+        this.ydi = t =>
         {
-            this.IsInvalidItemViewShow ? this.InvalidItemTempList.push(e) : this.Idi(e)
+            this.bRy() && (this.IsInvalidItemViewShow ? this.InvalidItemTempList.push(t) : this.Idi(t))
         };
-        this.Xqp = (e, t) =>
+        this.Xqp = (t, e) =>
         {
-            var i = new ItemExpiredAutoConvertTipsViewDefine_1.ItemExpiredAutoConvertTipsViewDefine;
-            i.BeforeItemList = e;
-            i.AfterItemList = t;
-            i.TitleText = "AutoConvertText_1";
-            i.BeforeTitleText = "AutoConvertText_2";
-            i.AfterTitleText = "AutoConvertText_3";
-            i.OnConfirmCallBack = () =>
+            var i;
+            this.bRy() && ((i = new ItemExpiredAutoConvertTipsViewDefine_1.ItemExpiredAutoConvertTipsViewDefine).BeforeItemList = t; i.AfterItemList = e; i.TitleText = "AutoConvertText_1"; i.BeforeTitleText = "AutoConvertText_2"; i.AfterTitleText = "AutoConvertText_3"; i.OnConfirmCallBack = () =>
             {
                 this.Yqp()
-            };
-            this.Qqp.push(i);
-            this.Yqp()
+            }; this.Qqp.push(i); this.Yqp())
         };
         this.Tdi = () =>
         {
@@ -107,26 +104,26 @@ class InventoryView extends UiViewBase_1.UiViewBase
         };
         this.OnClickedUseItemButton = () =>
         {
-            var e;
-            t = ModelManager_1.ModelManager.InventoryModel;
-            i = t.GetSelectedItemData();
-            i && (this.Ddi(i); 2 === i.GetRedDotDisableRule() && this.Rdi(i); 0 === (e = i.GetItemDataType()) ? (t.SaveNewCommonItemConfigIdList(), t.SaveRedDotCommonItemConfigIdList()) : (t.SaveNewAttributeItemUniqueIdList(), t.SaveRedDotAttributeItemUniqueIdList()), 0 <= (t = this.cdi.indexOf(i)) && this.JPt.RefreshGridProxy(t); this.Udi(0, !1); this.Adi(i); 18 === e ? ControllerHolder_1.ControllerHolder.SkinController.SkipToCalabashSkinView(i.GetConfigId()) : ControllerHolder_1.ControllerHolder.InventoryController.TryUseItem(i.GetConfigId(), 1))
+            var t;
+            e = ModelManager_1.ModelManager.InventoryModel;
+            i = e.GetSelectedItemData();
+            i && (this.Ddi(i); 2 === i.GetRedDotDisableRule() && this.Rdi(i); 0 === (t = i.GetItemDataType()) ? (e.SaveNewCommonItemConfigIdList(), e.SaveRedDotCommonItemConfigIdList()) : (e.SaveNewAttributeItemUniqueIdList(), e.SaveRedDotAttributeItemUniqueIdList()), 0 <= (e = this.cdi.indexOf(i)) && this.JPt.RefreshGridProxy(e); this.Udi(0, !1); this.Adi(i); 18 === t ? ControllerHolder_1.ControllerHolder.SkinController.SkipToCalabashSkinView(i.GetConfigId()) : ControllerHolder_1.ControllerHolder.InventoryController.TryUseItem(i.GetConfigId(), 1))
         };
         this.OnClickedSpecialItemFuncUseButton = () =>
         {
-            var e = ModelManager_1.ModelManager.InventoryModel;
-            t = e.GetSelectedItemData();
-            t && (this.Ddi(t); 2 === t.GetRedDotDisableRule() && this.Rdi(t); 0 === t.GetItemDataType() ? (e.SaveNewCommonItemConfigIdList(), e.SaveRedDotCommonItemConfigIdList()) : (e.SaveNewAttributeItemUniqueIdList(), e.SaveRedDotAttributeItemUniqueIdList()); this.Adi(t), ControllerHolder_1.ControllerHolder.SpecialItemController.AutoEquipOrUnEquipSpecialItem(t.GetConfigId())) && UiManager_1.UiManager.ResetToBattleView()
+            var t = ModelManager_1.ModelManager.InventoryModel;
+            e = t.GetSelectedItemData();
+            e && (this.Ddi(e); 2 === e.GetRedDotDisableRule() && this.Rdi(e); 0 === e.GetItemDataType() ? (t.SaveNewCommonItemConfigIdList(), t.SaveRedDotCommonItemConfigIdList()) : (t.SaveNewAttributeItemUniqueIdList(), t.SaveRedDotAttributeItemUniqueIdList()); this.Adi(e), ControllerHolder_1.ControllerHolder.SpecialItemController.AutoEquipOrUnEquipSpecialItem(e.GetConfigId())) && UiManager_1.UiManager.ResetToBattleView()
         };
         this.OnClickedWeaponCultivateButton = () =>
         {
-            var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedItemData();
-            e && SkipTaskManager_1.SkipTaskManager.Run(4; e.GetUniqueId())
+            var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedItemData();
+            t && SkipTaskManager_1.SkipTaskManager.Run(4; t.GetUniqueId())
         };
         this.OnClickedVisionCultivateButton = () =>
         {
-            var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedItemData();
-            e && SkipTaskManager_1.SkipTaskManager.Run(5; e.GetUniqueId())
+            var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedItemData();
+            t && SkipTaskManager_1.SkipTaskManager.Run(5; t.GetUniqueId())
         };
         this.O6a = () =>
         {
@@ -138,14 +135,14 @@ class InventoryView extends UiViewBase_1.UiViewBase
         };
         this.Esu = () =>
         {
-            var e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(this.Kci?.GetConfigId() ?? 0);
-            e = 0 < (e?.Parameters?.length ?? 0) ? parseInt(e?.Parameters[0] ?? "0") : 0;
-            ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReview(e)
+            var t = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(this.Kci?.GetConfigId() ?? 0);
+            t = 0 < (t?.Parameters?.length ?? 0) ? parseInt(t?.Parameters[0] ?? "0") : 0;
+            ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReview(t)
         };
-        this.wCy = () =>
+        this.SWy = () =>
         {
-            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId;
-            if (void 0 !== e && 0 < e && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.toString(), void 0, !1)) return void((e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e));
+            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId;
+            if (void 0 !== t && 0 < t && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0, !1)) return void((t = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(t));
             ControllerHolder_1.ControllerHolder.MusicalInstrumentController.Enter(
             {
                 Type: 0
@@ -167,99 +164,103 @@ class InventoryView extends UiViewBase_1.UiViewBase
         {
             this.Bdi()
         };
-        this.Gdi = e =>
+        this.Gdi = t =>
         {
             this.Bdi()
         };
-        this.Ndi = e =>
+        this.Ndi = t =>
         {
             this.Bdi()
         };
-        this.Uft = (e, t, i) =>
+        this.$Vi = () =>
         {
-            this.Odi(), ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(e) && (e = ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(e); this.kdi(0, e <= 0))
+            this.Bdi()
         };
-        this.X4l = (e, t) =>
+        this.Uft = (t, e, i) =>
+        {
+            this.Odi(), ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(t) && (t = ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(t); this.kdi(0, t <= 0))
+        };
+        this.X4l = (t, e) =>
         {
             var i;
             this.Kci && (i = this.Kci.GetItemDataBase()).IsBuffEquipItem() && this.Y4l(i)
         };
-        this.e9e = (e, t) =>
+        this.e9e = (t, e) =>
         {};
-        this.$Ge = e =>
+        this.$Ge = t =>
         {
-            "UseBuffItemView" === e && (this.SPe.StopSequenceByKey("Tc"); this.SPe.PlaySequencePurely("Tc", !1, !0); e = this.cdi[this.sdi]) && this.Xpt(e)
+            "UseBuffItemView" === t && (this.SPe.StopSequenceByKey("Tc"); this.SPe.PlaySequencePurely("Tc", !1, !0); t = this.cdi[this.sdi]) && this.Xpt(t)
         };
         this.zze = () =>
         {
             this.Fdi()
         };
-        this.I3a = t =>
+        this.I3a = e =>
         {
-            var i = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(t);
+            var i = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
             if (i)
-                for (let e = 0; e < this.cdi.length; e++)
+                for (let t = 0; t < this.cdi.length; t++)
                 {
-                    var s = this.cdi[e];
-                    if (s.GetUniqueId() === t)
+                    var s = this.cdi[t];
+                    if (s.GetUniqueId() === e)
                     {
                         s.SetIsLock(i.GetIsLock());
                         s.SetIsDeprecate(i.GetIsDeprecated()), s.RemoveNewItem();
-                        this.JPt.RefreshGridProxy(e);
+                        this.JPt.RefreshGridProxy(t);
                         break
                     }
                 }
         };
-        this.GGu = e =>
+        this.GGu = t =>
         {
-            var t = ModelManager_1.ModelManager.InventoryModel;
-            i = new Set(e);
-            for (let e = 0; e < this.cdi.length; e++)
+            var e = ModelManager_1.ModelManager.InventoryModel;
+            i = new Set(t);
+            for (let t = 0; t < this.cdi.length; t++)
             {
                 var s;
-                r = this.cdi[e];
-                i.has(r.GetUniqueId()) && (s = t.GetAttributeItemData(r.GetUniqueId())) && (r.SetIsLock(s.GetIsLock()); r.SetIsDeprecate(s.GetIsDeprecated()), r.RemoveNewItem(); this.JPt.RefreshGridProxy(e))
+                r = this.cdi[t];
+                i.has(r.GetUniqueId()) && (s = e.GetAttributeItemData(r.GetUniqueId())) && (r.SetIsLock(s.GetIsLock()); r.SetIsDeprecate(s.GetIsDeprecated()), r.RemoveNewItem(); this.JPt.RefreshGridProxy(t))
             }
         };
-        this.FNt = (e, t, i) =>
+        this.FNt = (t, e, i) =>
         {
             this.fdi = !0;
-            let s = e;
+            let s = t;
             if (0 === this.gdi && (s = this.TQp(s)); 1 === this.gdi && (s.sort(this.SortViewDataSelectOn); this.SetDestroyAllSelectedState(void 0, !1)); this.cdi = s; this.jNt(s); this.pdi) this.Eud(s);
             this.Xpt(this.Hdi());
             else if (1 === i) this.Xpt(s[0]);
             else
             {
-                let e = void 0;
-                this.Kci && this.cdi.includes(this.Kci) && (e = this.Kci);
-                this.Xpt(e ?? s[0])
+                let t = void 0;
+                this.Kci && this.cdi.includes(this.Kci) && (t = this.Kci);
+                this.Xpt(t ?? s[0])
             }
             this.fdi = !1;
             this.pdi = !1
         };
         this.cHe = () =>
         {
-            var e = new InventoryMediumItemGrid_1.InventoryMediumItemGrid;
-            return e.BindOnItemButtonClickedCallback(this.BTt), e
+            var t = new InventoryMediumItemGrid_1.InventoryMediumItemGrid;
+            return t.BindOnItemButtonClickedCallback(this.BTt), t
         };
-        this.jdi = (e, t) =>
+        this.jdi = (t, e) =>
         {
             return new CommonTabItem_1.CommonTabItem
         };
-        this.Wdi = e =>
+        this.Wdi = t =>
         {
-            var t = ModelManager_1.ModelManager.InventoryModel;
-            t.GetSelectedTypeIndex() !== e && (this.Kdi(); t.SetSelectedTypeIndex(e); this.Qdi(e); 1 === e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "InventoryPhantomTab")
+            var e = ModelManager_1.ModelManager.InventoryModel;
+            e.GetSelectedTypeIndex() !== t && (this.Kdi(); e.SetSelectedTypeIndex(t); this.Qdi(t); 1 === t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "InventoryPhantomTab")
         };
-        this.yqe = e =>
+        this.yqe = t =>
         {
-            e = this.ddi[e];
-            return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.Name))
+            t = this.ddi[t];
+            return new CommonTabData_1.CommonTabData(t.Icon, new CommonTabTitleData_1.CommonTabTitleData(t.Name))
         };
-        this.BTt = e =>
+        this.BTt = t =>
         {
-            var t;
-            this.Kci === e ? (t = this.cdi.indexOf(e); this.JPt.DeselectCurrentGridProxy(!1); this.JPt.SelectGridProxy(t); 1 === this.gdi && this.Xdi(!e.GetSelectOn(), e)) : this.Xpt(e)
+            var e;
+            this.Kci === t ? (e = this.cdi.indexOf(t); this.JPt.DeselectCurrentGridProxy(!1); this.JPt.SelectGridProxy(e), 1 !== this.gdi || this.VXS(t) || this.Xdi(!t.GetSelectOn(), t)) : this.Xpt(t)
         };
         this.$di = () =>
         {
@@ -280,58 +281,68 @@ class InventoryView extends UiViewBase_1.UiViewBase
                     let i = !1;
                     s = !1;
                     r = !1;
-                    const a = [];
-                    var e;
-                    n = Array.from(this.Zdi.values());
-                    o = (n.sort(this.SortViewDataConfigId), n.length);
-                    for (let t = 0; t < o; t++)
+                    n = 0;
+                    const _ = [];
+                    var t;
+                    o = Array.from(this.Zdi.values());
+                    h = (o.sort(this.SortViewDataConfigId), o.length);
+                    for (let e = 0; e < h; e++)
                     {
-                        let e = 0;
-                        for (; t + 1 < o && n[t].GetConfigId() === n[t + 1].GetConfigId() && 0 === n[t].GetUniqueId() && 0 === n[t + 1].GetUniqueId();) e += n[t].GetSelectNum(), t++;
-                        var h = {
-                            L8n: n[t].GetConfigId(),
-                            b9n: n[t].GetUniqueId(),
-                            m9n: e + n[t].GetSelectNum()
+                        let t = 0;
+                        for (; e + 1 < h && o[e].GetConfigId() === o[e + 1].GetConfigId() && 0 === o[e].GetUniqueId() && 0 === o[e + 1].GetUniqueId();) t += o[e].GetSelectNum(), e++;
+                        var a = {
+                            L8n: o[e].GetConfigId(),
+                            b9n: o[e].GetUniqueId(),
+                            m9n: t + o[e].GetSelectNum()
                         };
-                        a.push(h), 0 < h.b9n && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionListIfInGroup([h.b9n]) && (i = !0), 4 <= n[t].GetQuality() && (r = !0), (i || !s && r) && (s = !0)
+                        _.push(a), 0 < a.b9n && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionConsumeBreakGroup(a.b9n, a.m9n) && (i = !0), PhantomStackUtil_1.PhantomStackUtil.IsStackedPhantom(a.b9n) && (n += a.m9n), 4 <= o[e].GetQuality() && (r = !0), (i || 0 < n || !s && r) && (s = !0)
                     }
-                    const t = () =>
+                    const e = () =>
                     {
-                        ControllerHolder_1.ControllerHolder.InventoryController.ItemDestructPreviewRequest(a)
+                        ControllerHolder_1.ControllerHolder.InventoryController.ItemDestructPreviewRequest(_)
                     };
-                    if (ModelManager_1.ModelManager.InventoryModel.IsConfirmDestruction || !s) t();
+                    if (ModelManager_1.ModelManager.InventoryModel.IsConfirmDestruction || !s) e();
                     else
                     {
-                        const _ = () =>
+                        const v = () =>
                         {
-                            var e;
-                            r ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(167)).HasToggle = !0; e.ToggleText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemRecycleConfirmToggle_text"); e.SetToggleFunction(this.RMt), e.FunctionMap.set(2, t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : t()
+                            var t;
+                            0 < n ? (t = r ? 572 : 573, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t)).SetTextArgs(n.toString()); t.HasToggle = !0; t.ToggleText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemRecycleConfirmToggle_text"); t.SetToggleFunction(this.RMt), t.FunctionMap.set(2, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : r ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(167)).HasToggle = !0; t.ToggleText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemRecycleConfirmToggle_text"); t.SetToggleFunction(this.RMt), t.FunctionMap.set(2, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : e()
                         };
-                        i ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(247)).FunctionMap.set(2, () =>
+                        i ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(247)).FunctionMap.set(2, () =>
                         {
-                            _()
-                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : _()
+                            v()
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : v()
                     }
                 }
         };
-        this.RMt = e =>
+        this.RMt = t =>
         {
-            ModelManager_1.ModelManager.InventoryModel.IsConfirmDestruction = e
+            ModelManager_1.ModelManager.InventoryModel.IsConfirmDestruction = t
         };
-        this.eCi = e =>
+        this.eCi = t =>
         {
             if (1 === this.gdi)
-            {
-                var t = e;
-                if (!this.tCi() || !t)
-                    for (const i of this.cdi)
-                        if (i.IsItemCanDestroy() && 0 !== i.GetUniqueId() && this.Xdi(t, i); this.tCi() && t) break
-            }
+                if (t)
+                {
+                    for (const i of Array.from(this.Zdi.values()))
+                    {
+                        var e = this.HXS(i);
+                        i.GetSelectNum() >= e || this.$XS(i, e)
+                    }
+                    for (const s of this.cdi)
+                    {
+                        if (this.tCi()) break;
+                        s.GetSelectOn() || s.IsItemCanDestroy() && 0 !== s.GetUniqueId() && this.Xdi(!0, s)
+                    }
+                }
+            else
+                for (const r of this.cdi) r.IsItemCanDestroy() && 0 !== r.GetUniqueId() && this.Xdi(!1, r)
         };
         this.Kqu = () =>
         {
-            let e = this.Kci?.GetUniqueId() ?? 0;
-            3 !== this.Kci?.GetItemDataType() && (e = 0), UiManager_1.UiManager.OpenView("PhantomManageView", e)
+            let t = this.Kci?.GetUniqueId() ?? 0;
+            3 !== this.Kci?.GetItemDataType() && (t = 0), UiManager_1.UiManager.OpenView("PhantomManageView", t)
         };
         this.g_C = () =>
         {
@@ -341,22 +352,30 @@ class InventoryView extends UiViewBase_1.UiViewBase
         {
             ControllerHolder_1.ControllerHolder.InventoryController.OpenManageConfigNewView()
         };
-        this.SortViewDataSelectOn = (e, t) =>
+        this.SortViewDataSelectOn = (t, e) =>
         {
-            e = e.GetSelectOn() ? 1 : 0;
-            return (t.GetSelectOn() ? 1 : 0) - e
+            t = t.GetSelectOn() ? 1 : 0;
+            return (e.GetSelectOn() ? 1 : 0) - t
         };
-        this.SortViewDataConfigId = (e, t) => e.GetConfigId() - t.GetConfigId();
-        this.KGe = e =>
+        this.SortViewDataConfigId = (t, e) => t.GetConfigId() - e.GetConfigId();
+        this.KGe = t =>
         {
-            var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ItemRecycleCount");
-            return new LguiUtil_1.TableTextArgNew(t, e)
+            var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ItemRecycleCount");
+            return new LguiUtil_1.TableTextArgNew(e, t)
         };
-        this.QGe = e =>
+        this.QGe = t =>
         {
-            var t;
-            !this.Kci || (t = this.cdi.indexOf(this.Kci)) < 0 || (this.Kci.SetSelectNum(e); this.JPt.RefreshGridProxy(t))
+            var e;
+            !this.Kci || (e = this.cdi.indexOf(this.Kci)) < 0 || (this.Kci.SetSelectNum(t); this.JPt.RefreshGridProxy(e))
         }
+    }
+    PRy()
+    {
+        return !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()
+    }
+    bRy()
+    {
+        return this.PRy()
     }
     OnRegisterComponent()
     {
@@ -418,26 +437,26 @@ this.omC]]
         });
         this.TipsButtonRelationMap.set(7,
         {
-            Function: this.wCy,
+            Function: this.SWy,
             Text: "HotKeyText_UseItemTips_Name",
             Index: 0
         })
     }
     async OnBeforeStartAsync()
     {
-        var e = this.GetItem(9);
-        t = this.GetItem(10);
+        var t = this.GetItem(9);
+        e = this.GetItem(10);
         i = (this._di = new CommonCurrencyItem_1.CommonCurrencyItem; this.udi = new CommonCurrencyItem_1.CommonCurrencyItem; this.GetItem(11));
-        e = (this.vxt = new ItemTipsWithButton_1.ItemTipsWithButtonComponent, await this._di.CreateByActorAsync(e.GetOwner()), await this.udi.CreateByActorAsync(t.GetOwner()), await this.vxt.CreateByActorAsync(i.GetOwner()); this.Iud(); this.Tud(), ModelManager_1.ModelManager.InventoryModel);
-        t = e.GetSelectedTypeIndex();
-        i = (this.Kci = e.GetSelectedItemData(); this.sdi = 0; this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.GetItem(19));
-        e = (this.WGe = new NumberSelectComponent_1.NumberSelectComponent(i); this.WGe.SetMinValue(1); this.WGe.SetUiActive(!1); this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!1); this.iCi(), await this.oCi(t); this.rCi(); this.nCi(); this.sCi(); this.Fdi(); this.Cdi = new Array(this.ddi.length).fill(0); this.GetItem(8));
-        i = e.GetWidth();
-        t = e.GetHeight();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 38, "背包物品滚动框ViewPort尺寸：", ["宽度", i], ["高度", t]);
-        this.PEv()
+        t = (this.vxt = new ItemTipsWithButton_1.ItemTipsWithButtonComponent, await this._di.CreateByActorAsync(t.GetOwner()), await this.udi.CreateByActorAsync(e.GetOwner()), await this.vxt.CreateByActorAsync(i.GetOwner()); this.Iud(); this.Tud(), ModelManager_1.ModelManager.InventoryModel);
+        e = t.GetSelectedTypeIndex();
+        i = (this.Kci = t.GetSelectedItemData(); this.sdi = 0; this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.GetItem(19));
+        t = (this.WGe = new NumberSelectComponent_1.NumberSelectComponent(i); this.WGe.SetMinValue(1); this.WGe.SetUiActive(!1); this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!1); this.iCi(), await this.oCi(e); this.rCi(); this.nCi(); this.sCi(); this.Fdi(); this.Cdi = new Array(this.ddi.length).fill(0); this.ccM = new Array(this.ddi.length).fill(0); this.GetItem(8));
+        i = t.GetWidth();
+        e = t.GetHeight();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 38, "背包物品滚动框ViewPort尺寸：", ["宽度", i], ["高度", e]);
+        this.aPv()
     }
-    PEv()
+    aPv()
     {
         this._di && this.udi && ModelManager_1.ModelManager.InventoryModel.SupportInventoryViewShowCurrency() && (this._di.ShowAsync(); this.udi.ShowAsync())
     }
@@ -447,14 +466,14 @@ this.omC]]
     }
     OnAfterPlayStartSequence()
     {
-        var e = this.Ivt.GetSelectedIndex();
-        this.Ivt.ScrollToToggleByIndex(e)
+        var t = this.Ivt.GetSelectedIndex();
+        this.Ivt.ScrollToToggleByIndex(t)
     }
     OnBeforeShow()
     {
-        var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
-        this.Ivt.SelectToggleByIndex(e, !0);
-        this.Qdi(e)
+        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
+        this.Ivt.SelectToggleByIndex(t, !0);
+        this.Qdi(t)
     }
     OnAfterShow()
     {
@@ -463,7 +482,7 @@ this.omC]]
     }
     OnBeforeDestroy()
     {
-        for (const t of this.xmi) t.Destroy();
+        for (const e of this.xmi) e.Destroy();
         this.lCi();
         this._Ci();
         this.xmi.length = 0;
@@ -478,17 +497,18 @@ this.omC]]
         this.vxt.Destroy();
         this.vxt = void 0;
         this.Cdi = void 0;
+        this.ccM = void 0;
         this.Ivt && (this.Ivt.Destroy(); this.Ivt = void 0);
-        var e = ModelManager_1.ModelManager.InventoryModel;
-        e.SaveNewCommonItemConfigIdList(), e.SaveNewAttributeItemUniqueIdList(), e.SaveRedDotCommonItemConfigIdList(), e.SaveRedDotAttributeItemUniqueIdList()
+        var t = ModelManager_1.ModelManager.InventoryModel;
+        t.SaveNewCommonItemConfigIdList(), t.SaveNewAttributeItemUniqueIdList(), t.SaveRedDotCommonItemConfigIdList(), t.SaveRedDotAttributeItemUniqueIdList()
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.IQp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.IQp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomItemUpdate; this.$Vi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.IQp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.IQp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.IQp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.IQp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomItemUpdate; this.$Vi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.IQp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.IQp)
     }
     Odi()
     {
@@ -502,46 +522,46 @@ this.omC]]
     }
     Sdi()
     {
-        var e = [];
+        var t = [];
         for (const s of this.ldi.values())
         {
-            var t;
+            var e;
             i = s.ItemConfigId;
-            for (let e = 0; e < this.cdi.length; e++) this.cdi[e].GetConfigId() === i && this.JPt.IsGridDisplaying(e) && (t = this.JPt.UnsafeGetGridProxy(e)) && t.RefreshCoolDown();
-            s.GetBuffItemRemainCdTime() <= 0 && e.push(i)
+            for (let t = 0; t < this.cdi.length; t++) this.cdi[t].GetConfigId() === i && this.JPt.IsGridDisplaying(t) && (e = this.JPt.UnsafeGetGridProxy(t)) && e.RefreshCoolDown();
+            s.GetBuffItemRemainCdTime() <= 0 && t.push(i)
         }
-        for (const r of e) this.ldi.delete(r);
+        for (const r of t) this.ldi.delete(r);
         r === this.Kci.GetConfigId() && this.kdi(0, !0)
     }
     hCi()
     {
-        ControllerHolder_1.ControllerHolder.InventoryController.InvalidItemCheckRequest()
+        this.bRy() && ControllerHolder_1.ControllerHolder.InventoryController.InvalidItemCheckRequest()
     }
     uCi()
     {
-        var e = this.InvalidItemTempList.pop();
-        e && this.Idi(e)
+        var t = this.InvalidItemTempList.pop();
+        t && this.Idi(t)
     }
-    Idi(e)
+    Idi(t)
     {
-        var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(174);
-        t.IsMultipleView = !0;
-        t.ItemIdMap = e;
-        t.SetCloseFunction(() =>
+        var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(174);
+        e.IsMultipleView = !0;
+        e.ItemIdMap = t;
+        e.SetCloseFunction(() =>
         {
             this.IsInvalidItemViewShow = !1;
             this.uCi()
         });
-        this.IsInvalidItemViewShow = !0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
+        this.IsInvalidItemViewShow = !0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
     }
     Yqp()
     {
-        var e = this.Qqp.pop();
-        e && this.zqp(e)
+        var t = this.Qqp.pop();
+        t && this.zqp(t)
     }
-    zqp(e)
+    zqp(t)
     {
-        UiManager_1.UiManager.OpenView("ItemExpiredAutoConvertTipsView", e)
+        UiManager_1.UiManager.OpenView("ItemExpiredAutoConvertTipsView", t)
     }
     Bdi()
     {
@@ -550,77 +570,77 @@ this.omC]]
     }
     Fdi()
     {
-        var e;
-        !TimerSystem_1.GameplayTimerSystem.Has(this.hdi) || (e = Time_1.Time.TimeDilation) <= 0 || TimerSystem_1.GameplayTimerSystem.ChangeDilation(this.hdi, e)
+        var t;
+        !TimerSystem_1.GameplayTimerSystem.Has(this.hdi) || (t = Time_1.Time.TimeDilation) <= 0 || TimerSystem_1.GameplayTimerSystem.ChangeDilation(this.hdi, t)
     }
-    cCi(e)
+    cCi(t)
     {
-        var t = e.GetConfigId();
-        i = e.GetIsShowUseButton();
-        s = (i && this.mCi([0]), e.IsBuffItem());
-        s && i && (s = ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(t); this.kdi(0, s <= 0));
-        2 === e.GetRedDotDisableRule() ? this.Udi(0, e.HasRedDot()) : this.Udi(0, !1)
+        var e = t.GetConfigId();
+        i = t.GetIsShowUseButton();
+        s = (i && this.mCi([0]), t.IsBuffItem());
+        s && i && (s = ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(e); this.kdi(0, s <= 0));
+        2 === t.GetRedDotDisableRule() ? this.Udi(0, t.HasRedDot()) : this.Udi(0, !1)
     }
-    Y4l(e)
+    Y4l(t)
     {
-        var t = e.IsBuffEquippedItem();
-        let i = t ? "Mask_Remove_01" : "Mask_Wear_01";
-        t || ModelManager_1.ModelManager.BuffItemModel.IsEquippedBuffCategory(ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemCategory(e.GetConfigId())) && (i = "Instead");
+        var e = t.IsBuffEquippedItem();
+        let i = e ? "Mask_Remove_01" : "Mask_Wear_01";
+        e || ModelManager_1.ModelManager.BuffItemModel.IsEquippedBuffCategory(ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemCategory(t.GetConfigId())) && (i = "Instead");
         this.fCi(5, i)
     }
-    G6a(e)
+    G6a(t)
     {
-        var t = new Array;
+        var e = new Array;
         if (this.Kci) switch (this.Kci.GetItemType())
         {
             case 13:
-                var i = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e.GetConfigId());
+                var i = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t.GetConfigId());
                 if (0 < i.UseButtonAdditionParam.length)
-                    for (const s of i.UseButtonAdditionParam) 1 === s && !ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || t.push(s);
-                else ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() && 0 === i.SpecialItemType && t.push(1);
+                    for (const s of i.UseButtonAdditionParam) 1 === s && !ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || e.push(s);
+                else ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() && 0 === i.SpecialItemType && e.push(1);
                 break;
             case 2:
-                t.push(2);
+                e.push(2);
                 break;
             case 9:
-                t.push(3);
+                e.push(3);
                 break;
             default:
-                i = e;
-                i.GetConfig().ShowUseButton && (i.IsBuffEquipItem() ? t.push(5) : t.push(0))
+                i = t;
+                i.GetConfig().ShowUseButton && (i.IsBuffEquipItem() ? e.push(5) : e.push(0))
         }
-        return t
+        return e
     }
     Ydi()
     {
         if (this.Kci)
         {
-            var t = this.Kci.GetConfigId();
+            var e = this.Kci.GetConfigId();
             i = ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId();
-            let e = void 0;
-            e = t === i ? "UnEquip" : void 0 !== i ? "Instead" : "Equip";
-            this.fCi(1, e)
+            let t = void 0;
+            t = e === i ? "UnEquip" : void 0 !== i ? "Instead" : "Equip";
+            this.fCi(1, t)
         }
     }
     sCi()
     {
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(12); this.FNt)
     }
-    pCi(e)
+    pCi(t)
     {
         for (const i of this.ddi)
         {
-            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(i.Id);
-            t = 0 === e ? t.UseWayId : t.DestroyUseWayId;
-            this.adi.ClearData(t)
+            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(i.Id);
+            e = 0 === t ? e.UseWayId : e.DestroyUseWayId;
+            this.adi.ClearData(e)
         }
     }
-    vCi(e)
+    vCi(t)
     {
-        var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(e);
-        i = void 0 !== t && t?.bFilterSortVisible;
+        var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(t);
+        i = void 0 !== e && e?.bFilterSortVisible;
         let s = 0;
-        var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(e);
+        var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(t);
         switch (this.gdi)
         {
             case 0:
@@ -632,57 +652,61 @@ this.omC]]
                 var n = 0 === this.zdi;
                 this.adi.SetUiActive(i && n)
         }
-        t = this.MCi(e);
-        this.ECi(s, t);
-        this.SCi(e, t)
+        e = this.MCi(t);
+        this.ECi(s, e);
+        this.SCi(t, e)
     }
-    NJu(e)
+    NJu(t)
     {
-        this.SetButtonUiActive(21; 3 === e && 0 === this.gdi);
-        var t = ModelManager_1.ModelManager.FunctionModel.IsOpen(InventoryDefine_1.MANAGE_CONFIG_FUNCTION_ID);
-        this.SetButtonUiActive(22, t && 3 === e && 0 === this.gdi);
-        this.SetButtonUiActive(23, t && 3 === e && 0 === this.gdi)
+        this.SetButtonUiActive(21; 3 === t && 0 === this.gdi);
+        var e = ModelManager_1.ModelManager.FunctionModel.IsOpen(InventoryDefine_1.MANAGE_CONFIG_FUNCTION_ID);
+        this.SetButtonUiActive(22, e && 3 === t && 0 === this.gdi);
+        this.SetButtonUiActive(23, e && 3 === t && 0 === this.gdi)
     }
-    ECi(e, t)
+    ECi(t, e)
     {
         var i = 0 === this.gdi ? 1 : 2;
-        this.adi.UpdateDataWithConfig(e, i, t)
+        this.adi.UpdateDataWithConfig(t, i, e)
     }
     RQp()
     {
-        var e = ModelManager_1.ModelManager.RoleDevelopModel;
-        return !(!e || 0 === e.DevTargetRoleId) && ModelManager_1.ModelManager.InventoryModel.IsResourceOrMaterialTab()
-    }
-    TQp(e)
-    {
-        if (!this.RQp()) return e;
         var t = ModelManager_1.ModelManager.RoleDevelopModel;
+        return !(!t || 0 === t.DevTargetRoleId) && ModelManager_1.ModelManager.InventoryModel.IsResourceOrMaterialTab()
+    }
+    TQp(t)
+    {
+        if (!this.RQp()) return t;
+        var e = ModelManager_1.ModelManager.RoleDevelopModel;
         i = [];
         s = [];
-        for (const r of e)(0 < t.GetDevelopRoleNeedItemDeficitCount(r.GetConfigId()) ? i : s).push(r);
+        for (const r of t)(0 < e.GetDevelopRoleNeedItemDeficitCount(r.GetConfigId()) ? i : s).push(r);
         return i.push(...s), i
     }
     Hdi()
     {
-        var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
-        e = this.Cdi[e];
-        return this.cdi.length > e ? this.cdi[e] : 0 < this.cdi.length ? this.cdi[0] : void 0
+        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
+        e = this.ccM[t];
+        if (0 < e)
+            for (const i of this.cdi)
+                if (i.GetUniqueId() === e) return i;
+        t = this.Cdi[t];
+        return this.cdi.length > t ? this.cdi[t] : 0 < this.cdi.length ? this.cdi[0] : void 0
     }
-    jNt(e)
+    jNt(t)
     {
-        var t;
-        this.JPt && (t = e.length; this.JPt.RefreshByData(e, void 0, () =>
+        var e;
+        this.JPt && (e = t.length; this.JPt.RefreshByData(t, void 0, () =>
         {
-            this.yCi(e.length <= 0)
-        }, !0), t <= 0) && ModelManager_1.ModelManager.InventoryModel.SetSelectedItemViewData(void 0)
+            this.yCi(t.length <= 0)
+        }, !0), e <= 0) && ModelManager_1.ModelManager.InventoryModel.SetSelectedItemViewData(void 0)
     }
     nCi()
     {
-        var e = this.GetItem(7);
-        t = e.GetOwner();
-        e.SetUIActive(!0);
-        this.JPt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(6), t; this.cHe);
-        e.SetUIActive(!1)
+        var t = this.GetItem(7);
+        e = t.GetOwner();
+        t.SetUIActive(!0);
+        this.JPt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(6), e; this.cHe);
+        t.SetUIActive(!1)
     }
     rCi()
     {
@@ -696,81 +720,81 @@ this.omC]]
     Iud()
     {
         this.ddi = ModelManager_1.ModelManager.InventoryModel.GetOpenIdMainTypeConfig();
-        this.ddi.length <= 0 || this.ddi.sort((e, t) => e.SequenceId - t.SequenceId)
+        this.ddi.length <= 0 || this.ddi.sort((t, e) => t.SequenceId - e.SequenceId)
     }
-    async oCi(e)
+    async oCi(t)
     {
-        var t = new CommonTabComponentData_1.CommonTabComponentData(this.jdi; this.Wdi; this.yqe);
-        t = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), t; this.Vgt); this.ICi(this.ddi));
-        await this.Ivt.RefreshTabItemAsync(t);
-        this.Ivt.SelectToggleByIndex(e, !0);
+        var e = new CommonTabComponentData_1.CommonTabComponentData(this.jdi; this.Wdi; this.yqe);
+        e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), e; this.Vgt); this.ICi(this.ddi));
+        await this.Ivt.RefreshTabItemAsync(e);
+        this.Ivt.SelectToggleByIndex(t, !0);
         this.Ivt.GetTabItemByIndex(1)
     }
-    ICi(e)
+    ICi(t)
     {
-        var t = e.length;
-        i = this.Ivt.CreateTabItemDataByLength(t);
-        for (let e = 0; e < t; e++)
+        var e = t.length;
+        i = this.Ivt.CreateTabItemDataByLength(e);
+        for (let t = 0; t < e; t++)
         {
-            var s = this.ddi[e];
-            s && (i[e].RedDotName = this.TCi(s.Id))
+            var s = this.ddi[t];
+            s && this.PRy() && (i[t].RedDotName = this.TCi(s.Id))
         }
         return i
     }
-    TCi(e)
+    TCi(t)
     {
-        let t = void 0;
-        switch (e)
+        let e = void 0;
+        switch (t)
         {
             case 0:
-                t = "InventoryVirtual";
+                e = "InventoryVirtual";
                 break;
             case 1:
-                t = "InventoryCommon";
+                e = "InventoryCommon";
                 break;
             case 2:
-                t = "InventoryWeapon";
+                e = "InventoryWeapon";
                 break;
             case 3:
-                t = "InventoryPhantom";
+                e = "InventoryPhantom";
                 break;
             case 4:
-                t = "InventoryCollection";
+                e = "InventoryCollection";
                 break;
             case 5:
-                t = "InventoryMaterial";
+                e = "InventoryMaterial";
                 break;
             case 6:
-                t = "InventoryMission";
+                e = "InventoryMission";
                 break;
             case 7:
-                t = "InventorySpecial";
+                e = "InventorySpecial";
                 break;
             case 8:
-                t = "InventoryCard"
+                e = "InventoryCard"
         }
-        return t
+        return e
     }
     LCi()
     {
-        var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
-        this.Qdi(e)
+        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
+        this.Qdi(t)
     }
-    Qdi(e)
+    Qdi(t)
     {
         this.pdi = !0;
-        e = this.ddi[e].Id;
-        this.vCi(e);
-        this.NJu(e);
+        t = this.ddi[t].Id;
+        this.vCi(t);
+        this.NJu(t);
         this.Odi();
         this.JCC()
     }
-    MCi(e)
+    MCi(t)
     {
         this._Ci();
-        var t, i, s;
+        var e, i, s;
         r = ModelManager_1.ModelManager.InventoryModel;
-        for (const n of r.GetItemDataBaseByMainType(e)) n.IsShowInInventory() && (n instanceof CommonItemData_1.CommonItemData ? (s = n.GetMaxStackCount()) <= 0 || (t = n.GetConfig()) && (i = n.GetConfigId(); this.DCi(t.Id; n.GetCount(), s, t.QualityId, !1, !1, r.IsNewCommonItem(i), r.IsCommonItemHasRedDot(i), n)) : (s = n.GetItemViewDataInfo(this.gdi)) && this.RCi(s));
+        for (const n of r.GetItemDataBaseByMainType(t)) n.IsShowInInventory() && (n instanceof CommonItemData_1.CommonItemData ? (s = n.GetMaxStackCount()) <= 0 || (e = n.GetConfig()) && (i = n.GetConfigId(); this.DCi(e.Id; n.GetCount(), s, e.QualityId, !1, !1, r.IsNewCommonItem(i), r.IsCommonItemHasRedDot(i), n)) : (s = n.GetItemViewDataInfo(this.gdi)) && this.RCi(s));
         return this.cdi
     }
     _Ci()
@@ -780,21 +804,21 @@ this.omC]]
     }
     aCi()
     {
-        if (this.ddi)
+        if (this.ddi && this.PRy())
         {
-            var e = [];
+            var t = [];
             for (const o of this.ddi)
             {
-                var t = ModelManager_1.ModelManager.InventoryModel.GetInventoryItemGridCountByMainType(o.Id);
+                var e = ModelManager_1.ModelManager.InventoryModel.GetInventoryItemGridCountByMainType(o.Id);
                 i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(o.Id);
                 s = i.PackageId;
-                ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(s).Capacity <= t && 3 !== o.Id && (s = i.Name; t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s) + " ", e.push(t))
+                ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(s).Capacity <= e && 3 !== o.Id && (s = i.Name; e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s) + " ", t.push(e))
             }
             if (this.JCC(), !ControllerHolder_1.ControllerHolder.InventoryController.CheckAndShowPhantomTips())
-                if (!this.vdi && 0 < e.length)
+                if (!this.vdi && 0 < t.length)
                 {
                     var r = new StringBuilder_1.StringBuilder;
-                    for (const h of e) r.Append(h);
+                    for (const h of t) r.Append(h);
                     var n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(173);
                     n.SetTextArgs(r.ToString());
                     this.vdi = !0, n.FunctionMap.set(1, () =>
@@ -806,41 +830,41 @@ this.omC]]
     }
     JCC()
     {
-        var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
-        e = this.ddi[e];
-        t = ModelManager_1.ModelManager.InventoryModel.GetInventoryItemGridCountByMainType(e.Id);
-        i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(e.Id).PackageId;
-        i = ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(i).Capacity <= t && 3 !== e.Id;
+        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
+        t = this.ddi[t];
+        e = ModelManager_1.ModelManager.InventoryModel.GetInventoryItemGridCountByMainType(t.Id);
+        i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(t.Id).PackageId;
+        i = ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(i).Capacity <= e && 3 !== t.Id;
         this.Mdi !== i && (this.UCi(i); this.Mdi = i)
     }
-    UCi(e)
+    UCi(t)
     {
-        e ? this.UiViewSequence.PlaySequence("Notice") : this.UiViewSequence.StopSequenceByKey("Notice", void 0, !0)
+        t ? this.UiViewSequence.PlaySequence("Notice") : this.UiViewSequence.StopSequenceByKey("Notice", void 0, !0)
     }
-    RCi(e)
+    RCi(t)
     {
-        var t = new ItemViewData_1.ItemViewData(e);
+        var e = new ItemViewData_1.ItemViewData(t);
         for (const s of Array.from(this.Zdi.values()))
-            if (s.IsEqual(t, !0))
+            if (s.IsEqual(e, !0))
             {
-                t.SetSelectOn(s.GetSelectOn());
-                t.SetSelectNum(s.GetSelectNum());
+                e.SetSelectOn(s.GetSelectOn());
+                e.SetSelectNum(s.GetSelectNum());
                 break
-            } this.cdi.push(t);
-        e = e.ConfigId;
-        let i = this.mdi.get(e);
-        return i || (i = new Set; this.mdi.set(e, i)), i.add(t), t
+            } this.cdi.push(e);
+        t = t.ConfigId;
+        let i = this.mdi.get(t);
+        return i || (i = new Set; this.mdi.set(t, i)), i.add(e), e
     }
-    ACi(e)
+    ACi(t)
     {
-        return this.mdi.get(e)
+        return this.mdi.get(t)
     }
     DCi(i, s, r, n, o, h, a, _, v)
     {
         if (!(r <= 0))
         {
-            let e = s;
-            t = 0;
+            let t = s;
+            e = 0;
             const m = {
                 ConfigId: i,
                 Count: r,
@@ -856,7 +880,7 @@ this.omC]]
                 SelectOnNum: 0,
                 StackId: 0
             };
-            for (; 0 < e - r;)
+            for (; 0 < t - r;)
             {
                 const m = {
                     ConfigId: i,
@@ -874,109 +898,110 @@ this.omC]]
                     StackId: 0
                 };
                 m.Count = r;
-                m.StackId = t;
-                this.RCi(m), e -= r, t++
+                m.StackId = e;
+                this.RCi(m), t -= r, e++
             }
-            m.Count = e;
-            m.StackId = t;
+            m.Count = t;
+            m.StackId = e;
             this.RCi(m)
         }
     }
-    Xpt(e)
+    Xpt(t)
     {
-        var t, i;
-        e ? (t = e.GetRedDotDisableRule(); i = ModelManager_1.ModelManager.InventoryModel; this.Ddi(e), 1 !== t && 3 !== t || this.Rdi(e); 0 === e.GetItemDataType() ? (i.SaveNewCommonItemConfigIdList(), i.SaveRedDotCommonItemConfigIdList()) : (i.SaveNewAttributeItemUniqueIdList(), i.SaveRedDotAttributeItemUniqueIdList()); this.PCi(e); this.Adi(e); this.RefreshItemDescription(e); this.Kdi(); 1 === this.gdi && (this.xCi(e; this.fdi); this.fdi || this.Xdi(!e.GetSelectOn(), e))) : this.wCi()
+        var e, i;
+        t ? (e = t.GetRedDotDisableRule(); i = ModelManager_1.ModelManager.InventoryModel; this.Ddi(t), 1 !== e && 3 !== e || this.Rdi(t); 0 === t.GetItemDataType() ? (i.SaveNewCommonItemConfigIdList(), i.SaveRedDotCommonItemConfigIdList()) : (i.SaveNewAttributeItemUniqueIdList(), i.SaveRedDotAttributeItemUniqueIdList()); this.PCi(t); this.Adi(t); this.RefreshItemDescription(t); this.Kdi(); 1 === this.gdi && (this.xCi(t; this.fdi); this.fdi || this.VXS(t) || this.Xdi(!t.GetSelectOn(), t))) : this.wCi()
     }
-    SCi(e, t)
+    SCi(t, e)
     {
         var i = ConfigManager_1.ConfigManager.InventoryConfig;
-        e = i.GetItemMainTypeConfig(e);
-        s = e.Name;
-        e = e.PackageId;
-        i = i.GetPackageConfig(e);
-        e = this.GetText(5);
-        e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, s), t.length);
+        t = i.GetItemMainTypeConfig(t);
+        s = t.Name;
+        t = t.PackageId;
+        i = i.GetPackageConfig(t);
+        t = this.GetText(5);
+        t = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, s), e.length);
         s = i.Capacity;
-        t = this.GetText(2);
-        s <= e ? (t.SetText(`<color=red>${e}</color>/` + s), AudioSystem_1.AudioSystem.PostEvent("ui_inventory_capacity_full")) : t.SetText(e + "/" + s)
+        e = this.GetText(2);
+        s <= t ? (e.SetText(`<color=red>${t}</color>/` + s), AudioSystem_1.AudioSystem.PostEvent("ui_inventory_capacity_full")) : e.SetText(t + "/" + s)
     }
-    yCi(e)
+    yCi(t)
     {
-        var t = this.GetItem(4);
+        var e = this.GetItem(4);
         i = this.GetLoopScrollViewComponent(6);
-        t.SetUIActive(e), i.RootUIComp.SetUIActive(!e);
-        this.BCi(), e && 1 === this.gdi && this.SetDestroyViewMode(0)
+        e.SetUIActive(t), i.RootUIComp.SetUIActive(!t);
+        this.BCi(), t && 1 === this.gdi && this.SetDestroyViewMode(0)
     }
     Kdi()
     {
-        var e = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
-        this.Cdi[e] = this.JPt.GetSelectedGridIndex()
+        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
+        this.Cdi[t] = this.JPt.GetSelectedGridIndex();
+        this.ccM[t] = this.Kci?.GetUniqueId() ?? 0
     }
-    PCi(e)
+    PCi(t)
     {
         this.Kci && this.JPt.DeselectCurrentGridProxy();
-        var t = this.cdi.indexOf(e);
-        this.JPt.IsGridDisplaying(t) || this.JPt.ScrollToGridIndex(t);
-        this.Kci = e;
-        this.sdi = t, ModelManager_1.ModelManager.InventoryModel.SetSelectedItemViewData(e);
-        this.JPt.SelectGridProxy(t, !0);
-        this.JPt.RefreshGridProxy(t);
-        this.RefreshItemTipsFunction(e)
+        var e = this.cdi.indexOf(t);
+        this.JPt.IsGridDisplaying(e) || this.JPt.ScrollToGridIndex(e);
+        this.Kci = t;
+        this.sdi = e, ModelManager_1.ModelManager.InventoryModel.SetSelectedItemViewData(t);
+        this.JPt.SelectGridProxy(e, !0);
+        this.JPt.RefreshGridProxy(e);
+        this.RefreshItemTipsFunction(t)
     }
-    Ddi(e)
+    Ddi(t)
     {
-        if (e.RemoveNewItem(), !(0 < e.GetUniqueId()))
+        if (t.RemoveNewItem(), !(0 < t.GetUniqueId()))
         {
-            var t = this.ACi(e.GetConfigId());
-            if (t)
-                for (const i of t) i !== e && i.RemoveNewItem()
+            var e = this.ACi(t.GetConfigId());
+            if (e)
+                for (const i of e) i !== t && i.RemoveNewItem()
         }
     }
-    Rdi(e)
+    Rdi(t)
     {
-        if (e.RemoveRedDotItem(), !(0 < e.GetUniqueId()))
+        if (t.RemoveRedDotItem(), !(0 < t.GetUniqueId()))
         {
-            var t = this.ACi(e.GetConfigId());
-            if (t)
-                for (const i of t) i !== e && i.RemoveRedDotItem()
+            var e = this.ACi(t.GetConfigId());
+            if (e)
+                for (const i of e) i !== t && i.RemoveRedDotItem()
         }
     }
-    Adi(e)
+    Adi(t)
     {
-        if (!(0 < e.GetUniqueId()))
+        if (!(0 < t.GetUniqueId()))
         {
-            var t;
-            i = this.ACi(e.GetConfigId());
+            var e;
+            i = this.ACi(t.GetConfigId());
             if (i)
-                for (const s of i) s !== e && (t = this.cdi.indexOf(s); this.JPt.RefreshGridProxy(t))
+                for (const s of i) s !== t && (e = this.cdi.indexOf(s); this.JPt.RefreshGridProxy(e))
         }
     }
-    RefreshItemTipsFunction(e)
+    RefreshItemTipsFunction(t)
     {
-        var t = this.Kci.GetItemType();
-        e = e.GetItemDataBase();
-        i = (this.vxt.ClearButtonList(); this.G6a(e));
+        var e = this.Kci.GetItemType();
+        t = t.GetItemDataBase();
+        i = (this.vxt.ClearButtonList(); this.G6a(t));
         this.mCi(i);
-        13 === t ? !ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || i.includes(4) || i.includes(6) || this.Ydi() : 9 !== t && 2 !== t && (e.IsBuffEquipItem() ? this.Y4l(e) : this.cCi(e))
+        13 === e ? !ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || i.includes(4) || i.includes(6) || this.Ydi() : 9 !== e && 2 !== e && (t.IsBuffEquipItem() ? this.Y4l(t) : this.cCi(t))
     }
-    RefreshItemDescription(e)
+    RefreshItemDescription(t)
     {
-        var e = e.GetItemDataBase();
-        t = e.GetConfigId();
+        var e = t.GetItemDataBase();
+        i = e.GetConfigId();
         e = e.GetUniqueId();
-        const i = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(t, e);
-        switch (i.ShowPreview = !1; this.vxt.SetPreviewVisible(-1 !== i.PreviewType); this.gdi)
+        const s = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(i, e);
+        switch (s.ShowPreview = !1, s instanceof ItemTipsDefine_1.TipsVisionData && (s.SelectedCount = 1 === this.gdi && t.GetSelectOn() ? t.GetSelectNum() : 0); this.vxt.SetPreviewVisible(-1 !== s.PreviewType); this.gdi)
         {
             case 1:
-                var s = i.GetWayData ?? [];
-                for (const i of s) i.Function = this.Jdi;
-                i.GetWayData = s;
-                this.vxt.RefreshTips(i);
+                var r = s.GetWayData ?? [];
+                for (const s of r) s.Function = this.Jdi;
+                s.GetWayData = r;
+                this.vxt.RefreshTips(s);
                 this.vxt.SetVisible(!0);
                 this.vxt.SetTipsComponentLockButton(!1);
                 break;
             case 0:
-                this.vxt.RefreshTips(i);
+                this.vxt.RefreshTips(s);
                 this.vxt.SetVisible(!0)
         }
         this.SPe.StopCurrentSequence()
@@ -985,30 +1010,30 @@ this.omC]]
     {
         this.vxt.SetVisible(!1)
     }
-    kdi(e, t)
+    kdi(t, e)
     {
-        e = this.TipsButtonIndexMap.get(e);
-        e && this.vxt.SetButtonEnableByIndex(e, t)
+        t = this.TipsButtonIndexMap.get(t);
+        t && this.vxt.SetButtonEnableByIndex(t, e)
     }
-    fCi(e, t, i)
+    fCi(t, e, i)
     {
-        this.TipsButtonIndexMap.has(e) && (e = this.TipsButtonIndexMap.get(e); this.vxt.SetButtonTextByIndex(e, t, i))
+        this.TipsButtonIndexMap.has(t) && (t = this.TipsButtonIndexMap.get(t); this.vxt.SetButtonTextByIndex(t, e, i))
     }
-    Udi(e, t)
+    Udi(t, e)
     {
-        e = this.TipsButtonIndexMap.get(e);
-        void 0 !== e && this.vxt.SetButtonRedDotVisible(e, t)
+        t = this.TipsButtonIndexMap.get(t);
+        void 0 !== t && this.vxt.SetButtonRedDotVisible(t, e)
     }
-    mCi(e)
+    mCi(t)
     {
-        let t = 0;
+        let e = 0;
         var i = [];
-        for (const r of e)
+        for (const r of t)
         {
             var s = this.TipsButtonRelationMap.get(r);
             if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "背包Tips按钮功能设置错误"));
-            s.Index = t;
-            this.TipsButtonIndexMap.set(r, t), i.push(s), t++
+            s.Index = e;
+            this.TipsButtonIndexMap.set(r, e), i.push(s), e++
         }
         this.vxt.RefreshButton(i)
     }
@@ -1016,17 +1041,17 @@ this.omC]]
     {
         return this.Zdi.size === ItemViewDefine_1.MAX_DESTROY_MODE_COUNT
     }
-    SetViewMode(e)
+    SetViewMode(t)
     {
-        var t = this.gdi;
-        i = (this.gdi = e; this.Zdi.clear(); this.GetButton(14));
+        var e = this.gdi;
+        i = (this.gdi = t; this.Zdi.clear(); this.GetButton(14));
         s = this.GetButton(20);
         r = this.GetExtendToggle(18);
         n = this.GetItem(15);
         o = this.GetText(16);
         h = this.GetText(17);
-        e = (t !== this.gdi && this.pCi(t); this.Ivt.NeedCaptionSwitchWithToggle = 0 === this.gdi, ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex());
-        switch (this.Ivt.SelectToggleByIndex(e, !0); this.LCi(); this.BCi(); this.gdi)
+        t = (e !== this.gdi && this.pCi(e); this.Ivt.NeedCaptionSwitchWithToggle = 0 === this.gdi, ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex());
+        switch (this.Ivt.SelectToggleByIndex(t, !0); this.LCi(); this.BCi(); this.gdi)
         {
             case 0:
                 this.Ivt.SetCloseBtnShowState(!0), i.RootUIComp.SetUIActive(!1);
@@ -1046,12 +1071,12 @@ this.omC]]
                 this.bCi();
                 h.SetUIActive(!0)
         }
-        t !== this.gdi && this.UiViewSequence.PlaySequence(0 === t ? "DestroyShow" : "DestroyHide", !0)
+        e !== this.gdi && this.UiViewSequence.PlaySequence(0 === e ? "DestroyShow" : "DestroyHide", !0)
     }
-    SetDestroyViewMode(e)
+    SetDestroyViewMode(t)
     {
-        this.zdi = e;
-        var t = this.GetText(16);
+        this.zdi = t;
+        var e = this.GetText(16);
         switch (this.zdi)
         {
             case 0:
@@ -1059,21 +1084,21 @@ this.omC]]
                 i = this.ddi[i].Id;
                 i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(i);
                 i = void 0 !== i && i?.bFilterSortVisible;
-                i || t.ShowTextNew("Text_ItemRecycleChooseTip_text");
-                t.SetUIActive(!i);
+                i || e.ShowTextNew("Text_ItemRecycleChooseTip_text");
+                e.SetUIActive(!i);
                 this.adi.SetUiActive(i);
                 this.SetDestroyAllSelectedState(i);
                 this.WGe.SetUiActive(!1);
                 break;
             case 1:
-                t.SetUIActive(!0);
-                t.ShowTextNew("Text_ItemRecycleLimited_text");
+                e.SetUIActive(!0);
+                e.ShowTextNew("Text_ItemRecycleLimited_text");
                 this.WGe.SetUiActive(!1);
                 this.adi.SetUiActive(!1);
                 this.SetDestroyAllSelectedState(!1);
                 break;
             case 2:
-                t.SetUIActive(!1);
+                e.SetUIActive(!1);
                 this.WGe.SetUiActive(!0);
                 this.adi.SetUiActive(!1);
                 this.SetDestroyAllSelectedState(!1)
@@ -1081,78 +1106,120 @@ this.omC]]
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 38, "切换摧毁模式表现", ["Mode";
 this.zdi.toString()])
     }
-    xCi(e, t)
+    xCi(t, e)
     {
-        var i = !e.IsItemCanDestroy();
-        if (i) this.SetDestroyViewMode(t ? 0 : 1);
-        else switch (e.GetItemDataType())
+        var i = !t.IsItemCanDestroy();
+        if (i) this.SetDestroyViewMode(e ? 0 : 1);
+        else switch (t.GetItemDataType())
         {
             case 0:
-                this.SetDestroyViewMode(t ? 0 : 2), t || this.qCi(e);
+                this.SetDestroyViewMode(e ? 0 : 2), e || this.qCi(t);
                 break;
             case 2:
             case 3:
                 this.SetDestroyViewMode(0)
         }
     }
-    Xdi(e, t)
+    Xdi(t, e)
     {
-        if (t)
-            if (this.tCi() && e) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ItemDestroyCountLimit");
-            else if (t.IsItemCanDestroy())
+        if (e)
+            if (this.tCi() && t) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ItemDestroyCountLimit");
+            else if (e.IsItemCanDestroy())
         {
-            var i = this.cdi.indexOf(t);
-            if (!(i < 0))
+            var i;
+            s = this.cdi.indexOf(e);
+            if (!(s < 0))
             {
-                for (const s of Array.from(this.Zdi.values()))
-                    if (s.IsEqual(t, !0))
+                for (const r of Array.from(this.Zdi.values()))
+                    if (r.IsEqual(e, !0))
                     {
-                        this.Zdi.delete(s);
+                        this.Zdi.delete(r);
                         break
-                    } e ? (this.Zdi.add(t); t.SetSelectNum(1)) : t.SetSelectNum(0);
-                t.SetSelectOn(e);
-                this.JPt.RefreshGridProxy(i);
-                this.GCi(e, t)
+                    } t ? (this.Zdi.add(e); i = this.HXS(e); e.SetSelectNum(i)) : e.SetSelectNum(0);
+                e.SetSelectOn(t);
+                this.JPt.RefreshGridProxy(s);
+                this.GCi(t, e)
             }
         }
         else 1 !== this.zdi && this.SetDestroyViewMode(1)
     }
-    GCi(e, t)
+    jXS(t)
+    {
+        if (3 === t.GetItemDataType())
+        {
+            t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(t.GetUniqueId());
+            if (void 0 !== t && t.IsStack()) return t
+        }
+    }
+    HXS(t)
+    {
+        t = this.jXS(t);
+        return void 0 !== t ? t.GetStackCount() : 1
+    }
+    VXS(e)
+    {
+        var t, i;
+        s = this.jXS(e);
+        return void 0 !== s && (e.IsItemCanDestroy() ? this.tCi() && !e.GetSelectOn() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ItemDestroyCountLimit") : (t = e.GetSelectOn() ? e.GetSelectNum() : 0, (i = new PhantomStackCountPopupView_1.PhantomStackCountPopupData).IncId = e.GetUniqueId(); i.MaxCount = s.GetStackCount(); i.MinCount = 0; i.InitCount = 0 < t ? t : 1; i.OnConfirm = t =>
+        {
+            this.$XS(e, t)
+        }, UiManager_1.UiManager.OpenView("PhantomStackCountPopupView", i)) : 1 !== this.zdi && this.SetDestroyViewMode(1), !0)
+    }
+    $XS(t, e)
+    {
+        var i = this.cdi.indexOf(t);
+        if (!(i < 0))
+        {
+            for (const r of Array.from(this.Zdi.values()))
+                if (r.IsEqual(t, !0))
+                {
+                    this.Zdi.delete(r);
+                    break
+                } var s = 0 < e;
+            s && this.Zdi.add(t);
+            t.SetSelectNum(e);
+            t.SetSelectOn(s);
+            this.JPt.RefreshGridProxy(i);
+            this.GCi(s, t);
+            this.Kci === t && this.RefreshItemDescription(t)
+        }
+    }
+    GCi(t, e)
     {
         switch (this.bCi(); this.zdi)
         {
             case 0:
-                e && this.xCi(t, !1);
+                t && this.xCi(e, !1);
                 break;
             case 2:
-                e ? this.qCi(this.Kci) : this.SetDestroyViewMode(0)
+                t ? this.qCi(this.Kci) : this.SetDestroyViewMode(0)
         }
     }
-    SetDestroyAllSelectedState(e, t)
+    SetDestroyAllSelectedState(t, e)
     {
         var i = this.GetExtendToggle(18);
-        void 0 !== e && i.RootUIComp.SetUIActive(e), void 0 !== t && i.SetToggleState(t ? 1 : 0, !1)
+        void 0 !== t && i.RootUIComp.SetUIActive(t), void 0 !== e && i.SetToggleState(e ? 1 : 0, !1)
     }
     bCi()
     {
-        var e = this.Zdi.size;
-        t = this.GetText(17);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Text_ItemRecycleChosenTotal_text", e.toString(), ItemViewDefine_1.MAX_DESTROY_MODE_COUNT.toString())
+        var t = this.Zdi.size;
+        e = this.GetText(17);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_ItemRecycleChosenTotal_text", t.toString(), ItemViewDefine_1.MAX_DESTROY_MODE_COUNT.toString())
     }
     BCi()
     {
-        var e = this.GetButton(13);
-        t = 1 === this.gdi;
+        var t = this.GetButton(13);
+        e = 1 === this.gdi;
         i = 0 <= this.JPt.NCi;
-        e.RootUIComp.SetUIActive(!t && i && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance())
+        t.RootUIComp.SetUIActive(!e && i && this.PRy())
     }
-    qCi(e)
+    qCi(t)
     {
-        e && (e = {
-            MaxNumber: e.GetCount(),
+        t && (t = {
+            MaxNumber: t.GetCount(),
             GetExchangeTableText: this.KGe,
             ValueChangeFunction: this.QGe
-        }; this.WGe.Init(e))
+        }; this.WGe.Init(t))
     }
     Tud()
     {
@@ -1160,37 +1227,38 @@ this.zdi.toString()])
             if ("number" != typeof this.OpenParam) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 88, "跳转参数类型错误");
             else
             {
-                var e = this.OpenParam;
-                t = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
-                if (t)
+                var t = this.OpenParam;
+                e = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(t);
+                if (e)
                 {
-                    const i = t.GetMainType();
-                    t = this.ddi.findIndex(e => e.Id === i); -
-                    1 !== t ? ModelManager_1.ModelManager.InventoryModel.SetSelectedTypeIndex(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的物品找不到对应页签", ["uniqueId", e], ["mainType", i])
+                    const i = e.GetMainType();
+                    e = this.ddi.findIndex(t => t.Id === i); -
+                    1 !== e ? ModelManager_1.ModelManager.InventoryModel.SetSelectedTypeIndex(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的物品找不到对应页签", ["uniqueId", t], ["mainType", i])
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的背包物品不存在", ["uniqueId", e])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的背包物品不存在", ["uniqueId", t])
             }
     }
-    Eud(e)
+    Eud(t)
     {
         if (this.OpenParam)
             if ("number" != typeof this.OpenParam) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 88, "跳转参数类型错误");
             else
             {
-                const t = this.OpenParam;
-                e = e.findIndex(e => e.GetUniqueId() === t); -
-                1 !== e ? this.bud(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的物品找不到对应格子", ["uniqueId", t]);
+                const e = this.OpenParam;
+                t = t.findIndex(t => t.GetUniqueId() === e); -
+                1 !== t ? this.bud(t, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的物品找不到对应格子", ["uniqueId", e]);
                 this.OpenParam = void 0
             }
     }
-    bud(e)
+    bud(t, e)
     {
-        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
-        this.Cdi[t] = e
+        var i = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex();
+        this.Cdi[i] = t;
+        this.ccM[i] = e
     }
-    GetGuideUiItemAndUiItemForShowEx(e)
+    GetGuideUiItemAndUiItemForShowEx(t)
     {
-        return "Filter" === e[0] && (e = this.adi.GetFilterToggleItem()) ? [e, e] : void 0
+        return "Filter" === t[0] && (t = this.adi.GetFilterToggleItem()) ? [t, t] : void 0
     }
 }
 exports.InventoryView = InventoryView;

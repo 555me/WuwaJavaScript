@@ -10,6 +10,8 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase");
 UiManager_1 = require("../../../Ui/UiManager");
+TotalTopUpPayAdditiveTagItem_1 = require("../../Activity/ActivityContent/TotalTopUp/View/TotalTopUpPayAdditiveTagItem");
+ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 ShopRoleOrnamentData_1 = require("../../Ornament/ShopRoleOrnamentData");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
@@ -69,6 +71,7 @@ class RoleOrnamentItemContent extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.$8i = void 0;
+        this.D3g = void 0;
         this.zSl = () =>
         {
             (this.$8i?.GetPayShopGoods())?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime());
@@ -82,9 +85,14 @@ class RoleOrnamentItemContent extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UITexture], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UITexture], [15, UE.UITexture], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIText], [20, UE.UITexture], [21, UE.UIItem], [22, UE.UITexture], [23, UE.UIText], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UITexture], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UITexture], [15, UE.UITexture], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIText], [20, UE.UITexture], [21, UE.UIItem], [22, UE.UITexture], [23, UE.UIText], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.zSl]]
+    }
+    async OnBeforeStartAsync()
+    {
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetCurrentTagResourcesId() ?? "";
+        "" !== t && (this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.D3g.CreateByResourceIdAsync(t; this.GetItem(28)))
     }
     Refresh(t, e, i)
     {
@@ -106,7 +114,12 @@ this.zSl]]
         this.f7l(t);
         this.CK1(t);
         this.KWt(t);
-        this.Jvp(t)
+        this.Jvp(t);
+        this.vYS(t)
+    }
+    vYS(t)
+    {
+        this.D3g && (t && t.GetIfCanBuy() ? this.D3g.RefreshByGoodsId(t.GetCurrentGoodsData().GetGoodsId()) : this.D3g.SetUiActive(!1))
     }
     KWt(t)
     {

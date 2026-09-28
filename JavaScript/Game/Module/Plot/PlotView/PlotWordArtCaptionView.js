@@ -13,15 +13,15 @@ class PlotWordArtCaptionView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.kty = void 0;
-        this.Gty = void 0;
-        this.qty = void 0;
-        this.Oty = void 0;
-        this.Fty = void 0;
-        this.Nty = () =>
+        this.XIy = void 0;
+        this.YIy = void 0;
+        this.zIy = void 0;
+        this.JIy = void 0;
+        this.ZIy = void 0;
+        this.eTy = () =>
         {
-            this.Fty?.SetResult(!0);
-            this.Fty = void 0
+            this.ZIy?.SetResult(!0);
+            this.ZIy = void 0
         }
     }
     OnRegisterComponent()
@@ -32,23 +32,23 @@ class PlotWordArtCaptionView extends UiViewBase_1.UiViewBase
     {
         var i = this.OpenParam;
         i.TidSubtitleText ? this.GetText(0)?.ShowTextNew(i.TidSubtitleText) : this.GetText(0)?.SetUIActive(!1);
-        this.kty = this.GetItem(2).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
-        this.kty?.Stop();
-        this.Gty = this.GetItem(1).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
-        this.Gty && (this.Gty.Stop(); this.qty = (0, puerts_1.toManualReleaseDelegate)(this.Nty); this.Oty = this.Gty.GetPlayTween().RegisterOnComplete(this.qty))
+        this.XIy = this.GetItem(2).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        this.XIy?.Stop();
+        this.YIy = this.GetItem(1).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        this.YIy && (this.YIy.Stop(); this.zIy = (0, puerts_1.toManualReleaseDelegate)(this.eTy); this.JIy = this.YIy.GetPlayTween().RegisterOnComplete(this.zIy))
     }
     OnAfterShow()
     {
-        this.kty?.Play()
+        this.XIy?.Play()
     }
     async OnBeforeHideAsync()
     {
-        this.Gty && (this.Fty = new CustomPromise_1.CustomPromise; this.Gty.Play(), await this.Fty.Promise)
+        this.YIy && (this.ZIy = new CustomPromise_1.CustomPromise; this.YIy.Play(), await this.ZIy.Promise)
     }
     OnBeforeDestroy()
     {
-        this.qty && ((0, puerts_1.releaseManualReleaseDelegate)(this.Nty); this.qty = void 0);
-        this.Oty && (this.Gty.GetPlayTween().UnregisterOnComplete(this.Oty); this.Oty = void 0)
+        this.zIy && ((0, puerts_1.releaseManualReleaseDelegate)(this.eTy); this.zIy = void 0);
+        this.JIy && (this.YIy.GetPlayTween().UnregisterOnComplete(this.JIy); this.JIy = void 0)
     }
 }
 exports.PlotWordArtCaptionView = PlotWordArtCaptionView;

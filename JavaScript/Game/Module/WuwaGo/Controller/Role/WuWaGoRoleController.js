@@ -78,7 +78,7 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase
     }
     async TryAttackForward()
     {
-        return this.Role.IsMonster ? this.TryAttackOnGrid(this.MKv(), !1) : this.TryAttackOnGrid(this.FindRoleFrontGrid(this.Role))
+        return this.Role.IsMonster ? this.TryAttackOnGrid(this.igy(), !1) : this.TryAttackOnGrid(this.FindRoleFrontGrid(this.Role))
     }
     async TryAttackOnGrid(t; i = !0)
     {
@@ -145,12 +145,12 @@ this.Role.Id], ["targetId", i.Id]), !1;
             }
         }
     }
-    MKv()
+    igy()
     {
-        var t = this.EKv();
+        var t = this.rgy();
         return this.GetHostileRoleOnGrid(t) ? t : void 0
     }
-    EKv()
+    rgy()
     {
         var t = ModelManager_1.ModelManager.WuWaGoModel;
         i = t?.GetGridById(this.Role.StandGridId);

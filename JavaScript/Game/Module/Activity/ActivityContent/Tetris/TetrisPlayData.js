@@ -116,7 +116,7 @@ class TetrisScoreData
     {
         if (t <= 0) return 2 <= s - this.keC && (this.qeC = 0), 0;
         var r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("BasicScore").BasicScore;
-        if (t > r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "消除行数没有对应的分数", ["行数", t]), 0;
+        if (t > r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 101, "消除行数没有对应的分数", ["行数", t]), 0;
         let i = r[t - 1];
         e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.keC < 2 ? this.qeC++ : this.qeC = 1;
         this.qeC = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length; this.qeC);

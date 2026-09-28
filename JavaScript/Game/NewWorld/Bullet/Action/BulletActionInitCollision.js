@@ -7,9 +7,11 @@ exports.BulletActionInitCollision = void 0;
 const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
+Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 TimeUtil_1 = require("../../../Common/TimeUtil");
 GlobalData_1 = require("../../../GlobalData");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 ColorUtils_1 = require("../../../Utils/ColorUtils");
 CombatLog_1 = require("../../../Utils/CombatLog");
@@ -40,7 +42,7 @@ class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase
         i?.Valid && (this.CollisionInfo.IntervalMs *= i.IntervalScale);
         this.CollisionInfo.IsProcessOpen = this.CollisionInfo.IsPassDelay;
         this.CollisionInfo.FinalScale.FromUeVector(t.Scale.SizeScale);
-        this.pNv(t.Base.DamageId, t.Base.MultiDamageId);
+        this.sXv(t.Base.DamageId, t.Base.MultiDamageId);
         this.CollisionInfo.SetDamageIdByOriginal(t.Base.DamageId);
         this.CollisionInfo.BeHitEffect = t.Base.BeHitEffect;
         this.CollisionInfo.WeaknessBeHitEffect = t.Base.HitEffectWeakness;
@@ -53,13 +55,13 @@ this.BulletInfo?.BulletRowName], ["Location";
 this.CollisionInfo.LastFramePosition]);
         this.CollisionInfo.ActiveDelayMs <= 0 && (this.CollisionInfo.IsStartup = !0)
     }
-    pNv(t, i)
+    sXv(t, i)
     {
         var s = this.BulletInfo.Attacker;
-        if (this.vNv(t, s), i)
-            for (const l of i) this.vNv(l, s)
+        if (this.aXv(t, s), i)
+            for (const e of i) this.aXv(e, s)
     }
-    vNv(t, i)
+    aXv(t, i)
     {
         t <= 0 || !ExpressionTreeController_1.ExpressionTreeController.ShouldPreResolveDamageIdByExecutionTiming(t) || (i = ExpressionTreeController_1.ExpressionTreeController.GetEffectDamageId(t, i); this.CollisionInfo.RecordPreResolvedDamageId(t, i))
     }
@@ -103,23 +105,23 @@ this.CollisionInfo.LastFramePosition]);
         var t = this.BulletInfo.BulletDataMain;
         i = this.BulletInfo.Actor;
         s = this.BulletInfo.BaseSize;
-        l = i.GetComponentByClass(UE.BoxComponent.StaticClass());
-        e = l ?? i.AddComponentByClass(UE.BoxComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
-        s = (this.BulletInfo.CloseCollision = s.X <= 0 || s.Y <= 0 || s.Z <= 0, e);
+        e = i.GetComponentByClass(UE.BoxComponent.StaticClass());
+        l = e ?? i.AddComponentByClass(UE.BoxComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
+        s = (this.BulletInfo.CloseCollision = s.X <= 0 || s.Y <= 0 || s.Z <= 0, l);
         this.CollisionInfo.CollisionComponent = s, ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(this.BulletInfo.Attacker.Id) && (s.LineThickness = 5; s.ShapeColor = ColorUtils_1.ColorUtils.ColorYellow);
         s.SetCollisionProfileName(t.Logic.ProfileName);
-        this.SetCollisionIgnoreChannels(s), l || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(s, !1, MathUtils_1.MathUtils.DefaultTransform))
+        this.SetCollisionIgnoreChannels(s), e || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(s, !1, MathUtils_1.MathUtils.DefaultTransform))
     }
     j5o()
     {
         var t = this.BulletInfo.BulletDataMain;
         i = this.BulletInfo.Actor;
         s = this.BulletInfo.BaseSize;
-        l = i.GetComponentByClass(UE.SphereComponent.StaticClass());
-        e = l ?? i.AddComponentByClass(UE.SphereComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
-        s = (this.BulletInfo.CloseCollision = s.X <= 0, e);
+        e = i.GetComponentByClass(UE.SphereComponent.StaticClass());
+        l = e ?? i.AddComponentByClass(UE.SphereComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
+        s = (this.BulletInfo.CloseCollision = s.X <= 0, l);
         (this.CollisionInfo.CollisionComponent = s).SetCollisionProfileName(t.Logic.ProfileName);
-        this.SetCollisionIgnoreChannels(s), l || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(s, !1, MathUtils_1.MathUtils.DefaultTransform))
+        this.SetCollisionIgnoreChannels(s), e || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(s, !1, MathUtils_1.MathUtils.DefaultTransform))
     }
     W5o()
     {
@@ -127,10 +129,10 @@ this.CollisionInfo.LastFramePosition]);
         i = this.BulletInfo.Actor;
         s = this.BulletInfo.BaseSize;
         s = (this.BulletInfo.CloseCollision = s.X <= 0 || s.Z <= 0; i.GetComponentByClass(UE.BoxComponent.StaticClass()));
-        l = s ?? i.AddComponentByClass(UE.BoxComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
-        this.CollisionInfo.CollisionComponent = l, ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(this.BulletInfo.Attacker.Id) && (l.LineThickness = 2; l.ShapeColor = ColorUtils_1.ColorUtils.ColorYellow);
-        l.SetCollisionProfileName(t.Logic.ProfileName);
-        this.SetCollisionIgnoreChannels(l), s || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(l, !1, MathUtils_1.MathUtils.DefaultTransform))
+        e = s ?? i.AddComponentByClass(UE.BoxComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
+        this.CollisionInfo.CollisionComponent = e, ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(this.BulletInfo.Attacker.Id) && (e.LineThickness = 2; e.ShapeColor = ColorUtils_1.ColorUtils.ColorYellow);
+        e.SetCollisionProfileName(t.Logic.ProfileName);
+        this.SetCollisionIgnoreChannels(e), s || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(e, !1, MathUtils_1.MathUtils.DefaultTransform))
     }
     K5o()
     {
@@ -138,10 +140,10 @@ this.CollisionInfo.LastFramePosition]);
         i = this.BulletInfo.Actor;
         s = this.BulletInfo.BaseSize;
         s = (this.BulletInfo.CloseCollision = s.X <= 0 || s.Z <= 0; i.GetComponentByClass(UE.BoxComponent.StaticClass()));
-        l = s ?? i.AddComponentByClass(UE.BoxComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
-        this.CollisionInfo.CollisionComponent = l, ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(this.BulletInfo.Attacker.Id) && (l.LineThickness = 2; l.ShapeColor = ColorUtils_1.ColorUtils.ColorYellow);
-        l.SetCollisionProfileName(t.Logic.ProfileName);
-        this.SetCollisionIgnoreChannels(l), s || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(l, !1, MathUtils_1.MathUtils.DefaultTransform))
+        e = s ?? i.AddComponentByClass(UE.BoxComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !0);
+        this.CollisionInfo.CollisionComponent = e, ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(this.BulletInfo.Attacker.Id) && (e.LineThickness = 2; e.ShapeColor = ColorUtils_1.ColorUtils.ColorYellow);
+        e.SetCollisionProfileName(t.Logic.ProfileName);
+        this.SetCollisionIgnoreChannels(e), s || (GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor && (this.CollisionInfo.CollisionComponent.CreationMethod = 3), i.FinishAddComponent(e, !1, MathUtils_1.MathUtils.DefaultTransform))
     }
     Q5o()
     {
@@ -154,22 +156,22 @@ this.CollisionInfo.LastFramePosition]);
     {
         var i = this.BulletInfo.Actor;
         s = GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor;
-        l = i.GetComponentByClass(UE.KuroRegionDetectComponent.StaticClass());
-        e = l ?? i.AddComponentByClass(UE.KuroRegionDetectComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, s);
-        o = (this.CollisionInfo.RegionDetectComponent = e; i.GetComponentByClass(t));
+        e = i.GetComponentByClass(UE.KuroRegionDetectComponent.StaticClass());
+        l = e ?? i.AddComponentByClass(UE.KuroRegionDetectComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, s);
+        o = (this.CollisionInfo.RegionDetectComponent = l; i.GetComponentByClass(t));
         t = o ?? i.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, s);
-        this.CollisionInfo.RegionComponent = t, e.RegionMap.Set(BulletConstant_1.BulletConstant.RegionKey, t), s && (l || (e.CreationMethod = 3, i.FinishAddComponent(e, !1, MathUtils_1.MathUtils.DefaultTransform)), o || (t.CreationMethod = 3, i.FinishAddComponent(t, !1, MathUtils_1.MathUtils.DefaultTransform)))
+        this.CollisionInfo.RegionComponent = t, l.RegionMap.Set(BulletConstant_1.BulletConstant.RegionKey, t), s && (e || (l.CreationMethod = 3, i.FinishAddComponent(l, !1, MathUtils_1.MathUtils.DefaultTransform)), o || (t.CreationMethod = 3, i.FinishAddComponent(t, !1, MathUtils_1.MathUtils.DefaultTransform)))
     }
     F5o()
     {
         var t = this.BulletInfo.BulletDataMain;
         i = this.CollisionInfo.CollisionComponent;
         s = this.CollisionInfo.RegionComponent;
-        l = this.CollisionInfo.CenterLocalLocation;
-        e = (l.FromUeVector(t.Base.CenterOffset), t.Base.Shape);
-        7 === e ? (l.IsZero() || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 17, "出于性能考虑，大球体的中心位置偏移不会生效"), l.Reset()); this.BulletInfo.IsCollisionRelativeLocationZero = !0) : (e = this.BulletInfo.Size, 2 !== t.Base.Shape ? l.IsZero() ? this.BulletInfo.IsCollisionRelativeLocationZero = !0 : i ? i.D_K2_SetRelativeLocation(l.ToUeVector(), !1, void 0, !0) : s && s.D_K2_SetRelativeLocation(l.ToUeVector(), !1, void 0, !0) : 360 <= e.Y ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "扇形子弹的角度超过360！请使用柱形", ["ID";
-this.BulletInfo.BulletRowName]); e.Y = 360) : e.Y <= 0 && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "扇形子弹的角度小于0！请检查", ["ID";
-this.BulletInfo.BulletRowName]); e.Y = 90), i ? BulletCollisionUtil_1.BulletCollisionUtil.UpdateCollisionExtend(t.Base.Shape, i, e, l, t.Base.Rotator) : s && BulletCollisionUtil_1.BulletCollisionUtil.UpdateRegionExtend(t.Base.Shape, s, e))
+        e = this.CollisionInfo.CenterLocalLocation;
+        l = (e.FromUeVector(t.Base.CenterOffset), t.Base.Shape);
+        7 === l ? (e.IsZero() || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 17, "出于性能考虑，大球体的中心位置偏移不会生效"), e.Reset()); this.BulletInfo.IsCollisionRelativeLocationZero = !0) : (l = this.BulletInfo.Size, 2 !== t.Base.Shape ? e.IsZero() ? this.BulletInfo.IsCollisionRelativeLocationZero = !0 : i ? i.D_K2_SetRelativeLocation(e.ToUeVector(), !1, void 0, !0) : s && s.D_K2_SetRelativeLocation(e.ToUeVector(), !1, void 0, !0) : 360 <= l.Y ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "扇形子弹的角度超过360！请使用柱形", ["ID";
+this.BulletInfo.BulletRowName]); l.Y = 360) : l.Y <= 0 && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "扇形子弹的角度小于0！请检查", ["ID";
+this.BulletInfo.BulletRowName]); l.Y = 90), i ? BulletCollisionUtil_1.BulletCollisionUtil.UpdateCollisionExtend(t.Base.Shape, i, l, e, t.Base.Rotator) : s && BulletCollisionUtil_1.BulletCollisionUtil.UpdateRegionExtend(t.Base.Shape, s, l))
     }
     V5o()
     {
@@ -181,26 +183,18 @@ this.BulletInfo.BulletRowName]); e.Y = 90), i ? BulletCollisionUtil_1.BulletColl
             i.bKuroOverlapNotify = !1;
             i.bReceivedAsyncOverlapResult = !1;
             var s = this.CollisionInfo.NeedHitObstacles;
-            l = this.BulletInfo.BulletDataMain.Base.IsOversizeForTrace;
+            e = this.BulletInfo.BulletDataMain.Base.IsOversizeForTrace;
             let t = !1;
-            (t = !this.CollisionInfo.HasObstaclesCollision && s ? !l : !l && this.BulletInfo.ActorComponent.NeedDetach && !this.BulletInfo.ActorComponent.NeedDetachForBaseMovement) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet);
+            (t = !this.CollisionInfo.HasObstaclesCollision && s ? !e : !e && this.BulletInfo.ActorComponent.NeedDetach && !this.BulletInfo.ActorComponent.NeedDetachForBaseMovement) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet);
             this.BulletInfo.Actor.SetActorEnableCollision(!0);
-            this.Z70()
+            this.g90()
         }
     }
-    Z70()
+    g90()
     {
-        var i = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
-        if (i)
-        {
-            var s = this.BulletInfo.AttackerTagComponent;
-            if (s)
-            {
-                let t = !1;
-                var l = this.BulletInfo.BulletDataMain.Logic;
-                l.CanCounterAttack && (2 === (l = l.Type) ? t = s.HasTag(-1774581951) : 0 === l && (t = s.HasTag(-1067736824)), t) && ((l = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i); this.BulletInfo.KuroFastCollisionInfo = l)
-            }
-        }
+        var t;
+        i = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
+        i && this.BulletInfo.AttackerHandle?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && this.BulletInfo.BulletDataMain.Logic.CanCounterAttack && ((t = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i), (this.BulletInfo.KuroFastCollisionInfo = t).WorldBulletComponent) && ((i = this.BulletInfo.CollisionInfo).ActiveDelayMs <= 0 && i.ActiveLengthMs <= 0 ? t.SetWorldBulletComponentEnable(!0) : ControllerHolder_1.ControllerHolder.BulletController.AddSimpleAction(this.BulletInfo, 19))
     }
     SetCollisionIgnoreChannels(t)
     {

@@ -32,25 +32,25 @@ class MonsterEcologyInfo
         this.IsCaptain = !1;
         this.TargetLocation = Vector_1.Vector.Create();
         this.TargetRotator = Rotator_1.Rotator.Create();
-        this.JH0 = 0;
+        this.yj0 = 0;
         this.PbDataId = t;
         this.EntityId = o.Entity.Id;
         this.ActorComp = o;
         this.MoveComp = this.ActorComp.Entity.GetComponent(50);
-        this.GroupAiComp = this.ActorComp.Entity.GetComponent(346);
+        this.GroupAiComp = this.ActorComp.Entity.GetComponent(349);
         this.Group = e;
         this.IsCaptain = r
     }
     get GroupEcologyState()
     {
-        return this.JH0
+        return this.yj0
     }
     set GroupEcologyState(t)
     {
-        var o = this.JH0;
+        var o = this.yj0;
         t !== o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] ChangeGroupEcologyState", ["PbDataId";
 this.PbDataId], ["EntityId";
-this.EntityId], ["Old", MonsterEcologyInfo.StateToString(o)], ["New", MonsterEcologyInfo.StateToString(t)]); this.JH0 = t; 2 === o) && this.GroupAiComp?.StopEcologyAction()
+this.EntityId], ["Old", MonsterEcologyInfo.StateToString(o)], ["New", MonsterEcologyInfo.StateToString(t)]); this.yj0 = t; 2 === o) && this.GroupAiComp?.StopEcologyAction()
     }
     static StateToString(t)
     {
@@ -75,11 +75,11 @@ class MonsterGroupEcologyInfo
         this.GroupId = 0;
         this.GroupInfo = new Map;
         this.wih = -1;
-        this.ZH0 = 0;
-        this.ej0 = !1;
-        this.tj0 = Vector_1.Vector.Create();
-        this.ij0 = Rotator_1.Rotator.Create();
-        this.rj0 = Quat_1.Quat.Create();
+        this.Sj0 = 0;
+        this.Mj0 = !1;
+        this.Ej0 = Vector_1.Vector.Create();
+        this.Ij0 = Rotator_1.Rotator.Create();
+        this.Tj0 = Quat_1.Quat.Create();
         this.GroupId = t
     }
     get GroupMemberCount()
@@ -93,15 +93,15 @@ class MonsterGroupEcologyInfo
     Init(t, o)
     {
         if (t.Option.Type !== IComponent_1.EGroupAiMode.MonsterEcology) return !0;
-        this.ZH0 = t.Option.Leader;
+        this.Sj0 = t.Option.Leader;
         for (const e of o) this.TryAddMember(e);
         return 0 < this.GroupInfo.size
     }
     TryAddMember(t)
     {
         var o, e;
-        r = MonsterGroupEcologyInfo.oj0(t);
-        return !!r && (o = r.Entity.Id, !this.GroupInfo.has(o)) && (e = t === this.ZH0; r = new MonsterEcologyInfo(t, r, this, e); this.GroupInfo.set(o, r), e && (this.wih = o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] TryAddMember 成功", ["GroupId";
+        r = MonsterGroupEcologyInfo.Rj0(t);
+        return !!r && (o = r.Entity.Id, !this.GroupInfo.has(o)) && (e = t === this.Sj0; r = new MonsterEcologyInfo(t, r, this, e); this.GroupInfo.set(o, r), e && (this.wih = o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] TryAddMember 成功", ["GroupId";
 this.GroupId], ["PbDataId", t], ["EntityId", o], ["IsLeader", e], ["MemberCount";
 this.GroupInfo.size]), !0)
     }
@@ -144,16 +144,16 @@ this.GroupInfo.size]), !0)
     }
     Tick()
     {
-        if (this.ej0 && !this.IsAllInState(2))
+        if (this.Mj0 && !this.IsAllInState(2))
         {
-            this.ej0 = !1;
+            this.Mj0 = !1;
             for (const o of this.GroupInfo)
             {
                 var t = o[1];
                 2 === t.GroupEcologyState && (t.GroupEcologyState = 1)
             }
         }
-        this.HasAnyInState(1) && this.nj0(), !this.ej0 && this.IsAllInState(2) && (this.ej0 = !0; this.OnGroupEcologyPerform())
+        this.HasAnyInState(1) && this.Lj0(), !this.Mj0 && this.IsAllInState(2) && (this.Mj0 = !0; this.OnGroupEcologyPerform())
     }
     OnGroupEcologyPerform()
     {
@@ -165,12 +165,12 @@ this.GroupInfo.size]), !0)
         if (o)
         {
             var e = t.GroupAiComp?.GetEcologyRelativeTransform();
-            if (e) return this.rj0.FromUeQuat(o.ActorRotationProxy.Quaternion());
-            this.rj0.RotateVector(e.GetLocation(); this.tj0);
-            this.tj0.AdditionEqual(o.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetLocation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
+            if (e) return this.Tj0.FromUeQuat(o.ActorRotationProxy.Quaternion());
+            this.Tj0.RotateVector(e.GetLocation(); this.Ej0);
+            this.Ej0.AdditionEqual(o.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetLocation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
 e.GetLocation()], ["Loc";
-this.tj0]);
-            this.tj0;
+this.Ej0]);
+            this.Ej0;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetLocation 缺少相对Transform", ["GroupId";
 this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", !!e])
         }
@@ -179,24 +179,24 @@ this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", 
     {
         var o = t.GroupAiComp?.GetEcologyRelativeTransform();
         e = this.CaptainInfo?.ActorComp;
-        if (o && e) return this.rj0.FromUeQuat(e.ActorRotationProxy.Quaternion());
-        this.rj0.Multiply(o.GetRotation(); this.rj0);
-        this.rj0.Rotator(this.ij0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetRotation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
+        if (o && e) return this.Tj0.FromUeQuat(e.ActorRotationProxy.Quaternion());
+        this.Tj0.Multiply(o.GetRotation(); this.Tj0);
+        this.Tj0.Rotator(this.Ij0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetRotation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
 o.GetRotation()], ["Rot";
-this.ij0]);
-        this.ij0;
+this.Ij0]);
+        this.Ij0;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetRotation 缺少队长或相对Transform", ["GroupId";
 this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", !!o], ["HasCaptainActorComp", !!e])
     }
-    nj0()
+    Lj0()
     {
         for (const o of this.GroupInfo)
         {
             var t = o[1];
-            1 !== t.GroupEcologyState || t.MoveComp?.MoveController.IsMoving() || this.sj0(t)
+            1 !== t.GroupEcologyState || t.MoveComp?.MoveController.IsMoving() || this.wj0(t)
         }
     }
-    sj0(o)
+    wj0(o)
     {
         var t;
         e = o.MoveComp;
@@ -204,7 +204,7 @@ this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", 
             Position: o.TargetLocation,
             CallbackList: [t =>
             {
-                this.aj0(t, o)
+                this.bj0(t, o)
             }],
             Distance: TARGET_END_DISTANCE + t,
             MoveState: CharacterUnifiedStateTypes_1.ECharMoveState.Walk,
@@ -212,10 +212,10 @@ this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", 
         }, e.MoveController.NavigateMoveToLocation(t, !1, !0, "MonsterGroupEcologyInfo.MoveMemberToTarget"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 成员开始移动到目标位置", ["GroupId";
 this.GroupId], ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["TargetLocation", o.TargetLocation])
     }
-    aj0(t, o)
+    bj0(t, o)
     {
         var e, r;
-        o.ActorComp && this.GroupInfo.has(o.EntityId) && ((e = this.GetMemberTargetRotation(o)) ? o.TargetRotator.DeepCopy(e) : o.TargetRotator.DeepCopy(o.ActorComp.ActorRotationProxy), 1 !== t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t]); r = (e = o.ActorComp.Entity.GetComponent(192))?.GetMeshTransform(), o.ActorComp?.SetActorLocationAndRotation(o.TargetLocation.ToUeVector(), o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback", !1), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)) : (r = (e = o.ActorComp.Entity.GetComponent(192))?.GetMeshTransform(), o.ActorComp?.SetActorRotation(o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback"), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)), MoveToLocationController_1.MoveToLocationController.DebugDraw && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearCyan, 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动到目标点，进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t], ["Loc", o.TargetLocation], ["Rot", o.TargetRotator]); o.GroupEcologyState = 2)
+        o.ActorComp && this.GroupInfo.has(o.EntityId) && ((e = this.GetMemberTargetRotation(o)) ? o.TargetRotator.DeepCopy(e) : o.TargetRotator.DeepCopy(o.ActorComp.ActorRotationProxy), 1 !== t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t]); r = (e = o.ActorComp.Entity.GetComponent(195))?.GetMeshTransform(), o.ActorComp?.SetActorLocationAndRotation(o.TargetLocation.ToUeVector(), o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback", !1), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)) : (r = (e = o.ActorComp.Entity.GetComponent(195))?.GetMeshTransform(), o.ActorComp?.SetActorRotation(o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback"), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)), MoveToLocationController_1.MoveToLocationController.DebugDraw && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearCyan, 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动到目标点，进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t], ["Loc", o.TargetLocation], ["Rot", o.TargetRotator]); o.GroupEcologyState = 2)
     }
     ShouldRemove()
     {
@@ -229,9 +229,9 @@ this.GroupId], ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["TargetLocat
             2 === t.GroupEcologyState && (t.GroupEcologyState = 0)
         }
         this.GroupInfo.clear();
-        this.ej0 = !1
+        this.Mj0 = !1
     }
-    static oj0(t)
+    static Rj0(t)
     {
         var o = new Array;
         t = (ModelManager_1.ModelManager.CreatureModel?.GetEntitiesWithPbDataId(t, o), o[0]?.Entity);

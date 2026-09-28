@@ -23,7 +23,7 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
     {
         super(...arguments);
         this.wo0 = !1;
-        this.N80 = !1;
+        this.i70 = !1;
         this.nye = () =>
         {
             var e, t;
@@ -65,7 +65,7 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
         };
         this.Or0 = e =>
         {
-            ModelManager_1.ModelManager.MultiMotorModel.StartFlowTime = MathUtils_1.MathUtils.LongToNumber(e.cps), UiManager_1.UiManager.IsViewOpen("MultiMotorMainView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMotorStart) : this.N80 = !0
+            ModelManager_1.ModelManager.MultiMotorModel.StartFlowTime = MathUtils_1.MathUtils.LongToNumber(e.cps), UiManager_1.UiManager.IsViewOpen("MultiMotorMainView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMotorStart) : this.i70 = !0
         };
         this.Fr0 = e =>
         {
@@ -105,11 +105,11 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16160; this.qi0), Net_1.Net.Register(23521; this.Gi0), Net_1.Net.Register(27166; this.Oi0), Net_1.Net.Register(25711; this.Or0), Net_1.Net.Register(28711; this.Fr0), Net_1.Net.Register(29812; this.Nr0)
+        Net_1.Net.Register(22637; this.qi0), Net_1.Net.Register(28537; this.Gi0), Net_1.Net.Register(18930; this.Oi0), Net_1.Net.Register(18191; this.Or0), Net_1.Net.Register(21868; this.Fr0), Net_1.Net.Register(28493; this.Nr0)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16160), Net_1.Net.UnRegister(23521), Net_1.Net.UnRegister(27166), Net_1.Net.UnRegister(25711), Net_1.Net.UnRegister(28711), Net_1.Net.UnRegister(29812)
+        Net_1.Net.UnRegister(22637), Net_1.Net.UnRegister(28537), Net_1.Net.UnRegister(18930), Net_1.Net.UnRegister(18191), Net_1.Net.UnRegister(21868), Net_1.Net.UnRegister(28493)
     }
     OnAddEvents()
     {
@@ -125,7 +125,7 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnMultiMotorMainViewOpened()
     {
-        this.N80 && (this.N80 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMotorStart))
+        this.i70 && (this.i70 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMotorStart))
     }
     async OnOpenSubView(e, t)
     {
@@ -144,7 +144,7 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
     {
         var r = new Protocol_1.Aki.Protocol.ppp;
         r.r6n = e;
-        r.nvs = t, Net_1.Net.Send(16706, r)
+        r.nvs = t, Net_1.Net.Send(15835, r)
     }
     MotorOnlineRewardRequest(e)
     {
@@ -157,9 +157,9 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
             const a = [];
             for ([t, n] of o.TaskDataMap) r && n.IsGlobalTask && n.IsFinished ? a.push(-t) : r || n.IsGlobalTask || n.LevelId !== e || !n.IsFinished || a.push(t);
             i.cOl = a;
-            i.k6n = r ? Protocol_1.Aki.Protocol.djp.Proto_GlobalReward : Protocol_1.Aki.Protocol.djp.Proto_LevelReward, Net_1.Net.Call(16925, i; e =>
+            i.k6n = r ? Protocol_1.Aki.Protocol.djp.Proto_GlobalReward : Protocol_1.Aki.Protocol.djp.Proto_LevelReward, Net_1.Net.Call(15684, i; e =>
             {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19791);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22472);
                 else
                 {
                     for (const t of a) o.TaskDataMap.get(r ? -t : t)?.RefreshState(2);

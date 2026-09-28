@@ -110,7 +110,7 @@ class OperationRestrictUtils
     }
     static SetBattleUiEnableAll(t)
     {
-        if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t)
+        if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1, 1), t)
         {
             this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag, !0);
             LevelEventLockInputState_1.LevelEventLockInputState.InputLimitEsc = !1;
@@ -123,7 +123,7 @@ class OperationRestrictUtils
     }
     static SetBattleUiDisableAll(t)
     {
-        if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1), t)
+        if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, void 0, 1), t)
         {
             this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag, !1);
             LevelEventLockInputState_1.LevelEventLockInputState.InputLimitEsc = !0;
@@ -140,7 +140,7 @@ class OperationRestrictUtils
     }
     static SetBattleUiRestrictByEnableUiOption(t)
     {
-        if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1; this.sYc, !0), LevelEventLockInputState_1.LevelEventLockInputState.RealLockInput)
+        if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1; this.sYc, !0, !0, 1), LevelEventLockInputState_1.LevelEventLockInputState.RealLockInput)
         {
             this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag, !0);
             LevelEventLockInputState_1.LevelEventLockInputState.InputLimitEsc = !1;
@@ -153,7 +153,7 @@ class OperationRestrictUtils
     }
     static SetBattleUiRestrictByDisableUiOption(t)
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1; this.sYc, !1);
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1; this.sYc, !1, !0, 1);
         this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag, !1);
         LevelEventLockInputState_1.LevelEventLockInputState.InputLimitEsc = !0;
         for (const i of InputManager_1.InputManager.GetAllViewHotKeyHandle())
@@ -190,11 +190,11 @@ class OperationRestrictUtils
         }
         if (t.AlwaysShowUiSections)
             for (const r of t.AlwaysShowUiSections) r === IAction_1.EUiElement.Guide && (i.delete(27), e.add(27));
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, Array.from(i), !1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, Array.from(e), !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, Array.from(i), !1, !0, 1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, Array.from(e), !0, !0, 1)
     }
     static SetBattleUiRestrictByUiChildType(t, e)
     {
-        e?.length && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, e, !1), t?.length && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, t, !0)
+        e?.length && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, e, !1, !0, 1), t?.length && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, t, !0, !0, 1)
     }
     static get sYc()
     {
@@ -226,7 +226,7 @@ class OperationRestrictUtils
     }
     static SetSwitchTeamRoleRestrict(t)
     {
-        this.CXv(-1697149502, t)
+        this.f0y(-1697149502, t)
     }
     static SetMoveRestrictByDisableMoveOption(t)
     {
@@ -236,9 +236,9 @@ class OperationRestrictUtils
     }
     static hYc(t, e)
     {
-        this.CXv(t, e)
+        this.f0y(t, e)
     }
-    static CXv(t, e)
+    static f0y(t, e)
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         FormationDataController_1.FormationDataController.IsPlayerExist(i) ? e ? FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 添加Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.AddPlayerTag(i, t)) : FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 删除Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.RemovePlayerTag(i, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 找不到当前玩家", ["PlayerId", i], ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])

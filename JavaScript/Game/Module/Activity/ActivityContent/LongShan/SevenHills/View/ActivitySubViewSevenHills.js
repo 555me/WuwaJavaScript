@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.ActivitySubViewSevenHills = void 0;
 const UE = require("ue");
 UiManager_1 = require("../../../../../../Ui/UiManager");
+ActivityController_1 = require("../../../../ActivityController");
 ActivitySubViewGeneralInfo_1 = require("../../../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewSevenHills extends ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo
 {
@@ -15,7 +16,10 @@ class ActivitySubViewSevenHills extends ActivitySubViewGeneralInfo_1.ActivitySub
         this.ActivityBaseData = void 0;
         this.OnConfirmBtnClick = () =>
         {
-            UiManager_1.UiManager.OpenView("SevenHillsMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                UiManager_1.UiManager.OpenView("SevenHillsMainView"; this.ActivityBaseData)
+            })
         }
     }
     OnRegisterComponent()
@@ -31,9 +35,9 @@ class ActivitySubViewSevenHills extends ActivitySubViewGeneralInfo_1.ActivitySub
     }
     iDu()
     {
-        var e = this.ActivityBaseData.GetScoreItemCount();
-        e = (this.GetText(4)?.SetText(e.toString()); this.ActivityBaseData.ScoreItemTotal);
-        this.GetText(5)?.SetText("/" + e)
+        var i = this.ActivityBaseData.GetScoreItemCount();
+        i = (this.GetText(4)?.SetText(i.toString()); this.ActivityBaseData.ScoreItemTotal);
+        this.GetText(5)?.SetText("/" + i)
     }
     OnRefreshView()
     {
@@ -44,8 +48,8 @@ class ActivitySubViewSevenHills extends ActivitySubViewGeneralInfo_1.ActivitySub
     }
     BNe()
     {
-        var e = this.ActivityBaseData.CheckAnyStageRed() || this.ActivityBaseData.CheckScoreRewardRedDot();
-        this.SetFunctionRedDotVisible(e)
+        var i = this.ActivityBaseData.CheckAnyStageRed() || this.ActivityBaseData.CheckScoreRewardRedDot();
+        this.SetFunctionRedDotVisible(i)
     }
 }
 exports.ActivitySubViewSevenHills = ActivitySubViewSevenHills;

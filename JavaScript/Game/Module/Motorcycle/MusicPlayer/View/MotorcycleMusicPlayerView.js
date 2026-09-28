@@ -71,7 +71,7 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase
         this.xCf = [];
         this.dGf = [];
         this.Rzf = void 0;
-        this.iYv = i =>
+        this.HCy = i =>
         {
             this.Rzf = void 0;
             this.sUm = -1;
@@ -84,7 +84,7 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase
             this.LUm();
             this.pUm();
             this.oZm();
-            this.OAv(this.aUm[t]?.Id ?? i)
+            this.QFv(this.aUm[t]?.Id ?? i)
         };
         this.QCu = () =>
         {
@@ -200,7 +200,7 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase
                 this.GetButton(19).RootUIComp.SetUIActive(this.sUm !== ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId());
                 for (const e of this.aUm) e.IsSelected = e.Id === this.sUm;
                 this.nUm?.RefreshItems();
-                this.OAv(this.sUm)
+                this.QFv(this.sUm)
             }
         };
         this.DUm = () =>
@@ -285,11 +285,11 @@ this.QCu]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.iYv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.HCy)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.iYv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorSwitchMusic; this.CUm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicForceRefresh; this.HCy)
     }
     async LoadCurveResource()
     {
@@ -334,9 +334,9 @@ this.QCu]]
         var e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION);
         s = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION);
         0 !== e && 0 !== s || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorMusicTips01");
-        this.OAv(i)
+        this.QFv(i)
     }
-    OAv(t)
+    QFv(t)
     {
         t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetAlbumTimeInfo(t);
         let i = !1;
@@ -477,7 +477,7 @@ this.QCu]]
     {
         return t !== ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() ? this.oUm.get(t) : this.ODm
     }
-    xly(t)
+    Yky(t)
     {
         const i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
         return !!i.IsTimeLimitMusic(t) && !(ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicById(t)?.Album ?? []).some(t => i.IsAlbumInTimeRange(t))
@@ -485,7 +485,7 @@ this.QCu]]
     PUm(t; i = !1; e = !1, s)
     {
         let r = this.oUm.get(t);
-        t === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (i ? (r = Array.from(ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList()); this.ODm = r) : r = this.ODm; r = r?.filter(t => !this.xly(t)); this.ODm = r, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFavoriteMusicList(r ?? []));
+        t === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (i ? (r = Array.from(ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList()); this.ODm = r) : r = this.ODm; r = r?.filter(t => !this.Yky(t)); this.ODm = r, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFavoriteMusicList(r ?? []));
         t = (r = void 0 === r ? [] : r).map(t =>
         {
             return {

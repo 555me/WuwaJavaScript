@@ -18,21 +18,26 @@ class QuestTreeConfig extends ConfigBase_1.ConfigBase
     constructor()
     {
         super(...arguments);
-        this.w9m = new Map
-    }
-    OnInit()
-    {
-        for (const r of this.GetAllCustomGotoConfig())
-        {
-            let e = this.w9m.get(r.QuestId);
-            e || (e = new Map; this.w9m.set(r.QuestId, e)), e.set(r.PreConditionType, r)
-        }
-        return !0
+        this.w9m = void 0
     }
     OnClear()
     {
-        for (var [, e] of this.w9m) e.clear();
-        return this.w9m.clear(), !0
+        return !(this.w9m = void 0)
+    }
+    GsS()
+    {
+        if (!this.w9m)
+        {
+            var o = new Map;
+            for (const t of this.GetAllCustomGotoConfig())
+            {
+                let e = o.get(t.QuestId);
+                r = (e || (e = new Map, o.set(t.QuestId, e)), e.get(t.PreConditionType));
+                r || (r = new Map, e.set(t.PreConditionType, r)), r.set(t.ConditionIndex, t)
+            }
+            this.w9m = o
+        }
+        return this.w9m
     }
     GetAllChapters()
     {
@@ -66,9 +71,10 @@ class QuestTreeConfig extends ConfigBase_1.ConfigBase
     {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("QuestTreeScrollingScaleDelta") ?? .01
     }
-    GetCustomGotoConfigByQuestIdAndType(e, r)
+    GetCustomGotoConfigByQuestIdAndType(e, r, o)
     {
-        return this.w9m.get(e)?.get(r)
+        e = this.GsS().get(e)?.get(r);
+        if (e) return e.get(o) || e.get(1)
     }
     GetAllCustomGotoConfig()
     {

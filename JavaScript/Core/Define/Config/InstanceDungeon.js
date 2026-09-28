@@ -300,6 +300,10 @@ class InstanceDungeon
     {
         return this.enterbuff()
     }
+    get TreasureChestStatTypes()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.treasurecheststattypesLength(); this.treasurecheststattypes, this)
+    }
     get SubInstanceTitle()
     {
         return this.subinstancetitle()
@@ -996,36 +1000,55 @@ class InstanceDungeon
         var t = this.J7.__offset(this.z7, 132);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subinstancetitle(t)
+    GetTreasurecheststattypesAt(t)
+    {
+        return this.treasurecheststattypes(t)
+    }
+    treasurecheststattypes(t)
     {
         var i = this.J7.__offset(this.z7, 134);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    treasurecheststattypesLength()
+    {
+        var t = this.J7.__offset(this.z7, 134);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    treasurecheststattypesArray()
+    {
+        var t = this.J7.__offset(this.z7, 134);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    subinstancetitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 136);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     autoleavetime()
     {
-        var t = this.J7.__offset(this.z7, 136);
+        var t = this.J7.__offset(this.z7, 138);
         return t ? this.J7.readInt32(this.z7 + t) : 300
     }
     limittime()
     {
-        var t = this.J7.__offset(this.z7, 138);
+        var t = this.J7.__offset(this.z7, 140);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     leavewaittime()
     {
-        var t = this.J7.__offset(this.z7, 140);
+        var t = this.J7.__offset(this.z7, 142);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     failtips(t)
     {
-        var i = this.J7.__offset(this.z7, 142);
+        var i = this.J7.__offset(this.z7, 144);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     verifycreaturegen()
     {
-        var t = this.J7.__offset(this.z7, 144);
+        var t = this.J7.__offset(this.z7, 146);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     GetDifficultylevelAt(t)
@@ -1034,17 +1057,17 @@ class InstanceDungeon
     }
     difficultylevel(t)
     {
-        var i = this.J7.__offset(this.z7, 146);
+        var i = this.J7.__offset(this.z7, 148);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     difficultylevelLength()
     {
-        var t = this.J7.__offset(this.z7, 146);
+        var t = this.J7.__offset(this.z7, 148);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     difficultylevelArray()
     {
-        var t = this.J7.__offset(this.z7, 146);
+        var t = this.J7.__offset(this.z7, 148);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDifficultydescAt(t)
@@ -1053,13 +1076,13 @@ class InstanceDungeon
     }
     difficultydesc(t, i)
     {
-        var s = this.J7.__offset(this.z7, 148);
+        var s = this.J7.__offset(this.z7, 150);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     difficultydescLength()
     {
-        var t = this.J7.__offset(this.z7, 148);
+        var t = this.J7.__offset(this.z7, 150);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetDropAt(t)
@@ -1068,32 +1091,32 @@ class InstanceDungeon
     }
     drop(t)
     {
-        var i = this.J7.__offset(this.z7, 150);
+        var i = this.J7.__offset(this.z7, 152);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     dropLength()
     {
-        var t = this.J7.__offset(this.z7, 150);
+        var t = this.J7.__offset(this.z7, 152);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     dropArray()
     {
-        var t = this.J7.__offset(this.z7, 150);
+        var t = this.J7.__offset(this.z7, 152);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     entercount()
     {
-        var t = this.J7.__offset(this.z7, 152);
+        var t = this.J7.__offset(this.z7, 154);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     enterconditiongroup()
     {
-        var t = this.J7.__offset(this.z7, 154);
+        var t = this.J7.__offset(this.z7, 156);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     icontagpath(t)
     {
-        var i = this.J7.__offset(this.z7, 156);
+        var i = this.J7.__offset(this.z7, 158);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

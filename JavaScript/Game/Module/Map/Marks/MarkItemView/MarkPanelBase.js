@@ -15,10 +15,6 @@ class MarkPanelBase extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super();
-        this.Dh_ = void 0;
-        this.NPt = void 0;
-        this.LoadingPromiseInner = void 0;
-        this.iBc = void 0;
         this.SkipDestroyActor = !0
     }
     get LoadingPromise()
@@ -27,19 +23,32 @@ class MarkPanelBase extends UiPanelBase_1.UiPanelBase
     }
     async CreateByPoolResourceIdAsync(i, t)
     {
-        await this.Bh_(i, t);
-        this.IsDestroyOrDestroying || this.WaitToDestroy || !t?.GetOwner()?.IsValid() || (await this.CreateByActorAsync(this.Dh_.Actor, t); this.RootItem?.SetChildrenAdditionalRenderOrder(t.GetAdditionalRenderOrder()))
+        i = await this.Bh_(i, t);
+        i && (await this.CreateByActorAsync(i.Actor, t); this.RootItem?.SetChildrenAdditionalRenderOrder(t.GetAdditionalRenderOrder()))
     }
     async CreateThenShowByPoolResourceIdAsync(i, t)
     {
-        await this.Bh_(i, t);
-        this.IsDestroyOrDestroying || this.WaitToDestroy || !t?.GetOwner()?.IsValid() || await this.CreateThenShowByActorAsync(this.Dh_.Actor, t)
+        i = await this.Bh_(i, t);
+        i && await this.CreateThenShowByActorAsync(i.Actor, t)
     }
     async Bh_(i, t)
     {
-        this.NPt = i;
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
-        void 0 !== t && (this.Dh_ = await UiActorPool_1.UiActorPool.GetAsync(i); this.Dh_.UiItem.SetUIParent(t))
+        if (MarkPanelBase.MIM(t))
+        {
+            i = await UiActorPool_1.UiActorPool.GetAsync(i);
+            if (i)
+            {
+                var e = i.UiItem;
+                if (!this.IsDestroyOrDestroying && !this.WaitToDestroy && MarkPanelBase.MIM(t) && i.IsValid && e?.IsValid()) return e.SetUIParent(t);
+                this.Dh_ = i;
+                UiActorPool_1.UiActorPool.RecycleAsync(i, i.Path)
+            }
+        }
+    }
+    static MIM(i)
+    {
+        return !0 === i?.IsValid() && !0 === i.GetOwner()?.IsValid()
     }
     RecycleToPool()
     {
@@ -48,18 +57,18 @@ class MarkPanelBase extends UiPanelBase_1.UiPanelBase
     async qh_()
     {
         this.LoadingPromise && (await this.LoadingPromise; this.LoadingPromiseInner = void 0);
-        this.Destroy(), void 0 !== this.Dh_ && (UiActorPool_1.UiActorPool.RecycleAsync(this.Dh_; this.NPt); this.Dh_ = void 0)
+        this.Destroy(), void 0 !== this.Dh_ && (UiActorPool_1.UiActorPool.RecycleAsync(this.Dh_; this.Dh_.Path); this.Dh_ = void 0)
     }
     OnAfterHide()
     {
         MarkSpritePool_1.MarkSpritePool.UnRef(this.ComponentId)
     }
-    SetSpriteByPath(t, s, i; e = void 0; o = void 0)
+    SetSpriteByPath(t, e, i; s = void 0; r = void 0)
     {
-        var r;
-        StringUtils_1.StringUtils.IsEmpty(t) ? o?.(!1) : (r = MarkSpritePool_1.MarkSpritePool.Get(this.ComponentId, t))?.IsValid() ? (s.SetSprite(r, i), o && o(!0)) : super.SetSpriteByPath(t, s, i, e; i =>
+        var a;
+        StringUtils_1.StringUtils.IsEmpty(t) ? r?.(!1) : (a = MarkSpritePool_1.MarkSpritePool.Get(this.ComponentId, t))?.IsValid() ? (e.SetSprite(a, i), r && r(!0)) : super.SetSpriteByPath(t, e, i, s; i =>
         {
-            i && MarkSpritePool_1.MarkSpritePool.Ref(this.ComponentId, t; s.GetSprite()), o && o(i)
+            i && MarkSpritePool_1.MarkSpritePool.Ref(this.ComponentId, t; e.GetSprite()), r && r(i)
         })
     }
     SetVisible(i)

@@ -29,7 +29,7 @@ class OpenSystemInstanceEntrance extends OpenSystemBase_1.OpenSystemBase
     GetViewName(e)
     {
         e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetInstanceDungeonEntranceFlowId(e.BoardId);
-        return 3 === e ? "SingleTimeTowerView" : 4 === e ? "CycleTowerView" : 7 === e ? "BossRushMainView" : 5 === e ? ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty() !== TowerData_1.VARIATION_RISK_DIFFICULTY ? "TowerNormalView" : "TowerVariationView" : 9 === e ? "InstanceDungeonEntranceView" : 10 === e ? "ActivityInstanceEntranceView" : 16 === e ? "LordGymThirdBossSelectView" : "InstanceDungeonEntranceView"
+        return 3 === e ? "SingleTimeTowerView" : 4 === e ? "CycleTowerView" : 7 === e ? "BossRushMainView" : 5 === e ? ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty() !== TowerData_1.VARIATION_RISK_DIFFICULTY ? "TowerNormalView" : "TowerVariationView" : 9 === e ? "InstanceDungeonEntranceView" : 10 === e ? "FarmGoldInstanceEntranceView" : 16 === e ? "LordGymThirdBossSelectView" : "InstanceDungeonEntranceView"
     }
 }
 exports.OpenSystemInstanceEntrance = OpenSystemInstanceEntrance;

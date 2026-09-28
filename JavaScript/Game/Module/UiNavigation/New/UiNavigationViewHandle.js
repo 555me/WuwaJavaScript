@@ -33,14 +33,14 @@ class UiNavigationViewHandle
         this.dbo = void 0;
         this.Cbo = "None";
         this.Vgl = !1;
-        this.tX0 = !1;
+        this.wX0 = !1;
         this.fbo = Stats_1.Stat.Create("UiNavigationViewHandle");
         this.pbo = !1;
         this.vbo = !1;
         this.Mbo = !1;
         this.Ebo = !1;
         this.XCd = 0;
-        this.oNv = !1;
+        this.nKv = !1;
         this.Gfa = void 0;
         this.bIa = void 0;
         this.jud = void 0;
@@ -165,7 +165,7 @@ this.ViewName]), 0)
         this.hbo.set(i, t);
         this.UpdateHotKeyVisibleMode(t);
         this.SetCurrentAddPanel(t);
-        this.tX0 = !1
+        this.wX0 = !1
     }
     DeletePanelConfig(i)
     {
@@ -209,25 +209,15 @@ this.ViewName]), 0)
     }
     Rbo()
     {
-        if (!1 !== this.ubo?.PanelConfig?.IsInActive || this.GSy())
+        var i = this.ubo;
+        if (i?.IsValid() && i.GetScrollOrLayoutActor() && i.IsInScrollOrLayoutAnimation())
         {
-            var i = this.ubo;
-            if (i?.IsValid() && i.GetScrollOrLayoutActor() && i.IsInScrollOrLayoutAnimation())
-            {
-                i = i.GetNavigationGroup();
-                if (!i || i.WaitScrollAnimation) return
-            }
-            this.dbo.ResumeLastListener();
-            i = this.cXn();
-            i ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i)) : (this.State = "None"; this.ubo = void 0)
+            i = i.GetNavigationGroup();
+            if (!i || i.WaitScrollAnimation) return
         }
-    }
-    GSy()
-    {
-        var i = this.ubo?.PanelConfig;
-        for (const t of this.hbo.values())
-            if (t !== i && t !== this.MainPanel && t.IsInActive) return !0;
-        return !1
+        this.dbo.ResumeLastListener();
+        i = this.cXn();
+        i ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i)) : (this.State = "None"; this.ubo = void 0)
     }
     cXn()
     {
@@ -280,11 +270,11 @@ this.ViewName]))
     }
     NotifyWaitingScrollPanelHidden()
     {
-        this.tX0 = !0
+        this.wX0 = !0
     }
     Ubo(i, t)
     {
-        if (this.tX0) this.tX0 = !1;
+        if (this.wX0) this.wX0 = !1;
         this.State = "NavigateNext";
         else if (i.FirstFindFromSubPanelWhenFindNone)
         {
@@ -400,15 +390,15 @@ this.ViewName]);
     }
     wbo()
     {
-        this.Ebo && (this.Ebo = !1, UiNavigationViewManager_1.UiNavigationViewManager.NeedSkipFindNavigationByCache() || void 0 !== this.Gfa ? this.oNv = !0 : (this.Sbo(); this.FindSuitableNavigation(!1)))
+        this.Ebo && (this.Ebo = !1, UiNavigationViewManager_1.UiNavigationViewManager.NeedSkipFindNavigationByCache() || void 0 !== this.Gfa ? this.nKv = !0 : (this.Sbo(); this.FindSuitableNavigation(!1)))
     }
     RestoreSwallowedRefreshNavigation()
     {
-        this.oNv && (this.oNv = !1; this.Ebo = !0)
+        this.nKv && (this.nKv = !1; this.Ebo = !0)
     }
     DiscardSwallowedRefreshNavigation()
     {
-        this.oNv = !1
+        this.nKv = !1
     }
     MarkRefreshNavigationDirty(i = 0)
     {

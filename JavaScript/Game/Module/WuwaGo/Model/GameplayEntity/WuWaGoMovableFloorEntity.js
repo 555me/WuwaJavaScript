@@ -15,16 +15,16 @@ class MovableFloorRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEnt
     {
         super(t);
         this.gv0 = 0;
-        this.NW0 = void 0;
+        this.uK0 = void 0;
         this.gv0 = t.StateIndex;
-        this.NW0 = Vector_1.Vector.Create();
-        this.NW0.DeepCopy(t.Coordinate)
+        this.uK0 = Vector_1.Vector.Create();
+        this.uK0.DeepCopy(t.Coordinate)
     }
     Restore()
     {
         super.Restore();
         this.Entity.RestoreMoveStateForRollback(this.gv0);
-        this.Entity.SetCoordinate(this.NW0)
+        this.Entity.SetCoordinate(this.uK0)
     }
 }
 class WuWaGoMovableFloorEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase

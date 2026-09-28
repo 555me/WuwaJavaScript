@@ -20,7 +20,8 @@ class QuestTreeChapterViewModel
         this.LocatingHelper = void 0;
         this.NodeHeightDeltaMap = new Map;
         this.View = void 0;
-        this.LastSelectedDataCache = void 0
+        this.LastSelectedDataCache = void 0;
+        this.ShouldLocateToDefaultNode = !0
     }
     get OverrideLockReasonGoto()
     {
@@ -66,6 +67,7 @@ class QuestTreeChapterViewModel
         this.Orm.length = 0;
         this.SelectedData = void 0;
         this.LastSelectedDataCache = void 0;
+        this.ShouldLocateToDefaultNode = !0;
         this.LocatingHelper && (this.LocatingHelper.Clear(); this.LocatingHelper = void 0)
     }
     AddOnSelectedDataChange(e)
@@ -94,6 +96,10 @@ class QuestTreeChapterViewModel
     LocateToNode(e; t = !0)
     {
         for (const i of this.eUd) i(e, t)
+    }
+    SetShouldLocateToDefaultNode(e)
+    {
+        this.ShouldLocateToDefaultNode = e
     }
     RecordHeightBalanceValue(e, t, i)
     {

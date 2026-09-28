@@ -50,17 +50,17 @@ class ActivityMotorLinkageController extends ActivityControllerBase_1.ActivityCo
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19007; this.g5c)
+        Net_1.Net.Register(20935; this.g5c)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19007)
+        Net_1.Net.UnRegister(20935)
     }
     async ReceiveAllRewardRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol.ULm;
-        e = (t.qLm = e, await Net_1.Net.CallAsync(26309, t));
-        void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22968) : this.ActivityData?.OnRewardReceiveNotify(e.BVn))
+        e = (t.qLm = e, await Net_1.Net.CallAsync(18830, t));
+        void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20877) : this.ActivityData?.OnRewardReceiveNotify(e.BVn))
     }
 }
 exports.ActivityMotorLinkageController = ActivityMotorLinkageController;

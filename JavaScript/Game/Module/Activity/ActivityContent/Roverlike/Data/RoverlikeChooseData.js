@@ -11,7 +11,7 @@ class RoverlikeChooseData
 {
     constructor(e)
     {
-        if (this.BindId = 0; this.SubViewIncId = 0; this.Type = Protocol_1.Aki.Protocol.$_v.Proto_RoverRogueBlessSelect; this.Layer = 0; this.IsSelect = !1; this.MaxTime = 0; this.UseTime = 0; this.RefreshCost = 0; this.Entries = []; this.BindId = e.RHn; this.Type = e.h5n; this.Layer = e.AHn; this.IsSelect = e.k2s; this.MaxTime = e.X2s; this.UseTime = e.Y2s; this.RefreshCost = e.fm1; this.Entries = [], e.BHn)
+        if (this.BindId = 0; this.SubViewIncId = 0; this.Type = Protocol_1.Aki.Protocol.vgv.Proto_RoverRogueBlessSelect; this.Layer = 0; this.IsSelect = !1; this.MaxTime = 0; this.UseTime = 0; this.RefreshCost = 0; this.Entries = []; this.BindId = e.RHn; this.Type = e.h5n; this.Layer = e.AHn; this.IsSelect = e.k2s; this.MaxTime = e.X2s; this.UseTime = e.Y2s; this.RefreshCost = e.fm1; this.Entries = [], e.BHn)
             for (const t of e.BHn) this.Entries.push(new RoverlikeGainEntry_1.RoverlikeGainEntry(t))
     }
     EnableRefresh()

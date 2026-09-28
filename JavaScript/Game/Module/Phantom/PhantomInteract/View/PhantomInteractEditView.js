@@ -22,7 +22,6 @@ SyncGridProxyAbstract_1 = require("../../../Util/Grid/SyncGridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 MultiTemplateScrollView_1 = require("../../../Util/ScrollView/MultiTemplateScrollView");
 CostTabItem_1 = require("../../Vision/View/CostTabItem");
-PhantomInteractModel_1 = require("../PhantomInteractModel");
 PhantomInteractDetailPanel_1 = require("./PhantomInteractDetailPanel");
 PhantomInteractDropDownItem_1 = require("./PhantomInteractDropDownItem");
 PhantomInteractDropDownTitleItem_1 = require("./PhantomInteractDropDownTitleItem");
@@ -415,7 +414,7 @@ class PhantomGridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     }
     Refresh(t)
     {
-        t && (t.IsSelected && PhantomInteractModel_1.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(t.MonsterId) && PhantomInteractModel_1.PhantomInteractModel.SetPhantomInteractUnlockRedDot(t.MonsterId, !1); this.Q$l.Refresh(t, !1; this.GridIndex); this.SetToggleState(t.IsSelected))
+        t && (t.IsSelected && ModelManager_1.ModelManager.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(t.MonsterId) && ModelManager_1.ModelManager.PhantomInteractModel.SetPhantomInteractUnlockRedDot(t.MonsterId, !1); this.Q$l.Refresh(t, !1; this.GridIndex); this.SetToggleState(t.IsSelected))
     }
     SetToggleState(t)
     {

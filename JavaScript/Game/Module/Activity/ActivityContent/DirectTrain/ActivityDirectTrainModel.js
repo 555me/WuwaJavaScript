@@ -44,9 +44,7 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase
                     this.Yjm.set(i.Id, i);
                     this.ActivityDataList.push(i)
                 }
-                this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length;
-                t = ActivityModel_1.ActivityModel.SortFunc;
-                if (this.ActivityDataList.sort(t), !this.ForceRemindIndex)
+                if (this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length, ActivityModel_1.ActivityModel.SortActivityList(this.ActivityDataList), !this.ForceRemindIndex)
                     for (let t = 0; t < this.ActivityDataList.length; t++)
                     {
                         var r = this.ActivityDataList[t];
@@ -77,8 +75,7 @@ this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
             }
             if (e)
             {
-                this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length;
-                this.ActivityDataList.sort(ActivityModel_1.ActivityModel.SortFunc);
+                this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length, ActivityModel_1.ActivityModel.SortActivityList(this.ActivityDataList);
                 this.ForceRemindIndex = void 0;
                 for (let t = 0; t < this.ActivityDataList.length; t++)
                 {

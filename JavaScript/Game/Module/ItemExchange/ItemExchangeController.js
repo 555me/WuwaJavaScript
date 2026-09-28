@@ -62,7 +62,7 @@ ItemExchangeController.Igi = () =>
 {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemExchange", 8, "请求物品兑换数据");
     var e = Protocol_1.Aki.Protocol.Fns.create();
-    Net_1.Net.Call(25367, e; e =>
+    Net_1.Net.Call(17245, e; e =>
     {
         ModelManager_1.ModelManager.ItemExchangeModel.InitItemExchangeTimeInfo(e.Ixs)
     })
@@ -70,9 +70,9 @@ ItemExchangeController.Igi = () =>
 ItemExchangeController.Lgi = !0;
 ItemExchangeController.ItemExchangeRequest = (n, t; e = !0; o = void 0) =>
 {
-    0 !== t && (_a.Lgi = e, (e = Protocol_1.Aki.Protocol.$ns.create()).L8n = n; e.j9n = t, Net_1.Net.Call(21266, e; e =>
+    0 !== t && (_a.Lgi = e, (e = Protocol_1.Aki.Protocol.$ns.create()).L8n = n; e.j9n = t, Net_1.Net.Call(24108, e; e =>
     {
-        _a.Lgi = !0, e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19403) : (ModelManager_1.ModelManager.ItemExchangeModel.AddExchangeTime(n, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ItemExChangeResponse, e.L8n, e.n9n), o && o(e.L8n, e.n9n)))
+        _a.Lgi = !0, e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23286) : (ModelManager_1.ModelManager.ItemExchangeModel.AddExchangeTime(n, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ItemExChangeResponse, e.L8n, e.n9n), o && o(e.L8n, e.n9n)))
     }))
 };
 //# sourceMappingURL=ItemExchangeController.js.map

@@ -13,12 +13,12 @@ class KurotatoWaveTipsPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Eov = void 0;
+        this.Aav = void 0;
         this.Hea = void 0;
-        this.cMv = void 0;
+        this.Pwv = void 0;
         this.yct = e =>
         {
-            "StartSuccess" !== e && "StartFail" !== e || this.cMv?.()
+            "StartSuccess" !== e && "StartFail" !== e || this.Pwv?.()
         }
     }
     OnRegisterComponent()
@@ -27,22 +27,22 @@ class KurotatoWaveTipsPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.Eov = this.GetText(0);
+        this.Aav = this.GetText(0);
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         this.Hea.BindSequenceCloseEvent(this.yct)
     }
     SetFinishCb(e)
     {
-        this.cMv = e
+        this.Pwv = e
     }
     PlaySuccess(e)
     {
-        this.SetUiActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.Eov, e);
+        this.SetUiActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.Aav, e);
         this.Hea.PlayOrReplaySequenceByName("StartSuccess")
     }
     PlayFail(e)
     {
-        this.SetUiActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.Eov, e);
+        this.SetUiActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.Aav, e);
         this.Hea.PlayOrReplaySequenceByName("StartFail")
     }
 }

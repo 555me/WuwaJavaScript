@@ -27,6 +27,10 @@ class MaterialReplace
     {
         return this.sortid()
     }
+    get ExchangeParam()
+    {
+        return this.exchangeparam()
+    }
     __init(t, r)
     {
         return this.z7 = t;
@@ -55,6 +59,11 @@ class MaterialReplace
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    exchangeparam()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
     }
 }
 exports.MaterialReplace = MaterialReplace;

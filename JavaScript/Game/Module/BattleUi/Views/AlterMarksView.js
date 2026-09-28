@@ -131,7 +131,7 @@ class AlterMarksView extends BattleChildView_1.BattleChildView
                 if (this.J$e)
                 {
                     this.rYe ? (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) !== this.rYe && this.CYe(t) : (this.rYe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, EventSystem_1.EventSystem.AddWithTarget(this.rYe.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.pYe));
-                    for (const s of this.rYe.Entity.CheckGetComponent(190).GetAggroSet())
+                    for (const s of this.rYe.Entity.CheckGetComponent(193).GetAggroSet())
                     {
                         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(s).Entity.CheckGetComponent(1).Owner;
                         this.X$e.has(s) || (i = new AlterTipMark_1.AlterTipMark(this.RootItem, i, !0); this.X$e.set(s, i), i.ChangeToError())

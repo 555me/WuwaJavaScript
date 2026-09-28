@@ -105,10 +105,10 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219);
+        return this.Hte = this.Entity.GetComponent(222);
         this.CreatureDataComp = this.Entity.GetComponent(0);
-        this.fcn = this.Entity.GetComponent(174);
-        this.Lie = this.Entity.GetComponent(213);
+        this.fcn = this.Entity.GetComponent(177);
+        this.Lie = this.Entity.GetComponent(216);
         this.Lie?.AddTagAddOrRemoveListener(793256493; this.gIe);
         this.Lie?.AddTagAddOrRemoveListener(741712776; this.gIe);
         this.Lie?.AddTagAddOrRemoveListener(1488947861; this.gIe), !0
@@ -222,6 +222,6 @@ this.PutDownBase.GetBlockLocationByIndex(t), t]
         return t
     }
 };
-SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(153)], SceneItemJigsawItemComponent);
+SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(155)], SceneItemJigsawItemComponent);
 exports.SceneItemJigsawItemComponent = SceneItemJigsawItemComponent;
 //# sourceMappingURL=SceneItemJigsawItemComponent.js.map

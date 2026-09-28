@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.BattleUiFormationPanelData = exports.FormationItemData = void 0;
 const Log_1 = require("../../../Core/Common/Log");
+CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
@@ -26,7 +27,8 @@ class BattleUiFormationPanelData
     {
         this.HIt = void 0;
         this.Nk_ = new Map;
-        this.PositionItemMap = new Map
+        this.PositionItemMap = new Map;
+        this.DataSource = 1
     }
     Init()
     {}
@@ -39,56 +41,71 @@ class BattleUiFormationPanelData
         this.PositionItemMap.clear();
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0;
         t = !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
-        for (const p of ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer() : [e])
+        for (const M of ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer() : [e])
         {
-            var a = p === e;
-            r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(p);
-            if (r)
+            var a = M === e;
+            o = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(M);
+            if (o)
             {
-                r = r.GetGroup(1)?.GetRoleList();
+                let e = 1;
+                var r = o.GetCurrentGroupType();
+                r = (!ModelManager_1.ModelManager.GameModeModel.IsMulti && 2 === r && this.pgM(o) && (e = 2); this.DataSource = e; o.GetGroup(e)?.GetRoleList());
                 if (r)
                     if (a)
-                        for (const M of r)
+                        for (const f of r)
                         {
-                            var o = M.RoleId;
-                            n = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(o);
-                            this.PAl(p, o, n, M.CreatureDataId)
+                            var n = f.RoleId;
+                            i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(n);
+                            this.PAl(M, n, i, f.CreatureDataId)
                         }
                 else
                 {
-                    var i = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(p);
-                    for (const u of r)
+                    var s = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(M);
+                    for (const m of r)
                     {
-                        var s = u.RoleId;
-                        l = i?.GetRoleInfoByConfigId(s);
+                        var l = m.RoleId;
+                        p = s?.GetRoleInfoByConfigId(l);
                         let e = 0;
-                        if (l) e = l?.RoleSkinId ?? 0;
+                        if (p) e = p?.RoleSkinId ?? 0;
                         else
                         {
-                            l = u.CreatureDataId;
-                            if (!l) return;
-                            e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity?.GetComponent(0)?.GetSkinId() ?? 0
+                            p = m.CreatureDataId;
+                            if (!p) return;
+                            e = ModelManager_1.ModelManager.CreatureModel.GetEntity(p)?.Entity?.GetComponent(0)?.GetSkinId() ?? 0
                         }
-                        this.PAl(p, s, e, u.CreatureDataId)
+                        this.PAl(M, l, e, m.CreatureDataId)
                     }
                 }
             }
             else if (!a && t)
             {
-                r = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(p)?.RoleInfos;
-                if (r)
-                    for (const d of r) this.PAl(p, d.RoleId, d.RoleSkinId)
+                o = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(M)?.RoleInfos;
+                if (o)
+                    for (const u of o) this.PAl(M, u.RoleId, u.RoleSkinId)
             }
         }
     }
-    PAl(e, t, a; r = void 0)
+    pgM(e)
     {
-        var o = this.PositionItemMap.size + 1;
+        var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("PhantomTeamShowRoleIds");
+        if (t && 0 !== t.length)
+        {
+            var a = new Set(t);
+            t = e.GetGroup(2)?.GetRoleList();
+            if (t)
+                for (const o of t)
+                    if (a.has(o.RoleId)) return !0
+        }
+        return !1
+    }
+    PAl(e, t, a; o = void 0)
+    {
+        var r = this.PositionItemMap.size + 1;
         n = new FormationItemData;
         n.PlayerId = e;
         n.RoleId = t;
-        n.RoleSkinId = a, void 0 !== r && (n.CreatureDataId = r);
-        this.PositionItemMap.set(o, n)
+        n.RoleSkinId = a, void 0 !== o && (n.CreatureDataId = o);
+        this.PositionItemMap.set(r, n)
     }
     GetItemData(e)
     {
@@ -96,8 +113,8 @@ class BattleUiFormationPanelData
     }
     GetRolePosition(e, t)
     {
-        for (var [a, r] of this.PositionItemMap)
-            if (r.PlayerId === e && r.RoleId === t) return a;
+        for (var [a, o] of this.PositionItemMap)
+            if (o.PlayerId === e && o.RoleId === t) return a;
         return 0
     }
     GetActionNames()

@@ -10,6 +10,7 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../Ui/UiManager");
 ScrollingTipsController_1 = require("../../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 ActivityTetrisController_1 = require("./ActivityTetrisController");
@@ -21,8 +22,11 @@ class ActivityTetrisSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.CommonInfoPanel = void 0;
         this.GTg = () =>
         {
-            var e;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("TetrisSelectLevelView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e;
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("TetrisSelectLevelView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            })
         };
         this.$bC = e =>
         {

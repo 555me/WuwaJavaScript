@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.InstanceDungeonEntranceFlowSkipEditFormation = void 0;
 const UiManager_1 = require("../../../Ui/UiManager");
-EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../Formation/Controller/FormationController");
 InstanceDungeonEntranceController_1 = require("../InstanceDungeonEntranceController");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
 class InstanceDungeonEntranceFlowSkipEditFormation extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase
@@ -18,9 +18,9 @@ class InstanceDungeonEntranceFlowSkipEditFormation extends InstanceDungeonEntran
         });
         this.AddStep(() =>
         {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeonByAutoRole().then(e =>
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeonByAutoRole().then(n =>
             {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
+                FormationController_1.FormationController.CloseBattleTeamView(), n ? this.Reset() : this.RevertStep()
             }, () =>
             {})
         })

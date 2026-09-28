@@ -27,7 +27,7 @@ class CyberPunkTaskView extends UiViewBase_1.UiViewBase
         this.Icc = void 0;
         this.B7t = void 0;
         this.OOe = void 0;
-        this.P40 = void 0;
+        this.U40 = void 0;
         this.Vtu = void 0;
         this.fVl = 0;
         this.TKp = void 0;
@@ -79,9 +79,9 @@ class CyberPunkTaskView extends UiViewBase_1.UiViewBase
             return e.OnTabClickCallback = this.etc, e
         };
         this.kou = () => new CyberPunkTaskScrollItem_1.CyberPunkTaskScrollItem;
-        this.A40 = () =>
+        this.D40 = () =>
         {
-            this.P40?.Play()
+            this.U40?.Play()
         }
     }
     OnRegisterComponent()
@@ -123,7 +123,7 @@ this.B5e]]
     {
         var e = this.GetScrollViewWithScrollbar(5);
         e = (this.OOe = new GenericScrollViewNew_1.GenericScrollViewNew(e; this.kou); e.GetContent());
-        this.P40 = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        this.U40 = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     async PKp()
     {
@@ -175,11 +175,11 @@ this.B5e]]
         var i = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
         i ? (i = i.GetCyberPunkTaskListByTabId(e.TabId); this.OOe?.RefreshByData(i, () =>
         {
-            t && this.U40();
-            this.A40()
+            t && this.x40();
+            this.D40()
         })) : this.OOe?.RefreshByData([])
     }
-    U40()
+    x40()
     {
         this.GetScrollViewWithScrollbar(5)?.SetScrollProgress(0);
         this.OOe?.GetScrollItemList().forEach(e =>

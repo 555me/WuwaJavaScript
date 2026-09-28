@@ -86,12 +86,12 @@ this.hoc]]
                 for (var [e, i] of t.entries())
                 {
                     e = this.H3e.GetLayoutItemByIndex(e);
-                    e && this.p70(e, i[0].ItemId, s, r)
+                    e && this.C70(e, i[0].ItemId, s, r)
                 }
             })
         }
     }
-    p70(e, i, t, s)
+    C70(e, i, t, s)
     {
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(i);
         e.SetReceivableVisible(t);

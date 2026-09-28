@@ -46,7 +46,7 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
             this.dSe();
             this.xHe();
             var [i] = this.ztp();
-            0 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss打桩评分初始化: Loading结束时效评分数据已无效") : this.RootItem.IsUIActiveSelf() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss打桩评分初始化: 已激活") : (this.ShowScore(); this.OnTick(0))
+            0 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "Boss打桩评分初始化: Loading结束时效评分数据已无效") : this.RootItem.IsUIActiveSelf() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "Boss打桩评分初始化: 已激活") : (this.ShowScore(); this.OnTick(0))
         };
         this.HIn = (e, t) =>
         {
@@ -145,7 +145,7 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe);
         this.Ytp = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.xHe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss打桩评分初始化: 超时尝试激活");
+            this.xHe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "Boss打桩评分初始化: 超时尝试激活");
             this.FWe()
         }, 5e3)
     }
@@ -156,7 +156,7 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
     OnBattleScoreChanged(i, e)
     {
         this.IsHideOrHiding && this.ShowScore();
-        this.iUl(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss打桩评分变化", ["id", i], ["score", e], ["nextLv";
+        this.iUl(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "Boss打桩评分变化", ["id", i], ["score", e], ["nextLv";
 this.TKC?.Level]);
         this.TKC && (this.OKC(e; this.TKC); this.SetUiActive(!0))
     }

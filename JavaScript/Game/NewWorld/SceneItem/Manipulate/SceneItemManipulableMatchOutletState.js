@@ -29,13 +29,13 @@ class SceneItemManipulableMatchOutletState extends SceneItemManipulableBaseState
     ysr()
     {
         var t, e, a;
-        i = this.SceneItem.Entity.GetComponent(140);
+        i = this.SceneItem.Entity.GetComponent(142);
         s = this.SceneItem.ActivatedOutlet;
         i && s?.GetIsNeedAttach() && (t = s.GetSocketLocationOffset(this.SceneItem.Entity); e = s.GetMatchSequenceOffset(this.SceneItem.Entity), (a = new SceneItemDynamicAttachTargetComponent_1.AttachParam).PosAttachType = 2; a.PosAttachOffset = t.Addition(e, Vector_1.Vector.Create()); a.PosAbsolute = !1; a.RotAttachType = 2; a.RotAttachOffset = s.GetSocketRotatorOffset(this.SceneItem.Entity); a.RotAbsolute = !1, i.RegEntityTarget(s.Entity.GetComponent(0).GetPbDataId(); s.GetSocketName(this.SceneItem.Entity), a, "[MatchOutletState] TryAttachToOutlet"))
     }
     Isr()
     {
-        var t = this.SceneItem.Entity.GetComponent(140);
+        var t = this.SceneItem.Entity.GetComponent(142);
         t && t.UnRegTarget("[MatchOutletState] TryDetachFromOutlet")
     }
 }

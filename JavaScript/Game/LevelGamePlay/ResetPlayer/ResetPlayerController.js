@@ -20,7 +20,7 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(22112, ResetPlayerController.bag), !0
+        return Net_1.Net.Register(15572, ResetPlayerController.bag), !0
     }
     static OnLeaveLevel()
     {
@@ -32,7 +32,7 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(22112), !0
+        return Net_1.Net.UnRegister(15572), !0
     }
     static Rag(e)
     {
@@ -41,7 +41,7 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase
         r.Dsg = !1;
         r.W5n = e.PlayerId;
         r.w5n = e.IncId;
-        r.c5n = e.Index, Net_1.Net.Call(28727, r, () =>
+        r.c5n = e.Index, Net_1.Net.Call(17446, r, () =>
         {})
     }
     static Lag(e)
@@ -51,7 +51,7 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase
         r.Dsg = !0;
         r.W5n = e.PlayerId;
         r.w5n = e.IncId;
-        r.c5n = e.Index, Net_1.Net.Call(28727, r; e =>
+        r.c5n = e.Index, Net_1.Net.Call(17446, r; e =>
         {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (ModelManager_1.ModelManager.GameModeModel.LoadingPhase < 4 ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul) : this.sgf(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "玩家重置未在传送中"); this.agf()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "玩家重置请求传送失败"); this.agf())
         })
@@ -60,7 +60,7 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase
     {
         var e;
         r = ModelManager_1.ModelManager.ResetPlayerModel;
-        r.IsReseting && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "玩家重置结束执行"); r.IsReseting = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(); this.sgf(), ModelManager_1.ModelManager.DeadReviveModel.SetSkipFallInjure(3, !1), (e = r.DisableMoveEntityHandle)?.Valid && (e.Entity?.GetComponent(128))?.EnableByKey(8); r.DisableMoveEntityHandle = void 0)
+        r.IsReseting && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "玩家重置结束执行"); r.IsReseting = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(); this.sgf(), ModelManager_1.ModelManager.DeadReviveModel.SetSkipFallInjure(3, !1), (e = r.DisableMoveEntityHandle)?.Valid && (e.Entity?.GetComponent(130))?.EnableByKey(8); r.DisableMoveEntityHandle = void 0)
     }
     static sgf()
     {
@@ -76,7 +76,7 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase
     static CRa()
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(244)
+        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(247)
     }
 }
 exports.ResetPlayerController = ResetPlayerController, (_a = ResetPlayerController).bag = e =>
@@ -86,7 +86,7 @@ exports.ResetPlayerController = ResetPlayerController, (_a = ResetPlayerControll
         IncId: e.w5n,
         Index: e.c5n
     };
-    var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(222);
+    var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(225);
     if (ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || t?.HasTag(191377386)) Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "玩家重置时正在溺水或已死亡，不执行"), _a.Rag(r);
     else
     {
@@ -106,7 +106,7 @@ exports.ResetPlayerController = ResetPlayerController, (_a = ResetPlayerControll
                     {
                         var t = e.GamePlayCues;
                         a = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "玩家重置开始执行"); o.IsReseting = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.DeadReviveModel.SetSkipFallInjure(3, !0), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
-                        l = a?.Entity?.GetComponent(128);
+                        l = a?.Entity?.GetComponent(130);
                         if (l && (l.DisableByKey(8); o.DisableMoveEntityHandle = a), t)
                         {
                             const _ = _a.CRa();

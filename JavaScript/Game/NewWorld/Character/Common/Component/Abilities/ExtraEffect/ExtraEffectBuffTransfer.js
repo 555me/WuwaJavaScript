@@ -112,7 +112,7 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect
             } = this.GetEffectiveMessageIds(s);
             if (void 0 !== a && void 0 !== h)
             {
-                s = t.GetComponent(227);
+                s = t.GetComponent(230);
                 if (s)
                 {
                     var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === a);

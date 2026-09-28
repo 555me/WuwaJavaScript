@@ -54,7 +54,7 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
         this.u5p = new Map;
         this.c5p = new Map;
         this.lt0 = !1;
-        this.Niv = !1;
+        this.Ynv = !1;
         this.yil = void 0;
         this.dV1 = () =>
         {
@@ -110,7 +110,7 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
         };
         this.To_ = () =>
         {
-            this.Niv = !0
+            this.Ynv = !0
         };
         this.qdi = e =>
         {
@@ -182,23 +182,23 @@ this.R5p]]
     }
     OnHandleReleaseScene()
     {
-        this.Vhv()
+        this.rcv()
     }
-    Vhv()
+    rcv()
     {
         this.yil && this.yil.HandleReleaseScene();
         this.yil = void 0
     }
     OnBeforeDestroy()
     {
-        this.Vhv();
+        this.rcv();
         this.G5p(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveRole; this.To_)
     }
     OnBeforeShow()
     {
         this.q5p();
-        this.Niv && (this.l5p = ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData(); this.m0o = []; this.x5p(); this.B5p());
-        this.Niv = !1;
+        this.Ynv && (this.l5p = ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData(); this.m0o = []; this.x5p(); this.B5p());
+        this.Ynv = !1;
         this.lt0 && (this.v5p(); this.qVp(); this.Ro0(); this.tFe.RefreshWithoutDataSync(); this.r5p.RefreshWithoutDataSync());
         this.lt0 = !1
     }

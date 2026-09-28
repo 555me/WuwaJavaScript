@@ -13,17 +13,20 @@ TimeUtil_1 = require("../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 UiManager_1 = require("../../../Ui/UiManager");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 LogReportDefine_1 = require("../../LogReport/LogReportDefine");
+HotKeyComponentUtil_1 = require("../../UiNavigation/UIComponent/HotKeyComponentUtil");
 GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 PhoneSystemDefine_1 = require("../PhoneSystemDefine");
 PhoneMsgFilters_1 = require("./PhoneMsgFilters");
 PhoneSystemChatPanel_1 = require("./PhoneSystemChatPanel");
 PhoneSystemChatPartnerTabItem_1 = require("./PhoneSystemChatPartnerTabItem");
 PhoneSystemChatProxy_1 = require("./PhoneSystemChatProxy");
+PhoneSystemCharm_1 = require("./PhoneSystemCharm");
 class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -38,7 +41,22 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
         this.yEf = [];
         this.Hea = void 0;
         this.MSr = void 0;
-        this.H70 = () =>
+        this.yyM = void 0;
+        this.SyM = "";
+        this.bYS = void 0;
+        this.DYS = void 0;
+        this.UYS = void 0;
+        this.BYS = "";
+        this.xYS = "";
+        this.GYS = "";
+        this.tSM = void 0;
+        this.iSM = void 0;
+        this.u1f = () =>
+        {
+            this.OYS(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId);
+            this.SetSpineByCharmId(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId)
+        };
+        this.n90 = () =>
         {
             ModelManager_1.ModelManager.PhoneMsgModel.SortChatPartnerAndMessages();
             var e;
@@ -47,9 +65,7 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
             for (const i of t) ModelManager_1.ModelManager.PhoneMsgModel.IsThisChatPartnerCanShow(i) && (e = new PhoneSystemDefine_1.ChatPartnerTabItemData(i); this.yEf.push(e));
             0 !== ModelManager_1.ModelManager.PhoneMsgModel.SelectedFilterIdSet.size && (this.Mlf?.SetUiActive(!1); this.GetItem(1).SetUIActive(!0); this.qNf = void 0; this.zdg = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatTabClick, 0, 0));
             this.Elf?.GetGenericLayout()?.DeselectCurrentGridProxy();
-            this.Elf?.RefreshByDataAsync(this.yEf);
-            this.GetItem(10).SetUIActive(0 === this.yEf.length);
-            0 === ModelManager_1.ModelManager.PhoneMsgModel.SelectedFilterIdSet.size && 0 !== this.zdg && (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.zdg)) && (t = t.WhichChat; this.MJ0(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.zdg, t))
+            this.MyM()
         };
         this.Etl = () =>
         {
@@ -79,7 +95,7 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
         {
             this.qNf = t;
             this.CheckAndCloseTips(e);
-            this.zdg !== e && (this.zdg = e; this.UpdateChatPanel(e))
+            this.zdg !== e && this.UpdateChatPanel(e)
         };
         this.OnHandleMessagesToDelete = () =>
         {
@@ -101,33 +117,84 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UITexture], [12, UE.UITexture], [13, UE.UITexture], [14, UE.UISprite], [15, UE.UIText], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UITexture], [20, UE.UITexture], [21, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.blf]]
     }
     async OnBeforeStartAsync()
     {
-        var e, t;
+        var e, t, i;
         ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowInitDone ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgPanelOpen), ModelManager_1.ModelManager.PhoneMsgModel.SetLastOpenBigPanelTime(TimeUtil_1.TimeUtil.GetServerTimeStamp()); this.lqe = new PopupCaptionItem_1.PopupCaptionItem; this.Mlf = new PhoneSystemChatPanel_1.PhoneSystemChatPanel; this.fx0 = new PhoneMsgFilters_1.PhoneViewFilterEntry; this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); e = [this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.Mlf.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
-this.fx0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())], await Promise.all(e); this.lqe.SetCloseCallBack(this.Jvt); this.GetItem(1).SetUIActive(!0); this.Mlf.SetUiActive(!1); this.Mlf.OnAfterOneMsgShow = this.RefreshCurSelectChatTabTextShow; this.MSr = new PhoneSystemChatProxy_1.PhoneSystemChatProxy; this.MSr.RegisterView(this); this.O5f(), await this.G5f(), (e = this.OpenParam) ? (this.Jdg(e.OpenWay, e.ViewType), e.ShortMessage && (t = (e = e.ShortMessage).WhichChat; this.MJ0(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatTabClick, e.Id, t), await this.UpdateChatPanel(e.Id))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhoneSystem", 44, "打开手机界面PhoneMsgPanelViewBig时OpenParam未定义，埋点上报不生效！")) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 44, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。"); this.CloseMe())
+this.fx0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]; this.Mlf.SetIsBigView(!0), await Promise.all(e); this.lqe.SetCloseCallBack(this.Jvt); this.GetItem(1).SetUIActive(!0); this.Mlf.SetUiActive(!1); this.Mlf.OnAfterOneMsgShow = this.RefreshCurSelectChatTabTextShow; this.MSr = new PhoneSystemChatProxy_1.PhoneSystemChatProxy; this.MSr.RegisterView(this); this.O5f(), await this.G5f(); this.GetItem(10).SetUIActive(0 === this.yEf.length), (e = this.OpenParam) ? (this.Jdg(e.OpenWay, e.ViewType), e.ShortMessage && (t = (e = e.ShortMessage).WhichChat; this.Wev(t), (i = this.Elf?.GetScrollItemByKey(t)) && await i.EnsureChildBuiltAsync(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatTabClick, e.Id, t), await this.UpdateChatPanel(e.Id))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhoneSystem", 44, "打开手机界面PhoneMsgPanelViewBig时OpenParam未定义，埋点上报不生效！")) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 44, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。"); this.CloseMe())
     }
     OnBeforeShow()
     {
-        this.BNe()
+        this.BNe();
+        this.u1f()
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove; this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate; this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.H70)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove; this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogBgThemeCharmRedDotUpdate; this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.n90), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.u1f)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove; this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate; this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.H70)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove; this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogBgThemeCharmRedDotUpdate; this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgFilterChanged; this.n90), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.u1f)
+    }
+    SetSpineByCharmId(e)
+    {
+        var t;
+        i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(e);
+        i && (t = this.GetItem(21)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.SyM !== i ? (this.yyM?.Destroy(); this.yyM = new PhoneSystemCharm_1.PhoneSystemCharm; this.SyM = i; this.IyM(i, t, e)) : (this.yyM?.SetActive(!0); this.yyM?.Play(e))) : (t.SetUIActive(!1); this.yyM?.SetActive(!1)))
+    }
+    async IyM(e, t, i)
+    {
+        await this.yyM.CreateThenShowByPathAsync(e, t);
+        this.yyM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.yyM.TriggerInteract())
+    }
+    OYS(e)
+    {
+        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e);
+        i = this.GetTexture(13);
+        s = this.GetItem(18);
+        s = (i && t.BgBlankChat ? (this.SetTextureByPath(t.BgBlankChat, i); this.UYS?.SetActive(!1)) : s && t.PrefabBlankChat && (this.GYS !== t.PrefabBlankChat && (this.UYS?.Destroy(); this.UYS = new UiPanelBase_1.UiPanelBase; this.rSM(t.PrefabBlankChat, s); this.GYS = t.PrefabBlankChat); this.UYS?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i); this.GetTexture(12));
+        i = this.GetItem(17);
+        i = (t.BgTitle1 && s ? (this.SetTextureByPath(t.BgTitle1, s); this.bYS?.SetActive(!1)) : t.PrefabTitle1 && i && (this.BYS !== t.PrefabTitle1 && (this.bYS?.Destroy(); this.bYS = new UiPanelBase_1.UiPanelBase; this.oSM(t.PrefabTitle1, i); this.BYS = t.PrefabTitle1); this.bYS?.SetActive(!0), s) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), s), t.TxtTitle1 && this.GetText(15)?.SetColor(UE.Color.FromHex(t.TxtTitle1)); this.GetTexture(11));
+        s = this.GetItem(16);
+        t.BgLeftChat && i ? (this.SetTextureByPath(t.BgLeftChat, i); this.DYS?.SetActive(!1)) : t.PrefabLeftChat && s && (this.xYS !== t.PrefabLeftChat && (this.DYS?.Destroy(); this.DYS = new UiPanelBase_1.UiPanelBase; this.DYS.CreateThenShowByPathAsync(t.PrefabLeftChat, s); this.xYS = t.PrefabLeftChat); this.DYS?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i);
+        s = (this.GetSprite(14)?.GetOwner())?.GetComponentByClass(UE.UISpriteTransition.StaticClass()), s && t.BgFilterNml && t.BgFilterHold && t.BgFilterPress && (this.SetSpriteTransitionByPath(t.BgFilterNml, s, 0); this.SetSpriteTransitionByPath(t.BgFilterHold, s, 1); this.SetSpriteTransitionByPath(t.BgFilterPress, s, 2));
+        i = ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(e);
+        this.GetTexture(19)?.SetUIActive(i);
+        this.GetTexture(20)?.SetUIActive(!i)
+    }
+    async oSM(e, t)
+    {
+        await this.bYS.CreateThenShowByPathAsync(e, t);
+        e = this.bYS.GetRootItem();
+        e?.IsValid() && (this.tSM?.Clear(); this.tSM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.tSM.PlayLevelSequenceByName("Idle"))
+    }
+    async rSM(e, t)
+    {
+        await this.UYS.CreateThenShowByPathAsync(e, t);
+        e = this.UYS.GetRootItem();
+        e?.IsValid() && (this.iSM?.Clear(); this.iSM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.iSM.PlayLevelSequenceByName("Idle"))
+    }
+    async MyM()
+    {
+        var e, t;
+        await this.Elf?.RefreshByDataAsync(this.yEf);
+        this.RootItem && this.RootItem.IsValid() && 0 === ModelManager_1.ModelManager.PhoneMsgModel.SelectedFilterIdSet.size && 0 !== this.zdg && (e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.zdg)) && (e = e.WhichChat; this.Wev(e), (t = this.Elf?.GetScrollItemByKey(e)) && await t.EnsureChildBuiltAsync(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.zdg, e))
     }
     OnBeforeDestroy()
     {
+        this.yyM?.Destroy();
+        this.yyM = void 0;
         this.Hea?.Clear();
-        this.Hea = void 0
+        this.Hea = void 0;
+        this.tSM?.Clear();
+        this.tSM = void 0;
+        this.iSM?.Clear();
+        this.iSM = void 0
     }
     O5f()
     {
@@ -160,13 +227,12 @@ this.fx0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())], await Promise.
     {}
     RefreshTargetChatItemText(e)
     {
-        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e)?.WhichChat;
-        t && (t = this.Elf?.GetScrollItemByKey(t)) && t.RefreshShowChatText(e, 1)
+        var t, i;
+        this.zdg !== e && (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e)?.WhichChat) && (i = this.Elf?.GetScrollItemByKey(t)) && (i.RefreshShowChatText(e, 1); this.zdg = e)
     }
     async UpdateChatPanel(e)
     {
-        var t = ModelManager_1.ModelManager.PhoneMsgModel;
-        t = (this.zdg = e, await t.CreateShortMessageDisplayDataByShortMsgId(e));
+        var t = await ModelManager_1.ModelManager.PhoneMsgModel.CreateShortMessageDisplayDataByShortMsgId(e);
         t && (ControllerHolder_1.ControllerHolder.PhoneMsgController.TopPanelCheckAndPopHead(e); this.Mlf?.RefreshByData(t); this.Mlf?.SetUiActive(!0); this.GetItem(1).IsUIActiveSelf() && this.GetItem(1).SetUIActive(!1); this.Hea?.StopSequenceByKey("Null_to_Talk"); this.Hea?.PlayLevelSequenceByName("Null_to_Talk"); this.RefreshTargetChatItemText(e); this.Mlf?.LogReport(e, 1))
     }
     Jdg(e, t)
@@ -183,7 +249,7 @@ this.fx0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())], await Promise.
     {
         for (const t of this.Elf.GetScrollItemList()) t.SetChangeAlpha(e)
     }
-    MJ0(t)
+    Wev(t)
     {
         for (let e = 0; e < this.yEf.length; e++) this.yEf[e].ChatPartnerId === t && (this.Elf.SelectGridProxy(e); this.Fjp(e))
     }

@@ -4,8 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeadReviveModel = exports.DailyActivityModel = exports.CookModel = exports.ControlScreenModel = exports.SmallItemGridModel = exports.MediumItemGridModel = exports.ItemTipsModel = exports.SortModel = exports.FilterModel = exports.ComboTeachingModel = exports.CombatMessageModel = exports.ChatModel = exports.ChannelModel = exports.CalabashModel = exports.BuffItemModel = exports.BattleUiSetModel = exports.AlertMarkModel = exports.BattleUiModel = exports.SkillCdModel = exports.BattleScoreModel = exports.AutoRunModel = exports.AttributeModel = exports.AreaModel = exports.AntiCheatModel = exports.AiWeaponModel = exports.AdviceModel = exports.AdventureGuideModel = exports.ActivityModel = exports.ActivityRunModel = exports.BossRushModel = exports.AchievementModel = exports.FormationDataModel = exports.FormationAttributeModel = exports.TurntableControlModel = exports.TimeTrackControlModel = exports.SundialControlModel = exports.StaticSceneModel = exports.SignalDeviceModel = exports.ParkourModel = exports.LevelGeneralModel = exports.LevelGamePlayModel = exports.GravityFlipModel = exports.GameSplineModel = exports.CipherModel = exports.KuroSdkModel = exports.InputModel = exports.CameraModel = exports.AiStateMachineModel = exports.AiModel = exports.AudioModel = void 0;
-exports.OnlineModel = exports.NewFlagModel = exports.MotionModel = exports.MingSuModel = exports.MenuModel = exports.MarqueeModel = exports.MapExploreToolModel = exports.MapModel = exports.ForgingModel = exports.ComposeModel = exports.MailModel = exports.LordGymModel = exports.LoginServerModel = exports.LoginModel = exports.LoadingModel = exports.LevelUpModel = exports.LevelPlayModel = exports.LevelLoadingModel = exports.JoinTeamModel = exports.ItemRewardModel = exports.ItemHintModel = exports.ItemExchangeModel = exports.ItemDeliverModel = exports.SpecialItemModel = exports.ItemModel = exports.InventoryModel = exports.InteractionModel = exports.InstanceDungeonModel = exports.InstanceDungeonGuideModel = exports.InstanceDungeonEntranceModel = exports.ExchangeRewardModel = exports.InfoDisplayModel = exports.InfluenceReputationModel = exports.InfluenceModel = exports.HandBookModel = exports.GuideModel = exports.GenericPromptModel = exports.GeneralLogicTreeModel = exports.GamePingModel = exports.GachaModel = exports.LevelFuncFlagModel = exports.FunctionModel = exports.ExploreSkillFlagModel = exports.FriendModel = exports.FragmentMemoryModel = exports.ExploreResultModel = exports.ExploreProgressModel = exports.ExploreLevelModel = exports.EditFormationModel = exports.EditBattleTeamModel = void 0;
-exports.BattlePassModel = exports.PayItemModel = exports.PanelQteModel = void 0;
+exports.PayItemModel = exports.PanelQteModel = exports.OnlineModel = exports.NewFlagModel = exports.MotionModel = exports.MingSuModel = exports.MenuModel = exports.MarqueeModel = exports.MapExploreToolModel = exports.MapModel = exports.ForgingModel = exports.ComposeModel = exports.MailModel = exports.LordGymModel = exports.LoginServerModel = exports.LoginModel = exports.LoadingModel = exports.LevelUpModel = exports.LevelPlayModel = exports.LevelLoadingModel = exports.JoinTeamModel = exports.ItemRewardModel = exports.ItemHintModel = exports.ItemExchangeModel = exports.ItemDeliverModel = exports.SpecialItemModel = exports.ItemModel = exports.InventoryModel = exports.InteractionModel = exports.InstanceDungeonModel = exports.InstanceDungeonGuideModel = exports.InstanceDungeonEntranceModel = exports.ExchangeRewardModel = exports.InfoDisplayModel = exports.InfluenceReputationModel = exports.InfluenceModel = exports.HandBookModel = exports.GuideModel = exports.GenericPromptModel = exports.GeneralLogicTreeModel = exports.GamePingModel = exports.GachaModel = exports.LevelFuncFlagModel = exports.FunctionModel = exports.ExploreSkillFlagModel = exports.FriendModel = exports.FragmentMemoryModel = exports.ExploreResultModel = exports.ExploreProgressModel = exports.ExploreLevelModel = void 0;
+exports.BattlePassModel = void 0;
 var AudioModel_1 = require("../../Core/Audio/AudioModel");
 AiModel_1 = (Object.defineProperty(exports, "AudioModel",
 {
@@ -399,28 +399,12 @@ DeadReviveModel_1 = (Object.defineProperty(exports, "DailyActivityModel",
         return DailyActivityModel_1.DailyActivityModel
     }
 }), require("../Module/DeadRevive/DeadReviveModel"));
-EditBattleTeamModel_1 = (Object.defineProperty(exports, "DeadReviveModel",
+ExploreLevelModel_1 = (Object.defineProperty(exports, "DeadReviveModel",
 {
     enumerable: !0,
     get: function ()
     {
         return DeadReviveModel_1.DeadReviveModel
-    }
-}), require("../Module/EditBattleTeam/EditBattleTeamModel"));
-EditFormationModel_1 = (Object.defineProperty(exports, "EditBattleTeamModel",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return EditBattleTeamModel_1.EditBattleTeamModel
-    }
-}), require("../Module/EditFormation/EditFormationModel"));
-ExploreLevelModel_1 = (Object.defineProperty(exports, "EditFormationModel",
-{
-    enumerable: !0,
-    get: function ()
-    {
-        return EditFormationModel_1.EditFormationModel
     }
 }), require("../Module/ExploreLevel/ExploreLevelModel"));
 ExploreProgressModel_1 = (Object.defineProperty(exports, "ExploreLevelModel",

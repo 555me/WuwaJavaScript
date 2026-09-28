@@ -15,7 +15,8 @@ taskEndIconSp = {
     Guide: "SP_IconMap_Task_11_3_UI",
     POI: "SP_IconMap_Task_10_4_UI",
     Activity: "SP_IconMap_Task_14_3_UI",
-    Daily: "SP_IconMap_Task_06_UI"
+    Daily: "SP_IconMap_Task_06_UI",
+    Tale: "SP_IconMap_Task_18_3_UI"
 };
 class TaskEndTipsViewData extends UiViewData_1.UiViewData
 {

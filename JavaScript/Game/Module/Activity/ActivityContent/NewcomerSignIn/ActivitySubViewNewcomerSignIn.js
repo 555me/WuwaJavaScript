@@ -33,7 +33,7 @@ class ActivitySubViewNewcomerSignIn extends ActivitySubViewBase_1.ActivitySubVie
         this.Tq0 = void 0;
         this.mWt = void 0;
         this.Rq0 = [];
-        this.Vev = new Map;
+        this.Erv = new Map;
         this.Lq0 = new Map;
         this.wq0 = new Map;
         this.bq0 = void 0;
@@ -83,7 +83,7 @@ class ActivitySubViewNewcomerSignIn extends ActivitySubViewBase_1.ActivitySubVie
         {
             var i = new NewcomerSignInItem_1.NewcomerSignInItem;
             return i.SetActivityData(this.w5e);
-            i.SetGrandRewardConfigMap(this.Vev), i
+            i.SetGrandRewardConfigMap(this.Erv), i
         }
     }
     OnRegisterComponent()
@@ -115,7 +115,7 @@ this.Bq0]]
         for (const r of this.Tq0.GrandRewardId)
         {
             var i = ConfigManager_1.ConfigManager.ActivitySignGrandRewardConfig.GetById(r);
-            i && (this.Rq0.push(i); this.Vev.set(i.GrandRewardIndex, i))
+            i && (this.Rq0.push(i); this.Erv.set(i.GrandRewardIndex, i))
         }
         this.Layout.RefreshByData(this.Tq0.SignRewards);
         this.qq0();

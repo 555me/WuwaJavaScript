@@ -125,7 +125,7 @@ class SplineMoveParams
                 this.IsAllowEarlyExitClimb = i.IsAllowEarlyExitClimb ?? !1;
                 break;
             case "AirPassage":
-                var h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(298);
+                var h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(301);
                 h?.SplineData ? (this.MaxSoarSplineSpeed = h.SplineData.SpeedLimit; this.MaxOffsetDist = h.SplineData.MovableRadius; this.SoarFriction = h.SplineData.Resistance; this.SoarSprintLimit = h.SplineData.SprintSpeedLimit) : (this.MaxSoarSplineSpeed = 3e3; this.SoarFriction = .5; this.SoarSprintLimit = 0);
                 this.NeedLimitSoarTransform = !!i.Limit, i.Limit && (this.InputLimitAngle = i.Limit.DirectionAngleLimit; this.EdgeLimitCurve = new PowerCurve3_1.PowerCurve3(i.Limit.EdgeLimitCurveFactor));
                 break;
@@ -230,7 +230,7 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
         this.TmpQuat = Quat_1.Quat.Create();
         this.TmpQuat1 = Quat_1.Quat.Create();
         this.TmpRotator = Rotator_1.Rotator.Create();
-        this.Jhv = !1;
+        this.ccv = !1;
         this.OnTeleportWrapper = () =>
         {
             (this.SplineMoveParamsMap.size || this.SplineStack.length) && this.OnTeleportChangeLocation()
@@ -258,7 +258,7 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     {
         return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable");
         this.ActorComp = this.Entity.GetComponent(1);
-        this.TagComp = this.Entity.GetComponent(222), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleportWrapper), !0
+        this.TagComp = this.Entity.GetComponent(225), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleportWrapper), !0
     }
     OnTick(t)
     {
@@ -396,7 +396,7 @@ this.SplineStack.length]), i || this.SelectNextSplineMove())
     {}
     OnSelectNextSplineMoveBegin()
     {
-        this.Jhv = !!this.CurrentSplineMoveParams?.UseSplineGravity
+        this.ccv = !!this.CurrentSplineMoveParams?.UseSplineGravity
     }
     OnSelectNextSplineMoveEnd()
     {
@@ -404,7 +404,7 @@ this.SplineStack.length]), i || this.SelectNextSplineMove())
         this.LastSplineDirection.DeepCopy(this.SplineDirection);
         this.LastSplineLocation.DeepCopy(this.SplineLocation);
         this.LastTimeKey = exports.INVALID_TIME_KEY;
-        this.CurrentSplineMoveParams?.UseSplineGravity ? this.UpdateSplineGravity(0) : this.Jhv && this.UpdateSplineGravity(2)
+        this.CurrentSplineMoveParams?.UseSplineGravity ? this.UpdateSplineGravity(0) : this.ccv && this.UpdateSplineGravity(2)
     }
     UpdateSplineLocationAndDirection()
     {
@@ -461,6 +461,6 @@ this.ActorComp.Owner.GetName()]), i && i.StopGravityByPriority(1, !0; this.CalcG
         this.CurrentSplineMoveParams.AutoExitSplineDist <= 0 || (i = (t = this.CurrentSplineMoveParams.Spline).GetDistanceAlongSplineAtSplineInputKey(this.SplineTimeKey); this.IsPositiveMoving ? i > t.GetDistanceAlongSplineAtSplineInputKey(t.GetNumberOfSplinePoints()) - this.CurrentSplineMoveParams.AutoExitSplineDist && this.EndSplineMove(this.CurrentSplineMoveParams.Id) : i < this.CurrentSplineMoveParams.AutoExitSplineDist && this.EndSplineMove(this.CurrentSplineMoveParams.Id))
     }
 };
-BaseSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(121)], BaseSplineMoveComponent);
+BaseSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(123)], BaseSplineMoveComponent);
 exports.BaseSplineMoveComponent = BaseSplineMoveComponent;
 //# sourceMappingURL=BaseSplineMoveComponent.js.map

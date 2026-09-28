@@ -54,7 +54,7 @@ class MapMarkTogglePanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
     {
         e = e ?? this.NNl();
         a = a ?? this.g_d();
-        await Promise.all([this.bNl?.RefreshByDataAsync(e);
+        this.GetVerticalLayout(1)?.RootUIComp?.SetUIActive(0 < e.length), await Promise.all([this.bNl?.RefreshByDataAsync(e);
 this.m_d?.RefreshByDataAsync(a)])
     }
     OnShowWorldMapSecondaryUi()
@@ -83,7 +83,7 @@ this.m_d?.RefreshByDataAsync(a)])
             NameId: "CompletedGamePlayPoints_Text",
             GetToggleResultCallback: this.kNl,
             SetToggleStateCallback: this.ONl
-        }), e
+        }), ModelManager_1.ModelManager.RecallQuestModel?.IsInRecallInstance() ? e.filter(e => !0 === e.ShowInRecallInstance) : e
     }
     g_d()
     {

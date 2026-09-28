@@ -106,7 +106,7 @@ this.ZVd]]
     {
         var i;
         t = e.EntityId;
-        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(203); t = t?.Entity?.GetComponent(49), i?.PlayPerformMontage(2,
+        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(206); t = t?.Entity?.GetComponent(49), i?.PlayPerformMontage(2,
         {
             MontagePath: t?.GetMontageResPathByName(e.MontagePath)
         })))

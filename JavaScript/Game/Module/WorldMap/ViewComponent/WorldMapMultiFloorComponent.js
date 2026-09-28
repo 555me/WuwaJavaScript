@@ -26,7 +26,7 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent
         {
             this.Ial(e, !0, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, e)
         };
-        this.u90 = () =>
+        this.R90 = () =>
         {
             var e = this.yal;
             void 0 !== this.SelectedMultiMapGroupId && void 0 !== e && 0 !== e && this.NYa.Map.ShowSubMapTile(this.SelectedMultiMapGroupId, e, !0)
@@ -52,11 +52,11 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent
     }
     OnEnable()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.R90)
     }
     OnDisable()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.R90)
     }
     Reset()
     {

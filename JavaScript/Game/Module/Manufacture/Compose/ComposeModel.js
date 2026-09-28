@@ -23,6 +23,7 @@ class ComposeModel extends ModelBase_1.ModelBase
         this.ExchangeItemBaseMap = new Map;
         this.Xqt = -1;
         this.CurrentInteractCreatureDataLongId = void 0;
+        this.CurrentExchangeConsume = 0;
         this.nTi = 0;
         this.LastExp = 0;
         this.ComposeEnterFlow = void 0;
@@ -34,7 +35,7 @@ class ComposeModel extends ModelBase_1.ModelBase
         this.hTi = void 0;
         this.lTi = void 0;
         this.PurificationComposeMaterialList = void 0;
-        this.Yov = void 0;
+        this.ahv = void 0;
         this.CollectComposeMaterialList = void 0;
         this.uTi = 0;
         this.cTi = void 0;
@@ -168,6 +169,13 @@ class ComposeModel extends ModelBase_1.ModelBase
         }
         for (const s of t) 1 === ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(s.s5n).FormulaType && o.has(s.s5n) && ((e = o.get(s.s5n)).ConfigId = s.s5n; e.ComposeCount = s.m9n ?? 0; e.IsNew = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, s.s5n); e.LastRoleId = s.cPs ?? 0; e.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(s.CPs) * TimeUtil_1.TimeUtil.Millisecond; e.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(s.gPs) * TimeUtil_1.TimeUtil.Millisecond; e.MadeCountInLimitTime = s.lGs; e.TotalMakeCountInLimitTime = s.dPs; e.IsUnlock = 1)
     }
+    zXS(t, e)
+    {
+        t.ExchangeParamId = e;
+        var i;
+        e = ConfigManager_1.ConfigManager.ComposeConfig.GetExchangeParamById(e);
+        e && (t.IsSingleDirection = e.IsSingleDirection, (i = e.Target) && (t.ExchangeTarget = i.Item1; t.ExchangeConsume = i.Item2); i = ConfigManager_1.ConfigManager.ComposeConfig.GetExchangeTypeById(e.ExchangeType)) && (t.ExchangeTypeId = i.Id; t.ExchangeTypeDesc = i.Desc ?? "")
+    }
     UpdateReagentProductionDataList(t)
     {
         if (!(this.aTi.length <= 0))
@@ -261,8 +269,16 @@ class ComposeModel extends ModelBase_1.ModelBase
                 ExchangeGroupId: o.GroupId,
                 GroupId: o.ShowGroupId,
                 IsLimitForever: !1,
-                SortId: o.SortId
+                SortId: o.SortId,
+                ExchangeParam: o.ExchangeParam,
+                IsSingleDirection: !1,
+                ExchangeParamId: 0,
+                ExchangeConsume: 0,
+                ExchangeTarget: 0,
+                ExchangeTypeId: 0,
+                ExchangeTypeDesc: ""
             };
+            this.zXS(i, o.ExchangeParam);
             this.Tjl.push(i), e.set(o.ItemId, i)
         }
     }
@@ -365,8 +381,21 @@ class ComposeModel extends ModelBase_1.ModelBase
         var e = this.GetExchangeDataById(t);
         if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 75, "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", ["id=", t]), !0;
         for (const i of this.GetExchangeMaterialListByGroupId(e.ExchangeGroupId))
-            if (i.L8n !== t && i.UVn >= ComposeDefine_1.EXCHANGE_COUNT) return !0;
+            if (i.L8n !== t && this.CanUseAsExchangeMaterial(i.L8n, t) && i.UVn >= this.GetExchangeCountByData(e)) return !0;
         return !1
+    }
+    GetExchangeCountByTargetId(t)
+    {
+        return this.GetExchangeCountByData(this.GetExchangeDataById(t))
+    }
+    GetExchangeCountByData(t)
+    {
+        return t && 0 < t.ExchangeConsume ? t.ExchangeConsume : ComposeDefine_1.EXCHANGE_COUNT
+    }
+    CanUseAsExchangeMaterial(t, e)
+    {
+        t = this.GetExchangeDataById(t);
+        return !t || !t.IsSingleDirection || t.ExchangeTarget === e
     }
     CreateStructureDataList(t)
     {
@@ -509,7 +538,7 @@ class ComposeModel extends ModelBase_1.ModelBase
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "初始化纯化数据相关数据列表");
         this.lTi || (this.lTi = new Array);
-        this.Yov || (this.Yov = new Array);
+        this.ahv || (this.ahv = new Array);
         for (const i of ConfigManager_1.ConfigManager.ComposeConfig.GetComposeListByType(3))
         {
             var t;
@@ -528,7 +557,7 @@ class ComposeModel extends ModelBase_1.ModelBase
                 IsLimitForever: i.PermanentLimit,
                 GroupId: i.ItemGroup,
                 SortId: i.SortId
-            }; this.Yov.push(t)) : (t = {
+            }; this.ahv.push(t)) : (t = {
                 MainType: 3,
                 ConfigId: i.Id,
                 IsUnlock: 0,
@@ -567,12 +596,12 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     UpdateCollectDataList(t)
     {
-        if (this.Yov && !(this.Yov.length <= 0))
+        if (this.ahv && !(this.ahv.length <= 0))
             for (const i of t)
             {
                 var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(i.s5n);
                 if (3 === e.FormulaType && e.IsCollect)
-                    for (const o of this.Yov)
+                    for (const o of this.ahv)
                         if (i.s5n === o.ConfigId)
                         {
                             o.IsUnlock = 1;
@@ -601,11 +630,11 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     GetCollectDataList()
     {
-        return this.Yov
+        return this.ahv
     }
     GetCollectDataById(t)
     {
-        for (const e of this.Yov)
+        for (const e of this.ahv)
             if (t === e.ConfigId) return e
     }
     GetCollectRoleId(t)
@@ -740,7 +769,7 @@ class ComposeModel extends ModelBase_1.ModelBase
         if (3 === t)
             for (const o of this.lTi) o.GroupId === i && e.push(o);
         else if (5 === t)
-            for (const r of this.Yov) r.GroupId === i && e.push(r);
+            for (const r of this.ahv) r.GroupId === i && e.push(r);
         else if (4 === t)
             for (const a of this.Tjl) a.GroupId === i && e.push(a);
         return e.sort((t, e) => t.Quality - e.Quality)

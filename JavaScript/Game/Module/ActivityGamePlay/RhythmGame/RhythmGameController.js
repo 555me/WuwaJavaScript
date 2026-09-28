@@ -450,18 +450,17 @@ RhythmGameController.OnStopRhythmGame = (t = !1) =>
 {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, "OnAllNotesFinished"), 0 !== _a.kHC && AudioSystem_1.AudioSystem.ExecuteAction(_a.kHC, 0);
     const i = Protocol_1.Aki.Protocol.aeC.create();
-    var h = _a.h7g?.Statistics;
-    e = (i.SMs = h?.TotalScore ?? 0, h?.PerfectCount ?? 0);
-    a = h?.GreatCount ?? 0;
-    o = h?.GoodCount ?? 0;
-    r = h?.BadCount ?? 0;
-    s = h?.MissCount ?? 0;
-    h = (i.zZg = [e, a, o, r, s]; i.ZZg = h?.MaxCombo ?? 0; i.yuC = _a.CurrentPlayedTime(); i.SuC = _a.TZC, ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId);
-    h = RhythmSubLevelById_1.configRhythmSubLevelById.GetConfig(h)?.RatingJud1;
-    if (StringUtils_1.StringUtils.IsBlank(h)) i.cJ_ = Protocol_1.Aki.Protocol.leC.Proto_SSS;
+    var e = _a.h7g?.Statistics;
+    h = (i.SMs = e?.TotalScore ?? 0, e?.PerfectCount ?? 0);
+    a = e?.GreatCount ?? 0;
+    o = e?.GoodCount ?? 0;
+    r = e?.BadCount ?? 0;
+    s = e?.MissCount ?? 0;
+    e = (i.zZg = [h, a, o, r, s]; i.ZZg = e?.MaxCombo ?? 0; i.yuC = _a.CurrentPlayedTime(); i.SuC = _a.TZC, ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId);
+    m = RhythmSubLevelById_1.configRhythmSubLevelById.GetConfig(e)?.RatingJudNew;
+    if (void 0 === m || 0 === m.length) i.cJ_ = Protocol_1.Aki.Protocol.leC.Proto_SSS;
     else
     {
-        var m = JSON.parse(h);
         let t = 0;
         e = !1;
         for (; t < m.length; t++)
@@ -471,18 +470,18 @@ RhythmGameController.OnStopRhythmGame = (t = !1) =>
                 break
             } e ? i.cJ_ = t + 1 : i.cJ_ = Protocol_1.Aki.Protocol.leC.Proto_B
     }
-    var h = e + a + o + r;
+    var e = h + a + o + r;
     n = _a.YpC?.Notes?.Num() ?? 1;
-    _ = Math.round(h / n * 1e4);
-    i.JZg = Math.round(h / n * 1e4);
+    _ = Math.round(e / n * 1e4);
+    i.JZg = Math.round(e / n * 1e4);
     i.eeC = _;
-    const l = new Map([[0, s], [1, r], [2, o], [3, a], [4, e]]);
-    h = e === n;
+    const l = new Map([[0, s], [1, r], [2, o], [3, a], [4, h]]);
+    e = h === n;
     s = i.ZZg === n;
     t ? RhythmShipController_1.RhythmShipController.RhythmSettleRequest(ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId, Protocol_1.Aki.Protocol.ueC.eWc, i, l, _a.MVC, t) : UiManager_1.UiManager.OpenView("RhythmShipGameEndTipView",
     {
         Level: i.cJ_,
-        IsFp: h,
+        IsFp: e,
         IsFc: s,
         Accuracy: _ / 100,
         Callback: () =>

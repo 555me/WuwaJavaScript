@@ -60,7 +60,7 @@ r.GetClass().GetName()]), !1;
             if (!e) return !1;
             i = e
         }
-        var o = i.Entity.CheckGetComponent(189);
+        var o = i.Entity.CheckGetComponent(192);
         if (!o) return !1;
         if (1 === this.TsLogic)
         {

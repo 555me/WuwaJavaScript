@@ -5,10 +5,10 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.WheelTowerTeamSelectPanel = void 0;
 const UE = require("ue");
+ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
-EditFormationDefine_1 = require("../../../../../EditFormation/EditFormationDefine");
 RoleDefine_1 = require("../../../../../RoleUi/RoleDefine");
 GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew");
@@ -26,15 +26,15 @@ class WheelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase
             var e = new WheelTowerTeamItem;
             return e.OnToggleClickCallback = this.Frf, e
         };
-        this.Frf = (e, t) =>
+        this.Frf = (e, r) =>
         {
             this.OnTeamSelectCallback?.(e);
             this.xqe?.GetGenericLayout()?.RefreshWithoutDataSync();
-            this.xqe?.SelectGridProxy(t)
+            this.xqe?.SelectGridProxy(r)
         };
         this.eje = () =>
         {
-            ControllerHolder_1.ControllerHolder.EditFormationController.OpenEditFormationView(!1)
+            ControllerHolder_1.ControllerHolder.FormationController.OpenFormationView(!1)
         }
     }
     OnRegisterComponent()
@@ -46,7 +46,8 @@ this.eje]]
     OnStart()
     {
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.Grf);
-        for (let e = 1; e <= EditFormationDefine_1.MAX_FORMATION_ID; e++) this.jMf.push(e);
+        var r = ConfigManager_1.ConfigManager.FormationConfig.GetMaxFormationId();
+        for (let e = 1; e <= r; e++) this.jMf.push(e);
         this.xqe?.RefreshByData(this.jMf)
     }
     Refresh()
@@ -79,31 +80,31 @@ this.N8e]]
     async OnBeforeStartAsync()
     {
         var e = [];
-        t = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
-        t = (this.Vrf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem);
-        t = (this.Vrf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem);
-        this.Vrf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
+        r = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
+        r = (this.Vrf.push(r), e.push(r.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem);
+        r = (this.Vrf.push(r), e.push(r.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem);
+        this.Vrf.push(r), e.push(r.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
     }
     OnStart()
     {
         const e = this.GetExtendToggle(0);
         e?.CanExecuteChange.Bind(() => 0 === e.ToggleState)
     }
-    Refresh(e, t, i)
+    Refresh(e, r, t)
     {
         this.Nrf = e;
-        const r = [];
-        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) r.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
-        var s = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(e);
+        const i = [];
+        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) i.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
+        var s = ModelManager_1.ModelManager.FormationModel.GetFormationData(e);
         let o = 0;
         l = (s?.GetRoleDataMapWithTrial(!1).forEach(e =>
         {
             var e = e.ConfigId;
-            t = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(e);
-            r[o] = new RoleDefine_1.RoleDataWithBranch(e, t), o++
-        }), r.forEach((e, t) =>
+            r = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(e);
+            i[o] = new RoleDefine_1.RoleDataWithBranch(e, r), o++
+        }), i.forEach((e, r) =>
         {
-            this.Vrf[t].Refresh(e, !1, t)
+            this.Vrf[r].Refresh(e, !1, r)
         }), "");
         l = 9 < e ? e.toString() : "0" + e;
         this.GetText(1)?.SetText(l)
@@ -112,9 +113,9 @@ this.N8e]]
     {
         this.SetToggleForce(!1)
     }
-    SetToggleForce(e; t = !1)
+    SetToggleForce(e; r = !1)
     {
-        this.GetExtendToggle(0).SetToggleStateForce(e ? 1 : 0, !1, !1, t)
+        this.GetExtendToggle(0).SetToggleStateForce(e ? 1 : 0, !1, !1, r)
     }
 }
 //# sourceMappingURL=WheelTowerTeamSelectPanel.js.map

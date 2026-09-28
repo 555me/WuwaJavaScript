@@ -13,6 +13,7 @@ NetworkDefine_1 = require("../NetworkDefine");
 Platform_1 = require("../Platform/Platform");
 AppUtil_1 = require("../Update/AppUtil");
 LauncherLog_1 = require("../Util/LauncherLog");
+LauncherUploadDefine_1 = require("./LauncherUploadDefine");
 class LauncherLogUpload
 {
     static Init()
@@ -20,17 +21,40 @@ class LauncherLogUpload
         AppUtil_1.AppUtil.IsPioneerApp() && (UE.KuroStaticLibrary.ResetHttpMaxFlushTimeSeconds(); this.Yvi = !0), UE.KuroTencentCOSLibrary.EnableAuthorization(!1);
         var e = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo()?.LogReport;
         e ? UE.KuroTencentCOSLibrary.SetSendLogConfig("", "", e.name, e.region) : LauncherLog_1.LauncherLog.Error("CDN下发数据未配置腾讯云对象存储相关配置！"), UE.KuroTencentCOSLibrary.SetAdmissibleValue(this.$vi), UE.KuroTencentCOSLibrary.SetHandleFunc((0, puerts_1.toManualReleaseDelegate)(this.PreSendFiles), (0, puerts_1.toManualReleaseDelegate)(this.PostSended));
-        this.Yvi && (Platform_1.Platform.IsPcOrGamepadPlatform() && UE.KuroTencentCOSLibrary.EnableAutoSendWhenExit(), Platform_1.Platform.IsMobilePlatform()) && UE.KuroLauncherLibrary.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.WiFi && UE.KuroTencentCOSLibrary.SendLogToTencentCOS((0, puerts_1.toManualReleaseDelegate)(this.Jvi))
+        this.Yvi && (Platform_1.Platform.IsPcOrGamepadPlatform() && UE.KuroTencentCOSLibrary.EnableAutoSendWhenExit(), Platform_1.Platform.IsMobilePlatform()) && UE.KuroLauncherLibrary.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.WiFi && this.SendLog((0, puerts_1.toManualReleaseDelegate)(this.Jvi),
+        {
+            Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.Manual
+        })
     }
     static SetParams(e)
     {
         this.hAc = e
     }
+    static KRy(e)
+    {
+        switch (e)
+        {
+            case LauncherUploadDefine_1.ELauncherLogUploadReason.Manual:
+                return "C001";
+            case LauncherUploadDefine_1.ELauncherLogUploadReason.Customer:
+                return "KF001";
+            case LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopup:
+                return "C002";
+            case LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode:
+                return "C";
+            default:
+                return ""
+        }
+    }
+    static QRy(e)
+    {
+        e.Reason === LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode ? e.Info ? /^\d+$/.test(e.Info) ? this.XRy = this.KRy(e.Reason) + ("" + e.Info) : (this.XRy = "", LauncherLog_1.LauncherLog.Warn("[LauncherLogUpload] 以错误码弹窗模式上报，但是错误码格式错误（非纯数字）！默认回退成旧版本，不含规则码后缀！")) : (this.XRy = "", LauncherLog_1.LauncherLog.Warn("[LauncherLogUpload] 以错误码弹窗模式上报，但是忘记传错误码！默认回退成旧版本，不含规则码后缀！")) : this.XRy = this.KRy(e.Reason)
+    }
     static zvi(e)
     {
         return UE.KuroStaticLibrary.DirectoryExists(e)
     }
-    static S9v()
+    static Iny()
     {
         var e = cpp_1.KuroApplication.IniPlatformName();
         switch (e)
@@ -51,36 +75,37 @@ class LauncherLogUpload
                 return LauncherLog_1.LauncherLog.Error("未识别的平台, 默认归类到Default分类下", ["平台名", e]), "Default"
         }
     }
-    static Zvi()
+    static Zvi(e)
     {
         this.eMi();
-        let e = "";
-        "" !== this.ae && (e = this.ae + "-");
-        var a = new Date;
-        a = `${a.getFullYear()}.${a.getMonth()+1}.${a.getDate()}-${a.getHours()}.${a.getMinutes()}.` + a.getSeconds();
-        return "" === this.tMi ? e + a + ".zip" : `${this.tMi}-${e}${a}.zip`
+        let a = "";
+        "" !== this.ae && (a = this.ae + "-");
+        var e = "" !== e ? "-" + e : "";
+        r = new Date;
+        r = `${r.getFullYear()}.${r.getMonth()+1}.${r.getDate()}-${r.getHours()}.${r.getMinutes()}.` + r.getSeconds();
+        return "" === this.tMi ? a + r + e + ".zip" : `${this.tMi}-${a}${r}${e}.zip`
     }
-    static M9v(e)
+    static Tny(e)
     {
         var a = new Date;
-        return "/" + a.getFullYear().toString() + "/" + (a.getMonth() + 1).toString() + "/" + a.getDate().toString() + "/" + this.S9v() + "/" + e
+        return "/" + a.getFullYear().toString() + "/" + (a.getMonth() + 1).toString() + "/" + a.getDate().toString() + "/" + this.Iny() + "/" + e
     }
-    static SendLog(e)
+    static SendLog(e, a)
     {
-        UE.KuroTencentCOSLibrary.SendLogToTencentCOS(e)
+        this.XRy = "", a && this.QRy(a), UE.KuroTencentCOSLibrary.SendLogToTencentCOS(e)
     }
     static eMi()
     {
         let e = "";
         var a;
         this.hAc.Net.IsServerConnected() ? e = this.hAc.PlayerInfoModel.GetId().toString() : void 0 !== (a = this.hAc.LocalStorage.GetRecentlyLoginUid()) && (e = a.toString());
-        let t = "0";
+        let r = "0";
         if (this.hAc.KuroSdkController.CanUseSdk())
         {
             const e = this.hAc.LoginModel.GetSdkLoginConfigUid();
-            t = e ?? "0"
+            r = e ?? "0"
         }
-        this.tMi = t + "-" + e, LauncherLog_1.LauncherLog.Info("获取日志上传UID", ["UID";
+        this.tMi = r + "-" + e, LauncherLog_1.LauncherLog.Info("获取日志上传UID", ["UID";
 this.tMi])
     }
 }
@@ -91,6 +116,7 @@ LauncherLogUpload.iMi = 20;
 LauncherLogUpload.tMi = "";
 LauncherLogUpload.oMi = "Logs/Sendedlogs.json";
 LauncherLogUpload.rMi = void 0;
+LauncherLogUpload.XRy = "";
 LauncherLogUpload.Jvi = (e, a) =>
 {
     5 !== e && 4 !== e || UE.KuroTencentCOSLibrary.SetIsAutoSend(!1)
@@ -100,37 +126,39 @@ LauncherLogUpload.PostSended = a =>
     _a.rMi || (_a.rMi = {
         Paths: []
     });
-    var t = cpp_1.KuroLoggingLibrary.GetLogFilename();
-    r = a.Num();
-    for (let e = 0; e < r; e++)
+    var r = cpp_1.KuroLoggingLibrary.GetLogFilename();
+    t = a.Num();
+    for (let e = 0; e < t; e++)
     {
-        var o = a.Get(e);
-        o.endsWith(t) || _a.rMi.Paths.includes(o) || _a.rMi.Paths.push(o)
+        var i = a.Get(e);
+        i.endsWith(r) || _a.rMi.Paths.includes(i) || _a.rMi.Paths.push(i)
     }
     UE.KuroStaticLibrary.SaveStringToFile(JSON.stringify(_a.rMi), UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi)
 };
 LauncherLogUpload.PreSendFiles = a =>
 {
-    var t = UE.NewArray(UE.BuiltinString);
-    let r = [];
-    var o = a.Num();
-    for (let e = 0; e < o; e++)
+    var r = UE.NewArray(UE.BuiltinString);
+    let t = [];
+    var i = a.Num();
+    for (let e = 0; e < i; e++)
     {
-        var i = a.Get(e);
-        if (!_a.zvi(i))
+        var o = a.Get(e);
+        if (!_a.zvi(o))
         {
-            var s = i.split("/");
-            s = s[s.length - 1].toLowerCase();
-            n = s.split(".");
+            var n = o.split("/");
+            n = n[n.length - 1].toLowerCase();
+            s = n.split(".");
             let e = void 0;
-            1 < n.length && (e = n[n.length - 1]), !s.startsWith("client") || s.startsWith("client_") || !e && "log" !== e || (s.startsWith("client-") ? r.push(i) : t.Add(i))
+            1 < s.length && (e = s[s.length - 1]), !n.startsWith("client") || n.startsWith("client_") || !e && "log" !== e || (n.startsWith("client-") ? t.push(o) : r.Add(o))
         }
     }
-    var e;
-    _ = UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi;
-    UE.KuroStaticLibrary.FileExists(_) && (c = (e = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(c, _); e = (0, puerts_1.$unref)(c); _a.rMi = JSON.parse(e); _a.rMi.Paths = _a.rMi.Paths.filter(e => r.includes(e))), r.length > _a.iMi && (r.sort(), r.splice(0, r.length - _a.iMi)), 0 < (r = _a.rMi ? r.filter(e => !_a.rMi.Paths.includes(e)) : r).length && (_ = /\d{4}.\d{1,2}.\d{1,2}-\d{1,2}.\d{1,2}.\d{1,2}/.exec(r[0])) && 0 < _?.length && (_a.ae = _[0]);
-    for (const l of r) t.Add(l);
-    var c = _a.Zvi();
-    UE.KuroTencentCOSLibrary.SetFilesToSend(t), UE.KuroTencentCOSLibrary.SetSendLogZipName(c), UE.KuroTencentCOSLibrary.SetCloudPath(_a.M9v(c))
+    var e = UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi;
+    UE.KuroStaticLibrary.FileExists(e) && (c = (_ = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(c, e); _ = (0, puerts_1.$unref)(c); _a.rMi = JSON.parse(_); _a.rMi.Paths = _a.rMi.Paths.filter(e => t.includes(e))), t.length > _a.iMi && (t.sort(), t.splice(0, t.length - _a.iMi)), 0 < (t = _a.rMi ? t.filter(e => !_a.rMi.Paths.includes(e)) : t).length && (e = /\d{4}.\d{1,2}.\d{1,2}-\d{1,2}.\d{1,2}.\d{1,2}/.exec(t[0])) && 0 < e?.length && (_a.ae = e[0]);
+    for (const u of t) r.Add(u);
+    var c = UE.KuroTencentCOSLibrary.IsAutoSendWhenExitRunning();
+    _ = _a.KRy(LauncherUploadDefine_1.ELauncherLogUploadReason.Manual);
+    e = c ? _a.Zvi(_) : _a.Zvi(_a.XRy);
+    c && UE.KuroTencentCOSLibrary.SetIsAutoSend(!1);
+    _a.XRy = "", UE.KuroTencentCOSLibrary.SetFilesToSend(r), UE.KuroTencentCOSLibrary.SetSendLogZipName(e), UE.KuroTencentCOSLibrary.SetCloudPath(_a.Tny(e))
 };
 //# sourceMappingURL=LauncherLogUpload.js.map

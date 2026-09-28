@@ -105,32 +105,32 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
         {
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
-                var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
-                s ? (n = s.IsHideInTaskList || 11 === s.Type; r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, s.DungeonId, s.QuestMarkId, s.OnlineType; s.GetUiPriority(), s.IsNewQuest, n); s.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
+                var n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
+                n ? (s = n.IsHideInTaskList || 11 === n.Type; r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, n.DungeonId, n.QuestMarkId, n.OnlineType; n.GetUiPriority(), n.IsNewQuest, s); n.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
                 break;
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay:
             {
-                var n = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(i.sEs);
-                if (!n)
+                var s = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(i.sEs);
+                if (!s)
                 {
                     Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建玩法行为树时：玩法不存在", ["玩法Id", i.sEs]);
                     break
                 }
                 let e = void 0;
-                0 !== n.CustomIconId && (e = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(n.CustomIconId)?.MarkId), (r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e ?? GeneralLogicTreeDefine_1.COMMONLEVELPLAY_TRACKICONID, n.OnlineType; n.GetUiPriority())).SetUseInnerTrackIconId(void 0 !== e);
-                n.SetUpBehaviorTree(r);
+                0 !== s.CustomIconId && (e = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(s.CustomIconId)?.MarkId), (r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e ?? GeneralLogicTreeDefine_1.COMMONLEVELPLAY_TRACKICONID, s.OnlineType; s.GetUiPriority())).SetUseInnerTrackIconId(void 0 !== e);
+                s.SetUpBehaviorTree(r);
                 break
             }
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst:
             {
-                s = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
-                if (!s)
+                n = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
+                if (!n)
                 {
                     Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建副本行为树时：副本不存在", ["副本Id", i.sEs]);
                     break
                 }
                 let e = GeneralLogicTreeDefine_1.COMMONLEVELPLAY_TRACKICONID;
-                switch (s.SubType)
+                switch (n.SubType)
                 {
                     case 2:
                         e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMarkId(1);
@@ -139,9 +139,11 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
                         e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMarkId(3)
                 }
                 GeneralLogicTreeDefine_1.tempInstanceTreeIdSetNeedCustomMark.has(i.sEs) && (e = GeneralLogicTreeDefine_1.TEMP_INSTANCE_TREE_CUSTOM_MARK_ID);
-                o = !ModelManager_1.ModelManager.GameModeModel.WorldDone;
-                r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e, s.OnlineType; s.GetUiPriority());
-                s.SetUpBehaviorTree(r);
+                s = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(i.sEs)?.CustomTrackUiIcon;
+                s = void 0 !== s && 0 < s ? ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(s)?.MarkId : void 0;
+                e = s ?? e;
+                o = !ModelManager_1.ModelManager.GameModeModel.WorldDone, (r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e, n.OnlineType; n.GetUiPriority())).SetUseInnerTrackIconId(void 0 !== s);
+                n.SetUpBehaviorTree(r);
                 break
             }
             default:

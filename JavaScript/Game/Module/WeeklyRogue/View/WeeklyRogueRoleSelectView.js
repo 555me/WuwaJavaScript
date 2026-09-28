@@ -14,7 +14,7 @@ PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 UiLayer_1 = require("../../../Ui/UiLayer");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
 FilterSortEntrance_1 = require("../../Common/FilterSort/FilterSortEntrance");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 DynScrollView_1 = require("../../Util/ScrollView/DynScrollView");
@@ -87,7 +87,7 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase
         {
             var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             i = new Array;
-            for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) t.has(e) && i.push(t.get(e));
+            for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++) t.has(e) && i.push(t.get(e));
             for (const o of e) i.includes(o) || i.push(o);
             this.DynamicRoleGroupLayout.RefreshByData(this.eFu(i))
         };
@@ -219,7 +219,7 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = new Array;
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var o = t.get(e);
             o && (o = o.GetDataId(), i.push(o))
@@ -231,7 +231,7 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         let i = !1;
         var o = new Array;
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var r = {};
             t.has(e) && (r.Data = t.get(e); r.IsRecommend = ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(r.Data.GetDataId()), !i) && r.IsRecommend && (i = !0), o.push(r)

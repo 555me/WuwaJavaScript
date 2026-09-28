@@ -6,11 +6,14 @@ Object.defineProperty(exports, "__esModule",
 exports.LevelGeneralModel = exports.LEVLE_CONDITION_DEBUG_KEY = void 0;
 const ModelBase_1 = require("../../Core/Framework/ModelBase");
 IUtil_1 = require("../../UniverseEditor/Interface/IUtil");
+LevelEntityAbilityCenter_1 = require("../LevelEntityAbility/LevelEntityAbilityCenter");
 ModelManager_1 = require("../Manager/ModelManager");
 GuaranteeActionCenter_1 = require("./Guarantee/GuaranteeActionCenter");
 LevelConditionCenter_1 = require("./LevelConditions/LevelConditionCenter");
 LevelEventCenter_1 = require("./LevelEvents/LevelEventCenter");
 LevelListenerCenter_1 = require("./LevelListeners/LevelListenerCenter");
+SceneInteractPointManager_1 = require("./SceneInteract/SceneInteractPointManager");
+SceneInteractSearchStrategyRegistry_1 = require("./SceneInteract/SearchStrategy/SceneInteractSearchStrategyRegistry");
 exports.LEVLE_CONDITION_DEBUG_KEY = "LevelCondition";
 class LevelGeneralModel extends ModelBase_1.ModelBase
 {
@@ -27,14 +30,14 @@ class LevelGeneralModel extends ModelBase_1.ModelBase
     {
         return this.CreatureGenAddTagList = new Map;
         this.InteractionDebug = !1;
-        this.KUe = new Array, LevelEventCenter_1.LevelEventCenter.RegistEvents(), LevelConditionCenter_1.LevelConditionCenter.RegistConditions(), GuaranteeActionCenter_1.GuaranteeActionCenter.RegGuaranteeActions(), LevelListenerCenter_1.LevelListenerCenter.Init(), !0
+        this.KUe = new Array, LevelEventCenter_1.LevelEventCenter.RegistEvents(), LevelConditionCenter_1.LevelConditionCenter.RegistConditions(), GuaranteeActionCenter_1.GuaranteeActionCenter.RegGuaranteeActions(), LevelListenerCenter_1.LevelListenerCenter.Init(), LevelEntityAbilityCenter_1.LevelEntityAbilityCenter.Init(), !0
     }
     OnClear()
     {
         return this.CreatureGenAddTagList = void 0;
         this.InteractionDebug = !1;
         this.KUe = void 0;
-        this.uFd.clear(), LevelListenerCenter_1.LevelListenerCenter.Clear(), !0
+        this.uFd.clear(), LevelListenerCenter_1.LevelListenerCenter.Clear(), LevelEntityAbilityCenter_1.LevelEntityAbilityCenter.Clear(), SceneInteractPointManager_1.SceneInteractPointManager.Clear(), SceneInteractSearchStrategyRegistry_1.SceneInteractSearchStrategyRegistry.Clear(), !0
     }
     AddSceneGuaranteeActionInfo(e)
     {

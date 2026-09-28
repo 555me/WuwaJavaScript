@@ -20,8 +20,8 @@ class RoverlikeDetailRoleTabView extends UiTabViewBase_1.UiTabViewBase
     {
         super(...arguments);
         this.nvt = void 0;
-        this.DHv = void 0;
-        this.xHv = void 0
+        this.Gsy = void 0;
+        this.qsy = void 0
     }
     OnRegisterComponent()
     {
@@ -30,9 +30,9 @@ class RoverlikeDetailRoleTabView extends UiTabViewBase_1.UiTabViewBase
     async OnBeforeStartAsync()
     {
         var e = [];
-        e.push(this.BHv());
-        this.DHv = new BigElementItem_1.BigElementItem, e.push(this.DHv.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
-        this.xHv = new RoverlikeLootCardItem_1.RoverlikeLootCardItem, e.push(this.xHv.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
+        e.push(this.Osy());
+        this.Gsy = new BigElementItem_1.BigElementItem, e.push(this.Gsy.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
+        this.qsy = new RoverlikeLootCardItem_1.RoverlikeLootCardItem, e.push(this.qsy.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
     }
     OnStart()
     {
@@ -45,7 +45,7 @@ class RoverlikeDetailRoleTabView extends UiTabViewBase_1.UiTabViewBase
         i = ModelManager_1.ModelManager.RoverlikeModel.InstanceData.RoleType;
         i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoleTypeConfig(i);
         t = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(i.ElementId);
-        t && (this.GetText(3).SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()); this.DHv?.Refresh(i.ElementId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name); i = UE.Color.FromHex(t.ElementColor); this.GetText(2).SetColor(i); this.FFd(e); this.kHv())
+        t && (this.GetText(3).SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()); this.Gsy?.Refresh(i.ElementId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name); i = UE.Color.FromHex(t.ElementColor); this.GetText(2).SetColor(i); this.FFd(e); this.Fsy())
     }
     FFd(e)
     {
@@ -65,12 +65,12 @@ class RoverlikeDetailRoleTabView extends UiTabViewBase_1.UiTabViewBase
         }
         this.nvt.RefreshByData(o, void 0, !0)
     }
-    kHv()
+    Fsy()
     {
         var e = (ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetLootItemList() ?? []).at(0);
-        e ? (this.xHv?.Refresh(e); this.GetItem(4)?.SetUIActive(!0)) : this.GetItem(4)?.SetUIActive(!1)
+        e ? (this.qsy?.Refresh(e); this.GetItem(4)?.SetUIActive(!0)) : this.GetItem(4)?.SetUIActive(!1)
     }
-    async BHv()
+    async Osy()
     {
         var e, i, t;
         r = ModelManager_1.ModelManager.RoverlikeModel.GetMainRoleId();

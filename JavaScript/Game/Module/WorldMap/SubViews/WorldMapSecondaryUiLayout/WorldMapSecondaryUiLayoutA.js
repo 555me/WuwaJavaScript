@@ -23,6 +23,7 @@ MediumItemListPanel_1 = require("../Common/MediumItemListPanel");
 WorldMapSecondaryUiAutoPilotContext_1 = require("./WorldMapSecondaryUiAutoPilotContext");
 WorldMapSecondaryUiContext_1 = require("./WorldMapSecondaryUiContext");
 WorldMapSecondaryUiLayoutHelper_1 = require("./WorldMapSecondaryUiLayoutHelper");
+SCROLL_ARROW_TOLERANCE = .001;
 class WorldMapSecondaryUiLayoutA extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
 {
     constructor()
@@ -36,6 +37,12 @@ class WorldMapSecondaryUiLayoutA extends WorldMapSecondaryUi_1.WorldMapSecondary
         this.DeliveryPropView = void 0;
         this.AutoPilotContext = void 0;
         this.OQu = this.UpdateTopRightIconActive.bind(this);
+        this.sNv = () =>
+        {
+            var t;
+            i = this.GetScrollViewWithScrollbar(55);
+            i && (t = !i.CheckContentUnderSize(); i = i.Progress.Y; this.GetItem(53)?.SetUIActive(t && i > SCROLL_ARROW_TOLERANCE); this.GetItem(54)?.SetUIActive(t && i < 1 - SCROLL_ARROW_TOLERANCE))
+        };
         this.OnConfirmBtnClick = () =>
         {
             this.HandleTeleportAndTrack()
@@ -86,7 +93,8 @@ this.OnDelBtnClick]]
     }
     OnStart()
     {
-        this.RootItem.SetRaycastTarget(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkTopRightIconUpdate; this.OQu)
+        this.RootItem.SetRaycastTarget(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkTopRightIconUpdate; this.OQu);
+        this.GetScrollViewWithScrollbar(55)?.OnLateUpdate.Bind(this.sNv)
     }
     oaa()
     {
@@ -116,6 +124,7 @@ this.OnDelBtnClick]]
     OnBeforeDestroy()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkTopRightIconUpdate; this.OQu);
+        this.GetScrollViewWithScrollbar(55)?.OnLateUpdate.Unbind();
         this.ZAt.Destroy();
         this.TrackBtn.Destroy();
         this.GotoBtn.Destroy();
@@ -138,7 +147,9 @@ this.OnDelBtnClick]]
         this.AutoPilotContext?.SetMap(this.Map);
         this.AutoPilotContext?.SetDownStateBtnRootActive(!0);
         this.AutoPilotContext?.SetAutoPilotNavBtnActive(!1);
-        this.AutoPilotContext?.RefreshAutoPilotTrackBtnGroup(!1)
+        this.AutoPilotContext?.RefreshAutoPilotTrackBtnGroup(!1);
+        this.GetItem(53)?.SetUIActive(!1);
+        this.GetItem(54)?.SetUIActive(!1)
     }
     UpdateQuickGoto()
     {

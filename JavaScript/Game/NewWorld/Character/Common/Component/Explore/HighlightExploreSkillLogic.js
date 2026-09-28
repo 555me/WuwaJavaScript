@@ -99,8 +99,8 @@ this.Kng]); this.Ezo(this.Wlg))
     {
         this.Xng = !0;
         this.utg.OnLevelEventHighlightSkillUpdate(!0);
-        var i = this.Wlg ? 2 : 0;
-        3001 === this.Kng ? (ControllerHolder_1.ControllerHolder.SpecialItemController.EquipSpecialItem(this.ETt, !0, t, i), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, i, "触发技能高亮")) : ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(this.Kng, 2) && (RouletteController_1.RouletteController.ExploreSkillSetRequest(this.Kng), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, i, "触发技能高亮")), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "开始监听高亮事件", ["Id";
+        var i = this.Wlg ? 3 : 0;
+        3001 === this.Kng ? (ControllerHolder_1.ControllerHolder.SpecialItemController.EquipSpecialItem(this.ETt, !0, t, i), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, i, "触发技能高亮")) : ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(this.Kng, 3) && (RouletteController_1.RouletteController.ExploreSkillSetRequest(this.Kng), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, i, "触发技能高亮")), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "开始监听高亮事件", ["Id";
 this.Kng]), e && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill; this.yzo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.Szo);
         this.NDc();
         this.tGo()
@@ -110,7 +110,7 @@ this.Kng]), e && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseS
         if (this.Xng = !1; this.utg.OnLevelEventHighlightSkillUpdate(!1); this.VDc(), e)
         {
             let t = !0;
-            1013 === this.Kng && (e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(242)) && e.IsFollowerEnable() && (t = !1), ModelManager_1.ModelManager.ExploreModel.ResetExplodeSkillId(2, "OnHideHighlightExploreSkill"), t ? (e = ModelManager_1.ModelManager.ExploreModel.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(e)) : ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, 0, "取消技能高亮")
+            1013 === this.Kng && (e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(245)) && e.IsFollowerEnable() && (t = !1), ModelManager_1.ModelManager.ExploreModel.ResetExplodeSkillId(3, "OnHideHighlightExploreSkill"), t ? (e = ModelManager_1.ModelManager.ExploreModel.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(e)) : ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, 0, "取消技能高亮")
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "停止监听高亮事件", ["Id";
 this.Kng]), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill; this.yzo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.yzo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.Szo);

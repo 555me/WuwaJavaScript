@@ -32,9 +32,9 @@ class TeleportMisc
         {
             s5n: e
         });
-        Net_1.Net.Call(16026, e; e =>
+        Net_1.Net.Call(29918, e; e =>
         {
-            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneBlockSplitNotBlock && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20168) : o?.())
+            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneBlockSplitNotBlock && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24923) : o?.())
         })
     }
     static ShowTeleportConfirmBox(e = () =>
@@ -54,9 +54,9 @@ class TeleportMisc
             r6n: e.InstId,
             A5n: e.EntityConfigId
         });
-        Net_1.Net.Call(17945, e; e =>
+        Net_1.Net.Call(16644, e; e =>
         {
-            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16630)
+            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28666)
         })
     }
     static BackToGameIfTargetPositionInvalid(e, o)

@@ -72,9 +72,9 @@ class RoleFavorHintView extends UiTickViewBase_1.UiTickViewBase
     }
     O_o(n)
     {
-        if (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData)
+        if (ModelManager_1.ModelManager.FormationModel.CurrentFormationData)
         {
-            var o = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData.GetRoleIdList;
+            var o = ModelManager_1.ModelManager.FormationModel.CurrentFormationData.RoleIdList;
             if (0 !== o.length)
             {
                 const _ = o.length;

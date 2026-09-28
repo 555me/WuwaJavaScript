@@ -21,11 +21,11 @@ class TsAnimNotifyStateHideBone extends TsAnimNotifyStateBase_1.default
     }
     K2_NotifyBegin(e, t, s)
     {
-        return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e; this.BoneName, !0) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent.Entity.GetComponent(192)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), !0, !1), !0
+        return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e; this.BoneName, !0) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent.Entity.GetComponent(195)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), !0, !1), !0
     }
     K2_NotifyEnd(e, t)
     {
-        return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e; this.BoneName, !1) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent.Entity.GetComponent(192)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), !1, !1), !0
+        return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e; this.BoneName, !1) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent.Entity.GetComponent(195)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), !1, !1), !0
     }
     GetNotifyName()
     {

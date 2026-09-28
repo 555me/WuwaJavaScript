@@ -41,7 +41,8 @@ class WorldMapInteractComponent extends MapComponent_1.MapComponent
         this.wFo = void 0;
         this.Ngo = t =>
         {
-            this.SFo = !1, t && !this.IsMultiFingerControl && this.bFo(t.pointerPosition) && (t = this.qFo(t.pointerPosition.X, t.pointerPosition.Y); this.AFo.DeepCopy(t); this.xFo = Time_1.Time.NowSeconds, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPointerDown))
+            this.SFo = !1;
+            this.PFo?.Reset(), t && !this.IsMultiFingerControl && this.bFo(t.pointerPosition) && (t = this.qFo(t.pointerPosition.X, t.pointerPosition.Y); this.AFo.DeepCopy(t); this.xFo = Time_1.Time.NowSeconds, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPointerDown))
         };
         this.vKe = t =>
         {
@@ -51,7 +52,11 @@ class WorldMapInteractComponent extends MapComponent_1.MapComponent
         this.GFo = t =>
         {
             var e = Time_1.Time.NowSeconds;
-            this.IsMultiFingerControl || e - this.IFo < MULTI_TOUCH_DELAY_TIME ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 19, "正在进行双指缩放") : this.bFo(t.pointerPosition) ? this.SFo ? (this.SFo = !1; this.NFo()) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPointerUp, t) : this.SFo = !1
+            this.IsMultiFingerControl || e - this.IFo < MULTI_TOUCH_DELAY_TIME ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 19, "正在进行双指缩放") : this.SFo ? this.mVv(t) : t && this.bFo(t.pointerPosition) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPointerUp, t)
+        };
+        this.mVv = t =>
+        {
+            this.SFo && (this.SFo = !1; this.IsMultiFingerControl || Time_1.Time.NowSeconds - this.IFo < MULTI_TOUCH_DELAY_TIME ? this.PFo.Reset() : this.NFo())
         };
         this.Eqt = (t, e) =>
         {
@@ -136,7 +141,7 @@ class WorldMapInteractComponent extends MapComponent_1.MapComponent
     OnAdd()
     {
         var t = this.NYa.Map.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
-        ObjectUtils_1.ObjectUtils.IsValid(t) && (this.wFo = new Map, t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerDragCallBack.Bind(this.vKe), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerScrollCallBack.Bind(this.OFo); this.PFo = Vector2D_1.Vector2D.Create(); this.AFo = Vector2D_1.Vector2D.Create())
+        ObjectUtils_1.ObjectUtils.IsValid(t) && (this.wFo = new Map, t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerDragCallBack.Bind(this.vKe), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerCancelCallBack.Bind(this.mVv), t.OnPointerScrollCallBack.Bind(this.OFo); this.PFo = Vector2D_1.Vector2D.Create(); this.AFo = Vector2D_1.Vector2D.Create())
     }
     OnEnable()
     {

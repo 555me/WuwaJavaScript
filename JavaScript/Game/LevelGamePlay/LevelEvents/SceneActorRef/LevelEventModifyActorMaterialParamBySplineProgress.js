@@ -10,7 +10,7 @@ class LevelEventModifyActorMaterialParamBySplineProgress extends LevelGeneralBas
 {
     ExecuteNew(e, l)
     {
-        l = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, l)?.Entity?.CheckGetComponent(178);
+        l = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, l)?.Entity?.CheckGetComponent(181);
         l && l.HandleModifyActorMaterialParamBySplineProgress(e)
     }
 }

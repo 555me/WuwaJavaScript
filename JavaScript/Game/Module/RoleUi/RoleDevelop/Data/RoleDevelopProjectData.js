@@ -218,7 +218,7 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
         e = this.GetCultivateProject();
         t = e.PrefectSkillLevel ?? [];
         a = ConfigManager_1.ConfigManager.RoleDevConfig.GetCanLevelUpSkillNodeIndexList();
-        if (a.length !== t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致"), [];
+        if (a.length !== t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 99, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致"), [];
         var o = [];
         i = [];
         l = [];

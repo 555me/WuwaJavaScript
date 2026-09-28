@@ -47,7 +47,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase
             if (t)
             {
                 var i = this.d1o.GetCurSelectRoleId();
-                i = (t.SetSelectState(!0), t.Update(i; t.GetResonanceId(), !0); t.SetUiActive(!0), t.PlayActivateSequence(), 1 + e);
+                i = (t.Update(i; t.GetResonanceId(), !0); t.SetUiActive(!0), t.PlayActivateSequence(), 1 + e);
                 if (i < this.kco.length) this.kco[i].RefreshRedDot();
                 else
                     for (const n of this.kco) n.RefreshMaxActivateItem(!0)

@@ -44,8 +44,8 @@ class OnHitMaterialAction
         this.Z$s = t;
         this.vHr = i;
         this.TDe = void 0;
-        this.vJ = OnHitMaterialAction.fMy;
-        this.mSa = OnHitMaterialAction.fMy;
+        this.vJ = OnHitMaterialAction.M1M;
+        this.mSa = OnHitMaterialAction.M1M;
         this.eXs = void 0;
         this.tXs = 0;
         this.iXs = 0;
@@ -137,14 +137,14 @@ this.iXs], ["Asset is null", void 0 === t], ["Asset Part is null", void 0 === i]
     }
     Stop(t = !1)
     {
-        this.Z$s.IsValid() ? (this.vJ !== OnHitMaterialAction.fMy && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "OnHitMaterialAction 停止播放", ["Path";
+        this.Z$s.IsValid() ? (this.vJ !== OnHitMaterialAction.M1M && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "OnHitMaterialAction 停止播放", ["Path";
 this.eXs], ["Force", t], ["Elapsed";
-this.tXs]); this.Z$s.RemoveMaterialControllerData(this.vJ)); this.mSa !== OnHitMaterialAction.fMy && this.Z$s.RemoveMaterialControllerData(this.mSa); this.vJ = OnHitMaterialAction.fMy; this.mSa = OnHitMaterialAction.fMy; this.dSa = void 0; this.CSa = void 0; this.oXs = !1) : this.ht()
+this.tXs]); this.Z$s.RemoveMaterialControllerData(this.vJ)); this.mSa !== OnHitMaterialAction.M1M && this.Z$s.RemoveMaterialControllerData(this.mSa); this.vJ = OnHitMaterialAction.M1M; this.mSa = OnHitMaterialAction.M1M; this.dSa = void 0; this.CSa = void 0; this.oXs = !1) : this.ht()
     }
     ht()
     {
-        this.vJ = OnHitMaterialAction.fMy;
-        this.mSa = OnHitMaterialAction.fMy;
+        this.vJ = OnHitMaterialAction.M1M;
+        this.mSa = OnHitMaterialAction.M1M;
         this.dSa = void 0;
         this.CSa = void 0;
         this.oXs = !1;
@@ -163,7 +163,7 @@ this.eXs], ["Elapsed";
 this.tXs]);
         this.aXs = !1
     }
-}(exports.OnHitMaterialAction = OnHitMaterialAction).fMy = -1;
+}(exports.OnHitMaterialAction = OnHitMaterialAction).M1M = -1;
 let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityComponent
 {
     HitRequest(t, i, e; o = 0; s = !1; r = !1; a = 0; n = void 0; l = !1; h = void 0; _ = void 0)
@@ -187,7 +187,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
         i = (u.SWn = m; u.EWn = e.HitPart?.toString() ?? ""; u.yWn = l; t.GetBulletInfo());
         o = (u.r5n = i.BulletInitParams.SkillId; u.IWn = i.BulletInitParams.Source; u.iVf = i.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (u.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
         o.TWn = u, i.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(i.BulletInitParams.SkillContextId));
-        this.lra(o), CombatMessage_1.CombatNet.Call(17801; this.Entity, o; t =>
+        this.lra(o), CombatMessage_1.CombatNet.Call(15093; this.Entity, o; t =>
         {
             _?.(t)
         }, t?.GetBulletInfo().ContextId)
@@ -199,7 +199,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
     static HitEndRequest(t)
     {
         var i = Protocol_1.Aki.Protocol.oe_.create();
-        CombatMessage_1.CombatNet.Send(19045, t, i)
+        CombatMessage_1.CombatNet.Send(21148, t, i)
     }
     static PreHitNotify(t, i)
     {
@@ -222,6 +222,7 @@ ${e}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHo
         o = Number(e.BulletInitParams.SkillId);
         s = e.BulletInitParams.SkillContextId;
         r = i?.GetComponent(44);
+        a = r?.GetSkill(o);
         s = {
             Attacker: i,
             Target: this.Entity,
@@ -235,15 +236,15 @@ ${e}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHo
             SkillHitCountByVictim: ModelManager_1.ModelManager.CombatMessageModel?.AddSkillHitCountByVictim(s, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)),
             BulletHitCount: e.HitNumberAll,
             BulletHitCountByVictim: BulletHitCountUtil_1.BulletHitCountUtil.GetHitCountByVictim(e, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)),
-            SkillGenre: r?.GetSkillInfo(o)?.SkillGenre ?? -1,
-            BattleFlags: r?.GetSkill(o)?.BattleContext?.BattleFlags ?? []
+            SkillGenres: r?.GetSkillGenres(o) ?? [],
+            BattleFlags: a?.BattleContext?.BattleFlags ?? []
         };
         i && SceneTeamController_1.SceneTeamController.EmitEvent(i, EventDefine_1.EEventName.CharHitLocal, t, s), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, t, s)
     }
     BroadcastRemoteEvent(t, i)
     {
-        var e, o;
-        t && i && t && (e = MathUtils_1.MathUtils.LongToNumber(i.r5n); o = t.GetComponent(44); i = {
+        var e, o, s;
+        t && i && t && (e = MathUtils_1.MathUtils.LongToNumber(i.r5n); s = (o = t.GetComponent(44))?.GetSkill(e); i = {
             Attacker: t,
             Target: this.Entity,
             BulletId: MathUtils_1.MathUtils.LongToNumber(i.Mjn),
@@ -256,8 +257,8 @@ ${e}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHo
             SkillHitCountByVictim: void 0,
             BulletHitCount: void 0,
             BulletHitCountByVictim: void 0,
-            SkillGenre: o?.GetSkillInfo(e)?.SkillGenre ?? -1,
-            BattleFlags: o?.GetSkill(e)?.BattleContext?.BattleFlags ?? []
+            SkillGenres: o?.GetSkillGenres(e) ?? [],
+            BattleFlags: s?.BattleContext?.BattleFlags ?? []
         }, SceneTeamController_1.SceneTeamController.EmitEvent(t, EventDefine_1.EEventName.CharHitRemote, i), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitRemote, i))
     }
 };

@@ -8,7 +8,7 @@ const UE = require("ue");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 WeeklyRogueRoleGridItem_1 = require("./WeeklyRogueRoleGridItem");
@@ -41,7 +41,7 @@ class WeeklyRogueRoleDynamicContainer extends UiPanelBase_1.UiPanelBase
                     }
             }
             else if (1 === e.State)
-                for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+                for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
                     if (!i.has(e))
                     {
                         i.set(e, r), t.add(r.GetDataId());
@@ -51,7 +51,7 @@ class WeeklyRogueRoleDynamicContainer extends UiPanelBase_1.UiPanelBase
         };
         this.CanExecuteChangeFunction = (e, i, t) =>
         {
-            return !(e.IsTrialRole() || 0 === t && ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), 1))
+            return !(e.IsTrialRole() || 0 === t && ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= FormationDefine_1.FORMATION_MAX_SLOT_COUNT && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), 1))
         }
     }
     async Init(e)

@@ -68,11 +68,11 @@ class FloroRanchWeeklyMainView extends UiViewBase_1.UiViewBase
         {
             this.m3p();
             this.Ir0();
-            this.giv()
+            this.Yov()
         };
-        this.gsv = () =>
+        this.Alv = () =>
         {
-            this.giv()
+            this.Yov()
         };
         this.A81 = () =>
         {
@@ -148,17 +148,17 @@ this.A81]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.d$p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSettlement; this.Er0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSubInsHistoryUpdate; this.gsv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.d$p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSettlement; this.Er0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSubInsHistoryUpdate; this.Alv)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.d$p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSettlement; this.Er0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSubInsHistoryUpdate; this.gsv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.d$p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSettlement; this.Er0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSubInsHistoryUpdate; this.Alv)
     }
     OnBeforeShow()
     {
         this.m3p();
         this.Ir0();
-        this.giv()
+        this.Yov()
     }
     OnBeforeHide()
     {
@@ -168,7 +168,7 @@ this.A81]]
     {
         var e = this.CNe.GetFloroRanchSubDungeonData(this.XAu);
         t = this.CNe.GetFloroRanchDungeonData(e.InstanceId);
-        t = (this.GetText(13).ShowTextNew(t.GetDungeonName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Farm_DungeonTarget"; e.GetMaxStage(); e.GetStageDay()); this.giv(), ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(e.TagId));
+        t = (this.GetText(13).ShowTextNew(t.GetDungeonName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Farm_DungeonTarget"; e.GetMaxStage(); e.GetStageDay()); this.Yov(), ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(e.TagId));
         t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), t.Name), e.RecommendCardsList);
         i = e.RecommendToysList;
         this.l3p.length = 0;
@@ -184,7 +184,7 @@ this.A81]]
         for (const n of this.YAu = i) o.push(new FloroRanchDefine_1.FloroRanchSelectRaceData(n, e, 1));
         await this.ZEu.RefreshByDataAsync(o)
     }
-    giv()
+    Yov()
     {
         var e = this.CNe.GetFloroRanchSubDungeonData(this.XAu);
         t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "FloroRanchDayNum", e.MaxDays), ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(e.MaxCoin));

@@ -20,7 +20,7 @@ class TsAnimNotifyAddHookBuff extends TsAnimNotifyBase_1.default
         {
             var r = r?.CharacterActorComponent?.Entity;
             o = r?.GetComponent(0);
-            t = r.GetComponent(189);
+            t = r.GetComponent(192);
             if (!t) return !0;
             if (!t.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
             if (o.IsRole() && !t.HasBuffAuthority()) return !0;

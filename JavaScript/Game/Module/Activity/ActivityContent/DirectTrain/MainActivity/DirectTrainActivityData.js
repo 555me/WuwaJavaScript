@@ -16,10 +16,10 @@ class DirectTrainActivityData extends ActivityData_1.ActivityBaseData
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] PhraseEx()->", ["主活动数据, data:", t]);
         t = t.Q10?.Jps;
         ModelManager_1.ModelManager.DirectTrainModel?.SetMainSubActivityIds(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] 主活动下发子活动列表", ["Jps", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate);
-        this.HDv(t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] 所有子活动已完成或不存在，强制关闭主活动", ["mainActivityId";
+        this.sVv(t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] 所有子活动已完成或不存在，强制关闭主活动", ["mainActivityId";
 this.Id]); this.ForceClose())
     }
-    HDv(t)
+    sVv(t)
     {
         if (t && 0 !== t.length)
             for (const i of t)

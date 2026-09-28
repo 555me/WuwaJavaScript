@@ -193,7 +193,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
         this.K5r = Vector_1.Vector.Create();
         this.Q5r = Quat_1.Quat.Create();
         this.Ydl = Vector_1.Vector.Create();
-        this.wvv = void 0;
+        this.XIv = void 0;
         this.DVr = () =>
         {
             this.RefreshSoarBoost();
@@ -256,7 +256,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
         this.KQc = () =>
         {
             var t = 1015 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId;
-            e = this.Entity.GetComponent(190).PositionState;
+            e = this.Entity.GetComponent(193).PositionState;
             t && e === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.Xte?.HasTag(1340982160) || this.Xte?.AddTag(1340982160) : this.Xte?.RemoveTag(1340982160)
         }
     }
@@ -343,11 +343,11 @@ this.Hte.InputDirectProxy]);
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.o4o = this.Entity.CheckGetComponent(193);
+        this.o4o = this.Entity.CheckGetComponent(196);
         this.H5r = this.Entity.CheckGetComponent(89);
-        this.Xte = this.Entity.CheckGetComponent(222);
-        this.oRe = this.Entity.CheckGetComponent(192);
-        this.Xdl = this.Entity.GetComponent(122);
+        this.Xte = this.Entity.CheckGetComponent(225);
+        this.oRe = this.Entity.CheckGetComponent(195);
+        this.Xdl = this.Entity.GetComponent(124);
         this.Hkl = SoarConfigParams.SoarConfigBase, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveGlide; this.J5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSoar; this.z5r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.KQc);
         this.KQc();
         this.j5r = this.Xte.ListenForTagAddOrRemove(-1819043374; this.eVr);
@@ -359,7 +359,7 @@ this.Hte.InputDirectProxy]);
         this.j5r.EndTask();
         this.j5r = void 0;
         this.e7l.EndTask();
-        this.e7l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.OnStateInherit), !(this.wvv = void 0)
+        this.e7l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.OnStateInherit), !(this.XIv = void 0)
     }
     EnterGlideState(t = "CharacterGlideComponent")
     {
@@ -434,11 +434,11 @@ this.Entity.Id], ["NewMovementMode", t]);
     {
         var e = this.t7l;
         this.t7l = t && void 0 !== this.Xte && !this.Xte.HasTag(1601406518);
-        this.RefreshSoarBoost(), !e && this.t7l && this.Xte?.HasTag(-2027866845) && this.bvv()
+        this.RefreshSoarBoost(), !e && this.t7l && this.Xte?.HasTag(-2027866845) && this.YIv()
     }
-    bvv()
+    YIv()
     {
-        Info_1.Info.IsInGamepad() && (this.wvv || (this.wvv = ResourceSystem_1.ResourceSystem.Load(CharacterGlideComponent_1.Pvv, UE.KuroForceFeedbackEffect); this.wvv) ? GamepadController_1.GamepadController.PlayKuroForceFeedback(this.wvv, CharacterGlideComponent_1.Avv, !1, !1, !1, "XaBoost") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 105, "Failed to load XaBoostShakeAsset"))
+        Info_1.Info.IsInGamepad() && (this.XIv || (this.XIv = ResourceSystem_1.ResourceSystem.Load(CharacterGlideComponent_1.zIv, UE.KuroForceFeedbackEffect); this.XIv) ? GamepadController_1.GamepadController.PlayKuroForceFeedback(this.XIv, CharacterGlideComponent_1.JIv, !1, !1, !1, "XaBoost") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 106, "Failed to load XaBoostShakeAsset"))
     }
     iCl(t, e)
     {
@@ -519,8 +519,8 @@ this.Entity.Id], ["SplineId", n.Id], ["LeaveTime", n.EarliestLeaveTime], ["NowTi
     $7c()
     {
         var t = this.Hte?.CreatureData.GetPbDataId();
-        e = this.Entity.GetComponent(189);
-        this.Entity.GetComponent(190)?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 === this.CurrentSoarType ? (this.Xte?.AddTag(1850415886), e?.AddBuff(ROAM_EFFECT_BUFF_ID,
+        e = this.Entity.GetComponent(192);
+        this.Entity.GetComponent(193)?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 === this.CurrentSoarType ? (this.Xte?.AddTag(1850415886), e?.AddBuff(ROAM_EFFECT_BUFF_ID,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "CharGlideComp.RefreshSoarMaterialEffect"
@@ -532,8 +532,8 @@ CharacterGlideComponent.Tz = Vector_1.Vector.Create();
 CharacterGlideComponent.Gue = Rotator_1.Rotator.Create();
 CharacterGlideComponent.az = Quat_1.Quat.Create();
 CharacterGlideComponent.KJ = Quat_1.Quat.Create();
-CharacterGlideComponent.Pvv = "/Game/Aki/Character/Role/Common/Data/GamePadShake/ABP_GamePlay/FF_BaseAnim_XA_Shake.FF_BaseAnim_XA_Shake";
-CharacterGlideComponent.Avv = FNameUtil_1.FNameUtil.GetDynamicFName("CharacterGlide.XaBoostShake");
+CharacterGlideComponent.zIv = "/Game/Aki/Character/Role/Common/Data/GamePadShake/ABP_GamePlay/FF_BaseAnim_XA_Shake.FF_BaseAnim_XA_Shake";
+CharacterGlideComponent.JIv = FNameUtil_1.FNameUtil.GetDynamicFName("CharacterGlide.XaBoostShake");
 CharacterGlideComponent = CharacterGlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(67)], CharacterGlideComponent);
 exports.CharacterGlideComponent = CharacterGlideComponent;
 //# sourceMappingURL=CharacterGlideComponent.js.map

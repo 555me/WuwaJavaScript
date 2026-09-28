@@ -21,11 +21,11 @@ class PhonographController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23174, PhonographController.OnPhantomMusicNotify)
+        Net_1.Net.Register(16079, PhonographController.OnPhantomMusicNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23174)
+        Net_1.Net.UnRegister(16079)
     }
     static OnLeaveLevel()
     {
@@ -35,7 +35,7 @@ class PhonographController extends UiControllerBase_1.UiControllerBase
     static async UnlockMusicRequest(e)
     {
         var r = new Protocol_1.Aki.Protocol._p_;
-        e = (r.bMs = e, await Net_1.Net.CallAsync(22916, r));
+        e = (r.bMs = e, await Net_1.Net.CallAsync(15391, r));
         if (!e) return !1;
         if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs)
         {
@@ -57,22 +57,22 @@ class PhonographController extends UiControllerBase_1.UiControllerBase
     static SendMusicSaveRequest(e)
     {
         var r = new Protocol_1.Aki.Protocol.y0g;
-        r.E0g = e, Net_1.Net.Call(17095, r; e =>
+        r.E0g = e, Net_1.Net.Call(25322, r; e =>
         {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17095)
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25322)
         })
     }
     static SwitchMusicRequest(r, o)
     {
         var e = new Protocol_1.Aki.Protocol.mp_;
-        e.SPl = r, Net_1.Net.Call(28804, e; e =>
+        e.SPl = r, Net_1.Net.Call(27185, e; e =>
         {
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhonographSwitchMusicSuccess"); ModelManager_1.ModelManager.PhonographModel.RecordMusicId = r, o())
         })
     }
     static PlayMusic(r; e = !1)
     {
-        if (0 !== r && this.IsMusicAlbumExpired(r)) return this.rYv(r), 0;
+        if (0 !== r && this.IsMusicAlbumExpired(r)) return this.jCy(r), 0;
         if (e) return this.PlayGlobalMusic(r);
         var e = ModelManager_1.ModelManager.PhonographModel?.EntityActor;
         o = (e?.IsValid() && AudioSystem_1.AudioSystem.StopAll(e), ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicById(r));
@@ -119,17 +119,17 @@ class PhonographController extends UiControllerBase_1.UiControllerBase
     static Ivg()
     {
         var e = ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId;
-        0 !== e && this.IsMusicAlbumExpired(e) ? this.rYv(e) : this.oYv()
+        0 !== e && this.IsMusicAlbumExpired(e) ? this.jCy(e) : this.$Cy()
     }
     static IsMusicAlbumExpired(e)
     {
         return (ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicById(e)?.Album ?? []).some(e => ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.ShouldFallbackForExpired(e))
     }
-    static oYv()
+    static $Cy()
     {
         0 !== ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId && ModelManager_1.ModelManager.PhonographModel.IsGlobal ? this.PlayGlobalMusic(ModelManager_1.ModelManager.PhonographModel.GlobalMusicId, !0) : this.StopMusic()
     }
-    static rYv(e)
+    static jCy(e)
     {
         this.StopMusic();
         ModelManager_1.ModelManager.PhonographModel.GlobalMusicId === e && (ModelManager_1.ModelManager.PhonographModel.GlobalMusicId = 0; this.SendMusicSaveRequest(0));

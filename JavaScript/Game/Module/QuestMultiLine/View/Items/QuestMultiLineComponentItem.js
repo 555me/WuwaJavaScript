@@ -24,9 +24,9 @@ class QuestMultiLineComponentItem extends UiPanelBase_1.UiPanelBase
         this.$h0 = void 0;
         this.Wh0 = void 0;
         this.$pt = void 0;
-        this.Ktv = void 0;
-        this.Qtv = "";
-        this.lnv = "";
+        this.Aov = void 0;
+        this.Uov = "";
+        this.vhv = "";
         this.Obp = () =>
         {
             QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentClickable(this.Si_) && this.Gbp?.(this.Si_)
@@ -64,7 +64,7 @@ this.Obp]]
         this.RefreshRoleState(this.Si_.StatusType);
         this.Fbp(this.Si_);
         this.ZBe(this.Si_);
-        this._nv(this.Si_)
+        this.yhv(this.Si_)
     }
     async OnBeforeStartAsync()
     {
@@ -80,7 +80,7 @@ this.Wh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     {
         this.$pt?.Clear();
         this.$pt = void 0;
-        this.Ktv && (this.Ktv.DestroyAsync(); this.Ktv = void 0)
+        this.Aov && (this.Aov.DestroyAsync(); this.Aov = void 0)
     }
     RefreshSelected(t)
     {
@@ -104,11 +104,11 @@ this.Wh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     {
         var i, e;
         t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(t.StatusType)?.StatusPrefab ?? "";
-        t ? (this.GetSprite(2).SetUIActive(!1); this.Ktv && t === this.Qtv ? (this.Ktv.SetUiActive(!0); this.Ktv.PlayStartAsync()) : (this.Ktv && (await this.Ktv.DestroyAsync(); this.Ktv = void 0), (i = this.GetItem(7)) && (await (e = new QuestMultiLineFightStateItem_1.QuestMultiLineFightStateItem).CreateByPathAsync(t, i); this.Ktv = e; this.Qtv = t; e.SetUiActive(!0), e.PlayStartAsync()))) : this.Ktv?.SetUiActive(!1)
+        t ? (this.GetSprite(2).SetUIActive(!1); this.Aov && t === this.Uov ? (this.Aov.SetUiActive(!0); this.Aov.PlayStartAsync()) : (this.Aov && (await this.Aov.DestroyAsync(); this.Aov = void 0), (i = this.GetItem(7)) && (await (e = new QuestMultiLineFightStateItem_1.QuestMultiLineFightStateItem).CreateByPathAsync(t, i); this.Aov = e; this.Uov = t; e.SetUiActive(!0), e.PlayStartAsync()))) : this.Aov?.SetUiActive(!1)
     }
-    _nv(t)
+    yhv(t)
     {
-        this.$pt && ((t = t.HeadLoopEffect ?? "") === this.lnv ? t && !this.$pt.IsPlayingSequence(t) && this.$pt.PlayLevelSequenceByName(t) : (this.lnv && this.$pt.StopSequenceByKey(this.lnv), (this.lnv = t) && this.$pt.PlayLevelSequenceByName(t)))
+        this.$pt && ((t = t.HeadLoopEffect ?? "") === this.vhv ? t && !this.$pt.IsPlayingSequence(t) && this.$pt.PlayLevelSequenceByName(t) : (this.vhv && this.$pt.StopSequenceByKey(this.vhv), (this.vhv = t) && this.$pt.PlayLevelSequenceByName(t)))
     }
     RefreshDialogueSide()
     {

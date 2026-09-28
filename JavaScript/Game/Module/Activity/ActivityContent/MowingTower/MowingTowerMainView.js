@@ -327,7 +327,7 @@ this.nqe]]
     D5t()
     {
         var e = this.aSn.LevelInfo?.GetInstanceDungeonConfig(this.XLl).FightFormationId;
-        e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
+        e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e);
         i = [];
         for (const h of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== h.GetRoleId() && i.push(h);
         for (const o of e.TrialRole)
@@ -346,7 +346,7 @@ this.nqe]]
         }; s.OnConfirm = this.X4t, e[this.XLl]);
         r = [];
         for (const n of e) 0 !== n && r.push(n);
-        return s.SelectedRoleList = r, ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(this.aSn.LevelInfo?.GetInstanceDungeonConfig(this.XLl).Id), s
+        return s.SelectedRoleList = r, ModelManager_1.ModelManager.BattleTeamModel.Context.SetInstanceDungeonId(this.aSn.LevelInfo?.GetInstanceDungeonConfig(this.XLl).Id), s
     }
     async OnBeforeStartAsync()
     {

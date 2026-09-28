@@ -31,6 +31,10 @@ this.Awe]]
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...t)
     }
+    SetTitleText(e)
+    {
+        this.GetText(1)?.SetText(e)
+    }
     OnBeforeDestroy()
     {
         this.cRo = void 0

@@ -60,7 +60,7 @@ this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (e = (i
     Dw0(t)
     {
         var i;
-        this.Role.IsActorValid() && (i = ModelManager_1.ModelManager.WuWaGoModel.GameData.OriginTransform, WuWaGoUtil_1.WuWaGoUtil.ComputeFaceTowardsRotations(this.Role, t, i, MoveCapability.Kz0, MoveCapability.Qz0); this.Role.SetActorWorldRotation(MoveCapability.Kz0); this.Role.SetRotator(MoveCapability.Qz0))
+        this.Role.IsActorValid() && (i = ModelManager_1.ModelManager.WuWaGoModel.GameData.OriginTransform, WuWaGoUtil_1.WuWaGoUtil.ComputeFaceTowardsRotations(this.Role, t, i, MoveCapability.ZZ0, MoveCapability.eev); this.Role.SetActorWorldRotation(MoveCapability.ZZ0); this.Role.SetRotator(MoveCapability.eev))
     }
     static rd0(t)
     {
@@ -70,15 +70,15 @@ this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (e = (i
     {
         var i;
         e = this.Role.GetWorldLocation();
-        return !!e && (i = this.Role.CharacterMovement; i = this.tZ0(i), (e = Vector_1.Vector.Create(e).Subtraction(t, Vector_1.Vector.Create()).Size()) <= ARRIVE_TOLERANCE || (e = e / i * 1e3; e = Math.max(2 * TICK_INTERVAL_MS, e * SAFE_TIMEOUT_RATIO + SETTLE_DURATION_MS), new MoveTickDriver(this.Role, t, i, e).Run()))
+        return !!e && (i = this.Role.CharacterMovement; i = this.Ttv(i), (e = Vector_1.Vector.Create(e).Subtraction(t, Vector_1.Vector.Create()).Size()) <= ARRIVE_TOLERANCE || (e = e / i * 1e3; e = Math.max(2 * TICK_INTERVAL_MS, e * SAFE_TIMEOUT_RATIO + SETTLE_DURATION_MS), new MoveTickDriver(this.Role, t, i, e).Run()))
     }
-    tZ0(t)
+    Ttv(t)
     {
         var i = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.CharacterMoveSpeed;
         return void 0 !== i && 0 < i ? i : void 0 !== t?.MaxWalkSpeed && 0 < t.MaxWalkSpeed ? t.MaxWalkSpeed : FALLBACK_WALK_SPEED
     }
-}(exports.MoveCapability = MoveCapability).Kz0 = Rotator_1.Rotator.Create();
-MoveCapability.Qz0 = Rotator_1.Rotator.Create();
+}(exports.MoveCapability = MoveCapability).ZZ0 = Rotator_1.Rotator.Create();
+MoveCapability.eev = Rotator_1.Rotator.Create();
 class MoveTickDriver
 {
     constructor(t, i, e, s)
@@ -98,7 +98,7 @@ class MoveTickDriver
         this._d0 = 0;
         this.LDe = void 0;
         this.u7C = void 0;
-        this.SKv = void 0;
+        this.tgy = void 0;
         this.ud0 = !1;
         this.J_ = () =>
         {
@@ -126,7 +126,7 @@ this.BB_.GetActorName()]);
         return this.gd0(4);
         this.LDe = TimerSystem_1.TimerSystem.Forever(this.J_, TICK_INTERVAL_MS, 1, void 0, TIMER_NAME_TICK);
         this.u7C = TimerSystem_1.TimerSystem.Delay(this.md0; this.d7C, void 0, TIMER_NAME_TIMEOUT);
-        this.SKv = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this);
+        this.tgy = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this);
         this.mCa.Promise
     }
     PauseByTimeStop()
@@ -164,7 +164,7 @@ this.BB_.GetActorName()]);
     }
     $ne(t = !0)
     {
-        this.ud0 || (this.ud0 = !0; this.SKv?.(); this.SKv = void 0; this.LDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.LDe); this.u7C?.Valid() && TimerSystem_1.TimerSystem.Remove(this.u7C); this.BB_.IsActorValid() && (this.Cd0(Vector_1.Vector.ZeroVector); this.gd0(1)); this.mCa.SetResult(t))
+        this.ud0 || (this.ud0 = !0; this.tgy?.(); this.tgy = void 0; this.LDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.LDe); this.u7C?.Valid() && TimerSystem_1.TimerSystem.Remove(this.u7C); this.BB_.IsActorValid() && (this.Cd0(Vector_1.Vector.ZeroVector); this.gd0(1)); this.mCa.SetResult(t))
     }
     pd0()
     {

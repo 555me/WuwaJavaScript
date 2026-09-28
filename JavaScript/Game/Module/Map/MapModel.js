@@ -12,6 +12,7 @@ TeleporterById_1 = require("../../../Core/Define/ConfigQuery/TeleporterById");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
+Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
@@ -22,6 +23,7 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 MapDefine_1 = require("./MapDefine");
+MapHelper_1 = require("./MapHelper");
 MapUtil_1 = require("./MapUtil");
 MapLogger_1 = require("./Misc/MapLogger");
 class MapModel extends ModelBase_1.ModelBase
@@ -52,6 +54,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.HonamiScanMarkInfo = new Map;
         this.Wcl = void 0;
         this.Qcl = void 0;
+        this.uYS = new Map;
         this.MapLifeEventListenerTriggerMap = void 0;
         this.Qcc = [];
         this.Tj1 = new Set;
@@ -60,7 +63,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.LastHighLevelAreaInner = void 0;
         this.hAg = void 0;
         this.pI0 = void 0;
-        this.k70 = void 0;
+        this.J70 = void 0;
         this.yW1 = new Map;
         this.SW1 = new TrimLru_1.TrimLru(3)
     }
@@ -94,7 +97,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.rQd = new Map;
         this.hAg = new Map;
         this.pI0 = new Map;
-        this.k70 = new Map;
+        this.J70 = new Map;
         this.InitTeleportMarkQueryCache(), !0
     }
     OnChangeMode()
@@ -115,6 +118,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.PDi.clear();
         this.Wcl.clear();
         this.Qcl.clear();
+        this.uYS.clear();
         this.of1.clear();
         this.rQd.clear();
         this.EDi = void 0;
@@ -127,7 +131,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.CacheEnrichmentAreaWorldMapCircle = void 0;
         this.CacheEnrichmentAreaEntityId = 0;
         this.hAg = void 0;
-        this.pI0 = void 0, !(this.k70 = void 0)
+        this.pI0 = void 0, !(this.J70 = void 0)
     }
     GetUnlockedTeleportMap()
     {
@@ -491,7 +495,7 @@ class MapModel extends ModelBase_1.ModelBase
     CheckTeleportUnlocked(e)
     {
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        return t && 0 !== t.InstanceDungeonId ? this.IsInstanceTeleportUnlock(e) : this.LDi.get(e)
+        return 1 === t?.MarkFuncType ? this.GetMarkExtraShowState(e).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowNormal : t && 0 !== t.InstanceDungeonId ? this.IsInstanceTeleportUnlock(e) : this.LDi.get(e)
     }
     IsTeleportLocked(e)
     {
@@ -500,7 +504,7 @@ class MapModel extends ModelBase_1.ModelBase
     IsInstanceTeleportUnlock(e)
     {
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        return !(!t || 0 === t.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (t = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(148)?.StateTagId)
+        return !(!t || 0 === t.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (t = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(150)?.StateTagId)
     }
     GetAllUnlockedFogs()
     {
@@ -771,6 +775,68 @@ class MapModel extends ModelBase_1.ModelBase
         this.Wcl.clear();
         for (const t of e) this.UpdateBoxSlotInfo(t)
     }
+    static cYS(e, t, r)
+    {
+        return e + `_${t}_` + r
+    }
+    FullUpdateTreasureChestCount(e)
+    {
+        this.uYS.clear();
+        for (const t of e) this.uYS.set(MapModel.cYS(t.s6n, t.CVn, t.KtS), t);
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTreasureChestCountChanged, void 0)
+    }
+    IncrementTreasureChestCount(e, t, r)
+    {
+        const i = new Set;
+        for (const n of t) i.add(MapModel.cYS(Protocol_1.Aki.Protocol.XtS.Proto_Instance, n, e));
+        for (const o of r) i.add(MapModel.cYS(Protocol_1.Aki.Protocol.XtS.Suc, o, e));
+        for (const s of i)
+        {
+            var a = this.uYS.get(s);
+            a && a.QtS++
+        }
+        t = this.GetCurTreasureChestCountList().some(e => i.has(MapModel.cYS(e.s6n, e.CVn, e.KtS)));
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTreasureChestCountChanged, t ? e : void 0)
+    }
+    GetTreasureChestCount(e, t, r)
+    {
+        return this.uYS.get(MapModel.cYS(e, t, r))
+    }
+    GetTreasureChestCountList(e, t)
+    {
+        var r = [];
+        for (const a of MapDefine_1.treasureChestStatTypeDisplayOrder)
+        {
+            var i = this.GetTreasureChestCount(e, t, a);
+            i && r.push(i)
+        }
+        return r
+    }
+    GetCurTreasureChestCountList()
+    {
+        const t = this.dYS();
+        return t ? this.GetTreasureChestCountList(t.TargetType, t.TargetId).filter(e => t.StatTypes.includes(e.KtS)) : []
+    }
+    dYS()
+    {
+        if (ModelManager_1.ModelManager.WorldMapModel.IsPlayerInInstanceDungeon()) return (e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon) && 0 !== e.Id && 0 !== e.TreasureChestStatTypes.length ?
+        {
+            TargetType: Protocol_1.Aki.Protocol.XtS.Proto_Instance,
+            TargetId: e.Id,
+            StatTypes: e.TreasureChestStatTypes
+        } : void 0;
+        var e = ModelManager_1.ModelManager.AreaModel.AreaInfo;
+        if (e)
+            for (const r of ModelManager_1.ModelManager.AreaModel.GetAllAreaIdInheritable(e))
+            {
+                var t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r)?.TreasureChestStatTypes ?? [];
+                if (0 < t.length) return {
+                    TargetType: Protocol_1.Aki.Protocol.XtS.Suc,
+                    TargetId: r,
+                    StatTypes: t
+                }
+            }
+    }
     GetBoxSlotInfoByMarkId(e)
     {
         for (var [, t] of this.Wcl)
@@ -844,6 +910,34 @@ class MapModel extends ModelBase_1.ModelBase
     {
         t = this.GetMark(t, e);
         return void 0 === t ? ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e)?.MapId ?? MapDefine_1.BIG_WORLD_MAP_ID : t.MapId ?? MapDefine_1.BIG_WORLD_MAP_ID
+    }
+    GetMarkAreaId(e, t)
+    {
+        var r;
+        t = this.GetMark(t, e);
+        return t ? 0 !== (r = t.AreaId ?? 0) ? r : MapModel.GetEntityConfigAreaId(t.MapId ?? 0, t.EntityConfigId ?? 0) ?? 0 : (r = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e)) ? MapModel.GetEntityConfigAreaId(r.MapId, r.EntityConfigId) ?? 0 : 0
+    }
+    ResolveWorldMapMarkAreaId(e, t, r)
+    {
+        if (0 !== t) return t;
+        if (e !== MapDefine_1.BOX_MAP_ID) return 0;
+        let i = void 0;
+        return r instanceof Vector_1.Vector ? i = r : r instanceof Vector2D_1.Vector2D && (i = Vector_1.Vector.Create(r.X, r.Y, 0)), i && (t = MapUtil_1.MapUtil.GetTilePosition(i), (r = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(t.X + "_" + t.Y, e, 1))?.MapTilePath) ? r.TileLoadFilterByArea?.[0] ?? 0 : 0
+    }
+    GetWorldMapMarkAreaId(e, t)
+    {
+        var r = this.GetMarkAreaId(e, t);
+        if (0 !== r) return r;
+        r = this.GetMarkMapConfigId(e, t);
+        if (r !== MapDefine_1.BOX_MAP_ID) return 0;
+        var t = this.GetMark(t, e);
+        let i = t?.TrackTarget;
+        return t || 0 === (t = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e))?.EntityConfigId && t.MarkVector && (e = t.MarkVector; i = Vector_1.Vector.Create(e.X, e.Y, e.Z));
+        this.ResolveWorldMapMarkAreaId(r, 0, i)
+    }
+    static GetEntityConfigAreaId(e, t)
+    {
+        return ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(e, t)?.AreaId
     }
     GetMarkMapGravity(e, t)
     {
@@ -960,6 +1054,7 @@ class MapModel extends ModelBase_1.ModelBase
         return this.MW1(a, e, t; e =>
         {
             if (a === e.MarkId) return !1;
+            if (MapHelper_1.MapHelper.IsRecallContextMismatched(e.MarkId)) return !1;
             var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId);
             if (!(n === e.InstanceDungeonId)) return !1;
             var r = ModelManager_1.ModelManager.MapModel.IsTeleportLocked(e.MarkId);
@@ -1002,23 +1097,23 @@ class MapModel extends ModelBase_1.ModelBase
                 n = CommonParamById_1.configCommonParamById.GetIntConfig("QuickTransferRange") * MapDefine_1.UNIT;
                 s = MapUtil_1.MapUtil.GetQueryNearestIndexSet(M, n);
                 const h = n * n;
-                for (const l of s) this.yW1.get(l)?.forEach(e =>
+                for (const _ of s) this.yW1.get(_)?.forEach(e =>
                 {
                     var t = Vector_1.Vector.DistSquared(e.WorldPosition, M);
                     t <= h && r.push([e, t])
                 });
                 this.SW1.Put(e, r);
                 n = ConfigManager_1.ConfigManager.MapConfig.GetConfigMarkMap().get(e);
-                const d = n ? MapModel._90(n.MultiMapFloorId, n.ConnetMultiMapFloorId) : 0;
+                const d = n ? MapModel.T90(n.MultiMapFloorId, n.ConnetMultiMapFloorId) : 0;
                 f = 0 !== d;
                 s = CommonParamById_1.configCommonParamById.GetIntConfig("SameLayerQuickTransferRange") * MapDefine_1.UNIT;
-                const g = s * s;
+                const l = s * s;
                 r.sort((e, t) =>
                 {
                     if (f)
                     {
-                        var r = e[1] <= g && MapModel._90(e[0].MultiMapId, e[0].ConnectMultiMapIds) === d ? 0 : 1;
-                        i = t[1] <= g && MapModel._90(t[0].MultiMapId, t[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        var r = e[1] <= l && MapModel.T90(e[0].MultiMapId, e[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        i = t[1] <= l && MapModel.T90(t[0].MultiMapId, t[0].ConnectMultiMapIds) === d ? 0 : 1;
                         if (r != i) return r - i
                     }
                     return e[1] - t[1]
@@ -1043,7 +1138,7 @@ class MapModel extends ModelBase_1.ModelBase
             FailedReason: 0
         }
     }
-    static _90(e, t)
+    static T90(e, t)
     {
         return 0 === e && 0 < t.length ? t[0] : e
     }
@@ -1115,20 +1210,20 @@ class MapModel extends ModelBase_1.ModelBase
     }
     SetExtraUiTileRange(e, t)
     {
-        this.k70?.set(e, t)
+        this.J70?.set(e, t)
     }
     ClearExtraUiTileRange(e)
     {
-        this.k70?.delete(e)
+        this.J70?.delete(e)
     }
     HasExtraUiTileRange(e)
     {
-        return this.k70?.has(e) ?? !1
+        return this.J70?.has(e) ?? !1
     }
     IsInExtraUiTileRange(e, t)
     {
         var r;
-        e = this.k70?.get(e);
+        e = this.J70?.get(e);
         return !e || (r = Math.ceil(t.X / MapDefine_1.DETAIL_TILE_REALSIZE); t = Math.ceil(t.Y / MapDefine_1.DETAIL_TILE_REALSIZE), r >= e.MinX && r <= e.MaxX && t >= e.MinY && t <= e.MaxY)
     }
 }

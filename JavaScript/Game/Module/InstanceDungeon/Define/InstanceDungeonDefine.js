@@ -5,5 +5,5 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.trialRoleSkipCheckInstanceType = exports.DUNGEON_ARCHIVE_HELP_ID = void 0;
 exports.DUNGEON_ARCHIVE_HELP_ID = 242;
-exports.trialRoleSkipCheckInstanceType = [53, 45];
+exports.trialRoleSkipCheckInstanceType = [53, 45, 58];
 //# sourceMappingURL=InstanceDungeonDefine.js.map

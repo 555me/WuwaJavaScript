@@ -30,9 +30,9 @@ class MotorcycleSpeedColorMachine
             for (let t = 0; t < COLOR_NUM; t++) this.Ist[t] = 0
         }
         this.AZf = !0;
-        this.Ndv()
+        this.Vpv()
     }
-    Ndv()
+    Vpv()
     {
         this.lRe.R = this.wZf[0] / 255;
         this.lRe.G = this.wZf[1] / 255;
@@ -66,7 +66,7 @@ class MotorcycleSpeedColorMachine
             var h = this.Ist[t];
             0 === h ? i += 1 : (this.wZf[t] += h * s, 0 < h ? this.wZf[t] >= this.PZf[t] && (this.wZf[t] = this.PZf[t]; this.Ist[t] = 0, i += 1) : this.wZf[t] <= this.PZf[t] && (this.wZf[t] = this.PZf[t]; this.Ist[t] = 0, i += 1))
         }
-        return this.Ndv();
+        return this.Vpv();
         i === COLOR_NUM && (this.AZf = !0), !0
     }
     GetColor()

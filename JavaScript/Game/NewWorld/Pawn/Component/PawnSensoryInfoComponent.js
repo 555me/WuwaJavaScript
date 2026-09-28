@@ -124,6 +124,6 @@ LogicRangeInfo:
         this.Nhn && (t += cpp_1.FKuroPerceptionInterface.GetPlayerPerceptionDebugString(this.Nhn.EventToken)), t
     }
 };
-PawnSensoryInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], PawnSensoryInfoComponent);
+PawnSensoryInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], PawnSensoryInfoComponent);
 exports.PawnSensoryInfoComponent = PawnSensoryInfoComponent;
 //# sourceMappingURL=PawnSensoryInfoComponent.js.map

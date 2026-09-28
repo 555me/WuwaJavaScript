@@ -26,8 +26,8 @@ class QuestMultiLineTimeLinePanel extends UiPanelBase_1.UiPanelBase
         this.aS0 = void 0;
         this.hS0 = void 0;
         this.$pt = void 0;
-        this.Xtv = 0;
-        this.Ytv = 0;
+        this.Dov = 0;
+        this.xov = 0;
         this.qLn = () =>
         {
             var i = this.Iwp - 1;
@@ -69,9 +69,9 @@ this.GLn]]
         this.hS0?.SetUIActive(!1);
         this.xqe.BindScrollValueChange(this.Ga_);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        var i = this.ztv();
-        i = (i && (this.Xtv = i.GetWidth()); this.GetRootItem());
-        i && (this.Ytv = i.GetWidth())
+        var i = this.Bov();
+        i = (i && (this.Dov = i.GetWidth()); this.GetRootItem());
+        i && (this.xov = i.GetWidth())
     }
     OnBeforeDestroy()
     {
@@ -82,20 +82,20 @@ this.GLn]]
     {
         this.Lbp = i;
         this.Mwp = QuestMultiLineUtils_1.QuestMultiLineUtils.GetUnlockTimePointData(this.Lbp), await this.xqe?.RefreshByDataAsync(this.Mwp);
-        this.Jtv();
+        this.kov();
         this.RefreshLeftRightBtnState();
         this.lS0()
     }
-    Jtv()
+    kov()
     {
-        var i = this.ztv();
+        var i = this.Bov();
         t = this.GetHorizontalLayout(1);
         e = this.GetRootItem();
         s = this.Mwp;
         h = this.xqe?.GetItemByIndex(0);
-        i && t && e && s && h && !(this.Xtv <= 0) && 0 !== (s = s.length) && ((s = s * h.GetWidth() + (s - 1) * t.GetSpacing() + (h = t.GetPadding()).Left + h.Right) <= this.Xtv ? (t = this.Xtv - s; i.SetWidth(s); e.SetWidth(this.Ytv - t)) : (i.SetWidth(this.Xtv); e.SetWidth(this.Ytv)))
+        i && t && e && s && h && !(this.Dov <= 0) && 0 !== (s = s.length) && ((s = s * h.GetWidth() + (s - 1) * t.GetSpacing() + (h = t.GetPadding()).Left + h.Right) <= this.Dov ? (t = this.Dov - s; i.SetWidth(s); e.SetWidth(this.xov - t)) : (i.SetWidth(this.Dov); e.SetWidth(this.xov)))
     }
-    ztv()
+    Bov()
     {
         return this.GetScrollViewWithScrollbar(0)?.GetOwner()?.K2_GetRootComponent()
     }

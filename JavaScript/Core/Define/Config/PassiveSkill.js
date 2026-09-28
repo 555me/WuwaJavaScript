@@ -72,6 +72,10 @@ class PassiveSkill
     {
         return this.instigatortype()
     }
+    get ActionBaseProbability()
+    {
+        return this.actionbaseprobability()
+    }
     get SkillAction()
     {
         return this.skillaction()
@@ -209,9 +213,14 @@ class PassiveSkill
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    actionbaseprobability()
+    {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : -1
+    }
     skillaction(t)
     {
-        var i = this.J7.__offset(this.z7, 34);
+        var i = this.J7.__offset(this.z7, 36);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -221,35 +230,35 @@ class PassiveSkill
     }
     skillactionparams(t, i)
     {
-        var s = this.J7.__offset(this.z7, 36);
+        var s = this.J7.__offset(this.z7, 38);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     skillactionparamsLength()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     actionscriptparams(t)
-    {
-        var i = this.J7.__offset(this.z7, 38);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
-    }
-    skillactionscript(t)
     {
         var i = this.J7.__offset(this.z7, 40);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    skillactionscript(t)
+    {
+        var i = this.J7.__offset(this.z7, 42);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     actionexecuteflag()
     {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     cdtype(t)
     {
-        var i = this.J7.__offset(this.z7, 44);
+        var i = this.J7.__offset(this.z7, 46);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

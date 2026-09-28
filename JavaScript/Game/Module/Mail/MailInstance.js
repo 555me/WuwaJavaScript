@@ -39,8 +39,8 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase
         this.Syi = 0;
         this.yyi = "";
         this.Iyi = 0;
-        this.Pzv = 0;
-        this.Azv = 0;
+        this.tvy = 0;
+        this.ivy = 0;
         this.Tyi = "";
         this.Lyi = "";
         this.Dyi = "";
@@ -86,11 +86,11 @@ this.Id], ["scanned", t])
     }
     SetShowSubContentJumpParam(t)
     {
-        this.Pzv = t
+        this.tvy = t
     }
     SetShowSubContentJumpParam2(t)
     {
-        this.Azv = t
+        this.ivy = t
     }
     SetQuestionActiveId(t)
     {
@@ -154,8 +154,8 @@ this.Id], ["scanned", t])
         this.yyi = "FFFFFFFF";
         this.Syi = 0;
         this.Iyi = 0;
-        this.Pzv = 0;
-        this.Azv = 0;
+        this.tvy = 0;
+        this.ivy = 0;
         this.Dyi = "";
         this.Ryi = !1;
         this.Tyi = "";
@@ -239,11 +239,11 @@ ${t.GetServerId()?.toString()}&parmsign=${e}&langv=` + i
     }
     GetSubContentJumpParam()
     {
-        return this.Pzv
+        return this.tvy
     }
     GetSubContentJumpParam2()
     {
-        return this.Azv
+        return this.ivy
     }
     GetSender()
     {

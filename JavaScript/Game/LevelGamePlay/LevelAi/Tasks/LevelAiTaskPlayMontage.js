@@ -32,7 +32,7 @@ class LevelAiTaskPlayMontage extends LevelAiTask_1.LevelAiTask
         let a = !1;
         return this.ZV_ = s.VolatileMontagePlayByLoad(3, i, r; s =>
         {
-            s && t.FaceExpressionId && (e?.GetComponent(204))?.ExpressionController?.ChangeFaceForExpression(s, t.FaceExpressionId)
+            s && t.FaceExpressionId && (e?.GetComponent(207))?.ExpressionController?.ChangeFaceForExpression(s, t.FaceExpressionId)
         }; s =>
         {
             a ? this.FinishLatentTask(0) : a = !0

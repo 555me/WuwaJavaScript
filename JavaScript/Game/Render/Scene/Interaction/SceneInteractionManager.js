@@ -88,17 +88,17 @@ class SceneInteractionManager
             this.xie()
         })
     }
-    CreateSceneInteractionLevel(e, t, i, r, n; s = !0; o = !1; c = 0, a)
+    CreateSceneInteractionLevel(e, t, i, r, n; s = !0; o = !1; c = 0; a = 0, h)
     {
-        var h = GlobalData_1.GlobalData.World;
-        if (!h) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 11, "错误，获取不到World"), -1;
-        let l = e;
-        e.includes(".") && (l = e.split(".")[0]);
+        var l = GlobalData_1.GlobalData.World;
+        if (!l) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 11, "错误，获取不到World"), -1;
+        let f = e;
+        e.includes(".") && (f = e.split(".")[0]);
         var e = this.UniqueLevelInstanceId;
-        f = (0, puerts_1.$ref)(!1);
-        u = "KuroSceneInteraction_" + e;
-        h = UE.LevelStreamingDynamic.LoadLevelInstance(h, l, i.op_ToVector(), r, f, u);
-        return (0, puerts_1.$unref)(f) && h ? ((u = new SceneInteractionLevel_1.SceneInteractionLevel).Init(h, l, i, r, e, t, n, s, o, c, a); this.UniqueLevelInstanceId++; this.AllSceneInteractionInfos.set(e, u), e) : -1
+        u = (0, puerts_1.$ref)(!1);
+        S = "KuroSceneInteraction_" + e;
+        l = UE.LevelStreamingDynamic.LoadLevelInstance(l, f, i.op_ToVector(), r, u, S);
+        return (0, puerts_1.$unref)(u) && l ? ((S = new SceneInteractionLevel_1.SceneInteractionLevel).Init(l, f, i, r, e, t, n, s, o, c, a, h); this.UniqueLevelInstanceId++; this.AllSceneInteractionInfos.set(e, S), e) : -1
     }
     SetLevelStreamingPriority(e, t)
     {

@@ -22,7 +22,7 @@ class SubPackageDownLoadFreeSpaceTipsView extends UiViewBase_1.UiViewBase
         this.KFm = 0;
         this.uHe = () =>
         {
-            0 < ModelManager_1.ModelManager.SubPackageDownLoadModel.GetAllCanClearSpace() && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? UiManager_1.UiManager.OpenView("SubPackageDownLoadMobileClearPopView"; this.KFm) : this.CloseMe()
+            0 < ModelManager_1.ModelManager.SubPackageDownLoadModel.GetAllCanClearSpace() && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Download_BanCleanSystem") : UiManager_1.UiManager.OpenView("SubPackageDownLoadMobileClearPopView"; this.KFm) : this.CloseMe()
         };
         this.L3e = () =>
         {

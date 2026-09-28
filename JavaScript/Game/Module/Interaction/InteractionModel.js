@@ -143,7 +143,7 @@ class InteractionModel extends ModelBase_1.ModelBase
                     if (SceneItemCaptureComponent_1.VISION_CAPTURE_WITH_RANGE)
                     {
                         let t = !1;
-                        for (const o of e) o.GetComponent(132)?.GetPawnNameKey() === SceneItemCaptureComponent_1.ABSORB_PAWN_NAME_KEY && (t = !0);
+                        for (const o of e) o.GetComponent(134)?.GetPawnNameKey() === SceneItemCaptureComponent_1.ABSORB_PAWN_NAME_KEY && (t = !0);
                         if (t) continue
                     }
                     var r = n.DirectOptionInstanceIds.length;
@@ -157,8 +157,8 @@ class InteractionModel extends ModelBase_1.ModelBase
                 }
             } return this.x_i = e.length, e.sort((t, e) =>
         {
-            t = t.GetComponent(214);
-            e = e.GetComponent(214);
+            t = t.GetComponent(217);
+            e = e.GetComponent(217);
             t = t.GetInteractController().InteractEntity.Priority;
             return e.GetInteractController().InteractEntity.Priority - t
         }), t
@@ -170,7 +170,7 @@ class InteractionModel extends ModelBase_1.ModelBase
     CanAutoPickUp(t)
     {
         var e;
-        return !!t?.Valid && !t.GetComponent(287)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(214))?.IsPawnInteractive() || !t.GetComponent(132)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
+        return !!t?.Valid && !t.GetComponent(290)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(217))?.IsPawnInteractive() || !t.GetComponent(134)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
     }
     GetOptionInstanceIdByIndex(t)
     {
@@ -312,7 +312,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     {
         if (t)
         {
-            t = t.GetComponent(214);
+            t = t.GetComponent(217);
             if (t) return t.GetInteractController()
         }
     }
@@ -398,7 +398,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     LockInteraction(t, e)
     {
-        t = t?.GetComponent(214);
+        t = t?.GetComponent(217);
         t && t.Valid && t.SetServerLockInteract(e, "Interacting Notify")
     }
     GetInteractEntityIds()
@@ -412,7 +412,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     RecoverInteractFromLock()
     {
         var t;
-        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 214); this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 217); this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     RegisterExternalInteractInfo(t)
     {
@@ -421,12 +421,12 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
         {
             Id: e,
             Info: t
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 105, "[InteractionModel] 注册外部交互信息", ["Id", e], ["Text", t.Text]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), e
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 106, "[InteractionModel] 注册外部交互信息", ["Id", e], ["Text", t.Text]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), e
     }
     UnregisterExternalInteractInfo(e)
     {
         var t = this.Oe0.findIndex(t => t.Id === e);
-        0 <= t && (this.Oe0.splice(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 105, "[InteractionModel] 取消注册外部交互信息", ["Id", e]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView())
+        0 <= t && (this.Oe0.splice(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 106, "[InteractionModel] 取消注册外部交互信息", ["Id", e]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView())
     }
     GetExternalInteractInfos()
     {
@@ -443,7 +443,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     TriggerExternalInteractCallback(t)
     {
         var e = this.GetExternalInteractInfoById(t);
-        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 105, "[InteractionModel] 触发外部交互回调", ["Id", t]), e.Info.Callback())
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 106, "[InteractionModel] 触发外部交互回调", ["Id", t]), e.Info.Callback())
     }
     Ne0()
     {

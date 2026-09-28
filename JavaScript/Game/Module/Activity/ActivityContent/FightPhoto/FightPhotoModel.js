@@ -28,7 +28,7 @@ class FightPhotoModel extends ModelBase_1.ModelBase
         this.lx0 = new Map;
         this._x0 = new Map;
         this.fOd = ["Bip001Head", "Bip001Spine2", "Bip001LFoot", "Bip001RFoot"];
-        this.O0v = {
+        this.eIv = {
             FilterIds: new Set,
             FrameIds: new Set
         }
@@ -206,14 +206,14 @@ class FightPhotoModel extends ModelBase_1.ModelBase
             for (const o of e)
                 if ("CheckPhotographCameraParam" === o.Type)
                     for (const i of o.CameraParam) 0 === i.Type ? r.add(i.TemplateId) : 1 === i.Type && t.add(i.AspectRatioTypeId);
-        this.O0v = {
+        this.eIv = {
             FilterIds: r,
             FrameIds: t
         }
     }
     GetCameraConditionRecommend()
     {
-        return this.O0v
+        return this.eIv
     }
     get IsNewTaskCreated()
     {

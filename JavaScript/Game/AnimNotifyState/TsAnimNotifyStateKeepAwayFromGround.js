@@ -86,7 +86,7 @@ class TsAnimNotifyStateKeepAwayFromGround extends TsAnimNotifyStateBase_1.defaul
     }
     MoveToTarget(t, s, i)
     {
-        var e = i.Entity.GetComponent(193);
+        var e = i.Entity.GetComponent(196);
         r = this.TsMaxHeight <= 0 ? this.TsMinHeight : this.TsMaxHeight;
         e = e.GetHeightAboveGround(r);
         if (e < this.TsMinHeight)

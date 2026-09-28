@@ -13,28 +13,33 @@ class LevelEventStopRailSlide extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, l)
     {
+        var o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
+        a = o?.GetComponent(0)?.GetPbDataId() ?? 0;
         if (e)
         {
             var r = e.EndTarget;
             switch (r.Type)
             {
                 case "Player":
-                    var o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-                    if (!o) return;
-                    o.GetComponent(40)?.SetExitSplineRailSlide("LevelEventStopRailSlide");
+                    if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 执行失败，玩家实体不存在", ["PbDataId", a]));
+                    var t = o.GetComponent(40);
+                    if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 执行失败，玩家缺少滑轨组件", ["PbDataId", a]));
+                    t.ForceExitSplineRailSlide("LevelEventStopRailSlide");
                     break;
                 case "AiFollower":
-                    var o = r.AiEntityId;
-                    a = (ControllerHolder_1.ControllerHolder.CharacterRailSlideController.RemoveActiveFollower(o), ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o));
-                    a = a?.Entity;
-                    if (!a?.Valid) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 43, "LevelEventStopRailSlide AiFollower实体已销毁或不存在，忽略停止操作", ["AiEntityId", o]));
-                    a.GetComponent(40)?.SetExitSplineRailSlide("LevelEventStopRailSlide");
+                    var t = r.AiEntityId;
+                    i = (ControllerHolder_1.ControllerHolder.CharacterRailSlideController.RemoveActiveFollower(t), ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t));
+                    i = i?.Entity;
+                    if (!i?.Valid) return;
+                    i = i.GetComponent(40);
+                    if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 执行失败，AiFollower缺少滑轨组件", ["PbDataId", t]));
+                    i.ForceExitSplineRailSlide("LevelEventStopRailSlide");
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 未知的EndTarget类型")
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 未知的EndTarget类型", ["PbDataId", 0])
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 参数配置错误")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 参数配置错误", ["PbDataId", a])
     }
 }
 exports.LevelEventStopRailSlide = LevelEventStopRailSlide;

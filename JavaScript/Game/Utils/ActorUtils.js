@@ -18,7 +18,7 @@ class ActorUtils
         var t = e.蓝图?.ToAssetPathName();
         if (t && t.length && "None" !== t)
         {
-            t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(e.蓝图.ToAssetPathName(), UE.Class);
+            t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.Class);
             if (t?.IsValid())
             {
                 let e = void 0;

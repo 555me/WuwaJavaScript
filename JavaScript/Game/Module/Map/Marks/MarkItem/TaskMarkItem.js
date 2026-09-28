@@ -98,7 +98,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
         i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
         if (i)
         {
-            let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.TreeConfigId : 0;
+            let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? this.TreeConfigId : 0;
             0 === t && (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId); t = e?.RelatedQuestId ?? 0);
             e = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
             e = e ? i.MarkPic : i.MarkAcceptablePic;
@@ -146,7 +146,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     GetTitleText()
     {
         var t = ModelManager_1.ModelManager.QuestNewModel;
-        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest)
+        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall)
         {
             var e = t.GetQuestName(this.TreeConfigId);
             if (!StringUtils_1.StringUtils.IsEmpty(e)) return e
@@ -158,7 +158,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
             e = t.GetQuestConfig(e?.RelatedQuestId ?? 0);
             if (e?.TidName) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.TidName) ?? void 0
         }
-        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return t.GetQuestNameFromConfig(this.TreeConfigId)
+        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) return t.GetQuestNameFromConfig(this.TreeConfigId)
     }
     lRi(t)
     {
@@ -183,14 +183,23 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     CheckCanShowView()
     {
-        return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst ? 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.InstanceDungeonId)?.DungeonMapTrackSwitch : 1 === this.MapType) : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked)
+        return !this.QvM() && (this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst ? 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.InstanceDungeonId)?.DungeonMapTrackSwitch : 1 === this.MapType) : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked))
+    }
+    IsTempMapMarkShow()
+    {
+        return !this.QvM() && super.IsTempMapMarkShow()
     }
     IsTracking()
     {
+        if (this.QvM()) return !1;
         var t = this.TreeConfigId;
         e = this.NodeId;
         let i = !1;
         return i = 0 !== e && 2 === this.MapType ? 0 !== (e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId ?? 0))?.RelatedQuestId ?? 0) ? ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) : ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(t) : ModelManager_1.ModelManager.TrackModel.IsTracking(this.TrackSource; this.MarkId)
+    }
+    QvM()
+    {
+        return this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()
     }
     hRi(t)
     {
@@ -200,7 +209,7 @@ this.TreeConfigId]))
     }
     IsBtTypeQuest()
     {
-        return this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest
+        return this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall
     }
     GetInteractiveFlag()
     {

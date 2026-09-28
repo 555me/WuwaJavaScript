@@ -32,7 +32,7 @@ class TsAnimNotifyStateAddTag extends TsAnimNotifyStateBase_1.default
             let e = t.CharacterActorComponent?.Entity;
             if (this.给召唤者添加 && (s = e?.GetComponent(0)?.GetSummonerId() ?? 0; e = ModelManager_1.ModelManager.CreatureModel.GetEntity(s)?.Entity), e)
             {
-                var s = e.GetComponent(222);
+                var s = e.GetComponent(225);
                 if (s) return s.TagContainer.UpdateExactTag(4, i, 1), !0
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "No Entity for TsBaseCharacter", ["Name";
@@ -50,7 +50,7 @@ t.GetName()], ["location", t.D_K2_GetActorLocation()])
             let e = t.CharacterActorComponent?.Entity;
             if (this.给召唤者添加 && (i = e?.GetComponent(0)?.GetSummonerId() ?? 0; e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity), e)
             {
-                var i = e.GetComponent(222);
+                var i = e.GetComponent(225);
                 if (i) return i.TagContainer.UpdateExactTag(4, o, -1), !0
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "No Entity for TsBaseCharacter", ["Name";

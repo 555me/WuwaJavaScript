@@ -14,7 +14,7 @@ class PanoramicInputLayer extends InputLayer_1.InputLayer
     {}
     GetLayerType()
     {
-        return 11
+        return 12
     }
     HandleRelease(e, n)
     {

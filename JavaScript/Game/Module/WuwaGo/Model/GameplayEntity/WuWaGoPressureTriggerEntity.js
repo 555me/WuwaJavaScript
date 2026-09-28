@@ -35,7 +35,7 @@ class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamep
         this.wf = !1;
         this.Yp0 = (t, e, s) =>
         {
-            this.u30(s)
+            this.d30(s)
         };
         this.EnterActionList = i.EnterActionList ?? [];
         this.ExitActionList = i.ExitActionList ?? []
@@ -76,9 +76,9 @@ class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamep
     }
     OnAfterStandGridChanged(t, e)
     {
-        e && (e.AddOccupiedUnitChangedListener(this.Yp0); this.u30(e.OccupiedUnitId))
+        e && (e.AddOccupiedUnitChangedListener(this.Yp0); this.d30(e.OccupiedUnitId))
     }
-    u30(t)
+    d30(t)
     {
         this.yv0 !== t && (this.MarkRollbackDirty(); this.yv0 = t; this.wf = !0)
     }

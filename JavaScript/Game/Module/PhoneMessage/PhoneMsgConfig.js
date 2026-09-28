@@ -6,6 +6,8 @@ Object.defineProperty(exports, "__esModule",
 exports.PhoneMsgConfig = void 0;
 const ChatBgAll_1 = require("../../../Core/Define/ConfigQuery/ChatBgAll");
 ChatBgById_1 = require("../../../Core/Define/ConfigQuery/ChatBgById");
+ChatCharmAll_1 = require("../../../Core/Define/ConfigQuery/ChatCharmAll");
+ChatCharmById_1 = require("../../../Core/Define/ConfigQuery/ChatCharmById");
 ChatDialogAll_1 = require("../../../Core/Define/ConfigQuery/ChatDialogAll");
 ChatDialogById_1 = require("../../../Core/Define/ConfigQuery/ChatDialogById");
 ChatFilterTypeAll_1 = require("../../../Core/Define/ConfigQuery/ChatFilterTypeAll");
@@ -13,15 +15,34 @@ ChatFilterTypeById_1 = require("../../../Core/Define/ConfigQuery/ChatFilterTypeB
 ChatPartnerById_1 = require("../../../Core/Define/ConfigQuery/ChatPartnerById");
 ChatPartnerFilterAll_1 = require("../../../Core/Define/ConfigQuery/ChatPartnerFilterAll");
 ChatPartnerFilterById_1 = require("../../../Core/Define/ConfigQuery/ChatPartnerFilterById");
+ChatThemeAll_1 = require("../../../Core/Define/ConfigQuery/ChatThemeAll");
+ChatThemeById_1 = require("../../../Core/Define/ConfigQuery/ChatThemeById");
 PhoneInputTimeById_1 = require("../../../Core/Define/ConfigQuery/PhoneInputTimeById");
 ShortMessageByAll_1 = require("../../../Core/Define/ConfigQuery/ShortMessageByAll");
 ShortMessageById_1 = require("../../../Core/Define/ConfigQuery/ShortMessageById");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class PhoneMsgConfig extends ConfigBase_1.ConfigBase
 {
+    constructor()
+    {
+        super(...arguments);
+        this.xsS = void 0
+    }
     GetPhoneMsgConfig(e)
     {
         return ShortMessageById_1.configShortMessageById.GetConfig(e)
+    }
+    GetShortMessageByQuestId(e)
+    {
+        if (!(e <= 0))
+        {
+            if (!this.xsS)
+            {
+                this.xsS = new Map;
+                for (const r of ShortMessageByAll_1.configShortMessageByAll.GetConfigList() ?? []) 0 < r.QuestId && !this.xsS.has(r.QuestId) && this.xsS.set(r.QuestId, r)
+            }
+            return this.xsS.get(e)
+        }
     }
     GetChatPartnerConfig(e)
     {
@@ -43,15 +64,31 @@ class PhoneMsgConfig extends ConfigBase_1.ConfigBase
     {
         return ChatDialogAll_1.configChatDialogAll.GetConfigList()
     }
+    GetChatThemeConfig(e)
+    {
+        return ChatThemeById_1.configChatThemeById.GetConfig(e)
+    }
+    GetAllChatThemeConfigList()
+    {
+        return ChatThemeAll_1.configChatThemeAll.GetConfigList()
+    }
+    GetChatCharmConfig(e)
+    {
+        return ChatCharmById_1.configChatCharmById.GetConfig(e)
+    }
+    GetAllChatCharmConfigList()
+    {
+        return ChatCharmAll_1.configChatCharmAll.GetConfigList()
+    }
     GetShortMessageConfigByPlayFlow(e)
     {
         var r = e.FlowListName;
         t = e.FlowId;
         i = e.StateId;
-        for (const C of ShortMessageByAll_1.configShortMessageByAll.GetConfigList())
+        for (const a of ShortMessageByAll_1.configShortMessageByAll.GetConfigList())
         {
-            var n = C.FlowParam;
-            if (3 === n.length && (n[0] === r && parseInt(n[1]) === t && parseInt(n[2]) === i)) return C
+            var C = a.FlowParam;
+            if (3 === C.length && (C[0] === r && parseInt(C[1]) === t && parseInt(C[2]) === i)) return a
         }
     }
     GetPhoneInputTimeConfig(e)

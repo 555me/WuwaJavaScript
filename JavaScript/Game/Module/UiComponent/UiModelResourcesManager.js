@@ -58,9 +58,9 @@ class UiModelResourcesManager
         var o = [];
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         r = ModelUtil_1.ModelUtil.GetModelConfig(e.UiMeshId);
-        a = (o.push(r.网格体.ToAssetPathName()), o.push(e.UiScenePerformanceABP), r.子网格体);
+        a = (o.push(r.网格体.ToAssetPathName()), o.push(e.UiScenePerformanceABP), r.UI用子网格体);
         if (a)
-            for (let e = 0; e < a.Num(); e++) o.push(a.Get(e).ToAssetPathName());
+            for (let e = 0; e < a.Num(); e++) o.push(a.Get(e).SkeletalMesh.ToAssetPathName());
         return o
     }
     static GetWeaponResourcesPath(e)

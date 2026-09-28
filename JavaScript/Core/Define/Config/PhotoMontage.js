@@ -28,6 +28,10 @@ class PhotoMontage
     {
         return this.sort()
     }
+    get Morph()
+    {
+        return this.morph()
+    }
     get MainAnimInstanceType()
     {
         return this.mainaniminstancetype()
@@ -89,46 +93,51 @@ class PhotoMontage
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mainaniminstancetype()
+    morph()
     {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    mainaniminstancetype()
+    {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     name(t)
     {
-        var i = this.J7.__offset(this.z7, 14);
+        var i = this.J7.__offset(this.z7, 16);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     isloop()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     montagepath(t)
     {
-        var i = this.J7.__offset(this.z7, 18);
+        var i = this.J7.__offset(this.z7, 20);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     icontype()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     motiontype()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     unlockconditiongroup()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     conditiontipsid(t)
     {
-        var i = this.J7.__offset(this.z7, 26);
+        var i = this.J7.__offset(this.z7, 28);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

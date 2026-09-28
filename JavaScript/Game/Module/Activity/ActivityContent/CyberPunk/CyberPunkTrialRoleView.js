@@ -69,9 +69,9 @@ class CyberPunkTrialRolePanel extends UiPanelBase_1.UiPanelBase
         this.kHp = () =>
         {
             var e;
-            RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt) && ((e = new Protocol_1.Aki.Protocol.xus).Q6n = this.PWt, Net_1.Net.Call(18216, e; e =>
+            RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt) && ((e = new Protocol_1.Aki.Protocol.xus).Q6n = this.PWt, Net_1.Net.Call(28460, e; e =>
             {
-                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20930) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0)) && (e.SetRewardStateByRoleId(this.PWt, 2); this._Oe(); this.KGt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged; this.PWt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ka0)))
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23104) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0)) && (e.SetRewardStateByRoleId(this.PWt, 2); this._Oe(); this.KGt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged; this.PWt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ka0)))
             }))
         };
         this.qHp = () =>
@@ -192,7 +192,7 @@ this.OHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
         this.lqe.SetHomeBtnShowState(!0);
         this.Fq();
         this.Og();
-        this.gO0()
+        this.XF0()
     }
     OnAddEventListener()
     {
@@ -234,7 +234,7 @@ this.OHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
         var e, t, i;
         this.CNe && ([e, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.CNe); i = this.GetText(3)) && (i.SetUIActive(e), e) && i.SetText(t)
     }
-    gO0()
+    XF0()
     {
         var e = this.GetSpine(4);
         e = (e?.IsValid() && e.SetAnimation(0, "idle", !0); this.GetSpine(5));

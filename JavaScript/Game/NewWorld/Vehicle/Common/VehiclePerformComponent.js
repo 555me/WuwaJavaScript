@@ -69,10 +69,10 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
     OnStart()
     {
         if (!super.OnStart()) return !1;
-        this.ActorComp = this.Entity.GetComponent(252);
-        this.AnimComp = this.Entity.GetComponent(253);
-        this.MoveComp = this.Entity.GetComponent(254);
-        this.TagComp = this.Entity.GetComponent(222);
+        this.ActorComp = this.Entity.GetComponent(255);
+        this.AnimComp = this.Entity.GetComponent(256);
+        this.MoveComp = this.Entity.GetComponent(257);
+        this.TagComp = this.Entity.GetComponent(225);
         this.HasRoleAndCtrlByMe = !1;
         var e = this.ActorComp?.Owner;
         return e?.IsValid() && e.CapsuleComponent.OnComponentHit.Add(this.OnEnterHitCollision), !!this.InitVehicleConfig()
@@ -106,7 +106,7 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
                 break
             } r || this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName; this.Entity.GameBudgetManagedToken, !1);
         e.GetComponent(3)?.IsRoleAndCtrlByMe && this.RemoveVehicleTagListeners();
-        this.Entity.GetComponent(255)?.OnPassengerLeave(e)
+        this.Entity.GetComponent(258)?.OnPassengerLeave(e)
     }
     CheckIfCanLeave()
     {
@@ -212,6 +212,6 @@ this.TmpVector2], ["hitSpeedXy", t], ["hitSpeedZ", i]);
         return !1
     }
 };
-VehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(256)], VehiclePerformComponent);
+VehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehiclePerformComponent);
 exports.VehiclePerformComponent = VehiclePerformComponent;
 //# sourceMappingURL=VehiclePerformComponent.js.map

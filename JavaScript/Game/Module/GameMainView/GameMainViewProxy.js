@@ -211,6 +211,14 @@ this.$Pd()])
         t = e[1];
         i = this.PanelResIdMap.get(i), "-1" === t ? i?.GetGuideUiItemAndUiItemForShowEx(e) : (e = i?.GetGuideUiItem(t)) ? [e, e] : void 0
     }
+    NeedUiCameraBehavior()
+    {
+        return !1
+    }
+    PushCameraHandle(e, t, i)
+    {}
+    PopCameraHandle(e, t, i, s)
+    {}
 }
 exports.GameMainViewProxy = GameMainViewProxy;
 //# sourceMappingURL=GameMainViewProxy.js.map

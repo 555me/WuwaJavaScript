@@ -34,7 +34,7 @@ class RoverlikeLootCardItem extends UiPanelBase_1.UiPanelBase
     {
         var t;
         i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetLootConfig(e.ConfigId);
-        i && (this.SetTextureByPath(i.Icon; this.GetTexture(2)); t = !0 === this.CNe?.IsLootUnlocked(e.ConfigId); this.C4e(t), e.Unlock ? this.PNv(e, i) : this.ANv(e, i))
+        i && (this.SetTextureByPath(i.Icon; this.GetTexture(2)); t = !0 === this.CNe?.IsLootUnlocked(e.ConfigId); this.C4e(t), e.Unlock ? this.WQv(e, i) : this.KQv(e, i))
     }
     ResetView()
     {
@@ -51,35 +51,35 @@ class RoverlikeLootCardItem extends UiPanelBase_1.UiPanelBase
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e ? "RoverRogue_LootUpgradeText" : "RoverRogue_LootUnlockText")
     }
-    PNv(e, t)
+    WQv(e, t)
     {
         this.GetTexture(3)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name);
         var
         {
             Desc: i,
             Params: r
-        } = this._Jv(t, e.LootLv);
-        i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i, ...r); this.GetText(7)?.SetUIActive(!1); this.UNv(e.LootLv, t.MaxLevel), e.LootLv >= t.MaxLevel);
+        } = this.kvy(t, e.LootLv);
+        i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i, ...r); this.GetText(7)?.SetUIActive(!1); this.obv(e.LootLv, t.MaxLevel), e.LootLv >= t.MaxLevel);
         this.GetItem(8)?.SetUIActive(!i);
         this.GetItem(11)?.SetUIActive(i), i || (r = t.RoomPassedRequired[e.LootLv - 1] ?? 0; i = Math.max(0, r - e.LootRoomPassedCounter), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoverRogue_LootUpGradeCondition", i))
     }
-    ANv(e, t)
+    KQv(e, t)
     {
         this.GetTexture(3)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "RoverRogue_LootUnlockDesc");
         var i = t.OutGameUnlockConditionId;
         r = this.GetText(10);
         0 < i && (i = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(i) ?? ""; i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? ""; e = 0 < e.Target ? StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RoverRogueLoot_UnlockProgressShow") ?? "", e.Progress.toString(), e.Target.toString()) : "", r?.SetText("" + i + e));
-        this.UNv(0, t.MaxLevel);
+        this.obv(0, t.MaxLevel);
         this.GetItem(8)?.SetUIActive(!0);
         this.GetItem(11)?.SetUIActive(!1)
     }
-    UNv(t, i)
+    obv(t, i)
     {
         var r = [];
         for (let e = 0; e < i; e++) r.push(e < t);
         this.$be.RefreshByData(r)
     }
-    _Jv(e, t)
+    kvy(e, t)
     {
         var t = Math.max(0, t - 1);
         i = e.LevelDesc;

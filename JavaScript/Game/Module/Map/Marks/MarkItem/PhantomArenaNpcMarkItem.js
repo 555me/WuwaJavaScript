@@ -15,7 +15,7 @@ class PhantomArenaNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     {
         super(e, a, r, t, n, i);
         this.InnerView = void 0;
-        this.EGv = void 0
+        this.$Hv = void 0
     }
     OnInitialize()
     {
@@ -44,14 +44,14 @@ this.MarkId]), "")
     }
     CheckCanShowView()
     {
-        if (void 0 === this.EGv)
+        if (void 0 === this.$Hv)
         {
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(this.MarkId);
             if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId";
 this.MarkId]), !1;
-            this.EGv = e.IsWorldMapShowMark
+            this.$Hv = e.IsWorldMapShowMark
         }
-        return !!ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType; this.MarkType) || this.EGv && super.CheckCanShowView()
+        return !!ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType; this.MarkType) || this.$Hv && super.CheckCanShowView()
     }
 }
 exports.PhantomArenaNpcMarkItem = PhantomArenaNpcMarkItem;

@@ -28,7 +28,7 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
     }
     OnStart()
     {
-        this.inn = this.Entity.GetComponent(213);
+        this.inn = this.Entity.GetComponent(216);
         this.u1t = this.Entity.GetComponent(0);
         var t = this.u1t.GetEntityEnterComponentState();
         if (void 0 !== t) switch (t)
@@ -39,7 +39,7 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
             case Protocol_1.Aki.Protocol.U3s.Proto_Unlockable:
                 this.onn = 1960897308;
                 break;
-            case Protocol_1.Aki.Protocol.U3s.V1v:
+            case Protocol_1.Aki.Protocol.U3s.Cmv:
                 this.onn = 1196894179;
                 break;
             default:
@@ -55,6 +55,6 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
         this.inn.ChangeLocalLevelTag(this.onn, e)
     }
 };
-LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], LockComponent);
+LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], LockComponent);
 exports.LockComponent = LockComponent;
 //# sourceMappingURL=LockComponent.js.map

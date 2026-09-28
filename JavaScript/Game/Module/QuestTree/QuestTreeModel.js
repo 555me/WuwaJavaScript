@@ -18,7 +18,9 @@ class QuestTreeModel extends ModelBase_1.ModelBase
         this.QMd = new Map;
         this.ViewModelMain = QuestTreeMainViewModel_1.QuestTreeMainViewModel.Create();
         this.ViewModelChapter = QuestTreeChapterViewModel_1.QuestTreeChapterViewModel.Create();
-        this.VVd = void 0
+        this.VVd = void 0;
+        this.qsS = new Set;
+        this.FsS = new Set
     }
     OnInit()
     {
@@ -33,7 +35,24 @@ class QuestTreeModel extends ModelBase_1.ModelBase
     {
         for (const e of this.QMd.values()) e.Clear();
         return this.QMd.clear();
+        this.qsS.clear();
+        this.FsS.clear();
         this.ViewModelMain.Clear(), !0
+    }
+    UpdateServerUnlockInfo(e, t)
+    {
+        this.qsS.clear();
+        for (const r of e) this.qsS.add(r);
+        this.FsS.clear();
+        for (const o of t) this.FsS.add(o)
+    }
+    IsNodeUnlockedByServer(e)
+    {
+        return this.FsS.has(e)
+    }
+    IsChapterUnlockedByServer(e)
+    {
+        return this.qsS.has(e)
     }
     GetChapterDataById(e)
     {
@@ -48,16 +67,16 @@ class QuestTreeModel extends ModelBase_1.ModelBase
         var e = [];
         t = this.GetAllChapterData();
         let r = 0;
-        a = t.length - 1;
-        for (; 0 <= a;)
+        o = t.length - 1;
+        for (; 0 <= o;)
         {
-            if (t[a].IsUnlock) break;
-            a--
+            if (t[o].IsUnlock) break;
+            o--
         }
-        for (; r < t.length && r <= a + 1;)
+        for (; r < t.length && r <= o + 1;)
         {
-            var o = t[r];
-            e.push(o), r++
+            var s = t[r];
+            e.push(s), r++
         }
         return e
     }

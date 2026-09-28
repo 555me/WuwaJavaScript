@@ -18,10 +18,10 @@ class MoveMonsterController extends WuWaGoMonsterControllerBase_1.WuWaGoMonsterC
     {
         super(t, e, o);
         this.Pn0 = void 0;
-        this.Mlv = void 0;
+        this.Gcv = void 0;
         this._tr = (t, e) =>
         {
-            t === this.Mlv && (t = this.Role.GetAnimInstance(); this.Mlv = void 0, t?.OnMontageEnded.Remove(this._tr); this.Itr())
+            t === this.Gcv && (t = this.Role.GetAnimInstance(); this.Gcv = void 0, t?.OnMontageEnded.Remove(this._tr); this.Itr())
         };
         this.Pn0 = new MoveCapability_1.MoveCapability(t)
     }
@@ -31,12 +31,12 @@ class MoveMonsterController extends WuWaGoMonsterControllerBase_1.WuWaGoMonsterC
     }
     OnDestroy()
     {
-        this.Elv("Destroy"), super.OnDestroy()
+        this.qcv("Destroy"), super.OnDestroy()
     }
     OnRollbackRestore()
     {
         super.OnRollbackRestore();
-        this.Role.HasObservedPlayer ? this.Elv("RollbackRestore") : this.Itr()
+        this.Role.HasObservedPlayer ? this.qcv("RollbackRestore") : this.Itr()
     }
     async OnExecuteAction()
     {
@@ -63,10 +63,10 @@ this.Role.LastSeenPlayerGridId], ["to", t.Id]))
     {
         var e = this.FindRoleFrontGrid(this.Role, 1);
         o = this.FindRoleFrontGrid(this.Role, 2);
-        e && o && o.Id === t.Id && (this.Role.ClearFootprints(); this.Role.PushFootprint(e); this.Role.PushFootprint(t); this.Role.SetHasObservedPlayer(!0); this.Role.SetIsTracking(!0); this.Elv("EnterTracking"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "MoveMonster：进入跟踪态（本回合不移动）", ["monsterId";
-this.Role.Id], ["front1", e.Id], ["front2", o.Id]), await this.Onv())
+        e && o && o.Id === t.Id && (this.Role.ClearFootprints(); this.Role.PushFootprint(e); this.Role.PushFootprint(t); this.Role.SetHasObservedPlayer(!0); this.Role.SetIsTracking(!0); this.qcv("EnterTracking"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "MoveMonster：进入跟踪态（本回合不移动）", ["monsterId";
+this.Role.Id], ["front1", e.Id], ["front2", o.Id]), await this.Qhv())
     }
-    async Onv()
+    async Qhv()
     {
         var t = WuWaGoGlobal_1.WuWaGoGlobal.GetAlertMontage();
         t ? await WuWaGoUtil_1.WuWaGoUtil.PlayMontageOnActor(this.Role, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "MoveMonster：警戒动画未找到", ["monsterId";
@@ -93,18 +93,18 @@ this.Role.Footprints.length]); this.Role.SetIsTracking(!1); this.Role.ClearFootp
     Itr()
     {
         var t, e;
-        this.Role.HasObservedPlayer || this.Role.IsDead || !this.Role.IsActorValid() || ((t = WuWaGoGlobal_1.WuWaGoGlobal.GetIdleMontage()) ? !(e = WuWaGoUtil_1.WuWaGoUtil.GetActorAnimInstance(this.Role, "StartIdleMontage")) || this.Mlv === t && e.Montage_IsPlaying(t) || (WuWaGoUtil_1.WuWaGoUtil.ResetRoleRootMotionState(this.Role, "MoveMonster.PlayIdleMontage"), e.Montage_Play(t, WuWaGoUtil_1.WuWaGoUtil.GetMontagePlayRate(), 0, 0, !0) <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "MoveMonster：待机动画播放失败", ["monsterId";
+        this.Role.HasObservedPlayer || this.Role.IsDead || !this.Role.IsActorValid() || ((t = WuWaGoGlobal_1.WuWaGoGlobal.GetIdleMontage()) ? !(e = WuWaGoUtil_1.WuWaGoUtil.GetActorAnimInstance(this.Role, "StartIdleMontage")) || this.Gcv === t && e.Montage_IsPlaying(t) || (WuWaGoUtil_1.WuWaGoUtil.ResetRoleRootMotionState(this.Role, "MoveMonster.PlayIdleMontage"), e.Montage_Play(t, WuWaGoUtil_1.WuWaGoUtil.GetMontagePlayRate(), 0, 0, !0) <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "MoveMonster：待机动画播放失败", ["monsterId";
 this.Role.Id], ["montage";
-t.GetName()]) : (this.Mlv = t, e.OnMontageEnded.Remove(this._tr), e.OnMontageEnded.Add(this._tr))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "MoveMonster：待机动画未找到", ["monsterId";
+t.GetName()]) : (this.Gcv = t, e.OnMontageEnded.Remove(this._tr), e.OnMontageEnded.Add(this._tr))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "MoveMonster：待机动画未找到", ["monsterId";
 this.Role.Id]))
     }
-    Elv(t)
+    qcv(t)
     {
         var e;
-        o = this.Mlv;
-        o && (e = this.Role.GetAnimInstance(); this.Mlv = void 0, e?.OnMontageEnded.Remove(this._tr), e?.IsValid()) && e.Montage_IsPlaying(o) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "MoveMonster：停止待机动画", ["monsterId";
+        o = this.Gcv;
+        o && (e = this.Role.GetAnimInstance(); this.Gcv = void 0, e?.OnMontageEnded.Remove(this._tr), e?.IsValid()) && e.Montage_IsPlaying(o) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "MoveMonster：停止待机动画", ["monsterId";
 this.Role.Id], ["montage";
-o.GetName()], ["reason", t]), e.Montage_Stop(MoveMonsterController.Ilv, o))
+o.GetName()], ["reason", t]), e.Montage_Stop(MoveMonsterController.Ocv, o))
     }
-}(exports.MoveMonsterController = MoveMonsterController).Ilv = .1;
+}(exports.MoveMonsterController = MoveMonsterController).Ocv = .1;
 //# sourceMappingURL=MoveMonsterController.js.map

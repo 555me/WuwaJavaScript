@@ -19,65 +19,69 @@ class InputActionMapping
     }
     Initialize()
     {
-        var n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig();
-        if (n)
-            for (const t of n) this.NewActionBinding(t)
+        var t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig();
+        if (t)
+            for (const n of t) this.NewActionBinding(n)
     }
     Clear()
     {
-        for (const n of this.WEe.values()) n.Clear();
+        for (const t of this.WEe.values()) t.Clear();
         this.WEe.clear();
         this.KEe.clear();
         this.QEe.clear()
     }
-    NewActionBinding(n)
+    NewActionBinding(t)
     {
-        var t = n.ActionName;
+        var n = t.ActionName;
         i = new InputActionBinding_1.InputActionBinding;
-        n = (i.Initialize(n); i.GetConfigId());
-        t = (this.WEe.set(t, i); this.KEe.set(n, i); i.GetActionMappingType());
-        let e = this.QEe.get(t);
-        e || (e = new Set; this.QEe.set(t, e)), e.add(i)
+        t = (i.Initialize(t); i.GetConfigId());
+        n = (this.WEe.set(n, i); this.KEe.set(t, i); i.GetActionMappingType());
+        let e = this.QEe.get(n);
+        e || (e = new Set; this.QEe.set(n, e)), e.add(i)
     }
-    RemoveActionBinding(n)
+    RemoveActionBinding(t)
     {
-        var t, i;
-        e = this.WEe.get(n);
-        e && (t = e.GetConfigId(); i = e.GetActionMappingType(); this.QEe.get(i)?.delete(e); this.WEe.delete(n); this.KEe.delete(t), e.Clear())
+        var n, i;
+        e = this.WEe.get(t);
+        e && (n = e.GetConfigId(); i = e.GetActionMappingType(); this.QEe.get(i)?.delete(e); this.WEe.delete(t); this.KEe.delete(n), e.Clear())
     }
     ClearAllActionKeys()
     {
-        for (const n of this.WEe.values()) n.ClearAllKeys()
+        for (const t of this.WEe.values()) t.ClearAllKeys()
     }
-    GetActionBinding(n)
+    GetActionBinding(t)
     {
-        return this.WEe.get(n)
+        return this.WEe.get(t)
     }
     GetActionBindingMap()
     {
         return this.WEe
     }
-    GetActionBindingByConfigId(n)
+    GetActionBindingByConfigId(t)
     {
-        return this.KEe.get(n)
+        return this.KEe.get(t)
     }
-    GetActionBindingByActionMappingType(n)
+    GetActionBindingByActionMappingType(t)
     {
-        return this.QEe.get(n)
+        return this.QEe.get(t)
     }
-    SetKeys(n, t, i)
+    SetKeys(t, n, i)
     {
-        var e = this.WEe.get(n);
-        e ? (e.SetKeys(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, n, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName", n])
+        var e = this.WEe.get(t);
+        e ? (e.SetKeys(n, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, t, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName", t])
     }
-    RefreshKeysByActionMappings(n, t, i)
+    RefreshKeysByActionMappings(t, n, i)
     {
-        var e = this.WEe.get(n);
-        e ? (e.RefreshKeysByActionMappings(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, n, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName", n])
+        var e = this.WEe.get(t);
+        e ? (e.RefreshKeysByActionMappings(n, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, t, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName", t])
     }
-    SwitchKeysByBindingType(n)
+    ResetAllActionBindingStates()
     {
-        for (const t of this.WEe.values()) t.SwitchKeysByBindingType(n)
+        for (const t of this.WEe.values()) t.ResetKeyStateToConfigBaseline()
+    }
+    SwitchKeysByBindingType(t)
+    {
+        for (const n of this.WEe.values()) n.SwitchKeysByBindingType(t)
     }
 }
 exports.InputActionMapping = InputActionMapping;

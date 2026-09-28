@@ -48,7 +48,7 @@ let TriggerComponent = TriggerComponent_1 = class TriggerComponent extends Entit
     {
         var e = e.GetParam(TriggerComponent_1)[0];
         e = e || void 0;
-        t = this.Entity.GetComponent(136);
+        t = this.Entity.GetComponent(138);
         return t && !t.LogicRange && t.SetLogicRange(300);
         this.Lo = e;
         this.EIe = this.Entity.GetComponent(0);

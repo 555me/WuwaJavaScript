@@ -168,7 +168,7 @@ class LevelFlowResourceManager
                             else
                             {
                                 let e = void 0;
-                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(252), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources));
+                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(255), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources));
                                 this.v1m.set(t, e);
                                 this.y1m.set(t, r)
                             }
@@ -334,6 +334,6 @@ LevelFlowResourceManager.pTm = (e, t, o, r) =>
 {
     var a = _a.CTm.get(e);
     a = (a?.IsValid() && (a.K2_DetachFromActor(1, 1, 1), AudioSystem_1.AudioSystem.PostEvent(DEFAULT_AK_EVENT_NAME, a)), _a.fTm.get(e));
-    a?.IsValid() && ActorSystem_1.ActorSystem.Put("LevelFlowReleaseDestructibleRotateActor", a), _a.fTm.delete(e), !t || !o || !r || o <= 0 || r <= 0 || (a = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(187)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life)) && r < a && ModelManager_1.ModelManager.LevelFlowModel.PushDynamicAction((new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id, [o]))
+    a?.IsValid() && ActorSystem_1.ActorSystem.Put("LevelFlowReleaseDestructibleRotateActor", a), _a.fTm.delete(e), !t || !o || !r || o <= 0 || r <= 0 || (a = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(190)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life)) && r < a && ModelManager_1.ModelManager.LevelFlowModel.PushDynamicAction((new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id, [o]))
 };
 //# sourceMappingURL=LevelFlowResourceManager.js.map

@@ -67,11 +67,11 @@ class BattleSkillGamepadItem extends BattleSkillItem_1.BattleSkillItem
     rit()
     {
         this.SrcBehaviorButtonData && this.SwitchInteract(!1);
-        this.IsMainButton ? (this.SkillButtonData = void 0; this.SetSkillIcon(this.GamepadData.NoneIcon); this.RefreshSkillName(); this.ResetSkillCoolDown(); this.SetTextureHandleId = 0; this.OnCoolDownFinishedCallback = void 0; this.KeyActionName = void 0; this.KeyOperationType = void 0; this.PressActionType = InputEnums_1.EInputAction.None; this.RefreshDynamicEffect(); this.CancelLoadDynamicEffectNiagara(); this.CancelLoadCdCompletedNiagara(); this.UltraComponent && this.UltraComponent.SetComponentActive(!1); this.NumComponent && this.NumComponent.SetComponentActive(!1); this.DotIndicatorComponent && this.DotIndicatorComponent.SetComponentActive(!1); this.SwitchComponent && this.SwitchComponent.SetComponentActive(!1); this.LongPressComponent && this.LongPressComponent.SetComponentActive(!1); this.ConfigLongPressComponent && this.ConfigLongPressComponent.SetComponentActive(!1); this.ExtraEffectComponent && this.ExtraEffectComponent.SetComponentActive(!1); this.IsShowOrShowing || this.Show()) : this.Deactivate()
+        this.IsMainButton ? (this.ResetButtonDisappearStateForReuse(); this.SkillButtonData = void 0; this.SetSkillIcon(this.GamepadData.NoneIcon); this.RefreshSkillName(); this.ResetSkillCoolDown(); this.SetTextureHandleId = 0; this.OnCoolDownFinishedCallback = void 0; this.KeyActionName = void 0; this.KeyOperationType = void 0; this.PressActionType = InputEnums_1.EInputAction.None; this.RefreshDynamicEffect(); this.CancelLoadDynamicEffectNiagara(); this.CancelLoadCdCompletedNiagara(); this.UltraComponent && this.UltraComponent.SetComponentActive(!1); this.NumComponent && this.NumComponent.SetComponentActive(!1); this.DotIndicatorComponent && this.DotIndicatorComponent.SetComponentActive(!1); this.SwitchComponent && this.SwitchComponent.SetComponentActive(!1); this.LongPressComponent && this.LongPressComponent.SetComponentActive(!1); this.ConfigLongPressComponent && this.ConfigLongPressComponent.SetComponentActive(!1); this.ExtraEffectComponent && this.ExtraEffectComponent.SetComponentActive(!1); this.IsShowOrShowing || this.Show()) : this.Deactivate()
     }
     RefreshVisible()
     {
-        this.IsMainButton ? this.IsVisible() ? this.IsShowOrShowing || this.Show() : this.rit() : super.RefreshVisible()
+        this.IsMainButton && !this.IsHiddenByButtonDisappear ? this.IsVisible() ? this.IsShowOrShowing || this.Show() : this.rit() : super.RefreshVisible()
     }
     RefreshEnable(t = !1)
     {
@@ -89,7 +89,7 @@ class BattleSkillGamepadItem extends BattleSkillItem_1.BattleSkillItem
     }
     RefreshByBehaviorButtonData(t)
     {
-        if ((this.SkillButtonData = void 0; 104 === (this.BehaviorButtonData = t).ButtonType && this.GamepadData?.SwitchInteractData.IsSwitchInteractOpen) && 2 === this.GamepadData.SwitchInteractData.State)
+        if ((this.ResetButtonDisappearStateForReuse(); this.SkillButtonData = void 0; 104 === (this.BehaviorButtonData = t).ButtonType && this.GamepadData?.SwitchInteractData.IsSwitchInteractOpen) && 2 === this.GamepadData.SwitchInteractData.State)
         {
             t = ModelManager_1.ModelManager.SkillButtonUiModel?.GetSkillButtonDataByButton(7);
             if (t?.IsVisible() && t.GetSkillId()) return void this.SwitchInteract(!0, t)

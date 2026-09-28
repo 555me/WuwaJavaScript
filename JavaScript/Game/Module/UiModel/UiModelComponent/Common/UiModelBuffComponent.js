@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-    var s;
-    r = arguments.length;
-    f = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
+    var r;
+    s = arguments.length;
+    f = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) f = Reflect.decorate(e, t, i, o);
     else
-        for (var n = e.length - 1; 0 <= n; n--)(s = e[n]) && (f = (r < 3 ? s(f) : 3 < r ? s(t, i, f) : s(t, i)) || f);
-    return 3 < r && f && Object.defineProperty(t, i, f), f
+        for (var n = e.length - 1; 0 <= n; n--)(r = e[n]) && (f = (s < 3 ? r(f) : 3 < s ? r(t, i, f) : r(t, i)) || f);
+    return 3 < s && f && Object.defineProperty(t, i, f), f
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -44,7 +44,6 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
         this.D_r = void 0;
         this.WGg = void 0;
         this.BuffToHandlesMap = new Map;
-        this.CacheEffectContext = new UiModelEffectComponent_1.UiModelEffectPlayContext;
         this.CacheLocation = Vector_1.Vector.Create();
         this.CacheRotator = Rotator_1.Rotator.Create();
         this.CacheScale = Vector_1.Vector.Create();
@@ -71,10 +70,10 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
                 if (i && 0 !== i.length)
                 {
                     var o = new BuffHandle;
-                    for (const r of i)
+                    for (const s of i)
                     {
-                        var s = GameplayCueById_1.configGameplayCueById.GetConfig(r);
-                        s && this.P8g(t, s, o)
+                        var r = GameplayCueById_1.configGameplayCueById.GetConfig(s);
+                        r && this.P8g(t, r, o)
                     }
                     this.BuffToHandlesMap.set(e, o)
                 }
@@ -102,7 +101,7 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
     {
         let o = 0;
         2 === e.DurationPolicy && (o = e.DurationMagnitude[0]);
-        var e = this.CacheEffectContext;
+        var e = new UiModelEffectComponent_1.UiModelEffectPlayContext;
         t = (e.Reset(); e.EffectPath = i.Path; e.AttachTargetComponent = this.n$t.MainMeshComponent; e.LocationRule = i.LocRule; e.RotationRule = i.RotaRule; e.ScaleRule = i.SclRule, i.Location);
         t = (this.CacheLocation.Set(t.X, t.Y, t.Z); this.CacheTransform.SetLocation(this.CacheLocation), i.Rotation);
         t = (this.CacheRotator.Set(t.X, t.Y, t.Z); this.CacheTransform.SetRotation(this.CacheRotator.Quaternion()), i.Scale);

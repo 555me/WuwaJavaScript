@@ -29,7 +29,7 @@ class NpcPerformBaseState extends StateBase_1.StateBase
     {
         this.CreatureDataComp = this.Owner.Entity.GetComponent(0);
         this.ActorComp = this.Owner.Entity.GetComponent(2);
-        this.PerformComp = this.Owner.Entity.GetComponent(204);
+        this.PerformComp = this.Owner.Entity.GetComponent(207);
         this.ConfigId = this.CreatureDataComp.GetPbDataId();
         this.AnimComp = this.Owner.Entity.GetComponent(49)
     }

@@ -83,7 +83,8 @@ class DynamicConfigMarkItem extends MarkItem_1.MarkItem
     }
     get TrackAreaId()
     {
-        if ("number" == typeof this.TrackTarget && 0 !== this.TrackTarget) return ModelManager_1.ModelManager.WorldMapModel.GetEntityAreaId(this.TrackTarget; this.MapId)
+        var t;
+        return "number" == typeof this.TrackTarget && 0 !== this.TrackTarget ? ModelManager_1.ModelManager.WorldMapModel.GetEntityAreaId(this.TrackTarget; this.MapId) : 0 === (t = ModelManager_1.ModelManager.MapModel.GetMarkAreaId(this.MarkId; this.MarkType)) ? void 0 : t
     }
     GetAreaText()
     {

@@ -14,6 +14,7 @@ MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 StringBuilder_1 = require("../../../../Core/Utils/StringBuilder");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 TraceElementCommon_1 = require("../../../../Core/Utils/TraceElementCommon");
+IAction_1 = require("../../../../UniverseEditor/Interface/IAction");
 IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
@@ -34,6 +35,8 @@ SceneTeamController_1 = require("../../../Module/SceneTeam/SceneTeamController")
 InputDistributeController_1 = require("../../../Ui/InputDistribute/InputDistributeController");
 UiManager_1 = require("../../../Ui/UiManager");
 WorldFunctionLibrary_1 = require("../../../World/Bridge/WorldFunctionLibrary");
+FollowUtils_1 = require("../../Character/Common/Component/Abilities/Follow/FollowUtils");
+IFollow_1 = require("../../Character/Common/Component/Abilities/Follow/IFollow");
 DEFAULT_INTERACT_RANGE = 300;
 PROFILE_DETECT_VISIBLE_BLOCK = "PawnInteractController_DetectVisibleBlock";
 DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET = 10;
@@ -231,14 +234,22 @@ t.GetPbDataId()])
     {
         if (!this.prr) return !1;
         if (!this.Hte) return !1;
-        var n, s;
+        var n, o;
         if (!this.Hte.Owner) return !1;
         if (!this.InteractEntity) return !1;
         if (!this.NeedActiveUi) return !1;
         if (this.TempDirectOptionInstances.length = 0; this.InteractEntity.DirectOptionInstanceIds.length = 0; this.InteractEntity.DirectOptionNames.length = 0; this.InteractEntity.DirectOptionConditionIcon.length = 0; this.InteractEntity.DirectOptionGray.length = 0; this.HasDynamicOption) return !0;
-        let o = !1;
-        for (const a of this.prr) a.Disabled || ("Direct" !== a.DoIntactType ? o = !0 : r && "Flow" !== a.Type.Type || 1 !== a.CustomOptionType && 3 !== a.CustomOptionType && this.Nrr(a) && this.oOu(a, e) && !!this.InteractEntity.EntityId && ModelManager_1.ModelManager.InteractionModel.CheckOptionUniqueness(this.InteractEntity.EntityId, a, t) && (this.TempDirectOptionInstances.push(a); this.InteractEntity.DirectOptionInstanceIds.push(a.InstanceId), (n = a.TidContent ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TidContent) : void 0) && !a.ConditionCheck && a.LockTips?.TidAppendText ? (s = PublicUtil_1.PublicUtil.GetConfigTextByKey(a.LockTips.TidAppendText); s = new StringBuilder_1.StringBuilder(n, InteractionModel_1.COLOR_PREFIX, s, InteractionModel_1.COLOR_SUFFIX); this.InteractEntity.DirectOptionNames.push(s.ToString())) : this.InteractEntity.DirectOptionNames.push(n), a.LockTips ? this.InteractEntity.DirectOptionConditionIcon.push(a.ConditionCheck ? InteractionModel_1.UNLOCK_TEXTURE : InteractionModel_1.LOCK_TEXTURE) : this.InteractEntity.DirectOptionConditionIcon.push(void 0); this.InteractEntity.DirectOptionGray.push(!a.ConditionCheck)));
-        let h = !1;
+        let s = !1;
+        if (ModelManager_1.ModelManager.RecallQuestModel?.IsInRecallInstance())
+        {
+            var h = ModelManager_1.ModelManager.CreatureModel.GetEntityData(this.GetPbDataId());
+            if (!ModelManager_1.ModelManager.RecallQuestModel.CheckIfRecallEntity(h?.Id) && !h?.InSleep)
+                if (!this.PreTalkConfigs)
+                    if (s = !0, !this.prr.some(t => t.KeepInRecall)) return !1
+        }
+        let a = !1;
+        for (const c of this.prr) s && !c.KeepInRecall || c.Disabled || ("Direct" !== c.DoIntactType ? a = !0 : r && "Flow" !== c.Type.Type || 1 !== c.CustomOptionType && 3 !== c.CustomOptionType && this.Nrr(c) && this.oOu(c, e) && !!this.InteractEntity.EntityId && ModelManager_1.ModelManager.InteractionModel.CheckOptionUniqueness(this.InteractEntity.EntityId, c, t) && (this.TempDirectOptionInstances.push(c); this.InteractEntity.DirectOptionInstanceIds.push(c.InstanceId), (n = c.TidContent ? PublicUtil_1.PublicUtil.GetConfigTextByKey(c.TidContent) : void 0) && !c.ConditionCheck && c.LockTips?.TidAppendText ? (o = PublicUtil_1.PublicUtil.GetConfigTextByKey(c.LockTips.TidAppendText); o = new StringBuilder_1.StringBuilder(n, InteractionModel_1.COLOR_PREFIX, o, InteractionModel_1.COLOR_SUFFIX); this.InteractEntity.DirectOptionNames.push(o.ToString())) : this.InteractEntity.DirectOptionNames.push(n), c.LockTips ? this.InteractEntity.DirectOptionConditionIcon.push(c.ConditionCheck ? InteractionModel_1.UNLOCK_TEXTURE : InteractionModel_1.LOCK_TEXTURE) : this.InteractEntity.DirectOptionConditionIcon.push(void 0); this.InteractEntity.DirectOptionGray.push(!c.ConditionCheck)));
+        let l = !1;
         if (i)
         {
             if (this.PreDirectOptionInstances.length === this.TempDirectOptionInstances.length)
@@ -246,19 +257,19 @@ t.GetPbDataId()])
                 for (let t = 0; t < this.TempDirectOptionInstances.length; t++)
                     if (this.TempDirectOptionInstances[t] !== this.PreDirectOptionInstances[t])
                     {
-                        h = !0;
+                        l = !0;
                         break
                     }
             }
-            else h = !0;
-            if (h)
+            else l = !0;
+            if (l)
             {
                 TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView();
                 this.PreDirectOptionInstances.length = 0;
-                for (const l of this.TempDirectOptionInstances) this.PreDirectOptionInstances.push(l)
+                for (const _ of this.TempDirectOptionInstances) this.PreDirectOptionInstances.push(_)
             }
         }
-        return o || 0 < this.InteractEntity.DirectOptionInstanceIds.length
+        return a || 0 < this.InteractEntity.DirectOptionInstanceIds.length
     }
     brr(t, i, e)
     {
@@ -286,19 +297,19 @@ t.GetPbDataId()])
     {
         var i = this.prr;
         if (i && 0 !== i.length)
-            for (const s of i)
-                if (s.Offset && !s.Offset.IsNearlyZero())
+            for (const o of i)
+                if (o.Offset && !o.Offset.IsNearlyZero())
                 {
-                    const o = s.InstanceId;
-                    var e = s.Range;
+                    const s = o.InstanceId;
+                    var e = o.Range;
                     r = -1 === this.Trr ? e : this.Trr;
-                    n = s.Offset;
-                    t(o, e, r, n, () =>
+                    n = o.Offset;
+                    t(s, e, r, n, () =>
                     {
-                        this.rOu.add(o)
+                        this.rOu.add(s)
                     }, () =>
                     {
-                        this.rOu.delete(o)
+                        this.rOu.delete(s)
                     })
                 }
     }
@@ -320,12 +331,12 @@ t.GetPbDataId()])
             var r = MathCommon_1.MathCommon.WrapAngle(this.SectorRange.Begin);
             n = MathCommon_1.MathCommon.WrapAngle(this.SectorRange.End);
             let t = void 0;
-            var s = this.Hte.CreatureData.GetEntityType();
-            s = (t = s === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte.ActorForwardProxy, PawnInteractController.cz);
-            o = PawnInteractController.fz;
-            e = (e.ActorLocationProxy.Subtraction(this.GetInteractPoint(), s); s.Z = 0, s.Normalize(), s.DotProduct(t));
+            var o = this.Hte.CreatureData.GetEntityType();
+            o = (t = o === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte.ActorForwardProxy, PawnInteractController.cz);
+            s = PawnInteractController.fz;
+            e = (e.ActorLocationProxy.Subtraction(this.GetInteractPoint(), o); o.Z = 0, o.Normalize(), o.DotProduct(t));
             let i = Math.acos(e) * MathUtils_1.MathUtils.RadToDeg;
-            if (s.CrossProduct(t, o), 0 < o.Z && (i *= -1); i = MathCommon_1.MathCommon.WrapAngle(i), n < r)
+            if (o.CrossProduct(t, s), 0 < s.Z && (i *= -1); i = MathCommon_1.MathCommon.WrapAngle(i), n < r)
             {
                 if (i > r || i < n) return !0
             }
@@ -356,16 +367,16 @@ t.GetPbDataId()])
         if (n)
         {
             let t = void 0;
-            var s = this.Hte.CreatureData.GetEntityType();
-            s = (t = s === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte.ActorForwardProxy, PawnInteractController.pz);
-            o = (this.Hte.ActorInitGravityRotationProxy.Quaternion().RotateVector(Vector_1.Vector.UpVectorProxy, s), PawnInteractController.tdc);
-            h = (t.CrossProduct(s, o), PawnInteractController.cz);
+            var o = this.Hte.CreatureData.GetEntityType();
+            o = (t = o === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte.ActorForwardProxy, PawnInteractController.pz);
+            s = (this.Hte.ActorInitGravityRotationProxy.Quaternion().RotateVector(Vector_1.Vector.UpVectorProxy, o), PawnInteractController.tdc);
+            h = (t.CrossProduct(o, s), PawnInteractController.cz);
             a = PawnInteractController.fz;
             n = (n.ActorLocationProxy.Subtraction(this.GetInteractPoint(), h), h.Normalize(), h.DotProduct(t));
-            l = h.DotProduct(o);
-            n = (t.Multiply(n, a), o.Multiply(l, h), h.AdditionEqual(a), h.Normalize(), h.DotProduct(t));
+            l = h.DotProduct(s);
+            n = (t.Multiply(n, a), s.Multiply(l, h), h.AdditionEqual(a), h.Normalize(), h.DotProduct(t));
             let i = Math.acos(n) * MathUtils_1.MathUtils.RadToDeg;
-            if (0 !== i && (h.CrossProduct(t, a), 0 < a.DotProduct(s)) && (i *= -1); i = MathCommon_1.MathCommon.WrapAngle(i), r < e)
+            if (0 !== i && (h.CrossProduct(t, a), 0 < a.DotProduct(o)) && (i *= -1); i = MathCommon_1.MathCommon.WrapAngle(i), r < e)
             {
                 if (i > e || i < r) return !0
             }
@@ -383,10 +394,10 @@ t.GetPbDataId()])
         e = PawnInteractController.fz;
         r = (i.FromUeVector(this.Hte.ActorLocationProxy), i.SubtractionEqual(t.ActorLocationProxy), i.Normalize(), t.ActorForwardProxy);
         n = t.ActorRightProxy;
-        s = i.DotProduct(r);
-        o = i.DotProduct(n);
-        s = (r.Multiply(s, e), n.Multiply(o, i), i.AdditionEqual(e), i.Normalize(), i.DotProduct(r));
-        let h = Math.acos(s) * MathUtils_1.MathUtils.RadToDeg;
+        o = i.DotProduct(r);
+        s = i.DotProduct(n);
+        o = (r.Multiply(o, e), n.Multiply(s, i), i.AdditionEqual(e), i.Normalize(), i.DotProduct(r));
+        let h = Math.acos(o) * MathUtils_1.MathUtils.RadToDeg;
         return 0 !== h && (i.CrossProduct(r, e), 0 < e.DotProduct(t.ActorUpProxy)) && (h *= -1), h > this.PlayerInteractiveRange.Begin && h < this.PlayerInteractiveRange.End
     }
     IsMatchRoleOption()
@@ -430,8 +441,8 @@ t.GetPbDataId()])
                     if (!r.Disabled && (!i || "Flow" === r.Type.Type))
                     {
                         var n = this.Nrr(r);
-                        s = this.oOu(r);
-                        if (n && s)
+                        o = this.oOu(r);
+                        if (n && o)
                         {
                             this.Arr = r;
                             break
@@ -443,27 +454,27 @@ t.GetPbDataId()])
             }
         }
     }
-    Orr(t, i, e; r = 0; n = 0; s = !1)
+    Orr(t, i, e; r = 0; n = 0; o = !1)
     {
-        var o = t.Range || this.Irr;
+        var s = t.Range || this.Irr;
         let h = this.Drr;
         t.DoIntactType && (h = t.DoIntactType);
         var a = new LevelGameplayActionsDefine_1.CommonInteractOption;
-        return a.Init(++this.NUe, t, e, o, h, i, r, n, s, t.OptionLockTip), a
+        return a.Init(++this.NUe, t, e, s, h, i, r, n, o, t.OptionLockTip), a
     }
     AddDynamicInteractOption(t, i, e; r = !1; n = !0)
     {
         if (!this.prr) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 37, "AddDynamicInteractOption failed. Controller is not init", ["PbDataId";
 this.GetPbDataId()]), -1;
-        let s = 0;
-        o = 0;
-        i && (i instanceof LevelGeneralContextDefine_1.QuestContext ? (o = 1; s = i.QuestId) : i instanceof LevelGeneralContextDefine_1.GeneralLogicTreeContext && i.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (o = 1; s = i.TreeConfigId));
-        r = this.Orr(t, 1, i, 0, o, r);
-        return r.OptionContentId = s, void 0 !== e && (r.TidContent = e), "Direct" === t.DoIntactType && (this.D_d = t.Guid; this.x_d = t.Icon), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "AddDynamicInteractOption success", ["PbDataId";
+        let o = 0;
+        s = 0;
+        i && (i instanceof LevelGeneralContextDefine_1.QuestContext ? (s = 1; o = i.QuestId) : i instanceof LevelGeneralContextDefine_1.GeneralLogicTreeContext && i.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (s = 1; o = i.TreeConfigId));
+        r = this.Orr(t, 1, i, 0, s, r);
+        return r.OptionContentId = o, void 0 !== e && (r.TidContent = e), "Direct" === t.DoIntactType && (this.D_d = t.Guid; this.x_d = t.Icon), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "AddDynamicInteractOption success", ["PbDataId";
 this.GetPbDataId()]);
         this.prr.push(r);
         this.Mrr.push(r);
-        1 === o && (this.Err.push(r); this.Vrr()), i && (e = this.Hrr(r.Context); this.ChangeOptionDisabled(r.InstanceId, !e));
+        1 === s && (this.Err.push(r); this.Vrr()), i && (e = this.Hrr(r.Context); this.ChangeOptionDisabled(r.InstanceId, !e));
         this.NeedActiveUi && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]设置为无法交互"); this.ChangeOptionDisabled(r.InstanceId, !1)), n && this.Grr();
         this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr.Entity, EventDefine_1.EEventName.OnAddDynamicOption), r.InstanceId
     }
@@ -511,7 +522,7 @@ this.GetPbDataId()]);
         this.D_d === i && (this.D_d = void 0; this.x_d = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "RemoveDynamicInteractOption success", ["PbDataId";
 this.GetPbDataId()], ["IsMatch", n]), n
     }
-    AddClientInteractOption(t, i; e = "Option", r, n; s = 0, o, h)
+    AddClientInteractOption(t, i; e = "Option", r, n; o = 0, s, h)
     {
         var a = new LevelGameplayActionsDefine_1.CommonActionInfo;
         t = (a.Params = t, new Array);
@@ -519,8 +530,8 @@ this.GetPbDataId()], ["IsMatch", n]), n
         t = (a.Actions = t, new LevelGameplayActionsDefine_1.CommonInteractOption);
         return t.Type = a;
         t.Condition = i;
-        t.DoIntactType = e, r && (t.Range = r), n && (t.TidContent = n), o && (this.LocationOffset = o);
-        this.prr ? (a = this.Orr(t, 3, void 0, s); this.prr.push(a); this.Grr(), void 0 !== h && (this.IsPlayerTurnAround = h), a.InstanceId) : -1
+        t.DoIntactType = e, r && (t.Range = r), n && (t.TidContent = n), s && (this.LocationOffset = s);
+        this.prr ? (a = this.Orr(t, 3, void 0, o); this.prr.push(a); this.Grr(), void 0 !== h && (this.IsPlayerTurnAround = h), a.InstanceId) : -1
     }
     RemoveClientInteractOption(i)
     {
@@ -636,8 +647,44 @@ this.GetPbDataId()], ["IsMatch", n]), n
     {
         t >= this.prr.length || !(t = this.prr[t]).Disabled && this.Nrr(t) && (PlotController_1.PlotController.EndInteraction("Flow" === t.Type.Type), TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(t, this))
     }
+    PdM(t)
+    {
+        if ("Direct" === t.DoIntactType && 0 === t.OptionType && !t.Disabled && !StringUtils_1.StringUtils.IsEmpty(t.TidContent))
+        {
+            t = t.Type;
+            if (t?.Actions)
+            {
+                var i = this.Hte?.Entity;
+                if (i)
+                {
+                    var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(0)?.GetPlayerId() ?? 0;
+                    if (!(e <= 0))
+                    {
+                        var r = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(e, IFollow_1.EPlayerFollowerHandlerType.Chair);
+                        if (r)
+                            for (const o of t.Actions)
+                                if ("LeisureInteract" === o.Name)
+                                {
+                                    var n = o.Params;
+                                    if (n)
+                                    {
+                                        n = n.Option?.Type;
+                                        if (n === IAction_1.ELeisureInteract.SitDown)
+                                        {
+                                            if (r.IsSummonedChairManualSitBlocked(i)) return !0
+                                        }
+                                        else if (n === IAction_1.ELeisureInteract.GetUp && r.IsSummonedChairSitDownNotSettled(i)) return !0
+                                    }
+                                }
+                    }
+                }
+            }
+        }
+        return !1
+    }
     Nrr(i)
     {
+        if (this.PdM(i)) return !1;
         let t = !1;
         if (6 === i.Context?.Type && i.Condition && 0 < i.Condition.Conditions.length)
             for (const n of i.Condition.Conditions)
@@ -760,7 +807,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
     }
     HandleInteractResponse(t, i)
     {
-        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"); this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "交互失败", ["errorCode", t]); this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 17192), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(156)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
+        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"); this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "交互失败", ["errorCode", t]); this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 29908), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(158)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
     }
     HandleInteractClientAction()
     {

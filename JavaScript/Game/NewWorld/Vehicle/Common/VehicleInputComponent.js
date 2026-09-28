@@ -40,6 +40,7 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 GravityUtils_1 = require("../../../Utils/GravityUtils");
 CharacterInputComponent_1 = require("../../Character/Common/Component/CharacterInputComponent");
+InputLayerQueryHelper_1 = require("../../Character/Common/Component/Input/InputLayerHelper/InputLayerQueryHelper");
 ZERO_TIME = 0;
 NULL_CONFIG_TIME = -1;
 INVALID_PRIORITY = -1;
@@ -63,8 +64,6 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         this.AxisValues = new Map;
         this.NextFrameClear = !1;
         this.InputGroup = void 0;
-        this.HoldConfigs = new Map;
-        this.CacheTimes = new Map;
         this.MoveVectorCache = Vector_1.Vector.Create();
         this.MoveDirectionCache = Vector_1.Vector.Create();
         this.WorldMoveDirectionCache = Vector_1.Vector.Create();
@@ -103,7 +102,7 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         this.OnEnterVehicle = t =>
         {
             var e;
-            t.IsRolePassenger(!0) && (this.RegisterInputHandler(); this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1); this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(222))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), "Thunderbird" === t.VehicleType && (t.PassengerEntity?.GetComponent(222))?.RemoveTag(-469423249); this.OnEnterOrLeaveVehicle(t, !0))
+            t.IsRolePassenger(!0) && (this.RegisterInputHandler(); this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1); this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(225))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), "Thunderbird" === t.VehicleType && (t.PassengerEntity?.GetComponent(225))?.RemoveTag(-469423249); this.OnEnterOrLeaveVehicle(t, !0))
         };
         this.OnLeaveVehicle = t =>
         {
@@ -127,13 +126,13 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
     }
     OnStart()
     {
-        this.PerformComp = this.Entity.GetComponent(251);
-        this.TagComp = this.Entity.GetComponent(222);
-        this.ActorComp = this.Entity.GetComponent(252) ?? this.Entity.GetComponent(3);
+        this.PerformComp = this.Entity.GetComponent(254);
+        this.TagComp = this.Entity.GetComponent(225);
+        this.ActorComp = this.Entity.GetComponent(255) ?? this.Entity.GetComponent(3);
         this.pPm();
         this.AddBlockEvents();
         this.InitPassengerInputForbidTagInfo(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicle);
-        var t = this.Entity.GetComponent(251)?.Config?.Asset;
+        var t = this.Entity.GetComponent(254)?.Config?.Asset;
         return t && (this.ForwardInputCurve = t.前后输入映射曲线), !0
     }
     OnTick(t)
@@ -274,7 +273,7 @@ this.QueryInputAxis(InputEnums_1.EInputAxis.LookUp) ?? 0]
     }
     SetVehicleRelatedInputEnable(t, e)
     {
-        const i = t?.GetComponent(222);
+        const i = t?.GetComponent(225);
         i && (e ? this.PassengerInputForbidTagArray.forEach(t =>
         {
             i.RemoveTag(t)
@@ -292,24 +291,21 @@ this.QueryInputAxis(InputEnums_1.EInputAxis.LookUp) ?? 0]
             e.AccumulateTime > i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[VehicleInputComponent.ValidateInputCaches]输入缓存已过期，移除输入缓存", ["action", e.Action], ["state", e.State], ["time", e.Time], ["worldTime", e.WorldTime], ["eventId", e.Id]); this.InputCaches.splice(t, 1))
         }
     }
-    GetCacheTime(e, i)
+    GetCacheTime(t, e)
     {
-        if (this.GetBpInputComp())
+        var i = InputLayerQueryHelper_1.InputLayerQueryHelper.GetCacheConfig(this.Entity.Id, t);
+        if (i)
         {
-            let t = void 0;
-            if (this.CacheTimes.has(e) || (t = this.GetBpInputComp().GetUnrealCacheConfig(e); this.CacheTimes.set(e, t)); t = t || this.CacheTimes.get(e))
+            switch (e)
             {
-                switch (i)
-                {
-                    case 1:
-                        return t.按下;
-                    case 3:
-                        return t.长按;
-                    case 2:
-                        return t.抬起
-                }
-                Log_1.Log.CheckError() && Log_1.Log.Error("Character", 14, "错误的输入状态 ", ["state", i])
+                case 1:
+                    return i.按下;
+                case 3:
+                    return i.长按;
+                case 2:
+                    return i.抬起
             }
+            Log_1.Log.CheckError() && Log_1.Log.Error("Character", 14, "错误的输入状态 ", ["state", e])
         }
         return ZERO_TIME
     }
@@ -372,19 +368,14 @@ this.Entity.Id], ["InputLayers", i])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
-    w8r(t, e; i = -1)
+    w8r(e, i; t = -1)
     {
         if (this.ActorComp)
         {
-            var n = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (n)
-                for (const h of n)
-                {
-                    var s = h.HandlePress(t, e);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandlePress]输入层级处理指令", ["layerType";
-h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue], ["eventId", i]), s
-                }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandlePress]输入层级为空", ["entityId";
+            var n;
+            s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s) return (s = InputLayerQueryHelper_1.InputLayerQueryHelper.FindLayerResult(s; t => t.HandlePress(e, i); t => !!t && 0 !== t.CommandType)) ? (n = s.Result, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandlePress]输入层级处理指令", ["layerType", s.Layer.GetLayerType()], ["action", e], ["commandType", n.CommandType], ["commandValue", n.IntValue], ["eventId", t]), n) : void 0;
+            Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandlePress]输入层级为空", ["entityId";
 this.Entity.Id])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -401,26 +392,21 @@ this.Entity.Id], ["InputLayers", i])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
-    b8r(t, e; i = -1)
+    b8r(e, i; t = -1)
     {
         if (this.ActorComp)
         {
-            var n = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (n)
-                for (const h of n)
-                {
-                    var s = h.HandleRelease(t, e);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandleRelease]输入层级处理指令", ["layerType";
-h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue], ["eventId", i]), s
-                }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandleRelease]输入层级为空", ["entityId";
+            var n;
+            s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s) return (s = InputLayerQueryHelper_1.InputLayerQueryHelper.FindLayerResult(s; t => t.HandleRelease(e, i); t => !!t && 0 !== t.CommandType)) ? (n = s.Result, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandleRelease]输入层级处理指令", ["layerType", s.Layer.GetLayerType()], ["action", e], ["commandType", n.CommandType], ["commandValue", n.IntValue], ["eventId", t]), n) : void 0;
+            Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandleRelease]输入层级为空", ["entityId";
 this.Entity.Id])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
     GetBpInputComp()
     {
-        return this.Bhh?.GetBpInputComp()
+        return InputLayerQueryHelper_1.InputLayerQueryHelper.GetFirstBpInputComp(this.Entity.Id)
     }
     ShouldTriggerHoldEvent(t, e, i)
     {
@@ -429,23 +415,17 @@ this.Entity.Id])
     }
     GetHoldConfig(t)
     {
-        if (!this.GetBpInputComp()) return [!1, NULL_CONFIG_TIME];
-        let e = void 0;
-        return this.HoldConfigs.has(t) || (e = this.GetBpInputComp().GetUnrealHoldConfig(t); this.HoldConfigs.set(t, e)), (e = e || this.HoldConfigs.get(t)) ? [e.连续触发, e.触发时间] : [!1, NULL_CONFIG_TIME]
+        t = InputLayerQueryHelper_1.InputLayerQueryHelper.GetHoldConfig(this.Entity.Id, t);
+        return t ? [t.连续触发, t.触发时间] : [!1, NULL_CONFIG_TIME]
     }
-    HandleHold(t, e)
+    HandleHold(e, i)
     {
         if (this.ActorComp)
         {
-            var i = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (i)
-                for (const s of i)
-                {
-                    var n = s.HandleHold(t, e);
-                    if (n && 0 !== n.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandleHold]输入层级处理指令", ["layerType";
-s.GetLayerType()], ["action", t], ["commandType", n.CommandType], ["commandValue", n.IntValue]), n
-                }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandleHold]输入层级为空", ["entityId";
+            var t;
+            n = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (n) return (n = InputLayerQueryHelper_1.InputLayerQueryHelper.FindLayerResult(n; t => t.HandleHold(e, i); t => !!t && 0 !== t.CommandType)) ? (t = n.Result, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandleHold]输入层级处理指令", ["layerType", n.Layer.GetLayerType()], ["action", e], ["commandType", t.CommandType], ["commandValue", t.IntValue]), t) : void 0;
+            Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandleHold]输入层级为空", ["entityId";
 this.Entity.Id])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -499,7 +479,7 @@ this.Entity.Id])
     }
     ExecuteJump(t)
     {
-        this.Entity.GetComponent(251)?.TryLeave(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity)
+        this.Entity.GetComponent(254)?.TryLeave(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity)
     }
     ExecuteSprint(t)
     {}
@@ -629,7 +609,7 @@ this.Entity.Id])
     }
     CheckIfCanLeave()
     {
-        return "Gongduola" !== this.VehicleType || !!this.Entity.GetComponent(256)?.CheckIfCanLeave()
+        return "Gongduola" !== this.VehicleType || !!this.Entity.GetComponent(259)?.CheckIfCanLeave()
     }
     IsEnableInputCache()
     {
@@ -665,6 +645,6 @@ this.Entity.Id])
 };
 VehicleInputComponent.HoldPressMap = new Map;
 VehicleInputComponent.HoldActionMap = new Map;
-VehicleInputComponent = VehicleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleInputComponent);
+VehicleInputComponent = VehicleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(262)], VehicleInputComponent);
 exports.VehicleInputComponent = VehicleInputComponent;
 //# sourceMappingURL=VehicleInputComponent.js.map

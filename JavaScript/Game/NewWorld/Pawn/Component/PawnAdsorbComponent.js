@@ -20,6 +20,7 @@ Time_1 = require("../../../../Core/Common/Time");
 Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
+Net_1 = require("../../../../Core/Net/Net");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent");
@@ -84,14 +85,14 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
         return this.Bsn = t.Range;
         this.bsn = t.StartVelocity;
         this.qsn = t.Acceleration;
-        this.rzr = this.Entity.GetComponent(136);
+        this.rzr = this.Entity.GetComponent(138);
         this.rzr.SetLogicRange(SENSORY_RANGE);
         this.Ore(), !0
     }
     OnStart()
     {
         if (this.Hte = this.Entity.GetComponent(1), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined"), !1;
-        if (this.xsn = this.Entity.GetComponent(133), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
+        if (this.xsn = this.Entity.GetComponent(135), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
         var t = this.Hte.CreatureData;
         i = t.GetPbEntityInitData();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", ["CreatureGenID:";
@@ -99,7 +100,7 @@ t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(213), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
+        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(216), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
 this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
@@ -126,7 +127,8 @@ this.Mne]), !1;
         i.g8n.Pitch = s.Pitch;
         i.g8n.Roll = s.Roll;
         i.g8n.Yaw = s.Yaw;
-        i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(20486; this.Entity, t)
+        i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i);
+        t.K8n = CombatMessage_1.CombatNet.CreateCombatCommon(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Send(21046, t)
     }
     OnEnd()
     {
@@ -214,6 +216,6 @@ this.Mne]), !1;
         this.jsn = 0
     }
 };
-PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], PawnAdsorbComponent);
+PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(132)], PawnAdsorbComponent);
 exports.PawnAdsorbComponent = PawnAdsorbComponent;
 //# sourceMappingURL=PawnAdsorbComponent.js.map

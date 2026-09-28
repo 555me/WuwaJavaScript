@@ -122,6 +122,9 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         this.M1p = 0;
         this.e6p = 0;
         this.HRu = 0;
+        this.y1p.clear();
+        this.S1p = !1;
+        this.NB0.clear();
         var t = [];
         e = {
             TitleId: 3

@@ -79,7 +79,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
     gld(e)
     {
         var t;
-        ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity?.Valid && (t = t.Entity.CheckGetComponent(193)) && t.CharacterMovement && (t.CharacterMovement.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.PlayerAvoidanceGroupMask), t.CharacterMovement.GetCharacterOwner() ? t.CharacterMovement.SetAvoidanceEnabled(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了"))
+        ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity?.Valid && (t = t.Entity.CheckGetComponent(196)) && t.CharacterMovement && (t.CharacterMovement.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.PlayerAvoidanceGroupMask), t.CharacterMovement.GetCharacterOwner() ? t.CharacterMovement.SetAvoidanceEnabled(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了"))
     }
     Sld(e)
     {
@@ -93,7 +93,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
     Mld(n)
     {
         if (!this.Cld?.Valid) return !1;
-        const o = this.Cld.Entity?.CheckGetComponent(143);
+        const o = this.Cld.Entity?.CheckGetComponent(145);
         var e;
         return !!o && !!(e = this.Sld(n)) && (e = new SceneItemMoveComponent_1.MoveTarget(e; this.Lo.MaxFlyTime), o.AddStopMoveCallback(() =>
         {
@@ -106,7 +106,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
     Eld(e, t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !!(e?.Valid && e.Entity?.Valid && (e = (e = e.Entity.CheckGetComponent(148)) && GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e.StateTagId)) && e !== t)
+        return !!(e?.Valid && e.Entity?.Valid && (e = (e = e.Entity.CheckGetComponent(150)) && GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e.StateTagId)) && e !== t)
     }
     Ild(e, t)
     {
@@ -163,6 +163,6 @@ this.Entity.Id], ["PbDataIds", t])
         }, EACH_WAIT_ENTITY_OVER_TIME * t.length, !1)
     }
 };
-GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(326)], GodKingFrequencyControllerComponent);
+GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], GodKingFrequencyControllerComponent);
 exports.GodKingFrequencyControllerComponent = GodKingFrequencyControllerComponent;
 //# sourceMappingURL=GodKingFrequencyControllerComponent.js.map

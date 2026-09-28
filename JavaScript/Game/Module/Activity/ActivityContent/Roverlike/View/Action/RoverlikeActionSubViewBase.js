@@ -57,10 +57,10 @@ class RoverlikeActionSubViewBase extends UiPanelBase_1.UiPanelBase
     {}
     TryInteractAction(e)
     {
-        var t = this.Bcv();
+        var t = this.ACv();
         return !!t && t.TryAction(this, e)
     }
-    Bcv()
+    ACv()
     {
         return ModelManager_1.ModelManager.RoverlikeModel.ActionStack
     }

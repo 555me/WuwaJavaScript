@@ -67,6 +67,10 @@ class KuroEffectNiagaraComponentHandle
     {
         cpp_1.FEffectSystemHandleHelper.NiagaraComponentHandle_SetNiagaraVariableLinearColor(this.xe, t, e)
     }
+    SetVariableTypedObject(t, e, a)
+    {
+        cpp_1.FEffectSystemHandleHelper.NiagaraComponentHandle_SetVariableTypedObject(this.xe, t, e, a)
+    }
     SetKuroNiagaraEmitterCustomTexture(t, e, a)
     {
         cpp_1.FEffectSystemHandleHelper.NiagaraComponentHandle_SetKuroNiagaraEmitterCustomTexture(this.xe, t, e, a)

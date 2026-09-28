@@ -41,8 +41,8 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         this.EIe = void 0;
         this.Hte = void 0;
         this.Lo = void 0;
-        this.rmy = void 0;
-        this.omy = void 0;
+        this.v6y = void 0;
+        this.y6y = void 0;
         this.wyC = new Map;
         this.Rnn = () =>
         {
@@ -54,9 +54,9 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
                     for (const i of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === i.Type && this.PyC(i, e)
             }
         };
-        this.nmy = (t, e) =>
+        this.S6y = (t, e) =>
         {
-            e === this.omy && (this.omy = void 0; this.wyC.clear(), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.nmy))
+            e === this.y6y && (this.y6y = void 0; this.wyC.clear(), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.S6y))
         }
     }
     HasCustomType(t)
@@ -72,15 +72,15 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219);
+        return this.Hte = this.Entity.GetComponent(222);
         this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), !0
     }
     OnEnd()
     {
-        return this.rmy && this.rmy.Cancel();
-        this.rmy = void 0;
-        this.omy && EventSystem_1.EventSystem.HasWithTarget(this.omy, EventDefine_1.EEventName.RemoveEntity; this.nmy) && EventSystem_1.EventSystem.RemoveWithTarget(this.omy, EventDefine_1.EEventName.RemoveEntity; this.nmy);
-        this.omy = void 0;
+        return this.v6y && this.v6y.Cancel();
+        this.v6y = void 0;
+        this.y6y && EventSystem_1.EventSystem.HasWithTarget(this.y6y, EventDefine_1.EEventName.RemoveEntity; this.S6y) && EventSystem_1.EventSystem.RemoveWithTarget(this.y6y, EventDefine_1.EEventName.RemoveEntity; this.S6y);
+        this.y6y = void 0;
         this.wyC.clear(), !0
     }
     PyC(t, e; i = !1)
@@ -102,21 +102,21 @@ this.EIe?.GetPbDataId()]), !1)
             else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", ["PbDataId";
 this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         }
-        t.IsChildEffective && !i && this.smy()
+        t.IsChildEffective && !i && this.M6y()
     }
-    smy()
+    M6y()
     {
         const o = this.EIe?.GetBaseInfo()?.ChildEntityIds;
-        o && (this.rmy && (this.rmy.Cancel(); this.rmy = void 0); this.rmy = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelConditionListenerCheckEntityHasSceneItemAttributeTag", o; t =>
+        o && (this.v6y && (this.v6y.Cancel(); this.v6y = void 0); this.v6y = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelConditionListenerCheckEntityHasSceneItemAttributeTag", o; t =>
         {
             if (t)
             {
-                this.rmy = void 0;
+                this.v6y = void 0;
                 for (const i of o)
                 {
                     var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
                     if (!e || !e.Entity) return;
-                    e = e.Entity.GetComponent(365);
+                    e = e.Entity.GetComponent(369);
                     if (!e) return;
                     e.ConstructCustomPrimitiveDataConfigByMainEntity(this.EIe.GetPbDataId())
                 }
@@ -148,7 +148,7 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
         if (t && t.Entity)
         {
-            var e = (this.omy = t).Entity.GetComponent(219);
+            var e = (this.y6y = t).Entity.GetComponent(222);
             if (e)
             {
                 e = e.GetInteractionMainActor();
@@ -158,13 +158,13 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
                     if (i)
                     {
                         for (const o of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === o.Type && this.PyC(o, i);
-                        EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.nmy) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.nmy)
+                        EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.S6y) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.S6y)
                     }
                 }
             }
         }
     }
 };
-SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneItemProceduralMaterialComponent);
+SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(369)], SceneItemProceduralMaterialComponent);
 exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
 //# sourceMappingURL=SceneItemProceduralMaterialComponent.js.map

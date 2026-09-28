@@ -20,40 +20,48 @@ class TsAnimNotifyStateHideBattleUi extends TsAnimNotifyStateBase_1.default
     {
         super.Constructor()
     }
-    K2_NotifyBegin(t, e, a)
+    K2_NotifyBegin(t, e, i)
     {
-        if (this.IsHiding) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "[TsAnimNotifyStateHideBattleUi]重复隐藏战斗UI"), !1;
-        t = t.GetOwner();
-        if (t instanceof TsBaseCharacter_1.default)
+        if (this.IsHiding) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "[TsAnimNotifyStateHideBattleUi]重复隐藏战斗UI", ["MeshComp";
+t.GetName()], ["Animation";
+e.GetName()]), !1;
+        var a = t.GetOwner();
+        if (a instanceof TsBaseCharacter_1.default)
         {
-            t = t.CharacterActorComponent;
-            if (!t?.Valid || !t.IsAutonomousProxy) return !1;
+            a = a.CharacterActorComponent;
+            if (!a?.Valid || !a.IsAutonomousProxy) return !1;
             this.IsHiding = !0;
-            var i = t.Entity?.GetComponent(222);
-            r = [];
+            var r = a.Entity?.GetComponent(225);
+            s = [];
             if (this.需要额外显示的ui类型)
             {
-                var s = this.需要额外显示的ui类型.Num();
-                for (let t = 0; t < s; t++) r.push(Number(this.需要额外显示的ui类型.Get(t)))
+                var o = this.需要额外显示的ui类型.Num();
+                for (let t = 0; t < o; t++) s.push(Number(this.需要额外显示的ui类型.Get(t)))
             }
-            for (const o of disableInputTagIds) i?.AddTag(o);
-            ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(14, r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "[TsAnimNotifyStateHideBattleUi]开始隐藏战斗UI")
+            for (const n of disableInputTagIds) r?.AddTag(n);
+            ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(14, s), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "[TsAnimNotifyStateHideBattleUi]开始隐藏战斗UI", ["MeshComp";
+t.GetName()], ["Animation";
+e.GetName()])
         }
         return !0
     }
     K2_NotifyEnd(t, e)
     {
-        t = t.GetOwner();
-        if (t instanceof TsBaseCharacter_1.default)
+        if (!this.IsHiding) return !1;
+        this.IsHiding = !1;
+        var i = t.GetOwner();
+        if (i instanceof TsBaseCharacter_1.default)
         {
-            t = t.CharacterActorComponent;
-            if (!t?.Valid || !t.IsAutonomousProxy) return !1;
-            this.IsHiding = !1;
-            var a = t.Entity?.GetComponent(222);
-            for (const i of disableInputTagIds) a?.RemoveTag(i);
-            ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(14), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "[TsAnimNotifyStateHideBattleUi]结束隐藏战斗UI")
+            i = i.CharacterActorComponent;
+            if (i?.Valid && i.IsAutonomousProxy)
+            {
+                var a = i.Entity?.GetComponent(225);
+                for (const r of disableInputTagIds) a?.RemoveTag(r)
+            }
         }
-        return !0
+        return ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(14), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "[TsAnimNotifyStateHideBattleUi]结束隐藏战斗UI", ["MeshComp";
+t.GetName()], ["Animation";
+e.GetName()]), !0
     }
     GetNotifyName()
     {

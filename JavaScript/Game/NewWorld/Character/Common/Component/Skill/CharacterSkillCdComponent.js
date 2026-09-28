@@ -46,7 +46,7 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
     {
         return super.OnInit();
         this.cBe = this.Entity.CheckGetComponent(44);
-        this.Bzr = this.Entity.CheckGetComponent(187);
+        this.Bzr = this.Entity.CheckGetComponent(190);
         this.fZo = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldSkillCdData();
         this.qzr = new Map;
         this.TGn = new Map;
@@ -152,11 +152,11 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
     ModifyCdTimeBySkillGenres(t, e, i)
     {
         var r = new Array;
-        for (const a of t) r.push(Number(a));
-        var o, s, n;
-        l = new Set;
-        for ([o, s] of this.TGn) r.includes(s.SkillGenre) && (n = this.qzr.get(o)) && l.add(n);
-        for (const h of l) h.ModifyRemainingCd(e, i)
+        for (const n of t) r.push(Number(n));
+        var o;
+        s = new Set;
+        for (const l of this.TGn.keys()) r.some(t => this.cBe.HasSkillGenre(l, t)) && (o = this.qzr.get(l)) && s.add(o);
+        for (const a of s) a.ModifyRemainingCd(e, i)
     }
     StartCd(t, e)
     {
@@ -171,17 +171,17 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
         if (this.HasModifyCdEffect)
             for (const n of this.BuffComp.BuffEffectManager.FilterById(49)) this.Hoa(n, e, i) && (0 === n.ModifyType || 2 === n.ModifyType ? r += n.ModifyValue : 1 === n.ModifyType && (o *= n.ModifyValue));
         var s = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
-        if ((s?.GetComponent(224))?.HasModifyCdEffect)
+        if ((s?.GetComponent(227))?.HasModifyCdEffect)
         {
-            s = s?.GetComponent(227);
+            s = s?.GetComponent(230);
             if (s)
                 for (const l of s.BuffEffectManager.FilterById(49)) this.Hoa(l, e, i) && (0 === l.ModifyType || 2 === l.ModifyType ? r += l.ModifyValue : 1 === l.ModifyType && (o *= l.ModifyValue))
         }
         return (t + r) * o
     }
-    Hoa(t, e, i)
+    Hoa(e, t, i)
     {
-        return 0 === t.SkillType ? t.SkillIdOrGenres.has(e) : 1 === t.SkillType && t.SkillIdOrGenres.has(i)
+        return 0 === e.SkillType ? e.SkillIdOrGenres.has(t) : 1 === e.SkillType && i.some(t => e.SkillIdOrGenres.has(t))
     }
     SetLimitCount(t, e)
     {
@@ -198,10 +198,10 @@ this.Entity.Id], ["limitCount", e], ["skillID", t]), !1)
     ResetCdDelayTime(t)
     {
         var e = this.qzr.get(t);
-        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(20045; this.Entity, e); this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId";
+        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(24695; this.Entity, e); this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId";
 this.Entity.Id], ["skillID", t]), !1)
     }
 };
-CharacterSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(225)], CharacterSkillCdComponent);
+CharacterSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(228)], CharacterSkillCdComponent);
 exports.CharacterSkillCdComponent = CharacterSkillCdComponent;
 //# sourceMappingURL=CharacterSkillCdComponent.js.map

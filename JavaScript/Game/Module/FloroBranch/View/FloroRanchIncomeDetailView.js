@@ -203,12 +203,18 @@ this.dV1]]
         h = 0 === h || 0 === o;
         t ? this.C3u(h) : i && this.p3u(h), s ? this.y3u(h) : e && this.S3u(h)
     }
+    QpM(i, e)
+    {
+        i.IsPlayingSequence(e) && i.StopSequenceByKey(e)
+    }
     S3u(i = !0)
     {
+        this.QpM(this.f3u, "Start");
         this.f3u.PlayLevelSequenceByName("Close"), i || (this.f3u.EndSequenceLastFrame("Close"); this.d3u?.SetUiActive(!1))
     }
     p3u(i = !0)
     {
+        this.QpM(this.m3u, "Start");
         this.m3u.PlayLevelSequenceByName("Close"), i || (this.m3u.EndSequenceLastFrame("Close"); this.c3u?.SetUiActive(!1))
     }
     y3u(i = !0)
@@ -216,6 +222,7 @@ this.dV1]]
         var e = this.IOu.SubEntityData;
         e = (this.d3u.RefreshInfoTipByEntity(e); this.IOu.MainEntityData);
         this.iVu(!!e ? FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_SHORT : FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_HIGHER);
+        this.QpM(this.f3u, "Close");
         this.f3u.PlayLevelSequenceByName("Start"), i || this.f3u.EndSequenceLastFrame("Start")
     }
     C3u(i = !0)
@@ -228,6 +235,7 @@ this.dV1]]
             RemoveCallback: this.$Yl,
             CurrencyData: void 0
         });
+        this.QpM(this.m3u, "Close");
         this.m3u.PlayLevelSequenceByName("Start"), i || this.m3u.EndSequenceLastFrame("Start")
     }
     aVu()

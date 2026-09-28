@@ -26,7 +26,11 @@ class ToolWindowView extends UiViewBase_1.UiViewBase
         this.$8u = void 0;
         this.PBi = () =>
         {
-            UiManager_1.UiManager.OpenView("LogUploadView")
+            UiManager_1.UiManager.OpenView("LogUploadView",
+            {
+                OpenSourceType: 1,
+                AutoStartUpload: !1
+            })
         };
         this.xBi = () =>
         {

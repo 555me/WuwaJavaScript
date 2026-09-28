@@ -7,6 +7,7 @@ exports.InviteNewbieActivityItem = void 0;
 const UE = require("ue");
 StringUtils_1 = require("../../../../../../Core/Utils/StringUtils");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivityDescriptionTypeA_1 = require("../../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../../UniversalComponents/Content/ActivityRewardList");
@@ -25,8 +26,11 @@ class InviteNewbieActivityItem extends UiPanelBase_1.UiPanelBase
         this.ANe = void 0;
         this.VWu = () =>
         {
-            var i = this.gV_;
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnEnterClick(i)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.gV_, () =>
+            {
+                var i = this.gV_;
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnEnterClick(i)
+            })
         }
     }
     OnRegisterComponent()

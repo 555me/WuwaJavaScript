@@ -64,8 +64,11 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())])
     RefreshFunction()
     {
         var t = this.ActivityBaseData.IsUnLock();
+        i = this.ActivityBaseData.LocalConfig?.ShowActTypeIds ?? [];
+        i = i.includes(1) || i.includes(2) || i.includes(3);
         this.ANe?.FunctionButton?.SetUiActive(t);
-        this.ANe?.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id)
+        this.ANe?.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
+        this.LNe?.SetTogActPlayTypeInteractive(i)
     }
     RefreshTimerText()
     {

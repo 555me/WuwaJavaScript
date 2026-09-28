@@ -9,7 +9,7 @@ class WuWaGoRollbackSnapshot
     constructor(t, e)
     {
         this.Round = t;
-        this.WW0 = e
+        this.fK0 = e
     }
     static CreateFromCaptures(t, e)
     {
@@ -17,16 +17,16 @@ class WuWaGoRollbackSnapshot
     }
     get Size()
     {
-        return this.WW0.size
+        return this.fK0.size
     }
     GetCaptures()
     {
-        return Array.from(this.WW0.values())
+        return Array.from(this.fK0.values())
     }
     RestoreToGameData(t)
     {
         t.Round = this.Round;
-        for (var [, e] of this.WW0) e.Restore()
+        for (var [, e] of this.fK0) e.Restore()
     }
 }
 exports.WuWaGoRollbackSnapshot = WuWaGoRollbackSnapshot;

@@ -11,7 +11,6 @@ MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 ItemDefines_1 = require("../../../Item/Data/ItemDefines");
-ComposeDefine_1 = require("../ComposeDefine");
 class ComposePopupModel extends ModelBase_1.ModelBase
 {
     GetComposeMaterialList(e)
@@ -52,16 +51,16 @@ class ComposePopupModel extends ModelBase_1.ModelBase
             var i = new Map(a ?? []);
             n = [];
             a = this.GetMaxCreateCountNormal(e, !1, i), [s, f] = this.qTf(e; r = t <= a ? !1 : r, t, a, i);
-            if (this.nX0(i, f), s <= 0) return this.ugm(f);
-            for (const M of o.ConsumeItems)
+            if (this.UX0(i, f), s <= 0) return this.ugm(f);
+            for (const u of o.ConsumeItems)
             {
-                let e = M.Count * s;
-                var u = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(M.ItemId) - (i.get(M.ItemId) ?? 0);
-                if (0 < u && (u = Math.min(u, e), n.push(
+                let e = u.Count * s;
+                var M = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(u.ItemId) - (i.get(u.ItemId) ?? 0);
+                if (0 < M && (M = Math.min(M, e), n.push(
                     {
-                        ItemId: M.ItemId,
-                        RequiredNum: u
-                    }), i.set(M.ItemId, (i.get(M.ItemId) ?? 0) + u), e -= u), r && 0 < e && (u = this.CalcGiftExchangeList(M.ItemId, e, void 0, i)) && (f.push(...u); this.nX0(i, u); e = 0), 0 < e) return
+                        ItemId: u.ItemId,
+                        RequiredNum: M
+                    }), i.set(u.ItemId, (i.get(u.ItemId) ?? 0) + M), e -= M), r && 0 < e && (M = this.CalcGiftExchangeList(u.ItemId, e, void 0, i)) && (f.push(...M); this.UX0(i, M); e = 0), 0 < e) return
             }
             return this.ugm([...n, ...f])
         }
@@ -112,17 +111,17 @@ class ComposePopupModel extends ModelBase_1.ModelBase
             var a = new Map;
             let e = void 0;
             var o = new Queue_1.Queue;
-            const u = r.ConsumeItems[0];
-            if (u)
+            const M = r.ConsumeItems[0];
+            if (M)
             {
-                for (o.Push(u.ItemId), a.set(u.ItemId, [t, u.Count]); e = u.ItemId; 0 < o.Size;)
+                for (o.Push(M.ItemId), a.set(M.ItemId, [t, M.Count]); e = M.ItemId; 0 < o.Size;)
                 {
                     var i = o.Pop();
                     n = ConfigManager_1.ConfigManager.ComposeConfig?.GetSynthesisFormulaByItemId(i);
                     if (n)
                     {
-                        const u = n.ConsumeItems[0];
-                        u && (a.has(u.ItemId) ? Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 91, "[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: " + u.ItemId) : (o.Push(u.ItemId), a.set(u.ItemId, [i, u.Count]); e = u.ItemId))
+                        const M = n.ConsumeItems[0];
+                        M && (a.has(M.ItemId) ? Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 91, "[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: " + M.ItemId) : (o.Push(M.ItemId), a.set(M.ItemId, [i, M.Count]); e = M.ItemId))
                     }
                 }
                 var s = new Map;
@@ -157,20 +156,20 @@ class ComposePopupModel extends ModelBase_1.ModelBase
         var o = new Map(a ?? []);
         i = [];
         a = this.GetMaxCreateCountPurification(e, !1, o), [t, n] = this.qTf(e; r = t <= a ? !1 : r, t, a, o);
-        if (this.nX0(o, n), t <= 0) return this.ugm(n);
+        if (this.UX0(o, n), t <= 0) return this.ugm(n);
         var s = this.GetLowestLevelExchangeMap(e);
         let f = s.get(e) * t;
         for (const l of this.GetComposeMaterialListPurification(e))
         {
             const e = l.ItemId;
-            var u;
-            M = s.get(e);
+            var M;
+            u = s.get(e);
             h = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) - (o.get(e) ?? 0);
-            if (0 < h && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / M)), i.push(
+            if (0 < h && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / u)), i.push(
                 {
                     ItemId: e,
                     RequiredNum: h
-                }), o.set(e, (o.get(e) ?? 0) + h), f -= h * M), r && 0 < f && 0 < (h = this.GetMaxGiftExchangeCount(e, o)) && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / M)); u = this.CalcGiftExchangeList(e, h, void 0, o), n.push(...u); this.nX0(o, u), f -= h * M), f <= 0) break
+                }), o.set(e, (o.get(e) ?? 0) + h), f -= h * u), r && 0 < f && 0 < (h = this.GetMaxGiftExchangeCount(e, o)) && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / u)); M = this.CalcGiftExchangeList(e, h, void 0, o), n.push(...M); this.UX0(o, M), f -= h * u), f <= 0) break
         }
         return 0 < f ? void 0 : this.ugm([...i, ...n])
     }
@@ -191,44 +190,45 @@ class ComposePopupModel extends ModelBase_1.ModelBase
         if (o)
         {
             let e = void 0;
-            for (const u of o)
-                if (u.ItemId === t)
+            for (const M of o)
+                if (M.ItemId === t)
                 {
-                    e = u;
+                    e = M;
                     break
                 } if (e)
             {
-                o = ModelManager_1.ModelManager.ComposeModel.GetExchangeMaterialListByGroupId(e.GroupId).filter(e => e.L8n !== t);
+                o = ModelManager_1.ModelManager.ComposeModel.GetExchangeMaterialListByGroupId(e.GroupId).filter(e => e.L8n !== t && ModelManager_1.ModelManager.ComposeModel.CanUseAsExchangeMaterial(e.L8n, t));
+                const u = ModelManager_1.ModelManager.ComposeModel.GetExchangeCountByData(ModelManager_1.ModelManager.ComposeModel.GetExchangeDataById(t));
                 if (o && 0 !== o.length)
                 {
-                    const M = new Map;
-                    for (const h of o)
+                    const h = new Map;
+                    for (const l of o)
                     {
-                        var i = a?.get(h.L8n) ?? 0;
-                        M.set(h.L8n, Math.max(0, h.UVn - i))
+                        var i = a?.get(l.L8n) ?? 0;
+                        h.set(l.L8n, Math.max(0, l.UVn - i))
                     }
                     o.sort((e, t) =>
                     {
-                        var r = M.get(e.L8n);
-                        a = M.get(t.L8n);
+                        var r = h.get(e.L8n);
+                        a = h.get(t.L8n);
                         return r !== a ? a - r : e.L8n - t.L8n
                     });
-                    var n = o.reduce((e, t) => e + Math.floor(M.get(t.L8n) / ComposeDefine_1.EXCHANGE_COUNT), 0);
+                    var n = o.reduce((e, t) => e + Math.floor(h.get(t.L8n) / u), 0);
                     if (!(n < r))
                     {
                         var s = [];
                         let e = r;
-                        for (const l of o)
+                        for (const v of o)
                         {
                             if (e <= 0) break;
-                            var f = M.get(l.L8n);
-                            f = Math.floor(f / ComposeDefine_1.EXCHANGE_COUNT);
+                            var f = h.get(v.L8n);
+                            f = Math.floor(f / u);
                             f <= 0 || (f = Math.min(f, e), s.push(
                             {
-                                ItemId: l.L8n,
+                                ItemId: v.L8n,
                                 IncId: 0,
-                                Count: f * ComposeDefine_1.EXCHANGE_COUNT,
-                                SelectedCount: l.UVn
+                                Count: f * u,
+                                SelectedCount: v.UVn
                             }), e -= f)
                         }
                         return s
@@ -261,17 +261,17 @@ class ComposePopupModel extends ModelBase_1.ModelBase
                 t = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(t);
                 return r ? e.QualityId - t.QualityId : t.QualityId - e.QualityId
             });
-            for (const u of o)
+            for (const M of o)
             {
-                var n = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(u) - (a?.get(u) ?? 0);
+                var n = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(M) - (a?.get(M) ?? 0);
                 if (!(n <= 0))
                 {
-                    var s = this.GetGiftInnerCount(u, e);
+                    var s = this.GetGiftInnerCount(M, e);
                     f = Math.ceil(t / s);
                     f = Math.min(f, n);
                     if (i.push(
                         {
-                            ItemId: u,
+                            ItemId: M,
                             RequiredNum: f
                         }), (t -= f * s) <= 0) return i
                 }
@@ -388,9 +388,9 @@ class ComposePopupModel extends ModelBase_1.ModelBase
         let a = !0;
         o = !1;
         const i = new Map;
-        for (const u of e)
+        for (const M of e)
         {
-            switch (u.State)
+            switch (M.State)
             {
                 case 0:
                     o = !0;
@@ -405,7 +405,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
                 case 2:
                     r || (o = !0)
             }
-            u.ComposeList?.forEach(e =>
+            M.ComposeList?.forEach(e =>
             {
                 var t = i.get(e.ItemId) ?? 0;
                 i.set(e.ItemId, t + e.Count)
@@ -445,7 +445,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
         }
         return !1
     }
-    nX0(e, t)
+    UX0(e, t)
     {
         for (const r of t) e.set(r.ItemId, (e.get(r.ItemId) ?? 0) + r.RequiredNum)
     }

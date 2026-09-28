@@ -16,7 +16,7 @@ class TsTaskAnimalDestroySelf extends TsTaskAbortImmediatelyBase_1.default
     {
         var o;
         s = e.AiController;
-        s ? ((o = (s = s.CharActorComp.Entity).GetComponent(53)) && o.DisableAi("动物销毁"), (o = s.GetComponent(186)) && (o.PendingDestroy = !1); o = s.GetComponent(0), ControllerHolder_1.ControllerHolder.CreatureController.AnimalDestroyRequest(o.GetCreatureDataId()); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
+        s ? ((o = (s = s.CharActorComp.Entity).GetComponent(53)) && o.DisableAi("动物销毁"), (o = s.GetComponent(189)) && (o.PendingDestroy = !1); o = s.GetComponent(0), ControllerHolder_1.ControllerHolder.CreatureController.AnimalDestroyRequest(o.GetCreatureDataId()); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]); this.FinishExecute(!1))
     }
 }

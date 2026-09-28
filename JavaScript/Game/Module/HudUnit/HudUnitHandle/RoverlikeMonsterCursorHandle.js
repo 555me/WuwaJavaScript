@@ -15,46 +15,46 @@ class RoverlikeMonsterCursorHandle extends MonsterCursorHandle_1.MonsterCursorHa
     constructor()
     {
         super(...arguments);
-        this.whv = [];
-        this.bhv = new Set;
-        this.Phv = new Map
+        this.Ouv = [];
+        this.Fuv = new Set;
+        this.Nuv = new Map
     }
     InitializeMonsterCursor()
     {
         this.MonsterCursorMaxCount = 6, super.InitializeMonsterCursor();
-        for (let e = 0; e < 2; e++) this.Ahv()
+        for (let e = 0; e < 2; e++) this.Vuv()
     }
-    Ahv()
+    Vuv()
     {
         this.NewHudUnit(RoverlikeBossCursorUnit_1.RoverlikeBossCursorUnit, "UiItem_Rogue36MonsterPos").then(e =>
         {
-            e && (e.Deactivate(); this.whv.push(e))
+            e && (e.Deactivate(); this.Ouv.push(e))
         }, () =>
         {})
     }
     RefreshPlayerEntityTag(e)
     {
-        e = e.Entity.GetComponent(222);
+        e = e.Entity.GetComponent(225);
         this.IsPlayerEnterFight = e.HasTag(1996802261);
         this.HasHideCursorTag = !1
     }
     ListenPlayerEntityTag(e)
     {
         this.RemoveTagTask();
-        e = e.Entity.GetComponent(222);
+        e = e.Entity.GetComponent(225);
         this.EnterFightTask = e.ListenForTagAddOrRemove(1996802261; this.OnPlayerEnterFight, MonsterCursorHandle_1.MonsterCursorHandle.ListenTagStat)
     }
     TryAddEntity(t)
     {
         super.TryAddEntity(t);
-        var e = this.Uhv(t.Entity);
-        void 0 === e || t.Entity.GetComponent(222)?.HasTag(231190961) || 2 <= e && e <= 3 && (this.bhv.add(t), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), 0 < this.whv.length ? ((e = this.whv.pop()).Activate(t); this.Phv.set(t.Id, e)) : this.NewHudUnit(RoverlikeBossCursorUnit_1.RoverlikeBossCursorUnit, "UiItem_Rogue36MonsterPos").then(e =>
+        var e = this.Huv(t.Entity);
+        void 0 === e || t.Entity.GetComponent(225)?.HasTag(231190961) || 2 <= e && e <= 3 && (this.Fuv.add(t), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), 0 < this.Ouv.length ? ((e = this.Ouv.pop()).Activate(t); this.Nuv.set(t.Id, e)) : this.NewHudUnit(RoverlikeBossCursorUnit_1.RoverlikeBossCursorUnit, "UiItem_Rogue36MonsterPos").then(e =>
         {
-            e && (this.bhv.has(t) ? (e.Activate(t); this.Phv.set(t.Id, e)) : (e.Deactivate(); this.whv.push(e)))
+            e && (this.Fuv.has(t) ? (e.Activate(t); this.Nuv.set(t.Id, e)) : (e.Deactivate(); this.Ouv.push(e)))
         }, () =>
         {}))
     }
-    Uhv(e)
+    Huv(e)
     {
         if (ObjectSystem_1.ObjectSystem.IsValid(e))
         {
@@ -69,11 +69,11 @@ class RoverlikeMonsterCursorHandle extends MonsterCursorHandle_1.MonsterCursorHa
     TryRemoveEntity(e)
     {
         super.TryRemoveEntity(e);
-        this.bhv.has(e) && (this.bhv.delete(e), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity); e = this.Phv.get(e.Id)) && (e.Deactivate(); this.whv.push(e))
+        this.Fuv.has(e) && (this.Fuv.delete(e), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity); e = this.Nuv.get(e.Id)) && (e.Deactivate(); this.Ouv.push(e))
     }
     CanAdd(e)
     {
-        e = this.Uhv(e);
+        e = this.Huv(e);
         return void 0 !== e && 0 <= e && e <= 1
     }
 }

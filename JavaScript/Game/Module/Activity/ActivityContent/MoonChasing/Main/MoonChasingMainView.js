@@ -30,6 +30,10 @@ class MoonChasingMainView extends UiViewBase_1.UiViewBase
         this.Sfa = void 0;
         this.s6e = void 0;
         this.aOn = new MoonChasingViewController_1.MoonChasingViewController;
+        this.AIf = (i, t) =>
+        {
+            "InturnAni" === t && this.GetUiInturnAnimController(10)?.Play()
+        };
         this.u2e = () =>
         {
             this.eke.RefreshPopularity()
@@ -37,7 +41,11 @@ class MoonChasingMainView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIInturnAnimController]]
+    }
+    OnStart()
+    {
+        this.RootActor?.OnSequencePlayEvent.Bind(this.AIf)
     }
     async ERn()
     {
@@ -70,7 +78,8 @@ class MoonChasingMainView extends UiViewBase_1.UiViewBase
         this.Sfa = new ButtonItem_1.ButtonItem(this.GetItem(0));
         this.Sfa.SetFunction(this.aOn.SkipToHandbook);
         this.s6e = new ButtonItem_1.ButtonItem(this.GetItem(1));
-        this.s6e.SetFunction(this.aOn.SkipToReward)
+        this.s6e.SetFunction(this.aOn.SkipToReward);
+        this.s6e.SetUiActive(!1)
     }
     async OnBeforeStartAsync()
     {

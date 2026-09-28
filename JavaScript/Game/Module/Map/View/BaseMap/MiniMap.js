@@ -33,8 +33,8 @@ class MiniMap extends UiPanelBase_1.UiPanelBase
         this.fAi = void 0;
         this.dAi = 1;
         this.lUi = 1;
-        this.IGv = Vector2D_1.Vector2D.Create();
-        this.TGv = Vector2D_1.Vector2D.Create();
+        this.WHv = Vector2D_1.Vector2D.Create();
+        this.KHv = Vector2D_1.Vector2D.Create();
         this.Lfc = void 0;
         this.J7m = void 0;
         this.jWf = void 0;
@@ -164,10 +164,10 @@ class MiniMap extends UiPanelBase_1.UiPanelBase
                 var t = e.GetRootItemSync();
                 if (t?.IsValid() && e.MarkItemEntity.ViewLifeCircle.IsChildViewVisible(0))
                 {
-                    let i = this.IGv;
+                    let i = this.WHv;
                     if (i.Set(s.X, s.Y), e.CanOutOfBound)
                     {
-                        var s = this.TGv;
+                        var s = this.KHv;
                         a = (i.Multiply(h, s).Addition(n, s), s.Size());
                         if (a > BattleUiDefine_1.CLAMP_RANGE)
                         {

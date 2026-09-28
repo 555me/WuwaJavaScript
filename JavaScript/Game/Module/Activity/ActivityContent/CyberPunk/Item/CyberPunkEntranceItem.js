@@ -14,8 +14,8 @@ class CyberPunkEntranceItem extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.NTt = void 0;
         this.DKp = void 0;
-        this.hiv = [];
-        this.liv = new Map;
+        this.Wov = [];
+        this.Kov = new Map;
         this.RS = !1;
         this.yUe = !1;
         this.Mne = 0;
@@ -32,9 +32,9 @@ this.nqe]]
     }
     OnBeforeDestroy()
     {
-        for (const t of this.hiv) RedDotController_1.RedDotController.UnBindGivenUi(t; this.GetItem(5));
-        this.hiv.length = 0;
-        this.liv.clear()
+        for (const t of this.Wov) RedDotController_1.RedDotController.UnBindGivenUi(t; this.GetItem(5));
+        this.Wov.length = 0;
+        this.Kov.clear()
     }
     SetOnClick(t)
     {
@@ -90,16 +90,16 @@ this.nqe]]
     }
     BindRedDot(i)
     {
-        this.hiv.includes(i) || (this.hiv.push(i); this.liv.set(i, !1), RedDotController_1.RedDotController.BindRedDot(i; this.GetItem(5); t =>
+        this.Wov.includes(i) || (this.Wov.push(i); this.Kov.set(i, !1), RedDotController_1.RedDotController.BindRedDot(i; this.GetItem(5); t =>
         {
-            this.liv.set(i, t);
-            this._iv()
+            this.Kov.set(i, t);
+            this.Qov()
         }))
     }
-    _iv()
+    Qov()
     {
         let t = !1;
-        for (const i of this.liv.values())
+        for (const i of this.Kov.values())
             if (i)
             {
                 t = !0;

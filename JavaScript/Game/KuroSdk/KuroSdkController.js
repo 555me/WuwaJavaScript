@@ -126,11 +126,11 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static Gpi()
     {
-        Net_1.Net.Register(29791, KuroSdkController._ja)
+        Net_1.Net.Register(15895, KuroSdkController._ja)
     }
     static Npi()
     {
-        Net_1.Net.UnRegister(29791)
+        Net_1.Net.UnRegister(15895)
     }
     static RefreshOnlineHallActivity()
     {
@@ -412,11 +412,11 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static RequestServerPlayOnlyState()
     {
         var e = new Protocol_1.Aki.Protocol.Um_;
-        e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(29952, e; e =>
+        e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(24714, e; e =>
         {
             ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(e.Oxa)
         }), new Protocol_1.Aki.Protocol.iTC);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(16406, e; e =>
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(21284, e; e =>
         {
             ModelManager_1.ModelManager.KuroSdkModel.SetXboxPlayOnlyState(e.cTC)
         })
@@ -424,7 +424,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static RequestWebSign()
     {
         var e = new Protocol_1.Aki.Protocol.yv_;
-        Net_1.Net.Call(20272, e; e =>
+        Net_1.Net.Call(23683, e; e =>
         {
             ModelManager_1.ModelManager.KuroSdkModel.NoticeSign = e?.VE_ ?? "";
             this.q3l(0)
@@ -438,12 +438,12 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
         {
             t.push(r)
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "上报屏蔽列表", ["length", t.length]);
-        e = new Protocol_1.Aki.Protocol.mC_, Info_1.Info.IsPs5Platform() && (e.Srh = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(17068, e; e =>
+        e = new Protocol_1.Aki.Protocol.mC_, Info_1.Info.IsPs5Platform() && (e.Srh = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(18200, e; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestUpdatePlayStationBlockAccount")
         });
         e = new Protocol_1.Aki.Protocol.JIC;
-        Info_1.Info.IsXboxPlatform() && (e.sTC = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(22114, e; e =>
+        Info_1.Info.IsXboxPlatform() && (e.sTC = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(28660, e; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestUpdatePlayStationBlockAccount")
         })
@@ -451,17 +451,17 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static RequestChangeServerPlayStationPlayOnlyState(r)
     {
         var e = new Protocol_1.Aki.Protocol.Pm_;
-        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(25871, e; e =>
+        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(19585, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25432) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27439) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
         })
     }
     static RequestChangeServerXboxPlayOnlyState(r)
     {
         var e = new Protocol_1.Aki.Protocol.eTC;
-        e.cTC = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestChangeServerXboxPlayOnlyState", ["state", r]), Net_1.Net.Call(16027, e; e =>
+        e.cTC = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestChangeServerXboxPlayOnlyState", ["state", r]), Net_1.Net.Call(20700, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25432), ModelManager_1.ModelManager.KuroSdkModel.SetXboxPlayOnlyState(r)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27439), ModelManager_1.ModelManager.KuroSdkModel.SetXboxPlayOnlyState(r)
         })
     }
     static uja()
@@ -880,7 +880,7 @@ KuroSdkController.CSe = () =>
 };
 KuroSdkController.OnSdkPayEnd = (e, r) =>
 {
-    e && "" !== ModelManager_1.ModelManager.KuroSdkModel.CurrentPayItemName && _a.StartWaitPayItemTimer()
+    e && "" !== ModelManager_1.ModelManager.KuroSdkModel.CurrentPayItemName && _a.StartWaitPayItemTimer(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPayEnd, e ? 2 : 0)
 };
 KuroSdkController._ja = e =>
 {

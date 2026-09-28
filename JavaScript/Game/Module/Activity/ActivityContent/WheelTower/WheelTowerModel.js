@@ -44,7 +44,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase
         this.bof = new Map;
         this.bXg = new Set;
         this.TmpSelectRoleId = 0;
-        this.Ihv = void 0
+        this.Euv = void 0
     }
     OnInit()
     {
@@ -613,8 +613,8 @@ class WheelTowerModel extends ModelBase_1.ModelBase
     get SpecialUpRoleMap()
     {
         var e;
-        return this.Ihv || (e = this.GetTowerConfig(); this.Ihv = new Map(e.SpecialUpRoleIds));
-        this.Ihv
+        return this.Euv || (e = this.GetTowerConfig(); this.Euv = new Map(e.SpecialUpRoleIds));
+        this.Euv
     }
     GetSpecialUpRoleAddEnergy(e)
     {

@@ -10,6 +10,7 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewRealmBetween extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -22,7 +23,10 @@ class ActivitySubViewRealmBetween extends ActivitySubViewBase_1.ActivitySubViewB
         this.ExpComponent = void 0;
         this.eje = () =>
         {
-            UiManager_1.UiManager.OpenView("RealmBetweenMainView"; this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                UiManager_1.UiManager.OpenView("RealmBetweenMainView"; this.ActivityBaseData)
+            })
         }
     }
     OnRegisterComponent()

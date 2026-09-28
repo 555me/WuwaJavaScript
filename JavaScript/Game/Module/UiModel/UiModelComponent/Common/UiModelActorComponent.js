@@ -68,9 +68,9 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     {
         this.CharRenderingComponent?.SetDitherEffect(e, 0)
     }
-    Uwr(e)
+    Uwr(e, t)
     {
-        e = this.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, e ?? MathUtils_1.MathUtils.DefaultTransform, !1);
+        e = this.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, e ?? MathUtils_1.MathUtils.DefaultTransform, !1, t ? FNameUtil_1.FNameUtil.GetDynamicFName(t) : void 0);
         return e.KuroMaterialControllerUpdateGroupMode = 1;
         e.SetTickableWhenPaused(!0);
         this.Lwr(e; this.ywr.GetVisible()), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.AddInstanceComponent(this.Actor, e), e
@@ -99,6 +99,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
                 this.CharRenderingComponent.AddComponent("CharacterMesh0"; this.MainMeshComponent);
                 break;
             case 5:
+            case 10:
                 this.CharRenderingComponent.AddComponentByCase(7; this.MainMeshComponent);
                 break;
             case 6:
@@ -122,6 +123,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             case 3:
             case 4:
             case 5:
+            case 10:
             case 7:
             case 9:
             case 8:
@@ -182,10 +184,10 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             if (o && 0 < o.length)
                 for (const c of o) this.PPm(c);
             this.Awr();
-            this.lwv()
+            this.Ikv()
         }
     }
-    lwv()
+    Ikv()
     {
         if (this.ywr && !(this.ywr.ModelConfigId <= 0) && 0 === this.ywr.ModelType)
         {
@@ -197,9 +199,28 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     bwr(e)
     {
         this.ChildMeshComponentList || (this.ChildMeshComponentList = []);
-        var t = this.Uwr();
-        e = (this.QN1(t, e); t.SetMasterPoseComponent(this.MainMeshComponent); this.ChildMeshComponentList.push(t); this.ChildMeshComponentList.length - 1);
-        return this.CharRenderingComponent.AddComponent("OtherCase" + e, t), t
+        var t = this.r6y(e);
+        i = t && 0 < t.ComponentName.length ? t.ComponentName : void 0;
+        i = this.Uwr(void 0, i);
+        e = (this.QN1(i, e); i.SetMasterPoseComponent(this.MainMeshComponent); this.ChildMeshComponentList.push(i); this.ChildMeshComponentList.length - 1);
+        return this.CharRenderingComponent.AddComponent("OtherCase" + e, i), t && !t.DefaultVisible && this.o6y(i, !1), i
+    }
+    r6y(e)
+    {
+        var t = this.ywr.ModelConfigId;
+        if (!(t <= 0))
+        {
+            var i = ModelUtil_1.ModelUtil.GetModelConfig(t).UI用子网格体;
+            if (i)
+            {
+                var s = UE.KismetSystemLibrary.GetPathName(e);
+                for (let e = 0; e < i.Num(); e++)
+                {
+                    var o = i.Get(e);
+                    if (o.SkeletalMesh.ToAssetPathName() === s) return o
+                }
+            }
+        }
     }
     PPm(e)
     {
@@ -266,6 +287,10 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
         e.SetHiddenInGame(!t);
         e.SetComponentTickEnabled(t)
     }
+    o6y(e, t)
+    {
+        e.SetVisibility(t)
+    }
     GetActor()
     {
         return this.Actor
@@ -276,7 +301,21 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
         if (t) return t;
         Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 59, "Ui团子获取网格体AnimInstance失败", ["Mesh:", e.SkeletalMesh?.GetName()])
     }
+    SetPlanarReflectionRenderOffset(e, t)
+    {
+        if (this.Actor)
+        {
+            if (this.MainMeshComponent?.SetPlanarReflectionRenderOffset(e, t); this.ChildMeshComponentList && 0 < this.ChildMeshComponentList.length)
+                for (const i of this.ChildMeshComponentList) i.SetPlanarReflectionRenderOffset(e, t);
+            if (this.DecorationMeshComponentList && 0 < this.DecorationMeshComponentList.length)
+                for (const s of this.DecorationMeshComponentList) s.SetPlanarReflectionRenderOffset(e, t)
+        }
+    }
+    OnModelPlanarReflectionRenderOffsetChange(e, t)
+    {
+        this.SetPlanarReflectionRenderOffset(e, t)
+    }
 };
-UiModelActorComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(1)], UiModelActorComponent);
+UiModelActorComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1, 3), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(1)], UiModelActorComponent);
 exports.UiModelActorComponent = UiModelActorComponent;
 //# sourceMappingURL=UiModelActorComponent.js.map

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.InteractBehaviorNode = void 0;
-const IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
+const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
+IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
 IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
@@ -28,7 +29,7 @@ class InteractBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     get OccupationInfo()
     {
-        if (this.VA_ && this.fKs.length) return this.Blackboard?.GetSpecRefOccupiedEntityText(this.fKs)
+        return this.Blackboard?.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall && this.VA_ && this.fKs.length ? this.Blackboard?.GetSpecRefOccupiedEntityText(this.fKs) : void 0
     }
     get CorrelativeEntities()
     {

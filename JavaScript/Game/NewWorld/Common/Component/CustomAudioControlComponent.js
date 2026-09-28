@@ -57,7 +57,7 @@ this.EIe?.GetPbDataId()]), !1;
                 this.Q1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Hi_ = this.Entity.GetComponent(178), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "SceneItemReferenceComponent不存在", ["ConfigId";
+                if (this.Hi_ = this.Entity.GetComponent(181), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "SceneItemReferenceComponent不存在", ["ConfigId";
 this.EIe?.GetPbDataId()]), !1;
                 this.Hi_.AddOnPlayerOverlapCallback(this.Q1n)
         }
@@ -104,6 +104,6 @@ this.EIe?.GetPbDataId()]), !1;
         this.Wi_ && this.Qi_(!0)
     }
 };
-CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(147)], CustomAudioControlComponent);
+CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(149)], CustomAudioControlComponent);
 exports.CustomAudioControlComponent = CustomAudioControlComponent;
 //# sourceMappingURL=CustomAudioControlComponent.js.map

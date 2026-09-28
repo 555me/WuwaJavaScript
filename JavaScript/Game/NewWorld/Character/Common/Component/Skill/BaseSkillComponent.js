@@ -32,7 +32,6 @@ MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 GlobalData_1 = require("../../../../../GlobalData");
-ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 FormationAttributeController_1 = require("../../../../../Module/Abilities/FormationAttributeController");
 SkillMessageController_1 = require("../../../../../Module/CombatMessage/SkillMessageController");
@@ -117,6 +116,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         this.StateMachineComp = void 0;
         this.MontageComp = void 0;
         this.qk_ = void 0;
+        this.WVv = void 0;
         this.oxr = Vector_1.Vector.Create();
         this.TmpVector = Vector_1.Vector.Create();
         this.TmpRotator = Rotator_1.Rotator.Create();
@@ -285,6 +285,16 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
     {
         return this.LoadedSkills.get(t)
     }
+    GetSkillGenres(t)
+    {
+        var i = this.GetSkill(t);
+        return i ? i.SkillGenres : (i = this.GetSkillInfo(t), SkillUtils_1.SkillUtils.GetSkillGenres(i))
+    }
+    HasSkillGenre(t, i)
+    {
+        var e = this.GetSkill(t);
+        return e ? e.SkillGenres.includes(i) : !!(e = this.GetSkillInfo(t)) && SkillUtils_1.SkillUtils.HasSkillGenre(e, i)
+    }
     GetSkillMap()
     {
         return this.LoadedSkills
@@ -306,32 +316,32 @@ this.Entity.Id], ["skillID", t])
     {
         return this.SZr = new AnimNotifyStateSkillRotateStyle;
         this.IZr = new SkillRotateTarget;
-        this.TT0 = new CharacterFightDataTables_1.FightDataTableCollection;
+        this.TT0 = new CharacterFightDataTables_1.FightDataTableCollection(this.Entity.Id);
         this.EIe = this.Entity.CheckGetComponent(0);
         this.ActorComp = this.Entity.CheckGetComponent(1), !0
     }
     OnStart()
     {
         return this.wZr();
-        this.BZr();
         this.sZr = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnEndPlay; this.CZr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.ZXr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetFightDtTypeForDebug; this.h3m), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.gZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl; this.OnSwitchControl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged; this.MZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove; this.Vma), !0
     }
     OnInit()
     {
-        return this.Bzr = this.Entity.CheckGetComponent(187);
-        this.TagComp = this.Entity.CheckGetComponent(222);
+        return this.Bzr = this.Entity.CheckGetComponent(190);
+        this.TagComp = this.Entity.CheckGetComponent(225);
         this.AbilityComp = this.Entity.CheckGetComponent(19);
-        this.BuffComp = this.Entity.GetComponent(189);
+        this.BuffComp = this.Entity.GetComponent(192);
         this.uZr = this.Entity.GetComponent(18);
         this.LockOnComp = this.Entity.GetComponent(35);
         this.bre = this.Entity.GetComponent(53);
-        this.mZr = this.Entity.GetComponent(106);
-        this.vHr = this.Entity.GetComponent(137);
-        this.dZr = this.Entity.GetComponent(225);
+        this.mZr = this.Entity.GetComponent(107);
+        this.vHr = this.Entity.GetComponent(139);
+        this.dZr = this.Entity.GetComponent(228);
         this.FightStateComp = this.Entity.GetComponent(63);
         this.StateMachineComp = this.Entity.GetComponent(84);
         this.MontageComp = this.Entity.GetComponent(26);
-        this.qk_ = this.Entity.GetComponent(237), !0
+        this.qk_ = this.Entity.GetComponent(240);
+        this.WVv = this.Entity.GetComponent(292), !0
     }
     OnDisable(t)
     {
@@ -371,10 +381,6 @@ this.Entity.Id], ["skillID", t])
         {
             t instanceof Error ? CombatLog_1.CombatLog.ErrorWithStack("Skill"; this.Entity, "加载技能异常", t, ["skillId", i], ["skillId", e?.SkillName], ["error", t.message]) : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "加载技能异常", ["skillId", i], ["skillId", e?.SkillName], ["error", t])
         }
-    }
-    BZr()
-    {
-        ConfigManager_1.ConfigManager.BulletConfig.PreloadBulletData(this.Entity)
     }
     OnActivate()
     {
@@ -420,22 +426,22 @@ this.Entity.Id], ["skillID", t])
     kZr(t)
     {
         let i = 1;
-        return i = this.Bzr && (0 === (t = t.SkillInfo).SkillGenre ? i = 1e-4 * this.Bzr.GetCurrentValue(EAttributeId.Proto_AutoAttackSpeed) : 1 === t.SkillGenre && (i = 1e-4 * this.Bzr.GetCurrentValue(EAttributeId.Proto_CastAttackSpeed)), i <= 0) ? 1 : i
+        return i = this.Bzr && (t.SkillGenres.includes(0) ? i = 1e-4 * this.Bzr.GetCurrentValue(EAttributeId.Proto_AutoAttackSpeed) : t.SkillGenres.includes(1) && (i = 1e-4 * this.Bzr.GetCurrentValue(EAttributeId.Proto_CastAttackSpeed)), i <= 0) ? 1 : i
     }
-    PlaySkillMontage(t, i, e, s)
+    PlaySkillMontage(t, i, e, s, l)
     {
-        var l = this.CurrentSkill;
-        if (!l) return CombatLog_1.CombatLog.Error("Skill"; this.Entity, "播放技能蒙太奇时，当前技能不存在", ["montageIndex", t]), !1;
-        if (l.IsSimulated) return l.SkillInfo?.AutonomouslyBySimulate ? CombatLog_1.CombatLog.Info("Skill"; this.Entity, "BaseSkillComponent.PlaySkillMontage 播放技能蒙太奇时，当前技能是模拟技能 且技能勾了‘模拟端执行’ 此处中断播放（将在收到远端通知时播放）", ["技能Id", l.SkillId], ["montageIndex", t]) : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "播放技能蒙太奇时，当前技能是模拟技能", ["技能Id", l.SkillId], ["montageIndex", t]), !1;
+        var n = this.CurrentSkill;
+        if (!n) return CombatLog_1.CombatLog.Error("Skill"; this.Entity, "播放技能蒙太奇时，当前技能不存在", ["montageIndex", t]), !1;
+        if (n.IsSimulated) return n.SkillInfo?.AutonomouslyBySimulate ? CombatLog_1.CombatLog.Info("Skill"; this.Entity, "BaseSkillComponent.PlaySkillMontage 播放技能蒙太奇时，当前技能是模拟技能 且技能勾了‘模拟端执行’ 此处中断播放（将在收到远端通知时播放）", ["技能Id", n.SkillId], ["montageIndex", t]) : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "播放技能蒙太奇时，当前技能是模拟技能", ["技能Id", n.SkillId], ["montageIndex", t]), !1;
         this.OnBeforePlaySkillMontage();
-        var n = this.kZr(l);
-        s = l.PlayMontage(t, n, i, e, s);
-        return s && SkillMessageController_1.SkillMessageController.MontageRequest(this.Entity, 1, l.SkillId?.toString(); this.SkillTarget?.CreatureDataId ?? 0, t, n, i, e, l.MNc, l.MontageContextId), s
+        var o = this.kZr(n);
+        s = n.PlayMontage(t, o, i, e, s, l, void 0);
+        return s && SkillMessageController_1.SkillMessageController.MontageRequest(this.Entity, 1, n.SkillId?.toString(); this.SkillTarget?.CreatureDataId ?? 0, t, o, i, e, n.MNc, n.MontageContextId), s
     }
     PlaySkillMontageWithEndAbility(i, e, t, s)
     {
         var l = i.SkillInfo;
-        return l?.GroupId !== exports.SKILL_GROUP_MAIN ? (CombatLog_1.CombatLog.Error("Skill"; this.Entity, "非1组技能不能跳转蒙太奇", ["技能Id", i.SkillId], ["技能名", i.SkillName], ["MontageIndex", e]), !1) : 0 !== l?.SkillMode ? (CombatLog_1.CombatLog.Error("Skill"; this.Entity, "非Simple技能不能跳转蒙太奇", ["技能Id", i.SkillId], ["技能名", i.SkillName], ["MontageIndex", e]), !1) : i.CurrentMontageIndex === e ? (CombatLog_1.CombatLog.Error("Skill"; this.Entity, "不能跳转同一个蒙太奇", ["技能Id", i.SkillId], ["技能名", i.SkillName], ["MontageIndex", e]), !1) : this.PlaySkillMontage(e, t, s; t =>
+        return l?.GroupId !== exports.SKILL_GROUP_MAIN ? (CombatLog_1.CombatLog.Error("Skill"; this.Entity, "非1组技能不能跳转蒙太奇", ["技能Id", i.SkillId], ["技能名", i.SkillName], ["MontageIndex", e]), !1) : 1 === l?.SkillMode ? (CombatLog_1.CombatLog.Error("Skill"; this.Entity, "GA技能不能跳转蒙太奇", ["技能Id", i.SkillId], ["技能名", i.SkillName], ["MontageIndex", e]), !1) : i.CurrentMontageIndex === e ? (CombatLog_1.CombatLog.Error("Skill"; this.Entity, "不能跳转同一个蒙太奇", ["技能Id", i.SkillId], ["技能名", i.SkillName], ["MontageIndex", e]), !1) : this.PlaySkillMontage(e, t, s; t =>
         {
             i.CurrentMontageIndex === e && this.DoSkillEnd(i)
         })
@@ -513,44 +519,48 @@ this.IsMainSkillReadyEnd], ["InterruptLevel", t.InterruptLevel]);
         this.dZr?.ResetMultiSkills(t.SkillId);
         this.dZr?.ResetCdDelayTime(t.SkillId);
         i = t.SkillInfo.SkillMode;
-        1 === i ? t.ActiveAbility?.IsValid() ? t.ActiveAbility.K2_EndAbility() : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "[BaseSkillComponent.RequestEndSkill]技能结束失败，找不到GA（判断一下是否被动GA，如果是，不能主动执行）", ["技能ID", t.SkillId], ["技能名称", t.SkillName]) : 0 === i && t.RequestStopMontage(!0), BaseSkillComponent_1.Zzr.Stop()
+        1 === i ? t.ActiveAbility?.IsValid() ? t.ActiveAbility.K2_EndAbility() : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "[BaseSkillComponent.RequestEndSkill]技能结束失败，找不到GA（判断一下是否被动GA，如果是，不能主动执行）", ["技能ID", t.SkillId], ["技能名称", t.SkillName]) : 0 === i ? t.RequestStopMontage(!0) : 2 === i && (this.WVv?.OnCodeSkillInterrupt(t); this.DoSkillEnd(t)), BaseSkillComponent_1.Zzr.Stop()
     }
     IsSkillGenreForbidden(t)
     {
-        switch (t.SkillGenre)
+        return SkillUtils_1.SkillUtils.GetSkillGenres(t).some(t =>
         {
-            case 0:
-                return this.TagComp.HasTag(866007727);
-            case 1:
-                return this.TagComp.HasTag(443489183);
-            case 2:
-                return this.TagComp.HasTag(495657548);
-            case 3:
-                return this.TagComp.HasTag(-592555498);
-            case 4:
-                return this.TagComp.HasTag(-373980873);
-            case 5:
-                break;
-            case 6:
-                return this.TagComp.HasTag(-1390464883);
-            case 7:
-                return this.TagComp.HasTag(1072084846);
-            case 8:
-                break;
-            case 9:
-                return this.TagComp.HasTag(1195493782);
-            case 10:
-                return this.TagComp.HasTag(283451623);
-            case 11:
-                return this.TagComp.HasTag(-1936884442)
-        }
-        return !1
+            switch (t)
+            {
+                case 0:
+                    return this.TagComp.HasTag(866007727);
+                case 1:
+                    return this.TagComp.HasTag(443489183);
+                case 2:
+                    return this.TagComp.HasTag(495657548);
+                case 3:
+                    return this.TagComp.HasTag(-592555498);
+                case 4:
+                    return this.TagComp.HasTag(-373980873);
+                case 5:
+                    return !1;
+                case 6:
+                    return this.TagComp.HasTag(-1390464883);
+                case 7:
+                    return this.TagComp.HasTag(1072084846);
+                case 8:
+                    return !1;
+                case 9:
+                    return this.TagComp.HasTag(1195493782);
+                case 10:
+                    return this.TagComp.HasTag(283451623);
+                case 11:
+                    return this.TagComp.HasTag(-1936884442);
+                default:
+                    return !1
+            }
+        })
     }
     WZr(t, i)
     {
         var e, s;
         l = t.SkillInfo;
-        return this.ActorComp.IsAutonomousProxy || l.AutonomouslyBySimulate ? this.TagComp.HasTag(-1388400236) && !l.SkillCanBeginWithoutControl && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于不可控制状态" : this.TagComp.HasTag(1008164187) ? "角色处于死亡状态" : this.uZr?.IsFrozen() && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于冰冻状态" : this.IsSkillGenreForbidden(l) ? "该类别技能被临时禁止" : t.AbilityClass && t.AbilityClass.IsChildOf(UE.Ga_Passive_C.StaticClass()) && !ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ? "策划可能误把被动GA放在普攻0技能组里" : this.IsSkillInCd(t.SkillId) ? "技能处于CD中" : this.IsStrengthCostEffective(l.StrengthCost) && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 1 ? "体力不足" : this.dZr?.IsMultiSkill(l) && !this.dZr.CanStartMultiSkill(t) ? "多段技能启动失败" : (s = this.EIe.GetEntityType(); e = this.bre?.AiController?.IsWaitingSwitchControl(); s === Protocol_1.Aki.Protocol.kks.Proto_Monster && !l.AutonomouslyBySimulate && e ? "在等待切换控制权期间，不允许释放普通技能" : this.HZr(t, i; s = []) ? "" : "技能打断失败[" + s.join(",") + "]") : "非主控无权限释放技能"
+        return this.ActorComp.IsAutonomousProxy || l.AutonomouslyBySimulate ? this.TagComp.HasTag(-1388400236) && !l.SkillCanBeginWithoutControl && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于不可控制状态" : l.SkillCanBeginWithoutControl || l.GroupId !== exports.SKILL_GROUP_MAIN || !0 !== this.Entity.GetComponent(31)?.IsSummonSitDownLocked ? this.TagComp.HasTag(1008164187) ? "角色处于死亡状态" : this.uZr?.IsFrozen() && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于冰冻状态" : this.IsSkillGenreForbidden(l) ? "该类别技能被临时禁止" : t.AbilityClass && t.AbilityClass.IsChildOf(UE.Ga_Passive_C.StaticClass()) && !ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ? "策划可能误把被动GA放在普攻0技能组里" : this.IsSkillInCd(t.SkillId) ? "技能处于CD中" : this.IsStrengthCostEffective(l.StrengthCost) && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 1 ? "体力不足" : this.dZr?.IsMultiSkill(l) && !this.dZr.CanStartMultiSkill(t) ? "多段技能启动失败" : (s = this.EIe.GetEntityType(); e = this.bre?.AiController?.IsWaitingSwitchControl(); s === Protocol_1.Aki.Protocol.kks.Proto_Monster && !l.AutonomouslyBySimulate && e ? "在等待切换控制权期间，不允许释放普通技能" : this.HZr(t, i; s = []) ? "" : "技能打断失败[" + s.join(",") + "]") : "椅子召唤坐下落位中,禁止释放技能" : "非主控无权限释放技能"
     }
     KZr(t)
     {
@@ -641,18 +651,31 @@ this.CurrentSkill?.SkillName], ["原因", n]), BaseSkillComponent_1.kzr.Stop(), 
             {
                 this.XZr(l);
                 const o = t.MontageIndex ?? Skill_1.MONTAGE_DEFAULT_INDEX;
-                l.GetMontageByIndex(o) ? l.CurrentMontageIndex === Skill_1.MONTAGE_INVALID_INDEX && (l.SkillInfo?.MontageDelayOneFrame ? TimerSystem_1.TimerSystem.Next(() =>
+                if (l.GetMontageByIndex(o))
                 {
-                    l.Active && this.PlaySkillMontageWithEndAbility(l, o, "", 0)
-                }) : this.PlaySkillMontageWithEndAbility(l, o, "", 0)) : this.DoSkillEnd(l);
+                    if (l.CurrentMontageIndex === Skill_1.MONTAGE_INVALID_INDEX)
+                    {
+                        const h = () =>
+                        {
+                            this.PlaySkillMontageWithEndAbility(l, o, "", 0) || this.DoSkillEnd(l)
+                        };
+                        l.SkillInfo?.MontageDelayOneFrame ? TimerSystem_1.TimerSystem.Next(() =>
+                        {
+                            l.Active && h()
+                        }) : h()
+                    }
+                }
+                else this.DoSkillEnd(l);
                 break
             }
+            case 2:
+                this.XZr(l), (this.WVv?.OnCodeSkillBegin(l) ?? !1) || this.DoSkillEnd(l)
         }
-        return BaseSkillComponent_1.jzr.Stop(), BaseSkillComponent_1.nva.Start(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharUseSkill; this.Entity.Id, l.SkillId, n), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.Entity.Id, l.SkillId, n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate; this.SkillTarget, l.SkillId, s.SkillGenre);
+        return BaseSkillComponent_1.jzr.Stop(), BaseSkillComponent_1.nva.Start(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharUseSkill; this.Entity.Id, l.SkillId, n), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.Entity.Id, l.SkillId, n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate; this.SkillTarget, l.SkillId, [...l.SkillGenres]);
         this.BuffComp?.TriggerEvents(2; this.BuffComp,
         {
             SkillId: Number(l.SkillId),
-            SkillGenre: s.SkillGenre
+            SkillGenres: [...l.SkillGenres]
         }), BaseSkillComponent_1.nva.Stop(), !0
     }
     SimulatedBeginSkill(t, i; e = !1; s = 0; l = BigInt(0))
@@ -671,16 +694,16 @@ this.CurrentSkill?.SkillName], ["原因", n]), BaseSkillComponent_1.kzr.Stop(), 
             n.FightStateHandle = h
         }
         else n.FightStateHandle = 0;
-        return CombatLog_1.CombatLog.Info("Skill"; this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"); this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能"));
-        this.Entity.GetComponent(190)?.ExitHitState("远端释放技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.Entity.Id, n.SkillId);
+        return CombatLog_1.CombatLog.Info("Skill"; this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (o.GroupId === exports.SKILL_GROUP_MAIN && this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"); this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能"));
+        this.Entity.GetComponent(193)?.ExitHitState("远端释放技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.Entity.Id, n.SkillId);
         this.YZr(o.GroupId, n), n.SimulatedBeginSkill(l);
-        this.IsMainSkillReadyEnd = !1;
+        o.GroupId === exports.SKILL_GROUP_MAIN && (this.IsMainSkillReadyEnd = !1);
         this.SkillTarget = ModelManager_1.ModelManager.CreatureModel.GetEntity(i), !0
     }
     SimulateEndSkill(t)
     {
         var i;
-        this.ActorComp.IsAutonomousProxy && this.EIe?.IsRole() ? CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "主控角色不能模拟结束技能", ["技能Id", t]) : (i = this.LoadedSkills.get(t)) ? i.Active && i.IsSimulated ? (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "结束远端技能", ["技能Id", t], ["技能名", i.SkillName]); this.JZr(i.SkillInfo.GroupId, i), i.EndSkill(); this.IsMainSkillReadyEnd = !1, i.SkillInfo.AutonomouslyBySimulate && this.ActorComp.ResetMoveControlled("模拟端结束特殊技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.Entity.Id, i.SkillId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillEnd; this.Entity.Id, t)) : CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "结束远端技能失败，技能未激活或非模拟执行", ["技能Id", t], ["技能名", i.SkillName]) : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "远端结束不存在的技能", ["技能Id", t])
+        this.ActorComp.IsAutonomousProxy && this.EIe?.IsRole() ? CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "主控角色不能模拟结束技能", ["技能Id", t]) : (i = this.LoadedSkills.get(t)) ? i.Active && i.IsSimulated ? (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "结束远端技能", ["技能Id", t], ["技能名", i.SkillName]); this.JZr(i.SkillInfo.GroupId, i), i.EndSkill(); i.SkillInfo.GroupId === exports.SKILL_GROUP_MAIN && (this.IsMainSkillReadyEnd = !1), i.SkillInfo.AutonomouslyBySimulate && this.ActorComp.ResetMoveControlled("模拟端结束特殊技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.Entity.Id, i.SkillId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillEnd; this.Entity.Id, t)) : CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "结束远端技能失败，技能未激活或非模拟执行", ["技能Id", t], ["技能名", i.SkillName]) : CombatLog_1.CombatLog.Error("Skill"; this.Entity, "远端结束不存在的技能", ["技能Id", t])
     }
     OnActivateAbility(t, i)
     {
@@ -718,7 +741,7 @@ t.GetName()])
     XZr(t)
     {
         var i, e;
-        this.hZr.has(t.SkillId) || (this.hZr.add(t.SkillId), BaseSkillComponent_1.Wzr.Start(), SkillUtils_1.SkillUtils.Log(1, 0; this.Entity, "BaseSkillComponent.DoSkillBegin", ["技能Id", t.SkillId], ["技能名", t.SkillName]); i = this.GetSkillInfo(t.SkillId), t.BeginSkill(), ModelManager_1.ModelManager.CombatMessageModel?.AddSkillRefCount(t.MNc); this.YZr(i.GroupId, t), BaseSkillComponent_1.Kzr.Start(), SkillMessageController_1.SkillMessageController.UseSkillRequest(this.Entity, t; this.SkillTarget?.Id ?? 0), BaseSkillComponent_1.Kzr.Stop(), BaseSkillComponent_1.Qzr.Start(); this.zZr(t), BaseSkillComponent_1.Qzr.Stop(), BaseSkillComponent_1.Xzr.Start(); this.dZr?.IsMultiSkill(t.SkillInfo) && this.dZr.StartMultiSkill(t, !1); this.dZr?.StartCd(t.SkillId, t.SkillInfo.SkillGenre); this.IsStrengthCostEffective(i.StrengthCost) && FormationAttributeController_1.FormationAttributeController.AddValue(1, i.StrengthCost), BaseSkillComponent_1.Xzr.Stop(); e = this.GetSkillLevelBySkillInfoId(t.SkillId), BaseSkillComponent_1.$zr.Start(), t.BeginSkillBuffAndTag(e), BaseSkillComponent_1.$zr.Stop(); i.GroupId === exports.SKILL_GROUP_MAIN && (this.IsMainSkillReadyEnd = !1; this.DoSkillBeginMoveAction(t, i)), i.AutonomouslyBySimulate && this.ActorComp.SetMoveControlled(!0, i.MoveControllerTime, "特殊技能"); this.hZr.delete(t.SkillId), BaseSkillComponent_1.Wzr.Stop())
+        this.hZr.has(t.SkillId) || (this.hZr.add(t.SkillId), BaseSkillComponent_1.Wzr.Start(), SkillUtils_1.SkillUtils.Log(1, 0; this.Entity, "BaseSkillComponent.DoSkillBegin", ["技能Id", t.SkillId], ["技能名", t.SkillName]); i = this.GetSkillInfo(t.SkillId), t.BeginSkill(), ModelManager_1.ModelManager.CombatMessageModel?.AddSkillRefCount(t.MNc); this.YZr(i.GroupId, t), BaseSkillComponent_1.Kzr.Start(), SkillMessageController_1.SkillMessageController.UseSkillRequest(this.Entity, t; this.SkillTarget?.Id ?? 0), BaseSkillComponent_1.Kzr.Stop(), BaseSkillComponent_1.Qzr.Start(); this.zZr(t), BaseSkillComponent_1.Qzr.Stop(), BaseSkillComponent_1.Xzr.Start(); this.dZr?.IsMultiSkill(t.SkillInfo) && this.dZr.StartMultiSkill(t, !1); this.dZr?.StartCd(t.SkillId, t.SkillGenres); this.IsStrengthCostEffective(i.StrengthCost) && FormationAttributeController_1.FormationAttributeController.AddValue(1, i.StrengthCost), BaseSkillComponent_1.Xzr.Stop(); e = this.GetSkillLevelBySkillInfoId(t.SkillId), BaseSkillComponent_1.$zr.Start(), t.BeginSkillBuffAndTag(e), BaseSkillComponent_1.$zr.Stop(); i.GroupId === exports.SKILL_GROUP_MAIN && (this.IsMainSkillReadyEnd = !1; this.DoSkillBeginMoveAction(t, i)), i.AutonomouslyBySimulate && this.ActorComp.SetMoveControlled(!0, i.MoveControllerTime, "特殊技能"); this.hZr.delete(t.SkillId), BaseSkillComponent_1.Wzr.Stop())
     }
     DoSkillEnd(t)
     {
@@ -726,8 +749,8 @@ t.GetName()])
         this.hZr.has(t.SkillId) || (this.hZr.add(t.SkillId), BaseSkillComponent_1.eZr.Start(), SkillUtils_1.SkillUtils.Log(0, 0; this.Entity, "BaseSkillComponent.DoSkillEnd", ["技能Id", t.SkillId], ["技能名", t.SkillName]), ModelManager_1.ModelManager.CombatMessageModel?.RemoveSkillRefCount(t.MNc); i = t.SkillInfo, BaseSkillComponent_1.tZr.Start(); this.ien(t), BaseSkillComponent_1.tZr.Stop(), BaseSkillComponent_1.iZr.Start(); i.GroupId === exports.SKILL_GROUP_MAIN && (this.vZr = !1; this.IsMainSkillReadyEnd = !0; this.UZr = 0; this.DoSkillEndMoveAction(i)); this.JZr(i.GroupId, t), t.EndSkill(), BaseSkillComponent_1.iZr.Stop(), BaseSkillComponent_1.oZr.Start(); i.GroupId === exports.SKILL_GROUP_MAIN && (this.BuffComp?.HasBuffAuthority() && this.BuffComp.RemoveBuff(CharacterBuffIds_1.buffId.GoDown, -1, "技能结束"); this.TagComp.HasTag(interruptTag)) && this.TagComp.RemoveTag(interruptTag), BaseSkillComponent_1.oZr.Stop(), BaseSkillComponent_1.rZr.Start(), SkillMessageController_1.SkillMessageController.EndSkillRequest(this.Entity, t.SkillId, t.EndSkillInfo), BaseSkillComponent_1.rZr.Stop(), BaseSkillComponent_1.nZr.Start(), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.Entity.Id, t.SkillId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillEnd; this.Entity.Id, t.SkillId); this.BuffComp?.TriggerEvents(3; this.BuffComp,
         {
             SkillId: Number(t.SkillId),
-            SkillGenre: i.SkillGenre
-        }), BaseSkillComponent_1.nZr.Stop(); this.hZr.delete(t.SkillId), BaseSkillComponent_1.eZr.Stop())
+            SkillGenres: [...t.SkillGenres]
+        }), BaseSkillComponent_1.nZr.Stop(); this.hZr.delete(t.SkillId), BaseSkillComponent_1.KVv.Start(); 2 === i.SkillMode && this.WVv?.OnCodeSkillEnd(t), BaseSkillComponent_1.KVv.Stop(), BaseSkillComponent_1.eZr.Stop())
     }
     PlaySkillMontage2Server(t, i, e, s, l)
     {
@@ -745,7 +768,7 @@ t.GetName()])
     SimulatePlayMontage(t; i = 0; e = 1; s = ""; l = 0; n = BigInt(0))
     {
         var o;
-        this.ActorComp.IsAutonomousProxy && this.EIe?.IsRole() ? CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "主控角色不能模拟播放蒙太奇", ["技能Id", t]) : ((o = this.LoadedSkills.get(t)) && o.Active && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeSkillSimulateMontage; this.Entity.Id, t, i, l), o.PlayMontage(i, e, s, l, void 0, n)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.Entity.Id, t, i, l))
+        this.ActorComp.IsAutonomousProxy && this.EIe?.IsRole() ? CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "主控角色不能模拟播放蒙太奇", ["技能Id", t]) : ((o = this.LoadedSkills.get(t)) && o.Active && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeSkillSimulateMontage; this.Entity.Id, t, i, l), o.PlayMontage(i, e, s, l, void 0, void 0, n)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.Entity.Id, t, i, l))
     }
     IsSkillInCd(t)
     {
@@ -986,6 +1009,7 @@ BaseSkillComponent.iZr = Stats_1.Stat.Create("DoSkillEnd2 RestoreSkillInfoStaff"
 BaseSkillComponent.oZr = Stats_1.Stat.Create("DoSkillEnd3 RestoreMoveState");
 BaseSkillComponent.rZr = Stats_1.Stat.Create("DoSkillEnd4 NetSend");
 BaseSkillComponent.nZr = Stats_1.Stat.Create("DoSkillEnd5 EmitSkillEnd");
+BaseSkillComponent.KVv = Stats_1.Stat.Create("DoSkillEnd6 CodeSkillEnd");
 BaseSkillComponent = BaseSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(44)], BaseSkillComponent);
 exports.BaseSkillComponent = BaseSkillComponent;
 //# sourceMappingURL=BaseSkillComponent.js.map

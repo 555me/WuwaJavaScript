@@ -14,7 +14,7 @@ class RoverlikeReviveLifeItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.$pt = void 0;
-        this.fuy = void 0
+        this.rOy = void 0
     }
     OnRegisterComponent()
     {
@@ -31,7 +31,7 @@ class RoverlikeReviveLifeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e, t, r)
     {
-        this.fuy !== e && (this.fuy = e; this.oFe(e))
+        this.rOy !== e && (this.rOy = e; this.oFe(e))
     }
     oFe(e)
     {

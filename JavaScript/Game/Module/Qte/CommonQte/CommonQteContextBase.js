@@ -152,6 +152,23 @@ this.QteId]); this.OnQteFail(); this.FailCallback && this.FailCallback(this); th
     }
     OnGetUiConfig()
     {}
+    GetUiButtonConfig()
+    {}
+    VerifyConfig()
+    {
+        var t;
+        i = this.GetUiButtonConfig();
+        return i ? (t = 0 < i.ActionId ? i.ActionId : i.Action; t = CommonQteContextBase.GetQteActionTypeByActionId(t; this.QteId); 0 === (i = i.ActionType) || t === i || (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 116, "通用Qte触发失败 行为与行为类型不匹配", ["HandleId";
+this.HandleId], ["Id";
+this.QteId]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 116, "通用Qte触发失败 config 为空", ["HandleId";
+this.HandleId], ["Id";
+this.QteId]), !1)
+    }
+    ShouldShowMouseCursor()
+    {
+        var t = this.Config?.ExtraConfig;
+        return !!t && t.ShowMouseCursor
+    }
     CheckQteConditionAndDoSuccess()
     {
         return !!this.CheckQteConditionMatch() && (this.GroupContext ? (this.CheckSuccessTime = Date.now(); this.GroupContext?.CheckQteConditionAndDoSuccess()) : this.SetQteSuccess(), !0)
@@ -190,7 +207,13 @@ this.QteId]); this.OnQteFail(); this.FailCallback && this.FailCallback(this); th
     {
         var e = QteInputActionMappingByQteInputActionId_1.configQteInputActionMappingByQteInputActionId.GetConfig(t);
         if (e) return e.QteInputActionName;
-        Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 103, "QTE输入行为映射不存在", ["action", t], ["QteId", i])
+        Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 104, "QTE输入行为映射不存在", ["action", t], ["QteId", i])
+    }
+    static GetQteActionTypeByActionId(t, i)
+    {
+        var e = QteInputActionMappingByQteInputActionId_1.configQteInputActionMappingByQteInputActionId.GetConfig(t);
+        if (e) return e.QteInputActionType;
+        Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 116, "QTE输入行为映射不存在", ["action", t], ["QteId", i])
     }
 }
 exports.CommonQteContextBase = CommonQteContextBase;

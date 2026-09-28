@@ -136,6 +136,10 @@ class RotationSetting
     {
         return this.MaxSpeed
     }
+    GetMaxOffset()
+    {
+        return this.MaxOffset
+    }
     GetSpeed(t)
     {
         t = (t - this.MinOffset) / (this.MaxOffset - this.MinOffset);
@@ -161,13 +165,14 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.NeedRootMotionWhenAttached = !1;
         this.CanMoveWithDistanceInternal = !0;
         this.CanMoveFromInputInternal = !0;
+        this.CCS = new Set;
         this.DeltaTimeSeconds = 0;
         this.JumpUpRate = 1;
         this.ConfigChainLengthSquared = -1;
         this.CurrentChainLengthSquared = 0;
         this.ChainCenter = Vector_1.Vector.Create();
-        this.B3v = Vector_1.Vector.Create();
-        this.k3v = Vector_1.Vector.Create();
+        this.lYv = Vector_1.Vector.Create();
+        this._Yv = Vector_1.Vector.Create();
         this.ForceSpeed = Vector_1.Vector.Create(INVALID_FORCE_SPEED, INVALID_FORCE_SPEED, INVALID_FORCE_SPEED);
         this.Acceleration = Vector_1.Vector.Create();
         this.PreviousVelocity = Vector_1.Vector.Create();
@@ -203,11 +208,13 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.BasePlatform = void 0;
         this.IsLockedRotation = !1;
         this.SpeedLockFrame = 0;
+        this.OverrideMaxSpeed = 0;
         this.VelocityVector = Vector_1.Vector.Create();
         this.IsStopInternal = !1;
         this.DebugMovementSetting = void 0;
         this.UseDebugMovementSetting = !1;
         this.WalkOffCount = 0;
+        this.zTS = 0;
         this.CannotResponseInputCount = 0;
         this.CapsuleOffset = void 0;
         this.SphereTrace = void 0;
@@ -256,12 +263,13 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.Rzg = !1;
         this.PauseLocks = new Map;
         this.MaxMoveDegree = 0;
-        this.InputScale = 1
+        this.InputScale = 1;
+        this.InputAngleRanges = void 0
     }
     ClampOffsetByChain(t)
     {
         var i, e, s;
-        return this.ConfigChainLengthSquared < 0 || (i = Math.sqrt(this.ConfigChainLengthSquared); s = this.B3v; this.ActorComp.ActorLocationProxy.Addition(t, s); e = this.k3v; this.ChainCenter.Subtraction(s, e), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, e), (s = e.SizeSquared()) > this.ConfigChainLengthSquared && (s = Math.sqrt(s), e.MultiplyEqual((s - i) / s), t.AdditionEqual(e))), t
+        return this.ConfigChainLengthSquared < 0 || (i = Math.sqrt(this.ConfigChainLengthSquared); s = this.lYv; this.ActorComp.ActorLocationProxy.Addition(t, s); e = this._Yv; this.ChainCenter.Subtraction(s, e), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, e), (s = e.SizeSquared()) > this.ConfigChainLengthSquared && (s = Math.sqrt(s), e.MultiplyEqual((s - i) / s), t.AdditionEqual(e))), t
     }
     SetForceSpeed(t)
     {
@@ -346,7 +354,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     }
     OnStart()
     {
-        return this.TimeScaleComp = this.Entity.GetComponent(137), !0
+        return this.TimeScaleComp = this.Entity.GetComponent(139), !0
     }
     SetUseDebugMovementSetting(t)
     {
@@ -405,8 +413,10 @@ this.ActorComp.Actor.GetName()])
     }
     SetMaxSpeed(t)
     {
-        var i = CharacterAttributeTypes_1.PER_TEN_THOUSAND;
-        t = t * (i /= CharacterAttributeTypes_1.PER_TEN_THOUSAND);
+        let i = t;
+        0 < this.OverrideMaxSpeed && (i = this.OverrideMaxSpeed);
+        t = CharacterAttributeTypes_1.PER_TEN_THOUSAND, t /= CharacterAttributeTypes_1.PER_TEN_THOUSAND;
+        t = i * t;
         5 === this.CharacterMovement.MovementMode ? this.CharacterMovement.MaxFlySpeed = t : this.CharacterMovement.MaxWalkSpeed = t
     }
     ResetCharacterMovementInfo(t)
@@ -689,6 +699,15 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
     {
         this.SpeedLockFrame = SPEED_LOCK_FRAME
     }
+    SetOverrideMaxSpeed(t)
+    {
+        this.OverrideMaxSpeed = t;
+        this.SetMaxSpeed(t)
+    }
+    ResetOverrideMaxSpeed()
+    {
+        this.OverrideMaxSpeed = 0
+    }
     get FallingIntoWater()
     {
         return this.IsFallingIntoWater
@@ -709,6 +728,11 @@ this.VelocityVector], ["velocityAddition.Velocity", h.Velocity], ["deltaTimeSeco
     SetWalkOffLedge(t)
     {
         t ? (this.CharacterMovement.bCanWalkOffLedges = !0; this.CharacterMovement.PerchRadiusThreshold = 0; this.CharacterMovement.PerchAdditionalHeight = 40) : (this.CharacterMovement.bCanWalkOffLedges = !1; this.CharacterMovement.PerchRadiusThreshold = this.ActorComp.ScaledRadius; this.CharacterMovement.PerchAdditionalHeight = 2 * this.ActorComp.ScaledRadius)
+    }
+    SetPerchWalkOffLedgeRecord(t)
+    {
+        t ? 0 == --this.zTS && (this.CharacterMovement.bKuroUsePerchEdgeDirection = !1) : 1 == ++this.zTS && (this.CharacterMovement.bKuroUsePerchEdgeDirection = !0);
+        this.SetWalkOffLedgeRecord(t)
     }
     LerpMaxAcceleration()
     {
@@ -763,6 +787,18 @@ this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetNa
     set CanMoveFromInput(t)
     {
         this.CanMoveFromInputInternal = t
+    }
+    AddInputMovementLock(t)
+    {
+        this.CCS.add(t)
+    }
+    RemoveInputMovementLock(t)
+    {
+        this.CCS.delete(t)
+    }
+    CanApplyInputMovement()
+    {
+        return 0 === this.CCS.size
     }
     CanMove()
     {
@@ -828,7 +864,8 @@ this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetNa
     OnClear()
     {
         return super.OnClear();
-        this.uha = !1, !(this.cha = 0)
+        this.uha = !1;
+        this.CCS.clear(), !(this.cha = 0)
     }
     AddPauseLock(t)
     {
@@ -846,13 +883,35 @@ this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetNa
     {
         this.InputScale = t
     }
+    SetInputAngleRanges(t)
+    {
+        this.InputAngleRanges = t && 0 < t.length ? t : void 0
+    }
     HasInputMoveLimit()
     {
-        return 0 < this.MaxMoveDegree
+        return 0 < this.MaxMoveDegree || void 0 !== this.InputAngleRanges
     }
     GetFixInputMoveDirection(t, i)
     {
-        this.ActorComp && (this.TmpVector.DeepCopy(t), MathUtils_1.MathUtils.GetAngleByVectorDot(this.ActorComp.ActorForwardProxy, t) <= this.MaxMoveDegree || this.TmpVector.IsNearlyZero() || (this.ActorComp.ActorForwardProxy.CrossProduct(this.TmpVector; this.TmpVector2); t = 0 < MathUtils_1.MathUtils.DotProduct(this.TmpVector2; this.ActorComp.ActorUpProxy); this.TmpVector2.DeepCopy(this.ActorComp.ActorForwardProxy); this.TmpVector2.RotateAngleAxis(t ? this.MaxMoveDegree : -1 * this.MaxMoveDegree; this.ActorComp.ActorUpProxy, i), 1 !== this.InputScale && i.MultiplyEqual(this.InputScale)))
+        this.ActorComp && (this.TmpVector.DeepCopy(t); this.TmpVector.IsNearlyZero() || (void 0 !== this.InputAngleRanges ? this.l8y(t, i) : MathUtils_1.MathUtils.GetAngleByVectorDot(this.ActorComp.ActorForwardProxy, t) <= this.MaxMoveDegree || (this.ActorComp.ActorForwardProxy.CrossProduct(this.TmpVector; this.TmpVector2); t = 0 < MathUtils_1.MathUtils.DotProduct(this.TmpVector2; this.ActorComp.ActorUpProxy); this.TmpVector2.DeepCopy(this.ActorComp.ActorForwardProxy); this.TmpVector2.RotateAngleAxis(t ? this.MaxMoveDegree : -1 * this.MaxMoveDegree; this.ActorComp.ActorUpProxy, i), 1 !== this.InputScale && i.MultiplyEqual(this.InputScale))))
+    }
+    static _8y(t, i, e)
+    {
+        return i <= e ? i <= t && t <= e : i <= t || t <= e
+    }
+    static u8y(t, i)
+    {
+        t = Math.abs(t - i);
+        return Math.min(t, 360 - t)
+    }
+    l8y(t, i)
+    {
+        var e;
+        s = this.ActorComp.ActorForwardProxy;
+        h = this.ActorComp.ActorUpProxy;
+        o = (MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(s, t, h) % 360 + 360) % 360;
+        for (const r of this.InputAngleRanges)
+            if (BaseMoveComponent_1._8y(o, r.PassRange[0], r.PassRange[1])) return BaseMoveComponent_1._8y(o, r.ClampRange[0], r.ClampRange[1]) ? void 0 : (e = (e = BaseMoveComponent_1.u8y(o, r.ClampRange[0]) <= BaseMoveComponent_1.u8y(o, r.ClampRange[1]) ? r.ClampRange[0] : r.ClampRange[1]) <= 180 ? e : e - 360; this.TmpVector2.DeepCopy(s); this.TmpVector2.RotateAngleAxis(e, h, i), void(1 !== this.InputScale && i.MultiplyEqual(this.InputScale)))
     }
 };
 BaseMoveComponent.BaseMoveInheritCurveInternal = void 0;

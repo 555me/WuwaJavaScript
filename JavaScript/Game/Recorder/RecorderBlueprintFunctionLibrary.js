@@ -92,7 +92,7 @@ class CharacterRecorderObject
         {
             var r;
             e = this.Tae.GetEntityNoBlueprint();
-            t = e.GetComponent(137);
+            t = e.GetComponent(139);
             this.Recorder.TickRecorder(Time_1.Time.DeltaTimeSeconds * e.TimeDilation * (t ? t.CurrentTimeScale : 1));
             for ([r] of this.far) this.var(r)
         };
@@ -471,7 +471,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
                         }
                     }
                 } if (RecorderBlueprintFunctionLibrary.EnableSceneItemRecord)
-            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(219)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i); e = !0));
+            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(222)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i); e = !0));
         return e
     }
     static StartEffectRecorders(r)

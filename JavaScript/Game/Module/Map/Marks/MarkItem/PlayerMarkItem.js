@@ -47,6 +47,10 @@ class PlayerMarkItem extends MarkItem_1.MarkItem
     {
         return this.J3_.MapId
     }
+    get TrackAreaId()
+    {
+        return ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.PlayerId)?.GetAreaId() ?? ModelManager_1.ModelManager.OnlineModel.GetOtherScenePlayerDataByPlayerId(this.PlayerId)?.Area
+    }
     OnInitialize()
     {
         1 === this.MapType && this.SetConfigScale(.8);
@@ -75,7 +79,7 @@ class PlayerMarkItem extends MarkItem_1.MarkItem
     {
         var e = !this.IsInConsistentDistrict();
         t = this.CheckCanShowInGravityLayer();
-        this.IsCanShowView = e && t && this.CheckCanShowView() && !this.IsHide;
+        this.IsCanShowView = e && t && this.CheckCanShowView() && this.CheckCanShowInBoxArea() && !this.IsHide;
         this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(9; this.MarkItemEntity.GamePlay.CanShowGravityChildIcon);
         this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0; this.IsCanShowView)
     }

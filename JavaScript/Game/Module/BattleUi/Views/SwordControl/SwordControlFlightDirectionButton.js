@@ -12,22 +12,22 @@ class SwordControlFlightDirectionButton extends UiPanelBase_1.UiPanelBase
     {
         super();
         this.e0t = void 0;
-        this.kXv = !1;
+        this.hfy = !1;
         this.OnPressCallback = void 0;
         this.OnReleaseCallback = void 0;
-        this.IBv = () =>
+        this.v6v = () =>
         {
-            this.kXv || (this.kXv = !0; this.OnPressCallback?.())
+            this.hfy || (this.hfy = !0; this.OnPressCallback?.())
         };
-        this.TBv = () =>
+        this.y6v = () =>
         {
-            this.kXv && (this.kXv = !1; this.OnReleaseCallback?.())
+            this.hfy && (this.hfy = !1; this.OnReleaseCallback?.())
         };
         this.SkipDestroyActor = !0
     }
     get IsPressed()
     {
-        return this.kXv
+        return this.hfy
     }
     OnRegisterComponent()
     {
@@ -40,17 +40,17 @@ class SwordControlFlightDirectionButton extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.kXv && (this.kXv = !1; this.OnReleaseCallback?.());
-        this.bBv();
+        this.hfy && (this.hfy = !1; this.OnReleaseCallback?.());
+        this.I6v();
         this.e0t = void 0
     }
     Z2f()
     {
-        this.e0t?.OnPointDownCallBack.Bind(this.IBv);
-        this.e0t?.OnPointUpCallBack.Bind(this.TBv);
-        this.e0t?.OnPointCancelCallBack.Bind(this.TBv)
+        this.e0t?.OnPointDownCallBack.Bind(this.v6v);
+        this.e0t?.OnPointUpCallBack.Bind(this.y6v);
+        this.e0t?.OnPointCancelCallBack.Bind(this.y6v)
     }
-    bBv()
+    I6v()
     {
         this.e0t?.OnPointDownCallBack.Unbind();
         this.e0t?.OnPointUpCallBack.Unbind();

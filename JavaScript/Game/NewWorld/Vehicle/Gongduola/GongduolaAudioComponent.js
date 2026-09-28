@@ -57,6 +57,6 @@ this.Entity.Id], ["Owner";
 e.GetName()], ["Name", VEHICLE_MOVE_EVENT])
     }
 };
-GongduolaAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(308)], GongduolaAudioComponent);
+GongduolaAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(311)], GongduolaAudioComponent);
 exports.GongduolaAudioComponent = GongduolaAudioComponent;
 //# sourceMappingURL=GongduolaAudioComponent.js.map

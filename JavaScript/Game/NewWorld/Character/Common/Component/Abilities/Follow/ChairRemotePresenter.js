@@ -1,0 +1,155 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.ChairRemotePresenter = void 0;
+const Log_1 = require("../../../../../../../Core/Common/Log");
+TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem");
+Rotator_1 = require("../../../../../../../Core/Utils/Math/Rotator");
+Vector_1 = require("../../../../../../../Core/Utils/Math/Vector");
+EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../../../Manager/ModelManager");
+INITIAL_RESTORE_RETRY_INTERVAL_MS = 500;
+CHAIR_REAPPLY_DIST_SQUARED_THRESHOLD = 625;
+CHAIR_REAPPLY_YAW_THRESHOLD_DEG = 5;
+CHAIR_INTERACTING_TAG_ID = -613530467;
+class ChairRemotePresenter
+{
+    constructor(e)
+    {
+        this.Em0 = e;
+        this.NCM = void 0;
+        this.UyM = void 0;
+        this.jCM = (e, t) =>
+        {
+            var r = this.NCM;
+            r?.Valid && (e = e.includes(CHAIR_INTERACTING_TAG_ID); t = t.includes(CHAIR_INTERACTING_TAG_ID), e || t) && this.Em0.IsChairShown && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 交互 tag 变化, 切换椅子坐下/起身表现态", ["Added", e], ["Removed", t]); this.Em0.ChangeChairPerformanceState(r, e ? 1 : 2))
+        }
+    }
+    TryStartRemoteVisibilityByChairEntity(e)
+    {
+        var t;
+        !0 !== e.GetComponent(391)?.IsChair || !(t = e.GetComponent(0)?.GetCreatureDataId()) || t <= 0 || this.Em0.ChairCreatureDataId === t && this.NCM === e && e.Valid || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子到达远端, 启动可见性", ["ChairCreatureDataId", t], ["OwnerPlayerId";
+this.Em0.OwnerPlayerId]); this.$CM(e, t))
+    }
+    $CM(e, t)
+    {
+        0 < this.Em0.ChairCreatureDataId && this.Em0.ChairCreatureDataId !== t && this.Em0.CleanupCurrentChair();
+        this.Em0.IsChairShown = !1;
+        this.Em0.ChairCreatureDataId = t;
+        this.Em0.SetChairPerformanceControlledExternally(e, !0);
+        this.Em0.ChangeChairPerformanceState(e, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "PlayerFollowerChairHandler.RemoteInitHide", !1);
+        this.WCM(e)
+    }
+    KCM(e)
+    {
+        e = e.GetComponent(0)?.GetSummonerId();
+        if (e && 0 < e)
+        {
+            e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity;
+            if (e?.Valid) return e
+        }
+        return this.QCM(this.Em0.OwnerPlayerId)
+    }
+    QCM(e)
+    {
+        if (!(e <= 0))
+            for (const r of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(e))
+                if (r.IsControl())
+                {
+                    var t = r.EntityHandle?.Entity;
+                    if (t?.Valid) return t
+                }
+    }
+    WCM(e)
+    {
+        this.ByM();
+        this.YCM(e)
+    }
+    TryRestoreFromEntityState(e)
+    {
+        !this.xyM(e) || this.zCM(e) || this.kyM(e)
+    }
+    YCM(e)
+    {
+        this.JCM(), e.Valid && (EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnLevelTagChanged; this.jCM); this.NCM = e)
+    }
+    JCM()
+    {
+        this.NCM && (EventSystem_1.EventSystem.RemoveWithTarget(this.NCM, EventDefine_1.EEventName.OnLevelTagChanged; this.jCM); this.NCM = void 0)
+    }
+    zCM(e)
+    {
+        var t;
+        return !(!e.Valid || this.Em0.ChairCreatureDataId <= 0 || this.Em0.IsChairShown || !this.xyM(e) || ((t = this.KCM(e))?.Valid ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子初始即带交互 tag, 反推摆放并显示", ["ChairCreatureDataId";
+this.Em0.ChairCreatureDataId]); this.ZCM(e, t); this.e0M(e), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 初始带交互 tag 但召唤者角色未就绪, 等广播协议接管", ["ChairCreatureDataId";
+this.Em0.ChairCreatureDataId]), 1)))
+    }
+    xyM(e)
+    {
+        return !0 === e.GetComponent(216)?.HasTag(CHAIR_INTERACTING_TAG_ID)
+    }
+    ZCM(e, t)
+    {
+        var r, i, o, a;
+        h = e.GetComponent(1);
+        e = e.GetComponent(217);
+        s = t.GetComponent(1);
+        t = t.GetComponent(2);
+        h && e && s && t ? (r = s.ActorRotationProxy.Yaw - 90; r = Rotator_1.Rotator.Create(0, r, 0), (i = Vector_1.Vector.Create(s.ActorLocationProxy)).Z -= t.ScaledHalfHeight; h.SetActorLocationAndRotation(i.ToUeVector(), r.ToUeRotator(), "PlayerFollowerChairHandler.RemotePlacePre"); o = e.GetInteractPoint(); a = Vector_1.Vector.Create(i), o && (a.X += i.X - o.X, a.Y += i.Y - o.Y, a.Z += i.Z - o.Z; h.SetActorLocationAndRotation(a.ToUeVector(), r.ToUeRotator(), "PlayerFollowerChairHandler.RemotePlace"))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] PlaceChairRemoteBySeatedRole: 组件缺失, 跳过摆放", ["HasChairActor", void 0 !== h], ["HasInteractComp", void 0 !== e], ["HasRoleActor", void 0 !== s], ["HasRoleCharComp", void 0 !== t])
+    }
+    OnRemotePresentationNotify(e, t, r, i)
+    {
+        var o;
+        this.Em0.IsLocalOwner() || (this.Em0.ChairCreatureDataId <= 0 || this.Em0.ChairCreatureDataId !== e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子表现 Notify id 不匹配, 忽略", ["NotifyChairId", e], ["CurrentChairId";
+this.Em0.ChairCreatureDataId]) : (this.ByM(), (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Em0.ChairCreatureDataId)?.Entity)?.Valid && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 收到椅子表现 Notify", ["ChairCreatureDataId", e], ["IsShow", t]), t ? !this.Em0.IsChairShown || this.t0M(o, r, i) ? (this.i0M(o, r, i); this.e0M(o)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子已显示且位置基本一致, 跳过重设", ["ChairCreatureDataId", e]) : this.r0M("PlayerFollowerChairHandler.RemotePresentationHide"))))
+    }
+    t0M(e, t, r)
+    {
+        return !(!t || !r || !(e = e.GetComponent(1))) && (t = Vector_1.Vector.Create(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), Vector_1.Vector.DistSquared(e.ActorLocationProxy, t) > CHAIR_REAPPLY_DIST_SQUARED_THRESHOLD || Math.abs(Rotator_1.Rotator.NormalizeAxis((r.Yaw ?? 0) - e.ActorRotationProxy.Yaw)) > CHAIR_REAPPLY_YAW_THRESHOLD_DEG)
+    }
+    i0M(e, t, r)
+    {
+        t && r && (e = e.GetComponent(1)) && (t = Vector_1.Vector.Create(t.X ?? 0, t.Y ?? 0, t.Z ?? 0); r = Rotator_1.Rotator.Create(r.Pitch ?? 0, r.Yaw ?? 0, r.Roll ?? 0); e.SetActorLocationAndRotation(t.ToUeVector(), r.ToUeRotator(), "PlayerFollowerChairHandler.RemotePresentationPlace"))
+    }
+    e0M(t)
+    {
+        this.ByM();
+        this.Em0.IsChairShown || (this.Em0.ChangeChairPerformanceState(t, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !0, "PlayerFollowerChairHandler.ShowChairRemote", !1); this.Em0.IsChairShown = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 远端显示椅子", ["ChairId", t.Id]));
+        const r = this.Em0.ChairCreatureDataId;
+        TimerSystem_1.TimerSystem.Next(() =>
+        {
+            var e;
+            t.Valid && this.Em0.IsChairShown && this.Em0.ChairCreatureDataId === r && this.NCM === t && (e = !0 === t.GetComponent(216)?.HasTag(CHAIR_INTERACTING_TAG_ID); this.Em0.ChangeChairPerformanceState(t, e ? 1 : 2))
+        })
+    }
+    r0M(e)
+    {
+        this.ByM();
+        var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Em0.ChairCreatureDataId)?.Entity;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 远端隐藏椅子", ["Reason", e], ["ChairCreatureDataId";
+this.Em0.ChairCreatureDataId], ["HasEntity", void 0 !== t]), t && (this.Em0.ChangeChairPerformanceState(t, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !1, e, !1));
+        this.Em0.IsChairShown = !1
+    }
+    kyM(e)
+    {
+        this.UyM?.Valid() || (this.UyM = TimerSystem_1.TimerSystem.Forever(() =>
+        {
+            e.Valid && this.NCM === e && this.xyM(e) && !this.zCM(e) || this.ByM()
+        }, INITIAL_RESTORE_RETRY_INTERVAL_MS))
+    }
+    ByM()
+    {
+        this.UyM && (TimerSystem_1.TimerSystem.Remove(this.UyM); this.UyM = void 0)
+    }
+    StopRemoteVisibility()
+    {
+        this.JCM();
+        this.ByM()
+    }
+}
+exports.ChairRemotePresenter = ChairRemotePresenter;
+//# sourceMappingURL=ChairRemotePresenter.js.map

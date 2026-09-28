@@ -106,10 +106,10 @@ this.aZu])
         var t = Protocol_1.Aki.Protocol.Tp_.create();
         t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         t.F4n = this.Wpo;
-        t.Z4n = e, Net_1.Net.Call(26683, t; e =>
+        t.Z4n = e, Net_1.Net.Call(24567, t; e =>
         {})
     }
 };
-LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(179)], LevelSequenceFrameEventComponent);
+LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(182)], LevelSequenceFrameEventComponent);
 exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;
 //# sourceMappingURL=LevelSequenceFrameEventComponent.js.map

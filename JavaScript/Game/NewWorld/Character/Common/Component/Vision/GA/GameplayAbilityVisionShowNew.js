@@ -62,7 +62,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
         this.MAr = void 0;
         this.bEf = i =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[GameplayAbilityVisionShowNew.OnWaitVisionSummon] ", ["result", i]), GameplayAbilityVisionShowNew.EEf && (GameplayAbilityVisionShowNew.EEf = void 0), void 0 !== this.OUf && (EffectSystem_1.EffectSystem.StopEffectById(this.OUf, "VisionEffectCreated", !0); this.OUf = void 0), i && this.IEf ? (GameplayAbilityVisionShowNew.MZo = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.IEf), GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid && (this.TEf = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(3); this.TEf) && this.TEf.Valid && (this.fAr = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(23); this.fAr) && this.fAr.Valid && (i = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(227)) && i.Valid && (i.AddBuff(CharacterBuffIds_1.gameplayAbilityVisionBuffId.VisionSummonBuffId,
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[GameplayAbilityVisionShowNew.OnWaitVisionSummon] ", ["result", i]), GameplayAbilityVisionShowNew.EEf && (GameplayAbilityVisionShowNew.EEf = void 0), void 0 !== this.OUf && (EffectSystem_1.EffectSystem.StopEffectById(this.OUf, "VisionEffectCreated", !0); this.OUf = void 0), i && this.IEf ? (GameplayAbilityVisionShowNew.MZo = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.IEf), GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid && (this.TEf = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(3); this.TEf) && this.TEf.Valid && (this.fAr = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(23); this.fAr) && this.fAr.Valid && (i = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(230)) && i.Valid && (i.AddBuff(CharacterBuffIds_1.gameplayAbilityVisionBuffId.VisionSummonBuffId,
             {
                 InstigatorId: i.CreatureDataId,
                 Reason: "GameplayAbilityVisionShow.Summon"
@@ -141,8 +141,8 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
     }
     async wEf(i, t)
     {
-        i = await Net_1.Net.CallAsync(26738, i);
-        return i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.CreatureController.RemoveEntity(t, "GameplayAbilityVisionShowNew"), GameplayAbilityVisionShowNew.EEf && GameplayAbilityVisionShowNew.EEf.Cancel(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 28474); this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe()), !0
+        i = await Net_1.Net.CallAsync(22732, i);
+        return i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.CreatureController.RemoveEntity(t, "GameplayAbilityVisionShowNew"), GameplayAbilityVisionShowNew.EEf && GameplayAbilityVisionShowNew.EEf.Cancel(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 29484); this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe()), !0
     }
     aZo(i)
     {
@@ -195,7 +195,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
     {
         var i, t;
         return TimerSystem_1.TimerSystem.Has(this.vDr) && (TimerSystem_1.TimerSystem.Remove(this.vDr); this.vDr = void 0);
-        this.IEf && GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid ? (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(0)?.GetCreatureDataId(), (i = Protocol_1.Aki.Protocol.scs.create()).xKn = [GameplayAbilityVisionShowNew.MZo.CreatureDataId]; i.PKn = Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce; i.r5n = InputDefine_1.SKILL_ID_SHOW_VISION; i.YWn = t, (t = await Net_1.Net.CallAsync(23132, i)).G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 21424), !1) : (this.IEf = void 0; GameplayAbilityVisionShowNew.MZo = void 0; this.TEf = void 0; this.kZo = void 0; this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe(); this.flp(), !0)) : (this.flp(), !1)
+        this.IEf && GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid ? (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(0)?.GetCreatureDataId(), (i = Protocol_1.Aki.Protocol.scs.create()).xKn = [GameplayAbilityVisionShowNew.MZo.CreatureDataId]; i.PKn = Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce; i.r5n = InputDefine_1.SKILL_ID_SHOW_VISION; i.YWn = t, (t = await Net_1.Net.CallAsync(18845, i)).G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 17688), !1) : (this.IEf = void 0; GameplayAbilityVisionShowNew.MZo = void 0; this.TEf = void 0; this.kZo = void 0; this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe(); this.flp(), !0)) : (this.flp(), !1)
     }
     SetVisionEnable(i)
     {
@@ -208,26 +208,26 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
     }
     get PlayerTagComp()
     {
-        return this.PlayerEntity?.GetComponent(222)
+        return this.PlayerEntity?.GetComponent(225)
     }
     get PlayerBuffComp()
     {
-        return this.PlayerEntity?.GetComponent(227)
+        return this.PlayerEntity?.GetComponent(230)
     }
     Igf()
     {
         var i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!i && !!(i = i.Entity.CheckGetComponent(247)) && "Motorcycle" === i.VehicleType
+        return !!i && !!(i = i.Entity.CheckGetComponent(250)) && "Motorcycle" === i.VehicleType
     }
     get xXf()
     {
         var i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (i)
         {
-            i = i.Entity.CheckGetComponent(247);
+            i = i.Entity.CheckGetComponent(250);
             if (i && "Motorcycle" === i.VehicleType)
             {
-                i = i.VehicleEntity?.CheckGetComponent(222);
+                i = i.VehicleEntity?.CheckGetComponent(225);
                 if (i) return i
             }
         }

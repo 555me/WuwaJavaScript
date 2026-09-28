@@ -42,7 +42,7 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.yzg = void 0;
         this.Szg = void 0;
         this.Mzg = void 0;
-        this.s3v = void 0;
+        this.gfy = void 0;
         this.Pe = void 0;
         this.FQc = void 0;
         this.Qma = void 0;
@@ -105,7 +105,7 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.yzg = new ButtonItem_1.ButtonItem;
         this.Szg = new ButtonItem_1.ButtonItem;
         this.Mzg = new ButtonItem_1.ButtonItem;
-        this.s3v = new ShareBtnItem_1.ShareBtnItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.gfy = new ShareBtnItem_1.ShareBtnItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.dzg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
 this.Czg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.pzg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
@@ -113,14 +113,14 @@ this.vzg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
 this.yzg.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
 this.Szg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner());
 this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
-this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
+this.gfy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
         this.yzg.SetFunction(this.Ezg);
         this.Szg.SetFunction(this.plo);
         this.Mzg.SetFunction(this.Izg);
         this.avc = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.Pe.RoleList[0].RoleId), await this.FQc.PreLoadLevelSequence(this.avc);
         this.JMC();
         this.Tzg();
-        this.a3v()
+        this.ffy()
     }
     OnHandleLoadScene()
     {
@@ -167,9 +167,9 @@ this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
         }
         return [t, i]
     }
-    a3v()
+    ffy()
     {
-        this.Pe && this.s3v && (this.s3v?.SetUiActive(this.Pe.EndlessMode); this.Pe.EndlessMode) && (this.s3v.SetShareActionId(12); this.s3v.SetClickCallBack(() =>
+        this.Pe && this.gfy && (this.gfy?.SetUiActive(this.Pe.EndlessMode); this.Pe.EndlessMode) && (this.gfy.SetShareActionId(12); this.gfy.SetClickCallBack(() =>
         {
             var e = {
                 ScreenShot: !1,

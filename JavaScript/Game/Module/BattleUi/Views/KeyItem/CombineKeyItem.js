@@ -25,7 +25,7 @@ class CombineKeyItem extends KeyItemBase_1.KeyItemBase
         this.dhh = !1;
         this.Lah = () =>
         {
-            Info_1.Info.IsInGamepad() && this.ActionName === InputMappingsDefine_1.actionMappings.幻象1 && this.RefreshAction(this.ActionName)
+            !Info_1.Info.IsInGamepad() || this.ActionName !== InputMappingsDefine_1.actionMappings.幻象1 && this.ActionName !== InputMappingsDefine_1.actionMappings.载具探索工具 || this.RefreshAction(this.ActionName)
         }
     }
     OnRegisterComponent()
@@ -74,7 +74,7 @@ class CombineKeyItem extends KeyItemBase_1.KeyItemBase
     }
     Chh()
     {
-        if (Info_1.Info.IsInGamepad() && this.ActionName === InputMappingsDefine_1.actionMappings.幻象1 && 2 === ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.SwitchInteractData.State)
+        if (Info_1.Info.IsInGamepad() && (this.ActionName === InputMappingsDefine_1.actionMappings.幻象1 || this.ActionName === InputMappingsDefine_1.actionMappings.载具探索工具) && 2 === ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.SwitchInteractData.State)
         {
             var t = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(InputMappingsDefine_1.actionMappings.通用交互);
             if (t)

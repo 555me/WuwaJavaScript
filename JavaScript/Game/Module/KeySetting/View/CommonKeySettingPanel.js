@@ -50,7 +50,7 @@ class CommonKeySettingPanel extends KeySettingPanelBase_1.KeySettingPanelBase
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(179);
             e.FunctionMap.set(2, () =>
             {
-                KeySettingViewModel_1.KeySettingViewModel.ResetSettings(), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1);
+                KeySettingViewModel_1.KeySettingViewModel.ResetSettings(), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest();
                 this.bl()
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e)
         };

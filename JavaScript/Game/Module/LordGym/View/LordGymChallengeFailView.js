@@ -23,15 +23,15 @@ class LordGymChallengeFailView extends UiViewBase_1.UiViewBase
         this.THl = void 0;
         this.bHl = void 0;
         this.Qre = void 0;
-        this.PQ0 = !1;
+        this.rX0 = !1;
         this.LHl = () =>
         {
-            3 === this.Qre ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD_ENTRANCE_ID) : 4 === this.Qre ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD5_ENTRANCE_ID) : 1 === this.Qre && this.PQ0 ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.FIRST_ENTRANCE_ID) : 2 === this.Qre && this.PQ0 && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.SECOND_ENTRANCE_ID);
+            3 === this.Qre ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD_ENTRANCE_ID) : 4 === this.Qre ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD5_ENTRANCE_ID) : 1 === this.Qre && this.rX0 ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.FIRST_ENTRANCE_ID) : 2 === this.Qre && this.rX0 && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.SECOND_ENTRANCE_ID);
             this.CloseMe()
         };
         this.AHl = () =>
         {
-            2 !== this.Qre || this.PQ0 ? 3 === this.Qre || 4 === this.Qre ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon() : 1 !== this.Qre && 2 !== this.Qre || !this.PQ0 || (ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = this.syi, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()) : LordGymController_1.LordGymController.LordGymBeginRequest(this.syi);
+            2 !== this.Qre || this.rX0 ? 3 === this.Qre || 4 === this.Qre ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon() : 1 !== this.Qre && 2 !== this.Qre || !this.rX0 || (ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = this.syi, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()) : LordGymController_1.LordGymController.LordGymBeginRequest(this.syi);
             this.CloseMe()
         }
     }
@@ -44,7 +44,7 @@ class LordGymChallengeFailView extends UiViewBase_1.UiViewBase
         var e = this.OpenParam;
         this.syi = e.LordId;
         this.Qre = e.Version;
-        this.PQ0 = e.IsFromGuide;
+        this.rX0 = e.IsFromGuide;
         this.THl = new ButtonItem_1.ButtonItem;
         this.bHl = new ButtonItem_1.ButtonItem, await Promise.all([this.THl?.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.bHl?.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]);

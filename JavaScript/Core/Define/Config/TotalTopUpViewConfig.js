@@ -20,6 +20,18 @@ class TotalTopUpViewConfig
     {
         return this.scoreicon()
     }
+    get ViewType()
+    {
+        return this.viewtype()
+    }
+    get EnterResourcesId()
+    {
+        return this.enterresourcesid()
+    }
+    get TagResourcesId()
+    {
+        return this.tagresourcesid()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -37,6 +49,23 @@ class TotalTopUpViewConfig
     scoreicon(t)
     {
         var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    viewtype()
+    {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    enterresourcesid(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    tagresourcesid(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

@@ -129,7 +129,7 @@ this.$Q1]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.tv1)
     }
-    static aJv(e, i)
+    static Uvy(e, i)
     {
         return !(i <= 0) && (e <= 0 || i < e)
     }
@@ -228,7 +228,7 @@ this.$Q1]]
         }
         else this.GetVerticalLayout(9).RootUIComp.SetUIActive(!1);
         await this.tFe.RefreshByDataAsync(i.TeamRoleIdList);
-        r = BabelTowerSettlementView.aJv(i.OldLevelRank, i.NewLevelRank) || BabelTowerSettlementView.aJv(i.OldTotalRank, i.NewTotalRank);
+        r = BabelTowerSettlementView.Uvy(i.OldLevelRank, i.NewLevelRank) || BabelTowerSettlementView.Uvy(i.OldTotalRank, i.NewTotalRank);
         this.GetItem(22)?.SetUIActive(r)
     }
     iv1()

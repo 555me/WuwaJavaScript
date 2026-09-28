@@ -32,7 +32,7 @@ class TowerDefensePhantomView extends UiViewBase_1.UiViewBase
         {
             TowerDefenceController_1.TowerDefenseController.SetCurrentTowerDefensePhantomIdInUiTemp(e);
             this.qZs(!1);
-            this.HQv();
+            this.SCy();
             this.OZs()
         };
         this.NZs = () =>
@@ -88,7 +88,7 @@ this.I5t]]
 this.b1h()]);
         this.GetItem(8).SetUIActive(!0);
         this.GetVerticalLayout(6)?.RootUIComp.SetUIActive(!0);
-        this.HQv();
+        this.SCy();
         this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(7));
         this.OZs(), TowerDefenceController_1.TowerDefenseController.SetPhantomViewOpened(!0)
     }
@@ -101,15 +101,15 @@ this.b1h()]);
         var t = TowerDefenceController_1.TowerDefenseController.BuildPhantomIconScrollData();
         TowerDefenceController_1.TowerDefenseController.MarkPhantomIconScrollDataChosen(t, e; this.BZs.RoleCfgId), await this.PZs.RefreshByDataAsync(t)
     }
-    HQv()
+    SCy()
     {
         var e = TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillLayoutData();
         t = 0 < e.length ? e[0] : void 0;
         e = 1 < e.length ? e[e.length - 1] : void 0;
-        this.jQv(10, 11, 12, t);
-        this.jQv(13, 14, 15, e)
+        this.MCy(10, 11, 12, t);
+        this.MCy(13, 14, 15, e)
     }
-    jQv(e, t, i, s)
+    MCy(e, t, i, s)
     {
         e = this.GetItem(e);
         s ? (e?.SetUIActive(!0); t = this.GetText(t), StringUtils_1.StringUtils.IsEmpty(s.SkillTextId) ? t?.SetUIActive(!1) : (t?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, s.SkillTextId)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(i), s.DescriptionTextId, ...s.DescriptionArgs ?? [])) : e?.SetUIActive(!1)

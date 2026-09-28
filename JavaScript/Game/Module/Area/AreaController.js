@@ -23,15 +23,15 @@ class AreaController extends UiControllerBase_1.UiControllerBase
 {
     static SetEnterAreaFunctionEnabled(e, r)
     {
-        AreaController.xO0 !== e && (AreaController.xO0 = e, AreaController.Nx0?.SetEnabled(e, r))
+        AreaController.ZO0 !== e && (AreaController.ZO0 = e, AreaController.Nx0?.SetEnabled(e, r))
     }
     static get IsEnterAreaFunctionEnabled()
     {
-        return AreaController.xO0
+        return AreaController.ZO0
     }
     static OnInit()
     {
-        return AreaController.IWe || (AreaController.IWe = new AreaAudio_1.AreaAudio, AreaController.IWe.Init()), AreaController.TWe || (AreaController.TWe = new AreaAtmosphere_1.AreaAtmosphere), AreaController.M3l || (AreaController.M3l = new AreaTags_1.AreaTags, AreaController.M3l.Init()), AreaController.Nx0 || ((0, HandlerRegistration_1.RegisterAllAreaFunctionHandlers)(); AreaController.Nx0 = new AreaFunctionDispatcher_1.AreaFunctionDispatcher, AreaController.Nx0.Init(), AreaController.Nx0.SetEnabled(AreaController.xO0, "AreaController.OnInit"));
+        return AreaController.IWe || (AreaController.IWe = new AreaAudio_1.AreaAudio, AreaController.IWe.Init()), AreaController.TWe || (AreaController.TWe = new AreaAtmosphere_1.AreaAtmosphere), AreaController.M3l || (AreaController.M3l = new AreaTags_1.AreaTags, AreaController.M3l.Init()), AreaController.Nx0 || ((0, HandlerRegistration_1.RegisterAllAreaFunctionHandlers)(); AreaController.Nx0 = new AreaFunctionDispatcher_1.AreaFunctionDispatcher, AreaController.Nx0.Init(), AreaController.Nx0.SetEnabled(AreaController.ZO0, "AreaController.OnInit"));
         this.RegisterNetEvent();
         this.RegisterEvents(), !0
     }
@@ -47,11 +47,11 @@ class AreaController extends UiControllerBase_1.UiControllerBase
     }
     static RegisterNetEvent()
     {
-        Net_1.Net.Register(19117; this.LWe), Net_1.Net.Register(20371; this.bvC)
+        Net_1.Net.Register(27914; this.LWe), Net_1.Net.Register(29588; this.bvC)
     }
     static UnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19117), Net_1.Net.UnRegister(20371)
+        Net_1.Net.UnRegister(27914), Net_1.Net.UnRegister(29588)
     }
     static RegisterEvents()
     {
@@ -69,11 +69,11 @@ class AreaController extends UiControllerBase_1.UiControllerBase
             s5n: e,
             NKa: 0
         });
-        Net_1.Net.Call(27794, e; e =>
+        Net_1.Net.Call(28495, e; e =>
         {
             try
             {
-                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17948) : o && ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId === e.s5n || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 73, "[AreaController.EnterAreaRequest]", ["CurArea", r], ["EnterArea", e.s5n], ["reason", t]), ModelManager_1.ModelManager.AreaModel.SetAreaName(e.s5n)))
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23858) : o && ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId === e.s5n || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 73, "[AreaController.EnterAreaRequest]", ["CurArea", r], ["EnterArea", e.s5n], ["reason", t]), ModelManager_1.ModelManager.AreaModel.SetAreaName(e.s5n)))
             }
             finally
             {
@@ -88,11 +88,11 @@ class AreaController extends UiControllerBase_1.UiControllerBase
         {
             s5n: 0,
             NKa: r
-        }), Net_1.Net.Call(27794, e; e =>
+        }), Net_1.Net.Call(28495, e; e =>
         {
             try
             {
-                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17948) : (ModelManager_1.ModelManager.AreaModel.SetAreaInfo(e.s5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, r, e.s5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 7, "[AreaController.EndOverlap] 离开区域", ["LeaveArea", r], ["EnterArea", e.s5n])))
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23858) : (ModelManager_1.ModelManager.AreaModel.SetAreaInfo(e.s5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, r, e.s5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 7, "[AreaController.EndOverlap] 离开区域", ["LeaveArea", r], ["EnterArea", e.s5n])))
             }
             finally
             {
@@ -104,7 +104,7 @@ class AreaController extends UiControllerBase_1.UiControllerBase
 AreaController.TWe = void 0;
 AreaController.M3l = void 0;
 AreaController.Nx0 = void 0;
-AreaController.xO0 = !0;
+AreaController.ZO0 = !0;
 AreaController.VDi = !1;
 AreaController.DWe = e =>
 {

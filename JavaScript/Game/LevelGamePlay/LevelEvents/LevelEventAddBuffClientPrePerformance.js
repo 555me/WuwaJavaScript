@@ -24,7 +24,7 @@ class LevelEventAddBuffClientPrePerformance extends LevelGeneralBase_1.LevelEven
     }
     GetPreMessageId(e)
     {
-        var t = e.Entity.GetComponent(286);
+        var t = e.Entity.GetComponent(289);
         return t?.Valid ? t.ClientPrePerformancePreMessageId : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 触发器所属实体获取ClientTriggerComponent失败`, ["entityHandle", e], ["clientTriggerComponent", t]), BigInt(0))
     }
     ExecuteNew(e, t)
@@ -40,7 +40,7 @@ class LevelEventAddBuffClientPrePerformance extends LevelGeneralBase_1.LevelEven
                     var o = this.GetPreMessageId(n);
                     if (o)
                     {
-                        var i = r.Entity.GetComponent(227);
+                        var i = r.Entity.GetComponent(230);
                         if (i?.Valid)
                             for (const s of this.GetBuffIds(e)) i.AddBuff(s,
                             {

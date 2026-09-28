@@ -49,7 +49,6 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase
         this.PlayEventResult = new AudioController_1.PlayResult;
         this.jur = !1;
         this.IsPreOpening = !1;
-        this.Wur = void 0;
         this.IsExistInLeaveLevel = !1;
         this.OpenPromise = void 0;
         this.ClosePromise = void 0;
@@ -269,7 +268,7 @@ this.Info.Name]), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.GetOriginalActor(
         await Promise.all([this.lym();
 this.LoadScene()]);
         this.LoadScenePromise?.SetResult(void 0);
-        this.SceneLoaded && !this.SkipRemoveBlackScreen && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close"; this.Info.Name)
+        this.SceneLoaded && !this.SkipRemoveBlackScreen && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close"; this.Info.Name; this.GetBlackScreenStyleOnOpen())
     }
     async OnBeforeShowAsyncImplementImplement()
     {}
@@ -440,6 +439,18 @@ this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGa
     {
         return "Start"
     }
+    GetBlackScreenStyle()
+    {
+        return "Default"
+    }
+    GetBlackScreenStyleOnOpen()
+    {
+        return this.GetBlackScreenStyle()
+    }
+    GetBlackScreenStyleOnClose()
+    {
+        return this.GetBlackScreenStyle()
+    }
     WillLoadScene()
     {
         return !this.SkipLoadScene && !StringUtils_1.StringUtils.IsEmpty(this.Info.SceneId) && this.OnCheckIfNeedScene() && UiSceneManager_1.UiSceneManager.CurUiSceneId !== this.Info.SceneId
@@ -465,19 +476,11 @@ this.Info.SceneId]), await this.HandlePreReleaseSceneAsync(!0), await UiSceneMan
     }
     OnPreOpen()
     {
-        this.IsPreOpening = !0;
-        this.Wur = TimerSystem_1.GameplayTimerSystem.Delay(() =>
-        {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "[PreOpeningTimerId] 预打开界面超时未调用打开, 自动销毁界面", ["ViewName";
-this.Info.Name]);
-            this.Destroy(), UiManager_1.UiManager.RemovePreOpenView(this.GetViewId());
-            this.Wur = void 0
-        }, 6e4)
+        this.IsPreOpening = !0
     }
     OnOpenAfterPreOpened()
     {
-        this.IsPreOpening = !1, TimerSystem_1.GameplayTimerSystem.Has(this.Wur) && TimerSystem_1.GameplayTimerSystem.Remove(this.Wur);
-        this.Wur = void 0;
+        this.IsPreOpening = !1;
         this.GetOriginalItem()?.SetUIParent(this.Zur())
     }
     SetParentUiItem(e)

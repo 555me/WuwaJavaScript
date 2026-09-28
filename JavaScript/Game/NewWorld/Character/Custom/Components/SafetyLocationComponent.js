@@ -30,7 +30,7 @@ let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationCo
         this.Aya = t =>
         {
             this.Rya = t;
-            var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(108);
+            var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(109);
             e && (t ? e.AddSafetyLocationConfig(this.Entity; this.R0n) : e.RemoveSafetyLocationConfig(this.Entity))
         }
     }
@@ -49,6 +49,6 @@ let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationCo
         this.Rya && this.Aya(!1), !0
     }
 };
-SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(285)], SafetyLocationComponent);
+SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], SafetyLocationComponent);
 exports.SafetyLocationComponent = SafetyLocationComponent;
 //# sourceMappingURL=SafetyLocationComponent.js.map

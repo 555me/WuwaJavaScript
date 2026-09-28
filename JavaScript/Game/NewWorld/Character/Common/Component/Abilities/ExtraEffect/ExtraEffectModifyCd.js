@@ -28,14 +28,14 @@ class ModifyCd extends ExtraEffectBase_1.BuffEffect
     }
     OnCreated()
     {
-        var t = this.ExactOwnerEntity?.GetComponent(224);
+        var t = this.ExactOwnerEntity?.GetComponent(227);
         t && (this.ModifyValue = AbilityUtils_1.AbilityUtils.GetLevelValue(this.Voa; this.Level, 0), 1 !== this.ModifyType && 2 !== this.ModifyType || (this.ModifyValue *= CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND), t.UpdateModifyCdEffect(!0, this))
     }
     OnExecute()
     {}
     OnRemoved(t)
     {
-        var e = this.ExactOwnerEntity?.GetComponent(224);
+        var e = this.ExactOwnerEntity?.GetComponent(227);
         e && e.UpdateModifyCdEffect(!1, this)
     }
 }

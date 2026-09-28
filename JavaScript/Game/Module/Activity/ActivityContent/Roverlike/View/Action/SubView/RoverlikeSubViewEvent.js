@@ -16,30 +16,30 @@ class RoverlikeSubViewEvent extends RoverlikeActionSubViewBase_1.RoverlikeAction
     constructor()
     {
         super(...arguments);
-        this.jRv = void 0;
-        this.$Rv = 0;
-        this.WRv = [];
+        this.DUv = void 0;
+        this.AUv = 0;
+        this.UUv = [];
         this.IDu = -1;
         this.Qho = () =>
         {
             this.TryInteractAction(() =>
             {
-                this.IDu < 0 || ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueEventSelectRequest(this.$Rv; this.IDu; e =>
+                this.IDu < 0 || ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueEventSelectRequest(this.AUv; this.IDu; e =>
                 {
                     e && ControllerHolder_1.ControllerHolder.RoverlikeController.FinishActionSubView(this.IncId)
                 })
             })
         };
-        this.XRv = e =>
+        this.kUv = e =>
         {
-            e.ConfigId !== this.IDu && (this.IDu = e.ConfigId; this.YRv(); this.Svt())
+            e.ConfigId !== this.IDu && (this.IDu = e.ConfigId; this.GUv(); this.Svt())
         };
-        this.zRv = () =>
+        this.qUv = () =>
         {
             var e = new RoverlikeEventChoiceItem_1.RoverlikeEventChoiceItem;
-            return e.BindOnItemSelect(this.XRv), e
+            return e.BindOnItemSelect(this.kUv), e
         };
-        this.Lpy = () =>
+        this.BZy = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeEvent")
         }
@@ -60,33 +60,33 @@ this.Qho]]
     }
     OnStart()
     {
-        this.jRv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.zRv; this.GetItem(1).GetOwner())
+        this.DUv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.qUv; this.GetItem(1).GetOwner())
     }
     OnBeforeDestroy()
     {
-        this.WRv.length = 0;
+        this.UUv.length = 0;
         this.IDu = -1;
-        this.$Rv = 0
+        this.AUv = 0
     }
-    QRv()
+    BUv()
     {
-        if (0 !== this.WRv.length)
+        if (0 !== this.UUv.length)
         {
             var e = [];
-            for (const i of this.WRv)
+            for (const i of this.UUv)
             {
                 var t = {
                     ConfigId: i
                 };
                 e.push(t)
             }
-            this.jRv.RefreshByData(e; this.Lpy, !0)
+            this.DUv.RefreshByData(e; this.BZy, !0)
         }
     }
-    YRv()
+    GUv()
     {
-        var e = this.WRv.indexOf(this.IDu);
-        0 <= e && this.jRv.SelectGridProxy(e)
+        var e = this.UUv.indexOf(this.IDu);
+        0 <= e && this.DUv.SelectGridProxy(e)
     }
     Svt()
     {
@@ -95,7 +95,7 @@ this.Qho]]
     OnRefreshSubView()
     {
         var e = this.OpenParam;
-        e && 0 !== e.ChoiceList.length && (this.$Rv = e.EventIncId; this.WRv = e.ChoiceList; this.IDu = -1; this.QRv(); this.Svt())
+        e && 0 !== e.ChoiceList.length && (this.AUv = e.EventIncId; this.UUv = e.ChoiceList; this.IDu = -1; this.BUv(); this.Svt())
     }
 }
 exports.RoverlikeSubViewEvent = RoverlikeSubViewEvent;

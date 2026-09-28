@@ -32,6 +32,8 @@ let UiModelDataComponent = class UiModelDataComponent extends UiModelComponentBa
         this.yne = !1;
         this.tSa = void 0;
         this.$wr = 1;
+        this.iVy = void 0;
+        this.rVy = void 0;
         this.kjs = !1
     }
     GetModelLoadState()
@@ -74,6 +76,20 @@ this.Owner.UseWay], ["Visible", e]);
     {
         this.$wr = e;
         this.Owner.OnSetDitherEffect(e)
+    }
+    GetPlanarReflectionRenderOffsetEnabled()
+    {
+        return this.iVy
+    }
+    GetPlanarReflectionRenderOffset()
+    {
+        return this.rVy
+    }
+    SetPlanarReflectionRenderOffset(e, t)
+    {
+        this.iVy = e;
+        this.rVy = t;
+        this.Owner.OnPlanarReflectionRenderOffsetChange(e, t)
     }
     GetLoadingIconFollowState()
     {

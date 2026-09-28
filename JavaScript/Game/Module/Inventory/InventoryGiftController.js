@@ -28,10 +28,10 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase
         i = r.GetConfig();
         i.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift) || i.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenGift);
         const a = r.GetCount() - e;
-        Net_1.Net.Call(15100, n; e =>
+        Net_1.Net.Call(18386, n; e =>
         {
             var r;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25735) : (UiManager_1.UiManager.IsViewShow("InventoryGiftView") && UiManager_1.UiManager.CloseView("InventoryGiftView"), (e = ModelManager_1.ModelManager.InventoryModel.GetAcquireData()) && (r = [
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17290) : (UiManager_1.UiManager.IsViewShow("InventoryGiftView") && UiManager_1.UiManager.CloseView("InventoryGiftView"), (e = ModelManager_1.ModelManager.InventoryModel.GetAcquireData()) && (r = [
             {
                 ItemId: t,
                 IncId: 0
@@ -41,7 +41,7 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase
     static SendGiftPackPreviewRequest(o, _, l; s = 1)
     {
         var e = new Protocol_1.Aki.Protocol.bg_;
-        e.Igl = _.Id, Net_1.Net.Call(27438, e; e =>
+        e.Igl = _.Id, Net_1.Net.Call(16675, e; e =>
         {
             if (e)
             {
@@ -86,11 +86,11 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24595, InventoryGiftController.ItemGiftUseNotify)
+        Net_1.Net.Register(28048, InventoryGiftController.ItemGiftUseNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24595)
+        Net_1.Net.UnRegister(28048)
     }
 }(exports.InventoryGiftController = InventoryGiftController).ItemGiftUseNotify = r =>
 {

@@ -49,9 +49,9 @@ class GolemHackingLevelDetailView extends UiViewBase_1.UiViewBase
         };
         this.yXu = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().CheckIfInOpenTime() ? ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(this.CurLevelConfigId; this.G2n, !1; this.CJ0) : ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(new Set, !0)
+            ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().CheckIfInOpenTime() ? ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(this.CurLevelConfigId; this.G2n, !1; this.jev) : ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(new Set, !0)
         };
-        this.CJ0 = () =>
+        this.jev = () =>
         {
             ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen = !0;
             var e = TimeUtil_1.TimeUtil.GetServerTime();

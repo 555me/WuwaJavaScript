@@ -22,9 +22,9 @@ class MapDebugger
         if (i)
         {
             var d = r.MarkItemEntity.GetComponent(14);
-            n = d?.GetRelativeDungeonId();
-            M = d?.GetRelativeId();
-            if (void 0 !== d && void 0 !== n && void 0 !== M) t = ModelManager_1.ModelManager.LevelPlayReportModel.GetLevelPlayHideReason(n, M);
+            M = d?.GetRelativeDungeonId();
+            o = d?.GetRelativeId();
+            if (void 0 !== d && void 0 !== M && void 0 !== o) t = ModelManager_1.ModelManager.LevelPlayReportModel.GetLevelPlayHideReason(M, o);
             else
             {
                 const a = r.MarkItemEntity.GetComponent(18).EntityId ?? 0;
@@ -32,8 +32,8 @@ class MapDebugger
             }
             StringUtils_1.StringUtils.IsEmpty(t) && (t = "PlayPointClearDesc_Text")
         }
-        d = 0 !== a ? ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId, a)?.AreaId ?? 0 : 0;
-        n = 0 !== a ? ModelManager_1.ModelManager.MapModel.GetMarkAreaText(r.MapId, a) : "";
+        d = r.TrackAreaId ?? 0;
+        M = 0 !== d ? ModelManager_1.ModelManager.MapModel.GetMarkAreaTextByAreaId(d) : "";
         return `
         ------------------------标记信息Start--------------------
 
@@ -53,7 +53,7 @@ class MapDebugger
 
         区域Id:${d}
 
-        区域名字:${n}
+        区域名字:${M}
 
         分层地图Id:${r.GetMultiMapId()}
 
@@ -97,7 +97,7 @@ class MapDebugger
     {
         var a = r.MarkItemEntity.GetComponent(18)?.EntityId ?? 0;
         e = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(e, r), $ = r.MarkItemEntity.GetComponent(15)?.MapMarkConfig;
-        i = 0 !== a ? ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId, a)?.AreaId ?? 0 : 0;
+        i = r.TrackAreaId ?? 0;
         return `---简单标记信息Start---        
 标记Id:${r.MarkId}类型:${r.MarkType}地图Id:${r.MapId} 副本Id:${r.InstanceDungeonId}        
 追踪区域:${r.TrackAreaId}迷雾FogHide:${$?.FogHide}区域:${i}分层地图Id:${r.GetMultiMapId()}        

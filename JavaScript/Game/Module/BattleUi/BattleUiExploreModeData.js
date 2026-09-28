@@ -108,7 +108,7 @@ class BattleUiExploreModeData
     }
     oXe(e)
     {
-        return e.EntityHandle.Entity.GetComponent(190).DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection
+        return e.EntityHandle.Entity.GetComponent(193).DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection
     }
     rXe()
     {

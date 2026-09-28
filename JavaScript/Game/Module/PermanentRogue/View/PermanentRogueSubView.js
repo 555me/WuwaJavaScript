@@ -19,6 +19,7 @@ ActivityDescriptionTypeA_1 = require("../../Activity/ActivityContent/UniversalCo
 ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityRewardList");
 ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 HelpController_1 = require("../../Help/HelpController");
 PayShopViewData_1 = require("../../PayShop/PayShopData/PayShopViewData");
@@ -37,7 +38,10 @@ class RogueResActivitySubViewGeneralInfo extends UiPanelBase_1.UiPanelBase
         this.k5e = void 0;
         this.DFe = () =>
         {
-            this.k5e?.(this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.k5e?.(this.ActivityBaseData)
+            })
         }
     }
     OnRegisterComponent()

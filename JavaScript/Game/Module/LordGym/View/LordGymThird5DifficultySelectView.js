@@ -48,7 +48,7 @@ class LordGymThird5DifficultySelectView extends LordGymDifficultySelectView_1.Lo
         this.CaptionItem?.SetHomeBtnShowState(!0);
         this.GetButton(14).OnClickCallBack.Unbind();
         this.GetButton(14).OnClickCallBack.Bind(this.I5t);
-        this.JCv();
+        this.CMv();
         this.OpenParam?.IsPlaySpecialSequence ? this.UiViewSequence.StartSequenceName = "StartZ" : this.UiViewSequence.StartSequenceName = "Start01"
     }
     OnStartChallenge()
@@ -72,7 +72,7 @@ class LordGymThird5DifficultySelectView extends LordGymDifficultySelectView_1.Lo
     {
         UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle(), ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId(), ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceIdThird5(this.LordEntranceId, !0, !0)
     }
-    JCv()
+    CMv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

@@ -5,13 +5,17 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.ResDownLoadTopPanel = void 0;
 const UE = require("ue");
+Info_1 = require("../../../Core/Common/Info");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../Common/TimeUtil");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiManager_1 = require("../../Ui/UiManager");
 BattleVisibleChildView_1 = require("../BattleUi/Views/BattleChildView/BattleVisibleChildView");
+ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
+GB_BYTES = 1024 ** 3;
 class ResDownLoadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView
 {
     constructor()
@@ -20,7 +24,11 @@ class ResDownLoadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildVie
         this.TDe = void 0;
         this.jF1 = () =>
         {
-            UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
+            var e, i;
+            Info_1.Info.IsPcPlatform() ? (e = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetDynamicRecallTotalSize(); e = (Number(e) / GB_BYTES).toFixed(2), (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(559)).FunctionMap.set(2, () =>
+            {
+                ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+            }); i.SetTextArgs(e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Download_BanDownloadSystem") : UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
         };
         this.AF1 = () =>
         {

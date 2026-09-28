@@ -36,7 +36,7 @@ class TsAnimNotifyStateConcomitantInherit extends TsAnimNotifyStateBase_1.defaul
             if (!t) return !1;
             if (CombatLog_1.CombatLog.Info("Skill", t, "TsAnimNotifyStateConcomitantInherit K2_NotifyBegin"); t.GetComponent(0)?.GetSummonerId()) return !1;
             var r = t.GetComponent(64);
-            t = t.GetComponent(189)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
+            t = t.GetComponent(192)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
             s = [];
             if (s)
                 for (let t = 0; t < this.技能Id.Num(); t++) s.push(Number(this.技能Id.Get(t)));

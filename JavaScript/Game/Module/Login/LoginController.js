@@ -181,7 +181,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase
     static OnInit()
     {
         var e = new Array;
-        return e.push(111), e.push(103), e.push(1650), e.push(101), e.push(105), e.push(107), e.push(23899), e.push(22812), e.push(20987), e.push(18431), e.push(19054), e.push(22572), e.push(29434), e.push(26210), e.push(21677), e.push(27723), e.push(28182), Net_1.Net.InitCanTimerOutMessage(e), AudioSystem_1.AudioSystem.SetState("platform", cpp_1.KuroApplication.IniPlatformName()), AudioSystem_1.AudioSystem.SetRtpcValue("time_local", TimeUtil_1.TimeUtil.GetHoursFloat());
+        return e.push(111), e.push(103), e.push(1650), e.push(101), e.push(105), e.push(107), e.push(24141), e.push(26465), e.push(19237), e.push(24619), e.push(20997), e.push(29597), e.push(20758), e.push(22350), e.push(19230), e.push(28257), e.push(21017), Net_1.Net.InitCanTimerOutMessage(e), AudioSystem_1.AudioSystem.SetState("platform", cpp_1.KuroApplication.IniPlatformName()), AudioSystem_1.AudioSystem.SetRtpcValue("time_local", TimeUtil_1.TimeUtil.GetHoursFloat());
         this.vMi(), LogAnalyzer_1.LogAnalyzer.SetP4Version(LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchP4Version)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 3, "ConfigVersion", ["PublicJsonVersion", ModelManager_1.ModelManager.LoginModel.PublicJsonVersion], ["PublicMiscVersion", ModelManager_1.ModelManager.LoginModel.PublicMiscVersion], ["PublicUniverseEditorVersion", ModelManager_1.ModelManager.LoginModel.PublicUniverseEditorVersion]), !0
     }
     static OnAddEvents()
@@ -199,11 +199,11 @@ class LoginController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(110, LoginController.SMi), Net_1.Net.Register(115, LoginController.pla), Net_1.Net.Register(29356, LoginController.Y3a), Net_1.Net.Register(16592, LoginController.Ta1), Net_1.Net.Register(16783, LoginController.D9g)
+        Net_1.Net.Register(110, LoginController.SMi), Net_1.Net.Register(115, LoginController.pla), Net_1.Net.Register(17021, LoginController.Y3a), Net_1.Net.Register(27650, LoginController.Ta1), Net_1.Net.Register(23244, LoginController.D9g)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(110), Net_1.Net.UnRegister(115), Net_1.Net.UnRegister(29356), Net_1.Net.UnRegister(16592)
+        Net_1.Net.UnRegister(110), Net_1.Net.UnRegister(115), Net_1.Net.UnRegister(17021), Net_1.Net.UnRegister(27650)
     }
     static yMi(o)
     {
@@ -250,7 +250,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase
         }, !1, () =>
         {
             CameraController_1.CameraController.EnterCameraMode(2, .1), RenderUtil_1.RenderUtil.BeginPSOSyncMode(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OpenLoginView-播放进入登录的镜头(拉远)"), Stats_1.Stat.CreateInstantStat("LoginProcedure_LoginView_CameraAnim_Zoom_Out:Start");
-            this.Zag(), LoginController.OpenSdkLoginView(), LoginServerController_1.LoginServerController.PingAllRegion()
+            this.Zag(), LoginController.OpenSdkLoginView(), LoginServerController_1.LoginServerController.PingAllRegion(), LoginServerController_1.LoginServerController.PingGAR()
         })
     }
     static OpenLoginView()
@@ -442,7 +442,7 @@ this.GameSubPackageHttpData])) : Log_1.Log.CheckError() && Log_1.Log.Error("Logi
         {
             LoginController.EnterGame(e =>
             {
-                r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "冒烟测试登录流程", ["登录结果", n], ["EnterGame结果", e]), e || LoginController.IsLoginViewOpen() || LoginController.IMi()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "正常登录流程", ["登录结果", n], ["EnterGame结果", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoginRequestResult, e)), o(e)
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoginRequestResult, e), r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "冒烟测试登录流程", ["登录结果", n], ["EnterGame结果", e]), e || LoginController.IsLoginViewOpen() || LoginController.IMi()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "正常登录流程", ["登录结果", n], ["EnterGame结果", e]), o(e)
             })
         })
     }
@@ -490,7 +490,7 @@ this.GameSubPackageHttpData])) : Log_1.Log.CheckError() && Log_1.Log.Error("Logi
         e.oTC = a;
         e._TC = _;
         e.uTC = 0;
-        e.Ojv = g
+        e.Ily = g
     }
     static async xMi()
     {
@@ -584,7 +584,7 @@ this.GameSubPackageHttpData])) : Log_1.Log.CheckError() && Log_1.Log.Error("Logi
     {
         return !(!UiManager_1.UiManager.IsViewShow("CreateCharacterView") || ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.EnterGameRet) || (UiManager_1.UiManager.CloseView("NetWorkMaskView"), LoginController.CreateCharacterViewToLoginView(), 0))
     }
-    static async ujv(e)
+    static async qhy(e)
     {
         !ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() || 0 < (e = await ControllerHolder_1.ControllerHolder.KuroSdkController.QuerySingleServerRegion(e)).length && e !== KuroSdkDefine_1.EMPTY_REGION || e === KuroSdkDefine_1.EMPTY_REGION && ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkLoginResult)
     }
@@ -751,7 +751,9 @@ this.GameSubPackageHttpData])) : Log_1.Log.CheckError() && Log_1.Log.Error("Logi
         n.i_connect_family = ModelManager_1.ModelManager.LoginModel.ConnectFamily;
         n.i_udp_port = ModelManager_1.ModelManager.LoginModel.UdpPort;
         n.s_resolved_ip = ModelManager_1.ModelManager.LoginModel.ResolvedIp;
-        n.s_ping_results = ModelManager_1.ModelManager.LoginModel.PingResults, LogReportController_1.LogReportController.LogReport(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 8, "上报登录埋点", ["loginStep", LoginDefine_1.ELoginStatus[e]], ["code", o])
+        n.s_ping_results = ModelManager_1.ModelManager.LoginModel.PingResults;
+        n.s_ping_gar_results = ModelManager_1.ModelManager.LoginModel.GarPingResults;
+        n.s_quality_version = HotFixManager_1.HotFixManager.GetLocalResourceQualityTier(), LogReportController_1.LogReportController.LogReport(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 8, "上报登录埋点", ["loginStep", LoginDefine_1.ELoginStatus[e]], ["code", o])
     }
     static Idp()
     {
@@ -1086,7 +1088,7 @@ LoginController.AMi = e =>
 };
 LoginController.OnSdkLogin = e =>
 {
-    ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginAfter), e.LoginCode >= LoginDefine_1.ESdkLoginCode.LoginSuccess ? (ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(1), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.SdkLogin, "sdk_login_success"), ModelManager_1.ModelManager.LoginModel.SetSdkLoginConfig(e.Uid, e.UserName, e.Token), ThirdPartySdkManager_1.ThirdPartySdkManager.SetUserInfo(e.Uid), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SdkLoginSuccecc), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OnSdkLogin-SDK登录成功"), HotFixManager_1.HotFixManager.SaveHotFixSdkLoginState(!0), LoginController.wfa(), ControllerHolder_1.ControllerHolder.LoginServerController.TryGetServerPlayerInfo(); null == HotFixManager_1.HotFixManager.LoginData && HotPatchLogReport_1.HotPatchLoginReport.ReportGameLoadComplete(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("game_load_complete", "success", "game_load_complete", e.Uid))) : (ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(0), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.SdkLogin, "sdk_login_failed"), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SdkLoginFail), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Login", 16, "LoginProcedure-OnSdkLogin-SDK登录失败")), _a.ujv(e)
+    ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginAfter), e.LoginCode >= LoginDefine_1.ESdkLoginCode.LoginSuccess ? (ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(1), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.SdkLogin, "sdk_login_success"), ModelManager_1.ModelManager.LoginModel.SetSdkLoginConfig(e.Uid, e.UserName, e.Token), ThirdPartySdkManager_1.ThirdPartySdkManager.SetUserInfo(e.Uid), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SdkLoginSuccecc), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OnSdkLogin-SDK登录成功"), HotFixManager_1.HotFixManager.SaveHotFixSdkLoginState(!0), LoginController.wfa(), ControllerHolder_1.ControllerHolder.LoginServerController.TryGetServerPlayerInfo(); null == HotFixManager_1.HotFixManager.LoginData && HotPatchLogReport_1.HotPatchLoginReport.ReportGameLoadComplete(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("game_load_complete", "success", "game_load_complete", e.Uid))) : (ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(0), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.SdkLogin, "sdk_login_failed"), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SdkLoginFail), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Login", 16, "LoginProcedure-OnSdkLogin-SDK登录失败")), _a.qhy(e)
 };
 LoginController.QQ_ = 0;
 LoginController.WQ_ = () =>

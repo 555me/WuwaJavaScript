@@ -76,6 +76,10 @@ class CustomMarkItem extends ServerMarkItem_1.ServerMarkItem
     {
         return 1 === this.MapType ? ModelManager_1.ModelManager.WorldMapModel.CustomMarksIsShow : ModelManager_1.ModelManager.WorldMapModel.CustomMarksIsShow && super.CheckCanShowView()
     }
+    CheckCanShowInBoxArea()
+    {
+        return 2 !== this.MapType || !ModelManager_1.ModelManager.WorldMapModel.IsCustomMarkDisabled
+    }
     GetInteractiveFlag()
     {
         return !this.IsNewCustomMarkItem && super.GetInteractiveFlag()

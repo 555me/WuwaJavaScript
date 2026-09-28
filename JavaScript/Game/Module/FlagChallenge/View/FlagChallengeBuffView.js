@@ -134,7 +134,7 @@ this.gIC]]
         var t, s, a, h;
         r = this.GetSprite(2);
         l = r?.GetWidth() ?? 0;
-        l <= 0 || (e = e ?? ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevel(this.LOe); t = this.GetLevelProgress(e), r?.SetFillAmount(t), r?.SetUIActive(!0); i = 0 < (r = i ?? ModelManager_1.ModelManager.FlagChallengeModel.GetTempLevel(this.LOe)) || t < 1, (h = this.GetSprite(3))?.SetUIActive(i), i && (h?.SetStretchLeft(i = l * t); a = this.GetLevelProgress(s = e + r), h?.SetStretchRight(h = l * (1 - a)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("FlagChallenge", 98, "更新等级进度信息", ["总宽度", l], ["士气等级", e], ["士气等级进度", t], ["临时士气等级", r], ["临时士气等级左间距", i], ["临时士气等级右间距", h], ["总等级", s], ["总等级进度", a]))
+        l <= 0 || (e = e ?? ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevel(this.LOe); t = this.GetLevelProgress(e), r?.SetFillAmount(t), r?.SetUIActive(!0); i = 0 < (r = i ?? ModelManager_1.ModelManager.FlagChallengeModel.GetTempLevel(this.LOe)) || t < 1, (h = this.GetSprite(3))?.SetUIActive(i), i && (h?.SetStretchLeft(i = l * t); a = this.GetLevelProgress(s = e + r), h?.SetStretchRight(h = l * (1 - a)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("FlagChallenge", 99, "更新等级进度信息", ["总宽度", l], ["士气等级", e], ["士气等级进度", t], ["临时士气等级", r], ["临时士气等级左间距", i], ["临时士气等级右间距", h], ["总等级", s], ["总等级进度", a]))
     }
     GetLevelProgress(e)
     {
@@ -145,7 +145,7 @@ this.gIC]]
         s = (e - s) / (t.GetEndLevel() - s) * a;
         a = Math.max(2 * t.GetIndex() - 1, 0);
         i = (a + s) / i;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "根据等级计算进度比", ["等级", e], ["进度", i], ["阶段Id", t.Id], ["阶段索引";
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 99, "根据等级计算进度比", ["等级", e], ["进度", i], ["阶段Id", t.Id], ["阶段索引";
 t.GetIndex()], ["阶段开始等级";
 t.GetStartLevel()], ["阶段结束等级";
 t.GetEndLevel()], ["阶段进度", s], ["阶段前进度", a]), i

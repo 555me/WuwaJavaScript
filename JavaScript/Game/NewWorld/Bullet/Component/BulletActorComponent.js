@@ -37,11 +37,11 @@ let BulletActorComponent = class BulletActorComponent extends BaseActorComponent
     {
         var t = this.Entity.GetBulletInfo();
         o = t.BulletDataMain;
-        e = (this.bjo = o.Base.Shape; this.VBr = o.Move.IsLockScale, BulletActorPool_1.BulletActorPool.Get(this.bjo));
-        return GlobalData_1.GlobalData.IsPlayInEditor && (e.ActorLabel = `BulletActor_${this.bjo}_` + t.BulletRowName);
-        e.EntityId = this.Entity.Id;
-        t.Actor = e;
-        this.ActorInternal = t.Actor, o.IsPerformance && this.ActorInternal.K2_SetDeferedConcurrentUpdateTransform(!0);
+        o = (this.bjo = o.Base.Shape; this.VBr = o.Move.IsLockScale, BulletActorPool_1.BulletActorPool.Get(this.bjo));
+        return GlobalData_1.GlobalData.IsPlayInEditor && (o.ActorLabel = `BulletActor_${this.bjo}_` + t.BulletRowName);
+        o.EntityId = this.Entity.Id;
+        t.Actor = o;
+        this.ActorInternal = t.Actor;
         t.ActorComponent = this, super.OnStart()
     }
     OnActivate()
@@ -56,7 +56,7 @@ let BulletActorComponent = class BulletActorComponent extends BaseActorComponent
             if (this.VBr && this.ActorInternal.RootComponent.SetAbsolute(!1, !1, !1), 0 < this.ChildrenAttached.length)
                 for (const e of this.ChildrenAttached) e?.IsValid() && e.GetParentActor() === this.ActorInternal && e.K2_DetachFromActor(1, 1, 1);
             var t = this.Entity?.GetBulletInfo();
-            o = (t.BulletDataMain.IsPerformance && this.ActorInternal.K2_SetDeferedConcurrentUpdateTransform(!1), t?.CollisionInfo?.CollisionComponent);
+            o = (t?.DeferredConcurrentUpdateTransform && this.ActorInternal.K2_SetDeferedConcurrentUpdateTransform(!1), t?.CollisionInfo?.CollisionComponent);
             o = (o && (t.IsCollisionRelativeLocationZero || o.D_K2_SetRelativeLocation(Vector_1.Vector.ZeroVectorDouble, !1, void 0, !0), t.IsCollisionRelativeRotationModify && o.K2_SetRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), o.bHiddenInGame || (o.SetHiddenInGame(!0), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "子弹碰撞盒显隐被修改", ["Bullet", t.BulletRowName]))), t?.CollisionInfo?.RegionComponent);
             o && (t.IsCollisionRelativeLocationZero || o.D_K2_SetRelativeLocation(Vector_1.Vector.ZeroVectorDouble, !1, void 0, !0), t.IsCollisionRelativeRotationModify) && o.K2_SetRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), GlobalData_1.GlobalData.IsPlayInEditor && (this.NeedDetach || Vector_1.Vector.OneVectorDouble.Equals(this.ActorInternal.D_GetActorScale3D(), MathCommon_1.MathCommon.KindaSmallNumber) || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹回收时发现子弹缩放值异常", ["EntityId";
 this.Entity?.Id], ["BulletRowName", t?.BulletRowName]), !this.NeedDetach) && this.ActorInternal.GetAttachParentActor() && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹回收时发现子弹仍Attach在别的实体上", ["EntityId";
@@ -82,6 +82,6 @@ this.Entity?.Id], ["BulletRowName", t?.BulletRowName]), BulletActorPool_1.Bullet
         this.ActorInternal.CustomTimeDilation = t
     }
 };
-BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(184)], BulletActorComponent);
+BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(187)], BulletActorComponent);
 exports.BulletActorComponent = BulletActorComponent;
 //# sourceMappingURL=BulletActorComponent.js.map

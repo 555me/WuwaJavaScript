@@ -5,14 +5,15 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.GolemHackingActivitySubView = void 0;
 const UE = require("ue");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../../Activity/ActivityController");
 ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../Activity/View/SubView/ActivitySubViewGeneralInfo");
-EventSystem_1 = require("../../../../Common/Event/EventSystem");
-EventDefine_1 = require("../../../../Common/Event/EventDefine");
-ModelManager_1 = require("../../../../Manager/ModelManager");
-ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 class GolemHackingActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
     constructor()
@@ -21,7 +22,10 @@ class GolemHackingActivitySubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.CommonInfoPanel = void 0;
         this.iGu = () =>
         {
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("IntrusionProtocolActivity_CoopBlockTips") : UiManager_1.UiManager.OpenView("GolemHackingLevelMainView")
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("IntrusionProtocolActivity_CoopBlockTips") : UiManager_1.UiManager.OpenView("GolemHackingLevelMainView")
+            })
         }
     }
     OnRegisterComponent()

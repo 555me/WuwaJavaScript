@@ -21,6 +21,7 @@ class SelectableComponentData
         this.IsNumSelectable = !0;
         this.MaxSelectedGridNum = DEFAULT_MAX_SIZE;
         this.OnlyGold = !1;
+        this.IsSelectFrameFollowClick = !1;
         this.SuitActive = !1;
         this.IsNeedSort = !0;
         this.FirstOpenOperationData = void 0;
@@ -54,7 +55,8 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
             t = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(t);
             i = this.cBt(t);
             return t.SelectedCount = i;
-            t.OnlyGold = this.OnlyGold, t
+            t.OnlyGold = this.OnlyGold;
+            t.IsSelectFrameFollowClick = this.IsSelectFrameFollowClick, t
         };
         this.InitItem = () =>
         {
@@ -73,7 +75,7 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
         };
         this.AddFunction = (t, i, e) =>
         {
-            if (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, e.ItemId, e.IncId); this.SetPrevPropItemSelectedState(e), !this.CanAddMaterial(e, !0)) return !1;
+            if (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, e.ItemId, e.IncId); this.MoveSelectFrameTo(e); this.SetPrevPropItemSelectedState(e), !this.CanAddMaterial(e, !0)) return !1;
             this.Data.IsSingleSelected && (this.DeleteLastData(e); this.CancelPropItemSelected(e));
             this.mBt(e);
             this.AddData(e);
@@ -86,28 +88,33 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
                 LongPressConfigId: 1
             });
             return this.Data?.IsNumSelectable && i.SetReduceButton(s);
-            i.SetSelected(0 < e.SelectedCount, !0), !0
+            this.RefreshSelectFrame(i, 0 < e.SelectedCount), !0
         };
         this.ReduceFunction = (t, i, e) =>
         {
+            this.MoveSelectFrameTo(e);
             this.SetPrevPropItemSelectedState(e);
             var s = this.GetSelectedData(e);
             if (!s) return !1;
-            var r = s.SelectedCount;
-            if (!r) return !1;
-            --r <= 0 ? this.CBt(e) : s.SelectedCount = r;
-            e.SelectedCount = r;
+            var h = s.SelectedCount;
+            if (!h) return !1;
+            --h <= 0 ? this.CBt(e) : s.SelectedCount = h;
+            e.SelectedCount = h;
             this.Data.OtherFunction && this.Data.OtherFunction();
             this.UpdateExp();
             this.dBt();
             s = i, s.RefreshCostCount();
-            s.SetSelected(0 < r, !0);
+            this.RefreshSelectFrame(s, 0 < h);
             i = {
                 IsVisible: 0 < e.SelectedCount,
                 LongPressConfigId: 1
             };
             return this.Data?.IsNumSelectable && s.SetReduceButton(i), !0
         }
+    }
+    get IsSelectFrameFollowClick()
+    {
+        return !0 === this.Data?.IsSelectFrameFollowClick
     }
     InitLoopScroller(t, i, e)
     {
@@ -162,10 +169,11 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
         var s = new Array;
         for (const a of this.ItemDataList)
         {
-            var r = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(a);
-            h = this.cBt(r);
-            r.SelectedCount = h;
-            r.OnlyGold = this.OnlyGold, s.push(r)
+            var h = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(a);
+            r = this.cBt(h);
+            h.SelectedCount = r;
+            h.OnlyGold = this.OnlyGold;
+            h.IsSelectFrameFollowClick = this.IsSelectFrameFollowClick, s.push(h)
         }
         this.LoopScrollView.RefreshByData(s, i, e)
     }
@@ -183,9 +191,17 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {}
+    MoveSelectFrameTo(t)
+    {
+        !this.IsSelectFrameFollowClick || (t = this.GetLoopScrollViewIndex(t.IncId, t.ItemId)) < 0 || this.LoopScrollView.SelectGridProxy(t, !0)
+    }
+    RefreshSelectFrame(t, i)
+    {
+        this.IsSelectFrameFollowClick || t.SetSelected(i, !0)
+    }
     SetPrevPropItemSelectedState(t)
     {
-        void 0 === this.LastSelectedPropData || this.fBt(t) || !this.LastAddData || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId; this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && this.LoopScrollView.UnsafeGetGridProxy(t).OnDeselected(!1)
+        this.IsSelectFrameFollowClick || void 0 === this.LastSelectedPropData || this.fBt(t) || !this.LastAddData || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId; this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && this.LoopScrollView.UnsafeGetGridProxy(t).OnDeselected(!1)
     }
     CanAddMaterial(t; i = !1)
     {
@@ -203,12 +219,12 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
             for (let t = 0; i = this.ItemDataList.length; t < i;
                 ++t)
             {
-                var r = this.ItemDataList[t];
+                var h = this.ItemDataList[t];
                 if (0 < e)
                 {
-                    if (r.GetUniqueId() === e) return t
+                    if (h.GetUniqueId() === e) return t
                 }
-                else if (r.GetConfigId() === s) return t
+                else if (h.GetConfigId() === s) return t
             }
         return -1
     }
@@ -239,7 +255,7 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase
     }
     CancelPropItemSelected(t)
     {
-        void 0 === this.LastAddData || this.fBt(t) || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId; this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && ((t = this.LoopScrollView.UnsafeGetGridProxy(t)).Clear(); t.SetSelected(!1, !0); t.SetReduceButton(void 0))
+        void 0 === this.LastAddData || this.fBt(t) || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId; this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && ((t = this.LoopScrollView.UnsafeGetGridProxy(t)).Clear(); this.RefreshSelectFrame(t, !1); t.SetReduceButton(void 0))
     }
     mBt(t)
     {

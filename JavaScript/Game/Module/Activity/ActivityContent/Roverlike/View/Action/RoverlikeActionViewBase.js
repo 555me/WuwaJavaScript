@@ -10,18 +10,18 @@ class RoverlikeActionViewBase extends UiViewBase_1.UiViewBase
 {
     OnBeforeCreateImplementImplement()
     {
-        this.Bcv()?.Push(this)
+        this.ACv()?.Push(this)
     }
     OnBeforeDestroyImplement()
     {
-        this.Bcv()?.Pop(this)
+        this.ACv()?.Pop(this)
     }
     TryInteractAction(e)
     {
-        var t = this.Bcv();
+        var t = this.ACv();
         return !!t && t.TryAction(this, e)
     }
-    Bcv()
+    ACv()
     {
         return ModelManager_1.ModelManager.RoverlikeModel.ActionStack
     }

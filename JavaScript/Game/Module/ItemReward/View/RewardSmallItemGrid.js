@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.RewardSmallItemGrid = void 0;
-const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+const Log_1 = require("../../../../Core/Common/Log");
+CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
@@ -61,7 +62,7 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             case 1:
             {
                 var m = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
-                const d = {
+                const l = {
                     Data: e,
                     Type: 2,
                     ItemConfigId: t,
@@ -72,35 +73,41 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
                     TopRightTextColor: i,
                     IsDoubleRewardVisible: n
                 };
-                return void this.Apply(d)
+                return void this.Apply(l)
             }
             case 3:
             {
                 if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).ParentMonsterId) break;
                 var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId);
-                l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
-                const d = {
+                d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
+                if (!m || !d)
+                {
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "[声骸堆叠] 奖励声骸本地记录缺失，降级展示", ["uniqueId", e.UniqueId], ["configId", t], ["count", e.Count]);
+                    break
+                }
+                const l = {
                     Data: e,
                     Type: 3,
-                    ItemConfigId: l.GetConfigId(!0),
-                    QualityId: l.GetQuality(),
+                    ItemConfigId: d.GetConfigId(!0),
+                    QualityId: d.GetQuality(),
                     TopRightTextId: a,
                     TopRightTextBgColor: r,
                     TopRightTextColor: i,
-                    FetterGroupId: l.GetFetterGroupId(),
+                    FetterGroupId: d.GetFetterGroupId(),
                     IsPhantomLock: m.GetIsLock(),
                     IsPhantomDeprecate: m.GetIsDeprecated(),
-                    IsDoubleRewardVisible: n
+                    IsDoubleRewardVisible: n,
+                    BottomText: 1 < e.Count ? "x" + e.Count : void 0
                 };
-                return void this.Apply(d)
+                return void this.Apply(l)
             }
             case 21:
-            case 26:
-            case 25:
+            case 28:
             case 27:
+            case 29:
                 s = !1
         }
-        const d = {
+        const l = {
             Data: e,
             Type: 4,
             ItemConfigId: t,
@@ -112,7 +119,7 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             IsDoubleRewardVisible: n,
             IsTimeFlagVisible: e.GetShowTimeFlag()
         };
-        this.Apply(d)
+        this.Apply(l)
     }
 }
 exports.RewardSmallItemGrid = RewardSmallItemGrid;

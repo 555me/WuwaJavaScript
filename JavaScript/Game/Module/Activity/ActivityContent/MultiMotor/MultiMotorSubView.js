@@ -12,6 +12,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
@@ -30,8 +31,11 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.cxl = void 0;
         this.DFe = () =>
         {
-            var i;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorOnlineDisable") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MultiMotorChoseLevelView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorOnlineDisable") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MultiMotorChoseLevelView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         };
         this.R2e = () =>
         {
@@ -75,7 +79,7 @@ this.cxl.CreateThenShowByActorAsync(r.GetOwner())]);
     {}
     OnRefreshView()
     {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this.VNe(); this._Oe(); this.ZPa(); this.Vl0(); this.Cxl(); this.fO0())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this.VNe(); this._Oe(); this.ZPa(); this.Vl0(); this.Cxl(); this.fF0())
     }
     Cxl()
     {
@@ -99,7 +103,7 @@ this.cxl.CreateThenShowByActorAsync(r.GetOwner())]);
         var i = this.ActivityBaseData;
         this.GetItem(7)?.SetUIActive(i?.HasAnyRewardRedDot ?? !1)
     }
-    fO0()
+    fF0()
     {
         var i = this.ActivityBaseData?.TaskDataMap;
         let t = 0;

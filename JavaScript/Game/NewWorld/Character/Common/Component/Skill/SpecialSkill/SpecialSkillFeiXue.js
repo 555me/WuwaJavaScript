@@ -36,10 +36,10 @@ class SpecialSkillFeiXue extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         this.Jh = this.SpecialSkillComponent.Entity;
-        this.$te = this.Jh.GetComponent(187);
-        this.Xte = this.Jh.GetComponent(210);
+        this.$te = this.Jh.GetComponent(190);
+        this.Xte = this.Jh.GetComponent(213);
         this.n$t = this.Jh.CheckGetComponent(3);
-        this.Jh.GetComponent(103)?.SetEnableRefreshStarScarByEnergy(!1);
+        this.Jh.GetComponent(104)?.SetEnableRefreshStarScarByEnergy(!1);
         this.AXp = this.Xte?.HasTag(2062253766) ?? !1;
         this.DXp = this.Xte?.HasTag(1308453898) ?? !1;
         this.RefreshStarScarMaterial();

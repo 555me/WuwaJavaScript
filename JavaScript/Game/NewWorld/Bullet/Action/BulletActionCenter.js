@@ -25,12 +25,14 @@ BulletActionSummonEntity_1 = require("./BulletActionSummonEntity");
 BulletActionTimeScale_1 = require("./BulletActionTimeScale");
 BulletActionUpdateAttackerFrozen_1 = require("./BulletActionUpdateAttackerFrozen");
 BulletActionUpdateEffect_1 = require("./BulletActionUpdateEffect");
+BulletActionUpdateKfc_1 = require("./BulletActionUpdateKfc");
 BulletActionUpdateLiveTime_1 = require("./BulletActionUpdateLiveTime");
 class BulletActionCenter
 {
     constructor()
     {
-        this.f5o = void 0
+        this.f5o = void 0;
+        this.mly = void 0
     }
     Init()
     {
@@ -38,11 +40,31 @@ class BulletActionCenter
     }
     Clear()
     {
+        if (this.mly)
+        {
+            for (const t of this.mly.values()) t.Clear();
+            this.mly = void 0
+        }
         this.f5o = void 0
+    }
+    gly(t, e)
+    {
+        this.f5o = t.f5o.slice();
+        for (const l of e)
+        {
+            var i = new BulletActionContainer;
+            i.InitAsOverride(t.f5o[l.Type], l.ActionClass, l.IsPersistentAction);
+            this.f5o[l.Type] = i
+        }
+    }
+    GetVariant(t)
+    {
+        var e = this.mly?.get(t);
+        return e || (this.mly || (this.mly = new Map), (e = new BulletActionCenter).gly(this, t); this.mly.set(t, e)), e
     }
     LTe()
     {
-        this.f5o = new Array(19);
+        this.f5o = new Array(20);
         this.SXi(0, BulletActionInfo_1.BulletActionInfoSimple, BulletActionBase_1.BulletActionTest);
         this.SXi(1, BulletActionInfo_1.BulletActionInfoSimple, BulletActionInitBullet_1.BulletActionInitBullet);
         this.SXi(2, BulletActionInfo_1.BulletActionInfoSimple, BulletActionInitHit_1.BulletActionInitHit);
@@ -60,8 +82,9 @@ class BulletActionCenter
         this.SXi(13, BulletActionInfo_1.BulletActionInfoDestroyBullet, BulletActionDestroyBullet_1.BulletActionDestroyBullet);
         this.SXi(14, BulletActionInfo_1.BulletActionInfoAttachActor, BulletActionAttachActor_1.BulletActionAttachActor);
         this.SXi(16, BulletActionInfo_1.BulletActionInfoSimple, BulletActionAttachParentEffect_1.BulletActionAttachParentEffect, !0);
-        this.SXi(17, BulletActionInfo_1.BulletActionInfoDestroyBullet, BulletActionDelayDestroyBullet_1.BulletActionDelayDestroyBullet, !0);
-        this.SXi(18, BulletActionInfo_1.BulletActionInfoSimple, BulletActionSceneInteract_1.BulletActionSceneInteract, !0)
+        this.SXi(17, BulletActionInfo_1.BulletActionInfoDelayDestroyBullet, BulletActionDelayDestroyBullet_1.BulletActionDelayDestroyBullet, !0);
+        this.SXi(18, BulletActionInfo_1.BulletActionInfoSimple, BulletActionSceneInteract_1.BulletActionSceneInteract, !0);
+        this.SXi(19, BulletActionInfo_1.BulletActionInfoSimple, BulletActionUpdateKfc_1.BulletActionUpdateKfc, !0)
     }
     SXi(t, e, i; l = !1)
     {
@@ -116,6 +139,21 @@ class BulletActionContainer
         t = this.T5o();
         t.IsInPool = !0;
         this.TXi.push(t);
+        this.S5o = new Array;
+        this.y5o = new Array;
+        e = this.dZ();
+        e.IsInPool = !0;
+        this.y5o.push(e)
+    }
+    InitAsOverride(t, e, i)
+    {
+        this.E9 = t.E9;
+        this.p5o = t.p5o;
+        this.v5o = e;
+        this.M5o = i;
+        this.I5o = t.I5o;
+        this.E5o = t.E5o;
+        this.TXi = t.TXi;
         this.S5o = new Array;
         this.y5o = new Array;
         e = this.dZ();

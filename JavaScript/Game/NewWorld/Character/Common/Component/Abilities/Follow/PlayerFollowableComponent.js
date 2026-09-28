@@ -1,13 +1,13 @@
 "use strict";
 var PlayerFollowableComponent_1;
-__decorate = this && this.__decorate || function (e, o, l, t)
+__decorate = this && this.__decorate || function (e, o, l, r)
 {
-    var r;
+    var t;
     a = arguments.length;
-    n = a < 3 ? o : null === t ? t = Object.getOwnPropertyDescriptor(o, l) : t;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, o, l, t);
+    n = a < 3 ? o : null === r ? r = Object.getOwnPropertyDescriptor(o, l) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, o, l, r);
     else
-        for (var i = e.length - 1; 0 <= i; i--)(r = e[i]) && (n = (a < 3 ? r(n) : 3 < a ? r(o, l, n) : r(o, l)) || n);
+        for (var i = e.length - 1; 0 <= i; i--)(t = e[i]) && (n = (a < 3 ? t(n) : 3 < a ? t(o, l, n) : t(o, l)) || n);
     return 3 < a && n && Object.defineProperty(o, l, n), n
 };
 Object.defineProperty(exports, "__esModule",
@@ -23,10 +23,11 @@ ModelManager_1 = require("../../../../../../Manager/ModelManager");
 GameCommand_1 = require("../../../../../../Utils/Command/GameCommand");
 FollowUtils_1 = require("./FollowUtils");
 IFollow_1 = require("./IFollow");
+PlayerFollowerChairHandler_1 = require("./PlayerFollowerChairHandler");
 PlayerFollowerFollowShooterHandler_1 = require("./PlayerFollowerFollowShooterHandler");
 PlayerFollowerVehicleHandler_1 = require("./PlayerFollowerVehicleHandler");
 getHandlerTypeChain = new PlayerFollowerFollowShooterHandler_1.RegardAsFollowShooterHandler;
-getHandlerTypeChain.SetNext(new PlayerFollowerVehicleHandler_1.RegardAsVehicleHandler);
+getHandlerTypeChain.SetNext(new PlayerFollowerVehicleHandler_1.RegardAsVehicleHandler).SetNext(new PlayerFollowerChairHandler_1.RegardAsChairHandler);
 let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollowableComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -85,31 +86,41 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
         if (this.qHa && this.tzf)
         {
             this.CommandInvoker?.ClearAllCommand();
-            for (const s of e)
+            for (const h of e)
             {
-                var o = MathUtils_1.MathUtils.LongToNumber(s.F4n);
+                var o = MathUtils_1.MathUtils.LongToNumber(h.F4n);
                 if (o <= 0)
                 {
-                    if (this.qHa.has(s.h5n))
+                    if (this.qHa.has(h.h5n))
                     {
-                        var l = this.qHa.get(s.h5n);
-                        t = (this.qHa.delete(s.h5n), GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(l));
-                        for (const h of this.tzf.values()) t.AddReceiver(h.RemoveFollowerReceiver());
-                        this.CommandInvoker?.SubmitCommand(t, !1)
+                        var l = this.qHa.get(h.h5n);
+                        r = (this.qHa.delete(h.h5n), GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(l));
+                        for (const w of this.tzf.values()) r.AddReceiver(w.RemoveFollowerReceiver());
+                        this.CommandInvoker?.SubmitCommand(r, !1)
                     }
                 }
-                else this.qHa.set(s.h5n, o)
+                else
+                {
+                    l = this.qHa.get(h.h5n);
+                    if (l && l !== o)
+                    {
+                        var t = GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(l);
+                        for (const d of this.tzf.values()) t.AddReceiver(d.RemoveFollowerReceiver());
+                        this.CommandInvoker?.SubmitCommand(t, !1)
+                    }
+                    this.qHa.set(h.h5n, o)
+                }
             }
-            for (var [r, a] of this.qHa)
+            for (var [a, n] of this.qHa)
             {
-                var r = IFollow_1.playerFollowerPriority.get(r);
-                n = GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(new IFollow_1.PlayerFollowerInfo(a, r));
-                for (const w of this.tzf.values()) n.AddReceiver(w.AddFollowerReceiver());
-                this.CommandInvoker?.SubmitCommand(n, !1)
+                var a = IFollow_1.playerFollowerPriority.get(a);
+                i = GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(new IFollow_1.PlayerFollowerInfo(n, a));
+                for (const _ of this.tzf.values()) i.AddReceiver(_.AddFollowerReceiver());
+                this.CommandInvoker?.SubmitCommand(i, !1)
             }
-            var i = GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers();
-            for (const d of this.tzf.values()) i.AddReceiver(d.FlushFollowerReceiver());
-            this.CommandInvoker?.SubmitCommand(i, !1);
+            var s = GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers();
+            for (const F of this.tzf.values()) s.AddReceiver(F.FlushFollowerReceiver());
+            this.CommandInvoker?.SubmitCommand(s, !1);
             this.CommandInvoker?.ExecuteAllCommand()
         }
     }
@@ -130,7 +141,7 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
         FollowUtils_1.FollowUtils.SetPlayerFollowShooterEnable(this.j8, e)
     }
 };
-PlayerFollowableComponent.rzf = new Map([[IFollow_1.EPlayerFollowerHandlerType.FollowShooter, PlayerFollowerFollowShooterHandler_1.playerFollowerFollowShooterHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Vehicle, PlayerFollowerVehicleHandler_1.playerFollowerVehicleHandlerFactory]]);
-PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(242)], PlayerFollowableComponent);
+PlayerFollowableComponent.rzf = new Map([[IFollow_1.EPlayerFollowerHandlerType.FollowShooter, PlayerFollowerFollowShooterHandler_1.playerFollowerFollowShooterHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Vehicle, PlayerFollowerVehicleHandler_1.playerFollowerVehicleHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Chair, PlayerFollowerChairHandler_1.playerFollowerChairHandlerFactory]]);
+PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(245)], PlayerFollowableComponent);
 exports.PlayerFollowableComponent = PlayerFollowableComponent;
 //# sourceMappingURL=PlayerFollowableComponent.js.map

@@ -41,11 +41,11 @@ class CommonQteDragContext extends CommonQteContextBase_1.CommonQteContextBase
         this.UZu = e.ToleranceAngle * MathUtils_1.MathUtils.DegToRad + MathUtils_1.MathUtils.SmallNumber;
         let i = 0;
         this.ISm = 0;
-        5 === e.ViewType ? i = e.DragLength : this.tFv(e.ViewType) ? i = e.SlideLength : 6 === e.ViewType && (this.s7 = SUISUI_CENTER_PROGRESS; this.ISm = SUISUI_CENTER_PROGRESS; i = e.IsLeftSuccess ? e.LeftSlideLength : e.RightSlideLength), 0 < i && 0 < e.LerpSpeed ? (t = 6 === e.ViewType ? SUISUI_CENTER_PROGRESS : 1; this.LerpSpeedInProgress = e.LerpSpeed * t / i / CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.LerpSpeedInProgress = -1
+        5 === e.ViewType ? i = e.DragLength : this.BRS(e.ViewType) ? i = e.SlideLength : 6 === e.ViewType && (this.s7 = SUISUI_CENTER_PROGRESS; this.ISm = SUISUI_CENTER_PROGRESS; i = e.IsLeftSuccess ? e.LeftSlideLength : e.RightSlideLength), 0 < i && 0 < e.LerpSpeed ? (t = 6 === e.ViewType ? SUISUI_CENTER_PROGRESS : 1; this.LerpSpeedInProgress = e.LerpSpeed * t / i / CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.LerpSpeedInProgress = -1
     }
-    tFv(t)
+    BRS(t)
     {
-        return 2 === t || 3 === t || 7 === t || 8 === t
+        return 2 === t || 3 === t || 7 === t || 8 === t || 9 === t
     }
     OnGetAction()
     {
@@ -55,6 +55,10 @@ class CommonQteDragContext extends CommonQteContextBase_1.CommonQteContextBase
     OnGetUiConfig()
     {
         if (this.Config) return this.Config.BaseConfig.DragConfig
+    }
+    GetUiButtonConfig()
+    {
+        if (this.Config) return this.Config.BaseConfig.DragConfig.UIConfig
     }
     OnResponse()
     {
@@ -102,9 +106,9 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     {
         var i = this.Config?.BaseConfig.DragConfig;
         if (i)
-            if (0 === i.ViewType)
+            if (0 === i.ViewType || 9 === i.ViewType)
             {
-                if (t >= i.SlideLength && Math.abs(e - this.fgt) <= this.UZu) return !0
+                if (t >= i.SlideLength && this.kRS(e; this.fgt) <= this.UZu) return !0
             }
         else if (2 === i.ViewType)
         {
@@ -129,6 +133,11 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
         else if (6 === i.ViewType) return i.IsLeftSuccess ? 0 < i.LeftSlideLength && t <= SUISUI_LEFT_PROGRESS : 0 < i.RightSlideLength && t >= SUISUI_RIGHT_PROGRESS;
         return !1
     }
+    kRS(t, e)
+    {
+        t -= e;
+        return Math.abs(Math.atan2(Math.sin(t), Math.cos(t)))
+    }
     CheckDragFail(t)
     {
         var e = this.Config?.BaseConfig.DragConfig;
@@ -147,7 +156,7 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     GetProgress()
     {
         var t = this.Config?.BaseConfig.DragConfig;
-        return t ? this.tFv(t.ViewType) ? this.s7 / t.SlideLength : 4 === t.ViewType ? this.wco / DEGREE_90_RAD : 5 === t.ViewType || 6 === t.ViewType ? this.s7 : 0 : 0
+        return t ? this.BRS(t.ViewType) ? this.s7 / t.SlideLength : 4 === t.ViewType ? this.wco / DEGREE_90_RAD : 5 === t.ViewType || 6 === t.ViewType ? this.s7 : 0 : 0
     }
     SetDraggingInfo(t, e)
     {

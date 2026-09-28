@@ -21,11 +21,11 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 UiManager_1 = require("../../../Ui/UiManager");
+ButtonItem_1 = require("../../Common/Button/ButtonItem");
 CommonDropDown_1 = require("../../Common/DropDown/CommonDropDown");
 OneTextDropDownItem_1 = require("../../Common/DropDown/Item/OneText/OneTextDropDownItem");
 OneTextTitleItem_1 = require("../../Common/DropDown/Item/OneText/OneTextTitleItem");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
-ButtonItem_1 = require("../../Common/Button/ButtonItem");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 HelpController_1 = require("../../Help/HelpController");
 LogReportDefine_1 = require("../../LogReport/LogReportDefine");
@@ -50,7 +50,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase
         this.t5e = 0;
         this.H41 = void 0;
         this.bel = void 0;
-        this.Xlv = void 0;
+        this.ddv = void 0;
         this.i5e = void 0;
         this.XPd = void 0;
         this.qel = new Map;
@@ -97,15 +97,15 @@ class CommonActivityView extends UiViewBase_1.UiViewBase
         {
             this.u5e(!0)
         };
-        this._50 = () =>
+        this.c50 = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(1), ModelManager_1.ModelManager.ActivityRecommendModel.MarkEntryFirstClickRead();
-            this.Xlv?.SetRedDotVisible(!1), ControllerHolder_1.ControllerHolder.ActivityRecommendController.OpenView()
+            this.ddv?.SetRedDotVisible(!1), ControllerHolder_1.ControllerHolder.ActivityRecommendController.OpenView()
         };
-        this.Ylv = () =>
+        this.mdv = () =>
         {
             var t = ModelManager_1.ModelManager.ActivityRecommendModel.IsEntryFirstClickRedDotShow();
-            this.Xlv?.SetRedDotVisible(t)
+            this.ddv?.SetRedDotVisible(t)
         };
         this.XOe = () =>
         {
@@ -201,11 +201,11 @@ this.VY_]]
     }
     OnAddEventListener()
     {
-        this.S5e(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewChange; this.p5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.M5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose; this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen; this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.E5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewState; this.u5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewCurrency; this.CLn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState; this.cMl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.jY_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnServerStorageInfoInited; this.Ylv)
+        this.S5e(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewChange; this.p5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.M5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose; this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen; this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.E5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewState; this.u5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewCurrency; this.CLn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState; this.cMl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.jY_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshActivityRecommendRedDot; this.mdv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnServerStorageInfoInited; this.mdv)
     }
     OnRemoveEventListener()
     {
-        this.y5e(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewChange; this.p5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.M5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose; this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen; this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.E5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewState; this.u5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewCurrency; this.CLn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState; this.cMl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.jY_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnServerStorageInfoInited; this.Ylv)
+        this.y5e(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewChange; this.p5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.M5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose; this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen; this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.E5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewState; this.u5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewCurrency; this.CLn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState; this.cMl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.jY_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshActivityRecommendRedDot; this.mdv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnServerStorageInfoInited; this.mdv)
     }
     async OnBeforeStartAsync()
     {
@@ -221,19 +221,19 @@ this.VY_]]
         if (i)
         {
             var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities();
-            for (const n of i)
+            for (const r of i)
             {
                 var s;
-                r = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityFilter(n);
-                r && 0 !== (s = this.FilterActivitiesByTabId(e, r.Id)).length && (0 < t.length && r.Id === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && t.push(
+                n = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityFilter(r);
+                n && 0 !== (s = this.FilterActivitiesByTabId(e, n.Id)).length && (0 < t.length && n.Id === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && t.push(
                 {
                     IsLineType: !0
                 }), t.push(
                 {
-                    Id: r.Id,
-                    TextId: r.FilterName,
+                    Id: n.Id,
+                    TextId: n.FilterName,
                     IsLineType: !1,
-                    IconPath: r.FilterIcon,
+                    IconPath: n.FilterIcon,
                     Activities: s
                 }))
             }
@@ -275,8 +275,8 @@ this.VY_]]
         this.JPd = new CommonDropDown_1.CommonDropDown(this.GetItem(14); t => new OneTextDropDownItem_1.OneTextDropDownItem(t); t => new OneTextTitleItem_1.OneTextTitleItem(t));
         this.JPd.SetOnSelectCall(this.rAd.bind(this));
         this.JPd.SetShowType(0), t.push(this.JPd.Init());
-        this.Xlv = new ButtonItem_1.ButtonItem(this.GetItem(18));
-        this.Xlv.SetFunction(this._50), await Promise.all(t)
+        this.ddv = new ButtonItem_1.ButtonItem(this.GetItem(18));
+        this.ddv.SetFunction(this.c50), await Promise.all(t)
     }
     OnStart()
     {
@@ -296,8 +296,8 @@ this.VY_]]
             var e = [];
             for (const s of this.yvt)
                 if (!s.IsLineType)
-                    for (const r of s.Activities) e.push(r.Id);
-            r.Id === i && (t = s.Id);
+                    for (const n of s.Activities) e.push(n.Id);
+            n.Id === i && (t = s.Id);
             if (void 0 === (t = (t = void 0 === t && 0 === i ? ModelManager_1.ModelManager.ActivityModel.GetDefaultOpenTabId(this.yvt) : t) ?? this.yvt?.at(0)?.Id)) return;
             ModelManager_1.ModelManager.ActivityModel.GetDebugPermanentFilterVisible() && (t !== ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && (this.ZPd = ModelManager_1.ModelManager.ActivityModel.GetActivityPermanentFilterId()); this.oAd());
             this.BindRedDotIds(e);
@@ -313,7 +313,7 @@ this.VY_]]
             });
         this.BNe();
         this.HY_();
-        this.Ylv();
+        this.mdv();
         this.Dvt || this.Uog();
         this.i5e.BindScrollValueChange(this.$Y_);
         this.s5e?.RefreshView(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CommonActivityView");
@@ -430,16 +430,16 @@ this.i5e.GetItemByIndex(i[i.length - 1])]
         s = (this.h5e = this.FilterActivitiesByTabId(e, t); this.IsPermanentTab(t) && this.ZPd !== ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID && (this.h5e = this.h5e.filter(t => t.LocalConfig.PermanentFilterType === this.ZPd)), new LogReportDefine_1.OnClickActivityCategorytab);
         1 === t ? s.i_type = 1 : 3 === t ? s.i_type = 2 : t === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && (s.i_type = 3);
         s.o_content = [];
-        for (const n of this.h5e) s.o_content.push(new ActivityDefine_1.ActivityLogReportInfo(n.Id, Number(n.Type)));
+        for (const r of this.h5e) s.o_content.push(new ActivityDefine_1.ActivityLogReportInfo(r.Id, Number(r.Type)));
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(s), await this.i5e.RefreshByDataAsync(this.h5e);
-        let r = 0;
+        let n = 0;
         for (let t = 0; t < this.h5e.length; t++)
             if (this.k4e === this.h5e[t].Id)
             {
-                r = t;
+                n = t;
                 break
-            } e = this.i5e.GetScrollItemByIndex(r);
-        e && (this.i5e.LateScrollTo(e.GetRootItem()); e.SetToggleState(!0, !1), await this.Gel(this.h5e[r], i))
+            } e = this.i5e.GetScrollItemByIndex(n);
+        e && (this.i5e.LateScrollTo(e.GetRootItem()); e.SetToggleState(!0, !1), await this.Gel(this.h5e[n], i))
     }
     async f5e(t)
     {
@@ -468,11 +468,11 @@ this.i5e.GetItemByIndex(i[i.length - 1])]
             else
             {
                 var s = ActivityDefine_1.captionDecorationFuncMap.get(e);
-                r = this.GetCaptionItemTitleIconRootItem();
-                n = ActivityDefine_1.captionDecorationResourceIdMap.get(e);
-                if (!s || !r || !n) return;
+                n = this.GetCaptionItemTitleIconRootItem();
+                r = ActivityDefine_1.captionDecorationResourceIdMap.get(e);
+                if (!s || !n || !r) return;
                 t = s();
-                this.fFp.set(e, t), await t.CreateThenShowByResourceIdAsync(n, r)
+                this.fFp.set(e, t), await t.CreateThenShowByResourceIdAsync(r, n)
             }
             await t.OnCaptionTagRefresh(i)
         }
@@ -494,10 +494,10 @@ this.i5e.GetItemByIndex(i[i.length - 1])]
         {
             if (!(e = this.xpm.Create(t))) return;
             var s = ActivityManager_1.ActivityManager.GetActivityController(t.Type);
-            r = this.GetItem(3);
+            n = this.GetItem(3);
             s = s.GetActivityResource(t);
             this.H41 && (e.SetOpenParam(this.H41); this.H41 = void 0);
-            e.SetData(t), await e.CreateByPathAsync(s, r)
+            e.SetData(t), await e.CreateByPathAsync(s, n)
         }
         this.k4e === t.Id && (await this.WNe(t); this.s5e && (this.s5e.SetActive(!1); this.xpm.Put(this.s5e)); this.lqe.SetCurrencyItemVisible(!1); this.s5e = e, await Promise.all([this.s5e.BeforeShowSelfAsync();
 this.CFp(t.Id)]); this.s5e.RefreshView(); this.GetTexture(5).SetUIActive(!0); this.s5e.SetActive(!0), i && (this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch")); this.GetItem(8).SetUIActive(!0); this.GetItem(9).SetUIActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectActivityAndSubViewReady; this.k4e))
@@ -560,8 +560,8 @@ this.CFp(t.Id)]); this.s5e.RefreshView(); this.GetTexture(5).SetUIActive(!0); th
             s = [i.find(t => t.Id === ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID)];
             if (e)
             {
-                var r = new Set(e.Activities?.map(t => t.LocalConfig.PermanentFilterType) ?? []);
-                for (const n of i) n.Id !== ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID && r.has(n.Id) && s.push(n)
+                var n = new Set(e.Activities?.map(t => t.LocalConfig.PermanentFilterType) ?? []);
+                for (const r of i) r.Id !== ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID && n.has(r.Id) && s.push(r)
             }
             let t = s.findIndex(t => t.Id === this.ZPd); -
             1 === t && (t = 0);

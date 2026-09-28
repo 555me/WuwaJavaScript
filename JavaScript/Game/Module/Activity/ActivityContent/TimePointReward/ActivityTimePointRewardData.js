@@ -17,7 +17,9 @@ class TimePointRewardData
         this.Id = 0;
         this.RewardTime = 0;
         this.HasClaimed = !1;
-        this.HasUnlock = !1
+        this.HasUnlock = !1;
+        this.CurrentCheckInCount = 0;
+        this.ConditionCount = 0
     }
     get RewardState()
     {
@@ -45,9 +47,29 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
                 e.RewardTime = Number(MathUtils_1.MathUtils.LongToBigInt(i.bYs));
                 e.HasClaimed = i.mLs;
                 e.HasUnlock = i.Txs;
+                e.CurrentCheckInCount = i.vlu.lMs;
+                e.ConditionCount = i.vlu.j6n;
                 this.nJs.set(i.s5n, e)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        }
+    }
+    OnTimePointRewardUpdate(t, e)
+    {
+        if (t)
+        {
+            for (const i of t.nBs)
+            {
+                let t = this.nJs.get(i.s5n);
+                t || (t = new TimePointRewardData; this.nJs.set(i.s5n, t));
+                t.Id = i.s5n;
+                t.RewardTime = Number(MathUtils_1.MathUtils.LongToBigInt(i.bYs));
+                t.HasClaimed = i.mLs;
+                t.HasUnlock = i.Txs;
+                t.CurrentCheckInCount = i.vlu.lMs;
+                t.ConditionCount = i.vlu.j6n
+            }
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
         }
     }
     GetClickRedDotState()
@@ -60,7 +82,7 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
     }
     GetExDataRedPointShowState()
     {
-        return this.wWC() || this.GetClickRedDotState()
+        return this.wWC() || super.GetExDataRedPointShowState()
     }
     GetExDataFinishShowState()
     {
@@ -77,13 +99,8 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
     }
     SetRewardToGotState(t)
     {
-        const e = this.nJs.get(t);
-        if (e)
-        {
-            e.HasClaimed = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id);
-            for (const e of this.nJs.values())
-                if (2 !== e.RewardState) return
-        }
+        t = this.nJs.get(t);
+        t && (t.HasClaimed = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
     GetRewardDataList()
     {

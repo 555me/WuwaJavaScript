@@ -19,7 +19,7 @@ class ProjectedDragModeStrategy extends BaseDragModeStrategy_1.BaseDragModeStrat
         this.Jm0 = 20;
         this.Zm0 = .1;
         this.eg0 = 1;
-        this.Rkv = .2;
+        this.s7v = .2;
         this.tg0 = new UE.Vector2D;
         this.ig0 = new UE.Vector2D;
         this.rg0 = new UE.Vector2D
@@ -64,7 +64,7 @@ class ProjectedDragModeStrategy extends BaseDragModeStrategy_1.BaseDragModeStrat
         if (a < this.Zm0) return 0;
         this.rg0.Set(t.X, t.Y);
         r = this.rg0.Size();
-        return r < MathCommon_1.MathCommon.KindaSmallNumber || (e = s.op_Division(a); t = UE.Vector2D.DotProduct(this.rg0, e), Math.abs(t) / r < this.Rkv) ? 0 : t * (i / a) * this.eg0
+        return r < MathCommon_1.MathCommon.KindaSmallNumber || (e = s.op_Division(a); t = UE.Vector2D.DotProduct(this.rg0, e), Math.abs(t) / r < this.s7v) ? 0 : t * (i / a) * this.eg0
     }
 }
 exports.ProjectedDragModeStrategy = ProjectedDragModeStrategy;

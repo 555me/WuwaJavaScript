@@ -36,6 +36,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         this.Gce = void 0;
         this.mBe = void 0;
         this.oRe = void 0;
+        this.PXy = !1;
         this.fZr = () =>
         {
             this.TagComp.HasTag(-1371021686) || (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "疑难杂症debug日志，RollingGroundedDelay"); this.IsMainSkillReadyEnd = !0);
@@ -51,7 +52,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     }
     OnInit()
     {
-        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(193); this.mBe = this.Entity.CheckGetComponent(190); this.oRe = this.Entity.GetComponent(192), !0)
+        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(196); this.mBe = this.Entity.CheckGetComponent(193); this.oRe = this.Entity.GetComponent(195), !0)
     }
     OnEnd()
     {
@@ -79,9 +80,13 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
                 this.ten()
         }
     }
+    SetDisableTurnToInputDir(t)
+    {
+        this.PXy = t, CombatLog_1.CombatLog.Info("Skill"; this.Entity, "SetDisableTurnToInputDir: " + t)
+    }
     een()
     {
-        this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(70)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.ActorComp.ActorLocationProxy; this.TmpRotator.Quaternion(); this.ActorComp.ActorScaleProxy); this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
+        this.PXy || this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(70)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.ActorComp.ActorLocationProxy; this.TmpRotator.Quaternion(); this.ActorComp.ActorScaleProxy); this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
     }
     IsHasInputDir()
     {

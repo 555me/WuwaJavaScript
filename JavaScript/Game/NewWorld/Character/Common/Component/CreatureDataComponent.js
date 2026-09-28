@@ -173,6 +173,7 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         this.IsPreAwakeEntity = !1;
         this.SummonType = Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeDefault;
         this.SummonCfgId = 0;
+        this.SummonerPlayerEntityId = 0;
         this.UnpollutedSplinePbDataIds = [];
         this.TXr = void 0;
         this.sd1 = !1;
@@ -1138,6 +1139,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
                     break;
                 case "tI_":
                     this.SummonCfgId = C.tI_.UKn;
+                    this.SummonerPlayerEntityId = MathUtils_1.MathUtils.LongToNumber(C.tI_.xIs);
                     break;
                 case "_$C":
                     this.UnpollutedSplinePbDataIds = C._$C.u$C;
@@ -1262,7 +1264,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
         this.mXr = !0;
         var t = Protocol_1.Aki.Protocol.kes.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo);
-        t.JWn = !0, Net_1.Net.Call(15482, t, () =>
+        t.JWn = !0, Net_1.Net.Call(26606, t, () =>
         {})
     }
     IsRealMonster()

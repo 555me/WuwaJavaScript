@@ -81,10 +81,10 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
     }
     Pxt(i)
     {
-        var t = this.Ldv(i);
+        var t = this.Epv(i);
         this.GetItem(6).SetUIActive(t), i && this.Axt.Refresh(i)
     }
-    Ldv(i)
+    Epv(i)
     {
         return 0 < i.length && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()
     }

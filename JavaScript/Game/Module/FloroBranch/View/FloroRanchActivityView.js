@@ -10,6 +10,7 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
 RecommendQuestTipsSubPanel_1 = require("../../Activity/ActivityContent/DirectTrain/SubView/RecommendQuestTipsSubPanel");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../Activity/View/SubView/ActivitySubViewGeneralInfo");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
@@ -28,7 +29,10 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.TDe = void 0;
         this.tWt = () =>
         {
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetIsReadComic() ? UiManager_1.UiManager.OpenView("FloroRanchMainView"; this.ActivityBaseData) : UiManager_1.UiManager.OpenView("FloroRanchComicView")
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetIsReadComic() ? UiManager_1.UiManager.OpenView("FloroRanchMainView"; this.ActivityBaseData) : UiManager_1.UiManager.OpenView("FloroRanchComicView")
+            })
         };
         this.efu = () =>
         {
@@ -59,8 +63,8 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     async OnBeforeStartAsync()
     {
         var i = [];
-        e = (this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.CommonInfoPanel.SetData(this.ActivityBaseData), i.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.GetItem(4));
-        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, i.push(this.cxl.CreateThenShowByActorAsync(e.GetOwner()));
+        t = (this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.CommonInfoPanel.SetData(this.ActivityBaseData), i.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.GetItem(4));
+        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, i.push(this.cxl.CreateThenShowByActorAsync(t.GetOwner()));
         this.cxl.BindClickBtnTipsCallBack(this.mxl), await Promise.all(i);
         this.CommonInfoPanel?.SetBtnText("LongShanStage_Join01");
         this.CommonInfoPanel?.SetClickFunc(this.tWt);
@@ -100,11 +104,11 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     _Fe()
     {
         var i = this.CommonInfoPanel.GetFunctional();
-        e = {
+        t = {
             UnlockBtnTextId: "LongShanStage_Join01",
             UnlockBtnFunction: this.tWt
         };
-        i.RefreshGeneralPerformance(e)
+        i.RefreshGeneralPerformance(t)
     }
     Cxl()
     {

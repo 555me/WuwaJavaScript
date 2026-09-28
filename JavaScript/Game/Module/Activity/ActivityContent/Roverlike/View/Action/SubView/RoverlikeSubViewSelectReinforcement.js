@@ -19,40 +19,40 @@ class RoverlikeSubViewSelectReinforcement extends RoverlikeActionSubViewBase_1.R
     constructor()
     {
         super(...arguments);
-        this.ZRv = void 0;
+        this.FUv = void 0;
         this.zao = void 0;
-        this.TRv = void 0;
-        this.LRv = -1;
+        this.cUv = void 0;
+        this.mUv = -1;
         this.Htu = () =>
         {
             this.TryInteractAction(() =>
             {
                 var e;
-                this.LRv < 0 || !this.TRv || (e = this.TRv.Entries[this.LRv]) && ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueChooseDataResultRequest(this.TRv.BindId, e.IncId)
+                this.mUv < 0 || !this.cUv || (e = this.cUv.Entries[this.mUv]) && ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueChooseDataResultRequest(this.cUv.BindId, e.IncId)
             })
         };
-        this.eLv = () =>
+        this.NUv = () =>
         {
             this.TryInteractAction(() =>
             {
-                this.TRv && (this.TRv.CanRefresh() ? ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueRefreshGainRequest(this.TRv.BindId) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientFund"))
+                this.cUv && (this.cUv.CanRefresh() ? ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueRefreshGainRequest(this.cUv.BindId) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientFund"))
             })
         };
-        this.iLv = t =>
+        this.HUv = t =>
         {
             var e;
-            !this.TRv || (e = this.TRv.Entries.findIndex(e => e.IncId === t.IncId)) < 0 || e === this.LRv || (this.LRv = e; this.rLv())
+            !this.cUv || (e = this.cUv.Entries.findIndex(e => e.IncId === t.IncId)) < 0 || e === this.mUv || (this.mUv = e; this.jUv())
         };
-        this.oLv = () =>
+        this.$Uv = () =>
         {
             var e = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem;
-            return e.BindOnItemSelect(this.iLv), e
+            return e.BindOnItemSelect(this.HUv), e
         };
-        this.KCy = () =>
+        this.uXy = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeSelectReinforcement"), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         };
-        this.DRv = e =>
+        this.yUv = e =>
         {
             e === ModelManager_1.ModelManager.RoverlikeModel.GoldItemId && this.ZGe()
         }
@@ -73,28 +73,28 @@ this.Htu]]
     }
     OnStart()
     {
-        this.ZRv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.oLv);
+        this.FUv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.$Uv);
         this.zao = new ButtonItem_1.ButtonItem(this.GetItem(3));
-        this.zao.SetFunction(this.eLv)
+        this.zao.SetFunction(this.NUv)
     }
     OnBeforeDestroy()
     {
-        this.TRv = void 0
+        this.cUv = void 0
     }
     OnBeforeShow()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv)
     }
     OnBeforeHide()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv)
     }
-    tLv()
+    VUv()
     {
-        if (this.TRv)
+        if (this.cUv)
         {
             var e = [];
-            for (const i of this.TRv.Entries)
+            for (const i of this.cUv.Entries)
             {
                 var t = {
                     ConfigId: i.ConfigId,
@@ -102,19 +102,19 @@ this.Htu]]
                 };
                 e.push(t)
             }
-            this.ZRv.RefreshByData(e; this.KCy, !0)
+            this.FUv.RefreshByData(e; this.uXy, !0)
         }
     }
-    rLv()
+    jUv()
     {
-        this.ZRv.SelectGridProxy(this.LRv);
+        this.FUv.SelectGridProxy(this.mUv);
         this.ZGe()
     }
     ZGe()
     {
-        this.GetButton(2).SetSelfInteractive(0 <= this.LRv);
-        var e = this.TRv.EnableRefresh();
-        this.GetItem(3).SetUIActive(e), e && (e = this.GetText(4); this.zao?.SetEnableClick(this.TRv.HasRefreshTime()); this.zao?.SetLocalTextNew("RoverRogue_RefreshCount"; this.TRv.UseTime; this.TRv.MaxTime), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "RoverRogue_RefreshCost"; this.TRv.RefreshCost); e.SetChangeColor(!this.TRv.HasRefreshCost(), e.changeColor))
+        this.GetButton(2).SetSelfInteractive(0 <= this.mUv);
+        var e = this.cUv.EnableRefresh();
+        this.GetItem(3).SetUIActive(e), e && (e = this.GetText(4); this.zao?.SetEnableClick(this.cUv.HasRefreshTime()); this.zao?.SetLocalTextNew("RoverRogue_RefreshCount"; this.cUv.UseTime; this.cUv.MaxTime), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "RoverRogue_RefreshCost"; this.cUv.RefreshCost); e.SetChangeColor(!this.cUv.HasRefreshCost(), e.changeColor))
     }
     U5t()
     {
@@ -126,12 +126,12 @@ this.Htu]]
     {
         var e = this.OpenParam;
         e = ModelManager_1.ModelManager.RoverlikeModel.ActionData?.GetChooseDataByBindId(e);
-        e && 0 !== e.Entries.length && (this.TRv = e; this.LRv = -1; this.tLv(); this.U5t(); this.ZGe())
+        e && 0 !== e.Entries.length && (this.cUv = e; this.mUv = -1; this.VUv(); this.U5t(); this.ZGe())
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
         e = Number(e[0]);
-        e = this.ZRv?.GetLayoutItemByIndex(e)?.GetGuideUiItem();
+        e = this.FUv?.GetLayoutItemByIndex(e)?.GetGuideUiItem();
         return e ? [e, e] : void 0
     }
 }

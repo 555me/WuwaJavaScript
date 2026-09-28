@@ -43,7 +43,7 @@ class ItemGridComponent extends UiPanelBase_1.UiPanelBase
     Refresh(t)
     {
         this.OPt = t;
-        this.InAsyncLoading() || (this.wYu ? void 0 !== this.OPt && this.OnRefresh(this.OPt) : this.OnRefresh(t))
+        this.IsCreateOrCreating || (this.wYu ? void 0 !== this.OPt && this.OnRefresh(this.OPt) : this.OnRefresh(t))
     }
     OnBeforeDestroyImplement()
     {

@@ -215,6 +215,7 @@ class LoginModel extends ModelBase_1.ModelBase
         this.UdpPort = 0;
         this.ResolvedIp = "";
         this.PingResults = "";
+        this.GarPingResults = "";
         this._Ei = 0;
         this.uEi = 0;
         this.Coa = void 0;

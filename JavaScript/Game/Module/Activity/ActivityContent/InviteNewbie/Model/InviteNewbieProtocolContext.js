@@ -19,6 +19,7 @@ class InviteNewbieProtocolContext extends ActivityData_1.ActivityBaseData
         this.Kk1 = void 0;
         this.wer = !1;
         this.NWu = !1;
+        this.RewardClaimState = !1;
         this.Score = 0;
         this.AttachedModel = void 0;
         this.AttachedModel = e
@@ -33,11 +34,15 @@ class InviteNewbieProtocolContext extends ActivityData_1.ActivityBaseData
     }
     Dispose()
     {}
+    GetExDataFinishShowState()
+    {
+        return this.RewardClaimState
+    }
     PhraseEx(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 65, "解析邀请新人活动数据", ["ActivityData", e]);
         e = e.KRc;
-        void 0 !== e && (this.InviteCode = e.XRc; this.Score = e.SMs; this.ChangeServerRedDotState(e.qKc))
+        void 0 !== e && (this.InviteCode = e.XRc; this.Score = e.SMs; this.RewardClaimState = e.EB0; this.ChangeServerRedDotState(e.qKc))
     }
     get BgPath()
     {

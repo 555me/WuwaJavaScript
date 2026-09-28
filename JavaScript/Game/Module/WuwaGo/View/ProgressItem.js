@@ -13,7 +13,7 @@ class ProgressItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.$pt = void 0;
-        this.BEv = !1
+        this.cPv = !1
     }
     OnRegisterComponent()
     {
@@ -27,8 +27,8 @@ class ProgressItem extends UiPanelBase_1.UiPanelBase
     SetActive(e)
     {
         this.GetItem(0)?.SetUIActive(!e);
-        this.GetItem(1)?.SetUIActive(e), e && !this.BEv && this.$pt?.PlayLevelSequenceByName("Light_Up");
-        this.BEv = e
+        this.GetItem(1)?.SetUIActive(e), e && !this.cPv && this.$pt?.PlayLevelSequenceByName("Light_Up");
+        this.cPv = e
     }
 }
 exports.ProgressItem = ProgressItem;

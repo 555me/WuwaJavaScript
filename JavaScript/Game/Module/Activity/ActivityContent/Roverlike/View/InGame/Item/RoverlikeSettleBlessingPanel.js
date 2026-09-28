@@ -13,9 +13,9 @@ class RoverlikeSettleBlessingPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.KUv = void 0;
+        this.J3v = void 0;
         this.Bco = void 0;
-        this.URv = () =>
+        this.vUv = () =>
         {
             var e = new RoverlikeBlessingSuitBlessItem_1.RoverlikeBlessingSuitBlessItem;
             return e.BindOnItemClick(this.CMf), e
@@ -35,23 +35,23 @@ class RoverlikeSettleBlessingPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.KUv = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.URv)
+        this.J3v = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.vUv)
     }
     Refresh(e)
     {
         this.GetText(0).SetText(e.length.toString());
         var t = 0 < e.length;
-        this.KUv?.SetActive(t);
+        this.J3v?.SetActive(t);
         this.GetItem(3)?.SetUIActive(!t);
-        this.KUv.RefreshByData(e, void 0, !0)
+        this.J3v.RefreshByData(e, void 0, !0)
     }
     SelectByKey(e)
     {
-        this.KUv?.SelectGridProxyByKey(e, !1)
+        this.J3v?.SelectGridProxyByKey(e, !1)
     }
     ClearSelect()
     {
-        this.KUv?.DeselectCurrentGridProxy()
+        this.J3v?.DeselectCurrentGridProxy()
     }
 }
 exports.RoverlikeSettleBlessingPanel = RoverlikeSettleBlessingPanel;

@@ -12,13 +12,16 @@ CommonDefine_1 = require("../../Core/Define/CommonDefine");
 VideoResUpdate_1 = require("../../Launcher/DiffPatch/Update/VideoResUpdate");
 CloudGameManagerLauncher_1 = require("../../Launcher/Platform/CloudGameManagerLauncher");
 Platform_1 = require("../../Launcher/Platform/Platform");
+HotFixManager_1 = require("../../Launcher/Ui/HotFix/HotFixManager");
 ResourceUpdateManager_1 = require("../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager");
+LauncherDeviceTierLib_1 = require("../../Launcher/Util/LauncherDeviceTierLib");
 LauncherGameSettingLib_1 = require("../../Launcher/Util/LauncherGameSettingLib");
 EventDefine_1 = require("../Common/Event/EventDefine");
 EventSystem_1 = require("../Common/Event/EventSystem");
 LocalStorage_1 = require("../Common/LocalStorage");
 LocalStorageDefine_1 = require("../Common/LocalStorageDefine");
 GlobalData_1 = require("../GlobalData");
+OpenHarmonySdkController_1 = require("../KuroSdk/OpenHarmonySdkController");
 CloudGameManager_1 = require("../Manager/CloudGameManager");
 ConfigManager_1 = require("../Manager/ConfigManager");
 ModelManager_1 = require("../Manager/ModelManager");
@@ -77,10 +80,55 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     {
         return 16 === GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice()
     }
+    static GetMaxQualityLevelByResourceTier()
+    {
+        if (HotFixManager_1.HotFixManager.IsTierEnabled())
+        {
+            var e = HotFixManager_1.HotFixManager.LocalResourceQualityTier;
+            if (Info_1.Info.IsPcPlatform()) switch (e)
+            {
+                case LauncherDeviceTierLib_1.ETier.SD:
+                    return 2;
+                case LauncherDeviceTierLib_1.ETier.HD:
+                    return 3;
+                case LauncherDeviceTierLib_1.ETier.UHD:
+                    return 5;
+                default:
+                    return
+            }
+            if (Info_1.Info.IsMobilePlatform()) switch (e)
+            {
+                case LauncherDeviceTierLib_1.ETier.SD:
+                    return 2;
+                case LauncherDeviceTierLib_1.ETier.HD:
+                    return 4;
+                default:
+                    return
+            }
+        }
+    }
+    static GetMaxImageDetailByResourceTier()
+    {
+        if (HotFixManager_1.HotFixManager.IsTierEnabled())
+        {
+            var e = HotFixManager_1.HotFixManager.LocalResourceQualityTier;
+            if (Info_1.Info.IsPcPlatform()) switch (e)
+            {
+                case LauncherDeviceTierLib_1.ETier.SD:
+                    return 1;
+                case LauncherDeviceTierLib_1.ETier.HD:
+                    return 2;
+                default:
+                    LauncherDeviceTierLib_1.ETier.UHD;
+                    return
+            }
+            return Info_1.Info.IsMobilePlatform() ? e !== LauncherDeviceTierLib_1.ETier.SD ? void LauncherDeviceTierLib_1.ETier.HD : 1 : void 0
+        }
+    }
     static udc(e)
     {
         e = e.Device;
-        return "isBelowVeryHigh" === e ? [!(this.IsShowVeryHighOption() || this.IsShowPcHighestOption()), "isBelowVeryHigh"] : "isShowVeryHigh" === e ? [this.IsShowVeryHighOption(), "isShowVeryHigh"] : "isShowHighest" === e ? [this.IsShowPcHighestOption(), "isShowHighest"] : "isNotAndroidVeryHigh" === e ? [!(Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice()), "isNotAndroidVeryHigh"] : "isAndroidVeryHigh" === e ? [Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice(), "isAndroidVeryHigh"] : "isLowMemory" === e ? [UE.KuroStaticLibrary.IsLowMemoryDevice(), "isLowMemory"] : "isNotLowMemory" === e ? [!UE.KuroStaticLibrary.IsLowMemoryDevice(), "isNotLowMemory"] : "isNot120Frame" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "isNot120Frame"] : "is120Frame" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "is120Frame"] : "isCloudGame" === e ? [Platform_1.Platform.IsCloudGame(), "isCloudGame"] : "isNotCloudGame" === e ? [!Platform_1.Platform.IsCloudGame(), "isNotCloudGame"] : "isNotColudGameNotOpenHarmony" === e ? [!Platform_1.Platform.IsCloudGame() && !Platform_1.Platform.IsOpenHarmonyPlatform(), "isNotColudGameAndOpenHarmony"] : "isOpenHarmony" === e ? [Platform_1.Platform.IsOpenHarmonyPlatform(), "isOpenHarmony"] : "isNotOpenHarmony" === e ? [!Platform_1.Platform.IsOpenHarmonyPlatform(), "isNotOpenHarmony"] : "isAutoAdjustImageQuality" === e ? [Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsAndroidPlatform() || Platform_1.Platform.IsOpenHarmonyPlatform(), "isAutoAdjustImageQuality"] : "isMac" === e ? [Info_1.Info.IsMacPlatform(), "isMac"] : "isNotMac" === e ? [!Info_1.Info.IsMacPlatform(), "isNotMac"] : "isNotMobile" === e ? [!Info_1.Info.IsMobilePlatform(), "isNotMobile"] : "isMetalSupport" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice(), "isMetalSupport"] : "isRedMagicLow" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicLow(), "isRedMagicLow"] : "isRedMagicHigh" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicHigh(), "isRedMagicHigh"] : "isNotRedMagic" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagic(), "isNotRedMagic"] : "isNotGrayscale" === e ? [ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit(), "isNotGrayscale"] : "isNotClearPack" === e ? [VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit(), "isNotClearPack"] : "is50Series" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "is50Series"] : "isNot50Series" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "isNot50Series"] : "isWindows" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame(), "isWindows"] : "isNotWindows" === e ? [!Info_1.Info.IsWindowsPlatform() || Platform_1.Platform.IsCloudGame(), "isNotWindows"] : "WindowsAndMobile" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame() || Info_1.Info.IsMobilePlatform(), "WindowsAndMobile"] : "isEnergySavingFrameGen" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported(), "isEnergySavingFrameGen"] : "isNotEnergySavingFrameGen" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported(), "isNotEnergySavingFrameGen"] : "isNotIOS" === e ? [!Info_1.Info.IsIosPlatform(), "isNotIOS"] : [!0, "DEFAULT"]
+        return "isBelowVeryHigh" === e ? [!(this.IsShowVeryHighOption() || this.IsShowPcHighestOption()), "isBelowVeryHigh"] : "isShowVeryHigh" === e ? [this.IsShowVeryHighOption(), "isShowVeryHigh"] : "isShowHighest" === e ? [this.IsShowPcHighestOption(), "isShowHighest"] : "isNotAndroidVeryHigh" === e ? [!(Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice()), "isNotAndroidVeryHigh"] : "isAndroidVeryHigh" === e ? [Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice(), "isAndroidVeryHigh"] : "isLowMemory" === e ? [UE.KuroStaticLibrary.IsLowMemoryDevice(), "isLowMemory"] : "isNotLowMemory" === e ? [!UE.KuroStaticLibrary.IsLowMemoryDevice(), "isNotLowMemory"] : "isNot120Frame" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "isNot120Frame"] : "is120Frame" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "is120Frame"] : "isCloudGame" === e ? [Platform_1.Platform.IsCloudGame(), "isCloudGame"] : "isNotCloudGame" === e ? [!Platform_1.Platform.IsCloudGame(), "isNotCloudGame"] : "isNotColudGameNotOpenHarmony" === e ? [!Platform_1.Platform.IsCloudGame() && !Platform_1.Platform.IsOpenHarmonyPlatform(), "isNotColudGameAndOpenHarmony"] : "isOpenHarmony" === e ? [Platform_1.Platform.IsOpenHarmonyPlatform(), "isOpenHarmony"] : "isNotOpenHarmony" === e ? [!Platform_1.Platform.IsOpenHarmonyPlatform(), "isNotOpenHarmony"] : "isAutoAdjustImageQuality" === e ? [Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsAndroidPlatform() || Platform_1.Platform.IsOpenHarmonyPlatform(), "isAutoAdjustImageQuality"] : "isMac" === e ? [Info_1.Info.IsMacPlatform(), "isMac"] : "isNotMac" === e ? [!Info_1.Info.IsMacPlatform(), "isNotMac"] : "isNotMobile" === e ? [!Info_1.Info.IsMobilePlatform(), "isNotMobile"] : "isMetalSupport" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice(), "isMetalSupport"] : "isRedMagicLow" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicLow(), "isRedMagicLow"] : "isRedMagicHigh" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicHigh(), "isRedMagicHigh"] : "isNotRedMagic" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagic(), "isNotRedMagic"] : "isNotGrayscale" === e ? [ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit(), "isNotGrayscale"] : "isNotClearPack" === e ? [VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit(), "isNotClearPack"] : "is50Series" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "is50Series"] : "isNot50Series" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "isNot50Series"] : "isWindows" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame(), "isWindows"] : "isNotWindows" === e ? [!Info_1.Info.IsWindowsPlatform() || Platform_1.Platform.IsCloudGame(), "isNotWindows"] : "WindowsAndMobile" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame() || Info_1.Info.IsMobilePlatform(), "WindowsAndMobile"] : "isEnergySavingFrameGen" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported(), "isEnergySavingFrameGen"] : "isNotEnergySavingFrameGen" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported(), "isNotEnergySavingFrameGen"] : "isNotIOS" === e ? [!Info_1.Info.IsIosPlatform(), "isNotIOS"] : "isSubPackageHigh" === e ? [HotFixManager_1.HotFixManager.IsTierEnabled() && HotFixManager_1.HotFixManager.IsMobileHighEndDevice(), "isSubPackageHigh"] : "HarmonyOSSuperResolution" === e ? [OpenHarmonySdkController_1.OpenHarmonySdkController.CanUse() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMaleoonSuperResolutionSupported(), "HarmonyOSSuperResolution"] : "HarmonyOSRayTracingNormal" === e ? [OpenHarmonySdkController_1.OpenHarmonySdkController.CanUse() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMaleoonRayTracingNormalSupported(), "HarmonyOSRayTracingNormal"] : "HarmonyOSRayTracingSuper" === e ? [OpenHarmonySdkController_1.OpenHarmonySdkController.CanUse() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMaleoonRayTracingSuperSupported(), "HarmonyOSRayTracingSuper"] : [!0, "DEFAULT"]
     }
     static jsc(e)
     {
@@ -88,26 +136,26 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsrDevice();
         n = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsPWSDKDevice();
         a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssSupported();
-        s = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanDevice();
-        r = 0 < GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetD3D12Type();
+        r = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanDevice();
+        s = 0 < GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetD3D12Type();
         o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXess2Supported();
         g = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXeFGSupported();
         _ = UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn();
         S = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3Supported();
         m = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported();
-        f = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3FallbackToFsr();
-        c = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting();
+        c = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3FallbackToFsr();
+        f = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting();
         G = 0 < this.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.RayTracing);
-        D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && c && G;
-        u = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenReflectionsSupported() && c && G;
-        d = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingShadowsSupported() && c && G;
+        u = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && f && G;
+        D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenReflectionsSupported() && f && G;
+        d = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingShadowsSupported() && f && G;
         v = UE.KismetRenderingLibrary.IsSupportedAFME();
         switch (e)
         {
             case GameSettingsDefine_1.EFunction.NVIDIADLSS:
                 return [t, "EFunction.NVIDIADLSS"];
             case GameSettingsDefine_1.EFunction.NVIDIADLSSFG:
-                return [a && r, "EFunction.NVIDIADLSSFG"];
+                return [a && s, "EFunction.NVIDIADLSSFG"];
             case GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY:
                 return [t, "EFunction.NVIDIADLSSQUALITY"];
             case GameSettingsDefine_1.EFunction.NVIDIADLSSSHARPNESS:
@@ -115,7 +163,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
             case GameSettingsDefine_1.EFunction.NVIDIAREFLEX:
                 return [t, "EFunction.NVIDIAREFLEX"];
             case GameSettingsDefine_1.EFunction.FSR:
-                return [i || f, "EFunction.FSR"];
+                return [i || c, "EFunction.FSR"];
             case GameSettingsDefine_1.EFunction.IRX:
                 return [n, "EFunction.IRX"];
             case GameSettingsDefine_1.EFunction.METALFX:
@@ -131,27 +179,27 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
                 return [o && g, "EFunction.XESS2_FG"];
             case GameSettingsDefine_1.EFunction.FSR3:
             case GameSettingsDefine_1.EFunction.FSR3_QUALITY:
-                return [S && r && _, "EFunction.FSR3"];
+                return [S && s && _, "EFunction.FSR3"];
             case GameSettingsDefine_1.EFunction.FSR3_FG:
-                return [m && r && _, "EFunction.FSR3_FG"];
+                return [m && s && _, "EFunction.FSR3_FG"];
             case GameSettingsDefine_1.EFunction.SCENEAO:
-                return [!Info_1.Info.IsMobilePlatform() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsIOSPlatformAOValid() || Info_1.Info.IsOpenHarmonyPlatform(), "EFunction.SCENEAO"];
+                return [!Info_1.Info.IsMobilePlatform() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsIOSPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsOpenHarmonyPlatformAOValid(), "EFunction.SCENEAO"];
             case GameSettingsDefine_1.EFunction.VOLUMEFOG:
                 return [!Info_1.Info.IsMacPlatform(), "EFunction.VOLUMEFOG"];
             case GameSettingsDefine_1.EFunction.DOLBYATOMS:
                 return [UE.KuroAudioStatics.IsDolbyAtmosGameSupported(), "EFunction.DOLBYATOMS"];
             case GameSettingsDefine_1.EFunction.RayTracing:
-                return [c, "EFunction.RayTracing"];
+                return [f, "EFunction.RayTracing"];
             case GameSettingsDefine_1.EFunction.RayTracedGI:
-                return [D, "EFunction.RayTracedGI"];
+                return [u, "EFunction.RayTracedGI"];
             case GameSettingsDefine_1.EFunction.RayTracedReflection:
-                return [u, "EFunction.RayTracedReflection"];
+                return [D, "EFunction.RayTracedReflection"];
             case GameSettingsDefine_1.EFunction.RayTracedShadow:
                 return [d, "EFunction.RayTracedShadow"];
             case GameSettingsDefine_1.EFunction.AdrenoFME:
                 return [v, "EFunction.AdrenoFME"];
             case GameSettingsDefine_1.EFunction.Vulkan:
-                return [s, "EFunction.Vulkan"];
+                return [r, "EFunction.Vulkan"];
             default:
                 return [!0, "DEFAULT"]
         }
@@ -193,8 +241,8 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY)?.CacheValue(e.QualityType, t);
         for (var [i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(e))
         {
-            var a, s, r;
-            i !== GameSettingsDefine_1.EFunction.RayTracing && (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION ? Info_1.Info.IsWindowsPlatform() && (a = GameSettingsDefine_1.EFunction.SUPERRESOLUTION; s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION; r = n, [a, s, r] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, s, r); this.$sc.get(a)?.CacheValue(1, t); this.$sc.get(s)?.CacheValue(r, t)) : this.$sc.get(i)?.CacheValue(n, t))
+            var a, r, s;
+            i !== GameSettingsDefine_1.EFunction.RayTracing && (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION ? Info_1.Info.IsWindowsPlatform() && (a = GameSettingsDefine_1.EFunction.SUPERRESOLUTION; r = GameSettingsDefine_1.EFunction.SUPERRESOLUTION; s = n, [a, r, s] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, r, s); this.$sc.get(a)?.CacheValue(1, t); this.$sc.get(r)?.CacheValue(s, t)) : this.$sc.get(i)?.CacheValue(n, t))
         }
     }
     static Wsc(e)
@@ -221,7 +269,21 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         this.Nfg();
         this.WSC();
         this.TfC();
+        this.KTS();
+        this.VuM();
         this.CacheOverrideForRecommendImageQualityRelated()
+    }
+    static KTS()
+    {
+        var e;
+        t = this.GetMaxQualityLevelByResourceTier();
+        void 0 === t || void 0 === (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ImageQuality)) || e <= t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 5, "[画质预设刷新] 画质超过资源档位上限，夹降", ["cachedQuality", e], ["cap", t]), void 0 === (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 5, "[画质预设刷新] 档位上限画质对应的渲染Feature不存在", ["cap", t]) : this.Hsc(e, 3))
+    }
+    static VuM()
+    {
+        var e, t;
+        i = this.GetMaxImageDetailByResourceTier();
+        void 0 === i || void 0 === (e = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEDETAIL)) || void 0 === (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ImageDetail)) || t <= i || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 5, "[画面细节] 超过资源档位上限，夹降", ["cached", t], ["cap", i]), e.CacheValue(i, 3))
     }
     static Xsc()
     {
@@ -525,7 +587,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         var i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
         return "function" == typeof i ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "getter不必【Force Save】LocalStorage", ["functionId", e]), !1) : (LocalStorage_1.LocalStorage.SetGlobal(i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Force Save】成功", ["functionId", e], ["value", t]), !0)
     }
-    static u0y(e)
+    static GiS(e)
     {
         let t = GameSettingsDefine_1.EFunction.TEXTLANGUAGE;
         if (e === GameSettingsDefine_1.EFunction.TEXTLANGUAGE) t = GameSettingsDefine_1.EFunction.VOICELANGUAGE;
@@ -537,7 +599,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     {
         var n = 1 === i && !this.IsGameSettingsAppliedOnOpenLoading;
         a = (n && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", ["functionId", e], ["value", t]); this.OverrideLoginCacheValue(e, t)); this.uac(e, t, i));
-        a ? (this.dac(e, t), n && this.u0y(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, e), GameSettingsDefine_1.function2GameSettings[e].HandleDoneCallback?.(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Handle】成功", ["functionId", e], ["value", t], ["reason", i])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "【HandleValueChange】设置项应用失败", ["functionId", e])
+        a ? (this.dac(e, t), n && this.GiS(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, e), GameSettingsDefine_1.function2GameSettings[e].HandleDoneCallback?.(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Handle】成功", ["functionId", e], ["value", t], ["reason", i])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "【HandleValueChange】设置项应用失败", ["functionId", e])
     }
     static ReApply(e; t = 0; i = !0)
     {
@@ -569,19 +631,19 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
                 {
                     if (Info_1.Info.IsWindowsPlatform())
                     {
-                        var s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION;
-                        r = GameSettingsDefine_1.EFunction.SUPERRESOLUTION;
+                        var r = GameSettingsDefine_1.EFunction.SUPERRESOLUTION;
+                        s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION;
                         o = n;
-                        g = ([s, r, o] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(s, r, o), t(s) ?? 0);
-                        if (0 === g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", s]), !1;
-                        g = t(r) ?? 0;
-                        if (o !== g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", s], ["qualityId", r], ["target value", o], ["current value", g]), !1
+                        g = ([r, s, o] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(r, s, o), t(r) ?? 0);
+                        if (0 === g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", r]), !1;
+                        g = t(s) ?? 0;
+                        if (o !== g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", r], ["qualityId", s], ["target value", o], ["current value", g]), !1
                     }
                 }
         else
         {
-            s = t(i);
-            if (void 0 !== s && n !== s) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
+            r = t(i);
+            if (void 0 !== r && n !== r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
         }
         return !0
     }

@@ -39,9 +39,9 @@ class TsAnimNotifyStateFoleyAudioEvent extends TsAnimNotifyStateBase_1.default
         this.InitVariables || (this.InitVariables = !0; this.HandleMap = new Map);
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        if ((t.GetEntityNoBlueprint()?.GetComponent(222))?.HasTag(1654452863)) return !1;
+        if ((t.GetEntityNoBlueprint()?.GetComponent(225))?.HasTag(1654452863)) return !1;
         var i = t.CharacterActorComponent;
-        t = t.GetEntityNoBlueprint()?.GetComponent(206);
+        t = t.GetEntityNoBlueprint()?.GetComponent(209);
         if (!i || !t) return !1;
         t.ChangeFoleyVariant(this.Variant);
         var r = t?.GetAkComponent();

@@ -25,7 +25,7 @@ class UidView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIText]]
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem]]
     }
     OnAddEventListener()
     {
@@ -38,7 +38,13 @@ class UidView extends UiViewBase_1.UiViewBase
     OnStart()
     {
         let e = "";
-        FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() && (e = " " + ConfigManager_1.ConfigManager.TextConfig.GetTextById("BetaVersionTip")), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "FriendMyUid", "" + ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() + e)
+        FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() && (e = " " + ConfigManager_1.ConfigManager.TextConfig.GetTextById("BetaVersionTip")), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "FriendMyUid", "" + ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() + e);
+        this.ALy()
+    }
+    ALy()
+    {
+        var e = ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance();
+        this.GetItem(1)?.SetUIActive(e)
     }
 }
 exports.UidView = UidView;

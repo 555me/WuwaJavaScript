@@ -22,32 +22,34 @@ UiLayer_1 = require("../../Ui/UiLayer");
 EffectUtil_1 = require("../../Utils/EffectUtil");
 RoleUtils_1 = require("../RoleUi/RoleUtils");
 WorldMapUtil_1 = require("../WorldMap/WorldMapUtil");
+UiModelDefine_1 = require("./Define/UiModelDefine");
+UiEffectAnsContext_1 = require("./UiModelComponent/Common/UiModelAns/UiAnimNotifyStateContext/UiEffectAnsContext");
 class UiModelUtil
 {
     static PlayEffectOnRootByPath(e, t)
     {
-        var a = e.CheckGetComponent(4);
+        var r = e.CheckGetComponent(4);
         e = e.CheckGetComponent(1)?.MainMeshComponent;
-        e ? a?.PlayEffectOnRoot(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "MainMeshComponent为空")
+        e ? r?.PlayEffectOnRoot(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "MainMeshComponent为空")
     }
     static PlayEffectOnRoot(e, t)
     {
         t = EffectUtil_1.EffectUtil.GetEffectPath(t);
         this.PlayEffectOnRootByPath(e, t)
     }
-    static PlayEffectOnRootWithCallback(e, t, a)
+    static PlayEffectOnRootWithCallback(e, t, r)
     {
-        var r = e.CheckGetComponent(4);
+        var a = e.CheckGetComponent(4);
         e = e.CheckGetComponent(1);
         t = EffectUtil_1.EffectUtil.GetEffectPath(t);
         e = e?.MainMeshComponent;
-        e ? r && (r = r.PlayEffectByPath(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0, !1, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVectorDouble, !0), EffectSystem_1.EffectSystem.AddFinishCallback(r, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "MainMeshComponent为空")
+        e ? a && (a = a.PlayEffectByPath(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0, !1, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVectorDouble, !0), EffectSystem_1.EffectSystem.AddFinishCallback(a, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "MainMeshComponent为空")
     }
     static PlayEffectAtRootComponentByPath(e, t)
     {
-        var a = e.CheckGetComponent(4);
+        var r = e.CheckGetComponent(4);
         e = e.CheckGetComponent(1)?.Actor?.RootComponent;
-        e ? a?.PlayEffectOnRoot(t, e, FNameUtil_1.FNameUtil.EMPTY, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "Actor为空")
+        e ? r?.PlayEffectOnRoot(t, e, FNameUtil_1.FNameUtil.EMPTY, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "Actor为空")
     }
     static PlayEffectAtRootComponent(e, t)
     {
@@ -78,8 +80,8 @@ class UiModelUtil
     {
         var e = e.D_K2_GetActorLocation().op_Addition(t.ToUeVector());
         t = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler();
-        a = (0, puerts_1.$ref)(void 0);
-        e = (UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, e, a, !0), t.ConvertPositionFromViewportToLGUICanvas((0, puerts_1.$unref)(a)));
+        r = (0, puerts_1.$ref)(void 0);
+        e = (UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, e, r, !0), t.ConvertPositionFromViewportToLGUICanvas((0, puerts_1.$unref)(r)));
         t = WorldMapUtil_1.WorldMapUtil.GetViewportSizeByPool();
         return t.Set(e.X - t.X / 2, e.Y - t.Y / 2), t.ToUeVector2D()
     }
@@ -91,27 +93,27 @@ class UiModelUtil
     {
         e.Model.CheckGetComponent(34)?.ReplaceSelectMaterial(t)
     }
-    static DangoFadeIn(e; t = "RoleFadeInCurve", a)
+    static DangoFadeIn(e; t = "RoleFadeInCurve", r)
     {
         var e = e.Model.CheckGetComponent(8);
-        r = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeInDuration");
-        e?.Fade(1, 0, r, t, a)
+        a = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeInDuration");
+        e?.Fade(1, 0, a, t, r)
     }
-    static DangoFadeOut(e; t = "RoleFadeOutCurve", a)
+    static DangoFadeOut(e; t = "RoleFadeOutCurve", r)
     {
         var e = e.Model.CheckGetComponent(8);
-        r = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeOutDuration");
-        e?.Fade(0, 1, r, t, a)
+        a = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeOutDuration");
+        e?.Fade(0, 1, a, t, r)
     }
-    static ModelFadeIn(e; t = "RoleFadeInCurve", a)
+    static ModelFadeIn(e; t = "RoleFadeInCurve", r)
     {
-        var r;
-        e && (e = e.CheckGetComponent(8); r = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeInDuration"), e?.Fade(1, 0, r, t, a))
+        var a;
+        e && (e = e.CheckGetComponent(8); a = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeInDuration"), e?.Fade(1, 0, a, t, r))
     }
-    static ModelFadeOut(e; t = "RoleFadeOutCurve", a)
+    static ModelFadeOut(e; t = "RoleFadeOutCurve", r)
     {
-        var r;
-        e && (e = e.CheckGetComponent(8); r = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeOutDuration"), e?.Fade(0, 1, r, t, a))
+        var a;
+        e && (e = e.CheckGetComponent(8); a = CommonParamById_1.configCommonParamById.GetIntConfig("RoleFadeOutDuration"), e?.Fade(0, 1, a, t, r))
     }
     static SetDitherEffect(e, t)
     {
@@ -126,52 +128,52 @@ class UiModelUtil
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleMorphConfigList(e, t);
         if (e && 0 !== e.length)
         {
-            var a, r;
-            o = new Map;
-            for (const i of e) 0 !== i.Morph && 0 !== i.UiMeshId && (a = {
-                MainMeshPath: (a = ModelUtil_1.ModelUtil.GetModelConfig(i.UiMeshId)).网格体.ToAssetPathName(),
-                AnimPath: i.UiScenePerformanceABP,
-                ChildMeshPathList: this.l51(i.UiMeshId),
-                DecorationMeshConfigArray: a.UiModelDecorationArray,
-                RoleBody: i.RoleBody
-            }, o.set(i.Morph, a));
-            return 0 < o.size && (e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && (t = e.GetUiMeshId(); t = {
-                MainMeshPath: (r = ModelUtil_1.ModelUtil.GetModelConfig(t)).网格体.ToAssetPathName(),
+            var r, a;
+            i = new Map;
+            for (const o of e) 0 !== o.Morph && 0 !== o.UiMeshId && (r = {
+                MainMeshPath: (r = ModelUtil_1.ModelUtil.GetModelConfig(o.UiMeshId)).网格体.ToAssetPathName(),
+                AnimPath: o.UiScenePerformanceABP,
+                ChildMeshPathList: this.l51(o.UiMeshId),
+                DecorationMeshConfigArray: r.UiModelDecorationArray,
+                RoleBody: o.RoleBody
+            }, i.set(o.Morph, r));
+            return 0 < i.size && (e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && (t = e.GetUiMeshId(); t = {
+                MainMeshPath: (a = ModelUtil_1.ModelUtil.GetModelConfig(t)).网格体.ToAssetPathName(),
                 AnimPath: e.GetRoleSkinConfig().UiScenePerformanceABP,
                 ChildMeshPathList: this.l51(t),
                 RoleBody: e.GetRoleSkinConfig().RoleBody,
-                DecorationMeshConfigArray: r.UiModelDecorationArray
-            }, o.set(0, t)), o
+                DecorationMeshConfigArray: a.UiModelDecorationArray
+            }, i.set(0, t)), i
         }
     }
     static l51(e)
     {
-        var t = ModelUtil_1.ModelUtil.GetModelConfig(e).子网格体;
+        var t = ModelUtil_1.ModelUtil.GetModelConfig(e).UI用子网格体;
         if (t)
         {
-            var a = t.Num();
-            if (0 < a)
+            var r = t.Num();
+            if (0 < r)
             {
-                var r = new Array(a);
-                for (let e = 0; e < a; e++) r[e] = t.Get(e).ToAssetPathName();
-                return r
+                var a = new Array(r);
+                for (let e = 0; e < r; e++) a[e] = t.Get(e).SkeletalMesh.ToAssetPathName();
+                return a
             }
         }
     }
     static CheckPathListAndAdd(e, t)
     {
         if (t && 0 < t.length)
-            for (const a of t) StringUtils_1.StringUtils.IsEmpty(a) || e.push(a)
+            for (const r of t) StringUtils_1.StringUtils.IsEmpty(r) || e.push(r)
     }
-    static PlayRoleMontage(e, t; a = !1; r = !1; o = !1)
+    static PlayRoleMontage(e, t; r = !1; a = !1; i = !1)
     {
-        e.CheckGetComponent(18)?.SetState(t, a, r, o)
+        e.CheckGetComponent(18)?.SetState(t, r, a, i)
     }
-    static GetSelfAndOwnerComponents(e, t; a = !1)
+    static GetSelfAndOwnerComponents(e, t; r = !1)
     {
-        var r = [];
-        o = UiModelUtil.GetUiModelComponent(e, t);
-        return o && r.push(o), a && (o = e.GetAttachRootParentActor())?.IsValid() && (a = UiModelUtil.GetUiModelComponent(o, t)) && r.push(a), r
+        var a = [];
+        i = UiModelUtil.GetUiModelComponent(e, t);
+        return i && a.push(i), r && (i = e.GetAttachRootParentActor())?.IsValid() && (r = UiModelUtil.GetUiModelComponent(i, t)) && a.push(r), a
     }
     static GetUiModelComponent(e, t)
     {
@@ -187,29 +189,37 @@ class UiModelUtil
     }
     static BuildOrnamentModelContext(e, t)
     {
-        var a = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t);
+        var r = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t);
         return {
             ModelId: RoleUtils_1.RoleUtils.GetSkinOrnamentModelId(e, t),
-            HideInUi: a.HideInUi,
-            OrnamentUiBuff: [...a.OrnamentUiBuff]
+            HideInUi: r.HideInUi,
+            OrnamentUiBuff: [...r.OrnamentUiBuff],
+            EquipTags: [...r.UiModelEquipTags]
         }
     }
     static GetSkinWearingOrnamentContexts(e, t)
     {
         e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleSkinAllWearingOrnaments(e, t);
         if (0 === e.length) return [];
-        var a = [];
-        for (const r of e) a.push(UiModelUtil.BuildOrnamentModelContext(t, r));
-        return a
+        var r = [];
+        for (const a of e) r.push(UiModelUtil.BuildOrnamentModelContext(t, a));
+        return r
     }
-    static RefreshRoleOrnaments(e, t; a = !1)
+    static RefreshRoleOrnaments(e, t; r = !1)
     {
-        e.CheckGetComponent(24)?.RefreshModels(t, a)
+        e.CheckGetComponent(24)?.RefreshModels(t, r)
     }
-    static LoadRoleModelWithOrnaments(e, t, a, r; o = !1, i)
+    static LoadRoleModelWithOrnaments(e, t, r, a; i = !1, o)
     {
         var n = e.CheckGetComponent(24);
-        r && n?.SetPendingContexts(r), e.CheckGetComponent(15)?.LoadModelByRoleDataId(t, a, o, i), n?.HasPendingContexts() && n.RefreshModels(n.ConsumePendingContexts())
+        a && n?.SetPendingContexts(a), e.CheckGetComponent(15)?.LoadModelByRoleDataId(t, r, i, o), n?.HasPendingContexts() && n.RefreshModels(n.ConsumePendingContexts())
+    }
+    static NeedPreHideAnsEffectOnEnd(e)
+    {
+        if (e instanceof UiEffectAnsContext_1.UiEffectAnsContext)
+            for (const t of UiModelDefine_1.preHideOnAnsEndEffects)
+                if (e.EffectPath.includes(t)) return !0;
+        return !1
     }
 }
 exports.UiModelUtil = UiModelUtil;

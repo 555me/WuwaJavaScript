@@ -21,12 +21,12 @@ class TowerDefenseInputController
     static BMd()
     {
         var r = TDPlayerController_1.TowerDefensePlayerController.GetPossessedPlayerEntity();
-        if (r) return InputController_1.InputController.GetInputLayer(r.Id, 8)
+        if (r) return InputController_1.InputController.GetInputLayer(r.Id, 9)
     }
     static AddInputLayer()
     {
         var r, t;
-        return this.BMd() && this.RemoveInputLayer(), (r = InputController_1.InputController.CreateInputLayer(8)) ? ((t = TDPlayerController_1.TowerDefensePlayerController.GetPossessedPlayerEntity()) ? InputController_1.InputController.AddInputLayer(t.Id, r) : KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层加入异常,无法绑定实体"), !0) : (KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层加入异常"), !1)
+        return this.BMd() && this.RemoveInputLayer(), (r = InputController_1.InputController.CreateInputLayer(9)) ? ((t = TDPlayerController_1.TowerDefensePlayerController.GetPossessedPlayerEntity()) ? InputController_1.InputController.AddInputLayer(t.Id, r) : KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层加入异常,无法绑定实体"), !0) : (KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防输入层加入异常"), !1)
     }
     static RemoveInputLayer()
     {

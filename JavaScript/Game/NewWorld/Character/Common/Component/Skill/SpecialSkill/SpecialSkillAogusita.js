@@ -53,7 +53,7 @@ class SpecialSkillAogusita extends SpecialSkillBase_1.SpecialSkillBase
         t = this.SpecialSkillComponent.Entity;
         this.Hte = t.GetComponent(3);
         this.cBe = t.GetComponent(44);
-        this.Hte?.IsRoleAndCtrlByMe && (this.Nce = t.GetComponent(70); e = t.GetComponent(222); this.SMd = e?.ListenForTagAddOrRemove(1519720150; this.IMd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonQteStart; this.qsm), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze)), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.tTu)
+        this.Hte?.IsRoleAndCtrlByMe && (this.Nce = t.GetComponent(70); e = t.GetComponent(225); this.SMd = e?.ListenForTagAddOrRemove(1519720150; this.IMd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonQteStart; this.qsm), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze)), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.tTu)
     }
     OnEnd()
     {

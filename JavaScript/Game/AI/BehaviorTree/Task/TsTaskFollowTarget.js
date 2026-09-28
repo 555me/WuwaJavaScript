@@ -117,7 +117,7 @@ class TsTaskFollowTarget extends TsTaskAbortImmediatelyBase_1.default
     ReceiveTickAI(t, i, s)
     {
         var e = t.AiController;
-        e ? (this.DelayDie(t), (e = e.CharActorComp).Entity.CheckGetComponent(222).HasTag(-1371021686) ? (e.SetInputDirect(Vector_1.Vector.ZeroVector); this.OnClear()) : (this.GetPath(t, i); this.FoundPath && (Time_1.Time.WorldTime > this.NavigationEndTime ? this.Finish(!1) : ((t = Vector_1.Vector.Create(this.NavigationPath[this.CurrentNavigationIndex])).Subtraction(e.ActorLocationProxy, t); t.Z = 0, (i = t.Size()) < (e.Owner.GetMovementComponent()?.Velocity.Size() ?? 0) / ((this.TsSpeed ?? 1) * MathUtils_1.MathUtils.DegToRad) + NAVIGATION_COMPLETE_DISTANCE && (this.CurrentNavigationIndex++; this.CurrentNavigationIndex === this.NavigationPath.length) ? this.Finish(!0) : (t.DivisionEqual(i); e.SetInputDirect(t, !0), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(e, t; this.TsSpeed)))))) : this.FinishExecute(!1)
+        e ? (this.DelayDie(t), (e = e.CharActorComp).Entity.CheckGetComponent(225).HasTag(-1371021686) ? (e.SetInputDirect(Vector_1.Vector.ZeroVector); this.OnClear()) : (this.GetPath(t, i); this.FoundPath && (Time_1.Time.WorldTime > this.NavigationEndTime ? this.Finish(!1) : ((t = Vector_1.Vector.Create(this.NavigationPath[this.CurrentNavigationIndex])).Subtraction(e.ActorLocationProxy, t); t.Z = 0, (i = t.Size()) < (e.Owner.GetMovementComponent()?.Velocity.Size() ?? 0) / ((this.TsSpeed ?? 1) * MathUtils_1.MathUtils.DegToRad) + NAVIGATION_COMPLETE_DISTANCE && (this.CurrentNavigationIndex++; this.CurrentNavigationIndex === this.NavigationPath.length) ? this.Finish(!0) : (t.DivisionEqual(i); e.SetInputDirect(t, !0), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(e, t; this.TsSpeed)))))) : this.FinishExecute(!1)
     }
     GetPath(t, i)
     {
@@ -132,14 +132,14 @@ class TsTaskFollowTarget extends TsTaskAbortImmediatelyBase_1.default
                 this.Source = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(h);
                 var h = Vector_1.Vector.Create();
                 r = (this.Source.ActorForwardProxy.RotateAngleAxis(this.TsAngle, Vector_1.Vector.UpVectorProxy, h), h.Normalize(MathUtils_1.MathUtils.KindaSmallNumber), h.Multiply(this.TsLength, h), h.Addition(this.Source.ActorLocationProxy, h); this.TsIsShowCube && this.DrawCube(new UE.TransformDouble(h.ToUeVector()), 5, 156), Vector_1.Vector.DistSquared(h, e.ActorLocationProxy));
-                if (this.TsIsShowCube && this.DrawCube(new UE.TransformDouble(e.ActorLocation), 5, 0), r > this.TsNavigationRadius * this.TsNavigationRadius || e.Entity.CheckGetComponent(222).HasTag(498191540))
+                if (this.TsIsShowCube && this.DrawCube(new UE.TransformDouble(e.ActorLocation), 5, 0), r > this.TsNavigationRadius * this.TsNavigationRadius || e.Entity.CheckGetComponent(225).HasTag(498191540))
                 {
-                    if (this.NavigationPath || (this.NavigationPath = new Array); this.NavigationPath.length = 0, r <= this.TsRadius * this.TsRadius) return ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(s.CharAiDesignComp.Entity.Id, "FollowIsCanInput", !0), e.Entity.CheckGetComponent(190).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), void this.OnClear();
+                    if (this.NavigationPath || (this.NavigationPath = new Array); this.NavigationPath.length = 0, r <= this.TsRadius * this.TsRadius) return ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(s.CharAiDesignComp.Entity.Id, "FollowIsCanInput", !0), e.Entity.CheckGetComponent(193).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), void this.OnClear();
                     this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t, e.ActorLocation, h.ToUeVector(); this.NavigationPath), 0 < this.NavigationPath.length && ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s.CharAiDesignComp.Entity.Id; this.TsFollowPointName; this.NavigationPath[this.NavigationPath.length - 1].X; this.NavigationPath[this.NavigationPath.length - 1].Y; this.NavigationPath[this.NavigationPath.length - 1].Z);
                     this.CurrentNavigationIndex = 1;
-                    this.NavigationEndTime = Time_1.Time.WorldTime + this.TsMaxNavigationMillisecond, e.Entity.CheckGetComponent(190).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(s.CharAiDesignComp.Entity.Id, "FollowIsCanInput", !1)
+                    this.NavigationEndTime = Time_1.Time.WorldTime + this.TsMaxNavigationMillisecond, e.Entity.CheckGetComponent(193).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(s.CharAiDesignComp.Entity.Id, "FollowIsCanInput", !1)
                 }
-                r <= this.TsRadius * this.TsRadius && e.Entity.CheckGetComponent(222).HasTag(248240472) && AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(e; this.Source.ActorForwardProxy; this.TsStandSpeed)
+                r <= this.TsRadius * this.TsRadius && e.Entity.CheckGetComponent(225).HasTag(248240472) && AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(e; this.Source.ActorForwardProxy; this.TsStandSpeed)
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 23, "没有召唤Source对象 或者没有setRole", ["Type";
 t.GetClass().GetName()]);
@@ -162,7 +162,7 @@ t.GetClass().GetName()]), !1;
         let e = !1;
         for (const r of this.TsTags)
         {
-            var h = this.Source.Entity.CheckGetComponent(222).HasTag(r?.TagId);
+            var h = this.Source.Entity.CheckGetComponent(225).HasTag(r?.TagId);
             (this.TsIsInTag && h || !this.TsIsInTag && !h) && (this.IsHas || (ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t.AiController.CharAiDesignComp.Entity.Id; this.TsBeginTimeName, Time_1.Time.WorldTime), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(t.AiController.CharAiDesignComp.Entity.Id; this.TsIsHasName, !0); this.IsHas = !0); e = !0)
         }
         return e ? (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(t.AiController.CharAiDesignComp.Entity.Id; this.TsBeginTimeName), (s = Time_1.Time.WorldTime - (s || 0)) >= this.TsWaitTime && (0 !== i && ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClearFollowData, t.AiController.CharAiDesignComp.Entity.Id), !0)) : (ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(t.AiController.CharAiDesignComp.Entity.Id; this.TsIsHasName, !1), !1)

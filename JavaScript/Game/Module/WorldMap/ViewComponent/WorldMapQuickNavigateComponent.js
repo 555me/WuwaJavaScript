@@ -45,17 +45,18 @@ class WorldMapQuickNavigateComponent extends MapComponent_1.MapComponent
     {
         var n = this.Parent.Map;
         a = n.GetMarkItem(t, e);
-        o = a ? a.MapId : ModelManager_1.ModelManager.MapModel.GetMarkMapConfigId(e, t);
-        a = a ? a.MarkItemEntity.GamePlay.Gravity : ModelManager_1.ModelManager.MapModel.GetMarkMapGravity(e, t);
-        e = o !== n.MapId ? o : void 0;
-        t = (a = ModelManager_1.ModelManager.WorldMapModel.GetFinalWorldMapGravity(e ?? n.MapId, a)) !== n.MapGravity ? a : void 0;
-        return void 0 !== t ?
+        o = ModelManager_1.ModelManager.MapModel;
+        r = o.GetDungeonMapConfigId(a ? a.MapId : o.GetMarkMapConfigId(e, t));
+        a = a ? a.MarkItemEntity.GamePlay.Gravity : o.GetMarkMapGravity(e, t);
+        o = r !== n.MapId ? r : void 0;
+        e = (a = ModelManager_1.ModelManager.WorldMapModel.GetFinalWorldMapGravity(o ?? n.MapId, a)) !== n.MapGravity ? a : void 0;
+        return void 0 !== e ?
         {
-            MapId: e ?? n.MapId,
-            Gravity: t
+            MapId: o ?? n.MapId,
+            Gravity: e
         } :
         {
-            MapId: e
+            MapId: o
         }
     }
 }

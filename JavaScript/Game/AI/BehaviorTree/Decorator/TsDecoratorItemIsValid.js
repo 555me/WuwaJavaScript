@@ -36,7 +36,7 @@ e.GetClass().GetName()]), !1;
         e = r.CharActorComp;
         r = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.Entity.Id; this.TsItemBlackboardKey);
         r = EntitySystem_1.EntitySystem.Get(r);
-        return !(!r || r.GetComponent(159)?.IsSearchByOther(e.Entity.Id) || !SceneItemUtility_1.SceneItemUtility.GetBaseItemActor(r) || !r.Active)
+        return !(!r || r.GetComponent(161)?.IsSearchByOther(e.Entity.Id) || !SceneItemUtility_1.SceneItemUtility.GetBaseItemActor(r) || !r.Active)
     }
 }
 exports.default = TsDecoratorItemIsValid;

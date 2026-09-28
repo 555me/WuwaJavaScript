@@ -23,13 +23,13 @@ class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel;
         this.GcC = void 0;
-        this.Wey = !1;
+        this.oIy = !1;
         this.FcC = () =>
         {
             var e;
-            this.Wey || ((e = ModelManager_1.ModelManager.KurotatoModel).BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.Wey = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh().then(e =>
+            this.oIy || ((e = ModelManager_1.ModelManager.KurotatoModel).BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.oIy = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh().then(e =>
             {
-                e || (this.Wey = !1)
+                e || (this.oIy = !1)
             })))
         };
         this.NcC = e =>
@@ -38,12 +38,12 @@ class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase
         };
         this.HcC = () =>
         {
-            this.Wey = !1;
+            this.oIy = !1;
             this.jcC();
             this.$cC();
             this.a_0()
         };
-        this.fSv = (e, t, r) =>
+        this.gLv = (e, t, r) =>
         {
             if (t)
             {
@@ -90,7 +90,7 @@ this.FcC]]
         {
             var e = new KurotatoAttrSelectCard_1.KurotatoAttrSelectCard;
             return e.SetFunctionCb(this.NcC);
-            e.SetAttrPreviewCb(this.fSv), e
+            e.SetAttrPreviewCb(this.gLv), e
         })
     }
     OnStart()
@@ -127,7 +127,7 @@ this.FcC]]
             }
         }), void 0, !0)
     }
-    iey()
+    yMy()
     {
         this.OcC.ClearAttrPreview();
         this.GcC?.RefreshByData([])
@@ -153,10 +153,10 @@ this.FcC]]
         if ("UpgradeRecommend" === e[0])
         {
             var t = Number(e[1]) - 1;
-            if (!(t < 0 || Number.isNaN(t))) return this.pCv(t)?.GetGuideUiItemAndUiItemForShowEx(e)
+            if (!(t < 0 || Number.isNaN(t))) return this.XSv(t)?.GetGuideUiItemAndUiItemForShowEx(e)
         }
     }
-    pCv(e)
+    XSv(e)
     {
         let t = 0;
         for (const r of this.GcC?.GetLayoutItemList() ?? [])
@@ -169,7 +169,7 @@ this.FcC]]
     async VcC(e)
     {
         var t;
-        this.Wey || (this.Wey = !0; t = ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex(), await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardSelect(e) ? ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex() === t && this.iey() : this.Wey = !1)
+        this.oIy || (this.oIy = !0; t = ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex(), await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardSelect(e) ? ModelManager_1.ModelManager.KurotatoModel.GetUpgradeRewardIndex() === t && this.yMy() : this.oIy = !1)
     }
 }
 exports.KurotatoAttrSelectMainView = KurotatoAttrSelectMainView;

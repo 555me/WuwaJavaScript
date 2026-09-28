@@ -21,11 +21,11 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {}
     static MainAnimInstance(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 192)?.MainAnimInstance
+        return EntitySystem_1.EntitySystem.GetComponent(t, 195)?.MainAnimInstance
     }
     static MainAnimInstanceForVehicle(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 253)?.MainAnimInstance
+        return EntitySystem_1.EntitySystem.GetComponent(t, 256)?.MainAnimInstance
     }
     static GetSightDirect(t)
     {
@@ -41,7 +41,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetBattleIdleTime(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 192)?.BattleIdleEndTime
+        return EntitySystem_1.EntitySystem.GetComponent(t, 195)?.BattleIdleEndTime
     }
     static GetDisableBlink(t)
     {
@@ -53,12 +53,12 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static EnterBattleIdle(t)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 192)?.EnterBattleIdle()
+        EntitySystem_1.EntitySystem.GetComponent(t, 195)?.EnterBattleIdle()
     }
     static SetTransformWithModelBuffer(t, e, i)
     {
-        var n = EntitySystem_1.EntitySystem.GetComponent(t, 192);
-        (n = n || EntitySystem_1.EntitySystem.GetComponent(t, 253)) && n.SetTransformWithModelBuffer(e, i)
+        var n = EntitySystem_1.EntitySystem.GetComponent(t, 195);
+        (n = n || EntitySystem_1.EntitySystem.GetComponent(t, 256)) && n.SetTransformWithModelBuffer(e, i)
     }
     static SetSightDirectEnable(t, e)
     {
@@ -87,7 +87,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetRandomStandActionIndex(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 192)?.GetRandomStandActionIndex()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 195)?.GetRandomStandActionIndex()
     }
     static HideWeapon(t, e, i, n; r = !1)
     {
@@ -99,7 +99,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetDegMovementSlope(t)
     {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 192)?.DegMovementSlope
+        return EntitySystem_1.EntitySystem.GetComponent(t, 195)?.DegMovementSlope
     }
     static GetRoleFootStepState(t)
     {
@@ -120,7 +120,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static SetIkMeshOffset(t, e)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 195);
         t && (t.IkMeshOffset = e)
     }
     static GetWeaponBreachLevel(t)
@@ -131,20 +131,20 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static UpdateAnimInfoMeshAnim(t, e)
     {
         var i, n;
-        r = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        r = EntitySystem_1.EntitySystem.GetComponent(t, 195);
         r?.Valid && (e = e; i = r.AnimLogicParamsSetter; n = r.BattleIdleEndTime, i.BattleIdleTime !== n && (i.BattleIdleTime = n; e.BattleIdleTimeRef = n); n = r.DegMovementSlope, i.DegMovementSlope !== n && (i.DegMovementSlope = n; e.DegMovementSlopeRef = n); n = r.GetTsSightDirect(), i.SightDirect.Equals(n) || (i.SightDirect.DeepCopy(n); e.SightDirectRef = n.ToUeVectorOld()); n = r.DisableBlink, i.DisableBlink !== n && (i.DisableBlink = n; e.DisableBlinkRef = n); n = r.IgnoreMontageBlinkCurve, i.IgnoreMontageBlinkCurve !== n && (i.IgnoreMontageBlinkCurve = n; e.IgnoreMontageBlinkCurve = n); r = EntitySystem_1.EntitySystem.GetComponent(t, 80).GetRagRollQuitState(), i.RagQuitState !== r) && (i.RagQuitState = r; e.RagQuitStateRef = r)
     }
     static UpdateAnimInfoMeshAnimRoleNpc(t, e)
     {
         var i, n;
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 195);
         t?.Valid && (e = e; i = t.AnimLogicParamsSetter; n = t.DegMovementSlope, i.DegMovementSlope !== n && (i.DegMovementSlope = n; e.DegMovementSlopeRef = n); n = t.GetTsSightDirect(), i.SightDirect.Equals(n) || (i.SightDirect.DeepCopy(n); e.SightDirectRef = n.ToUeVectorOld()); n = t.DisableBlink, i.DisableBlink !== n && (i.DisableBlink = n; e.DisableBlinkRef = n); n = t.IgnoreMontageBlinkCurve, i.IgnoreMontageBlinkCurve !== n && (i.IgnoreMontageBlinkCurve = n; e.IgnoreMontageBlinkCurve = n); n = t.GetTsLookAt(), i.LookAt.Equals(n) || (i.LookAt.DeepCopy(n); e.LookAtRef = n.ToUeVector2D()), i.EnableBlendSpaceLookAt !== t.EnableBlendSpaceLookAt && (i.EnableBlendSpaceLookAt = t.EnableBlendSpaceLookAt; e.EnableBlendSpaceLookAtRef = t.EnableBlendSpaceLookAt), i.EnableLowerBlend !== t.EnableLowerBlend && (i.EnableLowerBlend = t.EnableLowerBlend; e.StateLowerBlend = t.EnableLowerBlend), i.EnableLeftArmBlend !== t.EnableLeftArmBlend && (i.EnableLeftArmBlend = t.EnableLeftArmBlend; e.StateLeftArmBlend = t.EnableLeftArmBlend), i.EnableRightArmBlend !== t.EnableRightArmBlend && (i.EnableRightArmBlend = t.EnableRightArmBlend; e.StateRightArmBlend = t.EnableRightArmBlend); n = t.DisableHumanIk, i.DisableHumanIk !== n) && (i.DisableHumanIk = n; e.DisableHumanIkRef = n)
     }
     static UpdateAnimInfoHoldingHandsRoleNpc(t, e)
     {
         var i;
-        n = EntitySystem_1.EntitySystem.GetComponent(t, 192);
-        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 334)) && (e = e; n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i; e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i; e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i; e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i; e.IsAcceptingInvitation = i)
+        n = EntitySystem_1.EntitySystem.GetComponent(t, 195);
+        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 337)) && (e = e; n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i); i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i; e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i; e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i; e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i; e.IsAcceptingInvitation = i)
     }
     static UpdateFootstepAudioEvent(t, i, n)
     {
@@ -192,7 +192,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static ChangeTickOverlap(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 129).SetTakeOverTick(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 131).SetTakeOverTick(e)
     }
     static AnimTurnLog(t)
     {
@@ -201,15 +201,15 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static IsNpcTurning(t)
     {
-        return !!EntitySystem_1.EntitySystem.GetComponent(t, 196)?.IsTurning
+        return !!EntitySystem_1.EntitySystem.GetComponent(t, 199)?.IsTurning
     }
     static SetSightSpeedAndRatio(t, e, i)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 192)?.SetSightSpeedAndRatio(e, i)
+        EntitySystem_1.EntitySystem.GetComponent(t, 195)?.SetSightSpeedAndRatio(e, i)
     }
     static UpdateAndGetRotateBonesMap(t, e, i, n)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 195);
         t && t.RotateBonesToTargetMgr && (t.RotateBonesToTargetMgr.Update(e), t.RotateBonesToTargetMgr.GetActivateBones((0, puerts_1.$unref)(i)), t.RotateBonesToTargetMgr.GetTargetOffset((0, puerts_1.$unref)(n)))
     }
     static SetSightDirectLimitAngles(t, e, i, n)
@@ -219,12 +219,12 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static SetRotateBonesToTagertDefault(t, e, i, n)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 195);
         t && t.RotateBonesToTargetMgr && t.RotateBonesToTargetMgr.SetDefaultTarget(e, i, n)
     }
     static SetRotateBonesToTagertWithTime(t, e, i)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 192);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 195);
         t && t.RotateBonesToTargetMgr && t.RotateBonesToTargetMgr.SetBoneToTarget((0, puerts_1.$unref)(e), i)
     }
 }

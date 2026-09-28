@@ -141,7 +141,7 @@ this.qCc]]
             s.SetResult(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
         }), t.FunctionMap.set(2, () =>
         {
-            l ? s.SetResult(!1) : s.SetResult(!0), ModelManager_1.ModelManager.PreDownloadModel.ResumePreDownload()
+            s.SetResult(!l), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)), s.Promise
     }
     QCc()

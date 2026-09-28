@@ -76,7 +76,7 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
             this.yWp();
             this.SWp();
             this.lWp.Init();
-            1 === this.mWp && this.FH0(1);
+            1 === this.mWp && this.ij0(1);
             this.MWp()
         };
         this.EWp = () =>
@@ -88,7 +88,7 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
             this.TWp();
             this.MWp()
         };
-        this.OH0 = () =>
+        this.tj0 = () =>
         {
             this.MWp()
         };
@@ -151,17 +151,17 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
     }
     AddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityRefresh; this.L2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityTaskUpdate; this.EWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityValueChange; this.IWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityRewardTake; this.OH0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyUpdateNotify; this.T2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyChallengeRefresh; this.bWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyChallengeScoreChanged; this.UWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyChallengeRewardStateChanged; this.AWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshActivityRewardPopUp; this.x2t)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityRefresh; this.L2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityTaskUpdate; this.EWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityValueChange; this.IWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyActivityRewardTake; this.tj0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DailyUpdateNotify; this.T2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyChallengeRefresh; this.bWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyChallengeScoreChanged; this.UWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyChallengeRewardStateChanged; this.AWp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshActivityRewardPopUp; this.x2t)
     }
     RemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityRefresh; this.L2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityTaskUpdate; this.EWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityValueChange; this.IWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityRewardTake; this.OH0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyUpdateNotify; this.T2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeeklyChallengeRefresh; this.bWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeeklyChallengeScoreChanged; this.UWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeeklyChallengeRewardStateChanged; this.AWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshActivityRewardPopUp; this.x2t)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityRefresh; this.L2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityTaskUpdate; this.EWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityValueChange; this.IWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyActivityRewardTake; this.tj0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DailyUpdateNotify; this.T2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeeklyChallengeRefresh; this.bWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeeklyChallengeScoreChanged; this.UWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeeklyChallengeRewardStateChanged; this.AWp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshActivityRewardPopUp; this.x2t)
     }
     OnBeforeShow()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, DailyActivityDefine_1.DAILY_ACTIVITY_HELP);
         this.DWp();
-        this.rrv();
+        this.csv();
         this.xWp(!0);
         this.l8e?.PlayLevelSequenceByName("Start"), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "RewardTakeDataCallback", () => (2 === this.mWp ? ModelManager_1.ModelManager.WeeklyChallengeModel : ModelManager_1.ModelManager.DailyActivityModel).GetLastNotTaken())
     }
@@ -179,9 +179,9 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
         this.lWp.OnTickRefresh(e);
         this._Wp.OnTickRefresh(e);
         this.xWp();
-        this.rrv()
+        this.csv()
     }
-    rrv()
+    csv()
     {
         this.GetItem(16)?.SetUIActive(1 === this.mWp && ModelManager_1.ModelManager.DailyActivityModel.IsUnionExpDoubleBonusActive())
     }
@@ -229,14 +229,14 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
     }
     pWp(e)
     {
-        1 === (this.mWp = e) && this.FH0(e);
+        1 === (this.mWp = e) && this.ij0(e);
         e = 1 === e;
         this.GetItem(12)?.SetUIActive(e);
         this.GetItem(13)?.SetUIActive(!e), e ? void 0 !== this.qkt && this.ng0() : (this.GWp(); this.PWp());
         this.xWp(!0);
-        this.rrv()
+        this.csv()
     }
-    FH0(e)
+    ij0(e)
     {
         var i = 1 === e ? ModelManager_1.ModelManager.DailyActivityModel.DayEndTime : ModelManager_1.ModelManager.WeeklyChallengeModel.WeeklyEndTime;
         i <= 0 || (ModelManager_1.ModelManager.DailyActivityModel.GetFirstOpenTabTime(e) ?? 0) !== i && (ModelManager_1.ModelManager.DailyActivityModel.SetFirstOpenTabTime(e, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityMainTabOpened, e))
@@ -365,7 +365,7 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
     {
         this.cWp && (this.dWp = this.FWp(), await this.cWp.RefreshByDataAsync(this.dWp, !1, !0))
     }
-    M40(e)
+    I40(e)
     {
         if (this.uWp)
         {
@@ -389,7 +389,7 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase
                 var a = this.lWp.GetRewardItemByIndex(t);
                 if (a) return [a, a]
             }
-            else if ("ActivityMainTab" === i) return (a = this.M40(t)) ? [a, a] : void 0
+            else if ("ActivityMainTab" === i) return (a = this.I40(t)) ? [a, a] : void 0
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }

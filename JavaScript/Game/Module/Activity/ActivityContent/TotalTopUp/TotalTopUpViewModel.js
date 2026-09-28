@@ -10,9 +10,6 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
-InventoryGiftController_1 = require("../../../Inventory/InventoryGiftController");
-ItemController_1 = require("../../../Item/ItemController");
-RoleController_1 = require("../../../RoleUi/RoleController");
 ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 TotalTopUpDefine_1 = require("./TotalTopUpDefine");
 class TotalTopUpPageViewModel
@@ -21,11 +18,33 @@ class TotalTopUpPageViewModel
     {
         this.ActData = void 0;
         this.RewardViewModels = [];
+        this.nQS = [];
+        this.sQS = new Map;
         this.$Xg = void 0
     }
     get CurrentScore()
     {
         return this.ActData?.ProgressData.CurrentScore ?? 0
+    }
+    get RotationList()
+    {
+        return this.nQS
+    }
+    HasRotation(t)
+    {
+        return this.sQS.has(t)
+    }
+    GetRotation(t)
+    {
+        return this.sQS.get(t)
+    }
+    GetRewardViewModel(e)
+    {
+        return this.RewardViewModels.find(t => t.RewardConfigId === e)
+    }
+    GetRewardScore(t)
+    {
+        return this.ActData?.RewardDataMap.get(t)?.Score ?? 0
     }
     get NextScore()
     {
@@ -33,45 +52,58 @@ class TotalTopUpPageViewModel
     }
     get ProgressPercent()
     {
-        var e = this.CurrentScore;
-        t = this.NextScore;
-        return t <= 0 ? 1 : Math.min(e / t, 1)
+        var t = this.CurrentScore;
+        e = this.NextScore;
+        return e <= 0 ? 1 : Math.min(t / e, 1)
     }
-    InitData(t)
+    InitData(e, i)
     {
         TotalTopUpDefine_1.TotalTopUpUtil.Debug("初始化数据");
         this.RewardViewModels.length = 0;
-        t = (this.ActData = t).RewardDataList;
-        if (t.length <= 1) TotalTopUpDefine_1.TotalTopUpUtil.Debug("数据数量异常");
+        e = (this.ActData = e).RewardDataList;
+        if (e.length <= 1) TotalTopUpDefine_1.TotalTopUpUtil.Debug("数据数量异常");
         else
         {
-            let e = 0;
-            for (const o of t)
+            let t = 0;
+            for (const r of e)
             {
-                TotalTopUpDefine_1.TotalTopUpUtil.Debug("初始化奖励", ["RewardId", o.Id], ["Score", o.Score], ["State", o.State], ["ButtonSlot", o.PreviewButtonRegistry]);
-                var i = new TotalTopUpPageRewardViewModel(o, this, e);
-                i.InitData();
-                this.RewardViewModels.push(i), e++
+                TotalTopUpDefine_1.TotalTopUpUtil.Debug("初始化奖励", ["RewardId", r.Id], ["Score", r.Score], ["State", r.State], ["ButtonSlot", r.PreviewButtonRegistry]);
+                var o = new TotalTopUpPageRewardViewModel(r, this, t);
+                o.InitData();
+                this.RewardViewModels.push(o), t++
             }
+            this.aQS(i)
         }
     }
-    Claim(e)
+    aQS(t)
     {
-        1 === e.State && (0 !== e.ClaimFunction ? this.uBg(e) : (TotalTopUpDefine_1.TotalTopUpUtil.Debug("请求领取奖励", ["RewardId", e.RewardConfigId]), ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestClaim(e.RewardConfigId)))
+        this.nQS.length = 0;
+        this.sQS.clear();
+        var e = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRotationListByActivityId(t);
+        if (TotalTopUpDefine_1.TotalTopUpUtil.Debug("加载轮播配置", ["ActivityId", t], ["HasTotalTopUpConfig", void 0 !== ConfigManager_1.ConfigManager.TotalTopUpConfig], ["RotationListIsUndefined", void 0 === e], ["RotationListLength", e?.length ?? -1]), e && 0 !== e.length)
+        {
+            for (const i of e) this.nQS.push(i);
+            this.sQS.set(i.Id, i);
+            this.nQS.sort((t, e) => e.Sort - t.Sort)
+        }
     }
-    uBg(e)
+    Claim(t)
     {
-        var t;
-        i = e.ClaimFunction;
-        1 === i ? ((t = new TotalTopUpPickRoleViewModel).LoadFromActivityData(this.ActData, e.Index), UiManager_1.UiManager.OpenView("TotalTopUpPickRoleRewardView", t)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("未知的特殊领奖功能", ["Function", i])
+        1 === t.State && (0 !== t.ClaimFunction ? this.uBg(t) : (TotalTopUpDefine_1.TotalTopUpUtil.Debug("请求领取奖励", ["RewardId", t.RewardConfigId]), ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestClaim(t.RewardConfigId)))
     }
-    Preview(e)
+    uBg(t)
     {
-        var t = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRewardConfigById(e.RewardConfigId);
-        t ? 4 === e.PreviewFunction ? (TotalTopUpDefine_1.TotalTopUpUtil.Debug("打开摩托车定制界面", ["PreviewId", t.MotorPreviewId]), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(t.MotorPreviewId)) : 0 === e.PreviewFunction ? ItemController_1.ItemController.OpenItemTipsByItemId(e.RewardItemId, !1) : (t = {
-            RewardConfig: t,
-            RewardData: this.ActData.RewardDataList[e.Index]
-        }, UiManager_1.UiManager.OpenView("TotalTopUpPreviewView", t)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("[打开预览界面]预览奖励配置不存在", ["RewardId", e.RewardConfigId])
+        var e;
+        i = t.ClaimFunction;
+        1 === i ? ((e = new TotalTopUpPickRoleViewModel).LoadFromActivityData(this.ActData, t.Index), UiManager_1.UiManager.OpenView("TotalTopUpPickRoleRewardView", e)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("未知的特殊领奖功能", ["Function", i])
+    }
+    Preview(t)
+    {
+        var e = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRewardConfigById(t.RewardConfigId);
+        e ? 4 === t.PreviewFunction ? (TotalTopUpDefine_1.TotalTopUpUtil.Debug("打开摩托车定制界面", ["PreviewId", e.MotorPreviewId]), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(e.MotorPreviewId)) : 0 === t.PreviewFunction ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.RewardItemId, !1) : 8 === t.PreviewFunction ? UiManager_1.UiManager.OpenView("SpecialItemSummonShowView", t.RewardItemId) : 9 === t.PreviewFunction ? ControllerHolder_1.ControllerHolder.RoleController.OpenOrnamentPreviewView(t.RewardItemId, void 0) : (e = {
+            RewardConfig: e,
+            RewardData: this.ActData.RewardDataList[t.Index]
+        }, UiManager_1.UiManager.OpenView("TotalTopUpPreviewView", e)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("[打开预览界面]预览奖励配置不存在", ["RewardId", t.RewardConfigId])
     }
     GotoStore()
     {
@@ -79,27 +111,27 @@ class TotalTopUpPageViewModel
         i && !this.$Xg && (this.$Xg = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestScoreInfoAsync(); this.$Xg?.then(() =>
         {
             this.$Xg = void 0;
-            let e = 100;
-            t = 0;
-            TotalTopUpPageViewModel.cBg() ? (e = 1; t = 1) : this.dBg() && (e = 3; t = 0);
-            i.HasRequestedScoreInfo = !0, TotalTopUpDefine_1.TotalTopUpUtil.Debug("跳转商店", ["ShopId", e], ["TabIndex", t]), ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.SkipToPayShop(e, t)
+            let t = 100;
+            e = 0;
+            TotalTopUpPageViewModel.cBg() ? (t = 1; e = 1) : this.dBg() && (t = 3; e = 0);
+            i.HasRequestedScoreInfo = !0, TotalTopUpDefine_1.TotalTopUpUtil.Debug("跳转商店", ["ShopId", t], ["TabIndex", e]), ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.SkipToPayShop(t, e)
         }))
     }
     static cBg()
     {
-        var e = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(0);
-        return !(!e || !e.IsBuyOpen() || e.IsBuy()) && 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(e.GetPayShopGoodsId() ?? 0) ?? 0)
+        var t = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(0);
+        return !(!t || !t.IsBuyOpen() || t.IsBuy()) && 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(t.GetPayShopGoodsId() ?? 0) ?? 0)
     }
     dBg()
     {
-        var e = ModelManager_1.ModelManager.PayShopModel?.GetPayShopTabData(3, 1);
-        if (e && !(e.length <= 0))
-            for (const i of e)
+        var t = ModelManager_1.ModelManager.PayShopModel?.GetPayShopTabData(3, 1);
+        if (t && !(t.length <= 0))
+            for (const i of t)
                 if (i && !i.IsSoldOut() && i.IsShowInShop() && !i.CheckIfMonthCardItem())
                 {
-                    var t = this.ActData?.GoodsScoreMap.get(i.GetGoodsId()) ?? 0;
-                    if (0 < t) return TotalTopUpDefine_1.TotalTopUpUtil.Debug("发现可购买礼包", ["GoodsId";
-i.GetGoodsId()], ["Score", t], ["SoldOut", i.IsSoldOut()], ["BoughtCount";
+                    var e = this.ActData?.GoodsScoreMap.get(i.GetGoodsId()) ?? 0;
+                    if (0 < e) return TotalTopUpDefine_1.TotalTopUpUtil.Debug("发现可购买礼包", ["GoodsId";
+i.GetGoodsId()], ["Score", e], ["SoldOut", i.IsSoldOut()], ["BoughtCount";
 i.GetGoodsData()?.BoughtCount], ["Limit";
 i.GetGoodsData()?.BuyLimit], ["ShowInShop", i.IsShowInShop()]), !0
                 } return !1
@@ -108,18 +140,19 @@ i.GetGoodsData()?.BuyLimit], ["ShowInShop", i.IsShowInShop()]), !0
 exports.TotalTopUpPageViewModel = TotalTopUpPageViewModel;
 class TotalTopUpPageRewardViewModel
 {
-    constructor(e, t; i = 0)
+    constructor(t, e; i = 0)
     {
-        this.$Tt = e;
-        this.mBg = t;
+        this.$Tt = t;
+        this.mBg = e;
         this.Index = i;
         this.ActivityId = 0;
         this.IconPath = "";
         this.PreviewFunction = 0;
         this.PreviewContentId = "";
         this.ShowCheckItem = !1;
+        this.ShowRewardCount = 0;
         this.ClaimFunction = 0;
-        this.ActivityId = t.ActData?.Id ?? 0
+        this.ActivityId = e.ActData?.Id ?? 0
     }
     get Score()
     {
@@ -143,9 +176,9 @@ class TotalTopUpPageRewardViewModel
     }
     InitData()
     {
-        var e;
-        t = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(this.$Tt?.FirstItemId ?? 0);
-        t ? this.$Tt ? (this.IconPath = t.Icon; t = this.$Tt.Id; e = ConfigManager_1.ConfigManager.TotalTopUpConfig.GetRewardConfigById(t); this.PreviewContentId = e?.PreviewContentId ?? ""; this.PreviewFunction = e?.PreviewFunction ?? 0; this.ClaimFunction = e?.ClaimFunction ?? 0; this.ShowCheckItem = e?.ShowPreviewIcon ?? !1, TotalTopUpDefine_1.TotalTopUpUtil.Debug("初始化奖励Config", ["ConfigMain", void 0 === ConfigManager_1.ConfigManager.TotalTopUpConfig ? "null" : "exist"], ["ConfigId", t], ["PreviewFunction", e?.PreviewFunction], ["ClaimFunction", e?.ClaimFunction], ["ShowPreview", e?.ShowPreviewIcon])) : TotalTopUpDefine_1.TotalTopUpUtil.Error("奖励数据不存在") : TotalTopUpDefine_1.TotalTopUpUtil.Error("奖励物品配置不存在", ["ItemId";
+        var t;
+        e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(this.$Tt?.FirstItemId ?? 0);
+        e ? this.$Tt ? (this.IconPath = e.Icon; e = this.$Tt.Id; t = ConfigManager_1.ConfigManager.TotalTopUpConfig.GetRewardConfigById(e); this.PreviewContentId = t?.PreviewContentId ?? ""; this.PreviewFunction = t?.PreviewFunction ?? 0; this.ClaimFunction = t?.ClaimFunction ?? 0; this.ShowCheckItem = t?.ShowPreviewIcon ?? !1; this.ShowRewardCount = t?.ShowRewardCount ?? 0, TotalTopUpDefine_1.TotalTopUpUtil.Debug("初始化奖励Config", ["ConfigMain", void 0 === ConfigManager_1.ConfigManager.TotalTopUpConfig ? "null" : "exist"], ["ConfigId", e], ["PreviewFunction", t?.PreviewFunction], ["ClaimFunction", t?.ClaimFunction], ["ShowPreview", t?.ShowPreviewIcon])) : TotalTopUpDefine_1.TotalTopUpUtil.Error("奖励数据不存在") : TotalTopUpDefine_1.TotalTopUpUtil.Error("奖励物品配置不存在", ["ItemId";
 this.$Tt?.FirstItemId])
     }
     Claim()
@@ -176,66 +209,74 @@ class TotalTopUpPickRoleViewModel
         this.CurrentIsFullChain = !1;
         this.CurrentItemId = 0;
         this.CurrentItemCount = 0;
+        this.CurrentRoleBackgroundPath = "";
         this.CurrentSelectItemConfigData = void 0;
         this.FirstCanClaimIndex = -1;
         this.Dqg = void 0;
-        this.Uqg = (e, t) =>
+        this.adM = !1;
+        this.Uqg = (t, e) =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestClaim(e, t)
+            ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestClaim(t, e)
         };
-        this.xqg = (e, t) =>
+        this.xqg = (t, e) =>
         {
-            InventoryGiftController_1.InventoryGiftController.SendItemGiftUseRequest(this.Aqg, 1, [t])
+            ControllerHolder_1.ControllerHolder.InventoryGiftController.SendItemGiftUseRequest(this.Aqg, 1, [e])
         };
         this.PreviewAllRoles = () =>
         {
             if (!(this.CurrentRoleId <= 0))
             {
-                var e = [];
-                for (const i of this.ItemDataList) 0 < i.RoleId && e.push(i.RoleId);
-                if (0 === e.length) TotalTopUpDefine_1.TotalTopUpUtil.Error("[PreviewAllRoles]预览角色失败，未找到角色数据");
+                var t = [];
+                for (const i of this.ItemDataList) 0 < i.RoleId && t.push(i.RoleId);
+                if (0 === t.length) TotalTopUpDefine_1.TotalTopUpUtil.Error("[PreviewAllRoles]预览角色失败，未找到角色数据");
                 else
                 {
                     let i = 0;
-                    var t = e.map(e =>
+                    var e = t.map(t =>
                     {
-                        var t = ConfigManager_1.ConfigManager.GachaConfig?.GetGachaTextureInfo(e);
-                        if (t) return e === this.CurrentRoleId && (i = t.TrialId), t.TrialId;
-                        TotalTopUpDefine_1.TotalTopUpUtil.Error("[PreviewAllRoles]预览角色失败，找不到角色Trial配置", ["RoleId", e])
-                    }).filter(e => void 0 !== e);
-                    RoleController_1.RoleController.OpenRoleMainView(1, i, t)
+                        var e = ConfigManager_1.ConfigManager.GachaConfig?.GetGachaTextureInfo(t);
+                        if (e) return t === this.CurrentRoleId && (i = e.TrialId), e.TrialId;
+                        TotalTopUpDefine_1.TotalTopUpUtil.Error("[PreviewAllRoles]预览角色失败，找不到角色Trial配置", ["RoleId", t])
+                    }).filter(t => void 0 !== t);
+                    ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(1, i, e)
                 }
             }
         }
     }
-    LoadFromActivityData(e, t)
+    get IsFromActivity()
     {
-        this.$Tt = e.RewardDataList[t];
-        var i;
-        e = e.RewardDataList[t];
-        e && void 0 !== e.TotalTopUpRolePackageData ? (i = e.TotalTopUpRolePackageData; this.Bqg(i); this.Dqg = this.Uqg) : TotalTopUpDefine_1.TotalTopUpUtil.Error("加载角色选择数据失败，奖励数据不存在", ["RewardIndex", t], ["PackageData", e.TotalTopUpRolePackageData ? "exist" : "null"])
+        return this.adM
     }
-    LoadFromGiftPackageInBag(e)
+    LoadFromActivityData(t, e)
     {
-        this.Bqg(e);
+        this.adM = !0;
+        this.$Tt = t.RewardDataList[e];
+        var i;
+        t = t.RewardDataList[e];
+        t && void 0 !== t.TotalTopUpRolePackageData ? (i = t.TotalTopUpRolePackageData; this.Bqg(i); this.Dqg = this.Uqg) : TotalTopUpDefine_1.TotalTopUpUtil.Error("加载角色选择数据失败，奖励数据不存在", ["RewardIndex", e], ["PackageData", t.TotalTopUpRolePackageData ? "exist" : "null"])
+    }
+    LoadFromGiftPackageInBag(t)
+    {
+        this.adM = !1;
+        this.Bqg(t);
         this.Dqg = this.xqg
     }
-    Bqg(e)
+    Bqg(t)
     {
         this.GFg.clear();
-        this.Aqg = e.GiftBagItemId;
-        for (const a of e.RoleList)
+        this.Aqg = t.GiftBagItemId;
+        for (const a of t.RoleList)
         {
-            var t = this.ckg(a);
+            var e = this.ckg(a);
             i = this.FFg(a);
             i = {
                 Index: this.ItemDataList.length,
                 ItemCount: 1,
                 ItemId: 0,
                 RoleId: a,
-                RoleChain: t,
+                RoleChain: e,
                 RoleOwned: i,
-                CanClaim: t < FULL_CHAIN
+                CanClaim: e < FULL_CHAIN
             };
             this.ItemDataList.push(i);
             const r = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(a);
@@ -243,38 +284,39 @@ class TotalTopUpPickRoleViewModel
         }
         var o = {
             Index: this.ItemDataList.length,
-            ItemId: e.ItemId,
-            ItemCount: e.ItemCount,
+            ItemId: t.ItemId,
+            ItemCount: t.ItemCount,
             RoleId: 0,
             RoleChain: 0,
             RoleOwned: !1,
             CanClaim: !0
         };
         this.ItemDataList.push(o);
-        const r = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(e.ItemId);
-        r && this.GFg.set(e.ItemId, r);
-        for (let e = 0; e < this.ItemDataList.length; e++)
-            if (this.ItemDataList[e].CanClaim)
+        const r = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(t.ItemId);
+        r && this.GFg.set(t.ItemId, r);
+        for (let t = 0; t < this.ItemDataList.length; t++)
+            if (this.ItemDataList[t].CanClaim)
             {
-                this.FirstCanClaimIndex = e;
+                this.FirstCanClaimIndex = t;
                 break
             }
     }
-    SelectItem(e)
+    SelectItem(t)
     {
-        this.SelectedIndex = e;
-        e = this.ItemDataList[e];
-        this.IsRole = 0 < e.RoleId;
-        this.CurrentRoleId = e.RoleId;
-        this.CurrentRoleChainNum = e.RoleChain;
+        this.SelectedIndex = t;
+        t = this.ItemDataList[t];
+        this.IsRole = 0 < t.RoleId;
+        this.CurrentRoleId = t.RoleId;
+        this.CurrentRoleChainNum = t.RoleChain;
         this.CurrentIsFullChain = this.CurrentRoleChainNum >= FULL_CHAIN;
-        this.CurrentRoleOwned = e.RoleOwned;
-        this.CurrentItemId = e.ItemId;
-        this.CurrentItemCount = e.ItemCount;
-        this.CanClaim = e.CanClaim;
-        this.CurrentSelectItemConfigData = this.GFg.get(0 < e.RoleId ? e.RoleId : e.ItemId)
+        this.CurrentRoleOwned = t.RoleOwned;
+        this.CurrentItemId = t.ItemId;
+        this.CurrentItemCount = t.ItemCount;
+        this.CanClaim = t.CanClaim;
+        this.CurrentSelectItemConfigData = this.GFg.get(0 < t.RoleId ? t.RoleId : t.ItemId);
+        this.CurrentRoleBackgroundPath = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRoleViewConfigByRoleIdOrItemId(0 < t.RoleId ? t.RoleId : t.ItemId)?.RoleBackgroundPath ?? ""
     }
-    Claim(t)
+    Claim(e)
     {
         if (this.CanClaim)
         {
@@ -282,24 +324,24 @@ class TotalTopUpPickRoleViewModel
             o = this.ItemDataList[this.SelectedIndex];
             const r = 0 < o.RoleId ? o.RoleId : o.ItemId;
             a = this.$Tt?.Id ?? 0;
-            let e = void 0;
-            e = (0 < o.RoleId ? ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(o.RoleId) : ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(o.ItemId))?.Name;
-            o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e ?? "");
+            let t = void 0;
+            t = (0 < o.RoleId ? ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(o.RoleId) : ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(o.ItemId))?.Name;
+            o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t ?? "");
             i.SetTextArgs(o);
             i.FunctionMap.set(2, () =>
             {
-                this.Dqg?.(a, r), t()
+                this.Dqg?.(a, r), e()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         }
     }
-    ckg(e)
+    ckg(t)
     {
-        var t = ModelManager_1.ModelManager.RoleModel;
-        return t?.IsRoleOwned(e) && t?.GetRoleInstanceById(e) ? (t = ModelManager_1.ModelManager.RoleModel?.GetRoleLeftResonantCountWithInventoryItem(e) ?? 0, (ConfigManager_1.ConfigManager.RoleResonanceConfig?.GetResonanceMaxLevel() ?? 0) - t) : 0
+        var e = ModelManager_1.ModelManager.RoleModel;
+        return e?.IsRoleOwned(t) && e?.GetRoleInstanceById(t) ? (e = ModelManager_1.ModelManager.RoleModel?.GetRoleLeftResonantCountWithInventoryItem(t) ?? 0, (ConfigManager_1.ConfigManager.RoleResonanceConfig?.GetResonanceMaxLevel() ?? 0) - e) : 0
     }
-    FFg(e)
+    FFg(t)
     {
-        return ModelManager_1.ModelManager.RoleModel?.IsRoleOwned(e) ?? !1
+        return ModelManager_1.ModelManager.RoleModel?.IsRoleOwned(t) ?? !1
     }
 }
 exports.TotalTopUpPickRoleViewModel = TotalTopUpPickRoleViewModel;

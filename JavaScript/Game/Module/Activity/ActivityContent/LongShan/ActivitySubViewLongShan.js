@@ -11,6 +11,7 @@ EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 UiManager_1 = require("../../../../Ui/UiManager");
 UiNavigationNewController_1 = require("../../../UiNavigation/New/UiNavigationNewController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 ActivityLongShanController_1 = require("./ActivityLongShanController");
@@ -26,7 +27,10 @@ class ActivitySubViewLongShan extends ActivitySubViewBase_1.ActivitySubViewBase
         this.bNn = !1;
         this.UOe = () =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 0)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 0)
+            })
         };
         this.AOe = () =>
         {

@@ -26,7 +26,7 @@ class CommonBtConfig extends ConfigBase_1.ConfigBase
     {
         return !(this.sPd = void 0)
     }
-    l8v(t)
+    ary(t)
     {
         t = CommonBtDataById_1.configCommonBtDataById.GetConfig(t, !1);
         if (t) return t
@@ -37,7 +37,7 @@ class CommonBtConfig extends ConfigBase_1.ConfigBase
         {
             if (!this.sPd.get(t))
             {
-                const o = this.l8v(t);
+                const o = this.ary(t);
                 if (!o) return;
                 var e = JSON.parse(o.RawData);
                 this.sPd.set(t, e)

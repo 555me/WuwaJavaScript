@@ -25,6 +25,22 @@ class RecallConfig
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.questidsLength(); this.questids, this)
     }
+    get RecallQuests()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.recallquestsLength(); this.recallquestsKey; this.recallquestsValue, this)
+    }
+    recallquestsKey(t)
+    {
+        return this.recallquests(t)?.key()
+    }
+    recallquestsValue(t)
+    {
+        return this.recallquests(t)?.value()
+    }
+    get ExitGuideQuestId()
+    {
+        return this.exitguidequestid()
+    }
     get DungeonEntranceId()
     {
         return this.dungeonentranceid()
@@ -37,17 +53,17 @@ class RecallConfig
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.levelplayidsLength(); this.levelplayids, this)
     }
-    get RecallQuests()
+    get RecallLevels()
     {
-        return GameUtils_1.GameUtils.ConvertToMap(this.recallquestsLength(); this.recallquestsKey; this.recallquestsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.recalllevelsLength(); this.recalllevelsKey; this.recalllevelsValue, this)
     }
-    recallquestsKey(t)
+    recalllevelsKey(t)
     {
-        return this.recallquests(t)?.key()
+        return this.recalllevels(t)?.key()
     }
-    recallquestsValue(t)
+    recalllevelsValue(t)
     {
-        return this.recallquests(t)?.value()
+        return this.recalllevels(t)?.value()
     }
     get EntryTags()
     {
@@ -73,9 +89,21 @@ class RecallConfig
     {
         return this.areatexture()
     }
+    get FunctionViewTexture()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.functionviewtextureLength(); this.functionviewtexture, this)
+    }
+    get LoadingId()
+    {
+        return this.loadingid()
+    }
     get VideoDownLoadVersion()
     {
         return this.videodownloadversion()
+    }
+    get BlockList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.blocklistLength(); this.blocklist, this)
     }
     __init(t, s)
     {
@@ -129,9 +157,28 @@ class RecallConfig
         var t = this.J7.__offset(this.z7, 8);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    dungeonentranceid()
+    GetRecallquestsAt(t, s)
+    {
+        return this.recallquests(t)
+    }
+    recallquests(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
+    }
+    recallquestsLength()
     {
         var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    exitguidequestid()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    dungeonentranceid()
+    {
+        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetDungeonidsAt(t)
@@ -140,17 +187,17 @@ class RecallConfig
     }
     dungeonids(t)
     {
-        var s = this.J7.__offset(this.z7, 12);
+        var s = this.J7.__offset(this.z7, 16);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     dungeonidsLength()
     {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     dungeonidsArray()
     {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetLevelplayidsAt(t)
@@ -159,31 +206,31 @@ class RecallConfig
     }
     levelplayids(t)
     {
-        var s = this.J7.__offset(this.z7, 14);
+        var s = this.J7.__offset(this.z7, 18);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     levelplayidsLength()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     levelplayidsArray()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRecallquestsAt(t, s)
+    GetRecalllevelsAt(t, s)
     {
-        return this.recallquests(t)
+        return this.recalllevels(t)
     }
-    recallquests(t, s)
+    recalllevels(t, s)
     {
-        var i = this.J7.__offset(this.z7, 16);
+        var i = this.J7.__offset(this.z7, 20);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    recallquestsLength()
+    recalllevelsLength()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetEntrytagsAt(t)
@@ -192,13 +239,13 @@ class RecallConfig
     }
     entrytags(t, s)
     {
-        var i = this.J7.__offset(this.z7, 18);
+        var i = this.J7.__offset(this.z7, 22);
         i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     entrytagsLength()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetFunctionidsAt(t)
@@ -207,47 +254,86 @@ class RecallConfig
     }
     functionids(t)
     {
-        var s = this.J7.__offset(this.z7, 20);
+        var s = this.J7.__offset(this.z7, 24);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     functionidsLength()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     functionidsArray()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     questname(t)
-    {
-        var s = this.J7.__offset(this.z7, 22);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
-    }
-    chaptername(t)
-    {
-        var s = this.J7.__offset(this.z7, 24);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
-    }
-    smallchaptername(t)
     {
         var s = this.J7.__offset(this.z7, 26);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    areatexture(t)
+    chaptername(t)
     {
         var s = this.J7.__offset(this.z7, 28);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
+    smallchaptername(t)
+    {
+        var s = this.J7.__offset(this.z7, 30);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    areatexture(t)
+    {
+        var s = this.J7.__offset(this.z7, 32);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    GetFunctionviewtextureAt(t)
+    {
+        return this.functionviewtexture(t)
+    }
+    functionviewtexture(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    functionviewtextureLength()
+    {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    loadingid()
+    {
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     videodownloadversion()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetBlocklistAt(t)
+    {
+        return this.blocklist(t)
+    }
+    blocklist(t)
+    {
+        var s = this.J7.__offset(this.z7, 40);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    blocklistLength()
+    {
+        var t = this.J7.__offset(this.z7, 40);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    blocklistArray()
+    {
+        var t = this.J7.__offset(this.z7, 40);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RecallConfig = RecallConfig;

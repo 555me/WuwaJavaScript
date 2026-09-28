@@ -30,7 +30,7 @@ class TsAnimNotifyStateAttackWindUp extends TsAnimNotifyStateBase_1.default
         if (!s?.Valid) return !1;
         var a = s.Entity;
         n = a.GetComponent(69);
-        c = a.GetComponent(227);
+        c = a.GetComponent(230);
         if (!n?.Valid) return !1;
         c = c?.CreateAnimNotifyContent(i.GetName(); this.exportIndex);
         n.SetWindupAttackInfo(this.Info, c ?? 0n);

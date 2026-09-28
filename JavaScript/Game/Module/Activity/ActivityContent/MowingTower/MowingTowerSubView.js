@@ -13,6 +13,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 RedDotController_1 = require("../../../../RedDot/RedDotController");
 UiManager_1 = require("../../../../Ui/UiManager");
 DifficultUnlockTipView_1 = require("../../../InstanceDungeon/DifficultUnlockTipView");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -39,8 +40,11 @@ class MowingTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.DFe = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? MowingTowerController_1.MowingTowerController.OpenMowingTowerView(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? MowingTowerController_1.MowingTowerController.OpenMowingTowerView(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         }
     }
     OnRegisterComponent()

@@ -70,11 +70,11 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
         {
             BabelTowerController_1.BabelTowerController.BabelTowerStartRequest(this.PGd.InstanceId; this.PGd.RoleList; this.PGd.BabelTowerLevelId; this.PGd.BuffList, BabelTowerController_1.BabelTowerController.BuildSkillBranchListFromRoleList(this.PGd.RoleList))
         };
-        this.Riv = () =>
+        this.knv = () =>
         {
             var e = this.PGd?.RoleList.filter(e => 0 < e) ?? [];
             i = e[e.length - 1] ?? 0;
-            e = this.EUv(i, e);
+            e = this.HNv(i, e);
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(
             {
                 AgentType: 0,
@@ -84,7 +84,7 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
                 Source: 2
             })
         };
-        this.BXv = () =>
+        this.OCy = () =>
         {
             var e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams;
             e.Load([this.PGd?.RoleList ?? []]), UiManager_1.UiManager.OpenView("RoleSkillBranchPopView", e)
@@ -95,14 +95,14 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[12;
 this.tPu], [11;
-this.Riv], [10;
-this.BXv]]
+this.knv], [10;
+this.OCy]]
     }
     async OnBeforeStartAsync()
     {
-        await this.Liv(), await this.gzg()
+        await this.Gnv(), await this.gzg()
     }
-    async Liv()
+    async Gnv()
     {
         this.xs_ = new BabelTowerLevelBuffItem_1.BabelTowerLevelBuffItem, await this.xs_.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
         this.xs_.OnClickBtnCallBack = this.o_c;
@@ -162,15 +162,15 @@ this.BXv]]
         i = (this.xs_?.RefreshItem(this.PGd.BuffCount < 1, i), 1 < e?.length ? e[1] : 0);
         this.Rs_?.RefreshItem(this.PGd.BuffCount < 2, i)
     }
-    EUv(e, i)
+    HNv(e, i)
     {
-        return e >= RoleDefine_1.ROBOT_DATA_MIN_ID ? this.IUv() : [...new Set([...i, ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()])]
+        return e >= RoleDefine_1.ROBOT_DATA_MIN_ID ? this.jNv() : [...new Set([...i, ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()])]
     }
-    IUv()
+    jNv()
     {
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.PGd.InstanceId)?.FightFormationId;
         i = [];
-        for (const r of ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e)?.TrialRole ?? [])
+        for (const r of ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e)?.TrialRole ?? [])
         {
             var t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(r);
             t && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t.Id)) && i.push(t.GetDataId())

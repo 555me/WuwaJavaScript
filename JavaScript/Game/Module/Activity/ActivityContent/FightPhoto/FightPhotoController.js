@@ -34,9 +34,9 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
         super(...arguments);
         this.SPd = void 0;
         this.QQd = 0;
-        this.Ykv = 0;
-        this.zkv = 0;
-        this.Hsv = void 0;
+        this.U7v = 0;
+        this.x7v = 0;
+        this.k1v = void 0;
         this.MPd = e =>
         {
             this.SPd.UpdateTaskData(e.kLd)
@@ -53,7 +53,7 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
         this.nye = () =>
         {
             this.SPd && this.SPd.IsNeedShowFightPhotoMainView && this.tHu();
-            this.CheckInFightPhotoDungeon() && (this.Ykv = Date.now(); this.zkv = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 1"), ModelManager_1.ModelManager.FightPhotoModel.InitDefaultSetupOption(); this.Hsv && (ActorSystem_1.ActorSystem.Put("FightPhotoController.OnWorldDone"; this.Hsv); this.Hsv = void 0); this.Hsv = ActorSystem_1.ActorSystem.Get(UE.BP_CameraShot_C.StaticClass(), new UE.TransformDouble))
+            this.CheckInFightPhotoDungeon() && (this.U7v = Date.now(); this.x7v = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 1"), ModelManager_1.ModelManager.FightPhotoModel.InitDefaultSetupOption(); this.k1v && (ActorSystem_1.ActorSystem.Put("FightPhotoController.OnWorldDone"; this.k1v); this.k1v = void 0); this.k1v = ActorSystem_1.ActorSystem.Get(UE.BP_CameraShot_C.StaticClass(), new UE.TransformDouble))
         };
         this.g3e = e =>
         {
@@ -66,15 +66,15 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
     }
     GetCameraShotActor()
     {
-        return this.Hsv
+        return this.k1v
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20154; this.MPd), Net_1.Net.Register(25208; this.EPd)
+        Net_1.Net.Register(26116; this.MPd), Net_1.Net.Register(16757; this.EPd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20154), Net_1.Net.UnRegister(25208)
+        Net_1.Net.UnRegister(26116), Net_1.Net.UnRegister(16757)
     }
     OnAddEvents()
     {
@@ -137,17 +137,17 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
         const t = this.GetActivityData();
         var o = new Protocol_1.Aki.Protocol.LLd;
         o.FLd = e;
-        o.w6n = t.Id, Net_1.Net.Call(26362, o; e =>
+        o.w6n = t.Id, Net_1.Net.Call(21817, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26115) : t.UpdateTaskRewardStatus(e.kLd))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22692) : t.UpdateTaskRewardStatus(e.kLd))
         })
     }
     RequestInstanceSettle()
     {
         var e = new Protocol_1.Aki.Protocol.ALd;
-        Net_1.Net.Call(21528, e; e =>
+        Net_1.Net.Call(27242, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18908)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20695)
         })
     }
     CheckInFightPhotoDungeon()
@@ -157,19 +157,19 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
     }
     LeaveInstanceDungeon(e = !0)
     {
-        this.CheckInFightPhotoDungeon() && (0 < this.Ykv && (this.Jkv(); this.Ykv = 0), ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(); this.Hsv && (ActorSystem_1.ActorSystem.Put("FightPhotoController.LeaveInstanceDungeon"; this.Hsv); this.Hsv = void 0), e && (this.SPd && !this.SPd.CheckIfClose() && (this.SPd.IsNeedShowFightPhotoMainView = !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()); this.QQd = 0)
+        this.CheckInFightPhotoDungeon() && (0 < this.U7v && (this.B7v(); this.U7v = 0), ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(); this.k1v && (ActorSystem_1.ActorSystem.Put("FightPhotoController.LeaveInstanceDungeon"; this.k1v); this.k1v = void 0), e && (this.SPd && !this.SPd.CheckIfClose() && (this.SPd.IsNeedShowFightPhotoMainView = !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()); this.QQd = 0)
     }
     AddColorAdjustDuration(e)
     {
-        0 < e && (this.zkv += e)
+        0 < e && (this.x7v += e)
     }
-    Jkv()
+    B7v()
     {
         var e = this.GetActivityData()?.GetCurrentLevelData();
         if (e)
         {
             var t = new LogReportDefine_1.FightPhotoDurationLogEvent;
-            o = (t.i_total_duration = Math.floor((Date.now() - this.Ykv) / 1e3); t.i_add_time = Math.floor(this.zkv / 1e3); e.GetRoleIdList());
+            o = (t.i_total_duration = Math.floor((Date.now() - this.U7v) / 1e3); t.i_add_time = Math.floor(this.x7v / 1e3); e.GetRoleIdList());
             t.o_team_character = [...o];
             const r = e.TrialRoleList;
             t.o_team_suit = o.map(e =>

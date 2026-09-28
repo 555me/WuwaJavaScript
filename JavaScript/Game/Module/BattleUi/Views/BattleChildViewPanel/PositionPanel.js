@@ -18,6 +18,7 @@ LoadModeManager_1 = require("../../../../../Core/Performance/LoadMode/LoadModeMa
 Macro_1 = require("../../../../../Core/Preprocessor/Macro");
 BaseConfigController_1 = require("../../../../../Launcher/BaseConfig/BaseConfigController");
 Platform_1 = require("../../../../../Launcher/Platform/Platform");
+HotFixManager_1 = require("../../../../../Launcher/Ui/HotFix/HotFixManager");
 CameraController_1 = require("../../../../Camera/CameraController");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
@@ -51,6 +52,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.lYa = void 0;
         this.bac = void 0;
         this.csu = void 0;
+        this.Z9y = void 0;
         this.Met = !0;
         this.ola = !1;
         this.Eet = "";
@@ -62,7 +64,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.tMa = 0;
         this.Lac = new Date;
         this.Hwu = "";
-        this.tMv = !1;
+        this.vwv = !1;
         this.wQe = () =>
         {
             this.lhh();
@@ -80,11 +82,11 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
     }
     SetShowCameraRot(e)
     {
-        this.tMv = e
+        this.vwv = e
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText]]
     }
     OnStart()
     {
@@ -95,6 +97,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.lYa = this.GetText(3);
         this.bac = this.GetText(4);
         this.csu = this.GetItem(5);
+        this.Z9y = this.GetText(6);
         this.Hwu = TimeUtil_1.TimeUtil.GetTimeZoneOffsetString(), Info_1.Info.IsBuildShipping || this.iMa();
         this.ola ? this.Met = !0 : Info_1.Info.IsBuildShipping && (this.Met = !1);
         this.pet.SetUIActive(this.Met);
@@ -103,7 +106,13 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.csu?.SetUIActive(!1);
         this.vet.SetUIActive(!1);
         this.lhh();
-        this.wac()
+        this.wac();
+        this.eHy()
+    }
+    eHy()
+    {
+        var e;
+        this.Z9y && (HotFixManager_1.HotFixManager.IsTierEnabled() && (e = HotFixManager_1.HotFixManager.GetLocalResourceQualityTierLabel()) ? (this.Z9y.SetText(e); this.Z9y.SetUIActive(!0)) : this.Z9y.SetUIActive(!1))
     }
     AddEvents()
     {
@@ -165,7 +174,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         c = ModelManager_1.ModelManager.BulletModel?.GetBulletEntityMap().size;
         i = (this.pk += i; this.pk > this.yet && (this.pk = 0; this.UpdateEffectState(); this.oMa()), []);
         l = (i.push(`Fps:${l} Pos: (${r},${o},${t})`), CameraController_1.CameraController.MainModel?.CameraRotator?.ToUeRotator());
-        if (l && this.tMv && i.push(` 
+        if (l && this.vwv && i.push(` 
 CameraRot: ` + l.ToString()), !this.ola && 0 < this.SH.size && i.push("  " + this.Zva), i.push(` 
 CTime:${s}${this.Hwu}
 STime:${a}

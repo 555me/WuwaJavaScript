@@ -112,9 +112,9 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
         this.CHp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.vz1);
         this.MHp();
         this.Og();
-        this.GK0()
+        this.aQ0()
     }
-    GK0()
+    aQ0()
     {
         LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !1) || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, CyberPunkController_1.CyberPunkController.CurrentActivityId))
     }
@@ -133,7 +133,7 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
     }
     MHp()
     {
-        if (this.pHp = ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfigList(CyberPunkController_1.CyberPunkController.CurrentActivityId) ?? []; 0 === this.pHp.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 100, "[AdamSmasherSelectView] 关卡列表为空");
+        if (this.pHp = ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfigList(CyberPunkController_1.CyberPunkController.CurrentActivityId) ?? []; 0 === this.pHp.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 101, "[AdamSmasherSelectView] 关卡列表为空");
         else
         {
             let t = 0;
@@ -252,7 +252,7 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
                     s.LoadModelByModelId(e.MeshId, !0, () =>
                     {
                         var e;
-                        this.Xt0(t, o), StringUtils_1.StringUtils.IsBlank(l) || ((e = s.GetLoadedResource(l)) ? a.PlayAnimation(e, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "[AdamSmasherSelectView] 待机动画预加载失败", ["StageId", t.Id], ["StandAnim", l]));
+                        this.Xt0(t, o), StringUtils_1.StringUtils.IsBlank(l) || ((e = s.GetLoadedResource(l)) ? a.PlayAnimation(e, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, "[AdamSmasherSelectView] 待机动画预加载失败", ["StageId", t.Id], ["StandAnim", l]));
                         this.en0(n, s);
                         h.SetResult()
                     }, i), await h.Promise
@@ -273,7 +273,7 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
     en0(e, t)
     {
         var i;
-        this.Zo0(), StringUtils_1.StringUtils.IsBlank(e) || (i = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle()?.Model?.CheckGetComponent(5), (t = t.GetLoadedResource(e)) ? (i = i?.AddRenderingMaterialByData(t)) && this.Jo0.push(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 100, "[AdamSmasherSelectView] 材质控制器加载失败", ["MaterialController", e]))
+        this.Zo0(), StringUtils_1.StringUtils.IsBlank(e) || (i = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle()?.Model?.CheckGetComponent(5), (t = t.GetLoadedResource(e)) ? (i = i?.AddRenderingMaterialByData(t)) && this.Jo0.push(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 101, "[AdamSmasherSelectView] 材质控制器加载失败", ["MaterialController", e]))
     }
     Zo0()
     {

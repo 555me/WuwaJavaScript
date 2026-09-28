@@ -33,13 +33,13 @@ class RoverlikeTalentTreeDetailPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Pe = void 0;
-        this.cOv = void 0;
-        this.dOv = void 0;
+        this.iWv = void 0;
+        this.rWv = void 0;
         this.OnUnlockSuccess = void 0;
         this.Ilo = () =>
         {
             const i = this.Pe;
-            var e = this.mOv;
+            var e = this.oWv;
             if (i && e)
                 if (e.IsTalentCanUnlock(i))
                 {
@@ -59,7 +59,7 @@ class RoverlikeTalentTreeDetailPanel extends UiPanelBase_1.UiPanelBase
             else i.IsServerUnlocked && !i.IsMaxLevel && e.GetTalentCoinNum() < i.NextLevelCost && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientTalent")
         }
     }
-    get mOv()
+    get oWv()
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.TalentTreeData
     }
@@ -71,16 +71,16 @@ this.Ilo]]
     }
     async OnBeforeStartAsync()
     {
-        this.cOv = new RoverlikeTalentTreeLevelDescItem;
-        this.dOv = new RoverlikeTalentTreeLevelDescItem;
-        this.AddChild(this.cOv);
-        this.AddChild(this.dOv), await Promise.all([this.cOv.OnlyCreateByActorAsync(this.GetItem(2).GetOwner());
-this.dOv.OnlyCreateByActorAsync(this.GetItem(3).GetOwner())])
+        this.iWv = new RoverlikeTalentTreeLevelDescItem;
+        this.rWv = new RoverlikeTalentTreeLevelDescItem;
+        this.AddChild(this.iWv);
+        this.AddChild(this.rWv), await Promise.all([this.iWv.OnlyCreateByActorAsync(this.GetItem(2).GetOwner());
+this.rWv.OnlyCreateByActorAsync(this.GetItem(3).GetOwner())])
     }
     Refresh(t)
     {
         this.Pe = t;
-        var s = this.mOv;
+        var s = this.oWv;
         if (s)
         {
             var r = t.HeadConfig;
@@ -94,23 +94,23 @@ this.dOv.OnlyCreateByActorAsync(this.GetItem(3).GetOwner())])
             n = this.GetTexture(13);
             o = (n.SetUIActive(!r); this.GetSprite(1));
             r = (o.SetUIActive(r), r ? this.SetSpriteByPath(l, o, !1) : this.SetTextureByPath(l, n), 0 < t.CurLevel);
-            o = (this.GetItem(2).SetUIActive(r), r && this.cOv?.SetContent(t.CurLevel, t.CurrentDescTextId, t.CurrentDescParams), !t.IsMaxLevel);
-            l = (this.GetItem(3).SetUIActive(o), o && (this.dOv?.SetTitle(0 < t.CurLevel ? RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_TREE_NEXT_TITLE_UPGRADE : RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_TREE_NEXT_TITLE_UNLOCK); this.dOv?.SetContent(t.CurLevel + 1, t.NextLevelDescTextId, t.NextLevelDescParams)), t.NextLevelCost);
+            o = (this.GetItem(2).SetUIActive(r), r && this.iWv?.SetContent(t.CurLevel, t.CurrentDescTextId, t.CurrentDescParams), !t.IsMaxLevel);
+            l = (this.GetItem(3).SetUIActive(o), o && (this.rWv?.SetTitle(0 < t.CurLevel ? RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_TREE_NEXT_TITLE_UPGRADE : RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_TREE_NEXT_TITLE_UNLOCK); this.rWv?.SetContent(t.CurLevel + 1, t.NextLevelDescTextId, t.NextLevelDescParams)), t.NextLevelCost);
             n = s.GetTalentCoinNum() >= l;
             r = this.GetText(4);
             r.SetText(l.toString());
             r.SetChangeColor(!n, r.changeColor);
             this.SetItemIcon(this.GetTexture(8), s.TalentPointItemId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), RoverlikeTalentTreeDefine_1.ROVERLIKE_TALENT_TREE_ACTIVATE_TEXT);
-            this.gOv(t, s)
+            this.nWv(t, s)
         }
     }
-    gOv(e, i)
+    nWv(e, i)
     {
         var t = e.State;
         e = e.IsServerUnlocked;
-        0 !== t || e ? 0 === t || 1 === t ? (this.fOv(!0); this.GetButton(5).RootUIComp.SetUIActive(!0); this.GetItem(10).SetUIActive(!1); this.GetItem(9).SetUIActive(!1)) : (this.fOv(!1); this.GetButton(5).RootUIComp.SetUIActive(!1); this.GetItem(10).SetUIActive(!1); this.GetItem(9).SetUIActive(!0)) : (this.fOv(!1); this.GetButton(5).RootUIComp.SetUIActive(!1); this.GetItem(10).SetUIActive(!0); this.GetItem(9).SetUIActive(!1))
+        0 !== t || e ? 0 === t || 1 === t ? (this.sWv(!0); this.GetButton(5).RootUIComp.SetUIActive(!0); this.GetItem(10).SetUIActive(!1); this.GetItem(9).SetUIActive(!1)) : (this.sWv(!1); this.GetButton(5).RootUIComp.SetUIActive(!1); this.GetItem(10).SetUIActive(!1); this.GetItem(9).SetUIActive(!0)) : (this.sWv(!1); this.GetButton(5).RootUIComp.SetUIActive(!1); this.GetItem(10).SetUIActive(!0); this.GetItem(9).SetUIActive(!1))
     }
-    fOv(e)
+    sWv(e)
     {
         this.GetItem(12).SetUIActive(e);
         this.GetItem(7).SetUIActive(e)

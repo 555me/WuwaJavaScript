@@ -43,7 +43,7 @@ class PanelQteController extends UiControllerBase_1.UiControllerBase
         {
             let e = void 0;
             var n = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
-            if (e = n?.EntityHandle === a.CurRoleEntity ? n.GameplayTagComponent : a.CurRoleEntity.Entity.GetComponent(222))
+            if (e = n?.EntityHandle === a.CurRoleEntity ? n.GameplayTagComponent : a.CurRoleEntity.Entity.GetComponent(225))
                 for (const r of disableInputTagIds) e.RemoveTag(r);
             else Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 17, "界面qte结束时，场上角色已经被销毁了");
             a.CurRoleEntity = void 0;

@@ -169,7 +169,7 @@ this.Rgr], ["error", t])
             let t = void 0;
             if (s = !1, /\d/.test(i)) t = this.RXc();
             else if (/[a-zA-Z]/.test(i)) t = this.wXc();
-            else if (this.ENv(i)) t = this.INv();
+            else if (this.uXv(i)) t = this.cXv();
             else
             {
                 if ("(" !== i) break;
@@ -192,7 +192,7 @@ this.Rgr], ["error", t])
             Value: Number(this.Rgr.substring(t; this.cC))
         }
     }
-    INv()
+    cXv()
     {
         var t = this.Rgr.substring(this.cC; this.cC + RELATION_OPERATOR_MAX_LENGTH);
         t = relationOperatorMap.has(t) ? t : this.Rgr[this.cC];
@@ -223,7 +223,7 @@ this.Rgr], ["error", t])
             Value: t
         }), "." === this.Rgr[this.cC] && (this.cC++; t = [e], void 0 !== (e = this.wXc()) && 10 === e.NodeType || this.TXc(`解析表达式格式错误:.号操作符后接符号不合法${e?.Value}节点类型` + e?.NodeType); e.NodeType = 11; e.Children = t), e
     }
-    ENv(t)
+    uXv(t)
     {
         return /[=!<>]/.test(t)
     }
@@ -274,7 +274,7 @@ this.Rgr], ["error", t])
             case 7:
             case 8:
             case 9:
-                return this.TNv(t);
+                return this.dXv(t);
             case 11:
             case 10:
                 e = t.Children.map(t => this.Ygr(t));
@@ -282,7 +282,7 @@ this.Rgr], ["error", t])
         }
         return !1
     }
-    TNv(t)
+    dXv(t)
     {
         var e = this.Ygr(t.Children[0]);
         r = this.Ygr(t.Children[1]);

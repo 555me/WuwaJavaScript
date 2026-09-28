@@ -34,51 +34,55 @@ class GuideTestParam
 exports.GuideTestParam = GuideTestParam;
 class GuideTestUtil
 {
-    static Debug(e, ...t)
+    static Debug(t, ...e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, e, ...t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, t, ...e)
     }
-    static Error(e, ...t)
+    static Error(t, ...e)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, e, ...t)
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, t, ...e)
     }
-    static CheckIsTestGroup(e)
+    static CheckIsTestGroup(t)
     {
-        return Macro_1.NOT_SHIPPING_ENVIRONMENT && e === TEST_GROUP_ID
+        return Macro_1.NOT_SHIPPING_ENVIRONMENT && t === TEST_GROUP_ID
     }
-    static CheckIsTestStep(e)
+    static CheckIsTestStep(t)
     {
-        return Macro_1.NOT_SHIPPING_ENVIRONMENT && e === TEST_STEP_ID
+        return Macro_1.NOT_SHIPPING_ENVIRONMENT && t === TEST_STEP_ID
     }
-    static CheckIsGmTest(e)
+    static GetGuideFocusTargetViewName(t, e)
     {
-        return Macro_1.NOT_SHIPPING_ENVIRONMENT && e.ExtraParam?.[0] === GM_TEST_PARAM
+        return this.CheckIsTestStep(e) && this.GuideTestParams && "" !== this.GuideTestParams.ViewName ? this.GuideTestParams.ViewName : t
     }
-    static TestGuideFocus(e)
+    static CheckIsGmTest(t)
+    {
+        return Macro_1.NOT_SHIPPING_ENVIRONMENT && t.ExtraParam?.[0] === GM_TEST_PARAM
+    }
+    static TestGuideFocus(t)
     {
         if (!Macro_1.NOT_SHIPPING_ENVIRONMENT) return !1;
-        var t = e[0];
-        if (void 0 === t) return !1;
-        var r = e[1];
+        var e = t[0];
+        if (void 0 === e) return !1;
+        var r = t[1];
         if (void 0 === r) return !1;
-        switch (this.GuideTestParams.Clear(); this.GuideTestParams.ViewName = t, Number(r))
+        switch (this.GuideTestParams.Clear(); this.GuideTestParams.ViewName = e, Number(r))
         {
             case 0:
-                var s = e[2];
+                var s = t[2];
                 if (void 0 === s) return !1;
                 this.GuideTestParams.HookName = s;
-                s = e[3];
+                s = t[3];
                 void 0 !== s && (this.GuideTestParams.HookNameForShow = s);
                 break;
             case 1:
-                s = e[2];
+                s = t[2];
                 if (void 0 === s) return !1;
                 this.GuideTestParams.MarkName = s;
-                s = e[3];
+                s = t[3];
                 void 0 !== s && (this.GuideTestParams.MarkNameForShow = s);
                 break;
             case 2:
-                s = e.slice(2);
+                s = t.slice(2);
                 this.GuideTestParams.ExtraParams = s
         }
         return ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(TEST_GROUP_ID), !0

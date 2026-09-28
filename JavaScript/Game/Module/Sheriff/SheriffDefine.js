@@ -61,7 +61,7 @@ class SheriffAnomalyInfo
         i = (this.NeedOpenReport = this.HasInit && 0 === this.EndingTime && 0 != s && i; this.HasInit = !0; this.EndingTime = s; this.IsActivated = t.qp0, ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId));
         this.CriminalId = i?.CriminalId ?? 0;
         this.MarkId = i?.MarkId ?? 0;
-        this.IsUnlocked = t.Tev;
+        this.IsUnlocked = t.srv;
         this.State = this.CalAnomalyState()
     }
     DoProgressIdLogic(t)

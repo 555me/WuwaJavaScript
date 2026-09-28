@@ -20,7 +20,7 @@ class RoverlikeEntranceButton extends ButtonItem_1.ButtonItem
     {
         var t = this.GetItem(3);
         r = !0 === e?.HasSaveProgress();
-        t?.SetUIActive(r), r && (t = this.GetText(4); r = e.HistoryInsInfo; e = (e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(r.T_v)?.Name) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? "" : ""; r = `${r.iqs??0}/` + (r.R_v ?? 0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoverRogue_GameProcessShow", e, r))
+        t?.SetUIActive(r), r && (t = this.GetText(4); r = e.HistoryInsInfo; e = (e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(r.Zmv)?.Name) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? "" : ""; r = `${r.iqs??0}/` + (r.egv ?? 0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoverRogue_GameProcessShow", e, r))
     }
     RefreshNewLevelUnlockRedDot(e)
     {

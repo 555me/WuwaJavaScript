@@ -20,13 +20,13 @@ class RoverlikeQuestRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.BOe = 0;
-        this.KSy = !1;
+        this.OyS = !1;
         this.T8e = void 0;
         this.AXf = void 0;
         this.rOe = () =>
         {
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = () => this.KSy, t
+            return t.ShowReceivedCallBack = () => this.OyS, t
         };
         this.Fy1 = () =>
         {
@@ -54,7 +54,7 @@ this.Wpa]]
         var i, o, s;
         t = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.QuestData.GetTask(this.BOe);
         l = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRewardConfig(this.BOe);
-        t && l && (i = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken; o = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish; s = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning; this.KSy = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), l.Name); this.GetText(8)?.SetText(t.lMs + "/" + t.j6n); t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId); this.T8e.RefreshByData(t), (l = this.GetText(4)) && (l.useChangeColor = i; l.outlineSize = i ? 0 : 3), (t = this.GetText(8)) && (t.useChangeColor = i); this.GetSprite(2)?.SetUIActive(i); this.GetItem(3)?.SetUIActive(i); this.AXf?.SetUiActive(o); this.AXf?.SetRedDotVisible(o); this.GetText(1)?.SetUIActive(s); this.GetButton(0)?.RootUIComp.SetUIActive(!1))
+        t && l && (i = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken; o = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish; s = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning; this.OyS = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), l.Name); this.GetText(8)?.SetText(t.lMs + "/" + t.j6n); t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId); this.T8e.RefreshByData(t), (l = this.GetText(4)) && (l.useChangeColor = i; l.outlineSize = i ? 0 : 3), (t = this.GetText(8)) && (t.useChangeColor = i); this.GetSprite(2)?.SetUIActive(i); this.GetItem(3)?.SetUIActive(i); this.AXf?.SetUiActive(o); this.AXf?.SetRedDotVisible(o); this.GetText(1)?.SetUIActive(s); this.GetButton(0)?.RootUIComp.SetUIActive(!1))
     }
     Clear()
     {

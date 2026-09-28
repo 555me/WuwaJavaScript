@@ -14,9 +14,9 @@ class RoverlikeSettleReinforcementPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.ZRv = void 0;
+        this.FUv = void 0;
         this.Bco = void 0;
-        this.oLv = () =>
+        this.$Uv = () =>
         {
             var e = new RoverlikeEntrySmallGridItem_1.RoverlikeEntrySmallGridItem;
             return e.BindOnItemClick(this.CMf), e
@@ -36,7 +36,7 @@ class RoverlikeSettleReinforcementPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.ZRv = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.oLv; this.GetItem(2).GetOwner())
+        this.FUv = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.$Uv; this.GetItem(2).GetOwner())
     }
     Refresh(e)
     {
@@ -46,21 +46,21 @@ class RoverlikeSettleReinforcementPanel extends UiPanelBase_1.UiPanelBase
         {
             var i = {
                 ConfigId: r,
-                Type: Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance
+                Type: Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance
             };
             t.push(i)
         }
         e = 0 < t.length;
-        this.ZRv?.SetActive(e);
-        this.GetItem(3)?.SetUIActive(!e), e && this.ZRv.RefreshByData(t, void 0, !0)
+        this.FUv?.SetActive(e);
+        this.GetItem(3)?.SetUIActive(!e), e && this.FUv.RefreshByData(t, void 0, !0)
     }
     SelectByKey(e)
     {
-        this.ZRv?.SelectGridProxyByKey(e, !1)
+        this.FUv?.SelectGridProxyByKey(e, !1)
     }
     ClearSelect()
     {
-        this.ZRv?.DeselectCurrentGridProxy()
+        this.FUv?.DeselectCurrentGridProxy()
     }
 }
 exports.RoverlikeSettleReinforcementPanel = RoverlikeSettleReinforcementPanel;

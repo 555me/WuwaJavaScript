@@ -24,7 +24,7 @@ class LordGymFirstBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
     }
     OnStart()
     {
-        this.JCv()
+        this.CMv()
     }
     OnHandleLoadScene()
     {
@@ -64,7 +64,7 @@ class LordGymFirstBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
         this.LordEntranceScrollView?.GetGenericLayout()?.SelectGridProxy(e);
         this.SelectedEntranceId = this.LordEntranceList[e], await ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceId(this.SelectedEntranceId, !1)
     }
-    JCv()
+    CMv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

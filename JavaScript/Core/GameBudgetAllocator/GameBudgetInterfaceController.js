@@ -74,9 +74,9 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase
     {
         this.RK.UpdateBudgetTime(e)
     }
-    static RegisterTick(e, t, r, i; a = !0; o = !0; s = !0; n = !0)
+    static RegisterTick(e, t, r, a; i = !0; o = !0; s = !0; n = !0)
     {
-        return this.UK.has(r) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 25, "Object has already added!"); this.UK.get(r)) : (e = cpp_1.FKuroGameBudgetAllocatorInterface.RegisterFunction(e, t, i, r.ScheduledTick, a ? r.ScheduledAfterTick : void 0, o ? r.OnEnabledChange : void 0, s ? r.OnWasRecentlyRenderedOnScreenChange : void 0, n ? r.LocationProxyFunction : void 0, r); this.UK.set(r, e), e)
+        return this.UK.has(r) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 25, "Object has already added!"); this.UK.get(r)) : (e = cpp_1.FKuroGameBudgetAllocatorInterface.RegisterFunction(e, t, a, r.ScheduledTick, i ? r.ScheduledAfterTick : void 0, o ? r.OnEnabledChange : void 0, s ? r.OnWasRecentlyRenderedOnScreenChange : void 0, n ? r.LocationProxyFunction : void 0, r); this.UK.set(r, e), e)
     }
     static UnregisterTick(e)
     {
@@ -87,13 +87,13 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase
     {
         cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(e, t, r)
     }
-    static ComputeDistanceScore(e, t, r, i)
+    static ComputeDistanceScore(e, t, r, a)
     {
         var e = new UE.Vector(e[0], e[1], e[2]);
         t = new UE.Vector(t[0], t[1], t[2]);
-        a = (GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterDtailConfig || GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.CreateCharacterEntityConfigOnly(), GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterDtailConfig);
-        i = i ? a.Normal_Render : a.Normal_NotRendered;
-        return cpp_1.FKuroGameBudgetAllocatorInterface.ComputeDistanceScore(e, t, .01 * i.TickReductionStartSize, .01 * i.TickReductionIntervalSize, i.MaxInterval, r)
+        i = (GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterDtailConfig || GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.CreateCharacterEntityConfigOnly(), GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterDtailConfig);
+        a = a ? i.Normal_Render : i.Normal_NotRendered;
+        return cpp_1.FKuroGameBudgetAllocatorInterface.ComputeDistanceScore(e, t, .01 * a.TickReductionStartSize, .01 * a.TickReductionIntervalSize, a.MaxInterval, r)
     }
     static RegisterOnceTaskDefaultGroup(e, t, r)
     {
@@ -119,6 +119,10 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase
     {
         cpp_1.FKuroGameBudgetAllocatorInterface.SetUsePerformanceActorCalculateBounds(e, t, r)
     }
+    static SetConstantTick(e, t, r, a; i = !0)
+    {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 37, "[GameBudget]设置对象恒定高频Tick", ["GroupName", e], ["Token", t], ["Value", r], ["Reason", a], ["ReduceWhenInvisible", i]), cpp_1.FKuroGameBudgetAllocatorInterface.SetConstantTick(e, t, r, i)
+    }
     static SetPerformanceLimitMode(e)
     {
         this.AK = e;
@@ -131,7 +135,7 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase
     }
     static TryUpdateCenterRoleOffset(e)
     {
-        e = e.GetComponent(318)?.GetCenterActorLocationOffset();
+        e = e.GetComponent(321)?.GetCenterActorLocationOffset();
         e && this.SetCenterActorLocationOffset(e)
     }
     static PK()

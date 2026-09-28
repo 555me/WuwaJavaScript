@@ -126,9 +126,9 @@ this.Wtg]))
     }
     OnStart()
     {
-        return this.Gce = this.Entity.GetComponent(271);
-        this.Lie = this.Entity.GetComponent(222);
-        this.Ikg = this.Entity.GetComponent(272);
+        return this.Gce = this.Entity.GetComponent(274);
+        this.Lie = this.Entity.GetComponent(225);
+        this.Ikg = this.Entity.GetComponent(275);
         this.osg = this.Gce?.VehicleMovement?.MotorFrontWheelHang.GPerCm ?? .07;
         this.ssg = this.Gce?.VehicleMovement?.MotorBackWheelHang.GPerCm ?? .07, !0
     }
@@ -323,6 +323,6 @@ this.bkg], ["now", t]); this.bkg = t, AudioSystem_1.AudioSystem.SetSwitch("motor
     }
 };
 MotorcycleAudioComponent.Lkg = Stats_1.Stat.Create("MotorcycleAudioComponent.DetectFloorHandle");
-MotorcycleAudioComponent = MotorcycleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(309)], MotorcycleAudioComponent);
+MotorcycleAudioComponent = MotorcycleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(312)], MotorcycleAudioComponent);
 exports.MotorcycleAudioComponent = MotorcycleAudioComponent;
 //# sourceMappingURL=MotorcycleAudioComponent.js.map

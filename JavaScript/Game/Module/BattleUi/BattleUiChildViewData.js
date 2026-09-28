@@ -12,7 +12,7 @@ class BattleUiChildViewData
     constructor()
     {
         this.EQe = [];
-        this.jXv = [];
+        this.O6v = [];
         this.SQe = new Map;
         this.uD1 = new Set
     }
@@ -29,11 +29,11 @@ class BattleUiChildViewData
     Init()
     {
         this.EQe.length = 0;
-        for (let t = this.jXv.length = 0; t < 46; t++) this.EQe.push(1);
-        this.jXv.push(new Array(21).fill(0));
-        this.jXv[t][0] = 1;
+        for (let t = this.O6v.length = 0; t < 46; t++) this.EQe.push(1);
+        this.O6v.push(new Array(21).fill(0));
+        this.O6v[t][0] = 1;
         this.EQe.push(0);
-        this.jXv.push(new Array(21).fill(0))
+        this.O6v.push(new Array(21).fill(0))
     }
     OnLeaveLevel()
     {}
@@ -46,9 +46,9 @@ class BattleUiChildViewData
     SetChildVisible(t, i, e; l = !0; s = 0)
     {
         var o = this.EQe[i];
-        h = this.jXv[i][t];
+        h = this.O6v[i][t];
         h = VisibleStateUtil_1.VisibleStateUtil.SetVisible(h, e, s);
-        h = 0 === (this.jXv[i][t] = h);
+        h = 0 === (this.O6v[i][t] = h);
         h = VisibleStateUtil_1.VisibleStateUtil.SetVisible(o, h, t);
         return this.EQe[i] = h, !l || o === h || 0 !== o && 0 !== h || this.yQe(i);
         19 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 94, "SetChildVisible", ["visibleReason", t], ["childType", i], ["bVisible", e], ["subVisibleReason", s]);
@@ -109,7 +109,7 @@ class BattleUiChildViewData
                 for (let t = 0; t < 21; t++)
                     if (!VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t))
                     {
-                        var e = this.jXv[i]?.[t] ?? 0;
+                        var e = this.O6v[i]?.[t] ?? 0;
                         l = [];
                         for (let t = 0; t < 31; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(e, t) || l.push(t);
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t], ["子原因", l.join(",")])

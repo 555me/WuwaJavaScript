@@ -53,9 +53,9 @@ class BulletActionRunner
             {
                 this.PVo.length = 0;
                 this.xVo.length = 0;
-                for (const i of o.values())
+                for (const n of o.values())
                 {
-                    var r = i.GetBulletInfo();
+                    var r = n.GetBulletInfo();
                     this.PVo.push(r)
                 }
             }
@@ -75,13 +75,13 @@ class BulletActionRunner
     bVo(t = 0; e = !1)
     {
         let o = 0;
-        var r = this.AVo;
         for (const s of this.PVo)
         {
             PerformanceController_1.PerformanceController.IsEntityTickPerformanceTest && (o = cpp_1.KuroTime.GetMilliseconds64());
             try
             {
-                if (this.wVo = s, 0 < t)
+                var r = (this.wVo = s).ActionCenter;
+                if (0 < t)
                 {
                     var l = s.PersistentActionList;
                     if (e)
@@ -90,16 +90,16 @@ class BulletActionRunner
                         for (const a of l) a.Tick(t);
                     for (let t = l.length - 1; 0 <= t; t--)
                     {
-                        var i = l[t];
-                        i.IsFinish && (l.splice(t, 1), r.RecycleBulletAction(i))
+                        var n = l[t];
+                        n.IsFinish && (l.splice(t, 1), r.RecycleBulletAction(n))
                     }
                 }
                 for (; 0 < s.ActionInfoList.length || 0 < s.NextActionInfoList.length;)
                 {
                     for (const c of s.ActionInfoList)
                     {
-                        var n = r.CreateBulletAction(c.Type);
-                        BulletConstant_1.BulletConstant.OpenActionStat ? (BulletActionRunner.qVo[c.Type]?.Start(), n.Execute(s, c), BulletActionRunner.qVo[c.Type]?.Stop()) : n.Execute(s, c), n.IsInPool || n.IsFinish ? r.RecycleBulletAction(n) : s.PersistentActionList.push(n)
+                        var i = r.CreateBulletAction(c.Type);
+                        BulletConstant_1.BulletConstant.OpenActionStat ? (BulletActionRunner.qVo[c.Type]?.Start(), i.Execute(s, c), BulletActionRunner.qVo[c.Type]?.Stop()) : i.Execute(s, c), i.IsInPool || i.IsFinish ? r.RecycleBulletAction(i) : s.PersistentActionList.push(i)
                     }
                     s.SwapActionInfoList()
                 }
@@ -141,7 +141,7 @@ class BulletActionRunner
     static InitStat()
     {
         if (BulletConstant_1.BulletConstant.OpenActionStat && !(0 < this.qVo.length))
-            for (let t = 0; t < 19; t++) 6 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitCollision")) : 3 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitMove")) : 7 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionUpdateEffect")) : 13 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionDestroyBullet")) : 11 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionSummonBullet")) : BulletConstant_1.BulletConstant.OpenAllActionStat ? this.qVo.push(Stats_1.Stat.CreateNoFlameGraph("BulletAction" + t)) : this.qVo.push(void 0)
+            for (let t = 0; t < 20; t++) 6 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitCollision")) : 3 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionInitMove")) : 7 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionUpdateEffect")) : 13 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionDestroyBullet")) : 11 === t ? this.qVo.push(Stats_1.Stat.Create("BulletActionSummonBullet")) : BulletConstant_1.BulletConstant.OpenAllActionStat ? this.qVo.push(Stats_1.Stat.CreateNoFlameGraph("BulletAction" + t)) : this.qVo.push(void 0)
     }
 }(exports.BulletActionRunner = BulletActionRunner).BVo = Stats_1.Stat.Create("BulletActionRunner");
 BulletActionRunner.qVo = new Array;

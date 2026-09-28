@@ -4,26 +4,56 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.BattleUiSpecialRoleDataAiMiSi = void 0;
-const ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+const EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
+HudUnitManager_1 = require("../../HudUnit/HudUnitManager");
 BattleUiSpecialRoleDataBase_1 = require("./BattleUiSpecialRoleDataBase");
+mechanicalTag = 225676701;
 class BattleUiSpecialRoleDataAiMiSi extends BattleUiSpecialRoleDataBase_1.BattleUiSpecialRoleDataBase
 {
     constructor()
     {
         super(...arguments);
-        this.bHa = !1
+        this.bHa = !1;
+        this.tZy = !1;
+        this.iZy = !1;
+        this.Owy = () =>
+        {
+            this.rZy()
+        };
+        this.oZy = (e, t) =>
+        {
+            this.bHa && (this.iZy = t; this.rZy())
+        }
     }
     OnInit()
     {
         var e;
         this.bHa = this.RoleData?.ActorComp?.IsAutonomousProxy ?? !1;
-        this.bHa && (e = ModelManager_1.ModelManager.BattleUiModel.GetCount(0) + 1, ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(10))
+        this.bHa && (e = ModelManager_1.ModelManager.BattleUiModel.GetCount(0) + 1, ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(10); this.RoleData?.ListenForTagSignificantChanged(mechanicalTag; this.oZy, !0), ControllerHolder_1.ControllerHolder.HudUnitController.GetIsInitHud() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HudInited; this.Owy))
     }
     OnClear()
     {
         var e;
-        this.bHa && (this.bHa = !1; e = Math.max(ModelManager_1.ModelManager.BattleUiModel.GetCount(0) - 1, 0), ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), e <= 0) && ControllerHolder_1.ControllerHolder.HudUnitController.TryDestroyHud(10)
+        this.bHa && (this.iZy = !1; this.rZy(); this.bHa = !1; e = Math.max(ModelManager_1.ModelManager.BattleUiModel.GetCount(0) - 1, 0), ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), e <= 0) && ControllerHolder_1.ControllerHolder.HudUnitController.TryDestroyHud(10)
+    }
+    OnChangeRole(e)
+    {
+        this.bHa && this.rZy()
+    }
+    rZy()
+    {
+        HudUnitManager_1.HudUnitManager.GetIsInitHud() && (this.RoleData?.IsCurEntity && this.iZy ? this.nZy() : this.sZy())
+    }
+    nZy()
+    {
+        this.tZy || (this.tZy = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddStrengthItem, 5))
+    }
+    sZy()
+    {
+        this.tZy && (this.tZy = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveStrengthItem, 5))
     }
 }
 exports.BattleUiSpecialRoleDataAiMiSi = BattleUiSpecialRoleDataAiMiSi;

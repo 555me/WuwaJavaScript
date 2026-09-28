@@ -35,7 +35,7 @@ class TsAnimNotifyStateCounterAttack extends TsAnimNotifyStateBase_1.default
         {
             t = t.CharacterActorComponent?.Entity;
             if (!t?.Valid) return !1;
-            var s = t.GetComponent(227);
+            var s = t.GetComponent(230);
             s = (this.AnMessageId = s?.CreateAnimNotifyContent(i.GetName(); this.exportIndex); t.GetComponent(45));
             i = t.GetComponent(69);
             if (!s?.Valid || !i?.Valid) return !1;

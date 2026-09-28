@@ -10,6 +10,7 @@ EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../../UniversalComponents/Content/ActivityRewardList");
@@ -27,7 +28,10 @@ class ActivitySpring25SubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.kZs = () =>
         {
-            ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleConfirmClickInActivitySubView()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleConfirmClickInActivitySubView()
+            })
         };
         this.gkl = () =>
         {

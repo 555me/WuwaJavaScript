@@ -23,9 +23,9 @@ class NewcomerSplashView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.H3e = void 0;
         this.KAp = 0;
-        this.AO0 = () =>
+        this.KF0 = () =>
         {
-            this.UO0(this.KAp) && (ActivityController_1.ActivityController.OpenActivityById(this.KAp, 3); this.CloseMe())
+            this.QF0(this.KAp) && (ActivityController_1.ActivityController.OpenActivityById(this.KAp, 3); this.CloseMe())
         };
         this.rOe = () =>
         {
@@ -37,21 +37,21 @@ class NewcomerSplashView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[1, UE.UILayoutBase], [5, UE.UIButtonComponent], [2, UE.UIItem], [6, UE.UITexture], [7, UE.UITexture]];
         this.BtnBindInfo = [[5;
-this.AO0]]
+this.KF0]]
     }
     async OnBeforeStartAsync()
     {
         var e = this.OpenParam;
         e = "number" == typeof e ? e : Number(e);
-        this.UO0(e) && (this.KAp = e; this.H3e = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1); this.rOe), await Promise.resolve())
+        this.QF0(e) && (this.KAp = e; this.H3e = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1); this.rOe), await Promise.resolve())
     }
-    UO0(e)
+    QF0(e)
     {
         return Number.isFinite(e) && !(e <= 0) && (e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e)) && e instanceof ActivitySevenDaySignData_1.ActivitySevenDaySignData && !!e.CheckIfInShowTime() || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ActivityAdvice"); this.CloseMe(), !1)
     }
     OnBeforeShow()
     {
-        this.VAv();
+        this.eNv();
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("NewPlayerSplashScreenItem");
         if (e) try
         {
@@ -68,7 +68,7 @@ this.AO0]]
             ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(10)
         }
     }
-    VAv()
+    eNv()
     {
         var e;
         r = this.GetTexture(6);

@@ -22,14 +22,15 @@ class AdventureTargetRewardItem extends LoopScrollMediumItemGrid_1.LoopScrollMed
     {
         this.SetSelected(t);
         var t = e[0].ItemId;
-        o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
-        o && (e = {
+        i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
+        i && (e = {
             Type: 4,
             Data: e,
             IsOmitBottomText: !0,
             BottomText: e[1].toString(),
             ItemConfigId: t,
-            StarLevel: o.QualityId
+            StarLevel: i.QualityId,
+            IsReceivedFlagVisible: !1
         }; this.Apply(e))
     }
     OnForceSelected()

@@ -23,39 +23,39 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     constructor()
     {
         super(...arguments);
-        this.wZv = new SpecialEnergyBarPercentMachine_1.SpecialEnergyBarPercentMachine;
-        this.bZv = void 0;
-        this.PZv = void 0;
-        this.AZv = !1;
-        this.UZv = !1;
-        this.DZv = !1;
+        this.Xyy = new SpecialEnergyBarPercentMachine_1.SpecialEnergyBarPercentMachine;
+        this.Yyy = void 0;
+        this.zyy = void 0;
+        this.Jyy = !1;
+        this.Zyy = !1;
+        this.eSy = !1;
         this._ii = 2;
-        this.$uy = void 0;
-        this.Wuy = void 0;
-        this.Xty = (t, i, s) =>
+        this.MNy = void 0;
+        this.ENy = void 0;
+        this.lTy = (t, i, s) =>
         {
-            0 === this._ii ? this.BZv(t, i, s) : this.qZv(t, i, s)
+            0 === this._ii ? this.iSy(t, i, s) : this.nSy(t, i, s)
         };
-        this.BZv = (t, i, s) =>
+        this.iSy = (t, i, s) =>
         {
             var e = this.GetQinTargetAttributePercent();
-            this.AZv = 1 <= e;
-            this.kZv()
+            this.Jyy = 1 <= e;
+            this.rSy()
         };
-        this.GZv = (t, i, s) =>
+        this.oSy = (t, i, s) =>
         {
             var e = this.GetJianTargetAttributePercent();
-            this.UZv = 1 <= e;
-            this.kZv()
+            this.Zyy = 1 <= e;
+            this.rSy()
         };
-        this.qZv = (t, i, s) =>
+        this.nSy = (t, i, s) =>
         {
             var e = this.GetMorphTargetAttributePercent();
-            this.Kuy(0 < e && e < 1);
-            this.Quy(1 <= e);
-            this.PZv?.RefreshKeyEnable(1 <= e, !1);
-            this.wZv.SetTargetPercent(e);
-            this.OZv()
+            this.INy(0 < e && e < 1);
+            this.TNy(1 <= e);
+            this.zyy?.RefreshKeyEnable(1 <= e, !1);
+            this.Xyy.SetTargetPercent(e);
+            this.sSy()
         };
         this.Ss1 = (t, i) =>
         {
@@ -68,7 +68,7 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     OnInitData()
     {
-        this.wZv.Init(this.GetMorphTargetAttributePercent())
+        this.Xyy.Init(this.GetMorphTargetAttributePercent())
     }
     GetAttributePercent(t, i)
     {
@@ -92,25 +92,25 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForAttributeChanged(QIN_ATTR_ID; this.Xty);
-        this.ListenForAttributeChanged(MAX_QIN_ATTR_ID; this.Xty);
-        this.ListenForAttributeChanged(JIAN_ATTR_ID; this.GZv);
-        this.ListenForAttributeChanged(MAX_JIAN_ATTR_ID; this.GZv);
+        this.ListenForAttributeChanged(QIN_ATTR_ID; this.lTy);
+        this.ListenForAttributeChanged(MAX_QIN_ATTR_ID; this.lTy);
+        this.ListenForAttributeChanged(JIAN_ATTR_ID; this.oSy);
+        this.ListenForAttributeChanged(MAX_JIAN_ATTR_ID; this.oSy);
         this.ListenForTagAddOrRemoveChanged(morphTagId; this.Ss1)
     }
-    Kuy(t)
+    INy(t)
     {
-        this.$uy !== t && ((this.$uy = t) ? (this.StopTweenAnim(11); this.PlayTweenAnim(10)) : (this.StopTweenAnim(10); this.PlayTweenAnim(11)))
+        this.MNy !== t && ((this.MNy = t) ? (this.StopTweenAnim(11); this.PlayTweenAnim(10)) : (this.StopTweenAnim(10); this.PlayTweenAnim(11)))
     }
-    Quy(t)
+    TNy(t)
     {
-        this.Wuy !== t && ((this.Wuy = t) ? this.PlayTweenAnim(12) : this.PlayTweenAnim(15))
+        this.ENy !== t && ((this.ENy = t) ? this.PlayTweenAnim(12) : this.PlayTweenAnim(15))
     }
-    kZv(t = !1)
+    rSy(t = !1)
     {
-        t && (this.AZv = 1 <= this.GetQinTargetAttributePercent(); this.UZv = 1 <= this.GetJianTargetAttributePercent());
-        t = this.UZv && this.AZv;
-        this.DZv !== t && (t ? this.PlayTweenAnim(7) : (this.StopTweenAnim(7); this.GetItem(3).SetUIActive(!1); this.GetItem(2).SetAlpha(1); this.GetItem(2).SetUIActive(!0)); this.bZv?.SetKeyEnable(t); this.DZv = t)
+        t && (this.Jyy = 1 <= this.GetQinTargetAttributePercent(); this.Zyy = 1 <= this.GetJianTargetAttributePercent());
+        t = this.Zyy && this.Jyy;
+        this.eSy !== t && (t ? this.PlayTweenAnim(7) : (this.StopTweenAnim(7); this.GetItem(3).SetUIActive(!1); this.GetItem(2).SetAlpha(1); this.GetItem(2).SetUIActive(!0)); this.Yyy?.SetKeyEnable(t); this.eSy = t)
     }
     async OnBeforeStartAsync()
     {
@@ -119,13 +119,13 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     async InitBarItem()
     {
-        this.bZv = new SpecialEnergyBarQingXiaoSlot_1.SpecialEnergyBarQingXiaoSlot;
-        this.bZv.InitData(this.RoleData; this.Config);
-        this.bZv.ForceHideBottomLine = !0, await this.bZv.InitByActorAsync(this.GetItem(1).GetOwner())
+        this.Yyy = new SpecialEnergyBarQingXiaoSlot_1.SpecialEnergyBarQingXiaoSlot;
+        this.Yyy.InitData(this.RoleData; this.Config);
+        this.Yyy.ForceHideBottomLine = !0, await this.Yyy.InitByActorAsync(this.GetItem(1).GetOwner())
     }
     async InitMorphKeyItem()
     {
-        !this.NeedInitKeyItem || Info_1.Info.IsInTouch() || this.Config.KeyInfoList.length <= 0 || (this.PZv = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem; this.PZv.SetConfig(this.Config); this.ExtraKeyItemList.push(this.PZv), await this.PZv.CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey"; this.GetItem(6)))
+        !this.NeedInitKeyItem || Info_1.Info.IsInTouch() || this.Config.KeyInfoList.length <= 0 || (this.zyy = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem; this.zyy.SetConfig(this.Config); this.ExtraKeyItemList.push(this.zyy), await this.zyy.CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey"; this.GetItem(6)))
     }
     OnStart()
     {
@@ -137,9 +137,9 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         this.InitTweenAnim(12);
         this.InitTweenAnim(15);
         this._Oe();
-        this.OZv();
-        this.kZv(!0);
-        this.PZv?.RefreshKeyEnable(1 <= this.GetMorphTargetAttributePercent(), !0)
+        this.sSy();
+        this.rSy(!0);
+        this.zyy?.RefreshKeyEnable(1 <= this.GetMorphTargetAttributePercent(), !0)
     }
     _Oe()
     {
@@ -156,23 +156,23 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
                     this.PlayTweenAnim(9);
                     this.GetUiNiagara(13).SetUIActive(!1);
                     this.GetUiNiagara(14).SetUIActive(!1);
-                    this.kZv(!1);
+                    this.rSy(!1);
                     break;
                 case 1:
                     2 !== this._ii && this.StopTweenAnim(9);
                     this.PlayTweenAnim(8);
                     this.GetUiNiagara(13).SetUIActive(!0);
                     this.GetUiNiagara(14).SetUIActive(!0);
-                    this.OZv();
-                    this.PZv?.RefreshKeyEnable(1 <= this.GetMorphTargetAttributePercent(), !1)
+                    this.sSy();
+                    this.zyy?.RefreshKeyEnable(1 <= this.GetMorphTargetAttributePercent(), !1)
             }
             this.GetItem(6).SetUIActive(1 === t);
             this._ii = t
         }
     }
-    OZv()
+    sSy()
     {
-        var t = this.wZv.GetCurPercent();
+        var t = this.Xyy.GetCurPercent();
         this.GetSlider(5).SetValue(t);
         this.GetUiNiagara(13).SetNiagaraVarFloat("Dissolve", 1 - t);
         this.GetUiNiagara(14).SetNiagaraVarFloat("Dissolve", t)
@@ -180,8 +180,8 @@ class SpecialEnergyBarQingXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     Tick(t)
     {
         super.Tick(t);
-        this.bZv?.Tick(t);
-        this.wZv.Update(t) && this.OZv()
+        this.Yyy?.Tick(t);
+        this.Xyy.Update(t) && this.sSy()
     }
 }
 exports.SpecialEnergyBarQingXiao = SpecialEnergyBarQingXiao;

@@ -198,7 +198,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         this.Mrm = !1;
         this.BanSprint = () =>
         {
-            var t = this.PerformComp?.Driver?.GetComponent(222);
+            var t = this.PerformComp?.Driver?.GetComponent(225);
             this.Mrm = t?.HasTag(1664561458) || (this.TagComp?.HasTag(-9258219) ?? !1);
             this.RefreshSprint()
         };
@@ -206,7 +206,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         this.Erm = !1;
         this.BanDrift = () =>
         {
-            var t = this.PerformComp?.Driver?.GetComponent(222);
+            var t = this.PerformComp?.Driver?.GetComponent(225);
             this.Erm = t?.HasTag(952008256) || (this.TagComp?.HasTag(823224219) ?? !1) || (this.TagComp?.HasTag(-1809415382) ?? !1);
             this.RefreshBackBraking()
         };
@@ -284,12 +284,12 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
     }
     O5a(t)
     {
-        t = t.PassengerEntity?.GetComponent(222);
+        t = t.PassengerEntity?.GetComponent(225);
         t?.ListenForTagAddOrRemove(1664561458; this.BanSprint), t?.ListenForTagAddOrRemove(952008256; this.BanDrift), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), t && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ForceReleaseInput; this.PMe)
     }
     LHf(t)
     {
-        t = t.PassengerEntity?.GetComponent(222);
+        t = t.PassengerEntity?.GetComponent(225);
         this.PressingBackBraking = !1;
         this.PressingSprint = !1;
         this.InSprint = !1;
@@ -298,8 +298,8 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
     OnStart()
     {
         return super.OnStart();
-        this.MoveComp = this.Entity.GetComponent(271);
-        this.AudioComp = this.Entity.GetComponent(309);
+        this.MoveComp = this.Entity.GetComponent(274);
+        this.AudioComp = this.Entity.GetComponent(312);
         this.TagComp?.ListenForTagAddOrRemove(-9258219; this.BanSprint);
         this.TagComp?.ListenForTagAddOrRemove(823224219; this.BanDrift);
         this.TagComp?.ListenForTagAddOrRemove(-1809415382; this.BanDrift);
@@ -348,7 +348,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
     }
     InputAdjustedTouch(t)
     {
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? 5 !== this.MoveComp.MotorSubState ? this.WfC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache; this.TmpVector1; this.F7g; this.N7g; this.WfC) : MotorcycleInputComponent_1.ConvertCycleInputToSquared(this.MotorInputCache; this.TmpVector1) : (this.TmpVector1.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1); this.TmpVector1.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1)), (this.PerformComp?.Driver?.GetComponent(222)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0; this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? 5 !== this.MoveComp.MotorSubState ? this.WfC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache; this.TmpVector1; this.F7g; this.N7g; this.WfC) : MotorcycleInputComponent_1.ConvertCycleInputToSquared(this.MotorInputCache; this.TmpVector1) : (this.TmpVector1.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1); this.TmpVector1.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1)), (this.PerformComp?.Driver?.GetComponent(225)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0; this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
     }
     ExecuteInputCommand(t, i)
     {
@@ -384,7 +384,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         var i;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 68, "[MotorcycleInputComponent.ExecuteSkill] ExecuteSkill", ["SkillId", t.IntValue]);
         this.LastInputSeconds = Time_1.Time.NowSeconds;
-        210012 === t.IntValue ? (i = this.Entity.GetComponent(251))?.Driver && i.TryLeave(i.Driver) : this.WZo(t.IntValue)
+        210012 === t.IntValue ? (i = this.Entity.GetComponent(254))?.Driver && i.TryLeave(i.Driver) : this.WZo(t.IntValue)
     }
     ExecuteSwitchWalk(t)
     {
@@ -526,6 +526,6 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         return t.IsNearlyZero() ? (i.Reset(), !0) : (r = Rotator_1.Rotator.NormalizeAxis(Math.atan2(t.Y, t.X) * MathUtils_1.MathUtils.RadToDeg); n = Math.abs(r); r = Math.sign(r), n < s ? (i.X = t.Size(); i.Y = r * (n / s), !0) : n < e ? (i.X = t.Size() * (h ? 1 : -1); i.Y = r, h) : (i.X = -t.Size(); i.Y = r * ((MathCommon_1.MathCommon.FlatAngle - n) / (MathCommon_1.MathCommon.FlatAngle - e)), !1))
     }
 };
-MotorcycleInputComponent = MotorcycleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(270)], MotorcycleInputComponent);
+MotorcycleInputComponent = MotorcycleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleInputComponent);
 exports.MotorcycleInputComponent = MotorcycleInputComponent;
 //# sourceMappingURL=MotorcycleInputComponent.js.map

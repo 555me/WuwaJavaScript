@@ -217,7 +217,7 @@ this.jbe]]
         var t = this.Pe.GetItemData().ItemId;
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
         e = PayShopDefine_1.payShopNeedOrnamentRoleIconShopSet.has(this.Pe.PayShopId);
-        this.eyp = e && 28 === i, !this.eyp || !(e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(t)?.GetRoleSkinIds()?.[0]) || (t = ((i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.RoleId) ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i) : void 0)?.RoleHeadIconCircle ?? "", StringUtils_1.StringUtils.IsEmpty(t)) ? (this.typ = ""; this.Zvp?.SetUiActive(!1)) : this.eyp && !this.Zvp ? (this.Zvp = new PayShopRoleRoundIconItem_1.PayShopRoleRoundIconItem; this.Zvp.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Head"; this.GetItem(19)).then(() =>
+        this.eyp = e && 30 === i, !this.eyp || !(e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(t)?.GetRoleSkinIds()?.[0]) || (t = ((i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.RoleId) ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i) : void 0)?.RoleHeadIconCircle ?? "", StringUtils_1.StringUtils.IsEmpty(t)) ? (this.typ = ""; this.Zvp?.SetUiActive(!1)) : this.eyp && !this.Zvp ? (this.Zvp = new PayShopRoleRoundIconItem_1.PayShopRoleRoundIconItem; this.Zvp.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Head"; this.GetItem(19)).then(() =>
         {
             this.iyp()
         })) : (this.Zvp?.SetUiActive(this.eyp); this.typ !== t && (this.typ = t; this.Zvp?.SetIconByPath(t)))

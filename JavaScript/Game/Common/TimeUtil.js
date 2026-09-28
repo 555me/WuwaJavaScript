@@ -238,10 +238,10 @@ class TimeUtil
         for (; r >= o;)
         {
             var T = TimeUtil.Fde[r](m);
-            D = this.Ode.GetTextById(s[r]);
-            l = T ? T[0] : 0;
-            D = StringUtils_1.StringUtils.Format(D, l.toString());
-            m = T ? T[1] : m, a.Append(D), --r
+            l = this.Ode.GetTextById(s[r]);
+            D = T ? T[0] : 0;
+            l = StringUtils_1.StringUtils.Format(l, D.toString());
+            m = T ? T[1] : m, a.Append(l), --r
         }
         return {
             CountDownText: a.ToString(),
@@ -305,6 +305,11 @@ class TimeUtil
     {
         var t = new Date(Time_1.Time.ServerTimeStamp);
         return t.getHours() < TimeUtil.CrossDayHour && t.setDate(t.getDate() - 1), t.setHours(TimeUtil.CrossDayHour, 0, 0, 0), t.getTime()
+    }
+    static GetCurrentCrossDayIndex()
+    {
+        var t = new Date(Time_1.Time.ServerTimeStamp);
+        return t.getUTCHours() < TimeUtil.CrossDayHour && t.setUTCDate(t.getUTCDate() - 1), t.setUTCHours(TimeUtil.CrossDayHour, 0, 0, 0), Math.floor(t.getTime() / TimeUtil.InverseMillisecond / TimeUtil.OneDaySeconds)
     }
     static GetTimeDataFormat(t)
     {

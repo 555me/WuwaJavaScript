@@ -58,7 +58,7 @@ class StepBaseItem extends UiPanelBase_1.UiPanelBase
             n = MapUtil_1.MapUtil.GetDungeonsRelation(n, i.DungeonId);
             if (3 === n || 1 !== n && !this.DescribeTextVisible)
             {
-                if (i.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return !1;
+                if (i.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && i.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) return !1;
                 if (void 0 !== FastReturnUtil_1.FastReturnUtil.Resolve(i)) return !1;
                 n = i.GetTrackAreaInfo(r);
                 let e = "";

@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const UE = require("ue");
-TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
 Log_1 = require("../../Core/Common/Log");
 ResourceSystem_1 = require("../../Core/Resource/ResourceSystem");
 FNameUtil_1 = require("../../Core/Utils/FNameUtil");
@@ -15,6 +14,7 @@ ModelManager_1 = require("../Manager/ModelManager");
 BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil");
 BaseSkillComponent_1 = require("../NewWorld/Character/Common/Component/Skill/BaseSkillComponent");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
+TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
 class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
 {
     constructor()
@@ -45,7 +45,7 @@ class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
         {
             let s = n.GetEntityNoBlueprint();
             if (!s?.Valid) return !1;
-            var o = s.GetComponent(227)?.CreateAnimNotifyContent(r.GetName(); this.exportIndex);
+            var o = s.GetComponent(230)?.CreateAnimNotifyContent(r.GetName(); this.exportIndex);
             l = this.GetInitTransform(n);
             if (this.使用召唤者子弹)
             {
@@ -129,11 +129,13 @@ class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
         if (!this.传入当前实体位置) return new UE.TransformDouble;
         let t = void 0;
         var i;
-        if (FNameUtil_1.FNameUtil.IsNothing(this.指定Tag的Component) ? t = e.Mesh : 0 < (i = e.GetComponentsByTag(UE.SceneComponent.StaticClass(); this.指定Tag的Component)).Num() && (t = i.Get(0)), t?.IsValid())
-        {
-            if (FNameUtil_1.FNameUtil.IsNothing(this.骨骼名字)) return t.D_K2_GetComponentToWorld();
-            if (t.DoesSocketExist(this.骨骼名字)) return t.D_GetSocketTransform(this.骨骼名字, 0)
-        }
+        s = !FNameUtil_1.FNameUtil.IsNothing(this.指定Tag的Component);
+        if (s ? 0 < (i = e.GetComponentsByTag(UE.SceneComponent.StaticClass(); this.指定Tag的Component)).Num() && (t = i.Get(0)) : t = e.Mesh, t?.IsValid())
+            if (FNameUtil_1.FNameUtil.IsNothing(this.骨骼名字))
+            {
+                if (s) return t.D_K2_GetComponentToWorld()
+            }
+        else if (t.DoesSocketExist(this.骨骼名字)) return t.D_GetSocketTransform(this.骨骼名字, 0);
         return e.D_GetTransform()
     }
     GetRandomIndex()

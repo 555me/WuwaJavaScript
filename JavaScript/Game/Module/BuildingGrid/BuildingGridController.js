@@ -15,11 +15,11 @@ class BuildingGridController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(27286, BuildingGridController.HKu), !0
+        return Net_1.Net.Register(25103, BuildingGridController.HKu), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(27286), !0
+        return Net_1.Net.UnRegister(25103), !0
     }
     static Kod(e, r, t, o, l)
     {

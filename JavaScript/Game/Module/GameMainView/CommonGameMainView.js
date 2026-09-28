@@ -81,6 +81,14 @@ class CommonGameMainView extends UiTickViewBase_1.UiTickViewBase
     {
         await this.ts1?.PlayHideSequenceAsync()
     }
+    PushCameraHandle(e, i, t)
+    {
+        this.ts1?.NeedUiCameraBehavior() && this.ts1.PushCameraHandle(e, i, t)
+    }
+    PopCameraHandle(e, i, t, s)
+    {
+        this.ts1?.NeedUiCameraBehavior() && this.ts1.PopCameraHandle(e, i, t, s)
+    }
 }
 exports.CommonGameMainView = CommonGameMainView;
 //# sourceMappingURL=CommonGameMainView.js.map

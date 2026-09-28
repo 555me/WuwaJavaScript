@@ -80,10 +80,10 @@ function applyOffsetThenGetTransform(e, t)
 }
 class SpawnEffectImplementation
 {
-    static vMy(e, t)
+    static SEM(e, t)
     {
-        var n = SpawnEffectImplementation.yMy.get(e);
-        n ? n.push(t) : (SpawnEffectImplementation.yMy.set(e, [t]), EventSystem_1.EventSystem.OnceWithTarget(e, EventDefine_1.EEventName.RemoveEntity, SpawnEffectImplementation.SMy))
+        var n = SpawnEffectImplementation.MEM.get(e);
+        n ? n.push(t) : (SpawnEffectImplementation.MEM.set(e, [t]), EventSystem_1.EventSystem.OnceWithTarget(e, EventDefine_1.EEventName.RemoveEntity, SpawnEffectImplementation.EEM))
     }
     static RegisterEffectHandler(a)
     {
@@ -106,7 +106,7 @@ class SpawnEffectImplementation
         return (e, t, n) =>
         {
             n = n.value;
-            n || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType参数不对", ["ESwitchEffectStateEffectType", a]), SpawnEffectImplementation.NCy.has(a) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType重复注册", ["ESwitchEffectStateEffectType", a]) : SpawnEffectImplementation.NCy.set(a, n)
+            n || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType参数不对", ["ESwitchEffectStateEffectType", a]), SpawnEffectImplementation.eQy.has(a) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType重复注册", ["ESwitchEffectStateEffectType", a]) : SpawnEffectImplementation.eQy.set(a, n)
         }
     }
     static ScreenEffectHandler(e, t)
@@ -114,7 +114,7 @@ class SpawnEffectImplementation
         var n = new TsScreenEffectContext(e.Path);
         const a = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(e.Path);
         let f = void 0;
-        return e.BindSubScreenKey && ((f = ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(e.BindSubScreenKey)) ? f.BindScreenEffect(a) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 105, "屏幕特效绑定分屏失败：找不到分屏相机", ["BindSubScreenKey", e.BindSubScreenKey])), void 0 !== e.DestroyTime && TimerSystem_1.TimerSystem.Delay(() =>
+        return e.BindSubScreenKey && ((f = ControllerHolder_1.ControllerHolder.CameraController.GetSeparateCameraModel(e.BindSubScreenKey)) ? f.BindScreenEffect(a) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 106, "屏幕特效绑定分屏失败：找不到分屏相机", ["BindSubScreenKey", e.BindSubScreenKey])), void 0 !== e.DestroyTime && TimerSystem_1.TimerSystem.Delay(() =>
         {
             f && f.UnbindScreenEffect(a), ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(a)
         }, e.DestroyTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, "LevelEventSpawnEffectV2", t,
@@ -143,7 +143,7 @@ class SpawnEffectImplementation
                     {
                         EffectId: o
                     }
-                }, !0), n.EntityHandle?.Valid && n.EntityHandle.Entity?.Valid && (SpawnEffectImplementation.vMy(n.EntityHandle, o), n.ShouldAttachToEntity))
+                }, !0), n.EntityHandle?.Valid && n.EntityHandle.Entity?.Valid && (SpawnEffectImplementation.SEM(n.EntityHandle, o), n.ShouldAttachToEntity))
             {
                 var t = n.EntityHandle.Entity.GetComponent(1)?.Owner;
                 a = EffectSystem_1.EffectSystem.GetEffectActor(o);
@@ -173,7 +173,7 @@ class SpawnEffectImplementation
     }
     static MpcEffectHandler(t, e)
     {
-        var n = SpawnEffectImplementation.qdv(t.Pos2);
+        var n = SpawnEffectImplementation.Opv(t.Pos2);
         if (n)
         {
             const f = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, n.ToUeTransform(), t.Path, "[MpcEffectHandler]");
@@ -185,16 +185,16 @@ class SpawnEffectImplementation
                     const c = [];
                     for (const r of t.Params)
                     {
-                        var a = SpawnEffectImplementation.Odv(o, r);
+                        var a = SpawnEffectImplementation.Fpv(o, r);
                         a && (c.push(a), ModelManager_1.ModelManager.LevelEffectModel.AcquireMpcParam(a.key, f))
                     }
                     0 < c.length && EffectSystem_1.EffectSystem.AddFinishCallback(f, () =>
                     {
-                        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 101, "[MpcEffectHandler] FinishCallback 触发,复位 MPC 参数", ["EffectId", f], ["Path", t.Path]);
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 102, "[MpcEffectHandler] FinishCallback 触发,复位 MPC 参数", ["EffectId", f], ["Path", t.Path]);
                         for (const e of c) ModelManager_1.ModelManager.LevelEffectModel.ReleaseMpcParamIfOwner(e.key, f) && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, o, e.fname, ColorUtils_1.ColorUtils.LinearClear)
                     })
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 101, "[MpcEffectHandler] MPC_ForGameplayParameter 尚未加载完成,跳过本次参数写入");
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[MpcEffectHandler] MPC_ForGameplayParameter 尚未加载完成,跳过本次参数写入");
                 return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, "LevelEventSpawnEffectV2", e,
                 {
                     Name: "StopEffect",
@@ -204,11 +204,11 @@ class SpawnEffectImplementation
                     }
                 }, !0), new TsMpcEffectContext(t.Path)
             }
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 101, "[MpcEffectHandler] SpawnEffect 失败,跳过 MPC 参数写入与保底注册", ["Path", t.Path])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[MpcEffectHandler] SpawnEffect 失败,跳过 MPC 参数写入与保底注册", ["Path", t.Path])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 101, "[MpcEffectHandler] 无法解析 Pos2", ["Pos2Type", t.Pos2.Type])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[MpcEffectHandler] 无法解析 Pos2", ["Pos2Type", t.Pos2.Type])
     }
-    static qdv(e)
+    static Opv(e)
     {
         let t, n;
         switch (e.Type)
@@ -229,7 +229,7 @@ class SpawnEffectImplementation
         }
         if (t) return applyOffsetThenGetTransform(t, n)
     }
-    static Odv(e, t)
+    static Fpv(e, t)
     {
         var n, a, f;
         if ("PPV_CenterPosition" === t.Type) return f = t;
@@ -238,11 +238,11 @@ class SpawnEffectImplementation
             key: n,
             fname: a
         }) : void 0;
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 101, "[MpcEffectHandler] 未知 MPC 参数类型", ["Type", t.Type])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 102, "[MpcEffectHandler] 未知 MPC 参数类型", ["Type", t.Type])
     }
     static SwitchEffectStateHandler(e, t)
     {
-        var n = SpawnEffectImplementation.NCy.get(e.EffectType.Type);
+        var n = SpawnEffectImplementation.eQy.get(e.EffectType.Type);
         if (n) return n(e, t);
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 75, "[SwitchEffectStateHandler] 未注册的特效类型", ["Type", e.EffectType.Type])
     }
@@ -295,14 +295,14 @@ class SpawnEffectImplementation
 }
 SpawnEffectImplementation.NWc = new Map;
 SpawnEffectImplementation.VWc = new Map;
-SpawnEffectImplementation.NCy = new Map;
-SpawnEffectImplementation.yMy = new WeakMap;
-SpawnEffectImplementation.SMy = (e, t) =>
+SpawnEffectImplementation.eQy = new Map;
+SpawnEffectImplementation.MEM = new WeakMap;
+SpawnEffectImplementation.EEM = (e, t) =>
 {
-    var n = SpawnEffectImplementation.yMy.get(t);
+    var n = SpawnEffectImplementation.MEM.get(t);
     if (n)
     {
-        SpawnEffectImplementation.yMy.delete(t);
+        SpawnEffectImplementation.MEM.delete(t);
         for (const a of n) EffectSystem_1.EffectSystem.StopEffectById(a, `[SpawnEffectImplementation] 移除实体${t.Id}销毁特效`, !0)
     }
 }, __decorate([SpawnEffectImplementation.RegisterEffectHandler("ScreenEffect")], SpawnEffectImplementation, "ScreenEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("Effect")], SpawnEffectImplementation, "CommonEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("DissolveEffect")], SpawnEffectImplementation, "DissolveEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("MpcEffect")], SpawnEffectImplementation, "MpcEffectHandler", null), __decorate([SpawnEffectImplementation.RegisterEffectHandler("SwitchEffectState")], SpawnEffectImplementation, "SwitchEffectStateHandler", null), __decorate([SpawnEffectImplementation.RegisterSwitchEffectStateHandler("ScreenEffect")], SpawnEffectImplementation, "SwitchScreenEffectStateHandler", null), __decorate([SpawnEffectImplementation.RegisterCommonEffectContextGenerator(1)], SpawnEffectImplementation, "EffectEntityPos2Context", null), __decorate([SpawnEffectImplementation.RegisterCommonEffectContextGenerator(0)], SpawnEffectImplementation, "EffectPlayerPos2Context", null), __decorate([SpawnEffectImplementation.RegisterCommonEffectContextGenerator(2)], SpawnEffectImplementation, "AbsolutePos2Context", null);

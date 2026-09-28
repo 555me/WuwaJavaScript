@@ -67,7 +67,7 @@ this.PVi]]
     Cy1(e)
     {
         var t;
-        s = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
+        s = ModelManager_1.ModelManager.BattleTeamModel.Context.GetDungeonConfig();
         i = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentOpenAbyssActivityData();
         if (s && i)
         {

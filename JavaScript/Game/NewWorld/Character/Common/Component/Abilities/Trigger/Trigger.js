@@ -20,6 +20,7 @@ SceneTeamEvent_1 = require("../../../../../../Module/SceneTeam/SceneTeamEvent");
 ActorUtils_1 = require("../../../../../../Utils/ActorUtils");
 CombatLog_1 = require("../../../../../../Utils/CombatLog");
 ConditionFormula_1 = require("../../../../../../Utils/Trigger/ConditionFormula");
+SquadAttributeTypes_1 = require("../../../../../Player/Component/SquadAttributeTypes");
 CampUtils_1 = require("../../../Blueprint/Utils/CampUtils");
 AbilityEvent_1 = require("../AbilityEvent");
 CharacterAttributeTypes_1 = require("../CharacterAttributeTypes");
@@ -131,7 +132,9 @@ class Trigger
             case TriggerType_1.ETriggerEvent.LeaveBattleTrigger:
                 return LeaveBattleTrigger;
             case TriggerType_1.ETriggerEvent.ClearShowTargetTrigger:
-                return ClearShowTargetTrigger
+                return ClearShowTargetTrigger;
+            case TriggerType_1.ETriggerEvent.SquadAttributeChangeTrigger:
+                return SquadAttributeChangeTrigger
         }
     }
     CanContinuousTrigger()
@@ -199,17 +202,18 @@ class BeHitTrigger extends Trigger
     }
     OnEvent(t)
     {
-        this.Checker && !this.Checker() || (t = {
+        var e;
+        this.Checker && !this.Checker() || (e = [...t.SkillGenres]; e = {
             Attacker: t.Attacker,
             Victim: t.Target,
             SkillID: t.SkillId,
-            SkillType: t.SkillGenre,
+            SkillTypes: e,
             BulletID: Number(t.BulletId),
             CounterType: t.CounterAttackType,
             SkillHitCount: t.SkillHitCount ?? INVALID_HIT_COUNT,
             BulletHitCount: t.BulletHitCount ?? INVALID_HIT_COUNT,
             BattleFlags: t.BattleFlags
-        }; this.EvaluateAndExecute(t))
+        }; this.EvaluateAndExecute(e))
     }
 }
 class HitTrigger extends Trigger
@@ -246,11 +250,13 @@ class HitTrigger extends Trigger
         if (!this.Checker || this.Checker())
         {
             let t = e.Attacker;
-            e = {
-                Attacker: t = FollowUtils_1.FollowUtils.IsFollowShooterByEntity(t) ? FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(t) : t,
+            FollowUtils_1.FollowUtils.IsFollowShooterByEntity(t) && (t = FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(t));
+            var i = [...e.SkillGenres];
+            i = {
+                Attacker: t,
                 Victim: e.Target,
                 SkillID: e.SkillId,
-                SkillType: e.SkillGenre,
+                SkillTypes: i,
                 BulletID: Number(e.BulletId),
                 CounterType: e.CounterAttackType,
                 SkillHitCount: e.SkillHitCount ?? INVALID_HIT_COUNT,
@@ -259,7 +265,7 @@ class HitTrigger extends Trigger
                 BulletHitCountByVictim: e.BulletHitCountByVictim ?? INVALID_HIT_COUNT,
                 BattleFlags: e.BattleFlags
             };
-            this.EvaluateAndExecute(e)
+            this.EvaluateAndExecute(i)
         }
     }
 }
@@ -271,14 +277,15 @@ class HitTriggerIncludingVision extends Trigger
         this.TargetType = 0;
         this.OnEvent = (t, e) =>
         {
-            this.Checker && !this.Checker() || (e = {
+            var i;
+            this.Checker && !this.Checker() || (i = [...e.SkillGenres]; i = {
                 Attacker: e.Attacker,
                 Victim: e.Target,
                 SkillID: e.SkillId,
-                SkillType: e.SkillGenre,
+                SkillTypes: i,
                 BulletID: Number(e.BulletId),
                 CounterType: e.CounterAttackType
-            }; this.EvaluateAndExecute(e))
+            }; this.EvaluateAndExecute(i))
         }
     }
     OnInitParams(t)
@@ -339,7 +346,7 @@ class AttributeChangedTrigger extends Trigger
     }
     BPm(t)
     {
-        var e = t?.GetComponent(187);
+        var e = t?.GetComponent(190);
         e && (e = e.GetCurrentValue(this.AttributeId); this.OnEvent(this.AttributeId, t, e, e))
     }
 }
@@ -382,10 +389,20 @@ class TagTrigger extends Trigger
         this.InitBehavior = 0;
         this.TagIds = [];
         this.LogicRelation = 0;
-        this.OnEvent = (t, e) =>
+        this.n1M = new Map;
+        this.s1M = () =>
         {
-            this.CheckRemove === e || this.Checker && !this.Checker() || (e = this.OwnerTriggerComp?.Entity.GetComponent(222)) && this.CheckTagCondition(e, !1) && this.EvaluateAndExecute(
-            {})
+            var t = 1 === this.TargetType;
+            t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(t);
+            e = new Set;
+            for (const r of t) e.add(r.CreatureDataId);
+            for (const n of [...this.n1M.keys()]) e.has(n) || this.a1M(n);
+            for (const h of t)
+            {
+                var i;
+                s = h.Entity?.GetComponent(225);
+                s && ((i = this.n1M.get(h.CreatureDataId)) ? i.EntityId === h.Id && i.Comp === s || (this.a1M(h.CreatureDataId); this.h1M(h.CreatureDataId, h.Id, s, !1)) : this.h1M(h.CreatureDataId, h.Id, s, !0))
+            }
         }
     }
     OnInitParams(t)
@@ -402,44 +419,105 @@ class TagTrigger extends Trigger
         this.InitBehavior = Number(t[3] ?? 0);
         this.LogicRelation = Number(t[4] ?? 0)
     }
+    l1M()
+    {
+        return 1 === this.TargetType || 2 === this.TargetType
+    }
+    _1M()
+    {
+        var t = [];
+        switch (this.TargetType)
+        {
+            case 0:
+                var e = this.OwnerTriggerComp?.Entity;
+                i = e?.GetComponent(225);
+                s = e?.GetComponent(0)?.GetCreatureDataId() ?? 0;
+                i && t.push(
+                {
+                    CreatureDataId: s,
+                    EntityId: e.Id,
+                    Comp: i
+                });
+                break;
+            case 1:
+            case 2:
+                s = 1 === this.TargetType;
+                for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(s))
+                {
+                    var r = n.Entity?.GetComponent(225);
+                    r && t.push(
+                    {
+                        CreatureDataId: n.CreatureDataId,
+                        EntityId: n.Id,
+                        Comp: r
+                    })
+                }
+        }
+        return t
+    }
+    u1M(t)
+    {
+        switch (this.InitBehavior)
+        {
+            case 1:
+                return 1 === this.LogicRelation ? t.HasAnyTag(this.TagIds) : t.HasAllTag(this.TagIds);
+            case 2:
+                return 1 === this.LogicRelation ? !t.HasAllTag(this.TagIds) : !t.HasAnyTag(this.TagIds);
+            default:
+                return !1
+        }
+    }
+    h1M(t, e, i, s)
+    {
+        if (i && !this.n1M.has(t))
+        {
+            s && this.u1M(i) && (!this.Checker || this.Checker()) && this.CheckTagCondition(i, !0) && this.EvaluateAndExecute(
+            {});
+            const n = i;
+            var r = (t, e) => this.c1M(n, e);
+            for (const h of this.TagIds) n.AddTagAddOrRemoveListener(h, r);
+            this.n1M.set(t,
+            {
+                EntityId: e,
+                Comp: n,
+                Cb: r
+            })
+        }
+    }
+    a1M(t)
+    {
+        var e = this.n1M.get(t);
+        if (e)
+        {
+            for (const i of this.TagIds) e.Comp.RemoveTagAddOrRemoveListener(i, e.Cb);
+            this.n1M.delete(t)
+        }
+    }
+    OnActive()
+    {
+        for (var
+            {
+                CreatureDataId: t,
+                EntityId: e,
+                Comp: i
+            }
+            of this._1M()) this.h1M(t, e, i, !0);
+        this.l1M() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.s1M)
+    }
+    OnInactive()
+    {
+        this.l1M() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.s1M);
+        for (const t of [...this.n1M.keys()]) this.a1M(t);
+        this.n1M.clear()
+    }
     CheckTagCondition(t, e)
     {
         return 0 !== this.TagIds.length && (1 === this.LogicRelation || 0 === this.LogicRelation) && (1 === this.LogicRelation ? !e || (this.CheckRemove ? !t.HasAllTag(this.TagIds) : t.HasAnyTag(this.TagIds)) : this.CheckRemove ? !t.HasAnyTag(this.TagIds) : t.HasAllTag(this.TagIds))
     }
-    OnActive()
+    c1M(t, e)
     {
-        if (0 !== this.TagIds.length)
-        {
-            var e = this.OwnerTriggerComp?.Entity.GetComponent(222);
-            if (e)
-            {
-                let t = !1;
-                switch (this.InitBehavior)
-                {
-                    case 1:
-                        t = 1 === this.LogicRelation ? e.HasAnyTag(this.TagIds) : e.HasAllTag(this.TagIds);
-                        break;
-                    case 2:
-                        t = 1 === this.LogicRelation ? !e.HasAllTag(this.TagIds) : !e.HasAnyTag(this.TagIds)
-                }
-                if (t)
-                {
-                    if (this.Checker && !this.Checker()) return;
-                    this.CheckTagCondition(e, !0) && this.EvaluateAndExecute(
-                    {})
-                }
-                for (const i of this.TagIds) e.AddTagAddOrRemoveListener(i; this.OnEvent)
-            }
-        }
-    }
-    OnInactive()
-    {
-        if (0 !== this.TagIds.length)
-        {
-            var t = this.OwnerTriggerComp?.Entity.GetComponent(222);
-            if (t)
-                for (const e of this.TagIds) t.RemoveTagAddOrRemoveListener(e; this.OnEvent)
-        }
+        this.CheckRemove === e || this.Checker && !this.Checker() || this.CheckTagCondition(t, !1) && this.EvaluateAndExecute(
+        {})
     }
 }
 class TagStackTrigger extends Trigger
@@ -468,7 +546,7 @@ class TagStackTrigger extends Trigger
     {
         if (void 0 !== this.TagId)
         {
-            var t = this.OwnerTriggerComp?.Entity.GetComponent(222);
+            var t = this.OwnerTriggerComp?.Entity.GetComponent(225);
             if (t)
             {
                 var e = t.GetTagCount(this.TagId);
@@ -486,7 +564,7 @@ class TagStackTrigger extends Trigger
     }
     OnInactive()
     {
-        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(222))?.RemoveTagChangedListener(this.TagId; this.OnEvent)
+        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(225))?.RemoveTagChangedListener(this.TagId; this.OnEvent)
     }
 }
 class LimitDodgeTrigger extends Trigger
@@ -526,17 +604,19 @@ class LimitDodgeTrigger extends Trigger
     }
     U_C(t, e, i, s)
     {
-        this.Checker && !this.Checker() || (e = {
+        var r;
+        this.Checker && !this.Checker() || (r = (EntitySystem_1.EntitySystem.Get(t.Id)?.GetComponent(45))?.GetSkillGenres(i) ?? []; this.EvaluateAndExecute(
+        {
             Attacker: t,
             Victim: e,
             SkillID: i,
-            SkillType: (EntitySystem_1.EntitySystem.Get(t.Id)?.GetComponent(45)?.GetSkillInfo(i))?.SkillGenre,
+            SkillTypes: r,
             BulletID: s
-        }; this.EvaluateAndExecute(e))
+        }))
     }
     x_C(t, e, i, s)
     {
-        e.GetComponent(222)?.HasTag(-1221493771) && this.U_C(t, e, i, s)
+        e.GetComponent(225)?.HasTag(-1221493771) && this.U_C(t, e, i, s)
     }
 }
 class SkillTrigger extends Trigger
@@ -565,7 +645,7 @@ class SkillTrigger extends Trigger
                     }
                     e = e.GetSkill(i);
                     e && (i = {
-                        SkillType: s?.SkillGenre,
+                        SkillTypes: e.SkillGenres,
                         SkillTags: r,
                         SkillID: i,
                         BattleFlags: e.BattleContext?.BattleFlags ?? [],
@@ -607,12 +687,14 @@ class DamageTrigger extends Trigger
                 if (h.CalculateType === this.CalculateType)
                 {
                     let t = e;
-                    e = {
-                        Attacker: t = FollowUtils_1.FollowUtils.IsFollowShooterByEntity(t) ? FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(t) : t,
+                    FollowUtils_1.FollowUtils.IsFollowShooterByEntity(t) && (t = FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(t));
+                    e = s?.SkillGenres ?? [];
+                    i = {
+                        Attacker: t,
                         Victim: i,
                         DamageID: h.Id,
                         SkillID: s?.SkillId ?? 0,
-                        SkillType: s?.SkillGenre,
+                        SkillTypes: e,
                         DamageType: h.Type,
                         DamageSubType: h.SubType,
                         ElementType: r.Element,
@@ -623,7 +705,7 @@ class DamageTrigger extends Trigger
                         BattleFlags: s.BattleFlags,
                         CounterType: s.CounterType ?? 0
                     };
-                    this.EvaluateAndExecute(e)
+                    this.EvaluateAndExecute(i)
                 }
             }
         }
@@ -654,12 +736,12 @@ class GlobalDamageTrigger extends Trigger
         this.OnEvent = (t, e, i, s) =>
         {
             var r, n, h, a;
-            this.Checker && !this.Checker() || (r = s.Damage, (n = s.DamageData).CalculateType === this.CalculateType && this.OwnerTriggerComp?.Entity.Valid && (a = this.OwnerTriggerComp?.Entity.GetComponent(3)?.ActorLocationProxy; h = e.GetComponent(3)?.ActorLocationProxy, a) && h && (Vector_1.Vector.DistSquared(a, h) > this.DistSquared || (a = {
+            this.Checker && !this.Checker() || (r = s.Damage, (n = s.DamageData).CalculateType === this.CalculateType && this.OwnerTriggerComp?.Entity.Valid && (h = this.OwnerTriggerComp?.Entity.GetComponent(3)?.ActorLocationProxy; a = e.GetComponent(3)?.ActorLocationProxy, h) && a && (Vector_1.Vector.DistSquared(h, a) > this.DistSquared || (h = i?.SkillGenres ?? []; a = {
                 Attacker: t,
                 Victim: e,
                 DamageID: n.Id,
                 SkillID: i?.SkillId ?? 0,
-                SkillType: i?.SkillGenre,
+                SkillTypes: h,
                 DamageType: n.Type,
                 DamageSubType: n.SubType,
                 ElementType: s.Element,
@@ -696,13 +778,13 @@ class BeDamageTrigger extends Trigger
         this.CalculateType = 0;
         this.OnEvent = (t, e, i, s) =>
         {
-            var r, n;
-            this.Checker && !this.Checker() || (r = s.Damage, (n = s.DamageData).CalculateType === this.CalculateType && (t = {
+            var r, n, h;
+            this.Checker && !this.Checker() || (r = s.Damage, (n = s.DamageData).CalculateType === this.CalculateType && (h = i?.SkillGenres ?? []; t = {
                 Attacker: t,
                 Victim: e,
                 DamageID: n.Id,
                 SkillID: i?.SkillId ?? 0,
-                SkillType: i?.SkillGenre,
+                SkillTypes: h,
                 DamageType: n.Type,
                 DamageSubType: n.SubType,
                 ElementType: s.Element,
@@ -740,19 +822,19 @@ class DeathTrigger extends Trigger
         this.ListenDeathType = 0;
         this.OnEvent = (t, e, i, s) =>
         {
-            var r;
-            this.Checker && !this.Checker() || (r = s.Damage; e = {
+            var r, n, h;
+            this.Checker && !this.Checker() || (r = s.Damage; n = s.DamageData; h = i?.SkillGenres ?? []; t = {
                 Attacker: t,
                 Victim: e,
-                DamageID: (t = s.DamageData).Id,
+                DamageID: n.Id,
                 SkillID: i?.SkillId ?? 0,
-                SkillType: i?.SkillGenre,
-                DamageType: t.Type,
-                DamageSubType: t.SubType,
+                SkillTypes: h,
+                DamageType: n.Type,
+                DamageSubType: n.SubType,
                 ElementType: s.Element,
                 DamageValue: -r,
                 IsCritical: i.IsCritical
-            }; this.EvaluateAndExecute(e))
+            }; this.EvaluateAndExecute(t))
         };
         this.OnDeathBefore = () =>
         {
@@ -784,19 +866,19 @@ class KillTrigger extends Trigger
         this.TargetType = 0;
         this.OnEvent = (t, e, i, s) =>
         {
-            var r;
-            this.Checker && !this.Checker() || (r = s.Damage; e = {
+            var r, n, h;
+            this.Checker && !this.Checker() || (r = s.Damage; n = s.DamageData; h = i?.SkillGenres ?? []; t = {
                 Attacker: t,
                 Victim: e,
-                DamageID: (t = s.DamageData).Id,
+                DamageID: n.Id,
                 SkillID: i?.SkillId ?? 0,
-                SkillType: i?.SkillGenre,
-                DamageType: t.Type,
-                DamageSubType: t.SubType,
+                SkillTypes: h,
+                DamageType: n.Type,
+                DamageSubType: n.SubType,
                 ElementType: s.Element,
                 DamageValue: -r,
                 IsCritical: i.IsCritical
-            }; this.EvaluateAndExecute(e))
+            }; this.EvaluateAndExecute(t))
         }
     }
     OnInitParams(t)
@@ -846,7 +928,7 @@ class QteGoBattleTrigger extends Trigger
     {
         super(...arguments);
         this.TargetType = 0;
-        this.OnEvent = (t, e) =>
+        this.OnEvent = (t, e, i) =>
         {
             if (!this.Checker || this.Checker())
             {
@@ -856,19 +938,20 @@ class QteGoBattleTrigger extends Trigger
                         if (t !== this.OwnerTriggerComp?.Entity.Id) return;
                         break;
                     case 1:
-                        var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
+                        var s = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
                         {
                             ParamType: 1
                         });
-                        if (i && i.IsMyRole()) break;
+                        if (s && s.IsMyRole()) break;
                         return
                 }
-                var s = EntitySystem_1.EntitySystem.Get(t);
+                var r = EntitySystem_1.EntitySystem.Get(t);
                 e = EntitySystem_1.EntitySystem.Get(e);
                 this.EvaluateAndExecute(
                 {
-                    GoBattleEntity: s,
-                    GoDownEntity: e
+                    GoBattleEntity: r,
+                    GoDownEntity: e,
+                    QteType: i
                 })
             }
         }
@@ -892,7 +975,7 @@ class QteGoDownTrigger extends Trigger
     {
         super(...arguments);
         this.TargetType = 0;
-        this.OnEvent = (t, e) =>
+        this.OnEvent = (t, e, i) =>
         {
             if (!this.Checker || this.Checker())
             {
@@ -902,19 +985,19 @@ class QteGoDownTrigger extends Trigger
                         if (e !== this.OwnerTriggerComp?.Entity.Id) return;
                         break;
                     case 1:
-                        var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e,
+                        var s = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e,
                         {
                             ParamType: 1
                         });
-                        if (i && i.IsMyRole()) break;
+                        if (s && s.IsMyRole()) break;
                         return
                 }
                 var t = EntitySystem_1.EntitySystem.Get(t);
-                s = EntitySystem_1.EntitySystem.Get(e);
+                r = EntitySystem_1.EntitySystem.Get(e);
                 this.EvaluateAndExecute(
                 {
                     GoBattleEntity: t,
-                    GoDownEntity: s
+                    GoDownEntity: r
                 })
             }
         }
@@ -1006,25 +1089,25 @@ class BuffStackInstigatorTrigger extends Trigger
     OnInitParams(t)
     {
         var e = Number(t[0] ?? 0);
-        if (0 !== e && 1 !== e && 2 !== e) this.lJ0(t);
+        if (0 !== e && 1 !== e && 2 !== e) this.fev(t);
         else
         {
             this.TargetType = e;
             e = t[1]?.split("#");
-            if (!e || e.length <= 0) this.lJ0(t);
+            if (!e || e.length <= 0) this.fev(t);
             else
             {
                 for (const s of e)
                 {
                     var i = Number(s);
-                    if (!Number.isInteger(i) || i <= 0) return void this.lJ0(t);
+                    if (!Number.isInteger(i) || i <= 0) return void this.fev(t);
                     this.ListenBuffIds.add(i)
                 }
-                this.ListenBuffIds.size <= 0 && this.lJ0(t)
+                this.ListenBuffIds.size <= 0 && this.fev(t)
             }
         }
     }
-    lJ0(t)
+    fev(t)
     {
         this.HasValidConfig = !1;
         this.ListenBuffIds.clear(), CombatLog_1.CombatLog.Error("PassiveSkill"; this.OwnerTriggerComp?.Entity, "BuffStackInstigatorTrigger参数错误", ["triggerName", ""], ["params", t])
@@ -1502,6 +1585,50 @@ class LeaveBattleTrigger extends Trigger
     OnInactive()
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged; this.OnEvent) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.OnEvent)
+    }
+}
+class SquadAttributeChangeTrigger extends Trigger
+{
+    constructor()
+    {
+        super(...arguments);
+        this.TargetType = 0;
+        this.AttributeId = SquadAttributeTypes_1.ESquadAttributeType.Proto_ESquadAttributeType_None;
+        this.HasValidConfig = !0;
+        this.suS = void 0;
+        this.OnEvent = (t, e, i) =>
+        {
+            this.Checker && !this.Checker() || this.EvaluateAndExecute(
+            {
+                NewValue: e,
+                OldValue: i
+            })
+        }
+    }
+    OnInitParams(t)
+    {
+        this.TargetType = Number(t[0] ?? 0);
+        this.AttributeId = Number(t[1] ?? 0);
+        this.AttributeId <= SquadAttributeTypes_1.ESquadAttributeType.Proto_ESquadAttributeType_None || this.AttributeId >= SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX ? (this.HasValidConfig = !1, CombatLog_1.CombatLog.Error("PassiveSkill"; this.OwnerTriggerComp?.Entity, "SquadAttributeChangeTrigger 非法的小队属性 Id", ["triggerName", ""], ["attributeId";
+this.AttributeId])) : 2 === this.TargetType && (this.HasValidConfig = !1, CombatLog_1.CombatLog.Error("PassiveSkill"; this.OwnerTriggerComp?.Entity, "SquadAttributeChangeTrigger 暂不支持 2-队伍(AllFormation) 监听对象", ["triggerName", ""], ["params", t]))
+    }
+    auS()
+    {
+        return this.OwnerTriggerComp?.Entity?.CheckGetComponent(0)?.GetPlayerId() ?? 0
+    }
+    huS(t)
+    {
+        if (!(t <= 0)) return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(390)
+    }
+    OnActive()
+    {
+        var t;
+        this.HasValidConfig && (this.suS = this.huS(this.auS()); this.suS) && (this.suS.AddListener(this.AttributeId; this.OnEvent); t = this.suS.GetCurrentValue(this.AttributeId); this.OnEvent(this.AttributeId, t, t))
+    }
+    OnInactive()
+    {
+        this.suS?.RemoveListener(this.AttributeId; this.OnEvent);
+        this.suS = void 0
     }
 }
 //# sourceMappingURL=Trigger.js.map

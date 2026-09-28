@@ -118,7 +118,7 @@ class PhantomUtil
     }
     static IsInVisionSkill()
     {
-        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(222);
+        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(225);
         return !!e && (e.HasTag(-2100129479) || e.HasTag(-1369542279))
     }
     static BeforeVisionSkillExecute(e, t)

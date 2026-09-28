@@ -418,9 +418,9 @@ class UiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         UiSceneManager_1.UiSceneManager.SetUiEndSequenceFrame(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiRoleSequenceEndKeyFrame)
     }
-    static GetUiWeaponBreachLevel()
+    static GetUiWeaponBreachLevel(e)
     {
-        return ModelManager_1.ModelManager.WeaponModel?.BlueprintWeaponBreachLevel ?? 0
+        return ModelManager_1.ModelManager.WeaponModel?.GetWeaponBreachLevelForMesh(e) ?? 0
     }
     static GetUiWeaponEquippedRoleId()
     {

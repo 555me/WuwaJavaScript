@@ -22,30 +22,31 @@ class CooperationController
             a = r?.EntityHandle;
             if (a && r.GetCreatureDataId() !== e)
             {
-                var a = a.Entity.CheckGetComponent(222);
-                n = o.GetTeamItem(e,
+                var n = a.Entity.CheckGetComponent(225);
+                a = !0 === a.Entity.GetComponent(31)?.IsSummonSitDownLocked;
+                l = o.GetTeamItem(e,
                 {
                     ParamType: 3
                 });
-                if (n?.EntityHandle)
-                    if (n.IsMyRole())
+                if (l?.EntityHandle)
+                    if (l.IsMyRole())
                     {
-                        if (a.HasTag(1008164187)) n.IsDead() && ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveRoleWhenCurrentRoleDead(n.GetCreatureDataId(); n.GetConfigId);
-                        else if (!a.HasTag(191377386))
+                        if (n.HasTag(1008164187)) l.IsDead() && ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveRoleWhenCurrentRoleDead(l.GetCreatureDataId(); l.GetConfigId);
+                        else if (!n.HasTag(191377386))
                         {
-                            var l = ModelManager_1.ModelManager.TowerModel.CheckInTower();
-                            t = ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower();
-                            t = l || t;
-                            if (a.HasTag(-1697149502)) t && !FormationDataController_1.FormationDataController.GlobalIsInFight && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotChangeRoleBeforeStartBattle");
+                            var t = ModelManager_1.ModelManager.TowerModel.CheckInTower();
+                            i = ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower();
+                            i = t || i;
+                            if (a || n.HasTag(-1697149502)) i && !FormationDataController_1.FormationDataController.GlobalIsInFight && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotChangeRoleBeforeStartBattle");
                             else
                             {
-                                if (1 === o.CurrentGroupType) return n.IsDead() ? ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || l ? void(l && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonShieldViewCantOpen")) : void ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveRole(n.GetCreatureDataId(); n.GetConfigId) : void(0 !== (t = n.CanGoBattle()) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色无法换人", ["Result", t], ["roleId";
-n.GetConfigId]) : this.n7a(r, n));
+                                if (1 === o.CurrentGroupType) return l.IsDead() ? ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || t ? void(t && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonShieldViewCantOpen")) : void ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveRole(l.GetCreatureDataId(); l.GetConfigId) : void(0 !== (i = l.CanGoBattle()) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色无法换人", ["Result", i], ["roleId";
+l.GetConfigId]) : this.n7a(r, l));
                                 Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "当前正在非战斗编队组，不能切角色")
                             }
                         }
                     }
-                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色为其他玩家的角色", ["CreatureDataId", e]), n.IsDead() ? ControllerHolder_1.ControllerHolder.DeadReviveController.CheckOtherPlayerReviveCooldown(n.GetPlayerId(); n.GetCreatureDataId()) : a.HasTag(-1697149502) || this.n7a(r, n);
+                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色为其他玩家的角色", ["CreatureDataId", e]), l.IsDead() ? ControllerHolder_1.ControllerHolder.DeadReviveController.CheckOtherPlayerReviveCooldown(l.GetPlayerId(); l.GetCreatureDataId()) : a || n.HasTag(-1697149502) || this.n7a(r, l);
                 else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色实体不存在", ["CreatureDataId", e])
             }
             else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "下场角色实体不存在或相同", ["CreatureDataId", e])

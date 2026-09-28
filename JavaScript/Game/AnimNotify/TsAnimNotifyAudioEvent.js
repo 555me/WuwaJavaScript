@@ -54,7 +54,7 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
         if (r?.IsValid())
         {
             if (r instanceof TsBaseCharacter_1.default)
-                if ((r.GetEntityNoBlueprint()?.GetComponent(222))?.HasTag(1654452863)) return;
+                if ((r.GetEntityNoBlueprint()?.GetComponent(225))?.HasTag(1654452863)) return;
             if (!GlobalData_1.GlobalData.GameInstance) return (o = AudioSystem_1.AudioSystem.GetAkComponent(r,
             {
                 SocketName: this.SocketName

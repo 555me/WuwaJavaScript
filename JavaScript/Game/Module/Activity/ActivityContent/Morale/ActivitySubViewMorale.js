@@ -11,6 +11,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 MoraleDefine_1 = require("../../../Morale/MoraleDefine");
 MoraleScoreProgressActivityPanel_1 = require("../../../Morale/View/MoraleScoreProgressActivityPanel");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
@@ -25,7 +26,10 @@ class ActivitySubViewMorale extends ActivitySubViewBase_1.ActivitySubViewBase
         this.FinishTipsSubPanel = void 0;
         this.Jk_ = () =>
         {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
+            })
         };
         this.Jtu = () =>
         {
@@ -82,8 +86,8 @@ class ActivitySubViewMorale extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     UpdateGuideQuestState()
     {
-        var e, i;
-        this.ActivityBaseData.IsUnLock() && (e = this.ActivityBaseData.GetPreGuideQuestFinishState(); this.GetItem(3).SetUIActive(e), e || (this.CommonInfoPanel.SetBtnText("Morale_title_36"); e = this.ActivityBaseData.GetPreShowGuideQuestName(), (i = this.CommonInfoPanel?.GetFunctional())?.FunctionButton?.SetUiActive(!0), i?.SetPanelConditionVisible(!0), i?.SetLockSpriteVisible(!1), i?.SetLockConditionButtonVisible(!1), i?.SetLockTextByTextId("Morale_title_35", e)))
+        var e, t;
+        this.ActivityBaseData.IsUnLock() && (e = this.ActivityBaseData.GetPreGuideQuestFinishState(); this.GetItem(3).SetUIActive(e), e || (this.CommonInfoPanel.SetBtnText("Morale_title_36"); e = this.ActivityBaseData.GetPreShowGuideQuestName(), (t = this.CommonInfoPanel?.GetFunctional())?.FunctionButton?.SetUiActive(!0), t?.SetPanelConditionVisible(!0), t?.SetLockSpriteVisible(!1), t?.SetLockConditionButtonVisible(!1), t?.SetLockTextByTextId("Morale_title_35", e)))
     }
 }
 exports.ActivitySubViewMorale = ActivitySubViewMorale;

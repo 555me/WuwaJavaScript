@@ -78,7 +78,7 @@ this.Mke]]
     async ido()
     {
         this.FirstCost = new CommonCostItem_1.CommonCostItem;
-        this.SecondCost = new CommonCostItem_1.CommonCostItem, await Promise.all([this.FirstCost.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
+        this.SecondCost = new CommonCostItem_1.CommonCostItem, await Promise.all([this.FirstCost.CreateByActorAsync(this.GetItem(10).GetOwner());
 this.SecondCost.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())])
     }
     async ofa()
@@ -118,7 +118,7 @@ this.nfa()]);
     }
     OnAfterHide()
     {
-        this.HelperBtn.UnBindRedDot();
+        this.HelperBtn.UnBindGivenUid(0);
         this.SelectedRoleIdSet.clear()
     }
     GetGuideUiItemAndUiItemForShowEx(t)
@@ -200,7 +200,7 @@ this.nfa()]);
     }
     BNe()
     {
-        this.HelperBtn.BindRedDot("MoonChasingRole")
+        this.HelperBtn.BindGivenUid("MoonChasingRole", 0)
     }
     SetDelegationData(t)
     {

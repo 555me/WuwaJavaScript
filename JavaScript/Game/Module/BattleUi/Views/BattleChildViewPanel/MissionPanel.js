@@ -39,8 +39,8 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
             if (void 0 !== s) switch (s)
             {
                 case 0:
-                    if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) break;
-                    return this.LU_.get(s).StartShow(e.ProcessId, i, e.IsSkipAnim);
+                    if (this.mHy()) return this.LU_.get(s).StartShow(e.ProcessId, i, e.IsSkipAnim);
+                    break;
                 case 1:
                 case 2:
                     return this.Lfm(s, e.ProcessId, i, e.IsSkipAnim)
@@ -179,6 +179,10 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
             t = this.UU_(0).GetCurrentProcess();
             for ([, i] of this.LU_) i.OnRefresh(e, t?.ProcessId ?? 0)
         }
+    }
+    mHy()
+    {
+        return !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || !!ModelManager_1.ModelManager.RecallQuestModel.CanMissionShowFirstRow()
     }
     async Pfm(e, i)
     {

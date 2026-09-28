@@ -97,7 +97,7 @@ class TutorialView extends UiViewBase_1.UiViewBase
         this._Rl = () =>
         {
             var t, i;
-            this.OpenParam && (t = this.OpenParam.TutorialId ?? 0, (i = ModelManager_1.ModelManager.TutorialModel?.GetSavedDataById(t))?.TutorialData) ? (i = i.TutorialData.TutorialType; this.hRl = t; this.Ivt.SelectToggleByIndex(i); this.hRl = -1) : this.Ivt.SelectToggleByIndex(0)
+            this.OpenParam && (t = this.OpenParam.TutorialId ?? 0, (i = ModelManager_1.ModelManager.TutorialModel?.GetSavedDataById(t))?.TutorialData) && !i.IsExcludedFromWiki ? (i = i.TutorialData.TutorialType; this.hRl = t; this.Ivt.SelectToggleByIndex(i); this.hRl = -1) : this.Ivt.SelectToggleByIndex(0)
         };
         this.HRo = (t, i, e) =>
         {
@@ -163,7 +163,7 @@ this.XRo]]
         for (const e in TutorialDefine_1.ETutorialType)
         {
             var i = Number(e);
-            isNaN(i) || this.s8e.push(i)
+            isNaN(i) || i === TutorialDefine_1.ETutorialType.Recall || this.s8e.push(i)
         }
         0 !== this.T_u && (this.s8e.length = 0; this.s8e.push(TutorialDefine_1.ETutorialType.All), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotNewTutorialType, TutorialDefine_1.ETutorialType.All));
         this.dqe = new CommonSearchComponent_1.CommonSearchComponent(this.GetItem(1); this.Mbe; this.Tqe);

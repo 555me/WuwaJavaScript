@@ -14,6 +14,11 @@ QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById
 ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class CommonConfig extends ConfigBase_1.ConfigBase
 {
+    constructor()
+    {
+        super(...arguments);
+        this.GMM = void 0
+    }
     GetSelectablePropItemTickMaxTime()
     {
         return CommonParamById_1.configCommonParamById.GetIntConfig("additem_accumulate_initialtime")
@@ -166,6 +171,11 @@ class CommonConfig extends ConfigBase_1.ConfigBase
     GetGachaJumpShopTabId()
     {
         return CommonParamById_1.configCommonParamById.GetIntConfig("GachaJumpShopTabId") ?? 0
+    }
+    GetUiModelEffectReflectionBlacklist()
+    {
+        return this.GMM || (this.GMM = new Set(CommonParamById_1.configCommonParamById.GetStringArrayConfig("UiModelEffectReflectionBlacklist") ?? []));
+        this.GMM
     }
     GetPanoramicUiDeferWhiteList()
     {

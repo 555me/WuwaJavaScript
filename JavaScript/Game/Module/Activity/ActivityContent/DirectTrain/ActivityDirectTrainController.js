@@ -58,7 +58,7 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "OnDirectTrainPreOpenCloseNotify", ["notify", e]), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(5), UiManager_1.UiManager.IsViewOpen("DirectTrainProView") && UiManager_1.UiManager.CloseView("DirectTrainProView"), UiManager_1.UiManager.IsViewOpen("DirectTrainDetailView") && UiManager_1.UiManager.CloseView("DirectTrainDetailView");
             ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen = !1, ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.EmitEventsForOther(!1)
         };
-        this.xbv = e =>
+        this.rGv = e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "OnDirectTrainInfoUpdateNotify", ["notify", e]), ModelManager_1.ModelManager.ActivityDirectTrainModel.UpdateDataFromNotify(e)
         };
@@ -81,11 +81,11 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
     }
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.Register(19058; this.lU_), Net_1.Net.Register(27587; this.KB1), Net_1.Net.Register(24387; this.XB1), Net_1.Net.Register(24614; this.xbv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.Register(19334; this.lU_), Net_1.Net.Register(23904; this.KB1), Net_1.Net.Register(28529; this.XB1), Net_1.Net.Register(20905; this.rGv)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.UnRegister(19058), Net_1.Net.UnRegister(27587), Net_1.Net.UnRegister(24387), Net_1.Net.UnRegister(24614)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.UnRegister(19334), Net_1.Net.UnRegister(23904), Net_1.Net.UnRegister(28529), Net_1.Net.UnRegister(20905)
     }
     OnOpenView(e)
     {}

@@ -28,6 +28,10 @@ class QuestTreeNodeItemBase extends GridProxyAbstract_1.GridProxyAbstract
     {
         ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocatingHelper?.LocateToNode(this.GetRootItem(), e)
     }
+    GetGuideFocusUiItem()
+    {
+        return this.GetRootItem()
+    }
 }
 exports.QuestTreeNodeItemBase = QuestTreeNodeItemBase;
 class QuestTreeNodeItemLoader

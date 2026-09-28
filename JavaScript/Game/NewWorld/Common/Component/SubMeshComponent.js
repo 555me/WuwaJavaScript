@@ -42,8 +42,8 @@ class SubMeshItem
         this.iwc = void 0;
         this.rwc = FNameUtil_1.FNameUtil.NONE;
         this.owc = Transform_1.Transform.Create();
-        this.Qkv = !1;
-        this.Xkv = void 0;
+        this.D7v = !1;
+        this.A7v = void 0;
         this.VisibleInternal = e.bVisible;
         this.iwc = e.GetAttachParent();
         this.rwc = e.GetAttachSocketName();
@@ -59,7 +59,7 @@ class SubMeshItem
     }
     get IsFrozen()
     {
-        return this.Qkv
+        return this.D7v
     }
     AttachToNewSocket(t, e)
     {
@@ -73,23 +73,23 @@ class SubMeshItem
     }
     TakeSnapshot()
     {
-        this.Xkv = this.Mesh.K2_GetComponentToWorld();
+        this.A7v = this.Mesh.K2_GetComponentToWorld();
         var t = this.Mesh.GetAnimInstance();
         t instanceof UE.KuroAnimInstance && t.SaveExtraFollowSnapshot()
     }
     ClearSnapshot()
     {
-        this.Xkv = void 0
+        this.A7v = void 0
     }
     FreezeToWorld(t = !0)
     {
         var e, s;
-        this.Qkv || ((e = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance ? (s = this.Xkv ?? this.Mesh.K2_GetComponentToWorld(), e.FreezeExtraFollowAtWorldTransform(s)) : (this.Mesh.K2_DetachFromComponent(1, 1, 1, !0); this.Xkv && this.Mesh.K2_SetWorldTransform(this.Xkv, !1, void 0, !0)); this.SetVisible(t); this.Qkv = !0)
+        this.D7v || ((e = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance ? (s = this.A7v ?? this.Mesh.K2_GetComponentToWorld(), e.FreezeExtraFollowAtWorldTransform(s)) : (this.Mesh.K2_DetachFromComponent(1, 1, 1, !0); this.A7v && this.Mesh.K2_SetWorldTransform(this.A7v, !1, void 0, !0)); this.SetVisible(t); this.D7v = !0)
     }
     Unfreeze()
     {
         var t;
-        this.Qkv && ((t = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance && t.UnfreezeExtraFollow(); this.ResetAttach(); this.ClearSnapshot(); this.Qkv = !1)
+        this.D7v && ((t = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance && t.UnfreezeExtraFollow(); this.ResetAttach(); this.ClearSnapshot(); this.D7v = !1)
     }
 }
 class SubMeshOrder
@@ -240,6 +240,6 @@ let SubMeshComponent = class SubMeshComponent extends EntityComponent_1.EntityCo
         return h
     }
 };
-SubMeshComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], SubMeshComponent);
+SubMeshComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(244)], SubMeshComponent);
 exports.SubMeshComponent = SubMeshComponent;
 //# sourceMappingURL=SubMeshComponent.js.map

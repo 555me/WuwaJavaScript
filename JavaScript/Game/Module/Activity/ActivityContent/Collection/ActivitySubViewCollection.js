@@ -19,6 +19,7 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 QuestController_1 = require("../../../QuestNew/Controller/QuestController");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
 WorldMapController_1 = require("../../../WorldMap/WorldMapController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityProgressComponent_1 = require("../UniversalComponents/Content/ActivityProgressComponent");
@@ -53,42 +54,45 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
         };
         this.ONe = () =>
         {
-            switch (this.ActivityBaseData.GetProgressState())
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                case 0:
+                switch (this.ActivityBaseData.GetProgressState())
                 {
-                    const e = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
-                    var t = () =>
+                    case 0:
                     {
-                        var t = {
-                            MarkId: ModelManager_1.ModelManager.QuestNewModel.TryGetMapMarkIdByQuestId(e),
-                            MarkType: 12,
-                            OpenFogId: 0
+                        const e = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
+                        var t = () =>
+                        {
+                            var t = {
+                                MarkId: ModelManager_1.ModelManager.QuestNewModel.TryGetMapMarkIdByQuestId(e),
+                                MarkType: 12,
+                                OpenFogId: 0
+                            };
+                            WorldMapController_1.WorldMapController.OpenView(2, !1, t)
                         };
-                        WorldMapController_1.WorldMapController.OpenView(2, !1, t)
-                    };
-                    if (!ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e))
-                    {
-                        QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 2, 0, t);
+                        if (!ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e))
+                        {
+                            QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 2, 0, t);
+                            break
+                        }
+                        t();
                         break
                     }
-                    t();
-                    break
+                    case 1:
+                        var [t] = this.ActivityBaseData.GetCurrentProgress();
+                        t = {
+                            MarkId: ConfigManager_1.ConfigManager.ActivityCollectionConfig.GetActivityCollectionConfig(t + 1).MarkId,
+                            MarkType: 0,
+                            OpenFogId: 0
+                        };
+                        t = (WorldMapController_1.WorldMapController.OpenView(2, !1, t); this.ActivityBaseData.GetCurrentProgressQuestId());
+                        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.ActivityBaseData.Id, t, 0, 0, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
+                        break;
+                    case 2:
+                        t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_prompt_finish");
+                        ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)
                 }
-                case 1:
-                    var [t] = this.ActivityBaseData.GetCurrentProgress();
-                    t = {
-                        MarkId: ConfigManager_1.ConfigManager.ActivityCollectionConfig.GetActivityCollectionConfig(t + 1).MarkId,
-                        MarkType: 0,
-                        OpenFogId: 0
-                    };
-                    t = (WorldMapController_1.WorldMapController.OpenView(2, !1, t); this.ActivityBaseData.GetCurrentProgressQuestId());
-                    ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.ActivityBaseData.Id, t, 0, 0, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
-                    break;
-                case 2:
-                    t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_prompt_finish");
-                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)
-            }
+            })
         }
     }
     OnRegisterComponent()

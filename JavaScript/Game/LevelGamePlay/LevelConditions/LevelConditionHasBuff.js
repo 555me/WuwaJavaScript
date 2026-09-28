@@ -16,10 +16,10 @@ class LevelConditionHasBuff extends LevelGeneralBase_1.LevelConditionBase
         t = Global_1.Global.BaseCharacter;
         if (!t) return !1;
         var t = t.CharacterActorComponent.Entity;
-        a = t.CheckGetComponent(189);
+        a = t.CheckGetComponent(192);
         if (!a) return !1;
         let s = 0 < a.GetBuffTotalStackById(l);
-        a = t.CheckGetComponent(207);
+        a = t.CheckGetComponent(210);
         return a && (s ||= 0 < (a.GetFormationBuffComp()?.GetBuffTotalStackById(l) ?? 0)), "Eq" === e.Compare ? s : !s
     }
 }

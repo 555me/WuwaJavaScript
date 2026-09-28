@@ -160,7 +160,7 @@ this.CurSkillId], ["cd", t]), t <= 0 ? this.F5_() : (this.Fcc(t), EventSystem_1.
     {
         if (this.sDe?.Valid)
         {
-            const i = this.sDe.Entity.GetComponent(189);
+            const i = this.sDe.Entity.GetComponent(192);
             var t;
             this.RemainingCount <= 0 ? (t = i.AddTagWithReturnHandle(this.CdTags); this.Oqn.push(t)) : (this.Oqn.forEach(t =>
             {
@@ -171,7 +171,7 @@ this.CurSkillId], ["cd", t]), t <= 0 ? this.F5_() : (this.Fcc(t), EventSystem_1.
     }
     InitCdTags(t)
     {
-        this.sDe = t, 0 < this.RemainingCount || 0 < this.Oqn.length || this.sDe?.Valid && (t = this.sDe.Entity.GetComponent(189).AddTagWithReturnHandle(this.CdTags); this.Oqn.push(t))
+        this.sDe = t, 0 < this.RemainingCount || 0 < this.Oqn.length || this.sDe?.Valid && (t = this.sDe.Entity.GetComponent(192).AddTagWithReturnHandle(this.CdTags); this.Oqn.push(t))
     }
     ClearCdTags(t)
     {
@@ -179,7 +179,7 @@ this.CurSkillId], ["cd", t]), t <= 0 ? this.F5_() : (this.Fcc(t), EventSystem_1.
         {
             if (this.sDe?.Valid)
             {
-                const i = this.sDe.Entity.GetComponent(189);
+                const i = this.sDe.Entity.GetComponent(192);
                 this.Oqn.forEach(t =>
                 {
                     i.RemoveBuffByHandle(t, -1, "实体清理时移除技能CDTag")

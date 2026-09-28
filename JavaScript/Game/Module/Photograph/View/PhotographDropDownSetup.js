@@ -74,8 +74,7 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase
     Refresh()
     {
         var e, o;
-        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType);
-        2 === this.SetupConfig.Type && (e = this.SetupConfig.Name; o = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(o, e); this._bi())
+        this.SetupConfig && 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name; o = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(o, e); this._bi())
     }
     _bi()
     {

@@ -22,6 +22,7 @@ class SceneInteractionLevel
         this.Rotation = void 0;
         this.PbDataId = 0;
         this.HandleId = 0;
+        this.EntityId = 0;
         this.CurrentState = void 0;
         this.LoadingLevelComplete = !1;
         this.InteractionActor = void 0;
@@ -36,7 +37,7 @@ class SceneInteractionLevel
         this.OnLevelStreamingHideCallback = void 0;
         this.t_r = !1
     }
-    Init(t, e, i, s, h, o, n, r; a = !1; c = 0, l)
+    Init(t, e, i, s, h, o, n, r; a = !1; c = 0; l = 0, v)
     {
         this.LevelStreamingDynamic = t;
         this.LevelName = e;
@@ -47,6 +48,7 @@ class SceneInteractionLevel
         this.HasTempState = !1;
         this.t_r = a;
         this.PbDataId = c;
+        this.EntityId = l;
         this.LevelStreamingDynamic.bInitiallyLoaded = !0;
         this.LevelStreamingDynamic.bInitiallyVisible = !0;
         this.LevelStreamingDynamic.SetShouldBeLoaded(!0);
@@ -54,7 +56,7 @@ class SceneInteractionLevel
         this.LoadingLevelComplete = !1;
         this.IsDestroyed = !1;
         this.OnLevelStreamingShowCallback = n;
-        this.OnLevelStreamingLoadedCallback = l, SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.Init]", ["HandleId", h], ["LevelName", e], ["IsInitShow", a], ["afterLoadVisible", r]);
+        this.OnLevelStreamingLoadedCallback = v, SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.Init]", ["HandleId", h], ["LevelName", e], ["IsInitShow", a], ["afterLoadVisible", r]);
         this.LevelStreamingDynamic.OnLevelShown.Add(() =>
         {
             this.i_r("Init")
@@ -237,7 +239,7 @@ this.LevelName]);
             this.OnLevelStreamingShowCallback = void 0;
             this.HasTempState && (this.o_r(this.TempTargetState; this.TempNeedTransition; this.TempForce, !this.t_r); this.HasTempState = !1);
             this.LevelStreamingDynamic?.OnLevelShown.Clear()
-        }); this.Dkd(e), SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.OnLevelShow]", ["HandleId";
+        }; this.EntityId); this.Dkd(e), SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.OnLevelShow]", ["HandleId";
 this.HandleId], ["Reason", t], ["LastWorldOrigin";
 this.LevelStreamingDynamic?.LoadedLevel?.LastWorldOrigin], ["LevelName";
 this.LevelName])) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 11, "找不到关卡蓝图,查看prefab是否按照规范进行制作", ["LevelName";

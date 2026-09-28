@@ -40,13 +40,13 @@ DRAG_POINTER_TRACE_DISTANCE = 5e4;
 DRAG_SNAP_DURATION_SECOND = .5;
 class ItemInspectController extends ControllerBase_1.ControllerBase
 {
-    static Vsy(e)
+    static zAy(e)
     {
         var a, t, r;
         o = ModelManager_1.ModelManager.ItemInspectModel;
         n = o.DragItemActor;
         _ = o.DragTargetActor;
-        n?.IsValid() && _?.IsValid() && (a = n.D_K2_GetActorLocation(); _ = _.D_K2_GetActorLocation(); this.Hsy.FromUeVector(_); this.jsy.FromUeVector(a); this.Hsy.SubtractionEqual(this.jsy); r = Global_1.Global.CharacterCameraManager; this.$sy.FromUeVector(r.D_GetActorForwardVector()); t = this.Hsy.DotProduct(this.$sy); t = this.Hsy.SizeSquared() - t * t; t = Math.sqrt(Math.max(t, 0)); r = r.D_GetCameraLocation(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 27, `物品检视，拖拽调试[${e}]`, ["拖拽物", UE.KismetSystemLibrary.GetPathName(n)], ["拖拽物位置", `${a.X.toFixed(1)},${a.Y.toFixed(1)},` + a.Z.toFixed(1)], ["目标点位置", `${_.X.toFixed(1)},${_.Y.toFixed(1)},` + _.Z.toFixed(1)], ["平面距离", t.toFixed(2)], ["判定距离", o.DragCheckDistance], ["平面深度", o.DragPlaneDepth.toFixed(1)], ["相机位置", `${r.X.toFixed(1)},${r.Y.toFixed(1)},` + r.Z.toFixed(1)], ["相机朝向", `${this.$sy.X.toFixed(2)},${this.$sy.Y.toFixed(2)},` + this.$sy.Z.toFixed(2)], ["拖拽物近期被渲染", n.WasRecentlyRendered(.2)])
+        n?.IsValid() && _?.IsValid() && (a = n.D_K2_GetActorLocation(); _ = _.D_K2_GetActorLocation(); this.JAy.FromUeVector(_); this.ZAy.FromUeVector(a); this.JAy.SubtractionEqual(this.ZAy); r = Global_1.Global.CharacterCameraManager; this.eUy.FromUeVector(r.D_GetActorForwardVector()); t = this.JAy.DotProduct(this.eUy); t = this.JAy.SizeSquared() - t * t; t = Math.sqrt(Math.max(t, 0)); r = r.D_GetCameraLocation(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 27, `物品检视，拖拽调试[${e}]`, ["拖拽物", UE.KismetSystemLibrary.GetPathName(n)], ["拖拽物位置", `${a.X.toFixed(1)},${a.Y.toFixed(1)},` + a.Z.toFixed(1)], ["目标点位置", `${_.X.toFixed(1)},${_.Y.toFixed(1)},` + _.Z.toFixed(1)], ["平面距离", t.toFixed(2)], ["判定距离", o.DragCheckDistance], ["平面深度", o.DragPlaneDepth.toFixed(1)], ["相机位置", `${r.X.toFixed(1)},${r.Y.toFixed(1)},` + r.Z.toFixed(1)], ["相机朝向", `${this.eUy.X.toFixed(2)},${this.eUy.Y.toFixed(2)},` + this.eUy.Z.toFixed(2)], ["拖拽物近期被渲染", n.WasRecentlyRendered(.2)])
     }
     static BindItemInspectActor(e)
     {
@@ -59,7 +59,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static OpenItemInspect(r, e, a)
     {
-        this.Wsy = !1;
+        this.tUy = !1;
         var t = r.RangeCheckConfig;
         o = t.CenterOffset;
         n = Global_1.Global.CharacterCameraManager;
@@ -72,7 +72,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
         t = (0, ItemInspectPointManagerCreator_1.createPointManager)(r.InteractPointsConfig);
         o && t ? ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor?.IsValid() ? ((_ = UE.NewObject(UE.TraceLineElement.StaticClass())).WorldContextObject = GlobalData_1.GlobalData.World; _.bIsSingle = !0, _.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic); n = r.TextUiConfig, ModelManager_1.ModelManager.ItemInspectModel.InitData(n.Type, r.RotateSpeed, o, t, r.ItemInteractFinishEffect, _, a), (o = ModelManager_1.ModelManager.ItemInspectModel.GetViewName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视玩法开始"), ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence("ItemInspect"), e?.(o), UiManager_1.UiManager.OpenViewByPlot(o, n, () =>
         {
-            ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor && (ModelManager_1.ModelManager.ItemInspectModel.OpenViewReady(); this.cCy())
+            ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor && (ModelManager_1.ModelManager.ItemInspectModel.OpenViewReady(); this._Ky())
         }); this.u0d(() =>
         {
             var e, a;
@@ -84,7 +84,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
                     var e = ModelManager_1.ModelManager.ItemInspectModel.CurItemId;
                     e = (this.sQu(e), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(e));
                     e?.IsValid() && ModelManager_1.ModelManager.ItemInspectModel.TargetQuat.FromUeQuat(e.K2_GetActorQuaternion());
-                    this.cCy()
+                    this._Ky()
                 })
             }, !0, !1); ModelManager_1.ModelManager.ItemInspectModel.CurItemId = a ?? 0, (t = Transform_1.Transform.Create()).SetLocation(e), (a = ActorSystem_1.ActorSystem.Get(UE.StaticMeshActor.StaticClass(), t.ToUeTransform())).SetActorHiddenInGame(!0); ModelManager_1.ModelManager.ItemInspectModel.DarkStageActor = a, GlobalData_1.GlobalData.IsPlayInEditor && a.SetActorLabel("ItemInspectDarkStage"); this.i0d().finally(() =>
             {
@@ -200,7 +200,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
                     this.hzu();
                     this.ResetRotateInput(), e.ResetDragRuntime(), TimerSystem_1.TimerSystem.Next(() =>
                     {
-                        e.GetPointManager() === n && this.dCy(t)
+                        e.GetPointManager() === n && this.uKy(t)
                     })
                 }
                 else t()
@@ -214,19 +214,19 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     static EnterInitialStage(e)
     {
         ModelManager_1.ModelManager.ItemInspectModel.RequestEnterInitialStage(e);
-        this.cCy()
+        this._Ky()
     }
     static IsStageInteractionEnabled()
     {
         var e = ModelManager_1.ModelManager.ItemInspectModel;
         return e.IsInspectReady() && !e.IsStageLifecycleLocked()
     }
-    static cCy()
+    static _Ky()
     {
         var e = ModelManager_1.ModelManager.ItemInspectModel;
-        e.IsInspectReady() && e.IsPendingEnterInitialStage() && (e = e.ConsumeEnterInitialStageRequest()) && this.mCy(e)
+        e.IsInspectReady() && e.IsPendingEnterInitialStage() && (e = e.ConsumeEnterInitialStageRequest()) && this.cKy(e)
     }
-    static mCy(e)
+    static cKy(e)
     {
         const a = ModelManager_1.ModelManager.ItemInspectModel;
         t = a.GetPointManager();
@@ -237,7 +237,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
 this.IsCurrentStageDragInteraction()]), e())
         }, !(o = t.GetCurrentStageEnterEffects()) || o.length <= 0 ? r() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，执行阶段开始效果", ["效果数量", o.length]); a.GetEffectCenter().ExecuteEffects(o, !1, 0, r))) : e()
     }
-    static dCy(e)
+    static uKy(e)
     {
         const a = ModelManager_1.ModelManager.ItemInspectModel.GetPointManager();
         if (a)
@@ -245,7 +245,7 @@ this.IsCurrentStageDragInteraction()]), e())
             const r = a.HasNextStage();
             var t = () =>
             {
-                r ? a.AdvanceToNextStage() ? (this.Ksy(); this.mCy(e)) : e() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，最终阶段结束并完成回正"), e())
+                r ? a.AdvanceToNextStage() ? (this.iUy(); this.cKy(e)) : e() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，最终阶段结束并完成回正"), e())
             };
             !r || a.ShouldResetAfterCurrentStageEnd() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，阶段结束开始回正", ["是否最终阶段", !r]); this.ResetItemRotation(t)) : t()
         }
@@ -272,8 +272,8 @@ this.IsCurrentStageDragInteraction()]), e())
         var e = ModelManager_1.ModelManager.ItemInspectModel;
         if (e.IsInspectReady() && this.IsCurrentStageDragInteraction())
         {
-            if (e.DragTargetActor?.IsValid() || !this.Wsy && this.Qsy()) return e.DragTargetActor.D_K2_GetActorLocation();
-            this.Wsy = !e.DragTargetActor?.IsValid()
+            if (e.DragTargetActor?.IsValid() || !this.tUy && this.rUy()) return e.DragTargetActor.D_K2_GetActorLocation();
+            this.tUy = !e.DragTargetActor?.IsValid()
         }
     }
     static ReceiveDragGamepadInput(e, a)
@@ -283,35 +283,35 @@ this.IsCurrentStageDragInteraction()]), e())
     static BeginDragInteraction(e, a)
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel;
-        return !(!this.IsCurrentStageDragInteraction() || t.IsDragging || t.IsDragSnapping || t.IsDragSucceed || !this.Qsy() || !this.F0y(e, a)) && this.N0y(e, a)
+        return !(!this.IsCurrentStageDragInteraction() || t.IsDragging || t.IsDragSnapping || t.IsDragSucceed || !this.rUy() || !this.DsS(e, a)) && this.AsS(e, a)
     }
-    static N0y(e, a)
+    static AsS(e, a)
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel;
         r = t.DragItemActor;
         if (!this.IsCurrentStageDragInteraction() || t.IsDragging || t.IsDragSnapping || t.IsDragSucceed || !r?.IsValid()) return !1;
         t.DragStartLocation.FromUeVector(r.D_K2_GetActorLocation());
         r = Global_1.Global.CharacterCameraManager;
-        return this.$sy.FromUeVector(r.D_GetActorForwardVector());
-        this.Hsy.DeepCopy(t.DragStartLocation);
-        this.jsy.FromUeVector(r.D_GetCameraLocation());
-        this.Hsy.SubtractionEqual(this.jsy);
-        t.DragPlaneDepth = Math.max(this.Hsy.DotProduct(this.$sy), DRAG_PLANE_DEPTH_MIN), t.DragScreenPos.Set(e, a), t.DragTargetScreenPos.Set(e, a);
+        return this.eUy.FromUeVector(r.D_GetActorForwardVector());
+        this.JAy.DeepCopy(t.DragStartLocation);
+        this.ZAy.FromUeVector(r.D_GetCameraLocation());
+        this.JAy.SubtractionEqual(this.ZAy);
+        t.DragPlaneDepth = Math.max(this.JAy.DotProduct(this.eUy), DRAG_PLANE_DEPTH_MIN), t.DragScreenPos.Set(e, a), t.DragTargetScreenPos.Set(e, a);
         t.IsDragging = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，开始拖拽", ["目标TagId", t.DragTargetTagId]);
-        this.Vsy("开始拖拽"), !0
+        this.zAy("开始拖拽"), !0
     }
-    static F0y(e, a)
+    static DsS(e, a)
     {
         var t = ModelManager_1.ModelManager.ItemInspectModel;
         r = t.DragItemActor;
         t = t.GetLineElement();
         o = Global_1.Global.CharacterController;
         if (!r?.IsValid() || !t || !o) return !1;
-        if (!this.ray(o, e, a; this.nay)) return !1;
-        this.Hsy.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation());
-        this.jsy.DeepCopy(this.nay);
-        this.jsy.MultiplyEqual(DRAG_POINTER_TRACE_DISTANCE);
-        this.jsy.AdditionEqual(this.Hsy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(t; this.Hsy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t; this.jsy);
+        if (!this.cUy(o, e, a; this.mUy)) return !1;
+        this.JAy.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation());
+        this.ZAy.DeepCopy(this.mUy);
+        this.ZAy.MultiplyEqual(DRAG_POINTER_TRACE_DISTANCE);
+        this.ZAy.AdditionEqual(this.JAy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(t; this.JAy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t; this.ZAy);
         o = TraceElementCommon_1.TraceElementCommon.LineTrace(t, DRAG_HIT_PROFILE_KEY);
         e = t.HitResult;
         return o && !0 === e?.bBlockingHit && 0 < e.Actors.Num() && e.Actors.Get(0) === r
@@ -325,18 +325,18 @@ this.IsCurrentStageDragInteraction()]), e())
     {
         var e;
         a = ModelManager_1.ModelManager.ItemInspectModel;
-        a.IsDragging && (this.Ysy(a.DragTargetScreenPos.X, a.DragTargetScreenPos.Y), a.IsDragging) && (a.IsDragging = !1, a.IsDragSucceed || (e = a.DragItemActor)?.IsValid() && e.D_K2_SetActorLocation(a.DragStartLocation.ToUeVector(), !1, void 0, !1))
+        a.IsDragging && (this.nUy(a.DragTargetScreenPos.X, a.DragTargetScreenPos.Y), a.IsDragging) && (a.IsDragging = !1, a.IsDragSucceed || (e = a.DragItemActor)?.IsValid() && e.D_K2_SetActorLocation(a.DragStartLocation.ToUeVector(), !1, void 0, !1))
     }
-    static zsy()
+    static sUy()
     {
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "物品检视，拖拽对象已失效，取消本次拖拽"), ModelManager_1.ModelManager.ItemInspectModel.ResetDragRuntime()
     }
-    static Ksy()
+    static iUy()
     {
         this.ResetRotateInput();
-        this.Wsy = !1, ModelManager_1.ModelManager.ItemInspectModel.ResetDragRuntime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，阶段切换", ["新阶段是否拖拽", "Drag" === ModelManager_1.ModelManager.ItemInspectModel.GetPointManager()?.GetCurrentStageInteractionType()])
+        this.tUy = !1, ModelManager_1.ModelManager.ItemInspectModel.ResetDragRuntime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，阶段切换", ["新阶段是否拖拽", "Drag" === ModelManager_1.ModelManager.ItemInspectModel.GetPointManager()?.GetCurrentStageInteractionType()])
     }
-    static Qsy()
+    static rUy()
     {
         var e = ModelManager_1.ModelManager.ItemInspectModel;
         if (!e.DragItemActor?.IsValid() || !e.DragTargetActor?.IsValid())
@@ -373,7 +373,7 @@ this.IsCurrentStageDragInteraction()]), e())
         }
         return !0
     }
-    static Jsy(e)
+    static aUy(e)
     {
         var a = ModelManager_1.ModelManager.ItemInspectModel;
         if (!a.IsDragSucceed)
@@ -386,14 +386,14 @@ this.IsCurrentStageDragInteraction()]), e())
                 {
                     if (!a.IsDragging)
                     {
-                        if (!this.Qsy()) return;
-                        if (this.Hsy.FromUeVector(a.DragItemActor.D_K2_GetActorLocation()), !UE.GameplayStatics.D_ProjectWorldToScreen(r; this.Hsy.ToUeVector(); this.Zsy)) return;
-                        var o = (0, puerts_1.$unref)(this.Zsy);
-                        if (this.N0y(o.X, o.Y), !a.IsDragging) return
+                        if (!this.rUy()) return;
+                        if (this.JAy.FromUeVector(a.DragItemActor.D_K2_GetActorLocation()), !UE.GameplayStatics.D_ProjectWorldToScreen(r; this.JAy.ToUeVector(); this.hUy)) return;
+                        var o = (0, puerts_1.$unref)(this.hUy);
+                        if (this.AsS(o.X, o.Y), !a.IsDragging) return
                     }
-                    r.GetViewportSize(this.eay; this.tay);
-                    var o = (0, puerts_1.$unref)(this.eay);
-                    r = (0, puerts_1.$unref)(this.tay);
+                    r.GetViewportSize(this.lUy; this._Uy);
+                    var o = (0, puerts_1.$unref)(this.lUy);
+                    r = (0, puerts_1.$unref)(this._Uy);
                     n = r * DRAG_GAMEPAD_SCREEN_SPEED_RATIO;
                     e = e * MathUtils_1.MathUtils.MillisecondToSecond;
                     a = a.DragTargetScreenPos;
@@ -403,49 +403,49 @@ this.IsCurrentStageDragInteraction()]), e())
             }
         }
     }
-    static gCy(e)
+    static dKy(e)
     {
         var a;
         t = ModelManager_1.ModelManager.ItemInspectModel;
-        t.IsDragging && (e = MathUtils_1.MathUtils.Clamp(DRAG_POINTER_FOLLOW_SPEED * e * MathUtils_1.MathUtils.MillisecondToSecond, 0, 1); a = t.DragScreenPos; t = t.DragTargetScreenPos; this.Ysy(MathUtils_1.MathUtils.Lerp(a.X, t.X, e), MathUtils_1.MathUtils.Lerp(a.Y, t.Y, e)))
+        t.IsDragging && (e = MathUtils_1.MathUtils.Clamp(DRAG_POINTER_FOLLOW_SPEED * e * MathUtils_1.MathUtils.MillisecondToSecond, 0, 1); a = t.DragScreenPos; t = t.DragTargetScreenPos; this.nUy(MathUtils_1.MathUtils.Lerp(a.X, t.X, e), MathUtils_1.MathUtils.Lerp(a.Y, t.Y, e)))
     }
-    static Ysy(e, a)
+    static nUy(e, a)
     {
         var t, r;
         o = ModelManager_1.ModelManager.ItemInspectModel;
         n = o.DragItemActor;
-        n?.IsValid() ? (t = Global_1.Global.CharacterController) && ((r = o.DragScreenPos).X === e && r.Y === a ? this.iay() : (r = this.ray(t, r.X, r.Y; this.oay); t = this.ray(t, e, a; this.nay), r && t && (r = Global_1.Global.CharacterCameraManager; this.$sy.FromUeVector(r.D_GetActorForwardVector()); t = this.oay.DotProduct(this.$sy); r = this.nay.DotProduct(this.$sy), t <= MathUtils_1.MathUtils.SmallNumber || r <= MathUtils_1.MathUtils.SmallNumber || (o.DragScreenPos.Set(e, a); this.nay.MultiplyEqual(o.DragPlaneDepth / r); this.oay.MultiplyEqual(o.DragPlaneDepth / t); this.nay.SubtractionEqual(this.oay); this.Hsy.FromUeVector(n.D_K2_GetActorLocation()); this.Hsy.AdditionEqual(this.nay), n.D_K2_SetActorLocation(this.Hsy.ToUeVector(), !1, void 0, !1); this.iay())))) : this.zsy()
+        n?.IsValid() ? (t = Global_1.Global.CharacterController) && ((r = o.DragScreenPos).X === e && r.Y === a ? this.uUy() : (r = this.cUy(t, r.X, r.Y; this.dUy); t = this.cUy(t, e, a; this.mUy), r && t && (r = Global_1.Global.CharacterCameraManager; this.eUy.FromUeVector(r.D_GetActorForwardVector()); t = this.dUy.DotProduct(this.eUy); r = this.mUy.DotProduct(this.eUy), t <= MathUtils_1.MathUtils.SmallNumber || r <= MathUtils_1.MathUtils.SmallNumber || (o.DragScreenPos.Set(e, a); this.mUy.MultiplyEqual(o.DragPlaneDepth / r); this.dUy.MultiplyEqual(o.DragPlaneDepth / t); this.mUy.SubtractionEqual(this.dUy); this.JAy.FromUeVector(n.D_K2_GetActorLocation()); this.JAy.AdditionEqual(this.mUy), n.D_K2_SetActorLocation(this.JAy.ToUeVector(), !1, void 0, !1); this.uUy())))) : this.sUy()
     }
-    static ray(e, a, t, r)
+    static cUy(e, a, t, r)
     {
-        this.say.Set(a, t);
-        a = (0, puerts_1.$ref)(this.aay);
-        t = (0, puerts_1.$ref)(this.hay);
-        return !!UE.GameplayStatics.DeprojectScreenToWorld(e; this.say, a, t) && (r.FromUeVector((0, puerts_1.$unref)(t)), !0)
+        this.gUy.Set(a, t);
+        a = (0, puerts_1.$ref)(this.fUy);
+        t = (0, puerts_1.$ref)(this.CUy);
+        return !!UE.GameplayStatics.DeprojectScreenToWorld(e; this.gUy, a, t) && (r.FromUeVector((0, puerts_1.$unref)(t)), !0)
     }
-    static iay()
+    static uUy()
     {
         var e = ModelManager_1.ModelManager.ItemInspectModel;
         if (!e.IsDragging || e.IsDragSucceed) return !1;
         var a = e.DragItemActor;
         t = e.DragTargetActor;
-        if (!a?.IsValid() || !t?.IsValid()) return this.zsy(), !1;
-        this.Hsy.FromUeVector(t.D_K2_GetActorLocation());
-        this.jsy.FromUeVector(a.D_K2_GetActorLocation());
-        this.Hsy.SubtractionEqual(this.jsy);
+        if (!a?.IsValid() || !t?.IsValid()) return this.sUy(), !1;
+        this.JAy.FromUeVector(t.D_K2_GetActorLocation());
+        this.ZAy.FromUeVector(a.D_K2_GetActorLocation());
+        this.JAy.SubtractionEqual(this.ZAy);
         var t = Global_1.Global.CharacterCameraManager;
-        t = (this.$sy.FromUeVector(t.D_GetActorForwardVector()); this.Hsy.DotProduct(this.$sy));
-        t = this.Hsy.SizeSquared() - t * t;
+        t = (this.eUy.FromUeVector(t.D_GetActorForwardVector()); this.JAy.DotProduct(this.eUy));
+        t = this.JAy.SizeSquared() - t * t;
         r = e.DragCheckDistance;
-        return !(r * r < t || (this.Vsy("判定通过"); e.IsDragging = !1; e.IsDragSnapping = !0; e.DragSnapElapsedSecond = 0, e.DragSnapStartLocation.FromUeVector(a.D_K2_GetActorLocation()), e.DragGamepadInput.Reset(), 0))
+        return !(r * r < t || (this.zAy("判定通过"); e.IsDragging = !1; e.IsDragSnapping = !0; e.DragSnapElapsedSecond = 0, e.DragSnapStartLocation.FromUeVector(a.D_K2_GetActorLocation()), e.DragGamepadInput.Reset(), 0))
     }
-    static lay(e)
+    static pUy(e)
     {
         var a = ModelManager_1.ModelManager.ItemInspectModel;
         t = a.DragItemActor;
         r = a.DragTargetActor;
-        t?.IsValid() && r?.IsValid() ? (a.DragSnapElapsedSecond += e * MathUtils_1.MathUtils.MillisecondToSecond; e = MathUtils_1.MathUtils.Clamp(a.DragSnapElapsedSecond / DRAG_SNAP_DURATION_SECOND, 0, 1); this.Hsy.FromUeVector(r.D_K2_GetActorLocation()); this.Hsy.SubtractionEqual(a.DragSnapStartLocation); this.Hsy.MultiplyEqual(e); this.Hsy.AdditionEqual(a.DragSnapStartLocation), t.D_K2_SetActorLocation(this.Hsy.ToUeVector(), !1, void 0, !1), e < 1 || (a.IsDragSnapping = !1; a.IsDragSucceed = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，拖拽交互成功", ["TagId", a.DragTargetTagId]), (r = a.OnDragInteractSuccess) ? r(a.DragTargetTagId) : this.InteractPoint(a.DragTargetTagId, () =>
-        {}))) : this.zsy()
+        t?.IsValid() && r?.IsValid() ? (a.DragSnapElapsedSecond += e * MathUtils_1.MathUtils.MillisecondToSecond; e = MathUtils_1.MathUtils.Clamp(a.DragSnapElapsedSecond / DRAG_SNAP_DURATION_SECOND, 0, 1); this.JAy.FromUeVector(r.D_K2_GetActorLocation()); this.JAy.SubtractionEqual(a.DragSnapStartLocation); this.JAy.MultiplyEqual(e); this.JAy.AdditionEqual(a.DragSnapStartLocation), t.D_K2_SetActorLocation(this.JAy.ToUeVector(), !1, void 0, !1), e < 1 || (a.IsDragSnapping = !1; a.IsDragSucceed = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "物品检视，拖拽交互成功", ["TagId", a.DragTargetTagId]), (r = a.OnDragInteractSuccess) ? r(a.DragTargetTagId) : this.InteractPoint(a.DragTargetTagId, () =>
+        {}))) : this.sUy()
     }
     static ResetItemRotation(e)
     {
@@ -460,7 +460,7 @@ this.IsCurrentStageDragInteraction()]), e())
     static UpdateItemInspect(e)
     {
         var a;
-        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.XEC(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.IsStageLifecycleLocked() ? this.hzu() : this.IsCurrentStageDragInteraction() ? ModelManager_1.ModelManager.ItemInspectModel.IsDragSnapping ? this.lay(e) : (this.Jsy(e); this.gCy(e)) : this.aQu(a, e) && this.sQu(a))
+        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.XEC(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.IsStageLifecycleLocked() ? this.hzu() : this.IsCurrentStageDragInteraction() ? ModelManager_1.ModelManager.ItemInspectModel.IsDragSnapping ? this.pUy(e) : (this.aUy(e); this.dKy(e)) : this.aQu(a, e) && this.sQu(a))
     }
     static RSd()
     {
@@ -596,15 +596,16 @@ this.IsCurrentStageDragInteraction()]), e())
             o && t.push(o)
         }
     }
-}(exports.ItemInspectController = ItemInspectController).say = new UE.Vector2D;
-ItemInspectController.aay = new UE.Vector;
-ItemInspectController.hay = new UE.Vector;
-ItemInspectController.oay = Vector_1.Vector.Create();
-ItemInspectController.nay = Vector_1.Vector.Create(), ItemInspectController.$sy = Vector_1.Vector.Create();
-ItemInspectController.Hsy = Vector_1.Vector.Create();
-ItemInspectController.jsy = Vector_1.Vector.Create();
-ItemInspectController.Zsy = (0, puerts_1.$ref)(void 0);
-ItemInspectController.eay = (0, puerts_1.$ref)(void 0);
-ItemInspectController.tay = (0, puerts_1.$ref)(void 0);
-ItemInspectController.Wsy = !1;
+}(exports.ItemInspectController = ItemInspectController).gUy = new UE.Vector2D;
+ItemInspectController.fUy = new UE.Vector;
+ItemInspectController.CUy = new UE.Vector;
+ItemInspectController.dUy = Vector_1.Vector.Create();
+ItemInspectController.mUy = Vector_1.Vector.Create();
+ItemInspectController.eUy = Vector_1.Vector.Create();
+ItemInspectController.JAy = Vector_1.Vector.Create();
+ItemInspectController.ZAy = Vector_1.Vector.Create();
+ItemInspectController.hUy = (0, puerts_1.$ref)(void 0);
+ItemInspectController.lUy = (0, puerts_1.$ref)(void 0);
+ItemInspectController._Uy = (0, puerts_1.$ref)(void 0);
+ItemInspectController.tUy = !1;
 //# sourceMappingURL=ItemInspectController.js.map

@@ -16,7 +16,7 @@ class RoverlikeEventChoiceItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.$8i = void 0;
         this.aWt = void 0;
-        this.dRv = e =>
+        this.eUv = e =>
         {
             1 === e && this.$8i && this.aWt?.(this.$8i)
         }
@@ -37,7 +37,7 @@ class RoverlikeEventChoiceItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText]];
         this.BtnBindInfo = [[0;
-this.dRv]]
+this.eUv]]
     }
     Refresh(e, t, r)
     {

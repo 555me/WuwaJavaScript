@@ -28,14 +28,30 @@ class DownLoadTab
     {
         return this.content()
     }
-    __init(t, s)
+    get ContentTitleHD()
+    {
+        return this.contenttitlehd()
+    }
+    get ContentHD()
+    {
+        return this.contenthd()
+    }
+    get ContentTitleSD()
+    {
+        return this.contenttitlesd()
+    }
+    get ContentSD()
+    {
+        return this.contentsd()
+    }
+    __init(t, i)
     {
         return this.z7 = t;
-        this.J7 = s, this
+        this.J7 = i, this
     }
-    static getRootAsDownLoadTab(t, s)
+    static getRootAsDownLoadTab(t, i)
     {
-        return (s || new DownLoadTab).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DownLoadTab).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -44,21 +60,45 @@ class DownLoadTab
     }
     title(t)
     {
-        var s = this.J7.__offset(this.z7, 6);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     contenttitle(t)
     {
-        var s = this.J7.__offset(this.z7, 8);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     content(t)
     {
-        var s = this.J7.__offset(this.z7, 10);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    contenttitlehd(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    contenthd(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    contenttitlesd(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    contentsd(t)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.DownLoadTab = DownLoadTab;

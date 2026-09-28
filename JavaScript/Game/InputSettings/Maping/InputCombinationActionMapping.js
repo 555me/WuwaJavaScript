@@ -22,31 +22,43 @@ class InputCombinationActionMapping
     }
     NewCombinationActionBinding(i, n, t)
     {
-        var o = new InputCombinationActionBinding_1.InputCombinationActionBinding;
-        return o.Initialize(i, n, t);
-        this.YEe.set(i, o), o
+        var e = new InputCombinationActionBinding_1.InputCombinationActionBinding;
+        return e.Initialize(i, n, t);
+        this.YEe.set(i, e), e
     }
-    AddKey(i, n, t, o)
+    AddKey(i, n, t, e)
     {
-        i.AddKey(n, t, o);
-        let e = this.JEe.get(n);
-        s = (e || (e = new Map; this.JEe.set(n, e)), e.get(t));
-        s || (s = new Map, e.set(t, s)), s.set(i.GetActionName(), i);
+        i.AddKey(n, t, e);
+        let o = this.JEe.get(n);
+        s = (o || (o = new Map; this.JEe.set(n, o)), o.get(t));
+        s || (s = new Map, o.set(t, s)), s.set(i.GetActionName(), i);
         this.zEe.add(n)
     }
-    RemoveKey(i, n, t, o)
+    ClearKeyNameIndex()
     {
-        i.RemoveKey(n, o);
-        var o = i.GetActionName();
-        e = this.JEe.get(n);
-        if (e)
+        this.JEe.clear();
+        this.zEe.clear()
+    }
+    AddKeyNameIndex(i, n, t)
+    {
+        let e = this.JEe.get(n);
+        o = (e || (e = new Map; this.JEe.set(n, e)), e.get(t));
+        o || (o = new Map, e.set(t, o)), o.set(i.GetActionName(), i);
+        this.zEe.add(n)
+    }
+    RemoveKey(i, n, t, e)
+    {
+        i.RemoveKey(n, e);
+        var e = i.GetActionName();
+        o = this.JEe.get(n);
+        if (o)
         {
-            var s = e.get(t);
+            var s = o.get(t);
             if (!s) return;
-            i.HasKeyByAll(n, t) || s.delete(o), s.size <= 0 && e.delete(t), e.size <= 0 && (this.JEe.delete(n); this.zEe.delete(n))
+            i.HasKeyByAll(n, t) || s.delete(e), s.size <= 0 && o.delete(t), o.size <= 0 && (this.JEe.delete(n); this.zEe.delete(n))
         }
         else this.zEe.delete(n);
-        i.HasAnyKey() || this.YEe.delete(o)
+        i.HasAnyKey() || this.YEe.delete(e)
     }
     GetCombinationActionBindingByKeyName(i, n)
     {

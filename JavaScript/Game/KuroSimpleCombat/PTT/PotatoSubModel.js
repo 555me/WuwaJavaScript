@@ -14,7 +14,9 @@ class PotatoSubModel extends KscSubModelBase_1.KscSubModelBase
         this.HNu = new Map;
         this.WeaponKscEntityMap = new Map;
         this.DamageMap = new Map;
-        this.GoldNum = 0
+        this.GoldNum = 0;
+        this.PropertyUpperBoundMap = new Map;
+        this.PropertyLowerBoundMap = new Map
     }
     GetEntity(t)
     {
@@ -42,7 +44,10 @@ class PotatoSubModel extends KscSubModelBase_1.KscSubModelBase
     {
         return this.HNu.clear();
         this.WeaponKscEntityMap.clear();
-        this.DamageMap.clear(), !(this.GoldNum = 0)
+        this.DamageMap.clear();
+        this.GoldNum = 0;
+        this.PropertyUpperBoundMap.clear();
+        this.PropertyLowerBoundMap.clear(), !0
     }
 }(exports.PotatoSubModel = PotatoSubModel).HitContextTextDaPath = "/Game/Aki/Data/SimpleCombat/3_4Potato/KSC_DA_HitContextText_PTT.KSC_DA_HitContextText_PTT";
 PotatoSubModel.BulletDtPath = "/Game/Aki/Data/SimpleCombat/3_4Potato/CDT_KuroBulletData_PTT.CDT_KuroBulletData_PTT";

@@ -67,32 +67,32 @@ class ActivityTrapDefenseController extends ActivityControllerBase_1.ActivityCon
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25782; e =>
+        Net_1.Net.Register(28586; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "A9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoChallengeUpdateNotify(e)
-        }), Net_1.Net.Register(22093; e =>
+        }), Net_1.Net.Register(29453; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "P9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoRewardUpdateNotify(e)
-        }), Net_1.Net.Register(17240; e =>
+        }), Net_1.Net.Register(24748; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "D9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoSpecialRewardUpdateNotify(e)
-        }), Net_1.Net.Register(18744; e =>
+        }), Net_1.Net.Register(28334; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "U9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechUpdateNotify(e)
-        }), Net_1.Net.Register(26594; e =>
+        }), Net_1.Net.Register(19038; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "lHc", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdUpdateNotify(e)
-        }), Net_1.Net.Register(24382; e =>
+        }), Net_1.Net.Register(21201; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "fbd", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffUpdateNotify(e)
-        }), Net_1.Net.Register(22061; e =>
+        }), Net_1.Net.Register(22033; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70, "yKc", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechPointUpdateNotify(e)
         })
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25782), Net_1.Net.UnRegister(22093), Net_1.Net.UnRegister(17240), Net_1.Net.UnRegister(18744), Net_1.Net.UnRegister(26594)
+        Net_1.Net.UnRegister(28586), Net_1.Net.UnRegister(29453), Net_1.Net.UnRegister(24748), Net_1.Net.UnRegister(28334), Net_1.Net.UnRegister(19038)
     }
     RefreshActivityRedDot()
     {

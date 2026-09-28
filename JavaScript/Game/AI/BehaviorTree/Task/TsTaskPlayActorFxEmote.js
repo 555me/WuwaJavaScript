@@ -38,13 +38,13 @@ class TsTaskPlayActorFxEmote extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsEffectBuffId = this.EffectBuffId; this.TsSocketName = this.SocketName; this.TsRelativePosition.FromUeVector(this.RelativePosition); this.TsRelativeRotation.FromUeRotator(this.RelativeRotation); this.TsScale.FromUeVector(this.Scale); this.TsScale.IsZero() && (this.TsScale.Set(1, 1, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BehaviorTree", 105, "[TsTaskPlayActorFxEmote] Scale为零，兜底为单位缩放"))
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsEffectBuffId = this.EffectBuffId; this.TsSocketName = this.SocketName; this.TsRelativePosition.FromUeVector(this.RelativePosition); this.TsRelativeRotation.FromUeRotator(this.RelativeRotation); this.TsScale.FromUeVector(this.Scale); this.TsScale.IsZero() && (this.TsScale.Set(1, 1, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BehaviorTree", 106, "[TsTaskPlayActorFxEmote] Scale为零，兜底为单位缩放"))
     }
     ReceiveExecuteAI(t, e)
     {
         this.InitTsVariables();
         var s = t.AiController;
-        s ? this.TsEffectBuffId ? (s = s.CharActorComp) ? (s = s.Entity.Id, ControllerHolder_1.ControllerHolder.ActorFxEmoteController.Play(s, Number(this.TsEffectBuffId); this.TsSocketName; this.TsRelativePosition; this.TsRelativeRotation; this.TsScale); this.FinishExecute(!0)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "[TsTaskPlayActorFxEmote] 未配置EffectBuffId"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "[TsTaskPlayActorFxEmote] 错误的Controller类型", ["Type";
+        s ? this.TsEffectBuffId ? (s = s.CharActorComp) ? (s = s.Entity.Id, ControllerHolder_1.ControllerHolder.ActorFxEmoteController.Play(s, Number(this.TsEffectBuffId); this.TsSocketName; this.TsRelativePosition; this.TsRelativeRotation; this.TsScale); this.FinishExecute(!0)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "[TsTaskPlayActorFxEmote] 未配置EffectBuffId"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "[TsTaskPlayActorFxEmote] 错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!1))
     }
 }

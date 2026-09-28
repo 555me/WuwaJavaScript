@@ -32,16 +32,16 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
         this.Qf0 = [];
         this.Xf0 = [];
         this.Yf0 = 0;
-        this.T80 = void 0;
-        this.R80 = void 0;
-        this.L80 = (e, i) =>
+        this.H80 = void 0;
+        this.j80 = void 0;
+        this.$80 = (e, i) =>
         {
-            this.rC0(this.T80)
+            this.rC0(this.H80)
         };
         this.zf0 = e =>
         {
             this.Jf0();
-            this.w80(e)
+            this.W80(e)
         };
         this.lPe = () =>
         {
@@ -77,14 +77,14 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
     OnStart()
     {
         this.Wf0.SetOnBossChangedCallback(this.zf0);
-        this.R80 = this.GetTexture(0).GetOwner();
-        this.R80.OnSequencePlayEvent.Bind(this.L80);
+        this.j80 = this.GetTexture(0).GetOwner();
+        this.j80.OnSequencePlayEvent.Bind(this.$80);
         this.tC0()
     }
     OnBeforeDestroy()
     {
-        this.R80?.OnSequencePlayEvent.Unbind();
-        this.R80 = void 0
+        this.j80?.OnSequencePlayEvent.Unbind();
+        this.j80 = void 0
     }
     OnAddEventListener()
     {
@@ -114,7 +114,7 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
             this.Yf0 = this.Qf0.filter(e => 0 === e.State).length;
             this.Wf0.RefreshBossList(this.Xf0);
             this.Jf0();
-            this.b80()
+            this.K80()
         }
     }
     iC0(e)
@@ -136,25 +136,25 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
         i = this.iC0(e);
         this.Kf0.RefreshBossList(i, e)
     }
-    b80()
+    K80()
     {
         var e = this.Wf0?.GetCurrentBossId() ?? 0;
         0 !== e && (this.rC0(e); this.oC0(e))
     }
-    w80(e)
+    W80(e)
     {
         var i = this.Wf0?.GetCurrentBossId() ?? 0;
-        0 !== i && (this.P80() && (this.A80(); this.rC0(this.T80)); this.U80(e, i); this.oC0(i))
+        0 !== i && (this.Q80() && (this.X80(); this.rC0(this.H80)); this.Y80(e, i); this.oC0(i))
     }
-    U80(e, i)
+    Y80(e, i)
     {
-        e = this.D80(e);
-        this.T80 = i;
+        e = this.z80(e);
+        this.H80 = i;
         this.UiViewSequence?.PlayOrReplaySequenceByName(e, !0)
     }
     rC0(e)
     {
-        void 0 !== e && (this.T80 = void 0; e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(e)) && e.Stand && this.SetTextureByPath(e.Stand; this.GetTexture(0))
+        void 0 !== e && (this.H80 = void 0; e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(e)) && e.Stand && this.SetTextureByPath(e.Stand; this.GetTexture(0))
     }
     oC0(i)
     {
@@ -168,15 +168,15 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
         }
         this.Lf0?.RefreshDebuffList(t, i)
     }
-    D80(e)
+    z80(e)
     {
         return 0 === e ? SWITCH_LEFT_SEQUENCE_NAME : SWITCH_RIGHT_SEQUENCE_NAME
     }
-    P80()
+    Q80()
     {
         return this.UiViewSequence?.HasSequenceNameInPlaying(SWITCH_LEFT_SEQUENCE_NAME) || (this.UiViewSequence?.HasSequenceNameInPlaying(SWITCH_RIGHT_SEQUENCE_NAME) ?? !1)
     }
-    A80()
+    X80()
     {
         let e = !1;
         return this.UiViewSequence?.HasSequenceNameInPlaying(SWITCH_LEFT_SEQUENCE_NAME) && (this.UiViewSequence?.StopSequenceByKey(SWITCH_LEFT_SEQUENCE_NAME, !1, !0); e = !0);

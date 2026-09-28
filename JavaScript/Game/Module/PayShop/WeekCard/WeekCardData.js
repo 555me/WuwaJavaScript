@@ -16,7 +16,7 @@ class WeekCardData
         this.vLg = 0;
         this.yLg = 0;
         this.SLg = 0;
-        this.a80 = [];
+        this.m80 = [];
         this.Update(e)
     }
     Update(e)
@@ -25,7 +25,7 @@ class WeekCardData
         this.vLg = e.Pbs;
         this.yLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.ckf));
         this.SLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.EndTimeStamp));
-        this.a80 = e.dkf
+        this.m80 = e.dkf
     }
     get WeekCardId()
     {
@@ -45,11 +45,11 @@ class WeekCardData
     }
     GetWeekCardContentInfo(e)
     {
-        return this.a80[e]
+        return this.m80[e]
     }
     GetAllWeekCardContentInfos()
     {
-        return this.a80
+        return this.m80
     }
     GetWeekCardGiftData()
     {
@@ -79,7 +79,7 @@ class WeekCardData
     }
     HasRewardUnReceive()
     {
-        return this.GetIsWeekCardInRewardStage() && this.a80.some(e => 1 === e.H6n)
+        return this.GetIsWeekCardInRewardStage() && this.m80.some(e => 1 === e.H6n)
     }
     GetWeekCardRedDotState()
     {

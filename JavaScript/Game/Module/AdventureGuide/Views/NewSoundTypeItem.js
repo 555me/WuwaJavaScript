@@ -86,29 +86,29 @@ this.N8e]]
     }
     RefreshDoubleIcon()
     {
-        this.flv()
+        this.Acv()
     }
     RefreshRedDotState()
     {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.CheckRedDotSecondary(this.q8e);
         t = ModelManager_1.ModelManager.AdventureGuideModel.CheckExtraRedDotSecondary(this.q8e);
         this.D4l = e || t;
-        this.flv()
+        this.Acv()
     }
     GetRedDotState()
     {
         return this.D4l
     }
-    flv()
+    Acv()
     {
         var e = void 0 !== ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.q8e) || ModelManager_1.ModelManager.ActivityRegressModel.IsHasDoubleDrop(this.q8e);
-        t = !e && this.Clv();
+        t = !e && this.Ucv();
         i = !e && !t && ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByDungeonType(this.q8e);
         s = !e && !t && !i && this.D4l;
         this.GetItem(4).SetUIActive(e);
         this.GetItem(5).SetUIActive(s), t ? (this.GetItem(7).SetUIActive(!0); this.lZo?.RefreshItem(!0)) : i ? (this.GetItem(7).SetUIActive(!0); this.lZo?.RefreshItem(!1)) : this.GetItem(7).SetUIActive(!1)
     }
-    Clv()
+    Ucv()
     {
         var e;
         return 22 === this.q8e && ((e = AdventureGuideController_1.AdventureGuideController.GetPlayerType()).includes(2) || e.includes(1))

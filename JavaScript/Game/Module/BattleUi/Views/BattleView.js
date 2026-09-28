@@ -52,8 +52,8 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase
         this.Hot = void 0;
         this.jot = void 0;
         this.gp1 = void 0;
-        this.BO0 = void 0;
-        this.kO0 = !1;
+        this.SO0 = void 0;
+        this.MO0 = !1;
         this.hza = !1;
         this.Wot = !1;
         this.Kot = new Map;
@@ -119,13 +119,13 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase
         {
             this.LEl()
         };
-        this.qO0 = (t, e, i, s, n) =>
+        this.EO0 = (t, e, i, s, n) =>
         {
             var h;
-            this.BO0 ? this.BO0.OnEnableSceneItemDurabilityUI(t, e, i, s, n) : e && !this.kO0 && (this.kO0 = !0; h = this.GetItem(0); this.BO0 = new SceneItemDurabilityStatePanel_1.SceneItemDurabilityStatePanel; this.BO0.OpenParam = 45; this.BO0.CreateThenShowByResourceIdAsync("UiItem_LevelHpState_Prefab", h).then(() =>
+            this.SO0 ? this.SO0.OnEnableSceneItemDurabilityUI(t, e, i, s, n) : e && !this.MO0 && (this.MO0 = !0; h = this.GetItem(0); this.SO0 = new SceneItemDurabilityStatePanel_1.SceneItemDurabilityStatePanel; this.SO0.OpenParam = 45; this.SO0.CreateThenShowByResourceIdAsync("UiItem_LevelHpState_Prefab", h).then(() =>
             {
-                this.kO0 = !1;
-                this.IsDestroyOrDestroying || (this.Qot.push(this.BO0); this.BO0.OnEnableSceneItemDurabilityUI(t, e, i, s, n))
+                this.MO0 = !1;
+                this.IsDestroyOrDestroying || (this.Qot.push(this.SO0); this.SO0.OnEnableSceneItemDurabilityUI(t, e, i, s, n))
             }))
         };
         this.fIl = (t, e) =>
@@ -160,9 +160,9 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase
             var t = this.Kot.get(6);
             return (t = t && t.GetExecutionItem()) ? [t, t] : void 0
         };
-        this.Lla = t => this.k90(t)?.GetGuideItem();
-        this.FYC = t => this.k90(t)?.GetSpriteGuideItem();
-        this.NYC = t => this.k90(t)?.GetTextureGuideItem();
+        this.Lla = t => this.J90(t)?.GetGuideItem();
+        this.FYC = t => this.J90(t)?.GetSpriteGuideItem();
+        this.NYC = t => this.J90(t)?.GetTextureGuideItem();
         this.Dla = e =>
         {
             var i = this.Kot.get(Number(e[0]))?.GetUiActorForGuide()?.GetComponentByClass(UE.GuideHookRegistry.StaticClass());
@@ -186,6 +186,18 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase
             if (e)
                 for (const i of e.GetFormationItemList())
                     if (!i.IsMyRole) return (t = i.GetRootItem()) ? [t, t] : void 0
+        };
+        this.sXS = () =>
+        {
+            var e = Info_1.Info.IsInGamepad() ? this.Hot : this.ort(2);
+            if (e)
+            {
+                var i = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle?.Id;
+                let t = void 0;
+                for (const s of e.GetFormationItemList()) void 0 !== s.EntityId && s.EntityId === i || (!t || s.PrefabIndex < t.PrefabIndex) && (t = s);
+                e = t?.GetRootItem();
+                return e ? [e, e] : void 0
+            }
         };
         this.MF_ = t =>
         {
@@ -243,7 +255,8 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase
 this.Tla], ["Skill";
 this.Lla], ["Default";
 this.Dla], ["Teammate";
-this.Ala], ["FishingViewBtn";
+this.Ala], ["FirstIdleRole";
+this.sXS], ["FishingViewBtn";
 this.MF_], ["DangoViewBtn";
 this.lB1], ["LinkBtn";
 this.Lq1], ["DangoMissionButton";
@@ -384,7 +397,7 @@ this.qId()]);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[battleView]OnBeforeDestroy");
         this.kre();
         this.mrt();
-        this.GO0();
+        this.IO0();
         this.drt();
         this.Crt();
         this.ResetFormationCooldownExternal();
@@ -401,11 +414,11 @@ this.qId()]);
     }
     Ore()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Zot), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.ert), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Jpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowJoyStick; this.HJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmHideMissionAndBossName; this._F_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteViewVisibleChanged; this.FJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView; this.cah), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SeamlessTravelFinishBeforeShowUI; this.Yoh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPlayAudio; this.rrt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiAlphaChanged; this.KHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPureModeChanged; this.TEl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnableSceneItemDurabilityUI; this.qO0), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.退出精简模式; this.fIl), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.退出精简模式PC触摸板; this.fIl), Info_1.Info.IsInTouch() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Zot), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.ert), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Jpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowJoyStick; this.HJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmHideMissionAndBossName; this._F_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteViewVisibleChanged; this.FJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView; this.cah), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SeamlessTravelFinishBeforeShowUI; this.Yoh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPlayAudio; this.rrt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiAlphaChanged; this.KHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPureModeChanged; this.TEl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnableSceneItemDurabilityUI; this.EO0), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.退出精简模式; this.fIl), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.退出精简模式PC触摸板; this.fIl), Info_1.Info.IsInTouch() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo)
     }
     kre()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Zot), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.ert), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Jpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowJoyStick; this.HJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmHideMissionAndBossName; this._F_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteViewVisibleChanged; this.FJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView; this.cah), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SeamlessTravelFinishBeforeShowUI; this.Yoh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPlayAudio; this.rrt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiAlphaChanged; this.KHa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPureModeChanged; this.TEl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnableSceneItemDurabilityUI; this.qO0), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.退出精简模式; this.fIl), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.退出精简模式PC触摸板; this.fIl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange; this.XBo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Zot), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiAllRoleDataChanged; this.ert), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Jpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowJoyStick; this.HJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmHideMissionAndBossName; this._F_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteViewVisibleChanged; this.FJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView; this.cah), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SeamlessTravelFinishBeforeShowUI; this.Yoh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPlayAudio; this.rrt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiAlphaChanged; this.KHa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPureModeChanged; this.TEl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnableSceneItemDurabilityUI; this.EO0), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.退出精简模式; this.fIl), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.退出精简模式PC触摸板; this.fIl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange; this.XBo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo)
     }
     trt(t)
     {
@@ -432,9 +445,9 @@ this.qId()]);
     {
         this.Vot && (this.Vot.ResetPartStatePanel(); this.Vot = void 0)
     }
-    GO0()
+    IO0()
     {
-        this.BO0 && (this.BO0.Reset(); this.BO0 = void 0)
+        this.SO0 && (this.SO0.Reset(); this.SO0 = void 0)
     }
     ShowLinkButton(t)
     {
@@ -518,7 +531,7 @@ this.qId()]);
     {
         return !(t.IsChildType(5) && !ModelManager_1.ModelManager.BattleUiModel.IsMissionPanelVisible)
     }
-    k90(t)
+    J90(t)
     {
         t = Number(t[1]);
         return (Info_1.Info.IsInGamepad() ? this.Kot.get(13) : this.Kot.get(3))?.GetBattleSkillItemByButtonType(t)

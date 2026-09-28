@@ -81,7 +81,7 @@ class LoginServerModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.OnlyRegion = "";
-        this.G$v = !1;
+        this.Wuy = !1;
         this.DEi = new Map;
         this.REi = new Map;
         this.OnBeginSuggestServerData = void 0;
@@ -335,11 +335,11 @@ this.REi.get(t[e]).toString()]), i > this.REi.get(t[e]) && (i = this.REi.get(t[e
     {
         this.OnlyRegion = e;
         this.Eml = void 0;
-        this.G$v = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "GetOnlyRegionInfo", ["region", e])
+        this.Wuy = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "GetOnlyRegionInfo", ["region", e])
     }
     GetIfSetOnlyRegion()
     {
-        return this.G$v
+        return this.Wuy
     }
 }
 exports.LoginServerModel = LoginServerModel;

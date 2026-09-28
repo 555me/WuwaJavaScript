@@ -7,7 +7,7 @@ exports.BulletActionUpdateLiveTime = void 0;
 const Log_1 = require("../../../../Core/Common/Log");
 Time_1 = require("../../../../Core/Common/Time");
 TimeUtil_1 = require("../../../Common/TimeUtil");
-BulletController_1 = require("../BulletController");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 BulletActionBase_1 = require("./BulletActionBase");
 class BulletActionUpdateLiveTime extends BulletActionBase_1.BulletActionBase
 {
@@ -17,19 +17,19 @@ class BulletActionUpdateLiveTime extends BulletActionBase_1.BulletActionBase
         this.BulletInfo.LiveTimeAddDelta = 0;
         this.BulletInfo.CreateFrame = 0
     }
-    AfterTick(t)
+    AfterTick(e)
     {
-        var e;
+        var t;
         0 === this.BulletInfo.CreateFrame && (this.BulletInfo.CreateFrame = Time_1.Time.Frame);
         this.BulletInfo.LiveTime = this.BulletInfo.LiveTimeAddDelta;
         this.BulletInfo.NeedDestroy ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "子弹UpdateLive已销毁", ["子弹ID";
-this.BulletInfo.BulletRowName]) : (e = this.BulletInfo.Actor)?.IsValid() ? e.IsActorBeingDestroyed() ? (this.HVo(), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹Actor.IsActorBeingDestroyed为true", ["子弹Id";
-this.BulletInfo.BulletRowName])) : (e = this.BulletInfo.Duration) < 0 || (this.BulletInfo.LiveTime >= e * TimeUtil_1.TimeUtil.InverseMillisecond ? (this.BulletInfo.IsTimeNotEnough = !0; this.HVo()) : this.BulletInfo.AttackerHandle || this.HVo()) : (this.HVo(), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹Actor被意外销毁", ["子弹Id";
+this.BulletInfo.BulletRowName]) : (t = this.BulletInfo.Actor)?.IsValid() ? t.IsActorBeingDestroyed() ? (this.HVo(), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹Actor.IsActorBeingDestroyed为true", ["子弹Id";
+this.BulletInfo.BulletRowName])) : (t = this.BulletInfo.Duration) < 0 || (this.BulletInfo.LiveTime >= t * TimeUtil_1.TimeUtil.InverseMillisecond ? (this.BulletInfo.IsTimeNotEnough = !0; this.HVo()) : this.BulletInfo.AttackerHandle || this.HVo()) : (this.HVo(), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹Actor被意外销毁", ["子弹Id";
 this.BulletInfo.BulletRowName]))
     }
     HVo()
     {
-        BulletController_1.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, !1);
+        ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, !1);
         this.IsFinish = !0
     }
 }

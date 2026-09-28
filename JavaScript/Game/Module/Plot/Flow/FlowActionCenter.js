@@ -27,6 +27,8 @@ FlowActionFadeInScreen_1 = require("../FlowActions/FlowActionFadeInScreen");
 FlowActionFadeOutScreen_1 = require("../FlowActions/FlowActionFadeOutScreen");
 FlowActionFinishState_1 = require("../FlowActions/FlowActionFinishState");
 FlowActionFinishTalk_1 = require("../FlowActions/FlowActionFinishTalk");
+FlowActionGiantToggleModel_1 = require("../FlowActions/FlowActionGiantToggleModel");
+FlowActionGiantTriggerResponse_1 = require("../FlowActions/FlowActionGiantTriggerResponse");
 FlowActionHideByRangeInFlow_1 = require("../FlowActions/FlowActionHideByRangeInFlow");
 FlowActionJumpTalk_1 = require("../FlowActions/FlowActionJumpTalk");
 FlowActionLeisureInteract_1 = require("../FlowActions/FlowActionLeisureInteract");
@@ -135,6 +137,8 @@ class FlowActionCenter extends ControllerAssistantBase_1.ControllerAssistantBase
         this.SXi("ClientPreEnableSubLevels", FlowActionPreEnableSubLevel_1.FlowActionPreEnableSubLevel);
         this.SXi("NpcLeisureInteract", FlowActionNpcLeisureInteract_1.FlowActionNpcLeisureInteract, !0);
         this.SXi("TriggerGamepadShake", FlowActionLevelSyncAction_1.FlowActionLevelSyncAction, !0);
+        this.SXi("GiantToggleModel", FlowActionGiantToggleModel_1.FlowActionGiantToggleModel);
+        this.SXi("GiantTriggerResponse", FlowActionGiantTriggerResponse_1.FlowActionGiantTriggerResponse);
         this.SXi("AvgPlayRoleAction", FlowActionAvgPlayRoleAction_1.FlowActionAvgPlayRoleAction, !1);
         this.SXi("AvgMoveRole", FlowActionAvgMoveRole_1.FlowActionAvgMoveRole, !1);
         this.SXi("AvgFocusRole", FlowActionAvgFocusRole_1.FlowActionAvgFocusRole, !0);

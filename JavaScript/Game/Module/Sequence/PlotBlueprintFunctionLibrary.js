@@ -62,7 +62,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static ExecuteEntitySequenceEvents(e, t)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-        r?.IsInit ? r.Entity?.GetComponent(179)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", t])
+        r?.IsInit ? r.Entity?.GetComponent(182)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", t])
     }
     static TriggerCutChange()
     {
@@ -165,6 +165,21 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             }, r * CommonDefine_1.MILLIONSECOND_PER_SECOND)
         })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "OpenMultiTextCaption未配置textId，不打开字幕")
     }
+    static OpenArtWord2dView(e)
+    {
+        e ? (e = {
+            SequenceName: e
+        }, UiManager_1.UiManager.OpenViewByPlot("PlotArtWord2dView", e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "OpenArtWord2dView未配置sequenceName, 不打开界面")
+    }
+    static SwitchArtWord2dMark()
+    {
+        var e = UiManager_1.UiManager.GetViewByName("PlotArtWord2dView");
+        e ? e.SwitchToNextMark() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "SwitchArtWord2dMark时界面未打开, 忽略")
+    }
+    static CloseArtWord2dView()
+    {
+        UiManager_1.UiManager.CloseView("PlotArtWord2dView")
+    }
     static ShowNameInput()
     {
         CreateCharacterController_1.CreateCharacterController.TriggerInputName()
@@ -187,7 +202,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static TriggerTagToInteractingGravityMachine(e)
     {
-        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(222);
+        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(225);
         e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.TagName);
         t?.HasTag(e) && t?.RemoveTag(e), t?.AddTag(e)
     }
@@ -203,9 +218,9 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         var t = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor;
         t?.IsValid() && (t = t.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(t)
     }
-    static EnablePlotInteract(e; t = "")
+    static EnablePlotInteract(e)
     {
-        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1, "Blueprint", "" === t ? void 0 : t)
+        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1, "Blueprint")
     }
     static EnableCameraShake(e, t)
     {

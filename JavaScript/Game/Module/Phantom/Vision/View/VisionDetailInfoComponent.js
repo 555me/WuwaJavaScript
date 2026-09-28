@@ -171,9 +171,9 @@ this.OnClickDeprecateToggle]]
         this.GetText(4).SetText(t.GetCost().toString());
         this.GetText(2).SetText(StringUtils_1.StringUtils.Format("+{0}"; t.GetPhantomLevel().toString()));
         this.GetText(2).SetUIActive(!0);
-        var i = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(t.GetUniqueId());
-        i = (this.R3a(i.GetUniqueId()); t.GetFetterGroupConfig());
-        this.bxt.Update(i)
+        this.R3a(t.GetUniqueId());
+        t = t.GetFetterGroupConfig();
+        this.bxt.Update(t)
     }
     OnBeforeDestroy()
     {

@@ -24,7 +24,7 @@ MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 LIMIT_SCALE = 0;
-sourceEffectGroup = new Map([[0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15]], [1, [16]]]);
+sourceEffectGroup = new Map([[0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19]], [1, [16]]]);
 
 function getSourceEffectGroup(e)
 {
@@ -33,7 +33,7 @@ function getSourceEffectGroup(e)
     return 0
 }
 exports.getSourceEffectGroup = getSourceEffectGroup;
-const sourceTypeGroup = new Map([[1, [0, 1, 2, 3, 4, 6, 7, 8, 12, 13]], [2, [15]], [3, [16, 11]], [4, [9, 10]], [5, [5]]]);
+const sourceTypeGroup = new Map([[1, [0, 1, 2, 3, 4, 6, 7, 8, 12, 13, 18, 19]], [2, [15]], [3, [16, 11]], [4, [9, 10]], [5, [5]]]);
 
 function getSourceGroup(e)
 {
@@ -322,6 +322,6 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
 `)), e
     }
 };
-PawnTimeScaleComponent = PawnTimeScaleComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(137)], PawnTimeScaleComponent);
+PawnTimeScaleComponent = PawnTimeScaleComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], PawnTimeScaleComponent);
 exports.PawnTimeScaleComponent = PawnTimeScaleComponent;
 //# sourceMappingURL=PawnTimeScaleComponent.js.map

@@ -16,7 +16,7 @@ class RoverlikeBlessingReplaceView extends RoverlikeActionViewBase_1.RoverlikeAc
         this.CurBlessingItem = void 0;
         this.NewBlessingItem = void 0;
         this.pDe = void 0;
-        this.CRv = () =>
+        this.oUv = () =>
         {
             this.TryInteractAction(() =>
             {
@@ -24,7 +24,7 @@ class RoverlikeBlessingReplaceView extends RoverlikeActionViewBase_1.RoverlikeAc
                 this.CloseMe()
             })
         };
-        this.pRv = () =>
+        this.nUv = () =>
         {
             this.CloseMe()
         }
@@ -33,8 +33,8 @@ class RoverlikeBlessingReplaceView extends RoverlikeActionViewBase_1.RoverlikeAc
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [3, UE.UIButtonComponent], [2, UE.UIButtonComponent], [4, UE.UIText]];
         this.BtnBindInfo = [[3;
-this.CRv], [2;
-this.pRv]]
+this.oUv], [2;
+this.nUv]]
     }
     async OnBeforeStartAsync()
     {
@@ -42,7 +42,7 @@ this.pRv]]
         this.NewBlessingItem = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem, await Promise.all([this.CurBlessingItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.NewBlessingItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
     }
-    yRv()
+    aUv()
     {
         var e, i;
         this.pDe && (i = 0 === this.pDe.Type; e = {
@@ -62,7 +62,7 @@ this.NewBlessingItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
     OnStart()
     {
         var e = this.OpenParam;
-        e && (this.pDe = e; this.yRv(); e = 1 === e.Type ? "RoverRogue_BlessingUpgrade" : "RoverRogue_BlessingReplace", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e))
+        e && (this.pDe = e; this.aUv(); e = 1 === e.Type ? "RoverRogue_BlessingUpgrade" : "RoverRogue_BlessingReplace", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e))
     }
     OnBeforeDestroy()
     {

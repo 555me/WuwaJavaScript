@@ -229,7 +229,7 @@ class InputDistributeModel extends ModelBase_1.ModelBase
     }
     PreventIgnoredActionRelease(t, i)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 97, "PreventIgnoredActionRelease", ["", t]), t ? this.dGC.add(i) : this.dGC.delete(i);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 98, "PreventIgnoredActionRelease", ["", t]), t ? this.dGC.add(i) : this.dGC.delete(i);
         this.cGC = 0 < this.dGC.size
     }
     IsPreventIgnoredAction(t)

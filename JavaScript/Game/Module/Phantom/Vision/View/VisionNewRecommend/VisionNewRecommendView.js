@@ -23,8 +23,8 @@ class VisionNewRecommendView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.MSr = void 0;
-        this.l6v = void 0;
-        this._6v = void 0;
+        this.Hty = void 0;
+        this.jty = void 0;
         this.e0t = void 0;
         this.eRm = void 0;
         this.b7e = () =>
@@ -59,7 +59,7 @@ class VisionNewRecommendView extends UiViewBase_1.UiViewBase
         this.OnClickSimpleToggle = () =>
         {
             this.MSr.IsSimpleMode = 1 === this.GetExtendToggle(1)?.GetToggleState();
-            this._6v?.RefreshSimpleMode()
+            this.jty?.RefreshSimpleMode()
         }
     }
     OnRegisterComponent()
@@ -70,13 +70,13 @@ this.OnClickSimpleToggle]]
     }
     async OnBeforeStartAsync()
     {
-        this.u6v();
-        this.c6v();
+        this.$ty();
+        this.Wty();
         this.U3e();
-        this.GPd(), await Promise.all([this.d6v();
-this.m6v()])
+        this.GPd(), await Promise.all([this.Kty();
+this.Qty()])
     }
-    u6v()
+    $ty()
     {
         this.MSr = new VisionNewRecommendProxy_1.VisionNewRecommendProxy;
         this.MSr.MainViewSequence = this.UiViewSequence
@@ -92,15 +92,15 @@ this.m6v()])
         this.lqe.SetCloseCallBack(this.Usa);
         this.lqe.SetTitleLocalText("PrefabTextItem_PhantomRecommend_Text")
     }
-    async d6v()
+    async Kty()
     {
-        this.l6v = new VisionNewRecommendLeftPanelView_1.VisionNewRecommendLeftPanelView(this.MSr);
+        this.Hty = new VisionNewRecommendLeftPanelView_1.VisionNewRecommendLeftPanelView(this.MSr);
         var e = this.OpenParam;
-        this.MSr.CurrentSelectRoleId = e.RoleId, await this.l6v.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.MSr.CurrentSelectRoleId = e.RoleId, await this.Hty.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
-    async m6v()
+    async Qty()
     {
-        this._6v = new VisionNewRecommendRightPanelView_1.VisionNewRecommendRightPanelView(this.MSr), await this._6v.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
+        this.jty = new VisionNewRecommendRightPanelView_1.VisionNewRecommendRightPanelView(this.MSr), await this.jty.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
     }
     OnHandleReleaseScene()
     {
@@ -117,14 +117,14 @@ this.m6v()])
     }
     OnStart()
     {
-        this.g6v()
+        this.Xty()
     }
-    g6v()
+    Xty()
     {
         var e = this.MSr.IsSimpleMode ? 1 : 0;
         this.GetExtendToggle(1)?.SetToggleState(e, !1, !1, !0)
     }
-    c6v()
+    Wty()
     {
         var e = this.OpenParam;
         this.eRm = e.SuccessCallBack;

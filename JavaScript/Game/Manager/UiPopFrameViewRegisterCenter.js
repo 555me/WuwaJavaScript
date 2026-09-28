@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.UiPopFrameViewRegisterCenter = void 0;
-const FullScreenViewItem_1 = require("../Ui/Common/FullScreenViewItem");
+const PopupTypeDangoBrawlItem_1 = require("../Module/Activity/ActivityContent/DangoBrawl/Views/Common/PopupTypeDangoBrawlItem");
+FullScreenViewItem_1 = require("../Ui/Common/FullScreenViewItem");
 InteractSystemViewItem_1 = require("../Ui/Common/InteractSystemViewItem");
 NpcSystemViewItem_1 = require("../Ui/Common/NpcSystemViewItem");
 PopupTypeBigItem_1 = require("../Ui/Common/PopupTypeBigItem");
@@ -30,7 +31,10 @@ uiPopFrameViewCtorMap = {
     14: ["UiView_CatapultStoryPopupM", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
     15: ["UiView_CatapultStoryPopupS", PopupTypeSmallItem_1.PopupTypeSmallItem],
     16: ["UiView_PopupB", PopupTypeBigItem_1.PopupTypeBigItem],
-    17: ["UiView_PopupS", PopupTypeSmallItem_1.PopupTypeSmallItem]
+    17: ["UiView_PopupS", PopupTypeSmallItem_1.PopupTypeSmallItem],
+    18: ["UiView_DangoBrawlPopupB", PopupTypeDangoBrawlItem_1.PopupTypeDangoBrawlItem],
+    19: ["UiView_DangoBrawlPopupM", PopupTypeDangoBrawlItem_1.PopupTypeDangoBrawlItem],
+    20: ["UiView_DangoBrawlPopupS", PopupTypeDangoBrawlItem_1.PopupTypeDangoBrawlItem]
 };
 class UiPopFrameViewRegisterCenter
 {

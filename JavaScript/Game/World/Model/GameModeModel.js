@@ -22,9 +22,9 @@ IAction_1 = require("../../../UniverseEditor/Interface/IAction");
 EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
+DataLayerSwitchContext_1 = require("../../Module/DataLayerSwitch/DataLayerSwitchContext");
 GameMode_1 = require("../Define/GameMode");
 GameModePromise_1 = require("../Define/GameModePromise");
-DataLayerSwitchContext_1 = require("../../Module/DataLayerSwitch/DataLayerSwitchContext");
 WorldDefine_1 = require("../Define/WorldDefine");
 exports.PAUSE_TYPE = 3;
 class GameModeModel extends ModelBase_1.ModelBase
@@ -43,6 +43,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.jMr = "";
         this.ghh = "";
         this.WMr = new Array;
+        this.o1M = FNameUtil_1.FNameUtil.GetDynamicFName("Player");
         this.Aoa = void 0;
         this.KMr = void 0;
         this.QMr = void 0;
@@ -60,7 +61,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.Wdl = !1;
         this.M0l = IAction_1.EFadeInScreenShowType.Black;
         this.ShowCenterTextFlow = void 0;
-        this.d_y = new DataLayerSwitchContext_1.DataLayerSwitchContext;
+        this.jGy = new DataLayerSwitchContext_1.DataLayerSwitchContext;
         this.L3c = void 0;
         this.w3c = void 0;
         this.R3c = !1;
@@ -79,7 +80,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.S5u = new Map;
         this.P5u = new Map;
         this.aOd = void 0;
-        this.q70 = void 0;
+        this.Z70 = void 0;
         this.nEr = 0;
         this.IsSameMapTraveling = !1;
         this.LoadWorldProfiler = new LogProfiler_1.LogProfiler("加载世界");
@@ -120,7 +121,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.Dbn = void 0;
         this.MEr = void 0;
         this.U$_ = void 0;
-        this.G70 = void 0;
+        this.e90 = void 0;
         this.SEr = !1;
         this.A3u = GameMode_1.ELoadMapMode.ClientTravel;
         this.O5u = !1;
@@ -324,11 +325,11 @@ this.OMr?.size]), !1)
     }
     get SwitchDataLayerContext()
     {
-        return this.d_y
+        return this.jGy
     }
     get DataLayerSwitching()
     {
-        return this.d_y.DataLayerSwitching
+        return this.jGy.DataLayerSwitching
     }
     set Mp4FadeInScreenColor(e)
     {
@@ -420,11 +421,11 @@ this.OMr?.size]), !1)
     }
     get PlayFlowPb()
     {
-        return this.q70
+        return this.Z70
     }
     set PlayFlowPb(e)
     {
-        this.q70 = e
+        this.Z70 = e
     }
     CreateShapedStreamingSource(e = 100; t = 1)
     {
@@ -541,7 +542,7 @@ this.OMr?.size]), !1)
         var e = new UE.TransformDouble(this.BornRotator; this.BornLocation, new UE.VectorDouble(1, 1, 1));
         let t = [WorldDefine_1.voxelGridName];
         this.Aoa?.IsValid() ? this.Aoa?.D_K2_SetActorLocation(e.GetLocation(), !1, void 0, !1) : this.Aoa = GameModeModel.nQs(e, 64, 0, t), UE.KuroStaticLibrary.IsLowMemoryDevice() && (t = t.concat(WorldDefine_1.lowMemoryDeviceExcludeGridNames));
-        this.KMr?.IsValid() ? this.KMr?.D_K2_SetActorLocation(e.GetLocation(), !1, void 0, !1) : (this.KMr = GameModeModel.nQs(e, 128, 1, t); this.M5u(); this.x5u()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "StreamingSource出生信息", ["Location";
+        this.KMr?.IsValid() ? this.KMr?.D_K2_SetActorLocation(e.GetLocation(), !1, void 0, !1) : (this.KMr = GameModeModel.nQs(e, 128, 1, t); this.KMr.Tags.Add(this.o1M); this.M5u(); this.x5u()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "StreamingSource出生信息", ["Location";
 this.BornLocation], ["Rotation";
 this.BornRotator], ["TargetGrids", t.join(", ")])
     }
@@ -672,7 +673,7 @@ this.BornRotator], ["TargetGrids", t.join(", ")])
     }
     get PlayFlowEndPromise()
     {
-        return this.G70
+        return this.e90
     }
     get RenderAssetDone()
     {
@@ -721,7 +722,7 @@ this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
         this.MEr = new GameModePromise_1.GameModePromise;
         this.U$_ = new GameModePromise_1.GameModePromise;
         this.gEr = new GameModePromise_1.GameModePromise;
-        this.G70 = new GameModePromise_1.GameModePromise
+        this.e90 = new GameModePromise_1.GameModePromise
     }
     ResetPromise()
     {
@@ -735,7 +736,7 @@ this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
         this.MEr = void 0;
         this.U$_ = void 0;
         this.gEr = void 0;
-        this.G70 = void 0
+        this.e90 = void 0
     }
     CreateChangeModePromise()
     {

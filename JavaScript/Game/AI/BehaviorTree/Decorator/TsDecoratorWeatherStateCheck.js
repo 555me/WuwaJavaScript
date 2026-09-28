@@ -21,7 +21,8 @@ class TsDecoratorWeatherStateCheck extends UE.BTDecorator_BlueprintBase
     Constructor()
     {
         this.IsInitTsVariables = !1;
-        this.TsWeatherStateId = 0
+        this.TsWeatherStateId = 0;
+        this.TsCheckType = 0
     }
     InitTsVariables()
     {

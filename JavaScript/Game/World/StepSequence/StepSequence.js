@@ -9,21 +9,21 @@ class SequenceContext
 {
     constructor(e)
     {
-        this.m_y = e;
-        this.VY0 = !1
+        this.$Gy = e;
+        this.KJ0 = !1
     }
     Stop()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:请求提前结束(Stop)");
-        this.VY0 = !0
+        this.KJ0 = !0
     }
     get IsStopRequested()
     {
-        return this.VY0
+        return this.KJ0
     }
     Abort()
     {
-        this.m_y.Abort()
+        this.$Gy.Abort()
     }
 }
 exports.SequenceContext = SequenceContext;
@@ -31,23 +31,23 @@ class StepSequence
 {
     constructor()
     {
-        this.g_y = [];
-        this.C_y = void 0;
-        this.p_y = void 0
+        this.WGy = [];
+        this.KGy = void 0;
+        this.QGy = void 0
     }
     AddStep(e)
     {
-        return this.g_y.push(e), this
+        return this.WGy.push(e), this
     }
     SetOnAbort(e)
     {
-        return this.C_y = e, this
+        return this.KGy = e, this
     }
     SetFinally(e)
     {
-        return this.p_y = e, this
+        return this.QGy = e, this
     }
-    static async v_y(e, t)
+    static async XGy(e, t)
     {
         t = t.Promise;
         return t ? Promise.race([e.then(() => !1), t.then(() => !0)]) : (await e, !1)
@@ -57,12 +57,12 @@ class StepSequence
         var r = new SequenceContext(o);
         let n = !1;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:开始执行", ["步骤数";
-this.g_y.length]);
+this.WGy.length]);
         try
         {
-            for (let t = 0; t < this.g_y.length; t++)
+            for (let t = 0; t < this.WGy.length; t++)
             {
-                var S = this.g_y[t];
+                var S = this.WGy[t];
                 if (o.Aborted)
                 {
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:步前检测到打断,停止推进", ["步骤索引", t]);
@@ -73,7 +73,7 @@ this.g_y.length]);
                 let e = !1;
                 try
                 {
-                    e = await StepSequence.v_y(Promise.resolve(S(r)), o)
+                    e = await StepSequence.XGy(Promise.resolve(S(r)), o)
                 }
                 catch (e)
                 {
@@ -101,7 +101,7 @@ this.g_y.length]);
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:执行OnAbort收尾");
                 try
                 {
-                    this.C_y?.()
+                    this.KGy?.()
                 }
                 catch (e)
                 {
@@ -111,7 +111,7 @@ this.g_y.length]);
             Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "StepSequence:执行Finally收尾");
             try
             {
-                this.p_y?.()
+                this.QGy?.()
             }
             catch (e)
             {

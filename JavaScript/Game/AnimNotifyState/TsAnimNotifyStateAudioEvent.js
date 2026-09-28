@@ -50,7 +50,7 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
         {
             if (o instanceof TsBaseCharacter_1.default)
             {
-                if ((o.GetEntityNoBlueprint()?.GetComponent(222))?.HasTag(1654452863)) return !1;
+                if ((o.GetEntityNoBlueprint()?.GetComponent(225))?.HasTag(1654452863)) return !1;
                 o = o.CharacterActorComponent?.GetReplaceEffect(t);
                 t = o ?? t
             }

@@ -17,6 +17,7 @@ CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallIte
 RoleDescribeComponent_1 = require("../../../Gacha/GachaMainView/RoleDescribeComponent");
 RoleController_1 = require("../../../RoleUi/RoleController");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
@@ -35,15 +36,18 @@ class ActivitySubViewRoleGive extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Pe = void 0;
         this.DFe = () =>
         {
-            var i, t;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 35, "点击领取奖励");
-            this.Pe?.RedPointShowState ? (i = this.Pe?.GetExtraConfig(); t = ModelManager_1.ModelManager.MoonChasingModel?.GetPopularityValue(), !i || !t || t < i.PopularityNeed || ActivityRoleGiveController_1.ActivityRoleGiveController.TrackMoonActivityRewardRequest()) : ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_TrackMoonActivity).forEach(i =>
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                var t = i;
-                0 === t.ActivityFlowState && (t.GetPreGuideQuestFinishState() ? (i = {
-                    MarkId: ConfigManager_1.ConfigManager.ActivityMoonChasingConfig.GetActivityMoonChasingConfig(i.Id).FocusMarkId,
-                    MarkType: 6
-                }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, i)) : UiManager_1.UiManager.OpenView("QuestView"; t.GetUnFinishPreGuideQuestId()))
+                var i, t;
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 35, "点击领取奖励");
+                this.Pe?.RedPointShowState ? (i = this.Pe?.GetExtraConfig(); t = ModelManager_1.ModelManager.MoonChasingModel?.GetPopularityValue(), !i || !t || t < i.PopularityNeed || ActivityRoleGiveController_1.ActivityRoleGiveController.TrackMoonActivityRewardRequest()) : ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_TrackMoonActivity).forEach(i =>
+                {
+                    var t = i;
+                    0 === t.ActivityFlowState && (t.GetPreGuideQuestFinishState() ? (i = {
+                        MarkId: ConfigManager_1.ConfigManager.ActivityMoonChasingConfig.GetActivityMoonChasingConfig(i.Id).FocusMarkId,
+                        MarkType: 6
+                    }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, i)) : UiManager_1.UiManager.OpenView("QuestView"; t.GetUnFinishPreGuideQuestId()))
+                })
             })
         };
         this.aFo = () =>

@@ -45,7 +45,7 @@ class RoleDevPhantomViewItem extends UiPanelBase_1.UiPanelBase
                 RoleId: this.Pe.RoleId,
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.iRm,
-                GetSelectedPlanIdCallBack: this.tsy
+                GetSelectedPlanIdCallBack: this._Dy
             };
             UiManager_1.UiManager.OpenView("VisionNewRecommendView", e)
         };
@@ -54,7 +54,7 @@ class RoleDevPhantomViewItem extends UiPanelBase_1.UiPanelBase
             this.Pe?.RoleDevViewModel?.SetRoleRecommendPlanId(e, t);
             this.OnChangeFetterGroupSuccessCallBack?.(e, t)
         };
-        this.tsy = e => this.Pe?.RoleDevViewModel?.GetRoleRecommendPlanId(e) ?? 0
+        this._Dy = e => this.Pe?.RoleDevViewModel?.GetRoleRecommendPlanId(e) ?? 0
     }
     OnRegisterComponent()
     {

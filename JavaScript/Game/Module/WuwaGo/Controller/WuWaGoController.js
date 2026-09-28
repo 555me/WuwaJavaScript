@@ -36,7 +36,7 @@ class WuWaGoController extends ControllerBase_1.ControllerBase
     static async StartGameplay(o, e)
     {
         var r, a, t;
-        return await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(25, 3), !(!(await WuWaGoGlobal_1.WuWaGoGlobal.LoadSettingData())?.IsValid() || ((r = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o)) ? (t = WuWaGoController.tLC(r)) ? (r = WuWaGoController.Wn0(r)) ? (a = ModelManager_1.ModelManager.WuWaGoModel).InitGameData(t, r) ? ((t = a.GameData).OriginPosEntityId = o, WuWaGoController.mbv(o); WuWaGoController.zn0 = WuWaGoController.Jn0(t.PlayMode), WuWaGoController.zn0 ? await WuWaGoController.zn0.Start(t) ? (await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(25); WuWaGoController.D2d = e, WuWaGoController.SwitchStage(2), await WuWaGoController.zn0.WaitPlayIntroAsync(), WuWaGoController.SwitchStage(3), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "GamePlayMode启动失败", ["playMode", t.PlayMode]), WuWaGoController.Fw0(), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "初始化GamePlayMode失败", ["playMode", t.PlayMode]), WuWaGoController.Fw0(), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "初始化数据失败", ["key", r.Key]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "StartGame失败，找不到关卡数据配置"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "StartGame失败，找不到原点位置实体配置"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "找不到玩法中心实体配置", ["pbDataId", o]), 1)))
+        return await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(25, 3), !(!(await WuWaGoGlobal_1.WuWaGoGlobal.LoadSettingData())?.IsValid() || ((r = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o)) ? (t = WuWaGoController.tLC(r)) ? (r = WuWaGoController.Wn0(r)) ? (a = ModelManager_1.ModelManager.WuWaGoModel).InitGameData(t, r) ? ((t = a.GameData).OriginPosEntityId = o, WuWaGoController.b2v(o); WuWaGoController.zn0 = WuWaGoController.Jn0(t.PlayMode), WuWaGoController.zn0 ? await WuWaGoController.zn0.Start(t) ? (await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(25); WuWaGoController.D2d = e, WuWaGoController.SwitchStage(2), await WuWaGoController.zn0.WaitPlayIntroAsync(), WuWaGoController.SwitchStage(3), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "GamePlayMode启动失败", ["playMode", t.PlayMode]), WuWaGoController.Fw0(), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "初始化GamePlayMode失败", ["playMode", t.PlayMode]), WuWaGoController.Fw0(), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "初始化数据失败", ["key", r.Key]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "StartGame失败，找不到关卡数据配置"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "StartGame失败，找不到原点位置实体配置"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "找不到玩法中心实体配置", ["pbDataId", o]), 1)))
     }
     static async PlayPlayTipCinematicAsync()
     {
@@ -153,14 +153,14 @@ class WuWaGoController extends ControllerBase_1.ControllerBase
         WuWaGoController.zn0?.End();
         WuWaGoController.zn0 = void 0;
         WuWaGoController.D2d = void 0;
-        WuWaGoController.IKv = void 0, WuWaGoGlobal_1.WuWaGoGlobal.ClearSettingData(), ModelManager_1.ModelManager.WuWaGoModel.ResetGameData()
+        WuWaGoController.ogy = void 0, WuWaGoGlobal_1.WuWaGoGlobal.ClearSettingData(), ModelManager_1.ModelManager.WuWaGoModel.ResetGameData()
     }
-    static mbv(o)
+    static b2v(o)
     {
         var e = new LogReportDefine_1.WuWaGoGameplayEnterEvent;
         e.i_level_play_id = o, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "玩法开始埋点上报", ["i_level_play_id", e.i_level_play_id])
     }
-    static gbv(o, e)
+    static P2v(o, e)
     {
         var r = new LogReportDefine_1.WuWaGoGameplayFinishEvent;
         r.i_level_play_id = o.OriginPosEntityId;
@@ -174,13 +174,13 @@ class WuWaGoController extends ControllerBase_1.ControllerBase
 WuWaGoController.k3p = void 0;
 WuWaGoController.q3p = void 0;
 WuWaGoController.D2d = void 0;
-WuWaGoController.IKv = void 0;
+WuWaGoController.ogy = void 0;
 WuWaGoController.EndGameplay = o =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "EndGameplay", ["isWin", o]), void 0 === WuWaGoController.IKv && (WuWaGoController.IKv = WuWaGoTimeStop_1.WuWaGoTimeStop.Begin("EndGameplay"));
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "EndGameplay", ["isWin", o]), void 0 === WuWaGoController.ogy && (WuWaGoController.ogy = WuWaGoTimeStop_1.WuWaGoTimeStop.Begin("EndGameplay"));
     WuWaGoController.SetMainControlInputAccepting(!1);
     var e = ModelManager_1.ModelManager.WuWaGoModel.GameData;
-    e = (e.IsWin = o, WuWaGoController.gbv(e, o), WuWaGoController.SwitchStage(4), WuWaGoController.D2d);
+    e = (e.IsWin = o, WuWaGoController.P2v(e, o), WuWaGoController.SwitchStage(4), WuWaGoController.D2d);
     WuWaGoController.D2d = void 0, e?.(o)
 };
 WuWaGoController.G3p = o =>

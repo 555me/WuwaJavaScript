@@ -54,6 +54,7 @@ class RoleModel extends ModelBase_1.ModelBase
         this.vco = void 0;
         this.Mco = !1;
         this.RoleTrialIdList = new Set;
+        this.RoleTrialShowMap = new Map;
         this.c9f = new Map;
         this.nBC = new Map;
         this.VjC = "Normal";
@@ -86,7 +87,7 @@ class RoleModel extends ModelBase_1.ModelBase
         this.zyn = !1;
         this.xie = (e, t) =>
         {
-            t && (t.Entity?.GetComponent(210)).RemoveTagAddOrRemoveListener(1733479717; this.Zyn), e && ((t = e.Entity?.GetComponent(210)).AddTagAddOrRemoveListener(1733479717; this.Zyn); this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill; this.zyn))
+            t && (t.Entity?.GetComponent(213)).RemoveTagAddOrRemoveListener(1733479717; this.Zyn), e && ((t = e.Entity?.GetComponent(213)).AddTagAddOrRemoveListener(1733479717; this.Zyn); this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill; this.zyn))
         };
         this.Zyn = (e, t) =>
         {
@@ -132,6 +133,7 @@ class RoleModel extends ModelBase_1.ModelBase
     {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem);
         this.IsInRoleTrial = !1;
+        this.RoleTrialShowMap.clear();
         this.dco.clear();
         this.Cco.clear();
         this.kOf.clear();
@@ -471,19 +473,27 @@ class RoleModel extends ModelBase_1.ModelBase
     {
         return this.GetRoleTabList().filter(e => "RoleAttributeTabView" === e.ChildViewName || "RoleWeaponTabView" === e.ChildViewName || "RolePhantomTabView" === e.ChildViewName || "RoleSkillTabView" === e.ChildViewName || "RoleResonanceTabNewView" === e.ChildViewName || "RoleFavorTabView" === e.ChildViewName)
     }
-    GetTrialRoleTabList()
+    IsTrialRoleShowFullTab(e)
     {
-        return this.GetRoleTabList().filter(e => "RoleAttributeTabView" === e.ChildViewName || "RoleWeaponTabView" === e.ChildViewName || "RolePhantomTabView" === e.ChildViewName || "RoleSkillTabView" === e.ChildViewName || "RoleResonanceTabNewView" === e.ChildViewName)
+        return this.RoleTrialShowMap.get(e) ?? !0
     }
-    GetSpecialTrialRoleTabList()
+    GetTrialRoleTabList(e)
     {
-        return this.GetRoleTabList().filter(e => "RoleAttributeTabView" === e.ChildViewName || "RoleWeaponTabView" === e.ChildViewName || "RolePhantomTabView" === e.ChildViewName || "RoleSkillTabView" === e.ChildViewName || "RoleResonanceTabNewView" === e.ChildViewName)
+        var t = this.GetRoleTabList();
+        const r = this.IsTrialRoleShowFullTab(e);
+        return t.filter(e => "RoleAttributeTabView" === e.ChildViewName || "RolePhantomTabView" === e.ChildViewName || r && ("RoleWeaponTabView" === e.ChildViewName || "RoleSkillTabView" === e.ChildViewName || "RoleResonanceTabNewView" === e.ChildViewName))
+    }
+    GetSpecialTrialRoleTabList(e)
+    {
+        var t = this.GetRoleTabList();
+        const r = this.IsTrialRoleShowFullTab(e);
+        return t.filter(e => "RoleAttributeTabView" === e.ChildViewName || "RolePhantomTabView" === e.ChildViewName || r && ("RoleWeaponTabView" === e.ChildViewName || "RoleSkillTabView" === e.ChildViewName || "RoleResonanceTabNewView" === e.ChildViewName))
     }
     GetPreviewRoleTabList()
     {
         return this.GetRoleTabList().filter(e => "RolePreviewAttributeTabView" === e.ChildViewName || "RoleSkillTabView" === e.ChildViewName || "RoleResonanceTabNewView" === e.ChildViewName)
     }
-    GetRoleTabListByUiParam(e)
+    GetRoleTabListByUiParam(e; t = 0)
     {
         switch (e)
         {
@@ -491,9 +501,9 @@ class RoleModel extends ModelBase_1.ModelBase
             case 3:
                 return this.GetNormalRoleTabList();
             case 0:
-                return this.GetTrialRoleTabList();
+                return this.GetTrialRoleTabList(t);
             case 4:
-                return this.GetSpecialTrialRoleTabList();
+                return this.GetSpecialTrialRoleTabList(t);
             case 2:
                 return this.GetPreviewRoleTabList();
             default:
@@ -511,7 +521,7 @@ class RoleModel extends ModelBase_1.ModelBase
     RedDotRoleSystemRoleListCondition(e)
     {
         let t = !1;
-        var r = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList;
+        var r = ModelManager_1.ModelManager.FormationModel.CurrentFormationData?.RoleIdList;
         return (t = r ? r.includes(e) : t) ? !!this.RedDotResonanceTabCondition(e) || !!ModelManager_1.ModelManager.VisionRecommendModel.CheckVisionOneKeyEquipRedDot(e) : this.RedDotResonanceTabCondition(e)
     }
     RedDotAttributeTabLevelUpCondition(e)

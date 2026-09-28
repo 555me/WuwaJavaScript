@@ -73,9 +73,9 @@ t.GetClass().GetName()]);
     }
     SetGameplayTag(t)
     {
-        this.TsIsCommonTag && (s = t.GetComponent(213)) && (i = this.TsGameplayTag.TagId; e = s.HasTag(i); this.TsIsAdd && !e ? s.AddTag(i) : !this.TsIsAdd && e && s.RemoveTag(i));
+        this.TsIsCommonTag && (s = t.GetComponent(216)) && (i = this.TsGameplayTag.TagId; e = s.HasTag(i); this.TsIsAdd && !e ? s.AddTag(i) : !this.TsIsAdd && e && s.RemoveTag(i));
         var s, i;
-        e = t.GetComponent(222);
+        e = t.GetComponent(225);
         e && (s = this.TsGameplayTag.TagId; i = e.HasTag(s); this.TsIsAdd && !i ? e.AddTag(s) : !this.TsIsAdd && i && e.RemoveTag(s))
     }
 }

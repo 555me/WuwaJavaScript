@@ -15,6 +15,7 @@ ModelManager_1 = require("../../Manager/ModelManager");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../Ui/Common/PopupCaptionItem");
 UiModel_1 = require("../../Ui/UiModel");
+ButtonItem_1 = require("../Common/Button/ButtonItem");
 FilterSortEntrance_1 = require("../Common/FilterSort/FilterSortEntrance");
 LevelSequencePlayer_1 = require("../Common/LevelSequencePlayer");
 ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
@@ -152,7 +153,9 @@ class MultiTeamRoleSelectData
         this.UnRecommendRole = [];
         this.MultiTeamTagData = void 0;
         this.NeedShowTag = !1;
-        this.Tips = ""
+        this.Tips = "";
+        this.ConfirmBtnText = "";
+        this.RoleViewSource = 0
     }
     GetSourceRoleList()
     {
@@ -164,17 +167,18 @@ class MultiTeamRoleSelectData
     {
         return this.NB_
     }
-    static Phrase(t, e, i, s, r, h, o, a; n = []; l = "")
+    static Phrase(t, e, i, s, r, h, o, a; n = []; l = ""; _ = "")
     {
-        var _ = new MultiTeamRoleSelectData;
-        return _.UseWay = t;
-        _.TeamLength = e, _.InitSelectRoleList.push(...i);
-        _.BackCallBack = s;
-        _.CanConfirmFunc = r;
-        _.ConfirmCallBack = h;
-        _.IsNeedRevive = o, _.NB_.push(...a);
-        _.UnRecommendRole = n;
-        _.Tips = l, _
+        var u = new MultiTeamRoleSelectData;
+        return u.UseWay = t;
+        u.TeamLength = e, u.InitSelectRoleList.push(...i);
+        u.BackCallBack = s;
+        u.CanConfirmFunc = r;
+        u.ConfirmCallBack = h;
+        u.IsNeedRevive = o, u.NB_.push(...a);
+        u.UnRecommendRole = n;
+        u.Tips = l;
+        u.ConfirmBtnText = _, u
     }
     SetMultiTeamTagData(t)
     {
@@ -204,6 +208,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase
         this.SPe = void 0;
         this.jB_ = [];
         this.s6_ = !1;
+        this.m8t = void 0;
         this.HB_ = () =>
         {
             return new MultiTeamRoleGrid_1.MultiTeamRoleGrid
@@ -227,18 +232,18 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase
                 ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t)
         };
-        this.qAt = () =>
+        this.qAt = t =>
         {
-            var t = this.Pe?.CanConfirmFunc;
-            if (!t || t(this.VB_))
+            var e = this.Pe?.CanConfirmFunc;
+            if (!e || e(this.VB_))
             {
-                var e = [];
-                for (const s of this.VB_)
+                var i = [];
+                for (const r of this.VB_)
                 {
-                    var i = this.J4p.get(s);
-                    i ? e.push(i) : ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(s) ? e.push(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(s)) : e.push(0)
+                    var s = this.J4p.get(r);
+                    s ? i.push(s) : ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(r) ? i.push(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(r)) : i.push(0)
                 }
-                this.Pe?.ConfirmCallBack?.(this.VB_, e);
+                this.Pe?.ConfirmCallBack?.(this.VB_, i);
                 this.CloseMe()
             }
         };
@@ -255,9 +260,17 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase
         {
             var t = this.OO_;
             e = t >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [t] : ModelManager_1.ModelManager.RoleModel.GetRoleIdList();
-            ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(0, t, e, void 0; t =>
+            ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(
             {
-                t && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.S$p))
+                AgentType: 0,
+                SelectRoleId: t,
+                RoleIdList: e,
+                TeamPositionType: 1,
+                Source: this.Pe.RoleViewSource,
+                FinishCallback: t =>
+                {
+                    t && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.S$p))
+                }
             })
         };
         this.$Ge = t =>
@@ -315,9 +328,8 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIMultiTemplateLayout], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIButtonComponent], [16, UE.UIText], [17, UE.UIItem], [18, UE.UIExtendToggle], [19, UE.UIText], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIButtonComponent], [25, UE.UIText], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem]];
-        this.BtnBindInfo = [[14;
-this.qAt], [15;
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIMultiTemplateLayout], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIButtonComponent], [16, UE.UIText], [17, UE.UIItem], [18, UE.UIExtendToggle], [19, UE.UIText], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIButtonComponent], [25, UE.UIText], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem]];
+        this.BtnBindInfo = [[15;
 this.$lo], [18;
 this.Acl], [24;
 this.lZ1]]
@@ -329,10 +341,11 @@ this.lZ1]]
         var t = [];
         for (const i of this.Pe.GetSourceRoleList()) i.GetDataId() > RoleDefine_1.ROBOT_DATA_MIN_ID && t.push(i.GetDataId());
         var e = [];
-        e = (0 < t.length && e.push(ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(t)); this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.HB_); this.oBC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem; this.oBC.SwitchBranchHandler = this.tBC, e.push(this.oBC.CreateThenShowByActorAsync(this.GetItem(28).GetOwner())), await Promise.all(e); this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.CaptionItem.SetCloseCallBack(() =>
+        e = (0 < t.length && e.push(ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(t)); this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.HB_); this.oBC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem; this.oBC.SwitchBranchHandler = this.tBC, e.push(this.oBC.CreateThenShowByActorAsync(this.GetItem(28).GetOwner())); this.m8t = new ButtonItem_1.ButtonItem; this.m8t.SetFunction(this.qAt), e.push(this.m8t.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())), await Promise.all(e); this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.CaptionItem.SetCloseCallBack(() =>
         {
             this.BackClick()
-        }); this.Klo = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(5), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem); this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.t1o); this.GetItem(13));
+        }), RoleDefine_1.roleViewSourceHideHomeInInstance[this.Pe.RoleViewSource]);
+        e = (this.CaptionItem.SetHomeBtnShowState(!e || !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()); this.Klo = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(5), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem); this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.t1o); this.GetItem(13));
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e; this.Hlo);
         this.xcl();
         this.Pe.NeedShowTag && ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit(this.Pe.MultiTeamTagData.GamePlayType);
@@ -343,7 +356,8 @@ this.lZ1]]
     }
     OnStart()
     {
-        this.Pe?.Tips && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25); this.Pe?.Tips)
+        this.Pe?.Tips && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25); this.Pe?.Tips);
+        this.Pe?.ConfirmBtnText && this.m8t.SetLocalTextNew(this.Pe.ConfirmBtnText)
     }
     xcl()
     {

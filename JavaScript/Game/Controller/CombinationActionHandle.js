@@ -17,16 +17,16 @@ class CombinationActionHandle
         this.jde = void 0;
         this.Wde = 0;
         this.Kde = void 0;
-        this.kpy = new Set
+        this.etS = new Set
     }
     Clear()
     {
         this.Kde = void 0;
-        this.kpy.clear()
+        this.etS.clear()
     }
     GetBlockInputKeySet()
     {
-        return this.kpy
+        return this.etS
     }
     PressAnyKey(t)
     {
@@ -62,7 +62,7 @@ this.Hde]);
         this.Hde = void 0;
         this.Wde = 0;
         this.jde = void 0;
-        this.kpy.clear()
+        this.etS.clear()
     }
     Qde(t)
     {
@@ -80,7 +80,7 @@ this.jde], ["ActionName", i], ["secondaryKeyValidTime", e]);
                 } Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]按下组合Action", ["MainKeyName";
 this.Hde], ["SecondaryKeyName";
 this.jde], ["ActionName", i]);
-            for (const o of n.GetBlockInputKeySet()) this.kpy.add(o);
+            for (const o of n.GetBlockInputKeySet()) this.etS.add(o);
             ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(i, !0)
         }
     }
@@ -88,7 +88,7 @@ this.jde], ["ActionName", i]);
     {
         if (this.Kde)
         {
-            this.kpy.clear();
+            this.etS.clear();
             for (const i of this.Kde)
             {
                 var t = i.GetActionName();
@@ -117,12 +117,12 @@ this.jde], ["ActionName", t]);
                 var e = [];
                 n = (i.GetKeyNameList(e), UiManager_1.UiManager.IsViewOpen("ChineseZitherView"));
                 for (const o of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, o) && (!n || this.mSy(this.Hde, o))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["actionName", t], ["keyName", o]), !1
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, o) && (!n || this.GcS(this.Hde, o))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["actionName", t], ["keyName", o]), !1
             }
         }
         return !0
     }
-    mSy(t, i)
+    GcS(t, i)
     {
         var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByKeyName(t, i);
         if (e)
@@ -133,7 +133,7 @@ this.jde], ["ActionName", t]);
                     if (n && ControllerHolder_1.ControllerHolder.InputDistributeController.IsActionRespondable(n)) return !0
                 } return !1
     }
-    kDv(t, i)
+    Q4v(t, i)
     {
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByKeyName(t, i);
         if (t)
@@ -154,7 +154,7 @@ this.jde], ["ActionName", t]);
                 var e = [];
                 i.GetKeyNameList(e);
                 for (const n of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, n) && this.kDv(this.Hde, n)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["axisName", t], ["keyName", n]), !1
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, n) && this.Q4v(this.Hde, n)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["axisName", t], ["keyName", n]), !1
             }
         }
         return !0

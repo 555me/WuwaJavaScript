@@ -40,11 +40,11 @@ class MultiTemplateScrollView
         {
             t && t.IsValid() ? (t = t.GetUIItem()) && t.IsValid() ? (t = this.uyf.get(t)) ? (t.GridIndex = e, t.Clear()) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiTemplateScrollView", 44, "[MultiTemplateScrollView] [OnItemClear] proxy未创建", ["gridIndex", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiTemplateScrollView", 44, "[MultiTemplateScrollView] [OnItemClear] 无效的item", ["gridIndex", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiTemplateScrollView", 44, "[MultiTemplateScrollView] [OnItemClear] 无效的Actor", ["gridIndex", e])
         };
-        this.xpy = e => this.DataList[e]?.IsNavigable?.() ?? !0;
+        this.keS = e => this.DataList[e]?.IsNavigable?.() ?? !0;
         this.ScrollView.OnItemCreate.Bind(this.LSi);
         this.ScrollView.OnItemRefresh.Bind(this.f7i);
         this.ScrollView.OnItemClear.Bind(this.rNo);
-        this.ScrollView.OnCheckItemNavigable.Bind(this.xpy);
+        this.ScrollView.OnCheckItemNavigable.Bind(this.keS);
         e = this.ScrollView.Content;
         e && e.IsValid() && (this.gZf = e.GetComponentByClass(UE.UIInturnAnimController.StaticClass()))
     }
@@ -59,6 +59,10 @@ class MultiTemplateScrollView
     {
         e = this.ScrollView.GetGridItem(e);
         if (e && e.IsValid()) return this.uyf.get(e)
+    }
+    IsGridDisplaying(e)
+    {
+        return this.ScrollView.IsInDisplayRange(e)
     }
     RefreshProxyDirectly(e)
     {

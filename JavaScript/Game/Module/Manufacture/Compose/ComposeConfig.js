@@ -6,6 +6,9 @@ Object.defineProperty(exports, "__esModule",
 exports.ComposeConfig = void 0;
 const Log_1 = require("../../../../Core/Common/Log");
 ConditionGroupById_1 = require("../../../../Core/Define/ConfigQuery/ConditionGroupById");
+ExchangeParamById_1 = require("../../../../Core/Define/ConfigQuery/ExchangeParamById");
+ExchangeTypeAll_1 = require("../../../../Core/Define/ConfigQuery/ExchangeTypeAll");
+ExchangeTypeById_1 = require("../../../../Core/Define/ConfigQuery/ExchangeTypeById");
 MaterialReplaceAll_1 = require("../../../../Core/Define/ConfigQuery/MaterialReplaceAll");
 MaterialReplaceByGroupId_1 = require("../../../../Core/Define/ConfigQuery/MaterialReplaceByGroupId");
 MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
@@ -57,6 +60,18 @@ class ComposeConfig extends ConfigBase_1.ConfigBase
     GetExchangeByGroupId(e)
     {
         return MaterialReplaceByGroupId_1.configMaterialReplaceByGroupId.GetConfigList(e)
+    }
+    GetExchangeParamById(e)
+    {
+        return ExchangeParamById_1.configExchangeParamById.GetConfig(e)
+    }
+    GetExchangeTypeById(e)
+    {
+        return ExchangeTypeById_1.configExchangeTypeById.GetConfig(e)
+    }
+    GetExchangeTypeList()
+    {
+        return ExchangeTypeAll_1.configExchangeTypeAll.GetConfigList()
     }
 }
 exports.ComposeConfig = ComposeConfig;

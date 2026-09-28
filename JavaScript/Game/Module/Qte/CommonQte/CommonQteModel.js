@@ -7,9 +7,11 @@ exports.CommonQteModel = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../Core/Common/Log");
+CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
 ModelBase_1 = require("../../../../Core/Framework/ModelBase");
 ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
 DataTableUtil_1 = require("../../../../Core/Utils/DataTableUtil");
+CommonQteCenterDragItem_1 = require("../Item/CommonQteCenterDragItem");
 CommonQteCompassRotateItem_1 = require("../Item/CommonQteCompassRotateItem");
 CommonQteContinuousClickItem_1 = require("../Item/CommonQteContinuousClickItem");
 CommonQteCustomOptionPanel_1 = require("../Item/CommonQteCustomOptionPanel");
@@ -17,11 +19,12 @@ CommonQteDragItem_1 = require("../Item/CommonQteDragItem");
 CommonQteFocusSingleButton_1 = require("../Item/CommonQteFocusSingleButton");
 CommonQteFullScreenPullItem_1 = require("../Item/CommonQteFullScreenPullItem");
 CommonQteLongPressItem_1 = require("../Item/CommonQteLongPressItem");
+CommonQteRightScreenDragItem_1 = require("../Item/CommonQteRightScreenDragItem");
 CommonQteRingMatchTapItem_1 = require("../Item/CommonQteRingMatchTapItem");
 CommonQteRingTapItem_1 = require("../Item/CommonQteRingTapItem");
-CommonQteRightScreenDragItem_1 = require("../Item/CommonQteRightScreenDragItem");
 CommonQteSelectOptionPanel_1 = require("../Item/CommonQteSelectOptionPanel");
 CommonQteSingleClickItem_1 = require("../Item/CommonQteSingleClickItem");
+CommonQteSingleTap37View_1 = require("../Item/CommonQteSingleTap37View");
 CommonQteSuisuiSlideItem_1 = require("../Item/CommonQteSuisuiSlideItem");
 CommontQteFullScreenLongPress_1 = require("../Item/CommontQteFullScreenLongPress");
 CommonQteContinuousClickContext_1 = require("./CommonQteContinuousClickContext");
@@ -54,13 +57,13 @@ class CommonQteModel extends ModelBase_1.ModelBase
         this.tIl?.clear();
         this.tlc = void 0, !(this.$ad = void 0)
     }
-    CreateQteContext(t; o = void 0; n = void 0; i = 0; r = void 0)
+    CreateQteContext(t; o = void 0; n = void 0; i = 0; m = void 0)
     {
-        var m = this.GetCommonQteConfig(t);
-        if (m)
+        var r = this.GetCommonQteConfig(t);
+        if (r)
         {
             let e = void 0;
-            switch (m.BaseConfig.QteType)
+            switch (r.BaseConfig.QteType)
             {
                 case 0:
                     e = new CommonQteSingleClickContext_1.CommonQteSingleClickContext;
@@ -83,32 +86,32 @@ class CommonQteModel extends ModelBase_1.ModelBase
             return e.QteId = t;
             e.Source = i;
             e.HandleId = this.ZEl++;
-            e.SetConfig(m);
+            e.SetConfig(r);
             e.SuccessCallback = o;
             e.FailCallback = n;
-            e.ExtraParams = r, e
+            e.ExtraParams = m, e
         }
     }
     CreateQteGroupContext(t; e = void 0; o = void 0; n = 0; i = void 0)
     {
-        var r = this.GetCommonQteGroupConfig(t);
-        if (r)
+        var m = this.GetCommonQteGroupConfig(t);
+        if (m)
         {
-            var m = new CommonQteGroupContext_1.CommonQteGroupContext;
-            m.QteGroupId = t;
-            m.Source = n;
-            m.HandleId = this.ZEl++;
-            m.SetGroupConfig(r);
-            m.SuccessCallback = e;
-            m.FailCallback = o;
-            m.ExtraParams = i;
-            for (let e = 0; e < r.CommonQteIdSet.Num(); e++)
+            var r = new CommonQteGroupContext_1.CommonQteGroupContext;
+            r.QteGroupId = t;
+            r.Source = n;
+            r.HandleId = this.ZEl++;
+            r.SetGroupConfig(m);
+            r.SuccessCallback = e;
+            r.FailCallback = o;
+            r.ExtraParams = i;
+            for (let e = 0; e < m.CommonQteIdSet.Num(); e++)
             {
-                var s = r.CommonQteIdSet.Get(e);
-                u = this.CreateQteContext(s, void 0, m.OnContextFail, n, i);
-                u && (u.QteGroupId = t; u.GroupHandleId = m.HandleId; u.GroupContext = m; u.SetGroupConfig(r), m.AddContext(s, u; s === r.MainQteId))
+                var s = m.CommonQteIdSet.Get(e);
+                a = this.CreateQteContext(s, void 0, r.OnContextFail, n, i);
+                a && (a.QteGroupId = t; a.GroupHandleId = r.HandleId; a.GroupContext = r; a.SetGroupConfig(m), r.AddContext(s, a; s === m.MainQteId))
             }
-            return m
+            return r
         }
     }
     SetCurrentCommonQte(e)
@@ -182,7 +185,8 @@ class CommonQteModel extends ModelBase_1.ModelBase
             if (3 === e.BaseConfig.QteType)
             {
                 if (1 === e.BaseConfig.LongPressConfig.ViewType) return "UiItem_QteBtnLongPress";
-                if (2 === e.BaseConfig.LongPressConfig.ViewType) return "UiItem_FullScreenLongPress"
+                if (2 === e.BaseConfig.LongPressConfig.ViewType) return "UiItem_FullScreenLongPress";
+                if (4 === e.BaseConfig.LongPressConfig.ViewType) return "UiItem_QteBtnSingleTap37"
             }
             else if (2 === e.BaseConfig.QteType)
             {
@@ -193,7 +197,8 @@ class CommonQteModel extends ModelBase_1.ModelBase
                 if (5 === e.BaseConfig.DragConfig.ViewType) return "UiItem_RightScreenDragItem";
                 if (6 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisui";
                 if (7 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisuiRight";
-                if (8 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisuiDown"
+                if (8 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisuiDown";
+                if (9 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteDragItem"
             }
             else if (4 === e.BaseConfig.QteType)
             {
@@ -233,10 +238,14 @@ class CommonQteModel extends ModelBase_1.ModelBase
                 return new CommonQteCompassRotateItem_1.CommonQteCompassRotateItem;
             case "UiItem_FullScreenLongPress":
                 return new CommontQteFullScreenLongPress_1.CommonQteFullScreenLongPress;
+            case "UiItem_QteBtnSingleTap37":
+                return new CommonQteSingleTap37View_1.CommonQteSingleTap37View;
             case "UiItem_RightScreenDragItem":
                 return new CommonQteRightScreenDragItem_1.CommonQteRightScreenDragItem;
             case "UiItem_PlotQteSuisui":
-                return new CommonQteSuisuiSlideItem_1.CommonQteSuisuiSlideItem
+                return new CommonQteSuisuiSlideItem_1.CommonQteSuisuiSlideItem;
+            case "UiItem_PlotQteDragItem":
+                return new CommonQteCenterDragItem_1.CommonQteCenterDragItem
         }
     }
     GetQteHandleId()
@@ -272,7 +281,7 @@ class CommonQteModel extends ModelBase_1.ModelBase
         if (t)
         {
             let e = void 0;
-            return 0 === t.BaseConfig.QteType ? e = t.BaseConfig.SingleClickConfig.UIConfig.Icon.ToAssetPathName() : 1 === t.BaseConfig.QteType ? e = t.BaseConfig.ContinuousClickConfig.UIConfig.Icon.ToAssetPathName() : 3 === t.BaseConfig.QteType && (e = t.BaseConfig.LongPressConfig.UIConfig.Icon.ToAssetPathName()), e && "None" !== e ? e = e.includes(UI_EDITOR_PATH) ? e.replace(UI_EDITOR_PATH, UI_RESOURCES_PATH) : e : void 0
+            return 0 === t.BaseConfig.QteType ? e = t.BaseConfig.SingleClickConfig.UIConfig.Icon.ToAssetPathName() : 1 === t.BaseConfig.QteType ? e = CommonParamById_1.configCommonParamById.GetStringConfig("ContinuousClickQTEIcon") : 3 === t.BaseConfig.QteType && (e = t.BaseConfig.LongPressConfig.UIConfig.Icon.ToAssetPathName()), e && "None" !== e ? e = e.includes(UI_EDITOR_PATH) ? e.replace(UI_EDITOR_PATH, UI_RESOURCES_PATH) : e : void 0
         }
     }
     GetQteScreenEffectPath(e, t)

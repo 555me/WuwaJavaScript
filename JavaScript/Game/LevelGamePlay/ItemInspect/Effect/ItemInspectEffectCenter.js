@@ -10,6 +10,7 @@ MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 ItemInspectEffectModifyTipText_1 = require("./ItemInspectEffectModifyTipText");
 ItemInspectEffectPlayPerform_1 = require("./ItemInspectEffectPlayPerform");
 ItemInspectEffectTriggerDialogues_1 = require("./ItemInspectEffectTriggerDialogues");
+ItemInspectEffectTriggerVoiceDialogues_1 = require("./ItemInspectEffectTriggerVoiceDialogues");
 class ItemInspectEffectDefine
 {
     constructor()
@@ -51,7 +52,8 @@ t.GetEffectType()], ["Result", e]);
     {
         this.oQu(0, ItemInspectEffectModifyTipText_1.ItemInspectEffectModifyTipText, !0);
         this.oQu(1, ItemInspectEffectPlayPerform_1.ItemInspectEffectPlayPerform);
-        this.oQu(2, ItemInspectEffectTriggerDialogues_1.ItemInspectEffectTriggerDialogues, !0)
+        this.oQu(2, ItemInspectEffectTriggerDialogues_1.ItemInspectEffectTriggerDialogues, !0);
+        this.oQu(3, ItemInspectEffectTriggerVoiceDialogues_1.ItemInspectEffectTriggerVoiceDialogues, !0)
     }
     oQu(e, t; i = !1)
     {
@@ -62,10 +64,10 @@ t.GetEffectType()], ["Result", e]);
     ExecuteEffects(e, t, i, s)
     {
         this.ClearEffects();
-        for (const f of e)
+        for (const c of e)
         {
-            var r = this.JWu.get(f.Type);
-            !r || t && !r.IsRepeatable() || (r = r.GetEffect(); this.szu.add(r), r.ExecuteEffect(f; this.iQu))
+            var r = this.JWu.get(c.Type);
+            !r || t && !r.IsRepeatable() || (r = r.GetEffect(); this.szu.add(r), r.ExecuteEffect(c; this.iQu))
         }
         0 < i && (this.GVd = TimerSystem_1.TimerSystem.Delay(() =>
         {

@@ -48,7 +48,7 @@ let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterC
     }
     static get Dependencies()
     {
-        return [3, 193]
+        return [3, 196]
     }
     OnInitData()
     {
@@ -57,7 +57,7 @@ let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterC
     OnStart()
     {
         return this.Hte = this.Entity.GetComponent(3);
-        this.Gce = this.Entity.GetComponent(193), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveCatapult; this.B$r), !0
+        this.Gce = this.Entity.GetComponent(196), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveCatapult; this.B$r), !0
     }
     OnEnd()
     {
@@ -81,7 +81,7 @@ let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterC
             Context: "[CharacterCatapultComponent.StartCatapult]"
         });
         var t, e;
-        i = this.Entity.GetComponent(192);
+        i = this.Entity.GetComponent(195);
         i && i.SetLocationAndRotatorWithModelBuffer(this.Hte.ActorLocationProxy.ToUeVector(); this.x$r.GetEndRotator().ToUeRotator(), MODEL_BUFFER_TIME_LENGTH, "Catapult Start");
         this.w$r && (t = this.Entity.GetComponent(45).GetSkillMontageInstance(Number(SUPER_CATAPULT_SKILL_ID), 0), i?.MainAnimInstance) && t?.IsValid() && (e = i.MainAnimInstance.Montage_GetPosition(t); e = (t.SequenceLength - e) / this.x$r.RisingTime, i.MainAnimInstance.Montage_SetPlayRate(t, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor";
 this.Hte.Actor.GetName()], ["CatapultUnit";

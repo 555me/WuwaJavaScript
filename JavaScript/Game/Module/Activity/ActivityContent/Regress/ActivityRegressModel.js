@@ -39,7 +39,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase
         this.LastUnGetRewardLevelPlayId = 0;
         this.w$f = [];
         this.P$f = [];
-        this.gGv = [];
+        this.GHv = [];
         this.LatestBranch = 0;
         this.SaveInsIdList = [];
         this.NightmarePhantomInstInfoMap = new Map;
@@ -78,7 +78,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase
         this.bI1(), Info_1.Info.IsPlayInEditor && (this.Rfa = !0);
         this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [];
         this.P$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [];
-        this.gGv = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchThreeMainQuest") ?? [];
+        this.GHv = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchThreeMainQuest") ?? [];
         this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0, !0
     }
     OnClear()
@@ -659,7 +659,7 @@ this.Grade], ["index:", e])
             {
                 var a = this.w$f.includes(s.Id);
                 o = this.P$f.includes(s.Id);
-                n = this.gGv.includes(s.Id);
+                n = this.GHv.includes(s.Id);
                 if (!a && !o && !n) return s.Id;
                 n && (r = s.Id), o && (t = s.Id), a && (e = s.Id)
             }
@@ -670,9 +670,9 @@ this.Grade], ["index:", e])
     GetCurrentMainLineBranch()
     {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
-        return 0 < e.length ? this.fGv(e.map(e => e.Id)) : this.fGv(ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests)
+        return 0 < e.length ? this.qHv(e.map(e => e.Id)) : this.qHv(ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests)
     }
-    fGv(e)
+    qHv(e)
     {
         let t = 1;
         for (const r of e)
@@ -680,7 +680,7 @@ this.Grade], ["index:", e])
                 if (this.P$f.includes(r)) t = Math.max(t, 2);
                 else
                 {
-                    if (!this.gGv.includes(r)) return this.LatestBranch;
+                    if (!this.GHv.includes(r)) return this.LatestBranch;
                     t = Math.max(t, 3)
                 } return t
     }

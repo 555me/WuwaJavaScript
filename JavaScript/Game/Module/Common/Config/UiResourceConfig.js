@@ -46,6 +46,11 @@ class UiResourceConfig extends ConfigBase_1.ConfigBase
         let o = "";
         return Info_1.Info.IsHomeConsolePlatform() ? (o = Info_1.Info.IsPs5Platform() ? "T_PlatformPs" + e.toString() : "T_PlatformXbox" + e.toString(), UiResourceById_1.configUiResourceById.GetConfig(o).Path) : ""
     }
+    GetThirdPartyWhiteLogoTexturePath(e)
+    {
+        let o = "";
+        return Info_1.Info.IsHomeConsolePlatform() ? (o = Info_1.Info.IsPs5Platform() ? "T_PlatformPs" + e.toString() : "T_PlatformXboxW" + e.toString(), UiResourceById_1.configUiResourceById.GetConfig(o).Path) : ""
+    }
     GetThirdPartyTextColor(e)
     {
         let o = "ffffffff";

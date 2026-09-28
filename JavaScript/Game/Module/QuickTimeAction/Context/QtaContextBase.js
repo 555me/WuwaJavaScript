@@ -37,18 +37,18 @@ class QtaContextBase
         this.Resource = void 0;
         this.UiActor = void 0;
         this.QtaViewName = "";
-        this.tqv = !1;
-        this.XUv = !1;
+        this.Ejv = !1;
+        this.e4v = !1;
         this.xOC = void 0;
         this.BOC = (t, i) =>
         {
             this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
         };
         this.yh0 = [];
-        this.xJ0 = [];
+        this.otv = [];
         this.xMe = t =>
         {
-            this.YUv() && this.EAv()
+            this.t4v() && this.UFv()
         }
     }
     get State()
@@ -104,12 +104,12 @@ class QtaContextBase
         this.Sh0(!0);
         this.TD0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag();
         this.OnSetConfig(t);
-        this.tqv = t.StopWhenFightInputBlocked;
-        this.tqv && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged; this.xMe)
+        this.Ejv = t.StopWhenFightInputBlocked;
+        this.Ejv && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged; this.xMe)
     }
     Sh0(t)
     {
-        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(222);
+        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(225);
         if (i)
         {
             if (0 < this.yh0.length)
@@ -137,7 +137,7 @@ class QtaContextBase
     {}
     OnQtaReady()
     {
-        this.xOC?.ForceCheckOnce(), !this.IsEnd() && this.tqv && this.YUv() && this.EAv()
+        this.xOC?.ForceCheckOnce(), !this.IsEnd() && this.Ejv && this.t4v() && this.UFv()
     }
     GetConfig()
     {
@@ -188,7 +188,7 @@ class QtaContextBase
     {
         if (!this.IsEnd())
         {
-            if (this.XUv) this.StateInner = 3;
+            if (this.e4v) this.StateInner = 3;
             this.ResultTypeInner = t;
             else
             {
@@ -243,7 +243,7 @@ class QtaContextBase
     TD0(t)
     {
         var i;
-        !1 !== this.Config?.BaseConfig.EnableInputDistributeFilter && (0 === this.xJ0.length && ((i = this.Config.BaseConfig.InputDistributeFilterConfig).FightInputRoot && this.xJ0.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), i.FightActionInput && this.xJ0.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag), i.FightAxisInput && this.xJ0.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag), i.InteractionRoot && this.xJ0.push(InputDistributeDefine_1.inputDistributeTagDefine.InteractionRootTag), i.UiInputRoot) && this.xJ0.push(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag), t ? UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData("QtaView", this) : UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData("QtaView"))
+        !1 !== this.Config?.BaseConfig.EnableInputDistributeFilter && (0 === this.otv.length && ((i = this.Config.BaseConfig.InputDistributeFilterConfig).FightInputRoot && this.otv.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), i.FightActionInput && this.otv.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag), i.FightAxisInput && this.otv.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag), i.InteractionRoot && this.otv.push(InputDistributeDefine_1.inputDistributeTagDefine.InteractionRootTag), i.UiInputRoot) && this.otv.push(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag), t ? UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData("QtaView", this) : UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData("QtaView"))
     }
     CheckCondition()
     {
@@ -251,7 +251,7 @@ class QtaContextBase
     }
     GetDistributeTags()
     {
-        return this.xJ0
+        return this.otv
     }
     Clear()
     {
@@ -263,12 +263,12 @@ class QtaContextBase
         this.ResultCallback = void 0;
         this.Resource = void 0;
         this.UiActor = void 0;
-        this.xJ0.length = 0;
+        this.otv.length = 0;
         this.OnClear()
     }
     OnClear()
     {}
-    YUv()
+    t4v()
     {
         var t = ModelManager_1.ModelManager.InputDistributeModel.GetNotAllowFightInputViewNameSet();
         if (t.has("QtaView"))
@@ -278,9 +278,9 @@ class QtaContextBase
         else if (0 < t.size) return !0;
         return !1
     }
-    EAv()
+    UFv()
     {
-        this.XUv || (this.XUv = !0, TimerSystem_1.GameplayTimerSystem.Next(() =>
+        this.e4v || (this.e4v = !0, TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             this.IsActive() && this.SetQtaResult(2)
         }))

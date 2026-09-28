@@ -13,30 +13,30 @@ class LegacyDaDraggableStateApplier
 {
     constructor(e)
     {
-        this.Etv = e;
+        this.oov = e;
         this.Xbo = void 0
     }
     Initialize(e)
     {}
     ApplyState(e, a)
     {
-        3 === a ? this.Itv(e) : this.lm0()
+        3 === a ? this.nov(e) : this.lm0()
     }
     Dispose(e)
     {
         this.lm0()
     }
-    Itv(a)
+    nov(a)
     {
         if (this.lm0(), a?.IsValid())
-            if (this.Etv)
+            if (this.oov)
             {
-                var t = ModelManager_1.ModelManager.SplineConstrainedDragModel.GetSelectionMatCacheEntry(this.Etv);
+                var t = ModelManager_1.ModelManager.SplineConstrainedDragModel.GetSelectionMatCacheEntry(this.oov);
                 let e = t?.Asset;
                 if (!e?.IsValid())
                 {
-                    if (!(e = ResourceSystem_1.ResourceSystem.Load(this.Etv, ItemMaterialControllerActorData_1.default))?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial sync load failed", ["path";
-this.Etv]));
+                    if (!(e = ResourceSystem_1.ResourceSystem.Load(this.oov, ItemMaterialControllerActorData_1.default))?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial sync load failed", ["path";
+this.oov]));
                     t && (t.Asset = e)
                 }
                 this.Xbo = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(a, e)

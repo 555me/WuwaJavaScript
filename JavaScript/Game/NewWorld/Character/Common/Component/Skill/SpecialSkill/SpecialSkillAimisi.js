@@ -46,18 +46,22 @@ class SpecialSkillAimisi extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     {
         return "AimisiChangeRoleResetMorphTags"
     }
-    get Morph0SubMeshConfigKey()
+    GetSubMeshConfigKey(e)
     {
-        return "AimisiMorph0SubMeshList"
-    }
-    get Morph1SubMeshConfigKey()
-    {
-        return "AimisiMorph1SubMeshList"
+        switch (e)
+        {
+            case 0:
+                return "AimisiMorph0SubMeshList";
+            case 1:
+                return "AimisiMorph1SubMeshList";
+            default:
+                return ""
+        }
     }
     OnStart()
     {
         super.OnStart();
-        this.AnimComp = this.SpecialSkillComponent.Entity.GetComponent(192);
+        this.AnimComp = this.SpecialSkillComponent.Entity.GetComponent(195);
         this.BuffComp?.SetDeferredCueCreationEnable(!0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie)
     }
     OnEnd()
@@ -69,12 +73,12 @@ class SpecialSkillAimisi extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     _5g(e; i = !1)
     {
         var t = ModelManager_1.ModelManager.ExploreModel;
-        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && void 0 !== (i = this.MorphComp?.GetMorphType()) && 0 !== i && (t.CheckNeedChangeSkill(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 1) && RouletteController_1.RouletteController.ExploreSkillSetRequest(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, void 0, !0); t.SetExploreSkillId(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 1, e); this.fvC = !0)
+        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && void 0 !== (i = this.MorphComp?.GetMorphType()) && 0 !== i && (t.CheckNeedChangeSkill(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 2) && RouletteController_1.RouletteController.ExploreSkillSetRequest(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, void 0, !0); t.SetExploreSkillId(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 2, e); this.fvC = !0)
     }
     l5g(e; i = !1)
     {
         var t = ModelManager_1.ModelManager.ExploreModel;
-        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && (t.ResetExplodeSkillId(1, e); i = t.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(i, void 0, !0); this.fvC = !1)
+        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && (t.ResetExplodeSkillId(2, e); i = t.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(i, void 0, !0); this.fvC = !1)
     }
 }
 exports.SpecialSkillAimisi = SpecialSkillAimisi;

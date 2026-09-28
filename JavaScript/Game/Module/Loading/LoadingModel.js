@@ -17,6 +17,7 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 HonamiStoryLoadingChecker_1 = require("./Checker/HonamiStoryLoadingChecker");
 LordGymLoadingChecker_1 = require("./Checker/LordGymLoadingChecker");
+RecallInstanceLoadingChecker_1 = require("./Checker/RecallInstanceLoadingChecker");
 LoadingController_1 = require("./LoadingController");
 LoadingDefine_1 = require("./LoadingDefine");
 class LoadingModel extends ModelBase_1.ModelBase
@@ -41,7 +42,7 @@ class LoadingModel extends ModelBase_1.ModelBase
         this.LoadingTexturePathOverride = void 0;
         this.Cla = void 0;
         this.gla = void 0;
-        this.gwm = [new HonamiStoryLoadingChecker_1.HonamiStoryLoadingChecker, new LordGymLoadingChecker_1.LordGymLoadingChecker];
+        this.gwm = [new HonamiStoryLoadingChecker_1.HonamiStoryLoadingChecker, new LordGymLoadingChecker_1.LordGymLoadingChecker, new RecallInstanceLoadingChecker_1.RecallInstanceLoadingChecker];
         this.BGc = void 0;
         this.Fu1 = void 0;
         this.etd = void 0;
@@ -171,7 +172,7 @@ class LoadingModel extends ModelBase_1.ModelBase
     }
     SetSpecifiedLoadingConfigId(e)
     {
-        e && 2 === (e = ConfigManager_1.ConfigManager.LoadingConfig.GetLevelAreaById(e))?.Type && (this.etd = e)
+        e && (e = ConfigManager_1.ConfigManager.LoadingConfig.GetLevelAreaById(e)) && (this.etd = e)
     }
     GetSpecifiedLoadingConfig()
     {

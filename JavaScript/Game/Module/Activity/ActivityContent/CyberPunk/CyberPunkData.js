@@ -67,7 +67,7 @@ class CyberPunkData extends ActivityData_1.ActivityBaseData
     }
     Jr0(e)
     {
-        for (const t of e.nAu ?? []) this.kdv(t)
+        for (const t of e.nAu ?? []) this.Upv(t)
     }
     Zr0(e)
     {
@@ -120,9 +120,9 @@ class CyberPunkData extends ActivityData_1.ActivityBaseData
     }
     RefreshSingleTaskData(e)
     {
-        this.kdv(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        this.Upv(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
-    kdv(e)
+    Upv(e)
     {
         let t = this.q6c.get(e.s5n);
         t || (t = new CyberPunkTaskData; this.q6c.set(e.s5n, t));
@@ -183,9 +183,9 @@ this.GetTotalTaskCount()]
     }
     GetExDataRedPointShowState()
     {
-        return !(!this.GetPreGuideQuestFinishState() || !this.HasClaimableTask()) || !!this.ac0() || this.GetCyberPunkTaskSliderData().Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish || this.XQ0()
+        return !(!this.GetPreGuideQuestFinishState() || !this.HasClaimableTask()) || !!this.ac0() || this.GetCyberPunkTaskSliderData().Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish || this.yX0()
     }
-    XQ0()
+    yX0()
     {
         return !!this.IsFunctionUnlocked(CyberPunkDefine_1.ADAMSMASHER_FUNCTION_ID) && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !1)
     }

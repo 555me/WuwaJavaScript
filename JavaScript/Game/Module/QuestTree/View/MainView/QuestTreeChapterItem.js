@@ -60,6 +60,14 @@ this.swd]]
         var e, t;
         this.Pe && (this.Pe.IsUnlock ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.Pe.Config.RegionName) : this.GetText(1).SetText("???"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7); this.Pe.IsUnlock ? this.Pe.Config.Name : "QuestTree_Hide"), [e, t] = this.Pe.Progress; this.GetText(2).SetText(`<color=#ffffff>${e}</color>/` + t); this.Pe.IsUnlock || this.GetText(2).SetText("<color=#ffffff>0</color>/??"); this.GetItem(10).SetUIActive(!1); this.GetItem(12).SetUIActive(this.Pe.IsTracking); this.GetItem(11).SetUIActive(this.Pe.IsUnlock && !this.Pe.IsTracking); this.GetItem(9).SetUIActive(!this.Pe.IsUnlock); this.GetSprite(6).SetUIActive(this.Pe.IsUnlock); this.GetItem(5).SetUIActive(this.Pe.HasAvailableQuest))
     }
+    GetChapterId()
+    {
+        return this.Pe?.Id ?? 0
+    }
+    GetToggleUiItem()
+    {
+        return this.GetExtendToggle(3)?.GetRootComponent()
+    }
 }
 exports.QuestTreeChapterItem = QuestTreeChapterItem;
 //# sourceMappingURL=QuestTreeChapterItem.js.map

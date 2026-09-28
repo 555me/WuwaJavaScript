@@ -10,6 +10,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 RedDotController_1 = require("../../../../RedDot/RedDotController");
 UiManager_1 = require("../../../../Ui/UiManager");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewCorniceMeeting extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -25,8 +26,11 @@ class ActivitySubViewCorniceMeeting extends ActivitySubViewBase_1.ActivitySubVie
         };
         this.eje = e =>
         {
-            var i = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
-            0 < i ? (this.ActivityBaseData.SavePreQuestRedDot(i), UiManager_1.UiManager.OpenView("QuestView", i)) : UiManager_1.UiManager.OpenView("CorniceMeetingMainView")
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
+                0 < e ? (this.ActivityBaseData.SavePreQuestRedDot(e), UiManager_1.UiManager.OpenView("QuestView", e)) : UiManager_1.UiManager.OpenView("CorniceMeetingMainView")
+            })
         }
     }
     OnRegisterComponent()

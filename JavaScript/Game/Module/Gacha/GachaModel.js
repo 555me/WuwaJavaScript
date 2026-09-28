@@ -186,7 +186,7 @@ class GachaModel extends ModelBase_1.ModelBase
     {
         if (0 !== e.GachaDiscountInfos.length)
             for (const t of e.GachaDiscountInfos)
-                if (t.f30 < t.m30) return !1;
+                if (t.p30 < t.f30) return !1;
         return !0
     }
     GetEffectiveGachaButtons(e)
@@ -200,9 +200,9 @@ class GachaModel extends ModelBase_1.ModelBase
                 const c = h.$Us;
                 var a = h.HUs;
                 r = e.GachaDiscountInfos.find(e => e.$Us === c);
-                i = void 0 !== r && r.f30 < r.m30;
+                i = void 0 !== r && r.p30 < r.f30;
                 n = e.DiscountTagDetails.get(c);
-                i ? t.push(EffectiveGachaButtonInfo.MakeDiscount(c, r.g30, a, n)) : e.OnlyViewDiscount && !o || t.push(EffectiveGachaButtonInfo.MakePlain(c, a, void 0))
+                i ? t.push(EffectiveGachaButtonInfo.MakeDiscount(c, r.C30, a, n)) : e.OnlyViewDiscount && !o || t.push(EffectiveGachaButtonInfo.MakePlain(c, a, void 0))
             }
             var s = t.some(e => e.IsDiscount);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[卡池折扣] 计算抽卡按钮", ["卡池Id", e.Id], ["按钮数", t.length], ["存在折扣", s])
@@ -323,14 +323,17 @@ this.yWt]); this.GachaInfoArray)
             r.SetResult(!0)
         }); this.AWt.push(e), await r.Promise)
     }
+    ShouldUseWeaponGachaAnim()
+    {
+        var e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup);
+        return void 0 === e || void 0 === (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e)) || e.WeaponUseGachaAnim
+    }
     GetGachaSequencePath(e)
     {
         var t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
         if (2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e))
         {
-            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup);
-            e = e ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e) : void 0;
-            e = void 0 === e || e.WeaponUseGachaAnim ? t.ShowSequence : WEAPON_DEFAULT_SEQID;
+            e = this.ShouldUseWeaponGachaAnim() ? t.ShowSequence : WEAPON_DEFAULT_SEQID;
             e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e);
             if (e) return e.SequencePath
         }
@@ -338,8 +341,7 @@ this.yWt]); this.GachaInfoArray)
     }
     GetGachaSequenceEndFrame(e)
     {
-        var t;
-        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e); t = void 0 === (t = (t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t) : void 0) || t.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(t).BeforeEndFrame)
+        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e); e = this.ShouldUseWeaponGachaAnim() ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e).BeforeEndFrame)
     }
     ReleaseLoadGachaSequence()
     {

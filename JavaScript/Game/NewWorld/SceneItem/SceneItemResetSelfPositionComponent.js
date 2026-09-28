@@ -62,9 +62,9 @@ let SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 
     }
     OnStart()
     {
-        return this.Hte = this.Entity.CheckGetComponent(219);
-        this.tVr = this.Entity.CheckGetComponent(173);
-        this.Entity.CheckGetComponent(171) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified; this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID";
+        return this.Hte = this.Entity.CheckGetComponent(222);
+        this.tVr = this.Entity.CheckGetComponent(176);
+        this.Entity.CheckGetComponent(174) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified; this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID";
 this.Hte.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate()
@@ -115,6 +115,6 @@ this.Hte.CreatureData.GetPbDataId()]), !1)
         void 0 !== this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
 };
-SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(181)], SceneItemResetSelfPositionComponent);
+SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(184)], SceneItemResetSelfPositionComponent);
 exports.SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent;
 //# sourceMappingURL=SceneItemResetSelfPositionComponent.js.map

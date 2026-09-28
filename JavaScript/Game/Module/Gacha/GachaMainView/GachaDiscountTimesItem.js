@@ -15,8 +15,8 @@ class GachaDiscountTimesItem extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e)
     {
-        var t = e.f30;
-        i = e.m30;
+        var t = e.p30;
+        i = e.f30;
         i = Math.max(0, i - t);
         t = 0 < i;
         s = 0 < e.$Us ? e.$Us : 1;

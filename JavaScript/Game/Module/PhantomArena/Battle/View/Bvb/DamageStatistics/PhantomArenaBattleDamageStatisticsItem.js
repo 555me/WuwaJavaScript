@@ -38,7 +38,7 @@ class PhantomArenaBattleDamageStatisticsItem extends UiPanelBase_1.UiPanelBase
         };
         this.y4m = (t, e, i, s) =>
         {
-            s.DamageData.Id !== BURN_BLOOD_BUFF_RESULT_ID && 0 === s.DamageData.CalculateType && (e = e.GetComponent(187).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n); this.NotifyValueChange(this.EntityId, Math.abs(s.Damage), e, 1))
+            s.DamageData.Id !== BURN_BLOOD_BUFF_RESULT_ID && 0 === s.DamageData.CalculateType && (e = e.GetComponent(190).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n); this.NotifyValueChange(this.EntityId, Math.abs(s.Damage), e, 1))
         };
         this.S4m = t =>
         {
@@ -95,7 +95,7 @@ class PhantomArenaBattleDamageStatisticsItem extends UiPanelBase_1.UiPanelBase
         this.LerpCurve = e;
         this.EntityId = t;
         this.Entity = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity;
-        this.AttributeComp = this.Entity?.GetComponent(187);
+        this.AttributeComp = this.Entity?.GetComponent(190);
         this.c$e(this.Entity);
         this.GetOriginalItem().SetAnchorOffsetY(i);
         this.Kbe();

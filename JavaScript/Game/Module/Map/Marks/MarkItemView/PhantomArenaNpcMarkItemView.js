@@ -17,7 +17,8 @@ class PhantomArenaNpcMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemVie
     }
     async OnBeforeStartAsync()
     {
-        this.Rsf = new PhantomArenaMapNpcUi_1.PhantomArenaMapNpcUi, await this.Rsf.CreateThenShowByResourceIdAsync("UiItem_SoundRemnantArenaNpc"; this.RootItem);
+        this.Rsf = new PhantomArenaMapNpcUi_1.PhantomArenaMapNpcUi;
+        this.AddChild(this.Rsf), await this.Rsf.CreateThenShowByResourceIdAsync("UiItem_SoundRemnantArenaNpc"; this.RootItem);
         this.GetItem(0)?.SetUIActive(!0);
         this.Rsf?.SetActive(!1)
     }

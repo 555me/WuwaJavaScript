@@ -33,7 +33,7 @@ let CharacterFightStateComponent = class CharacterFightStateComponent extends En
     }
     OnStart()
     {
-        return this.rJo = this.Entity.GetComponent(190), !0
+        return this.rJo = this.Entity.GetComponent(193), !0
     }
     PreSwitchRemoteFightState(t)
     {

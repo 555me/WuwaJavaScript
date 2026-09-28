@@ -81,14 +81,14 @@ this.RelatedRail?.GetRailSplineId()]), !1;
             this.Ql = o / t
         }
         var e, s;
-        h = this.OwnerEntity.GetComponent(222);
+        h = this.OwnerEntity.GetComponent(225);
         for ([e, s] of this.zRf.CommonConfig.ModifyVehicleTagsOnEnter) s ? h?.AddTag(e) : h?.RemoveTag(e);
         return !0
     }
     OnExit()
     {
         var t, i;
-        o = this.OwnerEntity.GetComponent(222);
+        o = this.OwnerEntity.GetComponent(225);
         for ([t, i] of this.zRf.CommonConfig.ModifyVehicleTagsOnExit) i ? o?.AddTag(t) : o?.RemoveTag(t)
     }
     OnTick(t)
@@ -124,7 +124,7 @@ this.I8f])) : this.IsFinishMove = this.Cce >= this.Ql
     b8f(t)
     {
         var i, o;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(252); o = this.OwnerEntity.GetComponent(254), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 40, "[MotorcycleSimpleMoveToRailMoveData] Blocked", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(255); o = this.OwnerEntity.GetComponent(257), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 40, "[MotorcycleSimpleMoveToRailMoveData] Blocked", ["BlockingTime";
 this.I8f])) : this.I8f = 0)
     }
 }

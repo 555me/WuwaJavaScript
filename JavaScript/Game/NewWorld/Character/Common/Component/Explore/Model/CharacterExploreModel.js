@@ -15,10 +15,10 @@ class CharacterExploreModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.qWC = void 0;
-        this.MotorcycleHookDetectRestriction = new MotorcycleHookDetectRestriction_1.MotorcycleHookDetectRestriction(() => this.pXv());
+        this.MotorcycleHookDetectRestriction = new MotorcycleHookDetectRestriction_1.MotorcycleHookDetectRestriction(() => this.C0y());
         this.CompositeExploreSkillSession = new CompositeExploreSkillSession_1.CompositeExploreSkillSession;
         this.AutoResetSkillFinishedInternal = !0;
-        this.FAc = new Array(4).fill(0);
+        this.FAc = new Array(5).fill(0);
         this.NAc = 1001;
         this.VAc = 0
     }
@@ -34,9 +34,9 @@ this.qWC?.Valid])
 this.qWC?.Entity.Id]);
         this.qWC = e
     }
-    pXv()
+    C0y()
     {
-        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.CheckGetComponent(247);
+        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.CheckGetComponent(250);
         return "Motorcycle" === e?.VehicleType && (e = e.VehicleEntity?.GetComponent(62))?.Valid ? e : void 0
     }
     get AutoResetSkillFinished()
@@ -52,7 +52,7 @@ this.AutoResetSkillFinishedInternal], ["NewValue", e]);
     get IsPlayerDrivingMotorcycle()
     {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!e && !!(e = e.Entity.CheckGetComponent(247)) && "Motorcycle" === e.VehicleType
+        return !!e && !!(e = e.Entity.CheckGetComponent(250)) && "Motorcycle" === e.VehicleType
     }
     jAc(e)
     {
@@ -60,7 +60,7 @@ this.AutoResetSkillFinishedInternal], ["NewValue", e]);
         else
         {
             let t = this.NAc;
-            for (let e = 3; 0 <= e; e--)
+            for (let e = 4; 0 <= e; e--)
                 if (0 !== this.FAc[e])
                 {
                     t = this.FAc[e];
@@ -90,7 +90,7 @@ this.FAc])
         this.jAc();
         else
         {
-            for (let e = 3; 0 < e; e--) this.FAc[e] = 0;
+            for (let e = 4; 0 < e; e--) this.FAc[e] = 0;
             this.HAc(e, t, o);
             this.jAc(e)
         }
@@ -105,12 +105,12 @@ this.FAc])
     }
     ExistAutoLayerSkill()
     {
-        return 0 !== this.FAc[3]
+        return 0 !== this.FAc[4]
     }
     CheckNeedChangeSkill(e, t)
     {
         if (this.FAc[t] === e || this.VAc === e) return !1;
-        for (let e = t + 1; e < 4; e++)
+        for (let e = t + 1; e < 5; e++)
             if (0 !== this.FAc[e]) return !1;
         return !0
     }

@@ -5,10 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.ScreenShotManager = void 0;
 const UE = require("ue");
-CustomPromise_1 = require("../../../Core/Common/CustomPromise");
-Info_1 = require("../../../Core/Common/Info");
-TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
+GameUtils_1 = require("../../GameUtils");
 GlobalData_1 = require("../../GlobalData");
 class ScreenShotManager
 {
@@ -16,13 +14,13 @@ class ScreenShotManager
     {
         this.ResetScreenShot()
     }
-    static PrepareTakeScreenshot(e, t, r, o, s, i; a = 0; n = 0; c = 1)
+    static PrepareTakeScreenshot(t, e, r, a, s, i; o = 0; c = 0; h = 1)
     {
         this.ResetScreenShot();
-        t = Vector2D_1.Vector2D.Create(t, r);
-        r = Vector2D_1.Vector2D.Create(o, s);
-        o = GlobalData_1.GlobalData.World;
-        return this.nvo = UE.KuroGameScreenshotBPLibrary.PrepareTakeScreenshot(o, e, t.ToUeVector2D(), r.ToUeVector2D(), a, n, i, c);
+        e = Vector2D_1.Vector2D.Create(e, r);
+        r = Vector2D_1.Vector2D.Create(a, s);
+        a = GlobalData_1.GlobalData.World;
+        return this.nvo = UE.KuroGameScreenshotBPLibrary.PrepareTakeScreenshot(a, t, e.ToUeVector2D(), r.ToUeVector2D(), o, c, i, h);
         this.nvo
     }
     static ResetScreenShot()
@@ -34,32 +32,14 @@ class ScreenShotManager
     {
         this.nvo?.RequestIOSPhotoLibraryAuthorization()
     }
-    static async TakeFullScreenShotToTextureAsync()
+    static async TakeFullScreenShotToTextureAsync(t = !0)
     {
-        var e = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
-        return await this.TakeScreenShotToTextureAsync(0, 0, e.X, e.Y)
+        t = UE.LGUIBPLibrary.CreateTextureFromScreenShot(t);
+        return await GameUtils_1.GameUtils.WaitFrame(), await GameUtils_1.GameUtils.WaitFrame(), t
     }
-    static async TakeScreenShotToTextureAsync(e, t, r, o)
+    static CreateTextureFromBuffer(t, e, r, a)
     {
-        if (Info_1.Info.IsPs5Platform() || Info_1.Info.IsXSXPlatform()) return await new Promise(e =>
-        {
-            TimerSystem_1.GameplayTimerSystem.Next(() =>
-            {
-                e()
-            })
-        });
-        this.CreateTextureFromBuffer(e, t, r, o);
-        e = this.PrepareTakeScreenshot("", e, t, r, o, !1);
-        const s = new CustomPromise_1.CustomPromise;
-        return e.OnTakeScreenshotCapturedDelegate.Add((e, t, r) =>
-        {
-            e = UE.LGUIBPLibrary.CreateTexture2DFromColors(e, t, r);
-            s.SetResult(e)
-        }), e?.TakeScreenshot(), await s.Promise
-    }
-    static CreateTextureFromBuffer(e, t, r, o)
-    {
-        return UE.LGUIBPLibrary.CreateTexture2DFromBuffer(e, r, t, o)
+        return UE.LGUIBPLibrary.CreateTexture2DFromBuffer(t, r, e, a)
     }
 }(exports.ScreenShotManager = ScreenShotManager).nvo = void 0;
 //# sourceMappingURL=ScreenShotManager.js.map

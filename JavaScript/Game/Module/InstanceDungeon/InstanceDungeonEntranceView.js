@@ -19,7 +19,7 @@ PopupCaptionItem_1 = require("../../Ui/Common/PopupCaptionItem");
 UiManager_1 = require("../../Ui/UiManager");
 ActivityMowingController_1 = require("../Activity/ActivityContent/Mowing/ActivityMowingController");
 ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
-EditBattleTeamController_1 = require("../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../Formation/Controller/FormationController");
 HelpController_1 = require("../Help/HelpController");
 ItemDefines_1 = require("../Item/Data/ItemDefines");
 OnlineController_1 = require("../Online/OnlineController");
@@ -169,8 +169,7 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
                     this.Vli();
                     break;
                 case 4:
-                    this.Fli(!1);
-                    ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0, UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
+                    this.Fli(!1), ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0), UiManager_1.UiManager.IsViewOpen("InstanceDungeonMonsterPreView") && UiManager_1.UiManager.CloseView("InstanceDungeonMonsterPreView"), FormationController_1.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId(), !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterTeam)
             }
         };
         this.YYe = () =>
@@ -214,7 +213,7 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         this.bli = () =>
         {
             var e;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(this.NUe), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.NUe, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
+            ModelManager_1.ModelManager.GameModeModel.IsMulti ? (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(this.NUe), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.NUe, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.NUe, !0)
             }), e.FunctionMap.set(1, () =>
@@ -225,7 +224,7 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         this.qli = () =>
         {
             var e;
-            OnlineController_1.OnlineController.ShowTipsWhenOnlineDisabled() && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceCanChallenge(this.NUe) ? RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(this.NUe) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1; this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.NUe) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(327)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
+            OnlineController_1.OnlineController.ShowTipsWhenOnlineDisabled() && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceCanChallenge(this.NUe) ? RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(this.NUe) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!0); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1; this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.NUe) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(327)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.NUe, !0)
             }), e.FunctionMap.set(1, () =>
@@ -492,8 +491,8 @@ this.Fth()]);
         var [n, i] = this.HLn.GetDiyInstanceDetectionDynamicData(this.ili; this.NUe);
         if (0 < n.length) return this.dli = i, n;
         var s, r;
-        a = 1 === this.sli.size;
-        let o = !1;
+        o = 1 === this.sli.size;
+        let a = !1;
         for ([s, r] of this.HLn.InstanceByTitleMap)
         {
             var h = s === this.ili;
@@ -501,11 +500,11 @@ this.Fth()]);
             this.HLn.SortInstanceArray(r);
             for (const c of r)
             {
-                if (t !== s && !a || t !== s && a && l)
+                if (t !== s && !o || t !== s && o && l)
                 {
                     var _ = new InstanceDungeonData_1.InstanceDetectionDynamicData;
-                    if (_.InstanceSeriesTitle = s; _.InstanceGirdId = c; _.IsSelect = h; _.IsOnlyOneGrid = l; t = s, e.push(_), (o = this.ili === this.NUe && this.NUe === c ? !0 : o) || this.dli++, a && l) break
-                }!h || l || ((_ = new InstanceDungeonData_1.InstanceDetectionDynamicData).InstanceGirdId = c; _.IsSelect = c === (this.NUe ?? 0); _.IsShow = h, e.push(_); o = !!_.IsSelect || o) || this.dli++
+                    if (_.InstanceSeriesTitle = s; _.InstanceGirdId = c; _.IsSelect = h; _.IsOnlyOneGrid = l; t = s, e.push(_), (a = this.ili === this.NUe && this.NUe === c ? !0 : a) || this.dli++, o && l) break
+                }!h || l || ((_ = new InstanceDungeonData_1.InstanceDetectionDynamicData).InstanceGirdId = c; _.IsSelect = c === (this.NUe ?? 0); _.IsShow = h, e.push(_); a = !!_.IsSelect || a) || this.dli++
             }
         }
         return e
@@ -516,11 +515,11 @@ this.Fth()]);
         t = 0;
         n = 0;
         this.sli.clear();
-        var i, s, r, a, o;
+        var i, s, r, o, a;
         h = !!this.NUe;
         for ([i, s] of this.HLn.InstanceByTitleMap)
             if (t = t || i; this.sli.set(i, s.length), !h)
-                for (const l of s) this.ili && i !== this.ili || (e = e || l, (r = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(l)) && l > this.NUe && (a = ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(l); o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(l, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel), r) && !a && o > n && (this.NUe = l; this.ili = i; n = o));
+                for (const l of s) this.ili && i !== this.ili || (e = e || l, (r = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(l)) && l > this.NUe && (o = ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(l); a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(l, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel), r) && !o && a > n && (this.NUe = l; this.ili = i; n = a));
         this.NUe || (this.NUe = e);
         this.ili || (this.ili = t);
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = this.NUe
@@ -535,7 +534,7 @@ this.Fth()]);
     UUc()
     {
         const e = this.NUe;
-        t = (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1, ModelManager_1.ModelManager.PowerModel.IsPowerWithConvertedEnough(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstancePowerCost(this.NUe)));
+        t = (ModelManager_1.ModelManager.BattleTeamModel.Context.SetMultiEntry(!1), ModelManager_1.ModelManager.PowerModel.IsPowerWithConvertedEnough(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstancePowerCost(this.NUe)));
         var n, i;
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceLevelTooLow(this.NUe) ? ((n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(200)).FunctionMap.set(2, () =>
         {

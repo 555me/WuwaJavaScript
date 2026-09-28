@@ -41,11 +41,11 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
         this.toC = void 0;
         this.MEg = !1;
         this.yZg = new Set;
-        this.oEv = 0;
-        this.nEv = 0;
-        this.sEv = [];
-        this.aEv = new Set;
-        this.hEv = void 0
+        this.xbv = 0;
+        this.Bbv = 0;
+        this.kbv = [];
+        this.Gbv = new Set;
+        this.qbv = void 0
     }
     OnInit()
     {
@@ -53,12 +53,12 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
         this.Dtg.set(2, 0);
         this.Dtg.set(3, 0);
         this.gEg.set(1, 0);
-        this.lEv(), !0
+        this.Obv(), !0
     }
-    lEv()
+    Obv()
     {
-        for (const t of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorSceneList()) this.sEv.push(t.Id), t.DefaultFlag ? this.nEv = t.Id : this.aEv.add(t.UnlockItem);
-        this.oEv = this.nEv
+        for (const t of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorSceneList()) this.kbv.push(t.Id), t.DefaultFlag ? this.Bbv = t.Id : this.Gbv.add(t.UnlockItem);
+        this.xbv = this.Bbv
     }
     dCg(t)
     {
@@ -79,9 +79,9 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     {
         this.toC || (this.toC = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorDiyNewUnlockId))
     }
-    _Ev()
+    Fbv()
     {
-        this.hEv || (this.hEv = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorSceneHadCheck))
+        this.qbv || (this.qbv = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorSceneHadCheck))
     }
     EEg(t, e; i = !1)
     {
@@ -97,9 +97,9 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     {
         t.Wpf && (this._Eg = [...t.Wpf]), t.Qpf && (this.uEg = [...t.Qpf]), t.Pvg && (this.cEg = [...t.Pvg]), t.wvg && (this.dEg = [...t.wvg])
     }
-    uEv(t)
+    Nbv(t)
     {
-        void 0 !== t && 0 < t && (this.oEv = t)
+        void 0 !== t && 0 < t && (this.xbv = t)
     }
     roC(t, e, i, r)
     {
@@ -176,8 +176,8 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     UpdateMotorOutlookInfo(t)
     {
         var e, i, r, s;
-        t && t.Opf && (e = (t = t.Opf)?.Fpf; i = t?.Npf; r = t?.OPp; s = t?.B_0, e && (this.ioC(); this.IEg(e)), i && this.TEg(i), r && this.InitCustomPresetInfo(r), s && this.UpdateSkinSuitInfo(s); this.uEv(t.YSv));
-        this._Ev()
+        t && t.Opf && (e = (t = t.Opf)?.Fpf; i = t?.Npf; r = t?.OPp; s = t?.B_0, e && (this.ioC(); this.IEg(e)), i && this.TEg(i), r && this.InitCustomPresetInfo(r), s && this.UpdateSkinSuitInfo(s); this.Nbv(t.cwv));
+        this.Fbv()
     }
     AddMotorOutlookInfo(t)
     {
@@ -211,7 +211,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     UpdateMotorOutlookFullChange(t)
     {
         t = t.Opf;
-        t && (t.Npf && this.TEg(t.Npf), t.Fpf && this.IEg(t.Fpf), t.OPp && this.InitCustomPresetInfo(t.OPp), t.B_0 && this.UpdateSkinSuitInfo(t.B_0); this.uEv(t.YSv))
+        t && (t.Npf && this.TEg(t.Npf), t.Fpf && this.IEg(t.Fpf), t.OPp && this.InitCustomPresetInfo(t.OPp), t.B_0 && this.UpdateSkinSuitInfo(t.B_0); this.Nbv(t.cwv))
     }
     GetMotorDiyTabList(t)
     {
@@ -587,19 +587,19 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     }
     GetCurrentSceneId()
     {
-        return this.oEv
+        return this.xbv
     }
     SetCurrentSceneId(t)
     {
-        this.oEv = t
+        this.xbv = t
     }
     GetMotorSceneIdList()
     {
-        return this.sEv
+        return this.kbv
     }
     HasScene(t)
     {
-        return !(t <= 0) && (t === this.nEv || !!(t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSceneConfig(t)) && 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.UnlockItem))
+        return !(t <= 0) && (t === this.Bbv || !!(t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSceneConfig(t)) && 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.UnlockItem))
     }
     IsEquipDefaultSkin()
     {
@@ -644,7 +644,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     }
     IsEquipFrameLockedByPlayer()
     {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(222);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(225);
         e = t.HasTag(346080557);
         t = t.HasTag(229891237) || t.HasTag(959024484);
         return e || t
@@ -779,21 +779,21 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     }
     RedDotHasNewScene(t)
     {
-        return t !== this.nEv && !!this.HasScene(t) && !(this.hEv?.Has(t) ?? !1)
+        return t !== this.Bbv && !!this.HasScene(t) && !(this.qbv?.Has(t) ?? !1)
     }
     RedDotHasAnyNewScene()
     {
-        for (const t of this.sEv)
+        for (const t of this.kbv)
             if (this.RedDotHasNewScene(t)) return !0;
         return !1
     }
     RecordHadCheckNewScene(t)
     {
-        t !== this.nEv && this.HasScene(t) && (this.hEv?.Add(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiySceneItemUpdate))
+        t !== this.Bbv && this.HasScene(t) && (this.qbv?.Add(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiySceneItemUpdate))
     }
     IsSceneItemId(t)
     {
-        return this.aEv.has(t)
+        return this.Gbv.has(t)
     }
     RedDotHasNewItem(t)
     {

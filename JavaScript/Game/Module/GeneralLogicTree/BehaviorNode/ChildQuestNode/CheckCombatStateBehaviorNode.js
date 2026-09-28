@@ -34,8 +34,8 @@ class CheckCombatStateBehaviorNode extends TickBehaviorNode_1.TickBehaviorNode
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.AXt);
             if (t?.IsInit)
             {
-                let e = t.Entity.GetComponent(222);
-                (e = e || t.Entity.GetComponent(213)) && (e.HasTag(this.UXt) ? this.Foa && this.SubmitNode() : this.Foa || this.SubmitNode())
+                let e = t.Entity.GetComponent(225);
+                (e = e || t.Entity.GetComponent(216)) && (e.HasTag(this.UXt) ? this.Foa && this.SubmitNode() : this.Foa || this.SubmitNode())
             }
         }
     }

@@ -32,10 +32,10 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
     OnInit()
     {
         return this.u1t = this.Entity.CheckGetComponent(0);
-        this.Xte = this.Entity.GetComponent(222);
+        this.Xte = this.Entity.GetComponent(225);
         this.tRr = this.Entity.GetComponent(44);
-        this.m1t = this.Entity.GetComponent(189);
-        this.$te = this.Entity.GetComponent(187), !0
+        this.m1t = this.Entity.GetComponent(192);
+        this.$te = this.Entity.GetComponent(190), !0
     }
     OnStart()
     {
@@ -52,6 +52,6 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
         this.Xte?.RemoveTag(1008164187)
     }
 };
-FishingBoatDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(315)], FishingBoatDeathComponent);
+FishingBoatDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], FishingBoatDeathComponent);
 exports.FishingBoatDeathComponent = FishingBoatDeathComponent;
 //# sourceMappingURL=FishingBoatDeathComponent.js.map

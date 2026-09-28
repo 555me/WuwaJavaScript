@@ -16,34 +16,40 @@ class SceneUiView extends UiPanelBase_1.UiPanelBase
         this.UiViewSequence = void 0;
         this.LastHide = !1;
         this.Hur = !0;
-        this.Ddy = !1;
-        this.Udy = void 0;
-        this.xdy = void 0
+        this.X6y = !1;
+        this.Y6y = void 0;
+        this.z6y = void 0
     }
     get FaceCamera()
     {
-        return this.Ddy
+        return this.X6y
     }
     SetFaceCamera(e)
     {
-        this.Ddy !== e && !(this.Ddy = e) && this.xdy && this.RootItem?.IsValid() && this.RootItem.SetUIWorldRotation(this.xdy)
+        this.X6y !== e && !(this.X6y = e) && this.z6y && this.RootItem?.IsValid() && this.RootItem.SetUIWorldRotation(this.z6y)
     }
     AttachToAnchor(e)
     {
         var i = this.GetOriginalActor();
-        i?.IsValid() && e?.IsValid() ? (i.K2_AttachToActor(e, void 0, 2, 2, 2, !1); this.xdy = this.GetRootActor()?.K2_GetActorRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Scene3dUi", 75, "[SceneUiView.AttachToAnchor]actor无效", ["view";
+        i?.IsValid() && e?.IsValid() ? (i.K2_AttachToActor(e, void 0, 2, 2, 2, !1); this.z6y = this.GetRootActor()?.K2_GetActorRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Scene3dUi", 75, "[SceneUiView.AttachToAnchor]actor无效", ["view";
 this.constructor.name])
     }
     UpdateFacing(e, i)
     {
         var t = this.GetRootActor();
-        t?.IsValid() && this.RootItem?.IsValid() && (this.xdy || (this.xdy = t.K2_GetActorRotation()); this.Udy || (this.Udy = t.K2_GetActorRotation()); this.Udy.Roll = i - 90; this.Udy.Pitch = 0; this.Udy.Yaw = e + 90; this.RootItem.SetUIWorldRotation(this.Udy))
+        t?.IsValid() && this.RootItem?.IsValid() && (this.z6y || (this.z6y = t.K2_GetActorRotation()); this.Y6y || (this.Y6y = t.K2_GetActorRotation()); this.Y6y.Roll = i - 90; this.Y6y.Pitch = 0; this.Y6y.Yaw = e + 90; this.RootItem.SetUIWorldRotation(this.Y6y))
     }
     OnBeforeCreateImplement()
     {
         this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.UiViewSequence)
     }
+    async OnBeforeShowAsyncImplement()
+    {
+        await this.OnBeforeShowAsyncImplementImplement()
+    }
+    async OnBeforeShowAsyncImplementImplement()
+    {}
     async OnShowAsyncImplementImplement()
     {
         this.Hur ? (await Promise.all([this.PlaySequenceAsync(this.UiViewSequence.StartSequenceName);

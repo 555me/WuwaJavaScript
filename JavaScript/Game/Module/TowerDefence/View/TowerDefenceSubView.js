@@ -18,6 +18,7 @@ ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponen
 ActivityButtonItem_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityButtonItem");
 ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 DifficultUnlockTipView_1 = require("../../InstanceDungeon/DifficultUnlockTipView");
 LguiUtil_1 = require("../../Util/LguiUtil");
@@ -35,13 +36,16 @@ class TowerDefenseSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Dsc = void 0;
         this.kZs = () =>
         {
-            var e;
-            ModelManager_1.ModelManager.TowerDefenseModel.IsEnterInActivityClicked = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? 0 !== (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(this.ActivityBaseData.Id)).EntranceId ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e.EntranceId) : (e = {
-                MarkId: TowerDefenceController_1.TowerDefenseController.GetMarkIdByActivityId(this.ActivityBaseData.Id),
-                MarkType: 0,
-                OpenFogId: 0
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, e)) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e;
+                ModelManager_1.ModelManager.TowerDefenseModel.IsEnterInActivityClicked = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? 0 !== (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(this.ActivityBaseData.Id)).EntranceId ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e.EntranceId) : (e = {
+                    MarkId: TowerDefenceController_1.TowerDefenseController.GetMarkIdByActivityId(this.ActivityBaseData.Id),
+                    MarkType: 0,
+                    OpenFogId: 0
+                }, WorldMapController_1.WorldMapController.OpenView(2, !1, e)) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            })
         };
         this.ZPa = () =>
         {

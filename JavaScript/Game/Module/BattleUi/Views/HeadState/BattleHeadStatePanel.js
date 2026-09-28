@@ -332,7 +332,7 @@ this.IO1(2, 4)])
     }
     Flh(t)
     {
-        return !!this.vlt(t) && !!(t = t.GetComponent(144))?.Valid && !!(t = t.GetProgressData()) && "ChargingDevice" === t.ProgressCtrlType
+        return !!this.vlt(t) && !!(t = t.GetComponent(146))?.Valid && !!(t = t.GetProgressData()) && "ChargingDevice" === t.ProgressCtrlType
     }
     plt(t)
     {
@@ -342,6 +342,10 @@ this.IO1(2, 4)])
     glt(t)
     {
         return this.rlt.get(t)
+    }
+    TryGetFollowData(t, e)
+    {
+        return this.rlt.get(t)?.TryGetFollowData(e) ?? !1
     }
 }(exports.BattleHeadStatePanel = BattleHeadStatePanel).Ult = Stats_1.Stat.Create("[BattleView]BattleHeadStatePanelTick");
 BattleHeadStatePanel.Nlt = Stats_1.Stat.Create("[BattleView]DeactivateHeadState");

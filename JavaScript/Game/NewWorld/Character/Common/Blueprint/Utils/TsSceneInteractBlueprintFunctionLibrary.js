@@ -48,7 +48,7 @@ class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrar
     }
     static IsDropItem(t)
     {
-        return void 0 !== EntitySystem_1.EntitySystem.GetComponent(t, 164)
+        return void 0 !== EntitySystem_1.EntitySystem.GetComponent(t, 166)
     }
     static PickUpDropItem(t, e)
     {
@@ -57,7 +57,7 @@ class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrar
     }
     static InteractSceneItem(t, e)
     {
-        EntitySystem_1.EntitySystem.GetComponent(e, 214)?.ExecuteInteractFromVision(t)
+        EntitySystem_1.EntitySystem.GetComponent(e, 217)?.ExecuteInteractFromVision(t)
     }
 }
 exports.default = TsSceneInteractBlueprintFunctionLibrary;

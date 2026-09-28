@@ -31,12 +31,12 @@ let UiWeaponLevelMaterialComponent = class UiWeaponLevelMaterialComponent extend
         this.ywr = void 0;
         this.n$t = void 0;
         this.$Gg = void 0;
-        this.$Sv = 0;
-        this.WSv = !1;
+        this.rwv = 0;
+        this.owv = !1;
         this.TryApply = () =>
         {
             var e, t;
-            this.WSv && 2 === this.ywr.GetModelLoadState() && (ModelManager_1.ModelManager.WeaponModel.BlueprintWeaponBreachLevel = this.$Sv; t = this.ywr.ModelConfigId; t = ModelUtil_1.ModelUtil.GetModelConfig(t)?.DA?.AssetPathName?.toString()) && !StringUtils_1.StringUtils.IsBlank(t) && (e = this.n$t?.MainMeshComponent) && (t = this.$Gg?.GetLoadedResource(t)) && ControllerHolder_1.ControllerHolder.WeaponController.ApplyWeaponLevelMaterial(e, t; this.$Sv)
+            this.owv && 2 === this.ywr.GetModelLoadState() && (e = this.n$t?.MainMeshComponent) && (ModelManager_1.ModelManager.WeaponModel.SetWeaponBreachLevelForMesh(e; this.rwv); t = this.ywr.ModelConfigId; t = ModelUtil_1.ModelUtil.GetModelConfig(t)?.DA?.AssetPathName?.toString()) && !StringUtils_1.StringUtils.IsBlank(t) && (t = this.$Gg?.GetLoadedResource(t)) && ControllerHolder_1.ControllerHolder.WeaponController.ApplyWeaponLevelMaterial(e, t; this.rwv)
         }
     }
     OnInit()
@@ -49,7 +49,7 @@ let UiWeaponLevelMaterialComponent = class UiWeaponLevelMaterialComponent extend
     {
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.TryApply), ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_CharacterRenderingFunctionLibrary_C", () =>
         {
-            this.WSv = !0;
+            this.owv = !0;
             this.TryApply()
         }, "Ui.WeaponUi")
     }
@@ -59,7 +59,7 @@ let UiWeaponLevelMaterialComponent = class UiWeaponLevelMaterialComponent extend
     }
     SetBreachLevel(e)
     {
-        this.$Sv = e
+        this.rwv = e
     }
 };
 UiWeaponLevelMaterialComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(27)], UiWeaponLevelMaterialComponent);

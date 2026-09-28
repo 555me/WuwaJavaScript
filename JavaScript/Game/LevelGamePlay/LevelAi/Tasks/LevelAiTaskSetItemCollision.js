@@ -26,7 +26,7 @@ class LevelAiTaskSetItemCollision extends LevelAiTask_1.LevelAiTask
         t = t.GetPbDataId();
         t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t);
         let r = void 0;
-        if (r = t && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) ? t.Entity.GetComponent(219) : e)
+        if (r = t && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) ? t.Entity.GetComponent(222) : e)
         {
             var t = (0, puerts_1.$ref)(void 0);
             o = (r.Owner.GetAttachedActors(t), (0, puerts_1.$unref)(t));
@@ -46,12 +46,12 @@ class LevelAiTaskSetItemCollision extends LevelAiTask_1.LevelAiTask
     VTe()
     {
         var e;
-        s = this.ItemEntity.Entity.GetComponent(219);
+        s = this.ItemEntity.Entity.GetComponent(222);
         s && (e = this.CreatureDataComponent.Entity.GetComponent(2); this.HTe(s, !1), e.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2))
     }
     FTe()
     {
-        var e = this.ItemEntity.Entity.GetComponent(219);
+        var e = this.ItemEntity.Entity.GetComponent(222);
         e && (this.HTe(e, !0); this.CreatureDataComponent.Entity.GetComponent(2).Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0))
     }
 }

@@ -66,7 +66,7 @@ class QuickHackMarksItem extends UiPanelBase_1.UiPanelBase
         this.H9p = i;
         var e;
         i = t.Entity;
-        t = i.GetComponent(372);
+        t = i.GetComponent(376);
         t ? (t = t.GetHackIconOffset()) && (this.$9p = Vector_1.Vector.Create(); this.$9p.DeepCopy(t)) : (e = (t = i.GetComponent(1)?.Owner) instanceof TsBaseCharacter_1.default, (i = i.GetComponent(0).GetBaseInfo()?.HeadStateViewConfig) && (this.$9p = Vector_1.Vector.Create(); this.$9p.Z = i.ZOffset + HEAD_DEFAULT_OFFSET, e) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(i.HeadStateSocketName) ?? FNameUtil_1.FNameUtil.GetDynamicFName("MarkCase"), t.Mesh?.DoesSocketExist(e)) && (this.g1t = e))
     }
     GetWorldLocation(t)

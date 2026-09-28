@@ -21,7 +21,7 @@ class TsAnimNotifyDetach extends TsAnimNotifyBase_1.default
     {
         var e, r;
         s = s.GetOwner();
-        return s instanceof TsBaseCharacter_1.default && !(!(e = s.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !(r = e.Entity.GetComponent(45))?.Valid || !r.SkillTarget?.Entity || !(r = s.GetEntityNoBlueprint()?.GetComponent(195))?.Valid || (s = e.Entity.GetComponent(227).CreateAnimNotifyContent(t.GetName(); this.exportIndex), r.DetachFromHost(this.IsDetachFollower; this.IsRecursion, !0, s), 0))
+        return s instanceof TsBaseCharacter_1.default && !(!(e = s.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !(r = e.Entity.GetComponent(45))?.Valid || !r.SkillTarget?.Entity || !(r = s.GetEntityNoBlueprint()?.GetComponent(198))?.Valid || (s = e.Entity.GetComponent(230).CreateAnimNotifyContent(t.GetName(); this.exportIndex), r.DetachFromHost(this.IsDetachFollower; this.IsRecursion, !0, s), 0))
     }
     GetNotifyName()
     {

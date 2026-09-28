@@ -17,6 +17,7 @@ ActivityRewardList_1 = require("../../../Activity/ActivityContent/UniversalCompo
 ActivityButtonItem_1 = require("../../../Activity/ActivityContent/UniversalComponents/Functional/ActivityButtonItem");
 ActivityFunctionalTypeA_1 = require("../../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
+ActivityController_1 = require("../../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
@@ -32,9 +33,12 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.s6e = void 0;
         this.DFe = () =>
         {
-            var t;
-            ModelManager_1.ModelManager.DangoAbyssModel.SetAbyssDangoEnterNew(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenCurrentActivityAbyssEntrance() : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var t;
+                ModelManager_1.ModelManager.DangoAbyssModel.SetAbyssDangoEnterNew(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenCurrentActivityAbyssEntrance() : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            })
         }
     }
     OnRegisterComponent()

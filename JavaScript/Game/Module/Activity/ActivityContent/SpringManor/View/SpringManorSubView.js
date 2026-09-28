@@ -15,6 +15,7 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
@@ -35,15 +36,18 @@ class SpringManorSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.VWu = () =>
         {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : ModelManager_1.ModelManager.QuestNewModel.IsInFocusMode() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(341)).FunctionMap.set(2, () =>
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
-                ControllerHolder_1.ControllerHolder.QuestNewController.RequestCancelQuestFocusMode(e, () =>
+                var e;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : ModelManager_1.ModelManager.QuestNewModel.IsInFocusMode() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(341)).FunctionMap.set(2, () =>
                 {
-                    ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.EnterBigWorldInstRequestAndUnTrackQuest()
-                })
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.EnterBigWorldInstRequestAndUnTrackQuest() : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+                    var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
+                    ControllerHolder_1.ControllerHolder.QuestNewController.RequestCancelQuestFocusMode(e, () =>
+                    {
+                        ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.EnterBigWorldInstRequestAndUnTrackQuest()
+                    })
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.EnterBigWorldInstRequestAndUnTrackQuest() : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            })
         }
     }
     OnRegisterComponent()

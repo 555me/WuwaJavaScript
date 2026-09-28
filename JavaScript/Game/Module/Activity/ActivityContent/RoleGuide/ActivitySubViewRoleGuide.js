@@ -11,6 +11,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 RoleController_1 = require("../../../RoleUi/RoleController");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityRoleDescribeComponent_1 = require("../UniversalComponents/ActivityRoleDescribeComponent");
 ActivitySmallItemGrid_1 = require("../UniversalComponents/ActivitySmallItemGrid");
@@ -41,8 +42,11 @@ class ActivitySubViewRoleGuide extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.Q2e = () =>
         {
-            var i = this.ActivityBaseData.RoleQuestId;
-            2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i) && UiManager_1.UiManager.OpenView("QuestView", i)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i = this.ActivityBaseData.RoleQuestId;
+                2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i) && UiManager_1.UiManager.OpenView("QuestView", i)
+            })
         };
         this.X2e = () =>
         {

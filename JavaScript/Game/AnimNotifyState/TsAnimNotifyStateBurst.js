@@ -25,7 +25,7 @@ class TsAnimNotifyStateBurst extends TsAnimNotifyStateBase_1.default
         if (t instanceof TsBaseCharacter_1.default)
         {
             var r = t.CharacterActorComponent?.Entity;
-            if (r) return (r = r.GetComponent(222)) && (this.不能切人 && r.TagContainer.UpdateExactTag(2, -1697149502, 1); this.是否无敌) && r.TagContainer.UpdateExactTag(2, 501201e3, 1);
+            if (r) return (r = r.GetComponent(225)) && (this.不能切人 && r.TagContainer.UpdateExactTag(2, -1697149502, 1); this.是否无敌) && r.TagContainer.UpdateExactTag(2, 501201e3, 1);
             t.CharacterMovement.HitPriority = this.HitPriority, !0;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 21, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()])
@@ -38,8 +38,8 @@ t.GetName()])
         if (t instanceof TsBaseCharacter_1.default)
         {
             var s = t.CharacterActorComponent?.Entity;
-            if (s) return (s = s.GetComponent(222)) && (this.不能切人 && s.TagContainer.UpdateExactTag(2, -1697149502, -1); this.是否无敌) && s.TagContainer.UpdateExactTag(2, 501201e3, -1);
-            t.GetEntityNoBlueprint().GetComponent(193).ResetHitPriorityAndGoThrough(), !0;
+            if (s) return (s = s.GetComponent(225)) && (this.不能切人 && s.TagContainer.UpdateExactTag(2, -1697149502, -1); this.是否无敌) && s.TagContainer.UpdateExactTag(2, 501201e3, -1);
+            t.GetEntityNoBlueprint().GetComponent(196).ResetHitPriorityAndGoThrough(), !0;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 21, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()])
         }

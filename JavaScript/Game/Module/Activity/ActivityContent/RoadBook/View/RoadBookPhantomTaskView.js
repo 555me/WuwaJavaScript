@@ -17,6 +17,7 @@ PopupCaptionItem_1 = require("../../../../../Ui/Common/PopupCaptionItem");
 GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
+ActivityRoadBookData_1 = require("../../RoadBook/ActivityRoadBookData");
 ActivityRoadBookDefine_1 = require("../../RoadBook/ActivityRoadBookDefine");
 CLICK_COOLDOWN_MS = 3e3;
 class RoadBookPhantomTaskView extends UiViewBase_1.UiViewBase
@@ -54,23 +55,28 @@ class RoadBookPhantomTaskView extends UiViewBase_1.UiViewBase
             this.CloseMe()
         }), await Promise.all(e), await this.Refresh()
     }
+    OnBeforeShow()
+    {
+        var e, i, t;
+        for ([e, i] of this.b4c.PhantomDataMap.entries()) i && (t = e - ActivityRoadBookData_1.PHANTOM_ID_OFFSET; this.b4c.SaveFirstCheckRedDotState(4, t))
+    }
     async Refresh()
     {
         var e, i;
         t = this.b4c.PhantomDataMap;
         r = new Array;
-        let [o, s] = [0, 0];
-        a = -1;
+        let [o, a] = [0, 0];
+        s = -1;
         for ([e, i] of t.entries())
         {
             r.push(e);
             var h = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetPhantomConfig(e);
             h = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(h.UnLockReward)[0][1];
-            i && (-1 === a && this.b4c.GetPhantomNewUnlockState(e) && (a = e), o += h), s += h
+            i && (-1 === s && this.b4c.GetPhantomNewUnlockState(e) && (s = e), o += h), a += h
         }
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookPhantomGain_Progress", o, s), await this.jHm.RefreshByDataAsync(r.sort((e, i) => e - i));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookPhantomGain_Progress", o, a), await this.jHm.RefreshByDataAsync(r.sort((e, i) => e - i));
         this.jHm.GetGenericLayout().PlayGridAnim();
-        t = r.indexOf(a); -
+        t = r.indexOf(s); -
         1 !== t && this.Gzf(t)
     }
     Gzf(t)
@@ -114,13 +120,13 @@ this.jbe]]
         this.PhantomId = e;
         var r;
         o = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetPhantomConfig(this.PhantomId);
-        s = this.ActivityBaseData.PhantomDataMap.get(e);
+        a = this.ActivityBaseData.PhantomDataMap.get(e);
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfigListByMonsterId(e)?.[0];
         e && (r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e.SkillId); this.SetTextureByPath(r.BattleViewIcon; this.GetTexture(8)); this.Aqe(e.Rarity));
-        this.GetItem(1).SetUIActive(!s);
-        this.GetItem(2).SetUIActive(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), o.Name);
-        this.GetText(9)?.SetColor(UE.Color.FromHex(s ? "#2B2D2E" : "#515155"));
-        this.SetTextureShowUntilLoaded(o.TexPhantom; this.GetTexture(4)), s && this.dVl()
+        this.GetItem(1).SetUIActive(!a);
+        this.GetItem(2).SetUIActive(a), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), o.Name);
+        this.GetText(9)?.SetColor(UE.Color.FromHex(a ? "#2B2D2E" : "#515155"));
+        this.SetTextureShowUntilLoaded(o.TexPhantom; this.GetTexture(4)), a && this.dVl()
     }
     Aqe(e)
     {
@@ -144,9 +150,7 @@ this.jbe]]
         this.GetSprite(10).SetColor(UE.Color.FromHex(ActivityRoadBookDefine_1.roadBookPhantomColorText[i + 1]))
     }
     dVl()
-    {
-        this.ActivityBaseData.SaveFirstCheckRedDotState(4; this.PhantomId)
-    }
+    {}
 }
 PhantomCardItem.Fzf = 0;
 //# sourceMappingURL=RoadBookPhantomTaskView.js.map

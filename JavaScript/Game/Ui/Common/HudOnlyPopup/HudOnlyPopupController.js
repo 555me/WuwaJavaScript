@@ -26,7 +26,7 @@ class HudOnlyPopupController extends UiControllerBase_1.UiControllerBase
     }
     static Push(e)
     {
-        this.mp.Push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 109, "[HudOnlyPopup] 任务入队", ["ViewName", e.ViewName], ["DedupKey", e.DedupKey ?? ""], ["QueueLen";
+        this.mp.Push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 110, "[HudOnlyPopup] 任务入队", ["ViewName", e.ViewName], ["DedupKey", e.DedupKey ?? ""], ["QueueLen";
 this.mp.Length]);
         this.$B0()
     }
@@ -49,7 +49,7 @@ this.mp.Length]);
         for (; 0 < e-- && !this.mp.IsEmpty && this.CanShowNow();)
         {
             var t = this.mp.Shift();
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 109, "[HudOnlyPopup] 任务出队播放", ["ViewName", t.ViewName], ["DedupKey", t.DedupKey ?? ""]), UiManager_1.UiManager.OpenView(t.ViewName, t.ViewParam)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 110, "[HudOnlyPopup] 任务出队播放", ["ViewName", t.ViewName], ["DedupKey", t.DedupKey ?? ""]), UiManager_1.UiManager.OpenView(t.ViewName, t.ViewParam)
         }
     }
 }

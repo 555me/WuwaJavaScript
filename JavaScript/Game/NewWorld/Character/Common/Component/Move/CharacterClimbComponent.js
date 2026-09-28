@@ -274,7 +274,7 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     }
     static get Dependencies()
     {
-        return [3, 193]
+        return [3, 196]
     }
     get ClimbBlocking()
     {
@@ -302,14 +302,14 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     }
     OnInit()
     {
-        return this.Xte = this.Entity.GetComponent(222), !0
+        return this.Xte = this.Entity.GetComponent(225), !0
     }
     OnStart()
     {
         this.Hte = this.Entity.CheckGetComponent(3);
-        this.Gce = this.Entity.CheckGetComponent(193);
-        this.oRe = this.Entity.GetComponent(192);
-        this.HBr = this.Entity.CheckGetComponent(190);
+        this.Gce = this.Entity.CheckGetComponent(196);
+        this.oRe = this.Entity.GetComponent(195);
+        this.HBr = this.Entity.CheckGetComponent(193);
         this.k$r = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveClimb; this.b$r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         return !!this.jWm(t) && (this.hYr = !0; this.WYr(); this.Xte?.Valid && (this.Xte.HasTag(1448371427) && (this.yYr = this.Disable("[CharacterClimbComponent.OnStart] 包含了禁止攀爬Tag")); this.Xte.ListenForTagAnyCountChanged(1448371427; this.IYr); this.Xte.ListenForTagAnyCountChanged(-866600078; this.LYr); this.Xte.ListenForTagAddOrRemove(1401984924; this.Y8g)); this.y5a.DeepCopy(this.Hte.ActorLocationProxy), !0)
@@ -753,7 +753,7 @@ this.CYr]); this.CYr = void 0)
     KickExitCheck()
     {
         var t;
-        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (this.G$r.X < THREAHOLD_JUMP_LEAVE ? this.KickWallExit() : (t = this.Entity.GetComponent(192)).Valid && t.ClimbDash())
+        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (this.G$r.X < THREAHOLD_JUMP_LEAVE ? this.KickWallExit() : (t = this.Entity.GetComponent(195)).Valid && t.ClimbDash())
     }
     GetClimbRadius()
     {
@@ -832,7 +832,7 @@ this.CYr]); this.CYr = void 0)
     }
     foc()
     {
-        var s = this.Entity.GetComponent(192).MainAnimInstance;
+        var s = this.Entity.GetComponent(195).MainAnimInstance;
         if (UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE))
         {
             var h = s.LogicParams.ClimbInfoRef.ClimbInput;

@@ -394,7 +394,7 @@ class FurnitureModel extends ModelBase_1.ModelBase
     {
         t = t.GetItemData().ItemId;
         let e = 0;
-        if (24 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t)) e = t;
+        if (26 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t)) e = t;
         else
         {
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t).Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenGift);

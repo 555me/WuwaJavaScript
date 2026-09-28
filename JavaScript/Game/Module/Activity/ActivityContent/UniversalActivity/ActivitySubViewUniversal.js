@@ -8,6 +8,7 @@ const UE = require("ue");
 MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -26,8 +27,11 @@ class ActivitySubViewUniversal extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.DFe = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? ActivityUniversalController_1.ActivityUniversalController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? ActivityUniversalController_1.ActivityUniversalController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         }
     }
     OnRegisterComponent()

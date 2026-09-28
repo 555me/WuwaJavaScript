@@ -15,18 +15,18 @@ class ServerStorageController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(22882, ServerStorageController.p$g), !0
+        return Net_1.Net.Register(24801, ServerStorageController.p$g), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(22882), !0
+        return Net_1.Net.UnRegister(24801), !0
     }
     static SendStorageInfoUpdateRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.Ejg.create();
-        r.OUs = e, Net_1.Net.Call(27208, r; e =>
+        r.OUs = e, Net_1.Net.Call(21380, r; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15680)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15571)
         })
     }
 }(exports.ServerStorageController = ServerStorageController).p$g = e =>

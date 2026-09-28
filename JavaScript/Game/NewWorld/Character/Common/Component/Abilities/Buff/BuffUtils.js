@@ -12,15 +12,15 @@ class CustomTimesConfigParser
     {
         return (e ?? []).map(e =>
         {
-            if (1 === Number(e?.split("#")[0])) return CustomTimesConfigParser.Qxv(e, r)
+            if (1 === Number(e?.split("#")[0])) return CustomTimesConfigParser.O5v(e, r)
         })
     }
-    static Qxv(e, r)
+    static O5v(e, r)
     {
         if (e)
         {
             var t = e.split("#").map(e => e.trim());
-            if (t.length < CUSTOM_TIMES_PARAM_COUNT) Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "自定义Times(Buff配置的ExtraEffectParametersGrow3)参数个数错误", ["buffId", r], ["config", e]);
+            if (t.length < CUSTOM_TIMES_PARAM_COUNT) Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "自定义Times(Buff配置的ExtraEffectParametersGrow3)参数个数错误", ["buffId", r], ["config", e]);
             else
             {
                 var u = 0;
@@ -33,7 +33,7 @@ class CustomTimesConfigParser
                     Limit: Number(t[5])
                 };
                 if (Number.isFinite(u.CalcType) && Number.isFinite(u.AttributeId) && Number.isFinite(u.ValueTarget) && Number.isFinite(u.ValueType) && Number.isFinite(u.Rate) && Number.isFinite(u.Limit)) return u;
-                Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "自定义Times(Buff配置的ExtraEffectParametersGrow3)存在无法解析为数字的字段", ["buffId", r], ["config", e])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "自定义Times(Buff配置的ExtraEffectParametersGrow3)存在无法解析为数字的字段", ["buffId", r], ["config", e])
             }
         }
     }

@@ -32,6 +32,7 @@ VisibleStateUtil_1 = require("../VisibleStateUtil");
 BattleChildView_1 = require("./BattleChildView/BattleChildView");
 BattleSkillConfigLongPressItem_1 = require("./BattleSkillConfigLongPressItem");
 BattleSkillDotIndicatorItem_1 = require("./BattleSkillDotIndicatorItem");
+SkillItemDisappear_1 = require("./SkillItemDisappear");
 BattleSkillExtraEffectRhythmItem_1 = require("./BattleSkillExtraEffectRhythmItem");
 BattleSkillItemDynamicEffect_1 = require("./BattleSkillItemDynamicEffect");
 BattleSkillLongPressItem_1 = require("./BattleSkillLongPressItem");
@@ -40,6 +41,7 @@ BattleSkillSwitchComponent_1 = require("./BattleSkillSwitchComponent");
 BattleSkillUltraItem_1 = require("./BattleSkillUltraItem");
 BattleUiNiagaraItem_1 = require("./BattleUiNiagaraItem");
 EQUIP_EFFECT_TIME = 500;
+DISAPPEAR_HIDE_ITEMS = [3, 13];
 class BattleSkillItem extends BattleChildView_1.BattleChildView
 {
     constructor()
@@ -97,9 +99,11 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
         this.XGu = 0;
         this.Fnm = void 0;
         this.Zqg = !1;
+        this.s1S = !1;
         this.UltraComponent = void 0;
         this.NumComponent = void 0;
         this.DotIndicatorComponent = void 0;
+        this.ButtonDisappearComponent = void 0;
         this.SwitchComponent = void 0;
         this.LongPressComponent = void 0;
         this.ConfigLongPressComponent = void 0;
@@ -127,6 +131,18 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
         {
             this.cit -= BattleUiDefine_1.SKILL_COOLDOWN_LOOP_INTERVAL;
             this.cit = Math.round(10 * this.cit) / 10, 0 < this.cit ? this.HideCdText || this.CoolDownUiText.SetText(this.cit.toFixed(this.CdFixedPoint)) : this.FinishSkillCoolDown()
+        };
+        this.a1S = () =>
+        {
+            if (this.SkillButtonData?.IsButtonDisappear)
+            {
+                for (const t of DISAPPEAR_HIDE_ITEMS) this.GetSprite(t)?.SetUIActive(!1);
+                this.UltraComponent && this.UltraComponent.SetComponentActive(!1)
+            }
+        };
+        this.h1S = () =>
+        {
+            this.SkillButtonData?.IsButtonDisappear && (this.s1S = !0; this.RefreshVisible())
         }
     }
     get GetUltraComponent()
@@ -175,7 +191,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIText], [3, UE.UISprite], [4, UE.UITexture], [5, UE.UIButtonComponent], [6, UE.UINiagara], [7, UE.UINiagara], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UINiagara], [11, UE.UIText], [12, UE.UINiagara]], Info_1.Info.IsInTouch() || (this.ComponentRegisterInfos.push([13, UE.UISprite]); this.ComponentRegisterInfos.push([14, UE.UIItem]))
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIText], [3, UE.UISprite], [4, UE.UITexture], [5, UE.UIButtonComponent], [6, UE.UINiagara], [7, UE.UINiagara], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UINiagara], [11, UE.UIText], [12, UE.UINiagara], [13, UE.UISprite]], Info_1.Info.IsInTouch() || (this.ComponentRegisterInfos.push([14, UE.UISprite]); this.ComponentRegisterInfos.push([15, UE.UIItem]))
     }
     Initialize(t)
     {
@@ -203,11 +219,11 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
     async InitializeAsync()
     {
         var t;
-        Info_1.Info.IsInTouch() || (this.CombinePressTipSprite = this.GetSprite(13); t = this.GetItem(14); this.KeyItem = new InputMultiKeyItem_1.InputMultiKeyItem(!0); this.sit = this.RootItem.GetParentAsUIItem(), await this.KeyItem.CreateByActorAsync(t.GetOwner()))
+        Info_1.Info.IsInTouch() || (this.CombinePressTipSprite = this.GetSprite(14); t = this.GetItem(15); this.KeyItem = new InputMultiKeyItem_1.InputMultiKeyItem(!0); this.sit = this.RootItem.GetParentAsUIItem(), await this.KeyItem.CreateByActorAsync(t.GetOwner()))
     }
     Refresh(t)
     {
-        this.SkillButtonData !== t && (this.TryReleaseButton(); this.ClickEffect?.Stop(); this.ExtraEffectComponent?.Stop(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem)), t && (this.SkillButtonData = t; this.InitVehicleHandle(); this.RefreshVisible(); this.RefreshSkillIcon(); this.RefreshSkillName(); this.RefreshCdCompletedEffect(); this.RefreshDynamicEffect(); this.RefreshKey(); this.RefreshTimeDilation(); this.RefreshSkillCoolDown(); this.RefreshLimitCount(!0); this.L6g(); this.RefreshConfigLongPress(); this.RefreshAttribute(!1); this.Fit() && this.RefreshEquipExplore(); this.RefreshSkillButtonLongPress(); this.RefreshSlideControl(); this.Qel) && this.RefreshLinkStatus(this.ZKa)
+        this.SkillButtonData !== t && (this.TryReleaseButton(); this.ClickEffect?.Stop(); this.ExtraEffectComponent?.Stop(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem); this.ResetButtonDisappearStateForReuse()), t && (this.SkillButtonData = t; this.InitVehicleHandle(); this.RefreshVisible(); this.RefreshSkillIcon(); this.RefreshSkillName(); this.RefreshCdCompletedEffect(); this.RefreshDynamicEffect(); this.RefreshKey(); this.RefreshTimeDilation(); this.RefreshSkillCoolDown(); this.RefreshLimitCount(!0); this.L6g(); this.RefreshConfigLongPress(); this.RefreshAttribute(!1); this.Fit() && this.RefreshEquipExplore(); this.RefreshSkillButtonLongPress(); this.RefreshSlideControl(); this.Qel) && this.RefreshLinkStatus(this.ZKa)
     }
     Deactivate()
     {
@@ -215,6 +231,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView
         this.ResetSkillCoolDown();
         this.Vit();
         this.jit(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem);
+        this.ResetButtonDisappearStateForReuse();
         this.SkillButtonData = void 0;
         this.SetTextureHandleId = 0;
         this.OnCoolDownFinishedCallback = void 0;
@@ -758,7 +775,10 @@ this.Mit])
                 break;
             case 8:
                 this.RefreshFrameSprite();
-                this.cot()
+                this.cot();
+                break;
+            case 10:
+                this.l1S()
         }
     }
     InitVehicleHandle()
@@ -769,6 +789,39 @@ this.Mit])
     {
         var s;
         this.SkillButtonData && (this.SkillButtonData.GetIsConfigShowLongPress() ? ((s = this.GetConfigLongPressComponent).SetComponentActive(!0); s.SetAction(this.SkillButtonData.GetActionType()); s.SetDuration(this.SkillButtonData.GetLongPressTime()); s.SetSharedFxActions(this.SkillButtonData.GetValidSharedHoldRingFxActions()); s.SetCustomLogicParam(this.SkillButtonData, t, i)) : this.ConfigLongPressComponent?.SetComponentActive(!1))
+    }
+    get IsHiddenByButtonDisappear()
+    {
+        return this.s1S
+    }
+    ResetButtonDisappearStateForReuse()
+    {
+        if (this.ButtonDisappearComponent || this.s1S)
+        {
+            this.ButtonDisappearComponent?.Destroy();
+            this.ButtonDisappearComponent = void 0;
+            this.s1S = !1;
+            for (const t of DISAPPEAR_HIDE_ITEMS) this.GetSprite(t)?.SetUIActive(!0);
+            this.UltraComponent && this.UltraComponent.SetComponentActive(VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.UltraComponentVisibleState))
+        }
+    }
+    l1S()
+    {
+        if (this.SkillButtonData)
+        {
+            var t = this.SkillButtonData.IsButtonDisappear;
+            if (this.GetButtonDisappearComponent?.SetDisappear(t), !t)
+            {
+                for (const i of DISAPPEAR_HIDE_ITEMS) this.GetSprite(i)?.SetUIActive(!0);
+                this.UltraComponent && this.UltraComponent.SetComponentActive(VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.UltraComponentVisibleState));
+                this.s1S && (this.s1S = !1; this.RefreshVisible())
+            }
+        }
+    }
+    get GetButtonDisappearComponent()
+    {
+        var t, i;
+        return this.ButtonDisappearComponent || (this.SkillButtonData?.IsButtonDisappear ? (t = this.GetItem(8); i = this.SkillButtonData?.ButtonDisappearIconPath; this.ButtonDisappearComponent = new SkillItemDisappear_1.SkillItemDisappear(t, i); this.ButtonDisappearComponent.SetOnDisappearFinishedCallback(this.h1S); this.ButtonDisappearComponent.SetOnDisappearStartCallback(this.a1S); this.ButtonDisappearComponent) : void 0)
     }
     RefreshExtraEffect()
     {
@@ -799,7 +852,7 @@ this.Mit])
     }
     IsVisible()
     {
-        return !!this.SkillButtonData && this.SkillButtonData.IsVisible()
+        return !!this.SkillButtonData && !this.s1S && this.SkillButtonData.IsVisible()
     }
     GetAttributeId()
     {

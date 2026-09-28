@@ -82,9 +82,9 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
             else if (!s.CanShowTrackExpression()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 19, "QuestTrackAssistant.RequestTrackQuest,任务不可显示追踪表现", ["questId", e]), n?.(), 3
         }
         return ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e, r, o), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsNotifyQuestTrackState, e, r, o);
-        this.pF0(e, r, t, n), 0
+        this.vF0(e, r, t, n), 0
     }
-    pF0(e, r, t, o)
+    vF0(e, r, t, o)
     {
         if (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance())
         {
@@ -95,9 +95,9 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
                 fHn: r ? 1 : 2,
                 gHn: t
             });
-            void Net_1.Net.Call(20450, n; e =>
+            void Net_1.Net.Call(28149, n; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19059), o?.())
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27297), o?.())
             })
         }
         else
@@ -108,9 +108,9 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
                 fHn: r ? 1 : 2,
                 gHn: t
             });
-            Net_1.Net.Call(27549, n; e =>
+            Net_1.Net.Call(28978, n; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 20341), o?.()
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 29698), o?.()
             })
         }
     }

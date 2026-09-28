@@ -22,13 +22,13 @@ class InfoDisplayTypeOneView extends UiTickViewBase_1.UiTickViewBase
         {
             this.CloseMe()
         };
-        this.Fly = () =>
+        this.i2y = () =>
         {
-            this.Nly(-1)
+            this.r2y(-1)
         };
-        this.Vly = () =>
+        this.o2y = () =>
         {
-            this.Nly(1)
+            this.r2y(1)
         };
         this._ai = () =>
         {
@@ -43,8 +43,8 @@ class InfoDisplayTypeOneView extends UiTickViewBase_1.UiTickViewBase
         this.BtnBindInfo = [[0;
 this._ai], [3;
 this.Jvt], [11;
-this.Fly], [12;
-this.Vly]]
+this.i2y], [12;
+this.o2y]]
     }
     OnStart()
     {
@@ -53,7 +53,7 @@ this.Vly]]
         e = (this.sai.Initialize(e.GetOwner()); this.sai.SetShowTextComponent(this.GetText(6)), ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
         this.Hxt(e);
         this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e));
-        this.Hly()
+        this.n2y()
     }
     Hxt(e)
     {
@@ -97,14 +97,14 @@ this.Vly]]
         var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId();
         InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(e)
     }
-    Nly(e)
+    r2y(e)
     {
         var i = ModelManager_1.ModelManager.InfoDisplayModel;
         e = i.GetGroupPageIndex() + e;
         r = i.CurrentInformationId();
-        i.SetGroupPageIndex(e) && (InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(r); e = i.CurrentInformationId(); this.Hxt(e); this.sai?.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e)); this.Hly())
+        i.SetGroupPageIndex(e) && (InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(r); e = i.CurrentInformationId(); this.Hxt(e); this.sai?.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e)); this.n2y())
     }
-    Hly()
+    n2y()
     {
         var e = ModelManager_1.ModelManager.InfoDisplayModel;
         i = e.IsInGroupMode();

@@ -43,7 +43,7 @@ class TsTaskInteractTarget extends TsTaskAbortImmediatelyBase_1.default
         r ? this.TsBlackboardKey && (this.OnMontageEnded || (this.OnMontageEnded = (t, e) =>
         {
             this.EndTime = Time_1.Time.WorldTime
-        }); this.EndTime = Time_1.Time.WorldTime; i = r.CharActorComp.Entity.Id; i = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(i; this.TsBlackboardKey)) && (i = WorldFunctionLibrary_1.default.GetDynamicEntity(i)) ? (this.AnimComp = r.CharActorComp.Entity.GetComponent(192); this.ExecuteInteractTarget(i, r.CharActorComp)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        }); this.EndTime = Time_1.Time.WorldTime; i = r.CharActorComp.Entity.Id; i = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(i; this.TsBlackboardKey)) && (i = WorldFunctionLibrary_1.default.GetDynamicEntity(i)) ? (this.AnimComp = r.CharActorComp.Entity.GetComponent(195); this.ExecuteInteractTarget(i, r.CharActorComp)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     ExecuteInteractTarget(t, e)
@@ -52,7 +52,7 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
         i = ControllerHolder_1.ControllerHolder.CharacterController.GetActorComponent(t);
         let r = i.ActorLocation;
         s = i.ActorRotation;
-        i = t.Entity.GetComponent(117);
+        i = t.Entity.GetComponent(119);
         i?.IsInit && ((t = i.GetInteractPosition()) && (r = t), (t = i.GetInteractRotator()) && (s = t); e.SetInputRotator(s); e.SetActorLocationAndRotation(r, s, "行为树节点.目标交互.强制切换目前", !1))
     }
     ReceiveTickAI(t, e, i)

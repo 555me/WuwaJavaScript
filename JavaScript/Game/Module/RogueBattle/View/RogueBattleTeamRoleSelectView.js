@@ -15,7 +15,7 @@ PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 UiPopViewData_1 = require("../../../Ui/Define/UiPopViewData");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
 CommonDropDown_1 = require("../../Common/DropDown/CommonDropDown");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 RogueBattleFilterDropDownItem_1 = require("../Component/RogueBattleFilterDropDownItem");
@@ -108,7 +108,7 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
                     }
             }
             else if (1 === e.State)
-                for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+                for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
                     if (!t.has(e))
                     {
                         t.set(e, r), i.add(r.GetDataId());
@@ -119,7 +119,7 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         };
         this.CanExecuteChangeFunction = (e, t, i) =>
         {
-            return !(this.wu1 || 0 === i && ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), 1))
+            return !(this.wu1 || 0 === i && ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= FormationDefine_1.FORMATION_MAX_SLOT_COUNT && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), 1))
         };
         this.$Lu = () =>
         {
@@ -161,7 +161,7 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(this.OLu);
         t = (this.Vlo = ModelManager_1.ModelManager.RogueBattleModel.GetRoleList(); this.Vlo.sort((e, t) => t.GetRoleConfig().Priority - e.GetRoleConfig().Priority), e.Q6n);
         i = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap);
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && !(e > t.length); e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT && !(e > t.length); e++)
         {
             var o = t[e - 1];
             for (const r of this.Vlo)
@@ -195,7 +195,7 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = new Array;
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var o = t.get(e);
             o && (o = o.GetDataId(), i.push(o))
@@ -222,7 +222,7 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
             };
             e.push(o)
         }
-        const a = EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM + 1;
+        const a = FormationDefine_1.FORMATION_MAX_SLOT_COUNT + 1;
         return e.sort((e, t) =>
         {
             let i = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(e.RoleData.GetDataId());
@@ -311,7 +311,7 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         var o = [];
         t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = [];
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var r = t.get(e);
             r && i.push(r)

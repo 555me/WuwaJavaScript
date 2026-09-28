@@ -59,7 +59,7 @@ class CustomActionBase
     }
     RunAction()
     {
-        this.IsStart || (this.IsStart = !0; this.OnStart?.(); this.OnRunAction())
+        this.IsStart || this.IsFinish || (this.IsStart = !0; this.OnStart?.(); this.OnRunAction())
     }
     Abort(t)
     {
@@ -128,7 +128,7 @@ class CustomMoveToLocation extends CustomActionBase
             {
                 var i = this.oRe?.GetMeshTransform?.();
                 i && (this.Gce.ActorComp?.SetActorLocation(this.Due.ToUeVector(), "[CharacterCustomActionComponent]", !1); this.oRe?.SetModelBuffer?.(i; this.aHg));
-                this.Gce.Entity.GetComponent(190)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand);
+                this.Gce.Entity.GetComponent(193)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand);
                 this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId";
 this.Gce.Entity.Id], ["point";
 this.Due])
@@ -326,41 +326,16 @@ this.oRe.Entity.Id]); this.Finish(!0)) : this.Finish(!0))
 exports.CustomWaitMontageEnd = CustomWaitMontageEnd;
 class CustomSetPlayerControl extends CustomActionBase
 {
-    constructor(t, i, s, o, e, h, n, r)
+    constructor(t, i, s)
     {
         super();
         this.h6g = t;
-        this.pLe = i;
-        this.Hte = s;
-        this.cBe = o;
-        this.mBe = e;
-        this.Nce = h;
-        this.Lie = n;
-        this.Callback = r
+        this.$fS = i;
+        this.Callback = s
     }
     OnRunAction()
     {
-        var t = this.h6g ? this.IBe() : this.TBe();
-        this.Finish(t)
-    }
-    TBe()
-    {
-        return this.Nce?.ClearMoveVectorCache();
-        this.Nce?.SetActive(!0);
-        this.gBe(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] RegainActivity", ["EntityId";
-this.Hte?.Entity.Id]), !0
-    }
-    IBe()
-    {
-        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), !(!this.mBe || !this.Hte || (this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState); this.cBe && this.cBe.CurrentSkill && this.cBe.EndOwnerAndFollowSkills(); this.Hte.ClearInput(); this.Nce?.ClearMoveVectorCache(); this.Nce?.SetActive(!1); this.gBe(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] StopActivity", ["EntityId";
-this.Hte?.Entity.Id]), 0))
-    }
-    gBe(t)
-    {
-        if (t)
-            for (const i of playerInputLimitTagList) this.Lie?.AddTag(i);
-        else
-            for (const s of playerInputLimitTagList) this.Lie?.RemoveTag(s)
+        this.Finish(this.$fS(this.h6g))
     }
 }
 exports.CustomSetPlayerControl = CustomSetPlayerControl;
@@ -370,6 +345,7 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
     {
         super(...arguments);
         this.pLe = "[CharacterCustomActionComponent] Input Limited Action";
+        this.WfS = 0;
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
@@ -377,17 +353,19 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
         this.mBe = void 0;
         this.Nce = void 0;
         this.Lie = void 0;
-        this.Vwm = new Queue_1.Queue
+        this.Vwm = new Queue_1.Queue;
+        this.$fS = t => t ? (this.WfS++, 1 < this.WfS || !!this.KfS() || (this.WfS = 0, !1)) : this.WfS <= 0 ? (this.WfS = 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[CustomAction][SetPlayerControl] 禁控计数重复释放", ["EntityId";
+this.Hte?.Entity.Id]), !1) : (this.WfS--, 0 < this.WfS || this.QfS())
     }
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.oRe = this.Entity.GetComponent(192);
-        this.Gce = this.Entity.GetComponent(193);
+        this.oRe = this.Entity.GetComponent(195);
+        this.Gce = this.Entity.GetComponent(196);
         this.cBe = this.Entity.GetComponent(45);
-        this.mBe = this.Entity.GetComponent(190);
+        this.mBe = this.Entity.GetComponent(193);
         this.Nce = this.Entity.GetComponent(70);
-        this.Lie = this.Entity.GetComponent(222), !0
+        this.Lie = this.Entity.GetComponent(225), !0
     }
     OnTick(t)
     {
@@ -409,7 +387,23 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
     }
     OnEnd()
     {
-        return !0
+        return 0 < this.WfS && (this.WfS = 0; this.QfS()), !0
+    }
+    QfS()
+    {
+        return this.Nce?.ClearMoveVectorCache();
+        this.Nce?.SetActive(!0);
+        this.XfS(-1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] RegainActivity", ["EntityId";
+this.Hte?.Entity.Id]), !0
+    }
+    KfS()
+    {
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), !(!this.mBe || !this.Hte || (this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState); this.cBe?.CurrentSkill && this.cBe.EndOwnerAndFollowSkills(); this.Hte.ClearInput(); this.Nce?.ClearMoveVectorCache(); this.Nce?.SetActive(!1); this.XfS(1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] StopActivity", ["EntityId";
+this.Hte.Entity.Id]), 0))
+    }
+    XfS(t)
+    {
+        for (const i of playerInputLimitTagList) this.Lie?.TagContainer.UpdateExactTag(1, i, t)
     }
     AddCustomMoveToLocation(t, i, s)
     {
@@ -421,7 +415,8 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
     }
     AddCustomSetTurnToTarget(t; i = 0; s = 0, o, e)
     {
-        this.Hte && this.oRe && (t = new CustomSetActorRotation(this.Hte, t; this.oRe, i, s, o, e); this.Vwm.Push(t))
+        if (this.Hte && this.oRe) return t = new CustomSetActorRotation(this.Hte, t; this.oRe, i, s, o, e);
+        this.Vwm.Push(t), t
     }
     AddCustomPlayMontage(t, i; s = void 0; o = void 0, e)
     {
@@ -433,8 +428,12 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
     }
     AddCustomSetPlayerControl(t, i)
     {
-        t = new CustomSetPlayerControl(t; this.pLe; this.Hte; this.cBe; this.mBe; this.Nce; this.Lie, i);
+        t = new CustomSetPlayerControl(t; this.$fS, i);
         this.Vwm.Push(t)
+    }
+    SetPlayerControlImmediately(t, i)
+    {
+        new CustomSetPlayerControl(t; this.$fS, i).RunAction()
     }
     AddCustomWaitMontageEnd(t, i, s)
     {

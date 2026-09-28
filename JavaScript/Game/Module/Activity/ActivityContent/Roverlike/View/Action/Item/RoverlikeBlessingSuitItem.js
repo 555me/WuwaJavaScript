@@ -17,16 +17,16 @@ class RoverlikeBlessingSuitItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.jlo = void 0;
         this.$8i = void 0;
-        this.mRv = void 0;
+        this.tUv = void 0;
         this.kwd = () =>
         {
-            this.$8i && this.mRv?.(this.$8i)
+            this.$8i && this.tUv?.(this.$8i)
         };
         this.vtu = () => new RoverlikeBlessingSuitBlessItem_1.RoverlikeBlessingSuitBlessItem
     }
     BindOnSuitClick(i)
     {
-        this.mRv = i
+        this.tUv = i
     }
     OnRegisterComponent()
     {
@@ -51,7 +51,7 @@ this.kwd]]
     }
     OnBeforeDestroy()
     {
-        this.mRv = void 0
+        this.tUv = void 0
     }
 }
 exports.RoverlikeBlessingSuitItem = RoverlikeBlessingSuitItem;

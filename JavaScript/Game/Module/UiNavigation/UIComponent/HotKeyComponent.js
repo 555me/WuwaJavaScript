@@ -32,7 +32,7 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase
         this.aqo = void 0;
         this.Xnl = void 0;
         this.$4g = !1;
-        this.L4v = t =>
+        this.SYv = t =>
         {
             this.SetVisibleMode(256, !t)
         };
@@ -148,13 +148,13 @@ this.GetBindButtonTag()])
     dde()
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActionKeyChanged; this.Dut);
-        this.nqo?.HideInShowMouse && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.L4v); this.L4v(InputManager_1.InputManager.IsShowMouseCursor()));
+        this.nqo?.HideInShowMouse && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.SYv); this.SYv(InputManager_1.InputManager.IsShowMouseCursor()));
         this.OnAddEventListener()
     }
     Cde()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActionKeyChanged; this.Dut);
-        this.nqo?.HideInShowMouse && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.L4v);
+        this.nqo?.HideInShowMouse && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.SYv);
         this.OnRemoveEventListener()
     }
     SetVisibleMode(t, i; e = !1)

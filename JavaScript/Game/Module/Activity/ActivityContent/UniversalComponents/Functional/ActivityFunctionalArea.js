@@ -11,13 +11,13 @@ EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 LevelGeneralCommons_1 = require("../../../../../LevelGamePlay/LevelGeneralCommons");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
-ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 ButtonSpriteItem_1 = require("../../../../Common/Button/ButtonSpriteItem");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 ActivityButtonItem_1 = require("./ActivityButtonItem");
 ActivityFunctionalTypeA_1 = require("./ActivityFunctionalTypeA");
+ActivityController_1 = require("../../../ActivityController");
 class ActivityFunctionalArea extends UiPanelBase_1.UiPanelBase
 {
     constructor(t)
@@ -27,10 +27,6 @@ class ActivityFunctionalArea extends UiPanelBase_1.UiPanelBase
         this.FunctionButton = void 0;
         this.CircleButton = void 0;
         this.PanelLock = void 0;
-        this.xJa = () =>
-        {
-            this.Data && ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.Data)
-        };
         this.OpenPreOpenRequestConfirmBox = () =>
         {
             var t, e;
@@ -57,7 +53,6 @@ class ActivityFunctionalArea extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.FunctionButton.SetExtraFunction(this.xJa);
         this.SetRewardRedDotVisible(!1)
     }
     SetLockTextByTextId(t, ...e)
@@ -117,7 +112,10 @@ class ActivityFunctionalArea extends UiPanelBase_1.UiPanelBase
         var e, i, n;
         this.Data ? (e = this.Data.IsUnLock(); i = this.Data.CanPreOpen(); n = this.Data.HasPreOpenCondition(), e ? t && this.SetGeneralUnlockPerformance(t) : n ? i ? (this.SetPanelTipByTextId("ActivityPreOpenTip"); this.SetPanelConditionVisible(!0); this.FunctionButton.SetLocalTextNew("ActivityPreOpen"); this.FunctionButton.SetFunction(() =>
         {
-            t?.BeforePreOpenCheck && !t.BeforePreOpenCheck() || this.OpenPreOpenRequestConfirmBox()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.Data, () =>
+            {
+                t?.BeforePreOpenCheck && !t.BeforePreOpenCheck() || this.OpenPreOpenRequestConfirmBox()
+            })
         }); this.FunctionButton.SetUiActive(!0); this.SetPanelConditionVisible(!1)) : (this.FunctionButton.SetUiActive(!1); this.SetPerformanceConditionLock(this.Data.PreOpenConditionGroupId; this.Data.Id)) : (this.FunctionButton.SetUiActive(!1); this.SetPerformanceConditionLock(this.Data.ConditionGroupId; this.Data.Id))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "未传递活动数据,请传递数据再刷新")
     }
     SetGeneralUnlockPerformance(t)

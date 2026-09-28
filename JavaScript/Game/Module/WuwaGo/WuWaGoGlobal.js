@@ -32,23 +32,23 @@ class WuWaGoGlobal
                 })
             });
             this.kKm = await e.Promise;
-            this.kKm?.IsValid() ? (await this.Wd0(); this.jCv(this.kKm)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "Load Setting Failed", ["Path", SETTING_DA_PATH])
+            this.kKm?.IsValid() ? (await this.Wd0(); this.iMv(this.kKm)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "Load Setting Failed", ["Path", SETTING_DA_PATH])
         }
         return this.kKm
     }
     static ClearSettingData()
     {
-        this.$Cv();
+        this.rMv();
         this.kKm = void 0;
         this.Kd0.clear();
         this.Qd0.clear();
         this.Xd0.clear();
         this.Yd0.clear();
-        this.SH0 = void 0;
-        this.MH0 = void 0;
-        this.WCv = void 0;
-        this.Fnv = void 0;
-        this.Plv = void 0
+        this.GH0 = void 0;
+        this.qH0 = void 0;
+        this.oMv = void 0;
+        this.Xhv = void 0;
+        this.$cv = void 0
     }
     static GetRoleClassPath(t)
     {
@@ -142,29 +142,29 @@ class WuWaGoGlobal
         switch (t)
         {
             case "关卡.Common.状态.常态":
-                return WuWaGoGlobal.SH0;
+                return WuWaGoGlobal.GH0;
             case "关卡.Common.状态.激活":
-                return WuWaGoGlobal.MH0;
+                return WuWaGoGlobal.qH0;
             default:
                 return
         }
     }
     static GetSpikeFallMontage()
     {
-        return WuWaGoGlobal.WCv
+        return WuWaGoGlobal.oMv
     }
     static GetAlertMontage()
     {
-        return WuWaGoGlobal.Fnv
+        return WuWaGoGlobal.Xhv
     }
     static GetIdleMontage()
     {
-        return WuWaGoGlobal.Plv
+        return WuWaGoGlobal.$cv
     }
     static GetAudioEvent(t)
     {
         var e = this.Setting?.AudioEvents;
-        if (!(!e || t < 0 || t >= e.Num())) return this.KCv(e.Get(t))
+        if (!(!e || t < 0 || t >= e.Num())) return this.nMv(e.Get(t))
     }
     static async Wd0()
     {
@@ -172,53 +172,53 @@ class WuWaGoGlobal
         t?.IsValid() && await Promise.all([this.zd0("AircraftSoldiers", t.MainControlAnim);
 this.zd0("DiffractionEnemy", t.MoveMonsterAnim);
 this.zd0("HeatFusionEnemy", t.StaticMonsterAnim);
-this.EH0(t);
-this.QCv(t);
-this.Nnv(t);
-this.Alv(t)])
+this.OH0(t);
+this.sMv(t);
+this.Yhv(t);
+this.Wcv(t)])
     }
-    static jCv(t)
+    static iMv(t)
     {
         var e = t?.AudioEvents;
         if (e)
             for (let t = 0; t < e.Num(); t++)
             {
-                var a = this.KCv(e.Get(t));
-                a && !this.XCv.has(a) && (AudioSystem_1.AudioSystem.PreloadAudioEvent(a); this.XCv.add(a))
+                var a = this.nMv(e.Get(t));
+                a && !this.aMv.has(a) && (AudioSystem_1.AudioSystem.PreloadAudioEvent(a); this.aMv.add(a))
             }
     }
-    static $Cv()
+    static rMv()
     {
-        for (const t of this.XCv) AudioSystem_1.AudioSystem.ReleaseAudioEvent(t);
-        this.XCv.clear()
+        for (const t of this.aMv) AudioSystem_1.AudioSystem.ReleaseAudioEvent(t);
+        this.aMv.clear()
     }
-    static KCv(t)
+    static nMv(t)
     {
         return !t || StringUtils_1.StringUtils.IsBlank(t) || "none" === (t = (0, AudioSystem_1.parseAudioEventPath)(t)) ? void 0 : t
     }
-    static async EH0(t)
+    static async OH0(t)
     {
         var [t, e] = await Promise.all([this.Jzo(t.MainControlPullRodOpenMontage?.ToAssetPathName());
 this.Jzo(t.MainControlPullRodCloseMontage?.ToAssetPathName())]);
-        this.SH0 = t;
-        this.MH0 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "主控拉杆动画预加载完成", ["openMontage";
-this.SH0?.GetName() ?? "None"], ["closeMontage";
-this.MH0?.GetName() ?? "None"])
+        this.GH0 = t;
+        this.qH0 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "主控拉杆动画预加载完成", ["openMontage";
+this.GH0?.GetName() ?? "None"], ["closeMontage";
+this.qH0?.GetName() ?? "None"])
     }
-    static async QCv(t)
+    static async sMv(t)
     {
-        this.WCv = await this.Jzo(t.SpikeFallMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "地刺掉落动画预加载完成", ["spikeFallMontage";
-this.WCv?.GetName() ?? "None"])
+        this.oMv = await this.Jzo(t.SpikeFallMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "地刺掉落动画预加载完成", ["spikeFallMontage";
+this.oMv?.GetName() ?? "None"])
     }
-    static async Nnv(t)
+    static async Yhv(t)
     {
-        this.Fnv = await this.Jzo(t.AlertMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "警戒动画预加载完成", ["alertMontage";
-this.Fnv?.GetName() ?? "None"])
+        this.Xhv = await this.Jzo(t.AlertMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "警戒动画预加载完成", ["alertMontage";
+this.Xhv?.GetName() ?? "None"])
     }
-    static async Alv(t)
+    static async Wcv(t)
     {
-        this.Plv = await this.Jzo(t.IdleMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "跟踪怪待机动画预加载完成", ["idleMontage";
-this.Plv?.GetName() ?? "None"])
+        this.$cv = await this.Jzo(t.IdleMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "跟踪怪待机动画预加载完成", ["idleMontage";
+this.$cv?.GetName() ?? "None"])
     }
     static async zd0(t, e)
     {
@@ -292,10 +292,9 @@ WuWaGoGlobal.Kd0 = new Map;
 WuWaGoGlobal.Qd0 = new Map;
 WuWaGoGlobal.Xd0 = new Map;
 WuWaGoGlobal.Yd0 = new Map;
-WuWaGoGlobal.SH0 = void 0;
-WuWaGoGlobal.MH0 = void 0;
-WuWaGoGlobal.WCv = void 0;
-WuWaGoGlobal.Fnv = void 0;
-WuWaGoGlobal.Plv = void 0;
-WuWaGoGlobal.XCv = new Set;
+WuWaGoGlobal.GH0 = void 0;
+WuWaGoGlobal.qH0 = void 0;
+WuWaGoGlobal.oMv = void 0;
+WuWaGoGlobal.Xhv = void 0, WuWaGoGlobal.$cv = void 0;
+WuWaGoGlobal.aMv = new Set;
 //# sourceMappingURL=WuWaGoGlobal.js.map

@@ -37,10 +37,10 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
         this.CatapultUnit = void 0;
         this.DisableKey = void 0;
         this.DisableUeMovementKey = void 0;
-        this.w4v = !1;
+        this.YYv = !1;
         this.qmp = !1;
-        this.ZF0 = !1;
-        this.oQ0 = !1;
+        this.YF0 = !1;
+        this.wQ0 = !1;
         this.DebugDraw = !1;
         this.OnLeaveVehicleWrapper = (t, e) =>
         {
@@ -49,15 +49,15 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
     }
     static get Dependencies()
     {
-        return [252, 254]
+        return [255, 257]
     }
     get TakeOverMove()
     {
-        return this.w4v
+        return this.YYv
     }
     set TakeOverMove(t)
     {
-        this.w4v !== t && (this.w4v = t; this.Active) && (t ? (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(265)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3)) : void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(265)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0))
+        this.YYv !== t && (this.YYv = t; this.Active) && (t ? (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(268)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3)) : void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(268)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0))
     }
     OnInitData()
     {
@@ -65,30 +65,30 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
     }
     OnStart()
     {
-        return this.ActorComp = this.Entity.GetComponent(252);
-        this.MoveComp = this.Entity.GetComponent(254);
-        this.DisableKey = this.Disable("[VehicleCatapult.OnStart] 默认Disable"), "Motorcycle" === this.Entity?.GetComponent(251)?.VehicleType && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
+        return this.ActorComp = this.Entity.GetComponent(255);
+        this.MoveComp = this.Entity.GetComponent(257);
+        this.DisableKey = this.Disable("[VehicleCatapult.OnStart] 默认Disable"), "Motorcycle" === this.Entity?.GetComponent(254)?.VehicleType && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
     }
     OnEnd()
     {
-        return "Motorcycle" === this.Entity?.GetComponent(251)?.VehicleType && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
+        return "Motorcycle" === this.Entity?.GetComponent(254)?.VehicleType && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicleWrapper), !0
     }
     OnEnable()
     {
         super.OnEnable();
         this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!0, 1);
-        this.TakeOverMove && (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(265)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3))
+        this.TakeOverMove && (void 0 === this.DisableUeMovementKey && (this.DisableUeMovementKey = this.Entity.GetComponent(268)?.Disable("Catapult")); this.MoveComp.SetMotorSubState(3))
     }
     OnDisable(t)
     {
         super.OnDisable(t);
-        this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!1, 1), void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(265)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0)
+        this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!1, 1), void 0 !== this.DisableUeMovementKey && (this.Entity.GetComponent(268)?.Enable(this.DisableUeMovementKey, "Catapult"); this.DisableUeMovementKey = void 0)
     }
     OnTick(t)
     {
         var e;
-        t < MathUtils_1.MathUtils.SmallNumber || (t = Math.min(50, t) * MathUtils_1.MathUtils.MillisecondToSecond; this.ZF0 ? (e = Math.min(this.CatapultUnit.TimeLength; this.RunTime + t); this.CatapultUnit.GetLocation(e, VehicleCatapultComponent_1.TmpVector); this.TakeOverMove ? (this.CatapultUnit.GetQuat(e, VehicleCatapultComponent_1.TmpQuat); this.ActorComp.SetActorLocationAndRotation(VehicleCatapultComponent_1.TmpVector.ToUeVector(), VehicleCatapultComponent_1.TmpQuat.ToUeQuat().Rotator(), "VehicleCatapult", !0)) : this.ActorComp.SetActorLocation(VehicleCatapultComponent_1.TmpVector.ToUeVector(), "VehicleCatapult", !0)) : (this.CatapultUnit.GetOffset(this.RunTime, t, VehicleCatapultComponent_1.TmpVector); this.TakeOverMove ? (this.CatapultUnit.GetQuatOffset(this.RunTime, t, VehicleCatapultComponent_1.TmpQuat); this.ActorComp.AddActorWorldOffsetAndQuat(VehicleCatapultComponent_1.TmpVector.ToUeVector(), VehicleCatapultComponent_1.TmpQuat.ToUeQuat(), "VehicleCatapult", !0)) : this.ActorComp.AddActorWorldOffset(VehicleCatapultComponent_1.TmpVector.ToUeVector(), "VehicleCatapult", !0)); this.RunTime += t; this.TakeOverMove ? (this.CatapultUnit.GetSpeed(this.RunTime, VehicleCatapultComponent_1.TmpVector); this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector)) : this.qmp || (VehicleCatapultComponent_1.TmpVector.DeepCopy(this.ActorComp.ActorVelocityProxy), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector) < 0 && (GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector, 0); this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector))); this.RunTime >= this.CatapultUnit.TimeLength && (this.ZF0 ? (this.CatapultUnit.GetLocation(this.CatapultUnit.TimeLength, VehicleCatapultComponent_1.TmpVector), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "CatapultFinish", ["Target", VehicleCatapultComponent_1.TmpVector], ["Current";
-this.ActorComp.ActorLocationProxy]), VehicleCatapultComponent_1.TmpVector.SubtractionEqual(this.ActorComp.ActorLocationProxy); this.oQ0 = VehicleCatapultComponent_1.TmpVector.SizeSquared() <= 100, VehicleCatapultComponent_1.TmpVector.DeepCopy(this.ActorComp.ActorVelocityProxy), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector, 0); this.ActorComp.ActorVelocityProxy.Subtraction(VehicleCatapultComponent_1.TmpVector, VehicleCatapultComponent_1.TmpVector); this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector)) : this.oQ0 = !0; this.DisableKey = this.Disable("[VehicleCatapult.OnTick] Catapult结束"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 6, "StopCatapult ByNew", ["Actor";
+        t < MathUtils_1.MathUtils.SmallNumber || (t = Math.min(50, t) * MathUtils_1.MathUtils.MillisecondToSecond; this.YF0 ? (e = Math.min(this.CatapultUnit.TimeLength; this.RunTime + t); this.CatapultUnit.GetLocation(e, VehicleCatapultComponent_1.TmpVector); this.TakeOverMove ? (this.CatapultUnit.GetQuat(e, VehicleCatapultComponent_1.TmpQuat); this.ActorComp.SetActorLocationAndRotation(VehicleCatapultComponent_1.TmpVector.ToUeVector(), VehicleCatapultComponent_1.TmpQuat.ToUeQuat().Rotator(), "VehicleCatapult", !0)) : this.ActorComp.SetActorLocation(VehicleCatapultComponent_1.TmpVector.ToUeVector(), "VehicleCatapult", !0)) : (this.CatapultUnit.GetOffset(this.RunTime, t, VehicleCatapultComponent_1.TmpVector); this.TakeOverMove ? (this.CatapultUnit.GetQuatOffset(this.RunTime, t, VehicleCatapultComponent_1.TmpQuat); this.ActorComp.AddActorWorldOffsetAndQuat(VehicleCatapultComponent_1.TmpVector.ToUeVector(), VehicleCatapultComponent_1.TmpQuat.ToUeQuat(), "VehicleCatapult", !0)) : this.ActorComp.AddActorWorldOffset(VehicleCatapultComponent_1.TmpVector.ToUeVector(), "VehicleCatapult", !0)); this.RunTime += t; this.TakeOverMove ? (this.CatapultUnit.GetSpeed(this.RunTime, VehicleCatapultComponent_1.TmpVector); this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector)) : this.qmp || (VehicleCatapultComponent_1.TmpVector.DeepCopy(this.ActorComp.ActorVelocityProxy), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector) < 0 && (GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector, 0); this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector))); this.RunTime >= this.CatapultUnit.TimeLength && (this.YF0 ? (this.CatapultUnit.GetLocation(this.CatapultUnit.TimeLength, VehicleCatapultComponent_1.TmpVector), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "CatapultFinish", ["Target", VehicleCatapultComponent_1.TmpVector], ["Current";
+this.ActorComp.ActorLocationProxy]), VehicleCatapultComponent_1.TmpVector.SubtractionEqual(this.ActorComp.ActorLocationProxy); this.wQ0 = VehicleCatapultComponent_1.TmpVector.SizeSquared() <= 100, VehicleCatapultComponent_1.TmpVector.DeepCopy(this.ActorComp.ActorVelocityProxy), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector, 0); this.ActorComp.ActorVelocityProxy.Subtraction(VehicleCatapultComponent_1.TmpVector, VehicleCatapultComponent_1.TmpVector); this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector)) : this.wQ0 = !0; this.DisableKey = this.Disable("[VehicleCatapult.OnTick] Catapult结束"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 6, "StopCatapult ByNew", ["Actor";
 this.ActorComp.Actor.GetName()], ["CatapultUnit";
 this.CatapultUnit]))
     }
@@ -100,22 +100,22 @@ this.CatapultUnit]))
     {
         void 0 === this.DisableKey && (this.DisableKey = this.Disable("[VehicleCatapult.StartCatapult] 中途打断重入"));
         this.qmp = e;
-        this.ZF0 = i;
-        this.oQ0 = !1;
+        this.YF0 = i;
+        this.wQ0 = !1;
         this.CatapultUnit.SetStartPoint(this.ActorComp.ActorLocationProxy);
         this.CatapultUnit.Init();
         this.RunTime = 0;
-        this.DebugDraw && (this.vPv(); this.DebugDraw = !1);
+        this.DebugDraw && (this.TOv(); this.DebugDraw = !1);
         this.TakeOverMove = t;
         this.DisableKey && (this.Enable(this.DisableKey, "VehicleCatapult.StartCatapult"); this.DisableKey = void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor";
 this.ActorComp.Actor.GetName()], ["CatapultUnit";
 this.CatapultUnit])
     }
-    vPv()
+    TOv()
     {
         var t = VehicleCatapultComponent_1.TmpVector;
-        this.CatapultUnit.GetLocation(this.CatapultUnit.RisingTime, t), UE.KismetSystemLibrary.D_DrawDebugSphere(this.ActorComp.Actor, t.ToUeVector(), VehicleCatapultComponent_1.yPv, VehicleCatapultComponent_1.SPv, VehicleCatapultComponent_1.MPv, VehicleCatapultComponent_1.EPv);
-        this.CatapultUnit.GetLocation(this.CatapultUnit.TimeLength, t), UE.KismetSystemLibrary.D_DrawDebugSphere(this.ActorComp.Actor, t.ToUeVector(), VehicleCatapultComponent_1.yPv, VehicleCatapultComponent_1.SPv, VehicleCatapultComponent_1.IPv, VehicleCatapultComponent_1.EPv)
+        this.CatapultUnit.GetLocation(this.CatapultUnit.RisingTime, t), UE.KismetSystemLibrary.D_DrawDebugSphere(this.ActorComp.Actor, t.ToUeVector(), VehicleCatapultComponent_1.ROv, VehicleCatapultComponent_1.wOv, VehicleCatapultComponent_1.LOv, VehicleCatapultComponent_1.bOv);
+        this.CatapultUnit.GetLocation(this.CatapultUnit.TimeLength, t), UE.KismetSystemLibrary.D_DrawDebugSphere(this.ActorComp.Actor, t.ToUeVector(), VehicleCatapultComponent_1.ROv, VehicleCatapultComponent_1.wOv, VehicleCatapultComponent_1.POv, VehicleCatapultComponent_1.bOv)
     }
     GetCatapultUnit()
     {
@@ -123,7 +123,7 @@ this.CatapultUnit])
     }
     GetHasReachedTarget()
     {
-        return this.oQ0
+        return this.wQ0
     }
     StopCatapult()
     {
@@ -136,11 +136,11 @@ this.CatapultUnit]);
 };
 VehicleCatapultComponent.TmpVector = Vector_1.Vector.Create();
 VehicleCatapultComponent.TmpQuat = Quat_1.Quat.Create();
-VehicleCatapultComponent.yPv = 50;
-VehicleCatapultComponent.SPv = 12;
-VehicleCatapultComponent.EPv = 5;
-VehicleCatapultComponent.MPv = new UE.LinearColor(1, 1, 0, 1);
-VehicleCatapultComponent.IPv = new UE.LinearColor(0, 1, 0, 1);
-VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], VehicleCatapultComponent);
+VehicleCatapultComponent.ROv = 50;
+VehicleCatapultComponent.wOv = 12;
+VehicleCatapultComponent.bOv = 5;
+VehicleCatapultComponent.LOv = new UE.LinearColor(1, 1, 0, 1);
+VehicleCatapultComponent.POv = new UE.LinearColor(0, 1, 0, 1);
+VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], VehicleCatapultComponent);
 exports.VehicleCatapultComponent = VehicleCatapultComponent;
 //# sourceMappingURL=VehicleCatapultComponent.js.map

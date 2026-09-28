@@ -7,30 +7,35 @@ exports.TotalTopUpConfig = void 0;
 const TotalTopUpRewardAll_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRewardAll");
 TotalTopUpRewardById_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRewardById");
 TotalTopUpRoleViewConfigByItemId_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRoleViewConfigByItemId");
+TotalTopUpRotationByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRotationByActivityId");
 TotalTopUpViewConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpViewConfigByActivityId");
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class TotalTopUpConfig extends ConfigBase_1.ConfigBase
 {
-    GetRewardConfigById(e)
+    GetRewardConfigById(o)
     {
-        return TotalTopUpRewardById_1.configTotalTopUpRewardById.GetConfig(e)
+        return TotalTopUpRewardById_1.configTotalTopUpRewardById.GetConfig(o)
     }
     GetAllRewardConfigs()
     {
         return TotalTopUpRewardAll_1.configTotalTopUpRewardAll.GetConfigList()
     }
-    GetTotalUpScoreIcon(e)
+    GetTotalUpScoreIcon(o)
     {
-        e = TotalTopUpViewConfigByActivityId_1.configTotalTopUpViewConfigByActivityId.GetConfig(e);
-        if (void 0 !== e) return e.ScoreIcon
+        o = TotalTopUpViewConfigByActivityId_1.configTotalTopUpViewConfigByActivityId.GetConfig(o);
+        if (void 0 !== o) return o.ScoreIcon
     }
-    GetRoleViewConfigByRoleIdOrItemId(e)
+    GetRoleViewConfigByRoleIdOrItemId(o)
     {
-        return TotalTopUpRoleViewConfigByItemId_1.configTotalTopUpRoleViewConfigByItemId.GetConfig(e)
+        return TotalTopUpRoleViewConfigByItemId_1.configTotalTopUpRoleViewConfigByItemId.GetConfig(o)
     }
-    GetViewConfigByActivityId(e)
+    GetViewConfigByActivityId(o)
     {
-        return TotalTopUpViewConfigByActivityId_1.configTotalTopUpViewConfigByActivityId.GetConfig(e)
+        return TotalTopUpViewConfigByActivityId_1.configTotalTopUpViewConfigByActivityId.GetConfig(o)
+    }
+    GetRotationListByActivityId(o)
+    {
+        return TotalTopUpRotationByActivityId_1.configTotalTopUpRotationByActivityId.GetConfigList(o)
     }
 }
 exports.TotalTopUpConfig = TotalTopUpConfig;

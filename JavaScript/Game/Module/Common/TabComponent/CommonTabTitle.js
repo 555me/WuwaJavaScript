@@ -25,7 +25,7 @@ class CommonTabTitle extends UiPanelBase_1.UiPanelBase
     UpdateTitle(e)
     {
         var t = this.GetText(1);
-        e ? (t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.TextId, ...e.Args)) : t.SetUIActive(!1)
+        e ? (t.SetUIActive(!0), e.RawText ? t.SetText(e.RawText) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.TextId, ...e.Args)) : t.SetUIActive(!1)
     }
 }
 exports.CommonTabTitle = CommonTabTitle;

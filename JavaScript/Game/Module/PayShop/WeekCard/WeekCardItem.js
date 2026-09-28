@@ -59,6 +59,7 @@ this.p5t]]
             ItemId: t,
             Count: i
         })));
+        this.GetItem(3).SetUIActive(2 !== this.DIe);
         this.GetItem(5).SetUIActive(this.CLg && 1 === this.DIe);
         this.GetItem(6).SetUIActive(this.CLg && 2 === this.DIe);
         this.GetItem(8).SetAlpha(2 === this.DIe ? .5 : 1);

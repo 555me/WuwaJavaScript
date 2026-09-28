@@ -8,20 +8,20 @@ class MusicalInstrumentSubModel
 {
     constructor()
     {
-        this.sjv = void 0;
+        this._ay = void 0;
         this.IsInputRestricted = !1
     }
     GetQteData()
     {
-        return this.sjv
+        return this._ay
     }
     SetQteData(t)
     {
-        this.sjv = t
+        this._ay = t
     }
     ClearQteData()
     {
-        this.sjv = void 0
+        this._ay = void 0
     }
 }
 exports.MusicalInstrumentSubModel = MusicalInstrumentSubModel;

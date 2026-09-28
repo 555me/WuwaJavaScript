@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.QuestTreeChapterView = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../Core/Common/Info");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../../../Core/Utils/Math/Vector2D");
@@ -49,6 +50,7 @@ class QuestTreeChapterView extends UiTickViewBase_1.UiTickViewBase
         this.pWd = 0;
         this.tdm = !1;
         this.idm = !1;
+        this.CTM = void 0;
         this.A2t = e =>
         {
             var t = this.GetSlider(4);
@@ -164,7 +166,9 @@ this.ZNd]]
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QuestTreeNodeDataUpdate; this.AOe)
     }
     OnBeforeShow()
-    {}
+    {
+        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetShouldLocateToDefaultNode(!0)
+    }
     OnAfterShow()
     {
         ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.NotifyUpdateNode();
@@ -175,7 +179,7 @@ this.ZNd]]
         {
             var i = this.OpenParam.NodeId;
             let e = i ? t.NodeMap.get(i) : t.GetDefaultLocatingNode();
-            (e = ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LastSelectedDataCache ? ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LastSelectedDataCache : e) && ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(e), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "QuestTreeChapterView")
+            (e = ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LastSelectedDataCache ? ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LastSelectedDataCache : e) && ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.ShouldLocateToDefaultNode && ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(e), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "QuestTreeChapterView")
         }
     }
     OnBeforeHide()
@@ -188,13 +192,15 @@ this.ZNd]]
         this.GetSlider(4).OnValueChangeCb.Unbind(), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.OnViewClose();
         this.GetScrollViewWithScrollbar(5).OnPointerBeginDragCallBack.Unbind();
         this.GetDraggable(15).OnPointerScrollCallBack.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouches([TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two]; this.Eqt);
-        this.idm = !1
+        this.idm = !1;
+        this.CTM = void 0
     }
     OnTick(e)
     {
         this.qEm(e);
         this.OEm(e);
-        this.GEm(e)
+        this.GEm(e);
+        this.pTM()
     }
     qEm(e)
     {
@@ -209,6 +215,10 @@ this.ZNd]]
     {
         var t;
         this.tdm ? this.tdm = !1 : this.idm && ((t = this.GetScrollViewWithScrollbar(5)).SetHorizontal(!0); t.SetVertical(!0))
+    }
+    pTM()
+    {
+        this.CTM && ModelManager_1.ModelManager.GuideModel.HasFocusGuideGroupOnView(this.Info.Name) ? ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(this.CTM, !1) : this.CTM = void 0
     }
     async RefreshByData(e)
     {
@@ -225,6 +235,31 @@ this.ZNd]]
     GetOverrideBlurItem()
     {
         return this.GetItem(17)
+    }
+    GetGuideUiItemAndUiItemForShowEx(e)
+    {
+        if (!(e.length < 2 || "Node" !== e[0]))
+        {
+            const t = Number(e[1]);
+            if (this.Pe && this.NRd)
+            {
+                e = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(t);
+                if (e && e.ChapterId === this.Pe.Id)
+                {
+                    this.CTM = e, ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetShouldLocateToDefaultNode(!1), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(e, !1);
+                    e = this.Pe.GetMainNodeList().findIndex(e => e.Id === t);
+                    if (!(e < 0))
+                    {
+                        e = this.NRd.GetScrollItemByIndex(e);
+                        if (e)
+                        {
+                            e = e.GetGuideFocusUiItem();
+                            if (e) return Info_1.Info.IsInGamepad() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e), [e, e]
+                        }
+                    }
+                }
+            }
+        }
     }
     get o_m()
     {

@@ -67,6 +67,6 @@ let FreeCameraDisplayComponent = class FreeCameraDisplayComponent extends Entity
         this.uPr?.IsValid() && (this.uPr.CustomTimeDilation = e)
     }
 };
-FreeCameraDisplayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(327)], FreeCameraDisplayComponent);
+FreeCameraDisplayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], FreeCameraDisplayComponent);
 exports.FreeCameraDisplayComponent = FreeCameraDisplayComponent;
 //# sourceMappingURL=FreeCameraDisplayComponent.js.map

@@ -16,7 +16,8 @@ class SheriffAnomalyMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
     }
     async OnBeforeStartAsync()
     {
-        this.MI0 = new SheriffAnomalyMarkUi_1.SheriffAnomalyMarkUi, await this.MI0.CreateThenShowByResourceIdAsync("UiItem_SkyEyeMapNpc"; this.GetSprite(1)?.GetParentAsUIItem());
+        this.MI0 = new SheriffAnomalyMarkUi_1.SheriffAnomalyMarkUi;
+        this.AddChild(this.MI0), await this.MI0.CreateThenShowByResourceIdAsync("UiItem_SkyEyeMapNpc"; this.GetSprite(1)?.GetParentAsUIItem());
         this.MI0?.GetRootItem().SetAnchorOffsetY(-20)
     }
     OnViewRefresh()

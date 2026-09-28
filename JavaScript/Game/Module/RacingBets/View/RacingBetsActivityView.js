@@ -18,6 +18,7 @@ ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponen
 ActivityButtonItem_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityButtonItem");
 ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 InstanceDungeonController_1 = require("../../InstanceDungeon/InstanceDungeonController");
@@ -44,10 +45,13 @@ class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
         {};
         this.DFe = () =>
         {
-            this.GDC.GetIfFirstOpen() && ControllerHolder_1.ControllerHolder.ActivityController.RequestReadActivity(this.GDC);
-            this.GDC.GetPreGuideQuestFinishState() || UiManager_1.UiManager.OpenView("QuestView"; this.GDC.GetUnFinishPreGuideQuestId());
-            var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
-            InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(t.GetSeasonConfig().DungeonInstanceId, [ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId()]; t.GetSeasonConfig().DungeonEntranceId, 0), ModelManager_1.ModelManager.RacingBetsModel.SetIsFromActivityOpenDungeon()
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.GDC.GetIfFirstOpen() && ControllerHolder_1.ControllerHolder.ActivityController.RequestReadActivity(this.GDC);
+                this.GDC.GetPreGuideQuestFinishState() || UiManager_1.UiManager.OpenView("QuestView"; this.GDC.GetUnFinishPreGuideQuestId());
+                var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
+                InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(t.GetSeasonConfig().DungeonInstanceId, [ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId()]; t.GetSeasonConfig().DungeonEntranceId, 0), ModelManager_1.ModelManager.RacingBetsModel.SetIsFromActivityOpenDungeon()
+            })
         };
         this.jxc = () =>
         {
@@ -138,9 +142,9 @@ class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     {
         var i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
         const e = t.ParentGroupMatchData;
-        var s, n, a, r, h;
+        var s, n, r, a, h;
         i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigBySeasonId(i.Id).find(t => t.GroupMatchList.includes(e.Id));
-        i ? (this.GetText(10).ShowTextNew(i.Name); this.GetText(11).ShowTextNew(t.ShortName); i = t.GetLegMatchState(); s = ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(t.Id); i = 4 === i; n = t.BetDangoId; h = (a = 0 !== t.BetDangoId) ? "T_RaceBannerBlue" : "T_RaceBannerGreen"; h = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h); this.SetTextureByPath(h; this.GetTexture(9)), a ? (h = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Dango_MainPage_BetStatus_Bet", new LguiUtil_1.TableTextArgNew(h.Name))) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Dango_MainPage_BetStatus_NotBet"), i ? (h = t.GetChampionDangoId(); i = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(h), a ? (r = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(n); this.SetTextureByPath(r.Icon; this.GetTexture(13)), (r = n === h) || this.GetArtText(17).SetText(t.GetBetDangoRank().toString()); this.GetItem(16).SetUIActive(!r); this.GetItem(15).SetUIActive(r)) : (this.SetTextureByPath(i.Icon; this.GetTexture(13)); this.GetItem(15).SetUIActive(!0); this.GetItem(16).SetUIActive(!1)); this.GetSprite(12).SetUIActive(!1); this.GetTexture(13).SetUIActive(!0)) : (a && (h = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(n); this.SetTextureByPath(h.Icon; this.GetTexture(13))); this.GetItem(15).SetUIActive(!1); this.GetItem(16).SetUIActive(!1); this.GetTexture(13).SetUIActive(a); this.GetSprite(12).SetUIActive(!a)); this.GetText(18).SetText(this.GDC.GetMatchStateDisplayTextForLeg(t)); this.GetText(11).SetUIActive(!s)) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "赌马赛程|RacingBetsMatch未找到比赛配置", ["legMatchDataId", t.Id])
+        i ? (this.GetText(10).ShowTextNew(i.Name); this.GetText(11).ShowTextNew(t.ShortName); i = t.GetLegMatchState(); s = ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(t.Id); i = 4 === i; n = t.BetDangoId; h = (r = 0 !== t.BetDangoId) ? "T_RaceBannerBlue" : "T_RaceBannerGreen"; h = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h); this.SetTextureByPath(h; this.GetTexture(9)), r ? (h = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Dango_MainPage_BetStatus_Bet", new LguiUtil_1.TableTextArgNew(h.Name))) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Dango_MainPage_BetStatus_NotBet"), i ? (h = t.GetChampionDangoId(); i = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(h), r ? (a = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(n); this.SetTextureByPath(a.Icon; this.GetTexture(13)), (a = n === h) || this.GetArtText(17).SetText(t.GetBetDangoRank().toString()); this.GetItem(16).SetUIActive(!a); this.GetItem(15).SetUIActive(a)) : (this.SetTextureByPath(i.Icon; this.GetTexture(13)); this.GetItem(15).SetUIActive(!0); this.GetItem(16).SetUIActive(!1)); this.GetSprite(12).SetUIActive(!1); this.GetTexture(13).SetUIActive(!0)) : (r && (h = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(n); this.SetTextureByPath(h.Icon; this.GetTexture(13))); this.GetItem(15).SetUIActive(!1); this.GetItem(16).SetUIActive(!1); this.GetTexture(13).SetUIActive(r); this.GetSprite(12).SetUIActive(!r)); this.GetText(18).SetText(this.GDC.GetMatchStateDisplayTextForLeg(t)); this.GetText(11).SetUIActive(!s)) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "赌马赛程|RacingBetsMatch未找到比赛配置", ["legMatchDataId", t.Id])
     }
 }
 exports.RacingBetsActivityView = RacingBetsActivityView;

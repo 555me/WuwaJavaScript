@@ -38,7 +38,7 @@ class MapAreaShowView extends UiViewBase_1.UiViewBase
         this.FOl = void 0;
         this.VOl = void 0;
         this.HOl = 0;
-        this.l90 = 0;
+        this.I90 = 0;
         this.DNl = void 0;
         this.R6e = () =>
         {
@@ -64,7 +64,7 @@ this.NOl]);
         this.QOl = () =>
         {
             let e = 0;
-            0 !== this.l90 && (0 <= (o = this.VOl.findIndex(e => e.StateId === this.l90)) && (e = o); this.l90 = 0);
+            0 !== this.I90 && (0 <= (o = this.VOl.findIndex(e => e.StateId === this.I90)) && (e = o); this.I90 = 0);
             var t, i;
             o = this.FOl.GetTabItemMap();
             let n = !1;
@@ -121,7 +121,7 @@ this.NOl]);
         var e = this.DNl?.AreaId ?? MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId();
         e = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateAreaMap.get(e);
         t = this.DNl?.CountryId ?? e?.CountryId ?? 0;
-        this.l90 = e?.StateId ?? 0;
+        this.I90 = e?.StateId ?? 0;
         this.DNl && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "params", ["国家id";
 this.DNl.CountryId], ["区域ID";
 this.DNl.AreaId]);

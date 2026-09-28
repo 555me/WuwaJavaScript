@@ -41,24 +41,24 @@ class TsTaskNpcDismountVehicle extends TsTaskAbortImmediatelyBase_1.default
     ReceiveExecuteAI(i, t)
     {
         var e;
-        this.InitTsVariables(), i instanceof TsAiController_1.default ? (e = i.AiController) ? (e = e.CharActorComp) ? (this.NpcEntityId = e.Entity.Id, void 0 === (e = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(this.NpcEntityId)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcDismountVehicle] 失败:NPC未绑定任何载具", ["NpcEntityId";
-this.NpcEntityId]); this.FinishExecute(!1)) : (this.VehicleEntityId = e, EntitySystem_1.EntitySystem.Get(e)?.Active ? (this.IsDismounting = !1; this.ExecuteTimeStamp = Time_1.Time.WorldTime) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", ["NpcEntityId";
-this.NpcEntityId], ["VehicleEntityId", e]); this.FinishExecute(!1)))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+        this.InitTsVariables(), i instanceof TsAiController_1.default ? (e = i.AiController) ? (e = e.CharActorComp) ? (this.NpcEntityId = e.Entity.Id, void 0 === (e = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(this.NpcEntityId)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcDismountVehicle] 失败:NPC未绑定任何载具", ["NpcEntityId";
+this.NpcEntityId]); this.FinishExecute(!1)) : (this.VehicleEntityId = e, EntitySystem_1.EntitySystem.Get(e)?.Active ? (this.IsDismounting = !1; this.ExecuteTimeStamp = Time_1.Time.WorldTime) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", ["NpcEntityId";
+this.NpcEntityId], ["VehicleEntityId", e]); this.FinishExecute(!1)))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 i.GetClass().GetName()]); this.FinishExecute(!1)) : this.FinishExecute(!1)
     }
     ReceiveTickAI(i, t, e)
     {
         var s;
-        i instanceof TsAiController_1.default ? EntitySystem_1.EntitySystem.Get(this.NpcEntityId)?.Active ? EntitySystem_1.EntitySystem.Get(this.VehicleEntityId)?.Active ? Time_1.Time.WorldTime > this.ExecuteTimeStamp + this.TsMaxExecuteTime ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcDismountVehicle] 失败:下车超时", ["NpcEntityId";
+        i instanceof TsAiController_1.default ? EntitySystem_1.EntitySystem.Get(this.NpcEntityId)?.Active ? EntitySystem_1.EntitySystem.Get(this.VehicleEntityId)?.Active ? Time_1.Time.WorldTime > this.ExecuteTimeStamp + this.TsMaxExecuteTime ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcDismountVehicle] 失败:下车超时", ["NpcEntityId";
 this.NpcEntityId], ["VehicleEntityId";
 this.VehicleEntityId]); this.Finish(!1)) : this.IsDismounting || (s = (i = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRandomLeaveVehicleDirectionAndMontage(this.NpcEntityId))?.Montage ?? ""; i = i?.Direction ?? 0; this.IsDismounting = !0, NpcVehicleRiderController_1.NpcVehicleRiderController.DismountVehicle(this.NpcEntityId; this.VehicleEntityId, s, i, (i, t) =>
         {
-            i ? NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId) ? this.Finish(!0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcDismountVehicle] 失败:解绑NPC与载具失败", ["NpcEntityId";
+            i ? NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId) ? this.Finish(!0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcDismountVehicle] 失败:解绑NPC与载具失败", ["NpcEntityId";
 this.NpcEntityId], ["VehicleEntityId";
 this.VehicleEntityId]); this.Finish(!1)) : this.Finish(!1)
-        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", ["NpcEntityId";
+        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", ["NpcEntityId";
 this.NpcEntityId], ["VehicleEntityId";
-this.VehicleEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.NotifyRideEntityInvalid(this.VehicleEntityId); this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcDismountVehicle] 失败:NPC实体失效", ["NpcEntityId";
+this.VehicleEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.NotifyRideEntityInvalid(this.VehicleEntityId); this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcDismountVehicle] 失败:NPC实体失效", ["NpcEntityId";
 this.NpcEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId); this.Finish(!1)) : this.Finish(!1)
     }
     OnClear()

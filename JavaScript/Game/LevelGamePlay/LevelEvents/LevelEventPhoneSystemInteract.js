@@ -23,7 +23,25 @@ class LevelEventPhoneSystemInteract extends LevelGeneralBase_1.LevelEventBase
     }
     OUp(e)
     {
-        if ("OpenPhoneMessageBoard" === e.InteractType.Type || "FlowOpenPhoneMessage" === e.InteractType.Type) return (e = e.InteractType.PhoneBoardType.MessageBoardConfig.PhoneMessageId) && ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e) || void 0
+        let a;
+        switch (e.InteractType.Type)
+        {
+            case "OpenPhoneMessageBoard":
+            case "FlowOpenPhoneMessage":
+                a = e.InteractType.PhoneBoardType;
+                break;
+            default:
+                a = void 0
+        }
+        if (a)
+        {
+            var n = a.MessageBoardConfig;
+            if (n)
+            {
+                n = n.PhoneMessageId;
+                if (null != n) return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n)
+            }
+        }
     }
 }
 exports.LevelEventPhoneSystemInteract = LevelEventPhoneSystemInteract;

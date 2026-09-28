@@ -110,9 +110,9 @@ class TrackMarkExpressController
     }
     NotifyDescendantsRefreshSuppression(t)
     {
-        for (var [e, i] of this.JQt) e !== t && this.Jwv(e, t) && (e = this.IsSuppressedByAncestor(e), i.ApplyRangeState(e))
+        for (var [e, i] of this.JQt) e !== t && this.d2v(e, t) && (e = this.IsSuppressedByAncestor(e), i.ApplyRangeState(e))
     }
-    Jwv(t, e)
+    d2v(t, e)
     {
         let i = this.Yre.GetNodeConfig(t)?.ParentNodeId;
         for (; void 0 !== i && 0 !== i;)
@@ -199,11 +199,11 @@ class NodeTrackMark
 {
     constructor(t, e, i, r, s, a, o)
     {
-        switch (this.OQt = t; this.eXt = e; this.$mt = i; this.Yut = r; this.Jut = s; this.pig = a; this.Lo = o; this.MarkRange = 0; this.RangeMarkShowDis = 0; this.Zwv = () =>
+        switch (this.OQt = t; this.eXt = e; this.$mt = i; this.Yut = r; this.Jut = s; this.pig = a; this.Lo = o; this.MarkRange = 0; this.RangeMarkShowDis = 0; this.m2v = () =>
             {
                 var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
                 t && (this.ComputeRangeState(t); t = this.OQt.IsSuppressedByAncestor(this.Jut); this.ApplyRangeState(t))
-            }; this.zQt = []; this.ebv = []; this.tbv = []; this.ibv = void 0; this.rbv = !1; this.obv = !1; this.nbv = !1; this.sbv = void 0; this.RDc = void 0; this.ZQt = new Map; this.tXt = new Map; this.iXt = new Map; this.abv = new Set; this.oXt = new Map; this.rXt = !1; this.nXt = !1; this.hbv = !1; this.sXt = (t, e) =>
+            }; this.zQt = []; this.g2v = []; this.f2v = []; this.C2v = void 0; this.p2v = !1; this.v2v = !1; this.y2v = !1; this.S2v = void 0; this.RDc = void 0; this.ZQt = new Map; this.tXt = new Map; this.iXt = new Map; this.M2v = new Set; this.oXt = new Map; this.rXt = !1; this.nXt = !1; this.E2v = !1; this.sXt = (t, e) =>
             {
                 this.ZQt.size && (t = this.ZQt.get(t)) && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt); this.eXt?.IsOccupied || this.eXt?.IsTracking && (t.EntityId = e; e = this.hXt(t.DungeonId, t, "CaptureVisions", t.ConfigIndex), ModelManager_1.ModelManager.MapModel.SetTrackMark(this.MarkType, e, !0)))
             }; this.aXt = t =>
@@ -216,19 +216,19 @@ class NodeTrackMark
             }, o.TrackType.Type)
         {
             case "Locations":
-                for (const l of o.TrackType.Locations) this.ebv.push(Vector_1.Vector.Create(l.X ?? 0, l.Y ?? 0, l.Z ?? 0));
-                this.RDc = o.TrackType.GravityDirection, o.TrackType.OutOfRangeTrackTarget ? (this.ibv = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.tbv = this.ibv.Targets) : o.TrackType.OutOfRangeTrackTargetEntity && (this.ibv = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTargetEntity, e, s, r); this.tbv = this.ibv.Targets);
+                for (const l of o.TrackType.Locations) this.g2v.push(Vector_1.Vector.Create(l.X ?? 0, l.Y ?? 0, l.Z ?? 0));
+                this.RDc = o.TrackType.GravityDirection, o.TrackType.OutOfRangeTrackTarget ? (this.C2v = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.f2v = this.C2v.Targets) : o.TrackType.OutOfRangeTrackTargetEntity && (this.C2v = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTargetEntity, e, s, r); this.f2v = this.C2v.Targets);
                 break;
             case "Entities":
-                for (const c of o.TrackType.EntityIds) this.ebv.push(c);
-                o.TrackType.OutOfRangeTrackTarget ? (this.ibv = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.tbv = this.ibv.Targets) : o.TrackType.OutOfRangeTrackTargetLocation && (this.ibv = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTargetLocation, e, s, r); this.tbv = this.ibv.Targets);
+                for (const c of o.TrackType.EntityIds) this.g2v.push(c);
+                o.TrackType.OutOfRangeTrackTarget ? (this.C2v = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.f2v = this.C2v.Targets) : o.TrackType.OutOfRangeTrackTargetLocation && (this.C2v = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTargetLocation, e, s, r); this.f2v = this.C2v.Targets);
                 break;
             case "CaptureVisions":
                 for (const d of o.TrackType.VisionDropEntities)
                 {
                     var h = new TrackVision;
                     h.VisionOwnerId = d;
-                    this.ebv.push(h)
+                    this.g2v.push(h)
                 }
                 break;
             case "LevelPlay":
@@ -241,13 +241,13 @@ class NodeTrackMark
                     {
                         _ = f.TrackPos;
                         _ = Vector_1.Vector.Create(_.X ?? 0, _.Y ?? 0, _.Z ?? 0);
-                        this.ebv.push(_);
+                        this.g2v.push(_);
                         break
                     }
                 }
-                0 === this.ebv.length && this.ebv.push(n)
+                0 === this.g2v.length && this.g2v.push(n)
         }
-        for (const v of this.ebv) this.zQt.push(v);
+        for (const v of this.g2v) this.zQt.push(v);
         this.MarkRange = o.Range ?? 0;
         this.RangeMarkShowDis = o.ViewRange || 1.3 * o.Range, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt)
     }
@@ -269,65 +269,65 @@ class NodeTrackMark
     }
     HasOutOfRangeConfig()
     {
-        return void 0 !== this.ibv
+        return void 0 !== this.C2v
     }
     HasOverrideChildNode()
     {
-        return !0 === this.ibv?.OverrideChildNodeTrackTarget
+        return !0 === this.C2v?.OverrideChildNodeTrackTarget
     }
     IsCurrentlyOutOfRange()
     {
-        return this.rbv
+        return this.p2v
     }
-    lbv()
+    I2v()
     {
-        !this.ibv || this.sbv || (this.sbv = TickSystem_1.TickSystem.Add(this.Zwv, "NodeTrackMarkRangeTrack"))
+        !this.C2v || this.S2v || (this.S2v = TickSystem_1.TickSystem.Add(this.m2v, "NodeTrackMarkRangeTrack"))
     }
-    _bv()
+    T2v()
     {
-        this.sbv && (TickSystem_1.TickSystem.Remove(this.sbv.Id); this.sbv = void 0)
+        this.S2v && (TickSystem_1.TickSystem.Remove(this.S2v.Id); this.S2v = void 0)
     }
     ComputeRangeState(t)
     {
-        this.ibv ? (t = Vector_1.Vector.DistSquared(t; this.ibv.Center) > this.ibv.RadiusSq) !== this.rbv && (this.rbv = t; this.HasOverrideChildNode()) && this.OQt.NotifyDescendantsRefreshSuppression(this.Jut) : this.rbv = !1
+        this.C2v ? (t = Vector_1.Vector.DistSquared(t; this.C2v.Center) > this.C2v.RadiusSq) !== this.p2v && (this.p2v = t; this.HasOverrideChildNode()) && this.OQt.NotifyDescendantsRefreshSuppression(this.Jut) : this.p2v = !1
     }
     ApplyRangeState(t)
     {
-        var e = this.nbv;
-        i = this.obv;
-        if (this.nbv = t, !this.ibv) return e === t ? void 0 : void this.ubv();
-        e === t && i === this.rbv || (this.obv = this.rbv; this.ubv())
+        var e = this.y2v;
+        i = this.v2v;
+        if (this.y2v = t, !this.C2v) return e === t ? void 0 : void this.R2v();
+        e === t && i === this.p2v || (this.v2v = this.p2v; this.R2v())
     }
-    ubv()
+    R2v()
     {
         let t = [];
-        t = this.nbv ? [] : this.ibv && this.obv ? this.tbv : this.ebv;
+        t = this.y2v ? [] : this.C2v && this.v2v ? this.f2v : this.g2v;
         var e = this.nXt;
         this._Xt();
         this.zQt.length = 0;
         for (const i of t) this.zQt.push(i);
-        this.cbv();
-        this.rXt && ((e || this.eXt.MapMarkResident) && this.CreateMapMarks(); this.hbv) && (this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied(); this.eXt.IsTrackBoundToParent) && void 0 !== (e = this.eXt.BoundParentTreeId) && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()
+        this.w2v();
+        this.rXt && ((e || this.eXt.MapMarkResident) && this.CreateMapMarks(); this.E2v) && (this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied(); this.eXt.IsTrackBoundToParent) && void 0 !== (e = this.eXt.BoundParentTreeId) && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()
     }
     Destroy()
     {
-        this._bv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt);
+        this.T2v(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt);
         this._Xt();
         this.ZQt.clear();
         this.zQt.length = 0;
-        this.ebv.length = 0;
-        this.tbv = [];
-        this.ibv = void 0;
-        this.abv.clear();
+        this.g2v.length = 0;
+        this.f2v = [];
+        this.C2v = void 0;
+        this.M2v.clear();
         this.iXt.clear()
     }
     OnNodeStart(t)
     {
-        t || (this.rXt = !0; this.eXt.MapMarkResident && this.CreateMapMarks(); this.eXt.IsTracking && this.EnableTrack(!0); this.lbv())
+        t || (this.rXt = !0; this.eXt.MapMarkResident && this.CreateMapMarks(); this.eXt.IsTracking && this.EnableTrack(!0); this.I2v())
     }
     OnNodeEnd()
     {
-        this._bv();
+        this.T2v();
         this._Xt(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt);
         this.rXt = !1
     }
@@ -335,7 +335,7 @@ class NodeTrackMark
     {
         if (0 !== this.zQt.length && i)
         {
-            for (const t of i) this.abv.add(t);
+            for (const t of i) this.M2v.add(t);
             for (let e = 0; e < this.zQt.length; e++)
             {
                 const s = this.zQt[e];
@@ -345,13 +345,13 @@ class NodeTrackMark
             }
         }
     }
-    cbv()
+    w2v()
     {
-        if (this.iXt.clear(), 0 !== this.abv.size)
+        if (this.iXt.clear(), 0 !== this.M2v.size)
             for (let t = 0; t < this.zQt.length; t++)
             {
                 var e = this.zQt[t];
-                "number" == typeof e && this.abv.has(e) && this.iXt.set(t, !0)
+                "number" == typeof e && this.M2v.has(e) && this.iXt.set(t, !0)
             }
     }
     CreateMapMarks()
@@ -364,7 +364,7 @@ class NodeTrackMark
     }
     EnableTrack(t)
     {
-        this.rXt && ((this.hbv = t) ? (this.CreateMapMarks(); this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied()) : this.eXt.MapMarkResident ? this.CXt(!1) : this._Xt())
+        this.rXt && ((this.E2v = t) ? (this.CreateMapMarks(); this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied()) : this.eXt.MapMarkResident ? this.CXt(!1) : this._Xt())
     }
     ForceSetAllMarksVisible(t)
     {

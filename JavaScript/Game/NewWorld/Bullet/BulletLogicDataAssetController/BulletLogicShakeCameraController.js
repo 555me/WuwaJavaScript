@@ -20,7 +20,7 @@ class BulletLogicShakeCameraController extends BulletLogicController_1.BulletLog
         this.B7o = 0;
         this.b7o = void 0;
         this.NeedTick = !0;
-        this.Hte = e.GetComponent(184);
+        this.Hte = e.GetComponent(187);
         this.q7o = t.Count;
         this.G7o = t.Interval * TimeUtil_1.TimeUtil.InverseMillisecond, CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(this.Bullet.GetBulletInfo().AttackerHandle) && ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController.Shake.ToAssetPathName(), UE.Class; t =>
         {

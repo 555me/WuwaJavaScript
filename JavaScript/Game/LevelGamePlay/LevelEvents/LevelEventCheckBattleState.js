@@ -49,7 +49,7 @@ class LevelEventCheckBattleState extends LevelGeneralBase_1.LevelEventBase
     cDe()
     {
         var e;
-        return this.sDe?.Valid ? (e = this.lDe.Type; this.sDe.Entity.GetComponent(222)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 34, "目标实体不存在，action视为执行成功", ["EntityId";
+        return this.sDe?.Valid ? (e = this.lDe.Type; this.sDe.Entity.GetComponent(225)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 34, "目标实体不存在，action视为执行成功", ["EntityId";
 this.aDe.EntityId]), !0)
     }
     Release()

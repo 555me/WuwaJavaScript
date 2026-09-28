@@ -34,7 +34,7 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 ElementId: s.ElementId,
                 Type: 2,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < t ? "" + t : "",
+                BottomText: 1 < t ? "x" + t : 0 < t ? "" + t : "",
                 QualityId: s.QualityId,
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e),
                 IsReceivableVisible: this.ShowReceivableCallBack?.(e)
@@ -47,19 +47,19 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 Data: e,
                 Type: 3,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < t ? "" + t : "",
+                BottomText: 1 < t ? "x" + t : 0 < t ? "" + t : "",
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e),
                 IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
             void this.Apply(o)
         }
-        else if (28 === i)
+        else if (30 === i)
         {
             const o = {
                 Data: e,
                 Type: 5,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < t ? "" + t : "",
+                BottomText: 1 < t ? "x" + t : 0 < t ? "" + t : "",
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e),
                 IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
@@ -71,7 +71,7 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 Data: e,
                 Type: 4,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < t ? "" + t : "",
+                BottomText: 1 < t ? "x" + t : 0 < t ? "" + t : "",
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e),
                 IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
@@ -106,7 +106,7 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
             };
             void this.Apply(a)
         }
-        else if (28 === e)
+        else if (30 === e)
         {
             const a = {
                 Data: t,

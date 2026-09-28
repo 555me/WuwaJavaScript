@@ -106,7 +106,7 @@ class CreatureModel extends ModelBase_1.ModelBase
                 for (const i of this.GetAllEntities())
                 {
                     var e;
-                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(126)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"); this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(128)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
+                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(128)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"); this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(130)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
                 }
                 this.CMr = !0
             }
@@ -124,7 +124,7 @@ class CreatureModel extends ModelBase_1.ModelBase
                 for (var [i, r] of this.NCa)
                 {
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
-                    i?.Valid && (i.Entity.GetComponent(126).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"); r = i.Entity.GetComponent(128)) && (r.OnEntityBudgetTickEnableChange(!0); r.TeleportLock = !1)
+                    i?.Valid && (i.Entity.GetComponent(128).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"); r = i.Entity.GetComponent(130)) && (r.OnEntityBudgetTickEnableChange(!0); r.TeleportLock = !1)
                 }
                 this.dMr.clear();
                 this.NCa.clear()
@@ -172,16 +172,21 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
         if (t.ConfigType === Protocol_1.Aki.Protocol.rLs.lTs || t.ConfigType === Protocol_1.Aki.Protocol.rLs.Proto_Template) return !1;
         var e = this.GetCompleteEntityData(t.PbDataId);
         if (!e) return !1;
-        e = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(e.BlueprintType);
-        if (!e) return !1;
-        if (e.EntityType === "SceneAura".toString())
+        var i = (0, IComponent_1.getComponent)(e.ComponentsData, "SceneActorRefComponent");
+        if (i)
+            for (const r of i.ActorRefGroups)
+                for (const n of r.Actions)
+                    if ("EnableActor" === n.Name && "LoopTeleportVolume" === n.Params.ActorType) return !0;
+        i = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(e.BlueprintType);
+        if (!i) return !1;
+        if (i.EntityType === "SceneAura".toString())
         {
-            t = StaticSceneUtils_1.StaticSceneUtils.GetActorRefByPbDataId(t.PbDataId);
-            if (t)
-                for (const i of t)
-                    if (i.ActorName?.startsWith("KuroPostProcessVolume")) return !0
+            e = StaticSceneUtils_1.StaticSceneUtils.GetActorRefByPbDataId(t.PbDataId);
+            if (e)
+                for (const o of e)
+                    if (o.ActorName?.startsWith("KuroPostProcessVolume")) return !0
         }
-        return e.EntityType === "Portal".toString() || e.EntityType === "NoRenderPortal".toString() || e.EntityType === "NoRenderPortalWithInteract".toString()
+        return i.EntityType === "Portal".toString() || i.EntityType === "NoRenderPortal".toString() || i.EntityType === "NoRenderPortalWithInteract".toString()
     }
     GetAllEntitiesNeedToPreAwake()
     {
@@ -485,18 +490,18 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureModel.InitEntityTemplateMap] 不存在EntityOwner.json文件。", ["Path", t])
     }
-    GetEntityData(e, t)
+    GetEntityData(i, t)
     {
-        if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureModel.GetEntityData] pbDataId为undefined，外部调用的地方要保证这个参数不能为undefined");
+        if (void 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureModel.GetEntityData] pbDataId为undefined，外部调用的地方要保证这个参数不能为undefined");
         else
         {
-            var i = t ?? ModelManager_1.ModelManager.GameModeModel.MapId;
-            if (!PublicUtil_1.PublicUtil.UseDbConfig())
+            let e = t ?? ModelManager_1.ModelManager.GameModeModel.MapId;
+            if (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && (e = ModelManager_1.ModelManager.RecallQuestModel.GetMapId(t)), !PublicUtil_1.PublicUtil.UseDbConfig())
             {
-                let t = this.Lvl?.get(i);
-                return t ? t?.get(e) : (this.AddEntityDataConfig(i), (t = this.Lvl?.get(i))?.get(e))
+                let t = this.Lvl?.get(e);
+                return t ? t?.get(i) : (this.AddEntityDataConfig(e), (t = this.Lvl?.get(e))?.get(i))
             }
-            var r = LevelEntityConfigByMapIdAndEntityId_1.configLevelEntityConfigByMapIdAndEntityId.GetConfig(i, e);
+            var r = LevelEntityConfigByMapIdAndEntityId_1.configLevelEntityConfigByMapIdAndEntityId.GetConfig(e, i);
             if (r)
             {
                 var n = {};
@@ -514,14 +519,14 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
                         Z: r.Transform[2].Z / ONE_HUNDRED
                     }; this.UseFbEntityConfig)
                 {
-                    var i = UE.BlueprintPathsLibrary.ProjectContentDir() + `Aki/Config/UniverseEditorConfig/LevelEntity/${i}_${n.Id}.bytes`;
-                    o = (0, puerts_1.$ref)(void 0);
-                    if (!UE.KuroStaticLibrary.LoadFileToArray(i, o)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "加载文件失败", ["MapId", t], ["PbDataId", e], ["File", i]));
-                    t = UE.KuroStaticLibrary.ArrayToBuffer(o);
-                    e = new Uint8Array(t);
-                    i = new flatbuffers.ByteBuffer(e);
-                    n.ComponentsData = ComponentReadHelper_1.ComponentReadHelper.ReadComponents(i);
-                    n.BufferArray = o
+                    var o = `${UE.BlueprintPathsLibrary.ProjectContentDir()}Aki/Config/UniverseEditorConfig/LevelEntity/${e}_${n.Id}.bytes`;
+                    a = (0, puerts_1.$ref)(void 0);
+                    if (!UE.KuroStaticLibrary.LoadFileToArray(o, a)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "加载文件失败", ["MapId", t], ["PbDataId", i], ["File", o]));
+                    t = UE.KuroStaticLibrary.ArrayToBuffer(a);
+                    i = new Uint8Array(t);
+                    o = new flatbuffers.ByteBuffer(i);
+                    n.ComponentsData = ComponentReadHelper_1.ComponentReadHelper.ReadComponents(o);
+                    n.BufferArray = a
                 }
                 else n.ComponentsData = JSON.parse(r.ComponentsData);
                 return n

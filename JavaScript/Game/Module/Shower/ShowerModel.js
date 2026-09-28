@@ -43,7 +43,7 @@ class ShowerModel extends ModelBase_1.ModelBase
     {
         if (e && !this.IsInShower)
         {
-            var t = ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(247))?.Seat ?? -1;
+            var t = ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(250))?.Seat ?? -1;
             if (-1 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 79, "共浴 玩家座位id undefined");
             else
             {

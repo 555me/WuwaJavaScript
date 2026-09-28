@@ -83,7 +83,7 @@ class BattleSkillDotIndicatorItem extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "BattleSkillDotIndicatorItem Init");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "BattleSkillDotIndicatorItem Init");
         for (let t = 0; t <= 2; t++)
         {
             var i = this.GetItem(t);

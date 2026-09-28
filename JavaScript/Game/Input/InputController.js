@@ -21,6 +21,7 @@ InputSettingsManager_1 = require("../InputSettings/InputSettingsManager");
 PTTInputLayer_1 = require("../KuroSimpleCombat/PTT/PTTInput/PTTInputLayer");
 SRInputLayer_1 = require("../KuroSimpleCombat/SR/SRInput/SRInputLayer");
 TDInputLayer_1 = require("../KuroSimpleCombat/TD/TDInput/TDInputLayer");
+ElementalFieldInputLayer_1 = require("../LevelGamePlay/ElementalCasket/ElementalField/Input/ElementalFieldInputLayer");
 ConfigManager_1 = require("../Manager/ConfigManager");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
@@ -33,6 +34,7 @@ InteractionInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/
 ManipulateInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/ManipulateInputLayer");
 OverShoulderInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/OverShoulderInputLayer");
 PanoramicInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/PanoramicInputLayer");
+SwallowInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/SwallowInputLayer");
 VehicleInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/VehicleInputLayer");
 VisionInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/VisionInputLayer");
 InputManager_1 = require("../Ui/Input/InputManager");
@@ -146,22 +148,22 @@ class InputController extends ControllerBase_1.ControllerBase
                     this.Model.SetHoldTime(t);
                     var r = Time_1.Time.WorldTimeSeconds;
                     n.set(t, r);
-                    for (const i of this.Model.GetHandlers())
+                    for (const l of this.Model.GetHandlers())
                     {
-                        var o = i.GetInputFilter();
+                        var o = l.GetInputFilter();
                         if (o.BlockAction(t)) break;
-                        o.ListenToAction(t) && i.HandlePressEvent(t, r)
+                        o.ListenToAction(t) && l.HandlePressEvent(t, r)
                     }
                     break;
                 case 2:
                     if (n.get(t) === KEY_RELEASED_TIME) return;
                     var a = this.zPu(t);
                     this.Model.SetHoldTime(t, KEY_RELEASED_TIME), n.set(t, KEY_RELEASED_TIME);
-                    for (const l of this.Model.GetHandlers())
+                    for (const i of this.Model.GetHandlers())
                     {
-                        var u = l.GetInputFilter();
+                        var u = i.GetInputFilter();
                         if (u.BlockAction(t)) break;
-                        u.ListenToAction(t) && l.HandleReleaseEvent(t, a)
+                        u.ListenToAction(t) && i.HandleReleaseEvent(t, a)
                     }
             }
         }
@@ -180,7 +182,7 @@ class InputController extends ControllerBase_1.ControllerBase
             if (!r || !n)
             {
                 o.set(InputEnums_1.EInputAxis.MoveRight, 0);
-                for (const i of a) i.ClearSingleAxisInput(InputEnums_1.EInputAxis.MoveRight, !1)
+                for (const l of a) l.ClearSingleAxisInput(InputEnums_1.EInputAxis.MoveRight, !1)
             }
         }
     }
@@ -219,20 +221,20 @@ class InputController extends ControllerBase_1.ControllerBase
             for ([n, r] of this.Model.GetAxisValues())
                 for (const s of u)
                 {
-                    var i = s.GetInputFilter();
-                    if (i.BlockAxis(n))
+                    var l = s.GetInputFilter();
+                    if (l.BlockAxis(n))
                     {
                         s.ClearSingleAxisInput(n, !1);
                         break
                     }
-                    i.ListenToAxis(n) && (ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && 3 === n && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputLog][InputController]开始处理轴输入", ["axis", n], ["value", r]), s.HandleInputAxis(n, r))
+                    l.ListenToAxis(n) && (ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && 3 === n && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputLog][InputController]开始处理轴输入", ["axis", n], ["value", r]), s.HandleInputAxis(n, r))
                 }
             InputController.FMe.Stop(), InputController.VMe.Start();
             for ([o, a] of this.Model.GetHoldTimes())
                 if (void 0 !== a && a !== KEY_RELEASED_TIME)
                 {
-                    var l = this.JPu(t);
-                    p = a + l;
+                    var i = this.JPu(t);
+                    p = a + i;
                     this.Model.SetHoldTime(o, p);
                     for (const _ of u)
                     {
@@ -321,21 +323,25 @@ class InputController extends ControllerBase_1.ControllerBase
             case 7:
                 return new ManipulateInputLayer_1.ManipulateInputLayer;
             case 8:
-                return new TDInputLayer_1.TowerDefenseInputLayer;
+                return new ElementalFieldInputLayer_1.ElementalFieldInputLayer;
             case 9:
-                return new SRInputLayer_1.SurvivorsRogueInputLayer;
+                return new TDInputLayer_1.TowerDefenseInputLayer;
             case 10:
+                return new SRInputLayer_1.SurvivorsRogueInputLayer;
+            case 11:
                 return new HoldingHandsInputLayer_1.HoldingHandsInputLayer;
             case 4:
                 return new VehicleInputLayer_1.VehicleInputLayer;
-            case 11:
-                return new PanoramicInputLayer_1.PanoramicInputLayer;
             case 12:
-                return new OverShoulderInputLayer_1.OverShoulderInputLayer;
+                return new PanoramicInputLayer_1.PanoramicInputLayer;
             case 13:
+                return new OverShoulderInputLayer_1.OverShoulderInputLayer;
+            case 14:
                 return new PTTInputLayer_1.PotatoInputLayer;
             case 5:
                 return new InteractionInputLayer_1.InteractionInputLayer;
+            case 100:
+                return new SwallowInputLayer_1.SwallowInputLayer;
             default:
                 return
         }

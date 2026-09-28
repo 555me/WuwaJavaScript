@@ -24,19 +24,19 @@ class UiBehaviourUiBlur
     }
     OnAfterUiShow()
     {
-        !this.fXn || this.zey() || (this.Jey(), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this.CurrentView))
+        !this.fXn || this.SIy() || (this.MIy(), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this.CurrentView))
     }
-    zey()
+    SIy()
     {
         var r = this.CurrentView?.GetViewId();
         for (const e of UiBehaviourUiBlur.Gah)
             if (e !== r)
             {
                 var i = UiManager_1.UiManager.GetView(e);
-                if (i && ConfigManager_1.ConfigManager.UiViewConfig?.GetUiShowConfig(i.Info.Name)?.PartialBlur) return !0
+                if (i && (i.IsStartOrStarting || i.IsShowOrShowing || i.IsHiding) && ConfigManager_1.ConfigManager.UiViewConfig?.GetUiShowConfig(i.Info.Name)?.PartialBlur) return !0
             } return !1
     }
-    Jey()
+    MIy()
     {
         ConfigManager_1.ConfigManager.UiViewConfig?.GetUiShowConfig(this.CurrentView.Info.Name)?.PartialBlur ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.LGUIBlurTexture.save 1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.LGUIBlurTexture.save 0")
     }

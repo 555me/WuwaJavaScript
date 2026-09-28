@@ -52,6 +52,10 @@ class FogTextureConfig
     {
         return this.submapgroupid()
     }
+    get TileLoadFilterByArea()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.tileloadfilterbyareaLength(); this.tileloadfilterbyarea, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -117,6 +121,25 @@ class FogTextureConfig
     {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetTileloadfilterbyareaAt(t)
+    {
+        return this.tileloadfilterbyarea(t)
+    }
+    tileloadfilterbyarea(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    tileloadfilterbyareaLength()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    tileloadfilterbyareaArray()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.FogTextureConfig = FogTextureConfig;

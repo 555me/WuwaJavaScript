@@ -13,8 +13,8 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
-ActivityTimePointRewardController_1 = require("../TimePointReward/ActivityTimePointRewardController");
 class MoonCelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
     constructor()
@@ -26,7 +26,7 @@ class MoonCelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.L11 = () =>
         {
             var e = this.ActivityTimePointRewardData.GetRewardDataList();
-            1 === e[0].RewardState && ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, e[0].Id)
+            1 === e[0].RewardState && ActivityControllerHolder_1.ActivityControllerHolder.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, e[0].Id)
         };
         this.srm = () =>
         {

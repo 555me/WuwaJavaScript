@@ -77,6 +77,10 @@ this.n$t?.Actor?.GetName()], ["AnimInstance", t?.GetAnimInstance()?.GetName()])
     {
         2 !== this.ywr?.GetModelLoadState() ? this.Gwr = void 0 : this.qwr.Montage_Stop(t)
     }
+    JumpToSection(t, e)
+    {
+        this.qwr?.Montage_JumpToSection(t, e)
+    }
     GetCurrentSection()
     {
         return this.qwr?.Montage_GetCurrentSection()

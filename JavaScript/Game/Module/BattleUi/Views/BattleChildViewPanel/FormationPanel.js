@@ -47,7 +47,7 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         {
             ModelManager_1.ModelManager.SceneTeamModel.IsSeamlessUpdateTeam || (this.Kze(); this.jmc(); this.Fze.length = 0)
         };
-        this.Xze = (t, e) =>
+        this.Xze = (t, e, i) =>
         {
             e = this.$ze(e);
             e && e.ActivateConcertoChangeEffect(0, 0)

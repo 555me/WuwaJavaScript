@@ -30,7 +30,7 @@ class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask
     OnEnter(t)
     {
         this.Bte = this.Node.AiComponent.AiController;
-        this.Bte && (this.JLn = this.Bte.AiPatrol; this.$ie = this.JLn.GetConfig(); this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity; this.Gce = this.Jh.GetComponent(50); this.mBe = this.Jh.GetComponent(115); this.zLn = this.Jh.GetComponent(54); this.Hte = this.Bte.CharActorComp; this.zLn) ? this.ZLn() : this.$ne()
+        this.Bte && (this.JLn = this.Bte.AiPatrol; this.$ie = this.JLn.GetConfig(); this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity; this.Gce = this.Jh.GetComponent(50); this.mBe = this.Jh.GetComponent(117); this.zLn = this.Jh.GetComponent(54); this.Hte = this.Bte.CharActorComp; this.zLn) ? this.ZLn() : this.$ne()
     }
     OnExit(t)
     {

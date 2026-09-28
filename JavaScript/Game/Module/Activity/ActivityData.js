@@ -45,7 +45,9 @@ class ActivityBaseData
         this.q4e = "";
         this.CTg = 0;
         this.LocalConfig = void 0;
-        this.Bdy = !1
+        this.SortSinkStateCached = !1;
+        this.yIS = !1;
+        this.E5y = !1
     }
     get Id()
     {
@@ -124,6 +126,10 @@ this.Id])
     {
         return !!this.LocalConfig && this.LocalConfig.SinkTabFinish && this.FinishShowState
     }
+    CacheSortSinkState()
+    {
+        this.SortSinkStateCached = this.FinishSinkState
+    }
     get RedPointShowState()
     {
         if (this.CheckIfInShowTime() && !this.IsHiddenByConfig())
@@ -142,6 +148,10 @@ this.Id])
             }
         }
         return !1
+    }
+    GetActivityOpenStatus()
+    {
+        return this.IsUnLock() ? this.GetPreGuideQuestFinishState() ? 0 : 1 : this.CanPreOpen() ? 2 : 3
     }
     get BubbleEndShowTime()
     {
@@ -368,6 +378,14 @@ this.Id])
     }
     OnActivityClose()
     {}
+    RegisterEvents()
+    {
+        this.yIS || (this.yIS = !0; this.OnAddEvents())
+    }
+    UnRegisterEvents()
+    {
+        this.yIS && (this.yIS = !1; this.OnRemoveEvents())
+    }
     Init(t)
     {
         this.FFe = t.s5n;
@@ -388,7 +406,8 @@ this.Id])
         this._8a = t.qS_;
         this.Yud = t.OS_;
         this.zud(t.OS_);
-        this.OnInit(t)
+        this.OnInit(t);
+        this.RegisterEvents()
     }
     Phrase(t)
     {
@@ -409,6 +428,7 @@ this.Id])
         var i = new StringBuilder_1.StringBuilder;
         i.Append(t.s5n), i.Append("_"), i.Append(this.WFe);
         this.q4e = i.ToString();
+        this.CheckIfInShowTime() && this.RegisterEvents();
         this.PhraseEx(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "活动数据刷新", ["Id";
 this.FFe], ["Type";
 this.R4e], ["IsUnlock";
@@ -416,14 +436,18 @@ this.P4e], ["ShowTime", [this.U4e;
 this.EndShowTimeInternal]], ["OpenTime", [this.WFe;
 this.EndOpenTimeInternal]], ["HasRedDot";
 this.RedPointShowState]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.FFe);
-        this.kdy()
+        this.I5y()
     }
-    kdy()
+    I5y()
     {
         var t = this.FinishSinkState;
-        t && !this.Bdy && ModelManager_1.ModelManager.ActivityModel?.SendActivityFinishSinkLogData(this);
-        this.Bdy = t
+        t && !this.E5y && ModelManager_1.ModelManager.ActivityModel?.SendActivityFinishSinkLogData(this);
+        this.E5y = t
     }
+    OnAddEvents()
+    {}
+    OnRemoveEvents()
+    {}
     OnInit(t)
     {}
     PhraseEx(t)

@@ -76,7 +76,7 @@ class TsTaskTeamWander extends TsTaskAbortImmediatelyBase_1.default
     ReceiveExecuteAI(t, i)
     {
         this.InitTsVariables();
-        this.CurrentMoveDirect = 4, t instanceof TsAiController_1.default && (t = t.AiController; this.TsWalkOff || t.CharActorComp.Entity.GetComponent(50)?.SetWalkOffLedgeRecord(!1), t.CharActorComp.Entity.CheckGetComponent(190).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk); this.Destination || (this.Destination = Vector_1.Vector.Create(); this.LastDestination = Vector_1.Vector.Create()); this.TmpDestinationToTarget || (this.TmpDestinationToTarget = Vector_1.Vector.Create(); this.TmpSelfToTarget = Vector_1.Vector.Create(); this.TmpVector = Vector_1.Vector.Create(); this.TmpVector2 = Vector_1.Vector.Create(); this.TmpDirection = Vector_1.Vector.Create(); this.TmpQuat = Quat_1.Quat.Create()); this.BlockDirectionsCache || (this.BlockDirectionsCache = new Set); this.NavigationInterval = NAV_INTERVAL_TIME; this.NextDetectAllyTime = 0; this.NextTriggerTime = Time_1.Time.Now; this.FirstFrame = !0)
+        this.CurrentMoveDirect = 4, t instanceof TsAiController_1.default && (t = t.AiController; this.TsWalkOff || t.CharActorComp.Entity.GetComponent(50)?.SetWalkOffLedgeRecord(!1), t.CharActorComp.Entity.CheckGetComponent(193).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk); this.Destination || (this.Destination = Vector_1.Vector.Create(); this.LastDestination = Vector_1.Vector.Create()); this.TmpDestinationToTarget || (this.TmpDestinationToTarget = Vector_1.Vector.Create(); this.TmpSelfToTarget = Vector_1.Vector.Create(); this.TmpVector = Vector_1.Vector.Create(); this.TmpVector2 = Vector_1.Vector.Create(); this.TmpDirection = Vector_1.Vector.Create(); this.TmpQuat = Quat_1.Quat.Create()); this.BlockDirectionsCache || (this.BlockDirectionsCache = new Set); this.NavigationInterval = NAV_INTERVAL_TIME; this.NextDetectAllyTime = 0; this.NextTriggerTime = Time_1.Time.Now; this.FirstFrame = !0)
     }
     ReceiveTickAI(t, i, s)
     {
@@ -166,7 +166,7 @@ t.GetClass().GetName()]);
     }
     SetInputParams(t, i, s)
     {
-        4 === this.CurrentMoveDirect ? AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner) : (this.TmpVector.DeepCopy(s), GravityUtils_1.GravityUtils.TurnVectorByDirectionInGravityForActor(t; this.TmpVector; this.CurrentMoveDirect), t.Entity.GetComponent(115)?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.TmpVector; this.TsTurnSpeed); t.SetInputDirect(t.ActorForwardProxy)) : AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(t; this.TmpVector; this.TmpQuat; this.TmpVector2; this.TsTurnSpeed, !0, i))
+        4 === this.CurrentMoveDirect ? AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner) : (this.TmpVector.DeepCopy(s), GravityUtils_1.GravityUtils.TurnVectorByDirectionInGravityForActor(t; this.TmpVector; this.CurrentMoveDirect), t.Entity.GetComponent(117)?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t; this.TmpVector; this.TsTurnSpeed); t.SetInputDirect(t.ActorForwardProxy)) : AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(t; this.TmpVector; this.TmpQuat; this.TmpVector2; this.TsTurnSpeed, !0, i))
     }
     GetMoveDirection(t, i)
     {

@@ -25,10 +25,11 @@ class MapMarkContainer
         this.rUi = new Map;
         this.Mlh = new Map;
         this.nUi = new Map;
-        this.hUi = new Map;
         this.sUi = new Set;
         this.aUi = new Set;
-        this.qDl = new Set
+        this.GTS = new Set;
+        this.OTS = new Set;
+        this.qTS = []
     }
     Tick()
     {
@@ -41,7 +42,7 @@ class MapMarkContainer
             var r = this.rUi.get(e);
             if (r)
             {
-                for (var [, a] of r) this.hUi.delete(a.MarkId), a.Destroy(t);
+                for (var [, a] of r) a.Destroy(t);
                 this.LUi(a);
                 r.clear()
             }
@@ -56,6 +57,9 @@ class MapMarkContainer
         else this.nIl(this.rUi, t);
         this.nIl(this.Mlh, t);
         this.sUi.clear();
+        this.aUi.clear();
+        this.GTS.clear();
+        this.OTS.clear();
         this.rUi.clear();
         this.Mlh.clear();
         this.nUi.clear();
@@ -92,13 +96,13 @@ class MapMarkContainer
         if (r && 0 !== r.size)
         {
             var a = r.get(t);
-            if (r.delete(t); this.hUi.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(64, "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
+            if (r.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(64, "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
         }
     }
     nIl(e, t)
     {
         for (var [, r] of e)
-            for (var [, a] of r) this.hUi.delete(a.MarkId), a.Destroy(t)
+            for (var [, a] of r) a.Destroy(t)
     }
     TUi(e)
     {
@@ -192,45 +196,31 @@ class MapMarkContainer
     UpdateNearbyMarkItem(e, t, r)
     {
         this.vlh.Flush();
-        var a;
         e = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(e);
-        i = MapUtil_1.MapUtil.GetUpdateAroundIndex(e);
-        for (const M of i)
+        e = MapUtil_1.MapUtil.GetUpdateAroundIndex(e);
+        this.GTS.clear();
+        for (const n of e)
         {
-            var s = this.nUi.get(M);
-            if (s)
-                for (const h of s) this.hUi.has(h.MarkId) || 11 === h.MarkType || this.hUi.set(h.MarkId, h)
+            var a = this.nUi.get(n);
+            if (a)
+                for (const M of a) this.GTS.add(M)
         }
-        this.GDl();
-        for ([, a] of this.hUi)
+        for (const h of MarkDefine_1.permanentUpdateTypeSet)
         {
-            t(a);
-            var n = a.GridId;
-            this.qDl.has(a.MarkId) || a.IsCanShowView && i.has(n) || (this.aUi.add(a); this.hUi.delete(a.MarkId))
+            var i = this.GetMarkItemsByType(h);
+            if (i)
+                for (var [, s] of i) this.GTS.add(s)
         }
-        for (const k of this.sUi) t(k);
-        if (0 !== this.aUi.size)
-        {
-            for (const f of this.aUi) f.IsDestroy || r(f);
-            this.aUi.clear()
-        }
-        for (const _ of i)
-        {
-            var o = this.nUi.get(_);
-            if (o)
-                for (const p of o) t(p)
-        }
-    }
-    GDl()
-    {
-        this.qDl.clear();
-        for (const r of MarkDefine_1.permanentUpdateTypeSet)
-        {
-            var e = this.GetMarkItemsByType(r);
-            if (e)
-                for (var [, t] of e) this.hUi.set(t.MarkId, t);
-            this.qDl.add(t.MarkId)
-        }
+        for (const k of this.sUi) this.GTS.add(k);
+        var o = this.qTS;
+        o.length = 0;
+        for (const f of this.OTS) this.GTS.has(f) || f.IsDestroy || o.push(f);
+        for (const _ of this.aUi) this.GTS.has(_) || this.OTS.has(_) || _.IsDestroy || o.push(_);
+        this.aUi.clear();
+        this.OTS.clear();
+        for (const l of this.GTS) this.OTS.add(l);
+        for (const c of o) r(c);
+        for (const p of this.GTS) t(p)
     }
     FindNearbyMarkItems(r, e, a)
     {
@@ -238,7 +228,7 @@ class MapMarkContainer
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r.WorldPosition, e);
         const i = [];
         s = e * e;
-        for (const n of t) this.nUi.get(n)?.forEach(e =>
+        for (const o of t) this.nUi.get(o)?.forEach(e =>
         {
             var t;
             (a?.(e) ?? !0) && (t = 9 !== r.MarkType && 22 !== r.MarkType || !MathUtils_1.MathUtils.IsNearlyZero(r.WorldPosition.Z) ? Vector_1.Vector.DistSquared(e.WorldPosition, r.WorldPosition) : Vector2D_1.Vector2D.DistSquared(Vector2D_1.Vector2D.Create(e.WorldPosition.X, e.WorldPosition.Y), Vector2D_1.Vector2D.Create(r.WorldPosition.X, r.WorldPosition.Y))) <= s && i.push([e, t])
@@ -251,7 +241,7 @@ class MapMarkContainer
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r, e);
         const i = [];
         s = e * e;
-        for (const n of t) this.nUi.get(n)?.forEach(e =>
+        for (const o of t) this.nUi.get(o)?.forEach(e =>
         {
             var t;
             (a?.(e) ?? !0) && (t = Vector_1.Vector.DistSquared(e.WorldPosition, r)) <= s && i.push([e, t])
@@ -261,39 +251,39 @@ class MapMarkContainer
     RemoveDynamicMark(e, t)
     {
         var r = this.GetMarkItem(e, t);
-        r && (this.TrackMapMark(e, r.MarkId, !1); this.hUi.has(t) && this.hUi.delete(t), void 0 !== (r = this.RemoveMarkItem(e, t))) && r.Destroy()
+        r && (this.TrackMapMark(e, r.MarkId, !1), void 0 !== (r = this.RemoveMarkItem(e, t))) && r.Destroy()
     }
     TrackMapMark(t, r, a; i = !1)
     {
         var s = ModelManager_1.ModelManager.TrackModel.GetTrackData(1, r);
-        n = this.GetMarkItem(t, r);
-        if (n || s)
+        o = this.GetMarkItem(t, r);
+        if (o || s)
         {
             let e = 0;
-            s && (e = s.TrackSource; s.IconPath = n?.IconPath ?? s.IconPath), n && (e = n.TrackSource);
+            s && (e = s.TrackSource; s.IconPath = o?.IconPath ?? s.IconPath), o && (e = o.TrackSource);
             s = ModelManager_1.ModelManager.TrackModel.IsTracking(e, r);
             if (i || s !== a)
                 if (a)
                 {
-                    if (n)
+                    if (o)
                     {
-                        let e = n.MarkItemEntity.GetComponent(15)?.Config;
-                        40 === n.MarkType && (i = n; e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i.ConfigId)), TrackController_1.TrackController.StartTrack(
+                        let e = o.MarkItemEntity.GetComponent(15)?.Config;
+                        40 === o.MarkType && (i = o; e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i.ConfigId)), TrackController_1.TrackController.StartTrack(
                         {
-                            TrackSource: n.TrackSource,
+                            TrackSource: o.TrackSource,
                             Id: r,
                             MarkType: t,
-                            IconPath: n.IconPath,
-                            TrackTarget: n.TrackTarget,
-                            TrackInstanceId: n.RelativeInstanceDungeonId,
+                            IconPath: o.IconPath,
+                            TrackTarget: o.TrackTarget,
+                            TrackInstanceId: o.RelativeInstanceDungeonId,
                             TrackHudEnable: 1 === e?.TrackHudEnable,
                             TrackAutoCancelDistance: e?.TrackAutoCancelDistance
                         });
-                        this.sUi.add(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n)
+                        this.sUi.add(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, o)
                     }
                 }
-            else TrackController_1.TrackController.EndTrack(e, r), n && (this.aUi.add(n); this.sUi.delete(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n));
-            else n && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n)
+            else TrackController_1.TrackController.EndTrack(e, r), o && (this.aUi.add(o); this.sUi.delete(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, o));
+            else o && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, o)
         }
     }
     TrackMark(e)
@@ -346,10 +336,6 @@ class MapMarkContainer
         e = e?.GetDefaultMark(t) ?? 0;
         t = this.GetMarkItem(12, e);
         return t && t.IsBtTypeQuest() && r.push(t), r
-    }
-    RemoveNeedUpdateMark(e)
-    {
-        this.hUi.has(e) && this.hUi.delete(e)
     }
     AddCreateMarkTask(e, t, r, a)
     {

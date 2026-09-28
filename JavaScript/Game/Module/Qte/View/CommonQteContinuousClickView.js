@@ -38,7 +38,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
         this._S1 = 0;
         this.cS1 = 0;
         this.uS1 = -1;
-        this.U70 = !1;
+        this.Q70 = !1;
         this.mS1 = "";
         this.Ha0 = !1;
         this.$xt = t =>
@@ -98,7 +98,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
         this.hS1 = !1;
         this.lS1 = !0;
         this.Ha0 = !1;
-        t && (this.Ha0 = 2 === t.ViewType; this.U70 = t.IsShowTip; this.mS1 = t.UIConfig.TextId, 0 < t.PerformInterpSpeedForEnergyPercent ? this.uS1 = t.PerformInterpSpeedForEnergyPercent / 100 / TimeUtil_1.TimeUtil.InverseMillisecond : this.uS1 = -1, t.HideProgressBar) && this.GetItem(6).SetUIActive(!1)
+        t && (this.Ha0 = 2 === t.ViewType; this.Q70 = t.IsShowTip; this.mS1 = t.UIConfig.TextId, 0 < t.PerformInterpSpeedForEnergyPercent ? this.uS1 = t.PerformInterpSpeedForEnergyPercent / 100 / TimeUtil_1.TimeUtil.InverseMillisecond : this.uS1 = -1, t.HideProgressBar) && this.GetItem(6).SetUIActive(!1)
     }
     OnRefreshIcon(t)
     {
@@ -133,7 +133,7 @@ this.CommonQteContext?.QteId]), TimerSystem_1.TimerSystem.Next(() =>
     }
     OnInputPress()
     {
-        this.U70 && this.wOi?.SetUIActive(!1);
+        this.Q70 && this.wOi?.SetUIActive(!1);
         this.CommonQteContext?.IsResponsible() && (this.lS1 && (this._S1 = this.cS1; this.CS1("Charge"; this._S1)); this.SPe?.PlayLevelSequenceByName("Press"); this.CommonQteContext.Response())
     }
     OnHandleQteEnd()

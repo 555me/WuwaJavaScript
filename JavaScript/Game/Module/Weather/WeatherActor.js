@@ -70,6 +70,10 @@ class WeatherActor
             this.xko = void 0
         }
     }
+    get IsWeatherForbidden()
+    {
+        return this.V5l
+    }
     Hko()
     {
         this.xko?.IsValid() || (this.xko = ActorSystem_1.ActorSystem.Get(UE.BP_Weather_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0); this.xko.OnDestroyed.Add(this.v9e); this.F5l.Component = this.xko.KuroPostProcess_1; this.F5l.Component.BlendWeight = this.F5l.BlendWeightNonScale = 1; this.N5l.Component = this.xko.KuroPostProcess_2; this.N5l.Component.BlendWeight = this.N5l.BlendWeightNonScale = 0)

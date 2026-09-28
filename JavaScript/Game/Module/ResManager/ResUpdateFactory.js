@@ -36,13 +36,13 @@ class ResourceDiffUpdaterFactory
             }
         }), e
     }
-    static async CreateVideoUpdater(e, a, r, t)
+    static async CreateVideoUpdater(e, a, r, t; o = !1)
     {
         VideoResUpdate_1.VideoResUpdate.ManifestInited || await VideoResUpdate_1.VideoResUpdate.AnalyzeVideoManifests();
-        var o = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.FilterVideoByFinishedQuest(this.NXf(t), ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context.finishedQuests);
-        e = new VideoResourceDiffUpdater_1.VideoResourceDiffUpdater(e, a, r);
-        return e.SetDownloadVideos(t, o), await e.Init(), e
+        var i = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+        o = o ? t : ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.FilterVideoByFinishedQuest(this.NXf(t), ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context.finishedQuests);
+        t = new VideoResourceDiffUpdater_1.VideoResourceDiffUpdater(e, a, r);
+        return t.SetDownloadVideos(o, i), await t.Init(), t
     }
     static async CreateCompositeUpdater(e, a, r, t, o)
     {

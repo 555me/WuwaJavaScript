@@ -25,7 +25,7 @@ class SheriffMainDialogPanel extends UiPanelBase_1.UiPanelBase
             this.CurTalkIndex++;
             this._R0()
         };
-        this.HX0 = e =>
+        this.fY0 = e =>
         {
             "Close" === e && (this.SetUiActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "SheriffMainViewDialogClose"))
         }
@@ -39,7 +39,7 @@ this.tR0]]
     OnStart()
     {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.LevelSequencePlayer.BindSequenceCloseEvent(this.HX0);
+        this.LevelSequencePlayer.BindSequenceCloseEvent(this.fY0);
         this.GetItem(2)?.SetUIActive(!1);
         this.GetButton(6)?.RootUIComp.SetUIActive(!1);
         this.GetButton(7)?.RootUIComp.SetUIActive(!1);

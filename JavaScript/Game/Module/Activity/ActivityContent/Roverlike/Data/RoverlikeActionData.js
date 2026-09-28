@@ -12,34 +12,34 @@ class RoverlikeActionData
 {
     constructor()
     {
-        this.scv = [];
-        this.acv = new Map;
-        this.hcv = []
+        this.iCv = [];
+        this.rCv = new Map;
+        this.oCv = []
     }
     SetChooseData(e)
     {
         const o = e.RHn;
-        var t = this.acv.get(o);
+        var t = this.rCv.get(o);
         e = new RoverlikeChooseData_1.RoverlikeChooseData(e);
-        t ? (e.SubViewIncId = t.SubViewIncId, -1 !== (t = this.scv.findIndex(e => e.BindId === o)) && (this.scv[t] = e); this.acv.set(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 更新ChooseData", ["BindId", o]), ControllerHolder_1.ControllerHolder.RoverlikeController.UpdateActionSubView(e.SubViewIncId)) : (this.scv.push(e); this.acv.set(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 新增ChooseData", ["Index";
-this.scv.length - 1], ["BindId", o]); t = RoverlikeActionSubViewFactory_1.RoverlikeActionSubViewFactory.ServerTypeToSubViewType(e.Type); t = ControllerHolder_1.ControllerHolder.RoverlikeController.OpenActionSubView(t, e.BindId); e.SubViewIncId = t)
+        t ? (e.SubViewIncId = t.SubViewIncId, -1 !== (t = this.iCv.findIndex(e => e.BindId === o)) && (this.iCv[t] = e); this.rCv.set(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 更新ChooseData", ["BindId", o]), ControllerHolder_1.ControllerHolder.RoverlikeController.UpdateActionSubView(e.SubViewIncId)) : (this.iCv.push(e); this.rCv.set(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 新增ChooseData", ["Index";
+this.iCv.length - 1], ["BindId", o]); t = RoverlikeActionSubViewFactory_1.RoverlikeActionSubViewFactory.ServerTypeToSubViewType(e.Type); t = ControllerHolder_1.ControllerHolder.RoverlikeController.OpenActionSubView(t, e.BindId); e.SubViewIncId = t)
     }
     RemoveChooseData(o)
     {
-        var e = this.acv.get(o);
-        e && (e.IsSelect = !0, 0 < e.SubViewIncId && ControllerHolder_1.ControllerHolder.RoverlikeController.FinishActionSubView(e.SubViewIncId), -1 !== (e = this.scv.findIndex(e => e.BindId === o)) && this.scv.splice(e, 1); this.acv.delete(o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 删除ChooseData", ["Index", e], ["BindId", o])
+        var e = this.rCv.get(o);
+        e && (e.IsSelect = !0, 0 < e.SubViewIncId && ControllerHolder_1.ControllerHolder.RoverlikeController.FinishActionSubView(e.SubViewIncId), -1 !== (e = this.iCv.findIndex(e => e.BindId === o)) && this.iCv.splice(e, 1); this.rCv.delete(o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Roverlike", 38, "[俯视角肉鸽] 删除ChooseData", ["Index", e], ["BindId", o])
     }
     GetChooseDataByBindId(e)
     {
-        return this.acv.get(e)
+        return this.rCv.get(e)
     }
     GetAllChooseData()
     {
-        return Array.from(this.scv)
+        return Array.from(this.iCv)
     }
     GetCurrentChooseData()
     {
-        if (0 !== this.scv.length) return this.scv[this.scv.length - 1]
+        if (0 !== this.iCv.length) return this.iCv[this.iCv.length - 1]
     }
     IsCurrentChooseData(e)
     {
@@ -48,21 +48,21 @@ this.scv.length - 1], ["BindId", o]); t = RoverlikeActionSubViewFactory_1.Roverl
     }
     Clear()
     {
-        this.scv.length = 0;
-        this.acv.clear();
-        this.hcv.length = 0
+        this.iCv.length = 0;
+        this.rCv.clear();
+        this.oCv.length = 0
     }
     PushObtainParam(e)
     {
-        this.hcv.push(e)
+        this.oCv.push(e)
     }
     PopObtainParam()
     {
-        return this.hcv.shift()
+        return this.oCv.shift()
     }
     HasObtainParam()
     {
-        return 0 < this.hcv.length
+        return 0 < this.oCv.length
     }
 }
 exports.RoverlikeActionData = RoverlikeActionData;

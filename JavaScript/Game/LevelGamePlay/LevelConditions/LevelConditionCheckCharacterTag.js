@@ -12,14 +12,14 @@ class LevelConditionCheckCharacterTag extends LevelGeneralBase_1.LevelConditionB
     Check(e, a)
     {
         var r;
-        return !!(e.LimitParams && (e = e.LimitParams.get("Tag")) && (r = (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && r.Entity.GetComponent(222))) && r.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+        return !!(e.LimitParams && (e = e.LimitParams.get("Tag")) && (r = (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && r.Entity.GetComponent(225))) && r.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
     }
     CheckNew(e, a)
     {
         if (!e) return !1;
         let r = !1;
         var l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return l && (l = l.Entity.GetComponent(222)) && (r = l.HasTag(e.TagId)), e.IsContain ? r : !r
+        return l && (l = l.Entity.GetComponent(225)) && (r = l.HasTag(e.TagId)), e.IsContain ? r : !r
     }
 }
 exports.LevelConditionCheckCharacterTag = LevelConditionCheckCharacterTag;

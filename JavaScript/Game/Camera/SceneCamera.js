@@ -47,7 +47,7 @@ class SceneCamera extends Entity_1.Entity
     {
         return this.ele = this.GetComponent(7);
         this.yme = this.GetComponent(8);
-        this.yB1 = this.GetComponent(371), !0
+        this.yB1 = this.GetComponent(375), !0
     }
     OnClear()
     {

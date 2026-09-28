@@ -98,6 +98,23 @@ this.r3d]]
         var r = ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.GetDefaultLocatingNode();
         r && ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.ShouldLocateToDefaultNode && ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.LocateNode(r, e)
     }
+    GetGuideUiItemAndUiItemForShowEx(e)
+    {
+        if (!(e.length < 2 || "Chapter" !== e[0]) && this.JMd)
+        {
+            var r = Number(e[1]);
+            e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(r);
+            if (e)
+            {
+                ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.SetShouldLocateToDefaultNode(!1), ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.LocateNode(e, !1);
+                for (const t of this.JMd.GetScrollItemList())
+                {
+                    var i = t.GetChapterToggleUiItem(r);
+                    if (i) return [i, i]
+                }
+            }
+        }
+    }
 }
 exports.QuestTreeMainView = QuestTreeMainView;
 //# sourceMappingURL=QuestTreeMainView.js.map

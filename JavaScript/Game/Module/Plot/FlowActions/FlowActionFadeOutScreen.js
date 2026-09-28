@@ -22,7 +22,7 @@ class FlowActionFadeOutScreen extends FlowActionBase_1.FlowActionBase
     }
     OnExecute()
     {
-        ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1);
+        ControllerHolder_1.ControllerHolder.FadeBackgroundController.CloseFadeBackground(), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0);
         var e = this.ActionInfo.Params;
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1;
         ModelManager_1.ModelManager.PlotModel.LastPlotAspect = PlotModel_1.INVALID_NUM;
@@ -30,6 +30,7 @@ class FlowActionFadeOutScreen extends FlowActionBase_1.FlowActionBase
     }
     OnBackgroundExecute()
     {
+        ControllerHolder_1.ControllerHolder.FadeBackgroundController.CloseFadeBackground();
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1;
         this.FinishExecute(!0)
     }

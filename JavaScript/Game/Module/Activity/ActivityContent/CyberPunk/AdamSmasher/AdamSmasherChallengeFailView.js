@@ -30,7 +30,7 @@ class AdamSmasherChallengeFailView extends UiViewBase_1.UiViewBase
             AdamSmasherController_1.AdamSmasherController.ReChallenge(this.xOe);
             this.CloseMe()
         };
-        this.xK0 = () =>
+        this.oQ0 = () =>
         {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon();
             this.CloseMe()
@@ -45,7 +45,7 @@ class AdamSmasherChallengeFailView extends UiViewBase_1.UiViewBase
         var e = this.OpenParam;
         e = (this.xOe = e?.StageId ?? 0, e?.IsActivityEnded ?? !1);
         t = (this.Izp = new ButtonItem_1.ButtonItem, [this.Izp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
-        e ? this.GetItem(3)?.SetUIActive(!1) : (this.bHl = new ButtonItem_1.ButtonItem, t.push(this.bHl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()))), await Promise.all(t), e ? (this.Izp.SetFunction(this.xK0); this.Izp.SetLocalTextNew("Text_GymReturnToWorld_Text")) : (this.Izp.SetFunction(this.Tzp); this.bHl.SetFunction(this.AHl); this.Izp.SetLocalTextNew("ConfirmBox_505_ButtonText_0"); this.bHl.SetLocalTextNew("Text_GymReChallenge_Text")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_GymFail_Text")
+        e ? this.GetItem(3)?.SetUIActive(!1) : (this.bHl = new ButtonItem_1.ButtonItem, t.push(this.bHl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()))), await Promise.all(t), e ? (this.Izp.SetFunction(this.oQ0); this.Izp.SetLocalTextNew("Text_GymReturnToWorld_Text")) : (this.Izp.SetFunction(this.Tzp); this.bHl.SetFunction(this.AHl); this.Izp.SetLocalTextNew("ConfirmBox_505_ButtonText_0"); this.bHl.SetLocalTextNew("Text_GymReChallenge_Text")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_GymFail_Text")
     }
     OnStart()
     {

@@ -60,6 +60,7 @@ CharacterNameDefines.ABP_CALBRENA_SPECIAL = new UE.FName("ABP_Calbrena_Special_C
 CharacterNameDefines.ABP_MONSTERCOMMON = new UE.FName("ABP_MonsterCommon_C");
 CharacterNameDefines.ABP_BASEANIMAL = new UE.FName("ABP_BaseAnimal_C");
 CharacterNameDefines.ABP_BASERUNANIMAL = new UE.FName("ABP_BaseRunAnimal_C");
+CharacterNameDefines.ABP_TEAM_ROLE_BASE = new UE.FName("ABP_TeamRole_Base_C");
 CharacterNameDefines.BP_COMMONPET = new UE.FName("BP_CommonPet_C");
 CharacterNameDefines.BP_BASEANIMAL = new UE.FName("BP_BaseAnimal_C");
 CharacterNameDefines.BP_BASEITEM = new UE.FName("BP_BaseItem_C");

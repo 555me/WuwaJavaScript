@@ -82,7 +82,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         this.x2d = Vector_1.Vector.Create();
         this.rRe = void 0;
         this.B2d = 0;
-        this.Wsv = 0;
+        this.Ylv = 0;
         this.mWi = void 0;
         this.k2d = !1;
         this.kKd = 0;
@@ -126,9 +126,9 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
     OnStart()
     {
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.oRe = this.Entity.CheckGetComponent(192);
-        this.Lie = this.Entity.CheckGetComponent(222);
-        this.Gce = this.Entity.CheckGetComponent(193);
+        this.oRe = this.Entity.CheckGetComponent(195);
+        this.Lie = this.Entity.CheckGetComponent(225);
+        this.Gce = this.Entity.CheckGetComponent(196);
         this.RWr = this.Entity.GetComponent(38);
         this.rRe = this.oRe?.MainAnimInstance, !0
     }
@@ -147,7 +147,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         this.G2d(t);
         this.F2d();
         this.B2d = 0;
-        this.Wsv = FALLBACK_SPEED;
+        this.Ylv = FALLBACK_SPEED;
         this.Hte?.Actor.KuroSetMovementMode(
         {
             Mode: 6,
@@ -171,10 +171,10 @@ this.Hte.ActorLocationProxy])) : this.ExitSplineClimb("无法投影")
     {
         this.kre();
         this.RWr && (this.RWr.Enable(this.kKd, "样条跑墙结束"); this.kKd = 0);
-        var s = this.Entity.GetComponent(190).PositionState;
+        var s = this.Entity.GetComponent(193).PositionState;
         e = !e || this.nz1() || !this.RWr;
-        i = (i && e && (s === CharacterUnifiedStateTypes_1.ECharPositionState.Air || s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) && this.OV0(), i && s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb);
-        i && this.FV0(e || !this.RWr);
+        i = (i && e && (s === CharacterUnifiedStateTypes_1.ECharPositionState.Air || s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) && this.NV0(), i && s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb);
+        i && this.VV0(e || !this.RWr);
         for (const h of this.OPt.Tags) this.Lie?.RemoveTag(h);
         this.k2d = !1;
         this.mZd = !1;
@@ -184,7 +184,7 @@ this.U2d?.DistanceInSource], ["WallSplineLength";
 this.U2d?.WallSpline?.GetSplineLength()], ["DistanceOnWall";
 this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimbComp", !!this.RWr])
     }
-    FV0(t)
+    VV0(t)
     {
         t ? this.Hte?.Actor.KuroSetMovementMode(
         {
@@ -197,16 +197,16 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimb
             Context: "[CharacterSplineClimbComponent.ExitSplineClimb]"
         }); this.RWr?.KickWallExit())
     }
-    OV0()
+    NV0()
     {
         0 < GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy) && (this.cz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz); this.Gce.SetForceSpeed(this.cz));
         var t = this.cz;
         i = (t.DeepCopy(this.O2d); this.U2d?.WallSpline);
         i = (i && (e = i.GetSplineLength(); i.GetDirectionAtDistanceAlongSpline(e - 1, 1, t)), Vector_1.Vector.DotProduct(t; this.Gce.GravityUp));
         e = this.fz;
-        this.Gce.GravityUp.Multiply(i, e), t.SubtractionEqual(e), t.IsNearlyZero() || (MathUtils_1.MathUtils.LookRotationUpFirst(t; this.Gce.GravityUp; this.e7o), (i = this.Hte.ActorTransform).SetRotation(this.e7o.ToUeQuat()); this.RWr ? this.RWr.SetCharacterTransformAndBuffer(i, 300) : this.NV0(i, 300))
+        this.Gce.GravityUp.Multiply(i, e), t.SubtractionEqual(e), t.IsNearlyZero() || (MathUtils_1.MathUtils.LookRotationUpFirst(t; this.Gce.GravityUp; this.e7o), (i = this.Hte.ActorTransform).SetRotation(this.e7o.ToUeQuat()); this.RWr ? this.RWr.SetCharacterTransformAndBuffer(i, 300) : this.HV0(i, 300))
     }
-    NV0(t, i; e = !0)
+    HV0(t, i; e = !0)
     {
         this.oRe?.Valid ? this.oRe.SetTransformWithModelBuffer(t, i, void 0, e) : this.Hte.SetActorTransform(t, "[SplineClimb] SetCharacterTransformWithBuffer", e)
     }
@@ -236,7 +236,7 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimb
     {
         var i, e, s;
         h = this.U2d;
-        this.k2d && h && h.SourceSpline && (i = h.WallSpline.GetSplineLength(), h.DistanceInWallSpline >= i - .1 ? this.ExitSplineClimb("样条结束") : (h.WallSpline.GetTransformAtDistanceAlongSpline(h.DistanceInWallSpline, 1; this.ZQl); s = this.Gce.CharacterMovement.AnimRootMotionVelocity.Size(); s = !!this.rRe?.HasKuroRootMotionAnim() ? s : FALLBACK_SPEED; e = 0 < t ? 1 - Math.exp(-t / SPEED_SMOOTH_TAU) : 1; this.Wsv += (s - this.Wsv) * e; s = this.Wsv; h.DistanceInWallSpline = Math.min(h.DistanceInWallSpline + s * t, i - .1); this.Due.DeepCopy(this.ZQl.GetLocation()); this.Due.Subtraction(this.Hte.ActorLocationProxy; this.O2d); this.Hte.AddActorWorldOffset(this.O2d.ToUeVector(), "[CharacterSplineClimbComponent] 沿样条跑墙", !0); this.V2d(this.ZQl; this.Ele); this.Gce.SmoothCharacterRotation(this.Ele, 800, t, !1, "[SplineClimb] 沿样条跑墙"); this.j2d(this.ZQl, t); this.oRe?.ConsumeRootMotion(); this.RWr?.SetLastSafeLocation(this.Hte.ActorLocationProxy)))
+        this.k2d && h && h.SourceSpline && (i = h.WallSpline.GetSplineLength(), h.DistanceInWallSpline >= i - .1 ? this.ExitSplineClimb("样条结束") : (h.WallSpline.GetTransformAtDistanceAlongSpline(h.DistanceInWallSpline, 1; this.ZQl); s = this.Gce.CharacterMovement.AnimRootMotionVelocity.Size(); s = !!this.rRe?.HasKuroRootMotionAnim() ? s : FALLBACK_SPEED; e = 0 < t ? 1 - Math.exp(-t / SPEED_SMOOTH_TAU) : 1; this.Ylv += (s - this.Ylv) * e; s = this.Ylv; h.DistanceInWallSpline = Math.min(h.DistanceInWallSpline + s * t, i - .1); this.Due.DeepCopy(this.ZQl.GetLocation()); this.Due.Subtraction(this.Hte.ActorLocationProxy; this.O2d); this.Hte.AddActorWorldOffset(this.O2d.ToUeVector(), "[CharacterSplineClimbComponent] 沿样条跑墙", !0); this.V2d(this.ZQl; this.Ele); this.Gce.SmoothCharacterRotation(this.Ele, 800, t, !1, "[SplineClimb] 沿样条跑墙"); this.j2d(this.ZQl, t); this.oRe?.ConsumeRootMotion(); this.RWr?.SetLastSafeLocation(this.Hte.ActorLocationProxy)))
     }
     V2d(t, i)
     {
@@ -324,6 +324,6 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimb
     }
 };
 CharacterSplineClimbComponent.k2u = void 0;
-CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], CharacterSplineClimbComponent);
+CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(342)], CharacterSplineClimbComponent);
 exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

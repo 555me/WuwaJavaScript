@@ -65,7 +65,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     iKa(t)
     {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.n$t = this.sDe.Entity?.GetComponent(1); this.BPl = this.sDe.Entity?.GetComponent(240); this.c$e(); this.HGa()) : (this.sDe = void 0; this.n$t = void 0; this.BPl = void 0))
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.n$t = this.sDe.Entity?.GetComponent(1); this.BPl = this.sDe.Entity?.GetComponent(243); this.c$e(); this.HGa()) : (this.sDe = void 0; this.n$t = void 0; this.BPl = void 0))
     }
     HGa()
     {}
@@ -98,7 +98,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     Soi()
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.FormationData.GetSightResId();
-        switch (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 97, "[FollowShootAutoAimHandle]创建AimUnit使用配置的ResId", ["", t]); this.doh)
+        switch (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 98, "[FollowShootAutoAimHandle]创建AimUnit使用配置的ResId", ["", t]); this.doh)
         {
             case 3:
                 this.noi = this.NewHudUnitWithReturn(FollowShootAutoAimUnit_1.FollowShootAutoAimUnit, t || "UiView_SightB", !0, () =>
@@ -191,11 +191,11 @@ this.doh])
                 var c = k.GetBulletInfo().BulletRowName;
                 if (i.CustomBulletTargetRowNameSet.Contains(c))
                 {
-                    c = k.CheckGetComponent(184);
+                    c = k.CheckGetComponent(187);
                     if (c)
                     {
                         const e = d.op_Subtraction(c.ActorLocation).Size();
-                        e < t && (t = e; U = k.CheckGetComponent(184)?.Owner)
+                        e < t && (t = e; U = k.CheckGetComponent(187)?.Owner)
                     }
                 }
             }
@@ -215,7 +215,7 @@ this.doh])
                     case Protocol_1.Aki.Protocol.kks.Proto_Npc:
                         continue;
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
-                        if (void 0 === O.Entity.GetComponent(169) || 7 !== f.GetBaseInfo().Camp) continue;
+                        if (void 0 === O.Entity.GetComponent(172) || 7 !== f.GetBaseInfo().Camp) continue;
                         t = h;
                         break;
                     case Protocol_1.Aki.Protocol.kks.Proto_Animal:

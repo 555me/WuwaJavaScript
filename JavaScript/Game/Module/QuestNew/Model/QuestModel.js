@@ -44,10 +44,11 @@ class QuestNewModel extends ModelBase_1.ModelBase
         this.TH1 = void 0;
         this.ono = void 0;
         this.rno = void 0;
-        this.Jnv = new IQuestTrackSlot_1.DefaultQuestTrackSlot;
-        this.Znv = void 0;
-        this.esv = void 0;
+        this.alv = new IQuestTrackSlot_1.DefaultQuestTrackSlot;
+        this.hlv = void 0;
+        this.llv = void 0;
         this.CurShowUpdateTipsQuest = void 0;
+        this.zMM = void 0;
         this.bH1 = 0;
         this.ano = void 0;
         this.ActivityIdsByQuestId = void 0;
@@ -102,8 +103,9 @@ class QuestNewModel extends ModelBase_1.ModelBase
             this.eno.clear();
             this.eno = void 0
         }
-        return this.Jnv.SetTrack(void 0);
-        this.Znv = void 0;
+        return this.alv.SetTrack(void 0);
+        this.hlv = void 0;
+        this.zMM = void 0;
         this.ono?.clear();
         this.ono = void 0;
         this.rno?.clear();
@@ -151,6 +153,10 @@ class QuestNewModel extends ModelBase_1.ModelBase
     {
         this.ino.set(e, !0);
         1 === this.GetQuestConfig(e)?.Type && this.FinishedMainQuests.push(e)
+    }
+    RemoveFinishedQuest(e)
+    {
+        this.ino.delete(e)
     }
     GetCanAcceptQuest()
     {
@@ -200,25 +206,26 @@ class QuestNewModel extends ModelBase_1.ModelBase
     }
     GetCurTrackedQuest()
     {
-        return this.tsv().GetTrack()
+        return this._lv().GetTrack()
     }
     AttachTrackSlot(e)
     {
-        this.Znv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 28, "[追踪槽] 重复 Attach，已忽略") : (this.Znv = e, (e = this.Jnv.GetTrack()) && (this.esv = e).SetTrack(!1, 0))
+        this.hlv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 28, "[追踪槽] 重复 Attach，已忽略") : (this.hlv = e; this.zMM = this.CurShowUpdateTipsQuest; this.CurShowUpdateTipsQuest = void 0, (e = this.alv.GetTrack()) && (this.llv = e).SetTrack(!1, 0))
     }
     DetachTrackSlot()
     {
         var e;
-        this.Znv = void 0;
-        this.esv && (e = this.esv; this.esv = void 0, e.IsProgressing) && this.Jnv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
+        (this.hlv = void 0) === this.CurShowUpdateTipsQuest && void 0 !== this.zMM && (this.CurShowUpdateTipsQuest = this.zMM);
+        this.zMM = void 0;
+        this.llv && (e = this.llv; this.llv = void 0, e.IsProgressing) && this.alv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
     }
-    tsv()
+    _lv()
     {
-        return this.Znv ?? this.Jnv
+        return this.hlv ?? this.alv
     }
     SetQuestTrackState(e, t; i = 0)
     {
-        var r = this.tsv();
+        var r = this._lv();
         if (t)
         {
             t = this.GetQuest(e);

@@ -68,8 +68,9 @@ class TsAnimNotifyStateJumpLandDetect extends TsAnimNotifyStateBase_1.default
         var s = i.GetEntityIdNoBlueprint();
         let a = this.ParamsMap.get(s);
         a || (a = new JumpLandDetectParams; this.ParamsMap.set(s, a));
-        var s = a.Entity?.GetComponent(193);
-        o = (this.EnableGoThrough && s?.IsKuroPlanarPhysWalkingEnable ? (s.CharacterMovement.GoThroughLower = !0; s.CharacterMovement.GoThroughPriority = 0; a.SetGoThrough = !0) : a.SetGoThrough = !1; a.Entity = i.GetEntityNoBlueprint(), Vector_1.Vector.Create());
+        a.Entity = i.GetEntityNoBlueprint();
+        var s = a.Entity?.GetComponent(196);
+        o = (this.EnableGoThrough && s?.IsKuroPlanarPhysWalkingEnable ? (s.CharacterMovement.GoThroughLower = !0; s.CharacterMovement.GoThroughPriority = 0; a.SetGoThrough = !0) : a.SetGoThrough = !1, Vector_1.Vector.Create());
         h = Vector_1.Vector.Create();
         n = Vector_1.Vector.Create();
         s = Vector_1.Vector.Create();
@@ -94,16 +95,22 @@ this.TmpRotator]); a.TotalTime = r, !0) : (Log_1.Log.CheckDebug() && Log_1.Log.D
     }
     K2_NotifyEnd(t, e)
     {
-        var r, i;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (r = t.GetEntityIdNoBlueprint(), !!(r = this.ParamsMap.get(r))) && ((i = r.Entity.GetComponent(190)) ? (r.SetGoThrough && (t.CharacterMovement.GoThroughLower = !1, r.Entity?.GetComponent(50)?.ResetHitPriorityAndGoThrough()), r.NowTime <= r.TotalTime && i.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air && 0 < r.TotalTime && (i = (r.TotalTime - r.NowTime) / r.TotalTime; this.Move(e, r, i)); this.CurrentTimeLength >= r.TotalTime - MathUtils_1.MathUtils.KindaSmallNumber && this.EndPointHeight <= 0 && this.TrySetMovementMode(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "JumpLandDetect No Unified", ["Actor";
-t.GetName()]), !1))
+        if (!(t instanceof TsBaseCharacter_1.default)) return !1;
+        var r = t.GetEntityIdNoBlueprint();
+        i = this.ParamsMap.get(r);
+        if (!i) return !1;
+        this.ParamsMap.delete(r);
+        i.SetGoThrough && (t.CharacterMovement.GoThroughLower = !1, i.Entity?.GetComponent(50)?.ResetHitPriorityAndGoThrough());
+        var r = i.Entity.GetComponent(193);
+        return r ? (i.NowTime <= i.TotalTime && r.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air && 0 < i.TotalTime && (r = (i.TotalTime - i.NowTime) / i.TotalTime; this.Move(e, i, r)); this.CurrentTimeLength >= i.TotalTime - MathUtils_1.MathUtils.KindaSmallNumber && this.EndPointHeight <= 0 && this.TrySetMovementMode(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "JumpLandDetect No Unified", ["Actor";
+t.GetName()]), !1)
     }
     K2_NotifyTick(t, e, r)
     {
         var i;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t = t.GetEntityIdNoBlueprint(), !!(t = this.ParamsMap.get(t))) && (t.Entity.GetComponent(190).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? t.TotalTime -= r : t.NowTime <= t.TotalTime && 0 < t.TotalTime && (i = Math.min(t.TotalTime - t.NowTime, r) / t.TotalTime; this.Move(e, t, i), t.NowTime += r), !0)
+        return t instanceof TsBaseCharacter_1.default && (t = t.GetEntityIdNoBlueprint(), !!(t = this.ParamsMap.get(t))) && (t.Entity.GetComponent(193).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? t.TotalTime -= r : t.NowTime <= t.TotalTime && 0 < t.TotalTime && (i = Math.min(t.TotalTime - t.NowTime, r) / t.TotalTime; this.Move(e, t, i), t.NowTime += r), !0)
     }
     Move(t, e, r)
     {
@@ -123,7 +130,7 @@ t.GetName()]), !1))
     }
     TrySetMovementMode(t)
     {
-        ((t.CharacterActorComponent?.Entity)?.GetComponent(247))?.IsOnVehicle || t.KuroSetMovementMode(
+        ((t.CharacterActorComponent?.Entity)?.GetComponent(250))?.IsOnVehicle || t.KuroSetMovementMode(
         {
             Mode: 1,
             CustomMode: 0,

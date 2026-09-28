@@ -14,7 +14,7 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 FilterSortEntrance_1 = require("../../Common/FilterSort/FilterSortEntrance");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 RoleUtils_1 = require("../../RoleUi/RoleUtils");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
@@ -42,7 +42,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase
             var i;
             r = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             o = new Array;
-            for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) !r.has(e) || (i = r.get(e)).IsTrialRole() || o.push(i);
+            for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++) !r.has(e) || (i = r.get(e)).IsTrialRole() || o.push(i);
             for (const a of e) o.includes(a) || o.push(a);
             this.Esi(o)
         };
@@ -67,7 +67,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase
             {
                 const i = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq);
                 var t;
-                e.length < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(452)).FunctionMap.set(2, () =>
+                e.length < FormationDefine_1.FORMATION_MAX_SLOT_COUNT ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(452)).FunctionMap.set(2, () =>
                 {
                     ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestChallenge(i.InstId; this.ThC, e)
                 }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestChallenge(i.InstId; this.ThC, e)
@@ -88,7 +88,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase
         };
         this.nJf = (e, t) =>
         {
-            return 0 !== t || (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.size >= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), !1) : !RoleUtils_1.RoleUtils.HasSameRole(e, [...ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet]) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamSameRole"), !1))
+            return 0 !== t || (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.size >= FormationDefine_1.FORMATION_MAX_SLOT_COUNT ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), !1) : !RoleUtils_1.RoleUtils.HasSameRole(e, [...ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet]) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamSameRole"), !1))
         };
         this.b5t = (t, e) =>
         {
@@ -96,7 +96,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase
             if (1 === e)
             {
                 i.SelectedRoleSet.add(t);
-                for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+                for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
                     if (!i.RoleIndexMap.has(e))
                     {
                         var r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
@@ -216,13 +216,13 @@ this.AYm]]
     {
         var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq).InstId;
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
-        return (e = e && ConfigManager_1.ConfigManager.EditBattleTeamConfig?.GetFightFormationConfig(e.FightFormationId)) ? e.TrialRole : []
+        return (e = e && ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e.FightFormationId)) ? e.TrialRole : []
     }
     bhC()
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel;
         i = [];
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var r = t.RoleIndexMap.get(e);
             r = {
@@ -236,7 +236,7 @@ this.AYm]]
     rCp()
     {
         var t = [];
-        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        for (let e = 1; e <= FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++)
         {
             var i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.get(e);
             i && t.push(i.GetDataId())

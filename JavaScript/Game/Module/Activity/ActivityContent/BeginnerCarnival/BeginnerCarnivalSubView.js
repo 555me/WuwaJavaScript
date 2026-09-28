@@ -12,6 +12,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
 ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA");
@@ -30,8 +31,11 @@ class BeginnerCarnivalSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.UNe = void 0;
         this.qy1 = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BeginnerCarnivalMainView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BeginnerCarnivalMainView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         };
         this.S$1 = () =>
         {
@@ -105,9 +109,9 @@ this.zDo]]
             r = (this.GetText(9).SetText(`<color=#f5cf47>${e.GetCurrentItemCount()}</color>/` + t?.AllCount); this.GetItem(14).SetUIActive(e.GetRoleGetTaskTabRedDotShow(ROLE_TAB_INDEX)), ModelManager_1.ModelManager.FunctionModel.IsOpen(10009));
             r ? (t = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId[0]); r = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId[1]); this.GetButton(12).RootUIComp.SetUIActive(void 0 !== t || void 0 !== r)) : this.GetButton(12).RootUIComp.SetUIActive(!1);
             let i = !1;
-            for (const s of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(3, CARNIVAL_SHOP_TAB_ID))
+            for (const n of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(3, CARNIVAL_SHOP_TAB_ID))
             {
-                const e = s.GetRemainingData();
+                const e = n.GetRemainingData();
                 if (e && 0 < e.Count)
                 {
                     i = !0;

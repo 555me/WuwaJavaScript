@@ -42,13 +42,13 @@ class NpcPerformBornState extends NpcPerformBaseState_1.NpcPerformBaseState
     }
     OnStart()
     {
-        this.Owner.Entity.GetComponent(204)?.PauseAi("NpcPerformBornState");
+        this.Owner.Entity.GetComponent(207)?.PauseAi("NpcPerformBornState");
         this.k21()
     }
     OnExit(t)
     {
         this.ClearState();
-        this.Owner.Entity.GetComponent(204)?.ResumeAi("NpcPerformBornState")
+        this.Owner.Entity.GetComponent(207)?.ResumeAi("NpcPerformBornState")
     }
     OnDestroy()
     {

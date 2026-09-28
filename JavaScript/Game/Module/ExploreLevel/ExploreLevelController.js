@@ -15,22 +15,22 @@ class ExploreLevelController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25479, ExploreLevelController.lVt)
+        Net_1.Net.Register(26692, ExploreLevelController.lVt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25479)
+        Net_1.Net.UnRegister(26692)
     }
     static MultiExploreScoreRewardRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.v8u;
-        o.nBs = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "客户端请求请求探索进度评分奖励 ExploreScoreRewardRequest", ["request", o]), Net_1.Net.Call(21383, o; this.G8u)
+        o.nBs = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "客户端请求请求探索进度评分奖励 ExploreScoreRewardRequest", ["request", o]), Net_1.Net.Call(18094, o; this.G8u)
     }
     static CountryExploreScoreInfoRequest(l, s)
     {
         var e = new Protocol_1.Aki.Protocol.lts;
         e.jVn = l, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", ["request", e]);
-        Net_1.Net.Call(22253, e; e =>
+        Net_1.Net.Call(25855, e; e =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", ["response", e]), s && s();
             var o = ModelManager_1.ModelManager.ExploreLevelModel;
@@ -45,7 +45,7 @@ class ExploreLevelController extends UiControllerBase_1.UiControllerBase
     static async CountryExploreScoreInfoAsyncRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.lts;
-        o = (o.jVn = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", ["request", o]), await Net_1.Net.CallAsync(22253, o));
+        o = (o.jVn = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", ["request", o]), await Net_1.Net.CallAsync(25855, o));
         if (o)
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 64, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", ["response", o]);

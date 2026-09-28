@@ -36,9 +36,9 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
     {
         if (!super.OnStart()) return !1;
         this.ActorComp = this.Entity.GetComponent(1);
-        this.AnimComp = this.Entity.GetComponent(253);
-        this.MoveComp = this.Entity.GetComponent(254);
-        this.TagComp = this.Entity.GetComponent(222);
+        this.AnimComp = this.Entity.GetComponent(256);
+        this.MoveComp = this.Entity.GetComponent(257);
+        this.TagComp = this.Entity.GetComponent(225);
         var e = this.CreatureData?.GetPbEntityInitData();
         return !!e?.ComponentsData && !(!(0, IComponent_1.getComponent)(e.ComponentsData, "VehicleComponent") || !this.InitVehicleConfig())
     }
@@ -84,17 +84,17 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Tag", e])
     }
     AddTagForPassenger(e, t, i)
     {
-        e && this.PassengerTagMap.has(e) && (e.GetComponent(222)?.TagContainer.AddExactTag(t, i); this.PassengerTagMap.get(e).add(i))
+        e && this.PassengerTagMap.has(e) && (e.GetComponent(225)?.TagContainer.AddExactTag(t, i); this.PassengerTagMap.get(e).add(i))
     }
     RemoveTagForPassenger(e, t, i)
     {
-        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(222)?.TagContainer.RemoveExactTag(t, i); this.PassengerTagMap.get(e).delete(i))
+        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(225)?.TagContainer.RemoveExactTag(t, i); this.PassengerTagMap.get(e).delete(i))
     }
     RemoveAllTagsForPassenger(e)
     {
         if (e)
         {
-            const i = e.GetComponent(222);
+            const i = e.GetComponent(225);
             var t = this.PassengerTagMap.get(e);
             t && i && (t.forEach(e =>
             {
@@ -125,6 +125,6 @@ this.EntityHandle?.PbDataId], ["Reason", e]);
         this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName; this.Entity.GameBudgetManagedToken, !1)
     }
 };
-VehicleSceneItemPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleSceneItemPerformComponent);
+VehicleSceneItemPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], VehicleSceneItemPerformComponent);
 exports.VehicleSceneItemPerformComponent = VehicleSceneItemPerformComponent;
 //# sourceMappingURL=VehicleSceneItemPerformComponent.js.map

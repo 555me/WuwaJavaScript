@@ -133,7 +133,7 @@ class SeamlessTravelKeepKite
     AppearEffect(t)
     {
         var i, s, e;
-        this.IsInit ? this.IsActive ? t?.(!0) : this.u41?.IsValid() && this.Hte?.Actor.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 显示效果"); this.mQo = !0, (i = this.Hte.Entity.GetComponent(111))?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("[无缝传送KeepKite] 隐藏风筝声骸"); i.SetIsHookEndByInterrupt(!0), (this.Hte.Entity?.GetComponent(45))?.EndSkill(InputDefine_1.SKILL_ID_XA_KITE, "[无缝传送KeepKite] 停止勾风筝技能")); this.u41.SetActorHiddenInGame(!1); this.f41?.SetActorHiddenInGame(!1); this.g41?.SetActorHiddenInGame(!1); i = this.Hte.SkeletalMesh; s = this.Hte.Entity.GetComponent(89)?.Hulu; e = this.u41.SkeletalMeshComponent, i?.IsValid() && (this.PWu = i.bCastHiddenShadow; i.bCastHiddenShadow = !0), s?.IsValid() && (this.xWu = s.bCastHiddenShadow; s.bCastHiddenShadow = !0), e?.IsValid() && (e.bCastHiddenShadow = !0); this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !0); this.AWu?.IsValid() && (this.AWu.bCastHiddenShadow = !0), t?.(!0)) : t?.(!1) : t?.(!1)
+        this.IsInit ? this.IsActive ? t?.(!0) : this.u41?.IsValid() && this.Hte?.Actor.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 显示效果"); this.mQo = !0, (i = this.Hte.Entity.GetComponent(112))?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("[无缝传送KeepKite] 隐藏风筝声骸"); i.SetIsHookEndByInterrupt(!0), (this.Hte.Entity?.GetComponent(45))?.EndSkill(InputDefine_1.SKILL_ID_XA_KITE, "[无缝传送KeepKite] 停止勾风筝技能")); this.u41.SetActorHiddenInGame(!1); this.f41?.SetActorHiddenInGame(!1); this.g41?.SetActorHiddenInGame(!1); i = this.Hte.SkeletalMesh; s = this.Hte.Entity.GetComponent(89)?.Hulu; e = this.u41.SkeletalMeshComponent, i?.IsValid() && (this.PWu = i.bCastHiddenShadow; i.bCastHiddenShadow = !0), s?.IsValid() && (this.xWu = s.bCastHiddenShadow; s.bCastHiddenShadow = !0), e?.IsValid() && (e.bCastHiddenShadow = !0); this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !0); this.AWu?.IsValid() && (this.AWu.bCastHiddenShadow = !0), t?.(!0)) : t?.(!1) : t?.(!1)
     }
     DisappearEffect(t)
     {
@@ -142,7 +142,7 @@ class SeamlessTravelKeepKite
     }
     SetInitData(t, i)
     {
-        var t = t.GetComponent(219);
+        var t = t.GetComponent(222);
         s = t.GetActorInSceneInteraction(KITE_ACTOR_REF_NAME);
         t = t.Owner?.D_GetTransform() ?? t.ActorTransform;
         e = s?.D_GetTransform() ?? t;

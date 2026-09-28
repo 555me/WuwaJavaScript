@@ -52,6 +52,10 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         return ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraMode
     }
+    static GetPhotoCameraComponent()
+    {
+        return ((((ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent)?.CameraSpecialGameplayController)?.GetCurrentGameplay())?.CameraActor)?.CameraComponent ?? void 0
+    }
     static GetSequenceCameraActor()
     {
         return ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.PlayerComponent.GetCurrentLevelSequenceActor()
@@ -59,12 +63,12 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static EnterCameraMode(r, e, a, t)
     {
         let o = a;
-        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "EnterCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(r, e, o, t)
+        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "EnterCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(r, e, o, t)
     }
     static ExitCameraMode(r, e, a, t)
     {
         let o = a;
-        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "ExitCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(r, e, o, t)
+        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 106, "ExitCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(r, e, o, t)
     }
     static SetCameraRotation(r)
     {
@@ -291,7 +295,7 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetOcclusionDitherState(r)
     {
         var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
-        e && (e.IsActiveOcclusionDither = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 105, "CameraBlueprintFunctionLibrary SetOcclusionDitherState12", ["isEnable", r])
+        e && (e.IsActiveOcclusionDither = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 106, "CameraBlueprintFunctionLibrary SetOcclusionDitherState12", ["isEnable", r])
     }
 }
 CameraBlueprintFunctionLibrary.CacheLookAtVector = void 0;

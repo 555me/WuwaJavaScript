@@ -102,14 +102,14 @@ this.RelatedRail?.GetRailSplineId()]), !1;
         o = this.fHo;
         h = this.pHo;
         e = (this.uae.Subtraction(this._ae, i), Vector_1.Vector.DotProduct(i; this.GravityDir));
-        l = (this.GravityDir.Multiply(e, s), i.Subtraction(s, o), o.Division(this.XRf.Duration; this.jRm); this.GravityDir.Multiply(this.XRf.GravityAccelerationAbs, h), s.Addition(h.MultiplyEqual(-.5 * this.XRf.Duration * this.XRf.Duration); this.HRm); this.HRm.DivisionEqual(this.XRf.Duration); this.OwnerEntity.GetComponent(222));
+        l = (this.GravityDir.Multiply(e, s), i.Subtraction(s, o), o.Division(this.XRf.Duration; this.jRm); this.GravityDir.Multiply(this.XRf.GravityAccelerationAbs, h), s.Addition(h.MultiplyEqual(-.5 * this.XRf.Duration * this.XRf.Duration); this.HRm); this.HRm.DivisionEqual(this.XRf.Duration); this.OwnerEntity.GetComponent(225));
         for ([t, a] of this.ojo.ModifyVehicleTagsOnEnter) a ? l?.AddTag(t) : l?.RemoveTag(t);
         return !0
     }
     OnExit()
     {
         var t, i;
-        o = this.OwnerEntity.GetComponent(222);
+        o = this.OwnerEntity.GetComponent(225);
         for ([t, i] of this.ojo.ModifyVehicleTagsOnExit) i ? o?.AddTag(t) : o?.RemoveTag(t)
     }
     GetVelocity(t)
@@ -142,7 +142,7 @@ this.I1e])) : this.IsFinishMove = this.$Rm >= this.XRf.Duration
     b8f(t)
     {
         var i, o;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(252); o = this.OwnerEntity.GetComponent(254), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] Blocked", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(255); o = this.OwnerEntity.GetComponent(257), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] Blocked", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.I8f = 0)
     }

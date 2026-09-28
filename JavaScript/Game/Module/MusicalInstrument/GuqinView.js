@@ -24,27 +24,27 @@ class GuqinView extends MusicalInstrumentBaseView_1.MusicalInstrumentBaseView
     {
         super(...arguments);
         this.lqe = void 0;
-        this.KHv = void 0;
-        this.QHv = void 0;
-        this.YHv = void 0;
-        this.zHv = 1;
-        this.wiy = [];
-        this.Jay = [];
+        this.zsy = void 0;
+        this.Jsy = void 0;
+        this.eay = void 0;
+        this.tay = 1;
+        this.VTy = [];
+        this.hxy = [];
         this.Etl = (t, e) =>
         {
             if (2 === e) this.OnGamepadChangePitch(1);
             else
-                for (const i of this.wiy) i.Refresh(!0)
+                for (const i of this.VTy) i.Refresh(!0)
         };
-        this.JHv = () =>
+        this.iay = () =>
         {
             var t = new GuqinQteItem;
-            return t.GetKeyConfigCallback = this.ZHv, t
+            return t.GetKeyConfigCallback = this.ray, t
         };
-        this.ZHv = (t, e) => this.GetSubModel().GetKeyConfig(t, e);
-        this.ejv = t =>
+        this.ray = (t, e) => this.GetSubModel().GetKeyConfig(t, e);
+        this.oay = t =>
         {
-            this.zHv = t, (1 === this.zHv ? this.QHv : this.KHv)?.SetToggleState(0, !0);
+            this.tay = t, (1 === this.tay ? this.Jsy : this.zsy)?.SetToggleState(0, !0);
             for (const e of this.KeyItems)
                 for (const i of e) i.RefreshMode(t);
             this.UiViewSequence?.PlayOrReplaySequenceByName("Switch")
@@ -72,16 +72,16 @@ class GuqinView extends MusicalInstrumentBaseView_1.MusicalInstrumentBaseView
     }
     async OnBeforeStartAsync()
     {
-        this.KHv = new GuqinModeToggleItem;
-        this.KHv.AudioType = 1;
-        this.KHv.SelectCallback = this.ejv;
-        this.QHv = new GuqinModeToggleItem;
-        this.QHv.AudioType = 2;
-        this.QHv.SelectCallback = this.ejv, await Promise.all([this.KHv.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
-this.QHv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-this.lKv()])
+        this.zsy = new GuqinModeToggleItem;
+        this.zsy.AudioType = 1;
+        this.zsy.SelectCallback = this.oay;
+        this.Jsy = new GuqinModeToggleItem;
+        this.Jsy.AudioType = 2;
+        this.Jsy.SelectCallback = this.oay, await Promise.all([this.zsy.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
+this.Jsy.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+this.Fmy()])
     }
-    async lKv()
+    async Fmy()
     {
         var t = [3, 4, 5];
         s = [];
@@ -99,7 +99,7 @@ this.lKv()])
             }
             var e = new ZitherKeyGroupView;
             e.KeyItems = h;
-            this.wiy.push(e), s.push(e.CreateThenShowByActorAsync(this.GetItem(t[i]).GetParentAsUIItem().GetOwner()))
+            this.VTy.push(e), s.push(e.CreateThenShowByActorAsync(this.GetItem(t[i]).GetParentAsUIItem().GetOwner()))
         }
         await Promise.all(s)
     }
@@ -110,8 +110,8 @@ this.lKv()])
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
         this.lqe.SetHelpCallBack(this.dpt);
-        this.KHv?.SetToggleState(1, !0);
-        this.tjv(), Info_1.Info.IsInGamepad() && this.OnGamepadChangePitch(1)
+        this.zsy?.SetToggleState(1, !0);
+        this.nay(), Info_1.Info.IsInGamepad() && this.OnGamepadChangePitch(1)
     }
     Ore()
     {
@@ -121,35 +121,35 @@ this.lKv()])
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
-    tjv()
+    nay()
     {
         var t = this.GetSubModel()?.GetQteData();
-        void 0 === t ? (this.GetItem(6)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!0); this.GetItem(2)?.SetUIActive(!0)) : (this.lqe?.SetUiActive(!1); this.GetItem(6)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!1); this.GetItem(2)?.SetUIActive(!1); this.YHv = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7); this.JHv; this.GetItem(8).GetOwner()); this.YHv?.RefreshByData(t.ItemDataList); this.FocusCurrentQte())
+        void 0 === t ? (this.GetItem(6)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!0); this.GetItem(2)?.SetUIActive(!0)) : (this.lqe?.SetUiActive(!1); this.GetItem(6)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!1); this.GetItem(2)?.SetUIActive(!1); this.eay = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7); this.iay; this.GetItem(8).GetOwner()); this.eay?.RefreshByData(t.ItemDataList); this.FocusCurrentQte())
     }
     OnQtePerformance(t, e, i)
     {
-        i && this.YHv?.RefreshWithoutDataSync()
+        i && this.eay?.RefreshWithoutDataSync()
     }
     PostAudioEventByIndex(t, e)
     {
         t = this.GetSubModel().GetKeyConfig(t, e);
-        t && (e = 1 === this.zHv ? t.FundamentalToneAudioEvent : t.OverToneAudioEvent, AudioSystem_1.AudioSystem.PostEvent(e, Global_1.Global.BaseCharacter), ControllerHolder_1.ControllerHolder.MusicalInstrumentController.SyncServerRequest(e))
+        t && (e = 1 === this.tay ? t.FundamentalToneAudioEvent : t.OverToneAudioEvent, AudioSystem_1.AudioSystem.PostEvent(e, Global_1.Global.BaseCharacter), ControllerHolder_1.ControllerHolder.MusicalInstrumentController.SyncServerRequest(e))
     }
     OnGamepadChangePitch(e)
     {
-        for (let t = 0; t < this.wiy.length; t++) this.wiy[t].Refresh(t === e)
+        for (let t = 0; t < this.VTy.length; t++) this.VTy[t].Refresh(t === e)
     }
     OnGamepadPressPitch(t)
     {
-        var e = this.Jay.indexOf(t);
-        0 <= e && this.Jay.splice(e, 1);
-        this.Jay.push(t);
+        var e = this.hxy.indexOf(t);
+        0 <= e && this.hxy.splice(e, 1);
+        this.hxy.push(t);
         this.OnGamepadChangePitch(t)
     }
     OnGamepadReleasePitch(t)
     {
-        t = this.Jay.indexOf(t), 0 <= t && this.Jay.splice(t, 1);
-        t = 0 < this.Jay.length ? this.Jay[this.Jay.length - 1] : 1;
+        t = this.hxy.indexOf(t), 0 <= t && this.hxy.splice(t, 1);
+        t = 0 < this.hxy.length ? this.hxy[this.hxy.length - 1] : 1;
         this.OnGamepadChangePitch(t)
     }
     OnBeforeDestroy()

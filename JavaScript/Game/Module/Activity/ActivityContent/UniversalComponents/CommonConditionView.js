@@ -65,7 +65,7 @@ class ActivityConditionItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Pe = void 0;
         this.$3e = () =>
         {
-            this.Pe?.AccessId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.AccessId)
+            this.Pe?.OnJump ? this.Pe.OnJump() : this.Pe?.AccessId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.AccessId)
         }
     }
     OnRegisterComponent()
@@ -78,20 +78,20 @@ this.$3e]]
     Refresh(i, t, e)
     {
         var s = (this.Pe = i).IsFinished;
-        n = 7 === i.AccessType;
+        n = void 0 !== i.OnJump || 0 !== i.AccessId;
+        o = 7 === i.AccessType || void 0 !== i.OnJump;
         r = 16 === i.AccessType;
-        o = 0 === i.AccessId;
         h = this.GetText(4);
-        StringUtils_1.StringUtils.IsEmpty(i.ConditionTextId) ? h.SetText("") : h.ShowTextNew(i.ConditionTextId);
+        StringUtils_1.StringUtils.IsEmpty(i.ConditionTextId) ? h.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(h, i.ConditionTextId, ...i.TextParam ?? []);
         h.SetChangeColor(s, h.changeColor);
         this.GetItem(0).SetUIActive(s);
-        this.GetItem(1).SetUIActive(!s && n);
-        this.GetItem(2).SetUIActive(!s && !n);
+        this.GetItem(1).SetUIActive(!s && o);
+        this.GetItem(2).SetUIActive(!s && !o);
         this.GetItem(3).SetUIActive(!s);
         this.GetItem(6).SetUIActive(s);
-        this.GetItem(7).SetUIActive(!s && o);
-        this.GetButton(5).RootUIComp.SetUIActive(!s && !o && !r);
-        this.GetButton(8).RootUIComp.SetUIActive(!s && !o && r)
+        this.GetItem(7).SetUIActive(!s && !n);
+        this.GetButton(5).RootUIComp.SetUIActive(!s && n && !r);
+        this.GetButton(8).RootUIComp.SetUIActive(!s && n && r)
     }
 }
 //# sourceMappingURL=CommonConditionView.js.map

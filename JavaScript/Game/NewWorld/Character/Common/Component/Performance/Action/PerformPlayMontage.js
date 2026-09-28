@@ -15,10 +15,10 @@ class PerformPlayMontage extends PerformActionBase_1.PerformActionBase
         super(...arguments);
         this.yj_ = 0;
         this.sDe = void 0;
-        this.D$v = void 0;
-        this.x$v = (t, e) =>
+        this.Vuy = void 0;
+        this.Huy = (t, e) =>
         {
-            this.D$v?.(t, e), (this.PerformComp?.Entity.GetComponent(49))?.GetMontageManager(this.Group).DetachWithoutStop(e)
+            this.Vuy?.(t, e), (this.PerformComp?.Entity.GetComponent(49))?.GetMontageManager(this.Group).DetachWithoutStop(e)
         };
         this._j_ = t =>
         {
@@ -30,7 +30,7 @@ class PerformPlayMontage extends PerformActionBase_1.PerformActionBase
     {
         var t;
         e = this.PerformComp.Entity.GetComponent(49);
-        e && ((t = this.Param).EndActionOnBlendOut && (this.D$v = t.OnBlendOutCallback; t.OnBlendOutCallback = this.x$v); this.yj_ = e.GetMontageManager(this.Group).PlayMontage(t), 0 < this.yj_) ? (this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.PerformComp.Entity.Id); this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_)) : this.FinishExecute()
+        e && ((t = this.Param).EndActionOnBlendOut && (this.Vuy = t.OnBlendOutCallback; t.OnBlendOutCallback = this.Huy); this.yj_ = e.GetMontageManager(this.Group).PlayMontage(t), 0 < this.yj_) ? (this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.PerformComp.Entity.Id); this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_)) : this.FinishExecute()
     }
     OnInterrupt()
     {
@@ -43,7 +43,7 @@ class PerformPlayMontage extends PerformActionBase_1.PerformActionBase
         this.sDe && EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_);
         this.yj_ = 0;
         this.sDe = void 0;
-        this.D$v = void 0
+        this.Vuy = void 0
     }
 }
 exports.PerformPlayMontage = PerformPlayMontage;

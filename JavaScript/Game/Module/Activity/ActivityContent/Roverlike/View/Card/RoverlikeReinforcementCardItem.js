@@ -18,19 +18,19 @@ class RoverlikeReinforcementCardItem extends RoverlikeMultiUseGridProxyAbstract_
         super(...arguments);
         this.$8i = void 0;
         this.aWt = void 0;
-        this.Hyy = !1;
-        this.jyy = () =>
+        this.tuS = !1;
+        this.iuS = () =>
         {
-            this.Hyy || (this.QAv(); this.Hyy = !0)
+            this.tuS || (this.sNv(); this.tuS = !0)
         };
-        this.QAv = () =>
+        this.sNv = () =>
         {
             var t, i;
             e = this.GetScrollViewWithScrollbar(6);
             r = this.GetText(2);
             e && r ? (t = (0, puerts_1.$ref)(3); i = (0, puerts_1.$ref)(3); e.GetOutOfBottomBoundsType(r, t, i, 0); e = (0, puerts_1.$unref)(t); this.GetItem(7).SetUIActive(1 === e); this.GetItem(8).SetUIActive(2 === e)) : (this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1))
         };
-        this.Qcv = t =>
+        this.jCv = t =>
         {
             1 === t && this.$8i && this.aWt?.(this.$8i)
         }
@@ -47,12 +47,12 @@ class RoverlikeReinforcementCardItem extends RoverlikeMultiUseGridProxyAbstract_
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.Qcv]]
+this.jCv]]
     }
     OnStart()
     {
-        this.GetScrollViewWithScrollbar(6)?.OnScrollValueChange.Bind(this.QAv);
-        this.GetScrollViewWithScrollbar(6)?.OnLateUpdate.Bind(this.jyy);
+        this.GetScrollViewWithScrollbar(6)?.OnScrollValueChange.Bind(this.sNv);
+        this.GetScrollViewWithScrollbar(6)?.OnLateUpdate.Bind(this.iuS);
         var t = {
             UiText: this.GetText(2),
             ViewType: 0,
@@ -67,10 +67,10 @@ this.Qcv]]
     Refresh(t, i, e)
     {
         this.$8i = t;
-        this.Hyy = !1;
+        this.tuS = !1;
         var r;
         s = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoleEnhanceConfig(t.ConfigId);
-        s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name); this.SetSpriteByPath(s.Icon; this.GetSprite(3), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Desc, ...s.DescParams), (r = !StringUtils_1.StringUtils.IsEmpty(s.AdditionText)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.AdditionText, ...s.AdditionParams); this.GetText(4).SetUIActive(r); this.GetItem(5).SetUIActive(s.IsRecommend); this.GetExtendToggle(0).SetToggleState(i ? 1 : 0, !1); this.GetExtendToggle(0).SetSelfInteractive(t.AllowToggleInteract ?? !0); this.QAv())
+        s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name); this.SetSpriteByPath(s.Icon; this.GetSprite(3), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Desc, ...s.DescParams), (r = !StringUtils_1.StringUtils.IsEmpty(s.AdditionText)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.AdditionText, ...s.AdditionParams); this.GetText(4).SetUIActive(r); this.GetItem(5).SetUIActive(s.IsRecommend); this.GetExtendToggle(0).SetToggleState(i ? 1 : 0, !1); this.GetExtendToggle(0).SetSelfInteractive(t.AllowToggleInteract ?? !0); this.sNv())
     }
     OnSelected(t)
     {

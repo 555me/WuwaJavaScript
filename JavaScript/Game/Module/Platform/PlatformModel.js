@@ -145,9 +145,9 @@ class PlatformModel extends ModelBase_1.ModelBase
             }
             return 2
         }
-        return Platform_1.Platform.IsIOSPlatform() ? "None" === e ? 0 : e.includes("Xbox") ? 2 : e.includes("DualShock") ? 4 : e.includes("BackBoneOne") ? 6 : e.includes("nspro") ? 7 : 2 : Platform_1.Platform.IsOpenHarmonyPlatform() ? this.lmy(e) : 0
+        return Platform_1.Platform.IsIOSPlatform() ? "None" === e ? 0 : e.includes("Xbox") ? 2 : e.includes("DualShock") ? 4 : e.includes("BackBoneOne") ? 6 : e.includes("nspro") ? 7 : 2 : Platform_1.Platform.IsOpenHarmonyPlatform() ? this.J6y(e) : 0
     }
-    lmy(e)
+    J6y(e)
     {
         return "None" === e || "" === e ? 0 : e.includes("Pro Controller") ? 7 : e.includes("Backbone") ? 6 : e.includes("PS5") || e.includes("DualSense") ? 4 : e.includes("PS4") ? 3 : 2
     }

@@ -72,7 +72,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN
         if (!Info_1.Info.IsInCg() && i instanceof TsBaseCharacter_1.default && !this.GameplayTagsCheck(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 51, "AnimNotifyEffect: 特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1;
         if (this.DisableOnVehicle && i instanceof TsBaseCharacter_1.default)
         {
-            var o = i.GetEntityNoBlueprint()?.GetComponent(247);
+            var o = i.GetEntityNoBlueprint()?.GetComponent(250);
             if (o?.IsOnVehicle && "Motorcycle" === o.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1
         }
         EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
@@ -98,7 +98,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN
     }
     GameplayTagsCheck(t)
     {
-        const e = t.CharacterActorComponent?.Entity?.GetComponent(222);
+        const e = t.CharacterActorComponent?.Entity?.GetComponent(225);
         return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => e.HasTag(t))
     }
     AttachEffectToSkill(e, i)
@@ -116,7 +116,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN
     AttachEffectToSelfCentered(t, e)
     {
         var i;
-        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(44)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(324))?.Valid && i.AddEffect(e))
+        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(44)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(327))?.Valid && i.AddEffect(e))
     }
     K2_PostChangeProperty(t)
     {

@@ -7,7 +7,7 @@ exports.InstanceDungeonEntranceFlowLordGymFirst = void 0;
 const ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
-EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../Formation/Controller/FormationController");
 LordGymDefine_1 = require("../../LordGym/LordGymDefine");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
 class InstanceDungeonEntranceFlowLordGymFirst extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase
@@ -33,13 +33,13 @@ class InstanceDungeonEntranceFlowLordGymFirst extends InstanceDungeonEntranceFlo
         });
         this.AddStep(() =>
         {
-            ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !0)
+            ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !0)
         });
         this.AddStep(() =>
         {
-            UiManager_1.UiManager.IsViewOpen("EditBattleTeamView") ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e =>
+            UiManager_1.UiManager.IsViewOpen("BattleTeam2DView") ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e =>
             {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
+                FormationController_1.FormationController.CloseBattleTeamView(), e ? this.Reset() : this.RevertStep()
             }, () =>
             {}) : this.RevertStep()
         })

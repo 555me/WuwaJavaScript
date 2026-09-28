@@ -115,7 +115,7 @@ class PhotographQuickModel extends ModelBase_1.ModelBase
     {
         var t;
         e = CameraController_1.CameraController.GetMainPlayerCameraManager().ViewTarget.Target;
-        e ? ((t = new FightCameraHandler).Init(e); this.NYp = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "InitHandlerForCaptureCollect 缺少相机Actor")
+        e ? ((t = new FightCameraHandler).Init(e); this.NYp = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 98, "InitHandlerForCaptureCollect 缺少相机Actor")
     }
 }
 exports.PhotographQuickModel = PhotographQuickModel;

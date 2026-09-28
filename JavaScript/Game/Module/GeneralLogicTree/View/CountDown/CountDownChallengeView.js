@@ -9,7 +9,6 @@ Log_1 = require("../../../../../Core/Common/Log");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
-PublicUtil_1 = require("../../../../Common/PublicUtil");
 TimeUtil_1 = require("../../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
@@ -40,7 +39,7 @@ class CountDownChallengeView extends UiViewBase_1.UiViewBase
             this.mNe <= 0 ? (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !0; this.CloseMe(e =>
             {
                 e && (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !1)
-            })) : (e = 10 <= this.mNe, 10 <= this.f6a && !e && (this.SequencePlayer.GetCurrentSequence() === SWITCH_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(SWITCH_ANIM)); s = ((s = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + s; h = ((h = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + h; i = Math.floor((this.mNe - Math.floor(this.mNe)) * ONE_HUNDRED); this.AYt?.SetText(s + `:${h}:` + ((i < 10 ? "0" : "") + i)); this.AYt?.SetArtTextData(e ? this.Nqa : this.Fqa), t && (this.kqa?.SetArtTextData(e ? this.Nqa : this.Fqa); s = Math.round((t - this.MYt) / 1e3); this.MYt = t, 0 !== s) && (this.kqa?.SetText(0 < s ? `+${s}s` : s + "s"); this.SequencePlayer.GetCurrentSequence() === ADD_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(ADD_ANIM)); h = PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Gqa); this.GetText(1)?.SetText(h))
+            })) : (e = 10 <= this.mNe, 10 <= this.f6a && !e && (this.SequencePlayer.GetCurrentSequence() === SWITCH_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(SWITCH_ANIM)); h = ((h = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + h; i = ((i = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + i; s = Math.floor((this.mNe - Math.floor(this.mNe)) * ONE_HUNDRED); this.AYt?.SetText(h + `:${i}:` + ((s < 10 ? "0" : "") + s)); this.AYt?.SetArtTextData(e ? this.Nqa : this.Fqa), t && (this.kqa?.SetArtTextData(e ? this.Nqa : this.Fqa); h = Math.round((t - this.MYt) / 1e3); this.MYt = t, 0 !== h) && (this.kqa?.SetText(0 < h ? `+${h}s` : h + "s"); this.SequencePlayer.GetCurrentSequence() === ADD_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(ADD_ANIM)); this.GetText(1)?.SetText(this.Gqa))
         }
     }
     OnRegisterComponent()

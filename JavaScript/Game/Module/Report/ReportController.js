@@ -22,7 +22,7 @@ class ReportController extends UiControllerBase_1.UiControllerBase
         }, new Protocol_1.Aki.Protocol.gNs);
         r.H8n = e.GetName();
         r.zVn = e.GetSignature();
-        l.LHn = r, Net_1.Net.Call(29474, Protocol_1.Aki.Protocol.nYn.create(l); this.ReportPlayerResponse)
+        l.LHn = r, Net_1.Net.Call(25202, Protocol_1.Aki.Protocol.nYn.create(l); this.ReportPlayerResponse)
     }
     static OpenReportView(e, r)
     {
@@ -31,6 +31,6 @@ class ReportController extends UiControllerBase_1.UiControllerBase
     }
 }(exports.ReportController = ReportController).ReportPlayerResponse = e =>
 {
-    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27368) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ReportSuccess"), UiManager_1.UiManager.IsViewShow("ReportView") && UiManager_1.UiManager.CloseView("ReportView"))
+    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23940) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ReportSuccess"), UiManager_1.UiManager.IsViewShow("ReportView") && UiManager_1.UiManager.CloseView("ReportView"))
 };
 //# sourceMappingURL=ReportController.js.map

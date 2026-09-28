@@ -25,23 +25,23 @@ class RoverlikeMainView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Qyi = void 0;
-        this.sIv = void 0;
-        this.aIv = void 0;
-        this.hIv = void 0;
-        this.lIv = void 0;
-        this._Iv = void 0;
-        this.uIv = void 0;
-        this.viy = () =>
+        this.qPv = void 0;
+        this.OPv = void 0;
+        this.FPv = void 0;
+        this.NPv = void 0;
+        this.VPv = void 0;
+        this.HPv = void 0;
+        this.UTy = () =>
         {
-            this.uIv?.Refresh()
+            this.HPv?.Refresh()
         };
-        this.LCy = () =>
+        this.yWy = () =>
         {
-            this.uIv?.Refresh()
+            this.HPv?.Refresh()
         };
         this.wNe = e =>
         {
-            e === this.CNe?.Id && (this.iny(); this.UU0(); this.kny(); this.uIv?.Refresh())
+            e === this.CNe?.Id && (this.gby(); this.UU0(); this.$Py(); this.HPv?.Refresh())
         };
         this.I5t = () =>
         {
@@ -51,25 +51,25 @@ class RoverlikeMainView extends UiViewBase_1.UiViewBase
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(642)
         };
-        this.cIv = () =>
+        this.jPv = () =>
         {
             UiManager_1.UiManager.OpenView("RoverlikeTalentTreeView")
         };
-        this.dIv = () =>
+        this.$Pv = () =>
         {
             UiManager_1.UiManager.OpenView("RoverlikeHandBookView", "RoverlikeOutsideBlessTabView")
         };
         this.M2C = () =>
         {
-            const e = this.CNe?.HistoryInsInfo?.T_v ?? 0;
+            const e = this.CNe?.HistoryInsInfo?.Zmv ?? 0;
             var t;
-            this.fIv() && 0 < e ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(556)).FunctionMap.set(2, () =>
+            this.QPv() && 0 < e ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(556)).FunctionMap.set(2, () =>
             {
-                this.Kiy(e)
+                this.hRy(e)
             }), t.FunctionMap.set(1, () =>
             {
-                this.Qiy(e)
-            }); t.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.Xiy()
+                this.lRy(e)
+            }); t.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this._Ry()
         }
     }
     get CNe()
@@ -82,40 +82,40 @@ class RoverlikeMainView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.viy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.LCy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.UTy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.yWy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     async OnBeforeStartAsync()
     {
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
-        this.hIv = new ButtonItem_1.ButtonItem(this.GetItem(3));
-        this.lIv = new ButtonItem_1.ButtonItem(this.GetItem(4));
-        this._Iv = new RoverlikeEntranceButton_1.RoverlikeEntranceButton(this.GetItem(6));
-        this.sIv = new RoverlikeRewardButton_1.RoverlikeShopRewardButton;
-        this.aIv = new RoverlikeRewardButton_1.RoverlikeQuestRewardButton;
-        this.uIv = new RoverlikeEquipmentPanel_1.RoverlikeEquipmentPanel, await Promise.all([this.sIv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-this.aIv.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
-this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
+        this.FPv = new ButtonItem_1.ButtonItem(this.GetItem(3));
+        this.NPv = new ButtonItem_1.ButtonItem(this.GetItem(4));
+        this.VPv = new RoverlikeEntranceButton_1.RoverlikeEntranceButton(this.GetItem(6));
+        this.qPv = new RoverlikeRewardButton_1.RoverlikeShopRewardButton;
+        this.OPv = new RoverlikeRewardButton_1.RoverlikeQuestRewardButton;
+        this.HPv = new RoverlikeEquipmentPanel_1.RoverlikeEquipmentPanel, await Promise.all([this.qPv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+this.OPv.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
+this.HPv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
     }
     OnStart()
     {
         this.Qyi.SetCloseCallBack(this.I5t);
         this.Qyi.SetHelpCallBack(this.fFo);
-        this.hIv.SetFunction(this.cIv);
-        this.lIv.SetFunction(this.dIv);
-        this._Iv.SetFunction(this.M2C)
+        this.FPv.SetFunction(this.jPv);
+        this.NPv.SetFunction(this.$Pv);
+        this.VPv.SetFunction(this.M2C)
     }
     OnBeforeShow()
     {
         this.tEC();
-        this.mIv();
-        this.hOv();
+        this.WPv();
+        this.J$v();
         this.ZDo();
-        this.iny();
+        this.gby();
         this.UU0();
-        this.kny();
-        this.aIv?.BindRedDot();
-        this.sIv?.BindRedDot(), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask();
-        this.uIv?.Refresh()
+        this.$Py();
+        this.OPv?.BindRedDot();
+        this.qPv?.BindRedDot(), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask();
+        this.HPv?.Refresh()
     }
     OnAfterShow()
     {
@@ -123,26 +123,26 @@ this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
     }
     OnBeforeHide()
     {
-        this.aIv?.UnBindRedDot();
-        this.sIv?.UnBindRedDot()
+        this.OPv?.UnBindRedDot();
+        this.qPv?.UnBindRedDot()
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.viy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.LCy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.UTy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.yWy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
-    iny()
+    gby()
     {
         var e = !0 === this.CNe?.TalentTreeData.IsTalentTreeHasRedDot();
-        this.hIv?.SetRedDotVisible(e)
+        this.FPv?.SetRedDotVisible(e)
     }
-    kny()
+    $Py()
     {
         var e = !0 === this.CNe?.HasNewBlessUnlockRedDot();
-        this.lIv?.SetRedDotVisible(e)
+        this.NPv?.SetRedDotVisible(e)
     }
     UU0()
     {
-        this._Iv?.RefreshNewLevelUnlockRedDot(this.CNe)
+        this.VPv?.RefreshNewLevelUnlockRedDot(this.CNe)
     }
     tEC()
     {
@@ -150,15 +150,15 @@ this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
         t = this.GetText(9);
         t && ((e = this.CNe) ? ([, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(e); t.SetText(e)) : t.SetText(""))
     }
-    mIv()
+    WPv()
     {
-        this._Iv.RefreshSaveInfo(this.CNe)
+        this.VPv.RefreshSaveInfo(this.CNe)
     }
-    fIv()
+    QPv()
     {
         return !0 === this.CNe?.HasSaveProgress()
     }
-    hOv()
+    J$v()
     {
         var e = 2 === (ModelManager_1.ModelManager.RoverlikeModel?.GetLastPassRoleTypeId() ?? 0);
         t = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
@@ -171,10 +171,10 @@ this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
     }
     ZDo()
     {
-        this.Yiy();
-        this.ziy()
+        this.uRy();
+        this.cRy()
     }
-    Yiy()
+    uRy()
     {
         var e;
         t = this.CNe;
@@ -182,9 +182,9 @@ this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
         {
             Finished: t,
             Total: e
-        } = t.GetQuestProgress(); this.aIv?.SetProgressNumText(t, e))
+        } = t.GetQuestProgress(); this.OPv?.SetProgressNumText(t, e))
     }
-    ziy()
+    cRy()
     {
         var e;
         t = this.CNe;
@@ -192,24 +192,24 @@ this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
         {
             Spent: t,
             Total: e
-        } = t.GetShopProgress(); this.sIv?.SetProgressNumText(t, e))
+        } = t.GetShopProgress(); this.qPv?.SetProgressNumText(t, e))
     }
-    Kiy(t)
+    hRy(t)
     {
         ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueReChallengeRequest(t; e =>
         {
-            e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "RoverlikeMainView 续档进入失败", ["InstId", t])
+            e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, "RoverlikeMainView 续档进入失败", ["InstId", t])
         })
     }
-    Qiy(e)
+    lRy(e)
     {
         var t = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityId();
         t ? ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueResultRequest(t, e; e =>
         {
-            e && this.mIv()
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "RoverlikeMainView 存档结算失败:无活动Id", ["InstId", e])
+            e && this.WPv()
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, "RoverlikeMainView 存档结算失败:无活动Id", ["InstId", e])
     }
-    Xiy()
+    _Ry()
     {
         ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController ? ControllerHolder_1.ControllerHolder.RoverlikeController.RequestInsList(() =>
         {

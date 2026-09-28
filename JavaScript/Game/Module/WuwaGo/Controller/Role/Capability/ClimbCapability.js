@@ -55,7 +55,7 @@ this.Role.Type])
     {
         var o, t, i, l;
         r = this.Role.GetWorldLocation();
-        r && ((l = a.WallFrame) ? (o = ModelManager_1.ModelManager.WuWaGoModel.GameData.OriginTransform; i = l.WallNormalX * l.OwnerSign; l = l.WallNormalY * l.OwnerSign; t = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(o, a.Coordinate); i = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(o, Vector_1.Vector.Create(a.Coordinate.X + i, a.Coordinate.Y + l, a.Coordinate.Z)); l = Vector_1.Vector.Create(r.X + (i.X - t.X), r.Y + (i.Y - t.Y), r.Z), WuWaGoUtil_1.WuWaGoUtil.ComputeFaceTowardsRotations(this.Role, l, o, ClimbCapability.Kz0, ClimbCapability.Qz0); this.Role.SetActorWorldRotation(ClimbCapability.Kz0); this.Role.SetRotator(ClimbCapability.Qz0)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "FaceTowardsWallNormal:拿不到wallFrame", ["vGrid", a.Coordinate.ToString()]))
+        r && ((l = a.WallFrame) ? (o = ModelManager_1.ModelManager.WuWaGoModel.GameData.OriginTransform; i = l.WallNormalX * l.OwnerSign; l = l.WallNormalY * l.OwnerSign; t = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(o, a.Coordinate); i = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(o, Vector_1.Vector.Create(a.Coordinate.X + i, a.Coordinate.Y + l, a.Coordinate.Z)); l = Vector_1.Vector.Create(r.X + (i.X - t.X), r.Y + (i.Y - t.Y), r.Z), WuWaGoUtil_1.WuWaGoUtil.ComputeFaceTowardsRotations(this.Role, l, o, ClimbCapability.ZZ0, ClimbCapability.eev); this.Role.SetActorWorldRotation(ClimbCapability.ZZ0); this.Role.SetRotator(ClimbCapability.eev)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "FaceTowardsWallNormal:拿不到wallFrame", ["vGrid", a.Coordinate.ToString()]))
     }
     zc0(a, o)
     {
@@ -70,6 +70,6 @@ this.Role.Type])
         o = o.Coordinate.Z - a.Coordinate.Z;
         return Math.abs(t) < COORD_EPSILON && Math.abs(i) < COORD_EPSILON && Math.abs(o) > COORD_EPSILON ? 0 < o ? 5 : 6 : Math.abs(o) < COORD_EPSILON && (o = a.WallFrame) ? (a = o.WallNormalX * o.OwnerSign, (t = t * -(o.WallNormalY * o.OwnerSign) + i * a) > COORD_EPSILON ? 8 : t < -COORD_EPSILON ? 7 : void 0) : void 0
     }
-}(exports.ClimbCapability = ClimbCapability).Kz0 = Rotator_1.Rotator.Create();
-ClimbCapability.Qz0 = Rotator_1.Rotator.Create();
+}(exports.ClimbCapability = ClimbCapability).ZZ0 = Rotator_1.Rotator.Create();
+ClimbCapability.eev = Rotator_1.Rotator.Create();
 //# sourceMappingURL=ClimbCapability.js.map

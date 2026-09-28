@@ -20,76 +20,84 @@ class LoadingShowData
         this.PGc = 0;
         this._Ui = 0;
         this.L9e = 0;
+        this.XXS = [];
         this.Zed = 0
     }
     Initialize()
     {
         this.Cvi();
         this.dvi = [...this.uvi];
-        this.mvi = this.dvi.reduce((e, t) => e + t.Weight, 0)
+        this.mvi = this.dvi.reduce((t, e) => t + e.Weight, 0)
     }
-    gvi(e)
+    gvi(t)
     {
-        e = Array.from(new Map(e.map(e => [e.ImageId, e])).values());
-        e = e[Math.floor(Math.random() * e.length)];
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 72, "获取loading界面数据", ["id", e.LevelAreaId]), e.ImageId
+        t = Array.from(new Map(t.map(t => [t.ImageId, t])).values());
+        t = t[Math.floor(Math.random() * t.length)];
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 72, "获取loading界面数据", ["id", t.LevelAreaId]), t.ImageId
     }
     Cvi()
     {
         this.DGc();
-        var e = [];
-        t = ModelManager_1.ModelManager.LoadingModel.GetSpecifiedLoadingConfig();
+        var t = [];
+        e = ModelManager_1.ModelManager.LoadingModel.GetSpecifiedLoadingConfig();
         r = this.xGc();
-        i = (t ? (e.push(t.Id), ModelManager_1.ModelManager.LoadingModel.ClearSpecifiedLoadingConfig(); this.Zed = t.DuringTime) : r && 0 !== r.length ? e.push(...r) : e.push(...this.UGc()), []);
-        for (const a of e) i.push(...ConfigManager_1.ConfigManager.LoadingConfig.GetLoadingTipsTextList(a));
+        i = (e ? (t.push(e.Id), ModelManager_1.ModelManager.LoadingModel.ClearSpecifiedLoadingConfig(); this.Zed = e.DuringTime) : r && 0 !== r.length ? t.push(...r) : t.push(...this.UGc()), []);
+        for (const a of t) i.push(...ConfigManager_1.ConfigManager.LoadingConfig.GetLoadingTipsTextList(a));
         this.cvi = this.gvi(i);
         this.uvi = [];
         for (const o of i) o.ImageId === this.cvi && this.uvi.push(o)
     }
     xGc()
     {
-        var e = ModelManager_1.ModelManager.LoadingModel.GetLoadingConfigId();
-        if (e && 0 !== e.length)
+        var t = ModelManager_1.ModelManager.LoadingModel.GetLoadingConfigId();
+        if (t && 0 !== t.length)
         {
-            var t, r;
+            var e, r;
             i = [];
-            for (const a of ConfigManager_1.ConfigManager.LoadingConfig.GetLevelArea()) 1 === a.Type && (t = this.PGc >= a.LevelRange[0] && this.PGc <= a.LevelRange[1]; r = e.includes(a.Id), t && r) && i.push(a.Id);
+            for (const a of ConfigManager_1.ConfigManager.LoadingConfig.GetLevelArea()) 1 === a.Type && (e = this.PGc >= a.LevelRange[0] && this.PGc <= a.LevelRange[1]; r = t.includes(a.Id), e && r) && i.push(a.Id);
             return i
         }
     }
     DGc()
     {
-        var e;
+        var t;
         this.PGc = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerLevel();
         this._Ui = ModelManager_1.ModelManager.GameModeModel.MapId;
-        this.L9e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(), 0 !== ModelManager_1.ModelManager.LoadingModel.TargetTeleportId && void 0 !== ModelManager_1.ModelManager.LoadingModel.TargetTeleportId && (e = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(ModelManager_1.ModelManager.LoadingModel.TargetTeleportId); ModelManager_1.ModelManager.LoadingModel.TargetTeleportId = 0, e) && void 0 !== (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityData(e.TeleportEntityConfigId, e.MapId)) && (this.L9e = e.AreaId)
+        this.L9e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(), 0 !== ModelManager_1.ModelManager.LoadingModel.TargetTeleportId && void 0 !== ModelManager_1.ModelManager.LoadingModel.TargetTeleportId && (t = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(ModelManager_1.ModelManager.LoadingModel.TargetTeleportId); ModelManager_1.ModelManager.LoadingModel.TargetTeleportId = 0, t) && void 0 !== (t = ModelManager_1.ModelManager.CreatureModel?.GetEntityData(t.TeleportEntityConfigId, t.MapId)) && (this.L9e = t.AreaId);
+        this.XXS = ModelManager_1.ModelManager.AreaModel.GetAllAreaIdInheritableById(this.L9e)
+    }
+    YXS(t)
+    {
+        for (const e of t.AreaId)
+            if (this.XXS.includes(e)) return !0;
+        return !1
     }
     UGc()
     {
-        var e, t, r, i;
+        var t, e, r, i;
         a = ConfigManager_1.ConfigManager.LoadingConfig.GetLevelArea();
         o = [];
         n = [];
-        for (const g of a) 1 !== g.Id && 0 === g.Type && (e = this.PGc >= g.LevelRange[0] && this.PGc <= g.LevelRange[1]; t = g.MapId.includes(this._Ui); r = g.AreaId.includes(this.L9e); i = 0 === g.ConditionGroup || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(g.ConditionGroup.toString(), void 0), e && t && i && o.push(g), e && r && i) && n.push(g);
+        for (const M of a) 1 !== M.Id && 0 === M.Type && (t = this.PGc >= M.LevelRange[0] && this.PGc <= M.LevelRange[1]; e = M.MapId.includes(this._Ui); r = this.YXS(M); i = 0 === M.ConditionGroup || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(M.ConditionGroup.toString(), void 0), t && e && i && o.push(M), t && r && i) && n.push(M);
         var s = 0 < o.length ? o : n;
-        h = s.filter(e => e.IsLimitShow);
-        s = s.filter(e => !e.IsLimitShow);
-        if (0 < h.length && 0 < h.filter(e =>
+        h = s.filter(t => t.IsLimitShow);
+        s = s.filter(t => !t.IsLimitShow);
+        if (0 < h.length && 0 < h.filter(t =>
             {
-                e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e.ActivityId);
-                return void 0 !== e && e.CheckIfInOpenTime()
-            }).length) return h.map(e => e.Id);
-        return 0 === s.length ? [a[0].Id] : s.map(e => e.Id)
+                t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(t.ActivityId);
+                return void 0 !== t && t.CheckIfInOpenTime()
+            }).length) return h.map(t => t.Id);
+        return 0 === s.length ? [a[0].Id] : s.map(t => t.Id)
     }
     pvi()
     {
-        let t = this.mvi * Math.random();
-        for (let e = 0; e < this.dvi.length;
-            ++e)
+        let e = this.mvi * Math.random();
+        for (let t = 0; t < this.dvi.length;
+            ++t)
         {
-            var r = this.dvi[e];
-            if (!(t > r.Weight)) return e;
-            t -= r.Weight
+            var r = this.dvi[t];
+            if (!(e > r.Weight)) return t;
+            e -= r.Weight
         }
         return 0
     }
@@ -98,11 +106,11 @@ class LoadingShowData
         if (0 !== this.uvi.length)
         {
             if (1 === this.uvi.length) return this.uvi[0];
-            let e = -1;
+            let t = -1;
             for (;
-                (e = this.pvi()) === this.hLt;
+                (t = this.pvi()) === this.hLt;
             );
-            return this.hLt = e;
+            return this.hLt = t;
             this.uvi[this.hLt]
         }
     }

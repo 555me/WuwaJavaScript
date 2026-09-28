@@ -4,8 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.PhantomInteractGridMediumItemGrid = void 0;
-const MediumItemGrid_1 = require("../../../Common/MediumItemGrid/MediumItemGrid");
-PhantomInteractModel_1 = require("../PhantomInteractModel");
+const ModelManager_1 = require("../../../../Manager/ModelManager");
+MediumItemGrid_1 = require("../../../Common/MediumItemGrid/MediumItemGrid");
 class PhantomInteractGridMediumItemGrid extends MediumItemGrid_1.MediumItemGrid
 {
     constructor()
@@ -15,27 +15,27 @@ class PhantomInteractGridMediumItemGrid extends MediumItemGrid_1.MediumItemGrid
         this.NOe = -1;
         this.$8i = void 0;
         this.zDf = !1;
-        this.RFe = t =>
+        this.RFe = e =>
         {
-            1 !== t.State ? this.GetItemGridExtendToggle().SetToggleState(1, !1) : this.Nji?.(this.$8i; this.NOe)
+            1 !== e.State ? this.GetItemGridExtendToggle().SetToggleState(1, !1) : this.Nji?.(this.$8i; this.NOe)
         }
     }
-    Refresh(t, e, i)
+    Refresh(e, t, i)
     {
         this.NOe = i;
         let s = 0;
-        (this.$8i = t).IsSpecial && (s = t.IsInArea ? 1 : 2);
-        this.zDf = PhantomInteractModel_1.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(t.MonsterId) && t.InSlotIndex < 0;
+        (this.$8i = e).IsSpecial && (s = e.IsInArea ? 1 : 2);
+        this.zDf = ModelManager_1.ModelManager.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e.MonsterId) && e.InSlotIndex < 0;
         i = {
             Type: 3,
-            Data: t,
-            MonsterId: t.MonsterInfoId,
-            BottomTextId: t.Name,
-            Level: t.Cost,
+            Data: e,
+            MonsterId: e.MonsterInfoId,
+            BottomTextId: e.Name,
+            Level: e.Cost,
             IsLevelTextUseChangeColor: !0,
             SpecialSkill: s,
-            IsDisable: !t.IsUnlocked,
-            SortNum: t.InSlotIndex + 1,
+            IsDisable: !e.IsUnlocked,
+            SortNum: e.InSlotIndex + 1,
             IsRedDotVisible: this.zDf,
             QualityId: 1
         };
@@ -46,9 +46,9 @@ class PhantomInteractGridMediumItemGrid extends MediumItemGrid_1.MediumItemGrid
     {
         this.BindOnExtendToggleStateChanged(this.RFe)
     }
-    SetOnClickCallBack(t)
+    SetOnClickCallBack(e)
     {
-        this.Nji = t
+        this.Nji = e
     }
 }
 exports.PhantomInteractGridMediumItemGrid = PhantomInteractGridMediumItemGrid;

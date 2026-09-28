@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EGiantResponseType = exports.EGiantStableValueBoundary = exports.EGiantEcoType = exports.EGiantStableValueType = exports.EGiantRoleState = exports.EGiantTriggerType = exports.EGiantIdleType = exports.EGiantAnimationType = exports.countNameMap = exports.elementalTypeNameByValue = exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
+exports.moveStateSchemeConfig = exports.abpAnimSchemeConfig = exports.avgSolarSchoolExpressionAnimationKeys = exports.EGiantResponseType = exports.EGiantStableValueBoundary = exports.EGiantEcoType = exports.EGiantStableValueType = exports.EGiantRoleState = exports.EGiantTriggerType = exports.EGiantIdleType = exports.EGiantAnimationType = exports.countNameMap = exports.elementalTypeNameByValue = exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
 exports.npcPerformStateConfig = {
     "幽灵态": ["常态", "幽灵"],
     "禁锢态": ["常态", "禁锢"],
@@ -49,7 +49,8 @@ exports.vehicleTypeCnMap = {
         Motorcycle: "摩托(3.0)",
         Thunderbird: "雷鸟(3.3)",
         CyberpunkShareEmptyVehicle: "赛博朋克联动共乘空场景物件载具(3.4)",
-        WoodenOxenAndFlowingHorses: "木牛流马"
+        WoodenOxenAndFlowingHorses: "木牛流马",
+        AnnaVehicle: "安娜飞车(4.0)"
     },
     function (e)
     {
@@ -136,4 +137,14 @@ exports.countNameMap = {
         e.PlayAnimation = "PlayAnimation";
         e.PlayFlow = "PlayFlow"
     }(EGiantResponseType = exports.EGiantResponseType || (exports.EGiantResponseType = {}));
+exports.avgSolarSchoolExpressionAnimationKeys = ["BodyAnimation", "MouthAnimation", "MouthOpenSmallAnimation", "MouthOpenLargeAnimation", "EyeAnimation", "BlinkAnimation"];
+exports.abpAnimSchemeConfig = {
+    [0]: "方案一",
+    1: "方案二"
+};
+exports.moveStateSchemeConfig = {
+    [1]: "走",
+    2: "跑",
+    3: "冲刺"
+};
 //# sourceMappingURL=ICommon.js.map

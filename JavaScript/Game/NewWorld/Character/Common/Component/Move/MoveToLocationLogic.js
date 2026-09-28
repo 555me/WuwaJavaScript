@@ -71,8 +71,8 @@ class MoveToLocation
     {
         this.Jh = t;
         this.Hte = this.Jh.GetComponent(3);
-        this.mBe = this.Jh.GetComponent(115);
-        this.oRe = this.Jh.GetComponent(192);
+        this.mBe = this.Jh.GetComponent(117);
+        this.oRe = this.Jh.GetComponent(195);
         this.wDe = this.Hte.CreatureData.GetPbDataId()
     }
     SetMoveToLocation(t)

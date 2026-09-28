@@ -131,7 +131,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static TestLeaveSplineMove(t)
     {
-        t.GetEntityNoBlueprint().GetComponent(122).EndSplineMove(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraSpline()
+        t.GetEntityNoBlueprint().GetComponent(124).EndSplineMove(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraSpline()
     }
     static GetBaseCharacterTransform()
     {
@@ -150,7 +150,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static DetachFromHost(t, e, r)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && (t = t.GetComponent(195))?.Valid && t.DetachFromHost(e, r, !0)
+        t?.Valid && (t = t.GetComponent(198))?.Valid && t.DetachFromHost(e, r, !0)
     }
     static GetCharacterGravityDirect()
     {
@@ -191,7 +191,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         CharacterBlueprintFunctionLibrary.EntityTimeDilation || (CharacterBlueprintFunctionLibrary.EntityTimeDilation = new UE.SEntityTimeDilation);
         CharacterBlueprintFunctionLibrary.EntityTimeDilation.SourceType = -1;
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 137);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 139);
         return t?.Valid && (t = t.GetTopForeverTimeScaleConfig()) && (CharacterBlueprintFunctionLibrary.EntityTimeDilation.SourceType = t.SourceType; CharacterBlueprintFunctionLibrary.EntityTimeDilation.TimeDilation = t.TimeDilation), CharacterBlueprintFunctionLibrary.EntityTimeDilation
     }
     static GetSelfCenteredMode()
@@ -217,40 +217,40 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetCharacterDirectlySightLockEnableState(t, e)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(192)?.SetDirectlySightEnableState(e, "通过蓝图接口设置")
+        t?.Valid && t.GetComponent(195)?.SetDirectlySightEnableState(e, "通过蓝图接口设置")
     }
     static SetCharacterSightLockBoneLimit(t; e = -23; r = 23; a = -10; i = 13; n = 5; o = new UE.Vector(.3, -1, 0); c = new UE.Vector(.3, -1, 0))
     {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(192)?.SetSightBoneLimit(e, r, a, i, n, o, c)
+        t?.Valid && t.GetComponent(195)?.SetSightBoneLimit(e, r, a, i, n, o, c)
     }
     static RestoreSightLockBoneLimit(t)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(192)?.RestoreSightBoneLimit()
+        t?.Valid && t.GetComponent(195)?.RestoreSightBoneLimit()
     }
     static GetCharacterMovementModeInfo(t)
     {
         var e;
         t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (e = t.GetComponent(193)?.CharacterMovement)?.IsValid() && t.GetComponent(190)?.Valid ? "Mode: " + CharacterUtils_1.CharacterUtils.GetMovementModeName(e.MovementMode) + ", CustomMode: " + CharacterUtils_1.CharacterUtils.GetCustomMovementModeName(e.CustomMovementMode) : ""
+        return t?.Valid && (e = t.GetComponent(196)?.CharacterMovement)?.IsValid() && t.GetComponent(193)?.Valid ? "Mode: " + CharacterUtils_1.CharacterUtils.GetMovementModeName(e.MovementMode) + ", CustomMode: " + CharacterUtils_1.CharacterUtils.GetCustomMovementModeName(e.CustomMovementMode) : ""
     }
     static GetCharacterMovementStateInfo(t)
     {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (t.GetComponent(193)?.CharacterMovement)?.IsValid() && (t = t.GetComponent(190))?.Valid ? "PositionState: " + CharacterUnifiedStateTypes_1.ECharPositionState[t.PositionState] + ", MoveState: " + CharacterUnifiedStateTypes_1.ECharMoveState[t.MoveState] : ""
+        return t?.Valid && (t.GetComponent(196)?.CharacterMovement)?.IsValid() && (t = t.GetComponent(193))?.Valid ? "PositionState: " + CharacterUnifiedStateTypes_1.ECharPositionState[t.PositionState] + ", MoveState: " + CharacterUnifiedStateTypes_1.ECharMoveState[t.MoveState] : ""
     }
     static GetVehicleMovementModeInfo(t)
     {
         var e;
         t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (e = (t = t.GetComponent(254))?.VehicleMovement, t?.Valid) && e?.IsValid() ? "Mode: " + CharacterUtils_1.CharacterUtils.GetVehicleMovementModeName(e.MovementMode) + ", " : ""
+        return t?.Valid && (e = (t = t.GetComponent(257))?.VehicleMovement, t?.Valid) && e?.IsValid() ? "Mode: " + CharacterUtils_1.CharacterUtils.GetVehicleMovementModeName(e.MovementMode) + ", " : ""
     }
     static GetVehicleMovementStateInfo(t)
     {
         t = EntitySystem_1.EntitySystem.Get(t);
         if (!t?.Valid) return "";
-        t = t.GetComponent(254);
+        t = t.GetComponent(257);
         if (!t?.Valid || !t.VehicleMovement?.IsValid()) return "";
         let e = "";
         return t instanceof MotorcycleMoveComponent_1.MotorcycleMoveComponent && (e = ", Drifting: " + (t.DriftingState ? "true" : "false")), "IsMoving: " + (t.IsMoving ? "true" : "false") + ", IsStandardGravity: " + (t.IsStandardGravity ? "true" : "false") + e

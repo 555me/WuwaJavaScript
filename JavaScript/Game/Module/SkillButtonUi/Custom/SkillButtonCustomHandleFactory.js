@@ -15,21 +15,21 @@ class SkillButtonCustomHandleFactory
             t = SkillButtonCustomById_1.configSkillButtonCustomById.GetConfig(t);
             if (t)
             {
-                var o = this.GetSkillButtonCustomHandleByType(t.Type);
-                if (o)
+                var l = this.GetSkillButtonCustomHandleByType(t.Type);
+                if (l)
                 {
-                    for (const l of t.TagIds) o.TagIds.push(l);
-                    for (const u of t.BuffIds) o.BuffIds.push(u);
-                    for (const n of t.Params) o.Params.push(n)
+                    for (const o of t.TagIds) l.TagIds.push(o);
+                    for (const u of t.BuffIds) l.BuffIds.push(u);
+                    for (const n of t.Params) l.Params.push(n)
                 }
-                return o
+                return l
             }
         }
     }
     static GetSkillButtonCustomHandleByType(t)
     {
-        var o = SkillButtonCustomHandleFactory.Map.get(t);
-        if (o) return (o = new o).HandleType = t, o
+        var l = SkillButtonCustomHandleFactory.Map.get(t);
+        if (l) return (l = new l).HandleType = t, l
     }
-}(exports.SkillButtonCustomHandleFactory = SkillButtonCustomHandleFactory).Map = new Map([[1, SkillButtonCustomHandle_1.SkillButtonCustomHandleKeLaiTaUltimate], [2, SkillButtonCustomHandle_1.SkillButtonCustomHandleHackFollowAttach], [3, SkillButtonCustomHandle_1.SkillButtonCustomHandleZanNiUltimate], [4, SkillButtonCustomHandle_1.SkillButtonCustomHandleAimisiMobileUpDown], [5, SkillButtonCustomHandle_1.SkillButtonCustomHandleDotIndicator], [6, SkillButtonCustomHandle_1.SkillButtonCustomHandleSharedHoldRingFx], [7, SkillButtonCustomHandle_1.SkillButtonCustomHandleHoldRingFxSimulateRestore], [8, SkillButtonCustomHandle_1.SkillButtonCustomHandleOverrideAttributeColorByTag]]);
+}(exports.SkillButtonCustomHandleFactory = SkillButtonCustomHandleFactory).Map = new Map([[1, SkillButtonCustomHandle_1.SkillButtonCustomHandleKeLaiTaUltimate], [2, SkillButtonCustomHandle_1.SkillButtonCustomHandleHackFollowAttach], [3, SkillButtonCustomHandle_1.SkillButtonCustomHandleZanNiUltimate], [4, SkillButtonCustomHandle_1.SkillButtonCustomHandleAimisiMobileUpDown], [5, SkillButtonCustomHandle_1.SkillButtonCustomHandleDotIndicator], [6, SkillButtonCustomHandle_1.SkillButtonCustomHandleSharedHoldRingFx], [7, SkillButtonCustomHandle_1.SkillButtonCustomHandleHoldRingFxSimulateRestore], [8, SkillButtonCustomHandle_1.SkillButtonCustomHandleOverrideAttributeColorByTag], [9, SkillButtonCustomHandle_1.SkillButtonCustomHandleExploreAsFight], [10, SkillButtonCustomHandle_1.SkillButtonCustomHandleButtonDisappear]]);
 //# sourceMappingURL=SkillButtonCustomHandleFactory.js.map

@@ -28,26 +28,26 @@ class RoverlikeRoleSelectView extends UiViewBase_1.UiViewBase
         this.ZAt = void 0;
         this._s1 = void 0;
         this.u1d = void 0;
-        this.Yqv = void 0;
-        this.zqv = void 0;
+        this.F$v = void 0;
+        this.N$v = void 0;
         this.MKi = void 0;
-        this.Jqv = void 0;
-        this.Zqv = void 0;
-        this.eOv = 0;
-        this.tOv = [];
-        this._ly = 0;
-        this.uly = new Set;
-        this.iOv = e =>
+        this.V$v = void 0;
+        this.H$v = void 0;
+        this.j$v = 0;
+        this.$$v = [];
+        this.RBy = 0;
+        this.wBy = new Set;
+        this.W$v = e =>
         {
-            1 === e && (this.rOv(this.oOv(ROLE_TYPE_INDEX_LIGHT)); this.PlayOrReplaySequence("Switch"))
+            1 === e && (this.K$v(this.Q$v(ROLE_TYPE_INDEX_LIGHT)); this.PlayOrReplaySequence("Switch"))
         };
-        this.nOv = e =>
+        this.X$v = e =>
         {
-            1 === e && (this.rOv(this.oOv(ROLE_TYPE_INDEX_DARK)); this.PlayOrReplaySequence("Switch"))
+            1 === e && (this.K$v(this.Q$v(ROLE_TYPE_INDEX_DARK)); this.PlayOrReplaySequence("Switch"))
         };
         this.p5t = e =>
         {
-            this.cly(this.eOv) ? (this.OpenParam?.OnConfirm?.(this.eOv); this.CloseMe()) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RoleSelect_LockedTip")
+            this.LBy(this.j$v) ? (this.OpenParam?.OnConfirm?.(this.j$v); this.CloseMe()) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RoleSelect_LockedTip")
         };
         this.I5t = () =>
         {
@@ -62,35 +62,35 @@ class RoverlikeRoleSelectView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIItem], [10, UE.UIGridLayout], [11, UE.UIItem], [12, UE.UIGridLayout], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
-this.iOv], [2;
-this.nOv]]
+this.W$v], [2;
+this.X$v]]
     }
     async OnBeforeStartAsync()
     {
         this._s1 = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectTitlePanel;
         this.u1d = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectUnlockPanel;
-        this.Yqv = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectElementTogglePanel;
-        this.zqv = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectElementTogglePanel, await Promise.all([this._s1.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
+        this.F$v = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectElementTogglePanel;
+        this.N$v = new RoverlikeRoleSelectPanels_1.RoverlikeRoleSelectElementTogglePanel, await Promise.all([this._s1.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
 this.u1d.CreateThenShowByActorAsync(this.GetItem(14).GetOwner());
-this.Yqv.CreateThenShowByActorAsync(this.GetExtendToggle(1).GetOwner());
-this.zqv.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
+this.F$v.CreateThenShowByActorAsync(this.GetExtendToggle(1).GetOwner());
+this.N$v.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
     }
     OnStart()
     {
-        this.tOv = (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfigList() ?? []).map(e => e.Id);
+        this.$$v = (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfigList() ?? []).map(e => e.Id);
         var e = this.OpenParam;
-        this._ly = e?.InstId ?? 0;
-        this.dly();
+        this.RBy = e?.InstId ?? 0;
+        this.bBy();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.I5t);
         this.ZAt = new ButtonItem_1.ButtonItem(this.GetButton(15).RootUIComp);
         this.ZAt.SetFunction(this.p5t);
-        this.GetExtendToggle(1)?.CanExecuteChange.Bind(() => this.eOv !== this.oOv(ROLE_TYPE_INDEX_LIGHT));
-        this.GetExtendToggle(2)?.CanExecuteChange.Bind(() => this.eOv !== this.oOv(ROLE_TYPE_INDEX_DARK));
+        this.GetExtendToggle(1)?.CanExecuteChange.Bind(() => this.j$v !== this.Q$v(ROLE_TYPE_INDEX_LIGHT));
+        this.GetExtendToggle(2)?.CanExecuteChange.Bind(() => this.j$v !== this.Q$v(ROLE_TYPE_INDEX_DARK));
         this.DdC();
-        this.aOv();
-        this.hOv();
-        this.rOv(this.lOv())
+        this.z$v();
+        this.J$v();
+        this.K$v(this.Z$v())
     }
     OnBeforeDestroy()
     {
@@ -98,61 +98,61 @@ this.zqv.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
         this.ZAt = void 0;
         this._s1 = void 0;
         this.u1d = void 0;
-        this.Yqv = void 0;
-        this.zqv = void 0;
+        this.F$v = void 0;
+        this.N$v = void 0;
         this.MKi = void 0;
-        this.Jqv = void 0;
-        this.Zqv = void 0
+        this.V$v = void 0;
+        this.H$v = void 0
     }
     DdC()
     {
         var e = this.GetScrollViewWithScrollbar(8).GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass());
         this.MKi = new GenericLayout_1.GenericLayout(e, () => new RoverlikeRoleSelectInfoItem_1.RoverlikeRoleSelectInfoItem; this.GetItem(9).GetOwner())
     }
-    aOv()
+    z$v()
     {
-        this.Jqv = new GenericLayout_1.GenericLayout(this.GetGridLayout(10), () => new RoverlikeRoleSelectAssistRoleItem_1.RoverlikeRoleSelectAssistRoleItem; this.GetItem(11).GetOwner());
-        this.Zqv = new GenericLayout_1.GenericLayout(this.GetGridLayout(12), () => new RoverlikeRoleSelectAssistRoleItem_1.RoverlikeRoleSelectAssistRoleItem; this.GetItem(13).GetOwner())
+        this.V$v = new GenericLayout_1.GenericLayout(this.GetGridLayout(10), () => new RoverlikeRoleSelectAssistRoleItem_1.RoverlikeRoleSelectAssistRoleItem; this.GetItem(11).GetOwner());
+        this.H$v = new GenericLayout_1.GenericLayout(this.GetGridLayout(12), () => new RoverlikeRoleSelectAssistRoleItem_1.RoverlikeRoleSelectAssistRoleItem; this.GetItem(13).GetOwner())
     }
-    lOv()
+    Z$v()
     {
         var e = this.OpenParam?.DefaultRoleTypeId;
-        return void 0 !== e && this.tOv.includes(e) || 0 < (e = ModelManager_1.ModelManager.RoverlikeModel?.GetLastPassRoleTypeId() ?? 0) && this.tOv.includes(e) ? e : this.oOv(ROLE_TYPE_INDEX_LIGHT)
+        return void 0 !== e && this.$$v.includes(e) || 0 < (e = ModelManager_1.ModelManager.RoverlikeModel?.GetLastPassRoleTypeId() ?? 0) && this.$$v.includes(e) ? e : this.Q$v(ROLE_TYPE_INDEX_LIGHT)
     }
-    oOv(e)
+    Q$v(e)
     {
-        var t = this.tOv[e];
+        var t = this.$$v[e];
         return void 0 !== t ? t : e === ROLE_TYPE_INDEX_LIGHT ? 1 : 2
     }
-    rOv(e)
+    K$v(e)
     {
-        var t = (this.eOv = e) === this.oOv(ROLE_TYPE_INDEX_LIGHT);
-        i = (this.GetExtendToggle(1)?.SetToggleStateForce(t ? 1 : 0, !1); this.GetExtendToggle(2)?.SetToggleStateForce(t ? 0 : 1, !1); this._Ov(e));
+        var t = (this.j$v = e) === this.Q$v(ROLE_TYPE_INDEX_LIGHT);
+        i = (this.GetExtendToggle(1)?.SetToggleStateForce(t ? 1 : 0, !1); this.GetExtendToggle(2)?.SetToggleStateForce(t ? 0 : 1, !1); this.eWv(e));
         this.pB1();
         this._s1?.RefreshElement(t, i);
-        this.zPv(i);
-        this.uOv(e);
+        this.sFv(i);
+        this.tWv(e);
         this.FBg(e, i)
     }
     pB1()
     {
-        var e = this.oOv(ROLE_TYPE_INDEX_LIGHT);
-        t = this.oOv(ROLE_TYPE_INDEX_DARK);
-        i = this.eOv === e;
-        this.GetItem(5)?.SetUIActive(i && this.cly(e));
-        this.GetItem(6)?.SetUIActive(!i && this.cly(t))
+        var e = this.Q$v(ROLE_TYPE_INDEX_LIGHT);
+        t = this.Q$v(ROLE_TYPE_INDEX_DARK);
+        i = this.j$v === e;
+        this.GetItem(5)?.SetUIActive(i && this.LBy(e));
+        this.GetItem(6)?.SetUIActive(!i && this.LBy(t))
     }
-    hOv()
+    J$v()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel?.GetMainRoleId() === RoverlikeDefine_1.ROVERLIKE_ROLE_ID_MALE;
         this.GetItem(3)?.SetUIActive(e);
         this.GetItem(4)?.SetUIActive(!e)
     }
-    zPv(e)
+    sFv(e)
     {
-        this.MKi?.RefreshByData(this.eAv(e))
+        this.MKi?.RefreshByData(this.lFv(e))
     }
-    eAv(e)
+    lFv(e)
     {
         if (!e) return [];
         var t = e.SkillTitleList ?? [];
@@ -166,7 +166,7 @@ this.zqv.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
         });
         return s
     }
-    uOv(e)
+    tWv(e)
     {
         var t;
         i = this.CNe?.Id ?? 0;
@@ -176,31 +176,31 @@ this.zqv.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
         {
             BlessRoleId: r.Id
         });
-        this.Jqv?.RefreshByData(s);
-        this.Zqv?.RefreshByData(o)
+        this.V$v?.RefreshByData(s);
+        this.H$v?.RefreshByData(o)
     }
     FBg(e, t)
     {
-        var i = this.cly(e);
+        var i = this.LBy(e);
         this.u1d?.SetActive(!i), i || (e = this.CNe?.IsRoleTypeUnlocked(e) ?? !1; this.u1d?.RefreshUnlockDesc(e ? "RoverRogue_ElementLocked" : t?.UnlockDesc ?? ""));
-        this.Yqv?.SetLocked(!this.cly(this.oOv(ROLE_TYPE_INDEX_LIGHT)));
-        this.zqv?.SetLocked(!this.cly(this.oOv(ROLE_TYPE_INDEX_DARK)));
+        this.F$v?.SetLocked(!this.LBy(this.Q$v(ROLE_TYPE_INDEX_LIGHT)));
+        this.N$v?.SetLocked(!this.LBy(this.Q$v(ROLE_TYPE_INDEX_DARK)));
         this.ZAt?.SetActive(i)
     }
-    _Ov(e)
+    eWv(e)
     {
         return ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(e)
     }
-    dly()
+    bBy()
     {
-        this.uly.clear();
-        var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this._ly)?.RoverList ?? [];
+        this.wBy.clear();
+        var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.RBy)?.RoverList ?? [];
         if (!(e.length <= 0))
-            for (const t of e) this.uly.add(t)
+            for (const t of e) this.wBy.add(t)
     }
-    cly(e)
+    LBy(e)
     {
-        return this.uly.has(e)
+        return this.wBy.has(e)
     }
 }
 exports.RoverlikeRoleSelectView = RoverlikeRoleSelectView;

@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (o, e, a, t)
+var __decorate = this && this.__decorate || function (o, e, t, a)
 {
     var r;
     l = arguments.length;
-    i = l < 3 ? e : null === t ? t = Object.getOwnPropertyDescriptor(e, a) : t;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(o, e, a, t);
+    i = l < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, t) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(o, e, t, a);
     else
-        for (var n = o.length - 1; 0 <= n; n--)(r = o[n]) && (i = (l < 3 ? r(i) : 3 < l ? r(e, a, i) : r(e, a)) || i);
-    return 3 < l && i && Object.defineProperty(e, a, i), i
+        for (var _ = o.length - 1; 0 <= _; _--)(r = o[_]) && (i = (l < 3 ? r(i) : 3 < l ? r(e, t, i) : r(e, t)) || i);
+    return 3 < l && i && Object.defineProperty(e, t, i), i
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -32,7 +32,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     async PlayTeleportTransition()
     {
         var o = this.TeleportContext.TransitionConfig;
-        if (o) await this.vfv(o);
+        if (o) await this.Gyv(o);
         else
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 播放过渡效果(协议) 开始执行");
@@ -75,7 +75,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     async WaitTeleportTransition()
     {
         var o = this.TeleportContext.TransitionConfig;
-        if (o) await this.yfv(o);
+        if (o) await this.qyv(o);
         else
         {
             switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 等待过渡效果(协议) 开始执行"); this.TeleportContext.ServerReason)
@@ -179,28 +179,28 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
         }
         else await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6)
     }
-    async vfv(o)
+    async Gyv(o)
     {
         switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 播放过渡效果(配置) 开始执行", ["ConfigId";
 this.TeleportContext.TransitionConfigId], ["Type", o.Type]), o.Type)
         {
             case IAction_1.ETeleportTransitionType.PlayMp4:
-                await this.Sfv(o);
+                await this.Oyv(o);
                 break;
             case IAction_1.ETeleportTransitionType.CenterText:
                 var e = o;
-                await TeleportTransitionHelper.Mfv(e, !1);
+                await TeleportTransitionHelper.Fyv(e, !1);
                 break;
             case IAction_1.ETeleportTransitionType.PlayEffect:
                 e = o;
-                TeleportTransitionHelper.Efv(e);
+                TeleportTransitionHelper.Nyv(e);
                 break;
             case IAction_1.ETeleportTransitionType.Seamless:
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 51, "TransitionType.Seamless开始"), await this.TeleportContext.TeleportSeamlessHelper?.SeamlessTeleportPreStart(), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 51, "TransitionType.Seamless完成");
                 break;
             case IAction_1.ETeleportTransitionType.FadeInScreen:
                 e = o;
-                await TeleportTransitionHelper.Ifv(e);
+                await TeleportTransitionHelper.Vyv(e);
                 break;
             case IAction_1.ETeleportTransitionType.CharacterDisplay:
                 e = o;
@@ -212,19 +212,19 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type]), o.Type)
                 break;
             case IAction_1.ETeleportTransitionType.CustomScreen:
                 e = o;
-                await TeleportTransitionHelper.Tfv(e);
+                await TeleportTransitionHelper.Hyv(e);
                 break;
             case IAction_1.ETeleportTransitionType.SpecialCustomLoading:
                 e = o;
-                await TeleportTransitionHelper.Rfv(e);
+                await TeleportTransitionHelper.jyv(e);
                 break;
             case IAction_1.ETeleportTransitionType.PlayFlow:
             {
                 e = o;
-                const a = this.TeleportContext.CgTeleportCompleted;
-                await TeleportTransitionHelper.Lfv(e, () =>
+                const t = this.TeleportContext.CgTeleportCompleted;
+                await TeleportTransitionHelper.$yv(e, () =>
                 {
-                    a?.SetResult(!0)
+                    t?.SetResult(!0)
                 });
                 break
             }
@@ -234,7 +234,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type]), o.Type)
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 播放过渡效果(配置) 执行完成", ["ConfigId";
 this.TeleportContext.TransitionConfigId], ["Type", o.Type])
     }
-    async yfv(o)
+    async qyv(o)
     {
         switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 等待过渡效果(配置) 开始执行", ["ConfigId";
 this.TeleportContext.TransitionConfigId], ["Type", o.Type]), o.Type)
@@ -273,7 +273,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type]), o.Type)
             case IAction_1.ETeleportTransitionType.PlayFlow:
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 75, "等待传送过渡: 播放剧情"), await this.TeleportContext.CgTeleportCompleted?.Promise;
                 var e = o;
-                await TeleportTransitionHelper.wfv(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 75, "等待传送过渡完成: 播放剧情");
+                await TeleportTransitionHelper.Wyv(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 75, "等待传送过渡完成: 播放剧情");
                 break;
             default:
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "等待传送过渡: 未知类型, 走默认路径", ["Type", o.Type]), await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6)
@@ -281,39 +281,39 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type]), o.Type)
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "传送: 等待过渡效果(配置) 执行完成", ["ConfigId";
 this.TeleportContext.TransitionConfigId], ["Type", o.Type])
     }
-    async Sfv(e)
+    async Oyv(e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡: 播放MP4开始", ["Mp4Path", e.Mp4Path]);
         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, e.IsFadeInScreenAfterTeleport ? (ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor = "White" === e.BackgroundColor?.FadeOut ? IAction_1.EMovieBackgroundType.White : IAction_1.EMovieBackgroundType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, "Teleport_PlayMp4_" + e.Mp4Path, 1, "White" === e.BackgroundColor?.FadeIn ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, !1, !1, void 0, !0); ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !0) : ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !1;
         ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, e.Mp4Path, () =>
         {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.Mp4Path, Net_1.Net.Call(15414, o; o =>
+            o.x$_ = e.Mp4Path, Net_1.Net.Call(21234, o; o =>
             {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 46, "传送过渡: 播放CG完成请求失败", ["ErrorCode", o.Cvs]);
                 this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
             })
         }; this.TeleportContext.ServerReason === Protocol_1.Aki.Protocol.v4s.Xvs), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡: 播放MP4完成", ["Mp4Path", e.Mp4Path])
     }
-    static async Mfv(o, e)
+    static async Fyv(o, e)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 46, "传送过渡: 黑幕白字开始"), e && (ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = e);
         ModelManager_1.ModelManager.GameModeModel.UseShowCenterText = !0;
         e = o.CenterTextFlow;
         ModelManager_1.ModelManager.PlotModel.PlayFlow = new PlotData_1.PlotFlow(e.FlowListName, e.FlowId, e.StateId), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 0), ModelManager_1.ModelManager.PlotModel.ShowCenterTextForTeleport(), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 46, "传送过渡: 黑幕白字完成")
     }
-    static Efv(o)
+    static Nyv(o)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡: PlayEffect开始", ["EffectDaPath", o.EffectDaPath]), "" !== o.EffectDaPath && ModelManager_1.ModelManager.ScreenEffectModel?.PlayScreenEffect(o.EffectDaPath, "Teleport"), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡: PlayEffect完成")
     }
-    static async Ifv(o)
+    static async Vyv(o)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡: FadeInScreen开始", ["ScreenType", o.ScreenType]);
         ModelManager_1.ModelManager.GameModeModel.UseAsBlackScreen = !0;
         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1;
         o.ScreenType === IAction_1.EFadeInScreenShowType.White ? ModelManager_1.ModelManager.GameModeModel.BlackScreenColor = IAction_1.EFadeInScreenShowType.White : ModelManager_1.ModelManager.GameModeModel.BlackScreenColor = IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_FadeInScreen", 1, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor, !1, !1, void 0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡: FadeInScreen完成")
     }
-    static async Tfv(o)
+    static async Hyv(o)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 88, "传送过渡: CustomScreen开始");
         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1;
@@ -327,16 +327,16 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 88, "传送过渡: CustomScreen完成")
     }
-    static async Rfv(o)
+    static async jyv(o)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 44, "传送过渡: SpecialCustomLoading开始"), ModelManager_1.ModelManager.LoadingModel?.SetSpecialCustomLoadingInfoByConfig(o), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 44, "传送过渡: SpecialCustomLoading完成")
     }
-    static async Lfv(o, e)
+    static async $yv(o, e)
     {
-        var a, t;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情开始"), o.Flow ? ((a = o.FadeInEffect?.FadeInEffect) && "FadeInTime" in a && void 0 !== a.FadeInTime && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情淡入黑幕", ["FadeInTime", a.FadeInTime]); t = a.FadeColor === IAction_1.EFadeInScreenShowType.White ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", a.FadeInTime, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 启动剧情Flow", ["FlowListName", o.Flow.FlowListName]), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.Flow.FlowListName, o.Flow.FlowId, o.Flow.StateId, e), a && "FadeOutTime" in a && void 0 !== a.FadeOutTime && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情淡出黑幕", ["FadeOutTime", a.FadeOutTime]), LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, a.FadeOutTime)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情完成")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 75, "传送过渡: 播放剧情Flow不合法"), e())
+        var t, a;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情开始"), o.Flow ? ((t = o.FadeInEffect?.FadeInEffect) && "FadeInTime" in t && void 0 !== t.FadeInTime && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情淡入黑幕", ["FadeInTime", t.FadeInTime]); a = t.FadeColor === IAction_1.EFadeInScreenShowType.White ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", t.FadeInTime, a)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 启动剧情Flow", ["FlowListName", o.Flow.FlowListName]), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.Flow.FlowListName, o.Flow.FlowId, o.Flow.StateId, e), t && "FadeOutTime" in t && void 0 !== t.FadeOutTime && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情淡出黑幕", ["FadeOutTime", t.FadeOutTime]), LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, t.FadeOutTime)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 75, "传送过渡: 播放剧情完成")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 75, "传送过渡: 播放剧情Flow不合法"), e())
     }
-    static async wfv(o)
+    static async Wyv(o)
     {
         var e;
         o = o.FadeOutEffect?.FadeOutEffect;
@@ -353,7 +353,7 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, e.y5n, () =>
         {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.y5n, Net_1.Net.Call(15414, o; o =>
+            o.x$_ = e.y5n, Net_1.Net.Call(21234, o; o =>
             {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", o.Cvs]);
                 this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
@@ -406,44 +406,79 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
     static ParseTeleportTransitionOptionToPb(o)
     {
         var e;
-        a = Protocol_1.Aki.Protocol.t4s.create();
+        t = Protocol_1.Aki.Protocol.t4s.create();
         switch (o?.Type)
         {
             case IAction_1.ETeleportTransitionType.PlayMp4:
-                a.p5n = Protocol_1.Aki.Protocol.p5n.Proto_PlayMp4, a.q$_.y5n = o.Mp4Path;
+                if (t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_PlayMp4, t.q$_.y5n = o.Mp4Path, t.q$_.O$_ = !!o.ReplayWhenReLogin, t.q$_.WNc = !!o.IsFadeInScreenAfterTeleport, o.BackgroundColor)
+                {
+                    switch (t.q$_.QNc = Protocol_1.Aki.Protocol.XNc.create(), o.BackgroundColor.FadeIn)
+                    {
+                        case IAction_1.EMp4BackgroundColor.Black:
+                            t.q$_.QNc.HNc = Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorBlack;
+                            break;
+                        case IAction_1.EMp4BackgroundColor.White:
+                            t.q$_.QNc.HNc = Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite;
+                            break;
+                        default:
+                            Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 88, "传送过渡: 未处理的Mp4背景色枚举值", ["color", String(o.BackgroundColor.FadeIn)]), t.q$_.QNc.HNc = Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorBlack
+                    }
+                    switch (o.BackgroundColor.FadeOut)
+                    {
+                        case IAction_1.EMp4BackgroundColor.Black:
+                            t.q$_.QNc.$Nc = Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorBlack;
+                            break;
+                        case IAction_1.EMp4BackgroundColor.White:
+                            t.q$_.QNc.$Nc = Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite;
+                            break;
+                        default:
+                            Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 88, "传送过渡: 未处理的Mp4背景色枚举值", ["color", String(o.BackgroundColor.FadeOut)]), t.q$_.QNc.$Nc = Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorBlack
+                    }
+                }
+                if (null != o.AfterTeleportScreenColor) switch (o.AfterTeleportScreenColor)
+                {
+                    case IAction_1.EAfterTeleportScreenColor.Black:
+                        t.q$_.KNc = Protocol_1.Aki.Protocol.KNc.Proto_AfterTeleportScreenColorBlack;
+                        break;
+                    case IAction_1.EAfterTeleportScreenColor.White:
+                        t.q$_.KNc = Protocol_1.Aki.Protocol.KNc.Proto_AfterTeleportScreenColorWhite;
+                        break;
+                    default:
+                        Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 88, "传送过渡: 未处理的传送后屏幕色枚举值", ["color", String(o.AfterTeleportScreenColor)]), t.q$_.KNc = Protocol_1.Aki.Protocol.KNc.Proto_AfterTeleportScreenColorBlack
+                }
                 break;
             case IAction_1.ETeleportTransitionType.PlayEffect:
-                a.p5n = Protocol_1.Aki.Protocol.p5n.Proto_PlayEffect, a.q$_.y5n = o.EffectDaPath;
+                t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_PlayEffect, t.q$_.y5n = o.EffectDaPath;
                 break;
             case IAction_1.ETeleportTransitionType.CenterText:
-                a.p5n = Protocol_1.Aki.Protocol.p5n.Proto_CenterText;
-                a.E5n = Protocol_1.Aki.Protocol.M4s.create();
-                a.E5n.M5n = o.CenterTextFlow.FlowId;
-                a.E5n.v5n = o.CenterTextFlow.FlowListName;
-                a.E5n.S5n = o.CenterTextFlow.StateId;
+                t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_CenterText;
+                t.E5n = Protocol_1.Aki.Protocol.M4s.create();
+                t.E5n.M5n = o.CenterTextFlow.FlowId;
+                t.E5n.v5n = o.CenterTextFlow.FlowListName;
+                t.E5n.S5n = o.CenterTextFlow.StateId;
                 break;
             case IAction_1.ETeleportTransitionType.Seamless:
-                if (a.p5n = Protocol_1.Aki.Protocol.p5n.Proto_Seamless, a.R$s = Protocol_1.Aki.Protocol.w$s.create(), a.R$s.ra1 = !!o.IsTeleportInPlace, a.R$s.oa1 = o.TransitionWeatherDaPath, a.R$s.D$s = o.EffectDaPath, a.R$s.A$s = o.LeastTime, a.R$s.U$s = o.EffectExpandTime, a.R$s.P$s = o.EffectCollapseTime, a.R$s.ra1 = !!o.IsTeleportInPlace, a.R$s.cta = !!o.FloorSettings, o.FloorSettings && ((e = Protocol_1.Aki.Protocol.Eta.create()).Cta = o.FloorSettings.MaterialPath; e.mta = o.FloorSettings.MeshPath; e.gta = o.FloorSettings.Scale.X ?? 1; e.fta = o.FloorSettings.Scale.Y ?? 1; e.vta = o.FloorSettings.ShowTime; e.pta = o.FloorSettings.DisappearTime, a.R$s.dta = e), o.KeepMovementStates?.length)
+                if (t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_Seamless, t.R$s = Protocol_1.Aki.Protocol.w$s.create(), t.R$s.ra1 = !!o.IsTeleportInPlace, t.R$s.oa1 = o.TransitionWeatherDaPath, t.R$s.D$s = o.EffectDaPath, t.R$s.A$s = o.LeastTime, t.R$s.U$s = o.EffectExpandTime, t.R$s.P$s = o.EffectCollapseTime, t.R$s.v0u = o.SceneEffectDaPath, t.R$s.ra1 = !!o.IsTeleportInPlace, null != o.IsNormalStreamingLoad && (t.R$s.dRy = o.IsNormalStreamingLoad), o.SeamlessTeleportFinishConfig && ((e = Protocol_1.Aki.Protocol.T0u.create()).S0u = !!o.SeamlessTeleportFinishConfig.IsNotStopScreenEffect; e.hIu = o.SeamlessTeleportFinishConfig.EffectExtraState ?? 0, t.R$s.y0u = e), t.R$s.cta = !!o.FloorSettings, o.FloorSettings && ((e = Protocol_1.Aki.Protocol.Eta.create()).Cta = o.FloorSettings.MaterialPath; e.mta = o.FloorSettings.MeshPath; e.gta = o.FloorSettings.Scale.X ?? 1; e.fta = o.FloorSettings.Scale.Y ?? 1; e.vta = o.FloorSettings.ShowTime; e.pta = o.FloorSettings.DisappearTime, t.R$s.dta = e), o.KeepMovementStates?.length)
                 {
-                    var t = [];
-                    for (const r of o.KeepMovementStates) "Kite" === r && t.push(Protocol_1.Aki.Protocol.xG1.Proto_Kite);
-                    a.R$s.PG1 = t
+                    var a = [];
+                    for (const r of o.KeepMovementStates) "Kite" === r && a.push(Protocol_1.Aki.Protocol.xG1.Proto_Kite);
+                    t.R$s.PG1 = a
                 }
                 break;
             case IAction_1.ETeleportTransitionType.FadeInScreen:
-                a.p5n = Protocol_1.Aki.Protocol.p5n.Proto_FadeInScreen;
-                a.EIl = o.ScreenType === IAction_1.EFadeInScreenShowType.Black ? 1 : 0;
+                t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_FadeInScreen;
+                t.EIl = o.ScreenType === IAction_1.EFadeInScreenShowType.Black ? 1 : 0;
                 break;
             case IAction_1.ETeleportTransitionType.CustomScreen:
-                this.sOd(a, o);
+                this.sOd(t, o);
                 break;
             case IAction_1.ETeleportTransitionType.SpecialCustomLoading:
-                this.fpm(a, o);
+                this.fpm(t, o);
                 break;
             default:
-                a.p5n = Protocol_1.Aki.Protocol.p5n.Proto_Empty
+                t.p5n = Protocol_1.Aki.Protocol.p5n.Proto_Empty
         }
-        return a
+        return t
     }
     static sOd(o, e)
     {
@@ -459,8 +494,8 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
     }
     static async PlayTransitionWithPlayFlow(o, e)
     {
-        var a, t;
-        o && o.wp0 ? (void 0 !== (a = o.Axd?.jxd)?.$xd && (t = 0 === a.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", a.$xd, t)), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.wp0.v5n, o.wp0.M5n, o.wp0.S5n, e), void 0 !== (t = a?.Wxd) && LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 75, "传送过渡播放剧情: Proto_PlayFlowPb不合法"), e())
+        var t, a;
+        o && o.wp0 ? (void 0 !== (t = o.Axd?.jxd)?.$xd && (a = 0 === t.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", t.$xd, a)), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.wp0.v5n, o.wp0.M5n, o.wp0.S5n, e), void 0 !== (a = t?.Wxd) && LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, a)) : (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 75, "传送过渡播放剧情: Proto_PlayFlowPb不合法"), e())
     }
     static async WaitPlayFlowFadeOut(o)
     {
@@ -474,6 +509,6 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
         return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || Global_1.Global.BaseCharacter?.IsValid() && (o = Global_1.Global.BaseCharacter.CharacterActorComponent; o = UE.VectorDouble.Dist(o.ActorLocation; this.TeleportContext.TargetPosition); e = CommonParamById_1.configCommonParamById.GetIntConfig("TeleportRatingRange"), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "QueryDefaultTeleportMode", ["threshold", e]), o < e) ? 3 : 2
     }
 }
-__decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 80, "传送过渡: 默认")], TeleportTransitionHelper.prototype, "PlayTransitionFallback", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 80, "传送过渡: 播放MP4")], TeleportTransitionHelper.prototype, "PlayTransitionMp4", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 46, "传送过渡: 黑幕白字")], TeleportTransitionHelper, "PlayTransitionCenterText", null), __decorate([(0, Log_1.logDecorator)("TeleportMisc", 101, "传送过渡: PlayEffect")], TeleportTransitionHelper, "PlayTransitionEffect", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 80, "传送过渡: FadeInScreen")], TeleportTransitionHelper, "PlayTransitionFadeInScreen", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 80, "传送过渡: 角色展示")], TeleportTransitionHelper, "PlayTransitionCharacterDisplay", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 72, "传送过渡: 自定义")], TeleportTransitionHelper, "PlayTransitionCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 44, "传送过渡: 特殊自定义")], TeleportTransitionHelper, "PlayTransitionSpecialCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 88, "传送过渡: Spine")], TeleportTransitionHelper, "PlayTransitionSpecial", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 75, "传送过渡: 播放剧情")], TeleportTransitionHelper, "PlayTransitionWithPlayFlow", null);
+__decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 80, "传送过渡: 默认")], TeleportTransitionHelper.prototype, "PlayTransitionFallback", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 80, "传送过渡: 播放MP4")], TeleportTransitionHelper.prototype, "PlayTransitionMp4", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 46, "传送过渡: 黑幕白字")], TeleportTransitionHelper, "PlayTransitionCenterText", null), __decorate([(0, Log_1.logDecorator)("TeleportMisc", 102, "传送过渡: PlayEffect")], TeleportTransitionHelper, "PlayTransitionEffect", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 80, "传送过渡: FadeInScreen")], TeleportTransitionHelper, "PlayTransitionFadeInScreen", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 80, "传送过渡: 角色展示")], TeleportTransitionHelper, "PlayTransitionCharacterDisplay", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 72, "传送过渡: 自定义")], TeleportTransitionHelper, "PlayTransitionCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 44, "传送过渡: 特殊自定义")], TeleportTransitionHelper, "PlayTransitionSpecialCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 88, "传送过渡: Spine")], TeleportTransitionHelper, "PlayTransitionSpecial", null), __decorate([(0, Log_1.asyncWithLogDecorator)("TeleportMisc", 75, "传送过渡: 播放剧情")], TeleportTransitionHelper, "PlayTransitionWithPlayFlow", null);
 exports.TeleportTransitionHelper = TeleportTransitionHelper;
 //# sourceMappingURL=TeleportTransitionHelper.js.map

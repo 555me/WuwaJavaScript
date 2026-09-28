@@ -14,11 +14,10 @@ TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
-RedDotController_1 = require("../../../RedDot/RedDotController");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
-PhotographController_1 = require("../PhotographController");
 PhotographDefine_1 = require("../PhotographDefine");
 PhotoFilterItem_1 = require("./PhotoFilterItem");
 PhotoFilterToggleItem_1 = require("./PhotoFilterToggleItem");
@@ -99,10 +98,10 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase
         };
         this.b1_ = (t; i = !1) =>
         {
-            for (const o of this.M1_.values())
+            for (const h of this.M1_.values())
             {
                 var e;
-                t ? (o.ShowFilterItem(); e = ModelManager_1.ModelManager.PhotographModel.GetPhotographFilter(); o.GetPhotoFilterId() === e && (this.I1_ = o)) : o.PlayDisappearSequence(i)
+                t ? (h.ShowFilterItem(); e = ModelManager_1.ModelManager.PhotographModel.GetPhotographFilter(); h.GetPhotoFilterId() === e && (this.I1_ = h)) : h.PlayDisappearSequence(i)
             }
             var s;
             t && i && this.Xva?.Play("SwitchIn"), t && !this.I1_ && (s = this.M1_.get(PhotographDefine_1.DEFAULT_FILTER_CONFIGID)) && (ModelManager_1.ModelManager.PhotographModel?.SetPhotographFilter(s.GetPhotoFilterId()); this.I1_ = s)
@@ -154,13 +153,9 @@ this.Vgt]]
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged, !0)
     }
-    OnAfterShow()
-    {
-        RedDotController_1.RedDotController.BindRedDot("RedDotPhotoSetup"; this.GetItem(15))
-    }
     OnBeforeHide()
     {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged, !1), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhotoSetup"; this.GetItem(15))
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged, !1)
     }
     SetPanelVisible(t)
     {
@@ -240,14 +235,14 @@ this.Vgt]]
         this.NKi && this.NKi.SetSelected(!1);
         var i = t.GetPhotoMontageId();
         e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        PhotographController_1.PhotographController.PlayPhotoMontage(e, i);
+        ControllerHolder_1.ControllerHolder.PhotographController.PlayPhotoMontage(e, i);
         this.NKi = t;
         this.NKi.SetSelected(!0);
         this.moc(this.NKi)
     }
     XKi(t)
     {
-        this.NKi === t && (PhotographController_1.PhotographController.ResetPhotoMontage(); this.NKi = void 0)
+        this.NKi === t && (ControllerHolder_1.ControllerHolder.PhotographController.ResetPhotoMontage(); this.NKi = void 0)
     }
     eQi()
     {
@@ -300,14 +295,14 @@ this.Vgt]]
         this.OKi && this.OKi.SetSelected(!1);
         var i;
         e = t.GetPhotoMontageId();
-        0 === e ? PhotographController_1.PhotographController.ResetPhotoMontage() : (i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, PhotographController_1.PhotographController.PlayPhotoMontage(i, e));
+        0 === e ? ControllerHolder_1.ControllerHolder.PhotographController.ResetPhotoMontage() : (i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, ControllerHolder_1.ControllerHolder.PhotographController.PlayPhotoMontage(i, e));
         this.OKi = t;
         this.OKi.SetSelected(!0);
         this.moc(this.OKi)
     }
     JKi(t)
     {
-        this.OKi === t && (PhotographController_1.PhotographController.ResetPhotoMontage(); this.OKi = void 0)
+        this.OKi === t && (ControllerHolder_1.ControllerHolder.PhotographController.ResetPhotoMontage(); this.OKi = void 0)
     }
     async oQi()
     {
@@ -315,15 +310,15 @@ this.Vgt]]
         i = this.GetItem(5);
         e = this.GetItem(6);
         s = this.GetItem(13);
-        o = this.GetItem(14);
-        h = (i.SetUIActive(!0); e.SetUIActive(!0); s.SetUIActive(!0); o.SetUIActive(!0), []);
+        h = this.GetItem(14);
+        o = (i.SetUIActive(!0); e.SetUIActive(!0); s.SetUIActive(!0); h.SetUIActive(!0), []);
         r = 8 === Info_1.Info.PlatformType;
-        for (const a of t) 2 === a.ValueType && 0 !== this.Tfm || r && !a.IsShowInPS5 || h.push(this.gQi(a.ValueType, a.Type));
-        await Promise.all(h);
+        for (const a of t) 2 === a.ValueType && 0 !== this.Tfm || r && !a.IsShowInPS5 || o.push(this.gQi(a.ValueType, a.Type));
+        await Promise.all(o);
         i.SetUIActive(!1);
         e.SetUIActive(!1);
         s.SetUIActive(!1);
-        o.SetUIActive(!1)
+        h.SetUIActive(!1)
     }
     async gQi(t, i)
     {
@@ -332,24 +327,24 @@ this.Vgt]]
         switch (i)
         {
             case 0:
-                var o = this.GetItem(5);
-                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
-                await (s = new PhotographOptionSetup_1.PhotographOptionSetup).CreateByActorAsync(o), s.Initialize(t), s.BindOnIndexChanged(this.zKi);
+                var h = this.GetItem(5);
+                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
+                await (s = new PhotographOptionSetup_1.PhotographOptionSetup).CreateByActorAsync(h), s.Initialize(t), s.BindOnIndexChanged(this.zKi);
                 break;
             case 1:
-                o = this.GetItem(6);
-                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
-                await (s = new PhotographValueSetup_1.PhotographValueSetup).CreateByActorAsync(o), s.Initialize(t);
+                h = this.GetItem(6);
+                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
+                await (s = new PhotographValueSetup_1.PhotographValueSetup).CreateByActorAsync(h), s.Initialize(t);
                 break;
             case 2:
-                o = this.GetItem(13);
-                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
-                await (s = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateByActorAsync(o), s.Initialize(t);
+                h = this.GetItem(13);
+                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
+                await (s = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateByActorAsync(h), s.Initialize(t);
                 break;
             case 3:
-                o = this.GetItem(14);
-                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
-                await (s = new PhotographValueWithoutTitleSetup_1.PhotographValueWithoutTitleSetup).CreateByActorAsync(o), s.Initialize(t)
+                h = this.GetItem(14);
+                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
+                await (s = new PhotographValueWithoutTitleSetup_1.PhotographValueWithoutTitleSetup).CreateByActorAsync(h), s.Initialize(t)
         }
         this.kKi.set(t, s)
     }
@@ -369,18 +364,18 @@ this.Vgt]]
     }
     ZKi()
     {
-        for (const h of this.kKi.values()) h.SetEnable(!0);
+        for (const o of this.kKi.values()) o.SetEnable(!0);
         var t, i;
         e = ModelManager_1.ModelManager.PhotographModel.GetAllPhotographOption();
         s = ConfigManager_1.ConfigManager.PhotographConfig;
         for ([t, i] of e)
         {
-            var o = s.GetPhotoSetupConfig(t);
-            if (0 === o.Type)
+            var h = s.GetPhotoSetupConfig(t);
+            if (0 === h.Type)
             {
-                o = o.SubOptions.get(i);
-                if (o)
-                    for (const r of o.ArrayInt) this.fQi(r).SetEnable(!1)
+                h = h.SubOptions.get(i);
+                if (h)
+                    for (const r of h.ArrayInt) this.fQi(r).SetEnable(!1)
             }
         }
     }

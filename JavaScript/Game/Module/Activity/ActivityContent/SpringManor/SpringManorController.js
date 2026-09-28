@@ -18,6 +18,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 InputMappingsDefine_1 = require("../../../../Ui/InputDistribute/InputMappingsDefine");
 UiManager_1 = require("../../../../Ui/UiManager");
+FormationNetHandler_1 = require("../../../Formation/Controller/FormationNetHandler");
 SkipTaskManager_1 = require("../../../SkipInterface/SkipTaskManager");
 ActivityControllerBase_1 = require("../../ActivityControllerBase");
 ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
@@ -113,18 +114,18 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
     RequestExhibitionSave(e)
     {
         var r = new Protocol_1.Aki.Protocol.s_g;
-        r.t_g = e, Net_1.Net.Call(17610, r; e =>
+        r.t_g = e, Net_1.Net.Call(18118, r; e =>
         {
-            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28211)
+            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24838)
         })
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17433; this.w0g), Net_1.Net.Register(25237; this.iwg), Net_1.Net.Register(21920; this.Iyg)
+        Net_1.Net.Register(17951; this.w0g), Net_1.Net.Register(15997; this.iwg), Net_1.Net.Register(26909; this.Iyg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17433), Net_1.Net.UnRegister(25237), Net_1.Net.UnRegister(21920)
+        Net_1.Net.UnRegister(17951), Net_1.Net.UnRegister(15997), Net_1.Net.UnRegister(26909)
     }
     ekg(e)
     {
@@ -148,9 +149,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         var t = new Protocol_1.Aki.Protocol.lfg;
         t.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const o = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetTabCanClaimableTaskId(e);
-        t.B6n = o, Net_1.Net.Call(26532, t; e =>
+        t.B6n = o, Net_1.Net.Call(23817, t; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25178) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnRewardTaskClaimed(o), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24773) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnRewardTaskClaimed(o), r?.()))
         })
     }
     RequestScoreRewardReceive(r)
@@ -158,9 +159,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         var e = new Protocol_1.Aki.Protocol.ufg;
         e.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetCanClaimedScoreRewardList();
-        e.yfg = t, Net_1.Net.Call(29641, e; e =>
+        e.yfg = t, Net_1.Net.Call(16898, e; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25360) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnScoreRewardClaimed(t), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 26022) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnScoreRewardClaimed(t), r?.()))
         })
     }
     RequestAtmosphereRewardReceive(r)
@@ -168,9 +169,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         var e = new Protocol_1.Aki.Protocol.mfg;
         e.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const t = ModelManager_1.ModelManager.SpringManorModel.GetCanClaimedLevelIdList();
-        e.Sfg = t, Net_1.Net.Call(18371, e; e =>
+        e.Sfg = t, Net_1.Net.Call(18419, e; e =>
         {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21576) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereLevelRewardUpdateNotify(t), r?.()))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28012) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereLevelRewardUpdateNotify(t), r?.()))
         })
     }
     RequestTrackQuest(e, r)
@@ -220,9 +221,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         r = new Protocol_1.Aki.Protocol.Xpg;
         r.Ypg = new Protocol_1.Aki.Protocol.Ypg;
         r.Ypg.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
-        e.Xpg = r, Net_1.Net.Call(16361, e; e =>
+        e.Xpg = r, Net_1.Net.Call(16410, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16695)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16135)
         })
     }
     Tyg(e, r, t)
@@ -276,7 +277,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
                         n && n.aug === Protocol_1.Aki.Protocol.aug.Proto_BookItemUnlock && _.push(t)
                     }
                 else _.push(t);
-                a.lug = _, Net_1.Net.Call(19534, a; e =>
+                a.lug = _, Net_1.Net.Call(28387, a; e =>
                 {
                     if (e)
                         if (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs)
@@ -285,7 +286,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
                             ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId === r && (ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId = 0; ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBrochureId = 0);
                             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate)
                         }
-                    else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23183)
+                    else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 26895)
                 })
             }
         }
@@ -412,21 +413,21 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
     }
     async ChangeRoleRequest(e)
     {
-        var r = ModelManager_1.ModelManager.EditFormationModel;
-        t = r.GetCurrentFormationData;
+        var r = ModelManager_1.ModelManager.FormationModel;
+        t = r.CurrentFormationData;
         if (t)
         {
-            var o = r.GetCurrentFormationId;
+            var o = r.CurrentFormationId;
             if (o)
             {
                 if (o !== e)
                 {
                     var a = [];
-                    for (const i of t.GetRoleIdList) a.push(i);
+                    for (const i of t.RoleIdList) a.push(i);
                     var n;
                     o = a.includes(e);
-                    t = t.GetCurrentRolePosition - 1;
-                    o = (o ? (o = a.indexOf(e); n = a[t], a[t] = a[o], a[o] = n) : a[t] = e, await ControllerHolder_1.ControllerHolder.EditFormationController.UpdateFormationRequest(r.GetCurrentFormationId, !0, a, e));
+                    t = t.CurrentRolePosition - 1;
+                    o = (o ? (o = a.indexOf(e); n = a[t], a[t] = a[o], a[o] = n) : a[t] = e, await FormationNetHandler_1.FormationNetHandler.UpdateFormationRequest(r.CurrentFormationId, !0, a, e));
                     o && await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise
                 }
             }

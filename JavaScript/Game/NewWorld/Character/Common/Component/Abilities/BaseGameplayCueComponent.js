@@ -3,11 +3,11 @@ var __decorate = this && this.__decorate || function (e, a, r, t)
 {
     var u;
     l = arguments.length;
-    o = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(e, a, r, t);
+    C = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) C = Reflect.decorate(e, a, r, t);
     else
-        for (var C = e.length - 1; 0 <= C; C--)(u = e[C]) && (o = (l < 3 ? u(o) : 3 < l ? u(a, r, o) : u(a, r)) || o);
-    return 3 < l && o && Object.defineProperty(a, r, o), o
+        for (var o = e.length - 1; 0 <= o; o--)(u = e[o]) && (C = (l < 3 ? u(C) : 3 < l ? u(a, r, C) : u(a, r)) || C);
+    return 3 < l && C && Object.defineProperty(a, r, C), C
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -25,12 +25,14 @@ GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueContro
 GameplauCueMotorcycleAssemble_1 = require("./GameplayCueSFX/GameplauCueMotorcycleAssemble");
 GameplayCueAdjacent_1 = require("./GameplayCueSFX/GameplayCueAdjacent");
 GameplayCueAnimBeam_1 = require("./GameplayCueSFX/GameplayCueAnimBeam");
+GameplayCueArcRope_1 = require("./GameplayCueSFX/GameplayCueArcRope");
 GameplayCueAudioEvent_1 = require("./GameplayCueSFX/GameplayCueAudioEvent");
 GameplayCueBeam_1 = require("./GameplayCueSFX/GameplayCueBeam");
 GameplayCueCameraEffect_1 = require("./GameplayCueSFX/GameplayCueCameraEffect");
 GameplayCueCharacterAudioEvent_1 = require("./GameplayCueSFX/GameplayCueCharacterAudioEvent");
 GameplayCueEffect_1 = require("./GameplayCueSFX/GameplayCueEffect");
 GamePlayCueEffectNiagara_1 = require("./GameplayCueSFX/GamePlayCueEffectNiagara");
+GameplayCueFall_1 = require("./GameplayCueSFX/GameplayCueFall");
 GameplayCueFixHook_1 = require("./GameplayCueSFX/GameplayCueFixHook");
 GameplayCueFollow_1 = require("./GameplayCueSFX/GameplayCueFollow");
 GameplayCueFromSummoned_1 = require("./GameplayCueSFX/GameplayCueFromSummoned");
@@ -131,6 +133,10 @@ function getGameplayCueClass(e, a)
             return a ? void 0 : GameplayCueMonsterBeam_1.GameplayCueMonsterBeam;
         case 36:
             return GameplayCueTargetEffect_1.GameplayCueTargetEffect;
+        case 40:
+            return a ? void 0 : GameplayCueArcRope_1.GameplayCueArcRope;
+        case 41:
+            return GameplayCueFall_1.GameplayCueFall;
         default:
             return
     }
@@ -202,7 +208,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     xJs(e)
     {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(21482; this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(19183; this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a)
     {
@@ -229,11 +235,11 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
             {
                 var u = r.Buff;
                 l = r.Instant ?? !1;
-                o = getGameplayCueClass(t, l);
-                if (o)
+                C = getGameplayCueClass(t, l);
+                if (C)
                 {
                     let e = this.GetCueByCueId(a);
-                    return e && o.IsSingleInstance() || (e = o.Spawn(
+                    return e && C.IsSingleInstance() || (e = C.Spawn(
                     {
                         CueConfig: t,
                         EntityHandle: this.GetEntityHandle(),
@@ -280,6 +286,6 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null);
-BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(243)], BaseGameplayCueComponent);
+BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(246)], BaseGameplayCueComponent);
 exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

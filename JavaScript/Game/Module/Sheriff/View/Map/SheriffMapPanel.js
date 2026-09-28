@@ -45,9 +45,9 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         this.PI0 = void 0;
         this.AI0 = 0;
         this.UI0 = 1;
-        this.aiv = [];
+        this.Nov = [];
         this.$pt = void 0;
-        this.oey = !0;
+        this.MMy = !0;
         this.oAC = () =>
         {
             ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, t) =>
@@ -57,7 +57,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         };
         this.nAc = (e, t, i) =>
         {
-            this.rNv()
+            this.iKv()
         };
         this.b7_ = () =>
         {
@@ -175,10 +175,10 @@ this.VI0()])
         this.U3e();
         this.b7_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGotoAnomaly; this.AP0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this.b7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.nAc);
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem());
-        this.rNv();
+        this.iKv();
         this.OpenParam?.OnPanelOpened?.()
     }
-    rNv()
+    iKv()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetShopGoodsPriceInfo();
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), "Sheriff_Shop_2", e.Spent, e.AllNum)
@@ -241,27 +241,27 @@ this.VI0()])
     {
         switch (e)
         {
-            case this.aiv.length = 0:
+            case this.Nov.length = 0:
                 var t = ModelManager_1.ModelManager.SheriffModel.GetAnomalyProgress();
-                this.yxv(0, "SP_IconMapMonster", "FunctionMap_Content_1", t.CompletedCount, t.TotalCount);
-                this.oey || this.ney();
+                this.d5v(0, "SP_IconMapMonster", "FunctionMap_Content_1", t.CompletedCount, t.TotalCount);
+                this.MMy || this.EMy();
                 break;
             case 1:
                 var i;
                 t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 1);
                 a = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 2);
-                0 < t.TotalList.length && (i = t.TotalList.length - t.UnFinishList.length; this.yxv(1, "SP_IconMap_Task_10_UI", "FunctionMap_Content_5", i, t.TotalList.length)), 0 < a.TotalList.length && (i = a.TotalList.length - a.UnFinishList.length; this.yxv(2, "SP_IconMap_Task_02_UI", "FunctionMap_Content_6", i, a.TotalList.length));
-                this.oey || this.Sxv(t, a)
+                0 < t.TotalList.length && (i = t.TotalList.length - t.UnFinishList.length; this.d5v(1, "SP_IconMap_Task_10_UI", "FunctionMap_Content_5", i, t.TotalList.length)), 0 < a.TotalList.length && (i = a.TotalList.length - a.UnFinishList.length; this.d5v(2, "SP_IconMap_Task_02_UI", "FunctionMap_Content_6", i, a.TotalList.length));
+                this.MMy || this.m5v(t, a)
         }
-        this.oey = !1;
-        this.bI0?.RefreshByData(this.aiv);
+        this.MMy = !1;
+        this.bI0?.RefreshByData(this.Nov);
         this.$pt?.PlayOrReplaySequenceByName("Switch");
         this.GetUiNiagara(10)?.ActivateSystem(!0)
     }
-    yxv(e, t, i, a, r)
+    d5v(e, t, i, a, r)
     {
         i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i);
-        this.aiv.push(
+        this.Nov.push(
         {
             TabType: e,
             TabIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
@@ -269,7 +269,7 @@ this.VI0()])
             IsFinished: r <= a
         })
     }
-    ney()
+    EMy()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetTargetAnomalyMarkId();
         0 !== e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
@@ -279,9 +279,9 @@ this.VI0()])
             Focal: !1
         })
     }
-    Sxv(t, i)
+    m5v(t, i)
     {
-        var a = this.Mxv(t.UnFinishList) ?? this.Mxv(i.UnFinishList);
+        var a = this.g5v(t.UnFinishList) ?? this.g5v(i.UnFinishList);
         if (void 0 !== a) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
         {
             MarkId: a,
@@ -299,7 +299,7 @@ this.VI0()])
             }))
         }
     }
-    Mxv(e)
+    g5v(e)
     {
         for (const t of e)
             if (ModelManager_1.ModelManager.QuestNewModel?.IsTrackingQuest(t)) return ConfigManager_1.ConfigManager.SheriffConfig.GetQuestConfigByQuestId(t).MarkId

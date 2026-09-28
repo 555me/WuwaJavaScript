@@ -4,6 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.RemoteInfo = exports.RemoteVersionConfig = exports.ResVersion = exports.RemoteConfig = exports.VersionItem = void 0;
+const Platform_1 = require("./Platform/Platform");
+LauncherDeviceTierLib_1 = require("./Util/LauncherDeviceTierLib");
 class VersionItem
 {
     constructor(t)
@@ -15,9 +17,9 @@ class VersionItem
         this.Version = t.Version;
         this.IndexSha1 = new Map, Object.entries(t.IndexSha1).forEach(t =>
         {
-            var s = t[0];
+            var e = t[0];
             t = t[1];
-            this.IndexSha1.set(s, t)
+            this.IndexSha1.set(e, t)
         })
     }
 }
@@ -41,18 +43,18 @@ class RemoteConfig
         this.ChangeList = t.ChangeList;
         this.LauncherIndexSha1 = new Map, Object.entries(t.LauncherIndexSha1).forEach(t =>
         {
-            var s = t[0];
+            var e = t[0];
             t = t[1];
-            this.LauncherIndexSha1.set(s, t)
+            this.LauncherIndexSha1.set(e, t)
         });
         this.ResourceIndexSha1 = new Map, Object.entries(t.ResourceIndexSha1).forEach(t =>
         {
-            var s = t[0];
+            var e = t[0];
             t = t[1];
-            this.ResourceIndexSha1.set(s, t)
+            this.ResourceIndexSha1.set(e, t)
         });
         this.Versions = new Array;
-        for (const s of t.Versions) this.Versions.push(new VersionItem(s))
+        for (const e of t.Versions) this.Versions.push(new VersionItem(e))
     }
 }
 exports.RemoteConfig = RemoteConfig;
@@ -79,8 +81,8 @@ class RemoteVersionConfig
         this.ChangeList = t.ChangeList;
         this.ResVersions = new Map, t.ResVersions && Object.entries(t.ResVersions).forEach(t =>
         {
-            var s = t[0];
-            this.ResVersions.set(s, new VersionItem(t[1]))
+            var e = t[0];
+            this.ResVersions.set(e, new VersionItem(t[1]))
         })
     }
 }
@@ -95,7 +97,14 @@ class RemoteInfo
     {
         RemoteInfo.Xgc = t
     }
+    static IsResourceQualityTierEnabled()
+    {
+        return !!this.EnableResourceQualityTier && (Platform_1.Platform.IsWindowsOnlyPlatform() || Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsAndroidPlatform())
+    }
 }(exports.RemoteInfo = RemoteInfo).Xgc = void 0;
 RemoteInfo.Config = void 0;
 RemoteInfo.PreVerConfig = void 0;
+RemoteInfo.EnableResourceQualityTier = !0;
+RemoteInfo.NewTierConfig = new Map;
+RemoteInfo.ActiveTier = LauncherDeviceTierLib_1.ETier.None;
 //# sourceMappingURL=RemoteConfig.js.map

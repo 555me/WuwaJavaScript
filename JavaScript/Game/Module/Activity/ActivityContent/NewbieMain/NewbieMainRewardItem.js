@@ -39,11 +39,11 @@ class NewbieMainRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.$Tt = t;
         this.GetText(3).SetText(t.Score.toString());
-        this.i40(t);
+        this.o40(t);
         t = 0 === t.State ? 0 : 1;
         this.GetSprite(1).SetFillAmount(t)
     }
-    i40(t)
+    o40(t)
     {
         var i, e, s, r;
         this.O2o && t.PreviewReward && ([i, e] = t.PreviewReward; s = 1 === t.State; r = 2 === t.State; t = {

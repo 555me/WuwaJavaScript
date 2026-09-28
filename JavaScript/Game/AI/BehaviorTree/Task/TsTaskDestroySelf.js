@@ -37,7 +37,7 @@ class TsTaskDestroySelf extends TsTaskAbortImmediatelyBase_1.default
         {
             var s = r.CharActorComp;
             t = r.CharActorComp.Entity;
-            t.GetComponent(53) && (Global_1.Global.CharacterController.Possess(s.Actor), (s = t.GetComponent(193)) && s.StopMove(!1, "TsTaskDestroySelf.ReceiveExecuteAI"), (s = t.GetComponent(70)).ClearMoveVectorCache(); s.SetActive(!0))
+            t.GetComponent(53) && (Global_1.Global.CharacterController.Possess(s.Actor), (s = t.GetComponent(196)) && s.StopMove(!1, "TsTaskDestroySelf.ReceiveExecuteAI"), (s = t.GetComponent(70)).ClearMoveVectorCache(); s.SetActive(!0))
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "已废弃的行为树任务节点", ["Type";
 e.GetClass().GetName()]); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]); this.FinishExecute(!1))

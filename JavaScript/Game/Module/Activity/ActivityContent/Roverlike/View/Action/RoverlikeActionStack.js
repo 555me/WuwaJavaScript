@@ -24,7 +24,7 @@ this.v9.length]))
     }
     IsTop(t)
     {
-        return 0 !== this.v9.length && (this.xcv(); this.v9[this.v9.length - 1] === t)
+        return 0 !== this.v9.length && (this.PCv(); this.v9[this.v9.length - 1] === t)
     }
     TryAction(t, o)
     {
@@ -34,7 +34,7 @@ this.v9.length]))
     {
         this.v9.length = 0
     }
-    xcv()
+    PCv()
     {
         for (; 0 < this.v9.length;)
         {

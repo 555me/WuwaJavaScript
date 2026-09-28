@@ -31,18 +31,18 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase
         this.YcC = void 0;
         this.zcC = void 0;
         this.kM0 = void 0;
-        this._Sv = void 0;
-        this.cSv = t =>
+        this.lLv = void 0;
+        this.uLv = t =>
         {
-            Info_1.Info.IsInTouch() && (1 === t ? this._Sv?.(!0; this.dSv()) : this._Sv?.(!1, []))
+            Info_1.Info.IsInTouch() && (1 === t ? this.lLv?.(!0; this.cLv()) : this.lLv?.(!1, []))
         };
-        this.mSv = () =>
+        this.dLv = () =>
         {
-            Info_1.Info.IsInTouch() || this._Sv?.(!0; this.dSv())
+            Info_1.Info.IsInTouch() || this.lLv?.(!0; this.cLv())
         };
-        this.gSv = () =>
+        this.mLv = () =>
         {
-            Info_1.Info.IsInTouch() || this._Sv?.(!1, [])
+            Info_1.Info.IsInTouch() || this.lLv?.(!1, [])
         };
         this.qM0 = (t, i) =>
         {
@@ -59,7 +59,7 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIMultiTemplateScrollViewComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIExtendToggle], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIVerticalLayout], [14, UE.UIVerticalLayout], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UISprite], [21, UE.UIText], [22, UE.UIItem], [23, UE.UISprite], [24, UE.UINiagara], [25, UE.UISprite], [26, UE.UIItem], [27, UE.UISprite], [28, UE.UISprite], [29, UE.UIExtendToggle], [30, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.ZcC], [29;
-this.cSv]]
+this.uLv]]
     }
     OnStart()
     {
@@ -68,7 +68,7 @@ this.cSv]]
         this.OM0();
         this.CloseBuildInfo();
         var t = this.GetExtendToggle(29);
-        t?.OnPointEnterCallBack.Bind(this.mSv), t?.OnPointExitCallBack.Bind(this.gSv)
+        t?.OnPointEnterCallBack.Bind(this.dLv), t?.OnPointExitCallBack.Bind(this.mLv)
     }
     async OnBeforeStartAsync()
     {
@@ -76,7 +76,7 @@ this.cSv]]
     }
     OnBeforeDestroy()
     {
-        this._Sv?.(!1, [])
+        this.lLv?.(!1, [])
     }
     OM0()
     {
@@ -115,13 +115,13 @@ this.cSv]]
     }
     SetAttrPreviewCb(t)
     {
-        this._Sv = t
+        this.lLv = t
     }
     ClearAttrPreviewSelection()
     {
         this.GetExtendToggle(29)?.SetToggleStateForce(0, !1)
     }
-    dSv()
+    cLv()
     {
         var t, i;
         return this.Pe && 0 !== this.Pe.CardType && (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(this.Pe.Id)) ? (t = KurotatoUtil_1.KurotatoUtil.GetItemAttrPreviewList(i.Effect).map(t => (

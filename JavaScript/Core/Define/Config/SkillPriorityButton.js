@@ -38,6 +38,10 @@ class SkillPriorityButton
     {
         return this.skillidtagmap(t)?.value()
     }
+    get SkillIconTags()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillicontagsLength(); this.skillicontags, this)
+    }
     get DisableTags()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.disabletagsLength(); this.disabletags, this)
@@ -105,23 +109,42 @@ class SkillPriorityButton
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
+    GetSkillicontagsAt(t)
+    {
+        return this.skillicontags(t)
+    }
+    skillicontags(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    skillicontagsLength()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    skillicontagsArray()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
     GetDisabletagsAt(t)
     {
         return this.disabletags(t)
     }
     disabletags(t)
     {
-        var i = this.J7.__offset(this.z7, 12);
+        var i = this.J7.__offset(this.z7, 14);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     disabletagsLength()
     {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     disabletagsArray()
     {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisableskillidtagsAt(t, i)
@@ -130,12 +153,12 @@ class SkillPriorityButton
     }
     disableskillidtags(t, i)
     {
-        var s = this.J7.__offset(this.z7, 14);
+        var s = this.J7.__offset(this.z7, 16);
         return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     disableskillidtagsLength()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetDynamiceffecttagmapAt(t, i)
@@ -144,12 +167,12 @@ class SkillPriorityButton
     }
     dynamiceffecttagmap(t, i)
     {
-        var s = this.J7.__offset(this.z7, 16);
+        var s = this.J7.__offset(this.z7, 18);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     dynamiceffecttagmapLength()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

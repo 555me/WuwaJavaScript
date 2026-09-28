@@ -85,10 +85,10 @@ class KurotatoUtil
         return KurotatoUtil.GetItemAttrDisplayList(t, !1, !1, !1).map(t => (
         {
             ...t,
-            Text: KurotatoUtil.lSv(t.Text)
+            Text: KurotatoUtil.hLv(t.Text)
         }))
     }
-    static lSv(t)
+    static hLv(t)
     {
         return `<color=${t.startsWith("-")?KurotatoDefine_1.KUROTATO_COLOR_DOWN:KurotatoDefine_1.KUROTATO_COLOR_UP}>${t}</color>`
     }

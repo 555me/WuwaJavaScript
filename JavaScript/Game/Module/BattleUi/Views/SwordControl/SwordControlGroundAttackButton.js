@@ -23,19 +23,19 @@ class SwordControlGroundAttackButton extends UiPanelBase_1.UiPanelBase
         this.vrt = void 0;
         this.Nit = void 0;
         this.Ean = !1;
-        this.SBv = !1;
-        this.MBv = !1;
+        this.f6v = !1;
+        this.C6v = !1;
         this.bMe = (t, i) =>
         {
-            this.MBv || t !== ATTACK_ACTION_NAME || 0 !== i || this.EBv() && this.vrt?.Play()
+            this.C6v || t !== ATTACK_ACTION_NAME || 0 !== i || this.p6v() && this.vrt?.Play()
         };
-        this.IBv = () =>
+        this.v6v = () =>
         {
-            !this.EBv() || this.MBv || (this.vrt?.Play(); this.MBv = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(ATTACK_ACTION_NAME, !0)) || 1 === Info_1.Info.OperationType || ControllerHolder_1.ControllerHolder.InputController.InputAction(ATTACK_ACTION, 1)
+            !this.p6v() || this.C6v || (this.vrt?.Play(); this.C6v = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(ATTACK_ACTION_NAME, !0)) || 1 === Info_1.Info.OperationType || ControllerHolder_1.ControllerHolder.InputController.InputAction(ATTACK_ACTION, 1)
         };
-        this.TBv = () =>
+        this.y6v = () =>
         {
-            this.RBv()
+            this.S6v()
         };
         this.SkipDestroyActor = !0
     }
@@ -53,14 +53,14 @@ class SwordControlGroundAttackButton extends UiPanelBase_1.UiPanelBase
         this.GetUiNiagara(7)?.SetNiagaraUIActive(!1, !0);
         this.GetUiNiagara(12)?.SetNiagaraUIActive(!1, !0);
         this.Z2f();
-        this.LBv();
+        this.M6v();
         this.SetInteractive(this.Ean, !0)
     }
     OnBeforeDestroy()
     {
-        this.RBv();
-        this.wBv();
-        this.bBv();
+        this.S6v();
+        this.E6v();
+        this.I6v();
         this.vrt?.Stop();
         this.vrt = void 0;
         this.ait = void 0;
@@ -68,35 +68,35 @@ class SwordControlGroundAttackButton extends UiPanelBase_1.UiPanelBase
     }
     SetInteractive(t; i = !1)
     {
-        this.Ean === t && !i || (this.Ean = t; this.ait?.SetSelfInteractive(t), t) || this.RBv()
+        this.Ean === t && !i || (this.Ean = t; this.ait?.SetSelfInteractive(t), t) || this.S6v()
     }
     Z2f()
     {
-        this.ait?.OnPointDownCallBack.Bind(this.IBv);
-        this.ait?.OnPointUpCallBack.Bind(this.TBv);
-        this.ait?.OnPointCancelCallBack.Bind(this.TBv)
+        this.ait?.OnPointDownCallBack.Bind(this.v6v);
+        this.ait?.OnPointUpCallBack.Bind(this.y6v);
+        this.ait?.OnPointCancelCallBack.Bind(this.y6v)
     }
-    bBv()
+    I6v()
     {
         this.ait?.OnPointDownCallBack.Unbind();
         this.ait?.OnPointUpCallBack.Unbind();
         this.ait?.OnPointCancelCallBack.Unbind()
     }
-    LBv()
+    M6v()
     {
-        this.SBv || 1 === Info_1.Info.OperationType || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(ATTACK_ACTION_NAME; this.bMe); this.SBv = !0)
+        this.f6v || 1 === Info_1.Info.OperationType || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(ATTACK_ACTION_NAME; this.bMe); this.f6v = !0)
     }
-    wBv()
+    E6v()
     {
-        this.SBv && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(ATTACK_ACTION_NAME; this.bMe); this.SBv = !1)
+        this.f6v && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(ATTACK_ACTION_NAME; this.bMe); this.f6v = !1)
     }
-    EBv()
+    p6v()
     {
         return this.Ean && this.IsUiActiveInHierarchy() && (ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(ATTACK_ACTION) ?? !0)
     }
-    RBv()
+    S6v()
     {
-        this.MBv && (this.MBv = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(ATTACK_ACTION_NAME, !1) || 1 === Info_1.Info.OperationType || ControllerHolder_1.ControllerHolder.InputController.InputAction(ATTACK_ACTION, 2))
+        this.C6v && (this.C6v = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(ATTACK_ACTION_NAME, !1) || 1 === Info_1.Info.OperationType || ControllerHolder_1.ControllerHolder.InputController.InputAction(ATTACK_ACTION, 2))
     }
     SetSkillNameText(t)
     {

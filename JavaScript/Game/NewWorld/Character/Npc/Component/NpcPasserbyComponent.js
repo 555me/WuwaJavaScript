@@ -58,7 +58,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
     {
         return this.lf1 = !1;
         this.Hte = this.Entity.CheckGetComponent(2);
-        this.oRe = this.Entity.GetComponent(192);
+        this.oRe = this.Entity.GetComponent(195);
         this.Gce = this.Entity.GetComponent(50), !(!this.Hte || !this.Gce)
     }
     OnStart()
@@ -159,9 +159,9 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
     {
         var t;
         this.lf1 = !1;
-        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(28972, t; t =>
+        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(17617, t; t =>
         {
-            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 22154)
+            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19912)
         }))
     }
     TryMoveAlongPath()
@@ -170,7 +170,7 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
     }
     InitMatFromGenerator()
     {
-        this.SBu && this.Entity.GetComponent(203)?.MaterialController?.ApplyMaterialEffect(this.SBu)
+        this.SBu && this.Entity.GetComponent(206)?.MaterialController?.ApplyMaterialEffect(this.SBu)
     }
     TryEnableIK()
     {

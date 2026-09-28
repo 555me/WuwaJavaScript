@@ -37,7 +37,7 @@ class TsTaskSetCoolDown extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var s;
         i = e instanceof TsAiController_1.default ? e.AiController : void 0;
-        i ? (s = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime; i.SetCoolDownTime(this.TsId, s + this.TsCoolDownTime, !0, "行为树Task"); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type", e?.GetClass().GetName() ?? "undefined"]); this.FinishExecute(!1))
+        i ? (s = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime; i.SetCoolDownTime(this.TsId, s + this.TsCoolDownTime, !0, "行为树Task"); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type", e?.GetClass().GetName() ?? "undefined"]); this.FinishExecute(!1))
     }
 }
 exports.default = TsTaskSetCoolDown;

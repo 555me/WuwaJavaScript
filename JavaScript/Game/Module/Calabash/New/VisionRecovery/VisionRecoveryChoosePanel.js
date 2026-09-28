@@ -15,6 +15,7 @@ CommonItemSelectView_1 = require("../../../Common/CommonItemSelectView");
 FilterEntrance_1 = require("../../../Common/FilterSort/Filter/View/FilterEntrance");
 SortEntrance_1 = require("../../../Common/FilterSort/Sort/View/SortEntrance");
 ItemTipsComponent_1 = require("../../../Common/ItemTips/ItemTipsComponent");
+ItemTipsDefine_1 = require("../../../Common/ItemTips/ItemTipsDefine");
 ItemTipsUtilTool_1 = require("../../../Common/ItemTips/ItemTipsUtilTool");
 class VisionRecoveryChoosePanel extends UiPanelBase_1.UiPanelBase
 {
@@ -42,10 +43,20 @@ class VisionRecoveryChoosePanel extends UiPanelBase_1.UiPanelBase
         {
             this.d3a && this.d3a(e)
         };
-        this.Wvt = (e, t) =>
+        this.Wvt = (t, i) =>
         {
-            e = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(e, t);
-            this.ShowTipsComponent(e)
+            t = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(t, i);
+            if (t instanceof ItemTipsDefine_1.TipsVisionData)
+            {
+                let e = 0;
+                for (const s of this.Fvt.GetCurrentSelectedData())
+                    if (s.IncId === i)
+                    {
+                        e = s.SelectedCount;
+                        break
+                    } t.SelectedCount = e
+            }
+            this.ShowTipsComponent(t)
         };
         this.Qvt = e =>
         {

@@ -49,7 +49,7 @@ class ScanData
     {
         for (const r of this.NearbyCharacterEntities)
         {
-            var t = r.GetComponent(222);
+            var t = r.GetComponent(225);
             t && t.HasTag(scanCharacterTag) && t.RemoveTag(scanCharacterTag)
         }
         ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleClearAllScanEffect(), ActorSystem_1.ActorSystem.Put("ScanData.EndScan"; this.ScanningEffectActor);
@@ -92,7 +92,7 @@ class ScanData
     }
     UHg(t)
     {
-        t.GetComponent(3) && 0 !== t.GetComponent(0)?.GetEntityCamp() && (this.NearbyCharacterEntities.add(t); t = t.GetComponent(222)) && t.AddTag(scanCharacterTag)
+        t.GetComponent(3) && 0 !== t.GetComponent(0)?.GetEntityCamp() && (this.NearbyCharacterEntities.add(t); t = t.GetComponent(225)) && t.AddTag(scanCharacterTag)
     }
     ProcessNearbyEntities()
     {

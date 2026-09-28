@@ -68,11 +68,11 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29607; this.sNf), Net_1.Net.Register(26138; this.mU0)
+        Net_1.Net.Register(24111; this.sNf), Net_1.Net.Register(25759; this.mU0)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29607), Net_1.Net.UnRegister(26138)
+        Net_1.Net.UnRegister(24111), Net_1.Net.UnRegister(25759)
     }
     OnOpenView(e)
     {}
@@ -98,9 +98,9 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
         e = {
             _pf: e
         };
-        Net_1.Net.Call(16419, e; e =>
+        Net_1.Net.Call(24861, e; e =>
         {
-            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18822) : this.ActivityData?.UpdateActivatedTrialRole(e.Q6n, e.l_g))
+            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18194) : this.ActivityData?.UpdateActivatedTrialRole(e.Q6n, e.l_g))
         })
     }
     RequestSetCurUseTrialRole(e, t)
@@ -108,17 +108,21 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
         e = {
             _pf: e
         };
-        Net_1.Net.Call(23531, e; e =>
+        Net_1.Net.Call(25773, e; e =>
         {
-            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16455) : (this.ActivityData?.UpdateCurUseTrialRole(e.Q6n, e.l_g), t(e.Q6n)))
+            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28224) : (this.ActivityData?.UpdateCurUseTrialRole(e.Q6n, e.l_g), t(e.Q6n)))
         })
     }
     OpenAdventureV2View()
     {
         var e = {
-            RoleIdList: this.ZV0()
+            RoleIdList: this.CollectAdventureV2RoleIds()
         };
         UiManager_1.UiManager.OpenView("NewPlayerAdventureV2View", e)
+    }
+    GetGachaPoolUpRoleForPanel()
+    {
+        return this.r50()
     }
     OpenTrialRoleView(e)
     {
@@ -144,80 +148,80 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
             }
         return 0 < e.size ? e : ConfigManager_1.ConfigManager.ActivityNewPlayerSupportConfig?.GetTrialRoleUnlockDesc() ?? new Map
     }
-    ZV0()
+    CollectAdventureV2RoleIds()
     {
         var e = new Set;
         t = [];
-        r = ModelManager_1.ModelManager.EditFormationModel?.GetCurrentFormationData?.GetRoleIdList ?? [];
-        r = (this.e50(r, t, e), []);
-        o = (this.e50(this.t50(), r, e), []);
+        r = ModelManager_1.ModelManager.FormationModel?.CurrentFormationData?.RoleIdList ?? [];
+        r = (this.i50(r, t, e), []);
+        o = (this.i50(this.r50(), r, e), []);
         for (const l of ModelManager_1.ModelManager.RoleModel?.GetRoleListWithoutMainRole() ?? [])
         {
             var i = l.GetRoleId();
-            this.i50(i) || e.has(i) || (e.add(i), o.push(i))
+            this.o50(i) || e.has(i) || (e.add(i), o.push(i))
         }
-        o.sort((e, t) => this.r50(e, t));
+        o.sort((e, t) => this.n50(e, t));
         var a = [];
         for (const n of r) a.push(n);
         for (const p of t) a.push(p);
-        for (const _ of o) a.push(_);
+        for (const s of o) a.push(s);
         return a
     }
-    e50(e, t, r)
+    i50(e, t, r)
     {
-        for (const o of e) this.i50(o) || r.has(o) || (r.add(o), t.push(o))
+        for (const o of e) this.o50(o) || r.has(o) || (r.add(o), t.push(o))
     }
-    i50(e)
+    o50(e)
     {
         return e <= 0 || !0 === ModelManager_1.ModelManager.RoleModel?.IsMainRole(e) || RoleUtils_1.RoleUtils.IsTrialRole(e)
     }
-    r50(e, t)
+    n50(e, t)
     {
-        var r = this.o50(e);
-        o = this.o50(t);
-        return r !== o ? o - r : (o = this.n50(e)) !== (r = this.n50(t)) ? r - o : e - t
+        var r = this.s50(e);
+        o = this.s50(t);
+        return r !== o ? o - r : (o = this.a50(e)) !== (r = this.a50(t)) ? r - o : e - t
     }
-    o50(e)
+    s50(e)
     {
         e = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e);
         return void 0 === e ? 0 : e.GetLevelData().GetLevel()
     }
-    n50(e)
+    a50(e)
     {
         e = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e);
         return void 0 === e ? 0 : e.QualityId
     }
-    t50()
+    r50()
     {
-        var e = this.s50();
+        var e = this.h50();
         t = ModelManager_1.ModelManager.GachaModel.GachaInfoArray;
         if (!t || t.length <= 0) return [];
         for (const r of t)
-            for (const o of r.GetValidPoolList() ?? []) this.a50(o.Id, e);
+            for (const o of r.GetValidPoolList() ?? []) this.l50(o.Id, e);
         t = this.ActivityData?.NewPlayerPoolFinalGachaRoleId ?? 0;
         return 0 < t && e.get(6)?.push(t);
-        this.h50(e)
+        this._50(e)
     }
-    s50()
+    h50()
     {
         var e = new Map;
         for (const t of gachaPoolUpRoleCollectViewTypeList) e.set(t, []);
         return e
     }
-    a50(e, t)
+    l50(e, t)
     {
         var r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e)?.Type;
         t = void 0 === r ? void 0 : t.get(r);
         !t || !(r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(e)) || (e = ModelManager_1.ModelManager.ActivityRegressModel.GetValidGachaPool(r.GachaId)?.PreviewIdList[0] ?? 0) <= 0 || t.push(e)
     }
-    h50(e)
+    _50(e)
     {
         var t = [];
         r = new Set;
         for (const i of gachaPoolUpRoleCollectViewTypeList)
         {
             var o = e.get(i);
-            !o || o.length <= 0 || (o.sort((e, t) => this.r50(e, t)); this.e50(o, t, r))
+            !o || o.length <= 0 || (o.sort((e, t) => this.n50(e, t)); this.i50(o, t, r))
         }
         return t
     }

@@ -131,14 +131,14 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
     }
     GetChildMeshPathList()
     {
-        var t = ModelUtil_1.ModelUtil.GetModelConfig(this.UiModelDataComponent.ModelConfigId).子网格体;
+        var t = ModelUtil_1.ModelUtil.GetModelConfig(this.UiModelDataComponent.ModelConfigId).UI用子网格体;
         if (t)
         {
             var i = t.Num();
             if (0 < i)
             {
                 var s = new Array(i);
-                for (let e = 0; e < i; e++) s[e] = t.Get(e).ToAssetPathName();
+                for (let e = 0; e < i; e++) s[e] = t.Get(e).SkeletalMesh.ToAssetPathName();
                 return s
             }
         }
@@ -216,7 +216,7 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
                                 {
                                     var l;
                                     a = r.Get(e);
-                                    a.NotifyStateClass?.IsValid() && a.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass()) && (a = a.NotifyStateClass, FNameUtil_1.FNameUtil.IsNothing(a.EffectSlotName) || (a = a.EffectDataAssetRef?.ToAssetPathName()) && 0 !== a.length && "None" !== a && ((l = this.tFr?.get(a) ?? a) !== a && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "预加载特效路径替换", ["old", a], ["new", l]), i.push(l)))
+                                    a.NotifyStateClass?.IsValid() && a.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass()) && (a = a.NotifyStateClass, FNameUtil_1.FNameUtil.IsNothing(a.EffectSlotName) || (a = a.EffectDataAssetRef?.ToAssetPathName()) && 0 !== a.length && "None" !== a && ((l = this.tFr?.get(a) ?? a) !== a && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "预加载特效路径替换", ["old", a], ["new", l]), i.push(l)))
                                 }
                         }
                 }
@@ -228,7 +228,8 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
     {
         this.UiModelDataComponent?.SetModelLoadState(2);
         var e = this.UiModelDataComponent?.GetDitherEffectValue() ?? 1;
-        this.UiModelDataComponent?.SetDitherEffect(e);
+        e = (this.UiModelDataComponent?.SetDitherEffect(e); this.UiModelDataComponent?.GetPlanarReflectionRenderOffsetEnabled());
+        void 0 !== e && this.UiModelDataComponent?.SetPlanarReflectionRenderOffset(e; this.UiModelDataComponent.GetPlanarReflectionRenderOffset());
         this.UiModelMorphComponent?.PreloadMorphData();
         this.LoadFinishCallBack?.()
     }
@@ -283,7 +284,7 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
     {
         this.tFr = void 0;
         var e = ModelUtil_1.ModelUtil.GetModelConfig(this.UiModelDataComponent.ModelConfigId)?.特效替换表?.ToAssetPathName();
-        e && 0 < e.length && "None" !== e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "构建特效替换表", ["tablePath", e]); this.SetupReplaceEffect(e))
+        e && 0 < e.length && "None" !== e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "构建特效替换表", ["tablePath", e]); this.SetupReplaceEffect(e))
     }
     SetupReplaceEffect(e)
     {
@@ -304,11 +305,11 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
                         this.tFr.set(e, t)
                     }
                 }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "特效替换表构建完成", ["count";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "特效替换表构建完成", ["count";
 this.tFr.size])
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiModel", 98, "特效替换表加载失败", ["tablePath", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiModel", 99, "特效替换表加载失败", ["tablePath", e])
     }
 };
 UiModelLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(2)], UiModelLoadComponent);

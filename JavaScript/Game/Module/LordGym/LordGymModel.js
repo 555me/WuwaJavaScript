@@ -51,8 +51,8 @@ class LordGymModel extends ModelBase_1.ModelBase
         this.CacheRotator = void 0;
         this.CacheScale = void 0;
         this.ftg = void 0;
-        this.uAv = 0;
-        this.cAv = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1))
+        this.yFv = 0;
+        this.SFv = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1))
     }
     OnInit()
     {
@@ -74,7 +74,7 @@ class LordGymModel extends ModelBase_1.ModelBase
     UpdateLordGymGroupInfos(e)
     {
         if (this.LordGymGroupPassDiff.clear(), e)
-            for (const t of e) this.LordGymGroupPassDiff.set(t.S9n, t.f80)
+            for (const t of e) this.LordGymGroupPassDiff.set(t.S9n, t.x80)
     }
     GetLordGymHasRead(e)
     {
@@ -305,13 +305,13 @@ class LordGymModel extends ModelBase_1.ModelBase
     PreloadThird5SceneEffect(e)
     {
         e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(e);
-        e?.LordUISceneEffect && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.cAv, e.LordUISceneEffect, "LordGymSceneEffect", void 0, 1, void 0, void 0, void 0, !0, !1)
+        e?.LordUISceneEffect && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.SFv, e.LordUISceneEffect, "LordGymSceneEffect", void 0, 1, void 0, void 0, void 0, !0, !1)
     }
     PlayThird5SceneEffect(e)
     {
-        EffectSystem_1.EffectSystem.IsValid(this.uAv) && (EffectSystem_1.EffectSystem.StopEffectById(this.uAv, "[LordGymModel.PlayThird5SceneEffect]", !0); this.uAv = 0);
+        EffectSystem_1.EffectSystem.IsValid(this.yFv) && (EffectSystem_1.EffectSystem.StopEffectById(this.yFv, "[LordGymModel.PlayThird5SceneEffect]", !0); this.yFv = 0);
         e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(e);
-        e?.LordUISceneEffect && (this.uAv = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.cAv, e.LordUISceneEffect, "LordGymSceneEffect", void 0, 1), AudioSystem_1.AudioSystem.PostEvent(LordGymDefine_1.LORD_GYM_THIRD5_AUDIO_SCENE))
+        e?.LordUISceneEffect && (this.yFv = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.SFv, e.LordUISceneEffect, "LordGymSceneEffect", void 0, 1), AudioSystem_1.AudioSystem.PostEvent(LordGymDefine_1.LORD_GYM_THIRD5_AUDIO_SCENE))
     }
     EnterLordGymThird5BossScene()
     {
@@ -321,7 +321,7 @@ class LordGymModel extends ModelBase_1.ModelBase
     ExitLordGymThird5BossScene()
     {
         var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
-        e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !1, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !0), e.GlobalPostProcessVolume && (e.GlobalPostProcessVolume.bIsUISceneRendering = !1), EffectSystem_1.EffectSystem.IsValid(this.uAv)) && (EffectSystem_1.EffectSystem.StopEffectById(this.uAv, "[LordGymModel.ExitLordGymThird5BossScene]", !0); this.uAv = 0)
+        e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !1, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !0), e.GlobalPostProcessVolume && (e.GlobalPostProcessVolume.bIsUISceneRendering = !1), EffectSystem_1.EffectSystem.IsValid(this.yFv)) && (EffectSystem_1.EffectSystem.StopEffectById(this.yFv, "[LordGymModel.ExitLordGymThird5BossScene]", !0); this.yFv = 0)
     }
     EnterLordGymFirstBossScene()
     {

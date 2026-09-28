@@ -38,7 +38,8 @@ class RoleSkinViewModel extends SkinViewModelBase_1.ViewModelBase
     GetRoleTabCameraInputData(e, a)
     {
         var n = this.GetIsWearWeaponSkin() ? ConfigManager_1.ConfigManager.PayShopConfig.GetBuySkinDetailWeaponCameraConfigId() : ConfigManager_1.ConfigManager.PayShopConfig.GetBuySkinDetailRoleCameraConfigId();
-        n = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(n);
+        i = this.GetSelectRoleSkinId();
+        n = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfigBySkin(n, i);
         i = a.D_K2_GetActorLocation();
         a = (a?.Model?.CheckGetComponent(13)).RoleConfigId;
         a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a).RoleBody;

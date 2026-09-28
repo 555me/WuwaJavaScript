@@ -20,20 +20,20 @@ class DirectTrainModel extends ModelBase_1.ModelBase
         this.Tu0 = new Map;
         this.Lu0 = new Map;
         this.wu0 = 0;
-        this.kbv = [];
-        this.Gbv = []
+        this.nGv = [];
+        this.sGv = []
     }
     GetMainSubActivityIds()
     {
-        return this.kbv
+        return this.nGv
     }
     GetProSubActivityIds()
     {
-        return this.Gbv
+        return this.sGv
     }
     SetMainSubActivityIds(i)
     {
-        this.kbv.length = 0, i && this.kbv.push(...i)
+        this.nGv.length = 0, i && this.nGv.push(...i)
     }
     GetProMainActivityId()
     {
@@ -99,7 +99,7 @@ class DirectTrainModel extends ModelBase_1.ModelBase
             e.InShowTime = t.CheckIfInShowTime();
             else
             {
-                if (!this.Gbv.includes(i)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] RefreshProSubActivityCache 子活动不在下发列表，跳过", ["subActivityId", i]));
+                if (!this.sGv.includes(i)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] RefreshProSubActivityCache 子活动不在下发列表，跳过", ["subActivityId", i]));
                 this.Lu0.set(i,
                 {
                     Id: i,
@@ -113,11 +113,11 @@ class DirectTrainModel extends ModelBase_1.ModelBase
     }
     LoadFromProInfoProto(i)
     {
-        if (this.Lu0.clear(); this.wu0 = 0; this.Gbv.length = 0, i)
+        if (this.Lu0.clear(); this.wu0 = 0; this.sGv.length = 0, i)
         {
             this.wu0 = i.Y10?.s5n ?? 0;
             var t = i.Y10?.Q10?.Jps;
-            t = (t && this.Gbv.push(...t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] 主活动下发子活动列表", ["Jps", t]), i.kjm ?? []);
+            t = (t && this.sGv.push(...t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] 主活动下发子活动列表", ["Jps", t]), i.kjm ?? []);
             if (t.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] 子活动数据为空");
             else
             {

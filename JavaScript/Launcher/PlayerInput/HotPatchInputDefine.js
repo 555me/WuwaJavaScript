@@ -31,15 +31,19 @@ exports.gamepadKeyPathMap = new Map([["Gamepad_FaceButton_Top",
     Ps: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_PsCha_UI.T_IconPcBtn_PsCha_UI"
 }], ["Gamepad_LeftShoulder",
 {
+    XBox: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_XboxGamepad_LeftShoulder_UI.T_IconPcBtn_XboxGamepad_LeftShoulder_UI",
     Ps: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_PsL1_UI.T_IconPcBtn_PsL1_UI"
 }], ["Gamepad_LeftTrigger",
 {
+    XBox: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_XboxGamepad_LeftTrigger_UI.T_IconPcBtn_XboxGamepad_LeftTrigger_UI",
     Ps: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_PsL2_UI.T_IconPcBtn_PsL2_UI"
 }], ["Gamepad_RightShoulder",
 {
+    XBox: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_XboxGamepad_RightShoulder_UI.T_IconPcBtn_XboxGamepad_RightShoulder_UI",
     Ps: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_PsR1_UI.T_IconPcBtn_PsR1_UI"
 }], ["Gamepad_RightTrigger",
 {
+    XBox: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_XboxGamepad_RightTrigger_UI.T_IconPcBtn_XboxGamepad_RightTrigger_UI",
     Ps: "/Game/Aki/UI/Module/HotFix/Image/T_IconPcBtn_PsR2_UI.T_IconPcBtn_PsR2_UI"
 }]]);
 //# sourceMappingURL=HotPatchInputDefine.js.map

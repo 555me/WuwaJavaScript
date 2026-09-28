@@ -94,7 +94,7 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase
                 0 === r ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RoleGuideNotice02", t) : ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(r) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(94)).SetTextArgs(t), e.FunctionMap.set(2, () =>
                 {
                     var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(r).FightFormationId;
-                    e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e)?.AutoRole;
+                    e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e)?.AutoRole;
                     if (0 < (e?.length ?? 0))
                     {
                         var t = new Array;
@@ -291,11 +291,13 @@ this.OnRoleSkinClick]]
     }
     PlayMontageStart()
     {
-        RoleController_1.RoleController.PlayRoleMontage(3)
+        var e = RoleUtils_1.RoleUtils.NeedInstantAttributeBlend(this.RoleInstance.GetRoleId());
+        RoleController_1.RoleController.SetInstantAttributeBlend(e), RoleController_1.RoleController.PlayRoleMontage(3)
     }
     PlayMontageStartWithReLoop()
     {
-        RoleController_1.RoleController.PlayRoleMontage(3, !1, !0, !1)
+        var e = RoleUtils_1.RoleUtils.NeedInstantAttributeBlend(this.RoleInstance.GetRoleId());
+        RoleController_1.RoleController.SetInstantAttributeBlend(e), RoleController_1.RoleController.PlayRoleMontage(3, !1, !0)
     }
     UpdateAttribute()
     {

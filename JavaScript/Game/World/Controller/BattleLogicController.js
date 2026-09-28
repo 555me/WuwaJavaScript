@@ -45,7 +45,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
                     let e = !1;
                     t.aRs.forEach(t =>
                     {
-                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(195)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
+                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(198)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
                     }), e || (this.c0r.Start(); o.GetComponent(17)?.ExecuteDeath(r); this.c0r.Stop());
                     break
                 }
@@ -66,7 +66,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
     }
     static d0r(t)
     {
-        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(208)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
+        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(211)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
     }
     static _0r(t)
     {

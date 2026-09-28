@@ -34,6 +34,10 @@ class RecallInventoryDataProxy extends InventoryDataProxy_1.InventoryDataProxy
     {
         return this.Pe.GetCount(e)
     }
+    GetCommonItemCount(e, t)
+    {
+        return this.Pe.GetCount(e)
+    }
 }
 exports.RecallInventoryDataProxy = RecallInventoryDataProxy;
 //# sourceMappingURL=RecallInventoryDataProxy.js.map

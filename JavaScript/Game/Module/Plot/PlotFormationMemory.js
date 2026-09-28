@@ -21,9 +21,9 @@ class PlotFormationMemory
 {
     constructor()
     {
-        this.O$v = !1;
-        this.F$v = void 0;
-        this.N$v = void 0
+        this.Quy = !1;
+        this.Xuy = void 0;
+        this.Yuy = void 0
     }
     Enter(e)
     {
@@ -37,33 +37,33 @@ class PlotFormationMemory
         {
             var r = this.R0f(e);
             ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = r;
-            this.V$v(r, "PlotFormationMemory.Enter");
+            this.zuy(r, "PlotFormationMemory.Enter");
             let o = ControllerHolder_1.ControllerHolder.PlotController.FindMainRoleTeamItemForFormationMemory();
             if (o || (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 编队中无主角，降级保留当前控制角色", ["keepCreatureDataId";
 o.GetCreatureDataId()]), o)
-                if (o.EntityHandle) this.H$v(o);
-            this.j$v("PlotFormationMemory.Enter");
+                if (o.EntityHandle) this.Juy(o);
+            this.Zuy("PlotFormationMemory.Enter");
             else
             {
                 const t = o.GetCreatureDataId();
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 保留角色实体未就绪，等待加载后收缩", ["keepCreatureDataId", t]);
-                this.N$v = WaitEntityTask_1.WaitEntityTask.Create("PlotFormationMemory.Enter", [t]; o =>
+                this.Yuy = WaitEntityTask_1.WaitEntityTask.Create("PlotFormationMemory.Enter", [t]; o =>
                 {
                     var e;
-                    this.N$v = void 0, ModelManager_1.ModelManager.PlotModel.IsInPlot ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
+                    this.Yuy = void 0, ModelManager_1.ModelManager.PlotModel.IsInPlot ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
                     {
                         ParamType: 3
-                    }), o && e?.EntityHandle ? this.H$v(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 保留角色实体加载失败/超时，放弃优化", ["keepCreatureDataId", t], ["result", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 等待保留角色实体期间剧情已结束，放弃收缩");
-                    this.j$v("PlotFormationMemory.Enter")
+                    }), o && e?.EntityHandle ? this.Juy(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 保留角色实体加载失败/超时，放弃优化", ["keepCreatureDataId", t], ["result", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 等待保留角色实体期间剧情已结束，放弃收缩");
+                    this.Zuy("PlotFormationMemory.Enter")
                 }, ENTER_WAIT_ENTITY_TIMEOUT_MS)
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 无主角且无当前控制角色，放弃优化");
-            this.j$v("PlotFormationMemory.Enter")
+            this.Zuy("PlotFormationMemory.Enter")
         }
         else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 跳过：非低内存设备（可用 GM ForcePlotFormationMemory / IgnoreLowMemoryPlotFormationMemory 放行）");
         else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 跳过：未配置 ChangeTeamOptimization", ["specialProcessType", e.ProgramSpecialProcess?.Type])
     }
-    H$v(o)
+    Juy(o)
     {
         var e = o.GetCreatureDataId();
         o = o.GetConfigId;
@@ -97,36 +97,36 @@ o.GetCreatureDataId()]), o)
     }
     EnsureMaskBeforePlotEnd()
     {
-        ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized && ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask && this.V$v(!0, "PlotFormationMemory.BeforePlotEnd")
+        ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized && ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask && this.zuy(!0, "PlotFormationMemory.BeforePlotEnd")
     }
     Restore()
     {
         var o;
-        this.N$v ? (this.N$v.Cancel(); this.N$v = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 剧情结束时仍在等待保留角色实体，取消等待并收幕"); this.j$v("PlotFormationMemory.Restore.EnterWaitCancel"); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1) : ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 开始：请求服务端编队快照"); ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized = !1; this.V$v(ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask, "PlotFormationMemory.Restore"); o = new Protocol_1.Aki.Protocol.Txv, Net_1.Net.Call(21072, o; o =>
+        this.Yuy ? (this.Yuy.Cancel(); this.Yuy = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 剧情结束时仍在等待保留角色实体，取消等待并收幕"); this.Zuy("PlotFormationMemory.Restore.EnterWaitCancel"); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1) : ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 开始：请求服务端编队快照"); ModelManager_1.ModelManager.PlotModel.IsFormationMemoryOptimized = !1; this.zuy(ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask, "PlotFormationMemory.Restore"); o = new Protocol_1.Aki.Protocol.u6v, Net_1.Net.Call(18649, o; o =>
         {
-            this.$$v(o)
+            this.hcy(o)
         }))
     }
-    $$v(o)
+    hcy(o)
     {
         if (o && o.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
         {
-            for (const n of o.Pxv)
+            for (const n of o.d6v)
             {
                 var r;
                 t = MathUtils_1.MathUtils.LongToNumber(n.s5n);
                 ModelManager_1.ModelManager.CreatureModel.ExistEntity(t) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 还原时实体已在场，跳过重建", ["creatureDataId", t]) : (r = ControllerHolder_1.ControllerHolder.CreatureController.CreateEntity(n, "PlotFormationMemory.Restore")) ? ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 还原时实体创建失败，跳过该角色", ["creatureDataId", t])
             }
-            var a = this.W$v(o.yRs);
+            var a = this._cy(o.yRs);
             ModelManager_1.ModelManager.SceneTeamModel.UpdateAllPlayerData(a);
-            ModelManager_1.ModelManager.PlotModel.IsFormationMemoryShrunk = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 服务端快照已应用", ["entityCount", o.Pxv.length], ["playerCount", a.length]);
+            ModelManager_1.ModelManager.PlotModel.IsFormationMemoryShrunk = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 服务端快照已应用", ["entityCount", o.d6v.length], ["playerCount", a.length]);
             let e = !1;
             const l = o =>
             {
-                e || (e = !0; this.F$v?.Remove(); this.F$v = void 0; this.j$v(o); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1)
+                e || (e = !0; this.Xuy?.Remove(); this.Xuy = void 0; this.Zuy(o); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1)
             };
             a = ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise;
-            a ? (this.F$v = TimerSystem_1.RealTimeTimerSystem.Delay(() =>
+            a ? (this.Xuy = TimerSystem_1.RealTimeTimerSystem.Delay(() =>
             {
                 Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[编队内存优化] 等待编队加载超时，强制收幕"), l("PlotFormationMemory.Restore.Timeout")
             }, RESTORE_MASK_TIMEOUT_MS, void 0, "PlotFormationMemory.Restore"), a.then(() =>
@@ -138,11 +138,11 @@ o.GetCreatureDataId()]), o)
             })) : l("PlotFormationMemory.Restore"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 还原编队完成")
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[编队内存优化] 还原编队请求失败", ["errorCode", o?.Q4n]);
-        this.j$v("PlotFormationMemory.Restore");
+        this.Zuy("PlotFormationMemory.Restore");
         ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1;
         ModelManager_1.ModelManager.PlotModel.IsFormationMemoryShrunk = !1
     }
-    W$v(o)
+    _cy(o)
     {
         var e = new Array;
         for (const l of o)
@@ -179,14 +179,14 @@ o.GetCreatureDataId()]), o)
     {
         return !!PlotFormationMemory.ForceEnableForGm || !!o.ProgramSpecialProcess?.IsOpenBlackScreen
     }
-    V$v(o, e)
+    zuy(o, e)
     {
-        !o || this.O$v ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 开幕跳过", ["context", e], ["needMask", o], ["alreadyOpened";
-this.O$v]) : (ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(27, 3, e, void 0, 0); this.O$v = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 开幕（CameraFade 计数+1）", ["context", e]))
+        !o || this.Quy ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 开幕跳过", ["context", e], ["needMask", o], ["alreadyOpened";
+this.Quy]) : (ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(27, 3, e, void 0, 0); this.Quy = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 开幕（CameraFade 计数+1）", ["context", e]))
     }
-    j$v(o)
+    Zuy(o)
     {
-        this.O$v ? (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(27, o); this.O$v = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 收幕（CameraFade 计数-1）", ["context", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 收幕跳过：本功能未持幕", ["context", o])
+        this.Quy ? (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(27, o); this.Quy = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] 收幕（CameraFade 计数-1）", ["context", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 收幕跳过：本功能未持幕", ["context", o])
     }
 }(exports.PlotFormationMemory = PlotFormationMemory).ForceEnableForGm = !1;
 PlotFormationMemory.IgnoreLowMemoryForGm = !1;

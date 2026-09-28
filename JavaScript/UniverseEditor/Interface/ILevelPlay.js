@@ -1,5 +1,5 @@
 "use strict";
-var ELevelPlayExploratoryCheckTiming, ELevelPlayInteractResetTime, ELevelPlayInfoMappingType, ETrapDefenseSpawnMonsterCondition, EMonsterSourceType, ERollBlockGridType, ERollBlockBlockType, ERollBlockItemType, ERollBlockLayType, ERollBlockHintStepType, EFindSunSpiritGridType, EFindSunSpiritGridState;
+var ELevelPlayExploratoryCheckTiming, ELevelPlayInteractResetTime, ELevelPlayInfoMappingType, ETrapDefenseSpawnMonsterCondition, EMonsterSourceType, ERollBlockGridType, ERollBlockBlockType, ERollBlockItemType, ERollBlockLayType, ERollBlockHintStepType, EFindSunSpiritGridType, EFindSunSpiritGridState, EDartSkillConditionType, EDartSkillResultType, EDartboardZoneType;
 
 function isRollBlockWalkableGrid(e)
 {
@@ -9,7 +9,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.twoDimensionLevelTypeNames = exports.EFindSunSpiritGridState = exports.EFindSunSpiritGridType = exports.ERollBlockHintStepType = exports.ERollBlockLayType = exports.ERollBlockItemType = exports.ERollBlockBlockType = exports.isRollBlockWalkableGrid = exports.ERollBlockGridType = exports.EMonsterSourceType = exports.ETrapDefenseSpawnMonsterCondition = exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
+exports.EDartboardZoneType = exports.EDartSkillResultType = exports.EDartSkillConditionType = exports.twoDimensionLevelTypeNames = exports.EFindSunSpiritGridState = exports.EFindSunSpiritGridType = exports.ERollBlockHintStepType = exports.ERollBlockLayType = exports.ERollBlockItemType = exports.ERollBlockBlockType = exports.isRollBlockWalkableGrid = exports.ERollBlockGridType = exports.EMonsterSourceType = exports.ETrapDefenseSpawnMonsterCondition = exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
     function (e)
     {
         e[e.OnCompletion = 0] = "OnCompletion"
@@ -105,7 +105,36 @@ exports.isRollBlockWalkableGrid = isRollBlockWalkableGrid,
         e[e.Physical = 1] = "Physical"
     }(EFindSunSpiritGridState = exports.EFindSunSpiritGridState || (exports.EFindSunSpiritGridState = {}));
 exports.twoDimensionLevelTypeNames = {
-    marble: "弹珠关卡",
-    dangoBrawl: "团子乱斗"
-};
+        marble: "弹珠关卡",
+        dangoBrawl: "团子乱斗"
+    },
+    function (e)
+    {
+        e.RemainScoreGe = "RemainScoreGe";
+        e.RemainScoreLe = "RemainScoreLe";
+        e.BehindScoreGe = "BehindScoreGe";
+        e.BehindScoreLe = "BehindScoreLe";
+        e.RemainScoreCanWin = "RemainScoreCanWin";
+        e.RoundIndex = "RoundIndex";
+        e.FirstRounds = "FirstRounds"
+    }(EDartSkillConditionType = exports.EDartSkillConditionType || (exports.EDartSkillConditionType = {})),
+    function (e)
+    {
+        e.NoBust = "NoBust";
+        e.HitZoneTimes = "HitZoneTimes";
+        e.HitRemainScoreZone = "HitRemainScoreZone";
+        e.HitNoScore = "HitNoScore";
+        e.TripleZoneHit = "TripleZoneHit";
+        e.HitPlayerLastZone = "HitPlayerLastZone";
+        e.BlockFinishRoute = "BlockFinishRoute";
+        e.HoldBreath = "HoldBreath"
+    }(EDartSkillResultType = exports.EDartSkillResultType || (exports.EDartSkillResultType = {})),
+    function (e)
+    {
+        e.CenterBull = "CenterBull";
+        e.OuterBull = "OuterBull";
+        e.SingleScore = "SingleScore";
+        e.DoubleScore = "DoubleScore";
+        e.TripleScore = "TripleScore"
+    }(EDartboardZoneType = exports.EDartboardZoneType || (exports.EDartboardZoneType = {}));
 //# sourceMappingURL=ILevelPlay.js.map

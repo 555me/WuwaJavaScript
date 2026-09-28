@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, t, o, i)
+var __decorate = this && this.__decorate || function (e, o, t, a)
 {
-    var r;
-    s = arguments.length;
-    n = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, o) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, o, i);
+    var i;
+    n = arguments.length;
+    r = n < 3 ? o : null === a ? a = Object.getOwnPropertyDescriptor(o, t) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, o, t, a);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (n = (s < 3 ? r(n) : 3 < s ? r(t, o, n) : r(t, o)) || n);
-    return 3 < s && n && Object.defineProperty(t, o, n), n
+        for (var s = e.length - 1; 0 <= s; s--)(i = e[s]) && (r = (n < 3 ? i(r) : 3 < n ? i(o, t, r) : i(o, t)) || r);
+    return 3 < n && r && Object.defineProperty(o, t, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -16,14 +16,10 @@ Object.defineProperty(exports, "__esModule",
 exports.UiFormationRoleLoadComponent = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../../Core/Common/Log");
-StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
-ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-MeshStreamTaskContext_1 = require("../../../MeshStream/MeshStreamTaskContext");
-UiModelResourcesManager_1 = require("../../../UiComponent/UiModelResourcesManager");
+CharacterNameDefines_1 = require("../../../../NewWorld/Character/Common/CharacterNameDefines");
 UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
-UiModelUtil_1 = require("../../UiModelUtil");
 UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent
 {
@@ -43,63 +39,33 @@ let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends Ui
     {
         super.OnEnd()
     }
-    LoadModelByRoleDataId(e, t; o = !1, i)
+    LoadModelByRoleDataId(e, o; t = !1, a)
     {
-        e === this.pBr.RoleDataId && t === this.pBr?.RoleSkinId || (this.pBr.SetRoleDataId(e, t); this.LoadFinishCallBack = i; this.LoadModel(o))
+        e === this.pBr.RoleDataId && o === this.pBr?.RoleSkinId ? (this.lxy(), a?.()) : ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e) ? (this.pBr.SetRoleDataId(e, o); this.LoadFinishCallBack = a; this.LoadModel(t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 110, "LoadModelByRoleDataId 本机 RoleModel 查不到该角色,队友角色应走 LoadModelByRoleConfigId", ["roleDataId", e]), a?.())
     }
-    LoadModelByRoleConfigId(e, t; o = !1, i)
+    LoadModelByRoleConfigId(e, o; t = !1, a)
     {
-        e !== this.pBr.RoleConfigId && (this.pBr.SetRoleConfigId(e, t); this.LoadFinishCallBack = i; this.LoadModel(o))
+        o = 0 < o && !ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(o) ? 0 : o;
+        e === this.pBr.RoleConfigId && o === this.pBr?.RoleSkinId ? (this.lxy(), a?.()) : (this.pBr.SetRoleConfigId(e, o); this.LoadFinishCallBack = a; this.LoadModel(t))
     }
     GetAnimClassPath()
     {
-        return (this.pBr.RoleSkinId <= 0 ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.pBr.RoleConfigId) : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.pBr.RoleSkinId).GetRoleSkinConfig()).UiScenePerformanceABP
+        return ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.pBr.RoleSkinId).UiTeamABP
     }
-    GetStandAnimPath()
+    FinishLoad()
     {
-        var e = ConfigManager_1.ConfigManager.MotionConfig.GetPerformanceMotionConfigByPosition(this.pBr.RoleSkinId; this.VQC.Position);
-        return e ? e.AniMontage : ""
+        this.lxy(), super.FinishLoad()
     }
-    LoadModel(l, e; h = 0)
+    lxy()
     {
-        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 44, "取消上一个模型加载");
-        this.UiModelDataComponent?.ClearLoadingVisible(), l && this.UiModelDataComponent?.SetVisible(!1);
-        this.UiModelDataComponent?.SetModelLoadState(1);
-        const d = this.GetMainMeshPath();
-        M = this.GetChildMeshPathList();
-        var t = this.GetDecorationMeshPathList();
-        const U = this.GetStandAnimPath();
-        var o = [];
-        d && !StringUtils_1.StringUtils.IsEmpty(d) && o.push(d), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(o, M), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(o, e), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(o, t), U && !StringUtils_1.StringUtils.IsEmpty(U) && o.push(U);
-        this.LoadHandleId = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(o, (e, t) =>
-        {
-            this.DestroyLoadMesh();
-            this.ResourceLoadCache = t;
-            var o = UE.NewArray(UE.SkeletalMesh);
-            t = this.GetLoadedResource(d);
-            o.Add(t);
-            let i = void 0;
-            if (M)
-            {
-                i = [];
-                for (const n of M)
-                {
-                    var r = this.GetLoadedResource(n);
-                    i.push(r), o.Add(r)
-                }
-            }
-            var s = this.GetModelDecorationArray();
-            s = this.GetModelMeshDecorationList(s);
-            for (const a of s) o.Add(a.SkeletalMesh);
-            this.UiModelActorComponent?.ChangeMesh(t, void 0, i, s, h);
-            this.UiModelActorComponent?.ChangeRoleMainMeshAnimation(this.GetLoadedResource(U)), l ? ((t = new MeshStreamTaskContext_1.MeshStreamTaskContext).SkeletalMeshes = o; t.OnTaskFinish = () =>
-            {
-                this.FinishLoad();
-                var e = this.UiModelDataComponent?.GetLoadingVisible() ?? !0;
-                this.UiModelDataComponent?.SetVisible(e);
-                this.UiModelDataComponent?.ClearLoadingVisible()
-            }; this.MeshStreamTaskId = ControllerHolder_1.ControllerHolder.MeshStreamController.AddMeshStreamTask(t)) : (this.FinishLoad(); this.MeshArray.Empty())
-        })
+        var e = this.UiModelActorComponent?.MainMeshComponent;
+        e && (e = this._xy(e)) && e.SetPosition(this.VQC.Position)
+    }
+    _xy(e)
+    {
+        var o = e.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE);
+        return UE.KuroStaticLibrary.IsObjectClassByName(o, CharacterNameDefines_1.CharacterNameDefines.ABP_TEAM_ROLE_BASE) ? o : (e = e.GetAnimInstance(), UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.ABP_TEAM_ROLE_BASE) ? e : void((o = o ?? e) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 110, "编队角色动画蓝图不是ABP_TeamRole_Base_C或其子类", ["AnimInstance";
+o.GetName()])))
     }
 };
 UiFormationRoleLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(16)], UiFormationRoleLoadComponent);

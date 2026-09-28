@@ -68,6 +68,10 @@ class InputAxisMapping
         var t = this.XEe.get(i);
         t ? (t.RefreshKeys(e, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedAxisKeys, i, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Axis按键时，找不到对应Axis", ["AxisName", i])
     }
+    ResetAllAxisBindingStates()
+    {
+        for (const i of this.XEe.values()) i.ResetKeyStateToConfigBaseline()
+    }
     SwitchKeysByBindingType(i)
     {
         for (const e of this.XEe.values()) e.SwitchKeysByBindingType(i)

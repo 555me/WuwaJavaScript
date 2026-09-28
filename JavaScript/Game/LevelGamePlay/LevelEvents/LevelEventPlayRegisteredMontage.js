@@ -24,7 +24,7 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase
         };
         this.ej_ = () =>
         {
-            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe), (this.sDe?.Entity?.GetComponent(204))?.ResumeAi(KEY);
+            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe), (this.sDe?.Entity?.GetComponent(207))?.ResumeAi(KEY);
             this.FinishExecute(!0)
         }
     }
@@ -55,7 +55,7 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase
                         InitStateName: e?.InitState,
                         EndStateName: e?.EndState
                     };
-                    const h = t.Entity?.GetComponent(204);
+                    const h = t.Entity?.GetComponent(207);
                     h?.PauseAi(KEY);
                     this.IsAsync ? (s.VolatileMontagePlayByLoad(2, i, n, void 0, () =>
                     {

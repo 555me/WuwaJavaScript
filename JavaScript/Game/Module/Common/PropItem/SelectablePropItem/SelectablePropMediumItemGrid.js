@@ -23,10 +23,10 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     }
     OnSelected(e)
     {
-        e && (e = {
+        e && (!0 === this.SelectablePropData?.IsSelectFrameFollowClick ? this.SetSelected(!0, !0) : (e = {
             IsVisible: !0,
             LongPressConfigId: 1
-        }; this.SetSelected(!0, !0); this.SetReduceButton(e))
+        }; this.SetSelected(!0, !0); this.SetReduceButton(e)))
     }
     OnDeselected(e)
     {
@@ -49,7 +49,7 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     OnRefresh(e, t, i)
     {
         this.SelectablePropData = e;
-        this.SetSelected(0 < e.SelectedCount, !0);
+        this.SetSelected(e.IsSelectFrameFollowClick ? t : 0 < e.SelectedCount, !0);
         this.zBt && this.zBt(this)
     }
     RefreshUi(e)

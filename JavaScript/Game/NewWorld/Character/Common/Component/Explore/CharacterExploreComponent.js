@@ -78,7 +78,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         {
             const i = ModelManager_1.ModelManager.ExploreModel;
             var s;
-            this.Unu.has(e) && (this.FocusTarget && this.FocusTargetLegalExceptSkill ? this.m5r(0) : this.G4r ? this.m5r(1) : (i.ResetExplodeSkillId(3, "OnCharSkillEnd"); s = i.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(s; t =>
+            this.Unu.has(e) && (this.FocusTarget && this.FocusTargetLegalExceptSkill ? this.m5r(0) : this.G4r ? this.m5r(1) : (i.ResetExplodeSkillId(4, "OnCharSkillEnd"); s = i.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(s; t =>
             {
                 i.AutoResetSkillFinished = !0;
                 this.FocusTarget && this.FocusTargetLegalExceptSkill || this.UpdateHookIconTag(!1, void 0, "(角色)钩锁技能结束且当前选中钩锁点无效, 删除定点钩索可用标签")
@@ -100,7 +100,7 @@ i.GetTopLayerExplodeSkillId()]); this.NeedChangeTargetState = !0, EventSystem_1.
     OnStart()
     {
         return this.LogKey = "(角色)探索组件", super.OnStart();
-        this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(73); this.SJl = this.Entity.GetComponent(74); this.Zeg = this.Entity.GetComponent(111), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)), !0
+        this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(73); this.SJl = this.Entity.GetComponent(74); this.Zeg = this.Entity.GetComponent(112), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)), !0
     }
     OnEnd()
     {
@@ -174,8 +174,8 @@ i.GetTopLayerExplodeSkillId()]); this.NeedChangeTargetState = !0, EventSystem_1.
                 e = MANIPULATE_VISION_ID;
                 this.Vlg = this.Hlg
         }
-        this.d5r(e) && ((t = ModelManager_1.ModelManager.ExploreModel).CheckNeedChangeSkill(e, 3) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] TryChangeSkill", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", e], ["Id";
-this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, void 0, !0); t.AutoResetSkillFinished = !1); t.SetExploreSkillId(e, 3, "角色探索组件自动切换技能"))
+        this.d5r(e) && ((t = ModelManager_1.ModelManager.ExploreModel).CheckNeedChangeSkill(e, 4) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] TryChangeSkill", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", e], ["Id";
+this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, void 0, !0); t.AutoResetSkillFinished = !1); t.SetExploreSkillId(e, 4, "角色探索组件自动切换技能"))
     }
     n5r(t)
     {
@@ -202,7 +202,7 @@ this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest
                 }
             else
             {
-                e.ResetExplodeSkillId(3, "CheckExit");
+                e.ResetExplodeSkillId(4, "CheckExit");
                 t = e.GetTopLayerExplodeSkillId();
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] CheckExit", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", t], ["Id";
 this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(t; t =>

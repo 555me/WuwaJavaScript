@@ -13,7 +13,7 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotController_1 = require("../../../RedDot/RedDotController");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 RoleUtils_1 = require("../RoleUtils");
 class RoleListItemData
@@ -97,7 +97,7 @@ this.cFe]]
     jH_(e)
     {
         var e = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(e);
-        e <= 0 ? this.$H_() : (e = Math.ceil(e / EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM); this.$H_(e, !0))
+        e <= 0 ? this.$H_() : (e = Math.ceil(e / FormationDefine_1.FORMATION_MAX_SLOT_COUNT); this.$H_(e, !0))
     }
     YGu(e)
     {

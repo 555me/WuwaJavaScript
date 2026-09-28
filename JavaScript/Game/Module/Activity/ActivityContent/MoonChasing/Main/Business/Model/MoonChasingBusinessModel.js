@@ -76,7 +76,8 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase
     }
     SetAllEditTeamData(e)
     {
-        for (const t of e) this.SetEditTeamData(t)
+        for (const t of this.Xke.values()) t.IsOwn = !1;
+        for (const a of e) this.SetEditTeamData(a)
     }
     SetEditTeamData(e)
     {
@@ -160,14 +161,18 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase
     GetCharacterValueListByRoleIds(e, t)
     {
         var a = this.Yke(t);
-        for (const i of e)
+        for (const s of e)
         {
-            var r = this.Xke.get(i).GetCharacterDataList();
-            for (let e = 0; e < BusinessDefine_1.CHARACTER_MAX;
-                ++e)
+            var r = this.Xke.get(s);
+            if (void 0 !== r)
             {
-                var n = a[e];
-                n.SetCurrentValue(n.CurrentValue + r[e].CurrentValue)
+                var n = r.GetCharacterDataList();
+                for (let e = 0; e < BusinessDefine_1.CHARACTER_MAX;
+                    ++e)
+                {
+                    var i = a[e];
+                    i.SetCurrentValue(i.CurrentValue + n[e].CurrentValue)
+                }
             }
         }
         return a

@@ -144,8 +144,8 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.zA0 = void 0;
         this.JB0 = void 0;
         this.JA0 = void 0;
-        this.Ovv = new Map;
-        this.Csy = new Map;
+        this.sTv = new Map;
+        this.oAy = new Map;
         this.ZB0 = "";
         this.OnAnnounceInitCallBack = e =>
         {};
@@ -219,7 +219,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.JB0 = (0, puerts_1.toManualReleaseDelegate)(this.ek0);
         this.ok0();
         this.QueryExternalAchievement();
-        this.psy()
+        this.nAy()
     }
     OpenWebView(e, t, r, o, i, s)
     {
@@ -327,8 +327,11 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
     {
         var e = new KuroSdkData_1.SetFontParamWindows;
         t = ModelManager_1.ModelManager.KuroSdkModel.GetCurrentFontName();
-        t = (e.name = t, ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset());
-        t = (e.path = UE.BlueprintPathsLibrary.RootDir() + "Client/Binaries/Win64/ThirdParty/KrPcSdk_Global/" + t, Json_1.Json.Stringify(e) ?? "");
+        e.name = t;
+        let r = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
+        r = Info_1.Info.IsWinGDKPlatform() ? UE.BlueprintPathsLibrary.RootDir() + "Client/Binaries/WinGDK/ThirdParty/KrXboxPcSdk_Global/" + r : UE.BlueprintPathsLibrary.RootDir() + "Client/Binaries/XSX/ThirdParty/KrXsxSdk_Global/" + r;
+        e.path = r;
+        t = Json_1.Json.Stringify(e) ?? "";
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SetFont", ["data", t]), ue_1.KuroSDKManager.SetFont(t)
     }
     GetChannelId()
@@ -386,7 +389,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         var t = this.rU0();
         UE.KuroStaticXSXLibrary.ShowXboxPlayerProfileCard(t, BigInt(e))
     }
-    psy()
+    nAy()
     {
         const e = t =>
         {
@@ -395,7 +398,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
             for (let e = 0; e < r; e++)
             {
                 var o = t.Xuids.Get(e);
-                this.Csy.set(o.toString(), !0)
+                this.oAy.set(o.toString(), !0)
             }
         };
         var t = (0, puerts_1.toManualReleaseDelegate)(e);
@@ -404,7 +407,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     async GetSdkBlockingUser()
     {
-        return Promise.resolve(this.Csy)
+        return Promise.resolve(this.oAy)
     }
     NeedCheckPlayOnly()
     {
@@ -476,19 +479,19 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
     CheckPrivilege(e)
     {
         var t;
-        if (!0 === this.Ovv.get(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CheckXboxPrivilege cached true", ["privilege", e]), !0;
+        if (!0 === this.sTv.get(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CheckXboxPrivilege cached true", ["privilege", e]), !0;
         let r = !1;
         o = 13;
-        return 1 === e ? (r = !0; o = 13) : 2 === e ? (r = !0; o = 12) : 3 === e ? (r = !0; o = 11) : 4 === e && (r = !0; o = 0), !r || (t = UE.KuroStaticXSXLibrary.CheckXboxPrivilege(this.rU0(), o, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CheckXboxPrivilege", ["result", t]); t = t.bHasPrivilege; this.Ovv.set(e, t), t)
+        return 1 === e ? (r = !0; o = 13) : 2 === e ? (r = !0; o = 12) : 3 === e ? (r = !0; o = 11) : 4 === e && (r = !0; o = 0), !r || (t = UE.KuroStaticXSXLibrary.CheckXboxPrivilege(this.rU0(), o, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CheckXboxPrivilege", ["result", t]); t = t.bHasPrivilege; this.sTv.set(e, t), t)
     }
     ResolvePrivilege(e)
     {
         if (0 === e) return !0;
-        if (!0 === this.Ovv.get(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "ResolveXboxPrivilege cached true", ["privilege", e]), !0;
+        if (!0 === this.sTv.get(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "ResolveXboxPrivilege cached true", ["privilege", e]), !0;
         let t = 13;
         1 === e ? t = 13 : 2 === e ? t = 12 : 3 === e ? t = 11 : 4 === e && (t = 0);
         var r = UE.KuroStaticXSXLibrary.ResolveXboxPrivilegeWithUi(this.rU0(), t, 0);
-        return r && this.Ovv.set(e, !0), r
+        return r && this.sTv.set(e, !0), r
     }
     JoinSessionBindFunction(e)
     {

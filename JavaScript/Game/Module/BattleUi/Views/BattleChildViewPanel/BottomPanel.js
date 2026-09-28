@@ -42,8 +42,8 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.Pdm = void 0;
         this.s$1 = !1;
         this.naC = !1;
-        this.qK0 = void 0;
-        this.OK0 = !1;
+        this.hQ0 = void 0;
+        this.lQ0 = !1;
         this.hWd = () =>
         {
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
@@ -79,7 +79,7 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         };
         this.AQe = (t, e, i, s) =>
         {
-            38 === e.CueType ? this.FK0(e, i, s, t) : this._Je.GetEntityId() === t && (24 === e.CueType ? i ? this.m4u.AddBuff(e, s) : this.m4u.RemoveBuff(e, s) : i ? this._Je.AddBuff(e, s) : this._Je.RemoveBuff(e, s))
+            38 === e.CueType ? this._Q0(e, i, s, t) : this._Je.GetEntityId() === t && (24 === e.CueType ? i ? this.m4u.AddBuff(e, s) : this.m4u.RemoveBuff(e, s) : i ? this._Je.AddBuff(e, s) : this._Je.RemoveBuff(e, s))
         };
         this.Gd_ = t =>
         {
@@ -100,7 +100,7 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         {
             t ? ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.saC(!0) : this.saC(!1)
         };
-        this.NK0 = []
+        this.uQ0 = []
     }
     OnRegisterComponent()
     {
@@ -131,8 +131,8 @@ this.nQd()]);
         this._Je = void 0;
         this.cJe = void 0;
         this.m4u = void 0;
-        this.qK0 = void 0;
-        this.NK0.length = 0;
+        this.hQ0 = void 0;
+        this.uQ0.length = 0;
         this.kF_(!1), super.Reset()
     }
     OnShowBattleChildViewPanel()
@@ -146,7 +146,7 @@ this.nQd()]);
         this._Je?.Tick(t);
         this.cJe?.Tick(t);
         this.m4u?.Tick(t);
-        this.qK0?.Tick(t), BottomPanel.vJe.Stop()
+        this.hQ0?.Tick(t), BottomPanel.vJe.Stop()
     }
     async CJe()
     {
@@ -231,29 +231,29 @@ this.nQd()]);
             ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsFlagChallengeBattleActive() && ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.oaC?.ShowBattleVisibleChildView()
         }) : this.oaC?.HideBattleVisibleChildView()
     }
-    FK0(t, e, i, s)
+    _Q0(t, e, i, s)
     {
-        e && !this.VK0(s, i) || (t = 0 < (t = t.Parameters).length && "1" === t[0] ? 1 : 0; this.qK0 ? this.qK0.OnCueChanged(i, s, t, e) : (this.NK0.push(
+        e && !this.cQ0(s, i) || (t = 0 < (t = t.Parameters).length && "1" === t[0] ? 1 : 0; this.hQ0 ? this.hQ0.OnCueChanged(i, s, t, e) : (this.uQ0.push(
         {
             HandleId: i,
             EntityId: s,
             Mode: t,
             IsAdd: e
-        }); this.HK0()))
+        }); this.dQ0()))
     }
-    async HK0()
+    async dQ0()
     {
-        if (!this.qK0 && !this.OK0)
+        if (!this.hQ0 && !this.lQ0)
         {
             var t = this.GetItem(6);
             if (t)
-                if (this.OK0 = !0; this.qK0 = await this.NewDynamicChildViewByResourceId(t, "UiItem_BossBuffNum", BossBuffNumItem_1.BossBuffNumItem); this.OK0 = !1; this.qK0)
+                if (this.lQ0 = !0; this.hQ0 = await this.NewDynamicChildViewByResourceId(t, "UiItem_BossBuffNum", BossBuffNumItem_1.BossBuffNumItem); this.lQ0 = !1; this.hQ0)
                 {
-                    this.qK0.SetBuffFinder((t, e) => this.Skn(t, e));
-                    for (const e of this.NK0) this.qK0.OnCueChanged(e.HandleId, e.EntityId, e.Mode, e.IsAdd);
-                    this.NK0.length = 0
+                    this.hQ0.SetBuffFinder((t, e) => this.Skn(t, e));
+                    for (const e of this.uQ0) this.hQ0.OnCueChanged(e.HandleId, e.EntityId, e.Mode, e.IsAdd);
+                    this.uQ0.length = 0
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "BottomPanel.CreateBossBuffNumItem: 异步创建失败")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "BottomPanel.CreateBossBuffNumItem: 异步创建失败")
         }
     }
     Skn(e, i)
@@ -261,14 +261,14 @@ this.nQd()]);
         var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e);
         if (e?.Entity)
         {
-            let t = e.Entity.GetComponent(189)?.GetBuffByHandle(i);
-            return t || (e = e.Entity.GetComponent(207); t = e?.GetFormationBuffComp()?.GetBuffByHandle(i)), t
+            let t = e.Entity.GetComponent(192)?.GetBuffByHandle(i);
+            return t || (e = e.Entity.GetComponent(210); t = e?.GetFormationBuffComp()?.GetBuffByHandle(i)), t
         }
     }
-    VK0(t, e)
+    cQ0(t, e)
     {
         var i = this.Skn(t, e);
-        return !i || 5 === i.Config?.FormationPolicy || (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "BottomPanel: BossBuffNum关联的buff不是编队buff，请检查buff配置", ["buffId", "" + i.Id], ["formationPolicy", "" + i.Config?.FormationPolicy], ["handleId", "" + e], ["entityId", "" + t]), !1)
+        return !i || 5 === i.Config?.FormationPolicy || (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "BottomPanel: BossBuffNum关联的buff不是编队buff，请检查buff配置", ["buffId", "" + i.Id], ["formationPolicy", "" + i.Config?.FormationPolicy], ["handleId", "" + e], ["entityId", "" + t]), !1)
     }
 }(exports.BottomPanel = BottomPanel).vJe = Stats_1.Stat.Create("[BattleView]BottomPanelTick");
 BottomPanel.kQe = Stats_1.Stat.Create("[ChangeRole]BottomPanel");

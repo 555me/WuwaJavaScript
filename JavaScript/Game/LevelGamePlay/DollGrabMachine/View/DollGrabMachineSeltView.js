@@ -24,15 +24,15 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase
         this.pD0 = void 0;
         this.vD0 = void 0;
         this.yD0 = void 0;
-        this._0v = void 0;
-        this.jj0 = void 0;
-        this.u0v = void 0;
-        this.c0v = void 0;
-        this.d0v = void 0;
-        this.m0v = void 0;
-        this.sxv = void 0;
-        this.b30 = void 0;
-        this.nvy = !1;
+        this.yEv = void 0;
+        this.c$0 = void 0;
+        this.SEv = void 0;
+        this.MEv = void 0;
+        this.EEv = void 0;
+        this.IEv = void 0;
+        this.e5v = void 0;
+        this.A30 = void 0;
+        this.mhS = !1;
         this.SD0 = () =>
         {
             var e = new DollGrabSmallItemGrid_1.DollGrabSmallItemGrid;
@@ -44,12 +44,12 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase
         };
         this.OW1 = () =>
         {
-            this.nvy = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.ExitDollGrabMachine()
+            this.mhS = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.ExitDollGrabMachine()
         };
         this.qW1 = () =>
         {
             var e, i;
-            this.nvy = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData?.IsFinalReward ? (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(529)).SetTextArgs(e?.CurrentAccumulatedScore.toString() ?? "0", e?.TargetAccumulatedScore.toString() ?? "0"), i.FunctionMap.set(2, () =>
+            this.mhS = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData?.IsFinalReward ? (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(529)).SetTextArgs(e?.CurrentAccumulatedScore.toString() ?? "0", e?.TargetAccumulatedScore.toString() ?? "0"), i.FunctionMap.set(2, () =>
             {
                 this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
@@ -69,43 +69,43 @@ this.qW1]]
         this.pD0 = this.GetItem(6);
         this.CD0 = this.GetItem(3);
         this.vD0 = this.GetItem(5);
-        this.jj0 = this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
-        this.jj0?.SetUIActive(!0);
-        this.u0v = this.GetText(7);
-        this.c0v = this.GetText(8);
-        this.d0v = this.GetSprite(9);
-        this.m0v = this.GetText(10);
-        this._0v = this.GetItem(11);
-        this.sxv = this.GetText(14);
-        this.b30 = this.GetItem(4)
+        this.c$0 = this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
+        this.c$0?.SetUIActive(!0);
+        this.SEv = this.GetText(7);
+        this.MEv = this.GetText(8);
+        this.EEv = this.GetSprite(9);
+        this.IEv = this.GetText(10);
+        this.yEv = this.GetItem(11);
+        this.e5v = this.GetText(14);
+        this.A30 = this.GetItem(4)
     }
     OnBeforeShow()
     {
         ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? this.RGd() : this.LGd();
-        this.nvy = !1
+        this.mhS = !1
     }
     OnBeforeHide()
     {
-        this.nvy || ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
+        this.mhS || ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
     }
     LGd()
     {
         this.pD0?.SetUIActive(!1);
         var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
-        e = (e && 0 !== e.length ? (this.CD0?.SetUIActive(!1); this.vD0?.SetUIActive(!0); this.b30?.SetUIActive(!0); this.Sui?.RefreshByData(e)) : (this.CD0?.SetUIActive(!0); this.vD0?.SetUIActive(!1); this.b30?.SetUIActive(!1)), ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount);
-        0 === e ? this.jj0?.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.sxv, "PrefabTextItem_3391462024_Text", e)
+        e = (e && 0 !== e.length ? (this.CD0?.SetUIActive(!1); this.vD0?.SetUIActive(!0); this.A30?.SetUIActive(!0); this.Sui?.RefreshByData(e)) : (this.CD0?.SetUIActive(!0); this.vD0?.SetUIActive(!1); this.A30?.SetUIActive(!1)), ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount);
+        0 === e ? this.c$0?.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.e5v, "PrefabTextItem_3391462024_Text", e)
     }
     RGd()
     {
         this.pD0?.SetUIActive(!0);
         this.CD0?.SetUIActive(!1);
         this.vD0?.SetUIActive(!1);
-        this.sxv?.SetUIActive(!1);
+        this.e5v?.SetUIActive(!1);
         var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData;
         if (e)
-            if (this.u0v?.SetText("" + e.CurrentScore); this.c0v?.SetText("" + e.CurrentAccumulatedScore); this.d0v?.SetUIActive(e.IsFinalReward); this.m0v?.SetText("" + e.TargetAccumulatedScore), LguiUtil_1.LguiUtil.SetLocalTextNew(this.m0v, "KClaw_Infinite_Requirement", e?.TargetAccumulatedScore ?? "0"), e.IsFirstGetReward)
+            if (this.SEv?.SetText("" + e.CurrentScore); this.MEv?.SetText("" + e.CurrentAccumulatedScore); this.EEv?.SetUIActive(e.IsFinalReward); this.IEv?.SetText("" + e.TargetAccumulatedScore), LguiUtil_1.LguiUtil.SetLocalTextNew(this.IEv, "KClaw_Infinite_Requirement", e?.TargetAccumulatedScore ?? "0"), e.IsFirstGetReward)
             {
-                this._0v?.SetUIActive(!0);
+                this.yEv?.SetUIActive(!0);
                 var i = [];
                 e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(e.DropId);
                 if (e && 0 < e.size)
@@ -116,7 +116,7 @@ this.qW1]]
                     });
                 this.Sui?.RefreshByData(i)
             }
-        else this._0v?.SetUIActive(!1)
+        else this.yEv?.SetUIActive(!1)
     }
 }
 exports.DollGrabMachineSeltView = DollGrabMachineSeltView;

@@ -16,19 +16,19 @@ class RoverlikeTopCurrencyItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.NUv = 0;
+        this.W3v = 0;
         this.v01 = 0;
         this.SPe = void 0;
-        this.uoy = e =>
+        this.nLy = e =>
         {
             "Up" === e && this.GetText(2)?.SetUIActive(!1)
         };
-        this.DRv = e =>
+        this.yUv = e =>
         {
             var t = ModelManager_1.ModelManager.RoverlikeModel;
             t.InstanceData && e === t.GoldItemId && this.bl(!0)
         };
-        this.jUv = () =>
+        this.X3v = () =>
         {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.v01)
         }
@@ -37,7 +37,7 @@ class RoverlikeTopCurrencyItem extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UITexture]];
         this.BtnBindInfo = [[0;
-this.jUv]]
+this.X3v]]
     }
     SetBtnEnable(e)
     {
@@ -46,10 +46,10 @@ this.jUv]]
     bl(e = !1)
     {
         var t = ModelManager_1.ModelManager.RoverlikeModel.Gold;
-        this.GetText(1).SetText(t.toString()), e && this.$Uv(t - this.NUv);
-        this.NUv = t
+        this.GetText(1).SetText(t.toString()), e && this.Y3v(t - this.W3v);
+        this.W3v = t
     }
-    $Uv(e)
+    Y3v(e)
     {
         var t;
         0 !== e && ((t = this.GetText(2)).SetText(0 < e ? "+" + e : e.toString()); t.SetChangeColor(e < 0, t.changeColor); t.SetUIActive(!0); this.SPe?.PlayOrReplaySequenceByName("Up"))
@@ -57,7 +57,7 @@ this.jUv]]
     OnStart()
     {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.SPe.BindSequenceCloseEvent(this.uoy);
+        this.SPe.BindSequenceCloseEvent(this.nLy);
         this.InitCurrency()
     }
     InitCurrency()
@@ -70,11 +70,11 @@ this.jUv]]
     }
     BeginShow()
     {
-        this.bl(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv)
+        this.bl(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv)
     }
     BeginHide()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.yUv)
     }
     OnBeforeDestroy()
     {

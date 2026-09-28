@@ -74,7 +74,7 @@ class BaseMoveCharacter
             i.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId());
             i.P5n = this.Hte.ActorLocationProxy;
             i.g8n = void 0;
-            t.iVn = [i], Net_1.Net.Send(22126, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
+            t.iVn = [i], Net_1.Net.Send(18037, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
         };
@@ -93,7 +93,7 @@ this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
     {
         this.Jh = t;
         this.Hte = this.Jh.GetComponent(3);
-        this.rJo = this.Jh.GetComponent(115);
+        this.rJo = this.Jh.GetComponent(117);
         this.bre = this.Jh.GetComponent(53);
         this.wDe = this.Hte.CreatureData.GetPbDataId();
         this.fJo = [];
@@ -129,13 +129,13 @@ this.Jh.Id], ["PbDataId";
 this.wDe]), void this.MoveEnd(2);
             if (this.JLe?.ResetAllPoints) break;
             h = this.EJo.UpdateMove(t)
-        }!e && this.EJo.ResetLastPointCondition() && this.DJo() && this.mqn(t), i && s && this.Tty();
+        }!e && this.EJo.ResetLastPointCondition() && this.DJo() && this.mqn(t), i && s && this.OIy();
         this.cJo && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t, i)
     }
     QRp(t, i)
     {
         var s;
-        return !!this.MJo.CheckMoveLastPoint() && (s = this.EJo.ResetLastPointCondition(), !t && s && this.mqn(i); this.JLe?.EnablePlayerAccurateMoveToTarget && (this.Hte?.ClearInput(); this.EJo.ForceSetToLastPatrolPoint(this.CurrentToLocation, i); this.rJo?.Valid) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState)?.has(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) && this.rJo.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand); this.JLe?.NoAsyncPoint || this.Tty(); this.MoveEnd(1), !0)
+        return !!this.MJo.CheckMoveLastPoint() && (s = this.EJo.ResetLastPointCondition(), !t && s && this.mqn(i); this.JLe?.EnablePlayerAccurateMoveToTarget && (this.Hte?.ClearInput(); this.EJo.ForceSetToLastPatrolPoint(this.CurrentToLocation, i); this.rJo?.Valid) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState)?.has(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) && this.rJo.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand); this.JLe?.NoAsyncPoint || this.OIy(); this.MoveEnd(1), !0)
     }
     mqn(t)
     {
@@ -283,7 +283,7 @@ this.aJo]);
         this.MJo.OnArriveMovePoint();
         this.MJo.TargetPoint?.PosState && (this.sJo = this.MJo.TargetPoint?.PosState === CharacterUnifiedStateTypes_1.ECharPositionState.Air)
     }
-    Tty()
+    OIy()
     {
         this.JLe?.NoAsyncPoint || this.Jh.GetComponent(50)?.MoveController.PushMoveInfo()
     }
@@ -294,11 +294,11 @@ this.aJo]);
         {
             Mode: 5,
             Context: "[BaseMoveCharacter.UpdateMoveStateAndSpeed]"
-        }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState).has(i) && (i === CharacterUnifiedStateTypes_1.ECharMoveState.Walk || i === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? this.Iac(i) : i === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.Hte?.IsRoleAndCtrlByMe && this.Jh?.GetComponent(190)?.SprintPress(); this.rJo.SetMoveState(i))))
+        }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState).has(i) && (i === CharacterUnifiedStateTypes_1.ECharMoveState.Walk || i === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? this.Iac(i) : i === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.Hte?.IsRoleAndCtrlByMe && this.Jh?.GetComponent(193)?.SprintPress(); this.rJo.SetMoveState(i))))
     }
     Iac(t)
     {
-        this.Hte?.IsRoleAndCtrlByMe && (0, RegisterComponent_1.isComponentInstance)(this.rJo, 190) && (this.rJo.MarkWalkOrRun(t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1); this.Eac = t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk)
+        this.Hte?.IsRoleAndCtrlByMe && (0, RegisterComponent_1.isComponentInstance)(this.rJo, 193) && (this.rJo.MarkWalkOrRun(t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1); this.Eac = t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk)
     }
     bJo(t)
     {

@@ -40,13 +40,13 @@ class GameplayCueMotorcycleAssemble extends GameplayCueBase_1.GameplayCueBase
     Dip()
     {
         var e;
-        this.ActorInternal?.IsValid() && void 0 !== this.Mgc && ((e = this.Mgc) instanceof UE.PD_MotorExtraComponentData_C ? this.ActorInternal.CharRenderingComponent.AddMotorExtraComp(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "摩托车拼装传入DA类型错误:", ["Buff特效Id";
+        this.ActorInternal?.IsValid() && void 0 !== this.Mgc && ((e = this.Mgc) instanceof UE.PD_MotorExtraComponentData_C ? this.ActorInternal.CharRenderingComponent.AddMotorExtraComp(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 104, "摩托车拼装传入DA类型错误:", ["Buff特效Id";
 this.CueConfig.Id], ["DA路径";
 this.CueConfig.Path]))
     }
     xip()
     {
-        this.ActorInternal.CharRenderingComponent ? this.ActorInternal.CharRenderingComponent.RemoveMotorExtraComp() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 103, "RemoveMaterialController CharRenderingComponent为空", ["Id";
+        this.ActorInternal.CharRenderingComponent ? this.ActorInternal.CharRenderingComponent.RemoveMotorExtraComp() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "RemoveMaterialController CharRenderingComponent为空", ["Id";
 this.CueConfig.Id])
     }
 }

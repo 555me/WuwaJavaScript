@@ -12,6 +12,7 @@ ActivityDescriptionTypeA_1 = require("../../Activity/ActivityContent/UniversalCo
 ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityRewardList");
 ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA");
 ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
+ActivityController_1 = require("../../Activity/ActivityController");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -26,8 +27,11 @@ class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.DFe = () =>
         {
-            var t;
-            this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("WeeklyRogueActivityView", 0) : 0 < (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", t)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var t;
+                this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("WeeklyRogueActivityView", 0) : 0 < (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", t)
+            })
         }
     }
     OnRegisterComponent()

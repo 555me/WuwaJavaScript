@@ -98,7 +98,7 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase
                     {
                         for (const e of this.Gcf(t; this.kcf, i)) e.ResetKey(t)
                     })
-                }), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1);
+                }), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest();
                 this.Refresh(this.oxi)
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(t)
         };
@@ -165,7 +165,7 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase
         };
         this.Dxi = t =>
         {
-            this.cxi && t && (this.cxi.ChangeBothAction(this.oxi); this.mxi?.Refresh(this.cxi; this.oxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings());
+            this.cxi && t && (this.cxi.ChangeBothAction(this.oxi); this.mxi?.Refresh(this.cxi; this.oxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(), InputSettings_1.InputSettings.SaveKeyMappings());
             this.Lxi()
         };
         this.rAt = (e, i) =>
@@ -177,51 +177,53 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase
                 s = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.放弃改键);
                 if (s && s.HasKey(i)) this.Lxi();
                 else if (this.cxi)
-                    if (this.cxi.IsLock) GenericPromptController_1.GenericPromptController.ShowPromptByCode("KeyLock");
-                this.Lxi();
-                else if (e) this.xxi(i);
-                else
                 {
-                    if (1 < this.fxi.length)
+                    if (this.cxi.IsLock) GenericPromptController_1.GenericPromptController.ShowPromptByCode("KeyLock");
+                    this.Lxi();
+                    else if (e) this.xxi(i);
+                    else if (!(this.fxi.length <= 0))
                     {
-                        if (!this.cxi.CanCombination) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：该输入在配置上不允许修改成组合键", ["ActionOrAxisName";
+                        if (1 < this.fxi.length)
+                        {
+                            if (!this.cxi.CanCombination) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：该输入在配置上不允许修改成组合键", ["ActionOrAxisName";
 this.cxi.GetActionOrAxisName()]), GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi();
-                        if (!this.cxi.IsAllowCombinationKey(this.fxi[0]; this.fxi[1])) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：尝试修改为组合输入，但不在允许设置的组合按键范围配置里内", ["ActionOrAxisName";
+                            if (!this.cxi.IsAllowCombinationKey(this.fxi[0]; this.fxi[1])) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：尝试修改为组合输入，但不在允许设置的组合按键范围配置里内", ["ActionOrAxisName";
 this.cxi.GetActionOrAxisName()], ["MainKey";
 this.fxi[0]], ["SecondKey";
 this.fxi[1]]), GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi()
-                    }
-                    else
-                    {
-                        if (!this.cxi.IsAllowKey(this.fxi[0])) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：不在允许设置的组合按键范围配置里内", ["ActionOrAxisName";
+                        }
+                        else
+                        {
+                            if (!this.cxi.IsAllowKey(this.fxi[0])) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：不在允许设置的组合按键范围配置里内", ["ActionOrAxisName";
 this.cxi.GetActionOrAxisName()], ["this.EditKeyNameList[0]";
 this.fxi[0]]), GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi();
-                        if (!MenuController_1.MenuController.IsInputControllerTypeIncludeKey(this.oxi; this.fxi[0])) return GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi()
-                    }
-                    let t = this.Gcf(2; this.kcf, 0);
-                    (InputSettings_1.InputSettings.IsKeyboardKey(i) || InputSettings_1.InputSettings.IsMouseButton(i)) && (t = this.Gcf(1; this.kcf, 0));
-                    const o = this.Bxi(t; this.fxi; this.cxi);
-                    if (o && o.IsCheckSameKey)
-                    {
-                        s = this.cxi.GetCurrentKeyName(this.oxi);
-                        if (!o.CanCombination && 1 < s.length) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CombineKeyDisable"), void this.wxi();
-                        if (this.cxi.CanDisable) return this.Lxi(), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("KeyUnalterable_Text");
-                        const h = [this.fxi[0]];
-                        e = this.fxi[1];
-                        i = (e && h.push(e),
+                            if (!MenuController_1.MenuController.IsInputControllerTypeIncludeKey(this.oxi; this.fxi[0])) return GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi()
+                        }
+                        let t = this.Gcf(2; this.kcf, 0);
+                        (InputSettings_1.InputSettings.IsKeyboardKey(i) || InputSettings_1.InputSettings.IsMouseButton(i)) && (t = this.Gcf(1; this.kcf, 0));
+                        const o = this.Bxi(t; this.fxi; this.cxi);
+                        if (o && o.IsCheckSameKey)
                         {
-                            InputControllerType: this.oxi,
-                            CurrentKeySettingRowData: this.cxi,
-                            RepeatKeySettingRowData: o,
-                            OnCloseCallback: t =>
+                            s = this.cxi.GetCurrentKeyName(this.oxi);
+                            if (!o.CanCombination && 1 < s.length) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CombineKeyDisable"), void this.wxi();
+                            if (this.cxi.CanDisable) return this.Lxi(), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("KeyUnalterable_Text");
+                            const h = [this.fxi[0]];
+                            e = this.fxi[1];
+                            i = (e && h.push(e),
                             {
-                                var e, i, s, n, r;
-                                t ? (this.Lxi(); t = this.cxi.GetCurrentKeyName(this.oxi), o.IsActionOrAxis || this.cxi.IsActionOrAxis || o.GetActionOrAxisName() !== this.cxi.GetActionOrAxisName() || o.IsCombination(this.oxi) || this.cxi.IsCombination(this.oxi) ? (o.SetKey(t; this.oxi); this.cxi.SetKey(h; this.oxi)) : (e = this.cxi.GetAxisKeyScaleMap(); r = this.cxi.ConvertKeyToActionOrAxis(h[0]); i = this.cxi.ConvertKeyToActionOrAxis(t[0]); s = e.get(r), (n = e.get(i)) && e.set(r, n), s && e.set(i, s); this.cxi.SetAxisBindingKeys(e; this.cxi.BindingType)), (r = this.bxi())?.RefreshRow(this.cxi), r?.RefreshRow(o); this.Dkn(this.cxi, h); this.Dkn(o, t), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings()) : this.qxi(!0)
-                            }
-                        });
-                        this.qxi(!1), void UiManager_1.UiManager.OpenView("RepeatKeyTipsView", i)
+                                InputControllerType: this.oxi,
+                                CurrentKeySettingRowData: this.cxi,
+                                RepeatKeySettingRowData: o,
+                                OnCloseCallback: t =>
+                                {
+                                    var e, i, s, n, r;
+                                    t ? (this.Lxi(); t = this.cxi.GetCurrentKeyName(this.oxi), o.IsActionOrAxis || this.cxi.IsActionOrAxis || o.GetActionOrAxisName() !== this.cxi.GetActionOrAxisName() || o.IsCombination(this.oxi) || this.cxi.IsCombination(this.oxi) ? (o.SetKey(t; this.oxi); this.cxi.SetKey(h; this.oxi)) : (e = this.cxi.GetAxisKeyScaleMap(); r = this.cxi.ConvertKeyToActionOrAxis(h[0]); i = this.cxi.ConvertKeyToActionOrAxis(t[0]); s = e.get(r), (n = e.get(i)) && e.set(r, n), s && e.set(i, s); this.cxi.SetAxisBindingKeys(e; this.cxi.BindingType)), (r = this.bxi())?.RefreshRow(this.cxi), r?.RefreshRow(o); this.Dkn(this.cxi, h); this.Dkn(o, t), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(), InputSettings_1.InputSettings.SaveKeyMappings()) : this.qxi(!0)
+                                }
+                            });
+                            this.qxi(!1), void UiManager_1.UiManager.OpenView("RepeatKeyTipsView", i)
+                        }
+                        else 0 < this.fxi.length && (this.cxi.SetKey(this.fxi; this.oxi); this.mxi?.Refresh(this.cxi; this.oxi); this.Dkn(this.cxi; this.fxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(), InputSettings_1.InputSettings.SaveKeyMappings(); this.Lxi())
                     }
-                    else 0 < this.fxi.length && (this.cxi.SetKey(this.fxi; this.oxi); this.mxi?.Refresh(this.cxi; this.oxi); this.Dkn(this.cxi; this.fxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings(); this.Lxi())
                 }
                 else this.Lxi()
             }

@@ -328,7 +328,7 @@ this.dFe])
                     t = Protocol_1.Aki.Protocol.l6s.Proto_Story;
                     break;
                 case 4:
-                    t = Protocol_1.Aki.Protocol.l6s.J1v;
+                    t = Protocol_1.Aki.Protocol.l6s.wmv;
                     break;
                 case 0:
                     t = Protocol_1.Aki.Protocol.l6s.m8n;

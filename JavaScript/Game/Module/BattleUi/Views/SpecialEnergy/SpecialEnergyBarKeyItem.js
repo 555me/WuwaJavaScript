@@ -14,11 +14,13 @@ class SpecialEnergyBarKeyItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Qtt = void 0;
-        this.Lo = void 0
+        this.Lo = void 0;
+        this.oyM = 0
     }
     SetConfig(e)
     {
-        this.Lo = e
+        this.Lo = e;
+        this.oyM = e.KeyType
     }
     OnRegisterComponent()
     {
@@ -34,7 +36,12 @@ class SpecialEnergyBarKeyItem extends UiPanelBase_1.UiPanelBase
     }
     SwitchToDefault()
     {
+        this.oyM = this.Lo.KeyType;
         this.SwitchToKeyInfoListInner(this.Lo.KeyInfoList)
+    }
+    SetKeyType(e)
+    {
+        this.oyM = e
     }
     SwitchToKeyInfoList(e)
     {
@@ -45,8 +52,8 @@ class SpecialEnergyBarKeyItem extends UiPanelBase_1.UiPanelBase
         var t = e[0];
         e = e[1];
         let i = "";
-        if (0 === this.Lo.KeyType) i = "";
-        else switch (this.Lo.KeyType)
+        if (0 === this.oyM) i = "";
+        else switch (this.oyM)
         {
             case 1:
                 i = "+";

@@ -46,6 +46,9 @@ class FilterSettingViewModel
         this.FNd = void 0;
         this.OnHideClick = void 0;
         this.OnResetClick = void 0;
+        this.OnResetPointClick = void 0;
+        this.OnResetAllSeniorParamClick = void 0;
+        this.OnResetSingleParamClick = void 0;
         this.OnConfirmClick = void 0;
         this.OnCloseClick = void 0;
         this.OnPadChanged = void 0;
@@ -201,7 +204,7 @@ class FilterSettingViewModel
     }
     set IsFilterChanged(i)
     {
-        (this.LBu = i) && (this.IsApplyClicked = !1)
+        (this.LBu = i) && (this.IsApplyClicked = !1, ModelManager_1.ModelManager.MenuModel.FilterChangedMap.set(ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, !0))
     }
     get IsOtherViewOpen()
     {

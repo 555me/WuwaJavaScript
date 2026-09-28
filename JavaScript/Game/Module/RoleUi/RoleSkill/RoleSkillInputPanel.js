@@ -9,6 +9,7 @@ Log_1 = require("../../../../Core/Common/Log");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
+UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 FormationDataController_1 = require("../../Abilities/FormationDataController");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
@@ -20,7 +21,6 @@ RoleSkillTrickDescItem_1 = require("./RoleSkillTrickDescItem");
 RoleSkillTrickInputItem_1 = require("./RoleSkillTrickInputItem");
 RoleSkillTrickSmallTitleItem_1 = require("./RoleSkillTrickSmallTitleItem");
 RoleSkillTrickTextureItem_1 = require("./RoleSkillTrickTextureItem");
-UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask");
 class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -44,7 +44,7 @@ class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase
                 0 === t ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RoleGuideNotice02", i) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(94)).SetTextArgs(i), e.FunctionMap.set(2, () =>
                 {
                     var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t).FightFormationId;
-                    e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e)?.AutoRole;
+                    e = ConfigManager_1.ConfigManager.FormationConfig.GetFightFormationConfig(e)?.AutoRole;
                     if (0 < (e?.length ?? 0))
                     {
                         var i = new Array;

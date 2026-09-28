@@ -438,18 +438,18 @@ KeySettingViewModel.rAt = (e, i) =>
                     OnCloseCallback: t =>
                     {
                         var e, i, n, a, s;
-                        t ? (_a.Lxi(); t = _a.cxi.GetCurrentKeyName(_a.InputControllerType), r.IsActionOrAxis || _a.cxi.IsActionOrAxis || r.GetActionOrAxisName() !== _a.cxi.GetActionOrAxisName() || r.IsCombination(_a.InputControllerType) || _a.cxi.IsCombination(_a.InputControllerType) ? (r.SetKey(t, _a.InputControllerType), _a.cxi.SetKey(o, _a.InputControllerType)) : (e = _a.cxi.GetAxisKeyScaleMap(); i = o[0]; n = t[0]; a = e.get(i), (s = e.get(n)) && e.set(i, s), a && e.set(n, a), _a.cxi.SetAxisBindingKeys(e, _a.cxi.BindingType)), _a.ZYu(_a.cxi, _a.InputControllerType), _a.ZYu(r, _a.InputControllerType), _a.Dkn(_a.cxi, o), _a.Dkn(r, t), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings()) : _a.qxi(!0)
+                        t ? (_a.Lxi(); t = _a.cxi.GetCurrentKeyName(_a.InputControllerType), r.IsActionOrAxis || _a.cxi.IsActionOrAxis || r.GetActionOrAxisName() !== _a.cxi.GetActionOrAxisName() || r.IsCombination(_a.InputControllerType) || _a.cxi.IsCombination(_a.InputControllerType) ? (r.SetKey(t, _a.InputControllerType), _a.cxi.SetKey(o, _a.InputControllerType)) : (e = _a.cxi.GetAxisKeyScaleMap(); i = o[0]; n = t[0]; a = e.get(i), (s = e.get(n)) && e.set(i, s), a && e.set(n, a), _a.cxi.SetAxisBindingKeys(e, _a.cxi.BindingType)), _a.ZYu(_a.cxi, _a.InputControllerType), _a.ZYu(r, _a.InputControllerType), _a.Dkn(_a.cxi, o), _a.Dkn(r, t), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(), InputSettings_1.InputSettings.SaveKeyMappings()) : _a.qxi(!0)
                     }
                 });
                 _a.qxi(!1), void UiManager_1.UiManager.OpenView("RepeatKeyTipsView", e)
             }
-            else 0 < _a.fxi.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 96, "[KeySetting]设置关联按键2322"), _a.cxi.SetKey(_a.fxi, _a.InputControllerType), _a.ZYu(_a.cxi, _a.InputControllerType), _a.Dkn(_a.cxi, _a.fxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings(), _a.Lxi())
+            else 0 < _a.fxi.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 96, "[KeySetting]设置关联按键2322"), _a.cxi.SetKey(_a.fxi, _a.InputControllerType), _a.ZYu(_a.cxi, _a.InputControllerType), _a.Dkn(_a.cxi, _a.fxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(), InputSettings_1.InputSettings.SaveKeyMappings(), _a.Lxi())
         }
         else _a.Lxi()
     }
 };
 KeySettingViewModel.Dxi = t =>
 {
-    _a.cxi && t && (_a.cxi.ChangeBothAction(_a.InputControllerType), _a.ZYu(_a.cxi, _a.InputControllerType), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings()), _a.Lxi()
+    _a.cxi && t && (_a.cxi.ChangeBothAction(_a.InputControllerType), _a.ZYu(_a.cxi, _a.InputControllerType), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(), InputSettings_1.InputSettings.SaveKeyMappings()), _a.Lxi()
 };
 //# sourceMappingURL=KeySettingViewModel.js.map

@@ -108,7 +108,7 @@ let CharacterPendulumComponent = CharacterPendulumComponent_1 = class CharacterP
     OnStart()
     {
         var t = this.Entity.CheckGetComponent(3);
-        t = (this.ujr = t.Actor, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMovePendulum; this.Mjr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Ejr); this.Entity.GetComponent(193).CharacterMovement);
+        t = (this.ujr = t.Actor, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMovePendulum; this.Mjr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Ejr); this.Entity.GetComponent(196).CharacterMovement);
         return this.vjr = t.AirControl, !0
     }
     OnEnd()
@@ -128,12 +128,12 @@ let CharacterPendulumComponent = CharacterPendulumComponent_1 = class CharacterP
     yjr(t)
     {
         var e, n, i;
-        this.cjr && (this.Anr.FromUeVector(this.ujr.D_GetVelocity()); e = 1, t > LIMIT_FRAME_TIME && (i = t > LIMIT_FRAME_TIME2 ? t / LIMIT_FRAME_TIME2 : t / LIMIT_FRAME_TIME, 1 < (e = this.Anr.Size() / i)) && this.Anr.Z < 0 && (i = this.Entity.GetComponent(193); n = t > LIMIT_FRAME_TIME2 ? UPDATE_UP_Z2 : UPDATE_UP_Z, CharacterPendulumComponent_1.TmpVector.Set(0, 0, Math.abs(this.Anr.Z) / e * n), i.MoveCharacter(CharacterPendulumComponent_1.TmpVector, t * MathUtils_1.MathUtils.MillisecondToSecond, "钩锁.ThrowRopeAndSwing")), (e = Vector_1.Vector.Create(this.ujr.D_K2_GetActorLocation())).Subtraction(this.djr, e); n = Vector_1.Vector.DotProduct(this.Anr, e), e.Normalize(); i = Vector_1.Vector.Create(), e.Multiply(n, i), i.Multiply(this.RopeForce, i); t = this.Entity.GetComponent(193).CharacterMovement, i.Size() > LIMIT_FORCE && (i.Normalize(), i.Multiply(LIMIT_FORCE, i)), t.AddForce(i.ToUeVectorOld()); t.AirControl = this.fjr)
+        this.cjr && (this.Anr.FromUeVector(this.ujr.D_GetVelocity()); e = 1, t > LIMIT_FRAME_TIME && (i = t > LIMIT_FRAME_TIME2 ? t / LIMIT_FRAME_TIME2 : t / LIMIT_FRAME_TIME, 1 < (e = this.Anr.Size() / i)) && this.Anr.Z < 0 && (i = this.Entity.GetComponent(196); n = t > LIMIT_FRAME_TIME2 ? UPDATE_UP_Z2 : UPDATE_UP_Z, CharacterPendulumComponent_1.TmpVector.Set(0, 0, Math.abs(this.Anr.Z) / e * n), i.MoveCharacter(CharacterPendulumComponent_1.TmpVector, t * MathUtils_1.MathUtils.MillisecondToSecond, "钩锁.ThrowRopeAndSwing")), (e = Vector_1.Vector.Create(this.ujr.D_K2_GetActorLocation())).Subtraction(this.djr, e); n = Vector_1.Vector.DotProduct(this.Anr, e), e.Normalize(); i = Vector_1.Vector.Create(), e.Multiply(n, i), i.Multiply(this.RopeForce, i); t = this.Entity.GetComponent(196).CharacterMovement, i.Size() > LIMIT_FORCE && (i.Normalize(), i.Multiply(LIMIT_FORCE, i)), t.AddForce(i.ToUeVectorOld()); t.AirControl = this.fjr)
     }
     Sjr()
     {
         this.cjr = !1;
-        this.Entity.GetComponent(193).CharacterMovement.AirControl = this.vjr
+        this.Entity.GetComponent(196).CharacterMovement.AirControl = this.vjr
     }
     SetPendulumData(t, e, n, i, r, s, o, h, _, a, E)
     {

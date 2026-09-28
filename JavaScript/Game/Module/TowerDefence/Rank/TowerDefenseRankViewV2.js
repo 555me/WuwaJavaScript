@@ -32,13 +32,13 @@ class TowerDefenseRankViewV2 extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Qyi = void 0;
-        this.Aoy = void 0;
+        this.yPy = void 0;
         this.B7t = void 0;
         this.Isc = void 0;
         this.Tsc = void 0;
         this.HLn = void 0;
         this.$pt = void 0;
-        this.wry = !1;
+        this.Mwy = !1;
         this.C5e = () =>
         {
             var e = new TowerDefenseRankTabItemV2;
@@ -62,7 +62,7 @@ class TowerDefenseRankViewV2 extends UiViewBase_1.UiViewBase
 this.Lsc();
 this.wsc();
 this.zDn()]);
-        this.Uoy();
+        this.SPy();
         this.Rsc();
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
@@ -78,15 +78,15 @@ this.zDn()]);
     }
     async Asc()
     {
-        this.Aoy = new PopupCaptionToggleItem_1.PopupCaptionToggleItem, await this.Aoy.CreateByResourceIdAsync("TogTabCName"; this.Qyi.GetToggleRootItem());
-        this.Aoy.SetClickToggleCallback(this.HLn.ToggleAnonymousClick);
-        this.Aoy.SetNameText("PrefabTextItem_1272901509_Text");
-        this.Aoy.SetUiActive(!1)
+        this.yPy = new PopupCaptionToggleItem_1.PopupCaptionToggleItem, await this.yPy.CreateByResourceIdAsync("TogTabCName"; this.Qyi.GetToggleRootItem());
+        this.yPy.SetClickToggleCallback(this.HLn.ToggleAnonymousClick);
+        this.yPy.SetNameText("PrefabTextItem_1272901509_Text");
+        this.yPy.SetUiActive(!1)
     }
-    Uoy()
+    SPy()
     {
         var e = ModelManager_1.ModelManager.TowerDefenseModel.RankData.IsOpenAnonymousName ? 1 : 0;
-        this.Aoy?.InitToggleState(e)
+        this.yPy?.InitToggleState(e)
     }
     OnStart()
     {
@@ -121,8 +121,8 @@ this.zDn()]);
     }
     RefreshContent(e)
     {
-        var t = !this.wry;
-        t = (this.wry = !0, t || (this.$pt?.StopSequenceByKey("Switch"); this.$pt?.PlayLevelSequenceByName("Switch")), new UiAsyncTask_1.UiAsyncTask("TowerDefenseRankViewV2.RefreshContent", async () =>
+        var t = !this.Mwy;
+        t = (this.Mwy = !0, t || (this.$pt?.StopSequenceByKey("Switch"); this.$pt?.PlayLevelSequenceByName("Switch")), new UiAsyncTask_1.UiAsyncTask("TowerDefenseRankViewV2.RefreshContent", async () =>
         {
             await this.Psc(e, !0)
         }));
@@ -132,7 +132,7 @@ this.zDn()]);
     xsc(e)
     {
         e = ModelManager_1.ModelManager.TowerDefenseModel.RankData.GetSelfRankDataByTabType(e);
-        this.Aoy?.SetUiActive(e.IsInRank)
+        this.yPy?.SetUiActive(e.IsInRank)
     }
     RefreshContentShowName()
     {
@@ -207,7 +207,7 @@ class TowerDefenseRankFormationItemV2 extends GridProxyAbstract_1.GridProxyAbstr
     {
         this.sft = new SmallItemGrid_1.SmallItemGrid, await this.sft.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
-    lQv()
+    Nfy()
     {
         var e;
         t = this.GetTexture(2);
@@ -238,7 +238,7 @@ class TowerDefenseRankFormationItemV2 extends GridProxyAbstract_1.GridProxyAbstr
     {
         e = !(this.Pe = e).IsEmpty;
         this.GetItem(3)?.SetUIActive(e);
-        this.GetItem(4)?.SetUIActive(!e), e && (this.lQv(); this.ssc(); this.Odc())
+        this.GetItem(4)?.SetUIActive(!e), e && (this.Nfy(); this.ssc(); this.Odc())
     }
 }
 class TowerDefenseRankOnlineItem extends GridProxyAbstract_1.GridProxyAbstract
@@ -280,8 +280,8 @@ class TowerDefenseRankItemV2 extends GridProxyAbstract_1.GridProxyAbstract
         this.Bsp = void 0;
         this.RankItemData = void 0;
         this.csc = () => new TowerDefenseRankOnlineItem;
-        this._Qv = () => new TowerDefenseRankFormationItemV2;
-        this.fmy = () =>
+        this.Vfy = () => new TowerDefenseRankFormationItemV2;
+        this.s8y = () =>
         {
             var i = [];
             s = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
@@ -335,12 +335,12 @@ class TowerDefenseRankItemV2 extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIVerticalLayout], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIButtonComponent]];
         this.BtnBindInfo = [[11;
-this.fmy]]
+this.s8y]]
     }
     OnStart()
     {
         this.hsc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5); this.csc; this.GetItem(6).GetOwner());
-        this.Bsp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this._Qv; this.GetItem(9).GetOwner())
+        this.Bsp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.Vfy; this.GetItem(9).GetOwner())
     }
     Oxt()
     {

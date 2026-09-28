@@ -38,6 +38,8 @@ class PlayerVelocityController extends ControllerBase_1.ControllerBase
     static OnClear()
     {
         return this.aCe();
+        this.tWo = !1;
+        this.OEa();
         WaitEntityToLoadTask_1.WaitEntityToLoadTask.GetPlayerVelocityOverride = void 0;
         this.xOc.Cleanup(), super.OnClear()
     }

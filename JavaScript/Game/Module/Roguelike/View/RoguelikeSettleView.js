@@ -34,7 +34,7 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase
         this.SkillPointRewardItem = void 0;
         this.OutSideRewardItem = void 0;
         this.CC0 = void 0;
-        this.B90 = !0;
+        this.z90 = !0;
         this.pC0 = () =>
         {
             var e = this.OpenParam;
@@ -82,7 +82,7 @@ this.plo]]
     }
     OnAfterShow()
     {
-        this.B90 && (this.B90 = !1; this.SkillPointRewardItem.StartAnim(); this.OutSideRewardItem.StartAnim())
+        this.z90 && (this.z90 = !1; this.SkillPointRewardItem.StartAnim(); this.OutSideRewardItem.StartAnim())
     }
     OnStart()
     {

@@ -22,8 +22,8 @@ class KurotatoHandBookWeaponTabView extends UiTabViewBase_1.UiTabViewBase
         this.CNe = void 0;
         this.Esc = -1;
         this.B7t = void 0;
-        this.Loy = void 0;
-        this.woy = [];
+        this.$Ly = void 0;
+        this.WLy = [];
         this.wTp = void 0;
         this.$wn = i =>
         {
@@ -32,20 +32,20 @@ class KurotatoHandBookWeaponTabView extends UiTabViewBase_1.UiTabViewBase
             this.Esc = i;
             this.B7t?.SelectGridProxyByKey(i);
             const t = 0 === i ? this.CNe.GetKurotatoWeaponList() : this.CNe.GetKurotatoItemList();
-            this.woy = t.map(i => i.Id);
-            this.Loy?.SelectGridProxy(-1);
-            this.Loy?.RefreshByData(t, !1, () =>
+            this.WLy = t.map(i => i.Id);
+            this.$Ly?.SelectGridProxy(-1);
+            this.$Ly?.RefreshByData(t, !1, () =>
             {
                 this.PTp(t[0].Id);
-                this.Loy?.ScrollToGridIndex(0)
+                this.$Ly?.ScrollToGridIndex(0)
             }, !0);
             var [i, e] = 0 === i ? this.CNe.GetWeaponUnlockNum() : this.CNe.GetItemUnlockNum();
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Kurotato_Handbook_Collect", i, e)
         };
         this.PTp = t =>
         {
-            var i = this.woy.findIndex(i => i === t);
-            this.Loy?.SelectGridProxy(i);
+            var i = this.WLy.findIndex(i => i === t);
+            this.$Ly?.SelectGridProxy(i);
             this.wTp?.Refresh(this.Esc, t, !0, !1)
         };
         this.Hwn = () =>
@@ -72,7 +72,7 @@ class KurotatoHandBookWeaponTabView extends UiTabViewBase_1.UiTabViewBase
     {
         this.CNe = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
         this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0); this.Hwn);
-        this.Loy = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(6); this.GetItem(3).GetOwner(); this.O6u);
+        this.$Ly = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(6); this.GetItem(3).GetOwner(); this.O6u);
         var i = [];
         i.push(this.B7t.RefreshByDataAsync([0, 1]));
         this.wTp = new KurotatoItemInfoTipPanel_1.KurotatoItemInfoTipPanel;
@@ -83,15 +83,15 @@ class KurotatoHandBookWeaponTabView extends UiTabViewBase_1.UiTabViewBase
     OnShowUiTabViewFromToggle()
     {
         this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.PlaySequence("Switch");
-        this.E50()
+        this.T50()
     }
     OnShowUiTabViewFromView()
     {
-        this.E50()
+        this.T50()
     }
-    E50()
+    T50()
     {
-        -1 !== this.Esc && this.Loy?.RefreshAllGridProxies()
+        -1 !== this.Esc && this.$Ly?.RefreshAllGridProxies()
     }
     HideUiTabView(i)
     {

@@ -9,6 +9,7 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 WorldMapController_1 = require("../../../WorldMap/WorldMapController");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class LineCrossSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -20,12 +21,15 @@ class LineCrossSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Q6a = void 0;
         this.DFe = e =>
         {
-            var i = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
-            0 < i ? UiManager_1.UiManager.OpenView("QuestView", i) : (i = {
-                MarkId: ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossActivityById(this.ActivityBaseData.Id).MarkId,
-                MarkType: 0,
-                OpenFogId: 0
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
+                0 < e ? UiManager_1.UiManager.OpenView("QuestView", e) : (e = {
+                    MarkId: ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossActivityById(this.ActivityBaseData.Id).MarkId,
+                    MarkType: 0,
+                    OpenFogId: 0
+                }, WorldMapController_1.WorldMapController.OpenView(2, !1, e))
+            })
         };
         this.$R1 = () =>
         {

@@ -18,6 +18,7 @@ WorldMapDefine_1 = require("../../../WorldMap/WorldMapDefine");
 WorldMapSecondaryUiDefine_1 = require("../../../WorldMap/WorldMapSecondaryUiDefine");
 MapController_1 = require("../../Controller/MapController");
 MapDefine_1 = require("../../MapDefine");
+MapHelper_1 = require("../../MapHelper");
 DynamicEntityMarkItem_1 = require("../../Marks/MarkItem/DynamicEntityMarkItem");
 FixedSceneGamePlayMarkItem_1 = require("../../Marks/MarkItem/FixedSceneGamePlayMarkItem");
 HonamiScanMarkItem_1 = require("../../Marks/MarkItem/HonamiScanMarkItem");
@@ -60,7 +61,7 @@ class MarkUiUtils
         e = e.FindNearbyMarkItems(n, r; e =>
         {
             var r, a;
-            return !!e.MarkItemEntity?.GamePlay.InGravityLayer && (r = e.MarkItemEntity?.GamePlay.Gravity; 0 === (a = n.MarkItemEntity?.GamePlay.Gravity) ? e !== n : e !== n && r === a)
+            return !MapHelper_1.MapHelper.IsRecallContextMismatched(e.MarkId) && !!e.MarkItemEntity?.GamePlay.InGravityLayer && (r = e.MarkItemEntity?.GamePlay.Gravity; 0 === (a = n.MarkItemEntity?.GamePlay.Gravity) ? e !== n : e !== n && r === a)
         });
         if (i)
         {

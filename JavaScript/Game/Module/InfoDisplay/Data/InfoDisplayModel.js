@@ -17,39 +17,39 @@ class InfoDisplayModel extends ModelBase_1.ModelBase
         this.AnimName = "";
         this.CurrentSpineAtlasPath = "";
         this.CurrentSpineDataPath = "";
-        this.Gly = [];
-        this.qly = -1
+        this.Zky = [];
+        this.e2y = -1
     }
     SetGroupInfo(t)
     {
-        this.Gly = t;
-        this.qly = 0
+        this.Zky = t;
+        this.e2y = 0
     }
     ClearGroupInfo()
     {
-        this.Gly = [];
-        this.qly = -1
+        this.Zky = [];
+        this.e2y = -1
     }
     IsInGroupMode()
     {
-        return 0 < this.Gly.length
+        return 0 < this.Zky.length
     }
     GetGroupPageCount()
     {
-        return this.Gly.length
+        return this.Zky.length
     }
     GetGroupPageIndex()
     {
-        return this.qly
+        return this.e2y
     }
     GetGroupInfoIdByIndex(t)
     {
-        return this.Gly[t]
+        return this.Zky[t]
     }
     SetGroupPageIndex(t)
     {
-        var e = this.Gly[t];
-        return void 0 !== e && (this.qly = t; this.Fsi = e, !0)
+        var e = this.Zky[t];
+        return void 0 !== e && (this.e2y = t; this.Fsi = e, !0)
     }
     GetCurrentShowAttachmentType()
     {

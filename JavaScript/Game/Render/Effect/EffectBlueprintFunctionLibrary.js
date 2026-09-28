@@ -34,7 +34,7 @@ class EffectBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             }) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PD_CharacterControllerData_C; e =>
             {
                 e ? c?.AddMaterialControllerData(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到材质效果", ["materialDataPath", t])
-            }), (r = Protocol_1.Aki.Protocol.ae_.create()).sVn = new Protocol_1.Aki.Protocol.sVn; r.sVn.nVn = t; r.sVn.aVn = a, CombatMessage_1.CombatNet.Send(26588, o, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "无法找到角色渲染组件", ["entityId", e])
+            }), (r = Protocol_1.Aki.Protocol.ae_.create()).sVn = new Protocol_1.Aki.Protocol.sVn; r.sVn.nVn = t; r.sVn.aVn = a, CombatMessage_1.CombatNet.Send(24645, o, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "无法找到角色渲染组件", ["entityId", e])
         }
     }
     static RecycleEffect(e)

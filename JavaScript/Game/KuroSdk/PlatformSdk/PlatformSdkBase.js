@@ -364,11 +364,11 @@ class PlatformSdkBase
             ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e =>
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, " KuroGameWinStateBindFunction", ["data", e]);
-                let r = "0" === this.pWv(e) ? !0 : !1;
+                let r = "0" === this.bdy(e) ? !0 : !1;
                 ModelManager_1.ModelManager.KuroSdkModel.OnSdkFocusChange(r)
             })
         }
-        pWv(e)
+        bdy(e)
         {
             if (e)
             {

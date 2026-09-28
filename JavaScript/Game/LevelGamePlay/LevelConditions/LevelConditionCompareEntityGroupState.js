@@ -20,7 +20,7 @@ class LevelConditionCompareEntityGroupState extends LevelGeneralBase_1.LevelCond
             let t = !0;
             if (void 0 !== e.State)
             {
-                var a = r?.Entity?.GetComponent(213);
+                var a = r?.Entity?.GetComponent(216);
                 if (!a) return;
                 a = a.ContainsTagByName(e.State);
                 t = "Eq" === o ? a : !a
@@ -28,7 +28,7 @@ class LevelConditionCompareEntityGroupState extends LevelGeneralBase_1.LevelCond
             let n = !0;
             if (void 0 !== e.IsLocked)
             {
-                a = r?.Entity?.GetComponent(145);
+                a = r?.Entity?.GetComponent(147);
                 if (!a) return;
                 r = e.IsLocked === a.IsLocked;
                 n = "Eq" === o ? r : !r

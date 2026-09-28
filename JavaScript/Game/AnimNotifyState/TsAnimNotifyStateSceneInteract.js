@@ -56,7 +56,7 @@ class TsAnimNotifyStateSceneInteract extends TsAnimNotifyStateBase_1.default
                         e = r.GetEntityNoBlueprint();
                         if (e?.Valid)
                         {
-                            s = e.GetComponent(222);
+                            s = e.GetComponent(225);
                             if (s) s.TagContainer.UpdateExactTag(4, -1921814084, 1)
                         }
                     }
@@ -83,7 +83,7 @@ class TsAnimNotifyStateSceneInteract extends TsAnimNotifyStateBase_1.default
                     r = i.GetEntityNoBlueprint();
                     if (r?.Valid)
                     {
-                        e = r.GetComponent(222);
+                        e = r.GetComponent(225);
                         if (e) e.TagContainer.UpdateExactTag(4, -1921814084, -1)
                     }
                 }

@@ -69,6 +69,11 @@ exports.actionMappings = {
     "退出精简模式PC触摸板": "退出精简模式PC触摸板",
     "割草BUFF信息": "割草BUFF信息",
     "割草BUFF信息PC触摸板": "割草BUFF信息PC触摸板",
+    "Photo臂长隐藏": "Photo臂长隐藏",
+    "Photo手动对焦切换": "Photo手动对焦切换",
+    "Photo快门": "Photo快门",
+    "Photo模式切换": "Photo模式切换",
+    "Photo退出": "Photo退出",
     "滚动条切换": "滚动条切换",
     "Ui返回": "UI返回",
     "Ui方向上": "UI方向上",
@@ -184,7 +189,14 @@ exports.actionMappings = {
     "飞讯": "飞讯",
     "弹珠挡板": "弹珠挡板",
     "弹珠冲刺": "弹珠冲刺",
-    "全量点击继续": "全量点击继续"
+    "全量点击继续": "全量点击继续",
+    "黑潮声骸轮盘": "黑潮声骸轮盘",
+    "黑潮道具轮盘": "黑潮道具轮盘",
+    "黑潮选择1": "黑潮选择1",
+    "黑潮选择2": "黑潮选择2",
+    "黑潮选择3": "黑潮选择3",
+    "黑潮选择4": "黑潮选择4",
+    "黑潮背包": "黑潮背包"
 };
 exports.axisMappings = {
     LookUp: "LookUp",
@@ -234,7 +246,17 @@ exports.axisMappings = {
     MotorMoveRight: "MotorMoveRight",
     MotorSoarMoveForward: "MotorSoarMoveForward",
     UiLookInOut: "UiLookInOut",
-    UiCamRotate: "UiCamRotate"
+    UiCamRotate: "UiCamRotate",
+    UiCamRotate2: "UiCamRotate2",
+    PhotoMoveForward: "PhotoMoveForward",
+    PhotoMoveRight: "PhotoMoveRight",
+    PhotoMoveUp: "PhotoMoveUp",
+    PhotoPitch: "PhotoPitch",
+    PhotoYaw: "PhotoYaw",
+    PhotoRoll: "PhotoRoll",
+    PhotoFov: "PhotoFov",
+    CameraFocusHor: "CameraFocusHor",
+    CameraFocusVer: "CameraFocusVer"
 };
 exports.touchIdMappings = {
     Touch1: 0,

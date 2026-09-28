@@ -366,7 +366,7 @@ class EncirclePlayDataManager
         {
             var i = [];
             for (const r of t) i.push(EncircleUtils_1.EncircleUtils.HexPosToPlanePos(r));
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 100, "RoutePath", ["RoutePath", i])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 101, "RoutePath", ["RoutePath", i])
         }
         return this.sbg(e, t), !0
     }

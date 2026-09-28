@@ -74,7 +74,7 @@ this.BuffId]), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventNa
         const t = [];
         s = (this.EntityIds.forEach(e =>
         {
-            e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(227);
+            e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(230);
             e && t.push(e)
         }), []);
         this.BuffIds.forEach(e =>

@@ -37,21 +37,21 @@ class ActivityController extends ControllerBase_1.ControllerBase
         ActivityController.A1h = !1;
         this.DisableRefreshTimer(), !0
     }
-    static EnableRefreshTimer(t)
+    static EnableRefreshTimer(e)
     {
-        void 0 === this.GOe && (this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.o3i, t, void 0, void 0))
+        void 0 === this.GOe && (this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.o3i, e, void 0, void 0))
     }
     static DisableRefreshTimer()
     {
         void 0 !== this.GOe && (this.drg.clear(), TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
-    static RegisterRefreshTimerDelegate(t)
+    static RegisterRefreshTimerDelegate(e)
     {
-        this.drg.add(t)
+        this.drg.add(e)
     }
-    static UnregisterRefreshTimerDelegate(t)
+    static UnregisterRefreshTimerDelegate(e)
     {
-        this.drg.delete(t)
+        this.drg.delete(e)
     }
     static OnAddOpenViewCheckFunction()
     {
@@ -67,17 +67,17 @@ class ActivityController extends ControllerBase_1.ControllerBase
     }
     static ShowActivityRefreshAndBackToBattleView()
     {
-        var t = () =>
+        var e = () =>
         {
             UiManager_1.UiManager.ResetToBattleView()
         };
-        e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115);
-        e.FunctionMap.set(1, t), e.FunctionMap.set(0, t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+        t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115);
+        t.FunctionMap.set(1, e), t.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
     static rYa()
     {
-        var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(224);
-        ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
+        var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(224);
+        ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
     }
     static OnAddEvents()
     {
@@ -87,15 +87,15 @@ class ActivityController extends ControllerBase_1.ControllerBase
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, ActivityController.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, ActivityController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LocalStorageInitPlayerId, ActivityController.I4e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData, ActivityController.AFe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, ActivityController.g3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, ActivityController._Mo)
     }
-    static InitActivity(t)
+    static InitActivity(e)
     {}
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17346, ActivityController.T4e), Net_1.Net.Register(16658, ActivityController.L4e)
+        Net_1.Net.Register(22413, ActivityController.T4e), Net_1.Net.Register(18208, ActivityController.L4e)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17346), Net_1.Net.UnRegister(16658)
+        Net_1.Net.UnRegister(22413), Net_1.Net.UnRegister(18208)
     }
     static R6t()
     {
@@ -106,48 +106,62 @@ class ActivityController extends ControllerBase_1.ControllerBase
         this.R6t();
         this.zaa = TimerSystem_1.GameplayTimerSystem.Forever(this.Zaa, CHECKGAP, void 0, void 0, void 0, !1)
     }
-    static OpenActivityById(t = 0; e = 4; i = void 0, r)
+    static OpenActivityById(e = 0; t = 4; i = void 0, r)
     {
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? 0 === ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities().length ? (ControllerHolder_1.ControllerHolder.ActivityController.rYa(), !1) : (UiManager_1.UiManager.IsViewOpen("CommonActivityView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewChange, t) : UiManager_1.UiManager.OpenView("CommonActivityView", [e, t, i], r), !0) : (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable"), !1)
+        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? 0 === ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities().length ? (ControllerHolder_1.ControllerHolder.ActivityController.rYa(), !1) : (UiManager_1.UiManager.IsViewOpen("CommonActivityView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewChange, e) : UiManager_1.UiManager.OpenView("CommonActivityView", [t, e, i], r), !0) : (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable"), !1)
     }
-    static OpenActivityContentView(t)
+    static OpenActivityContentView(e)
     {
-        ActivityManager_1.ActivityManager.GetActivityController(t.Type).OpenView(t)
+        ActivityManager_1.ActivityManager.GetActivityController(e.Type).OpenView(e)
     }
-    static RequestReadActivity(e)
+    static JumpToViewOrOpenPreGuideQuest(e, t; i = void 0; r = void 0)
     {
-        var t;
-        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(20050, t; t =>
+        var o = e.GetActivityOpenStatus();
+        0 === o ? UiManager_1.UiManager.OpenView(t, i ?? e, r) : 1 === o && (t = e.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+    }
+    static JumpAndLogToView(e, t; i = void 0; r = void 0)
+    {
+        this.JumpToViewOrOpenPreGuideQuest(e, t, i ?? e, r), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(e)
+    }
+    static JumpAndLogByCallback(e, t)
+    {
+        var i;
+        1 <= t.length ? (t(i = ModelManager_1.ModelManager.ActivityModel.GetDefaultActivityViewJumpClickLogData(e)), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(i)) : (t(), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(e))
+    }
+    static RequestReadActivity(t)
+    {
+        var e;
+        t?.GetIfFirstOpen() && ((e = new Protocol_1.Aki.Protocol.M$n).w6n = t.Id, Net_1.Net.Call(21916, e; e =>
         {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28950), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
-        })), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25958), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(t.Id)
+        })), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(t.Id)
     }
-    static RequestPreOpenActivity(e, i)
+    static RequestPreOpenActivity(t, i)
     {
-        var t;
-        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(22196, t; t =>
+        var e;
+        t?.CanPreOpen() && ((e = new Protocol_1.Aki.Protocol.ak_).w6n = t.Id, Net_1.Net.Call(20615, e; e =>
         {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22589), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26244), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, t.Id), i?.(!0)) : i?.(!1)
         }))
     }
-    static CreateActivityData(t)
+    static CreateActivityData(e)
     {
-        return ActivityManager_1.ActivityManager.GetActivityController(t.h5n).CreateActivityData(t)
+        return ActivityManager_1.ActivityManager.GetActivityController(e.h5n).CreateActivityData(e)
     }
-    static IsOpeningActivityRelativeView(t)
+    static IsOpeningActivityRelativeView(e)
     {
-        t = ActivityManager_1.ActivityManager.GetActivityController(t);
-        return !!t && t.GetIsOpeningActivityRelativeView()
+        e = ActivityManager_1.ActivityManager.GetActivityController(e);
+        return !!e && e.GetIsOpeningActivityRelativeView()
     }
-    static OpenActivityConditionView(t)
+    static OpenActivityConditionView(e)
     {
-        t && (t = new ActivityCommonDefine_1.ActivityConditionGroupData(t), UiManager_1.UiManager.OpenView("ActivityConditionView", t))
+        e && (e = new ActivityCommonDefine_1.ActivityConditionGroupData(e), UiManager_1.UiManager.OpenView("ActivityConditionView", e))
     }
-    static CheckIsActivityClose(t, e)
+    static CheckIsActivityClose(e, t)
     {
-        if (e) ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)?.CheckIfClose() && ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView();
-        else if (t)
-            for (const i of ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(t))
+        if (t) ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)?.CheckIfClose() && ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView();
+        else if (e)
+            for (const i of ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(e))
                 if (i.CheckIfClose()) return void ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
     }
 }
@@ -155,10 +169,10 @@ exports.ActivityController = ActivityController, (_a = ActivityController).zaa =
 ActivityController.A1h = !1;
 ActivityController.GOe = void 0;
 ActivityController.drg = new Set;
-ActivityController.o3i = t =>
+ActivityController.o3i = e =>
 {
     if (0 !== _a.drg.size)
-        for (const e of _a.drg) e(t)
+        for (const t of _a.drg) t(e)
 };
 ActivityController.y4e = () =>
 {
@@ -172,9 +186,9 @@ ActivityController.D4e = () =>
 {
     ModelManager_1.ModelManager.ActivityModel.RefreshShowingActivities()
 };
-ActivityController.AFe = (t, e) =>
+ActivityController.AFe = (e, t) =>
 {
-    ActivityController.InitActivity(t)
+    ActivityController.InitActivity(e)
 };
 ActivityController.I4e = () =>
 {
@@ -186,24 +200,25 @@ ActivityController.Q5e = () =>
 };
 ActivityController.nye = () =>
 {
-    ActivityController.A1h || (ActivityController.A1h = !0, _a.RequestActivityData().then(t =>
-    {
-        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDataInitComplete)
-    }))
+    ActivityController.A1h || (ActivityController.A1h = !0, ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(_a.oXS))
 };
-ActivityController.g3e = t =>
+ActivityController.oXS = async () =>
 {
-    for (const i of t)
+    await _a.RequestActivityData() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDataInitComplete)
+};
+ActivityController.g3e = e =>
+{
+    for (const i of e)
     {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(i);
-        if (e && ActivityController.IsOpeningActivityRelativeView(e.Type)) return void _a.ShowActivityRefreshAndBackToBattleView()
+        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(i);
+        if (t && ActivityController.IsOpeningActivityRelativeView(t.Type)) return void _a.ShowActivityRefreshAndBackToBattleView()
     }
 };
 ActivityController._Mo = () =>
 {
-    _a.RequestActivityData().then(t =>
+    _a.RequestActivityData().then(e =>
     {
-        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[CrossDay][Activity] 跨天活动数据刷新完成"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityCrossDayRefresh))
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[CrossDay][Activity] 跨天活动数据刷新完成"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityCrossDayRefresh))
     })
 };
 ActivityController.Zaa = () =>
@@ -212,21 +227,21 @@ ActivityController.Zaa = () =>
 };
 ActivityController.RequestActivityData = async () =>
 {
-    return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) && new Promise(e =>
+    return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) && new Promise(t =>
     {
-        var t = new Protocol_1.Aki.Protocol.v$n;
-        Net_1.Net.Call(28374, t; t =>
+        var e = new Protocol_1.Aki.Protocol.v$n;
+        Net_1.Net.Call(24675, e; e =>
         {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17580), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24041), t(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(e.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), t(!0)) : t(!1)
         })
     })
 };
-ActivityController.T4e = t =>
+ActivityController.T4e = e =>
 {
-    ModelManager_1.ModelManager.ActivityModel.OnActivityUpdate(t.Yps), ActivityController.D4e()
+    ModelManager_1.ModelManager.ActivityModel.OnActivityUpdate(e.Yps), ActivityController.D4e()
 };
-ActivityController.L4e = t =>
+ActivityController.L4e = e =>
 {
-    ModelManager_1.ModelManager.ActivityModel.OnDisableActivity(t.Jps), ActivityController.D4e()
+    ModelManager_1.ModelManager.ActivityModel.OnDisableActivity(e.Jps), ActivityController.D4e()
 };
 //# sourceMappingURL=ActivityController.js.map

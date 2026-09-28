@@ -19,19 +19,19 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         super(...arguments);
         this.Rdt = void 0;
         this.CN = !1;
-        this.vdv = 0;
-        this.ydv = 0;
-        this.Sdv = (t, i) =>
+        this.gpv = 0;
+        this.fpv = 0;
+        this.Cpv = (t, i) =>
         {
-            this.Mdv(i ? 1 : 0)
+            this.ppv(i ? 1 : 0)
         };
-        this.z7v = (t, i) =>
+        this.Yoy = (t, i) =>
         {
             this.U$l(i)
         };
-        this.Edv = (t, i, s) =>
+        this.vpv = (t, i, s) =>
         {
-            this.Idv(this.Tdv(i))
+            this.ypv(this.Spv(i))
         }
     }
     OnRegisterComponent()
@@ -52,9 +52,9 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(SOFT_SWORD_TAG_ID; this.Sdv);
-        this.ListenForTagAddOrRemoveChanged(ENERGY_EMPTY_TAG_ID; this.z7v);
-        this.ListenForAttributeChanged(SP_ENERGY_ATTR_ID; this.Edv)
+        this.ListenForTagAddOrRemoveChanged(SOFT_SWORD_TAG_ID; this.Cpv);
+        this.ListenForTagAddOrRemoveChanged(ENERGY_EMPTY_TAG_ID; this.Yoy);
+        this.ListenForAttributeChanged(SP_ENERGY_ATTR_ID; this.vpv)
     }
     OnStart()
     {
@@ -70,40 +70,40 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         this.InitTweenAnim(11);
         this._Oe(!0);
         this.jQd(!0);
-        this.Rdv(!0)
+        this.Mpv(!0)
     }
     _Oe(t = !1)
     {
         var i = this.TagComponent?.HasTag(SOFT_SWORD_TAG_ID) ?? !1;
-        this.Mdv(i ? 1 : 0, t)
+        this.ppv(i ? 1 : 0, t)
     }
     jQd(t = !1)
     {
         var i = this.TagComponent?.HasTag(ENERGY_EMPTY_TAG_ID) ?? !1;
         this.U$l(i, t)
     }
-    Rdv(t = !1)
+    Mpv(t = !1)
     {
         var i = this.AttributeComponent?.GetCurrentValue(SP_ENERGY_ATTR_ID) ?? 0;
-        this.Idv(this.Tdv(i), t)
+        this.ypv(this.Spv(i), t)
     }
-    Tdv(t)
+    Spv(t)
     {
         var i;
         return t <= 0 ? 0 : 0 < (i = this.AttributeComponent?.GetCurrentValue(SP_ENERGY_MAX_ATTR_ID) ?? 0) && i <= t ? 2 : 1
     }
-    Mdv(t; i = !1)
+    ppv(t; i = !1)
     {
-        this.vdv === t && !i || (1 === (this.vdv = t) ? (this.StopTweenAnim(8); this.PlayTweenAnim(4)) : (this.StopTweenAnim(4); this.PlayTweenAnim(8)); this.Idv(this.ydv, !0))
+        this.gpv === t && !i || (1 === (this.gpv = t) ? (this.StopTweenAnim(8); this.PlayTweenAnim(4)) : (this.StopTweenAnim(4); this.PlayTweenAnim(8)); this.ypv(this.fpv, !0))
     }
     U$l(t; i = !1)
     {
         this.CN === t && !i || ((this.CN = t) ? (this.StopTweenAnim(3); this.PlayTweenAnim(2)) : (this.StopTweenAnim(2); this.PlayTweenAnim(3)))
     }
-    Idv(t; i = !1)
+    ypv(t; i = !1)
     {
-        if (this.ydv !== t || i)
-            if (this.ydv = t; this.Rdt?.SetKeyActionBySpEnergy(2 === t, i); 1 === this.vdv) switch (t)
+        if (this.fpv !== t || i)
+            if (this.fpv = t; this.Rdt?.SetKeyActionBySpEnergy(2 === t, i); 1 === this.gpv) switch (t)
             {
                 case 0:
                     this.StopTweenAnim(6);

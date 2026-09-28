@@ -13,6 +13,7 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 RedDotController_1 = require("../../../../../RedDot/RedDotController");
 UiManager_1 = require("../../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
+ActivityController_1 = require("../../../ActivityController");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 RecommendQuestTipsSubPanel_1 = require("../../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 ActivityDescriptionTypeA_1 = require("../../UniversalComponents/Content/ActivityDescriptionTypeA");
@@ -32,11 +33,14 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.cxl = void 0;
         this.dxl = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("RhythmShipChoseLevelView",
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
-                OpenShowType: 1
-            }) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("RhythmShipChoseLevelView",
+                {
+                    OpenShowType: 1
+                }) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         };
         this.qy1 = () =>
         {

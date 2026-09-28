@@ -26,11 +26,13 @@ ExtraEffectFormationAttribute_1 = require("./ExtraEffectFormationAttribute");
 ExtraEffectLevelBuff_1 = require("./ExtraEffectLevelBuff");
 ExtraEffectMisc_1 = require("./ExtraEffectMisc");
 ExtraEffectModifyCd_1 = require("./ExtraEffectModifyCd");
+ExtraEffectModifyPassiveSkillProbability_1 = require("./ExtraEffectModifyPassiveSkillProbability");
 ExtraEffectRemoveBuff_1 = require("./ExtraEffectRemoveBuff");
 ExtraEffectShieldToAttribute_1 = require("./ExtraEffectShieldToAttribute");
 ExtraEffectSkillLimitCount_1 = require("./ExtraEffectSkillLimitCount");
 ExtraEffectSnapModifier_1 = require("./ExtraEffectSnapModifier");
 ExtraEffectSnapReplacer_1 = require("./ExtraEffectSnapReplacer");
+ExtraEffectSquadProp_1 = require("./ExtraEffectSquadProp");
 ExtraEffectSyncGameplayCue_1 = require("./ExtraEffectSyncGameplayCue");
 ExtraExecutionEffect_1 = require("./ExtraExecutionEffect");
 
@@ -166,12 +168,18 @@ function getBuffEffectClass(e)
             return ExtraEffectMisc_1.BindBuffToVehicleEffect;
         case 93:
             return ExtraEffectMisc_1.AddSkillLevelEffect;
+        case 96:
+            return ExtraEffectSquadProp_1.ModifySquadProp;
         case 129:
             return ExtraEffectMisc_1.ReplaceBuffOnAddEffect;
         case 130:
             return ExtraEffectMisc_1.SyncMaxStackFromAnotherBuffEffect;
         case 131:
             return ExtraEffectMisc_1.ReplaceAbnormalCueEffect;
+        case 132:
+            return ExtraEffectModifyPassiveSkillProbability_1.ModifyPassiveSkillProbability;
+        case 137:
+            return ExtraEffectSquadProp_1.BindBuffStackToProp;
         default:
             return
     }

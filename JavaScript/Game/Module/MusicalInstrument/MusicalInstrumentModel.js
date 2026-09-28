@@ -13,11 +13,11 @@ class MusicalInstrumentModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.njv = new Map
+        this.lay = new Map
     }
     get IsAnyInputRestricted()
     {
-        for (const e of this.njv.values())
+        for (const e of this.lay.values())
             if (e.IsInputRestricted) return !0;
         return !1
     }
@@ -28,11 +28,11 @@ class MusicalInstrumentModel extends ModelBase_1.ModelBase
     pUr(e)
     {
         e.OnRegister();
-        this.njv.set(e.GetType(), e)
+        this.lay.set(e.GetType(), e)
     }
     GetSubModel(e)
     {
-        return this.njv.get(e)
+        return this.lay.get(e)
     }
     ParseQteData(e)
     {
@@ -53,9 +53,9 @@ class MusicalInstrumentModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-        for (const e of this.njv.values()) e.OnClear();
+        for (const e of this.lay.values()) e.OnClear();
         e.IsInputRestricted = !1;
-        return this.njv.clear(), !0
+        return this.lay.clear(), !0
     }
 }
 exports.MusicalInstrumentModel = MusicalInstrumentModel;

@@ -4,69 +4,44 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.ActivityCache = void 0;
-const Protocol_1 = require("../../../Core/Define/Net/Protocol");
-LocalStorage_1 = require("../../Common/LocalStorage");
-LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
+const Log_1 = require("../../../Core/Common/Log");
+Protocol_1 = require("../../../Core/Define/Net/Protocol");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
 ModelManager_1 = require("../../Manager/ModelManager");
 class ActivityCache
 {
     constructor()
     {
-        this.nNe = new Map;
         this.d$g = void 0
     }
     InitData()
     {
-        this.nNe = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity) ?? new Map;
         this.d$g = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1)
     }
-    OnReceiveActivityData()
+    SaveCacheData(e, t, a, i, r)
     {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap();
-        const a = new Array;
-        e.forEach((e, t) =>
-        {
-            e = e.GetCacheKey();
-            a.push(e)
-        });
-        var t = Array.from(this.nNe.keys());
-        o = t.length;
-        for (let e = 0; e < o; e++) a.includes(t[e]) || this.nNe.delete(t[e]);
-        o !== this.nNe.size && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity; this.nNe);
-        this.m$g()
-    }
-    m$g()
-    {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap();
-        const r = new Map;
-        e.forEach((e, t) =>
-        {
-            e = e.GetCacheKey();
-            r.set(e, t)
-        });
-        this.nNe.forEach((e, t) =>
-        {
-            if (r.has(t))
-            {
-                var a = r.get(t);
-                for (const o of e) this.d$g.Get(a, o.Key) || this.d$g.Set(a, o.Key, o.Value)
-            }
-        })
-    }
-    SaveCacheData(e, t, a, o, r)
-    {
-        t = this.f$g(t, a, o);
+        t = this.f$g(t, a, i);
         this.d$g.Set(e.Id, t, r)
     }
-    GetCacheData(e, t, a, o, r)
+    SaveCacheDataByKey(e, t, a)
     {
-        a = this.f$g(a, o, r);
-        o = this.d$g.Get(e.Id, a);
-        return void 0 !== o ? o : t
+        this.d$g.Set(e.Id, t, a)
+    }
+    GetCacheData(e, t, a, i, r)
+    {
+        a = this.f$g(a, i, r);
+        i = this.d$g.Get(e.Id, a);
+        return void 0 !== i ? i : t
+    }
+    GetCacheDataByKey(e, t, a)
+    {
+        e = this.d$g.Get(e.Id, a);
+        return void 0 !== e ? e : t
     }
     f$g(e, t, a)
     {
-        return 1e5 * e + 1e3 * t + 100 * a
+        var i = 1e5 * e + 1e3 * t + 100 * a;
+        return (i < MathUtils_1.MathUtils.Int32Min || i > MathUtils_1.MathUtils.Int32Max) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 38, "GetCacheKey 结果超出int32范围，key会回绕并可能与其它key冲突，请检查key1/key2/key3的取值范围", ["key1", e], ["key2", t], ["key3", a], ["wideKey", i], ["wrappedKey", 0 | i]), i
     }
 }
 exports.ActivityCache = ActivityCache;

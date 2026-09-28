@@ -51,7 +51,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase
         this.Fhc = !1;
         this.wDe = 0;
         this.Mfu = void 0;
-        this.Oov = void 0;
+        this.zav = void 0;
         this.VT1 = void 0;
         this.XBo = () =>
         {
@@ -68,10 +68,10 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase
         this.P5e = () =>
         {
             if (this.Z_i)
-                if (this.Oov)
+                if (this.zav)
                 {
-                    const e = this.Ve0(this.Oov.Info.IconType);
-                    var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Oov.Info.Text) ?? this.Oov.Info.Text;
+                    const e = this.Ve0(this.zav.Info.IconType);
+                    var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.zav.Info.Text) ?? this.zav.Info.Text;
                     this.$_i.SetToggleTexture(e, !1), void this.$_i.SetToggleText(t)
                 }
             else
@@ -157,7 +157,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.tui = void 0;
         this.Y_i = -1;
         this.z_i = void 0;
-        this.Oov = void 0;
+        this.zav = void 0;
         this.XJs = void 0;
         this.oui = void 0;
         this.rui = void 0
@@ -165,7 +165,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
     Refresh(t, i, e)
     {
         this.Y_i = this.GridIndex;
-        this.Oov = void 0, t && (this.J_i = t.GetComponent(133); this.z_i = t.GetComponent(132); this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0; this.Mfu = t.GetComponent(332); this.z_i && (this.ETt = this.z_i.DropItemId; this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)); this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); t = this.KSl(this.apt); this.nui = UE.Color.FromHex(t); this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex); t = this.$_i.GetToggleItem(); this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1); this.P5e(); this.dui(); this.rIn(); this.rui?.ResetLongPress())
+        this.zav = void 0, t && (this.J_i = t.GetComponent(135); this.z_i = t.GetComponent(134); this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0; this.Mfu = t.GetComponent(335); this.z_i && (this.ETt = this.z_i.DropItemId; this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)); this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); t = this.KSl(this.apt); this.nui = UE.Color.FromHex(t); this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex); t = this.$_i.GetToggleItem(); this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1); this.P5e(); this.dui(); this.rIn(); this.rui?.ResetLongPress())
     }
     RefreshByExternalInfo(t, i)
     {
@@ -176,7 +176,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.Mfu = void 0;
         this.ETt = 0;
         this.apt = void 0;
-        this.Oov = t;
+        this.zav = t;
         this.Fhc = !1;
         this.$_i.GetToggleItem().SetToggleState(0, !1);
         i = this.Ve0(t.Info.IconType);
@@ -196,7 +196,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.Y_i = -1;
         this.J_i = void 0;
         this.z_i = void 0;
-        this.Oov = void 0
+        this.zav = void 0
     }
     OnSelected(t)
     {
@@ -256,7 +256,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
     {
         var t = ModelManager_1.ModelManager.InteractionModel.GetOptionNameByIndex(this.ActorIndex);
         if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 37, "[InteractionHint]GetInteractText", ["optionName", t]), t;
-        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 214))
+        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 217))
         {
             t = this.J_i.GetInteractController().DefaultShowOption;
             if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 37, "[InteractionHint]GetInteractText", ["showOption", t]), t
@@ -280,7 +280,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         }
         if (this.gui()) return i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt), (t = i?.IconMiddle) ?? "";
         if (t = ModelManager_1.ModelManager.InteractionModel.GetConditionIconPath(this.ActorIndex)) return t;
-        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 214))
+        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 217))
         {
             i = this.J_i.GetInteractController().GetInteractIcon();
             if ("Collect" === i)
@@ -399,7 +399,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
     }
     UpdatePriority()
     {
-        (0, RegisterComponent_1.isComponentInstance)(this.J_i, 214) && (this.cui = this.J_i.GetInteractController().InteractEntity.Priority)
+        (0, RegisterComponent_1.isComponentInstance)(this.J_i, 217) && (this.cui = this.J_i.GetInteractController().InteractEntity.Priority)
     }
     GetButtonForGuide()
     {

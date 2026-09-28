@@ -22,7 +22,7 @@ function launch()
     Error.stackTraceLimit = 500;
     var e = puerts_1.argv.getByName("GameInstance");
     r = e.GetWorld();
-    e.IsStartFromLaunch = !0, AppUtil_1.AppUtil.SetWorldContext(r), InputDevice_1.InputDevice.Initialize(), CloudGameManagerLauncher_1.CloudGameManagerLauncher.Init(), LauncherStorageLib_1.LauncherStorageLib.Initialize(), LauncherConfigLib_1.LauncherConfigLib.Initialize(), LauncherLanguageLib_1.LauncherLanguageLib.Initialize(UE.KuroStaticLibrary.IsEditor(r)), LauncherResourceLib_1.LauncherResourceLib.Initialize(), LauncherGameSettingLib_1.LauncherGameSettingLib.InitInLaunch(r), LauncherLog_1.LauncherLog.Info("launch called, starting HotPatch");
+    e.IsStartFromLaunch = !0, AppUtil_1.AppUtil.SetWorldContext(r), InputDevice_1.InputDevice.Initialize(), CloudGameManagerLauncher_1.CloudGameManagerLauncher.Init(), LauncherStorageLib_1.LauncherStorageLib.Initialize(), LauncherConfigLib_1.LauncherConfigLib.Initialize(), LauncherLanguageLib_1.LauncherLanguageLib.Initialize(UE.KuroStaticLibrary.IsEditor(r)), LauncherResourceLib_1.LauncherResourceLib.Initialize(), LauncherGameSettingLib_1.LauncherGameSettingLib.InitInLaunch(r), LauncherLog_1.LauncherLog.Info("launch called, starting HotPatch 进入ts环境");
     HotPatchLogReport_1.HotPatchLogReport.World = r, HotPatch_1.HotPatch.Start(r, e)
 }
 launch();

@@ -211,7 +211,7 @@ this.yYd]]
     {
         UiSceneManager_1.UiSceneManager.CreateHandBookVision(i);
         var i = UiSceneManager_1.UiSceneManager.GetHandBookVision();
-        t = (i.SetActorHiddenInGame(!0), UE.NewArray(UE.SkeletalMesh));
+        t = (UiSceneManager_1.UiSceneManager.HideHandBookVision(), UE.NewArray(UE.SkeletalMesh));
         s = UE.NewArray(UE.StaticMesh);
         o = i.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
         r = i.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
@@ -240,7 +240,7 @@ this.yYd]]
     {
         var i = UiCameraManager_1.UiCameraManager.Get().GetUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent);
         t = UiSceneManager_1.UiSceneManager.GetHandBookVision();
-        t ? t.CameraArmLength <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "相机臂长配置为空") : (e = ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(e)) && (UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e.HandBookCamera, !1, !1); i.SetArmLength(t.CameraArmLength), t?.SetActorHiddenInGame(!1), t?.PlayStart(); this.Tpt?.SetLoadingActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "声骸模型为空")
+        t ? t.CameraArmLength <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "相机臂长配置为空") : (e = ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(e)) && (UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e.HandBookCamera, !1, !1); i.SetArmLength(t.CameraArmLength), UiSceneManager_1.UiSceneManager.ShowHandBookVision(), t?.PlayStart(); this.Tpt?.SetLoadingActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "声骸模型为空")
     }
     kpt()
     {

@@ -16,10 +16,12 @@ class NormalExtraItemIdProxy
     {
         return this.Xji
     }
-    SetExtraItemId(r, t)
+    GetExtraItemIdReplaceOverride()
+    {}
+    SetExtraItemId(r, e)
     {
-        var e = this.OQt.GetRouletteListSaveData();
-        e.ExtraItemId = r, ControllerHolder_1.ControllerHolder.RouletteController.SaveRouletteDataRequest(e, t)
+        var t = this.OQt.GetRouletteListSaveData();
+        t.ExtraItemId = r, ControllerHolder_1.ControllerHolder.RouletteController.SaveRouletteDataRequest(t, e)
     }
     ApplyServerSnapshot(r)
     {

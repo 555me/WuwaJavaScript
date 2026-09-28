@@ -43,10 +43,10 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.LevelSequencePlayer = void 0;
         this.OnItemClickDelegate = void 0;
         this.LinkButton = void 0;
-        this.gsy = void 0;
-        this.jpv = void 0;
-        this.i2v = void 0;
-        this.r2v = void 0;
+        this.rAy = void 0;
+        this.zMv = void 0;
+        this.O7v = void 0;
+        this.F7v = void 0;
         this.Ylf = () =>
         {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
@@ -188,7 +188,7 @@ this.IFc]]
                 }
                 break;
             case 10:
-                this.r2v || (o = this.GetText(4); t = this.GetText(16); h = Math.round(this.PhoneMsgChatData.VoiceDuration / CommonDefine_1.MILLIONSECOND_PER_SECOND); e = CommonParamById_1.configCommonParamById.GetIntConfig("OneSecondToSpace") ?? 1; i = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTimeLength") ?? 40, (s = new StringBuilder_1.StringBuilder).Append(h + "″"), 1 < h && (h = Math.min(h - 1, i), s.Append(" ".repeat(h * e))); o.SetText(s.ToString()); t.SetText(this.PhoneMsgChatData.ContentStr))
+                this.F7v || (o = this.GetText(4); t = this.GetText(16); h = Math.round(this.PhoneMsgChatData.VoiceDuration / CommonDefine_1.MILLIONSECOND_PER_SECOND); e = CommonParamById_1.configCommonParamById.GetIntConfig("OneSecondToSpace") ?? 1; i = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTimeLength") ?? 40, (s = new StringBuilder_1.StringBuilder).Append(h + "″"), 1 < h && (h = Math.min(h - 1, i), s.Append(" ".repeat(h * e))); o.SetText(s.ToString()); t.SetText(this.PhoneMsgChatData.ContentStr))
         }
     }
     HideAllItemsExceptInputtingItem()
@@ -204,25 +204,25 @@ this.IFc]]
         this.GetItem(7).SetUIActive(!0);
         this.HideAllItemsExceptInputtingItem();
         this.LevelSequencePlayer.PlaySequencePurely("Send_Text_1");
-        this.i2v = new CustomPromise_1.CustomPromise;
-        this.gsy = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.O7v = new CustomPromise_1.CustomPromise;
+        this.rAy = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.i2v.SetResult(!0);
-            this.i2v = void 0;
-            this.gsy = void 0
-        }, t), await this.i2v.Promise
+            this.O7v.SetResult(!0);
+            this.O7v = void 0;
+            this.rAy = void 0
+        }, t), await this.O7v.Promise
     }
     async PlayVoicePlayingAnimationAsync()
     {
         this.LevelSequencePlayer.PlaySequencePurely("Voice_Play_Loop");
-        this.r2v = new CustomPromise_1.CustomPromise;
-        this.jpv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.F7v = new CustomPromise_1.CustomPromise;
+        this.zMv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.r2v?.SetResult(!0);
-            this.r2v = void 0;
-            this.jpv = void 0;
+            this.F7v?.SetResult(!0);
+            this.F7v = void 0;
+            this.zMv = void 0;
             this.StopVoicePlayingAnimation()
-        }; this.PhoneMsgChatData.VoiceDuration), await this.r2v.Promise
+        }; this.PhoneMsgChatData.VoiceDuration), await this.F7v.Promise
     }
     async ShowVoiceTextPanel(t)
     {
@@ -233,7 +233,7 @@ this.IFc]]
     {
         this.GetItem(5).SetUIActive(!1);
         var t = new CustomPromise_1.CustomPromise;
-        await this.LevelSequencePlayer.PlaySequenceAsync(this.Hpv(), t), await this.PlayRedDotAnimationAsync()
+        await this.LevelSequencePlayer.PlaySequenceAsync(this.YMv(), t), await this.PlayRedDotAnimationAsync()
     }
     async PlayRedDotAnimationAsync()
     {
@@ -242,15 +242,15 @@ this.IFc]]
     }
     SkipInputtingAnimationTask()
     {
-        this.i2v && (this.i2v.SetResult(!1); this.i2v = void 0);
+        this.O7v && (this.O7v.SetResult(!1); this.O7v = void 0);
         this.StopInputtingAnimation();
-        this.gsy && (TimerSystem_1.GameplayTimerSystem.Remove(this.gsy); this.gsy = void 0)
+        this.rAy && (TimerSystem_1.GameplayTimerSystem.Remove(this.rAy); this.rAy = void 0)
     }
     SkipVoicePlayingAnimation()
     {
-        this.r2v && (this.r2v.SetResult(!1); this.r2v = void 0);
+        this.F7v && (this.F7v.SetResult(!1); this.F7v = void 0);
         this.StopVoicePlayingAnimation();
-        this.jpv && (TimerSystem_1.GameplayTimerSystem.Remove(this.jpv); this.jpv = void 0)
+        this.zMv && (TimerSystem_1.GameplayTimerSystem.Remove(this.zMv); this.zMv = void 0)
     }
     StopInputtingAnimation()
     {
@@ -263,14 +263,14 @@ this.IFc]]
     }
     StopChatContentAnimation()
     {
-        var t = this.Hpv();
+        var t = this.YMv();
         StringUtils_1.StringUtils.IsEmpty(t) || (this.LevelSequencePlayer.StopSequenceByKey(t, !1, !0); this.StopRedDotAnimation())
     }
     StopRedDotAnimation()
     {
         this.PhoneMsgChatData?.IsSendError && this.LevelSequencePlayer.StopSequenceByKey("Red_Tips", !1, !0)
     }
-    Hpv()
+    YMv()
     {
         switch (this.PhoneMsgChatData.ContentType)
         {

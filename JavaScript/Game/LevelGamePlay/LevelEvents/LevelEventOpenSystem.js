@@ -29,6 +29,8 @@ OpenSystemCook_1 = require("./OpenSystem/OpenSystemCook");
 OpenSystemCyberpunkCollaborationVehicleShare_1 = require("./OpenSystem/OpenSystemCyberpunkCollaborationVehicleShare");
 OpenSystemCyberpunkCollaborationVehicleShareInProgress_1 = require("./OpenSystem/OpenSystemCyberpunkCollaborationVehicleShareInProgress");
 OpenSystemDangoAbyssView_1 = require("./OpenSystem/OpenSystemDangoAbyssView");
+OpenSystemDangoBrawlSettleFailure_1 = require("./OpenSystem/OpenSystemDangoBrawlSettleFailure");
+OpenSystemDangoBrawlSettleVictory_1 = require("./OpenSystem/OpenSystemDangoBrawlSettleVictory");
 OpenSystemDigitalScreen_1 = require("./OpenSystem/OpenSystemDigitalScreen");
 OpenSystemDollShowcaseDelivery_1 = require("./OpenSystem/OpenSystemDollShowcaseDelivery");
 OpenSystemDreamLinkLevel_1 = require("./OpenSystem/OpenSystemDreamLinkLevel");
@@ -42,6 +44,7 @@ OpenSystemFishingCage_1 = require("./OpenSystem/OpenSystemFishingCage");
 OpenSystemFishingDock_1 = require("./OpenSystem/OpenSystemFishingDock");
 OpenSystemFixCook_1 = require("./OpenSystem/OpenSystemFixCook");
 OpenSystemForging_1 = require("./OpenSystem/OpenSystemForging");
+OpenSystemFoxFailureTips_1 = require("./OpenSystem/OpenSystemFoxFailureTips");
 OpenSystemFragmentMemory_1 = require("./OpenSystem/OpenSystemFragmentMemory");
 OpenSystemFurnitureShopView_1 = require("./OpenSystem/OpenSystemFurnitureShopView");
 OpenSystemGameSysOpen_1 = require("./OpenSystem/OpenSystemGameSysOpen");
@@ -129,9 +132,9 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
         {
             e === this.WDe && (this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.QDe))
         };
-        this.Qov = () =>
+        this.nhv = () =>
         {
-            this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.Qov)
+            this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.nhv)
         };
         this.SBf = e =>
         {
@@ -241,7 +244,10 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
         this.KDe.set("SheriffMainStoryError", new OpenSystemSheriffMainStoryError_1.OpenSystemSheriffMainStoryError(this));
         this.KDe.set("DollGrabDelivery", new OpenSystemDollShowcaseDelivery_1.OpenSystemDollShowcaseDelivery(this));
         this.KDe.set("MechascoutMindSpaceDungeon", new OpenSystemMachineryFactoryTouch_1.OpenSystemMachineryFactoryTouch(this));
-        this.KDe.set("WriteLetter", new OpenSystemWriteLetter_1.OpenSystemWriteLetter(this))
+        this.KDe.set("WriteLetter", new OpenSystemWriteLetter_1.OpenSystemWriteLetter(this));
+        this.KDe.set("FoxFailureTips", new OpenSystemFoxFailureTips_1.OpenSystemFoxFailureTips(this));
+        this.KDe.set("DangoBrawlVictorySettlement", new OpenSystemDangoBrawlSettleVictory_1.OpenSystemDangoBrawlSettleVictory(this));
+        this.KDe.set("DangoBrawlFailureSettlement", new OpenSystemDangoBrawlSettleFailure_1.OpenSystemDangoBrawlSettleFailure(this))
     }
     OnReset()
     {
@@ -262,7 +268,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             this.WDe = s;
             let e = !1;
             var r = n;
-            if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 214)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
+            if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 217)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
             {
                 e || ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem")
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem]行为打开界面,异步", ["SystemType", t.SystemType]);
@@ -271,7 +277,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
                 r = await i.ExecuteOpenView(t, n);
                 if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem]行为打开界面,同步", ["SystemType", t.SystemType], ["IsSuccess", r]), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), void this.FinishExecute(!0)
             }
-            this.WDe ? (this.XDe(t, i, n); this.IsAsync ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.FinishExecute(!0)) : ("PlotCaptionImageView" !== this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), "OpenFinished" === t.SyncOpenSystemBoardFinishTiming ? this.FinishExecute(!0) : "PlotCaptionImageView" === this.WDe ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.Qov) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.QDe))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 没有对应界面名算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"); this.FinishExecute(!0))
+            this.WDe ? (this.XDe(t, i, n); this.IsAsync ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.FinishExecute(!0)) : ("PlotCaptionImageView" !== this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), "OpenFinished" === t.SyncOpenSystemBoardFinishTiming ? this.FinishExecute(!0) : "PlotCaptionImageView" === this.WDe ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.nhv) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.QDe))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 没有对应界面名算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"); this.FinishExecute(!0))
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "系统类型对应的处理方法未注册", ["OpenSystemType", t.SystemType])
     }
@@ -297,7 +303,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             {
                 let e = void 0;
                 i = i?.EntityId;
-                (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(204) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))
+                (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(207) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))
             }
     }
 }

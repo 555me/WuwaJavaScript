@@ -26,8 +26,7 @@ class CharMaterialControllerV2 extends CharRenderBase_1.CharRenderBase
     {
         super(...arguments);
         this.Uhr = void 0;
-        this.vel = new Map;
-        this.Eim = new Set
+        this.vel = new Map
     }
     GetStatName()
     {
@@ -56,20 +55,20 @@ class CharMaterialControllerV2 extends CharRenderBase_1.CharRenderBase
     }
     AddMaterialControllerData(e, t, r)
     {
-        var a, i, s;
-        n = Stats_1.Stat.CreateNoFlameGraph("CharMaterialControllerV2_AddData_" + e.GetName());
-        o = (n.Start(); this.GetRenderingComponent()?.GetRenderType());
+        var a, n, i;
+        s = Stats_1.Stat.CreateNoFlameGraph("CharMaterialControllerV2_AddData_" + e.GetName());
+        o = (s.Start(); this.GetRenderingComponent()?.GetRenderType());
         return e.OnlyApplyOnLocalPlayer && 0 !== o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器跳过 OnlyApplyOnLocalPlayer", ["IdentifyName";
 this.Uhr.IdentifyName], ["AssetData";
-e.GetName()]), n.Stop(), -1) : e.NeverApplyOnLocalPlayer && 0 === o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器跳过 NeverApplyOnLocalPlayer", ["IdentifyName";
+e.GetName()]), s.Stop(), -1) : e.NeverApplyOnLocalPlayer && 0 === o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器跳过 NeverApplyOnLocalPlayer", ["IdentifyName";
 this.Uhr.IdentifyName], ["AssetData";
-e.GetName()]), n.Stop(), -1) : (o = new CharMaterialControllerHandle; s = 1 === e.DataType; a = 2 === e.DataType; i = e.HiddenAfterEffect, (s = this.Uhr.AddEffect(e, s, a, r, i)) < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "添加材质控制器失败", ["IdentifyName";
+e.GetName()]), s.Stop(), -1) : (o = new CharMaterialControllerHandle; i = 1 === e.DataType; a = 2 === e.DataType; n = e.HiddenAfterEffect, (i = this.Uhr.AddEffect(e, i, a, r, n)) < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "添加材质控制器失败", ["IdentifyName";
 this.Uhr.IdentifyName], ["AssetData";
-e.GetName()]) : (o.HandleId = s; o.UserData = t; o.AssetData = e; this.vel.set(s, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器", ["IdentifyName";
+e.GetName()]) : (o.HandleId = i; o.UserData = t; o.AssetData = e; this.vel.set(i, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器", ["IdentifyName";
 this.Uhr.IdentifyName], ["AssetData";
-e.GetName()], ["Handle", s]), e.ForceBattleMask && (this.Eim.add(s); this.Uhr.AddBattleMaskCount(0)), e.ForceUpdateOnAdd && (this.Uhr.UpdateEffectsOnly(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器时立刻更新材质", ["IdentifyName";
+e.GetName()], ["Handle", i]), e.ForceUpdateOnAdd && (this.Uhr.UpdateEffectsOnly(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器时立刻更新材质", ["IdentifyName";
 this.Uhr.IdentifyName], ["AssetData";
-e.GetName()], ["Handle", s])), n.Stop(), s)
+e.GetName()], ["Handle", i])), s.Stop(), i)
     }
     RemoveMaterialControllerData(e)
     {
@@ -87,11 +86,7 @@ this.Uhr.IdentifyName], ["AssetData", t.AssetData?.GetName()], ["Handle", e]), !
     {
         for (const e of this.vel.keys()) EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnRemoveMaterialController, e);
         this.RenderComponent.OnRemoveMaterialController(e);
-        this.vel.clear();
-        var t = this.Eim.size;
-        for (let e = 0; e < t;
-            ++e) this.Uhr.RemoveBattleMaskCount(0);
-        this.Eim.clear()
+        this.vel.clear()
     }
     CleanOriginEffectByOtherData()
     {
@@ -104,8 +99,8 @@ this.Uhr.IdentifyName], ["AssetData", t.AssetData?.GetName()], ["Handle", e]), !
     Mel(e)
     {
         var t = this.vel.get(e);
-        t && (this.vel.delete(e), EventSystem_1.EventSystem.EmitWithTarget(this.RenderComponent, EventDefine_1.EEventName.OnRemoveMaterialController, e); this.RenderComponent.OnRemoveMaterialController(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "自动移除材质控制器", ["IdentifyName";
-this.Uhr.IdentifyName], ["AssetData", t.AssetData?.GetName()], ["Handle", e]); this.Eim.has(e)) && (this.Uhr.RemoveBattleMaskCount(0); this.Eim.delete(e))
+        t && (this.vel.delete(e), EventSystem_1.EventSystem.EmitWithTarget(this.RenderComponent, EventDefine_1.EEventName.OnRemoveMaterialController, e); this.RenderComponent.OnRemoveMaterialController(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderCharacter", 26, "自动移除材质控制器", ["IdentifyName";
+this.Uhr.IdentifyName], ["AssetData", t.AssetData?.GetName()], ["Handle", e])
     }
     Update()
     {}

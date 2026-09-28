@@ -38,6 +38,8 @@ class NiagaraComponentHandle
     {
         this.Upe = void 0;
         this.Ape = void 0;
+        this.gAl = void 0;
+        this.V0M = void 0;
         this.Ppe = void 0;
         this.xpe = void 0;
         this.wpe = void 0;
@@ -46,7 +48,6 @@ class NiagaraComponentHandle
         this.svl = void 0;
         this.avl = void 0;
         this.CAl = void 0;
-        this.gAl = void 0;
         this.bForceSolo = void 0;
         this._Kl = void 0;
         this.lF_ = void 0;
@@ -114,6 +115,11 @@ class NiagaraComponentHandle
         this.gAl || (this.gAl = new Map);
         this.gAl.set(t, i)
     }
+    SetVariableTypedObject(t, i, s)
+    {
+        this.V0M || (this.V0M = new Map);
+        this.V0M.set(t, [i, s])
+    }
     SetCastShadow(t)
     {
         this._Kl = t
@@ -154,13 +160,15 @@ class NiagaraComponentHandle
             if (this.vN1)
                 for (var [c, l] of this.vN1) UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayVector(t, c, l);
             if (this.svl)
-                for (const w of this.svl) t.SetKuroNiagaraEmitterFloatParam(w.EmitterName, w.VariableName, w.FloatValue);
+                for (const E of this.svl) t.SetKuroNiagaraEmitterFloatParam(E.EmitterName, E.VariableName, E.FloatValue);
             if (this.avl)
-                for (const S of this.avl) t.SetKuroNiagaraEmitterVectorParam(S.EmitterName, S.VariableName, S.Vector4Value);
+                for (const P of this.avl) t.SetKuroNiagaraEmitterVectorParam(P.EmitterName, P.VariableName, P.Vector4Value);
             if (this.gAl)
                 for (var [u, p] of this.gAl) t.SetNiagaraVariableLinearColor(u, p);
+            if (this.V0M)
+                for (var [w, S] of this.V0M) t.SetVariableTypedObject(w, S[0], S[1]);
             if (this.CAl)
-                for (const E of this.CAl) t.SetKuroNiagaraEmitterCustomTexture(E.EmitterName, E.VariableName, E.TextureValue);
+                for (const V of this.CAl) t.SetKuroNiagaraEmitterCustomTexture(V.EmitterName, V.VariableName, V.TextureValue);
             void 0 !== this._Kl && t.SetCastShadow(this._Kl), void 0 !== this.bForceSolo && (t.bForceSolo = this.bForceSolo), void 0 !== this.lF_ && this.lF_.SetNiagaraCompShiftColor(t), void 0 !== this.gUc && t.SetEmitterQualityLevelBias(this.gUc)
         }
     }

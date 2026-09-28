@@ -93,7 +93,7 @@ class RoleViewAgent
     GetRoleTabDataList()
     {
         var e = this.GetRoleSystemMode();
-        return ModelManager_1.ModelManager.RoleModel.GetRoleTabListByUiParam(e)
+        return ModelManager_1.ModelManager.RoleModel.GetRoleTabListByUiParam(e; this.GetCurSelectRoleId())
     }
     GetCurRoleResonanceGroupIndex()
     {

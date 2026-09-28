@@ -10,6 +10,7 @@ EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 UiSequencePlayer_1 = require("../../../../../Ui/Base/UiSequencePlayer");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
+ActivityController_1 = require("../../../ActivityController");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
@@ -30,8 +31,11 @@ class CommonH5SubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.Jk_ = () =>
         {
-            var e = this.ActivityBaseData;
-            ActivityControllerHolder_1.ActivityControllerHolder.CommonH5Controller.HandleOnEnterClick(e)
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var e = this.ActivityBaseData;
+                ActivityControllerHolder_1.ActivityControllerHolder.CommonH5Controller.HandleOnEnterClick(e)
+            })
         }
     }
     OnRegisterComponent()
@@ -41,9 +45,9 @@ class CommonH5SubView extends ActivitySubViewBase_1.ActivitySubViewBase
     async OnBeforeStartAsync()
     {
         var e = this.GetItem(0);
-        i = this.ActivityBaseData;
-        i = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(i.GetBgPrefabPath(), e);
-        i && (this.rcr = new UiSequencePlayer_1.UiSequencePlayer(i.GetComponentByClass(UE.UIItem.StaticClass())); this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.CommonInfoPanel.SetData(this.ActivityBaseData); this.CommonInfoPanel.SetClickFunc(this.Jk_); this.CommonInfoPanel.SetShowReceivedCallBack(this.tmu); e = this.GetItem(1).GetOwner(), await this.CommonInfoPanel.CreateThenShowByActorAsync(e))
+        t = this.ActivityBaseData;
+        t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(t.GetBgPrefabPath(), e);
+        t && (this.rcr = new UiSequencePlayer_1.UiSequencePlayer(t.GetComponentByClass(UE.UIItem.StaticClass())); this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.CommonInfoPanel.SetData(this.ActivityBaseData); this.CommonInfoPanel.SetClickFunc(this.Jk_); this.CommonInfoPanel.SetShowReceivedCallBack(this.tmu); e = this.GetItem(1).GetOwner(), await this.CommonInfoPanel.CreateThenShowByActorAsync(e))
     }
     OnBeforeShow()
     {

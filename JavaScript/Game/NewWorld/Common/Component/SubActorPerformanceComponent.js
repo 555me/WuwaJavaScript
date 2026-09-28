@@ -27,6 +27,7 @@ EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
+SceneInteractionManager_1 = require("../../../Render/Scene/Interaction/SceneInteractionManager");
 class OrientActorData
 {
     constructor(t, e)
@@ -53,7 +54,7 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
             var t = this.Hte?.GetInteractionMainActor();
             if (t)
             {
-                if (this.Lo?.TowardEntity && 0 < this.Lo.TowardEntity.length)
+                if (this.SvS(); this.Lo?.TowardEntity && 0 < this.Lo.TowardEntity.length)
                     for (const r of this.Lo.TowardEntity)
                     {
                         var e;
@@ -91,7 +92,7 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219);
+        return this.Hte = this.Entity.GetComponent(222);
         this.EIe = this.Entity.GetComponent(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), !0
     }
     OnTick(t)
@@ -108,6 +109,25 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
         }
         return this.I4C = void 0;
         this.T4C.clear(), !0
+    }
+    SvS()
+    {
+        var t = this.Lo?.CompTransform;
+        if (t && 0 !== t.length)
+        {
+            var e = this.Hte?.GetSceneInteractionLevelHandleId();
+            if (void 0 !== e && -1 !== e)
+                for (const r of t)
+                {
+                    var i = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(e, r.ReferenceActorKey);
+                    i && this.MvS(i, r)
+                }
+        }
+    }
+    MvS(t, e)
+    {
+        var i = t.RootComponent;
+        i && i.SetAbsolute(e.Location?.IsAbsolute ?? i.bAbsoluteLocation, e.Rotation?.IsAbsolute ?? i.bAbsoluteRotation, e.Scale?.IsAbsolute ?? i.bAbsoluteScale), e.Location && (i = e.Location.Value, t.D_K2_SetActorRelativeLocation(new UE.VectorDouble(i.X ?? 0, i.Y ?? 0, i.Z ?? 0), !1, void 0, !1)), e.Rotation && (i = e.Rotation.Value, t.K2_SetActorRelativeRotation(UE.Rotator.MakeFromEuler(new UE.Vector(i.X ?? 0, i.Y ?? 0, i.Z ?? 0)), !1, void 0, !1)), e.Scale && (i = e.Scale.Value; t.SetActorRelativeScale3D(new UE.Vector(i.X ?? 0, i.Y ?? 0, i.Z ?? 0)))
     }
     YUC()
     {
@@ -220,7 +240,7 @@ r.GetName()])
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
             if (e)
             {
-                var i = e.Entity?.GetComponent(219);
+                var i = e.Entity?.GetComponent(222);
                 if (i)
                 {
                     if (i.GetIsSceneInteractionLoadCompleted())
@@ -257,7 +277,7 @@ r.GetName()])
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
         if (e)
         {
-            e = e.Entity?.GetComponent(219);
+            e = e.Entity?.GetComponent(222);
             if (e)
             {
                 var i = [];
@@ -274,6 +294,6 @@ r.GetName()])
         }
     }
 };
-SubActorPerformanceComponent = SubActorPerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(303)], SubActorPerformanceComponent);
+SubActorPerformanceComponent = SubActorPerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(306)], SubActorPerformanceComponent);
 exports.SubActorPerformanceComponent = SubActorPerformanceComponent;
 //# sourceMappingURL=SubActorPerformanceComponent.js.map

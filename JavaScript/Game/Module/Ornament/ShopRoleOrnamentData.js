@@ -25,7 +25,7 @@ class ShopRoleOrnamentData
         if (this.vFi = t; this.pyl.clear(); this.$XC = t.GetRewardOrnamentId(), 0 !== this.$XC)
         {
             var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.GetGoodsData().ItemId);
-            if (28 !== e)
+            if (30 !== e)
             {
                 e = t.GetPackageRewardId();
                 if (0 !== e)
@@ -36,7 +36,7 @@ class ShopRoleOrnamentData
                         {
                             var r = i[0];
                             a = i[1];
-                            28 !== ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r) && this.pyl.set(r, a)
+                            30 !== ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r) && this.pyl.set(r, a)
                         }
                 }
             }

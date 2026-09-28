@@ -27,8 +27,8 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
         this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel;
         this.UdC = void 0;
         this.xdC = void 0;
-        this.Ohv = !1;
-        this.CGv = {
+        this.Zuv = !1;
+        this.OHv = {
             UpgradeSelectionIds: new Set,
             ArrowIncIds: new Set,
             BagPairArrowIncIds: new Set
@@ -47,7 +47,7 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
                         var r = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData();
                         i = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig()?.WeaponCount ?? r.length;
                         e = e.wJg.zys;
-                        if (r.length >= i && !ModelManager_1.ModelManager.KurotatoModel.CanComposeWeapon(e)) return r = this.dyv() ? "Kurotato_Weapon_CouldSynthesis" : "Kurotato_Weapon_Quantity_Max", void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(r)
+                        if (r.length >= i && !ModelManager_1.ModelManager.KurotatoModel.CanComposeWeapon(e)) return r = this.hRv() ? "Kurotato_Weapon_CouldSynthesis" : "Kurotato_Weapon_Quantity_Max", void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(r)
                     }
                     ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoShopProductSelect(t)
                 }
@@ -63,20 +63,20 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
         {
             this.OdC();
             this.kdC();
-            this.rEv();
-            this.uKv()
+            this.Ubv();
+            this.Vmy()
         };
-        this.k80 = e =>
+        this.J80 = e =>
         {
             this.OdC(e);
-            this.rEv()
+            this.Ubv()
         };
         this.tNo = () =>
         {
             this.b$p();
             for (const e of this.UdC?.GetLayoutItemList() ?? []) e.RefreshHoldNum()
         };
-        this.vYv = () =>
+        this.P0y = () =>
         {
             this.b$p()
         };
@@ -89,9 +89,9 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
         {
             var e = ModelManager_1.ModelManager.KurotatoModel;
             t = e.GetShopData();
-            0 < t.length && t.every(e => !e.LJg && e.bJg) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_KurotatoShopReflashFail_Text") : e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.Ohv = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoShopRewardRefresh().then(e =>
+            0 < t.length && t.every(e => !e.LJg && e.bJg) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_KurotatoShopReflashFail_Text") : e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.Zuv = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoShopRewardRefresh().then(e =>
             {
-                e || (this.Ohv = !1)
+                e || (this.Zuv = !1)
             }))
         };
         this.BH1 = () =>
@@ -126,7 +126,7 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
             if (1 === t)
                 for (const r of this.UdC.GetLayoutItemList()) r.GetSelectionId() !== e && r.ClearBuildTagSelection()
         };
-        this.fSv = (e, t, r) =>
+        this.gLv = (e, t, r) =>
         {
             if (t)
             {
@@ -169,7 +169,7 @@ this.BH1])
             var e = new KurotatoShopSelectCard_1.KurotatoShopSelectCard;
             return e.SetConfirmCb(this.BdC);
             e.SetBuildTagClickCb(this.qM0);
-            e.SetAttrPreviewCb(this.fSv), e
+            e.SetAttrPreviewCb(this.gLv), e
         })
     }
     PdC()
@@ -182,15 +182,15 @@ this.BH1])
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.k80), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this.vYv), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this.P0y), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.k80), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this.vYv), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this.P0y), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
     }
     OnStart()
     {
-        this.Ohv = !0;
+        this.Zuv = !0;
         this.Ldm();
         this.OcC.SetTitleLocalText("Kurotato_Shop_Title")
     }
@@ -217,18 +217,18 @@ this.BH1])
                 IsLock: e.bJg
             }
         });
-        if (!this.anv(e))
+        if (!this.Chv(e))
         {
             this.OcC.ClearAttrPreview();
             for (const r of this.UdC?.GetLayoutItemList() ?? []) r.CloseBuildInfo(), r.ClearAttrPreviewSelection();
             var t = 0 < e.length;
             this.UdC.RefreshByData(e, () =>
             {
-                this.rEv()
-            }; this.Ohv && t), t && (this.Ohv = !1; this.OdC())
+                this.Ubv()
+            }; this.Zuv && t), t && (this.Zuv = !1; this.OdC())
         }
     }
-    anv(t)
+    Chv(t)
     {
         var r = this.UdC.GetDatas();
         if (r.length !== t.length) return !1;
@@ -259,8 +259,8 @@ this.BH1])
     OdC(t)
     {
         var e = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData();
-        this.CGv = ModelManager_1.ModelManager.KurotatoModel.GetComposeHighlight();
-        const r = this.CGv.ArrowIncIds;
+        this.OHv = ModelManager_1.ModelManager.KurotatoModel.GetComposeHighlight();
+        const r = this.OHv.ArrowIncIds;
         e = e.map(e => (
         {
             Type: 0,
@@ -270,9 +270,9 @@ this.BH1])
             PlayComposeFx: void 0 !== t && e.IncId === t,
             ShowArrow: r.has(e.IncId)
         }));
-        void 0 === t && this.hnv(e) || this.xdC.RefreshByData(e)
+        void 0 === t && this.phv(e) || this.xdC.RefreshByData(e)
     }
-    hnv(t)
+    phv(t)
     {
         var r = this.xdC.GetDatas();
         if (r.length !== t.length) return !1;
@@ -309,7 +309,7 @@ this.BH1])
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(e);
         return !!t && ModelManager_1.ModelManager.KurotatoModel.GetHoldItemCount(e) >= t.MaxStackCount
     }
-    dyv()
+    hRv()
     {
         var r = ConfigManager_1.ConfigManager.KurotatoConfig;
         i = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData();
@@ -329,12 +329,12 @@ this.BH1])
         }
         return !1
     }
-    rEv()
+    Ubv()
     {
-        var e = this.CGv.UpgradeSelectionIds;
+        var e = this.OHv.UpgradeSelectionIds;
         for (const t of this.UdC?.GetLayoutItemList() ?? []) t.SetComposeUpgradeVisible(e.has(t.GetSelectionId()))
     }
-    uKv()
+    Vmy()
     {
         for (const e of this.UdC?.GetLayoutItemList() ?? []) e.RefreshBuildTagLevel()
     }
@@ -361,9 +361,9 @@ this.BH1])
         var t, r;
         i = e[0];
         o = Number(e[1]) - 1;
-        if (!(o < 0 || Number.isNaN(o))) return "WeaponSlot" === i ? (t = (this.xdC?.GetLayoutItemByIndex(o))?.GetRootItem()) ? [t, t] : void 0 : "ShopCard" === i || "ShopCardLock" === i || "ShopCardDes" === i ? (t = this.UdC?.GetLayoutItemByIndex(o)) ? "ShopCard" === i ? (r = t.GetRootItem()) ? [r, r] : void 0 : t.GetGuideUiItemAndUiItemForShowEx(e) : void 0 : "ShopRecommend" === i ? this.pCv(o)?.GetGuideUiItemAndUiItemForShowEx(e) : "ShopBuildTag" === i ? this.vCv(o)?.GetGuideUiItemAndUiItemForShowEx(e) : void 0
+        if (!(o < 0 || Number.isNaN(o))) return "WeaponSlot" === i ? (t = (this.xdC?.GetLayoutItemByIndex(o))?.GetRootItem()) ? [t, t] : void 0 : "ShopCard" === i || "ShopCardLock" === i || "ShopCardDes" === i ? (t = this.UdC?.GetLayoutItemByIndex(o)) ? "ShopCard" === i ? (r = t.GetRootItem()) ? [r, r] : void 0 : t.GetGuideUiItemAndUiItemForShowEx(e) : void 0 : "ShopRecommend" === i ? this.XSv(o)?.GetGuideUiItemAndUiItemForShowEx(e) : "ShopBuildTag" === i ? this.YSv(o)?.GetGuideUiItemAndUiItemForShowEx(e) : void 0
     }
-    pCv(t)
+    XSv(t)
     {
         var r = this.UdC?.GetLayoutItemList();
         if (r)
@@ -377,7 +377,7 @@ this.BH1])
                 }
         }
     }
-    vCv(t)
+    YSv(t)
     {
         var r = this.UdC?.GetLayoutItemList();
         if (r)

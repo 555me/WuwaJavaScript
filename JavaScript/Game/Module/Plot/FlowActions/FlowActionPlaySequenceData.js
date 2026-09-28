@@ -38,7 +38,7 @@ class FlowActionPlaySequenceData extends FlowActionBase_1.FlowActionBase
             {
                 this.FinishExecute(!0)
             })
-        }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay; this.owt), ControllerHolder_1.ControllerHolder.SequenceController.Play(t, []; this.Mxe, "ControlEntity" !== e, !0; this.Context.IsWaitRenderData, 1, !1, "ControlEntity" === e)))
+        }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay; this.owt), ControllerHolder_1.ControllerHolder.SequenceController.Play(t, []; this.Mxe)))
     }
     OnInterruptExecute()
     {

@@ -60,7 +60,7 @@ class LordGymThird5BossSelectView extends LordGymLordEntranceSelectView_1.LordGy
         this.CaptionItem?.SetHomeBtnShowState(!0);
         this.CaptionItem?.SetCloseCallBack(this.I5t);
         this.GetItem(6)?.SetUIActive(!1);
-        this.JCv();
+        this.CMv();
         this.OpenParam?.IsPlaySpecialSequence ? this.UiViewSequence.StartSequenceName = "StartZ" : this.UiViewSequence.StartSequenceName = "Start01"
     }
     GetBlackScreenTypeOnOpenViewLoadScene()
@@ -123,7 +123,7 @@ class LordGymThird5BossSelectView extends LordGymLordEntranceSelectView_1.LordGy
     {
         InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity()
     }
-    JCv()
+    CMv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

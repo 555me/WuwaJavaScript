@@ -29,8 +29,8 @@ class AnimalMoveToController
         this.jye = Vector_1.Vector.Create();
         this.nKo = 0;
         this.Hte = t.GetComponent(3), UE.KuroStaticLibrary.IsObjectClassByName(this.Hte.Owner, CharacterNameDefines_1.CharacterNameDefines.BP_BASEANIMAL) ? this.sKo = this.Hte.Owner.TurnSpeedCurve : this.sKo = void 0;
-        this.mBe = t.GetComponent(115);
-        this.Gce = t.GetComponent(193);
+        this.mBe = t.GetComponent(117);
+        this.Gce = t.GetComponent(196);
         this.aKo = this.Gce.CharacterMovement.MaxAcceleration
     }
     Init(t, i)

@@ -21,28 +21,28 @@ class GuideController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21414; this.vJt)
+        Net_1.Net.Register(16087; this.vJt), Net_1.Net.Register(29256; this.AEM)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21414)
+        Net_1.Net.UnRegister(16087), Net_1.Net.UnRegister(29256)
     }
     static MJt()
     {
         for (const i of ConfigManager_1.ConfigManager.GuideConfig.GetAllGroup())
         {
-            var e, t;
-            o = i.AutoOpenCondition;
-            o && (e = i.Id, ModelManager_1.ModelManager.GuideModel.CanGroupInvoke(e)) && !GuideController.EJt.has(e) && (t = new LevelConditionRegistry_1.ConditionPassCallback(GuideController.SJt, [e]), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(o, t), GuideController.EJt.set(e, t))
+            var e, o;
+            t = i.AutoOpenCondition;
+            t && (e = i.Id, ModelManager_1.ModelManager.GuideModel.CanGroupInvoke(e)) && !GuideController.EJt.has(e) && (o = new LevelConditionRegistry_1.ConditionPassCallback(GuideController.SJt, [e]), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(t, o), GuideController.EJt.set(e, o))
         }
     }
     static yJt()
     {
         for (const i of ConfigManager_1.ConfigManager.GuideConfig.GetAllGroup())
         {
-            var e, t;
-            o = i.AutoOpenCondition;
-            o && (e = i.Id; t = this.EJt.get(e)) && (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(o, t); this.EJt.delete(e))
+            var e, o;
+            t = i.AutoOpenCondition;
+            t && (e = i.Id; o = this.EJt.get(e)) && (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(t, o); this.EJt.delete(e))
         }
     }
     static OnAddEvents()
@@ -58,19 +58,19 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     {
         UiManager_1.UiManager.AddOpenViewCheckFunction("GuideTutorialView", GuideController.DJt, "GuideController.CanOpenTutorial"), UiManager_1.UiManager.AddOpenViewCheckFunction("GuideTutorialPopView", GuideController.DJt, "GuideController.CanOpenTutorial")
     }
-    static InvokeGuideGroupByGm(e, t)
+    static InvokeGuideGroupByGm(e, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "通过GM指令调用引导组 ", ["groupId", e], ["是否触发服务端完成", !t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "通过GM指令调用引导组 ", ["groupId", e], ["是否触发服务端完成", !o]);
         ModelManager_1.ModelManager.GuideModel.IsGmInvoke = !0;
-        var o = ModelManager_1.ModelManager.GuideModel.TryGetGuideGroup(e);
-        ModelManager_1.ModelManager.GuideModel.IsGmInvoke = !1, o ? (o.IsFake = t) ? 0 !== o.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "(GM)引导组  正在执行中, 不再重复执行", ["group.Id", o.Id]) : o.SwitchState(2) : GuideController.TryStartGuide(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组  数据创建失败！", ["groupId", e])
+        var t = ModelManager_1.ModelManager.GuideModel.TryGetGuideGroup(e);
+        ModelManager_1.ModelManager.GuideModel.IsGmInvoke = !1, t ? (t.IsFake = o) ? 0 !== t.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "(GM)引导组  正在执行中, 不再重复执行", ["group.Id", t.Id]) : t.SwitchState(2) : GuideController.TryStartGuide(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组  数据创建失败！", ["groupId", e])
     }
-    static FinishGuide(o, e)
+    static FinishGuide(t, e)
     {
-        e ? GuideController.RJt(o) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = o, Net_1.Net.Call(29779, e; e =>
+        e ? GuideController.RJt(t) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = t, Net_1.Net.Call(23117, e; e =>
         {
-            var t;
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (t = e?.Q4n; e = void 0 === e, Log_1.Log.CheckError()) && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", o], ["errorCode", t], ["responseNull", e]), GuideController.RJt(o)
+            var o;
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (o = e?.Q4n; e = void 0 === e, Log_1.Log.CheckError()) && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", t], ["errorCode", o], ["responseNull", e]), GuideController.RJt(t)
         }))
     }
     static GmCleanGuideData()
@@ -109,14 +109,14 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static AJt(e)
     {
-        var t, o;
-        GuideController.EJt.has(e) || ModelManager_1.ModelManager.GuideModel.CanGroupInvoke(e) && (t = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(e).AutoOpenCondition) && (o = new LevelConditionRegistry_1.ConditionPassCallback(GuideController.SJt, [e]), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(t, o), GuideController.EJt.set(e, o))
+        var o, t;
+        GuideController.EJt.has(e) || ModelManager_1.ModelManager.GuideModel.CanGroupInvoke(e) && ((o = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(e)) ? (o = o.AutoOpenCondition) && (t = new LevelConditionRegistry_1.ConditionPassCallback(GuideController.SJt, [e]), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(o, t), GuideController.EJt.set(e, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 96, "注册引导自动触发条件时配置不存在", ["groupId", e]))
     }
     static UJt(e)
     {
-        var t;
-        o = GuideController.EJt.get(e);
-        o && !ModelManager_1.ModelManager.GuideModel.CanGroupInvoke(e) && (t = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(e).AutoOpenCondition) && (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(t, o), GuideController.EJt.delete(e))
+        var o;
+        t = GuideController.EJt.get(e);
+        t && !ModelManager_1.ModelManager.GuideModel.CanGroupInvoke(e) && (o = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(e).AutoOpenCondition) && (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(o, t), GuideController.EJt.delete(e))
     }
     static CheckAvailableWhenOnline(e)
     {
@@ -136,10 +136,10 @@ class GuideController extends UiControllerBase_1.UiControllerBase
         var e = ModelManager_1.ModelManager.GuideModel.CurrentGroupMap;
         if (e)
         {
-            var t = [];
-            for (const o of e.values())
-                for (const i of o.StepInfoList) 3 === i.Config.ContentType && o.FinishPromise && t.push(o.FinishPromise.Promise);
-            0 < t.length && await Promise.all(t)
+            var o = [];
+            for (const t of e.values())
+                for (const i of t.StepInfoList) 3 === i.Config.ContentType && t.FinishPromise && o.push(t.FinishPromise.Promise);
+            0 < o.length && await Promise.all(o)
         }
     }
     static get GmEnableFocusTextPosTick()
@@ -154,6 +154,15 @@ class GuideController extends UiControllerBase_1.UiControllerBase
 {
     e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "初始化GuideTriggerNotify发来的数据, 服务端监听的打开条件通过，主动发一个引导组下来", ["groupId", e.S9n]); e = e.S9n, GuideController.TryStartGuide(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "服务端发来的GuideTriggerNotify为空")
 };
+GuideController.AEM = e =>
+{
+    if (e)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "服务端通知重置已完成引导", ["groupIds", e._EM]);
+        for (const o of e._EM) GuideController.ResetFinishedGuide(o)
+    }
+    else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "服务端发来的GuideGroupResetNotify为空")
+};
 GuideController.EJt = new Map;
 GuideController.SJt = e =>
 {
@@ -164,12 +173,12 @@ GuideController.i4p = e =>
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[GuideTriggerEvent]: " + e)
 };
 GuideController.DJt = () => !ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement;
-GuideController.IJt = (t, o) =>
+GuideController.IJt = (o, t) =>
 {
     var e = Protocol_1.Aki.Protocol.los.create();
-    e.S9n = t, Net_1.Net.Call(18262, e; e =>
+    e.S9n = o, Net_1.Net.Call(28091, e; e =>
     {
-        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29786, e.lvs)) : o || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 2)
+        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(o, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25821, e.lvs)) : t || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(o, 2)
     })
 };
 GuideController.LJt = () =>
@@ -185,21 +194,21 @@ GuideController.FWe = () =>
 {
     var e = ModelManager_1.ModelManager.GuideModel.CurrentGroupMap;
     if (e)
-        for (const o of GuideController.jZs)
+        for (const t of GuideController.jZs)
         {
-            var t = e.get(o);
-            t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 16, "引导组在场景加载完成（包括客户端加载和服务器交互确认）前被触发，强制终止引导", ["GuideGroupId", o]), t.Break(), e.delete(o))
+            var o = e.get(t);
+            o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 16, "引导组在场景加载完成（包括客户端加载和服务器交互确认）前被触发，强制终止引导", ["GuideGroupId", t]), o.Break(), e.delete(t))
         }
 };
 GuideController.TJt = () =>
 {
     var e = Protocol_1.Aki.Protocol.aos.create();
-    Net_1.Net.Call(23491, e; e =>
+    Net_1.Net.Call(17498, e; e =>
     {
         if (e)
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "初始化GuideInfoNotify发来的数据", ["FinishedList", e.sws]);
-            for (const t of e.sws) ModelManager_1.ModelManager.GuideModel.FinishGroup(t);
+            for (const o of e.sws) ModelManager_1.ModelManager.GuideModel.FinishGroup(o);
             GuideController.MJt()
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "服务端发来的GuideInfoNotify为空")
@@ -209,9 +218,9 @@ GuideController.XBo = () =>
 {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "控制器类型发生变更，引导组数据重置"), ModelManager_1.ModelManager.GuideModel.ClearAllGroup()
 };
-GuideController.ndd = (e, t) =>
+GuideController.ndd = (e, o) =>
 {
-    t === CameraModel_1.MAIN_CAMERA && (ModelManager_1.ModelManager.GuideModel.ShouldBlockGuideBecauseUiNotRender = !e)
+    o === CameraModel_1.MAIN_CAMERA && (ModelManager_1.ModelManager.GuideModel.ShouldBlockGuideBecauseUiNotRender = !e)
 };
 GuideController.lWg = () =>
 {

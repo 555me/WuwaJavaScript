@@ -20,12 +20,12 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
         super();
         this.LevelData = e;
         this.nbf = void 0;
-        this.fJ0 = [];
+        this.Hev = [];
         this.Wzu = Vector2D_1.Vector2D.Create();
         this.Qzu = Vector2D_1.Vector2D.Create();
         this.sr0 = 0;
         this.ar0 = 0;
-        this.lav = 0;
+        this.Y1v = 0;
         this.Qze = () =>
         {
             var t;
@@ -34,7 +34,7 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
             for (let e = 0; e < numberToComponent.length; e++)
             {
                 const i = e + 1;
-                i !== this.lav && (t = r.find(e => e.PlayerNumber === i), o < this.fJ0.length && (this.fJ0[o].PlayerId = t?.PlayerId ?? 0), o++)
+                i !== this.Y1v && (t = r.find(e => e.PlayerNumber === i), o < this.Hev.length && (this.Hev[o].PlayerId = t?.PlayerId ?? 0), o++)
             }
         }
     }
@@ -51,13 +51,13 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
         r = (this.nbf = new MotorParkourPlayerMarkItem_1.MotorParkourPlayerMarkItem, t.push(this.nbf.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), ModelManager_1.ModelManager.OnlineModel.GetTeamList());
         const o = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         var i = r.find(e => e.PlayerId === o)?.PlayerNumber ?? 0;
-        this.lav = i;
+        this.Y1v = i;
         for (let e = 0; e < numberToComponent.length; e++)
         {
             const M = e + 1;
             var s, a;
             n = this.GetItem(numberToComponent[e]);
-            M === i ? n.SetUIActive(!1) : (s = r.find(e => e.PlayerNumber === M); a = new MotorParkourPlayerMarkItem_1.MotorParkourPlayerMarkItem, t.push(a.CreateThenShowByActorAsync(n.GetOwner())); a.PlayerId = s?.PlayerId ?? 0; this.fJ0.push(a))
+            M === i ? n.SetUIActive(!1) : (s = r.find(e => e.PlayerNumber === M); a = new MotorParkourPlayerMarkItem_1.MotorParkourPlayerMarkItem, t.push(a.CreateThenShowByActorAsync(n.GetOwner())); a.PlayerId = s?.PlayerId ?? 0; this.Hev.push(a))
         }
         this.DrawMapPathLine();
         var e = this.GetItem(3);
@@ -78,7 +78,7 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
     UpdatePlayerPosition()
     {
         this.nbf?.UpdatePosition(this.LevelData.MapScale; this.Qzu);
-        for (const t of this.fJ0) t.UpdateOthersPosition(this.LevelData.MapScale; this.Qzu);
+        for (const t of this.Hev) t.UpdateOthersPosition(this.LevelData.MapScale; this.Qzu);
         var e = ModelManager_1.ModelManager.MotorParkourMapModel.GetPathTakenSplinePoints();
         this.GetUiLineRaw(2)?.SetPoints(e);
         this.ar0 !== e.Num() && (this.ar0 = e.Num(), ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController.MotorOnlineProgressReportPush(this.LevelData.Config.InstId; this.ar0 / this.sr0 * 1e4))

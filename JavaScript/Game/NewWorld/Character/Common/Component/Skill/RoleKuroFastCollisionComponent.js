@@ -44,7 +44,7 @@ let RoleKuroFastCollisionComponent = class RoleKuroFastCollisionComponent extend
     }
     OnStart()
     {
-        return this.TagComp = this.Entity.GetComponent(222), super.OnStart()
+        return this.TagComp = this.Entity.GetComponent(225), super.OnStart()
     }
     OnStartKuroFastCollision()
     {
@@ -72,6 +72,6 @@ let RoleKuroFastCollisionComponent = class RoleKuroFastCollisionComponent extend
         t && t.SetEntityCanDodge(this.Entity.Id; this.CanDodge())
     }
 };
-RoleKuroFastCollisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(367)], RoleKuroFastCollisionComponent);
+RoleKuroFastCollisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(371)], RoleKuroFastCollisionComponent);
 exports.RoleKuroFastCollisionComponent = RoleKuroFastCollisionComponent;
 //# sourceMappingURL=RoleKuroFastCollisionComponent.js.map

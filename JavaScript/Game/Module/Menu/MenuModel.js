@@ -56,6 +56,7 @@ class MenuModel extends ModelBase_1.ModelBase
         this.IsAnisoLevelOpenChecked = !1;
         this.pNn = new Map([[GameSettingsDefine_1.EFunction.CdKey, FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient]]);
         this.FilterSettingViewModel = void 0;
+        this.FilterChangedMap = new Map;
         this.ktu = void 0;
         this.Otu = void 0;
         this.HasApplyRecommendData = !1
@@ -367,10 +368,11 @@ this.ywi]) : n.push(t));
         _ = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.VOLUMELIGHT) ?? 0;
         f = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MOTIONBLUR) ?? 0;
         g = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.FSR) ?? 0;
-        u = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.METALFX) ?? 0;
+        u = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.HarmonySuperResolution) ?? 0;
+        h = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.METALFX) ?? 0;
         m = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.BLOOM) ?? 0;
-        h = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.NPCDENSITY) ?? 0;
-        D = MenuDefine_1.qualityLevelScores[GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel];
+        D = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.NPCDENSITY) ?? 0;
+        l = MenuDefine_1.qualityLevelScores[GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel];
         i = MenuDefine_1.shadowQualityScores[MathUtils_1.MathUtils.Clamp(i, 0, MenuDefine_1.shadowQualityScores.length - 1)];
         n = (this.zhm.set(GameSettingsDefine_1.EFunction.SHADOWQUALITY, i), MenuDefine_1.niagaraQualityScores[MathUtils_1.MathUtils.Clamp(n, 0, MenuDefine_1.niagaraQualityScores.length - 1)]);
         a = (this.zhm.set(GameSettingsDefine_1.EFunction.NIAGARAQUALITY, n), MenuDefine_1.imageDetailScores[MathUtils_1.MathUtils.Clamp(a, 0, MenuDefine_1.imageDetailScores.length - 1)]);
@@ -380,16 +382,17 @@ this.ywi]) : n.push(t));
         _ = (this.zhm.set(GameSettingsDefine_1.EFunction.VOLUMEFOG, o), MenuDefine_1.volumeLightScores[MathUtils_1.MathUtils.Clamp(_, 0, MenuDefine_1.volumeLightScores.length - 1)]);
         f = (this.zhm.set(GameSettingsDefine_1.EFunction.VOLUMELIGHT, _), MenuDefine_1.motionBlurScores[MathUtils_1.MathUtils.Clamp(f, 0, MenuDefine_1.motionBlurScores.length - 1)]);
         g = (this.zhm.set(GameSettingsDefine_1.EFunction.MOTIONBLUR, f), MenuDefine_1.amdFsrScores[MathUtils_1.MathUtils.Clamp(g, 0, MenuDefine_1.amdFsrScores.length - 1)]);
-        u = (this.zhm.set(GameSettingsDefine_1.EFunction.FSR, g), MenuDefine_1.metalFxScores[MathUtils_1.MathUtils.Clamp(u, 0, MenuDefine_1.metalFxScores.length - 1)]);
-        m = (this.zhm.set(GameSettingsDefine_1.EFunction.METALFX, u), MenuDefine_1.bloomScores[MathUtils_1.MathUtils.Clamp(m, 0, MenuDefine_1.bloomScores.length - 1)]);
-        l = (this.zhm.set(GameSettingsDefine_1.EFunction.BLOOM, m), MenuDefine_1.npcDensityScores[MathUtils_1.MathUtils.Clamp(h, 0, MenuDefine_1.npcDensityScores.length - 1)]);
-        h = (this.zhm.set(GameSettingsDefine_1.EFunction.NPCDENSITY, l), MenuDefine_1.vegetationDensityScores[MathUtils_1.MathUtils.Clamp(h, 0, MenuDefine_1.vegetationDensityScores.length - 1)]);
-        h = (this.zhm.set(GameSettingsDefine_1.EFunction.VegetationDensity, h); this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL) ?? 0);
-        h = MenuDefine_1.mobileLoadingRangeScores[MathUtils_1.MathUtils.Clamp(h, 0, MenuDefine_1.mobileLoadingRangeScores.length - 1)];
-        S = (this.zhm.set(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, h); this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.AnisoLevel) ?? 0);
-        S = MenuDefine_1.anisotropyScores[MathUtils_1.MathUtils.Clamp(S, 0, MenuDefine_1.anisotropyScores.length - 1)];
-        D = (this.zhm.set(GameSettingsDefine_1.EFunction.AnisoLevel, S), D + i + n + a + r + s + o + _ + f + g + u + m + l + h + S);
-        return D * e * t
+        u = (this.zhm.set(GameSettingsDefine_1.EFunction.FSR, g), MenuDefine_1.harmonySuperResolutionScores[MathUtils_1.MathUtils.Clamp(u, 0, MenuDefine_1.harmonySuperResolutionScores.length - 1)]);
+        h = (this.zhm.set(GameSettingsDefine_1.EFunction.HarmonySuperResolution, u), MenuDefine_1.metalFxScores[MathUtils_1.MathUtils.Clamp(h, 0, MenuDefine_1.metalFxScores.length - 1)]);
+        m = (this.zhm.set(GameSettingsDefine_1.EFunction.METALFX, h), MenuDefine_1.bloomScores[MathUtils_1.MathUtils.Clamp(m, 0, MenuDefine_1.bloomScores.length - 1)]);
+        S = (this.zhm.set(GameSettingsDefine_1.EFunction.BLOOM, m), MenuDefine_1.npcDensityScores[MathUtils_1.MathUtils.Clamp(D, 0, MenuDefine_1.npcDensityScores.length - 1)]);
+        D = (this.zhm.set(GameSettingsDefine_1.EFunction.NPCDENSITY, S), MenuDefine_1.vegetationDensityScores[MathUtils_1.MathUtils.Clamp(D, 0, MenuDefine_1.vegetationDensityScores.length - 1)]);
+        D = (this.zhm.set(GameSettingsDefine_1.EFunction.VegetationDensity, D); this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL) ?? 0);
+        D = MenuDefine_1.mobileLoadingRangeScores[MathUtils_1.MathUtils.Clamp(D, 0, MenuDefine_1.mobileLoadingRangeScores.length - 1)];
+        M = (this.zhm.set(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, D); this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.AnisoLevel) ?? 0);
+        M = MenuDefine_1.anisotropyScores[MathUtils_1.MathUtils.Clamp(M, 0, MenuDefine_1.anisotropyScores.length - 1)];
+        l = (this.zhm.set(GameSettingsDefine_1.EFunction.AnisoLevel, M), l + i + n + a + r + s + o + _ + f + g + u + h + m + S + D + M);
+        return l * e * t
     }
     GetLoadPercentage()
     {
@@ -433,7 +436,8 @@ this.ywi]) : n.push(t));
     CleanFilterCache()
     {
         this.ktu = void 0;
-        this.Otu = void 0
+        this.Otu = void 0;
+        this.FilterChangedMap.clear()
     }
     GetFilterIndexByConfigId(t)
     {

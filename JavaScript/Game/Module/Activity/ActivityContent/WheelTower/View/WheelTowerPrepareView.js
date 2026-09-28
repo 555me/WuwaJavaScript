@@ -136,12 +136,8 @@ this.YxC]]
     NjC()
     {
         ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("WheelTower");
-        var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo;
-        for (const i of ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList)
-        {
-            var t = e.SkillBranchMap.get(i) ?? 0;
-            ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(i, t, "WheelTower")
-        }
+        var e = ModelManager_1.ModelManager.WheelTowerModel;
+        for (const t of e.GetCurrentLevelRecord().Qif[e.SelectedRound]?.Jif ?? []) 0 < t.ajC && ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(t.Q6n, t.ajC, !1)
     }
     OnBeforeShow()
     {
@@ -230,7 +226,7 @@ this.YxC]]
         this.ozg.Refresh(t);
         this.BossBuffLayout?.RefreshByData(e.ShowBuffIds);
         this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature);
-        this.dhv()
+        this.cuv()
     }
     U0f()
     {
@@ -262,7 +258,7 @@ this.YxC]]
     {
         this.GetButton(23).RootUIComp.SetUIActive(this.ZxC())
     }
-    dhv()
+    cuv()
     {
         var e;
         t = ModelManager_1.ModelManager.WheelTowerModel.SelectedBossId;

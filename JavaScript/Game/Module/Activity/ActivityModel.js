@@ -96,7 +96,11 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         for (const t of this.j4e.values()) TimerSystem_1.RealTimeTimerSystem.Remove(t);
         return this.j4e.clear();
-        this.H4e.clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.OnLanguageChange), !0
+        this.H4e.clear();
+        this.h3e.forEach(t =>
+        {
+            t.UnRegisterEvents()
+        }), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.OnLanguageChange), !0
     }
     InitCache()
     {
@@ -132,7 +136,6 @@ class ActivityModel extends ModelBase_1.ModelBase
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnReceiveActivityData, e, t)
         });
-        this.V4e.OnReceiveActivityData();
         this.RefreshShowingActivities();
         this.J4e(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "ActivityRequest 收到活动数据")
     }
@@ -199,19 +202,19 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053)
     }
-    rCy()
+    L$y()
     {
-        var t = this.oCy();
+        var t = this.b$y();
         return !!t && !t.IsAllSignRewardReceived()
     }
-    oCy()
+    b$y()
     {
         var t = this.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_Sign);
         if (t?.length)
             for (const e of t)
                 if (3 === ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig.GetActivitySignById(e.Id)?.Type && e.CheckIfInOpenTime()) return e
     }
-    irv(t, e)
+    usv(t, e)
     {
         for (const i of t)
             if (!i.IsLineType && void 0 !== i.Id && i.Activities?.some(t => t.LocalConfig?.FilterTabType === e)) return i.Id
@@ -220,8 +223,8 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         if (t?.length)
         {
-            var e = this.rCy() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
-            e = this.irv(t, e);
+            var e = this.L$y() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
+            e = this.usv(t, e);
             if (void 0 !== e) return e;
             for (const i of t)
                 if (!i.IsLineType) return i.Id
@@ -266,7 +269,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         return (t = t.filter(t => !t.IsHiddenByConfig())).forEach(t =>
         {
             t.UpdateImportantBubble()
-        }), t.sort(ActivityModel.SortFunc)
+        }), ActivityModel.SortActivityList(t), t
     }
     IsHasShowingRecommendRecActivity()
     {
@@ -295,7 +298,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         if (this.K4e.clear(); this.Q4e.clear(); this.h3e.forEach((t, e) =>
             {
                 var i = t.CheckIfInShowTime();
-                this.W4e.has(t.Id) && !i ? (this.K4e.add(t.Id); this.W4e.delete(t.Id)) : !this.W4e.has(t.Id) && i && (this.Q4e.add(t.Id); this.W4e.set(t.Id, t))
+                this.W4e.has(t.Id) && !i ? (t.UnRegisterEvents(); this.K4e.add(t.Id); this.W4e.delete(t.Id)) : !this.W4e.has(t.Id) && i && (this.Q4e.add(t.Id); this.W4e.set(t.Id, t))
             }), 0 < this.K4e.size && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityClose; this.K4e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityUpdate)), 0 < this.Q4e.size && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityOpen; this.Q4e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityUpdate)), Info_1.Info.IsPlayInEditor)
         {
             const e = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTypeStringMap();
@@ -324,6 +327,21 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         t = this.GetActivityById(t);
         return this.V4e.GetCacheData(t, e, i, r, n)
+    }
+    SaveActivityDataByKey(t, e, i)
+    {
+        t = this.GetActivityById(t);
+        this.V4e.SaveCacheDataByKey(t, e, i)
+    }
+    GetActivityCacheDataByKey(t, e, i)
+    {
+        t = this.GetActivityById(t);
+        return this.V4e.GetCacheDataByKey(t, e, i)
+    }
+    static SortActivityList(t)
+    {
+        for (const e of t) e.CacheSortSinkState();
+        t.sort(ActivityModel.SortFunc)
     }
     GetActivityRedDotState(t)
     {
@@ -354,12 +372,33 @@ class ActivityModel extends ModelBase_1.ModelBase
         1 === t.TimeType ? e.i_type = 3 : 1 === (i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(t.Id))?.FilterTabType ? e.i_type = 1 : 3 === i?.FilterTabType && (e.i_type = 2);
         0 === e.i_type && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 44, "[活动埋点] 活动类型未定义，埋点记录为0. 活动Id: " + t.Id), LogReportController_1.LogReportController.LogReport(e)
     }
-    SendActivityViewJumpClickLogData(t)
+    GetDefaultActivityViewJumpClickLogData(t)
     {
         var e = new LogReportDefine_1.ActivityViewJumpClickLogData;
-        e.i_activity_id = t.Id;
-        e.i_activity_type = t.Type;
-        e.i_unlock = t.IsUnLock() ? 1 : 0, LogReportController_1.LogReportController.LogReport(e)
+        t = (e.i_activity_id = t.Id; e.i_activity_type = t.Type; t.GetActivityOpenStatus());
+        switch (t)
+        {
+            case 0:
+                e.i_unlock = 1;
+                e.i_scene = 3;
+                break;
+            case 1:
+                e.i_unlock = 1;
+                e.i_scene = 2;
+                break;
+            case 2:
+                e.i_unlock = 3;
+                e.i_scene = 1;
+                break;
+            case 3:
+                e.i_unlock = 2;
+                e.i_scene = 3
+        }
+        return e
+    }
+    SendActivityViewJumpClickLogData(t)
+    {
+        t instanceof LogReportDefine_1.ActivityViewJumpClickLogData ? LogReportController_1.LogReportController.LogReport(t) : (t = this.GetDefaultActivityViewJumpClickLogData(t), LogReportController_1.LogReportController.LogReport(t))
     }
     SendActivityLockConditionLogData(t)
     {
@@ -422,9 +461,9 @@ class ActivityModel extends ModelBase_1.ModelBase
         let a = "";
         v = !0;
         _ = 0;
-        var h = t.LocalConfig;
-        c = h ? h.TimeIsDisplay : 0;
-        return h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === c ? (_ = 0; a = this.q5e) : 0 === c && (_ = s; a = this.WJp))) : (h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0; _ = r ? n : o; a = r ? this.O5e : this.N5e); 0 === n && 0 !== o && (v = !0; _ = o; a = this.N5e); 0 === n) && 0 === o) && (v = 1 === c; a = this.q5e), v && 0 < _ && (a = this.GetRemainTimeText(_, e ?? a) ?? ""), [v, a, _]
+        var c = t.LocalConfig;
+        h = c ? c.TimeIsDisplay : 0;
+        return c?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === h ? (_ = 0; a = this.q5e) : 0 === h && (_ = s; a = this.WJp))) : (c?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || c?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0; _ = r ? n : o; a = r ? this.O5e : this.N5e); 0 === n && 0 !== o && (v = !0; _ = o; a = this.N5e); 0 === n) && 0 === o) && (v = 1 === h; a = this.q5e), v && 0 < _ && (a = this.GetRemainTimeText(_, e ?? a) ?? ""), [v, a, _]
     }
     GetRemainTimeText(t, e)
     {
@@ -500,7 +539,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     }
 }(exports.ActivityModel = ActivityModel).SortFunc = (t, e) =>
 {
-    if (t.FinishSinkState !== e.FinishSinkState) return t.FinishSinkState ? 1 : -1;
+    if (t.SortSinkStateCached !== e.SortSinkStateCached) return t.SortSinkStateCached ? 1 : -1;
     if (t.IsShowImportantBubble !== e.IsShowImportantBubble) return t.IsShowImportantBubble ? -1 : 1;
     if (t.IsShowImportantBubble && e.IsShowImportantBubble)
     {

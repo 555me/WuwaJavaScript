@@ -28,6 +28,9 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.geo = void 0;
         this.xOi = void 0;
+        this.mvM = void 0;
+        this.h9v = !1;
+        this.lvM = !1;
         this._9_ = !1;
         this.wxm = !1;
         this.vto = !1;
@@ -37,22 +40,25 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         this.s10 = -1;
         this.a10 = !0;
         this.h10 = void 0;
-        this.ttv = 0;
+        this.krv = 0;
         this.CZi = () =>
         {
             this.l10() || this.$eo()
         };
-        this.Jeo = () =>
+        this.cvM = t =>
         {
-            this.Feo();
-            this._9_ = !1;
-            this.l10() || ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
+            this.l10() || (this.uvM(), t <= TimerSystem_1.MIN_TIME ? (this.lvM = !0; this.gvM()) : this.mvM = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+            {
+                this.mvM = void 0;
+                this.lvM = !0;
+                this.gvM()
+            }, t))
         };
         this.lqt = () =>
         {
             (this.ZCf || this.epf) && (this.Lxm(!1); this.Lxm(!0));
             this.h10?.RefreshActionBinding();
-            this.itv()
+            this.Grv()
         };
         this.Heo = () =>
         {
@@ -62,7 +68,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         };
         this.Mto = t =>
         {
-            this.vto || (this._9_ = !0; this.ito(); this.geo.UpdatePlotSubtitle(t))
+            this.vto || (this.Feo(); this.uvM(); this.h9v = !1; this.lvM = !1; this._9_ = !0; this.ito(); this.geo.UpdatePlotSubtitle(t))
         };
         this._10 = t =>
         {
@@ -78,6 +84,9 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
             this.geo.ClearPlotContent();
             this.ito();
             this.Feo();
+            this.uvM();
+            this.h9v = !1;
+            this.lvM = !1;
             this.c10();
             this.s10 = -1
         };
@@ -132,22 +141,24 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         t?.SetCanScroll(!1), t?.SetRayCastTargetForScrollView(!1);
         this.geo = new PlotTextLogic_1.PlotTextCommonLogic(this.GetItem(4); this.GetText(0); this.GetText(1); this.GetText(2); this.GetItem(3), t, this; this.GetLayoutBase(10); this.GetItem(11); this.GetSlider(12); this.UiViewSequence, void 0, void 0);
         this.geo.SetPlotContentAnimFinishCallback(this.CZi);
+        this.geo.SetPlotAudioEndCallback(this.cvM);
+        this.geo.SetPlotContentUpdateCallback(t => this.OnPlotContentUpdated(t));
         this.Tto();
         this.Ito();
         this.vto = !1
     }
     async OnBeforeStartAsync()
     {
-        this.l10() && await this.rtv()
+        this.l10() && await this.qrv()
     }
-    async rtv()
+    async qrv()
     {
         var t;
-        i = ++this.ttv;
-        e = await this.otv();
-        e && i === this.ttv && !this.IsDestroyOrDestroying && (t = new EntitySequenceView_1.EntitySequenceView, await (this.h10 = t).OpenAsync(e), UiManager_1.UiManager.GetViewByName("BattleView").AddChild(t), i !== this.ttv || this.IsDestroyOrDestroying) && (this.h10 === t && (this.h10 = void 0), t.CloseAsync())
+        i = ++this.krv;
+        e = await this.Orv();
+        e && i === this.krv && !this.IsDestroyOrDestroying && (t = new EntitySequenceView_1.EntitySequenceView, await (this.h10 = t).OpenAsync(e), UiManager_1.UiManager.GetViewByName("BattleView").AddChild(t), i !== this.krv || this.IsDestroyOrDestroying) && (this.h10 === t && (this.h10 = void 0), t.CloseAsync())
     }
-    async otv()
+    async Orv()
     {
         var t = UiManager_1.UiManager.GetViewByName("BattleView");
         if (t) return (t = await t.GetTopPanelEntitySequenceButtonRootAsync()) || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "实体剧情加速按钮挂载失败，BattleView顶部挂点不存在", ["IsInTouch", Info_1.Info.IsInTouch()], ["IsInGamepad", Info_1.Info.IsInGamepad()]), t;
@@ -156,12 +167,35 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     $eo()
     {
         var t;
-        this.l10() || (this.Feo(); t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelD * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(this.Jeo; this.geo.PlayDelayTime <= t ? t : this.geo.PlayDelayTime))
+        this.l10() || (this.Feo(); t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelD * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        {
+            this.xOi = void 0;
+            this.h9v = !0;
+            this.gvM()
+        }, Math.max(this.geo.PlayDelayTime ?? 0, t)))
+    }
+    gvM()
+    {
+        this.h9v && this.lvM && !this.l10() && this.Jeo()
+    }
+    Jeo()
+    {
+        this.Feo();
+        this.uvM();
+        this.h9v = !1;
+        this.lvM = !1;
+        this._9_ = !1;
+        this.l10() || ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
     }
     Feo()
     {
         TimerSystem_1.GameplayTimerSystem.Has(this.xOi) && TimerSystem_1.GameplayTimerSystem.Remove(this.xOi);
         this.xOi = void 0
+    }
+    uvM()
+    {
+        TimerSystem_1.GameplayTimerSystem.Has(this.mvM) && TimerSystem_1.GameplayTimerSystem.Remove(this.mvM);
+        this.mvM = void 0
     }
     async OnPlayingCloseSequenceAsync()
     {
@@ -175,10 +209,10 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle; this.Mto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible; this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle; this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HangPlotViewHud; this.Eto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotUiParam; this.Sto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions; this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle; this._10), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected; this.f10), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd; this.Ovo), ControllerHolder_1.ControllerHolder.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop; this.Hvo)
     }
-    async itv()
+    async Grv()
     {
         var t, i;
-        this.h10 && (t = ++this.ttv; i = await this.otv()) && t === this.ttv && this.h10 && this.h10.SetParentUiItem(i)
+        this.h10 && (t = ++this.krv; i = await this.Orv()) && t === this.krv && this.h10 && this.h10.SetParentUiItem(i)
     }
     ito()
     {
@@ -186,11 +220,16 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         this.geo.ClearOptions();
         this.Atm()
     }
+    OnPlotContentUpdated(t)
+    {}
     m10()
     {
         this._9_ = !1;
         this.geo.ClearPlotContent(!0);
         this.Feo();
+        this.uvM();
+        this.h9v = !1;
+        this.lvM = !1;
         this.s10 = -1
     }
     OnAfterPlayStartSequence()
@@ -212,8 +251,10 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     }
     OnBeforeDestroy()
     {
-        this.ttv++;
-        this.geo.Clear(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1);
+        this.krv++;
+        this.geo.Clear();
+        this.Feo();
+        this.uvM(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1);
         this.c10();
         this.a10 = !1;
         this.h10 && (this.h10.CloseAsync(); this.h10 = void 0)
@@ -257,11 +298,11 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     }
     Abn()
     {
-        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this.geo.PauseSubtitle(); this.xOi) && this.xOi.Pause()
+        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this.geo.PauseSubtitle(); this.xOi && this.xOi.Pause(); this.mvM?.Pause())
     }
     J2n()
     {
-        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this._9_ ? (this.geo.ResumeSubtitle(ModelManager_1.ModelManager.PlotModel.CurTalkItem); this.xOi && this.xOi.Resume()) : this.Mto(ModelManager_1.ModelManager.PlotModel.CurTalkItem))
+        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this._9_ ? (this.geo.ResumeSubtitle(ModelManager_1.ModelManager.PlotModel.CurTalkItem); this.xOi && this.xOi.Resume(), TimerSystem_1.GameplayTimerSystem.Has(this.mvM) && this.mvM.IsPause() && this.mvM.Resume()) : this.Mto(ModelManager_1.ModelManager.PlotModel.CurTalkItem))
     }
     Pxm()
     {

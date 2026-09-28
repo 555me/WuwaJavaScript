@@ -30,7 +30,7 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
         this.BarLayout = void 0;
         this.InputLayout = void 0;
         this.BarAnimCount = -1;
-        this.uiv = 0;
+        this.Xov = 0;
         this.XL1 = () =>
         {
             var e = this.Proxy.GetHelpTipsInfo();
@@ -39,7 +39,7 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
         this.vXu = () =>
         {
             var e = Time_1.Time.Now;
-            e - this.uiv < RESET_COOLDOWN || (this.uiv = e; this.Proxy.Reset())
+            e - this.Xov < RESET_COOLDOWN || (this.Xov = e; this.Proxy.Reset())
         };
         this.$cp = (e, i) =>
         {

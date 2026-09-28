@@ -4,25 +4,25 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.LevelEventClientSetPlayerPos = void 0;
-const UE = require("ue");
-Log_1 = require("../../../Core/Common/Log");
+const Log_1 = require("../../../Core/Common/Log");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
-TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 Quat_1 = require("../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../Core/Utils/Math/Rotator");
+Transform_1 = require("../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 IAction_1 = require("../../../UniverseEditor/Interface/IAction");
+EffectSystem_1 = require("../../Effect/EffectSystem");
 Global_1 = require("../../Global");
 GlobalData_1 = require("../../GlobalData");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
+TeleportTransitionHelper_1 = require("../../Module/Teleport/TeleportTransitionHelper");
 GravityUtils_1 = require("../../Utils/GravityUtils");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 LevelGeneralContextDefine_1 = require("../LevelGeneralContextDefine");
 LevelGeneralNetworks_1 = require("../LevelGeneralNetworks");
-MOTION_BLUR_DELAY_PROCESS_TIME = 100;
 class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase
 {
     constructor()
@@ -30,68 +30,105 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase
         super(...arguments);
         this.OPt = void 0;
         this.hpl = !1;
-        this.yJi = 0;
-        this._pl = e =>
+        this.tdM = void 0;
+        this._pl = r =>
         {
-            var t, r, o, i, l, a, s;
-            this.OPt && Global_1.Global.BaseCharacter?.IsValid() && (a = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.OPt.TelePortConfig.SourcePosEntityId); r = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.OPt.TelePortConfig.TargetPosEntityId), a) && r && (o = Global_1.Global.BaseCharacter.CharacterActorComponent, (l = Rotator_1.Rotator.Create()).Set(a.Transform?.Rot?.Y ?? 0, a.Transform?.Rot?.Z ?? 0, a.Transform?.Rot?.X ?? 0), (i = Vector_1.Vector.Create()).FromConfigVector(a.Transform?.Pos ?? Vector_1.Vector.ZeroVector), (a = Rotator_1.Rotator.Create()).Set(r.Transform?.Rot?.Y ?? 0, r.Transform?.Rot?.Z ?? 0, r.Transform?.Rot?.X ?? 0), (t = Vector_1.Vector.Create()).FromConfigVector(r.Transform?.Pos ?? Vector_1.Vector.ZeroVector); r = GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(r), l.Quaternion().Inverse(MathUtils_1.MathUtils.CommonTempQuat); l = Quat_1.Quat.Create(), MathUtils_1.MathUtils.CommonTempQuat.Multiply(o.ActorQuatProxy, l); s = Vector_1.Vector.Create(), o.ActorLocationProxy.Subtraction(i, s), MathUtils_1.MathUtils.CommonTempQuat.RotateVector(s, s); o = Quat_1.Quat.Create(), a.Quaternion().Multiply(l, o); i = Vector_1.Vector.Create(), a.Quaternion().RotateVector(s, i), i.AdditionEqual(t); l = r.Multiply(-1, Vector_1.Vector.Create()); o.GetForwardVector(MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.LookRotationUpFirst(MathUtils_1.MathUtils.CommonTempVector, l, o), (a = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(75)) && (a.CollectSampleAndSend(!0); s = a.GetEnableMovementSync(); this.hpl = s) && a.SetEnableMovementSync(!1); this.upl(i, o.Rotator(), e)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 51, "开始客户端传送", ["开始位置", Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorLocationProxy], ["目标位置", i], ["开始旋转", Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorRotationProxy], ["目标旋转", o.Rotator()], ["原因", "ClientSetPlayerPos"]), (ControllerHolder_1.ControllerHolder.TeleportController.QueryCanTeleportNoLoading(i.ToUeVector()) ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
-            {
-                ClientReason: "LevelEventClientSetPlayerPos",
-                TargetPosition: i.ToUeVector(),
-                TargetRotation: o.Rotator(),
-                TargetGravityDirect: r,
-                TeleportMode: 1,
-                KeepCameraRelativeRotation: !0
-            }) : ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
-            {
-                ClientReason: "LevelEventClientSetPlayerPos",
-                TargetPosition: i.ToUeVector(),
-                TargetRotation: o.Rotator(),
-                TargetGravityDirect: r,
-                TeleportMode: 0,
-                ServerReason: Protocol_1.Aki.Protocol.v4s.Xvs,
-                NeedRequestToServer: !1
-            })).finally(this.cpl)) : this.cpl(!1)
+            if (this.OPt)
+                if (Global_1.Global.BaseCharacter?.IsValid())
+                {
+                    let e = void 0;
+                    t = void 0;
+                    var o = Vector_1.Vector.Create();
+                    i = Quat_1.Quat.Create();
+                    l = Vector_1.Vector.Create();
+                    a = this.OPt.TelePortConfig;
+                    if (a.Type === IAction_1.EClientTeleportType.RelativeEntityPos)
+                    {
+                        if (!this.T1M(a, o, i, l)) return void this.cpl(!1)
+                    }
+                    else
+                    {
+                        if (a.Type !== IAction_1.EClientTeleportType.ToStreamingTargetPoint) return void this.cpl(!1);
+                        var n = this.w1M(r);
+                        if (void 0 === n || !this.R1M(a, n, o, i, l)) return void this.cpl(!1);
+                        e = a.StreamingSuccessEffect.SceneEffectDaPath;
+                        t = a.StreamingTimeoutEffect
+                    }
+                    var n = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(75);
+                    n && (n.CollectSampleAndSend(!0); a = n.GetEnableMovementSync(); this.hpl = a) && n.SetEnableMovementSync(!1);
+                    this.upl(o, i.Rotator(), r) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 51, "开始客户端传送", ["开始位置", Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorLocationProxy], ["目标位置", o], ["开始旋转", Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorRotationProxy], ["目标旋转", i.Rotator()], ["原因", "ClientSetPlayerPos"]), ControllerHolder_1.ControllerHolder.TeleportController.QueryCanTeleportNoLoading(o.ToUeVector()) ? (ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
+                    {
+                        ClientReason: "LevelEventClientSetPlayerPos",
+                        TargetPosition: o.ToUeVector(),
+                        TargetRotation: i.Rotator(),
+                        TargetGravityDirect: l,
+                        TeleportMode: 1,
+                        KeepCameraRelativeRotation: !0
+                    }).finally(this.cpl), e && (a = Transform_1.Transform.Create(i, o, Vector_1.Vector.OneVectorProxy), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, a.ToUeTransform(), e, "[LevelEventClientSetPlayerPos.TeleportEnd]"))) : (n = t ? TeleportTransitionHelper_1.TeleportTransitionHelper.ParseTeleportTransitionOptionToPb(t) : void 0, ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
+                    {
+                        ClientReason: "LevelEventClientSetPlayerPos",
+                        TargetPosition: o.ToUeVector(),
+                        TargetRotation: i.Rotator(),
+                        TargetGravityDirect: l,
+                        TeleportMode: 0,
+                        ServerReason: Protocol_1.Aki.Protocol.v4s.Xvs,
+                        Option: n,
+                        NeedRequestToServer: !1
+                    }).finally(this.cpl))) : this.cpl(!1)
+                }
+            else this.cpl(!1);
+            else this.cpl(!1)
         };
         this.cpl = (e = !0) =>
         {
-            this._3C(e), Global_1.Global.BaseCharacter?.IsValid() && this.hpl && ((Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(75))?.SetEnableMovementSync(!0); this.hpl = !1)
+            Global_1.Global.BaseCharacter?.IsValid() && this.hpl && ((Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(75))?.SetEnableMovementSync(!0); this.hpl = !1);
+            this.FinishExecute(e)
+        };
+        this.idM = e =>
+        {
+            e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "客户端传送请求失败")
         }
     }
     ExecuteNew(e, t)
     {
         this.OPt = e;
-        this.OPt && this.OPt.TelePortConfig.Type === IAction_1.EClientTeleportType.RelativeEntityPos && t instanceof LevelGeneralContextDefine_1.TriggerContext && Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "当前正处于传送过程中，无法进行客户端先行传送", ["TriggerId", t.TriggerEntityId], ["ActionId";
-this.ActionIndex]); this.FinishExecute(!1)) : (this.u3C(), TimerSystem_1.GameplayTimerSystem.Delay(() =>
-        {
-            this._pl(t)
-        }, MOTION_BLUR_DELAY_PROCESS_TIME)) : this.FinishExecute(!1)
+        this.OPt && this.rdM(t) && Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (e = this.w1M(t), Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "当前正处于传送过程中，无法进行客户端先行传送", ["EntityId", e], ["ActionId";
+this.ActionIndex]); this.FinishExecute(!1)) : this._pl(t) : this.FinishExecute(!1)
     }
-    upl(t, r, e)
+    T1M(e, t, r, o)
     {
-        if (!e.TriggerEntityId) return !1;
-        var o = EntitySystem_1.EntitySystem.Get(e.TriggerEntityId);
-        if (!o) return !1;
-        o = o.GetComponent(0);
-        const i = o.GetPbDataId();
-        o = o.GetCreatureDataId();
-        return LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByClientTrigger(o, i, t, r; this.ActionIndex; 1 === e.TriggerType; e =>
-        {
-            e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "客户端传送请求失败", ["TriggerId", i], ["ActionId";
-this.ActionIndex], ["Location", t], ["Rotation", r])
-        }), !0
+        var i, l, a, n;
+        s = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.SourcePosEntityId);
+        e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.TargetPosEntityId);
+        return !(!s || !e || (n = Global_1.Global.BaseCharacter.CharacterActorComponent, (a = Rotator_1.Rotator.Create()).Set(s.Transform?.Rot?.Y ?? 0, s.Transform?.Rot?.Z ?? 0, s.Transform?.Rot?.X ?? 0), (i = Vector_1.Vector.Create()).FromConfigVector(s.Transform?.Pos ?? Vector_1.Vector.ZeroVector), (s = Rotator_1.Rotator.Create()).Set(e.Transform?.Rot?.Y ?? 0, e.Transform?.Rot?.Z ?? 0, e.Transform?.Rot?.X ?? 0), (l = Vector_1.Vector.Create()).FromConfigVector(e.Transform?.Pos ?? Vector_1.Vector.ZeroVector), o.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(e)), a.Quaternion().Inverse(MathUtils_1.MathUtils.CommonTempQuat); e = Quat_1.Quat.Create(), MathUtils_1.MathUtils.CommonTempQuat.Multiply(n.ActorQuatProxy, e); a = Vector_1.Vector.Create(), n.ActorLocationProxy.Subtraction(i, a), MathUtils_1.MathUtils.CommonTempQuat.RotateVector(a, a), s.Quaternion().Multiply(e, r), s.Quaternion().RotateVector(a, t), t.AdditionEqual(l); n = o.Multiply(-1, Vector_1.Vector.Create()); r.GetForwardVector(MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.LookRotationUpFirst(MathUtils_1.MathUtils.CommonTempVector, n, r), 0))
     }
-    u3C()
+    R1M(e, t, r, o, i)
     {
-        this.yJi = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.MotionBlur.Amount"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.InvalidSeveralFrameOcculusion 30"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0")
+        var l, a;
+        t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)?.Entity?.GetComponent(392);
+        return !!t && !(!(l = (a = t.GetConnectedTarget())?.Entity?.GetComponent(1)) || !(l = l.Owner)?.IsValid() || !(a = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(a.PbDataId)) || (i.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(a)), r.FromUeVector(l.D_K2_GetActorLocation()), o.FromUeQuat(l.K2_GetActorQuaternion()), e.LocationOffset && ((i = Vector_1.Vector.Create()).FromConfigVector(e.LocationOffset), o.RotateVector(i, i), r.AdditionEqual(i)), e.RotationOffset && ((a = Rotator_1.Rotator.Create()).Set(e.RotationOffset.Y ?? 0, e.RotationOffset.Z ?? 0, e.RotationOffset.X ?? 0), o.Multiply(a.Quaternion(), o)); this.tdM = t.GetActiveConditionIndex(), 0))
     }
-    _3C(e)
+    upl(e, t, r)
     {
-        !this.yJi || UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.MotionBlur.Amount") ? this.FinishExecute(e) : TimerSystem_1.GameplayTimerSystem.Delay(() =>
-        {
-            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount " + this.yJi);
-            this.FinishExecute(e)
-        }, MOTION_BLUR_DELAY_PROCESS_TIME)
+        return r instanceof LevelGeneralContextDefine_1.TriggerContext ? this.L1M(e, t, r) : r instanceof LevelGeneralContextDefine_1.EntityContext && r.SubType === Protocol_1.Aki.Protocol.TOs.Proto_LongPressInteract && this.odM(e, t, r)
+    }
+    L1M(e, t, r)
+    {
+        var o, i;
+        return !!r.TriggerEntityId && !!(i = EntitySystem_1.EntitySystem.Get(r.TriggerEntityId)) && (o = (i = i.GetComponent(0)).GetPbDataId(); i = i.GetCreatureDataId(), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByClientTrigger(i, o, e, t; this.ActionIndex; 1 === r.TriggerType; this.tdM; this.idM), !0)
+    }
+    odM(e, t, r)
+    {
+        var o, i;
+        return void 0 !== r.EntityId && !!(i = EntitySystem_1.EntitySystem.Get(r.EntityId)) && !(void 0 === (r = r.GetSubParam(0)) || r < 0 || (o = (i = i.GetComponent(0)).GetPbDataId(); i = i.GetCreatureDataId(), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByLongPressInteract(i, o, e, t; this.ActionIndex, r; this.tdM; this.idM), 0))
+    }
+    rdM(e)
+    {
+        return e instanceof LevelGeneralContextDefine_1.TriggerContext || e instanceof LevelGeneralContextDefine_1.EntityContext && e.SubType === Protocol_1.Aki.Protocol.TOs.Proto_LongPressInteract
+    }
+    w1M(e)
+    {
+        return e instanceof LevelGeneralContextDefine_1.TriggerContext ? e.TriggerEntityId : e instanceof LevelGeneralContextDefine_1.EntityContext ? e.EntityId : void 0
     }
 }
 exports.LevelEventClientSetPlayerPos = LevelEventClientSetPlayerPos;

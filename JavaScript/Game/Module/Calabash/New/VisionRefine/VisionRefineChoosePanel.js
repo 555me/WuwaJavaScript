@@ -13,10 +13,14 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 UiViewSequence_1 = require("../../../../Ui/Base/UiViewSequence");
 PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem");
+UiManager_1 = require("../../../../Ui/UiManager");
 FilterEntrance_1 = require("../../../Common/FilterSort/Filter/View/FilterEntrance");
 SortEntrance_1 = require("../../../Common/FilterSort/Sort/View/SortEntrance");
 ItemTipsComponent_1 = require("../../../Common/ItemTips/ItemTipsComponent");
+ItemTipsDefine_1 = require("../../../Common/ItemTips/ItemTipsDefine");
 ItemTipsUtilTool_1 = require("../../../Common/ItemTips/ItemTipsUtilTool");
+PhantomStackUtil_1 = require("../../../Inventory/PhantomStackUtil");
+PhantomStackCountPopupView_1 = require("../../../Inventory/Views/PhantomStackCountPopupView");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
@@ -31,8 +35,10 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
         this.w1c = [];
         this.sRg = [];
         this.aRg = void 0;
+        this.TuM = 0;
         this.UiViewSequence = void 0;
         this.Vvt = void 0;
+        this.vXS = 0;
         this.A1c = void 0;
         this.vpt = void 0;
         this.Mpt = void 0;
@@ -49,10 +55,17 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
         this.sGe = () =>
         {
             var i = new VisionRefineMediumItemGrid_1.VisionRefineMediumItemGrid;
-            return i.BindOnExtendToggleStateChanged(this.x1c), i.BindOnCanExecuteChange(this.X8a), i.BindReduceButtonCallback(this._Ag);
+            return i.SetUseFixedAsync(!0), i.BindOnExtendToggleStateChanged(this.x1c), i.BindOnExtendToggleClicked(this.yXS), i.BindOnCanExecuteChange(this.X8a), i.BindReduceButtonCallback(this._Ag);
             i.CheckSelectByView = this.vRu;
+            i.CheckFocusByView = this.wuM;
             i.CheckWarningByView = this.cRg;
-            i.GetRefineType = () => this.CurrentRefineType, i
+            i.GetRefineType = () => this.CurrentRefineType;
+            i.GetSelectedCountByView = this.SXS, i
+        };
+        this.yXS = i =>
+        {
+            var t;
+            0 === this.CurrentRefineType && (i = i.Data) && (t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.GetUniqueId())) && t.GetVisionIfCanRefine(this.CurrentRefineType) && (this.RuM(i), i.IsStack()) && this.MXS(i)
         };
         this.dRg = () => new VisionRefineTabCostItem_1.VisionRefineTabCostItem;
         this.mRg = i =>
@@ -96,7 +109,7 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
         };
         this.X8a = (i, t, e) =>
         {
-            const s = i.GetUniqueId();
+            var s = i.GetUniqueId();
             if (!ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(s).GetVisionIfCanRefine(this.CurrentRefineType))
             {
                 switch (this.CurrentRefineType)
@@ -111,8 +124,9 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
             }
             if (0 === this.CurrentRefineType && void 0 !== this.CurrentSelectedList)
             {
-                if (this.CurrentSelectedList.some(i => i.GetUniqueId() === s)) return !1;
-                if (10 <= this.CurrentSelectedList.length) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_CHOOSE_LIST_IS_FULL_TIP_TEXT_ID);
+                if (i.IsStack()) return !1;
+                if (this.GetSelectedEntry(s)) return !1;
+                if (this.GetSelectedUnitCount() >= CalabashDefine_1.VISION_REFINE_MAIN_SLOT_MAX_NUM) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_CHOOSE_LIST_IS_FULL_TIP_TEXT_ID);
                 this.ShowTipsComponent(i), !1
             }
             return !0
@@ -120,26 +134,20 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
         this._Ag = i =>
         {
             i = i.Data;
-            this.RefreshSelectionByItemData(i);
-            this.ShowTipsComponent(void 0)
+            i && (i.IsStack() ? (this.RuM(i); this.EXS(i.GetUniqueId(), 0)) : this.RefreshSelectionByItemData(i); this.ShowTipsComponent(void 0))
         };
         this.FNt = i =>
         {
             this.w1c = i;
             this.A1c.RefreshByData(this.w1c);
             this.GetItem(6).SetUIActive(i?.length <= 0);
+            this.TuM = 0;
             this.ShowTipsComponent(void 0)
         };
+        this.wuM = i => !!i && (0 === this.CurrentRefineType ? 0 < this.TuM && i.GetUniqueId() === this.TuM : this.vRu(i));
         this.vRu = i =>
         {
-            if (0 === this.CurrentRefineType)
-            {
-                if (void 0 !== this.CurrentSelectedList)
-                    for (const t of this.CurrentSelectedList)
-                        if (t.GetUniqueId() === i?.GetUniqueId()) return !0;
-                return !1
-            }
-            return !(!i || !this.ys_) && i.GetUniqueId() === this.ys_.GetUniqueId()
+            return 0 === this.CurrentRefineType ? !(!i || void 0 === this.CurrentSelectedList) && void 0 !== this.GetSelectedEntry(i.GetUniqueId()) : !(!i || !this.ys_) && i.GetUniqueId() === this.ys_.GetUniqueId()
         };
         this.cRg = i =>
         {
@@ -147,6 +155,7 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
             i = i?.GetUniqueId();
             return void 0 !== i && void 0 !== this.OnGetMainPropItemIdCallback && void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i)) && void 0 !== (t = this.OnGetMainPropItemIdCallback()) && t === i.GetPhantomFirstMainProp().Yws
         };
+        this.SXS = i => i && 0 === this.CurrentRefineType ? this.GetSelectedEntry(i.GetUniqueId())?.SelectedCount ?? 0 : 0;
         this.ph1 = (i, t) =>
         {
             t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(t);
@@ -233,9 +242,9 @@ this.OnClickClose]]
             if (void 0 !== t)
                 for (let i = t.length - 1; 0 <= i; i--)
                 {
-                    var e = t[i];
+                    var e = t[i].IncId;
                     t.splice(i, 1);
-                    this.SRu(e)
+                    this.SRu(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e))
                 }
         }
     }
@@ -246,8 +255,10 @@ this.OnClickClose]]
         for ([, t] of this.hRg)
             for (let i = t.length - 1; 0 <= i; i--)
             {
-                var e = t[i].GetUniqueId();
-                ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e) || t.splice(i, 1)
+                var e = t[i];
+                s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e.IncId);
+                h = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.IncId);
+                s && h ? e.SelectedCount > h.GetStackCount() && (e.SelectedCount = h.GetStackCount()) : t.splice(i, 1)
             }
     }
     GetSelection()
@@ -274,7 +285,7 @@ this.OnClickClose]]
         }
         t = this.hRg.get(this.uRg);
         void 0 === t || 0 !== t.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "已经选中dummy", ["CostType";
-this.uRg], ["List", t]) : t.push(i)
+this.uRg], ["List", t]) : t.push(this.IXS(i, 1))
     }
     RefreshList(i)
     {
@@ -290,7 +301,12 @@ this.uRg], ["List", t]) : t.push(i)
     }
     ShowTipsComponent(i)
     {
-        i && 1 !== this.CurrentRefineType ? (i = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(i.GetConfigId(); i.GetUniqueId()); this.Vvt.Refresh(i); this.GetItem(2).SetUIActive(!0); this.GetButton(1).RootUIComp.SetUIActive(!0)) : (this.GetItem(2).SetUIActive(!1); this.GetButton(1).RootUIComp.SetUIActive(!1))
+        var t;
+        i && 1 !== this.CurrentRefineType ? ((t = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(i.GetConfigId(); i.GetUniqueId())) instanceof ItemTipsDefine_1.TipsVisionData && (t.SelectedCount = this.GetSelectedEntry(i.GetUniqueId())?.SelectedCount ?? 0); this.Vvt.Refresh(t); this.vXS = i.GetUniqueId(); this.GetItem(2).SetUIActive(!0); this.GetButton(1).RootUIComp.SetUIActive(!0)) : (this.vXS = 0; this.GetItem(2).SetUIActive(!1); this.GetButton(1).RootUIComp.SetUIActive(!1))
+    }
+    TXS(i)
+    {
+        this.vXS === i && this.ShowTipsComponent(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i))
     }
     RefreshCurrency(i)
     {
@@ -299,20 +315,12 @@ this.uRg], ["List", t]) : t.push(i)
     RefreshSelectionByItemData(i)
     {
         var t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.GetUniqueId());
-        if (t && t.GetVisionIfCanRefine(this.CurrentRefineType))
-            if (0 === this.CurrentRefineType)
-            {
-                if (void 0 !== this.CurrentSelectedList)
-                {
-                    for (var [e, s] of this.CurrentSelectedList.entries())
-                        if (i.GetUniqueId() === s.GetUniqueId()) return this.CurrentSelectedList.splice(e, 1);
-                    this.SRu(i);
-                    this.ShowTipsComponent(i), void(void 0 !== this.OnChangeMultiCallback && void 0 !== this.CurrentCostType && this.OnChangeMultiCallback(this.hRg.get(this.CurrentCostType)));
-                    this.gRg(i);
-                    this.ShowTipsComponent(i), void 0 !== this.OnChangeMultiCallback && void 0 !== this.CurrentCostType && this.OnChangeMultiCallback(this.hRg.get(this.CurrentCostType))
-                }
-            }
-        else this.ys_ === i ? this.ClearSelection() : (this.yRu(i); this.ShowTipsComponent(i); this.OnChangeCallBack && this.OnChangeCallBack(this.ys_))
+        t && t.GetVisionIfCanRefine(this.CurrentRefineType) && (this.RuM(i); 0 === this.CurrentRefineType ? void 0 !== this.CurrentSelectedList && ((t = this.GetSelectedEntry(i.GetUniqueId())) ? (this.CurrentSelectedList.splice(this.CurrentSelectedList.indexOf(t), 1); this.SRu(i)) : this.gRg(i); this.ShowTipsComponent(i); this.RXS()) : this.ys_ === i ? this.ClearSelection() : (this.yRu(i); this.ShowTipsComponent(i); this.OnChangeCallBack && this.OnChangeCallBack(this.ys_)))
+    }
+    RuM(i)
+    {
+        var t, e;
+        0 === this.CurrentRefineType && (t = i?.GetUniqueId() ?? 0; this.TuM !== t) && (e = this.TuM; this.TuM = t, 0 < e && this.SRu(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e)); this.SRu(i))
     }
     yRu(i)
     {
@@ -324,7 +332,85 @@ this.uRg], ["List", t]) : t.push(i)
     }
     gRg(i)
     {
-        void 0 === this.CurrentSelectedList || 10 <= this.CurrentSelectedList.length || (this.CurrentSelectedList.push(i); this.SRu(i))
+        void 0 === this.CurrentSelectedList || this.GetSelectedUnitCount() >= CalabashDefine_1.VISION_REFINE_MAIN_SLOT_MAX_NUM || (this.CurrentSelectedList.push(this.IXS(i, 1)); this.SRu(i))
+    }
+    MXS(i)
+    {
+        if (!UiManager_1.UiManager.IsViewOpen("PhantomStackCountPopupView"))
+        {
+            const s = i.GetUniqueId();
+            var t = this.GetSelectedEntry(s)?.SelectedCount ?? 0;
+            e = CalabashDefine_1.VISION_REFINE_MAIN_SLOT_MAX_NUM - (this.GetSelectedUnitCount() - t);
+            e = Math.min(i.GetStackCount(), e);
+            e <= 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(CalabashDefine_1.VISION_REFINE_CHOOSE_LIST_IS_FULL_TIP_TEXT_ID) : (this.ShowTipsComponent(i), (i = new PhantomStackCountPopupView_1.PhantomStackCountPopupData).IncId = s; i.MaxCount = e; i.MinCount = 0; i.InitCount = 0 < t ? t : 1; i.OnConfirm = i =>
+            {
+                this.EXS(s, i)
+            }, UiManager_1.UiManager.OpenView("PhantomStackCountPopupView", i))
+        }
+        return !0
+    }
+    EXS(i, t)
+    {
+        var e = this.CurrentSelectedList;
+        if (e)
+        {
+            var s = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i);
+            h = this.GetSelectedEntry(i);
+            if (t <= 0) h && e.splice(e.indexOf(h), 1);
+            else if (h) h.SelectedCount = t;
+            else
+            {
+                if (!s) return;
+                e.push(this.IXS(s, t))
+            }
+            s && this.SRu(s);
+            this.RXS();
+            this.TXS(i)
+        }
+    }
+    ReduceSelectionByIncId(i)
+    {
+        var t;
+        e = this.CurrentSelectedList;
+        e && (t = this.GetSelectedEntry(i)) && (1 < t.SelectedCount ? t.SelectedCount-- : e.splice(e.indexOf(t), 1), (e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i)) && this.SRu(e); this.RXS(); this.TXS(i))
+    }
+    IXS(i, t)
+    {
+        return {
+            ItemId: i.GetConfigId(),
+            IncId: i.GetUniqueId(),
+            Count: i.GetStackCount(),
+            SelectedCount: t
+        }
+    }
+    GetSelectedEntry(t)
+    {
+        return this.CurrentSelectedList?.find(i => i.IncId === t)
+    }
+    GetSelectedUnitCount()
+    {
+        return PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.CurrentSelectedList)
+    }
+    RXS()
+    {
+        this.OnChangeMultiCallback && void 0 !== this.CurrentCostType && this.OnChangeMultiCallback(this.hRg.get(this.CurrentCostType))
+    }
+    RedirectSelectionOnStackMerge(t, e)
+    {
+        var i = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e);
+        if (i)
+        {
+            this.aRg?.GetUniqueId() === t && (this.aRg = i);
+            this.TuM === t && (this.TuM = e);
+            var s = i.GetStackCount();
+            for (const o of this.hRg.values())
+                for (let i = o.length - 1; 0 <= i; i--)
+                {
+                    var h;
+                    r = o[i];
+                    r.IncId === t && ((h = o.find(i => i.IncId === e)) ? (h.SelectedCount = Math.min(s, h.SelectedCount + r.SelectedCount); h.Count = s, o.splice(i, 1)) : (r.IncId = e; r.Count = s))
+                }
+        }
     }
     SRu(t)
     {

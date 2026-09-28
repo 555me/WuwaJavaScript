@@ -11,7 +11,7 @@ class OpenSystemDollShowcaseDelivery extends OpenSystemBase_1.OpenSystemBase
 {
     async ExecuteOpenView(e, r)
     {
-        return !!(e && e.DollGrabShowcaseEntityId && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.DollGrabShowcaseEntityId)) && e.Entity && (e = e.Entity.GetComponent(376)) && void 0 !== await ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.StartDollGrabDeliveryView(e))
+        return !!(e && e.DollGrabShowcaseEntityId && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.DollGrabShowcaseEntityId)) && e.Entity && (e = e.Entity.GetComponent(380)) && void 0 !== await ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.StartDollGrabDeliveryView(e))
     }
     GetViewName(e, r)
     {

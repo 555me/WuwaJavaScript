@@ -51,18 +51,18 @@ let SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent_1 = 
         this.Ljp = void 0;
         this.wjp = [];
         this.bjp = new Map;
-        this.Blv = new Map;
+        this.Zcv = new Map;
         this.OKp = [];
-        this.elv = !1;
+        this.mcv = !1;
         this.mQo = !1;
-        this.tlv = !1;
-        this.Bwv = void 0;
+        this.gcv = !1;
+        this.Ykv = void 0;
         this.wAm = () =>
         {
             var e = this.Hte.GetReferenceActor(DollGrabDefine_1.ELEMENT_CONTAINER_REF_KEY);
-            e && this.cBv(e);
+            e && this.s6v(e);
             this.EIe.DollGrabShowcaseInfo?.V3p && this.OnNotifyDollDeliveryInfos(this.EIe.DollGrabShowcaseInfo.V3p, !1);
-            this.tlv = !1
+            this.gcv = !1
         }
     }
     get BelongType()
@@ -91,7 +91,7 @@ let SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent_1 = 
     }
     OnInitData(e)
     {
-        this.tlv = !0;
+        this.gcv = !0;
         this.EIe = this.Entity.GetComponent(0);
         const t = e.GetParam(SceneItemDollGrabShowcaseComponent_1)[0];
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 组件配置缺失", ["PbDataId";
@@ -109,7 +109,7 @@ this.EIe?.GetPbDataId()]), !1;
                     if (i.ShowcaseBelongType === this.Lo.BelongType)
                     {
                         var r = new DollGrabDefine_1.DollItemInfo;
-                        i = (r.MainItemId = o; r.DollIdleAnimPath = i.DollShowcaseIdleMontage, r.BindingItemIdSet.add(i.BindingItemId); this.bjp.set(o; this.wjp.length); this.Blv.set(t.Id; this.wjp.length); this.Lo.CameraConfig?.DollCamera.ComboCameras.find(e => e.ComboId === t.Id));
+                        i = (r.MainItemId = o; r.DollIdleAnimPath = i.DollShowcaseIdleMontage, r.BindingItemIdSet.add(i.BindingItemId); this.bjp.set(o; this.wjp.length); this.Zcv.set(t.Id; this.wjp.length); this.Lo.CameraConfig?.DollCamera.ComboCameras.find(e => e.ComboId === t.Id));
                         i && (r.ViewCameraInfo = {
                             Location: Vector_1.Vector.Create(i.PosAndRot.X ?? 0, i.PosAndRot.Y ?? 0, i.PosAndRot.Z ?? 0),
                             Rotation: Rotator_1.Rotator.Create(i.PosAndRot.Pitch ?? 0, i.PosAndRot.A ?? 0, i.PosAndRot.Roll ?? 0),
@@ -129,7 +129,7 @@ this.EIe?.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(219), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 组件缺失", ["PbDataId";
+        return this.Hte = this.Entity.GetComponent(222), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 组件缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
@@ -142,15 +142,15 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnDisable(e)
     {
-        this.Glv()
+        this.tdv()
     }
     OnEnd()
     {
         return ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.UnregisterShowcase(this), !0
     }
-    cBv(e)
+    s6v(e)
     {
-        this.Glv();
+        this.tdv();
         this.Ljp = e;
         var e = (0, puerts_1.$ref)(void 0);
         t = (this.Ljp.GetAttachedActors(e, !0), (0, puerts_1.$unref)(e));
@@ -159,10 +159,10 @@ this.EIe?.GetPbDataId()]), !1)
         {
             var o;
             i = t.Get(e);
-            i.IsA(UE.BP_DollShowCaseActor_C.StaticClass()) && void 0 !== (o = this.Blv.get((i = i).DollElementId)) && ((o = this.wjp[o]) ? (o.DollShowCaseActor = i, o.DollShowCaseActor.SetActorHiddenInGame(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 展示柜中存在没有配置的娃娃", ["ElementId", i.DollElementId]))
+            i.IsA(UE.BP_DollShowCaseActor_C.StaticClass()) && void 0 !== (o = this.Zcv.get((i = i).DollElementId)) && ((o = this.wjp[o]) ? (o.DollShowCaseActor = i, o.DollShowCaseActor.SetActorHiddenInGame(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[DollGrabShowcase] 展示柜中存在没有配置的娃娃", ["ElementId", i.DollElementId]))
         }
     }
-    async Olv(e, t, o, i)
+    async rdv(e, t, o, i)
     {
         var r = DollGrabItemsCsvById_1.configDollGrabItemsCsvById.GetConfig(o);
         if (r)
@@ -177,7 +177,7 @@ this.EIe?.GetPbDataId()]), !1)
             l && (s = e.GetOwner()?.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !0, MathUtils_1.MathUtils.DefaultTransform, !1)) && (s.SetSkeletalMesh(l, !0); l = FNameUtil_1.FNameUtil.GetDynamicFName(r.PartSocketName), s.K2_AttachToComponent(e, l, 2, 2, 2, !1), t && t.DollShowCaseActor && i < t?.DollShowCaseActor?.PartDollScaleList.Num() && (r = t.DollShowCaseActor.PartDollScaleList.Get(i)) && s.SetRelativeScale3D(r), t?.DollShowCaseActor?.SkeletalMeshMap.Add(o, s))
         }
     }
-    async Flv(t)
+    async odv(t)
     {
         if (t.DollShowCaseActor)
         {
@@ -198,14 +198,14 @@ this.EIe?.GetPbDataId()]), !1)
                         i.SetSkeletalMesh(o, !0), t?.DollShowCaseActor?.SkeletalMeshMap.Add(t.MainItemId, i);
                         var r = [];
                         let e = 0;
-                        for (const l of t.PartDollIdList) DollGrabItemsCsvById_1.configDollGrabItemsCsvById.GetConfig(l) && (r.push(this.Olv(i, t, l, e)), e++);
+                        for (const l of t.PartDollIdList) DollGrabItemsCsvById_1.configDollGrabItemsCsvById.GetConfig(l) && (r.push(this.rdv(i, t, l, e)), e++);
                         await Promise.all(r)
                     }
                 }
             }
         }
     }
-    hdv(e, t, o)
+    opv(e, t, o)
     {
         var i = [];
         r = o.GetNumMaterials();
@@ -217,30 +217,30 @@ this.EIe?.GetPbDataId()]), !1)
         }
         e.OriginalMaterialMap.set(t, i)
     }
-    ldv()
+    npv()
     {
         for (const o of this.wjp)
         {
             var e = o?.DollShowCaseActor?.SkeletalMeshMap.Get(o.MainItemId);
-            e && this.hdv(o, o.MainItemId, e);
+            e && this.opv(o, o.MainItemId, e);
             for (const i of o.PartDollIdList)
             {
                 var t = o?.DollShowCaseActor?.SkeletalMeshMap.Get(i);
-                t && this.hdv(o, i, t)
+                t && this.opv(o, i, t)
             }
         }
     }
     async InitAllDollShowcaseActors()
     {
         var e = new Array;
-        for (const t of this.wjp) e.push(this.Flv(t));
+        for (const t of this.wjp) e.push(this.odv(t));
         await Promise.all(e);
-        this.ldv();
-        this.Nlv(), await Promise.all([this.kwv();
-this.mBv()]);
+        this.npv();
+        this.ndv(), await Promise.all([this.zkv();
+this.h6v()]);
         for (const o of this.wjp) o?.DollShowCaseActor?.SetActorHiddenInGame(!1)
     }
-    dBv()
+    a6v()
     {
         for (const i of this.wjp)
         {
@@ -262,42 +262,42 @@ this.mBv()]);
             i?.DollShowCaseActor?.SetActorHiddenInGame(!0), i.OriginalMaterialMap.clear()
         }
     }
-    Gwv(e, t)
+    Jkv(e, t)
     {
         var o = (e.DollShowCaseActor?.CompleteEffectDurationTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond;
-        this.Hlv(e, t.ItemId, !1), e.DollShowCaseActor?.SwitchLightState(t.LightIndex, t.IsComplete), t.IsLast && (0 < o ? TimerSystem_1.TimerSystem.Delay(() =>
+        this.adv(e, t.ItemId, !1), e.DollShowCaseActor?.SwitchLightState(t.LightIndex, t.IsComplete), t.IsLast && (0 < o ? TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.Bwv?.();
-            this.Bwv = void 0
-        }, o) : (this.Bwv?.(); this.Bwv = void 0))
+            this.Ykv?.();
+            this.Ykv = void 0
+        }, o) : (this.Ykv?.(); this.Ykv = void 0))
     }
     SetDeliveryCompleteCallback(e)
     {
-        this.Bwv = e
+        this.Ykv = e
     }
-    qwv(e, t, o)
+    Zkv(e, t, o)
     {
         o *= TimeUtil_1.TimeUtil.InverseMillisecond;
-        o <= 0 ? this.Gwv(e, t) : TimerSystem_1.TimerSystem.Delay(() =>
+        o <= 0 ? this.Jkv(e, t) : TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.Gwv(e, t)
+            this.Jkv(e, t)
         }, o)
     }
-    Owv(t)
+    e2v(t)
     {
-        if (0 === t.length) this.Bwv?.();
-        this.Bwv = void 0;
+        if (0 === t.length) this.Ykv?.();
+        this.Ykv = void 0;
         else
         {
             let e = 0;
             for (const i of t)
             {
                 var o = this.wjp[this.bjp.get(i.ItemId)];
-                o?.DollShowCaseActor && (e += o.DollShowCaseActor.PlayEffectIntervalTime; this.qwv(o, i, e))
+                o?.DollShowCaseActor && (e += o.DollShowCaseActor.PlayEffectIntervalTime; this.Zkv(o, i, e))
             }
         }
     }
-    Glv()
+    tdv()
     {
         for (const e of this.wjp) e.DollShowCaseActor = void 0
     }
@@ -305,8 +305,8 @@ this.mBv()]);
     {
         let o = !1;
         var i;
-        r = this.elv;
-        for (const s of e) this.bjp.has(s) && !this.OKp.includes(s) && ((i = this.wjp[this.bjp.get(s)]) && (i.ShowedItemIds.add(s); o = o || i.IsCollectComplete()) && !this.elv && (this.elv = !0); this.mQo || this.tlv ? this.HandleDeliveryInfo(s, t) : this.OKp.push(s));
+        r = this.mcv;
+        for (const s of e) this.bjp.has(s) && !this.OKp.includes(s) && ((i = this.wjp[this.bjp.get(s)]) && (i.ShowedItemIds.add(s); o = o || i.IsCollectComplete()) && !this.mcv && (this.mcv = !0); this.mQo || this.gcv ? this.HandleDeliveryInfo(s, t) : this.OKp.push(s));
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDelivery, r, o)
     }
     HandleDeliveryInfo(e, t)
@@ -314,7 +314,7 @@ this.mBv()]);
         var o = this.wjp[this.bjp.get(e)];
         o && o.ShowedItemIds.add(e)
     }
-    Nlv()
+    ndv()
     {
         for (const t of this.wjp)
         {
@@ -322,7 +322,7 @@ this.mBv()]);
             t.DollShowCaseActor?.SwitchLightState(t.ShowedItemIds.size, e)
         }
     }
-    async Hlv(o, e, t)
+    async adv(o, e, t)
     {
         const i = o.DollShowCaseActor?.SkeletalMeshMap.Get(e);
         if (i)
@@ -351,7 +351,7 @@ this.mBv()]);
                         ++e) i.SetMaterial(e, r)
                 }
             }
-            else this.Fwv(o, e, i; e =>
+            else this.t2v(o, e, i; e =>
             {
                 var t = (o.DollShowCaseActor?.SetMaterialDelayTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond;
                 0 < t ? TimerSystem_1.TimerSystem.Delay(() =>
@@ -361,30 +361,30 @@ this.mBv()]);
             })
         }
     }
-    Fwv(e, t, o, i)
+    t2v(e, t, o, i)
     {
         var r = Transform_1.Transform.Create();
         o = (r.SetLocation(o.D_K2_GetComponentLocation()); e.GetIndexByItemId(t));
         o = (0 <= o && e.DollShowCaseActor?.EffectOffsetLocationList.IsValidIndex(o) && (t = e.DollShowCaseActor?.EffectOffsetLocationList.Get(o)) && (e = Vector_1.Vector.Create(t); r.GetLocation().AdditionEqual(e)), EffectUtil_1.EffectUtil.GetEffectPath("DA_Fx_Group_Sl2_MZ_WaWa_ChuXian"));
         EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, r.ToUeTransform(), o, "[SceneItemDollGrabShowcaseComponent.PlayDeliveryEffect]", void 0, 3, void 0, void 0, i)
     }
-    async kwv()
+    async zkv()
     {
         var e = new Array;
         for (const t of this.wjp)
         {
-            t.MainItemId && e.push(this.Hlv(t, t.MainItemId, !0));
-            for (const o of t.PartDollIdList) e.push(this.Hlv(t, o, !0))
+            t.MainItemId && e.push(this.adv(t, t.MainItemId, !0));
+            for (const o of t.PartDollIdList) e.push(this.adv(t, o, !0))
         }
         await Promise.all(e)
     }
-    async mBv()
+    async h6v()
     {
         var e = new Array;
-        for (const t of this.wjp) e.push(this.gBv(t));
+        for (const t of this.wjp) e.push(this.l6v(t));
         await Promise.all(e)
     }
-    async gBv(e)
+    async l6v(e)
     {
         if (!StringUtils_1.StringUtils.IsEmpty(e.DollIdleAnimPath))
         {
@@ -420,13 +420,13 @@ this.mBv()]);
                 }
                 this.OKp.splice(0; this.OKp.length)
             }
-            this.Owv(t)
+            this.e2v(t)
         }
     }
     OnEndShowcaseGameplay()
     {
         this.mQo = !1;
-        this.dBv()
+        this.a6v()
     }
     OpenDollViewCamera(e)
     {
@@ -462,6 +462,6 @@ this.mBv()]);
         return e
     }
 };
-SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(376)], SceneItemDollGrabShowcaseComponent);
+SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(380)], SceneItemDollGrabShowcaseComponent);
 exports.SceneItemDollGrabShowcaseComponent = SceneItemDollGrabShowcaseComponent;
 //# sourceMappingURL=SceneItemDollGrabShowcaseComponent.js.map

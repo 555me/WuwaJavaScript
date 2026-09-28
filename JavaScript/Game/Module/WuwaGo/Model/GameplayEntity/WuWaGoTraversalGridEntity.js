@@ -11,15 +11,15 @@ class WuWaGoTraversalGridEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamepla
     constructor(t, e, o, s)
     {
         super(t, e, o, s);
-        this.iCv = void 0
+        this.ySv = void 0
     }
     get HintSteps()
     {
-        return this.iCv
+        return this.ySv
     }
     SetHintSteps(t)
     {
-        this.iCv = t
+        this.ySv = t
     }
     Unlock()
     {

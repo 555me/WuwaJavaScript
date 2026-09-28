@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.InstanceDungeonEntranceFlowAbyss = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
-EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../Formation/Controller/FormationController");
 InstanceDungeonController_1 = require("../InstanceDungeonController");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
 class InstanceDungeonEntranceFlowAbyss extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase
@@ -14,30 +14,30 @@ class InstanceDungeonEntranceFlowAbyss extends InstanceDungeonEntranceFlowBase_1
     {
         this.AddStep(() =>
         {
-            ModelManager_1.ModelManager.DangoAbyssModel.InitCacheDangoOwnerMap(), ModelManager_1.ModelManager.DangoAbyssModel.SetInAbyssFlow(!0), EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0)
+            ModelManager_1.ModelManager.DangoAbyssModel.InitCacheDangoOwnerMap(), ModelManager_1.ModelManager.DangoAbyssModel.SetInAbyssFlow(!0), FormationController_1.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0)
         });
         this.AddStep(() =>
         {
             ModelManager_1.ModelManager.DangoAbyssModel.SetInAbyssFlow(!1);
-            var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0];
-            const n = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+            var e = ModelManager_1.ModelManager.BattleTeamModel.OwnRoleConfigIdList[0];
+            const a = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
             o = {};
             e.forEach(e =>
             {
-                var a = ModelManager_1.ModelManager.DangoAbyssModel.GetPlayerRoleCfgOwnerData(n, e);
-                o[e.toString()] = a ? a.DangoId : 0
+                var n = ModelManager_1.ModelManager.DangoAbyssModel.GetPlayerRoleCfgOwnerData(a, e);
+                o[e.toString()] = n ? n.DangoId : 0
             });
-            var a = {
+            var n = {
                 opc: o
             };
-            a = (ModelManager_1.ModelManager.DangoAbyssModel.SaveCacheDangoOwnerMap(); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.spc = a, ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectEntranceId);
+            n = (ModelManager_1.ModelManager.DangoAbyssModel.SaveCacheDangoOwnerMap(); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.spc = n, ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectEntranceId);
             r = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
-            this.jFc(r, e, a)
+            this.jFc(r, e, n)
         })
     }
-    async jFc(e, a, n)
+    async jFc(e, n, a)
     {
-        await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, a, n, 0, void 0, void 0) ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 8, !0), ModelManager_1.ModelManager.DangoAbyssModel.SaveFormationSelectRole(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId, a), ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(void 0)) : this.RevertStep()
+        await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, n, a, 0, void 0, void 0) ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 8, !0), ModelManager_1.ModelManager.DangoAbyssModel.SaveFormationSelectRole(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId, n), ModelManager_1.ModelManager.BattleTeamModel.Context.SetInstanceDungeonId(void 0)) : this.RevertStep()
     }
     OnEditBattleViewCloseCall()
     {

@@ -170,7 +170,7 @@ this.Qsf]]
     }
     async OnBeforeStartAsync()
     {
-        await Promise.all([this.Xsf();
+        this.Jsf(), await Promise.all([this.Xsf();
 this.Ysf();
 this.SIi()])
     }
@@ -178,7 +178,6 @@ this.SIi()])
     {
         this.U3e();
         this.zsf();
-        this.Jsf();
         this.kyr();
         this.K8e()
     }

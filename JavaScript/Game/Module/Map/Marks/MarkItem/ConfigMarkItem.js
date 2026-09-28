@@ -7,6 +7,7 @@ exports.ConfigMarkItem = void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+MapModel_1 = require("../../MapModel");
 ConfigMarkItemView_1 = require("../MarkItemView/ConfigMarkItemView");
 MarkItem_1 = require("./MarkItem");
 class ConfigMarkItem extends MarkItem_1.MarkItem
@@ -17,7 +18,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
         this.MarkConfig = void 0;
         this.InnerMarkId = 0;
         this.IsServerSaveShowState = !1;
-        this.vGv = !1;
+        this.NHv = !1;
         this.ConditionShouldShow = !0;
         this.InnerMarkId = t;
         this.ShowPriority = e.ShowPriority;
@@ -137,6 +138,10 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
         var t;
         if ("number" == typeof this.TrackTarget) return 0 < (t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.MarkId)?.AreaShowText ?? []).length ? t.map(t => ConfigManager_1.ConfigManager.MapConfig.GetLocalText(t)).join("-") : ModelManager_1.ModelManager.MapModel.GetMarkAreaText(this.MapId; this.TrackTarget)
     }
+    get TrackAreaId()
+    {
+        return "number" == typeof this.TrackTarget ? MapModel_1.MapModel.GetEntityConfigAreaId(this.MapId; this.TrackTarget) : void 0
+    }
     CheckInShowRange(t)
     {
         return this.MarkConfig.ShowRange[0] < t && this.MarkConfig.ShowRange[1] > t
@@ -152,7 +157,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
     InitShowCondition()
     {
         var t = this.MarkConfig.ShowCondition;
-        this.vGv = 0 < t, t < 0 ? this.IsServerSaveShowState = !0 : 0 === t ? this.ConditionShouldShow = !0 : (this.IsServerSaveShowState = !1; this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId))
+        this.NHv = 0 < t, t < 0 ? this.IsServerSaveShowState = !0 : 0 === t ? this.ConditionShouldShow = !0 : (this.IsServerSaveShowState = !1; this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId))
     }
     CheckCanShowView()
     {
@@ -180,7 +185,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
     CanConditionShowView()
     {
         var t = this.MapType;
-        return !(1 === this.MarkConfig.MapShow && 1 !== t || 2 === this.MarkConfig.MapShow && 1 === t || (!this.MarkItemEntity.IsTempMapMark || !this.IsTempMapMarkShow()) && (this.vGv && (this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId)), !this.ConditionShouldShow || this.IsServerSaveShowState && ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(this.MarkId).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_Hide || !this.IsFogUnlock || !this.R3l()))
+        return !(1 === this.MarkConfig.MapShow && 1 !== t || 2 === this.MarkConfig.MapShow && 1 === t || (!this.MarkItemEntity.IsTempMapMark || !this.IsTempMapMarkShow()) && (this.NHv && (this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId)), !this.ConditionShouldShow || this.IsServerSaveShowState && ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(this.MarkId).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_Hide || !this.IsFogUnlock || !this.R3l()))
     }
     GetShowScale()
     {
@@ -201,6 +206,10 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
     IsFlagChallengeFlag()
     {
         return 7 === this.MarkConfig.RelativeSubType
+    }
+    IsRedNameProGameplay()
+    {
+        return 13 === this.MarkConfig.RelativeSubType
     }
     IsNightMareFlag()
     {

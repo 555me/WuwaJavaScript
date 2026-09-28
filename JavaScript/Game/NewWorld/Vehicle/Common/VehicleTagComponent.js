@@ -40,20 +40,20 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
                 var s = this.VehicleToDriverTagIdMap.get(t);
                 if (s)
                     if (i)
-                        for (const e of s) this.PerformComp.Driver.GetComponent(222)?.AddTag(e);
+                        for (const e of s) this.PerformComp.Driver.GetComponent(225)?.AddTag(e);
                     else
-                        for (const o of s) this.PerformComp.Driver.GetComponent(222)?.RemoveTag(o);
+                        for (const o of s) this.PerformComp.Driver.GetComponent(225)?.RemoveTag(o);
                 s = this.VehicleToDriverBuffIdMap.get(t);
                 if (s)
                     if (i)
-                        for (const h of s) this.PerformComp.Driver.GetComponent(227)?.AddBuff(h,
+                        for (const h of s) this.PerformComp.Driver.GetComponent(230)?.AddBuff(h,
                         {
                             InstigatorId: this.BaseActorComp.CreatureData.GetCreatureDataId(),
                             PreMessageId: this.VehicleBuffComp?.MotorContextId,
                             Reason: "MotorTag.Buff"
                         });
                     else
-                        for (const r of s) this.PerformComp.Driver.GetComponent(227)?.RemoveBuff(r, -1, "MotorTag.Buff")
+                        for (const r of s) this.PerformComp.Driver.GetComponent(230)?.RemoveBuff(r, -1, "MotorTag.Buff")
             }
         };
         this.OnEnterVehicle = t =>
@@ -66,14 +66,14 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
             this.RemoveAllTagsForPassenger(t.PassengerEntity);
             else if (this.PassengerTagMap.size || this.AddEnterVehicleTagsForVehicle(); this.PassengerTagMap.set(t.PassengerEntity, new Set); this.AddEnterVehicleTagsForPassenger(t.PassengerEntity); t.Seat === this.PerformComp?.DriverSeat)
             {
-                var s = t.PassengerEntity.GetComponent(222);
+                var s = t.PassengerEntity.GetComponent(225);
                 if (s)
                     for (var [e, o] of this.VehicleToDriverTagIdMap)
                         if (this.HasTag(e))
                             for (const n of o) s.AddTag(n);
                         else
                             for (const a of o) s.RemoveTag(a);
-                var h = t.PassengerEntity.GetComponent(227);
+                var h = t.PassengerEntity.GetComponent(230);
                 if (h)
                     for (var [r, f] of this.VehicleToDriverBuffIdMap)
                         if (this.HasTag(r))
@@ -93,11 +93,11 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
             {
                 if (this.RemoveListenDriverTagChange(t); t.Seat === this.PerformComp?.DriverSeat)
                 {
-                    var i = t.PassengerEntity.GetComponent(222);
+                    var i = t.PassengerEntity.GetComponent(225);
                     if (i)
                         for (var [, s] of this.VehicleToDriverTagIdMap)
                             for (const h of s) i.RemoveTag(h);
-                    var e = t.PassengerEntity.GetComponent(227);
+                    var e = t.PassengerEntity.GetComponent(230);
                     if (e)
                         for (var [, o] of this.VehicleToDriverBuffIdMap)
                             for (const r of o) e.RemoveBuff(r, -1, "MotorTag.Buff")
@@ -139,9 +139,9 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
     {
         return super.OnStart();
         this.BaseActorComp = this.Entity.GetComponent(1);
-        this.VehicleActorComp = this.Entity.GetComponent(252);
-        this.PerformComp = this.Entity.GetComponent(251);
-        this.VehicleBuffComp = this.Entity.GetComponent(263), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicle), !0
+        this.VehicleActorComp = this.Entity.GetComponent(255);
+        this.PerformComp = this.Entity.GetComponent(254);
+        this.VehicleBuffComp = this.Entity.GetComponent(266), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnLeaveVehicle), !0
     }
     OnActivate()
     {
@@ -158,7 +158,7 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
     {
         for (const i of this.ListenedTags) this.RemoveTagAddOrRemoveListener(i; this.VehicleTagChanged);
         this.ListenedTags.clear();
-        var t = this.PerformComp?.Driver?.GetComponent(222);
+        var t = this.PerformComp?.Driver?.GetComponent(225);
         if (t)
             for (const s of this.DriverListenTags) t.RemoveTagAddOrRemoveListener(s; this.DriverTagChanged);
         this.DriverListenTags.clear();
@@ -186,17 +186,17 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
     }
     AddTagForPassenger(t, i, s)
     {
-        t && this.PassengerTagMap.has(t) && (t.GetComponent(222)?.TagContainer.AddExactTag(i, s); this.PassengerTagMap.get(t).add(s))
+        t && this.PassengerTagMap.has(t) && (t.GetComponent(225)?.TagContainer.AddExactTag(i, s); this.PassengerTagMap.get(t).add(s))
     }
     RemoveTagForPassenger(t, i, s)
     {
-        t && this.PassengerTagMap.get(t)?.has(s) && (t.GetComponent(222)?.TagContainer.RemoveExactTag(i, s); this.PassengerTagMap.get(t).delete(s))
+        t && this.PassengerTagMap.get(t)?.has(s) && (t.GetComponent(225)?.TagContainer.RemoveExactTag(i, s); this.PassengerTagMap.get(t).delete(s))
     }
     RemoveAllTagsForPassenger(t)
     {
         if (t)
         {
-            const s = t.GetComponent(222);
+            const s = t.GetComponent(225);
             var i = this.PassengerTagMap.get(t);
             i && s && (i.forEach(t =>
             {
@@ -208,7 +208,7 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
     {
         if (t.IsDriver && t.PassengerEntity)
         {
-            var i = t.PassengerEntity.GetComponent(222);
+            var i = t.PassengerEntity.GetComponent(225);
             if (i)
             {
                 t = this.PerformComp?.Config?.DriverToVehicleTagMap;
@@ -223,7 +223,7 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
     {
         if (t.IsDriver && t.PassengerEntity)
         {
-            var i = t.PassengerEntity.GetComponent(222);
+            var i = t.PassengerEntity.GetComponent(225);
             if (i)
             {
                 t = this.PerformComp?.Config?.DriverToVehicleTagMap;
@@ -237,6 +237,6 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
         }
     }
 };
-VehicleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], VehicleTagComponent);
+VehicleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(263)], VehicleTagComponent);
 exports.VehicleTagComponent = VehicleTagComponent;
 //# sourceMappingURL=VehicleTagComponent.js.map

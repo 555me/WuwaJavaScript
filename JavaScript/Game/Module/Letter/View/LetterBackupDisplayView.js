@@ -56,10 +56,10 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.dp0 = void 0;
-        this.ROv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
+        this.fWv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
         this.I5t = () =>
         {
-            this.k8v()
+            this.xry()
         }
     }
     OnRegisterComponent()
@@ -68,7 +68,7 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.ROv.Suppress();
+        this.fWv.Suppress();
         var t = normalizeOpenParam(this.OpenParam);
         if (t)
         {
@@ -90,14 +90,14 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterBackupDisplayView] OpenParam非法或缺失", ["OpenParam", String(this.OpenParam)]);
         this.CloseMe()
     }
-    async k8v()
+    async xry()
     {
-        await this.ROv.Restore();
+        await this.fWv.Restore();
         this.CloseMe()
     }
     OnBeforeDestroy()
     {
-        this.ROv.Restore()
+        this.fWv.Restore()
     }
 }
 exports.LetterBackupDisplayView = LetterBackupDisplayView;

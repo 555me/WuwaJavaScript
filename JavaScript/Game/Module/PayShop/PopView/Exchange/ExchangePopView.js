@@ -43,9 +43,9 @@ class ExchangePopView extends UiViewBase_1.UiViewBase
         {
             var i;
             t = this.Goods.GetGoodsData();
-            this.IsEnoughMoney() ? (i = this.OpenParam).CheckIfCanBuy && !i.CheckIfCanBuy() || (this.xjv() ? this.Bjv() : this.kjv()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.Price.Id); t = new LguiUtil_1.TableTextArgNew(i.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", t))
+            this.IsEnoughMoney() ? (i = this.OpenParam).CheckIfCanBuy && !i.CheckIfCanBuy() || (this.uly() ? this.cly() : this.dly()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.Price.Id); t = new LguiUtil_1.TableTextArgNew(i.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", t))
         };
-        this.kjv = () =>
+        this.dly = () =>
         {
             var i = this.Goods.GetGoodsData();
             ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(i.Id; this.s4i)
@@ -118,15 +118,15 @@ this.qAt]]
             t.SetResult(!0)
         }), await t.Promise
     }
-    xjv()
+    uly()
     {
         var i = this.Goods.GetGoodsData();
         return !(!i || i.ConfirmLimitCount <= 0) && this.s4i >= i.ConfirmLimitCount
     }
-    Bjv()
+    cly()
     {
         var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(550);
-        t = (i.CanClickDuringTimer = !1, i.FunctionMap.set(2; this.kjv); this.Goods.GetGoodsData());
+        t = (i.CanClickDuringTimer = !1, i.FunctionMap.set(2; this.dly); this.Goods.GetGoodsData());
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.Price.Id);
         s = StringUtils_1.StringUtils.Format("<texture={0}>", e.IconSmall);
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name);

@@ -60,6 +60,11 @@ this.GetItem(5)];
             await Promise.all(t)
         }
     }
+    GetChapterToggleUiItem(e)
+    {
+        for (const t of this.YMd)
+            if (t.GetChapterId() === e) return t.GetToggleUiItem()
+    }
 }
 exports.QuestTreeChapterGroupItem = QuestTreeChapterGroupItem;
 //# sourceMappingURL=QuestTreeChapterGroupItem.js.map

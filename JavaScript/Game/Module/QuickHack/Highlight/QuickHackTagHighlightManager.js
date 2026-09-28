@@ -39,16 +39,16 @@ class QuickHackTagHighlightManager extends QuickHackHighlightManager_1.QuickHack
     {
         var e, a;
         r = [];
-        for (const h of s) i.delete(h) || (r.push(h), h?.Valid && (e = h.Entity.GetComponent(222)) && e.RemoveTag(t));
+        for (const h of s) i.delete(h) || (r.push(h), h?.Valid && (e = h.Entity.GetComponent(225)) && e.RemoveTag(t));
         for (const g of r) s.delete(g);
-        for (const l of i) l?.Valid && (a = l.Entity.GetComponent(222)) && (a.AddTag(t), s.add(l))
+        for (const l of i) l?.Valid && (a = l.Entity.GetComponent(225)) && (a.AddTag(t), s.add(l))
     }
     qRp(t, i)
     {
         for (const e of i)
         {
             var s;
-            e?.Valid && (s = e.Entity.GetComponent(222)) && s.RemoveTag(t)
+            e?.Valid && (s = e.Entity.GetComponent(225)) && s.RemoveTag(t)
         }
         i.clear()
     }

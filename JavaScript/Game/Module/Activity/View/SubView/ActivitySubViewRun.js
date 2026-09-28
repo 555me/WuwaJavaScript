@@ -26,7 +26,10 @@ class ActivitySubViewRun extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.L3e = () =>
         {
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ActivityController_1.ActivityController.RequestReadActivity(this.ActivityBaseData), ActivityController_1.ActivityController.OpenActivityContentView(this.ActivityBaseData)) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ActivityController_1.ActivityController.RequestReadActivity(this.ActivityBaseData), ActivityController_1.ActivityController.OpenActivityContentView(this.ActivityBaseData)) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            })
         }
     }
     OnRegisterComponent()

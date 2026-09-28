@@ -36,19 +36,19 @@ class MoveToLocationController
         this.u6u = void 0;
         this.c6u = void 0;
         this.d6u = void 0;
-        this._Hv = void 0;
+        this.ysy = void 0;
         this.Jh = void 0;
         this.Hte = void 0;
         this.mBe = void 0;
         this.Pe0 = 0;
         this.Ae0 = 0;
         this.Ue0 = 0;
-        this.Rty = !1;
-        this.Lty = ASYNC_INTERVAL;
-        this.wty = ASYNC_RATIO;
-        this.bty = 0;
-        this.n0y = Vector_1.Vector.Create();
-        this.s0y = !1;
+        this.FIy = !1;
+        this.NIy = ASYNC_INTERVAL;
+        this.VIy = ASYNC_RATIO;
+        this.HIy = 0;
+        this.aiS = Vector_1.Vector.Create();
+        this.hiS = !1;
         this.PushMoveInfo = () =>
         {
             var t = WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.Hte.Entity.Id);
@@ -57,7 +57,7 @@ class MoveToLocationController
         };
         this.Jh = t;
         this.Hte = t.GetComponent(3);
-        this.mBe = t.GetComponent(115)
+        this.mBe = t.GetComponent(117)
     }
     get oqn()
     {
@@ -76,12 +76,12 @@ class MoveToLocationController
     }
     UpdateMove(t)
     {
-        this.oqn?.IsRunning ? this.oqn?.UpdateMove(t) : void 0 !== this.rqn?.GetCurrentMoveToLocation() ? this.rqn?.UpdateMove(t) : this.m6u.IsMoving() ? this.m6u.UpdateMove(t) : this._Hv?.IsMoving() && this._Hv.UpdateMove(t);
-        this.Pty(t)
+        this.oqn?.IsRunning ? this.oqn?.UpdateMove(t) : void 0 !== this.rqn?.GetCurrentMoveToLocation() ? this.rqn?.UpdateMove(t) : this.m6u.IsMoving() ? this.m6u.UpdateMove(t) : this.ysy?.IsMoving() && this.ysy.UpdateMove(t);
+        this.jIy(t)
     }
     IsMoving()
     {
-        return this.m6u.IsMoving() || (this._Hv?.IsMoving() ?? !1) || (this.oqn?.IsRunning ?? !1) || void 0 !== this.rqn?.GetCurrentMoveToLocation()
+        return this.m6u.IsMoving() || (this.ysy?.IsMoving() ?? !1) || (this.oqn?.IsRunning ?? !1) || void 0 !== this.rqn?.GetCurrentMoveToLocation()
     }
     StopMoveWithCallback(t, i)
     {
@@ -92,7 +92,7 @@ this.Ae0], ["MoveKind";
 this.De0(this.Ue0)], ["Result", t]);
         this.oqn?.IsRunning && this.oqn.MoveEnd(t), void 0 !== this.rqn?.GetCurrentMoveToLocation() && this.rqn.MoveEnd(t);
         this.m6u.IsMoving() && this.m6u.MoveEnd(t);
-        this._Hv?.IsMoving() && this._Hv.StopMoveWithCallback(t);
+        this.ysy?.IsMoving() && this.ysy.StopMoveWithCallback(t);
         this.xe0(i)
     }
     StopMove(t)
@@ -104,10 +104,10 @@ this.Ae0], ["MoveKind";
 this.De0(this.Ue0)], ["IsMovingAlongPath";
 this.oqn?.IsRunning ?? !1], ["IsMovingToLocation", void 0 !== this.rqn?.GetCurrentMoveToLocation()], ["IsKeepFollowing";
 this.m6u.IsMoving()], ["IsAttachMove";
-this._Hv?.IsMoving() ?? !1]);
+this.ysy?.IsMoving() ?? !1]);
         this.oqn?.IsRunning && this.oqn.StopMove(), void 0 !== this.rqn?.GetCurrentMoveToLocation() && this.rqn.StopMove();
         this.m6u.IsMoving() && this.m6u.StopMove();
-        this._Hv?.IsMoving() && this._Hv.StopMove();
+        this.ysy?.IsMoving() && this.ysy.StopMove();
         this.xe0(t)
     }
     Dispose()
@@ -115,7 +115,7 @@ this._Hv?.IsMoving() ?? !1]);
         this.c6u?.Dispose();
         this.u6u?.Dispose();
         this.d6u?.Dispose();
-        this._Hv?.Dispose();
+        this.ysy?.Dispose();
         this.DisableAutoSync();
         this.xe0("Dispose")
     }
@@ -125,39 +125,39 @@ this._Hv?.IsMoving() ?? !1]);
     }
     EnableAutoSync(t = ASYNC_INTERVAL; i = ASYNC_RATIO)
     {
-        this.Rty = !0;
-        this.Lty = t;
-        this.wty = i;
-        this.bty = t;
-        this.s0y = !1
+        this.FIy = !0;
+        this.NIy = t;
+        this.VIy = i;
+        this.HIy = t;
+        this.hiS = !1
     }
     DisableAutoSync()
     {
-        this.Rty = !1;
-        this.bty = 0;
-        this.s0y = !1
+        this.FIy = !1;
+        this.HIy = 0;
+        this.hiS = !1
     }
-    Pty(i)
+    jIy(i)
     {
-        if (this.Rty)
-            if (this.bty < 0) this.PushMoveInfo();
-        this.bty = this.Lty;
+        if (this.FIy)
+            if (this.HIy < 0) this.PushMoveInfo();
+        this.HIy = this.NIy;
         else
         {
             var o = this.Hte.ActorLocationProxy;
             let t = 0;
-            this.s0y && 0 < i && (MoveToLocationController.jye.DeepCopy(o), MoveToLocationController.jye.SubtractionEqual(this.n0y); t = MoveToLocationController.jye.Size() / i);
-            this.n0y.DeepCopy(o);
-            this.s0y = !0;
-            o = Math.min(this.Lty / ASYNC_MIN_INTERVAL, Math.max(1, t * this.wty));
-            this.bty -= i * o
+            this.hiS && 0 < i && (MoveToLocationController.jye.DeepCopy(o), MoveToLocationController.jye.SubtractionEqual(this.aiS); t = MoveToLocationController.jye.Size() / i);
+            this.aiS.DeepCopy(o);
+            this.hiS = !0;
+            o = Math.min(this.NIy / ASYNC_MIN_INTERVAL, Math.max(1, t * this.VIy));
+            this.HIy -= i * o
         }
     }
     wJo()
     {
         var t = Protocol_1.Aki.Protocol.Zks.create();
         i = (t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); t.P5n = this.Hte.ActorLocationProxy; t.g8n = this.Hte.ActorRotationProxy, Protocol_1.Aki.Protocol.ecs.create());
-        i.iVn = [t], Net_1.Net.Send(22126, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
+        i.iVn = [t], Net_1.Net.Send(18037, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
     }
@@ -166,10 +166,10 @@ this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P
         var t = this.Hte.Entity.GetComponent(76);
         i = t.GetCurrentMoveSample();
         o = (i.P5n = this.Hte.ActorLocationProxy, t.PendingMoveInfos.push(i), Protocol_1.Aki.Protocol.Yus.create());
-        o.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), o.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(17573, o), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+        o.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), o.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(24756, o), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
             scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
             instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 17573,
+            msg_id: 24756,
             immediately: !0,
             sub_count: o.WRs.length,
             is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
@@ -185,7 +185,7 @@ this.Hte?.CreatureData.GetPbDataId()], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P
     }
     Be0(t, i)
     {
-        this.pey();
+        this.hEy();
         var o = this.Ae0;
         e = this.Ue0;
         return this.Pe0 += 1;
@@ -248,48 +248,48 @@ this.De0(this.Ue0)]); this.Ae0 = 0; this.Ue0 = 0)
     }
     IsAttachMoving()
     {
-        return this._Hv?.IsMoving() ?? !1
+        return this.ysy?.IsMoving() ?? !1
     }
     StartAttachMoveWithData(t, i, o)
     {
         var e = this.Be0(6);
-        return this._Hv?.IsMoving() && this._Hv.StopMove();
-        this._Hv = new AttachMoveLogic_1.AttachMoveLogic;
-        this._Hv.StartHelpedAttachMoveWithData(this.Hte.Entity, t, i, o), e
+        return this.ysy?.IsMoving() && this.ysy.StopMove();
+        this.ysy = new AttachMoveLogic_1.AttachMoveLogic;
+        this.ysy.StartHelpedAttachMoveWithData(this.Hte.Entity, t, i, o), e
     }
     StopAttachMove()
     {
-        this._Hv?.StopMove();
-        this._Hv = void 0;
+        this.ysy?.StopMove();
+        this.ysy = void 0;
         6 === this.Ue0 && this.xe0("StopAttachMove")
     }
     StartAssistedWalk()
     {
-        this._Hv?.StartAssistedWalk()
+        this.ysy?.StartAssistedWalk()
     }
     EnterAssistedWalkIdle()
     {
-        this._Hv?.EnterAssistedWalkIdle()
+        this.ysy?.EnterAssistedWalkIdle()
     }
     EnterAssistedWalking()
     {
-        this._Hv?.EnterAssistedWalking()
+        this.ysy?.EnterAssistedWalking()
     }
     LeftAssistedWalking()
     {
-        this._Hv?.LeftAssistedWalking()
+        this.ysy?.LeftAssistedWalking()
     }
     StartAssistedWalkWithData(t, i, o; e = !0)
     {
         var s = this.Be0(6);
-        h = (this._Hv?.IsMoving() && this._Hv.StopMove(), new AssistedWalkLogic_1.AssistedWalkFollowerLogic);
-        return (this._Hv = h).StartHelpedAssistedWalkWithData(this.Hte.Entity, t, i, o, e), s
+        h = (this.ysy?.IsMoving() && this.ysy.StopMove(), new AssistedWalkLogic_1.AssistedWalkFollowerLogic);
+        return (this.ysy = h).StartHelpedAssistedWalkWithData(this.Hte.Entity, t, i, o, e), s
     }
     StartLeaderAssistedWalkWithData(t, i; o = !0)
     {
         var e = this.Be0(6);
-        s = (this._Hv?.IsMoving() && this._Hv.StopMove(), new AssistedWalkLogic_1.AssistedWalkLeaderLogic);
-        return (this._Hv = s).StartLeaderAssistedWalkWithData(this.Hte.Entity, t, i, o), e
+        s = (this.ysy?.IsMoving() && this.ysy.StopMove(), new AssistedWalkLogic_1.AssistedWalkLeaderLogic);
+        return (this.ysy = s).StartLeaderAssistedWalkWithData(this.Hte.Entity, t, i, o), e
     }
     StopAssistedWalk()
     {
@@ -380,9 +380,9 @@ this.Jh?.Id], ["HandleId", s], ["Target", t.Position], ["NavFailReturn", i], ["C
 this.Hte.CreatureData.GetPbDataId()], ["EntityId";
 this.Hte.Entity.Id]), 2 !== this.Ue0 && 3 !== this.Ue0 || this.xe0("ClearLastMove"))
     }
-    pey()
+    hEy()
     {
-        var t = this.Jh?.GetComponent(192);
+        var t = this.Jh?.GetComponent(195);
         t && t.MontageManager.StopMontage(
         {
             Method: 0,

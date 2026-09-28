@@ -29,26 +29,26 @@ class PhoneMsgLinkButton extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Data = void 0;
-        this.ZOv = 0;
-        this.eFv = () =>
+        this.HWv = 0;
+        this.jWv = () =>
         {
-            ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(this.ZOv);
+            ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(this.HWv);
             var t;
             e = ModelManager_1.ModelManager.PhoneMsgModel.GetPhoneMsgShortMsgDataByShortMsgId(this.Data.ShortMessageId);
             i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.Data.ShortMessageId);
-            e && i && ((t = new LogReportDefine_1.OnClickShortMessageLogEvent).i_id = this.Data.ShortMessageId; t.i_type = this.Data.IsGroupChat ? 1 : 2; t.i_role_id = i.WhichChat; t.l_received_time = e.UnLockTime.low ?? 0; t.i_config_id = this.ZOv, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
+            e && i && ((t = new LogReportDefine_1.OnClickShortMessageLogEvent).i_id = this.Data.ShortMessageId; t.i_type = this.Data.IsGroupChat ? 1 : 2; t.i_role_id = i.WhichChat; t.l_received_time = e.UnLockTime.low ?? 0; t.i_config_id = this.HWv, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText]];
         this.BtnBindInfo = [[0;
-this.eFv]]
+this.jWv]]
     }
     RefreshContent(t, e, i)
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t);
-        this.ZOv = e;
+        this.HWv = e;
         this.Data = i
     }
 }

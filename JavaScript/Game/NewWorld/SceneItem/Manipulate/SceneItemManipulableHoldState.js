@@ -73,8 +73,8 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         this.EnterCallback && this.EnterCallback(), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设);
         this.SceneItem.Config?.HoldCfg?.TrackTarget && this.gsr();
         this.SceneItem.IsProjectileAimMode && this.Qnr();
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(222);
-        e = (t.AddTag(-1011082332); this.SceneItem.ManipulateBaseConfig?.抛物瞄准模式开关 || t.AddTag(510134989); this.SceneItem.Entity.GetComponent(153));
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(225);
+        e = (t.AddTag(-1011082332); this.SceneItem.ManipulateBaseConfig?.抛物瞄准模式开关 || t.AddTag(510134989); this.SceneItem.Entity.GetComponent(155));
         e?.Valid ? t.AddTag(882475449) : t.AddTag(1892366727)
     }
     OnTick(t)
@@ -89,7 +89,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         this._sr.Empty();
         this.SceneItem.Config?.HoldCfg?.TrackTarget && this.vsr();
         this.Msr();
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(222);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(225);
         t?.RemoveTag(-1011082332), t?.RemoveTag(510134989), t?.RemoveTag(-624589333), t?.RemoveTag(-1070569477);
         this.SceneItem?.LastHoldingLocation.DeepCopy(this.SceneItem.ActorComp.ActorLocationProxy);
         this.SceneItem.IsEnableTargetLocationCalculation && this.SceneItem.ActorComp.Owner.K2_DetachFromActor(1, 1, 1)
@@ -112,7 +112,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         i.Z += Math.sin(this.Timer * Math.PI * t.摆动频率) * t.摆动范围;
         let s = UE.KismetMathLibrary.ComposeRotators(this.SceneItem.ConfigHoldRotator, e.Rotator());
         var e = new UE.Rotator(0; this.Timer * t.角速度, 0);
-        t = (s = UE.KismetMathLibrary.ComposeRotators(e, s); this.SceneItem.Entity.GetComponent(153));
+        t = (s = UE.KismetMathLibrary.ComposeRotators(e, s); this.SceneItem.Entity.GetComponent(155));
         return t?.Valid && (e = new UE.Rotator(0, -t.Rotation, 0); s = UE.KismetMathLibrary.ComposeRotators(e, s)),
         {
             Loc: i,
@@ -193,7 +193,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
                 do {
                     var _ = this.asr.Actor;
                     let t = void 0;
-                    _ = (t = (UE.KuroStaticLibrary.IsImplementInterface(_.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(_))?.Entity?.GetComponent(233);
+                    _ = (t = (UE.KuroStaticLibrary.IsImplementInterface(_.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(_))?.Entity?.GetComponent(236);
                     if (_)
                     {
                         var c = _.GetPortalModel();

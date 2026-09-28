@@ -15,11 +15,11 @@ class ClientConditionGroupChildQuestNode extends ChildQuestNodeBase_1.ChildQuest
     {
         super(...arguments);
         this.YO = void 0;
-        this.Emv = [];
-        this.Imv = !1;
+        this.D0v = [];
+        this.x0v = !1;
         this.Wqd = e =>
         {
-            this.Tmv()
+            this.B0v()
         }
     }
     get CorrelativeEntities()
@@ -31,41 +31,41 @@ class ClientConditionGroupChildQuestNode extends ChildQuestNodeBase_1.ChildQuest
     OnStart(e)
     {
         super.OnStart(e);
-        this.Imv = !1;
-        this.Tmv()
+        this.x0v = !1;
+        this.B0v()
     }
     OnEnd(e)
     {
-        this.Imv = !1, super.OnEnd(e)
+        this.x0v = !1, super.OnEnd(e)
     }
     AddEventsOnChildQuestStart()
     {
         super.AddEventsOnChildQuestStart();
-        this.Rmv()
+        this.k0v()
     }
     RemoveEventsOnChildQuestEnd()
     {
-        this.Lmv(), super.RemoveEventsOnChildQuestEnd()
+        this.G0v(), super.RemoveEventsOnChildQuestEnd()
     }
-    Rmv()
+    k0v()
     {
         if (this.YO && this.YO.Conditions)
             for (const t of this.YO.Conditions)
             {
                 var e = LevelListenerCenter_1.LevelListenerCenter.ListenToCondition(t.Type, t; this.Wqd; this.Context);
-                this.Emv.push(e)
+                this.D0v.push(e)
             }
     }
-    Lmv()
+    G0v()
     {
-        for (const e of this.Emv) LevelListenerCenter_1.LevelListenerCenter.UnListenTo(e);
-        this.Emv = []
+        for (const e of this.D0v) LevelListenerCenter_1.LevelListenerCenter.UnListenTo(e);
+        this.D0v = []
     }
-    Tmv()
+    B0v()
     {
-        this.Imv || this.wmv() && (this.Imv = !0; this.SubmitNode())
+        this.x0v || this.q0v() && (this.x0v = !0; this.SubmitNode())
     }
-    wmv()
+    q0v()
     {
         return this.YO ? LevelGeneralController_1.LevelGeneralController.CheckConditionNew(this.YO, void 0; this.Context) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "ClientConditionGroupChildQuestNode: 条件组未初始化", ["NodeId";
 this.NodeId]), !1)

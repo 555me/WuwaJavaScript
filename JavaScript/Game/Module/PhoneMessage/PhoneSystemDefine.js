@@ -3,13 +3,14 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.GROUP_CHAT_FILTER_ID = exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_BG_ID = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
+exports.GROUP_CHAT_FILTER_ID = exports.PhoneMsgInputTimeData = exports.PhoneMsgCharmItemData = exports.PhoneMsgThemeItemData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_THEME_ID = exports.DEFAULT_CHAT_BG_ID = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 exports.ALPHA_DISABLE = 1;
 exports.ALPHA_ENABLE = .5;
 exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25;
 exports.DEFAULT_CHAT_BG_ID = 80820001;
+exports.DEFAULT_CHAT_THEME_ID = 80891001;
 class PhoneMsgChatData
 {
     constructor(t)
@@ -53,9 +54,9 @@ class PhoneMsgChatData
             if (0 < this.ContentStr.length)
             {
                 var s = this.ContentStr.length;
-                for (const i of ModelManager_1.ModelManager.PhoneMsgModel.MsgInputTimeList)
+                for (const a of ModelManager_1.ModelManager.PhoneMsgModel.MsgInputTimeList)
                 {
-                    var e = i.GetDelayTime(s);
+                    var e = a.GetDelayTime(s);
                     if (0 <= e) return this.ScrollWaitTimeType = 2, void(this.ScrollWaitTime = e)
                 }
             }
@@ -204,6 +205,44 @@ class PhoneMsgBgItemData
     }
 }
 exports.PhoneMsgBgItemData = PhoneMsgBgItemData;
+class PhoneMsgThemeItemData
+{
+    constructor()
+    {
+        this.ThemeId = 0;
+        this.IsSelected = !1;
+        this.IsUsing = !1;
+        this.IsUnlocked = !1
+    }
+    GetConfig()
+    {
+        return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(this.ThemeId)
+    }
+    IsHasRedDot()
+    {
+        return ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDotById(this.ThemeId)
+    }
+}
+exports.PhoneMsgThemeItemData = PhoneMsgThemeItemData;
+class PhoneMsgCharmItemData
+{
+    constructor()
+    {
+        this.CharmId = 0;
+        this.IsSelected = !1;
+        this.IsUsing = !1;
+        this.IsUnlocked = !1
+    }
+    GetConfig()
+    {
+        return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(this.CharmId)
+    }
+    IsHasRedDot()
+    {
+        return ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDotById(this.CharmId)
+    }
+}
+exports.PhoneMsgCharmItemData = PhoneMsgCharmItemData;
 class PhoneMsgInputTimeData
 {
     constructor(t)

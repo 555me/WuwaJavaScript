@@ -53,7 +53,7 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
         this.kDp = "";
         this.qDp = 0;
         this.dIf = !0;
-        this._Rv = !1;
+        this.zAv = !1;
         this.hc0 = [830, -490];
         this.lc0 = [637, -390];
         this.o2f = (t, e, i) =>
@@ -71,7 +71,7 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
         };
         this.a2f = () => new MotorcycleDiyPresetStickerItem_1.MotorcycleDiyPresetStickerItem;
         this.JEg = () => new MotorcycleDiyPresetDecorationItem_1.MotorcycleDiyPresetDecorationItem;
-        this.bV0 = () =>
+        this.AV0 = () =>
         {
             var t = this.xDp;
             e = 0 === t.OfficialId;
@@ -94,7 +94,7 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
         {
             this.dIf = !this.dIf;
             var t = this.dIf;
-            this.GetItem(31).SetUIActive(t), t && Info_1.Info.IsInGamepad() && (t = this.t2f.GetItemByIndex(this.BDp)) && (this._Rv = !0, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0))
+            this.GetItem(31).SetUIActive(t), t && Info_1.Info.IsInGamepad() && (t = this.t2f.GetItemByIndex(this.BDp)) && (this.zAv = !0, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0))
         };
         this.VDp = () =>
         {
@@ -227,11 +227,11 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.bV0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.AV0)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.bV0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.AV0)
     }
     OnAfterShow()
     {
@@ -285,7 +285,7 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         e = this.GetHorizontalLayout(26).RootUIComp;
         e.SetWidth((i ? this.hc0 : this.lc0)[0]);
         e.SetAnchorOffsetX((i ? this.hc0 : this.lc0)[1]);
-        this._Rv ? this._Rv = !1 : (o = {
+        this.zAv ? this.zAv = !1 : (o = {
             FrameId: this.YEg,
             StickerIds: this.r2f,
             DecorationIds: this.XEg

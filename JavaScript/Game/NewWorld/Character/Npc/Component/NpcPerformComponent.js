@@ -47,6 +47,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         this.IsMultiAnimState = !1;
         this.IsNoTransitionSwitch = !1;
         this.IsAnimStateSwitching = !1;
+        this.I_S = new Set;
         this.VisibleDitherEvent = void 0;
         this.OverrideShowRange = 0;
         this.IsForceInShowRange = !1;
@@ -62,6 +63,10 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         {
             this.VisibleDitherEvent && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.DestroyPlayerPerceptionEvent(this.VisibleDitherEvent); this.VisibleDitherEvent = void 0)
         }
+    }
+    get IsForceUpdateSourceAnimation()
+    {
+        return 0 < this.I_S.size
     }
     get IsNpcIgnoreCameraHide()
     {
@@ -94,7 +99,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
     {
         this.MaterialController?.Dispose();
         this.DestroyVisibleDitherEvent();
-        var t = this.Entity.GetComponent(243);
+        var t = this.Entity.GetComponent(246);
         for (const e of this.CueHandles) t?.RemoveCueByHandle(e);
         return this.CueHandles.clear(), super.OnEnd(), !0
     }
@@ -185,8 +190,8 @@ this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterDisapp
             Context: "[NpcPerformComponent.FixNpcOnInitLocation]"
         });
         this.ActorComp.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "NPC待机表演使用固定位置", !1);
-        var t = this.Entity.GetComponent(196);
-        e = this.Entity.GetComponent(128);
+        var t = this.Entity.GetComponent(199);
+        e = this.Entity.GetComponent(130);
         t?.Disable("NPC待机表演使用固定位置"), e?.Disable("NPC待机表演使用固定位置")
     }
     CanSwitchAnimState(t)
@@ -232,14 +237,22 @@ this.GetAnimStateName(e)], ["IsNoTransition", !!t.IsNoTransition], ["Context", t
                     Context: "默认出生动画状态"
                 }), e?.DefaultPerform?.BuffEffectIds)
             {
-                var i = this.Entity.GetComponent(243);
+                var i = this.Entity.GetComponent(246);
                 for (const r of e.DefaultPerform.BuffEffectIds) this.CueHandles.add(i.AddCue(r))
             }
             if (e?.NpcSpecialMarks)
                 for (const o of e.NpcSpecialMarks) o.Type === IComponent_1.ESpecialNpcMarkType.IgnoreCameraHideNpc && (this.IsNpcIgnoreCameraHideInternal = !0)
         }
     }
+    EnableForceUpdateSourceAnimation(t)
+    {
+        this.I_S.add(t)
+    }
+    DisableForceUpdateSourceAnimation(t)
+    {
+        this.I_S.delete(t)
+    }
 };
-NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], NpcPerformComponent);
+NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(206)], NpcPerformComponent);
 exports.NpcPerformComponent = NpcPerformComponent;
 //# sourceMappingURL=NpcPerformComponent.js.map

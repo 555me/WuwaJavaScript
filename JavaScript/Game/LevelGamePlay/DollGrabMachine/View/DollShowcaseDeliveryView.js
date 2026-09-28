@@ -32,18 +32,18 @@ class DollGrabDeliveryView extends UiViewBase_1.UiViewBase
         };
         this.ZWi = () =>
         {
-            this.pct || (this.pct = !0; this.GetButton(4).SetSelfInteractive(!1); this.GetButton(9).SetSelfInteractive(!1), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Yhv), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish; this.Ixv), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.OnClickDelivery())
+            this.pct || (this.pct = !0; this.GetButton(4).SetSelfInteractive(!1); this.GetButton(9).SetSelfInteractive(!1), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this._cv), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish; this.v5v), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.OnClickDelivery())
         };
-        this.Ixv = e =>
+        this.v5v = e =>
         {
             e ? ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.StartDollGrabShowcaseViewByDelivery() : (this.GetButton(4).SetSelfInteractive(!0); this.GetButton(9).SetSelfInteractive(!0))
         };
-        this.Yhv = () =>
+        this._cv = () =>
         {
             this.pct = !1;
             this.bl()
         };
-        this.Hhv = () =>
+        this.icv = () =>
         {
             this.CloseMe()
         }
@@ -53,7 +53,7 @@ class DollGrabDeliveryView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UITexture], [11, UE.UITexture], [12, UE.UIButtonComponent], [13, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.ZWi], [9;
-this.Hhv]]
+this.icv]]
     }
     OnStart()
     {

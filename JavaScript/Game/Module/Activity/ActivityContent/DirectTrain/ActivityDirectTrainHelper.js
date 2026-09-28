@@ -59,7 +59,7 @@ class ActivityDirectTrainHelper
                 if (ActivityDirectTrainHelper.IsProOpen = r, ActivityDirectTrainHelper.EmitEventsForOther(r), r)
                     if (e)
                     {
-                        const i = ActivityDirectTrainHelper.dav();
+                        const i = ActivityDirectTrainHelper.c_v();
                         0 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车Pro] 没有可用的子活动，跳过") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "尝试以SplashScreenTask打开直通车"), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "LocalStorage中直通车Pro已打开过，跳过") : (t = new SplashScreenTask_1.SplashScreenTask(5, 0, () =>
                         {
                             var e;
@@ -71,7 +71,7 @@ class ActivityDirectTrainHelper
             }
         else this.EmitEventsForOther(!1)
     }
-    static dav()
+    static c_v()
     {
         var e = ModelManager_1.ModelManager.DirectTrainModel?.GetAllProSubActivityCaches();
         if (e)
@@ -82,21 +82,21 @@ class ActivityDirectTrainHelper
     static async RequestDirectTrainInfoBeforeActivityOpen()
     {
         var e = Protocol_1.Aki.Protocol.$U1.create();
-        e = await Net_1.Net.CallAsync(29824, e);
+        e = await Net_1.Net.CallAsync(26229, e);
         if (e) return e
     }
     static RequestThroughTrain(e, r)
     {
         const t = Protocol_1.Aki.Protocol.zp_.create();
-        t.w6n = e, Net_1.Net.Call(23412, t; e =>
+        t.w6n = e, Net_1.Net.Call(15113, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28792) : ((e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(t.w6n)) !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id && QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 1), r?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26744) : ((e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(t.w6n)) !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id && QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 1), r?.()))
         })
     }
     static async RequestThroughTrainFinishViewAsync(e)
     {
         var r;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动] RequestThroughTrainFinishViewAsync()->", ["actId", e]), ((ActivityDirectTrainHelper.DirectTrainStartConditionMap.get(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone) ?? !1) || this.IsProOpen) && ((r = ModelManager_1.ModelManager.ActivityDirectTrainModel) && r.GetDirectTrainServerRemindId() === e && r.SetServerRemindActivityId(0), (r = Protocol_1.Aki.Protocol.Kx_.create()).w6n = e, await Net_1.Net.CallAsync(19406, r); this.DirectTrainStartConditionMap.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone, !1))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动] RequestThroughTrainFinishViewAsync()->", ["actId", e]), ((ActivityDirectTrainHelper.DirectTrainStartConditionMap.get(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone) ?? !1) || this.IsProOpen) && ((r = ModelManager_1.ModelManager.ActivityDirectTrainModel) && r.GetDirectTrainServerRemindId() === e && r.SetServerRemindActivityId(0), (r = Protocol_1.Aki.Protocol.Kx_.create()).w6n = e, await Net_1.Net.CallAsync(18707, r); this.DirectTrainStartConditionMap.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone, !1))
     }
     static EmitEventsForOther(e)
     {

@@ -62,7 +62,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         var i = this.Entity.GetComponent(45);
         if (i?.Valid)
             for (const s of i.GetAllActivatedSkill())
-                if (9 === s.SkillInfo?.SkillGenre)
+                if (s.SkillGenres.includes(9))
                 {
                     t = s.MNc;
                     break
@@ -82,7 +82,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
     }
     HZo()
     {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()); this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(45); this.aer = this.MZo.Entity.GetComponent(222); this.KZo = this.MZo.Entity.GetComponent(189); this.fAr = this.MZo.Entity.GetComponent(23), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()); this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(45); this.aer = this.MZo.Entity.GetComponent(225); this.KZo = this.MZo.Entity.GetComponent(192); this.fAr = this.MZo.Entity.GetComponent(23), !0)
     }
     her()
     {

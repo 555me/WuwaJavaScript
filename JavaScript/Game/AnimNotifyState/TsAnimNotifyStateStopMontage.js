@@ -15,7 +15,7 @@ class TsAnimNotifyStateStopMontage extends TsAnimNotifyStateBase_1.default
     K2_NotifyTick(t, e, s)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity) && (t.GetComponent(193)?.HasMoveInput && (t = t.GetComponent(192)) && t.MainAnimInstance.Montage_Stop(QUIT_BLEND_TIME), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity) && (t.GetComponent(196)?.HasMoveInput && (t = t.GetComponent(195)) && t.MainAnimInstance.Montage_Stop(QUIT_BLEND_TIME), !0)
     }
 }
 exports.default = TsAnimNotifyStateStopMontage;

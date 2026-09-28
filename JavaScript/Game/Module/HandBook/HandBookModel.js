@@ -199,7 +199,7 @@ class HandBookModel extends ModelBase_1.ModelBase
             case Protocol_1.Aki.Protocol.N6s.Proto_ViewPoint:
                 t = 2;
                 break;
-            case Protocol_1.Aki.Protocol.N6s.Proto_Weapon:
+            case Protocol_1.Aki.Protocol.N6s.zgv:
                 t = 3;
                 break;
             case Protocol_1.Aki.Protocol.N6s.Proto_Animal:
@@ -252,7 +252,7 @@ class HandBookModel extends ModelBase_1.ModelBase
                 o = Protocol_1.Aki.Protocol.N6s.Proto_ViewPoint;
                 break;
             case 3:
-                o = Protocol_1.Aki.Protocol.N6s.Proto_Weapon;
+                o = Protocol_1.Aki.Protocol.N6s.zgv;
                 break;
             case 4:
                 o = Protocol_1.Aki.Protocol.N6s.Proto_Animal;

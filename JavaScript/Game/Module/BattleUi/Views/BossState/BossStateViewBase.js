@@ -27,7 +27,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
         this.HasFallDownTag = !1;
         this.HasFightTag = !1;
         this.OnlyShowInBattleState = !1;
-        this.vN0 = void 0;
+        this.bN0 = void 0;
         this.OnBossHeathChanged = (t, i, e) =>
         {};
         this.u$e = t =>
@@ -87,12 +87,12 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     SetCheckValidCallback(t)
     {
-        this.vN0 = t
+        this.bN0 = t
     }
     CheckEntityValid()
     {
         var t = this.GetEntity();
-        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.vN0?.(this), !1)
+        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.bN0?.(this), !1)
     }
     OnActivate()
     {
@@ -157,7 +157,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     RefreshHardnessAttributeId()
     {
-        this.GetEntity().GetComponent(222).HasTag(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage; this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness; this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax)
+        this.GetEntity().GetComponent(225).HasTag(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage; this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness; this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax)
     }
     OnBossStateChange()
     {}
@@ -175,7 +175,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     {}
     RefreshHiddenTagState()
     {
-        var t = this.GetEntity()?.GetComponent(222);
+        var t = this.GetEntity()?.GetComponent(225);
         this.HasHiddenTag = t?.HasTag(-13489149);
         this.HasFallDownTag = t?.HasTag(1922078392);
         this.HasFightTag = t?.HasTag(1996802261) ?? !1
@@ -210,7 +210,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     GetAttributeComponent()
     {
-        return this.GetEntity().CheckGetComponent(187)
+        return this.GetEntity().CheckGetComponent(190)
     }
     GetCurrentAttributeValueById(t)
     {

@@ -46,8 +46,8 @@ class BulletLogicSupportController extends BulletLogicController_1.BulletLogicCo
     }
     $7o(t)
     {
-        var e = this.Bullet.GetComponent(184);
-        i = t.GetComponent(184).Owner;
+        var e = this.Bullet.GetComponent(187);
+        i = t.GetComponent(187).Owner;
         t = UE.KismetMathLibrary.D_TransformLocation(i.D_GetTransform(), t.Data.Base.CenterOffset.ToUeVector());
         o = UE.KismetMathLibrary.D_TransformLocation(e.ActorTransform; this.Bullet.Data.Base.CenterOffset.ToUeVector());
         this.uoe || this.koe();

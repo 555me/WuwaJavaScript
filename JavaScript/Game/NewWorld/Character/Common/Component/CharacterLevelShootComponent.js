@@ -54,7 +54,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
     OnInitData()
     {
         return this.Hte = this.Entity.GetComponent(3);
-        this.Lie = this.Entity.GetComponent(222);
+        this.Lie = this.Entity.GetComponent(225);
         this._9r = new Array;
         this.u9r = Vector_1.Vector.Create();
         this.c9r = Vector_1.Vector.Create();
@@ -139,7 +139,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
                     i = !0;
                     break
                 }
-                var a = n.Entity.GetComponent(177);
+                var a = n.Entity.GetComponent(180);
                 if (!a)
                 {
                     i = !0;

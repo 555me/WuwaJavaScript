@@ -61,10 +61,10 @@ class SpecialSkillFuLuoLuo extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         this.Jh = this.SpecialSkillComponent.Entity;
-        this.$te = this.Jh.GetComponent(187);
-        this.Xte = this.Jh.GetComponent(210);
+        this.$te = this.Jh.GetComponent(190);
+        this.Xte = this.Jh.GetComponent(213);
         this.n$t = this.Jh.CheckGetComponent(3);
-        this.Jh.GetComponent(103)?.SetEnableRefreshStarScarByEnergy(!1);
+        this.Jh.GetComponent(104)?.SetEnableRefreshStarScarByEnergy(!1);
         var t = this.Jh.GetComponent(0);
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId();
         this.fwu();
@@ -121,7 +121,7 @@ this.ewu], ["", t]);
     QQu(t)
     {
         var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, 2)?.Entity;
-        e ? (((this.Gin = e)?.GetComponent(193))?.SetWalkOffLedgeRecord(!t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "弗洛洛大招边缘保护", ["开关", t]); this.pKu = t) : this.Gin = void 0
+        e ? (((this.Gin = e)?.GetComponent(196))?.SetWalkOffLedgeRecord(!t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "弗洛洛大招边缘保护", ["开关", t]); this.pKu = t) : this.Gin = void 0
     }
     RefreshStarScarMaterial()
     {
@@ -130,7 +130,7 @@ this.ewu], ["", t]);
     }
     _F1(t)
     {
-        this.pKu && t?.Entity === this.Jh && this.Jh?.GetComponent(104)?.DisableRoleWithoutEffect()
+        this.pKu && t?.Entity === this.Jh && this.Jh?.GetComponent(105)?.DisableRoleWithoutEffect()
     }
 }
 exports.SpecialSkillFuLuoLuo = SpecialSkillFuLuoLuo;

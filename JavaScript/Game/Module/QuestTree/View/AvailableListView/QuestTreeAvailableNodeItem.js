@@ -32,7 +32,7 @@ this.zNd]]
         this.Pe = e;
         this.SetSpriteByPath(e.TypeIconPath; this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Config.Name);
         this.GetSprite(0).SetUIActive(2 === e.Type);
-        this.GetSprite(1).SetUIActive(9 === e.Type);
+        this.GetSprite(1).SetUIActive(9 === e.Type || 17 === e.Type);
         this.GetItem(8).SetUIActive(e.HasNewTag());
         this.GetSprite(5).SetUIActive(!1);
         this.GetText(6).SetUIActive(!1);

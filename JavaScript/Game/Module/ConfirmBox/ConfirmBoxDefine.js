@@ -32,6 +32,7 @@ class ConfirmBoxDataNew extends UiPopViewData_1.UiPopViewData
         this.Tip = void 0;
         this.TextArgs = void 0;
         this.TableTxtArgNew = void 0;
+        this.ErrorCode = void 0;
         this.SetTipsBgRed = !1;
         this.CanClickDuringTimer = !0;
         this.IsEscViewTriggerCallBack = !0;

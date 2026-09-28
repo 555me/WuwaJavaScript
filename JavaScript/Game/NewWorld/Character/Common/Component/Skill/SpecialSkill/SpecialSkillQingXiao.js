@@ -35,7 +35,7 @@ class SpecialSkillQingXiao extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         var i = this.SpecialSkillComponent.Entity;
-        this.Lie = i.GetComponent(222);
+        this.Lie = i.GetComponent(225);
         this.Hte = i.GetComponent(3);
         this.oRe = i.GetComponent(49);
         this.NSg = this.Lie?.ListenForTagAddOrRemove(1900771023; this.VSg)

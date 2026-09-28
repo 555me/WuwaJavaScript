@@ -12,18 +12,29 @@ class ReferenceTriggerVolumeLogic
     constructor(e)
     {
         this.Ksr = new Map;
+        this.dIM = new Map;
         this.Qsr = new Set;
         this.yu1 = new Set;
         this.$sr = [];
-        for (const r of e)
+        for (const i of e)
         {
-            var t = r.PathName.split(".");
+            var t = i.PathName.split(".");
             t?.length === VALID_LEN && this.Qsr.add(t[1] + "." + t[2])
         }
     }
     AddVolume(e, t)
     {
-        this.Qsr.has(e) && (this.Vr(e, t); this.Ksr.set(e, t))
+        if (this.Qsr.has(e))
+        {
+            var i = this.Ksr.get(e);
+            if (i)
+            {
+                if (i === t) return;
+                this.RemoveVolume(e)
+            }
+            this.Vr(e, t);
+            this.Ksr.set(e, t)
+        }
     }
     RemoveVolume(e)
     {
@@ -41,6 +52,7 @@ class ReferenceTriggerVolumeLogic
         this.yu1.size && (this.yu1.clear(); this.Ysr(!1));
         this.Qsr.clear();
         this.Ksr.clear();
+        this.dIM.clear();
         this.$sr.length = 0
     }
     Destroy()
@@ -73,30 +85,35 @@ class ReferenceTriggerVolumeLogic
     {
         return e === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()
     }
-    Vr(r, e)
+    Vr(i, e)
     {
         if (e?.IsValid())
         {
             var t = (0, puerts_1.$ref)(void 0);
-            i = (e.GetOverlappingActors(t), (0, puerts_1.$unref)(t));
-            if (0 < i?.Num())
-                for (let e = 0; t = i.Num(); e < t; e++)
+            r = (e.GetOverlappingActors(t), (0, puerts_1.$unref)(t));
+            if (0 < r?.Num())
+                for (let e = 0; t = r.Num(); e < t; e++)
                 {
-                    var s = i.Get(e);
-                    this.OnCollisionEnterFunc(r, s)
+                    var s = r.Get(e);
+                    this.OnCollisionEnterFunc(i, s)
                 }
-            e.OnActorBeginOverlap.Add((e, t) =>
-            {
-                this.OnCollisionEnterFunc(r, t)
-            }), e.OnActorEndOverlap.Add((e, t) =>
-            {
-                this.OnCollisionExitFunc(r, t)
-            })
+            t = {
+                Begin: (e, t) =>
+                {
+                    this.OnCollisionEnterFunc(i, t)
+                },
+                End: (e, t) =>
+                {
+                    this.OnCollisionExitFunc(i, t)
+                }
+            };
+            this.dIM.set(i, t), e.OnActorBeginOverlap.Add(t.Begin), e.OnActorEndOverlap.Add(t.End)
         }
     }
     kre(e, t)
     {
-        t?.IsValid() && (this.yu1.has(e) && this.OnCollisionExitFunc(e, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()), t.OnActorBeginOverlap.Clear(), t.OnActorEndOverlap.Clear())
+        var i = this.dIM.get(e);
+        t?.IsValid() ? (this.yu1.has(e) && this.OnCollisionExitFunc(e, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()), i && (t.OnActorBeginOverlap.Remove(i.Begin), t.OnActorEndOverlap.Remove(i.End); this.dIM.delete(e))) : this.dIM.delete(e)
     }
     Ysr(t)
     {

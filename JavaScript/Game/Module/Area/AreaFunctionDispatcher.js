@@ -18,7 +18,7 @@ class AreaFunctionDispatcher
         this.hB0 = [];
         this.lB0 = [];
         this.cY = !0;
-        this.Lhv = 0;
+        this.quv = 0;
         this.nye = () =>
         {
             EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea; this.Hje) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea; this.Hje), ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
@@ -45,27 +45,27 @@ class AreaFunctionDispatcher
     {
         this.Cde();
         this.cB0("Destroy");
-        this.hB0 = [], 0 < this.Lhv && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 101, "[AreaFunctionDispatcher.Destroy] 销毁时仍有未完成的 EnterArea 请求,可能是断线或场景切换导致,强制清零", ["count";
-this.Lhv]);
-        this.Lhv = 0
+        this.hB0 = [], 0 < this.quv && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 102, "[AreaFunctionDispatcher.Destroy] 销毁时仍有未完成的 EnterArea 请求,可能是断线或场景切换导致,强制清零", ["count";
+this.quv]);
+        this.quv = 0
     }
     OnTick(e)
     {
-        if (!(0 < this.Lhv))
+        if (!(0 < this.quv))
             for (const t of this.lB0) t.OnTick(e)
     }
     SetEnabled(e, t)
     {
-        this.cY !== e && (this.cY = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 101, "[AreaFunctionDispatcher.SetEnabled]", ["enabled", e], ["reason", t], ["curFunctionIds";
+        this.cY !== e && (this.cY = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 102, "[AreaFunctionDispatcher.SetEnabled]", ["enabled", e], ["reason", t], ["curFunctionIds";
 this.hB0]), e ? 0 < this.hB0.length && this.dB0(this.hB0) : this.cB0(t))
     }
     IncrementPendingAreaRequest()
     {
-        this.Lhv++
+        this.quv++
     }
     DecrementPendingAreaRequest()
     {
-        this.Lhv <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 101, "[AreaFunctionDispatcher.DecrementPendingAreaRequest] 计数器已为 0,可能有重复 decrement") : this.Lhv--
+        this.quv <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 102, "[AreaFunctionDispatcher.DecrementPendingAreaRequest] 计数器已为 0,可能有重复 decrement") : this.quv--
     }
     dde()
     {
@@ -83,7 +83,7 @@ this.hB0]), e ? 0 < this.hB0.length && this.dB0(this.hB0) : this.cB0(t))
         {
             var i, n;
             r = ConfigManager_1.ConfigManager.AreaConfig?.GetAreaFunction(s);
-            r ? (i = r.Data.Type, t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 101, "同 Type 多份功能,只保留首个", ["type", ICommon_1.EAreaFunctionType[i]], ["skipped", s]) : (n = (0, AreaFunctionRegistry_1.getFunctionHandler)(i)) ? (n = n.Create(r.Data, r.Id)) && (n.OnEnter(), t.add(i); this.lB0.push(n)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 101, "未注册的 Type,跳过", ["type", i], ["id", s])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 101, "区域功能配置缺失", ["id", s])
+            r ? (i = r.Data.Type, t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 102, "同 Type 多份功能,只保留首个", ["type", ICommon_1.EAreaFunctionType[i]], ["skipped", s]) : (n = (0, AreaFunctionRegistry_1.getFunctionHandler)(i)) ? (n = n.Create(r.Data, r.Id)) && (n.OnEnter(), t.add(i); this.lB0.push(n)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 102, "未注册的 Type,跳过", ["type", i], ["id", s])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 102, "区域功能配置缺失", ["id", s])
         }
     }
     cB0(t)

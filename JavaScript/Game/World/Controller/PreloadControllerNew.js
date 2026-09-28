@@ -24,7 +24,6 @@ BaseConfigController_1 = require("../../../Launcher/BaseConfig/BaseConfigControl
 IComponent_1 = require("../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
-PublicUtil_1 = require("../../Common/PublicUtil");
 InputModel_1 = require("../../Input/InputModel");
 IosAuditController_1 = require("../../IosAudit/IosAuditController");
 IosAuditDefine_1 = require("../../IosAudit/IosAuditDefine");
@@ -46,7 +45,6 @@ commonMajorPaths = ["/Game/Aki/Data/Fight/CDT_CommonBulletData.CDT_CommonBulletD
 commonOtherPaths = ["/Game/Aki/UI/UIResources/UiFight/Atlas/SP_FightPutong.SP_FightPutong", "/Game/Aki/Character/BaseCharacter/Abilities/GA/GA_Base.GA_Base_C", "/Game/Aki/Effect/UI/Niagaras/Common/NS_Fx_LGUI_FightQTE_001.NS_Fx_LGUI_FightQTE_001", "/Game/Aki/Effect/UI/Niagaras/Common/NS_Fx_LGUI_FightQTE_002.NS_Fx_LGUI_FightQTE_002", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_Character_ChangeRole.DA_Fx_Character_ChangeRole", "/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning.BP_Fx_Scanning_C", "/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Control_Obj.BP_Fx_Control_Obj_C", "/Game/Aki/Data/Fight/BulletCampAsset/DT_AllBulletCampAsset.DT_AllBulletCampAsset", "/Game/Aki/Data/Fight/BulletDataAsset/DT_AllBulletLogicTypeNew.DT_AllBulletLogicTypeNew", "/Game/Aki/Data/Fight/CommonGB/DT_AllKuroBpDataGroup.DT_AllKuroBpDataGroup", "/Game/Aki/Effect/Niagara/NI_Common/NS_Fx_Control_Obj_Beam.NS_Fx_Control_Obj_Beam", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_HuluWarning.DA_Fx_HuluWarning", "/Game/Aki/Data/Fight/UI/DT_PanelQte.DT_PanelQte", "/Game/Aki/Data/Qte/DT_CommonQte.DT_CommonQte", "/Game/Aki/Data/Qte/DT_BattleQte.DT_BattleQte", "/Game/Aki/UI/Framework/PredefColor/DT_PredefColor.DT_PredefColor", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_UIChangeRole.DA_Fx_UIChangeRole", "/Game/Aki/TypeScript/Game/Render/Scene/Item/SceneInteractionActor.SceneInteractionActor_C", RenderConfig_1.RenderConfig.CharMaterialContainerDataPath, RenderConfig_1.RenderConfig.EmptyMaterialPath, RoleDefine_1.UI_ABP_PATH, NpcIconDefine_1.HEADSTATE_SCALE_CURVE_PATH, NpcIconDefine_1.DIALOG_SCALE_CURVE_PATH, AutoAttachDefine_1.INERTIA_CURVE_PATH, AutoAttachDefine_1.VELOCITY_CURVE_PATH, AutoAttachDefine_1.BOUNDARY_CURVE_PATH, PreloadConstants_1.ACC_LERP_CURVE_PATH, PreloadConstants_1.SWIM_ACCELERATOR_CURVE_PATH, PreloadConstants_1.SWIM_ROTATOR_CURVE_PATH, PreloadConstants_1.BASE_MOVE_INHERIT_CURVE_PATH, CharacterSplineMoveComponent_1.CharacterSplineMoveComponent.DaPath, PreloadConstants_1.ANGLE_TO_STEP_FREQUENCY_CURVE_PATH, PreloadConstants_1.ANGLE_TO_STEP_LENGTH_CURVE_PATH, PreloadConstants_1.BATTLE_SETTLEMENT_TIME_SCALE_CURVE_PATH, CharacterGlideComponent_1.SOAR_CONFIG_BASE_PATH, CharacterGlideComponent_1.SOAR_CAMERA_SHAKE_PATH, CharacterGlideComponent_1.SOAR_CAMERA_SHAKE_CURVE_PATH, CharacterGlideComponent_1.SOAR_AUTO_FLIGHT_PATH, InputModel_1.INPUT_COMMAND_TRANSFORM_DT_PATH];
 commonEffectPaths = ["/Game/Aki/Data/Camera/DA_FightCameraConfig.DA_FightCameraConfig", "/Game/Aki/Data/Fight/BulletDataAsset/DA_CommonBullet.DA_CommonBullet", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_WeaponEnd.DA_Fx_Group_WeaponEnd", "/Game/Aki/Effect/EffectGroup/R2T1JinxiMd20011/DA_Fx_Group_R1s_Shoudao.DA_Fx_Group_R1s_Shoudao", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_ChangeRole.DA_Fx_Group_ChangeRole", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_ChangeRoleStart.DA_Fx_Group_ChangeRoleStart", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Control_Obj_Hand.DA_Fx_Group_Control_Obj_Hand", "/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_Animal_Vanish.DA_Fx_Animal_Vanish", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_XieZou_Qidong00.DA_Fx_Group_XieZou_Qidong00", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_XieZou_Gaowen00.DA_Fx_Group_XieZou_Gaowen00", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_HuluStart.DA_Fx_HuluStart", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_TimeFreeze_LimitDodge.DA_Fx_TimeFreeze_LimitDodge", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Press_Smoke.DA_Fx_Group_Press_Smoke", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Hook_Miaodian_Lock.DA_Fx_Group_Hook_Miaodian_Lock", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Hook_Miaodian_LockDown.DA_Fx_Group_Hook_Miaodian_LockDown", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_ChangeRole_Play.DA_Fx_Group_ChangeRole_Play"];
 NEED_PRELOAD_DISTANCE = 4e6;
-CHARACTER_PREFIX_PATH = "/Game/Aki/Character/";
 animSequenceBasesRef = (0, puerts_1.$ref)(UE.NewArray(UE.AnimSequenceBase));
 animNotifyEventsRef = (0, puerts_1.$ref)(UE.NewArray(UE.AnimNotifyEvent));
 animationAssetSetRef = (0, puerts_1.$ref)(UE.NewSet(UE.AnimationAsset));
@@ -60,31 +58,13 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase
     }
     static Spr()
     {
-        var o = ModelManager_1.ModelManager.PreloadModelNew;
-        if (PublicUtil_1.PublicUtil.UseDbConfig())
+        var e = ModelManager_1.ModelManager.PreloadModelNew;
+        o = e.GetCommonSkillPreloadData();
+        if (!o?.length) return !1;
+        for (const r of o)
         {
-            var e = o.GetCommonSkillPreloadData();
-            if (!e?.length) return !1;
-            for (const n of e)
-            {
-                var t = new PreloadDefine_1.AssetElement(void 0);
-                this.ypr(n, t), o.AddCommonSkill(n.Id, n.HasMontagePath, t)
-            }
-        }
-        else
-        {
-            var r = UE.KuroStaticLibrary.GetFilesRecursive(o.CommonSkillJsonExportPath, "*", !0, !1);
-            for (let e = 0; e < r.Num();
-                ++e)
-            {
-                var a = r.Get(e);
-                i = (0, puerts_1.$ref)("");
-                if (UE.KuroStaticLibrary.LoadFileToString(i, a), !(i = (0, puerts_1.$unref)(i))?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 加载文件失败", ["path", a]), !1;
-                i = JSON.parse(i);
-                if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 序列化skillAssetRecord失败", ["path", a]), !1;
-                a = new PreloadDefine_1.AssetElement(void 0);
-                this.ypr(i.AssetRecord, a), o.AddCommonSkill(i.SkillId, i.HasMontagePath, a)
-            }
+            var t = new PreloadDefine_1.AssetElement(void 0);
+            this.ypr(r, t), e.AddCommonSkill(r.Id, r.HasMontagePath, t)
         }
         return !0
     }
@@ -130,30 +110,30 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase
         var r = Vector_1.Vector.Create(ModelManager_1.ModelManager.GameModeModel.BornLocation);
         a = Vector_1.Vector.Create();
         i = new Array;
-        for (const d of t)
+        for (const f of t)
         {
-            var n = d.Entity.GetComponent(0);
-            d.IsInit || n.GetLoading() || n.GetRemoveState() || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Custom || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || (n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player || (n = n.GetLocation(); a.X = n.X; a.Y = n.Y; a.Z = n.Z, Vector_1.Vector.DistSquared(r, a) <= NEED_PRELOAD_DISTANCE)) && (i.push(d), o.AddNeedWaitEntity(d.Id))
+            var n = f.Entity.GetComponent(0);
+            f.IsInit || n.GetLoading() || n.GetRemoveState() || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Custom || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || (n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player || (n = n.GetLocation(); a.X = n.X; a.Y = n.Y; a.Z = n.Z, Vector_1.Vector.DistSquared(r, a) <= NEED_PRELOAD_DISTANCE)) && (i.push(f), o.AddNeedWaitEntity(f.Id))
         }
         let l = i.length;
         if (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 批量预加载实体:开始", ["当前实体总数", t.length], ["需要预加载的实体个数", l]); 0 === l) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 需要预加载的实体数量为0"), !1;
         var _;
         s = new Array;
-        for (const u of i)
+        for (const c of i)
         {
-            const c = u.Entity.GetComponent(0);
-            u.IsInit || c.GetLoading() || (ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(u) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 预加载单个实体:开始", ["CreatureDataId";
-c.GetCreatureDataId()], ["PbDataId";
-c.GetPbDataId()], ["Reason", "PreloadController.PreloadEntities"], ["Count", l]); _ = this.PreloadEntity(u, e; e =>
+            const C = c.Entity.GetComponent(0);
+            c.IsInit || C.GetLoading() || (ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(c) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 预加载单个实体:开始", ["CreatureDataId";
+C.GetCreatureDataId()], ["PbDataId";
+C.GetPbDataId()], ["Reason", "PreloadController.PreloadEntities"], ["Count", l]); _ = this.PreloadEntity(c, e; e =>
             {
-                l--, ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(u) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 预加载实体:结束", ["CreatureDataId";
-c.GetCreatureDataId()], ["PbDataId";
-c.GetPbDataId()], ["预加载结果", e], ["调用代码位置", "PreloadController.PreloadEntities"], ["Count", l]), o.RemoveNeedWaitEntity(u.Id)
+                l--, ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(c) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 预加载实体:结束", ["CreatureDataId";
+C.GetCreatureDataId()], ["PbDataId";
+C.GetPbDataId()], ["预加载结果", e], ["调用代码位置", "PreloadController.PreloadEntities"], ["Count", l]), o.RemoveNeedWaitEntity(c.Id)
             }), s.push(_))
         }
-        let f = !0;
-        for (const C of await Promise.all(s)) 2 === C && (f = !1);
-        return ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 批量预加载实体:结束", ["预加载结果", f]), f
+        let d = !0;
+        for (const u of await Promise.all(s)) 2 === u && (d = !1);
+        return ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 批量预加载实体:结束", ["预加载结果", d]), d
     }
     static async PreloadEntity(e, o, t)
     {
@@ -168,97 +148,97 @@ c.GetPbDataId()], ["预加载结果", e], ["调用代码位置", "PreloadControl
         let l = void 0;
         _ = void 0;
         s = void 0;
-        f = void 0;
         d = void 0;
-        u = (o && (l = o.CreateChild(`预加载实体, CreatureDataId:${i.GetCreatureDataId()}, PbDataId:` + i.GetPbDataId(), !0); _ = l.CreateChild("预加载实体主要资源", !0); s = l.CreateChild("预加载技能资源", !0); f = l.CreateChild("预加载子弹资源", !0); d = l.CreateChild("预加载实体固有资源", !0)), l?.Start(); r.GetEntityAssetElement(i.GetCreatureDataId()));
-        if (u) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 实体重复预加载"), t?.(2), l?.Stop(), n.Stop(), 2;
-        (u = new PreloadDefine_1.EntityAssetElement(e)).LoadState = 0;
-        u.Promise = a.Promise, u.AddCallback(t);
-        u.MainAsset.AddObjectCallback = (e, o) =>
+        f = void 0;
+        c = (o && (l = o.CreateChild(`预加载实体, CreatureDataId:${i.GetCreatureDataId()}, PbDataId:` + i.GetPbDataId(), !0); _ = l.CreateChild("预加载实体主要资源", !0); s = l.CreateChild("预加载技能资源", !0); d = l.CreateChild("预加载子弹资源", !0); f = l.CreateChild("预加载实体固有资源", !0)), l?.Start(); r.GetEntityAssetElement(i.GetCreatureDataId()));
+        if (c) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 实体重复预加载"), t?.(2), l?.Stop(), n.Stop(), 2;
+        (c = new PreloadDefine_1.EntityAssetElement(e)).LoadState = 0;
+        c.Promise = a.Promise, c.AddCallback(t);
+        c.MainAsset.AddObjectCallback = (e, o) =>
         {
-            u && 4 === u.LoadState || r.HoldPreloadObject.AddEntityAsset(i.GetCreatureDataId(), e)
+            c && 4 === c.LoadState || r.HoldPreloadObject.AddEntityAsset(i.GetCreatureDataId(), e)
         };
         var o = e.Entity.GetComponent(1);
-        c = i.GetModelConfig();
-        if (o?.SetupReplacement(c, u), r.AddEntityAsset(i.GetCreatureDataId(), u), i.ModelBlueprintPath)
+        C = i.GetModelConfig();
+        if (o?.SetupReplacement(C, c), r.AddEntityAsset(i.GetCreatureDataId(), c), i.ModelBlueprintPath)
         {
             o = i.GetPbEntityInitData();
             let e = void 0;
-            if (o && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "ModelComponent")), !this.Svl(u.MainAsset, e)) return t?.(2), l?.Stop(), n.Stop(), 2
+            if (o && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "ModelComponent")), !this.Svl(c.MainAsset, e)) return t?.(2), l?.Stop(), n.Stop(), 2
         }
-        else if (!this.CollectAssetByModelId(u; i.GetModelId())) return t?.(2), l?.Stop(), n.Stop(), 2;
-        i.IsAutoRole() && (o = i.GetAutoRoleConfig()?.Id) && (t = CharacterPreloadById_1.configCharacterPreloadById.GetConfig(o)) && this.ypr(t, u.MainAsset), _?.Start();
+        else if (!this.CollectAssetByModelId(c; i.GetModelId())) return t?.(2), l?.Stop(), n.Stop(), 2;
+        i.IsAutoRole() && (o = i.GetAutoRoleConfig()?.Id) && (t = CharacterPreloadById_1.configCharacterPreloadById.GetConfig(o)) && this.ypr(t, c.MainAsset), _?.Start();
         var o = new GameModePromise_1.GameModePromise;
-        C = (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主要资源", ["CreatureDataId", u?.CreatureDataComponent?.GetCreatureDataId()], ["EntityId", e.Entity?.Id], ["ModelId", i?.GetModelId()], ["Dis", c?.描述], ["BP", c?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip());
-        t = (this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o, void 0, C), await o.Promise);
-        if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()]), u.DoCallback(2), l?.Stop(), n.Stop(), 2;
-        if (!e?.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        var c = e.Entity.GetComponent(237);
-        m = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
-        switch (d?.Start(); i.GetEntityConfigType())
+        u = (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主要资源", ["CreatureDataId", c?.CreatureDataComponent?.GetCreatureDataId()], ["EntityId", e.Entity?.Id], ["ModelId", i?.GetModelId()], ["Dis", C?.描述], ["BP", C?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(c.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip());
+        t = (this.LoadAssetAsync(c.MainAsset, c.LoadPriority, !1, o, void 0, u), await o.Promise);
+        if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()]), c.DoCallback(2), l?.Stop(), n.Stop(), 2;
+        if (!e?.Valid) return c.DoCallback(4), l?.Stop(), n.Stop(), 4;
+        var C = e.Entity.GetComponent(240);
+        m = (C && (C.InitPreload(c), await C.InitMorph()), new Array);
+        switch (f?.Start(); i.GetEntityConfigType())
         {
             case Protocol_1.Aki.Protocol.rLs.F6n:
                 var g = ModelManager_1.ModelManager.GameModeModel.MapId;
                 P = i.GetPbDataId();
                 g = r.PbDataPreloadDataMap.get(g)?.get(P);
-                if (g) this.ypr(g, u.MainAsset);
+                if (g) this.ypr(g, c.MainAsset);
                 else
                 {
                     P = i.GetTemplateId();
                     if (!P) break;
                     g = r.GetTemplatePreloadData(P);
-                    g && this.ypr(g, u.MainAsset)
+                    g && this.ypr(g, c.MainAsset)
                 }
                 break;
             case Protocol_1.Aki.Protocol.rLs.lTs:
                 var P = i.GetPbEntityInitData()?.BlueprintType;
-                P && (g = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(P)) && (P = r.GetTemplatePreloadData(g.Id)) && this.ypr(P, u.MainAsset);
+                P && (g = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(P)) && (P = r.GetTemplatePreloadData(g.Id)) && this.ypr(P, c.MainAsset);
                 break;
             case Protocol_1.Aki.Protocol.rLs.Proto_Template:
                 g = i.GetPbDataId();
                 P = r.GetTemplatePreloadData(g);
-                P && this.ypr(P, u.MainAsset)
+                P && this.ypr(P, c.MainAsset)
         }
         o = new GameModePromise_1.GameModePromise;
-        if (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主体固定资源资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["EntityConfigType";
-i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]); this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o; e =>
+        if (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主体固定资源资源", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()], ["EntityConfigType";
+i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(c.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]); this.LoadAssetAsync(c.MainAsset, c.LoadPriority, !1, o; e =>
             {
-                e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载固定资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()])
-            }, C), m.push(o.Promise), d?.Stop(), s?.Start(), u.FightAssetManager.SkillAssetManager.SkillAssetMap.size)
+                e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载固定资源失败", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()])
+            }, u), m.push(o.Promise), f?.Stop(), s?.Start(), c.FightAssetManager.SkillAssetManager.SkillAssetMap.size)
         {
-            let o = u.FightAssetManager.SkillAssetManager.SkillAssetMap.size;
-            for (const [E, L] of u.FightAssetManager.SkillAssetManager.SkillAssetMap)
+            let o = c.FightAssetManager.SkillAssetManager.SkillAssetMap.size;
+            for (const [L, E] of c.FightAssetManager.SkillAssetManager.SkillAssetMap)
             {
-                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载技能资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["SkillId", E], ["\nAssets", "\n" + Array.from(L.AssetPathSet).map(e => "" + e).join("\n")]);
+                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载技能资源", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()], ["SkillId", L], ["\nAssets", "\n" + Array.from(E.AssetPathSet).map(e => "" + e).join("\n")]);
                 var A = new GameModePromise_1.GameModePromise;
-                this.LoadAssetAsync(L, u.LoadPriority, !1, A; e =>
+                this.LoadAssetAsync(E, c.LoadPriority, !1, A; e =>
                 {
-                    --o || s?.Stop(), e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载技能失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["SkillId", E])
-                }, C), m.push(A.Promise)
+                    --o || s?.Stop(), e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载技能失败", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()], ["SkillId", L])
+                }, u), m.push(A.Promise)
             }
         }
         else s?.Stop();
-        f?.Start();
-        const v = u.FightAssetManager.BulletAssetManager;
-        let h = v.BulletAssetMap.size;
-        if (h)
-            for (const [I, S] of v.BulletAssetMap)
+        d?.Start();
+        const M = c.FightAssetManager.BulletAssetManager;
+        let v = M.BulletAssetMap.size;
+        if (v)
+            for (const [I, y] of M.BulletAssetMap)
             {
-                var M;
-                D = new GameModePromise_1.GameModePromise;
-                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && (M = v.IndexMapping.get(I), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载子弹资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["bulletId", M], ["\nAssets", "\n" + Array.from(S.AssetPathSet).map(e => "" + e).join("\n")]);
-                this.LoadAssetAsync(S, u.LoadPriority, !1, D; e =>
+                var D;
+                h = new GameModePromise_1.GameModePromise;
+                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && (D = M.IndexMapping.get(I), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载子弹资源", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()], ["bulletId", D], ["\nAssets", "\n" + Array.from(y.AssetPathSet).map(e => "" + e).join("\n")]);
+                this.LoadAssetAsync(y, c.LoadPriority, !1, h; e =>
                 {
-                    --h || f?.Stop(), e || (e = v.IndexMapping.get(I), Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载子弹失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["BulletId", e]))
-                }, C), m.push(D.Promise)
+                    --v || d?.Stop(), e || (e = M.IndexMapping.get(I), Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载子弹失败", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()], ["BulletId", e]))
+                }, u), m.push(h.Promise)
             }
-        else f?.Stop();
+        else d?.Stop();
         t = await Promise.all(m);
-        if (!e.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        if (i.GetRemoveState()) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
+        if (!e.Valid) return c.DoCallback(4), l?.Stop(), n.Stop(), 4;
+        if (i.GetRemoveState()) return c.DoCallback(4), l?.Stop(), n.Stop(), 4;
         let p = !0;
-        for (const y of t) y || (p = !1);
-        return p ? (a.SetResult(3); i.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, e), u.DoCallback(3), l?.Stop(), n.Stop(), a.Promise) : (u.DoCallback(2), l?.Stop(), n.Stop(), 2)
+        for (const B of t) B || (p = !1);
+        return p ? (a.SetResult(3); i.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, e), c.DoCallback(3), l?.Stop(), n.Stop(), a.Promise) : (c.DoCallback(2), l?.Stop(), n.Stop(), 2)
     }
     static RemoveEntity(e)
     {
@@ -311,33 +291,33 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
         a = ModelManager_1.ModelManager.PreloadModelNew;
         let i = void 0;
         n = -1;
-        for (const d of e)
-            if ("SetPlotMode" === d.Name)
+        for (const f of e)
+            if ("SetPlotMode" === f.Name)
             {
-                var l = d.Params;
+                var l = f.Params;
                 i = l.Mode
             }
-        else if ("BeginFlowTemplate" === d.Name)
+        else if ("BeginFlowTemplate" === f.Name)
         {
-            l = d.Params;
+            l = f.Params;
             n = l.Actors.findIndex(e => e.IsPlayer)
         }
-        else if ("ShowTalk" === d.Name)
+        else if ("ShowTalk" === f.Name)
         {
             var _, s;
-            f = d.Params;
-            if ("LevelA" !== i && "LevelB" !== i || (_ = f.SequenceDataAsset) && a.PlotAssetManager.AddPath(o, _), "LevelC" === i || "LevelB" === i)
+            d = f.Params;
+            if ("LevelA" !== i && "LevelB" !== i || (_ = d.SequenceDataAsset) && a.PlotAssetManager.AddPath(o, _), "LevelC" === i || "LevelB" === i)
             {
-                const u = [];
-                f.TalkItems.forEach(e =>
+                const c = [];
+                d.TalkItems.forEach(e =>
                 {
-                    e.TidTalk && e.PlayVoice && u.push(e.TidTalk)
+                    e.TidTalk && e.PlayVoice && c.push(e.TidTalk)
                 });
-                for (const c of u) StringUtils_1.StringUtils.IsEmpty(c) || (s = PlotAudioById_1.configPlotAudioById.GetConfig(c)) && s.GenLipSync && (s = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(s), a.PlotAssetManager.AddPath(o, s))
+                for (const C of c) StringUtils_1.StringUtils.IsEmpty(C) || (s = PlotAudioById_1.configPlotAudioById.GetConfig(C)) && s.GenLipSync && (s = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(s), a.PlotAssetManager.AddPath(o, s))
             }
-            "LevelC" === i && this.HG0(f, n, o)
+            "LevelC" === i && this.HG0(d, n, o)
         }
-        else "PlaySequenceData" === d.Name ? (_ = d.Params.Path) && a.PlotAssetManager.AddPath(o, _) : "PlayMovie" === d.Name && (f = d.Params, (r = ConfigManager_1.ConfigManager.VideoConfig.GetVideoData(f.VideoName)) ? (a.PlotAssetManager.AddPath(o, r.CgFile); t.VideoPath = r.CgFile) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 27, "[预加载][Plot] 视频数据不存在", ["视频名称", f.VideoName]))
+        else "PlaySequenceData" === f.Name ? (_ = f.Params.Path) && a.PlotAssetManager.AddPath(o, _) : "PlayMovie" === f.Name && (d = f.Params, (r = ConfigManager_1.ConfigManager.VideoConfig.GetVideoData(d.VideoName)) ? (a.PlotAssetManager.AddPath(o, r.CgFile); t.VideoPath = r.CgFile) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 27, "[预加载][Plot] 视频数据不存在", ["视频名称", d.VideoName]))
     }
     static HG0(e, o, t)
     {
@@ -465,15 +445,15 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
             e.RemoveLoading(s), a?.IsValid() ? (e.AddObject(s, a), a.IsA(UE.AnimMontage.StaticClass()) && (t = e.GetEntityAssetElement()) && (t = t.Entity?.GetComponent(27)) && (r = UE.BlueprintPathsLibrary.GetBaseFilename(s), t.AddMontage(r, a, s))) : (o = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 同步加载资源失败", ["Path", s]))
         }
         var i = 0 < e.LoadingSet.size;
-        for (const f of e.LoadingSet)
+        for (const d of e.LoadingSet)
         {
             var n, l;
-            _ = ResourceSystem_1.ResourceSystem.Load(f, UE.Object);
-            e.RemoveLoading(f), _?.IsValid() ? (e.AddObject(f, _), _.IsA(UE.AnimMontage.StaticClass()) && (n = e.GetEntityAssetElement()) && (n = n.Entity?.GetComponent(27)) && (l = UE.BlueprintPathsLibrary.GetBaseFilename(f), n.AddMontage(l, _, f))) : (o = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 同步加载资源失败", ["Path", f]))
+            _ = ResourceSystem_1.ResourceSystem.Load(d, UE.Object);
+            e.RemoveLoading(d), _?.IsValid() ? (e.AddObject(d, _), _.IsA(UE.AnimMontage.StaticClass()) && (n = e.GetEntityAssetElement()) && (n = n.Entity?.GetComponent(27)) && (l = UE.BlueprintPathsLibrary.GetBaseFilename(d), n.AddMontage(l, _, d))) : (o = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 同步加载资源失败", ["Path", d]))
         }
         return [o, i]
     }
-    static Apr(n, l, _, s; f = !1)
+    static Apr(n, l, _, s; d = !1)
     {
         if (n.NeedLoadAssets.length)
         {
@@ -485,13 +465,13 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
             for (let e = 0; e < n.NeedLoadAssets.length; e++)
             {
                 var o = n.NeedLoadAssets[e];
-                const d = n.NeedLoadAssetTypes[e];
+                const f = n.NeedLoadAssetTypes[e];
                 n.AddLoading(o);
                 this.xpr(o, l, (e, o, t) =>
                 {
                     if (a--, n.RemoveLoading(o), e)
                     {
-                        if (1 === d && t.IsA(UE.AnimMontage.StaticClass()) && r && (e = UE.BlueprintPathsLibrary.GetBaseFilename(o), r.AddMontage(e, t, o)), n.AddObject(o, t), s) switch (d)
+                        if (1 === f && t.IsA(UE.AnimMontage.StaticClass()) && r && (e = UE.BlueprintPathsLibrary.GetBaseFilename(o), r.AddMontage(e, t, o)), n.AddObject(o, t), s) switch (f)
                         {
                             case 2:
                                 this.upr(n, t);
@@ -507,8 +487,8 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
                         }
                     }
                     else i++;
-                    a || (s && n.NeedLoadCount() ? this.Apr(n, l, _, s, f) : _?.(0 === i))
-                }, f)
+                    a || (s && n.NeedLoadCount() ? this.Apr(n, l, _, s, d) : _?.(0 === i))
+                }, d)
             }
             n.NeedLoadAssets.length = 0;
             n.NeedLoadAssetTypes.length = 0
@@ -625,30 +605,11 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
     }
     static CollectAssetByModelId(e, o, t)
     {
-        var r = ModelManager_1.ModelManager.PreloadModelNew;
-        if (PublicUtil_1.PublicUtil.UseDbConfig())
-        {
-            var a = r.GetModelConfigPreloadData(o);
-            if (!a) return !1;
-            e.BlueprintClassPath = a.ActorClassPath;
-            const i = t ?? e.MainAsset;
-            this.ypr(a, i)
-        }
-        else
-        {
-            a = "" + r.ModelConfigJsonExportPath + o + ".json";
-            if (UE.BlueprintPathsLibrary.FileExists(a))
-            {
-                r = (0, puerts_1.$ref)("");
-                if (UE.KuroStaticLibrary.LoadFileToString(r, a), !(o = (0, puerts_1.$unref)(r))?.length) return !1;
-                r = JSON.parse(o);
-                e.BlueprintClassPath = r.ActorClassPath;
-                const i = t ?? e.MainAsset;
-                this.ypr(r.AssetRecord, i)
-            }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在配置文件，重新导出ModelConfig对应的配置？", ["Path", a])
-        }
-        return !0
+        o = ModelManager_1.ModelManager.PreloadModelNew.GetModelConfigPreloadData(o);
+        if (!o) return !1;
+        e.BlueprintClassPath = o.ActorClassPath;
+        t = t ?? e.MainAsset;
+        return this.ypr(o, t), !0
     }
     static Svl(e, o)
     {
@@ -682,22 +643,10 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
         for (const a of e) !r.has(a) && (r.add(a), o || a !== PreloadControllerNew.BT0) && t.push(a);
         return r.has(PreloadControllerNew.BT0) && o || t.push(PreloadControllerNew.BT0), t
     }
-    static kT0(e, o, t, r)
-    {
-        var a = new Array;
-        for (const n of this.xT0(t, r))
-        {
-            var i = "" + e + n + `/${o}.json`;
-            if (UE.BlueprintPathsLibrary.FileExists(i) && (a.push(i), !r)) break
-        }
-        return a
-    }
     static qT0(e, o)
     {
         var t = ModelManager_1.ModelManager.PreloadModelNew.GetCommonSkill(o);
         if (!t) return {
-            IsCommon: !1,
-            HasMontage: !1,
             SkillAssetElement: void 0
         };
         var r = t[1];
@@ -710,42 +659,8 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
             a.AddAsset(n, i)
         }
         return {
-            IsCommon: !0,
-            HasMontage: t[0],
             SkillAssetElement: a
         }
-    }
-    static GT0(e)
-    {
-        const o = [e.BlueprintClassPath.substring(CHARACTER_PREFIX_PATH.length)];
-        return e.HasMorphAssets && e.MorphAssetsPaths && e.MorphAssetsPaths.forEach(e =>
-        {
-            o.push(e.substring(CHARACTER_PREFIX_PATH.length))
-        }), o
-    }
-    static OT0(e, o, t, r, a, i, n, l)
-    {
-        var _ = ModelManager_1.ModelManager.PreloadModelNew;
-        s = this.GT0(e);
-        f = s[0];
-        for (const C of s)
-        {
-            var d = C.substring(0, C.lastIndexOf("."));
-            d = "" + _.SkillJsonExportPath + d + "/";
-            u = this.kT0(d, o, r, a);
-            if (!u.length)
-            {
-                if (i && Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在技能配置文件", ["Path", d], ["SkillId", o], ["是否公共技能", n], ["是否拥有蒙太奇", l], ["CreatureDataId", e.CreatureDataComponent?.GetCreatureDataId()]), a || C !== f) continue;
-                return t
-            }
-            for (const m of u)
-            {
-                t || (t = new PreloadDefine_1.AssetElement(e), e.FightAssetManager.SkillAssetManager.AddSkill(o, t));
-                var c = (0, puerts_1.$ref)("");
-                UE.KuroStaticLibrary.LoadFileToString(c, m), (c = (0, puerts_1.$unref)(c))?.length && (c = JSON.parse(c); this.ypr(c.AssetRecord, t))
-            }
-        }
-        return t
     }
     static FT0(e, o, t, r)
     {
@@ -772,18 +687,17 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
         }
         return t
     }
-    static VT0(e, o, t, r, a)
+    static VT0(e, o, t, r)
     {
-        var i = this.qT0(e, o);
-        n = i.SkillAssetElement;
-        return e.BlueprintClassPath?.length ? PublicUtil_1.PublicUtil.UseDbConfig() ? this.NT0(e, o, n, r, a) : this.OT0(e, o, n, r, a, t, i.IsCommon, i.HasMontage) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 角色蓝图无效", ["SkillId", o], ["CreatureDataId", e.CreatureDataComponent?.GetCreatureDataId()]), n)
+        var a = this.qT0(e, o).SkillAssetElement;
+        return e.BlueprintClassPath?.length ? this.NT0(e, o, a, t, r) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 角色蓝图无效", ["SkillId", o], ["CreatureDataId", e.CreatureDataComponent?.GetCreatureDataId()]), a)
     }
     static CollectAssetBySkillId(e, o, t)
     {
         PreloadControllerNew.Hj1.Start();
         try
         {
-            return this.VT0(e, o, t, e.CharacterLoadTypeList, !1)
+            return this.VT0(e, o, e.CharacterLoadTypeList, !1)
         }
         finally
         {
@@ -795,7 +709,7 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
         PreloadControllerNew.Hj1.Start();
         try
         {
-            return this.VT0(e, o, !1, t, !0)
+            return this.VT0(e, o, t, !0)
         }
         finally
         {
@@ -805,26 +719,20 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
     static ModelAssetElementCollectAssetBySkillId(e, o, t)
     {
         PreloadControllerNew.Hj1.Start();
-        var r;
-        a = ModelManager_1.ModelManager.PreloadModelNew;
-        i = a.GetCommonSkill(e);
-        let n = !1;
-        l = !1;
-        _ = void 0;
-        if (i)
+        var r = ModelManager_1.ModelManager.PreloadModelNew.GetCommonSkill(e);
+        let a = void 0;
+        if (r)
         {
-            n = !0;
-            l = i[0];
-            var s = i[1];
-            _ = new PreloadDefine_1.AssetElement(void 0), o.SkillAssetManager.AddSkill(e, _);
-            for (let e = 0; e < s.NeedLoadAssets.length; e++)
+            var i = r[1];
+            a = new PreloadDefine_1.AssetElement(void 0), o.SkillAssetManager.AddSkill(e, a);
+            for (let e = 0; e < i.NeedLoadAssets.length; e++)
             {
-                var f = s.NeedLoadAssets[e];
-                d = s.NeedLoadAssetTypes[e];
-                _.AddAsset(d, f)
+                var n = i.NeedLoadAssets[e];
+                l = i.NeedLoadAssetTypes[e];
+                a.AddAsset(l, n)
             }
         }
-        return o.BlueprintClassPath?.length ? (PublicUtil_1.PublicUtil.UseDbConfig() ? (i = o.SkillAssetManager.GetEntitySkillPreload(e)) && (_ = _ || new PreloadDefine_1.AssetElement(void 0), o.SkillAssetManager.AddSkill(e, _); this.ypr(i, _)) : (i = (i = o.BlueprintClassPath.substring(CHARACTER_PREFIX_PATH.length)).substring(0, i.lastIndexOf(".")); a = "" + a.SkillJsonExportPath + i + "/", (i = this.kT0(a, e, [this.BT0], !1)[0]) ? (_ || (_ = new PreloadDefine_1.AssetElement(void 0), o.SkillAssetManager.AddSkill(e, _)); r = (o = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(r, i), (o = (0, puerts_1.$unref)(r))?.length && (i = JSON.parse(o); this.ypr(i.AssetRecord, _))) : t && Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在技能配置文件", ["Path", a], ["是否公共技能", n], ["是否拥有蒙太奇", l])), PreloadControllerNew.Hj1.Stop()) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 角色蓝图无效", ["SkillId", e]), PreloadControllerNew.Hj1.Stop()), _
+        return o.BlueprintClassPath?.length ? ((r = o.SkillAssetManager.GetEntitySkillPreload(e)) && (a = a || new PreloadDefine_1.AssetElement(void 0), o.SkillAssetManager.AddSkill(e, a); this.ypr(r, a)), PreloadControllerNew.Hj1.Stop()) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 角色蓝图无效", ["SkillId", e]), PreloadControllerNew.Hj1.Stop()), a
     }
     static async CollectModelAssetSkillMap(i)
     {
@@ -882,81 +790,32 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
     }
     static CollectAssetByBulletId(e, o)
     {
-        var t = ModelManager_1.ModelManager.PreloadModelNew;
-        if (!PublicUtil_1.PublicUtil.UseDbConfig())
-        {
-            var r = e.BlueprintClassPath.substring(CHARACTER_PREFIX_PATH.length);
-            r = r.substring(0, r.lastIndexOf("."));
-            r = "" + t.BulletJsonExportPath + r + `/${o}.json`;
-            if (!UE.BlueprintPathsLibrary.FileExists(r)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在子弹配置文件", ["Path", r]));
-            var a = (0, puerts_1.$ref)("");
-            if (UE.KuroStaticLibrary.LoadFileToString(a, r), !(r = (0, puerts_1.$unref)(a))?.length) return;
-            const i = new PreloadDefine_1.AssetElement(e);
-            e.FightAssetManager.BulletAssetManager.AddBullet(o, i);
-            a = JSON.parse(r);
-            return this.ypr(a.AssetRecord, i), i
-        }
-        PreloadControllerNew.a31.Start();
-        r = t.GetBulletPreloadData(e.BlueprintClassPath, o);
-        if (r)
-        {
-            const i = new PreloadDefine_1.AssetElement(e);
-            return e.FightAssetManager.BulletAssetManager.AddBullet(o, i), PreloadControllerNew.a31.Stop(), PreloadControllerNew.h31.Start();
-            this.ypr(r, i), PreloadControllerNew.h31.Stop(), i
-        }
+        var t;
+        r = ModelManager_1.ModelManager.PreloadModelNew;
+        r = (PreloadControllerNew.a31.Start(); r.GetBulletPreloadData(e.BlueprintClassPath, o));
+        if (r) return t = new PreloadDefine_1.AssetElement(e), e.FightAssetManager.BulletAssetManager.AddBullet(o, t), PreloadControllerNew.a31.Stop(), PreloadControllerNew.h31.Start();
+        this.ypr(r, t), PreloadControllerNew.h31.Stop(), t;
         PreloadControllerNew.a31.Stop()
     }
     static ModelAssetElementCollectAssetByBulletId(e, o)
     {
-        var t = ModelManager_1.ModelManager.PreloadModelNew;
-        if (!PublicUtil_1.PublicUtil.UseDbConfig())
-        {
-            var r = e.BlueprintClassPath.substring(CHARACTER_PREFIX_PATH.length);
-            r = r.substring(0, r.lastIndexOf("."));
-            r = "" + t.BulletJsonExportPath + r + `/${o}.json`;
-            if (!UE.BlueprintPathsLibrary.FileExists(r)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在子弹配置文件", ["Path", r]));
-            var a = (0, puerts_1.$ref)("");
-            if (UE.KuroStaticLibrary.LoadFileToString(a, r), !(r = (0, puerts_1.$unref)(a))?.length) return;
-            const i = new PreloadDefine_1.AssetElement(void 0);
-            e.BulletAssetManager.AddAsset(o, i);
-            a = JSON.parse(r);
-            return this.ypr(a.AssetRecord, i), i
-        }
-        PreloadControllerNew.a31.Start();
-        r = t.GetBulletPreloadData(e.BlueprintClassPath, o);
-        if (r)
-        {
-            const i = new PreloadDefine_1.AssetElement(void 0);
-            return e.BulletAssetManager.AddAsset(o, i), PreloadControllerNew.a31.Stop(), PreloadControllerNew.h31.Start();
-            this.ypr(r, i), PreloadControllerNew.h31.Stop(), i
-        }
+        var t;
+        r = ModelManager_1.ModelManager.PreloadModelNew;
+        r = (PreloadControllerNew.a31.Start(); r.GetBulletPreloadData(e.BlueprintClassPath, o));
+        if (r) return t = new PreloadDefine_1.AssetElement(void 0), e.BulletAssetManager.AddAsset(o, t), PreloadControllerNew.a31.Stop(), PreloadControllerNew.h31.Start();
+        this.ypr(r, t), PreloadControllerNew.h31.Stop(), t;
         PreloadControllerNew.a31.Stop()
     }
     static Dpr(e, o)
     {
-        var t;
-        r = ModelManager_1.ModelManager.PreloadModelNew;
-        return PublicUtil_1.PublicUtil.UseDbConfig() ? !!(t = r.GetStateMachinePreloadData(o)) && (this.ypr(t, e), !0) : (t = "" + r.StateMachineJsonExportPath + o + ".json", UE.BlueprintPathsLibrary.FileExists(t) ? (o = (r = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(o, t), !!(r = (0, puerts_1.$unref)(o))?.length && (o = JSON.parse(r); this.ypr(o.AssetRecord, e), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在状态机文件", ["Path", t]), !1))
+        o = ModelManager_1.ModelManager.PreloadModelNew.GetStateMachinePreloadData(o);
+        return !!o && (this.ypr(o, e), !0)
     }
     static CollectAssetByStateMachineNode(e, o)
     {
-        var t = ModelManager_1.ModelManager.PreloadModelNew;
-        if (!PublicUtil_1.PublicUtil.UseDbConfig())
-        {
-            var r = "" + t.StateMachineJsonExportPath + o + ".json";
-            if (!UE.BlueprintPathsLibrary.FileExists(r)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 4, "[预加载] 不存在状态机文件", ["Path", r]));
-            var a = (0, puerts_1.$ref)("");
-            if (UE.KuroStaticLibrary.LoadFileToString(a, r), !(r = (0, puerts_1.$unref)(a))?.length) return;
-            const i = new PreloadDefine_1.AssetElement(e);
-            a = JSON.parse(r);
-            return this.ypr(a.AssetRecord, i), i
-        }
-        r = t.GetStateMachinePreloadData(o);
-        if (r)
-        {
-            const i = new PreloadDefine_1.AssetElement(e);
-            return this.ypr(r, i), i
-        }
+        o = ModelManager_1.ModelManager.PreloadModelNew.GetStateMachinePreloadData(o);
+        if (o) return e = new PreloadDefine_1.AssetElement(e);
+        this.ypr(o, e), e
     }
     static RemoveSkill(e, o)
     {
@@ -1012,7 +871,7 @@ n.GetName()]))))
         if (e.AnimationBlueprints)
             for (const s of e.AnimationBlueprints) o.AddAnimationBlueprint(s);
         if (e.Others)
-            for (const f of e.Others) o.AddOther(f);
+            for (const d of e.Others) o.AddOther(d);
         PreloadControllerNew.$j1.Stop()
     }
     static OnLeaveLevel()

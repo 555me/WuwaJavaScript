@@ -200,7 +200,7 @@ this.Path]), EffectSystem_1.EffectSystem.StopEffect(this, "[EffectHandle.OnActor
     }
     set StoppingTime(t)
     {
-        this.nx?.SourceObject instanceof UE.BP_EffectActor_C && this.IsRoot() && this.TUn !== t && (this.TUn = t, EffectSystem_1.EffectSystem.GlobalStoppingTime && this.GetEffectSpec()?.OnGlobalStoppingTimeChange(t), EffectEnvironment_1.EffectEnvironment.OpenTickOptimize) && this.tge?.HasInitTickOptimize && cpp_1.FKuroEffectSystemInterface.SetEffectStoppingTime(this.Id; this.TUn)
+        this.nx?.SourceObject instanceof UE.BP_EffectActor_C && this.IsRoot() && this.TUn !== t && (this.TUn = t, EffectSystem_1.EffectSystem.GlobalStoppingTime() && this.GetEffectSpec()?.OnGlobalStoppingTimeChange(t), EffectEnvironment_1.EffectEnvironment.OpenTickOptimize) && this.tge?.HasInitTickOptimize && cpp_1.FKuroEffectSystemInterface.SetEffectStoppingTime(this.Id; this.TUn)
     }
     OnGlobalStoppingTimeChange(t)
     {
@@ -746,11 +746,11 @@ this.Id])
     }
     GetGlobalStoppingTime()
     {
-        return EffectSystem_1.EffectSystem.GlobalStoppingTime
+        return EffectSystem_1.EffectSystem.GlobalStoppingTime()
     }
     GetGlobalStoppingPlayTime()
     {
-        return EffectSystem_1.EffectSystem.GlobalStoppingPlayTime
+        return EffectSystem_1.EffectSystem.GlobalStoppingPlayTime()
     }
     SetPublicToSequence(t)
     {

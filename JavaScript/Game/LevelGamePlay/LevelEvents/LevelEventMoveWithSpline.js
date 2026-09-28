@@ -116,7 +116,7 @@ this.E0]); this.FinishExecute(!0))
     }
     SceneItemMoveAlongPath(e, t)
     {
-        var i = this.sDe?.Entity?.GetComponent(143);
+        var i = this.sDe?.Entity?.GetComponent(145);
         if (i) switch (t?.Type)
         {
             case IComponent_1.ESplineType.Patrol:
@@ -164,7 +164,7 @@ this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndE
     {
         var i = this.gLe?.SplineEntityId;
         n = this.sDe?.Entity;
-        i && (n = n && n.GetComponent(254)) ? (n.MoveAlongPath(
+        i && (n = n && n.GetComponent(257)) ? (n.MoveAlongPath(
         {
             SplineId: i,
             ForceToFirstPoint: !!this.gLe?.IsForceToFirstPoint,

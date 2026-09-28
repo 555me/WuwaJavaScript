@@ -10,8 +10,8 @@ EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 LevelGeneralCommons_1 = require("../../../../LevelGamePlay/LevelGeneralCommons");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
-ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA");
 ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList");
@@ -36,14 +36,13 @@ class ActivityPrizeDrawingSubView extends ActivitySubViewBase_1.ActivitySubViewB
         {
             this.OnRefreshView()
         };
-        this.xJa = () =>
-        {
-            this.ActivityBaseData && ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData)
-        };
         this.$Ht = () =>
         {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.H8d = !0, UiManager_1.UiManager.OpenView("PrizeDrawingMainView")) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.H8d = !0, UiManager_1.UiManager.OpenView("PrizeDrawingMainView")) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            })
         }
     }
     OnRegisterComponent()
@@ -76,7 +75,6 @@ this.$Ht]]
         {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(i.Id)
         };
-        this.vKt.SetExtraFunction(this.xJa);
         this.vKt.SetFunction(this.$Ht)
     }
     OnRefreshView()

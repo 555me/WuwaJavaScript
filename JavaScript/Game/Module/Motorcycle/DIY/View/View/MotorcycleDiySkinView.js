@@ -41,27 +41,27 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
         this.ob0 = void 0;
         this.ControlRotateComponent = void 0;
         this.mEg = 0;
-        this.VXv = 0;
+        this.vfy = 0;
         this.nb0 = [];
         this.sb0 = [];
         this.ab0 = .6;
         this.hb0 = 10;
-        this._N0 = "FreeCase";
+        this.yN0 = "FreeCase";
         this.lb0 = !1;
         this._b0 = Rotator_1.Rotator.Create();
         this.ub0 = Rotator_1.Rotator.Create();
         this.cb0 = Rotator_1.Rotator.Create();
         this.db0 = 0;
         this.mb0 = void 0;
-        this.uN0 = Vector_1.Vector.Create();
-        this.cN0 = Vector_1.Vector.Create();
-        this.dN0 = Vector_1.Vector.Create();
-        this.mN0 = Vector_1.Vector.Create();
-        this.NKv = Vector_1.Vector.Create();
-        this.gN0 = !1;
-        this.fN0 = () =>
+        this.SN0 = Vector_1.Vector.Create();
+        this.MN0 = Vector_1.Vector.Create();
+        this.EN0 = Vector_1.Vector.Create();
+        this.IN0 = Vector_1.Vector.Create();
+        this.vgy = Vector_1.Vector.Create();
+        this.TN0 = !1;
+        this.RN0 = () =>
         {
-            this.CN0(this._N0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.InitAutoRotateParam(this.hb0, 1, !0)
+            this.LN0(this.yN0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.InitAutoRotateParam(this.hb0, 1, !0)
         };
         this.Zmf = () =>
         {
@@ -97,7 +97,7 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
         };
         this.Yw0 = () =>
         {
-            this.VXv = this.mEg
+            this.vfy = this.mEg
         };
         this.Eb0 = t => t !== this.mEg;
         this.Ib0 = t =>
@@ -105,7 +105,7 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
             this.tb0.SetToggleStateForce(0, !1);
             this.rb0.RefreshByData(this.nb0);
             this.mEg = t;
-            this.pN0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(t; this.fN0);
+            this.wN0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(t; this.RN0);
             this.Mb0()
         };
         this.Tb0 = t =>
@@ -113,7 +113,7 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
             this.eb0.SetToggleStateForce(0, !1);
             this.rb0.RefreshByData(this.sb0);
             this.mEg = t;
-            this.pN0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(t; this.fN0);
+            this.wN0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(t; this.RN0);
             this.Mb0();
             this.tb0.SetRedDotVisible(!1), ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotForAnyItem(t)
         };
@@ -159,7 +159,7 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         this.rb0.RefreshByData(t);
         this.ab0 = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorDiySkinCloseResetTime");
         this.hb0 = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorDiySkinRotateTime");
-        this._N0 = CommonParamById_1.configCommonParamById.GetStringConfig("MotorDiySkinRotateCase")
+        this.yN0 = CommonParamById_1.configCommonParamById.GetStringConfig("MotorDiySkinRotateCase")
     }
     OnHandleLoadScene()
     {
@@ -168,8 +168,8 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     OnBeforeShow()
     {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0);
-        this.wb0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(this.mEg; this.fN0);
-        this.HXv()
+        this.wb0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(this.mEg; this.RN0);
+        this.yfy()
     }
     OnAfterShow()
     {
@@ -178,17 +178,17 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         this.ControlRotateComponent?.Activate();
         this.bb0();
         this.ControlRotateComponent?.Deactivate();
-        this.fN0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetAutoRotate(!0)
+        this.RN0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetAutoRotate(!0)
     }
     OnBeforeHide()
     {
-        this.pN0();
+        this.wN0();
         this.lb0 || (this.fb0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetAutoRotate(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1); this.ControlRotateComponent?.Deactivate())
     }
     OnHandleReleaseScene()
     {
         this.fb0();
-        this.pN0();
+        this.wN0();
         this.lb0 && (this.lb0 = !1; this.ControlRotateComponent?.Deactivate()), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
     }
     bb0()
@@ -209,19 +209,19 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
             ModelBase: e
         }; this.ob0.InitData(i); this.ob0.OnDragBegin = this.vb0; this.ob0.OnDragEnd = this.yb0; this.ob0.OnGamepadInputBegin = this.vb0; this.ob0.OnGamepadInputEnd = this.yb0; this.ControlRotateComponent = t)
     }
-    CN0(t)
+    LN0(t)
     {
-        this.pN0();
+        this.wN0();
         var i = MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.GetMotorModel()?.CheckGetComponent(1);
         e = i?.Actor;
         i = i?.MainMeshComponent;
         t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(t), 1);
-        e && i && t && (this.uN0.FromUeVector(e.D_K2_GetActorLocation()); this.cN0.FromUeVector(i.RelativeLocation); this.dN0.FromUeVector(t.D_K2_GetActorLocation()); this.cN0.Addition(this.uN0; this.mN0); this.mN0.Subtraction(this.dN0; this.mN0), e.D_K2_SetActorLocation(this.dN0.ToUeVector(), !1, void 0, !1), i.K2_SetRelativeLocation(this.mN0.ToUeVectorOld(), !1, void 0, !1); this.gN0 = !0)
+        e && i && t && (this.SN0.FromUeVector(e.D_K2_GetActorLocation()); this.MN0.FromUeVector(i.RelativeLocation); this.EN0.FromUeVector(t.D_K2_GetActorLocation()); this.MN0.Addition(this.SN0; this.IN0); this.IN0.Subtraction(this.EN0; this.IN0), e.D_K2_SetActorLocation(this.EN0.ToUeVector(), !1, void 0, !1), i.K2_SetRelativeLocation(this.IN0.ToUeVectorOld(), !1, void 0, !1); this.TN0 = !0)
     }
-    pN0()
+    wN0()
     {
         var t;
-        this.gN0 && ((t = MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.GetMotorModel()?.CheckGetComponent(1))?.Actor?.D_K2_SetActorLocation(this.uN0.ToUeVector(), !1, void 0, !1), t?.MainMeshComponent?.K2_SetRelativeLocation(this.NKv.ToUeVectorOld(), !1, void 0, !1); this.gN0 = !1)
+        this.TN0 && ((t = MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.GetMotorModel()?.CheckGetComponent(1))?.Actor?.D_K2_SetActorLocation(this.SN0.ToUeVector(), !1, void 0, !1), t?.MainMeshComponent?.K2_SetRelativeLocation(this.vgy.ToUeVectorOld(), !1, void 0, !1); this.TN0 = !1)
     }
     Rb0(t)
     {
@@ -261,16 +261,16 @@ this.tb0];
             h.SetRedDotVisible(_), i && (this.mEg = o; h.SetToggleStateForce(n ? 1 : 0, !1))
         }
     }
-    HXv()
+    yfy()
     {
         var t = ModelManager_1.ModelManager.MotorcycleDiyModel;
-        this.VXv === this.mEg && t.HasSkin(this.mEg) && (t.CheckRedDotForAnyItem(this.mEg); this.VXv = 0);
+        this.vfy === this.mEg && t.HasSkin(this.mEg) && (t.CheckRedDotForAnyItem(this.mEg); this.vfy = 0);
         this.Sb0()
     }
     Lb0()
     {
         var t;
-        this.lb0 || (this.lb0 = !0, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetAutoRotate(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1); this.ControlRotateComponent?.Deactivate(); this.pN0(); this.Pb0() || (this.lb0 = !1); t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(t, () =>
+        this.lb0 || (this.lb0 = !0, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetAutoRotate(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1); this.ControlRotateComponent?.Deactivate(); this.wN0(); this.Pb0() || (this.lb0 = !1); t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(t, () =>
         {
             this.CloseMe()
         }))

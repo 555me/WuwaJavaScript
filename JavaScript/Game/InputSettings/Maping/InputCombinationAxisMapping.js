@@ -18,7 +18,8 @@ class InputCombinationAxisMapping
     {
         for (const i of this.ZEe.values()) i.Clear();
         this.ZEe.clear();
-        this.eSe.clear()
+        this.eSe.clear();
+        this.zEe.clear()
     }
     NewCombinationAxisBinding(i)
     {
@@ -37,6 +38,18 @@ class InputCombinationAxisMapping
         o = (s || (s = new Map; this.eSe.set(t, s)), s.get(n));
         o || (o = [], s.set(n, o)), o.push(i), i.AddKey(n, t, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[AddKeyMap]", ["mainKeyName", t], ["secondaryKeyName", n], ["MainKeySet";
 this.zEe]);
+        this.zEe.add(t)
+    }
+    ClearKeyNameIndex()
+    {
+        this.eSe.clear();
+        this.zEe.clear()
+    }
+    AddKeyNameIndex(i, n, t)
+    {
+        let e = this.eSe.get(t);
+        s = (e || (e = new Map; this.eSe.set(t, e)), e.get(n));
+        s || (s = [], e.set(n, s)), s.includes(i) || s.push(i);
         this.zEe.add(t)
     }
     RemoveKeyMap(i, n, t, e)

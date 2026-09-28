@@ -22,7 +22,7 @@ class RoleDevelopProjectPhantomVisionSuitItem extends GridProxyAbstract_1.GridPr
         this.Pe = void 0;
         this.DLu = void 0;
         this.s4e = void 0;
-        this.S6v = void 0;
+        this.tiy = void 0;
         this.Bqe = () => new RoleDevelopProjectPhantomVisionSuitListItem_1.RoleDevelopProjectPhantomVisionSuitListItem;
         this.p5t = () =>
         {
@@ -36,22 +36,22 @@ class RoleDevelopProjectPhantomVisionSuitItem extends GridProxyAbstract_1.GridPr
     async OnBeforeStartAsync()
     {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.Bqe), await Promise.all([this.Oa1();
-this.M6v()])
+this.iiy()])
     }
     async Oa1()
     {
         this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
         this.DLu.SetFunction(this.p5t)
     }
-    async M6v()
+    async iiy()
     {
-        this.S6v = new RoleDevelopProjectPhantomVisionSuitListItem_1.RoleDevelopProjectPhantomVisionSuitListItem, await this.S6v.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())
+        this.tiy = new RoleDevelopProjectPhantomVisionSuitListItem_1.RoleDevelopProjectPhantomVisionSuitListItem, await this.tiy.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())
     }
     Refresh(t, e, i)
     {
         this.Pe = t;
         this.DLu.SetLocalTextNew(t.ButtonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name);
-        1 === t.ItemType ? (this.GetSprite(4).SetUIActive(!1); this.GetTexture(5).SetUIActive(!0); this.SetTextureByPath(t.TypeIcon; this.GetTexture(5)); this.w9p(t.DungeonId); this.L9p(t.DungeonId); this.GetItem(8).SetUIActive(!0); this.GetItem(9).SetUIActive(!1)) : 0 === t.ItemType && (this.GetSprite(4).SetUIActive(!0); this.GetTexture(5).SetUIActive(!1); this.GetText(6)?.SetUIActive(!1); this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(9).SetUIActive(!0); this.S6v.Refresh(
+        1 === t.ItemType ? (this.GetSprite(4).SetUIActive(!1); this.GetTexture(5).SetUIActive(!0); this.SetTextureByPath(t.TypeIcon; this.GetTexture(5)); this.w9p(t.DungeonId); this.L9p(t.DungeonId); this.GetItem(8).SetUIActive(!0); this.GetItem(9).SetUIActive(!1)) : 0 === t.ItemType && (this.GetSprite(4).SetUIActive(!0); this.GetTexture(5).SetUIActive(!1); this.GetText(6)?.SetUIActive(!1); this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(9).SetUIActive(!0); this.tiy.Refresh(
         {
             MonsterData: t.MonsterDataList[0]
         }, !1, 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Name));

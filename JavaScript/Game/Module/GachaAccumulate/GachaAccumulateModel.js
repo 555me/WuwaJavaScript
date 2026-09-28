@@ -77,7 +77,7 @@ class GachaAccumulateModel extends ModelBase_1.ModelBase
     Uqp(e)
     {
         var a = new GachaAccumulateDefine_1.GachaAccumulateRewardData;
-        t = (a.Id = e.s5n ?? 0; a.GroupId = e.S9n ?? 0; a.GachaNum = e.sIp ?? 0; a.Status = e.H6n ?? 0; a.IsBigReward = e.v30 ?? !1; a.CycleCount = e.IAc ?? 0; a.CycleRewardedTimes = e.y30 ?? 0; a.IsPreView = e.S30 ?? !1, e.gRf ??
+        t = (a.Id = e.s5n ?? 0; a.GroupId = e.S9n ?? 0; a.GachaNum = e.sIp ?? 0; a.Status = e.H6n ?? 0; a.IsBigReward = e.S30 ?? !1; a.CycleCount = e.IAc ?? 0; a.CycleRewardedTimes = e.M30 ?? 0; a.IsPreView = e.E30 ?? !1, e.gRf ??
         {});
         for (const o of Object.keys(t))
         {

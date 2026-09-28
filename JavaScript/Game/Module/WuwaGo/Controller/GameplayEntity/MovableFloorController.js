@@ -18,7 +18,7 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
     constructor()
     {
         super(...arguments);
-        this.pMv = new Set
+        this.kwv = new Set
     }
     get C00()
     {
@@ -70,14 +70,14 @@ this.Entity.Id]);
     PlayMoveAudio()
     {
         this.PostAudioEventOnEntity(0);
-        this.vMv()
+        this.Gwv()
     }
     StopMoveSmokeEffect(e)
     {
-        for (const t of [...this.pMv]) this.yMv(t, "WuWaGo.MovableFloor.MoveSmoke.Stop", e);
-        this.pMv.clear()
+        for (const t of [...this.kwv]) this.qwv(t, "WuWaGo.MovableFloor.MoveSmoke.Stop", e);
+        this.kwv.clear()
     }
-    vMv()
+    Gwv()
     {
         var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MoveFloorFx.ToAssetPathName();
         if (e && !StringUtils_1.StringUtils.IsBlank(e))
@@ -86,20 +86,20 @@ this.Entity.Id]);
             if (t instanceof UE.Actor && t.IsValid())
             {
                 const o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.D_GetTransform(), e, "WuWaGo.MovableFloor.MoveSmoke", new EffectContext_1.EffectContext(void 0, t), 3);
-                EffectSystem_1.EffectSystem.IsValid(o) && (this.pMv.add(o), EffectSystem_1.EffectSystem.GetEffectActor(o).K2_AttachToActor(t, void 0, 2, 2, 1, !1), EffectSystem_1.EffectSystem.AddFinishCallback(o, () =>
+                EffectSystem_1.EffectSystem.IsValid(o) && (this.kwv.add(o), EffectSystem_1.EffectSystem.GetEffectActor(o).K2_AttachToActor(t, void 0, 2, 2, 1, !1), EffectSystem_1.EffectSystem.AddFinishCallback(o, () =>
                 {
-                    this.SMv(o)
+                    this.Owv(o)
                 }))
             }
         }
     }
-    yMv(e, t, o)
+    qwv(e, t, o)
     {
-        this.pMv.delete(e), EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, t, o)
+        this.kwv.delete(e), EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, t, o)
     }
-    SMv(e)
+    Owv(e)
     {
-        this.pMv.delete(e)
+        this.kwv.delete(e)
     }
     t00()
     {

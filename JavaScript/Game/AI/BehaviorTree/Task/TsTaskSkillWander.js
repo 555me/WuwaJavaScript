@@ -79,7 +79,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default
         this.NavigationInterval = NAV_INTERVAL_TIME;
         this.InitTsVariables();
         t = t.AiController;
-        t && (this.TsWalkOff || t.CharActorComp.Entity.GetComponent(193)?.SetWalkOffLedgeRecord(!1), t.CharActorComp.Entity.CheckGetComponent(190)?.SetMoveState(this.TsMoveState))
+        t && (this.TsWalkOff || t.CharActorComp.Entity.GetComponent(196)?.SetWalkOffLedgeRecord(!1), t.CharActorComp.Entity.CheckGetComponent(193)?.SetMoveState(this.TsMoveState))
     }
     ReceiveTickAI(t, i, s)
     {
@@ -109,7 +109,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default
                 {
                     var a = s.AiWanderInfos.GetCurrentBattleWander();
                     s = this.PreForward ? this.SelectedSkillPrecondition.DistanceRange.Min * OTHER_THRESHOLD_RATE + this.SelectedSkillPrecondition.DistanceRange.Max * THRESHOLD_RATE : this.SelectedSkillPrecondition.DistanceRange.Min * THRESHOLD_RATE + this.SelectedSkillPrecondition.DistanceRange.Max * OTHER_THRESHOLD_RATE;
-                    l = r.Entity.GetComponent(115);
+                    l = r.Entity.GetComponent(117);
                     let t = this.TsMoveState;
                     i = ((h && !o || _ < s) && (t = CharacterUnifiedStateTypes_1.ECharMoveState.Walk), l?.MoveState !== t && l?.SetMoveState(t), a.RunTurnSpeed);
                     this.TmpVector.DeepCopy(this.TmpSelfToTarget), _ < s ? (i = t === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? i : a.TurnSpeeds[1]; this.TmpVector.UnaryNegation(this.TmpVector); this.PreForward = !1) : (i = t === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? i : a.TurnSpeeds[0]; this.PreForward = !0), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(r; this.TmpVector);
@@ -152,7 +152,7 @@ t.GetClass().GetName()]);
     FindArea(t, i, s, e, r)
     {
         var h = t.CharAiDesignComp.Entity.CheckGetComponent(45);
-        o = h.Entity.GetComponent(222);
+        o = h.Entity.GetComponent(225);
         this.TmpForward.DeepCopy(r), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(t.CharActorComp; this.TmpForward);
         this.TmpForward.Normalize();
         this.TmpForward.UnaryNegation(this.TmpBackward);

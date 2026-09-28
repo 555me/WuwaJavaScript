@@ -89,7 +89,7 @@ class LevelEventTeleportDungeon extends LevelGeneralBase_1.LevelEventBase
     }
     YRe(e, r, o)
     {
-        e ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterInstanceDungeon; this.EDe), ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(r, !1, !1)) : this.EDe()
+        e ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterInstanceDungeon; this.EDe), ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(r, !1, !1)) : this.EDe()
     }
     OnReset()
     {

@@ -100,7 +100,7 @@ class SunSpiritLauncherHintView extends UiPanelBase_1.UiPanelBase
     J0f()
     {
         var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-        if (t?.Valid) return t?.GetComponent(111)?.GetSunSpiritLauncherUiTarget()
+        if (t?.Valid) return t?.GetComponent(112)?.GetSunSpiritLauncherUiTarget()
     }
     iCf(t)
     {

@@ -7,23 +7,26 @@ exports.RecallExtraItemIdProxy = void 0;
 const ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class RecallExtraItemIdProxy
 {
-    constructor(t)
+    constructor()
     {
-        this.Xji = 0;
-        this.Xji = t
+        this.Xji = 0
     }
     GetExtraItemId()
     {
         return this.Xji
     }
-    SetExtraItemId(t, r)
+    GetExtraItemIdReplaceOverride()
     {
-        var e = this.Xji !== t;
-        this.Xji = t, e && ControllerHolder_1.ControllerHolder.RecallQuestController.SendRecallExploreSkillRouletteSet(t, r)
+        return this.Xji
     }
-    ApplyServerSnapshot(t)
+    SetExtraItemId(e, r)
     {
-        this.Xji = t
+        var t = this.Xji !== e;
+        this.Xji = e, t && ControllerHolder_1.ControllerHolder.RecallQuestController.SendRecallExploreSkillRouletteSet(e, r)
+    }
+    ApplyServerSnapshot(e)
+    {
+        this.Xji = e, ControllerHolder_1.ControllerHolder.RouletteController.TrySetExtraItemIdForReplace(e)
     }
 }
 exports.RecallExtraItemIdProxy = RecallExtraItemIdProxy;

@@ -19,7 +19,7 @@ class RewardItemData
         this.jPt = 0;
         this.Mal = 0;
         this.bQp = void 0;
-        this.pDv = !1;
+        this.P4v = !1;
         this.ConfigId = t;
         this.Count = e;
         this.UniqueId = i;
@@ -54,11 +54,11 @@ class RewardItemData
     }
     SetShowTimeFlag(t)
     {
-        this.pDv = t
+        this.P4v = t
     }
     GetShowTimeFlag()
     {
-        return this.pDv
+        return this.P4v
     }
 }
 exports.RewardItemData = RewardItemData;

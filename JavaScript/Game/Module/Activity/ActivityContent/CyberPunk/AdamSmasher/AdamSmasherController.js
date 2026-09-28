@@ -43,11 +43,11 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24444; this.tHp)
+        Net_1.Net.Register(25758; this.tHp)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24444)
+        Net_1.Net.UnRegister(25758)
     }
     static OnAddEvents()
     {
@@ -73,11 +73,11 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase
     }
     static async RequestStartChallenge(e, t)
     {
-        if (e <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 100, LOG_TAG + " 未选择关卡"), !1;
-        if (0 === t.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 100, LOG_TAG + " 编队为空"), !1;
+        if (e <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 101, LOG_TAG + " 未选择关卡"), !1;
+        if (0 === t.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 101, LOG_TAG + " 编队为空"), !1;
         var r = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, LOG_TAG + " 关卡配置不存在 stageId=" + e), !1;
-        this.eHp = [...t], Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 100, `${LOG_TAG} 提交编队 stageId=${e} roles=[${t.join(",")}]`), ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText();
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 101, LOG_TAG + " 关卡配置不存在 stageId=" + e), !1;
+        this.eHp = [...t], Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 101, `${LOG_TAG} 提交编队 stageId=${e} roles=[${t.join(",")}]`), ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText();
         t = new Protocol_1.Aki.Protocol.p8p;
         return t.C8p = e;
         ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.p8p = t;
@@ -111,7 +111,7 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase
     static GetSelectedStageRewardPreview(e)
     {
         var t = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetFirstRewardPreview(e) ?? 0;
-        return t <= 0 ? [] : ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(t) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 100, "找不到奖励配置", ["stageId", e.toString()]), [])
+        return t <= 0 ? [] : ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(t) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 101, "找不到奖励配置", ["stageId", e.toString()]), [])
     }
     static GetStageRecordText(e)
     {
@@ -133,12 +133,12 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
         return !!e && 56 === e.InstSubType
     }
-    static BK0()
+    static nQ0()
     {
         var e = CyberPunkController_1.CyberPunkController.CurrentActivityId;
         return !(e <= 0 || (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e.CheckIfInOpenTime())
     }
-    static kK0(e)
+    static sQ0(e)
     {
         e = {
             StageId: 0 !== e.E7_ ? e.E7_ : e.Jxs?.y7n ?? 0,
@@ -166,7 +166,7 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase
 exports.AdamSmasherController = AdamSmasherController, (_a = AdamSmasherController).eHp = [];
 AdamSmasherController.tHp = t =>
 {
-    if (_a.BK0()) _a.kK0(t);
+    if (_a.nQ0()) _a.sQ0(t);
     else
     {
         var r = t.Jxs;

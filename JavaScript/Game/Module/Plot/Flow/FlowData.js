@@ -29,6 +29,7 @@ class FlowContext
         this.IsSegmentSkipping = !1;
         this.HasSkipped = !1;
         this.IsBreakdown = !1;
+        this.HasClientError = !1;
         this.IsServerEnd = !1;
         this.IsAsync = !1;
         this.FlowIncId = 0;
@@ -82,6 +83,7 @@ class FlowContext
         this.IsSegmentSkipping = !1;
         this.HasSkipped = !1;
         this.IsBreakdown = !1;
+        this.HasClientError = !1;
         this.IsServerEnd = !1;
         this.HasAdjustCamera = !1;
         this.TalkHistory.length = 0;

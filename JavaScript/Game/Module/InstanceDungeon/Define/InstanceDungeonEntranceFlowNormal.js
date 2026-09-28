@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.InstanceDungeonEntranceFlowNormal = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
-EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../Formation/Controller/FormationController");
 InstanceDungeonEntranceController_1 = require("../InstanceDungeonEntranceController");
 BaseInstanceDungeonViewModel_1 = require("../InstanceDungeonViewModel/BaseInstanceDungeonViewModel");
 SolarSpeedInstanceDungeonViewModel_1 = require("../InstanceDungeonViewModel/SolarSpeedInstanceDungeonViewModel");
@@ -23,13 +23,13 @@ class InstanceDungeonEntranceFlowNormal extends InstanceDungeonEntranceFlowBase_
         });
         this.AddStep(() =>
         {
-            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !1)
+            FormationController_1.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !1)
         });
         this.AddStep(() =>
         {
             InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e =>
             {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
+                FormationController_1.FormationController.CloseBattleTeamView(), e ? this.Reset() : this.RevertStep()
             }, () =>
             {})
         })

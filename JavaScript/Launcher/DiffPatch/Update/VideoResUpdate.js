@@ -12,19 +12,21 @@ UrlPrefixHttpRequest_1 = require("../../Download/UrlPrefixHttpRequest");
 NetworkDefine_1 = require("../../NetworkDefine");
 AppUtil_1 = require("../../Update/AppUtil");
 ResourceUpdateManager_1 = require("../../Update/ResourceDiffUpdate/ResourceUpdateManager");
+LauncherDeviceTierLib_1 = require("../../Util/LauncherDeviceTierLib");
 LauncherLog_1 = require("../../Util/LauncherLog");
 LauncherSerialize_1 = require("../../Util/LauncherSerialize");
 LauncherStorageLib_1 = require("../../Util/LauncherStorageLib");
 ProcedureUtil_1 = require("../../Util/ProcedureUtil");
 BaseDefine_1 = require("../../BaseConfig/BaseDefine");
 Platform_1 = require("../../Platform/Platform");
+RemoteConfig_1 = require("../../RemoteConfig");
 RequireFileInfo_1 = require("../Data/RequireFileInfo");
 ResPackageInfo_1 = require("../Data/ResPackageInfo");
 DOWNLOAD_TRY_COUNT = 3;
 CLEAR_VIDEO_RES_GRAY_BOX = "ClearVideoResGrayBox";
 class VideoResourceInfo
 {
-    constructor(e, t, i, o, a, s, r, d)
+    constructor(e, t, i, o, a, r, s, d)
     {
         this.RemoteRoute = "";
         this.LocalPath = "";
@@ -39,8 +41,8 @@ class VideoResourceInfo
         this.PakFileName = i;
         this.PakSize = o;
         this.PakHash = a;
-        this.SigFileName = s;
-        this.SigSize = r;
+        this.SigFileName = r;
+        this.SigSize = s;
         this.SigHash = d
     }
 }
@@ -91,13 +93,33 @@ class VideoResUpdate
         return this.kso || (this.kso = new UE.KuroNetworkChange);
         this.kso
     }
+    static tMS(e)
+    {
+        return RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() ? (e = e ?? RemoteConfig_1.RemoteInfo.ActiveTier) === LauncherDeviceTierLib_1.ETier.None ? LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetHighestSupportTier() : e : LauncherDeviceTierLib_1.ETier.None
+    }
+    static GetVideoMap(e)
+    {
+        e = this.tMS(e);
+        let t = this.iMS.get(e);
+        return t || (t = new Map; this.iMS.set(e, t)), t
+    }
+    static rMS(e)
+    {
+        e = this.tMS(e);
+        let t = this.oMS.get(e);
+        return t || (t = new Map; this.oMS.set(e, t)), t
+    }
+    static get ZF1()
+    {
+        return this.GetVideoMap()
+    }
     static get VideoMap()
     {
-        return this.ZF1
+        return this.GetVideoMap()
     }
-    static SetUiEvent(e)
+    static SetViewMgr(e)
     {
-        VideoResUpdate.Rgc = e
+        VideoResUpdate.rgM = e
     }
     static ResetNetworkTypeRecord()
     {
@@ -230,20 +252,20 @@ class VideoResUpdate
         i = [];
         o = [];
         a = [];
-        s = [];
-        r = 0n;
+        r = [];
+        s = 0n;
         d = 0n;
         for (const R of VideoResUpdate.ZF1)
         {
-            var [n, p, c, u] = VideoResUpdate.AnalyzeSingle(R[1]);
+            var [n, c, u, p] = VideoResUpdate.AnalyzeSingle(R[1]);
             e = e.concat(n);
-            t = t.concat(p), r += c, d += u, R[0].endsWith("0") ? (i = i.concat(n); o = o.concat(p)) : R[0].endsWith("1") ? (a = a.concat(n); s = s.concat(p)) : R[0].endsWith("2") && (i = i.concat(n); o = o.concat(p); a = a.concat(n); s = s.concat(p))
+            t = t.concat(c), s += u, d += p, R[0].endsWith("0") ? (i = i.concat(n); o = o.concat(c)) : R[0].endsWith("1") ? (a = a.concat(n); r = r.concat(c)) : R[0].endsWith("2") && (i = i.concat(n); o = o.concat(c); a = a.concat(n); r = r.concat(c))
         }
-        return [e, t, i, o, a, s, r, d]
+        return [e, t, i, o, a, r, s, d]
     }
     static CheckVideoManifestsData()
     {
-        UE.KuroLauncherLibrary.NeedHotPatch() && 0 === VideoResUpdate.ZF1.size && VideoResUpdate.YfC()
+        UE.KuroLauncherLibrary.NeedHotPatch() && 0 === VideoResUpdate.ZF1.size && VideoResUpdate.YfC(this.tMS())
     }
     static GetPreDownloadRequireFiles()
     {
@@ -263,13 +285,13 @@ class VideoResUpdate
         i = new Array;
         o = 0n;
         a = 0n;
-        s = e.LocalPath + "/" + e.PakFileName;
-        r = e.RemoteRoute + "/" + e.PakFileName;
-        r = new RequireFileInfo_1.DestFileInfo(e.PakFileName, s, e.PakSize, r, e.PakHash);
-        s = (o += r.ExpectSize, a += r.GetLocalSize(), r.IsCompleteFile() || (LauncherLog_1.LauncherLog.Info("VideoRes new download file", ["res", s]), t.push(r), i.push(r.GetRequireInfo())), e.LocalPath + "/" + e.SigFileName);
-        r = e.RemoteRoute + "/" + e.SigFileName;
-        r = new RequireFileInfo_1.DestFileInfo(e.SigFileName, s, e.SigSize, r, e.SigHash);
-        return o += r.ExpectSize, a += r.GetLocalSize(), r.IsCompleteFile() || (LauncherLog_1.LauncherLog.Info("VideoRes new download file", ["res", s]), t.push(r), i.push(r.GetRequireInfo())), [t, i, o, a]
+        r = e.LocalPath + "/" + e.PakFileName;
+        s = e.RemoteRoute + "/" + e.PakFileName;
+        s = new RequireFileInfo_1.DestFileInfo(e.PakFileName, r, e.PakSize, s, e.PakHash);
+        r = (o += s.ExpectSize, a += s.GetLocalSize(), s.IsCompleteFile() || (LauncherLog_1.LauncherLog.Info("VideoRes new download file", ["res", r]), t.push(s), i.push(s.GetRequireInfo())), e.LocalPath + "/" + e.SigFileName);
+        s = e.RemoteRoute + "/" + e.SigFileName;
+        s = new RequireFileInfo_1.DestFileInfo(e.SigFileName, r, e.SigSize, s, e.SigHash);
+        return o += s.ExpectSize, a += s.GetLocalSize(), s.IsCompleteFile() || (LauncherLog_1.LauncherLog.Info("VideoRes new download file", ["res", r]), t.push(s), i.push(s.GetRequireInfo())), [t, i, o, a]
     }
     static DeleteSingle(e)
     {
@@ -282,11 +304,11 @@ class VideoResUpdate
         i = [];
         o = 0n;
         a = 0n;
-        for (const p of e)
+        for (const c of e)
         {
-            var s, r, d;
-            n = VideoResUpdate.ZF1.get(p);
-            n ? ([n, s, r, d] = VideoResUpdate.AnalyzeSingle(n), o += r, a += d; t = t.concat(n); i = i.concat(s)) : LauncherLog_1.LauncherLog.Warn("VideoRes not find remote video info ", ["res", p])
+            var r, s, d;
+            n = VideoResUpdate.ZF1.get(c);
+            n ? ([n, r, s, d] = VideoResUpdate.AnalyzeSingle(n), o += s, a += d; t = t.concat(n); i = i.concat(r)) : LauncherLog_1.LauncherLog.Warn("VideoRes not find remote video info ", ["res", c])
         }
         return [i, o, a, t]
     }
@@ -297,7 +319,19 @@ class VideoResUpdate
     }
     static IsVideoDirExists()
     {
-        return UE.BlueprintPathsLibrary.DirectoryExists(ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/Paks")
+        return UE.BlueprintPathsLibrary.DirectoryExists(`${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.NRS()}Paks`)
+    }
+    static DeleteLegacyVideoDir()
+    {
+        var e = ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/Paks";
+        LauncherLog_1.LauncherLog.Info("删除旧视频目录", ["dir", e]), UE.BlueprintPathsLibrary.DirectoryExists(e) && !UE.KuroLauncherLibrary.DeleteDirectory(e) && LauncherLog_1.LauncherLog.Warn("删除旧视频目录失败", ["dir", e])
+    }
+    static DeleteTierVideoDir(e)
+    {
+        var t = (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(e));
+        t = ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/" + (t ? t.toLowerCase() : "Paks");
+        for (const i of this.GetVideoMap(e).values()) UE.KuroPakMountStatic.UnmountPak(i.LocalPath + "/" + i.PakFileName);
+        return LauncherLog_1.LauncherLog.Info("删除档位视频目录", ["dir", t]), UE.BlueprintPathsLibrary.DirectoryExists(t) && UE.KuroLauncherLibrary.DeleteDirectory(t), t
     }
     static MountPaks()
     {
@@ -321,105 +355,129 @@ class VideoResUpdate
         let i = !0;
         return await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () =>
         {
-            var e;
-            return await VideoResUpdate.JfC(), await VideoResUpdate.zfC() ? (e = VideoResUpdate.YfC(),
+            for (const e of VideoResUpdate.sMS())
             {
-                Success: i = e
-            }) :
-            {
-                Success: !1
+                if (await VideoResUpdate.JfC(e), !await VideoResUpdate.zfC(e)) return {
+                    Success: !1
+                };
+                if (!VideoResUpdate.YfC(e)) return {
+                    Success: i = !1
+                }
+            }
+            return {
+                Success: i = !0
             }
         }, async (e, t) =>
         {
-            return await VideoResUpdate.Rgc?.ShowDialog(!0, "HotFixTipsTitle", "DownloadIndexFileFailed", "HotFixQuit", "HotFixRetry", void 0).catch(e =>
+            return await VideoResUpdate.rgM?.ShowDialog(!0, "HotFixTipsTitle", "DownloadIndexFileFailed", "HotFixQuit", "HotFixRetry", void 0).catch(e =>
             {
                 LauncherLog_1.LauncherLog.ErrorWithStack("弹窗异常（视频资源清单下载失败）", e)
-            }) ? t() : (i = !1, AppUtil_1.AppUtil.QuitGame("UpdateVideoSource failed"), await VideoResUpdate.Rgc?.WaitFrame(),
+            }) ? t() : (i = !1, AppUtil_1.AppUtil.QuitGame("UpdateVideoSource failed"), await VideoResUpdate.rgM?.WaitFrame(),
             {
                 Success: !0
             })
-        }, void 0 === VideoResUpdate.Rgc), i
+        }, void 0 === VideoResUpdate.rgM), i
     }
-    static async JfC()
-    {
-        VideoResUpdate.qN1 = await this.RequestVideoCfgForPath(BaseConfigController_1.BaseConfigController.GetMixUri() + "/" + this.KSr.GetPlatform())
-    }
-    static async zfC()
-    {
-        return !!VideoResUpdate.qN1 && this.DownloadVideoCfgManifestForConfig(VideoResUpdate.qN1, BaseConfigController_1.BaseConfigController.GetMixUri(), AppUtil_1.AppUtil.GetAppVersion())
-    }
-    static YfC()
+    static sMS()
     {
         var e;
-        t = this.ResolveVideoManifestsFromPath(VideoResUpdate.ZF1, BaseConfigController_1.BaseConfigController.GetMixUri(), BaseConfigController_1.BaseConfigController.GetResUri(), AppUtil_1.AppUtil.GetAppVersion());
-        for ([e] of VideoResUpdate.ZF1)
-        {
-            var i = Number(e.split("_")[0]);
-            isNaN(i) ? LauncherLog_1.LauncherLog.Warn("VideoRes invalid video id", ["res", e]) : VideoResUpdate.XBm.set(i, e)
-        }
-        return t
+        return RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() ? 0 < (e = [...RemoteConfig_1.RemoteInfo.NewTierConfig.keys()]).length ? e : [RemoteConfig_1.RemoteInfo.ActiveTier] : [LauncherDeviceTierLib_1.ETier.None]
     }
-    static async RequestVideoCfgForPath(e)
+    static async JfC(e)
     {
-        LauncherLog_1.LauncherLog.Info("get VideoCfg for path", ["path", e]);
-        var t = e + "/VideoConfig.json";
-        let i = void 0;
+        var t = this.tMS(e);
+        e = await this.RequestVideoCfgForPath(BaseConfigController_1.BaseConfigController.GetMixUri() + "/" + this.KSr.GetPlatform(), e);
+        e ? VideoResUpdate.aMS.set(t, e) : VideoResUpdate.aMS.delete(t)
+    }
+    static async zfC(e)
+    {
+        var t = VideoResUpdate.aMS.get(this.tMS(e));
+        return !!t && this.DownloadVideoCfgManifestForConfig(t, BaseConfigController_1.BaseConfigController.GetMixUri(), AppUtil_1.AppUtil.GetAppVersion(), e)
+    }
+    static YfC(e)
+    {
+        var t;
+        i = this.GetVideoMap(e);
+        o = this.ResolveVideoManifestsFromPath(i, BaseConfigController_1.BaseConfigController.GetMixUri(), BaseConfigController_1.BaseConfigController.GetResUri(), AppUtil_1.AppUtil.GetAppVersion(), e);
+        a = this.rMS(e);
+        for ([t] of i)
+        {
+            var r = Number(t.split("_")[0]);
+            isNaN(r) ? LauncherLog_1.LauncherLog.Warn("VideoRes invalid video id", ["res", t]) : a.set(r, t)
+        }
+        return o
+    }
+    static async RequestVideoCfgForPath(e, t)
+    {
+        LauncherLog_1.LauncherLog.Info("get VideoCfg for path", ["path", e], ["tier", (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(t))]);
+        var i = `${e}/VideoConfig${this.nMS(t)}.json`;
+        let o = void 0;
         for (const s of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList())
         {
-            var o;
-            a = s + t;
-            a = (LauncherLog_1.LauncherLog.Info("VideoCfg url", ["url", a]), await (0, UrlPrefixHttpRequest_1.httpRequest)(a));
-            200 !== a.Code ? LauncherLog_1.LauncherLog.Warn("request VideoCfg failed.", ["code", a.Code]) : a.Result && a.Result.trim() ? (a = a.Result.trim(); o = (0, puerts_1.$ref)(void 0), UE.KuroLauncherLibrary.Decrypt(a, o) && (void 0 === (a = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(o))).UpdateTime || "number" != typeof a.UpdateTime ? LauncherLog_1.LauncherLog.Error("time of VideoCfg is invalid.") : (!i || a.UpdateTime > i.UpdateTime) && (i = a))) : LauncherLog_1.LauncherLog.Warn("VideoCfg content is empty.")
+            var a;
+            r = s + i;
+            r = (LauncherLog_1.LauncherLog.Info("VideoCfg url", ["url", r]), await (0, UrlPrefixHttpRequest_1.httpRequest)(r));
+            200 !== r.Code ? LauncherLog_1.LauncherLog.Warn("request VideoCfg failed.", ["code", r.Code]) : r.Result && r.Result.trim() ? (r = r.Result.trim(); a = (0, puerts_1.$ref)(void 0), UE.KuroLauncherLibrary.Decrypt(r, a) && (void 0 === (r = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(a))).UpdateTime || "number" != typeof r.UpdateTime ? LauncherLog_1.LauncherLog.Error("time of VideoCfg is invalid.") : (!o || r.UpdateTime > o.UpdateTime) && (o = r))) : LauncherLog_1.LauncherLog.Warn("VideoCfg content is empty.")
         }
-        if (i) return i;
+        if (o) return o;
         LauncherLog_1.LauncherLog.Error("VideoCfg is not exist.")
     }
-    static async DownloadVideoCfgManifestForConfig(e, t, i)
+    static async DownloadVideoCfgManifestForConfig(e, t, i, o)
     {
         if (!e) return !1;
-        var o = this.ZfC(i);
-        if (UE.BlueprintPathsLibrary.FileExists(o))
+        var a = this.ZfC(i, o);
+        if (UE.BlueprintPathsLibrary.FileExists(a))
         {
-            if (UE.KuroLauncherLibrary.CheckFileSha1(o, e.IndexSha1)) return LauncherLog_1.LauncherLog.Info("已下载过清单文件", ["manifest", o]), !0;
-            UE.KuroLauncherLibrary.DeleteFile(o)
+            if (UE.KuroLauncherLibrary.CheckFileSha1(a, e.IndexSha1)) return LauncherLog_1.LauncherLog.Info("已下载过清单文件", ["manifest", a]), !0;
+            UE.KuroLauncherLibrary.DeleteFile(a)
         }
-        var a = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList();
-        t = this.egC(t, i);
+        var r = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList();
+        t = this.egC(t, i, o);
         i = new UrlPrefixDownload_1.UrlPrefixDownload;
-        s = new UrlPrefixDownload_1.RequestFileInfo;
-        e = (s.HashString = e.IndexSha1; s.Size = 0n; s.bUseDownloadCache = !1; s.Url = t; s.SavePath = o, new Array);
-        return e.push(s), i.RequestFilesWithPrefix(e, a, DOWNLOAD_TRY_COUNT)
+        o = new UrlPrefixDownload_1.RequestFileInfo;
+        e = (o.HashString = e.IndexSha1; o.Size = 0n; o.bUseDownloadCache = !1; o.Url = t; o.SavePath = a, new Array);
+        return e.push(o), i.RequestFilesWithPrefix(e, r, DOWNLOAD_TRY_COUNT)
     }
-    static ZfC(e)
+    static nMS(e)
     {
-        return ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + `Video/${e}/VideoManifest.json`
+        e = (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(e));
+        return e ? "_" + e.toLowerCase() : ""
     }
-    static egC(e, t)
+    static NRS(e)
     {
-        return `${e}/${this.KSr.GetPlatform()}/${t}/Video/VideoManifest.json`
+        e = (0, LauncherDeviceTierLib_1.TierToLabel)(this.tMS(e));
+        return e ? e.toLowerCase() + "/" : ""
     }
-    static tgC()
+    static ZfC(e, t)
     {
-        return ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/Paks"
+        return `${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.NRS(t)}${e}/VideoManifest.json`
+    }
+    static egC(e, t, i)
+    {
+        return `${e}/${this.KSr.GetPlatform()}/${t}/Video/VideoManifest${this.nMS(i)}.json`
+    }
+    static GetVideoLocalSavePath(e)
+    {
+        return `${ResPackageInfo_1.ResPackageInfo.GetResSaveDir()}Video/${this.NRS(e)}Paks`
     }
     static igC(e, t)
     {
         return `${e}/${this.KSr.GetPlatform()}/${t}/Video`
     }
-    static ResolveVideoManifestsFromPath(i, e, t, o)
+    static ResolveVideoManifestsFromPath(i, e, t, o, a)
     {
-        var a = this.ZfC(o);
+        var r = this.ZfC(o, a);
         s = (0, puerts_1.$ref)(void 0);
-        if (!UE.KuroStaticLibrary.LoadFileToString(s, a)) return !1;
-        a = (0, puerts_1.$ref)(void 0);
-        if (!UE.KuroLauncherLibrary.Decrypt((0, puerts_1.$unref)(s), a)) return !1;
-        s = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(a));
+        if (!UE.KuroStaticLibrary.LoadFileToString(s, r)) return !1;
+        r = (0, puerts_1.$ref)(void 0);
+        if (!UE.KuroLauncherLibrary.Decrypt((0, puerts_1.$unref)(s), r)) return !1;
+        s = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(r));
         if (!s) return LauncherLog_1.LauncherLog.Error("VideoCfg is not exist."), !1;
-        const r = this.igC(t, o);
-        d = this.tgC();
+        const d = this.igC(t, o);
+        n = this.GetVideoLocalSavePath(a);
         return s.VideoInfos.PakMap.forEach((e, t) =>
         {
-            e = new VideoResourceInfo(r, d + "/" + t, e.PakName, e.PakSize, e.PakHash, e.SigName, e.SigSize, e.SigHash);
+            e = new VideoResourceInfo(d, n + "/" + t, e.PakName, e.PakSize, e.PakHash, e.SigName, e.SigSize, e.SigHash);
             i.set(t, e)
         }), !0
     }
@@ -429,19 +487,20 @@ class VideoResUpdate
         this.VideoDownloadState = 2;
         let e = [];
         t = [];
-        var i, o, a, s;
-        return await VideoResUpdate.UpdateVideoSource() ? ([i, o, , , , , a, s] = VideoResUpdate.GetRequireFiles(); e = i; t = o; a === s && (LauncherLog_1.LauncherLog.Info("VideoResUpdate all video resources are downloaded."); this.VideoDownloadState = 1), [e, t, a - s]) : [e, t, 0n]
+        var i, o, a, r;
+        return await VideoResUpdate.UpdateVideoSource() ? ([i, o, , , , , a, r] = VideoResUpdate.GetRequireFiles(); e = i; t = o; a === r && (LauncherLog_1.LauncherLog.Info("VideoResUpdate all video resources are downloaded."); this.VideoDownloadState = 1), [e, t, a - r]) : [e, t, 0n]
     }
-    static GetVideoResPakByVideoIds(e)
+    static GetVideoResPakByVideoIds(e, t)
     {
-        var t;
-        i = new Array;
-        for (const o of e) VideoResUpdate.XBm.has(o) && (t = VideoResUpdate.XBm.get(o), i.includes(t) || i.push(t));
-        return i
+        var i;
+        o = this.rMS(t);
+        a = new Array;
+        for (const r of e) o.has(r) && (i = o.get(r), a.includes(i) || a.push(i));
+        return a
     }
-}(exports.VideoResUpdate = VideoResUpdate).qN1 = void 0;
-VideoResUpdate.ZF1 = new Map;
-VideoResUpdate.XBm = new Map;
+}(exports.VideoResUpdate = VideoResUpdate).aMS = new Map;
+VideoResUpdate.iMS = new Map;
+VideoResUpdate.oMS = new Map;
 VideoResUpdate.tN1 = new Map;
 VideoResUpdate.YF1 = new Map;
 VideoResUpdate.zF1 = new Map;
@@ -451,7 +510,7 @@ VideoResUpdate.ON1 = new Map;
 VideoResUpdate.KSr = void 0;
 VideoResUpdate.ba1 = !1;
 VideoResUpdate.XF1 = !1;
-VideoResUpdate.Rgc = void 0;
+VideoResUpdate.rgM = void 0;
 VideoResUpdate.oyr = !1;
 VideoResUpdate.DIm = void 0;
 VideoResUpdate.kso = void 0;
@@ -467,9 +526,9 @@ class VideoPreDownload
     {
         let e = [];
         t = [];
-        var i, o, a, s;
-        r = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.GetUnusedVideos(ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context.finishedQuests);
-        for ([i, o] of this.ZF1) VideoResUpdate.VideoMap.has(i) || (a = Number(i.split("_")[0]), r.has(a)) || ([a, s] = VideoResUpdate.AnalyzeSingle(o); e = e.concat(a); t = t.concat(s));
+        var i, o, a, r;
+        s = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.GetUnusedVideos(ResourceUpdateManager_1.ResourceDiffUpdaterManager.Context.finishedQuests);
+        for ([i, o] of this.ZF1) VideoResUpdate.VideoMap.has(i) || (a = Number(i.split("_")[0]), s.has(a)) || ([a, r] = VideoResUpdate.AnalyzeSingle(o); e = e.concat(a); t = t.concat(r));
         return [e, t]
     }
 }(exports.VideoPreDownload = VideoPreDownload).qN1 = void 0;

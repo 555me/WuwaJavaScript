@@ -28,7 +28,8 @@ class HttpSubPackageResult extends LauncherJson_1.LauncherJsonObjBase
         this.currentBlockIdSet = void 0;
         this.mp4FinishQuestFlag = void 0;
         this.sex = 0;
-        this.positions = void 0
+        this.positions = void 0;
+        this.curRecallId = 0
     }
 }
 exports.HttpSubPackageResult = HttpSubPackageResult;
@@ -42,7 +43,8 @@ class SubPackageHttpData
         this.CurrentBlockIdSet = void 0;
         this.Mp4FinishQuestFlag = void 0;
         this.Sex = 0;
-        this.Positions = void 0
+        this.Positions = void 0;
+        this.CurRecallId = 0
     }
 }
 exports.SubPackageHttpData = SubPackageHttpData;

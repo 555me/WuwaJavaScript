@@ -10,8 +10,10 @@ Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../../Ui/Base/UiViewBase");
+PhantomStackUtil_1 = require("../../../Inventory/PhantomStackUtil");
 ItemController_1 = require("../../../Item/ItemController");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+CalabashDefine_1 = require("../../CalabashDefine");
 VisionRecoverySlotItem_1 = require("./VisionRecoverySlotItem");
 VisionRecoverySlotPanel_1 = require("./VisionRecoverySlotPanel");
 class VisionRecoveryResultView extends UiViewBase_1.UiViewBase
@@ -44,8 +46,16 @@ this.Jvt]]
     }
     Zvt(e)
     {
-        e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByPhantomItem(e);
-        this.Xvt.RefreshUi(e)
+        var i = ModelManager_1.ModelManager.InventoryModel;
+        t = [];
+        for (const a of e)
+        {
+            if (t.length >= CalabashDefine_1.VISION_RECOVERY_SLOT_MAX_NUM) break;
+            var r = i.GetPhantomItemDataByPhantomItem(a);
+            o = PhantomStackUtil_1.PhantomStackUtil.GetStackUnitCount(a.Bjn);
+            for (let e = 0; e < o && t.length < CalabashDefine_1.VISION_RECOVERY_SLOT_MAX_NUM; e++) t.push(r)
+        }
+        this.Xvt.RefreshUi(t)
     }
     eMt(e)
     {
@@ -64,21 +74,21 @@ this.Jvt]]
             else
             {
                 i.SetUIActive(!0);
-                const o = this.GetItem(3);
-                r = this.GetItem(4);
-                s = new Array;
+                const r = this.GetItem(3);
+                o = this.GetItem(4);
+                a = new Array;
                 t.forEach(() =>
                 {
                     var e = new VisionRecoverySlotItem_1.VisionRecoverySlotItem(this.zvt, !1);
-                    i = LguiUtil_1.LguiUtil.CopyItem(r, o);
-                    s.push(e.CreateThenShowByActorAsync(i.GetOwner()));
+                    i = LguiUtil_1.LguiUtil.CopyItem(o, r);
+                    a.push(e.CreateThenShowByActorAsync(i.GetOwner()));
                     this.Yvt.push(e)
-                }), await Promise.all(s);
+                }), await Promise.all(a);
                 this.Yvt.forEach((e, i) =>
                 {
                     e.RefreshUi(t[i])
                 });
-                r.SetUIActive(!1)
+                o.SetUIActive(!1)
             }
         }
     }

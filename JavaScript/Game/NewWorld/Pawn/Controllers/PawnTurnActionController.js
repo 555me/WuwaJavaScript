@@ -43,7 +43,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
         this.Yrr = () =>
         {
             var t;
-            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Gce.Entity.GetComponent(204)?.SightTarget(t, 3); this.WaitTurnEnd && (this.Jrr(!1); this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
+            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Gce.Entity.GetComponent(207)?.SightTarget(t, 4); this.WaitTurnEnd && (this.Jrr(!1); this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
         };
         this.zrr = () =>
         {
@@ -70,7 +70,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
                 {
                     var t = Global_1.Global.BaseCharacter.CharacterActorComponent;
                     i = this.Gce.Entity;
-                    const o = i.GetComponent(204);
+                    const o = i.GetComponent(207);
                     i = i.GetComponent(3);
                     if (i)
                     {
@@ -78,7 +78,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
                         s = (e.AdditionEqual(this.PlayerOffset), i.InputFacingProxy);
                         e = e.SubtractionEqual(i.ActorLocationProxy);
                         s = (e.Z = 0, e.Normalize(), e.ToOrientationRotator(MathUtils_1.MathUtils.CommonTempRotator), MathUtils_1.MathUtils.GetAngleByVectorDot(s, e));
-                        if (s < TURN_ANGLE_MAX) o && o.SightTarget(t, 3);
+                        if (s < TURN_ANGLE_MAX) o && o.SightTarget(t, 4);
                         this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 夹角小于阈值，转头不转身", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()], ["Angle", s], ["TurnAngleMax", TURN_ANGLE_MAX], ["CurRot", i.ActorRotationProxy], ["CurInputRot", i.InputRotatorProxy], ["TarRot", MathUtils_1.MathUtils.CommonTempRotator]);
                         else
@@ -117,8 +117,8 @@ this.Hte?.CreatureData.GetPbDataId()]);
         if (this.Gce?.Valid)
         {
             var t = this.Gce.Entity;
-            const i = t.GetComponent(204);
-            if (i?.SightTarget(void 0, 3); this.NeedTurn && this.Krr)
+            const i = t.GetComponent(207);
+            if (i?.SightTarget(void 0, 4); this.NeedTurn && this.Krr)
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE)
                 {
                     if (t.GetComponent(3))

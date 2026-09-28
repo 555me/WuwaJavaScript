@@ -22,6 +22,7 @@ SelectableComponent_1 = require("../../../Common/PropItem/SelectablePropItem/Sel
 SelectablePropDataUtil_1 = require("../../../Common/PropItem/SelectablePropItem/SelectablePropDataUtil");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
 UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence");
+PhantomStackUtil_1 = require("../../../Inventory/PhantomStackUtil");
 ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
@@ -70,7 +71,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         this.LMt = () =>
         {
             if (this.gMt)
-                if (this.cMt.length < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoLack_Text");
+                if (this.EfM(), PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt) < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoLack_Text");
                 else switch (this.BO_)
                 {
                     case 0:
@@ -116,7 +117,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         this.E3a = () =>
         {
             if (this.gMt)
-                if (this.cMt.length < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_BatchEchoLack");
+                if (this.EfM(), PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt) < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_BatchEchoLack");
                 else switch (this.BO_)
                 {
                     case 0:
@@ -261,7 +262,7 @@ this.E3a]]
     }
     OnBeforeShow()
     {
-        this.gMt && this.SMt(this.mMt; this.cMt)
+        this.gMt && (this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList(); this.EfM(); this.SMt(this.mMt; this.cMt))
     }
     MMt(e)
     {
@@ -293,6 +294,7 @@ this.E3a]]
         s.IsSingleSelected = !1;
         s.MaxSelectedGridNum = this.f3a;
         s.OnlyGold = 1 === this.BO_;
+        s.IsSelectFrameFollowClick = !0;
         s.OnChangeSelectedFunction = this.AMt;
         t.SelectableComponentType = 1;
         t.ItemDataBaseList = e;
@@ -306,22 +308,27 @@ this.E3a]]
     }
     Zvt(e)
     {
-        const i = [];
-        e.forEach(e =>
+        var i = [];
+        for (const o of e)
         {
-            e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.IncId);
-            void 0 !== e && i.push(e)
-        });
+            if (i.length >= this.p3a) break;
+            var t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(o.IncId);
+            if (void 0 !== t)
+            {
+                var s = PhantomStackUtil_1.PhantomStackUtil.GetUnitCount(o);
+                for (let e = 0; e < s && i.length < this.p3a; e++) i.push(t)
+            }
+        }
         this.Xvt.RefreshUi(i);
         this.GetItem(14).SetUIActive(1 === this.BO_);
         var e = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime;
-        t = this.GetText(2);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, 0 < e ? "DirectionalFusion_Times" : "DirectionalFusion_Times_Red", e, ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax)
+        h = this.GetText(2);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(h, 0 < e ? "DirectionalFusion_Times" : "DirectionalFusion_Times_Red", e, ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax)
     }
     S3a(e)
     {
         var i;
-        e = e.length;
+        e = PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(e);
         0 === this.BO_ && (i = Math.floor(e / this.p3a), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Text_BatchEchoSelect_Text", e; this.f3a), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Text_BatchEchoSelectNum_Text", i));
         1 === this.BO_ && (i = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Text_BatchEchoSelect_Text", e, i * CalabashDefine_1.VISION_RECOVERY_SLOT_MAX_NUM), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "DirectionalFusion_Times", i, ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax))
     }
@@ -369,15 +376,28 @@ this.E3a]]
     m7a()
     {
         this.fMt || this.qMt();
-        for (const i of this.dMt)
+        let e = PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt);
+        for (const r of this.dMt)
         {
-            if (this.cMt.length >= this.f3a) break;
-            const t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.GetUniqueId());
-            var e;
-            void 0 !== t && t.GetVisionIfCanRecovery(1 === this.BO_) && void 0 === (e = this.cMt.find(e => e.IncId === t.GetIncrId())) && ((e = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(i)).SelectedCount = 1; this.cMt.push(e))
+            if (e >= this.f3a) break;
+            var i, t;
+            s = this.ucM(r.GetUniqueId());
+            void 0 === s || (i = this.f3a - e; t = r.GetStackCount() - s.SelectedCount, (t = Math.min(t, i)) <= 0) || (s.SelectedCount += t, e += t)
+        }
+        for (const n of this.dMt)
+        {
+            if (e >= this.f3a) break;
+            var h, o;
+            a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n.GetUniqueId());
+            void 0 !== a && a.GetVisionIfCanRecovery(1 === this.BO_) && void 0 === this.ucM(a.GetIncrId()) && (a = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(n); h = this.f3a - e; o = n.GetStackCount(); a.SelectedCount = o < h ? o : h, e += a.SelectedCount; this.cMt.push(a))
         }
         this.S3a(this.cMt);
         this.SMt(this.mMt; this.cMt)
+    }
+    ucM(e)
+    {
+        for (const i of this.cMt)
+            if (i.IncId === e) return i
     }
     qMt()
     {
@@ -404,7 +424,7 @@ this.E3a]]
         {
             let e = !1;
             for (const t of this.cMt)
-                if (0 < t.IncId && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionListIfInGroup([t.IncId]))
+                if (0 < t.IncId && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionConsumeBreakGroup(t.IncId, PhantomStackUtil_1.PhantomStackUtil.GetUnitCount(t)))
                 {
                     e = !0;
                     break
@@ -455,6 +475,17 @@ this.E3a]]
     {
         for (const e of this.H3e?.GetLayoutItemList() ?? []) e.SetDirectionalFusionComponent(1 === this.BO_ ? -1 : 0);
         for (const i of this.C3a?.GetLayoutItemList() ?? []) i.SetDirectionalFusionComponent(1 === this.BO_ ? ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup : 0)
+    }
+    EfM()
+    {
+        let i = 0;
+        for (let e = this.cMt.length - 1; 0 <= e; e--)
+        {
+            var t = this.cMt[e].IncId;
+            t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(t);
+            void 0 !== t && !t.GetIsLock() || (this.cMt.splice(e, 1), i++)
+        }
+        return 0 < i && this.S3a(this.cMt), i
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {

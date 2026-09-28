@@ -19,7 +19,6 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 ServerStorageUtil_1 = require("../../ServerStorage/ServerStorageUtil");
 UiManager_1 = require("../../Ui/UiManager");
-EditBattleTeamController_1 = require("../EditBattleTeam/EditBattleTeamController");
 TowerData_1 = require("./TowerData");
 exports.FLOOR_STAR = 3;
 exports.FINISH_COLOR = "#FFD12F";
@@ -265,9 +264,7 @@ class TowerModel extends ModelBase_1.ModelBase
     }
     OpenTowerFormationView(e)
     {
-        this.CurrentSelectFloor = e;
-        e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
-        EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(e.InstanceId)
+        this.CurrentSelectFloor = e, UiManager_1.UiManager.OpenView("TowerChallengeFormationView", e)
     }
     IsOpenFloorFormation()
     {
@@ -275,11 +272,15 @@ class TowerModel extends ModelBase_1.ModelBase
     }
     GetCurrentFloorName()
     {
-        var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("TowerAreaFloor");
-        e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e);
-        t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentTowerId);
-        r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.AreaName);
-        return e.replace("{0}", r).replace("{1}", "" + t.Floor)
+        return this.GetFloorNameById(this.CurrentTowerId)
+    }
+    GetFloorNameById(e)
+    {
+        var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("TowerAreaFloor");
+        t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t);
+        e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
+        r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.AreaName);
+        return t.replace("{0}", r).replace("{1}", "" + e.Floor)
     }
     GetFloorFormation(e)
     {

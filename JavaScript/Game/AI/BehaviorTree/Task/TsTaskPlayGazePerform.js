@@ -72,7 +72,7 @@ class TsTaskPlayGazePerform extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var s, h, e;
         o = this.GetAiController(t);
-        o ? (s = (o = o.CharActorComp)?.Entity, o?.Valid && s && (h = s.GetComponent(32); this.CheckCustomActionComp(s.Id, h)) && (e = s.GetComponent(192); this.CheckAnimationComp(s.Id, e?.Valid ?? !1)) ? (this.AiActorComp = o; this.CustomActionComp = h; this.IsTaskRunning = !0; this.HasMontage(this.TsPerceptionMontage) ? h.AddCustomPlayMontage(this.TsPerceptionMontage, void 0, void 0, void 0; this.OnPerceptionFinished) : this.EnqueueTurnPerform()) : this.Finish(!1)) : (this.LogInvalidController(t); this.Finish(!1))
+        o ? (s = (o = o.CharActorComp)?.Entity, o?.Valid && s && (h = s.GetComponent(32); this.CheckCustomActionComp(s.Id, h)) && (e = s.GetComponent(195); this.CheckAnimationComp(s.Id, e?.Valid ?? !1)) ? (this.AiActorComp = o; this.CustomActionComp = h; this.IsTaskRunning = !0; this.HasMontage(this.TsPerceptionMontage) ? h.AddCustomPlayMontage(this.TsPerceptionMontage, void 0, void 0, void 0; this.OnPerceptionFinished) : this.EnqueueTurnPerform()) : this.Finish(!1)) : (this.LogInvalidController(t); this.Finish(!1))
     }
     OnAbort()
     {
@@ -114,15 +114,15 @@ class TsTaskPlayGazePerform extends TsTaskAbortImmediatelyBase_1.default
     }
     LogInvalidController(t)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type", t?.GetClass().GetName() ?? "undefined"])
+        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type", t?.GetClass().GetName() ?? "undefined"])
     }
     CheckCustomActionComp(t, i)
     {
-        return !!i?.Valid || (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "播放注视表演失败，缺少定制行为组件", ["EntityId", t]), !1)
+        return !!i?.Valid || (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "播放注视表演失败，缺少定制行为组件", ["EntityId", t]), !1)
     }
     CheckAnimationComp(t, i)
     {
-        return !!i || (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "播放注视表演失败，缺少动画组件", ["EntityId", t]), !1)
+        return !!i || (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "播放注视表演失败，缺少动画组件", ["EntityId", t]), !1)
     }
 }
 exports.default = TsTaskPlayGazePerform;

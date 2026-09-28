@@ -31,7 +31,7 @@ class ShipTowerRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemG
             HalfAreaInfo: ModelManager_1.ModelManager.ShipTowerModel.GetAllTeamRoleData(i),
             SkillBranchIndex: -1 < d ? d : void 0
         };
-        t = (this.Apply(t), e.IsTrialRole() ? this.SetLevelAndLock() : (d = !e || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(i); this.SetLevelAndLock(void 0, d)), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i));
+        t = (this.Apply(t), e.IsTrialRole() ? this.SetLevelAndLock() : (d = !e || !ModelManager_1.ModelManager.BattleTeamModel.Context.CanAddRoleToEditTeam(i); this.SetLevelAndLock(void 0, d)), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i));
         this.SetSelected(t, !0)
     }
     OnForceSelected()

@@ -31,7 +31,7 @@ class SheriffModel extends ModelBase_1.ModelBase
         this.GmAnomalyStateMap = new Map;
         this.LastCacheAnomaly = 0;
         this.LastCacheClue = 0;
-        this.R2v = !0
+        this.l9v = !0
     }
     GetActivityData()
     {
@@ -115,7 +115,7 @@ class SheriffModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this.ShopId)[0] ?? 0
     }
-    L2v()
+    _9v()
     {
         var e = this.GetShopCurrencyId();
         r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e);
@@ -129,18 +129,18 @@ class SheriffModel extends ModelBase_1.ModelBase
     }
     CheckShopRedDot()
     {
-        return !this.R2v && this.L2v()
+        return !this.l9v && this._9v()
     }
     ReArmShopRedDot()
     {
-        UiManager_1.UiManager.IsViewOpen("SheriffShopView") || (this.R2v = !1; this.w2v())
+        UiManager_1.UiManager.IsViewOpen("SheriffShopView") || (this.l9v = !1; this.u9v())
     }
     ClearShopRedDot()
     {
-        this.R2v = !0;
-        this.w2v()
+        this.l9v = !0;
+        this.u9v()
     }
-    w2v()
+    u9v()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.ActivityId ?? 0;
         0 < e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh)

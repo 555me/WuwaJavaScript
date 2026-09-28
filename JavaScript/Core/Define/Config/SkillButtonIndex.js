@@ -19,6 +19,10 @@ class SkillButtonIndex
     {
         return this.id()
     }
+    get RoleType()
+    {
+        return this.roletype()
+    }
     get DesktopButtonTypeList()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.desktopbuttontypelistLength(); this.desktopbuttontypelist, this)
@@ -113,23 +117,28 @@ class SkillButtonIndex
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    roletype()
+    {
+        var t = this.J7.__offset(this.z7, 6);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
+    }
     GetDesktopbuttontypelistAt(t)
     {
         return this.desktopbuttontypelist(t)
     }
     desktopbuttontypelist(t)
     {
-        var s = this.J7.__offset(this.z7, 6);
+        var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     desktopbuttontypelistLength()
     {
-        var t = this.J7.__offset(this.z7, 6);
+        var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     desktopbuttontypelistArray()
     {
-        var t = this.J7.__offset(this.z7, 6);
+        var t = this.J7.__offset(this.z7, 8);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPadbuttontypelistAt(t)
@@ -138,17 +147,17 @@ class SkillButtonIndex
     }
     padbuttontypelist(t)
     {
-        var s = this.J7.__offset(this.z7, 8);
+        var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     padbuttontypelistLength()
     {
-        var t = this.J7.__offset(this.z7, 8);
+        var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     padbuttontypelistArray()
     {
-        var t = this.J7.__offset(this.z7, 8);
+        var t = this.J7.__offset(this.z7, 10);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTaglistAt(t, s)
@@ -157,12 +166,12 @@ class SkillButtonIndex
     }
     taglist(t, s)
     {
-        var i = this.J7.__offset(this.z7, 10);
+        var i = this.J7.__offset(this.z7, 12);
         return i ? (s || new GameplayTagArray_1.GameplayTagArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     taglistLength()
     {
-        var t = this.J7.__offset(this.z7, 10);
+        var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetTagdesktopbuttontypelistAt(t, s)
@@ -171,12 +180,12 @@ class SkillButtonIndex
     }
     tagdesktopbuttontypelist(t, s)
     {
-        var i = this.J7.__offset(this.z7, 12);
+        var i = this.J7.__offset(this.z7, 14);
         return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     tagdesktopbuttontypelistLength()
     {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetTagpadbuttontypelistAt(t, s)
@@ -185,12 +194,12 @@ class SkillButtonIndex
     }
     tagpadbuttontypelist(t, s)
     {
-        var i = this.J7.__offset(this.z7, 14);
+        var i = this.J7.__offset(this.z7, 16);
         return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     tagpadbuttontypelistLength()
     {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetDesktopbuttontypemapAt(t, s)
@@ -199,12 +208,12 @@ class SkillButtonIndex
     }
     desktopbuttontypemap(t, s)
     {
-        var i = this.J7.__offset(this.z7, 16);
+        var i = this.J7.__offset(this.z7, 18);
         return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     desktopbuttontypemapLength()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetPadbuttontypemapAt(t, s)
@@ -213,12 +222,12 @@ class SkillButtonIndex
     }
     padbuttontypemap(t, s)
     {
-        var i = this.J7.__offset(this.z7, 18);
+        var i = this.J7.__offset(this.z7, 20);
         return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     padbuttontypemapLength()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetGamepadbuttontypemapAt(t, s)
@@ -227,12 +236,12 @@ class SkillButtonIndex
     }
     gamepadbuttontypemap(t, s)
     {
-        var i = this.J7.__offset(this.z7, 20);
+        var i = this.J7.__offset(this.z7, 22);
         return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     gamepadbuttontypemapLength()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetMotorpadbuttontypemapAt(t, s)
@@ -241,12 +250,12 @@ class SkillButtonIndex
     }
     motorpadbuttontypemap(t, s)
     {
-        var i = this.J7.__offset(this.z7, 22);
+        var i = this.J7.__offset(this.z7, 24);
         return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     motorpadbuttontypemapLength()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetMotorjoystickpadbuttontypemapAt(t, s)
@@ -255,12 +264,12 @@ class SkillButtonIndex
     }
     motorjoystickpadbuttontypemap(t, s)
     {
-        var i = this.J7.__offset(this.z7, 24);
+        var i = this.J7.__offset(this.z7, 26);
         return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     motorjoystickpadbuttontypemapLength()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

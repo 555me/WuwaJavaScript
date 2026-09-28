@@ -24,7 +24,7 @@ class TsAnimNotifyStateAddBuff extends TsAnimNotifyStateBase_1.default
         if (e instanceof TsBaseCharacter_1.default)
         {
             var e = e?.CharacterActorComponent?.Entity;
-            s = e.GetComponent(189);
+            s = e.GetComponent(192);
             e = this.GetBuffTarget(e);
             if (!s || !e) return !0;
             if (!s.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
@@ -44,7 +44,7 @@ class TsAnimNotifyStateAddBuff extends TsAnimNotifyStateBase_1.default
         if (e instanceof TsBaseCharacter_1.default)
         {
             var e = e?.CharacterActorComponent?.Entity;
-            t = e.GetComponent(189);
+            t = e.GetComponent(192);
             e = this.GetBuffTarget(e);
             if (!t || !e) return !0;
             if (!t.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
@@ -58,7 +58,7 @@ class TsAnimNotifyStateAddBuff extends TsAnimNotifyStateBase_1.default
     }
     GetBuffTarget(e)
     {
-        return (this.施加目标 && 1 === this.施加目标 ? e?.GetComponent(45)?.SkillTarget?.Entity : e)?.GetComponent(189)
+        return (this.施加目标 && 1 === this.施加目标 ? e?.GetComponent(45)?.SkillTarget?.Entity : e)?.GetComponent(192)
     }
 }
 exports.default = TsAnimNotifyStateAddBuff;

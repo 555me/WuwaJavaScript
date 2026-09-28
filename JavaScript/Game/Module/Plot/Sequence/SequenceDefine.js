@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SequenceRenderSettings = exports.PlotSubtitleConfig = exports.SequenceEntityInfo = exports.FEMALE_DEFAULT = exports.MALE_DEFAULT = exports.MAX_FRAME = exports.DEFAULT_LAST_SUBTITLE_TIME = exports.PLOT_WAIT_ENTITY_TIME = exports.FEMALE_SEQ_MODEL_ID = exports.MALE_SEQ_MODEL_ID = exports.DEFAULT_SEQ_SLOT = exports.MOTOR_TAG = exports.FINAL_POS_TAG = exports.SeqStreamingSourceProxy_TAG = exports.ABP_Mouth_Slot_Name = exports.ABP_Seq_Slot_Name = exports.ABP_Base_Name = exports.FREEATTACH_TAG = exports.TALK_NPC_TAG = exports.CAMERA_TAG = exports.BOSS_TAG = exports.HERO_TAG = exports.FEMALE_TAG = exports.MALE_TAG = exports.FRAME_PER_MILLISECOND = void 0;
+exports.SequenceRenderSettings = exports.PlotSubtitleConfig = exports.SequenceEntityInfo = exports.FEMALE_DEFAULT = exports.MALE_DEFAULT = exports.SHOW_SEAMLESS_SCREEN_DEBUG_INFO = exports.MAX_FRAME = exports.DEFAULT_LAST_SUBTITLE_TIME = exports.PLOT_WAIT_ENTITY_TIME = exports.FEMALE_SEQ_MODEL_ID = exports.MALE_SEQ_MODEL_ID = exports.DEFAULT_SEQ_SLOT = exports.MOTOR_TAG = exports.FINAL_POS_TAG = exports.SeqStreamingSourceProxy_TAG = exports.ABP_Mouth_Slot_Name = exports.ABP_Seq_Slot_Name = exports.ABP_Base_Name = exports.FREEATTACH_TAG = exports.TALK_NPC_TAG = exports.CAMERA_TAG = exports.BOSS_TAG = exports.HERO_TAG = exports.FEMALE_TAG = exports.MALE_TAG = exports.FRAME_PER_MILLISECOND = void 0;
 const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
@@ -28,6 +28,7 @@ exports.FEMALE_SEQ_MODEL_ID = 110006;
 exports.PLOT_WAIT_ENTITY_TIME = -1;
 exports.DEFAULT_LAST_SUBTITLE_TIME = 1;
 exports.MAX_FRAME = 9999999;
+exports.SHOW_SEAMLESS_SCREEN_DEBUG_INFO = !1;
 exports.MALE_DEFAULT = "/Game/Aki/Character/Role/MaleM/Nanzhu/Seq/BP_Nanzhu_Seq_V2.BP_Nanzhu_Seq_V2_C";
 exports.FEMALE_DEFAULT = "/Game/Aki/Character/Role/FemaleM/Nvzhu/Seq/BP_Nvzhu_Seq_V2.BP_Nvzhu_Seq_V2_C";
 class SequenceEntityInfo

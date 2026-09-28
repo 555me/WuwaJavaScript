@@ -27,7 +27,7 @@ LocalStorage_1 = require("../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
-EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../Formation/FormationDefine");
 TowerDefenseRankGlobalData_1 = require("./Rank/TowerDefenseRankGlobalData");
 class TowerDefenseModel extends ModelBase_1.ModelBase
 {
@@ -236,10 +236,10 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                     RewardState: o,
                     RewardButtonText: this.Vea(o),
                     RewardButtonRedDot: 1 === o,
-                    ProgressText: this.uQv(w.Score),
+                    ProgressText: this.Hfy(w.Score),
                     ClickFunction: () =>
                     {
-                        TowerDefenceController_1.TowerDefenseController.RequestScoreReward(this.lsy())
+                        TowerDefenceController_1.TowerDefenseController.RequestScoreReward(this.MDy())
                     }
                 };
                 e.push(o)
@@ -272,10 +272,10 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                 RewardState: l,
                 RewardButtonText: this.Vea(l),
                 RewardButtonRedDot: 1 === l,
-                ProgressText: I.IsDifficult ? void 0 : this.uQv(I.RewardScore, T.Record),
+                ProgressText: I.IsDifficult ? void 0 : this.Hfy(I.RewardScore, T.Record),
                 ClickFunction: () =>
                 {
-                    TowerDefenceController_1.TowerDefenseController.RequestInstanceReward(this._sy(I.IsDifficult))
+                    TowerDefenceController_1.TowerDefenseController.RequestInstanceReward(this.EDy(I.IsDifficult))
                 }
             };
             (I.IsDifficult ? a : i).push(D)
@@ -306,13 +306,13 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         });
         return d
     }
-    lsy()
+    MDy()
     {
         var e = [];
         for (const t of TowerDefenceRewardAll_1.configTowerDefenceRewardAll.GetConfigList()) t.ActivityId === this.PhantomMessageCache.Id && 1 === this.PhantomMessageCache.GetScoreRewardStateById(t.Id) && e.push(t.Id);
         return e
     }
-    _sy(e)
+    EDy(e)
     {
         var t = [];
         for (const n of this.PhantomMessageCache.StageListCache)
@@ -322,7 +322,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         }
         return t
     }
-    uQv(e; t = this.PhantomMessageCache.TotalScore)
+    Hfy(e; t = this.PhantomMessageCache.TotalScore)
     {
         return Math.min(t, e) + "/" + e
     }
@@ -355,7 +355,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
     }
     ResetPhantomOwnerDataList()
     {
-        for (let e = this.PhantomOwnerDataList.length = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) this.PhantomOwnerDataList.push(
+        for (let e = this.PhantomOwnerDataList.length = 0; e < FormationDefine_1.FORMATION_MAX_SLOT_COUNT; e++) this.PhantomOwnerDataList.push(
         {
             PlayerId: ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
             IsSelf: !0,

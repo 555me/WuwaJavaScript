@@ -30,23 +30,23 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     constructor(t)
     {
         super(t);
-        this.Agv = new Map;
-        this.Nuy = new Set;
-        this.Dgv = new Set;
-        this.xgv = new Set;
+        this.Nvv = new Map;
+        this.HFy = new Set;
+        this.Hvv = new Set;
+        this.jvv = new Set;
         this.bsr = void 0;
         this.EKm = void 0;
         this.S$e = (0, puerts_1.$ref)(void 0);
-        this.oMv = (0, puerts_1.$ref)(0);
-        this.nMv = (0, puerts_1.$ref)(0);
-        this.sMv = 0;
-        this.aMv = !1;
-        this.Dxv = !1;
-        this.Bkv = !1;
-        this.kkv = !1;
-        this.Gkv = !1;
-        this.qkv = 0;
-        this.Okv = 0;
+        this.Mwv = (0, puerts_1.$ref)(0);
+        this.Ewv = (0, puerts_1.$ref)(0);
+        this.Iwv = 0;
+        this.Twv = !1;
+        this.o7v = !1;
+        this.C7v = !1;
+        this.p7v = !1;
+        this.v7v = !1;
+        this.y7v = 0;
+        this.S7v = 0;
         this.EKm = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
         this.bsr = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.bsr.WorldContextObject = this.Context.ActorComp.Owner;
@@ -71,40 +71,40 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
             var e = new Set;
             for (const r of t) r.Valid ? this.hDn(r) : e.add(r);
             for (const i of e) t.delete(i);
-            for (const s of Array.from(this.Agv.keys())) t.has(s) || this.qgv(s, 4);
-            this.Nuy.has(s) && (this.Agv.delete(s), s.TryChangeManipulateInteractPointState(2));
-            this.Fkv();
-            this.Nkv();
-            this.Vkv();
-            this.Hkv();
-            this.jkv();
-            this.hMv();
-            this.Ogv();
-            this.xxv()
+            for (const s of Array.from(this.Nvv.keys())) t.has(s) || this.Qvv(s, 4);
+            this.HFy.has(s) && (this.Nvv.delete(s), s.TryChangeManipulateInteractPointState(2));
+            this.M7v();
+            this.E7v();
+            this.I7v();
+            this.T7v();
+            this.R7v();
+            this.Rwv();
+            this.Xvv();
+            this.n7v()
         }
     }
     Clear()
     {
-        if (!(this.Agv.size <= 0 && this.Nuy.size <= 0))
+        if (!(this.Nvv.size <= 0 && this.HFy.size <= 0))
         {
-            for (const t of this.Agv.keys()) t.TryChangeManipulateInteractPointState(4);
-            for (const e of this.Nuy) e.TryChangeManipulateInteractPointState(4);
-            this.Agv.clear();
-            this.Nuy.clear();
-            this.Dgv.clear();
-            this.xgv.clear();
-            this.kkv = !1;
-            this.Gkv = !1;
-            this.Okv = 0;
-            this.Ogv();
-            this.Fkv();
-            this.xxv()
+            for (const t of this.Nvv.keys()) t.TryChangeManipulateInteractPointState(4);
+            for (const e of this.HFy) e.TryChangeManipulateInteractPointState(4);
+            this.Nvv.clear();
+            this.HFy.clear();
+            this.Hvv.clear();
+            this.jvv.clear();
+            this.p7v = !1;
+            this.v7v = !1;
+            this.S7v = 0;
+            this.Xvv();
+            this.M7v();
+            this.n7v()
         }
     }
     GetShootReadyActors(t)
     {
         t.Empty();
-        for (const r of this.xgv)
+        for (const r of this.jvv)
         {
             var e;
             r.Valid && (e = r.Entity?.GetComponent(1)?.Owner) && t.Add(e)
@@ -113,39 +113,39 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     hDn(t)
     {
         var e;
-        t.ShootSwordOption ? this.Ngv(t) ? (this.Nuy.delete(t); e = this.Agv.get(t); this.Agv.has(t) && !ShootSwordInteractHandler.Vgv(e, t.ShootSwordInteractEnterTime) || this.Agv.set(t, t.ShootSwordInteractEnterTime)) : this.Nuy.add(t) : this.qgv(t)
+        t.ShootSwordOption ? this.zvv(t) ? (this.HFy.delete(t); e = this.Nvv.get(t); this.Nvv.has(t) && !ShootSwordInteractHandler.Jvv(e, t.ShootSwordInteractEnterTime) || this.Nvv.set(t, t.ShootSwordInteractEnterTime)) : this.HFy.add(t) : this.Qvv(t)
     }
-    hMv()
+    Rwv()
     {
-        var t = this.$kv();
-        if (!(this.xgv.size <= t))
-            if (t <= 0) this.xgv.clear();
+        var t = this.w7v();
+        if (!(this.jvv.size <= t))
+            if (t <= 0) this.jvv.clear();
             else
             {
                 var e = [];
-                for (const s of this.xgv)
+                for (const s of this.jvv)
                 {
-                    var r = this.lMv(s);
+                    var r = this.Lwv(s);
                     r && e.push(r)
                 }
-                this.xgv.clear(), e.sort((t, e) => ShootSwordInteractHandler._Mv(t, e));
+                this.jvv.clear(), e.sort((t, e) => ShootSwordInteractHandler.wwv(t, e));
                 var i = Math.min(e.length, t);
                 for (let t = 0; t < i;
-                    ++t) this.xgv.add(e[t].Point)
+                    ++t) this.jvv.add(e[t].Point)
             }
     }
-    lMv(t)
+    Lwv(t)
     {
         var e = Global_1.Global.CharacterController;
         if (e && UE.GameplayStatics.D_ProjectWorldToScreen(e, t.Location.ToUeVector(); this.S$e, !1))
         {
-            e.GetViewportSize(this.oMv; this.nMv);
-            var e = (0, puerts_1.$unref)(this.oMv);
-            r = (0, puerts_1.$unref)(this.nMv);
+            e.GetViewportSize(this.Mwv; this.Ewv);
+            var e = (0, puerts_1.$unref)(this.Mwv);
+            r = (0, puerts_1.$unref)(this.Ewv);
             i = (0, puerts_1.$unref)(this.S$e);
             if (!(i.X < 0 || i.X > e || i.Y < 0 || i.Y > r)) return e = i.X - .5 * e;
             i = i.Y - .5 * r;
-            r = this.Agv.get(t),
+            r = this.Nvv.get(t),
             {
                 Point: t,
                 ScreenCenterDistanceSquared: e * e + i * i,
@@ -154,11 +154,11 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
             }
         }
     }
-    static _Mv(t, e)
+    static wwv(t, e)
     {
         return t.ScreenCenterDistanceSquared - e.ScreenCenterDistanceSquared || t.DistanceSquared - e.DistanceSquared || t.RegisteredEnterTime - e.RegisteredEnterTime || t.Point.CreatureDataId - e.Point.CreatureDataId
     }
-    Ngv(t)
+    zvv(t)
     {
         if (t.IsLocked || t.IsForbidden || !t.OnlineTypeCanInteract) return !1;
         if (t.IsShootSwordInteractTooClose(this.Context.ActorComp.ActorLocationProxy)) return !1;
@@ -169,79 +169,79 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
             if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return !1
         }
         else if (!SceneTeamController_1.SceneTeamController.IsMatchRoleOption(e)) return !1;
-        e = this.aMv && this.Agv.has(t);
-        if (!this.Hgv(t.Location, e)) return !1;
+        e = this.Twv && this.Nvv.has(t);
+        if (!this.Zvv(t.Location, e)) return !1;
         TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.bsr, t.Location.ToUeVectorOld());
         e = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.bsr, PROFILE_KEY);
         return !t.CheckTraceResult(e; this.bsr)
     }
-    static Vgv(t, e)
+    static Jvv(t, e)
     {
         return void 0 === t != (void 0 === e) || void 0 !== t && !MathUtils_1.MathUtils.IsNearlyEqual(t, e)
     }
-    Hgv(t, e)
+    Zvv(t, e)
     {
         e = e ? KEEP_IN_SCREEN_BUFFER : 0;
         return this.EKm.CheckPositionInScreen(t, -e, 1 + e, -e, 1 + e)
     }
-    qgv(t; e = 0)
+    Qvv(t; e = 0)
     {
-        this.Agv.delete(t);
-        this.Nuy.delete(t);
-        this.Dgv.delete(t);
-        this.xgv.delete(t), t.TryChangeManipulateInteractPointState(e)
+        this.Nvv.delete(t);
+        this.HFy.delete(t);
+        this.Hvv.delete(t);
+        this.jvv.delete(t), t.TryChangeManipulateInteractPointState(e)
     }
-    Fkv()
+    M7v()
     {
-        var t = 0 < this.Agv.size;
-        this.aMv !== t && (t ? (this.Context.TagComp.AddTag(shootSwordCameraTag); this.Context.TagComp.AddTag(shootSwordForbidNormalAttackTag); this.Bkv = !1; this.qkv = Time_1.Time.Now + this.Wkv()) : (this.Context.TagComp.RemoveTag(shootSwordCameraTag); this.Context.TagComp.RemoveTag(shootSwordForbidNormalAttackTag); this.Bkv = !1; this.qkv = 0); this.aMv = t)
+        var t = 0 < this.Nvv.size;
+        this.Twv !== t && (t ? (this.Context.TagComp.AddTag(shootSwordCameraTag); this.Context.TagComp.AddTag(shootSwordForbidNormalAttackTag); this.C7v = !1; this.y7v = Time_1.Time.Now + this.L7v()) : (this.Context.TagComp.RemoveTag(shootSwordCameraTag); this.Context.TagComp.RemoveTag(shootSwordForbidNormalAttackTag); this.C7v = !1; this.y7v = 0); this.Twv = t)
     }
-    Nkv()
+    E7v()
     {
-        !this.aMv || this.Bkv || Time_1.Time.Now < this.qkv || (this.Bkv = !0)
+        !this.Twv || this.C7v || Time_1.Time.Now < this.y7v || (this.C7v = !0)
     }
-    Vkv()
+    I7v()
     {
-        this.Dgv.clear();
-        this.Bkv || this.xgv.clear();
-        var t = this.Bkv ? 1 : 0;
-        for (const e of this.Agv.keys()) this.Bkv && this.Dgv.add(e), e.TryChangeManipulateInteractPointState(t)
+        this.Hvv.clear();
+        this.C7v || this.jvv.clear();
+        var t = this.C7v ? 1 : 0;
+        for (const e of this.Nvv.keys()) this.C7v && this.Hvv.add(e), e.TryChangeManipulateInteractPointState(t)
     }
-    Hkv()
+    T7v()
     {
         var t;
-        this.Dgv.size <= 0 ? (this.kkv = !1; this.Gkv = !1; this.Okv = 0) : this.kkv || (t = Time_1.Time.Now; this.Gkv || (this.Gkv = !0; this.Okv = t + this.Kkv()), t < this.Okv) || (this.kkv = !0)
+        this.Hvv.size <= 0 ? (this.p7v = !1; this.v7v = !1; this.S7v = 0) : this.p7v || (t = Time_1.Time.Now; this.v7v || (this.v7v = !0; this.S7v = t + this.b7v()), t < this.S7v) || (this.p7v = !0)
     }
-    jkv()
+    R7v()
     {
-        if (this.xgv.clear(); this.kkv)
-            for (const t of this.Dgv) this.xgv.add(t)
+        if (this.jvv.clear(); this.p7v)
+            for (const t of this.Hvv) this.jvv.add(t)
     }
-    Wkv()
-    {
-        let t = 0;
-        for (const e of this.Agv.keys()) t = Math.max(t, e.ShootSwordOption?.InteractWaitTime ?? 0);
-        return t
-    }
-    Kkv()
+    L7v()
     {
         let t = 0;
-        for (const e of this.Dgv) t = Math.max(t, e.ShootSwordOption?.ShootWaitTime ?? 0);
+        for (const e of this.Nvv.keys()) t = Math.max(t, e.ShootSwordOption?.InteractWaitTime ?? 0);
         return t
     }
-    Ogv()
+    b7v()
     {
-        var t = Math.min(this.xgv.size; this.$kv());
-        this.sMv !== t && (this.Context.TagComp.TagContainer.UpdateExactTag(1, shootSwordInteractPlayerTag, t - this.sMv); this.sMv = t)
+        let t = 0;
+        for (const e of this.Hvv) t = Math.max(t, e.ShootSwordOption?.ShootWaitTime ?? 0);
+        return t
     }
-    $kv()
+    Xvv()
+    {
+        var t = Math.min(this.jvv.size; this.w7v());
+        this.Iwv !== t && (this.Context.TagComp.TagContainer.UpdateExactTag(1, shootSwordInteractPlayerTag, t - this.Iwv); this.Iwv = t)
+    }
+    w7v()
     {
         return Math.min(this.Context.TagComp.GetTagCount(shootSwordInteractPlayerTagMaxCountTag), SHOOT_SWORD_INTERACT_PLAYER_TAG_MAX_COUNT)
     }
-    xxv()
+    n7v()
     {
-        var t = this.kkv;
-        this.Dxv !== t && ((this.Dxv = t) ? SwordControlGroundController_1.SwordControlGroundController.OpenByGameplay() : SwordControlGroundController_1.SwordControlGroundController.CloseByGameplay())
+        var t = this.p7v;
+        this.o7v !== t && ((this.o7v = t) ? SwordControlGroundController_1.SwordControlGroundController.OpenByGameplay() : SwordControlGroundController_1.SwordControlGroundController.CloseByGameplay())
     }
 }
 exports.ShootSwordInteractHandler = ShootSwordInteractHandler;

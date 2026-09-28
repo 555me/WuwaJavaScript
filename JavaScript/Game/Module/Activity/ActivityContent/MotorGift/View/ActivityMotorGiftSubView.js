@@ -15,7 +15,7 @@ class ActivityMotorGiftSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.t4f = void 0;
-        this.ODv = () =>
+        this.z4v = () =>
         {
             this.ActivityBaseData.OpenMotorPreviewView()
         }
@@ -24,7 +24,7 @@ class ActivityMotorGiftSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.ODv]]
+this.z4v]]
     }
     async OnBeforeStartAsync()
     {
@@ -39,10 +39,10 @@ this.ODv]]
     }
     OnRefreshView()
     {
-        this.FDv();
+        this.J4v();
         this.U7C()
     }
-    FDv()
+    J4v()
     {
         var i = this.ActivityBaseData.GetMotorPreviewConfig();
         i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.SubTitle))
@@ -51,9 +51,9 @@ this.ODv]]
     {
         var i = this.ActivityBaseData.IsRewardObtained();
         this.GetItem(7).SetUIActive(i);
-        this.GetItem(4).SetUIActive(!i), i ? this.NDv() : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "MotorGiftHintDes"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MotorGiftHintName"); this.GetText(5)?.SetUIActive(!0))
+        this.GetItem(4).SetUIActive(!i), i ? this.Z4v() : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "MotorGiftHintDes"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MotorGiftHintName"); this.GetText(5)?.SetUIActive(!0))
     }
-    NDv()
+    Z4v()
     {
         var i = this.GetItem(7);
         i && (i = UE.LGUIBPLibrary.GetComponentInChildren(i.GetOwner(), UE.UIText.StaticClass(), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "MotorGiftFinishDes"))

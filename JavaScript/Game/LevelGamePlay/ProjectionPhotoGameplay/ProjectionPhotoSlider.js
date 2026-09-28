@@ -31,21 +31,21 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
         this.d6p = void 0;
         this.ql0 = void 0;
         this.Gl0 = void 0;
-        this.aO0 = void 0;
+        this.uF0 = void 0;
         this.f6p = void 0;
         this.ZD0 = void 0;
         this.ex0 = void 0;
         this.Xo0 = !1;
-        this.mY0 = !1;
-        this.gY0 = !1;
-        this.fY0 = !1;
-        this.CY0 = !1;
+        this.vJ0 = !1;
+        this.yJ0 = !1;
+        this.SJ0 = !1;
+        this.MJ0 = !1;
         this.$pt = void 0;
         this.A2t = t =>
         {
             this.Xo0 && this.u6p && (this.Xo0 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHorizontalSliderValueFirstChange));
             var i = this.c6p;
-            i = (this.c6p = Math.abs(t - this.W1f) < this.qNp, i !== this.c6p && this.pY0(this.c6p), !i && this.c6p && AudioSystem_1.AudioSystem.PostEvent(RIGHT_RANGE_AUDIO_EVENT); this.tx0(); this.K10(t));
+            i = (this.c6p = Math.abs(t - this.W1f) < this.qNp, i !== this.c6p && this.EJ0(this.c6p), !i && this.c6p && AudioSystem_1.AudioSystem.PostEvent(RIGHT_RANGE_AUDIO_EVENT); this.tx0(); this.K10(t));
             i = (this.ql0?.SetNiagaraVarFloat("Offset", i); this.FNp(t; this.W1f));
             e = RenderDataManager_1.RenderDataManager.Get().GetSceneCaptureParameterCollection();
             s = this.u6p ? "BlurIntensity" : "ColorSplitIntensity";
@@ -60,9 +60,9 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
             var t, i, e;
             this.Ei0() || (this.RootItem?.SetUIActive(!0); this.Xo0 = !0; t = RenderDataManager_1.RenderDataManager.Get().GetSceneCaptureParameterCollection(); i = this.u6p ? "BlurIntensity" : "ColorSplitIntensity"; e = this.FNp(this._6p; this.W1f), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(i), e))
         };
-        this.vY0 = (t, i) =>
+        this.IJ0 = (t, i) =>
         {
-            this.GetActive() && (this.gY0 = this.mY0; this.u6p ? (t === InputMappingsDefine_1.axisMappings.UiIncrease ? this.fY0 = 0 !== i : t === InputMappingsDefine_1.axisMappings.UiReduce && (this.CY0 = 0 !== i); this.mY0 = this.fY0 || this.CY0) : this.mY0 = 0 !== i; this.gY0) && !this.mY0 && this.FMd()
+            this.GetActive() && (this.yJ0 = this.vJ0; this.u6p ? (t === InputMappingsDefine_1.axisMappings.UiIncrease ? this.SJ0 = 0 !== i : t === InputMappingsDefine_1.axisMappings.UiReduce && (this.MJ0 = 0 !== i); this.vJ0 = this.SJ0 || this.MJ0) : this.vJ0 = 0 !== i; this.yJ0) && !this.vJ0 && this.FMd()
         }
     }
     OnRegisterComponent()
@@ -78,9 +78,9 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
         this.ql0 = this.GetUiNiagara(0);
         this.Gl0 = this.GetUiNiagara(5);
         this.Gl0?.SetUIActive(!1);
-        this.aO0 = this.GetUiNiagara(7);
-        this.aO0?.SetUIActive(!1);
-        this.hO0();
+        this.uF0 = this.GetUiNiagara(7);
+        this.uF0?.SetUIActive(!1);
+        this.cF0();
         this.f6p = this.GetItem(4);
         this.f6p?.SetUIActive(!1);
         this.ZD0 = this.GetSprite(2);
@@ -89,7 +89,7 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
         var t = RenderDataManager_1.RenderDataManager.Get().GetSceneCaptureParameterCollection();
         i = this.u6p ? "BlurIntensity" : "ColorSplitIntensity";
         return UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(i), 0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnProjectionPhotoFinishDrag; this.QNp);
-        this.u6p ? InputDistributeController_1.InputDistributeController.BindAxes([InputMappingsDefine_1.axisMappings.UiIncrease, InputMappingsDefine_1.axisMappings.UiReduce]; this.vY0) : InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.vY0);
+        this.u6p ? InputDistributeController_1.InputDistributeController.BindAxes([InputMappingsDefine_1.axisMappings.UiIncrease, InputMappingsDefine_1.axisMappings.UiReduce]; this.IJ0) : InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.IJ0);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), super.OnBeforeStartAsync()
     }
     OnAfterShow()
@@ -100,7 +100,7 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
     {
         this.d6p?.OnValueChangeCb.Unbind();
         this.d6p?.OnPointUpCallBack.Unbind();
-        this.u6p ? InputDistributeController_1.InputDistributeController.UnBindAxes([InputMappingsDefine_1.axisMappings.UiIncrease, InputMappingsDefine_1.axisMappings.UiReduce]; this.vY0) : InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.vY0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnProjectionPhotoFinishDrag; this.QNp);
+        this.u6p ? InputDistributeController_1.InputDistributeController.UnBindAxes([InputMappingsDefine_1.axisMappings.UiIncrease, InputMappingsDefine_1.axisMappings.UiReduce]; this.IJ0) : InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.IJ0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnProjectionPhotoFinishDrag; this.QNp);
         this.$pt?.Clear();
         this.$pt = void 0
     }
@@ -111,7 +111,7 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
         this.qNp = e;
         this.u6p = s
     }
-    pY0(t)
+    EJ0(t)
     {
         this.$pt?.StopPlayingSequence();
         this.$pt?.PlayLevelSequenceByName(t ? "On" : "Off")
@@ -125,12 +125,12 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
     {
         return this.u6p ? t : VERTICAL_OFFSET_MIN + t * (1 - VERTICAL_OFFSET_MIN)
     }
-    lO0()
+    dF0()
     {
-        var t = this._O0()?.GetWidth() ?? 0;
+        var t = this.mF0()?.GetWidth() ?? 0;
         return 0 < t ? t : 0
     }
-    _O0()
+    mF0()
     {
         var t = this.d6p;
         i = t => t && 0 < t.GetWidth() ? t : void 0;
@@ -145,10 +145,10 @@ class ProjectionPhotoSlider extends UiPanelBase_1.UiPanelBase
         }
         return this.GetItem(1)
     }
-    hO0()
+    cF0()
     {
         var t, i;
-        this.Ei0() || !this.aO0 || (i = this.lO0()) <= 0 || (t = this.u6p ? 1 : 1 - VERTICAL_OFFSET_MIN; t = (this.K10(this.W1f) - this.K10(.5)) / t * i; i = this.aO0.GetAnchorOffset(); this.aO0.SetAnchorOffset(new UE.Vector2D(t, i.Y)))
+        this.Ei0() || !this.uF0 || (i = this.dF0()) <= 0 || (t = this.u6p ? 1 : 1 - VERTICAL_OFFSET_MIN; t = (this.K10(this.W1f) - this.K10(.5)) / t * i; i = this.uF0.GetAnchorOffset(); this.uF0.SetAnchorOffset(new UE.Vector2D(t, i.Y)))
     }
     tx0()
     {

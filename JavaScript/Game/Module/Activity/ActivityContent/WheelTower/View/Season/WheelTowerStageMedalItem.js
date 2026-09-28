@@ -20,22 +20,22 @@ class WheelTowerStageMedalItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.fGt = void 0;
         this.HFe = 0;
-        this.DGv = 0;
-        this.XGv = !1;
-        this.xGv = 0;
-        this.YGv = new LguiIntTween_1.LguiIntTween;
-        this.kGv = void 0;
+        this.tjv = 0;
+        this.Cjv = !1;
+        this.ijv = 0;
+        this.pjv = new LguiIntTween_1.LguiIntTween;
+        this.ojv = void 0;
         this.Hea = void 0;
-        this.zGv = i =>
+        this.vjv = i =>
         {
             this.GetText(6)?.SetText(i.toString())
         };
-        this.JGv = () =>
+        this.yjv = () =>
         {
-            var i = this.kGv;
-            this.kGv = void 0, i?.SetResult(!0)
+            var i = this.ojv;
+            this.ojv = void 0, i?.SetResult(!0)
         };
-        this.zav = () =>
+        this.Y_v = () =>
         {
             var i;
             this.fGt && (i = {
@@ -48,52 +48,52 @@ class WheelTowerStageMedalItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIText], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.zav]]
+this.Y_v]]
     }
     OnStart()
     {
-        this.YGv.SetCurrentEase(11);
-        this.YGv.BindUpdateTween(this.zGv);
-        this.YGv.BindCompleteTween(this.JGv);
+        this.pjv.SetCurrentEase(11);
+        this.pjv.BindUpdateTween(this.vjv);
+        this.pjv.BindCompleteTween(this.yjv);
         this.Hea = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy()
     {
-        this.kGv?.SetResult(!0);
-        this.kGv = void 0;
-        this.YGv.Destroy()
+        this.ojv?.SetResult(!0);
+        this.ojv = void 0;
+        this.pjv.Destroy()
     }
     SetPreviewMedalId(i)
     {
-        this.XGv = !0;
-        this.xGv = i;
-        i = this.OGv();
+        this.Cjv = !0;
+        this.ijv = i;
+        i = this.ajv();
         i && this.BMC(i)
     }
     Refresh(i, t, e)
     {
         this.fGt = i;
-        this.Jav(i);
+        this.z_v(i);
         i = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(i.GroupId);
         i && (this.l3e(i, e); this.BMC(i))
     }
     async PlayScoreTweenAsync()
     {
-        this.YGv.KillTween();
-        this.kGv?.SetResult(!0);
+        this.pjv.KillTween();
+        this.ojv?.SetResult(!0);
         var i = this.HFe;
-        i <= 0 ? this.GetText(6)?.SetText("0") : (this.GetText(6)?.SetText("0"); this.kGv = new CustomPromise_1.CustomPromise; this.YGv.PlayTween(0, i, SCORE_TWEEN_DURATION); this.YGv.SetCurrentEase(11), await this.kGv.Promise)
+        i <= 0 ? this.GetText(6)?.SetText("0") : (this.GetText(6)?.SetText("0"); this.ojv = new CustomPromise_1.CustomPromise; this.pjv.PlayTween(0, i, SCORE_TWEEN_DURATION); this.pjv.SetCurrentEase(11), await this.ojv.Promise)
     }
     async PlayUnlockAsync()
     {
         var i, t;
-        this.XGv && (i = this.xGv === this.DGv; this.XGv = !1, (t = this.OGv()) && this.BMC(t), !i) && 0 !== this.DGv && this.Hea && await this.Hea.PlaySequenceAsync("Unlock", new CustomPromise_1.CustomPromise)
+        this.Cjv && (i = this.ijv === this.tjv; this.Cjv = !1, (t = this.ajv()) && this.BMC(t), !i) && 0 !== this.tjv && this.Hea && await this.Hea.PlaySequenceAsync("Unlock", new CustomPromise_1.CustomPromise)
     }
-    OGv()
+    ajv()
     {
         if (this.fGt) return ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(this.fGt.GroupId)
     }
-    Jav(i)
+    z_v(i)
     {
         var t = i.HideDetails ?? !1;
         this.GetButton(0)?.SetSelfInteractive(!i.DisableInteract);
@@ -107,9 +107,9 @@ this.zav]]
     }
     BMC(i)
     {
-        this.DGv = i.CurrentMedalId;
+        this.tjv = i.CurrentMedalId;
         var t = 0 === i.CurrentMedalId;
-        i = this.XGv ? this.xGv : i.CurrentMedalId;
+        i = this.Cjv ? this.ijv : i.CurrentMedalId;
         e = 0 === i;
         this.GetItem(1)?.SetUIActive(e);
         this.GetItem(2)?.SetUIActive(!t);

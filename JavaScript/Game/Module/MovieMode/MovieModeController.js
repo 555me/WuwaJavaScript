@@ -79,7 +79,7 @@ this.G2e]) : (this.a_f = new MovieModeAspectView_1.MovieModeAspectView, e.Parent
             IsBanAdaptation: e.IsBanAdaptation ?? !1,
             AdaptUiLayers: e.AdaptUiLayers,
             IsIgnoreUiLayerVisible: e.IsIgnoreUiLayerVisible
-        }; this.a_f.OpenParam = i, await this.a_f.CreateThenShowByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(e.UiLayer ?? UiLayerType_1.ELayerType.Loading)), 1 !== this.G2e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "执行黑边淡入逻辑失败,已经不在进入状态", ["CurrentState";
+        }; this.a_f.OpenParam = i, await this.a_f.CreateThenShowByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(e.UiLayer ?? UiLayerType_1.ELayerType.MovieBlack)), 1 !== this.G2e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "执行黑边淡入逻辑失败,已经不在进入状态", ["CurrentState";
 this.G2e]) : (await this.a_f.Fade(!0, e.BlendTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 88, "电影模式黑边动画完成")))
     }
     static async RemoveAspectView(e)
@@ -95,6 +95,10 @@ this.G2e]) : (this.h_f = new MovieModeUiView_1.MovieModeUiView, e.Parent?.AddChi
     {
         this.h_f?.Destroy();
         this.h_f = void 0
+    }
+    static IsHorizontalBlackBarsVisible()
+    {
+        return this.a_f?.IsHorizontalBlackBarsVisible() ?? !1
     }
     static GetAspectOffset()
     {

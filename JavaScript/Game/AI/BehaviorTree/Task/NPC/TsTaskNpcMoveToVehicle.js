@@ -27,12 +27,10 @@ class TsTaskNpcMoveToVehicle extends TsTaskAbortImmediatelyBase_1.default
     {
         super(...arguments);
         this.MoveState = 2;
-        this.MoveSpeed = 0;
         this.EndDistance = 100;
         this.EnableDebugDraw = !1;
         this.IsInitTsVariables = !1;
         this.TsMoveState = 0;
-        this.TsMoveSpeed = 0;
         this.TsEndDistance = 0;
         this.TargetPath = [];
         this.MoveComp = void 0;
@@ -50,7 +48,6 @@ class TsTaskNpcMoveToVehicle extends TsTaskAbortImmediatelyBase_1.default
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsMoveState = 0;
-        this.TsMoveSpeed = 0;
         this.TsEndDistance = 0;
         this.TargetPath = [];
         this.MoveComp = void 0;
@@ -65,7 +62,7 @@ class TsTaskNpcMoveToVehicle extends TsTaskAbortImmediatelyBase_1.default
     }
     LogMoveFailed(t)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 失败:移动到载具上车点失败(路径中断/不可达)", ["NpcEntityId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:移动到载具上车点失败(路径中断/不可达)", ["NpcEntityId";
 this.NpcEntityId], ["VehicleEntityId";
 this.VehicleEntityId], ["Result", t])
     }
@@ -91,18 +88,17 @@ this.VehicleEntityId], ["Result", t])
     }
     InitTsVariables()
     {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsMoveState = this.MoveState; this.TsMoveSpeed = this.MoveSpeed; this.TsEndDistance = this.EndDistance; this.TargetPath.length = 0)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsMoveState = this.MoveState; this.TsEndDistance = this.EndDistance; this.TargetPath.length = 0)
     }
     ReceiveExecuteAI(t, e)
     {
         var i, s, o;
-        this.InitTsVariables(), t instanceof TsAiController_1.default ? (o = t.AiController) ? (o = o.CharActorComp) ? (o = o.Entity; this.NpcEntityId = o.Id, void 0 === (i = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(this.NpcEntityId)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 失败:NPC未绑定任何载具", ["NpcEntityId";
+        this.InitTsVariables(), t instanceof TsAiController_1.default ? (o = t.AiController) ? (o = o.CharActorComp) ? (o = o.Entity; this.NpcEntityId = o.Id, void 0 === (i = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(this.NpcEntityId)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:NPC未绑定任何载具", ["NpcEntityId";
 this.NpcEntityId]); this.Finish(!1)) : (this.VehicleEntityId = i, EntitySystem_1.EntitySystem.Get(i)?.Active ? NpcVehicleRiderController_1.NpcVehicleRiderController.GetVehicleEnterPath(this.NpcEntityId, i; this.TargetPath) ? (this.MoveComp = o.GetComponent(50); this.MoveComp ? (s = this.TargetPath.map((t, e) => (
         {
             Index: e,
             Position: t,
-            MoveState: this.TsMoveState,
-            MoveSpeed: this.TsMoveSpeed
+            MoveState: this.TsMoveState
         })); this.EnableDebugDraw && (o = o.GetComponent(1)?.ActorLocationProxy) && (this.DrawDebugEnterBoxes(); this.DrawDebugWaypoints(o); this.DrawDebugPath(o)); o = {
             Points: s,
             Navigation: !0,
@@ -113,20 +109,20 @@ this.NpcEntityId]); this.Finish(!1)) : (this.VehicleEntityId = i, EntitySystem_1
             ReturnFalseWhenNavigationFailed: !0,
             Distance: this.TsEndDistance,
             EnablePlayerAccurateMoveToTarget: !0
-        }; this.MoveHandleId = this.MoveComp.MoveAlongPath(o, "TsTaskNpcMoveToVehicle.ReceiveExecuteAI"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 开始移动到载具上车点", ["NpcEntityId";
+        }; this.MoveHandleId = this.MoveComp.MoveAlongPath(o, "TsTaskNpcMoveToVehicle.ReceiveExecuteAI"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 开始移动到载具上车点", ["NpcEntityId";
 this.NpcEntityId], ["VehicleEntityId", i], ["PathPointCount", s.length], ["MoveState";
 this.TsMoveState], ["EndDistance";
-this.TsEndDistance])) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "NPC缺少移动组件", ["NpcEntityId";
-this.NpcEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId); this.Finish(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 失败:载具上车点不可达", ["NpcEntityId";
-this.NpcEntityId], ["VehicleEntityId", i]), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId); this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", ["NpcEntityId";
-this.NpcEntityId], ["VehicleEntityId", i]), NpcVehicleRiderController_1.NpcVehicleRiderController.NotifyRideEntityInvalid(this.VehicleEntityId); this.Finish(!1)))) : this.Finish(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 105, "错误的Controller类型", ["Type";
+this.TsEndDistance])) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "NPC缺少移动组件", ["NpcEntityId";
+this.NpcEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId); this.Finish(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:载具上车点不可达", ["NpcEntityId";
+this.NpcEntityId], ["VehicleEntityId", i]), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId); this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", ["NpcEntityId";
+this.NpcEntityId], ["VehicleEntityId", i]), NpcVehicleRiderController_1.NpcVehicleRiderController.NotifyRideEntityInvalid(this.VehicleEntityId); this.Finish(!1)))) : this.Finish(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.Finish(!1)) : this.Finish(!1)
     }
     ReceiveTickAI(t, e, i)
     {
-        t instanceof TsAiController_1.default ? EntitySystem_1.EntitySystem.Get(this.NpcEntityId)?.Active ? EntitySystem_1.EntitySystem.Get(this.VehicleEntityId)?.Active || (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", ["NpcEntityId";
+        t instanceof TsAiController_1.default ? EntitySystem_1.EntitySystem.Get(this.NpcEntityId)?.Active ? EntitySystem_1.EntitySystem.Get(this.VehicleEntityId)?.Active || (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", ["NpcEntityId";
 this.NpcEntityId], ["VehicleEntityId";
-this.VehicleEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.NotifyRideEntityInvalid(this.VehicleEntityId); this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 105, "[TsTaskNpcMoveToVehicle] 失败:NPC实体失效", ["NpcEntityId";
+this.VehicleEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.NotifyRideEntityInvalid(this.VehicleEntityId); this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[TsTaskNpcMoveToVehicle] 失败:NPC实体失效", ["NpcEntityId";
 this.NpcEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId); this.Finish(!1)) : this.Finish(!1)
     }
     OnClear()

@@ -16,8 +16,8 @@ class RoverlikeSubViewBlessingSuitPreview extends RoverlikeActionSubViewBase_1.R
     constructor()
     {
         super(...arguments);
-        this.BRv = void 0;
-        this.kRv = () =>
+        this.MUv = void 0;
+        this.EUv = () =>
         {
             var e = new RoverlikeBlessingSuitItem_1.RoverlikeBlessingSuitItem;
             return e.BindOnSuitClick(this.gpt), e
@@ -30,7 +30,7 @@ class RoverlikeSubViewBlessingSuitPreview extends RoverlikeActionSubViewBase_1.R
                 SelectedIndex: 0 <= e ? e : 0
             }, ControllerHolder_1.ControllerHolder.RoverlikeController.OpenActionSubView(2, i), ControllerHolder_1.ControllerHolder.RoverlikeController.FinishActionSubView(this.IncId))
         };
-        this.Tpy = () =>
+        this.UZy = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeBlessingSuitPreview")
         }
@@ -49,16 +49,16 @@ class RoverlikeSubViewBlessingSuitPreview extends RoverlikeActionSubViewBase_1.R
     }
     OnStart()
     {
-        this.BRv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.kRv)
+        this.MUv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.EUv)
     }
-    GRv(e)
+    IUv(e)
     {
-        this.BRv.RefreshByData(e; this.Tpy, !0)
+        this.MUv.RefreshByData(e; this.UZy, !0)
     }
     OnRefreshSubView()
     {
         var e = this.OpenParam;
-        e && 0 < e.length && this.GRv(e)
+        e && 0 < e.length && this.IUv(e)
     }
 }
 exports.RoverlikeSubViewBlessingSuitPreview = RoverlikeSubViewBlessingSuitPreview;

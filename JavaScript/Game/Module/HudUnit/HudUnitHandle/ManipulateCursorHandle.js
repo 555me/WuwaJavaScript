@@ -47,7 +47,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             this.X9e = t;
             this.dri = this.X9e.Entity.GetComponent(1);
             this.Cri = this.X9e.Entity.GetComponent(73);
-            this.fri = t.Entity.GetComponent(222);
+            this.fri = t.Entity.GetComponent(225);
             this.Eri();
             for (const s of this.pri)
             {
@@ -95,7 +95,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     {
         if (this.InitCursorAxis(); this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity; this.X9e?.Valid)
         {
-            this.fri = this.X9e.Entity.GetComponent(222);
+            this.fri = this.X9e.Entity.GetComponent(225);
             this.dri = this.X9e.Entity.GetComponent(1);
             this.Cri = this.X9e.Entity.GetComponent(73);
             this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
@@ -154,14 +154,14 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     foi(t)
     {
         this.lri = t;
-        this._ri = t.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(this._ri, 219) && (this.cri = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this._ri.GetSceneInteractionLevelHandleId()); this.cri?.IsValid()) || (this.cri = this._ri.Owner);
+        this._ri = t.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(this._ri, 222) && (this.cri = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this._ri.GetSceneInteractionLevelHandleId()); this.cri?.IsValid()) || (this.cri = this._ri.Owner);
         this.yri(1);
         this.hri ? this.hri.InAsyncLoading() || (this.bl(); this.Lri(); this.Rri(); this.H7l()) : this.Uri()
     }
     H7l()
     {
         var t;
-        Info_1.Info.IsInTouch() && (t = (this.lri?.GetComponent(165))?.ExploreSkillUiResource; this.hri?.SetIconPath(t))
+        Info_1.Info.IsInTouch() && (t = (this.lri?.GetComponent(167))?.ExploreSkillUiResource; this.hri?.SetIconPath(t))
     }
     poi()
     {
@@ -201,12 +201,12 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         {
             this.cri.D_GetActorBounds(!1; this.mri, void 0);
             let t = Vector_1.Vector.Create((0, puerts_1.$unref)(this.mri));
-            var i = this.lri.GetComponent(171);
+            var i = this.lri.GetComponent(174);
             i = (void 0 !== i && 0 !== i.GetPassThroughPortalType() && PortalUtils_1.PortalUtils.GetMappingPosToOtherPortal(t; i.GetPassThroughPortalId(); 1 === i.GetPassThroughPortalType(), t), ModelManager_1.ModelManager.ManipulaterModel.GetTargetPartLocation());
-            i = (i !== Vector_1.Vector.ZeroVectorProxy && (t = i); this.lri.GetComponent(163));
-            i = (void 0 !== i && this.rii && (t = i.GetHitPoint()); this.lri.GetComponent(176));
-            i = (void 0 !== i && this.rii && (t = i.GetSocketLocation(this.Cri.GetHoldingEntity())); this.lri.GetComponent(155));
-            i = (void 0 !== i && this.rii && (t = i.GetHitPoint()); this.lri.GetComponent(165));
+            i = (i !== Vector_1.Vector.ZeroVectorProxy && (t = i); this.lri.GetComponent(165));
+            i = (void 0 !== i && this.rii && (t = i.GetHitPoint()); this.lri.GetComponent(179));
+            i = (void 0 !== i && this.rii && (t = i.GetSocketLocation(this.Cri.GetHoldingEntity())); this.lri.GetComponent(157));
+            i = (void 0 !== i && this.rii && (t = i.GetHitPoint()); this.lri.GetComponent(167));
             return t = void 0 !== i ? i.Location : t
         }
     }

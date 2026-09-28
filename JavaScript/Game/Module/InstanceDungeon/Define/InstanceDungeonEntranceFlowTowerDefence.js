@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.InstanceDungeonEntranceFlowTowerDefense = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
-EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
+FormationController_1 = require("../../Formation/Controller/FormationController");
 TowerDefenceController_1 = require("../../TowerDefence/TowerDefenceController");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
 class InstanceDungeonEntranceFlowTowerDefense extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase
@@ -19,13 +19,13 @@ class InstanceDungeonEntranceFlowTowerDefense extends InstanceDungeonEntranceFlo
         });
         this.AddStep(() =>
         {
-            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId), TowerDefenceController_1.TowerDefenseController.SetPhantomViewOpened(!1)
+            FormationController_1.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId), TowerDefenceController_1.TowerDefenseController.SetPhantomViewOpened(!1)
         });
         this.AddStep(() =>
         {
             TowerDefenceController_1.TowerDefenseController.EnterTowerDefense().then(e =>
             {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? (this.Reset(), TowerDefenceController_1.TowerDefenseController.SetIsUiFlowOpen(!1)) : this.RevertStep()
+                FormationController_1.FormationController.CloseBattleTeamView(), e ? (this.Reset(), TowerDefenceController_1.TowerDefenseController.SetIsUiFlowOpen(!1)) : this.RevertStep()
             })
         })
     }

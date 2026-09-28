@@ -82,15 +82,15 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("VersionPreheat", 65, "RequestPreheatSignRewardRequest:" + e);
         var t = Proto_PreheatSignRewardRequest.create();
-        r = (t.M_l = e; t.S_l = r, await Net_1.Net.CallAsync(15941, t));
-        void 0 !== r && (r.fMs !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热作答失败：RequestPreheatSignRewardRequest---" + r.fMs), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.fMs, 26623)) : void 0 === r.UM_ ? Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热作答response中没有SurveyInfo", ["TVersionPreheatId", e]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VersionPreheat", 65, "RequestPreheatSignRewardResponse", ["response", r]), (t = ModelManager_1.ModelManager.VersionPreheatModel).SyncPreheatSignSurveyInfo(e, r.UM_), t.SyncPreheatRewardedState(e))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VersionPreheatRewardResponse, e)
+        r = (t.M_l = e; t.S_l = r, await Net_1.Net.CallAsync(29281, t));
+        void 0 !== r && (r.fMs !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热作答失败：RequestPreheatSignRewardRequest---" + r.fMs), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.fMs, 29859)) : void 0 === r.UM_ ? Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热作答response中没有SurveyInfo", ["TVersionPreheatId", e]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VersionPreheat", 65, "RequestPreheatSignRewardResponse", ["response", r]), (t = ModelManager_1.ModelManager.VersionPreheatModel).SyncPreheatSignSurveyInfo(e, r.UM_), t.SyncPreheatRewardedState(e))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VersionPreheatRewardResponse, e)
     }
     async RequestPreheatSignSurveyInfoRequest(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("VersionPreheat", 65, "RequestPreheatSignSurveyInfoRequest:" + e);
         var r = Proto_PreheatSignSurveyInfoRequest.create();
-        r = (r.M_l = e, await Net_1.Net.CallAsync(16871, r));
-        void 0 !== r && (r.fMs !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热作答失败：RequestPreheatSignRewardRequest---" + r.fMs), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.fMs, 26623)) : void 0 === r.UM_ ? Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热问卷数据response中没有SurveyInfo", ["TVersionPreheatId", e]) : ModelManager_1.ModelManager.VersionPreheatModel.SyncPreheatSignSurveyInfo(e, r.UM_))
+        r = (r.M_l = e, await Net_1.Net.CallAsync(16302, r));
+        void 0 !== r && (r.fMs !== Proto_ErrorCode.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热作答失败：RequestPreheatSignRewardRequest---" + r.fMs), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.fMs, 29859)) : void 0 === r.UM_ ? Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "预热问卷数据response中没有SurveyInfo", ["TVersionPreheatId", e]) : ModelManager_1.ModelManager.VersionPreheatModel.SyncPreheatSignSurveyInfo(e, r.UM_))
     }
     SendDetailClickLogData(e)
     {

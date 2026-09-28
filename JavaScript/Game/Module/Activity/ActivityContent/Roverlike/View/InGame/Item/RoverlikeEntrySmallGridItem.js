@@ -26,7 +26,7 @@ class RoverlikeEntrySmallGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSm
             Type: 4,
             Data: e
         };
-        this.qHv(o, e);
+        this.Vsy(o, e);
         this.Apply(o)
     }
     OnExtendToggleStateChanged(e)
@@ -42,16 +42,16 @@ class RoverlikeEntrySmallGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSm
     {
         this.SetSelected(!1, !0)
     }
-    qHv(e, r)
+    Vsy(e, r)
     {
         switch (r.Type)
         {
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainItem:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainItem:
                 var t;
                 o = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(r.ConfigId);
                 o && (t = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(o.Quality)) && (e.IconPath = o.Icon; e.QualityIcon = t.ItemGridSprite);
                 break;
-            case Protocol_1.Aki.Protocol.F_v.Proto_RoverRogueGainRoleEnhance:
+            case Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainRoleEnhance:
                 o = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoleEnhanceConfig(r.ConfigId);
                 o && (e.SpriteIconPath = o.Icon; e.IsQualityHidden = !0)
         }

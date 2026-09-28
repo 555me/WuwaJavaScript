@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.ActivitySubViewFunPlay = void 0;
 const UE = require("ue");
 UiManager_1 = require("../../../../Ui/UiManager");
+ActivityController_1 = require("../../ActivityController");
 ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class ActivitySubViewFunPlay extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -17,8 +18,11 @@ class ActivitySubViewFunPlay extends ActivitySubViewBase_1.ActivitySubViewBase
         this.CommonInfoPanel = void 0;
         this.tWt = () =>
         {
-            this.ActivityBaseData.SetClickRedDotState();
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("ActivityFunPlayView"; this.ActivityBaseData) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
+            {
+                this.ActivityBaseData.SetClickRedDotState();
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("ActivityFunPlayView"; this.ActivityBaseData) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            })
         }
     }
     OnRegisterComponent()

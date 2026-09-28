@@ -21,18 +21,18 @@ class KurotatoPopupUnlockRoleView extends UiViewBase_1.UiViewBase
         this.Wke = [];
         this.nEf = 0;
         this.dFe = 0;
-        this.qbv = 0;
+        this.aGv = 0;
         this.I5t = () =>
         {
             this.CloseMe()
         };
-        this.Obv = () =>
+        this.hGv = () =>
         {
-            this.Fbv(-1)
+            this.lGv(-1)
         };
-        this.Nbv = () =>
+        this._Gv = () =>
         {
-            this.Fbv(1)
+            this.lGv(1)
         }
     }
     OnRegisterComponent()
@@ -40,8 +40,8 @@ class KurotatoPopupUnlockRoleView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.SpineSkeletonAnimationComponent], [2, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.I5t], [5;
-this.Obv], [6;
-this.Nbv]]
+this.hGv], [6;
+this._Gv]]
     }
     OnStart()
     {
@@ -59,7 +59,7 @@ this.Nbv]]
     {
         if (0 !== this.dFe)
         {
-            const e = ++this.qbv;
+            const e = ++this.aGv;
             var i = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(this.dFe);
             t = ModelManager_1.ModelManager.KurotatoModel.GetRoleDataByKurotatoRoleId(this.dFe);
             t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.GetRoleSkinId());
@@ -68,7 +68,7 @@ this.Nbv]]
             o = t.SpineParam;
             this.SetSpineAssetByPath(t.FormationSpineAtlas, t.FormationSpineSkeletonData, s).then(() =>
             {
-                e === this.qbv && (s.SetAnimation(0, "idle", !0); r.SetAnchorOffsetX(o[0]); r.SetAnchorOffsetY(o[1]); r.SetUIItemScale(new UE.Vector(o[2], o[2], o[2])))
+                e === this.aGv && (s.SetAnimation(0, "idle", !0); r.SetAnchorOffsetX(o[0]); r.SetAnchorOffsetY(o[1]); r.SetUIItemScale(new UE.Vector(o[2], o[2], o[2])))
             });
             this.GetText(2).ShowTextNew(i.Name)
         }
@@ -84,7 +84,7 @@ this.Nbv]]
         this.GetButton(5)?.RootUIComp.SetUIActive(i);
         this.GetButton(6)?.RootUIComp.SetUIActive(i)
     }
-    Fbv(i)
+    lGv(i)
     {
         this.Wke.length <= 1 || (this.nEf = (this.nEf + i + this.Wke.length) % this.Wke.length; this.dFe = this.Wke[this.nEf]; this.U5t(); this.Jlo())
     }

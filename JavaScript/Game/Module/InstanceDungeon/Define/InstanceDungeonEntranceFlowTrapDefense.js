@@ -21,7 +21,7 @@ class InstanceDungeonEntranceFlowTrapDefense extends InstanceDungeonEntranceFlow
         });
         this.AddStep(() =>
         {
-            ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
+            ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
         });
         this.AddStep(() =>
         {
@@ -32,7 +32,7 @@ class InstanceDungeonEntranceFlowTrapDefense extends InstanceDungeonEntranceFlow
                 Wod: !1
             }, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e =>
             {
-                ControllerHolder_1.ControllerHolder.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
+                ControllerHolder_1.ControllerHolder.FormationController.CloseBattleTeamView(), e ? this.Reset() : this.RevertStep()
             }, () =>
             {})
         })

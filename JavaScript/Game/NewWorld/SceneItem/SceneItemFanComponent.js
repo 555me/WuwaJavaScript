@@ -190,7 +190,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         this.ZCn = !1;
         this.egn = (i, s, t) =>
         {
-            const h = i.GetComponent(166);
+            const h = i.GetComponent(169);
             if (s && !this.tgn && h) h.ign();
             else
             {
@@ -211,7 +211,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                     }
                 else this.NCn.set(i.Id, s);
                 var e;
-                t ? (t = i.GetComponent(213)) && (s ? (t.RemoveServerTagByIdLocal(-1152559349, ""), t.HasTag(-3775711) || t.AddServerTagByIdLocal(-3775711, "")) : (t.RemoveServerTagByIdLocal(-3775711, ""), t.HasTag(-1152559349) || t.AddServerTagByIdLocal(-1152559349, "")); this.NCn.set(i.Id, s)) : (t = this.n$t.CreatureData.GetCreatureDataId(), (e = i.GetComponent(0)?.GetCreatureDataId()) && this.rgn(t, e, s; t =>
+                t ? (t = i.GetComponent(216)) && (s ? (t.RemoveServerTagByIdLocal(-1152559349, ""), t.HasTag(-3775711) || t.AddServerTagByIdLocal(-3775711, "")) : (t.RemoveServerTagByIdLocal(-3775711, ""), t.HasTag(-1152559349) || t.AddServerTagByIdLocal(-1152559349, "")); this.NCn.set(i.Id, s)) : (t = this.n$t.CreatureData.GetCreatureDataId(), (e = i.GetComponent(0)?.GetCreatureDataId()) && this.rgn(t, e, s; t =>
                 {
                     0 !== t?.G9n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "SendBaoziStateRequest Failed", ["ErrorCode", t?.G9n]) : (this.NCn.set(i.Id, s), !s && h && h.lgn(!1, !1))
                 }))
@@ -224,14 +224,14 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
             {
                 if (this.QCn && (this.hgn || (this.hgn = !0; this.tgn ? this.Tgn(void 0, !0) : this.ngn = 5e3, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] Root Active", ["EntityId";
 this.Entity.Id])); this.PCn))
-                    for (const s of this.PCn) s?.GetComponent(166)?.lgn(!1, !1);
+                    for (const s of this.PCn) s?.GetComponent(169)?.lgn(!1, !1);
                 this.lgn(!0)
             }
             else - 1152559349 === t && i && this.lgn(!1, !1);
             if (this.QCn && (-1152559349 === t || 1298716444 === t) && i)
             {
                 if (this.PCn)
-                    for (const h of this.PCn) h?.GetComponent(166)?.agn();
+                    for (const h of this.PCn) h?.GetComponent(169)?.agn();
                 1298716444 === t && this.sAn()
             }
             if (i)
@@ -280,7 +280,7 @@ this.Entity.Id]); this._va())
                     let t = !0;
                     for (const r of this.PCn)
                     {
-                        var h = r.GetComponent(166);
+                        var h = r.GetComponent(169);
                         if (h && !this.tgn && !h.dce())
                         {
                             t = !1;
@@ -299,7 +299,7 @@ this.Entity.Id]); this.Tgn())
                         var e;
                         o = this.zCn[t];
                         n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o);
-                        n?.Valid && n.Entity && ((e = n.Entity.GetComponent(166)) ? e.Valid && e.SceneInteractionLoadCompleted && (e.SetRoot(this); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity); this.zCn.splice(t, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Remove WaitChildId", ["ChildId", o]) : (this.zCn.splice(t, 1); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity)))
+                        n?.Valid && n.Entity && ((e = n.Entity.GetComponent(169)) ? e.Valid && e.SceneInteractionLoadCompleted && (e.SetRoot(this); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity); this.zCn.splice(t, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Remove WaitChildId", ["ChildId", o]) : (this.zCn.splice(t, 1); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity)))
                     }
                     0 === this.zCn.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Clear WaitChildIds", ["EntityId";
 this.Entity.Id]); this.zCn = void 0; this.Lgn())
@@ -356,8 +356,8 @@ this.Entity.Id]); this.zCn = void 0; this.Lgn())
     }
     OnStart()
     {
-        if (this.Entity.GetComponent(169).RegisterComponent(this); this.FCn || EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.$dn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn); this.Entity.GetComponent(136)?.SetLogicRange(FAN_LOGIC_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn); this.n$t = this.Entity.GetComponent(219), !this.n$t) return !1;
-        if (this.Xte = this.Entity.GetComponent(213); this.kCn = this.Entity.GetComponent(176); this.jnn = this.Entity.GetComponent(94), 0 < this.TCn.size)
+        if (this.Entity.GetComponent(172).RegisterComponent(this); this.FCn || EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.$dn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn); this.Entity.GetComponent(138)?.SetLogicRange(FAN_LOGIC_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn); this.n$t = this.Entity.GetComponent(222), !this.n$t) return !1;
+        if (this.Xte = this.Entity.GetComponent(216); this.kCn = this.Entity.GetComponent(179); this.jnn = this.Entity.GetComponent(94), 0 < this.TCn.size)
         {
             for (const i of this.TCn)
                 if (this.Xte?.HasTag(i[0]))
@@ -488,7 +488,7 @@ this.Entity.Id]); this.zCn = void 0; this.Lgn())
                     a = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByBaseItem(a);
                     if (a?.Id !== this.Entity.Id)
                     {
-                        var f = a?.Entity?.GetComponent(166);
+                        var f = a?.Entity?.GetComponent(169);
                         if (f)
                         {
                             if (s)
@@ -523,7 +523,7 @@ this.Entity.Id]); this.zCn = void 0; this.Lgn())
                 var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this._se);
                 if (t)
                 {
-                    t = t.Entity.GetComponent(219);
+                    t = t.Entity.GetComponent(222);
                     if (t) return t.ActorLocationProxy.Subtraction(this.n$t.ActorLocationProxy; this.cz), void MathUtils_1.MathUtils.LookRotationUpFirst(this.cz; this.h0n(); this.wCn)
                 }
             }
@@ -599,11 +599,11 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
             o = n.Z;
             for (const a of this.PCn)
             {
-                var r = a.GetComponent(219);
+                var r = a.GetComponent(222);
                 r && (n = r.ActorLocationProxy; t = Math.min(t, n.X); i = Math.min(i, n.Y); s = Math.min(s, n.Z); h = Math.max(h, n.X); e = Math.max(e, n.Y); o = Math.max(o, n.Z))
             }
             if (this.OCn = Math.sqrt(Math.pow(h - t, 2) + Math.pow(e - i, 2) + Math.pow(o - s, 2)) + FAN_MAX_TRACE_LENGTH_OFFSET; this.xCn = new Set; this._9r = new Array; this.qCn = new Array; this.Hgn = Vector_1.Vector.Create(); this.jgn = Vector_1.Vector.Create(); this.Wgn = Vector_1.Vector.Create(); this.Kgn = Quat_1.Quat.Create(); this.Qgn = Quat_1.Quat.Create(); this.Xgn = Quat_1.Quat.Create(); this.$gn = Vector_1.Vector.Create(); this.Ygn = Vector_1.Vector.Create(); this.Jgn = Vector_1.Vector.Create(); this.pTa = Vector_1.Vector.Create(); this.GCn = new SporeStruct; this.GCn.Init(this.egn); this.NCn = new Map; this.cgn = new Array; this.mgn = new Array; this.dgn = new Array; this.XYs = new Array; this.YYs = new Array; this.Cgn = new Array; this.ggn = UE.NewArray(UE.VectorDouble); this.hgn = this.Xte.HasTag(-3775711); this.hgn && this.PCn)
-                for (const f of this.PCn) f?.GetComponent(166)?.zYs();
+                for (const f of this.PCn) f?.GetComponent(169)?.zYs();
             TimerSystem_1.TimerSystem.Next(() =>
             {
                 this.hgn && this.Tgn(void 0, !0);
@@ -612,7 +612,7 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
             this._gn();
             for (const v of this.PCn)
             {
-                var _ = v.GetComponent(166);
+                var _ = v.GetComponent(169);
                 _ && _._gn()
             }
         }
@@ -686,7 +686,7 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
         this.mgn && (this.mgn.length = 0);
         for (const e of this.PCn)
         {
-            var t = e.GetComponent(166);
+            var t = e.GetComponent(169);
             t && t.Zgn(0)
         }
     }
@@ -712,8 +712,8 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
         this.Xte?.RemoveTag(1174613996);
         this.Xte?.RemoveTag(942900915);
         this.Xte?.RemoveTag(-216276934);
-        var t = this.kCn?.EntityInSocket?.Entity?.GetComponent(213);
-        t && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)), 0 !== this.ugn && ((t = EntitySystem_1.EntitySystem.GetComponent(this.ugn, 213)) && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)); this.ugn = 0)
+        var t = this.kCn?.EntityInSocket?.Entity?.GetComponent(216);
+        t && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)), 0 !== this.ugn && ((t = EntitySystem_1.EntitySystem.GetComponent(this.ugn, 216)) && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)); this.ugn = 0)
     }
     zYs()
     {
@@ -722,7 +722,7 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
     lgn(t; i = void 0)
     {
         var s;
-        this.a0n() || !this.ACn?.Xte?.HasTag(-1152559349) && !this.ACn?.Xte?.HasTag(1298716444) && (this.Xte && (t ? (this.Xte.RemoveTag(1174613996); this.Xte.HasTag(942900915) || this.Xte.AddTag(942900915), i ? this.Xte.HasTag(-216276934) || this.Xte.AddTag(-216276934) : void 0 !== i && this.Xte.RemoveTag(-216276934)) : (this.Xte.HasTag(1174613996) || this.Xte.AddTag(1174613996); this.Xte.RemoveTag(942900915); this.Xte.RemoveTag(-216276934))); s = this.kCn?.EntityInSocket?.Entity?.GetComponent(213)) && (this.ugn = this.kCn.EntityInSocket.Entity.Id, t ? (s.RemoveTag(1174613996), s.HasTag(942900915) || s.AddTag(942900915), i ? s.HasTag(-216276934) || s.AddTag(-216276934) : void 0 !== i && s.RemoveTag(-216276934)) : (s.HasTag(1174613996) || s.AddTag(1174613996), s.RemoveTag(942900915), s.RemoveTag(-216276934)))
+        this.a0n() || !this.ACn?.Xte?.HasTag(-1152559349) && !this.ACn?.Xte?.HasTag(1298716444) && (this.Xte && (t ? (this.Xte.RemoveTag(1174613996); this.Xte.HasTag(942900915) || this.Xte.AddTag(942900915), i ? this.Xte.HasTag(-216276934) || this.Xte.AddTag(-216276934) : void 0 !== i && this.Xte.RemoveTag(-216276934)) : (this.Xte.HasTag(1174613996) || this.Xte.AddTag(1174613996); this.Xte.RemoveTag(942900915); this.Xte.RemoveTag(-216276934))); s = this.kCn?.EntityInSocket?.Entity?.GetComponent(216)) && (this.ugn = this.kCn.EntityInSocket.Entity.Id, t ? (s.RemoveTag(1174613996), s.HasTag(942900915) || s.AddTag(942900915), i ? s.HasTag(-216276934) || s.AddTag(-216276934) : void 0 !== i && s.RemoveTag(-216276934)) : (s.HasTag(1174613996) || s.AddTag(1174613996), s.RemoveTag(942900915), s.RemoveTag(-216276934)))
     }
     qWs(t)
     {
@@ -837,12 +837,12 @@ this.Entity.Id])
                         {
                             if (C)
                             {
-                                var I = C.Entity.GetComponent(166);
+                                var I = C.Entity.GetComponent(169);
                                 if (!I || !I.a0n())
                                 {
                                     if (s && (h = !0), I)
                                     {
-                                        var p = I.Entity.GetComponent(219)?.ActorLocationProxy;
+                                        var p = I.Entity.GetComponent(222)?.ActorLocationProxy;
                                         p && (this.pgn = Vector_1.Vector.Dist(p; this.n$t.ActorLocationProxy)), s || (e = I, o.delete(C.Id), TraceElementCommon_1.TraceElementCommon.GetHitLocation(m, t, r.HitLocation));
                                         break
                                     }
@@ -853,7 +853,7 @@ this.Entity.Id])
                     else s || (TraceElementCommon_1.TraceElementCommon.GetHitLocation(m, t, r.HitLocation); i = r.HitLocation; s = !0)
                 }
             }
-            if (e && (n = e.Entity.GetComponent(219)?.ActorLocationProxy) && (this.fgn = Vector_1.Vector.Dist(n; this.n$t.ActorLocationProxy)); r.IsBlockInMiddle = h, i)
+            if (e && (n = e.Entity.GetComponent(222)?.ActorLocationProxy) && (this.fgn = Vector_1.Vector.Dist(n; this.n$t.ActorLocationProxy)); r.IsBlockInMiddle = h, i)
             {
                 t = Vector_1.Vector.Dist(i; this.BCn);
                 if (e) t < this.fgn && (this.fgn = t);
@@ -866,11 +866,11 @@ this.Entity.Id])
             if (0 < this.fgn)
             {
                 let t = 0;
-                for (const L of d) L && o.has(L.Id) && (f = L.Entity.GetComponent(219)) && (f = Vector_1.Vector.Dist(this.n$t.ActorLocationProxy, f.ActorLocationProxy)) < this.fgn && (i && f > t && (t = f), o.delete(L.Id), _) && (v = L.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(v), _.SporeEntityLength.push(_.Length + f));
+                for (const L of d) L && o.has(L.Id) && (f = L.Entity.GetComponent(222)) && (f = Vector_1.Vector.Dist(this.n$t.ActorLocationProxy, f.ActorLocationProxy)) < this.fgn && (i && f > t && (t = f), o.delete(L.Id), _) && (v = L.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(v), _.SporeEntityLength.push(_.Length + f));
                 i && 0 < t && (this.fgn = t)
             }
             else
-                for (const F of d) F && o.has(F.Id) && (o.delete(F.Id); c = F.Entity.GetComponent(219)) && ((c = Vector_1.Vector.Dist(c.ActorLocationProxy; this.n$t.ActorLocationProxy)) > this.fgn && (this.fgn = c), _) && (l = F.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(l), _.SporeEntityLength.push(_.Length + c));
+                for (const F of d) F && o.has(F.Id) && (o.delete(F.Id); c = F.Entity.GetComponent(222)) && ((c = Vector_1.Vector.Dist(c.ActorLocationProxy; this.n$t.ActorLocationProxy)) > this.fgn && (this.fgn = c), _) && (l = F.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(l), _.SporeEntityLength.push(_.Length + c));
             return e
         }
     }
@@ -885,7 +885,7 @@ this.Entity.Id])
         if (this.PCn)
             for (const i of this.PCn)
             {
-                var t = i.GetComponent(166);
+                var t = i.GetComponent(169);
                 if (t && 0 < t.Mgn) return !0
             }
         return !1
@@ -898,7 +898,7 @@ this.Entity.Id])
     {
         var t, i;
         s = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
-        0 !== s && (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s)) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && (i = t.Entity?.GetComponent(166)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent] TryToResetRoot Successs", ["EntityId";
+        0 !== s && (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s)) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && (i = t.Entity?.GetComponent(169)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent] TryToResetRoot Successs", ["EntityId";
 this.Entity.Id]), (this.ACn = i).cva(this, s))
     }
     cva(t, i)
@@ -935,7 +935,7 @@ this.ICn]); this.ACn?.S0n(this.Entity.Id; this.fle; this.vgn; this.wCn); this.Xt
                 var h = this.mgn.length;
                 for (let t = i + 1; t < this._9r.length; t++)
                 {
-                    var e = EntitySystem_1.EntitySystem.GetComponent(this._9r[t].EntityId, 166);
+                    var e = EntitySystem_1.EntitySystem.GetComponent(this._9r[t].EntityId, 169);
                     e && e.Zgn(0);
                     this.fTn(t, !0, 2), t < h && this.mgn[t].ClearSplinePoints()
                 }
@@ -987,7 +987,7 @@ this.ICn]); this.ACn?.S0n(this.Entity.Id; this.fle; this.vgn; this.wCn); this.Xt
     }
     T0n(t)
     {
-        0 < t ? (t = this._9r[t - 1], (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId))?.Entity?.GetComponent(166)) && t.Zgn()) : this.Zgn()
+        0 < t ? (t = this._9r[t - 1], (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId))?.Entity?.GetComponent(169)) && t.Zgn()) : this.Zgn()
     }
     r0n()
     {
@@ -1010,7 +1010,7 @@ this.ICn]); this.ACn?.S0n(this.Entity.Id; this.fle; this.vgn; this.wCn); this.Xt
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent]CreateInteractOption", ["EntityId";
 this.Entity.Id]);
         var t, i, s;
-        h = this.Entity.GetComponent(214);
+        h = this.Entity.GetComponent(217);
         h ? (h = h.GetInteractController()) ? (t = new CodeDefineLevelConditionInfo_1.LevelConditionGroup; this.VCn && ((i = new CodeDefineLevelConditionInfo_1.LevelCodeConditionCheckGroupInfo).ConditionGroup = this.VCn, t.Conditions.push(i)), (i = new LevelGameplayActionsDefine_1.ActionInteractFan).EntityId = this.Entity.Id; t.Type = 0, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckFanIsNotRotatingInfo).EntityId = this.Entity.Id, t.Conditions.push(s); this.QCn && ((s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckEntityTagInfo).EntityId = this.Entity.Id; s.IsContain = !0; s.TagId = -1152559349, t.Conditions.push(s)); this.Itn = h.AddClientInteractOption(i, t, "Direct"; this.Agn; this.Pgn, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[SceneItemFanComponent]CreateInteractOption Failed_1", ["EntityId";
 this.Entity.Id]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[SceneItemFanComponent]CreateInteractOption Failed_0", ["EntityId";
 this.Entity.Id])
@@ -1018,7 +1018,7 @@ this.Entity.Id])
     l0n()
     {
         var t;
-        this.Itn && (t = this.Entity.GetComponent(214)) && (t = t.GetInteractController()) && (t.RemoveClientInteractOption(this.Itn); this.Itn = void 0)
+        this.Itn && (t = this.Entity.GetComponent(217)) && (t = t.GetInteractController()) && (t.RemoveClientInteractOption(this.Itn); this.Itn = void 0)
     }
     set o0n(t)
     {
@@ -1053,7 +1053,7 @@ this.Entity.Id])
         if (-1 < this.xgn && this.xgn < this._9r.length)
         {
             e && (this.o0n = !0, !this.bgn) && this.xgn < this.dgn.length && (e = this.dgn[this.xgn], EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(e, !0), -1 < (e = this.XYs.indexOf(e))) && (this.XYs.splice(e, 1); this.YYs.splice(e, 1)), 0 < this.xgn && (e = this.dgn[this.xgn - 1]; this.XYs.includes(e) || (this.XYs.push(e); this.YYs.push(WAIT_RESUME_IGNORE_VISIBILITY_OPTIMIZE_TIME)));
-            0 === this.xgn ? this.lgn(!0, !0) : (e = this._9r[this.xgn - 1].EntityId, (e = EntitySystem_1.EntitySystem.GetComponent(e, 166)) && this.xgn < this._9r.length && (this.xgn === this._9r.length - 1 ? e.lgn(!0; this._9r[this.xgn].IsBlockInMiddle) : e.lgn(!0, !0)));
+            0 === this.xgn ? this.lgn(!0, !0) : (e = this._9r[this.xgn - 1].EntityId, (e = EntitySystem_1.EntitySystem.GetComponent(e, 169)) && this.xgn < this._9r.length && (this.xgn === this._9r.length - 1 ? e.lgn(!0; this._9r[this.xgn].IsBlockInMiddle) : e.lgn(!0, !0)));
             let t = void 0;
             i = void 0;
             s = void 0;
@@ -1126,23 +1126,23 @@ this.Entity.Id])
     {
         var h = Protocol_1.Aki.Protocol.Tts.create();
         h.F4n = MathUtils_1.MathUtils.NumberToLong(t);
-        h.aKn = i, Net_1.Net.Call(16663, h, s)
+        h.aKn = i, Net_1.Net.Call(28291, h, s)
     }
     rgn(t, i, s, h)
     {
         var e = Protocol_1.Aki.Protocol.Rts.create();
         e.hKn = MathUtils_1.MathUtils.NumberToLong(t);
         e.lKn = MathUtils_1.MathUtils.NumberToLong(i);
-        e.WHn = s ? 1 : 0, Net_1.Net.Call(15028, e, h)
+        e.WHn = s ? 1 : 0, Net_1.Net.Call(18278, e, h)
     }
     f0n(t, i, s)
     {
         var h = Protocol_1.Aki.Protocol.Ats.create();
         h.hKn = MathUtils_1.MathUtils.NumberToLong(t);
-        h.WHn = i ? 1 : 0, Net_1.Net.Call(28088, h, s)
+        h.WHn = i ? 1 : 0, Net_1.Net.Call(19934, h, s)
     }
 };
 SceneItemFanComponent.C0n = new Array;
-SceneItemFanComponent = SceneItemFanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(166)], SceneItemFanComponent);
+SceneItemFanComponent = SceneItemFanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(169)], SceneItemFanComponent);
 exports.SceneItemFanComponent = SceneItemFanComponent;
 //# sourceMappingURL=SceneItemFanComponent.js.map

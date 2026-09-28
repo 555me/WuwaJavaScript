@@ -73,7 +73,7 @@ class InviteNewbieModel extends ModelBase_1.ModelBase
     SyncActivityNotify(e)
     {
         e = e.fks;
-        this.xVa && (this.xVa.InviteCode = e?.XRc ?? void 0; this.xVa.Score = e?.SMs ?? 0; this.xVa.ChangeServerRedDotState(e?.qKc ?? !1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.CurrentActivityId)
+        this.xVa && (this.xVa.InviteCode = e?.XRc ?? void 0; this.xVa.Score = e?.SMs ?? 0; this.xVa.RewardClaimState = e?.EB0 ?? !1; this.xVa.ChangeServerRedDotState(e?.qKc ?? !1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.CurrentActivityId)
     }
 }
 exports.InviteNewbieModel = InviteNewbieModel;

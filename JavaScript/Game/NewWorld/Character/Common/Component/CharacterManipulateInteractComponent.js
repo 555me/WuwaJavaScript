@@ -70,7 +70,7 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         this.rrn = !1;
         this.erl = void 0;
         this.trl = void 0;
-        this.Pgv = void 0;
+        this.Fvv = void 0;
         this.a7r = () =>
         {
             var t;
@@ -121,8 +121,8 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     OnStart()
     {
         this.vsg = this.Entity.GetComponent(3);
-        this.Gs0 = this.Entity.GetComponent(222);
-        this.Os0 = this.Entity.GetComponent(189);
+        this.Gs0 = this.Entity.GetComponent(225);
+        this.Os0 = this.Entity.GetComponent(192);
         this.Fs0 = this.Entity.GetComponent(0);
         this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
         this.EffectPath = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath");
@@ -135,8 +135,8 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
         this.Ns0.set(IComponent_1.EExploreSkillInteractType.Custom, new CustomInteractHandler_1.CustomInteractHandler(t));
         this.Ns0.set(IComponent_1.EExploreSkillInteractType.QuantumDiffusion, new QuantumDiffusionInteractHandler_1.QuantumDiffusionInteractHandler(t));
         this.Ns0.set(IComponent_1.EExploreSkillInteractType.MechascoutDrag, new MechascoutDragInteractHandler_1.MechascoutDragInteractHandler(t));
-        this.Pgv = new ShootSwordInteractHandler_1.ShootSwordInteractHandler(t);
-        this.Ns0.set(IComponent_1.EExploreSkillInteractType.ArrowInteractPoint; this.Pgv), !0
+        this.Fvv = new ShootSwordInteractHandler_1.ShootSwordInteractHandler(t);
+        this.Ns0.set(IComponent_1.EExploreSkillInteractType.ArrowInteractPoint; this.Fvv), !0
     }
     OnEnable()
     {
@@ -144,7 +144,7 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     }
     OnTick(t)
     {
-        Global_1.Global.BaseCharacter === this.ActorComp.Actor && (this._Hr(-1726247959, 0 < this.Bbn.InRangePoints.size || 0 < this.Bbn.ShootSwordInRangePoints.size); this.uHr() ? (this.Pgv?.Refresh(); this.cHr()) : (this.mHr(); this.Pgv?.Clear()))
+        Global_1.Global.BaseCharacter === this.ActorComp.Actor && (this._Hr(-1726247959, 0 < this.Bbn.InRangePoints.size || 0 < this.Bbn.ShootSwordInRangePoints.size); this.uHr() ? (this.Fvv?.Refresh(); this.cHr()) : (this.mHr(); this.Fvv?.Clear()))
     }
     cHr()
     {
@@ -232,8 +232,8 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     }
     OnClear()
     {
-        return this.Pgv?.Clear();
-        this.Pgv = void 0;
+        return this.Fvv?.Clear();
+        this.Fvv = void 0;
         this.vsg = void 0;
         this.Gs0 = void 0;
         this.Cde(), !0
@@ -293,9 +293,9 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
         var t;
         e = this.SelectedTargetInternal?.CreatureDataId;
         void 0 !== e && (!(t = this.SelectedTargetInternal?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId";
-this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18586, t; t =>
+this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(25144, t; t =>
         {
-            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 24768)
+            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 16e3)
         })))
     }
     GetTargetLocation()
@@ -304,7 +304,7 @@ this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Pro
     }
     GetShootSwordManipulateInteractActors(t)
     {
-        this.Pgv ? this.Pgv.GetShootReadyActors(t) : t.Empty()
+        this.Fvv ? this.Fvv.GetShootReadyActors(t) : t.Empty()
     }
     _Hr(t, e)
     {

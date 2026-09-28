@@ -152,7 +152,7 @@ class UiNavigationScrollProxy
     {
         var r, s;
         e = this.ScrollView;
-        return !e || !(!e.CheckContentUnderSize() && (e.Horizontal && e.HorizontalScrollbarComp && 0 !== t.X ? (r = e.HorizontalScrollbarComp.Value; s = 0 < t.X, r < 1 - ERRORTOLERANCE && s && i?.SlideToRightOrDown || r > ERRORTOLERANCE && !s && i?.SlideToLeftOrTop) : e.Vertical && e.VerticalScrollbarComp && 0 !== t.Z && (r = e.VerticalScrollbarComp.Value; s = t.Z < 0, r < 1 - ERRORTOLERANCE && s && i?.SlideToRightOrDown || r > ERRORTOLERANCE && !s && i?.SlideToLeftOrTop)))
+        return !e || !(!e.CheckContentUnderSize() && (e.Horizontal && 0 !== t.X ? (r = e.HorizontalScrollbarComp)?.IsValid() && (r = r.Value; s = 0 < t.X, r < 1 - ERRORTOLERANCE && s && i?.SlideToRightOrDown || r > ERRORTOLERANCE && !s && i?.SlideToLeftOrTop) : e.Vertical && 0 !== t.Z && (r = e.VerticalScrollbarComp)?.IsValid() && (s = r.Value; e = t.Z < 0, s < 1 - ERRORTOLERANCE && e && i?.SlideToRightOrDown || s > ERRORTOLERANCE && !e && i?.SlideToLeftOrTop)))
     }
     SetScrollProgress(t)
     {

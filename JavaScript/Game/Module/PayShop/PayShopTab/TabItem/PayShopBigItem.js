@@ -12,6 +12,7 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder");
 HelpController_1 = require("../../../Help/HelpController");
 PayItemController_1 = require("../../../PayItem/PayItemController");
 PayItemDefine_1 = require("../../../PayItem/PayItemDefine");
@@ -84,20 +85,20 @@ this.jbe]]
     {
         this.lFg = t
     }
-    Refresh(t, i, s)
+    Refresh(t, i, e)
     {
-        var e;
-        t && ((this.Pe = t) instanceof PayShopGoods_1.PayShopGoods ? (this.U71 = t.ConvertToPayShopBaseSt(); e = t.GetCountDownData(); this.k71 = 0 !== e[2]; this.O71 = e[0]; this.C3i = t.HasDiscount(); this.E3i = t.GetDiscountNew()) : this.U71 = ModelManager_1.ModelManager.PayItemModel.ConvertPayItemDataToPayShopItemBaseSt(t); this.GetText(3).SetText(this.U71.ItemName); e = this.GetTexture(2), "" !== this.U71.StageImage ? (t = this.U71.StageImage; this.SetTextureByPath(t, e)) : this.SetItemIcon(e; this.U71.ItemId); this.k3i(this.U71.Quality; this.U71.QualityType); this.pB1(this.U71.Quality; this.U71.QualityType); t = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId(); this.GetButton(7).RootUIComp.SetUIActive(this.U71.Id === t); e = this.GetTexture(13); t = this.U71.PriceData; this.U71.IsDirect || 0 === t.NowPrice ? e.SetUIActive(!1) : (e.SetUIActive(!0); this.SetItemIcon(e, t.CurrencyId)); this.G71(); this.iFi(); this.pJd(); this.F71(); this.RefreshRedDot(); this.RefreshCommonItem(); this.RefreshRechargeItem())
+        var s;
+        t && ((this.Pe = t) instanceof PayShopGoods_1.PayShopGoods ? (this.U71 = t.ConvertToPayShopBaseSt(); s = t.GetCountDownData(); this.k71 = 0 !== s[2]; this.O71 = s[0]; this.C3i = t.HasDiscount(); this.E3i = t.GetDiscountNew()) : this.U71 = ModelManager_1.ModelManager.PayItemModel.ConvertPayItemDataToPayShopItemBaseSt(t); this.GetText(3).SetText(this.U71.ItemName); s = this.GetTexture(2), "" !== this.U71.StageImage ? (t = this.U71.StageImage; this.SetTextureByPath(t, s)) : this.SetItemIcon(s; this.U71.ItemId); this.k3i(this.U71.Quality; this.U71.QualityType); this.pB1(this.U71.Quality; this.U71.QualityType); t = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId(); this.GetButton(7).RootUIComp.SetUIActive(this.U71.Id === t); s = this.GetTexture(13); t = this.U71.PriceData; this.U71.IsDirect || 0 === t.NowPrice ? s.SetUIActive(!1) : (s.SetUIActive(!0); this.SetItemIcon(s, t.CurrencyId)); this.G71(); this.iFi(); this.pJd(); this.F71(); this.RefreshRedDot(); this.RefreshCommonItem(); this.RefreshRechargeItem())
     }
     k3i(t, i)
     {
         t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t);
-        let s = "";
-        e = "";
+        let e = "";
+        s = "";
         h = "";
-        h = 0 === i ? (s = t.PayShopQualityTexture; e = t.PayShopQualityLightTexture, t.PayShopLineColor) : (s = t.PayShopItemQualityTexture; e = t.PayShopItemQualityLightTexture, t.PayShopItemLineColor);
-        this.SetTextureByPath(s; this.GetTexture(1));
-        this.SetTextureByPath(e; this.GetTexture(19));
+        h = 0 === i ? (e = t.PayShopQualityTexture; s = t.PayShopQualityLightTexture, t.PayShopLineColor) : (e = t.PayShopItemQualityTexture; s = t.PayShopItemQualityLightTexture, t.PayShopItemLineColor);
+        this.SetTextureByPath(e; this.GetTexture(1));
+        this.SetTextureByPath(s; this.GetTexture(19));
         this.GetTexture(18).SetColor(UE.Color.FromHex(h))
     }
     RefreshCommonItem()
@@ -108,14 +109,14 @@ this.jbe]]
     {
         !this.Pe || this.Pe instanceof PayShopGoods_1.PayShopGoods || (this.W71(this.Pe); this.EBg(this.Pe))
     }
-    U3i(s)
+    U3i(e)
     {
         var t;
-        0 !== this.q71 ? this.B71.get(11)?.SetUiActive(!1) : (t = s.HasDiscount(); this.Q71(11, t, () =>
+        0 !== this.q71 ? this.B71.get(11)?.SetUiActive(!1) : (t = e.HasDiscount(); this.Q71(11, t, () =>
         {
             var t = this.B71.get(11);
-            i = s.GetDiscountNew();
-            i = (t?.SetText(StringUtils_1.StringUtils.Format("+{0}%", i.toString())), s.IsLimitGoods() && s.IsSoldOut() || !s.IfCanBuy());
+            i = e.GetDiscountNew();
+            i = (t?.SetText(StringUtils_1.StringUtils.Format("+{0}%", i.toString())), e.IsLimitGoods() && e.IsSoldOut() || !e.IfCanBuy());
             t?.SetMaskVisible(i)
         }))
     }
@@ -154,17 +155,17 @@ this.jbe]]
             this.B71.get(10)?.SetText(t.GetDownTipsText())
         }, !1)
     }
-    $71(s)
+    $71(e)
     {
-        const e = s.GetDiscountLabel();
-        this.q71 !== e && (this.Q71(this.q71, !1, () =>
-        {}); this.q71 = e);
-        var t = 0 < e && s.InLabelShowTime();
+        const s = e.GetDiscountLabel();
+        this.q71 !== s && (this.Q71(this.q71, !1, () =>
+        {}); this.q71 = s);
+        var t = 0 < s && e.InLabelShowTime();
         this.Q71(this.q71, t, () =>
         {
-            var t = ConfigManager_1.ConfigManager.PayShopConfig.GetShopDiscountLabel(e);
+            var t = ConfigManager_1.ConfigManager.PayShopConfig.GetShopDiscountLabel(s);
             i = this.B71.get(this.q71);
-            t = (i?.SetTextByTextId(t), s.IsLimitGoods() && s.IsSoldOut() || !s.IfCanBuy());
+            t = (i?.SetTextByTextId(t), e.IsLimitGoods() && e.IsSoldOut() || !e.IfCanBuy());
             i?.SetMaskVisible(t)
         })
     }
@@ -185,26 +186,34 @@ this.jbe]]
         var t, i;
         ModelManager_1.ModelManager.PayShopModel.BusinessCompliance ? (i = 0 < (t = this.U71.GachaAverageCount ? this.U71.GachaAverageCount() : 0); this.GetItem(15).SetUIActive(i), i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "DisclaimerNumText", t.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "DisclaimerText"; this.U71.GachaPrice ? this.U71.GachaPrice() : ""))) : this.GetItem(15).SetUIActive(!1)
     }
-    Q71(t, i, s; e = !0)
+    Q71(t, i, e; s = !0)
     {
         var h = this.B71.get(t);
-        i && !h && (this.$Fg = this.WFg(t, s, e)), h?.SetUiActive(i), h instanceof PayShopExtraTagItem_1.PayShopExtraTagItem && i && (t = {}; this.Pe instanceof PayShopGoods_1.PayShopGoods ? t.PayShopGoodsId = this.Pe.GetGoodsId() : this.Pe instanceof PayItemDefine_1.PayItemData && (t.PayItemId = this.Pe.PayItemId), h.Refresh(t)), s()
+        i && !h && (this.$Fg = this.WFg(t, e, s)), h?.SetUiActive(i), h instanceof PayShopExtraTagItem_1.PayShopExtraTagItem && i && (t = {}; this.Pe instanceof PayShopGoods_1.PayShopGoods ? t.PayShopGoodsId = this.Pe.GetGoodsId() : this.Pe instanceof PayItemDefine_1.PayItemData && (t.PayItemId = this.Pe.PayItemId), h.Refresh(t)), e()
     }
-    async WFg(t, i; s = !0)
+    async WFg(t, i; e = !0)
     {
-        if (this.$Fg && await this.$Fg, !this.B71.get(t))
+        if (this.$Fg && await this.$Fg; this.B71.get(t)) i();
+        else
         {
-            var e = new(PayShopDefine_1.payShopTagTypeToExtraConstructor.get(t) ?? PayShopTagItem_1.PayShopTagItem);
-            t = (this.B71.set(t, e), PayShopDefine_1.payShopTagTypeToResourceId[t]);
-            s = s ? this.GetItem(12) : this.GetItem(11);
-            await e.CreateThenShowByResourceIdAsync(t, s), e instanceof PayShopExtraTagItem_1.PayShopExtraTagItem && (t = {}; this.Pe instanceof PayShopGoods_1.PayShopGoods ? t.PayShopGoodsId = this.Pe.GetGoodsId() : this.Pe instanceof PayItemDefine_1.PayItemData && (t.PayItemId = this.Pe.PayItemId), e.Refresh(t));
-            for (const r of PayShopDefine_1.payShopTagSortList)
+            var s = new(PayShopDefine_1.payShopTagTypeToExtraConstructor.get(t) ?? PayShopTagItem_1.PayShopTagItem);
+            t = (this.B71.set(t, s); this.yYS(t));
+            if (t)
             {
-                var h = this.B71.get(r);
-                h && h.GetRootItem().SetAsLastHierarchy()
+                e = e ? this.GetItem(12) : this.GetItem(11);
+                await s.CreateThenShowByResourceIdAsync(t, e), s instanceof PayShopExtraTagItem_1.PayShopExtraTagItem && (t = {}; this.Pe instanceof PayShopGoods_1.PayShopGoods ? t.PayShopGoodsId = this.Pe.GetGoodsId() : this.Pe instanceof PayItemDefine_1.PayItemData && (t.PayItemId = this.Pe.PayItemId), s.Refresh(t));
+                for (const r of PayShopDefine_1.payShopTagSortList)
+                {
+                    var h = this.B71.get(r);
+                    h && h.GetRootItem().SetAsLastHierarchy()
+                }
+                i()
             }
         }
-        i()
+    }
+    yYS(t)
+    {
+        return 12 === t ? ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetCurrentTagResourcesId() ?? "" : PayShopDefine_1.payShopTagTypeToResourceId[t]
     }
     G71()
     {
@@ -215,9 +224,9 @@ this.jbe]]
     iFi()
     {
         let t = NORMALCOLOR;
-        var i, s;
+        var i, e;
         !this.U71.IsDirect && this.U71.PriceData.OwnNumber() < this.U71.PriceData.NowPrice && (t = REDCOLOR);
-        this.G3i && this.G3i === this.U71.PriceData && this.ckn === t || (this.ckn = t; this.G3i = this.U71?.PriceData; i = this.GetText(5); this.U71.IsDirect ? (s = this.U71.GetDirectPriceTextFunc?.()) && (i.SetText(s); i.SetColor(UE.Color.FromHex(t))) : (0 === (s = this.U71.PriceData).NowPrice ? i.ShowTextNew("ShopDiscountLabel_4") : i.SetText(s.NowPrice.toString()); i.SetColor(UE.Color.FromHex(t))))
+        this.G3i && this.G3i === this.U71.PriceData && this.ckn === t || (this.ckn = t; this.G3i = this.U71?.PriceData; i = this.GetText(5); this.U71.IsDirect ? (e = this.U71.GetDirectPriceTextFunc?.()) && (i.SetText(e); i.SetColor(UE.Color.FromHex(t))) : (0 === (e = this.U71.PriceData).NowPrice ? i.ShowTextNew("ShopDiscountLabel_4") : i.SetText(e.NowPrice.toString()); i.SetColor(UE.Color.FromHex(t))))
     }
     F71()
     {
@@ -231,11 +240,11 @@ this.jbe]]
     }
     pB1(t, i)
     {
-        let s = [];
-        e = [];
-        e = 1 === i ? (s = this.gzp, [...this.dzp, ...this.mzp]) : 4 === t ? (s = this.dzp, [...this.mzp, ...this.gzp]) : (s = this.mzp, [...this.dzp, ...this.gzp]);
-        for (const h of s) this.GetItem(h)?.SetUIActive(!0);
-        for (const r of e) this.GetItem(r)?.SetUIActive(!1)
+        let e = [];
+        s = [];
+        s = 1 === i ? (e = this.gzp, [...this.dzp, ...this.mzp]) : 4 === t ? (e = this.dzp, [...this.mzp, ...this.gzp]) : (e = this.mzp, [...this.dzp, ...this.gzp]);
+        for (const h of e) this.GetItem(h)?.SetUIActive(!0);
+        for (const r of s) this.GetItem(r)?.SetUIActive(!1)
     }
     OnBeforeHide()
     {

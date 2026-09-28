@@ -254,6 +254,10 @@ this.LowMemoryDeviceMark])
     {
         return !!Platform_1.Platform.IsIOSPlatform() && 230 <= this.DeviceScore
     }
+    static IsOpenHarmonyPlatformAOValid()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.IsAndroidPlatformScreenBad()
+    }
     static IsAndroidPlatformLowest()
     {
         return 21 === this.DeviceType
@@ -293,6 +297,32 @@ this.LowMemoryDeviceMark])
     static IsHuaweiAndroid()
     {
         return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
+    }
+    static xcM()
+    {
+        var e;
+        return this.RNa && (e = /Maleoon\s*(\d+)/i.exec(this.RNa)) ? parseInt(e[1], 10) : 0
+    }
+    static uMM()
+    {
+        var e = UE.KuroStaticLibrary.GetOSVersion();
+        return (e = e && /(\d+)\.\d+\.\d+/.exec(e)) ? parseInt(e[1], 10) : 0
+    }
+    static cTM()
+    {
+        return !!this.RNa && /Maleoon\s*935F/i.test(this.RNa)
+    }
+    static IsMaleoonSuperResolutionSupported()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.cTM() && 935 <= this.xcM() && 7 <= this.uMM()
+    }
+    static IsMaleoonRayTracingNormalSupported()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.cTM() && 935 === this.xcM()
+    }
+    static IsMaleoonRayTracingSuperSupported()
+    {
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && 955 <= this.xcM()
     }
     static IsNvidiaGPU()
     {
@@ -637,7 +667,7 @@ this.GAd]);
     static EnableDLSSG(e)
     {
         this.Xn_ = 0 !== e;
-        this.GAd = e, GameSettingsDeviceRender.fiv(this.Xn_);
+        this.GAd = e, GameSettingsDeviceRender.Mnv(this.Xn_);
         0 === e ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_);
         0 == this.cZ_.size && this.ApplyDLSSG(this.GAd), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "EnableDLSSG", ["Mode";
 this.GAd], ["DisalbeTemporaryKeys";
@@ -647,7 +677,7 @@ this.cZ_.size])
     {
         return this.Xn_
     }
-    static fiv(e)
+    static Mnv(e)
     {
         e = e ? 1 : 0;
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streamline.DLSSG.RetainResourcesWhenOff " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetDLSSGRetainResourcesWhenOff", ["Value", e])
@@ -694,33 +724,44 @@ this.VQ1.size], ["ApplyAFME", t])
         this.IsSupportedAFME && 0 < this.VQ1.size && (this.VQ1.delete(e), (t = 0 === this.VQ1.size) && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 41, "recover AFME", ["key", e], ["num";
 this.VQ1.size], ["ApplyAFME", t])
     }
-    static ToggleFFXFIStateTemporarily(t, i)
+    static VpM()
+    {
+        let e = void 0;
+        for (const t of this.HpM.values())(void 0 === e || t < e) && (e = t);
+        return e
+    }
+    static ToggleFFXFIStateTemporarily(e, t; i = GameSettingsUtils_1.EFFXFIApplyMode[e])
     {
         if (this.IsFFXFISupported())
         {
-            var s = GameSettingsUtils_1.GameSettingsUtils.GetFsr3FgApplyMode();
-            a = GameSettingsUtils_1.GameSettingsUtils.GetFsr3FgSwitchState(GameSettingsUtils_1.EFFXFIApplyMode.Default);
-            r = 0 !== a;
-            GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(t) && (i ? GameSettingsUtils_1.GameSettingsUtils.LeaveTemporaryFFXFIApplyState() : GameSettingsUtils_1.GameSettingsUtils.EnterTemporaryFFXFIApplyState());
-            let e = !0;
-            !GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(s) || !GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(t) || t <= s ? i ? GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(r ? 1 : 0, GameSettingsUtils_1.EFFXFIApplyMode.Default) : GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0, t) : e = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ToggleFFXFIStateTemporarily", ["currMode", GameSettingsUtils_1.EFFXFIApplyMode[s]], ["applyMode", GameSettingsUtils_1.EFFXFIApplyMode[t]], ["result", e], ["bRecover", i], ["defaultState", a])
+            var s = e + ":" + i;
+            a = this.VpM();
+            if (t)
+            {
+                if (!this.HpM.delete(s)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ignore recover FFXFI without disable key", ["key", i]))
+            }
+            else this.HpM.set(s, e);
+            var s = this.VpM();
+            r = GameSettingsUtils_1.GameSettingsUtils.GetFsr3FgSwitchState(GameSettingsUtils_1.EFFXFIApplyMode.Default);
+            void 0 === s ? (GameSettingsUtils_1.GameSettingsUtils.LeaveTemporaryFFXFIApplyState(), GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0 !== r ? 1 : 0, GameSettingsUtils_1.EFFXFIApplyMode.Default)) : (GameSettingsUtils_1.GameSettingsUtils.EnterTemporaryFFXFIApplyState(), a !== s && GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0, s)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ToggleFFXFIStateTemporarily", ["key", i], ["applyMode", GameSettingsUtils_1.EFFXFIApplyMode[e]], ["activeMode", void 0 === s ? "None" : GameSettingsUtils_1.EFFXFIApplyMode[s]], ["bRecover", t], ["num";
+this.HpM.size], ["defaultState", r])
         }
     }
     static TempDisableFFXFIWhenLoading()
     {
-        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.Loading, !1)
+        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.Loading, !1, "Loading")
     }
     static RecoverFFXFITempStateWhenLoading()
     {
-        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.Loading, !0)
+        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.Loading, !0, "Loading")
     }
     static TempDisableFFXFIWhenSeqC()
     {
-        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !1)
+        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !1, "PlotNetwork")
     }
     static RecoverFFXFITempStateFromSeqC()
     {
-        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !0)
+        GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !0, "PlotNetwork")
     }
     static EnableXeSS(e)
     {
@@ -734,34 +775,34 @@ this.bWd])
     }
     static EnableXefg(e)
     {
-        this.ySv = e;
-        0 == this.SSv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
-this.ySv], ["XefgDisableTemporaryKeys";
-this.SSv])
+        this.iLv = e;
+        0 == this.rLv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
+this.iLv], ["XefgDisableTemporaryKeys";
+this.rLv])
     }
     static TemporaryDisableXefg(e)
     {
-        GameSettingsDeviceRender.IsXess2Supported() && (0 == this.SSv.size && this.ApplyXefg(0); this.SSv.set(e; this.ySv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "disable Xefg temporary", ["key", e], ["num";
-this.SSv.size])
+        GameSettingsDeviceRender.IsXess2Supported() && (0 == this.rLv.size && this.ApplyXefg(0); this.rLv.set(e; this.iLv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "disable Xefg temporary", ["key", e], ["num";
+this.rLv.size])
     }
     static CancelTemporaryDisableXefg(e)
     {
-        (this.SSv.has(e) || "CursorVisialbe" === e) && GameSettingsDeviceRender.IsXess2Supported() && (this.SSv.delete(e); 0 == this.SSv.size && this.ApplyXefg(this.ySv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "enable Xefg temporary", ["key", e], ["value";
-this.ySv], ["num";
-this.SSv.size])
+        (this.rLv.has(e) || "CursorVisialbe" === e) && GameSettingsDeviceRender.IsXess2Supported() && (this.rLv.delete(e); 0 == this.rLv.size && this.ApplyXefg(this.iLv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "enable Xefg temporary", ["key", e], ["value";
+this.iLv], ["num";
+this.rLv.size])
     }
     static TemporaryDisableFrameGeneration(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 93, "TemporaryDisableFrameGeneration", ["reason", e]);
         this.IsSupportedAFME && this.TemporaryDisableAFME(e), GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && this.TemporaryDisableDLSSG(e);
-        this.IsFFXFISupported() && this.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.UIView, !1);
+        this.IsFFXFISupported() && this.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.UIView, !1, e);
         this.IsXess2Supported() && this.TemporaryDisableXefg(e)
     }
     static CancelTemporaryDisableFrameGeneration(e)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 93, "CancelTemporaryDisableFrameGeneration", ["reason", e]);
         this.IsSupportedAFME && this.CancelTemporaryDisableAFME(e), GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && this.CancelTemporaryDisableDLSSG(e);
-        this.IsFFXFISupported() && this.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.UIView, !0);
+        this.IsFFXFISupported() && this.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.UIView, !0, e);
         this.IsXess2Supported() && this.CancelTemporaryDisableXefg(e)
     }
     static ApplyFrameRate(e)
@@ -861,8 +902,7 @@ this.SSv.size])
         this.PerformanceLimitRunning.forEach((e, t) =>
         {
             e.FrameLimit && i++, e.CacheWorldFrame && s++
-        }), Info_1.Info.IsPcOrGamepadPlatform() || (0 < i ? this.SetFrameRateTemploary(30) : this.CancelFrameRateTemploary(); this.ApplyFrameRate(this.BNa));
-        1 === s ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Start"); this.InCacheSceneColorMode = 1) : 0 === s && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Stop"); this.InCacheSceneColorMode = 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 48, "performanceControl:RefreshPerformanceLimit result", ["reason", e], ["frameLimit", i], ["cacheWorldFrame", s])
+        }), Info_1.Info.IsPcOrGamepadPlatform() || (0 < i ? this.SetFrameRateTemploary(30) : this.CancelFrameRateTemploary(); this.ApplyFrameRate(this.BNa)), 0 < s && 0 === this.InCacheSceneColorMode ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Start"); this.InCacheSceneColorMode = 1) : 0 === s && 1 === this.InCacheSceneColorMode && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Stop"); this.InCacheSceneColorMode = 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 48, "performanceControl:RefreshPerformanceLimit result", ["reason", e], ["frameLimit", i], ["cacheWorldFrame", s])
     }
     static ApplyPerformanceLimit(e, t, i)
     {
@@ -1011,7 +1051,8 @@ GameSettingsDeviceRender.Lwm = void 0;
 GameSettingsDeviceRender.Gsc = new Map;
 GameSettingsDeviceRender.cZ_ = new Map;
 GameSettingsDeviceRender.VQ1 = new Map;
+GameSettingsDeviceRender.HpM = new Map;
 GameSettingsDeviceRender.bWd = 0;
-GameSettingsDeviceRender.ySv = 0;
-GameSettingsDeviceRender.SSv = new Map;
+GameSettingsDeviceRender.iLv = 0;
+GameSettingsDeviceRender.rLv = new Map;
 //# sourceMappingURL=GameSettingsDeviceRender.js.map

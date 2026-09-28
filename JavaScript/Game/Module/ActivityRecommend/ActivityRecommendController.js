@@ -7,25 +7,28 @@ exports.ActivityRecommendController = void 0;
 const Log_1 = require("../../../Core/Common/Log");
 ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
 Net_1 = require("../../../Core/Net/Net");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiManager_1 = require("../../Ui/UiManager");
 class ActivityRecommendController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(17278, ActivityRecommendController.u50), !0
+        return Net_1.Net.Register(18576, ActivityRecommendController.d50), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(17278), !0
+        return Net_1.Net.UnRegister(18576), !0
     }
     static OpenView()
     {
         UiManager_1.UiManager.OpenView("ActivityRecommendView")
     }
-}(exports.ActivityRecommendController = ActivityRecommendController).u50 = e =>
+}(exports.ActivityRecommendController = ActivityRecommendController).d50 = e =>
 {
-    e = e.YG0 ?? [];
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 收到推荐开放时间兜底数据", ["count", e.length]), ModelManager_1.ModelManager.ActivityRecommendModel?.SetRecommendFallback(e)
+    var t = e.YO0 ?? [];
+    t = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 收到推荐开放时间兜底数据", ["count", t.length]), ModelManager_1.ModelManager.ActivityRecommendModel?.SetRecommendFallback(t), e.T$y);
+    ModelManager_1.ModelManager.ActivityRecommendModel?.SetRedDotStartTimeLatest(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityRecommendRedDot)
 };
 //# sourceMappingURL=ActivityRecommendController.js.map

@@ -19,32 +19,32 @@ class RoverlikeActivityData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.wNv = new Set;
-        this.yYv = new Set;
-        this.bNv = new Set;
-        this.SYv = 0;
-        this.l9v = new Set;
-        this.giy = new Set;
-        this.Aqv = void 0;
-        this.fyv = void 0;
-        this.Cyv = void 0;
-        this.pny = !1;
-        this.vny = !1;
-        this.yny = new Set;
-        this.Sny = !1;
-        this.Mny = new Set;
-        this.c9v = void 0
+        this.jQv = new Set;
+        this.A0y = new Set;
+        this.$Qv = new Set;
+        this.D0y = 0;
+        this.cny = new Set;
+        this.bTy = new Set;
+        this.S$v = void 0;
+        this.lRv = void 0;
+        this._Rv = void 0;
+        this.LPy = !1;
+        this.bPy = !1;
+        this.PPy = new Set;
+        this.DPy = !1;
+        this.APy = new Set;
+        this.gny = void 0
     }
     PhraseEx(e)
     {
         var t;
-        e = e.G1v;
-        e && (this.Aqv = e.igv; this.wNv = new Set(e.sNv ?? []); this.bNv = new Set(e.U_v ?? []); this.yYv = new Set(e.w_v ?? []); this.SetEquippedLoot(e.nYv ?? 0); this.l9v = new Set(e.b_v ?? []); this.giy = new Set(e.A_v ?? []); t = this.GetParamConfig(); this.fyv ??= new RoverlikeTalentTreeData_1.RoverlikeTalentTreeData; this.fyv.PhraseEx(this.Id, t.TalentPointItemId, e); this.Cyv ??= new RoverlikeLevelSelectData_1.RoverlikeLevelSelectData; this.Cyv.PhraseEx(this.Id, e); this.MYv(); this.c9v ??= new RoverlikeQuestData_1.RoverlikeQuestData; this.c9v.PhraseEx(this.Id, e), 0 < t.TalentPointItemId && ModelManager_1.ModelManager.RoverlikeModel?.UpdateCurrencyByItemId(t.TalentPointItemId, e.$2v), 0 < t.TokenItemId && ModelManager_1.ModelManager.RoverlikeModel?.UpdateCurrencyByItemId(t.TokenItemId, e.j2v); this.RefreshNewLevelUnlockRedDot(); this.RefreshNewBlessUnlockRedDot(); this.RefreshNewLootUnlockRedDot())
+        e = e.cmv;
+        e && (this.S$v = e.cvv; this.jQv = new Set(e.rQv ?? []); this.$Qv = new Set(e.sgv ?? []); this.A0y = new Set(e.igv ?? []); this.SetEquippedLoot(e.n0y ?? 0); this.cny = new Set(e.rgv ?? []); this.bTy = new Set(e.ngv ?? []); t = this.GetParamConfig(); this.lRv ??= new RoverlikeTalentTreeData_1.RoverlikeTalentTreeData; this.lRv.PhraseEx(this.Id, t.TalentPointItemId, e); this._Rv ??= new RoverlikeLevelSelectData_1.RoverlikeLevelSelectData; this._Rv.PhraseEx(this.Id, e); this.U0y(); this.gny ??= new RoverlikeQuestData_1.RoverlikeQuestData; this.gny.PhraseEx(this.Id, e), 0 < t.TalentPointItemId && ModelManager_1.ModelManager.RoverlikeModel?.UpdateCurrencyByItemId(t.TalentPointItemId, e.eHv), 0 < t.TokenItemId && ModelManager_1.ModelManager.RoverlikeModel?.UpdateCurrencyByItemId(t.TokenItemId, e.Z9v); this.RefreshNewLevelUnlockRedDot(); this.RefreshNewBlessUnlockRedDot(); this.RefreshNewLootUnlockRedDot())
     }
-    MYv()
+    U0y()
     {
-        var e = this.Cyv;
-        e && (e.SelectedLootId = this.SYv)
+        var e = this._Rv;
+        e && (e.SelectedLootId = this.D0y)
     }
     GetExDataFinishShowState()
     {
@@ -96,213 +96,213 @@ class RoverlikeActivityData extends ActivityData_1.ActivityBaseData
     }
     IsRoleTypeUnlocked(e)
     {
-        return this.wNv.has(e)
+        return this.jQv.has(e)
     }
     AddUnlockRoleType(e)
     {
-        this.wNv.add(e)
+        this.jQv.add(e)
     }
     IsBlessRoleUnlocked(e)
     {
-        return this.yYv.has(e)
+        return this.A0y.has(e)
     }
     AddUnlockBlessRole(e)
     {
-        this.yYv.add(e)
+        this.A0y.add(e)
     }
     IsLootUnlocked(e)
     {
-        return this.bNv.has(e)
+        return this.$Qv.has(e)
     }
     AddUnlockLoot(e)
     {
-        this.bNv.add(e)
+        this.$Qv.add(e)
     }
     IsLootFeatureUnlocked()
     {
-        return 0 < this.SYv
+        return 0 < this.D0y
     }
     GetEquippedLootId()
     {
-        return this.SYv
+        return this.D0y
     }
     SetEquippedLoot(e)
     {
         var e = 0 < e ? e : 0;
-        t = this.SYv !== e;
-        this.SYv = e;
-        this.MYv(), t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeEquippedLootChange, e)
+        t = this.D0y !== e;
+        this.D0y = e;
+        this.U0y(), t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeEquippedLootChange, e)
     }
     IsBlessUnlocked(e)
     {
-        return this.l9v.has(e)
+        return this.cny.has(e)
     }
     IsItemUnlocked(e)
     {
-        return this.giy.has(e)
+        return this.bTy.has(e)
     }
     GetItemUnlockProgress()
     {
         var e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfigList().filter(e => 2 === e.Classify);
         t = e.length;
         return {
-            Unlocked: e.reduce((e, t) => e + (this.giy.has(t.Id) ? 1 : 0), 0),
+            Unlocked: e.reduce((e, t) => e + (this.bTy.has(t.Id) ? 1 : 0), 0),
             Total: t
         }
     }
     get HistoryInsInfo()
     {
-        return this.Aqv
+        return this.S$v
     }
     HasSaveProgress()
     {
-        return 0 < (this.Aqv?.T_v ?? 0)
+        return 0 < (this.S$v?.Zmv ?? 0)
     }
     get TalentTreeData()
     {
-        return this.fyv
+        return this.lRv
     }
     get LevelSelectData()
     {
-        return this.Cyv
+        return this._Rv
     }
     HasNewLevelUnlockRedDot()
     {
-        return this.pny
+        return this.LPy
     }
     RefreshNewLevelUnlockRedDot()
     {
-        var e = this.Cyv;
+        var e = this._Rv;
         if (e)
         {
             var t;
             e = e.GetUnlockedInsIdList();
-            const s = this.Eny();
-            s ? (t = e.some(e => !s.has(e)); this.Iny(t)) : (this.Tny(new Set(e)); this.Iny(!1))
+            const s = this.UPy();
+            s ? (t = e.some(e => !s.has(e)); this.xPy(t)) : (this.BPy(new Set(e)); this.xPy(!1))
         }
     }
     MarkLevelUnlockRedDotRead()
     {
-        var e = this.Cyv;
-        e && (this.Tny(new Set(e.GetUnlockedInsIdList())); this.Iny(!1))
+        var e = this._Rv;
+        e && (this.BPy(new Set(e.GetUnlockedInsIdList())); this.xPy(!1))
     }
-    Iny(e)
+    xPy(e)
     {
-        this.pny !== e && (this.pny = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
+        this.LPy !== e && (this.LPy = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
-    Eny()
+    UPy()
     {
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueSeenUnlockedInsIds)
     }
-    Tny(e)
+    BPy(e)
     {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueSeenUnlockedInsIds, e)
     }
     HasNewBlessUnlockRedDot()
     {
-        return this.vny
+        return this.bPy
     }
     GetNewUnlockedBlessIds()
     {
-        return this.yny
+        return this.PPy
     }
     IsBlessNewUnlocked(e)
     {
-        return this.yny.has(e)
+        return this.PPy.has(e)
     }
     RefreshNewBlessUnlockRedDot()
     {
-        var e = [...this.l9v];
-        t = this.Rny();
+        var e = [...this.cny];
+        t = this.kPy();
         if (t)
         {
-            this.yny.clear();
-            for (const s of e) t.has(s) || this.yny.add(s);
-            this.Lny(0 < this.yny.size)
+            this.PPy.clear();
+            for (const s of e) t.has(s) || this.PPy.add(s);
+            this.GPy(0 < this.PPy.size)
         }
-        else this.wny(new Set(e));
-        this.yny.clear();
-        this.Lny(!1)
+        else this.qPy(new Set(e));
+        this.PPy.clear();
+        this.GPy(!1)
     }
     MarkBlessUnlockRedDotRead()
     {
-        this.wny(new Set(this.l9v));
-        this.Lny(!1)
+        this.qPy(new Set(this.cny));
+        this.GPy(!1)
     }
     ClearNewUnlockedBlessIds()
     {
-        this.yny.clear()
+        this.PPy.clear()
     }
     MarkBlessNewUnlockedRead(e)
     {
-        this.yny.delete(e)
+        this.PPy.delete(e)
     }
-    Lny(e)
+    GPy(e)
     {
-        this.vny !== e && (this.vny = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
+        this.bPy !== e && (this.bPy = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
-    Rny()
+    kPy()
     {
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueSeenUnlockedBlessIds)
     }
-    wny(e)
+    qPy(e)
     {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueSeenUnlockedBlessIds, e)
     }
     HasNewLootUnlockRedDot()
     {
-        return this.IsLootFeatureUnlocked() && this.Sny
+        return this.IsLootFeatureUnlocked() && this.DPy
     }
     GetNewUnlockedLootIds()
     {
-        return this.Mny
+        return this.APy
     }
     IsLootNewUnlocked(e)
     {
-        return this.Mny.has(e)
+        return this.APy.has(e)
     }
     RefreshNewLootUnlockRedDot()
     {
-        var e = [...this.bNv];
-        t = this.bny();
+        var e = [...this.$Qv];
+        t = this.OPy();
         if (t)
         {
-            this.Mny.clear();
-            for (const s of e) t.has(s) || this.Mny.add(s);
-            this.Pny(0 < this.Mny.size)
+            this.APy.clear();
+            for (const s of e) t.has(s) || this.APy.add(s);
+            this.FPy(0 < this.APy.size)
         }
-        else this.Uny(new Set(e));
-        this.Mny.clear();
-        this.Pny(!1)
+        else this.NPy(new Set(e));
+        this.APy.clear();
+        this.FPy(!1)
     }
     MarkLootUnlockRedDotRead()
     {
-        this.Uny(new Set(this.bNv));
-        this.Pny(!1)
+        this.NPy(new Set(this.$Qv));
+        this.FPy(!1)
     }
     ClearNewUnlockedLootIds()
     {
-        this.Mny.clear()
+        this.APy.clear()
     }
     MarkLootNewUnlockedRead(e)
     {
-        this.Mny.delete(e)
+        this.APy.delete(e)
     }
-    Pny(e)
+    FPy(e)
     {
-        this.Sny !== e && (this.Sny = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
+        this.DPy !== e && (this.DPy = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
-    bny()
+    OPy()
     {
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueSeenUnlockedLootIds)
     }
-    Uny(e)
+    NPy(e)
     {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoverRogueSeenUnlockedLootIds, e)
     }
     get QuestData()
     {
-        return this.c9v ??= new RoverlikeQuestData_1.RoverlikeQuestData
+        return this.gny ??= new RoverlikeQuestData_1.RoverlikeQuestData
     }
     GetQuestProgress()
     {

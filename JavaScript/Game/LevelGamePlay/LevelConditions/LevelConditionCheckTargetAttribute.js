@@ -52,7 +52,7 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
     rLe(e, r)
     {
         var t;
-        e = e.Entity?.GetComponent(187);
+        e = e.Entity?.GetComponent(190);
         return !!e && (t = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life); e = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n); this.Rnm(r.Compare, t / e * 100, r.Value))
     }
     bnm(e, r, t)

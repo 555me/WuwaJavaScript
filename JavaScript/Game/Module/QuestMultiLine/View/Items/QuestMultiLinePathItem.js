@@ -16,9 +16,9 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.OY0 = void 0;
-        this.nuv = void 0;
-        this.suv = void 0
+        this.jJ0 = void 0;
+        this.vdv = void 0;
+        this.ydv = void 0
     }
     OnRegisterComponent()
     {
@@ -31,7 +31,7 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
     DrawPathByPoints(t)
     {
         var e, i, s;
-        !t || t.length < 2 || (this.RootItem.SetUIActive(!0); this.RootItem.SetAnchorOffset(new UE.Vector2D(0, 0)); e = (t = new CatmullRomCurve_1.CatmullRomCurve(t)).GetPoints(QuestMultiLineDefine_1.PATH_POINT_COUNT); this.nuv = t; this.suv = e; e = QuestMultiLineUtils_1.QuestMultiLineUtils.PointArrayToVectorArray(e), (i = this.GetUiLineRaw(0)) && (i.SetEndType(0); i.SetPoints(e)); i = t.GetDerivative(1); t = this.GetSprite(1), (s = Rotator_1.Rotator.Create()).Yaw = 180 * Math.atan2(i.Y, i.X) / Math.PI; t.SetUIRelativeRotation(s.ToUeRotator()); t.SetAnchorOffset(e.Get(e.Num() - 1)))
+        !t || t.length < 2 || (this.RootItem.SetUIActive(!0); this.RootItem.SetAnchorOffset(new UE.Vector2D(0, 0)); e = (t = new CatmullRomCurve_1.CatmullRomCurve(t)).GetPoints(QuestMultiLineDefine_1.PATH_POINT_COUNT); this.vdv = t; this.ydv = e; e = QuestMultiLineUtils_1.QuestMultiLineUtils.PointArrayToVectorArray(e), (i = this.GetUiLineRaw(0)) && (i.SetEndType(0); i.SetPoints(e)); i = t.GetDerivative(1); t = this.GetSprite(1), (s = Rotator_1.Rotator.Create()).Yaw = 180 * Math.atan2(i.Y, i.X) / Math.PI; t.SetUIRelativeRotation(s.ToUeRotator()); t.SetAnchorOffset(e.Get(e.Num() - 1)))
     }
     SetVisibleForAnim(t)
     {
@@ -39,7 +39,7 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
     }
     SetVisibleProgress(e)
     {
-        if (this.nuv && this.suv)
+        if (this.vdv && this.ydv)
         {
             var t = this.GetUiLineRaw(0);
             if (t)
@@ -47,15 +47,15 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
                 else
                 {
                     var e = Math.max(0, e);
-                    i = this.nuv.GetPoint(e);
-                    e = Math.min(this.suv.length, Math.ceil(e * QuestMultiLineDefine_1.PATH_POINT_COUNT));
+                    i = this.vdv.GetPoint(e);
+                    e = Math.min(this.ydv.length, Math.ceil(e * QuestMultiLineDefine_1.PATH_POINT_COUNT));
                     s = [
                     {
                         X: i.X,
                         Y: i.Y
                     }];
-                    for (let t = e; t < this.suv.length; t++) s.push(this.suv[t]);
-                    s.length < 2 && (i = this.suv[this.suv.length - 1], s.push(
+                    for (let t = e; t < this.ydv.length; t++) s.push(this.ydv[t]);
+                    s.length < 2 && (i = this.ydv[this.ydv.length - 1], s.push(
                     {
                         X: i.X,
                         Y: i.Y
@@ -80,26 +80,26 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
                 h.SetEndType(0);
                 const l = new CatmullRomCurve_1.CatmullRomCurve(r);
                 u = l.GetPoints(QuestMultiLineDefine_1.PATH_POINT_COUNT);
-                a = (this.nuv = l; this.suv = u; this.GetSprite(1));
+                a = (this.vdv = l; this.ydv = u; this.GetSprite(1));
                 r = "number" == typeof i ? i : t.PathSpeed;
-                if (r <= 0) this.FY0(h, a, l, u), s?.();
+                if (r <= 0) this.$J0(h, a, l, u), s?.();
                 else
                 {
                     const o = CatmullRomCurve_1.CatmullRomCurve.CreateArcLengthLookup(l, QuestMultiLineDefine_1.PATH_POINT_COUNT);
                     n = o.TotalLength;
-                    if (n <= 0) this.FY0(h, a, l, u), s?.();
+                    if (n <= 0) this.$J0(h, a, l, u), s?.();
                     else
                     {
-                        this.NY0(h, a, l, u, 0);
+                        this.WJ0(h, a, l, u, 0);
                         const M = r / QuestMultiLineDefine_1.MILLISECONDS_PER_SECOND;
                         let e = 0;
                         i = TimerSystem_1.TimerSystem.Forever(t =>
                         {
                             e = Math.min(n, e + M * t);
                             t = CatmullRomCurve_1.CatmullRomCurve.GetParameterByArcLength(o, e);
-                            this.NY0(h, a, l, u, t), e >= n && (this.FY0(h, a, l, u); this.OY0?.Remove(); this.OY0 = void 0, s?.())
+                            this.WJ0(h, a, l, u, t), e >= n && (this.$J0(h, a, l, u); this.jJ0?.Remove(); this.jJ0 = void 0, s?.())
                         }, TimerSystem_1.MIN_TIME, 1, void 0, "QuestMultiLinePathItem.PlayDrawProgressively");
-                        i && (this.OY0 = i)
+                        i && (this.jJ0 = i)
                     }
                 }
             }
@@ -108,13 +108,13 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
     }
     StopDraw()
     {
-        this.OY0 && (this.OY0.Remove(); this.OY0 = void 0)
+        this.jJ0 && (this.jJ0.Remove(); this.jJ0 = void 0)
     }
     OnBeforeDestroy()
     {
         this.StopDraw()
     }
-    NY0(t, e, i, s, r)
+    WJ0(t, e, i, s, r)
     {
         var r = Math.min(1, Math.max(0, r));
         h = Math.max(1, Math.floor(r * QuestMultiLineDefine_1.PATH_POINT_COUNT));
@@ -132,7 +132,7 @@ class QuestMultiLinePathItem extends UiPanelBase_1.UiPanelBase
         e.SetUIRelativeRotation(a.ToUeRotator());
         e.SetAnchorOffset(new UE.Vector2D(u.X, u.Y))
     }
-    FY0(t, e, i, s)
+    $J0(t, e, i, s)
     {
         s = QuestMultiLineUtils_1.QuestMultiLineUtils.PointArrayToVectorArray(s);
         t.SetPoints(s);

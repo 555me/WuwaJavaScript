@@ -80,7 +80,7 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
         var e;
         r = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld();
         t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        r = (t?.Valid ? (e = t.Entity.GetComponent(3).ActorLocation, r?.EnableFlatGroundByAbovePoint(e); this.gAd = t; this.dZr = t.Entity.GetComponent(225); this.cBe = t.Entity.GetComponent(45)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标"); this.xem.Init(); this.GetModel().KscPlayerHeadStateData);
+        r = (t?.Valid ? (e = t.Entity.GetComponent(3).ActorLocation, r?.EnableFlatGroundByAbovePoint(e); this.gAd = t; this.dZr = t.Entity.GetComponent(228); this.cBe = t.Entity.GetComponent(45)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标"); this.xem.Init(); this.GetModel().KscPlayerHeadStateData);
         r && this.xem.OnPlayerHpChange(r)
     }
     OnWorldReset()
@@ -143,7 +143,7 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
     AddInputLayer()
     {
         var e, r;
-        return this.BMd() && this.RemoveInputLayer(), (e = InputController_1.InputController.CreateInputLayer(9)) ? ((r = this.GetPossessedPlayerEntity()) ? InputController_1.InputController.AddInputLayer(r.Id, e) : KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常,无法绑定实体"), !0) : (KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常"), !1)
+        return this.BMd() && this.RemoveInputLayer(), (e = InputController_1.InputController.CreateInputLayer(10)) ? ((r = this.GetPossessedPlayerEntity()) ? InputController_1.InputController.AddInputLayer(r.Id, e) : KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常,无法绑定实体"), !0) : (KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常"), !1)
     }
     RemoveInputLayer()
     {
@@ -153,7 +153,7 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
     BMd()
     {
         var e = this.GetPossessedPlayerEntity();
-        if (e) return InputController_1.InputController.GetInputLayer(e.Id, 9)
+        if (e) return InputController_1.InputController.GetInputLayer(e.Id, 10)
     }
     AddKscPlayerEntity()
     {
@@ -199,7 +199,7 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
                     {
                         e.TryActiveSKill(0);
                         e = r.GetSkillCoolDownMax();
-                        if (this.dZr.ModifyCdInfo(t, e); this.dZr.StartCd(t, 13); this.cBe)
+                        if (this.dZr.ModifyCdInfo(t, e); this.dZr.StartCd(t, [13]); this.cBe)
                         {
                             r = ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.GetRoleGainData()?.GetCurrentEvolveId();
                             if (r)

@@ -121,7 +121,7 @@ let CharacterMoveComponent = CharacterMoveComponent_1 = class CharacterMoveCompo
         this.OnStateInherit = (t, e) =>
         {
             var i, s, h, r;
-            t?.Valid && (i = t.GetComponent(193))?.Valid && (s = t.GetComponent(70); h = this.Entity.GetComponent(70), s && h && ((r = s.GetAutoMovingConfig()).GetAutoMovingState() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "换人继承自动持续奔跑", ["Old", i.Entity.Id], ["Old", i.ActorComp.Actor.GetName()], ["New";
+            t?.Valid && (i = t.GetComponent(196))?.Valid && (s = t.GetComponent(70); h = this.Entity.GetComponent(70), s && h && ((r = s.GetAutoMovingConfig()).GetAutoMovingState() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "换人继承自动持续奔跑", ["Old", i.Entity.Id], ["Old", i.ActorComp.Actor.GetName()], ["New";
 this.ActorComp.Entity.Id], ["New";
 this.ActorComp.Actor.GetName()]); h.SetAutoMovingConfig(r), r.ResetAutoMovingState("切人")); h.IsLocalInput = s.IsLocalInput); this.Entity.GetComponent(51)?.SetGravityByPriority(0, i.GravityDirect, !0, -1, !0); this.CharacterMovement.ConsumeInputVector(); this.CharacterMovement.AddInputVector(i.CharacterMovement.GetLastInputVector(), !0); this.ActorComp.SetInputDirect(i.ActorComp.InputDirectProxy); this.ActorComp.SetInputFacing(i.ActorComp.InputFacingProxy); this.ActorComp.SetOverrideTurnSpeed(i.ActorComp.OverrideTurnSpeed); this.HasMoveInput = i.HasMoveInput; this.CharacterMovement.LastUpdateVelocity = i.GetLastUpdateVelocity(); this.ActorComp.ResetCachedVelocityTime(), i.ActorComp?.ClearInput(!1, !1), s?.ResetMoveVectorCache(), e || (this.jCd(i); this.HCd(t, i)))
         };
@@ -182,7 +182,7 @@ this.ActorComp?.CreatureData.GetPbDataId()]); this.StopMoveWithCallback(2, "Char
         this.OnSpeedRatioAttributeChanged = (t, e, i) =>
         {
             var s = this.UnifiedStateComponent?.MoveState;
-            h = this.Entity.GetComponent(193);
+            h = this.Entity.GetComponent(196);
             h?.Valid && h.ResetMaxSpeed(s)
         };
         this.OnResponseInputTagsChanged = (t, e) =>
@@ -265,6 +265,7 @@ this.ActorComp?.CreatureData.GetPbDataId()]); this.StopMoveWithCallback(2, "Char
     }
     SetMaxSpeed(t)
     {
+        0 < this.OverrideMaxSpeed && (t = this.OverrideMaxSpeed);
         let e = this.AttributeComponent?.GetCurrentValue(EAttributeId.vVn);
         (!e || e <= 0) && (e = CharacterAttributeTypes_1.PER_TEN_THOUSAND), e /= CharacterAttributeTypes_1.PER_TEN_THOUSAND;
         var i = this.CharacterMovement.MovementMode;
@@ -279,9 +280,9 @@ this.CharacterMovement.MaxFlySpeed], ["NewSpeed", t], ["SpeedRatio", e])
         this.IsMoving = t.IsMoving;
         this.LastJumpTime = t.LastJumpTime, CharacterMoveComponent_1.TempVelocity.DeepCopy(t.ActorComp.ActorVelocityProxy);
         var e = CharacterMoveComponent_1.TempVelocity.SizeSquared();
-        e = (e > SQUARE_MAX_INHERIT_SPEED && CharacterMoveComponent_1.TempVelocity.MultiplyEqual(Math.sqrt(SQUARE_MAX_INHERIT_SPEED / e)); this.Entity.GetComponent(222));
+        e = (e > SQUARE_MAX_INHERIT_SPEED && CharacterMoveComponent_1.TempVelocity.MultiplyEqual(Math.sqrt(SQUARE_MAX_INHERIT_SPEED / e)); this.Entity.GetComponent(225));
         e?.HasTag(-1423251824) || (this.ForceSpeed.DeepCopy(CharacterMoveComponent_1.TempVelocity); this.Speed = Math.sqrt(GravityUtils_1.GravityUtils.GetPlanarSizeSquared2dForActor(this.ActorComp; this.ForceSpeed)); this.ActorComp?.SetActorVelocity(this.ForceSpeed); this.CharacterMovement.LastUpdateVelocity = t.CharacterMovement.LastUpdateVelocity);
-        t.Entity.GetComponent(128)?.DumpVelocityCacheInfo("战斗换人"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，换人继承", ["Name";
+        t.Entity.GetComponent(130)?.DumpVelocityCacheInfo("战斗换人"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，换人继承", ["Name";
 this.ActorComp?.Actor.GetName()], ["切人不继承速度", e?.HasTag(-1423251824)], ["Speed";
 this.Speed], ["LastVelocityOtherComp", t.CharacterMovement?.LastUpdateVelocity.Z], ["LastVelocity";
 this.CharacterMovement?.LastUpdateVelocity.Z], ["Velocity";
@@ -297,8 +298,8 @@ this.CharacterMovement?.Velocity.Z]), t.ActorComp.Actor.BasedMovement.MovementBa
     }
     HCd(t, e)
     {
-        var i = t.GetComponent(222);
-        t = t.GetComponent(190);
+        var i = t.GetComponent(225);
+        t = t.GetComponent(193);
         0 === e.CharacterMovement.MovementMode || i?.HasTag(-2100129479) ? this.ActorComp.Actor.KuroSetMovementMode(
         {
             Mode: 1,
@@ -358,15 +359,15 @@ this.CharacterMovement?.Velocity.Z]), t.ActorComp.Actor.BasedMovement.MovementBa
         this.CharacterMovement.bEnablePhysicsInteraction = !1;
         this.SetKuroPlanarPhysWalking(this.I71());
         this.SetKuroAsyncRootMotion(this.b71());
-        this.AnimComp = this.Entity.GetComponent(192);
+        this.AnimComp = this.Entity.GetComponent(195);
         this.GlideComp = this.Entity.GetComponent(67);
         this.SwimComp = this.Entity.GetComponent(85);
         this.WalkOnWaterComp = this.Entity.GetComponent(87);
         this.FloatingComp = this.Entity.GetComponent(41);
-        this.AttributeComponent = this.Entity.GetComponent(187);
-        this.TagComponent = this.Entity.GetComponent(222);
+        this.AttributeComponent = this.Entity.GetComponent(190);
+        this.TagComponent = this.Entity.GetComponent(225);
         this.DeathComponent = this.Entity.GetComponent(17);
-        this.UnifiedStateComponent = this.Entity.GetComponent(115);
+        this.UnifiedStateComponent = this.Entity.GetComponent(117);
         this.SkillComp = this.Entity.GetComponent(45);
         this.CapsuleOffset = Vector_1.Vector.Create(0, 0; this.ActorComp.Radius - this.ActorComp.HalfHeight);
         this.InitCreatureProperty();
@@ -483,10 +484,10 @@ this.Speed], ["max", h]), GravityUtils_1.GravityUtils.AddZnInGravityForActor(thi
     }
     OnJump()
     {
-        var t = this.Entity.GetComponent(192);
+        var t = this.Entity.GetComponent(195);
         t.Valid && t.MainAnimInstance && t.MainAnimInstance.Montage_Stop(0);
         this.JumpFrameCount = JUMP_FRAME_COUNT;
-        this.AnimComp.OnJump()
+        this.AnimComp.OnJump(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharJump; this.Entity.Id)
     }
     OnDropPress()
     {
@@ -578,20 +579,24 @@ this.Speed], ["max", h]), GravityUtils_1.GravityUtils.AddZnInGravityForActor(thi
                 if (!this.CanResponseInput() || !e.IsMainSkillReadyEnd || t.SizeSquared() < MathUtils_1.MathUtils.SmallNumber || this.ContainsTag(372387279)) return;
                 e.StopGroup1Skill("移动打断技能")
             }
-            switch (this.UnifiedStateComponent?.PositionState)
-            {
-                case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
-                    this.ActorComp.Actor.D_AddMovementInput(t; this.AnimComp?.Valid ? this.AnimComp.GetWalkRunMix() : 1, !1);
-                    break;
-                case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
-                case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
-                    this.ActorComp.Actor.D_AddMovementInput(t, 1, !1)
-            }
+            this.CanApplyInputMovement() && this.pCS(t)
+        }
+    }
+    pCS(t)
+    {
+        switch (this.UnifiedStateComponent?.PositionState)
+        {
+            case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
+                this.ActorComp.Actor.D_AddMovementInput(t; this.AnimComp?.Valid ? this.AnimComp.GetWalkRunMix() : 1, !1);
+                break;
+            case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
+            case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
+                this.ActorComp.Actor.D_AddMovementInput(t, 1, !1)
         }
     }
     UpdateInputOrder()
     {
-        this.CanResponseInput() && this.PlayerMovementInput(this.ActorComp.InputDirect)
+        this.CanResponseInput() ? this.PlayerMovementInput(this.ActorComp.InputDirect) : this.MoveController.IsMoving() && this.CanApplyInputMovement() && this.pCS(this.ActorComp.InputDirect)
     }
     SmoothCharacterRotationByValue(t, e, i, s, h; r = "Movement.SmoothCharacterRotationByValue")
     {
@@ -691,7 +696,7 @@ this.Speed], ["max", h]), GravityUtils_1.GravityUtils.AddZnInGravityForActor(thi
     PlayerMotionRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.Hls.create();
-        e.c8n = t, Net_1.Net.Call(23967, e, () =>
+        e.c8n = t, Net_1.Net.Call(18827, e, () =>
         {})
     }
     pHr()
@@ -704,7 +709,7 @@ this.ActorComp.ActorLocationProxy], ["Alpha", t]); e = CharacterMoveComponent_1.
     }
     BeginWhirlpool(t, e, i, s; h = -1; r = 0; a = !0; o = 0)
     {
-        o && !this.TagComponent?.HasTag(o) || (this.CharacterMovement.GravityScale = 0; this.Entity.GetComponent(190).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.KnockUp); this.ActorComp?.Actor.KuroSetMovementMode(
+        o && !this.TagComponent?.HasTag(o) || (this.CharacterMovement.GravityScale = 0; this.Entity.GetComponent(193).SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.KnockUp); this.ActorComp?.Actor.KuroSetMovementMode(
         {
             Mode: 3,
             Context: "[CharacterMoveComponent.BeginWhirlpool]"
@@ -833,6 +838,6 @@ this.MaxMoveDegree])
 };
 CharacterMoveComponent.E71 = !0;
 CharacterMoveComponent.TempVelocity = Vector_1.Vector.Create();
-CharacterMoveComponent = CharacterMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(193)], CharacterMoveComponent);
+CharacterMoveComponent = CharacterMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(196)], CharacterMoveComponent);
 exports.CharacterMoveComponent = CharacterMoveComponent;
 //# sourceMappingURL=CharacterMoveComponent.js.map

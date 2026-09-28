@@ -308,12 +308,12 @@ class GuideModel extends ModelBase_1.ModelBase
     AddFocusGuideGroupToView(e)
     {
         var i, t;
-        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = i.ViewName; this.FocusGroupMapByView.has(i) ? (t = this.FocusGroupMapByView.get(i)).find(i => i.Id === e.Id) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试添加已存在的引导组到View", ["组Id", e.Id], ["View", i]) : t.push(e) : this.FocusGroupMapByView.set(i, [e]))
+        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = GuideTestUtil_1.GuideTestUtil.GetGuideFocusTargetViewName(i.ViewName, e.CurrentGuideStep.Id); this.FocusGroupMapByView.has(i) ? (t = this.FocusGroupMapByView.get(i)).find(i => i.Id === e.Id) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试添加已存在的引导组到View", ["组Id", e.Id], ["View", i]) : t.push(e) : this.FocusGroupMapByView.set(i, [e]))
     }
     RemoveFocusGuideGroupFromView(e)
     {
         var i, t, r;
-        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = i.ViewName; this.FocusGroupMapByView.has(i) ? 0 <= (r = (t = this.FocusGroupMapByView.get(i)).findIndex(i => i.Id === e.Id)) ? t.splice(r, 1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试从View中移除不存在的引导组", ["组Id", e.Id], ["View", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试从不存在的View中移除引导组", ["组Id", e.Id], ["View", i]))
+        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = GuideTestUtil_1.GuideTestUtil.GetGuideFocusTargetViewName(i.ViewName, e.CurrentGuideStep.Id); this.FocusGroupMapByView.has(i) ? 0 <= (r = (t = this.FocusGroupMapByView.get(i)).findIndex(i => i.Id === e.Id)) ? t.splice(r, 1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试从View中移除不存在的引导组", ["组Id", e.Id], ["View", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试从不存在的View中移除引导组", ["组Id", e.Id], ["View", i]))
     }
     FinishFocusGuideGroupOnView(i)
     {
@@ -324,6 +324,10 @@ class GuideModel extends ModelBase_1.ModelBase
             this.FocusGroupMapByView.delete(i)
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试结束不存在的引导组", ["View", i])
+    }
+    HasFocusGuideGroupOnView(i)
+    {
+        return this.FocusGroupMapByView.has(i) && 0 < this.FocusGroupMapByView.get(i).length
     }
     static GetAvailableDungeonIdList(i)
     {

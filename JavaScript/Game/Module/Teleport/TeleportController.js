@@ -103,11 +103,11 @@ class TeleportController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(27302; this.AIo), Net_1.Net.Register(15092; this.Nkl), Net_1.Net.Register(27533; this.P$_), !0
+        return Net_1.Net.Register(18633; this.AIo), Net_1.Net.Register(22384; this.Nkl), Net_1.Net.Register(17285; this.P$_), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(27302), Net_1.Net.UnRegister(15092), Net_1.Net.UnRegister(27533), !0
+        return Net_1.Net.UnRegister(18633), Net_1.Net.UnRegister(22384), Net_1.Net.UnRegister(17285), !0
     }
     static OnTick(e)
     {
@@ -121,7 +121,7 @@ class TeleportController extends ControllerBase_1.ControllerBase
     static async TeleportToPositionNoLoading(e, o, r; t = !0)
     {
         var a;
-        return Global_1.Global.BaseCharacter?.IsValid() ? ((a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(247)?.IsDriver) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", ["Reason", r]); e = {
+        return Global_1.Global.BaseCharacter?.IsValid() ? ((a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(250)?.IsDriver) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 80, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", ["Reason", r]); e = {
             ClientReason: r,
             TargetPosition: e,
             TargetRotation: o,
@@ -132,7 +132,7 @@ class TeleportController extends ControllerBase_1.ControllerBase
     static eNf()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
-        return !!e && !!e.Entity.CheckGetComponent(247).VehicleEntity
+        return !!e && !!e.Entity.CheckGetComponent(250).VehicleEntity
     }
     static Fkl(e, o, r, t)
     {
@@ -161,7 +161,7 @@ TeleportController.AIo = e =>
         TargetGravityDirect: t,
         TeleportMode: 0,
         ServerReason: e.x9n,
-        TransitionConfigId: e.s90,
+        TransitionConfigId: e.M90,
         Option: e.f5n,
         DisableAutoFade: e.FI_,
         TeleportCfgId: e.cvs?.Rkf?.w2s,
@@ -173,7 +173,7 @@ TeleportController.AIo = e =>
     ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(19, 5, void 0, o.x$_, () =>
     {
         var e = Protocol_1.Aki.Protocol.D$_.create();
-        e.x$_ = o.x$_, o.x$_ || Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 46, "收到的CG名称不存在", ["Name", o.x$_]), Net_1.Net.Call(15414, e; e =>
+        e.x$_ = o.x$_, o.x$_ || Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 46, "收到的CG名称不存在", ["Name", o.x$_]), Net_1.Net.Call(21234, e; e =>
         {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 46, "播放CG完成请求失败", ["ErrorCode", e.Cvs]), ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted?.SetResult(!0), ModelManager_1.ModelManager.GameModeModel.VideoStartPromise?.SetResult(!0), LevelLoadingController_1.LevelLoadingController.CloseLoading(19), LevelLoadingController_1.LevelLoadingController.CloseLoading(7)
         })

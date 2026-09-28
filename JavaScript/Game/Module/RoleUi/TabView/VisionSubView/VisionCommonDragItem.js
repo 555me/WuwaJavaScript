@@ -70,7 +70,7 @@ class VisionCommonDragItem
         this.Dgo = void 0;
         this.Rgo = void 0;
         this.Ugo = void 0;
-        this.cfy = void 0;
+        this.k9y = void 0;
         this.Ago = new Vector2D_1.Vector2D(0, 0);
         this.Pgo = new Vector2D_1.Vector2D(0, 0);
         this.xgo = !1;
@@ -123,7 +123,7 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
         this.YCo = i;
         this.Xy = h;
         this.Lgo = i.RootUIComp.GetParentAsUIItem();
-        this.cfy = s, i.OnPointerDownCallBack.Bind(this.Ngo), i.OnPointerUpCallBack.Bind(this.kgo), i.OnPointerDragCallBack.Bind(this.Agt), i.OnPointerBeginDragCallBack.Bind(this.Pgt), i.OnPointerEndDragCallBack.Bind(this.Kgo);
+        this.k9y = s, i.OnPointerDownCallBack.Bind(this.Ngo), i.OnPointerUpCallBack.Bind(this.kgo), i.OnPointerDragCallBack.Bind(this.Agt), i.OnPointerBeginDragCallBack.Bind(this.Pgt), i.OnPointerEndDragCallBack.Bind(this.Kgo);
         t = this.YCo.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
         this.Ugo = t;
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(t);
@@ -350,12 +350,12 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     jgo(t = !1)
     {
-        return this.dfy() ? this.lgo = !1 : t || this.Wgo() ? (this.Tbt?.(this.Xy); this.L6e = TimeUtil_1.TimeUtil.GetServerTime(); this.lgo = !0) : (this.lgo = !1; this.ogo?.(this.Xy), !1)
+        return this.G9y() ? this.lgo = !1 : t || this.Wgo() ? (this.Tbt?.(this.Xy); this.L6e = TimeUtil_1.TimeUtil.GetServerTime(); this.lgo = !0) : (this.lgo = !1; this.ogo?.(this.Xy), !1)
     }
-    dfy()
+    G9y()
     {
         var t = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent();
-        return !!t && t !== this.Ugo && t !== this.cfy
+        return !!t && t !== this.Ugo && t !== this.k9y
     }
     Hgo()
     {

@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.RoleSkin = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
+DicStringString_1 = require("./SubType/DicStringString");
 Vector_1 = require("./SubType/Vector");
 class RoleSkin
 {
@@ -177,6 +178,10 @@ class RoleSkin
     {
         return this.uisceneperformanceabp()
     }
+    get UiTeamABP()
+    {
+        return this.uiteamabp()
+    }
     get FootStepState()
     {
         return this.footstepstate()
@@ -232,6 +237,22 @@ class RoleSkin
     get FormationOffset()
     {
         return this.formationoffset()
+    }
+    get UiCameraSettingOverrides()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.uicamerasettingoverridesLength(); this.uicamerasettingoverridesKey; this.uicamerasettingoverridesValue, this)
+    }
+    uicamerasettingoverridesKey(t)
+    {
+        return this.uicamerasettingoverrides(t)?.key()
+    }
+    uicamerasettingoverridesValue(t)
+    {
+        return this.uicamerasettingoverrides(t)?.value()
+    }
+    get UiModelEquipTags()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.uimodelequiptagsLength(); this.uimodelequiptags, this)
     }
     __init(t, i)
     {
@@ -489,57 +510,63 @@ class RoleSkin
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    footstepstate(t)
+    uiteamabp(t)
     {
         var i = this.J7.__offset(this.z7, 86);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshoppreviewroletexturepath(t)
+    footstepstate(t)
     {
         var i = this.J7.__offset(this.z7, 88);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshoppreviewroletexturebgpath(t)
+    payshoppreviewroletexturepath(t)
     {
         var i = this.J7.__offset(this.z7, 90);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshoppreviewweapontexturepath(t)
+    payshoppreviewroletexturebgpath(t)
     {
         var i = this.J7.__offset(this.z7, 92);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshoppreviewbuyroletexturepath(t)
+    payshoppreviewweapontexturepath(t)
     {
         var i = this.J7.__offset(this.z7, 94);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshoppreviewbuyrolesuitweapontexturepath(t)
+    payshoppreviewbuyroletexturepath(t)
     {
         var i = this.J7.__offset(this.z7, 96);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    sharetexturepath(t)
+    payshoppreviewbuyrolesuitweapontexturepath(t)
     {
         var i = this.J7.__offset(this.z7, 98);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    spineskeletondata(t)
+    sharetexturepath(t)
     {
         var i = this.J7.__offset(this.z7, 100);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    smallspineatlas(t)
+    spineskeletondata(t)
     {
         var i = this.J7.__offset(this.z7, 102);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    smallspineatlas(t)
+    {
+        var i = this.J7.__offset(this.z7, 104);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -549,28 +576,28 @@ class RoleSkin
     }
     skinbuff(t)
     {
-        var i = this.J7.__offset(this.z7, 104);
+        var i = this.J7.__offset(this.z7, 106);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
     skinbuffLength()
     {
-        var t = this.J7.__offset(this.z7, 104);
+        var t = this.J7.__offset(this.z7, 106);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     skinbuffArray()
     {
-        var t = this.J7.__offset(this.z7, 104);
+        var t = this.J7.__offset(this.z7, 106);
         return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     formationspineskeletondata(t)
     {
-        var i = this.J7.__offset(this.z7, 106);
+        var i = this.J7.__offset(this.z7, 108);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     formationspineatlas(t)
     {
-        var i = this.J7.__offset(this.z7, 108);
+        var i = this.J7.__offset(this.z7, 110);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -580,23 +607,52 @@ class RoleSkin
     }
     spineparam(t)
     {
-        var i = this.J7.__offset(this.z7, 110);
+        var i = this.J7.__offset(this.z7, 112);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     spineparamLength()
     {
-        var t = this.J7.__offset(this.z7, 110);
+        var t = this.J7.__offset(this.z7, 112);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     spineparamArray()
     {
-        var t = this.J7.__offset(this.z7, 110);
+        var t = this.J7.__offset(this.z7, 112);
         return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     formationoffset(t)
     {
-        var i = this.J7.__offset(this.z7, 112);
+        var i = this.J7.__offset(this.z7, 114);
         return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
+    }
+    GetUicamerasettingoverridesAt(t, i)
+    {
+        return this.uicamerasettingoverrides(t)
+    }
+    uicamerasettingoverrides(t, i)
+    {
+        var e = this.J7.__offset(this.z7, 116);
+        return e ? (i || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
+    }
+    uicamerasettingoverridesLength()
+    {
+        var t = this.J7.__offset(this.z7, 116);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetUimodelequiptagsAt(t)
+    {
+        return this.uimodelequiptags(t)
+    }
+    uimodelequiptags(t, i)
+    {
+        var e = this.J7.__offset(this.z7, 118);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    uimodelequiptagsLength()
+    {
+        var t = this.J7.__offset(this.z7, 118);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.RoleSkin = RoleSkin;

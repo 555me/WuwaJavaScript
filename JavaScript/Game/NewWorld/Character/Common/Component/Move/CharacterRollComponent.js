@@ -41,7 +41,7 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
     }
     static get Dependencies()
     {
-        return [193]
+        return [196]
     }
     OnInit(e)
     {
@@ -49,7 +49,7 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
     }
     OnStart()
     {
-        return this.Gce = this.Entity.GetComponent(193), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll; this.Uxa), !0
+        return this.Gce = this.Entity.GetComponent(196), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll; this.Uxa), !0
     }
     OnEnd()
     {

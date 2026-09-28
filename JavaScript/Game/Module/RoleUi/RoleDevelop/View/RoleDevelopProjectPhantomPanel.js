@@ -24,7 +24,7 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
         this.wvd = void 0;
         this.SelectPlanId = 0;
         this.SelectFirstVisionMonsterId = 0;
-        this.zCv = 0;
+        this.gMv = 0;
         this.RVp = void 0;
         this.M7e = () =>
         {
@@ -33,8 +33,8 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
                 RoleId: this.Data.GetId(),
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.eRm,
-                GetSelectedPlanIdCallBack: this.osy,
-                GetSelectedFirstVisionMonsterIdCallBack: this.v6v
+                GetSelectedPlanIdCallBack: this.dDy,
+                GetSelectedFirstVisionMonsterIdCallBack: this.Zty
             }, UiManager_1.UiManager.OpenView("VisionNewRecommendView", e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Data.GetId(), 3, 17))
         };
         this.tad = () =>
@@ -50,8 +50,8 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
             this.bVp(!0);
             ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e && ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 2, t, i)
         };
-        this.osy = e => this.SelectPlanId;
-        this.v6v = e => this.SelectFirstVisionMonsterId
+        this.dDy = e => this.SelectPlanId;
+        this.Zty = e => this.SelectFirstVisionMonsterId
     }
     OnRegisterComponent()
     {
@@ -87,7 +87,7 @@ this.M7e]]
     OnRefreshView(e)
     {
         var t, i;
-        RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Data.GetId()) ? this.RootItem.SetUIActive(!1) : (this.RootItem.SetUIActive(!0); t = this.Data.GetDevelopRoleData(); i = this.Data.GetId(); this.zCv !== i && (this.SelectPlanId = t.GetRecommendPlanId(); this.SelectFirstVisionMonsterId = t.GetRecommendFirstVisionMonsterId(); this.zCv = i); i = this.GetItem(0); this.bVp(e), t.CanDevelopPhantom() ? (i.SetUIActive(!0); this.GetItem(2).SetUIActive(!1); this.had()) : i.SetUIActive(!1))
+        RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Data.GetId()) ? this.RootItem.SetUIActive(!1) : (this.RootItem.SetUIActive(!0); t = this.Data.GetDevelopRoleData(); i = this.Data.GetId(); this.gMv !== i && (this.SelectPlanId = t.GetRecommendPlanId(); this.SelectFirstVisionMonsterId = t.GetRecommendFirstVisionMonsterId(); this.gMv = i); i = this.GetItem(0); this.bVp(e), t.CanDevelopPhantom() ? (i.SetUIActive(!0); this.GetItem(2).SetUIActive(!1); this.had()) : i.SetUIActive(!1))
     }
     bVp(e)
     {

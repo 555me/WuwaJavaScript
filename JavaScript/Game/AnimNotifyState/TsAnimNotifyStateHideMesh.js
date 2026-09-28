@@ -62,7 +62,7 @@ class TsAnimNotifyStateHideMesh extends TsAnimNotifyStateBase_1.default
         if (h = new HideMeshParams(r), n.set(this, h), s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default)
         {
             e = s.GetEntityNoBlueprint()?.GetComponent(49);
-            e = (e ? e.StartForceDisableAnimOptimization(2, !1) : (s.GetEntityNoBlueprint()?.GetComponent(253))?.StartForceDisableAnimOptimization(2, !1); s.GetEntityNoBlueprint()?.GetComponent(241));
+            e = (e ? e.StartForceDisableAnimOptimization(2, !1) : (s.GetEntityNoBlueprint()?.GetComponent(256))?.StartForceDisableAnimOptimization(2, !1); s.GetEntityNoBlueprint()?.GetComponent(244));
             if (e) return h.HideKey = e.SetHideMesh(h.MeshComp, !this.Hide; this.HideChildren; this.HideChildrenActors, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh Begin", ["Animation", t?.GetName()], ["Hide";
 this.Hide], ["HideKey", h.HideKey]), !0
         }
@@ -106,9 +106,9 @@ this.Hide], ["HideKey", h.HideKey]); r.SetVisibility(!this.Hide; this.HideChildr
 this.Hide], ["HideKey", s.HideKey]), e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default)
         {
             t = e.GetEntityNoBlueprint()?.GetComponent(49);
-            if (t ? t.CancelForceDisableAnimOptimization(2) : (e.GetEntityNoBlueprint()?.GetComponent(253))?.CancelForceDisableAnimOptimization(2), s.HideKey)
+            if (t ? t.CancelForceDisableAnimOptimization(2) : (e.GetEntityNoBlueprint()?.GetComponent(256))?.CancelForceDisableAnimOptimization(2), s.HideKey)
             {
-                t = e.GetEntityNoBlueprint()?.GetComponent(241);
+                t = e.GetEntityNoBlueprint()?.GetComponent(244);
                 if (t) return t.SetHideMesh(s.MeshComp; this.Hide; this.HideChildren; this.HideChildrenActors, s.HideKey), !0
             }
         }

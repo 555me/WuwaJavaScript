@@ -29,251 +29,251 @@ class FastUeFloatRange
 exports.FastUeFloatRange = FastUeFloatRange;
 class MathUtils
 {
-    static IsNearlyEqual(t, a; i = this.SmallNumber)
+    static IsNearlyEqual(t, i; a = this.SmallNumber)
     {
-        return Math.abs(t - a) <= i
+        return Math.abs(t - i) <= a
     }
-    static IsNearlyZero(t; a = this.SmallNumber)
+    static IsNearlyZero(t; i = this.SmallNumber)
     {
-        return Math.abs(t) <= a
+        return Math.abs(t) <= i
     }
-    static IsAngleNearEqual(t, a; i = MathCommon_1.MathCommon.KindaSmallNumber)
+    static IsAngleNearEqual(t, i; a = MathCommon_1.MathCommon.KindaSmallNumber)
     {
-        return Math.abs(MathUtils.WrapAngle(t - a)) <= i
+        return Math.abs(MathUtils.WrapAngle(t - i)) <= a
     }
-    static Clamp(t, a, i)
+    static Clamp(t, i, a)
     {
-        return MathCommon_1.MathCommon.Clamp(t, a, i)
+        return MathCommon_1.MathCommon.Clamp(t, i, a)
     }
-    static GetRangePct(t, a, i)
+    static GetRangePct(t, i, a)
     {
-        var r = a - t;
-        return this.IsNearlyZero(r) ? a <= i ? 1 : 0 : (i - t) / r
+        var r = i - t;
+        return this.IsNearlyZero(r) ? i <= a ? 1 : 0 : (a - t) / r
     }
-    static RangeClamp(t, a, i, r, e)
+    static RangeClamp(t, i, a, r, s)
     {
-        a = this.Clamp(this.GetRangePct(a, i, t), 0, 1);
-        return this.Lerp(r, e, a)
+        i = this.Clamp(this.GetRangePct(i, a, t), 0, 1);
+        return this.Lerp(r, s, i)
     }
-    static Lerp(t, a, i)
+    static Lerp(t, i, a)
     {
-        return t * (1 - i) + a * i
+        return t * (1 - a) + i * a
     }
-    static InverseLerp(t, a, i)
+    static InverseLerp(t, i, a)
     {
-        return Math.max(0, Math.min(1, (t - a) / (i - a)))
+        return Math.max(0, Math.min(1, (t - i) / (a - i)))
     }
-    static LerpCubic(t, a, i, r, e)
+    static LerpCubic(t, i, a, r, s)
     {
-        var s = e * e;
-        h = s * e;
-        return (2 * h - 3 * s + 1) * t + (h - 2 * s + e) * a + (h - s) * r + (-2 * h + 3 * s) * i
+        var e = s * s;
+        h = e * s;
+        return (2 * h - 3 * e + 1) * t + (h - 2 * e + s) * i + (h - e) * r + (-2 * h + 3 * e) * a
     }
-    static LerpSin(t, a, i)
+    static LerpSin(t, i, a)
     {
-        i = Math.sin(i * Math.PI / 2);
-        return t * (1 - i) + a * i
+        a = Math.sin(a * Math.PI / 2);
+        return t * (1 - a) + i * a
     }
-    static LerpVectorOld(t, a, i; r = void 0)
+    static LerpVectorOld(t, i, a; r = void 0)
     {
-        i = this.Clamp(i, 0, 1);
-        return r ? (r.X = this.Lerp(t.X, a.X, i); r.Y = this.Lerp(t.Y, a.Y, i); r.Z = this.Lerp(t.Z, a.Z, i), r) : new UE.Vector(this.Lerp(t.X, a.X, i); this.Lerp(t.Y, a.Y, i); this.Lerp(t.Z, a.Z, i))
+        a = this.Clamp(a, 0, 1);
+        return r ? (r.X = this.Lerp(t.X, i.X, a); r.Y = this.Lerp(t.Y, i.Y, a); r.Z = this.Lerp(t.Z, i.Z, a), r) : new UE.Vector(this.Lerp(t.X, i.X, a); this.Lerp(t.Y, i.Y, a); this.Lerp(t.Z, i.Z, a))
     }
-    static LerpVector(t, a, i; r = void 0)
+    static LerpVector(t, i, a; r = void 0)
     {
-        i = this.Clamp(i, 0, 1);
-        return r ? (r.X = this.Lerp(t.X, a.X, i); r.Y = this.Lerp(t.Y, a.Y, i); r.Z = this.Lerp(t.Z, a.Z, i), r) : new UE.VectorDouble(this.Lerp(t.X, a.X, i); this.Lerp(t.Y, a.Y, i); this.Lerp(t.Z, a.Z, i))
+        a = this.Clamp(a, 0, 1);
+        return r ? (r.X = this.Lerp(t.X, i.X, a); r.Y = this.Lerp(t.Y, i.Y, a); r.Z = this.Lerp(t.Z, i.Z, a), r) : new UE.VectorDouble(this.Lerp(t.X, i.X, a); this.Lerp(t.Y, i.Y, a); this.Lerp(t.Z, i.Z, a))
     }
-    static LerpDirect2dByMaxAngle(t, a, i, r, e, s)
+    static LerpDirect2dByMaxAngle(t, i, a, r, s, e)
     {
         var h = MathUtils.GetAngleByVector2D(t);
-        n = MathUtils.GetAngleByVector2D(a);
+        n = MathUtils.GetAngleByVector2D(i);
         t = Math.asin(t.Z) * MathUtils.RadToDeg;
-        a = Math.asin(a.Z) * MathUtils.RadToDeg * i;
+        i = Math.asin(i.Z) * MathUtils.RadToDeg * a;
         let o = n - h;
         for (; 180 < o;) o -= 360;
         for (; 180 < -o;) o += 360;
-        e && (o = 0 < o ? o - 360 : o + 360);
-        let M = a - t;
-        i = Math.sqrt(o * o + M * M), r < i && (o *= r / i, M *= r / i);
+        s && (o = 0 < o ? o - 360 : o + 360);
+        let M = i - t;
+        a = Math.sqrt(o * o + M * M), r < a && (o *= r / a, M *= r / a);
         n = h + o;
-        e = (t + M) * MathUtils.DegToRad;
-        s.Z = Math.sin(e);
-        a = Math.cos(e);
-        s.X = Math.cos(n * MathUtils.DegToRad) * a;
-        s.Y = Math.sin(n * MathUtils.DegToRad) * a
+        s = (t + M) * MathUtils.DegToRad;
+        e.Z = Math.sin(s);
+        i = Math.cos(s);
+        e.X = Math.cos(n * MathUtils.DegToRad) * i;
+        e.Y = Math.sin(n * MathUtils.DegToRad) * i
     }
-    static InterpTo(t, a, i, r)
+    static InterpTo(t, i, a, r)
     {
-        var e = a - t;
-        return Math.abs(e) < MathCommon_1.MathCommon.KindaSmallNumber ? a : t + e * this.Clamp(i * r, 0, 1)
+        var s = i - t;
+        return Math.abs(s) < MathCommon_1.MathCommon.KindaSmallNumber ? i : t + s * this.Clamp(a * r, 0, 1)
     }
-    static InterpConstantTo(t, a, i, r)
+    static InterpConstantTo(t, i, a, r)
     {
-        var e = a - t;
-        return Math.abs(e) < MathCommon_1.MathCommon.KindaSmallNumber ? a : t + this.Clamp(e, -(a = i * r), a)
+        var s = i - t;
+        return Math.abs(s) < MathCommon_1.MathCommon.KindaSmallNumber ? i : t + this.Clamp(s, -(i = a * r), i)
     }
-    static VectorInterpTo(t, a, i, r, e)
+    static VectorInterpTo(t, i, a, r, s)
     {
-        a.Subtraction(t; this.cz);
-        this.cz.MultiplyEqual(this.Clamp(i * r, 0, 1));
-        this.cz.Addition(t, e)
+        i.Subtraction(t; this.cz);
+        this.cz.MultiplyEqual(this.Clamp(a * r, 0, 1));
+        this.cz.Addition(t, s)
     }
-    static RotatorInterpTo(t, a, i, r, e)
+    static RotatorInterpTo(t, i, a, r, s)
     {
-        r <= 0 ? e.DeepCopy(a) : (r *= i; e.Pitch = a.Pitch - t.Pitch; e.Yaw = a.Yaw - t.Yaw; e.Roll = a.Roll - t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(e); e.Pitch = 1 <= r ? e.Pitch : e.Pitch * r; e.Yaw = 1 <= r ? e.Yaw : e.Yaw * r; e.Roll = 1 <= r ? e.Roll : e.Roll * r, e.Pitch += t.Pitch, e.Yaw += t.Yaw, e.Roll += t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(e))
+        r <= 0 ? s.DeepCopy(i) : (r *= a; s.Pitch = i.Pitch - t.Pitch; s.Yaw = i.Yaw - t.Yaw; s.Roll = i.Roll - t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(s); s.Pitch = 1 <= r ? s.Pitch : s.Pitch * r; s.Yaw = 1 <= r ? s.Yaw : s.Yaw * r; s.Roll = 1 <= r ? s.Roll : s.Roll * r, s.Pitch += t.Pitch, s.Yaw += t.Yaw, s.Roll += t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(s))
     }
-    static RotatorAxisInterpTo(t, a, i, r)
+    static RotatorAxisInterpTo(t, i, a, r)
     {
-        return r <= 0 ? a : (r = r * i; i = MathCommon_1.MathCommon.WrapAngle(a - t); i = 1 <= r ? i : i * r, i += t, MathCommon_1.MathCommon.WrapAngle(i))
+        return r <= 0 ? i : (r = r * a; a = MathCommon_1.MathCommon.WrapAngle(i - t); a = 1 <= r ? a : a * r, a += t, MathCommon_1.MathCommon.WrapAngle(a))
     }
-    static RotatorInterpConstantTo(t, a, i, r, e)
+    static RotatorInterpConstantTo(t, i, a, r, s)
     {
-        i <= 0 || r <= 0 ? e.DeepCopy(t) : (r *= i; e.Pitch = a.Pitch - t.Pitch; e.Yaw = a.Yaw - t.Yaw; e.Roll = a.Roll - t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(e); e.Pitch = this.Clamp(e.Pitch, -r, r); e.Yaw = this.Clamp(e.Yaw, -r, r); e.Roll = this.Clamp(e.Roll, -r, r), e.Pitch += t.Pitch, e.Yaw += t.Yaw, e.Roll += t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(e))
+        a <= 0 || r <= 0 ? s.DeepCopy(t) : (r *= a; s.Pitch = i.Pitch - t.Pitch; s.Yaw = i.Yaw - t.Yaw; s.Roll = i.Roll - t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(s); s.Pitch = this.Clamp(s.Pitch, -r, r); s.Yaw = this.Clamp(s.Yaw, -r, r); s.Roll = this.Clamp(s.Roll, -r, r), s.Pitch += t.Pitch, s.Yaw += t.Yaw, s.Roll += t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(s))
     }
-    static RotatorInterpConstantToAvoid(t, a, i, r, e, s)
+    static RotatorInterpConstantToAvoid(t, i, a, r, s, e)
     {
-        r <= 0 || e <= 0 ? s.DeepCopy(t) : (e *= r; s.Pitch = a.Pitch - t.Pitch; s.Yaw = a.Yaw - t.Yaw; s.Roll = a.Roll - t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(s); s.Pitch = this.Clamp(s.Pitch, -e, e); s.Yaw = this.Clamp(s.Yaw, -e, e); s.Roll = this.Clamp(s.Roll, -e, e), s.Pitch += t.Pitch, s.Yaw += t.Yaw, s.Roll += t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(s))
+        r <= 0 || s <= 0 ? e.DeepCopy(t) : (s *= r; e.Pitch = i.Pitch - t.Pitch; e.Yaw = i.Yaw - t.Yaw; e.Roll = i.Roll - t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(e); e.Pitch = this.Clamp(e.Pitch, -s, s); e.Yaw = this.Clamp(e.Yaw, -s, s); e.Roll = this.Clamp(e.Roll, -s, s), e.Pitch += t.Pitch, e.Yaw += t.Yaw, e.Roll += t.Roll, MathCommon_1.MathCommon.VectorNormalizeRotator(e))
     }
-    static GetRandomFloatNumber(t, a)
+    static GetRandomFloatNumber(t, i)
     {
-        return t + (a - t) * Math.random()
+        return t + (i - t) * Math.random()
     }
-    static GetRandomVector(t, a)
+    static GetRandomVector(t, i)
     {
-        var i = new UE.Vector;
-        return i.X = MathUtils.GetRandomFloatNumber(t, a);
-        i.Y = MathUtils.GetRandomFloatNumber(t, a);
-        i.Z = MathUtils.GetRandomFloatNumber(t, a), i
+        var a = new UE.Vector;
+        return a.X = MathUtils.GetRandomFloatNumber(t, i);
+        a.Y = MathUtils.GetRandomFloatNumber(t, i);
+        a.Z = MathUtils.GetRandomFloatNumber(t, i), a
     }
-    static GetRandomVector2d(t, a)
+    static GetRandomVector2d(t, i)
     {
-        var i = new UE.Vector2D;
-        return i.X = MathUtils.GetRandomFloatNumber(t, a);
-        i.Y = MathUtils.GetRandomFloatNumber(t, a), i
+        var a = new UE.Vector2D;
+        return a.X = MathUtils.GetRandomFloatNumber(t, i);
+        a.Y = MathUtils.GetRandomFloatNumber(t, i), a
     }
     static GetAngleByVector2D(t)
     {
-        let a = 0;
-        return (a = (t instanceof UE.Vector ? (this.cz.FromUeVector(t); this.cz) : t).HeadingAngle()) * this.RadToDeg
+        let i = 0;
+        return (i = (t instanceof UE.Vector ? (this.cz.FromUeVector(t); this.cz) : t).HeadingAngle()) * this.RadToDeg
     }
     static GetUeVector2dByAngle(t)
     {
         t *= this.DegToRad;
         return new UE.Vector(Math.cos(t), Math.sin(t), 0)
     }
-    static GetVector2dByAngle(t, a)
+    static GetVector2dByAngle(t, i)
     {
         t *= this.DegToRad;
-        a.X = Math.cos(t);
-        a.Y = Math.sin(t)
+        i.X = Math.cos(t);
+        i.Y = Math.sin(t)
     }
-    static InRange(t, a)
+    static InRange(t, i)
     {
-        return t >= a.Min && t <= a.Max
+        return t >= i.Min && t <= i.Max
     }
-    static InRangeArray(t, a)
+    static InRangeArray(t, i)
     {
-        return t >= a[0] && t <= a[1]
+        return t >= i[0] && t <= i[1]
     }
-    static InRangeAngle(t, a)
+    static InRangeAngle(t, i)
     {
-        let i = t;
-        for (; i + 360 <= a.Max;) i += 360;
-        for (; i - 360 >= a.Min;) i -= 360;
-        return this.InRange(i, a)
+        let a = t;
+        for (; a + 360 <= i.Max;) a += 360;
+        for (; a - 360 >= i.Min;) a -= 360;
+        return this.InRange(a, i)
     }
-    static InRangeAngleArray(t, a)
+    static InRangeAngleArray(t, i)
     {
-        let i = t;
-        for (; i + 360 <= a[1];) i += 360;
-        for (; i - 360 >= a[0];) i -= 360;
-        return this.InRangeArray(i, a)
+        let a = t;
+        for (; a + 360 <= i[1];) a += 360;
+        for (; a - 360 >= i[0];) a -= 360;
+        return this.InRangeArray(a, i)
     }
-    static InUeRange(t, a)
+    static InUeRange(t, i)
     {
-        return (0 === a.LowerBound.Type ? t > a.LowerBound.Value : t >= a.LowerBound.Value) && (0 === a.UpperBound.Type ? t < a.UpperBound.Value : t <= a.UpperBound.Value)
+        return (0 === i.LowerBound.Type ? t > i.LowerBound.Value : t >= i.LowerBound.Value) && (0 === i.UpperBound.Type ? t < i.UpperBound.Value : t <= i.UpperBound.Value)
     }
-    static InFastUeRange(t, a)
+    static InFastUeRange(t, i)
     {
-        return (0 === a.LowerBoundType ? t > a.LowerBoundValue : t >= a.LowerBoundValue) && (0 === a.UpperBoundType ? t < a.UpperBoundValue : t <= a.UpperBoundValue)
+        return (0 === i.LowerBoundType ? t > i.LowerBoundValue : t >= i.LowerBoundValue) && (0 === i.UpperBoundType ? t < i.UpperBoundValue : t <= i.UpperBoundValue)
     }
-    static InUeRangeAngle(t, a)
+    static InUeRangeAngle(t, i)
     {
-        let i = t;
-        for (; i + 360 <= a.UpperBound.Value;) i += 360;
-        for (; i - 360 >= a.LowerBound.Value;) i -= 360;
-        return this.InUeRange(i, a)
+        let a = t;
+        for (; a + 360 <= i.UpperBound.Value;) a += 360;
+        for (; a - 360 >= i.LowerBound.Value;) a -= 360;
+        return this.InUeRange(a, i)
     }
-    static InFastUeRangeAngle(t, a)
+    static InFastUeRangeAngle(t, i)
     {
-        let i = t;
-        for (; i + 360 <= a.UpperBoundValue;) i += 360;
-        for (; i - 360 >= a.LowerBoundValue;) i -= 360;
-        return this.InFastUeRange(i, a)
+        let a = t;
+        for (; a + 360 <= i.UpperBoundValue;) a += 360;
+        for (; a - 360 >= i.LowerBoundValue;) a -= 360;
+        return this.InFastUeRange(a, i)
     }
-    static LocationInRangeArray(t, a, i, r, e, s, h)
+    static LocationInRangeArray(t, i, a, r, s, e, h)
     {
-        this.InverseTransformPositionNoScale(t, a, i; this.cz);
+        this.InverseTransformPositionNoScale(t, i, a; this.cz);
         t = this.cz.Z;
-        return !!this.InRangeArray(t, h) && (a = this.cz.Size2D() - r, !!this.InRangeArray(a, e)) && (i = MathUtils.GetAngleByVector2D(this.cz); this.InRangeAngleArray(i, s))
+        return !!this.InRangeArray(t, h) && (i = this.cz.Size2D() - r, !!this.InRangeArray(i, s)) && (a = MathUtils.GetAngleByVector2D(this.cz); this.InRangeAngleArray(a, e))
     }
-    static LocationInUeRange(t, a, i, r, e, s, h)
+    static LocationInUeRange(t, i, a, r, s, e, h)
     {
-        this.InverseTransformPositionNoScale(t, a, i; this.cz);
+        this.InverseTransformPositionNoScale(t, i, a; this.cz);
         t = this.cz.Z;
-        return !!this.InUeRange(t, h) && (a = this.cz.Size2D() - r, !!this.InUeRange(a, e)) && (i = MathUtils.GetAngleByVector2D(this.cz); this.InUeRangeAngle(i, s))
+        return !!this.InUeRange(t, h) && (i = this.cz.Size2D() - r, !!this.InUeRange(i, s)) && (a = MathUtils.GetAngleByVector2D(this.cz); this.InUeRangeAngle(a, e))
     }
-    static LocationInFastUeRange(t, a, i, r, e, s, h)
+    static LocationInFastUeRange(t, i, a, r, s, e, h)
     {
-        this.InverseTransformPositionNoScale(t, a, i; this.cz);
+        this.InverseTransformPositionNoScale(t, i, a; this.cz);
         t = this.cz.Z;
-        return !!this.InFastUeRange(t, h) && (a = Math.max(MathUtils.SmallNumber; this.cz.Size2D() - r), !!this.InFastUeRange(a, e)) && (i = MathUtils.GetAngleByVector2D(this.cz); this.InFastUeRangeAngle(i, s))
+        return !!this.InFastUeRange(t, h) && (i = Math.max(MathUtils.SmallNumber; this.cz.Size2D() - r), !!this.InFastUeRange(i, s)) && (a = MathUtils.GetAngleByVector2D(this.cz); this.InFastUeRangeAngle(a, e))
     }
-    static GetFloatPointFloor(t; a = 0)
+    static GetFloatPointFloor(t; i = 0)
     {
-        a = Math.pow(10, a), t *= a;
+        i = Math.pow(10, i), t *= i;
         t = Math.floor(t);
-        return t /= a
+        return t /= i
     }
-    static GetFloatPointCeil(t; a = 0)
+    static GetFloatPointCeil(t; i = 0)
     {
-        a = Math.pow(10, a), t *= a;
+        i = Math.pow(10, i), t *= i;
         t = Math.ceil(t);
-        return t /= a
+        return t /= i
     }
-    static GetRoundToNDecimalPlaces(t, a)
+    static GetRoundToNDecimalPlaces(t, i)
     {
-        a = Math.pow(10, a);
-        return Math.round(t * a) / a
+        i = Math.pow(10, i);
+        return Math.round(t * i) / i
     }
-    static RoundVector(t, a)
+    static RoundVector(t, i)
     {
-        return Vector_1.Vector.Create(MathUtils.GetRoundToNDecimalPlaces(t.X, a); MathUtils.GetRoundToNDecimalPlaces(t.Y, a); MathUtils.GetRoundToNDecimalPlaces(t.Z, a))
+        return Vector_1.Vector.Create(MathUtils.GetRoundToNDecimalPlaces(t.X, i); MathUtils.GetRoundToNDecimalPlaces(t.Y, i); MathUtils.GetRoundToNDecimalPlaces(t.Z, i))
     }
-    static GetFloatPointFloorString(t; a = 0)
+    static GetFloatPointFloorString(t; i = 0)
     {
-        return MathUtils.GetFloatPointFloor(t, a).toFixed(a)
+        return MathUtils.GetFloatPointFloor(t, i).toFixed(i)
     }
-    static SafeDivide(t, a)
+    static SafeDivide(t, i)
     {
-        return 0 !== a ? t / a : 0
+        return 0 !== i ? t / i : 0
     }
     static LongToBigInt(t)
     {
         if ("number" == typeof t)
         {
-            const i = BigInt(t);
-            return i
+            const a = BigInt(t);
+            return a
         }
-        var a = BigInt(t.low >>> 0);
-        const i = BigInt(t.high) << exports.intBit | a;
-        return i
+        var i = BigInt(t.low >>> 0);
+        const a = BigInt(t.high) << exports.intBit | i;
+        return a
     }
     static LongToNumber(t)
     {
-        var a;
-        return "number" == typeof t ? t : (a = BigInt(t.low >>> 0); t = BigInt(t.high) << exports.intBit | a, Number(t))
+        var i;
+        return "number" == typeof t ? t : (i = BigInt(t.low >>> 0); t = BigInt(t.high) << exports.intBit | i, Number(t))
     }
     static NumberToLong(t)
     {
@@ -289,18 +289,18 @@ class MathUtils
         var t = t.trim();
         if (t) return t = Number(t), Number.isFinite(t) ? t : void 0
     }
-    static GetRandomRange(t, a)
+    static GetRandomRange(t, i)
     {
-        a -= t;
-        return t + Math.random() * a
+        i -= t;
+        return t + Math.random() * i
     }
     static GetRandomItem(t)
     {
         if (0 !== t.length) return t[Math.floor(Math.random() * t.length)]
     }
-    static BlendEaseIn(t, a, i, r)
+    static BlendEaseIn(t, i, a, r)
     {
-        return t + (a - t) * this.Lerp(0, 1, Math.pow(i, r))
+        return t + (i - t) * this.Lerp(0, 1, Math.pow(a, r))
     }
     static StandardizingPitch(t)
     {
@@ -310,88 +310,88 @@ class MathUtils
     {
         return MathCommon_1.MathCommon.WrapAngle(t)
     }
-    static GetAngleByVectorDot(t, a)
+    static GetAngleByVectorDot(t, i)
     {
-        var i = Math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z);
-        r = Math.sqrt(a.X * a.X + a.Y * a.Y + a.Z * a.Z);
-        t = this.DotProduct(t, a) / (i * r);
+        var a = Math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z);
+        r = Math.sqrt(i.X * i.X + i.Y * i.Y + i.Z * i.Z);
+        t = this.DotProduct(t, i) / (a * r);
         return Math.acos(MathCommon_1.MathCommon.Clamp(t, -1, 1)) * this.RadToDeg
     }
-    static SignedAngleDeg(t, a; i = !1)
+    static SignedAngleDeg(t, i; a = !1)
     {
-        var r = t.X * a.Y - t.Y * a.X;
-        t = t.X * a.X + t.Y * a.Y;
-        let e = Math.atan2(r, t) * this.RadToDeg;
-        return e = i ? -e : e
+        var r = t.X * i.Y - t.Y * i.X;
+        t = t.X * i.X + t.Y * i.Y;
+        let s = Math.atan2(r, t) * this.RadToDeg;
+        return s = a ? -s : s
     }
-    static SignedAngleOnPlaneDeg(t, a, i)
+    static SignedAngleOnPlaneDeg(t, i, a)
     {
-        var r, e, s, h, n, o;
-        M = Math.hypot(i.X, i.Y, i.Z);
-        return M < MathCommon_1.MathCommon.KindaSmallNumber ? 0 : (r = i.X / M; e = i.Y / M; i = i.Z / M; M = t.X * r + t.Y * e + t.Z * i; s = a.X * r + a.Y * e + a.Z * i; h = t.X - M * r; n = t.Y - M * e; t = t.Z - M * i; M = a.X - s * r; o = a.Y - s * e; a = a.Z - s * i, Math.atan2(r * (n * a - t * o) + e * (t * M - h * a) + i * (h * o - n * M), h * M + n * o + t * a) * this.RadToDeg)
+        var r, s, e, h, n, o;
+        M = Math.hypot(a.X, a.Y, a.Z);
+        return M < MathCommon_1.MathCommon.KindaSmallNumber ? 0 : (r = a.X / M; s = a.Y / M; a = a.Z / M; M = t.X * r + t.Y * s + t.Z * a; e = i.X * r + i.Y * s + i.Z * a; h = t.X - M * r; n = t.Y - M * s; t = t.Z - M * a; M = i.X - e * r; o = i.Y - e * s; i = i.Z - e * a, Math.atan2(r * (n * i - t * o) + s * (t * M - h * i) + a * (h * o - n * M), h * M + n * o + t * i) * this.RadToDeg)
     }
-    static DotProduct(t, a)
+    static DotProduct(t, i)
     {
-        return t.X * a.X + t.Y * a.Y + t.Z * a.Z
+        return t.X * i.X + t.Y * i.Y + t.Z * i.Z
     }
-    static ComposeRotator(t, a, i)
+    static ComposeRotator(t, i, a)
     {
         t = t.Quaternion();
-        a = a.Quaternion();
-        i instanceof Quat_1.Quat ? a.Multiply(t, i) : i instanceof Rotator_1.Rotator && (a.Multiply(t; this.az); this.az.Rotator(i))
+        i = i.Quaternion();
+        a instanceof Quat_1.Quat ? i.Multiply(t, a) : a instanceof Rotator_1.Rotator && (i.Multiply(t; this.az); this.az.Rotator(a))
     }
-    static VectorToRotator(t, a)
+    static VectorToRotator(t, i)
     {
-        return a.Yaw = Math.atan2(t.Y, t.X) * this.RadToDeg;
-        a.Pitch = Math.atan2(t.Z, Math.sqrt(t.X * t.X + t.Y * t.Y)) * this.RadToDeg;
-        a.Roll = 0, a
+        return i.Yaw = Math.atan2(t.Y, t.X) * this.RadToDeg;
+        i.Pitch = Math.atan2(t.Z, Math.sqrt(t.X * t.X + t.Y * t.Y)) * this.RadToDeg;
+        i.Roll = 0, i
     }
-    static RotatorToVector(t, a)
+    static RotatorToVector(t, i)
     {
-        var i = MathCommon_1.MathCommon.WrapAngle(t.Pitch);
+        var a = MathCommon_1.MathCommon.WrapAngle(t.Pitch);
         t = MathCommon_1.MathCommon.WrapAngle(t.Yaw);
-        i = MathCommon_1.MathCommon.DegreeToRadian(i);
+        a = MathCommon_1.MathCommon.DegreeToRadian(a);
         t = MathCommon_1.MathCommon.DegreeToRadian(t);
-        r = Math.cos(i);
-        i = Math.sin(i);
-        e = Math.cos(t);
+        r = Math.cos(a);
+        a = Math.sin(a);
+        s = Math.cos(t);
         t = Math.sin(t);
-        return a.X = r * e;
-        a.Y = r * t;
-        a.Z = i, a
+        return i.X = r * s;
+        i.Y = r * t;
+        i.Z = a, i
     }
-    static Bisection(t, a, i, r)
+    static Bisection(t, i, a, r)
     {
-        let e = a;
-        s = i;
-        for (; s - e > r;)
+        let s = i;
+        e = a;
+        for (; e - s > r;)
         {
-            var h = (e + s) / 2;
-            t(h) ? s = h : e = h + r
+            var h = (s + e) / 2;
+            t(h) ? e = h : s = h + r
         }
-        return e
+        return s
     }
     static Square(t)
     {
         return t * t
     }
-    static TransformPosition(t, a, i, r, e)
+    static TransformPosition(t, i, a, r, s)
     {
-        i.Multiply(r, e), a.Quaternion().RotateVector(e, e), t.Addition(e, e)
+        a.Multiply(r, s), i.Quaternion().RotateVector(s, s), t.Addition(s, s)
     }
-    static TransformPositionNoScale(t, a, i, r)
+    static TransformPositionNoScale(t, i, a, r)
     {
-        a.Quaternion().RotateVector(i, r), t.Addition(r, r)
+        i.Quaternion().RotateVector(a, r), t.Addition(r, r)
     }
-    static InverseTransformPosition(t, a, i, r, e)
+    static InverseTransformPosition(t, i, a, r, s)
     {
-        r.Subtraction(t, e), a.Quaternion(this.az);
+        r.Subtraction(t, s), i.Quaternion(this.az);
         this.az.Inverse(this.az);
-        this.az.RotateVector(e, e), i.Multiply(e, e)
+        this.az.RotateVector(s, s), a.Multiply(s, s)
     }
-    static InverseTransformPositionNoScale(t, a, i, r)
+    static InverseTransformPositionNoScale(t, i, a, r)
     {
-        i.Subtraction(t, r), a.Quaternion(this.az);
+        a.Subtraction(t, r), i.Quaternion(this.az);
         this.az.Inverse(this.az);
         this.az.RotateVector(r, r)
     }
@@ -405,47 +405,47 @@ class MathUtils
         return this.gz || (this.gz = new Array(3));
         this.gz
     }
-    static LookRotation(a, i, r, e)
+    static LookRotation(i, a, r, s)
     {
-        let s = a.X + i.Y + r.Z;
-        if (0 < s)
+        let e = i.X + a.Y + r.Z;
+        if (0 < e)
         {
-            s += 1;
-            var h = .5 / Math.sqrt(s);
-            n = h * s;
-            o = (i.Z - r.Y) * h;
-            M = (r.X - a.Z) * h;
-            h = (a.Y - i.X) * h;
-            e.Set(o, M, h, n)
+            e += 1;
+            var h = .5 / Math.sqrt(e);
+            n = h * e;
+            o = (a.Z - r.Y) * h;
+            M = (r.X - i.Z) * h;
+            h = (i.Y - a.X) * h;
+            s.Set(o, M, h, n)
         }
         else
         {
             o = this.mz();
-            M = (o[0][0] = a.X, o[0][1] = i.X, o[0][2] = r.X, o[1][0] = a.Y, o[1][1] = i.Y, o[1][2] = r.Y, o[2][0] = a.Z, o[2][1] = i.Z, o[2][2] = r.Z; this.Cz());
+            M = (o[0][0] = i.X, o[0][1] = a.X, o[0][2] = r.X, o[1][0] = i.Y, o[1][1] = a.Y, o[1][2] = r.Y, o[2][0] = i.Z, o[2][1] = a.Z, o[2][2] = r.Z; this.Cz());
             let t = 0;
-            i.Y > a.Y && (t = 1);
+            a.Y > i.Y && (t = 1);
             h = ((t = r.Z > o[t][t] ? 2 : t) + 1) % 3;
             n = (1 + h) % 3;
-            i = (s = o[t][t] - o[h][h] - o[n][n] + 1, .5 / Math.sqrt(s));
-            a = (M[t] = i * s, (o[n][h] - o[h][n]) * i);
-            M[h] = (o[h][t] + o[t][h]) * i, M[n] = (o[n][t] + o[t][n]) * i;
-            e.Set(M[0], M[1], M[2], a)
+            a = (e = o[t][t] - o[h][h] - o[n][n] + 1, .5 / Math.sqrt(e));
+            i = (M[t] = a * e, (o[n][h] - o[h][n]) * a);
+            M[h] = (o[h][t] + o[t][h]) * a, M[n] = (o[n][t] + o[t][n]) * a;
+            s.Set(M[0], M[1], M[2], i)
         }
-        e.Normalize()
+        s.Normalize()
     }
-    static LookRotationUpFirst(t, a, i)
+    static LookRotationUpFirst(t, i, a)
     {
         var r = this.cz;
-        a = (r.FromUeVector(a), r.Normalize(); this.fz);
-        t = (r.CrossProduct(t, a), a.Normalize(); this.pz);
-        a.CrossProduct(r, t), i instanceof Quat_1.Quat ? this.LookRotation(t, a, r, i) : i instanceof Rotator_1.Rotator && (this.LookRotation(t, a, r; this.az); this.az.Rotator(i))
+        i = (r.FromUeVector(i), r.Normalize(); this.fz);
+        t = (r.CrossProduct(t, i), i.Normalize(); this.pz);
+        i.CrossProduct(r, t), a instanceof Quat_1.Quat ? this.LookRotation(t, i, r, a) : a instanceof Rotator_1.Rotator && (this.LookRotation(t, i, r; this.az); this.az.Rotator(a))
     }
-    static LookRotationForwardFirst(t, a, i)
+    static LookRotationForwardFirst(t, i, a)
     {
         var r = this.cz;
         t = (r.FromUeVector(t), r.Normalize(); this.fz);
-        a = (a.CrossProduct(r, t), t.Normalize(); this.pz);
-        r.CrossProduct(t, a), i instanceof Quat_1.Quat ? this.LookRotation(r, t, a, i) : i instanceof Rotator_1.Rotator && (this.LookRotation(r, t, a; this.az); this.az.Rotator(i))
+        i = (i.CrossProduct(r, t), t.Normalize(); this.pz);
+        r.CrossProduct(t, i), a instanceof Quat_1.Quat ? this.LookRotation(r, t, i, a) : a instanceof Rotator_1.Rotator && (this.LookRotation(r, t, i; this.az); this.az.Rotator(a))
     }
     static GetCubicValue(t)
     {
@@ -453,165 +453,177 @@ class MathUtils
     }
     static DecimalToBinary(t)
     {
-        let a = t;
-        i = "";
-        if (a < 0) i = "-";
-        a = 0 - a;
+        let i = t;
+        a = "";
+        if (i < 0) a = "-";
+        i = 0 - i;
         else
         {
-            if (0 === a) return "0";
-            i = "+"
+            if (0 === i) return "0";
+            a = "+"
         }
-        for (var r = new Stack_1.Stack; 0 < a;) r.Push(Math.floor(a % 2));
-        a = Math.floor(a / 2);
-        var e = r.Size;
-        for (let t = 0; t < e; t++) i += r.Pop().toString();
-        return i
+        for (var r = new Stack_1.Stack; 0 < i;) r.Push(Math.floor(i % 2));
+        i = Math.floor(i / 2);
+        var s = r.Size;
+        for (let t = 0; t < s; t++) a += r.Pop().toString();
+        return a
     }
-    static GetObliqueTriangleAngle(t, a, i)
+    static GetObliqueTriangleAngle(t, i, a)
     {
-        return Math.acos((t * t + a * a - i * i) / (2 * t * a))
+        return Math.acos((t * t + i * i - a * a) / (2 * t * i))
     }
-    static GetTriangleCircumradius(t, a, i)
+    static GetTriangleCircumradius(t, i, a)
     {
-        var r = (t + a + i) / 2;
-        return t * a * i / (this.CircumradiusRatio * Math.sqrt(r * (r - t) * (r - a) * (r - i)))
+        var r = (t + i + a) / 2;
+        return t * i * a / (this.CircumradiusRatio * Math.sqrt(r * (r - t) * (r - i) * (r - a)))
     }
-    static VerticalFovToHorizontally(t, a)
-    {
-        t = Math.tan(t / 2 * MathUtils.DegToRad);
-        return 2 * Math.atan(t * a) * MathUtils.RadToDeg
-    }
-    static HorizontalFovToVertically(t, a)
+    static VerticalFovToHorizontally(t, i)
     {
         t = Math.tan(t / 2 * MathUtils.DegToRad);
-        return 2 * Math.atan(t / a) * MathUtils.RadToDeg
+        return 2 * Math.atan(t * i) * MathUtils.RadToDeg
+    }
+    static HorizontalFovToVertically(t, i)
+    {
+        t = Math.tan(t / 2 * MathUtils.DegToRad);
+        return 2 * Math.atan(t / i) * MathUtils.RadToDeg
     }
     static IsValidNumber(t)
     {
         return null != t && !isNaN(t) && !!isFinite(t)
     }
-    static IsValidNumbers(t, a, i; r = 1e8)
+    static IsValidNumbers(t, i, a; r = 1e8)
     {
-        return void 0 !== t && void 0 !== a && void 0 !== i && null !== t && null !== a && null !== i && !(isNaN(t) || isNaN(a) || isNaN(i) || !(isFinite(t) && isFinite(a) && isFinite(i)) || Math.abs(t) >= r && Math.abs(t) !== Number.MAX_SAFE_INTEGER || Math.abs(a) >= r && Math.abs(a) !== Number.MAX_SAFE_INTEGER || Math.abs(i) >= r && Math.abs(i) !== Number.MAX_SAFE_INTEGER)
+        return void 0 !== t && void 0 !== i && void 0 !== a && null !== t && null !== i && null !== a && !(isNaN(t) || isNaN(i) || isNaN(a) || !(isFinite(t) && isFinite(i) && isFinite(a)) || Math.abs(t) >= r && Math.abs(t) !== Number.MAX_SAFE_INTEGER || Math.abs(i) >= r && Math.abs(i) !== Number.MAX_SAFE_INTEGER || Math.abs(a) >= r && Math.abs(a) !== Number.MAX_SAFE_INTEGER)
     }
-    static IsValidVector(t; a = 1e8)
+    static IsValidVector(t; i = 1e8)
     {
-        var i, r;
-        return !!t && (i = t.X; r = t.Y; t = t.Z, void 0 !== i) && void 0 !== r && void 0 !== t && null !== i && null !== r && null !== t && !(isNaN(i) || isNaN(r) || isNaN(t) || !(isFinite(i) && isFinite(r) && isFinite(t)) || Math.abs(i) >= a && Math.abs(i) !== Number.MAX_SAFE_INTEGER || Math.abs(r) >= a && Math.abs(r) !== Number.MAX_SAFE_INTEGER || Math.abs(t) >= a && Math.abs(t) !== Number.MAX_SAFE_INTEGER)
+        var a, r;
+        return !!t && (a = t.X; r = t.Y; t = t.Z, void 0 !== a) && void 0 !== r && void 0 !== t && null !== a && null !== r && null !== t && !(isNaN(a) || isNaN(r) || isNaN(t) || !(isFinite(a) && isFinite(r) && isFinite(t)) || Math.abs(a) >= i && Math.abs(a) !== Number.MAX_SAFE_INTEGER || Math.abs(r) >= i && Math.abs(r) !== Number.MAX_SAFE_INTEGER || Math.abs(t) >= i && Math.abs(t) !== Number.MAX_SAFE_INTEGER)
     }
-    static IsValidRotator(t; a = 1e8)
+    static IsValidRotator(t; i = 1e8)
     {
-        var i, r;
-        return !!t && (i = t.Roll; r = t.Pitch; t = t.Yaw, void 0 !== i) && void 0 !== r && void 0 !== t && null !== i && null !== r && null !== t && !(isNaN(i) || isNaN(r) || isNaN(t) || !(isFinite(i) && isFinite(r) && isFinite(t)) || Math.abs(i) >= a && Math.abs(i) !== Number.MAX_SAFE_INTEGER || Math.abs(r) >= a && Math.abs(r) !== Number.MAX_SAFE_INTEGER || Math.abs(t) >= a && Math.abs(t) !== Number.MAX_SAFE_INTEGER)
+        var a, r;
+        return !!t && (a = t.Roll; r = t.Pitch; t = t.Yaw, void 0 !== a) && void 0 !== r && void 0 !== t && null !== a && null !== r && null !== t && !(isNaN(a) || isNaN(r) || isNaN(t) || !(isFinite(a) && isFinite(r) && isFinite(t)) || Math.abs(a) >= i && Math.abs(a) !== Number.MAX_SAFE_INTEGER || Math.abs(r) >= i && Math.abs(r) !== Number.MAX_SAFE_INTEGER || Math.abs(t) >= i && Math.abs(t) !== Number.MAX_SAFE_INTEGER)
     }
-    static IsValidQuat(t; a = 1e8)
+    static IsValidQuat(t; i = 1e8)
     {
-        var i, r, e;
-        return !!t && (i = t.X; r = t.Y; e = t.Z; t = t.W, void 0 !== i) && void 0 !== r && void 0 !== e && void 0 !== t && null !== i && null !== r && null !== e && !(isNaN(i) || isNaN(r) || isNaN(e) || isNaN(t) || !(isFinite(i) && isFinite(r) && isFinite(e) && isFinite(t)) || Math.abs(i) >= a && Math.abs(i) !== Number.MAX_SAFE_INTEGER || Math.abs(r) >= a && Math.abs(r) !== Number.MAX_SAFE_INTEGER || Math.abs(e) >= a && Math.abs(e) !== Number.MAX_SAFE_INTEGER || Math.abs(t) >= a && Math.abs(t) !== Number.MAX_SAFE_INTEGER)
+        var a, r, s;
+        return !!t && (a = t.X; r = t.Y; s = t.Z; t = t.W, void 0 !== a) && void 0 !== r && void 0 !== s && void 0 !== t && null !== a && null !== r && null !== s && !(isNaN(a) || isNaN(r) || isNaN(s) || isNaN(t) || !(isFinite(a) && isFinite(r) && isFinite(s) && isFinite(t)) || Math.abs(a) >= i && Math.abs(a) !== Number.MAX_SAFE_INTEGER || Math.abs(r) >= i && Math.abs(r) !== Number.MAX_SAFE_INTEGER || Math.abs(s) >= i && Math.abs(s) !== Number.MAX_SAFE_INTEGER || Math.abs(t) >= i && Math.abs(t) !== Number.MAX_SAFE_INTEGER)
     }
-    static LinePlaneIntersectionOriginNormal(t, a, i, r, e)
+    static LinePlaneIntersectionOriginNormal(t, i, a, r, s)
     {
-        let s = 0;
-        a.Subtraction(t; this.cz);
-        var a = this.cz;
-        h = a.DotProduct(r);
-        return 0 === h ? (s = -1, e.Reset(), !1) : (i.Subtraction(t; this.fz), (s = this.fz.DotProduct(r) / h) < 0 || 1 < s ? (e.Reset(), !1) : (t.Addition(a.Multiply(s; this.pz), e), !0))
+        let e = 0;
+        i.Subtraction(t; this.cz);
+        var i = this.cz;
+        h = i.DotProduct(r);
+        return 0 === h ? (e = -1, s.Reset(), !1) : (a.Subtraction(t; this.fz), (e = this.fz.DotProduct(r) / h) < 0 || 1 < e ? (s.Reset(), !1) : (t.Addition(i.Multiply(e; this.pz), s), !0))
     }
-    static IsLocationInsideCone(t, a, i, r, e)
+    static IsLocationInsideCone(t, i, a, r, s)
     {
-        e.Subtraction(t; this.cz);
-        e = this.DotProduct(this.cz, a);
-        return !(e < 0 || i < e) && (t = e / i * r, a.Multiply(e; this.fz); this.cz.Subtraction(this.fz; this.fz); this.fz.SizeSquared() <= t * t)
+        s.Subtraction(t; this.cz);
+        s = this.DotProduct(this.cz, i);
+        return !(s < 0 || a < s) && (t = s / a * r, i.Multiply(s; this.fz); this.cz.Subtraction(this.fz; this.fz); this.fz.SizeSquared() <= t * t)
     }
-    static SqInterpToVector(t, a, i, r)
+    static SegmentToSegmentDistance(t, i, a, r)
     {
-        var e = Math.acos(t.DotProduct(a)) * MathUtils.RadToDeg;
-        e < i ? r.DeepCopy(a) : (Quat_1.Quat.FindBetween(t, a; this.az), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy; this.az, i / e; this.az); this.az.RotateVector(t, r))
+        i.Subtraction(t; this._pS), r.Subtraction(a; this.upS), t.Subtraction(a; this.cpS);
+        var i = this._pS.SizeSquared();
+        r = this.upS.SizeSquared();
+        s = Vector_1.Vector.DotProduct(this.upS; this.cpS);
+        let e = 0;
+        h = 0;
+        var n, o, M;
+        c = MathCommon_1.MathCommon.KindaSmallNumber;
+        return i <= c && r <= c ? Vector_1.Vector.Dist(t, a) : (i <= c ? (e = 0; h = this.Clamp(s / r, 0, 1)) : (n = Vector_1.Vector.DotProduct(this._pS; this.cpS), r <= c || (M = i * r - (o = Vector_1.Vector.DotProduct(this._pS; this.upS)) * o; e = c < M ? this.Clamp((o * s - n * r) / M, 0, 1) : 0, (h = (o * e + s) / r) < 0) ? (h = 0; e = this.Clamp(-n / i, 0, 1)) : 1 < h && (h = 1; e = this.Clamp((o - n) / i, 0, 1))); this._pS.Multiply(e; this.dpS); this.dpS.AdditionEqual(t); this.upS.Multiply(h; this.mpS); this.mpS.AdditionEqual(a), Vector_1.Vector.Dist(this.dpS; this.mpS))
     }
-    static SqLerpVector(t, a, i, r)
+    static SqInterpToVector(t, i, a, r)
     {
-        Quat_1.Quat.FindBetween(t, a; this.az), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy; this.az, i; this.az);
+        var s = Math.acos(t.DotProduct(i)) * MathUtils.RadToDeg;
+        s < a ? r.DeepCopy(i) : (Quat_1.Quat.FindBetween(t, i; this.az), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy; this.az, a / s; this.az); this.az.RotateVector(t, r))
+    }
+    static SqLerpVector(t, i, a, r)
+    {
+        Quat_1.Quat.FindBetween(t, i; this.az), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy; this.az, a; this.az);
         this.az.RotateVector(t, r)
     }
-    static ClampAngle(t, a, i)
+    static ClampAngle(t, i, a)
     {
-        var i = .5 * Rotator_1.Rotator.ClampAxis(i - a);
-        a = Rotator_1.Rotator.ClampAxis(a + i);
-        r = Rotator_1.Rotator.NormalizeAxis(t - a);
-        return i < r ? Rotator_1.Rotator.NormalizeAxis(a + i) : r < -i ? Rotator_1.Rotator.NormalizeAxis(a - i) : Rotator_1.Rotator.NormalizeAxis(t)
+        var a = .5 * Rotator_1.Rotator.ClampAxis(a - i);
+        i = Rotator_1.Rotator.ClampAxis(i + a);
+        r = Rotator_1.Rotator.NormalizeAxis(t - i);
+        return a < r ? Rotator_1.Rotator.NormalizeAxis(i + a) : r < -a ? Rotator_1.Rotator.NormalizeAxis(i - a) : Rotator_1.Rotator.NormalizeAxis(t)
     }
-    static CheckNanObject(t; a = 100)
+    static CheckNanObject(t; i = 100)
     {
-        const s = new WeakMap;
+        const e = new WeakMap;
         let h = !1;
         const n = [];
-        return function i(t, r, e)
+        return function a(t, r, s)
         {
-            a <= e || void 0 === t || "object" != typeof t && "number" != typeof t || s.has(t) || ("number" == typeof t ? MathUtils.IsValidNumber(t) || (h = !0, n.push(r.join(".") + ": " + t.toString())) : (t instanceof Vector_1.Vector ? MathUtils.IsValidVector(t, MAX_INVALID_NUMBER) || (h = !0, n.push(r.join(".") + ": " + t.ToString())) : t instanceof Rotator_1.Rotator ? MathUtils.IsValidRotator(t, MAX_INVALID_NUMBER) || (h = !0, n.push(r.join(".") + ": " + t.ToString())) : t instanceof Quat_1.Quat && (MathUtils.IsValidQuat(t, MAX_INVALID_NUMBER) || (h = !0, n.push(r.join(".") + ": " + t.ToString()))), s.set(t, !0), Array.isArray(t) ? t.forEach((t, a) =>
+            i <= s || void 0 === t || "object" != typeof t && "number" != typeof t || e.has(t) || ("number" == typeof t ? MathUtils.IsValidNumber(t) || (h = !0, n.push(r.join(".") + ": " + t.toString())) : (t instanceof Vector_1.Vector ? MathUtils.IsValidVector(t, MAX_INVALID_NUMBER) || (h = !0, n.push(r.join(".") + ": " + t.ToString())) : t instanceof Rotator_1.Rotator ? MathUtils.IsValidRotator(t, MAX_INVALID_NUMBER) || (h = !0, n.push(r.join(".") + ": " + t.ToString())) : t instanceof Quat_1.Quat && (MathUtils.IsValidQuat(t, MAX_INVALID_NUMBER) || (h = !0, n.push(r.join(".") + ": " + t.ToString()))), e.set(t, !0), Array.isArray(t) ? t.forEach((t, i) =>
             {
-                i(t, [...r, `[${a}]`], e + 1)
-            }) : Object.entries(t).forEach(([t, a]) =>
+                a(t, [...r, `[${i}]`], s + 1)
+            }) : Object.entries(t).forEach(([t, i]) =>
             {
-                i(a, [...r, t], e + 1)
+                a(i, [...r, t], s + 1)
             })))
         }(t, [], 0), [h, n]
     }
-    static Shuffle(a)
+    static Shuffle(i)
     {
-        for (let t = a.length - 1; 0 < t; t--)
+        for (let t = i.length - 1; 0 < t; t--)
         {
-            var i = Math.floor(Math.random() * (t + 1));
-[a[t], a[i]] = [a[i], a[t]]
+            var a = Math.floor(Math.random() * (t + 1));
+[i[t], i[a]] = [i[a], i[t]]
         }
-        return a
+        return i
     }
-    static BoxUnion(t, a)
+    static BoxUnion(t, i)
     {
-        return t.IsValid ? (t.Min = new UE.Vector(Math.min(t.Min.X, a.X), Math.min(t.Min.Y, a.Y), Math.min(t.Min.Z, a.Z)); t.Max = new UE.Vector(Math.max(t.Max.X, a.X), Math.max(t.Max.Y, a.Y), Math.max(t.Max.Z, a.Z))) : (t.Min = a; t.Max = a; t.IsValid = 1), t
+        return t.IsValid ? (t.Min = new UE.Vector(Math.min(t.Min.X, i.X), Math.min(t.Min.Y, i.Y), Math.min(t.Min.Z, i.Z)); t.Max = new UE.Vector(Math.max(t.Max.X, i.X), Math.max(t.Max.Y, i.Y), Math.max(t.Max.Z, i.Z))) : (t.Min = i; t.Max = i; t.IsValid = 1), t
     }
-    static BoxSphereBoundsUnion(t, a)
+    static BoxSphereBoundsUnion(t, i)
     {
-        var i = new UE.Box;
-        i = MathUtils.BoxUnion(i, t.Origin.op_Subtraction(t.BoxExtent));
-        r = (i = MathUtils.BoxUnion(i, t.Origin.op_Addition(t.BoxExtent)); i = MathUtils.BoxUnion(i, a.Origin.op_Subtraction(a.BoxExtent)); i = MathUtils.BoxUnion(i, a.Origin.op_Addition(a.BoxExtent)), new UE.BoxSphereBounds);
-        return r.BoxExtent = i.Max.op_Subtraction(i.Min).op_Multiply(.5);
-        r.Origin = i.Min.op_Addition(r.BoxExtent);
+        var a = new UE.Box;
+        a = MathUtils.BoxUnion(a, t.Origin.op_Subtraction(t.BoxExtent));
+        r = (a = MathUtils.BoxUnion(a, t.Origin.op_Addition(t.BoxExtent)); a = MathUtils.BoxUnion(a, i.Origin.op_Subtraction(i.BoxExtent)); a = MathUtils.BoxUnion(a, i.Origin.op_Addition(i.BoxExtent)), new UE.BoxSphereBounds);
+        return r.BoxExtent = a.Max.op_Subtraction(a.Min).op_Multiply(.5);
+        r.Origin = a.Min.op_Addition(r.BoxExtent);
         r.SphereRadius = r.BoxExtent.Size();
-        r.SphereRadius = Math.min(r.SphereRadius, Math.max(t.Origin.op_Subtraction(r.Origin).Size() + t.SphereRadius, a.Origin.op_Subtraction(r.Origin).Size() + a.SphereRadius)), r
+        r.SphereRadius = Math.min(r.SphereRadius, Math.max(t.Origin.op_Subtraction(r.Origin).Size() + t.SphereRadius, i.Origin.op_Subtraction(r.Origin).Size() + i.SphereRadius)), r
     }
-    static IsInSideBox(t, a)
+    static IsInSideBox(t, i)
     {
-        return a.X > t.Min.X && a.X < t.Max.X && a.Y > t.Min.Y && a.Y < t.Max.Y && a.Z > t.Min.Z && a.Z < t.Max.Z
+        return i.X > t.Min.X && i.X < t.Max.X && i.Y > t.Min.Y && i.Y < t.Max.Y && i.Z > t.Min.Z && i.Z < t.Max.Z
     }
     static BoxSphereBoundsGetBox(t)
     {
         return new UE.Box(t.Origin.op_Subtraction(t.BoxExtent), t.Origin.op_Addition(t.BoxExtent), 1)
     }
-    static IsInsideSphere(t, a, i; r = MathCommon_1.MathCommon.KindaSmallNumber)
+    static IsInsideSphere(t, i, a; r = MathCommon_1.MathCommon.KindaSmallNumber)
     {
-        return t.op_Subtraction(i).SizeSquared() <= Math.pow(a + r, 2)
+        return t.op_Subtraction(a).SizeSquared() <= Math.pow(i + r, 2)
     }
-    static IsInsideBoxSphereBounds(t, a)
+    static IsInsideBoxSphereBounds(t, i)
     {
-        return !!MathUtils.IsInsideSphere(t.Origin, t.SphereRadius, a) && MathUtils.IsInSideBox(MathUtils.BoxSphereBoundsGetBox(t), a)
+        return !!MathUtils.IsInsideSphere(t.Origin, t.SphereRadius, i) && MathUtils.IsInSideBox(MathUtils.BoxSphereBoundsGetBox(t), i)
     }
-    static IsAngleInRange(t, a, i)
+    static IsAngleInRange(t, i, a)
     {
-        return a <= i ? a <= t && t <= i : a <= t || t <= i
+        return i <= a ? i <= t && t <= a : i <= t || t <= a
     }
     static NormalizeDeg180(t)
     {
-        let a = t % 360;
-        return 180 < a ? a -= 360 : a < -180 && (a += 360), a
+        let i = t % 360;
+        return 180 < i ? i -= 360 : i < -180 && (i += 360), i
     }
-    static VectorDistanceSquared(t, a)
+    static VectorDistanceSquared(t, i)
     {
-        return Math.pow(a.X - t.X, 2) + Math.pow(a.Y - t.Y, 2) + Math.pow(a.Z - t.Z, 2)
+        return Math.pow(i.X - t.X, 2) + Math.pow(i.Y - t.Y, 2) + Math.pow(i.Z - t.Z, 2)
     }
-    static VectorDistance(t, a)
+    static VectorDistance(t, i)
     {
-        return Math.sqrt(this.VectorDistanceSquared(t, a))
+        return Math.sqrt(this.VectorDistanceSquared(t, i))
     }
     static MRm()
     {
@@ -635,81 +647,82 @@ class MathUtils
         t.Reset();
         this.bRm.push(t)
     }
-    static ExecWithTmpVectorAndRotator(a, i, t)
+    static ExecWithTmpVectorAndRotator(i, a, t)
     {
         var r = [];
-        e = [];
-        for (let t = 0; t < a; t++) r.push(this.MRm());
-        for (let t = 0; t < i; t++) e.push(this.TRm());
-        t(r, e);
-        for (let t = 0; t < a; t++) this.IRm(r[t]);
-        for (let t = 0; t < i; t++) this.RRm(e[t])
+        s = [];
+        for (let t = 0; t < i; t++) r.push(this.MRm());
+        for (let t = 0; t < a; t++) s.push(this.TRm());
+        t(r, s);
+        for (let t = 0; t < i; t++) this.IRm(r[t]);
+        for (let t = 0; t < a; t++) this.RRm(s[t])
     }
-    static GetSpiralGrid(t, a)
+    static GetSpiralGrid(t, i)
     {
-        let i = t;
-        i >= a && (i %= a);
-        var r = Math.ceil((Math.sqrt(a) + 1) / 2);
-        let e = 0;
-        s = 0;
-        for (; e < r;)
+        let a = t;
+        a >= i && (a %= i);
+        var r = Math.ceil((Math.sqrt(i) + 1) / 2);
+        let s = 0;
+        e = 0;
+        for (; s < r;)
         {
             let t = 0;
-            if (t = 0 === e ? 1 : 8 * e, i < s + t) break;
-            s += t, e += 1
+            if (t = 0 === s ? 1 : 8 * s, a < e + t) break;
+            e += t, s += 1
         }
         var h;
-        t = i - s;
+        t = a - e;
         let n = 0;
         o = 0;
-        return 0 === e ? (n = 0; o = 0) : (h = t % (a = 2 * e); 0 === (t = Math.floor(t / a)) ? (n = -e + h; o = -e) : 1 === t ? (n = e; o = -e + h) : 2 === t ? (n = e - h; o = e) : 3 === t && (n = -e; o = e - h)), new Vector2D_1.Vector2D(n, o)
+        return 0 === s ? (n = 0; o = 0) : (h = t % (i = 2 * s); 0 === (t = Math.floor(t / i)) ? (n = -s + h; o = -s) : 1 === t ? (n = s; o = -s + h) : 2 === t ? (n = s - h; o = s) : 3 === t && (n = -s; o = s - h)), new Vector2D_1.Vector2D(n, o)
     }
-    static GetSequentialGrid(t; a = 25; i = 5)
+    static GetSequentialGrid(t; i = 25; a = 5)
     {
-        let r = t % a;
-        return r < 0 && (r += a), new Vector2D_1.Vector2D(r % i, Math.floor(r / i))
+        let r = t % i;
+        return r < 0 && (r += i), new Vector2D_1.Vector2D(r % a, Math.floor(r / a))
     }
-    static GenerateUniqueRandomNumbers(a = 0; i = 30)
+    static GenerateUniqueRandomNumbers(i = 0; a = 30)
     {
-        i < a && ([a, i] = [i, a]);
+        a < i && ([i, a] = [a, i]);
         var r = [];
-        for (let t = a; t <= i; t++) r.push(t);
+        for (let t = i; t <= a; t++) r.push(t);
         for (let t = r.length - 1; 0 < t; t--)
         {
-            var e = Math.floor(Math.random() * (t + 1));
-[r[t], r[e]] = [r[e], r[t]]
+            var s = Math.floor(Math.random() * (t + 1));
+[r[t], r[s]] = [r[s], r[t]]
         }
         return r
     }
     static GetGravityPointOfPoints(t)
     {
         if (0 === t.length) return Vector_1.Vector.Create(0, 0, 0);
-        var a = Vector_1.Vector.Create(0, 0, 0);
-        for (const i of t) a.X += i.X, a.Y += i.Y, a.Z += i.Z;
-        return a.X /= t.length, a.Y /= t.length, a.Z /= t.length, a
+        var i = Vector_1.Vector.Create(0, 0, 0);
+        for (const a of t) i.X += a.X, i.Y += a.Y, i.Z += a.Z;
+        return i.X /= t.length, i.Y /= t.length, i.Z /= t.length, i
     }
     static GetCenterOfPoints(t)
     {
         this.cz.DeepCopy(t[0]);
         this.fz.DeepCopy(t[0]);
-        var a = this.cz;
-        i = this.fz;
-        for (const r of t) a.X = Math.min(a.X, r.X);
-        a.Y = Math.min(a.Y, r.Y);
-        a.Z = Math.min(a.Z, r.Z);
-        i.X = Math.max(i.X, r.X);
-        i.Y = Math.max(i.Y, r.Y);
-        i.Z = Math.max(i.Z, r.Z);
-        return Vector_1.Vector.Create((a.X + i.X) / 2, (a.Y + i.Y) / 2, (a.Z + i.Z) / 2)
+        var i = this.cz;
+        a = this.fz;
+        for (const r of t) i.X = Math.min(i.X, r.X);
+        i.Y = Math.min(i.Y, r.Y);
+        i.Z = Math.min(i.Z, r.Z);
+        a.X = Math.max(a.X, r.X);
+        a.Y = Math.max(a.Y, r.Y);
+        a.Z = Math.max(a.Z, r.Z);
+        return Vector_1.Vector.Create((i.X + a.X) / 2, (i.Y + a.Y) / 2, (i.Z + a.Z) / 2)
     }
-    static GetNextPointWithDistance(t, a, i)
+    static GetNextPointWithDistance(t, i, a)
     {
         var t = Vector_1.Vector.Create(t);
         r = this.cz;
-        return r.DeepCopy(a), r.SubtractionEqual(t).Normalize(), t.AdditionEqual(r.MultiplyEqual(i))
+        return r.DeepCopy(i), r.SubtractionEqual(t).Normalize(), t.AdditionEqual(r.MultiplyEqual(a))
     }
 }(exports.MathUtils = MathUtils).MaxFloat = 3402823466e29;
 MathUtils.Int32Max = 2147483647;
+MathUtils.Int32Min = -2147483648;
 MathUtils.Int16Max = 32767;
 MathUtils.SmallNumber = 1e-8;
 MathUtils.KindaSmallNumber = 1e-4;
@@ -730,6 +743,11 @@ MathUtils.CommonTempVector2 = Vector_1.Vector.Create();
 MathUtils.CommonTempRotator = Rotator_1.Rotator.Create();
 MathUtils.CommonTempQuat = Quat_1.Quat.Create();
 MathUtils.az = Quat_1.Quat.Create();
+MathUtils._pS = Vector_1.Vector.Create();
+MathUtils.upS = Vector_1.Vector.Create();
+MathUtils.cpS = Vector_1.Vector.Create();
+MathUtils.dpS = Vector_1.Vector.Create();
+MathUtils.mpS = Vector_1.Vector.Create();
 MathUtils.ERm = [];
 MathUtils.bRm = [];
 //# sourceMappingURL=MathUtils.js.map

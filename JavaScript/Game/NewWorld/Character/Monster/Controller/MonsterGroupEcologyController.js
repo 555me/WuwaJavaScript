@@ -12,7 +12,7 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
 {
     static OnClear()
     {
-        return this.Sj0.clear();
+        return this.Hj0.clear();
         this.eq0.clear(), !0
     }
     static OnTick(r)
@@ -20,7 +20,7 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
         if (this.mie += r, !(this.mie < INTERVAL_TIME))
         {
             this.mie = 0;
-            this.Mj0();
+            this.jj0();
             r = ModelManager_1.ModelManager.MonsterGroupEcologyModel?.EcologyGroups;
             if (r && 0 !== r.size)
             {
@@ -36,17 +36,17 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
             }
         }
     }
-    static Mj0()
+    static jj0()
     {
-        if (0 !== this.Sj0.size)
-            for (const o of this.Sj0) this.Ej0(o[0])
+        if (0 !== this.Hj0.size)
+            for (const o of this.Hj0) this.$j0(o[0])
     }
-    static Ej0(o)
+    static $j0(o)
     {
         var r = ModelManager_1.ModelManager.MonsterGroupEcologyModel;
         if (r)
         {
-            var t = this.Sj0.get(o);
+            var t = this.Hj0.get(o);
             if (t)
             {
                 var e = r.GetEcologyGroup(o);
@@ -54,12 +54,12 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
                 {
                     var n = [];
                     for (const a of t.RegisteredPbDataIds) e.HasMemberByPbDataId(a) || r.TryAddMemberToEcologyGroup(o, a) || n.push(a);
-                    0 === n.length ? this.Sj0.delete(o) : t.RegisteredPbDataIds = new Set(n)
+                    0 === n.length ? this.Hj0.delete(o) : t.RegisteredPbDataIds = new Set(n)
                 }
                 else
                 {
                     var i = t.GroupComp.Entities.length;
-                    t.RegisteredPbDataIds.size < i || (r.GenerateAddEcologyGroup(o, t.GroupComp, [...t.RegisteredPbDataIds]) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 成功生成生态群组", ["GroupEntityId", o], ["MemberCount", t.RegisteredPbDataIds.size]); this.Sj0.delete(o)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 当前已注册成员还不足以成功建组，等待下次Tick重试", ["GroupEntityId", o], ["CurrentCount", t.RegisteredPbDataIds.size]))
+                    t.RegisteredPbDataIds.size < i || (r.GenerateAddEcologyGroup(o, t.GroupComp, [...t.RegisteredPbDataIds]) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 成功生成生态群组", ["GroupEntityId", o], ["MemberCount", t.RegisteredPbDataIds.size]); this.Hj0.delete(o)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 当前已注册成员还不足以成功建组，等待下次Tick重试", ["GroupEntityId", o], ["CurrentCount", t.RegisteredPbDataIds.size]))
                 }
             }
         }
@@ -70,11 +70,11 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
             if (n.Entities.includes(e))
             {
                 this.eq0.set(t.Id, r);
-                let o = this.Sj0.get(r);
+                let o = this.Hj0.get(r);
                 o || (o = {
                     GroupComp: n,
                     RegisteredPbDataIds: new Set
-                }; this.Sj0.set(r, o)), o.RegisteredPbDataIds.has(e) || (o.RegisteredPbDataIds.add(e); this.mie = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 注册生态群组成员", ["GroupEntityId", r], ["PbDataId", e], ["CurrentCount", o.RegisteredPbDataIds.size], ["ExpectedCount", n.Entities.length]))
+                }; this.Hj0.set(r, o)), o.RegisteredPbDataIds.has(e) || (o.RegisteredPbDataIds.add(e); this.mie = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 注册生态群组成员", ["GroupEntityId", r], ["PbDataId", e], ["CurrentCount", o.RegisteredPbDataIds.size], ["ExpectedCount", n.Entities.length]))
             }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Ecology] 注册的PbDataId不在群组配置中", ["GroupEntityId", r], ["PbDataId", e])
     }
@@ -82,7 +82,7 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
     {
         var t, e;
         n = MonsterGroupEcologyController.eq0.get(o);
-        void 0 !== n && (MonsterGroupEcologyController.eq0.delete(o); t = !!(t = ModelManager_1.ModelManager.MonsterGroupEcologyModel) && t.RemoveMemberOnEntityDestroyed(n, o), (e = MonsterGroupEcologyController.Sj0.get(n)) && (void 0 !== r && e.RegisteredPbDataIds.delete(r); 0 === e.RegisteredPbDataIds.size) && MonsterGroupEcologyController.Sj0.delete(n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 成员销毁，已同步清理 GroupInfo/反向索引/Pending", ["GroupEntityId", n], ["EntityId", o], ["PbDataId", r], ["RemovedFromGroup", t])
+        void 0 !== n && (MonsterGroupEcologyController.eq0.delete(o); t = !!(t = ModelManager_1.ModelManager.MonsterGroupEcologyModel) && t.RemoveMemberOnEntityDestroyed(n, o), (e = MonsterGroupEcologyController.Hj0.get(n)) && (void 0 !== r && e.RegisteredPbDataIds.delete(r); 0 === e.RegisteredPbDataIds.size) && MonsterGroupEcologyController.Hj0.delete(n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 成员销毁，已同步清理 GroupInfo/反向索引/Pending", ["GroupEntityId", n], ["EntityId", o], ["PbDataId", r], ["RemovedFromGroup", t])
     }
     static CheckEntityInMonsterGroup(o)
     {
@@ -95,6 +95,6 @@ class MonsterGroupEcologyController extends ControllerBase_1.ControllerBase
         if (void 0 !== r) return ModelManager_1.ModelManager.MonsterGroupEcologyModel?.EcologyGroups.get(r)?.GroupInfo.get(o)
     }
 }(exports.MonsterGroupEcologyController = MonsterGroupEcologyController).mie = -0;
-MonsterGroupEcologyController.Sj0 = new Map;
+MonsterGroupEcologyController.Hj0 = new Map;
 MonsterGroupEcologyController.eq0 = new Map;
 //# sourceMappingURL=MonsterGroupEcologyController.js.map

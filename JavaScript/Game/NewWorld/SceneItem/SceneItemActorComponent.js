@@ -1,14 +1,14 @@
 "use strict";
 var SceneItemActorComponent_1;
-__decorate = this && this.__decorate || function (t, e, i, n)
+__decorate = this && this.__decorate || function (e, t, i, n)
 {
-    var s;
-    r = arguments.length;
-    o = r < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, n);
+    var r;
+    s = arguments.length;
+    o = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(e, t, i, n);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(s = t[a]) && (o = (r < 3 ? s(o) : 3 < r ? s(e, i, o) : s(e, i)) || o);
-    return 3 < r && o && Object.defineProperty(e, i, o), o
+        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (o = (s < 3 ? r(o) : 3 < s ? r(t, i, o) : r(t, i)) || o);
+    return 3 < s && o && Object.defineProperty(t, i, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -21,6 +21,7 @@ UE = require("ue");
 AudioDefine_1 = require("../../../Core/Audio/AudioDefine");
 AudioSystem_1 = require("../../../Core/Audio/AudioSystem");
 Log_1 = require("../../../Core/Common/Log");
+CommonDefine_1 = require("../../../Core/Define/CommonDefine");
 BlueprintConfigByBlueprintType_1 = require("../../../Core/Define/ConfigQuery/BlueprintConfigByBlueprintType");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
@@ -55,6 +56,7 @@ PROFILE_KEY = "SceneItemActorFixBornLocation";
 FIX_SPAWN_TRACE_UP = 20;
 FIX_SPAWN_TRACE_DOWN = -1e3;
 FAKE_GRAVITY_VALUE = -980;
+FIRE_BOX_LAMP_RANGE_RADIUS_PARAM_NAME = "Size";
 sceneInteractionLoadPriorityOverrides = new Map([["WuWaGoEntity".toString(), -1]]);
 let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorComponent extends BaseActorComponent_1.BaseActorComponent
 {
@@ -79,13 +81,13 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         this.ESh = void 0;
         this.lmn = 0;
         this._mn = void 0;
-        this.hxc = t =>
+        this.hxc = e =>
         {
-            this.omn && -1 !== this.u9e && t.Actor && SceneInteractionManager_1.SceneInteractionManager.Get().PlayKuroSkeletalMeshDestruction(this.u9e, t.Actor)
+            this.omn && -1 !== this.u9e && e.Actor && SceneInteractionManager_1.SceneInteractionManager.Get().PlayKuroSkeletalMeshDestruction(this.u9e, e.Actor)
         };
-        this.TVu = t =>
+        this.TVu = e =>
         {
-            this.u9e === t && this.omn && this.TryRefreshShowActor()
+            this.u9e === e && this.omn && this.TryRefreshShowActor()
         };
         this.v9e = () =>
         {
@@ -101,17 +103,22 @@ this.CreatureDataInternal.GetPbDataId()]);
         {
             EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompletedNew)
         };
-        this.GMl = (t, e) =>
+        this.GMl = (e, t) =>
         {
-            var i, n, s;
-            5 === t && (t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelPrefabPerformComponent").PrefabParams, (i = new UE.KuroCurveLinearColor).bUseCurve = !1; i.Constant = new UE.LinearColor(this.ActorLocation.X; this.ActorLocation.Y; this.ActorLocation.Z, 0), EffectSystem_1.EffectSystem.CollectMaterialLinearColorCurve(e, FNameUtil_1.FNameUtil.GetDynamicFName("DissolveSphereCenterPosition"), i); s = (i = EffectSystem_1.EffectSystem.GetEffectModel(e)).StartTime + i.LoopTime; i = i.StartTime + i.LoopTime + i.EndTime; t = t.Params, (n = UE.NewArray(UE.Vector2D)).Add(new UE.Vector2D(0, 0)), n.Add(new UE.Vector2D(t.SpreadTime, t.SpreadRadius)), n.Add(new UE.Vector2D(s, t.SpreadRadius)), n.Add(new UE.Vector2D(i, 0)); s = UE.KuroCurveLibrary.CreateCurveFloat(!0, 0, n), EffectSystem_1.EffectSystem.CollectMaterialFloatCurve(e, FNameUtil_1.FNameUtil.GetDynamicFName("DissolveSphereRadius"), s))
+            var i, n, r;
+            5 === e && (e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent").PrefabParams, (i = new UE.KuroCurveLinearColor).bUseCurve = !1; i.Constant = new UE.LinearColor(this.ActorLocation.X; this.ActorLocation.Y; this.ActorLocation.Z, 0), EffectSystem_1.EffectSystem.CollectMaterialLinearColorCurve(t, FNameUtil_1.FNameUtil.GetDynamicFName("DissolveSphereCenterPosition"), i); r = (i = EffectSystem_1.EffectSystem.GetEffectModel(t)).StartTime + i.LoopTime; i = i.StartTime + i.LoopTime + i.EndTime; e = e.Params, (n = UE.NewArray(UE.Vector2D)).Add(new UE.Vector2D(0, 0)), n.Add(new UE.Vector2D(e.SpreadTime, e.SpreadRadius)), n.Add(new UE.Vector2D(r, e.SpreadRadius)), n.Add(new UE.Vector2D(i, 0)); r = UE.KuroCurveLibrary.CreateCurveFloat(!0, 0, n), EffectSystem_1.EffectSystem.CollectMaterialFloatCurve(t, FNameUtil_1.FNameUtil.GetDynamicFName("DissolveSphereRadius"), r))
         };
-        this.Okl = (t, e) =>
+        this.Okl = (e, t) =>
         {
             var i;
-            5 === t && (t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params, (i = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("length"), t.Length], [FNameUtil_1.FNameUtil.GetDynamicFName("width"), t.Width], [FNameUtil_1.FNameUtil.GetDynamicFName("time"), t.Time]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, i))
+            5 === e && (e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params, (i = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("length"), e.Length], [FNameUtil_1.FNameUtil.GetDynamicFName("width"), e.Width], [FNameUtil_1.FNameUtil.GetDynamicFName("time"), e.Time]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(t, i))
         };
-        this.cmn = t =>
+        this.JIM = (e, t) =>
+        {
+            var i;
+            5 === e && (e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params.RangeRadius / CommonDefine_1.MTOCM, (i = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [[FNameUtil_1.FNameUtil.GetDynamicFName(FIRE_BOX_LAMP_RANGE_RADIUS_PARAM_NAME), e]], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(t, i))
+        };
+        this.cmn = e =>
         {
             this.RefreshShowActor()
         };
@@ -173,8 +180,8 @@ this.CreatureDataInternal.GetPbDataId()]);
     }
     dmn()
     {
-        var t;
-        this.hmn === this.ActorInternal ? this.lmn = 0 : (this._mn || (this._mn = (0, puerts_1.$ref)(void 0)); this.hmn && (this.hmn.D_GetActorBounds(!1, void 0; this._mn); t = (0, puerts_1.$unref)(this._mn); this.lmn = t.Size() / 2))
+        var e;
+        this.hmn === this.ActorInternal ? this.lmn = 0 : (this._mn || (this._mn = (0, puerts_1.$ref)(void 0)); this.hmn && (this.hmn.D_GetActorBounds(!1, void 0; this._mn); e = (0, puerts_1.$unref)(this._mn); this.lmn = e.Size() / 2))
     }
     get PrefabRadius()
     {
@@ -183,8 +190,8 @@ this.CreatureDataInternal.GetPbDataId()]);
     GetRadius()
     {
         if (!this.HasMesh()) return 0;
-        let t = void 0;
-        return this.emn ? t = this.emn.CachedWorldSpaceBounds : this.StaticMeshComponent && (t = this.StaticMeshComponent.D_GetComponentBounds()), t && t.BoxExtent ? t.BoxExtent.Y : 0
+        let e = void 0;
+        return this.emn ? e = this.emn.CachedWorldSpaceBounds : this.StaticMeshComponent && (e = this.StaticMeshComponent.D_GetComponentBounds()), e && e.BoxExtent ? e.BoxExtent.Y : 0
     }
     GetSceneInteractionLevelHandleId()
     {
@@ -194,50 +201,50 @@ this.CreatureDataInternal.GetPbDataId()]);
     {
         return this.tmn
     }
-    set PhysicsMode(t)
+    set PhysicsMode(e)
     {
-        if (this.tmn !== t)
+        if (this.tmn !== e)
         {
-            this.tmn = t;
-            var e = this.GetPrimitiveComponent();
-            if (this.ActorInitNotStandardGravity) switch (e.SetEnableGravity(!1), t)
+            this.tmn = e;
+            var t = this.GetPrimitiveComponent();
+            if (this.ActorInitNotStandardGravity) switch (t.SetEnableGravity(!1), e)
             {
                 case 0:
-                    e.SetSimulatePhysics(!1);
-                    e.SetPhysicsLinearVelocity(new UE.Vector);
-                    e.SetPhysicsAngularVelocity(new UE.Vector);
+                    t.SetSimulatePhysics(!1);
+                    t.SetPhysicsLinearVelocity(new UE.Vector);
+                    t.SetPhysicsAngularVelocity(new UE.Vector);
                     this.qec = !1;
                     break;
                 case 1:
-                    e.SetSimulatePhysics(!0);
+                    t.SetSimulatePhysics(!0);
                     this.qec = !0;
                     break;
                 case 2:
-                    e.SetSimulatePhysics(!0);
+                    t.SetSimulatePhysics(!0);
                     this.qec = !1;
                     break;
                 case 3:
-                    e.SetSimulatePhysics(!0);
+                    t.SetSimulatePhysics(!0);
                     this.qec = !0
             }
-            else switch (t)
+            else switch (e)
             {
                 case 0:
-                    e.SetSimulatePhysics(!1);
-                    e.SetPhysicsLinearVelocity(new UE.Vector);
-                    e.SetPhysicsAngularVelocity(new UE.Vector);
+                    t.SetSimulatePhysics(!1);
+                    t.SetPhysicsLinearVelocity(new UE.Vector);
+                    t.SetPhysicsAngularVelocity(new UE.Vector);
                     break;
                 case 1:
-                    e.SetSimulatePhysics(!0);
-                    e.SetEnableGravity(!0);
+                    t.SetSimulatePhysics(!0);
+                    t.SetEnableGravity(!0);
                     break;
                 case 2:
-                    e.SetSimulatePhysics(!0);
-                    e.SetEnableGravity(!1);
+                    t.SetSimulatePhysics(!0);
+                    t.SetEnableGravity(!1);
                     break;
                 case 3:
-                    e.SetSimulatePhysics(!0);
-                    e.SetEnableGravity(!0)
+                    t.SetSimulatePhysics(!0);
+                    t.SetEnableGravity(!0)
             }
         }
     }
@@ -258,12 +265,12 @@ this.CreatureDataInternal.GetPbDataId()]);
     OnInit()
     {
         super.OnInit();
-        let t = 0;
-        var e = this.CreatureDataInternal.GetPbModelConfig();
+        let e = 0;
+        var t = this.CreatureDataInternal.GetPbModelConfig();
         i = this.CreatureDataInternal.GetPbEntityInitData();
         n = (0, IComponent_1.getComponent)(i.ComponentsData, "VisionItemComponent");
-        n = (t = n ? -1 : e.ModelId, (0, IComponent_1.getComponent)(i.ComponentsData, "ModelComponent"));
-        return e ? (n ? (i = this.CreatureDataInternal.GetModelConfig()).ID ? this.ActorInternal = ActorUtils_1.ActorUtils.LoadActorByModelConfig(i; this.CreatureDataInternal.D_GetTransform()) : this.ActorInternal = ActorUtils_1.ActorUtils.LoadActorByPath(this.CreatureDataInternal.ModelBlueprintPath; this.CreatureDataInternal.D_GetTransform(); this.CreatureDataInternal.GetPbDataId()) : (0 < t && this.CreatureDataInternal.SetModelConfig(t); this.ActorInternal = ActorUtils_1.ActorUtils.LoadActorByModelConfig(this.CreatureDataInternal.GetModelConfig(); this.CreatureDataInternal.D_GetTransform())); this.ActorInternal && (this.ActorInternal.OnDestroyed.Add(this.v9e); this.CreatureData.GetBaseInfo()?.ScanFunction) && (e = FNameUtil_1.FNameUtil.GetDynamicFName("DetectSphere"), (n = this.Owner?.D_AddComponentByClass(UE.SphereComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransformDouble, !1, e)).SetSphereRadius(50, !1); n.SetGenerateOverlapEvents(!1), n.KuroSetPassiveCollision(!0); n.bKuroOverlapNotify = !1; n.SetCollisionProfileName(e, !0)); this.ActorInternal && this.ActorInternal.IsValid() ? (this.SetActorVisible(!1, "[SceneItemActorComponent.OnInit] 默认隐藏"); this.SetCollisionEnable(!1, "[SceneItemActorComponent.OnInit] 默认关闭碰撞"); this.SetTickEnable(!1, "[SceneItemActorComponent.OnInit] 默认关闭Tick"), UE.KuroStaticLibrary.IsObjectClassByName(this.ActorInternal, CharacterNameDefines_1.CharacterNameDefines.BP_BASEITEM) ? (this.ActorInternal.ApplyEntityId(this.Entity.Id); this.ActorInternal.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.Proto_SceneItem)); this.ActorInternal.SetPrimitiveBlueprintTypeName(new UE.FName(this.CreatureDataInternal.EntityPbModelConfigId)); this.Cmn(); this.xnn(), GlobalData_1.GlobalData.IsPlayInEditor && (i = this.CreatureDataInternal.GetPbDataId()) && this.ActorInternal.Tags.Add(new UE.FName("PbDataId:" + i)), GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.ActorInternal) : this.Entity.RegisterToGameBudgetController(this.ActorInternal); this.hmn = this.ActorInternal; this.dmn()), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id; this.ActorInternal), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[CharacterActorComponent.OnInit] 该物体蓝图类型不是BaseItem", ["EntityId";
+        n = (e = n ? -1 : t.ModelId, (0, IComponent_1.getComponent)(i.ComponentsData, "ModelComponent"));
+        return t ? (n ? (i = this.CreatureDataInternal.GetModelConfig()).ID ? this.ActorInternal = ActorUtils_1.ActorUtils.LoadActorByModelConfig(i; this.CreatureDataInternal.D_GetTransform()) : this.ActorInternal = ActorUtils_1.ActorUtils.LoadActorByPath(this.CreatureDataInternal.ModelBlueprintPath; this.CreatureDataInternal.D_GetTransform(); this.CreatureDataInternal.GetPbDataId()) : (0 < e && this.CreatureDataInternal.SetModelConfig(e); this.ActorInternal = ActorUtils_1.ActorUtils.LoadActorByModelConfig(this.CreatureDataInternal.GetModelConfig(); this.CreatureDataInternal.D_GetTransform())); this.ActorInternal && (this.ActorInternal.OnDestroyed.Add(this.v9e); this.CreatureData.GetBaseInfo()?.ScanFunction) && (t = FNameUtil_1.FNameUtil.GetDynamicFName("DetectSphere"), (n = this.Owner?.D_AddComponentByClass(UE.SphereComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransformDouble, !1, t)).SetSphereRadius(50, !1); n.SetGenerateOverlapEvents(!1), n.KuroSetPassiveCollision(!0); n.bKuroOverlapNotify = !1; n.SetCollisionProfileName(t, !0)); this.ActorInternal && this.ActorInternal.IsValid() ? (this.SetActorVisible(!1, "[SceneItemActorComponent.OnInit] 默认隐藏"); this.SetCollisionEnable(!1, "[SceneItemActorComponent.OnInit] 默认关闭碰撞"); this.SetTickEnable(!1, "[SceneItemActorComponent.OnInit] 默认关闭Tick"), UE.KuroStaticLibrary.IsObjectClassByName(this.ActorInternal, CharacterNameDefines_1.CharacterNameDefines.BP_BASEITEM) ? (this.ActorInternal.ApplyEntityId(this.Entity.Id); this.ActorInternal.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.Proto_SceneItem)); this.ActorInternal.SetPrimitiveBlueprintTypeName(new UE.FName(this.CreatureDataInternal.EntityPbModelConfigId)); this.Cmn(); this.xnn(), GlobalData_1.GlobalData.IsPlayInEditor && (i = this.CreatureDataInternal.GetPbDataId()) && this.ActorInternal.Tags.Add(new UE.FName("PbDataId:" + i)), GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.ActorInternal) : this.Entity.RegisterToGameBudgetController(this.ActorInternal); this.hmn = this.ActorInternal; this.dmn()), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id; this.ActorInternal), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[CharacterActorComponent.OnInit] 该物体蓝图类型不是BaseItem", ["EntityId";
 this.Entity.Id], ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType";
 this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId";
@@ -277,15 +284,15 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        var t;
-        return (void 0 !== this.Entity.GetComponent(171) || void 0 !== this.Entity.GetComponent(239)) && (this.OverrideStaticMeshFromSceneInteraction(); this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3); t = t?.BodyInstance) && (t.bLockXRotation = !1; t.bLockYRotation = !1; t.bLockZRotation = !1; t.LinearDamping = 1; t.AngularDamping = 1.5);
+        var e;
+        return (void 0 !== this.Entity.GetComponent(174) || void 0 !== this.Entity.GetComponent(242)) && (this.OverrideStaticMeshFromSceneInteraction(); this.PhysicsMode = 0, (e = this.GetPrimitiveComponent()).SetCollisionEnabled(3); e = e?.BodyInstance) && (e.bLockXRotation = !1; e.bLockYRotation = !1; e.bLockZRotation = !1; e.LinearDamping = 1; e.AngularDamping = 1.5);
         this.gJl();
         this.Vr(), !0
     }
     gJl()
     {
-        var t = this.CreatureDataInternal.GetPbDataId();
-        0 !== t && (SceneItemActorComponent_1.Zsh?.IsValid() || (SceneItemActorComponent_1.Zsh = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), SceneItemActorComponent_1.Zsh?.IsValid())) && SceneItemActorComponent_1.Zsh?.RegisterEntity(t; this.CreatureDataInternal.IsPreAwakeEntity)
+        var e = this.CreatureDataInternal.GetPbDataId();
+        0 !== e && (SceneItemActorComponent_1.Zsh?.IsValid() || (SceneItemActorComponent_1.Zsh = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), SceneItemActorComponent_1.Zsh?.IsValid())) && SceneItemActorComponent_1.Zsh?.RegisterEntity(e; this.CreatureDataInternal.IsPreAwakeEntity)
     }
     Vr()
     {
@@ -293,8 +300,8 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     pJl()
     {
-        var t = this.CreatureDataInternal.GetPbDataId();
-        0 !== t && SceneItemActorComponent_1.Zsh?.IsValid() && SceneItemActorComponent_1.Zsh?.UnRegisterEntity(t)
+        var e = this.CreatureDataInternal.GetPbDataId();
+        0 !== e && SceneItemActorComponent_1.Zsh?.IsValid() && SceneItemActorComponent_1.Zsh?.UnRegisterEntity(e)
     }
     sya()
     {
@@ -309,18 +316,18 @@ this.CreatureData.GetPbDataId()]), !1)
     OnEnable()
     {
         this.OnSetActorActive(!0);
-        var t = this.CreatureData.GetVisible();
-        this.ToggleSceneInteractionVisible(t, t ? () =>
+        var e = this.CreatureData.GetVisible();
+        this.ToggleSceneInteractionVisible(e, e ? () =>
         {
             this.SetupSceneInteractionWhenLoadCompleted()
         } : () =>
         {
             this.b4a()
-        }, "SceneItemActorComponent.OnEnable, visible:" + t)
+        }, "SceneItemActorComponent.OnEnable, visible:" + e)
     }
-    OnDisable(t)
+    OnDisable(e)
     {
-        this.OnSetActorActive(!1, t);
+        this.OnSetActorActive(!1, e);
         this.ToggleSceneInteractionVisible(!1, () =>
         {
             this.b4a()
@@ -334,15 +341,15 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnClear()
     {
-        var t;
+        var e;
         return this.ActorInternal && this.ActorInternal.OnDestroyed.Remove(this.v9e);
-        this.hmn instanceof TsEffectActor_1.default ? EffectSystem_1.EffectSystem.RemoveFinishCallback(this.hmn.GetHandle(); this.cmn) : this.hmn?.IsA(UE.EffectSystemActor.StaticClass()) && (t = this.hmn.GetHandle(), EffectSystem_1.EffectSystem.RemoveFinishCallback(t; this.cmn)), super.OnClear();
+        this.hmn instanceof TsEffectActor_1.default ? EffectSystem_1.EffectSystem.RemoveFinishCallback(this.hmn.GetHandle(); this.cmn) : this.hmn?.IsA(UE.EffectSystemActor.StaticClass()) && (e = this.hmn.GetHandle(), EffectSystem_1.EffectSystem.RemoveFinishCallback(e; this.cmn)), super.OnClear();
         this.umn(), !0
     }
     umn()
     {
-        var t = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(this.u9e);
-        t?.IsValid() && void 0 !== t.GetAttachParentActor() && ControllerHolder_1.ControllerHolder.AttachToActorController.DetachActor(t, !1, "SceneInteractionLevel.AttachToActor", 1, 1, 1), -1 !== this.u9e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "销毁场景交互物", ["HandleId";
+        var e = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(this.u9e);
+        e instanceof SceneInteractionActor_1.default && e.IsValid() && (e.OverrideEffectParmaFunc = void 0; e.OverrideEffectActor = void 0), e?.IsValid() && void 0 !== e.GetAttachParentActor() && ControllerHolder_1.ControllerHolder.AttachToActorController.DetachActor(e, !1, "SceneInteractionLevel.AttachToActor", 1, 1, 1), -1 !== this.u9e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "销毁场景交互物", ["HandleId";
 this.u9e]), SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(this.u9e); this.u9e = -1);
         this.omn = !1;
         this.imn = void 0
@@ -353,25 +360,25 @@ this.u9e]), SceneInteractionManager_1.SceneInteractionManager.Get().DestroyScene
     }
     Cmn()
     {
-        var t = this.ActorInternal;
-        e = this.CreatureDataInternal.GetModelConfig();
-        e && (UE.KismetSystemLibrary.IsValidSoftObjectReference(e.网格体) ? (this.InitSkeletalMeshComponent(), ActorUtils_1.ActorUtils.LoadAndChangeMeshAnim(this.emn, e.网格体, e.动画蓝图)) : (this.StaticMeshComponent || (this.StaticMeshComponent = t.GetComponentByClass(UE.StaticMeshComponent.StaticClass())); this.StaticMeshComponent || (this.StaticMeshComponent = t.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1))))
+        var e = this.ActorInternal;
+        t = this.CreatureDataInternal.GetModelConfig();
+        t && (UE.KismetSystemLibrary.IsValidSoftObjectReference(t.网格体) ? (this.InitSkeletalMeshComponent(), ActorUtils_1.ActorUtils.LoadAndChangeMeshAnim(this.emn, t.网格体, t.动画蓝图)) : (this.StaticMeshComponent || (this.StaticMeshComponent = e.GetComponentByClass(UE.StaticMeshComponent.StaticClass())); this.StaticMeshComponent || (this.StaticMeshComponent = e.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1))))
     }
-    LoadAndChangeStaticMesh(t)
+    LoadAndChangeStaticMesh(e)
     {
-        var e = this.CreatureDataInternal.GetModelConfig();
-        if (e)
+        var t = this.CreatureDataInternal.GetModelConfig();
+        if (t)
         {
-            const i = e.静态网格体列表.Get(t);
-            i && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) && ResourceSystem_1.ResourceSystem.LoadAsync(i.AssetPathName?.toString(), UE.Object; t =>
+            const i = t.静态网格体列表.Get(e);
+            i && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) && ResourceSystem_1.ResourceSystem.LoadAsync(i.AssetPathName?.toString(), UE.Object; e =>
             {
-                t instanceof UE.StaticMesh ? this.StaticMeshComponent?.IsValid() && (this.StaticMeshComponent.SetStaticMesh(t), t.BodySetup?.IsValid() && this.StaticMeshComponent.SetCollisionProfileName(t.BodySetup.DefaultInstance.CollisionProfileName); this.StaticMeshComponent.SetCollisionEnabled(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "该资源不是静态网格体，请检查model表配置", ["path", i.AssetPathName])
+                e instanceof UE.StaticMesh ? this.StaticMeshComponent?.IsValid() && (this.StaticMeshComponent.SetStaticMesh(e), e.BodySetup?.IsValid() && this.StaticMeshComponent.SetCollisionProfileName(e.BodySetup.DefaultInstance.CollisionProfileName); this.StaticMeshComponent.SetCollisionEnabled(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "该资源不是静态网格体，请检查model表配置", ["path", i.AssetPathName])
             })
         }
     }
-    SetIsSceneInteractionLoadCompleted(t = !0)
+    SetIsSceneInteractionLoadCompleted(e = !0)
     {
-        this.omn = t
+        this.omn = e
     }
     GetIsSceneInteractionLoadCompleted()
     {
@@ -383,27 +390,27 @@ this.u9e]), SceneInteractionManager_1.SceneInteractionManager.Get().DestroyScene
         this.omn = !1;
         this.rmn = !1
     }
-    LoadSceneInteractionLevel(t; e = !1)
+    LoadSceneInteractionLevel(e; t = !1)
     {
         this.umn();
         var i;
         n = this.CreatureDataInternal.GetModelConfig();
-        n && (i = n.场景交互物) && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) ? (this.ResetAllCachedTime(); this.imn = t; this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(i.AssetPathName?.toString(); this.imn; this.ActorLocation; this.ActorRotation, () =>
+        n && (i = n.场景交互物) && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) ? (this.ResetAllCachedTime(); this.imn = e; this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(i.AssetPathName?.toString(); this.imn; this.ActorLocation; this.ActorRotation, () =>
         {
             this.SetupSceneInteractionWhenLoadCompleted()
-        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Rnn), -1 !== this.u9e && void 0 !== (i = this.Doy()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
+        }; this.CreatureData.GetVisible(), t; this.CreatureData.GetPbDataId(); this.Entity.Id; this.Rnn), -1 !== this.u9e && void 0 !== (i = this.KLy()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", e], ["HandleId";
 this.u9e], ["ModelId", n.ID], ["ActorLocation";
 this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
     }
-    Doy()
+    KLy()
     {
         if (this.CreatureData.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n)
         {
-            var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
-            if (t)
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
+            if (e)
             {
-                t = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(t.BlueprintType);
-                if (t) return sceneInteractionLoadPriorityOverrides.get(t.EntityType)
+                e = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(e.BlueprintType);
+                if (e) return sceneInteractionLoadPriorityOverrides.get(e.EntityType)
             }
         }
     }
@@ -415,26 +422,26 @@ this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
 this.u9e], ["ModelId";
 this.CreatureDataInternal.GetModelConfig().ID], ["PbDataId";
 this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionManager.Get().AttachToActor(this.u9e; this.ActorInternal), SceneInteractionManager_1.SceneInteractionManager.Get().SetCollisionActorsOwner(this.u9e; this.ActorInternal), SceneInteractionManager_1.SceneInteractionManager.Get().AttachChildActor(this.u9e);
-            var t;
-            e = this.CreatureData.GetEntityConfigType();
-            i = (e !== Protocol_1.Aki.Protocol.rLs.lTs && e !== Protocol_1.Aki.Protocol.rLs.Proto_Template && (e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.CreatureData.GetPbDataId())) && e.IsScaleEnabled && e.Transform && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "[CHTest]", ["Scale", e.Transform.Scale]), (t = Vector_1.Vector.Create()).Set(e.Transform.Scale?.X ?? 1, e.Transform.Scale?.Y ?? 1, e.Transform.Scale?.Z ?? 1); this.ActorInternal.SetActorScale3D(t.ToUeVectorOld())), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(this.u9e));
+            var e;
+            t = this.CreatureData.GetEntityConfigType();
+            i = (t !== Protocol_1.Aki.Protocol.rLs.lTs && t !== Protocol_1.Aki.Protocol.rLs.Proto_Template && (t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.CreatureData.GetPbDataId())) && t.IsScaleEnabled && t.Transform && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "[CHTest]", ["Scale", t.Transform.Scale]), (e = Vector_1.Vector.Create()).Set(t.Transform.Scale?.X ?? 1, t.Transform.Scale?.Y ?? 1, t.Transform.Scale?.Z ?? 1); this.ActorInternal.SetActorScale3D(e.ToUeVectorOld())), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(this.u9e));
             if (i)
-                for (let t = 0; e = i.Num(); t < e; t++)
+                for (let e = 0; t = i.Num(); e < t; e++)
                 {
-                    var n = i.Get(t);
+                    var n = i.Get(e);
                     n instanceof UE.StaticMeshActor && (n.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE), n.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.INVALID_POS), n.StaticMeshComponent?.SetReceivesDecals(!1))
                 }
-            var s = SceneInteractionManager_1.SceneInteractionManager.Get().GetReceivingDecalsActors(this.u9e);
-            if (s)
-                for (let t = 0; e = s.Num(); t < e; t++) s.Get(t).GetComponentByClass(UE.PrimitiveComponent.StaticClass())?.SetReceivesDecals(!0);
+            var r = SceneInteractionManager_1.SceneInteractionManager.Get().GetReceivingDecalsActors(this.u9e);
+            if (r)
+                for (let e = 0; t = r.Num(); e < t; e++) r.Get(e).GetComponentByClass(UE.PrimitiveComponent.StaticClass())?.SetReceivesDecals(!0);
             this.rmn ? this.gmn() : this.lua();
             this.fmn(), TimerSystem_1.TimerSystem.Delay(() =>
             {
                 this.RefreshShowActor()
             }, 250);
             this.kMl();
-            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(221)?.CurrentTimeScale ?? 1);
-            this.UpdateAkFinalTimeScale(e, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e);
+            t = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(224)?.CurrentTimeScale ?? 1);
+            this.UpdateAkFinalTimeScale(t, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e);
             this.cca || (this.ToggleSceneInteractionVisible(!1, () =>
             {
                 this.b4a()
@@ -450,119 +457,123 @@ this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionMan
     }
     TryRefreshShowActor()
     {
-        var t;
-        e = this.CurLevelPrefabShowActor;
-        !e?.IsValid() || UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.BP_BASEITEM) ? this.RefreshShowActor() : e instanceof TsEffectActor_1.default ? (t = e.GetHandle(), EffectSystem_1.EffectSystem.IsValid(t) || this.RefreshShowActor()) : e.IsA(UE.EffectSystemActor.StaticClass()) && (t = e.GetHandle(), EffectSystem_1.EffectSystem.IsValid(t) || this.RefreshShowActor())
+        var e;
+        t = this.CurLevelPrefabShowActor;
+        !t?.IsValid() || UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.BP_BASEITEM) ? this.RefreshShowActor() : t instanceof TsEffectActor_1.default ? (e = t.GetHandle(), EffectSystem_1.EffectSystem.IsValid(e) || this.RefreshShowActor()) : t.IsA(UE.EffectSystemActor.StaticClass()) && (e = t.GetHandle(), EffectSystem_1.EffectSystem.IsValid(e) || this.RefreshShowActor())
     }
     RefreshShowActor()
     {
         if (this.Entity?.Valid && void 0 !== this.Entity?.GameBudgetManagedToken)
         {
-            let t = void 0;
-            var e;
-            (t = void 0 !== (t = this.GetMainCollisionActor()) && t.GetComponentByClass(UE.MeshComponent.StaticClass()) ? t : UE.KuroStaticLibrary.GetLevelPrefabShowActor(this.ActorInternal)) ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, t); this.hmn !== t && (this.hmn = t; this.dmn(), t instanceof TsEffectActor_1.default ? EffectSystem_1.EffectSystem.AddFinishCallback(t.GetHandle(); this.cmn) : t.IsA(UE.EffectSystemActor.StaticClass()) && (e = t, EffectSystem_1.EffectSystem.AddFinishCallback(e.GetHandle(); this.cmn)))) : (this.hmn = this.ActorInternal; this.dmn(), cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.hmn))
+            let e = void 0;
+            var t;
+            (e = void 0 !== (e = this.GetMainCollisionActor()) && e.GetComponentByClass(UE.MeshComponent.StaticClass()) ? e : UE.KuroStaticLibrary.GetLevelPrefabShowActor(this.ActorInternal)) ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, e); this.hmn !== e && (this.hmn = e; this.dmn(), e instanceof TsEffectActor_1.default ? EffectSystem_1.EffectSystem.AddFinishCallback(e.GetHandle(); this.cmn) : e.IsA(UE.EffectSystemActor.StaticClass()) && (t = e, EffectSystem_1.EffectSystem.AddFinishCallback(t.GetHandle(); this.cmn)))) : (this.hmn = this.ActorInternal; this.dmn(), cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken; this.hmn))
         }
     }
     kMl()
     {
         if (this.CreatureData.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n)
         {
-            var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
-            if (t)
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
+            if (e)
             {
-                t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelPrefabPerformComponent");
-                if (t)
+                e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent");
+                if (e)
                 {
-                    const e = t.PrefabParams;
-                    if (e)
+                    const t = e.PrefabParams;
+                    if (t)
                     {
-                        t = this.GetInteractionMainActor();
-                        const i = t.GetActorByKey(e.ReferenceActorKey);
-                        i && (t.OverrideEffectActor = i; t.OverrideEffectParmaFunc = () =>
+                        e = this.GetInteractionMainActor();
+                        if (e instanceof SceneInteractionActor_1.default && e.IsValid())
                         {
-                            switch (e.Params.Type)
+                            const i = e.GetActorByKey(t.ReferenceActorKey);
+                            i?.IsValid() && i instanceof UE.BP_EffectActor_C && (e.OverrideEffectActor = i; e.OverrideEffectParmaFunc = () =>
                             {
-                                case "Decal":
-                                    var t = i;
-                                    EffectSystem_1.EffectSystem.IsValid(t.EffectComponent) && EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(t.EffectComponent; this.GMl);
-                                    break;
-                                case "RushWarningEffect":
-                                    t = i;
-                                    EffectSystem_1.EffectSystem.IsValid(t.EffectComponent) && EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(t.EffectComponent; this.Okl)
-                            }
-                        })
+                                if (EffectSystem_1.EffectSystem.IsValid(i.EffectComponent)) switch (t.Params.Type)
+                                {
+                                    case "Decal":
+                                        EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(i.EffectComponent; this.GMl);
+                                        break;
+                                    case "RushWarningEffect":
+                                        EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(i.EffectComponent; this.Okl);
+                                        break;
+                                    case "FireBoxLamp":
+                                        EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(i.EffectComponent; this.JIM)
+                                }
+                            })
+                        }
                     }
                 }
             }
         }
     }
-    ToggleSceneInteractionVisible(t; e = void 0; i = "")
+    ToggleSceneInteractionVisible(e; t = void 0; i = "")
     {
-        !this.omn && (this.cca = t, -1 === this.u9e) || SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(this.u9e, t; this.CreatureData.GetRemoveState(), e, i)
+        !this.omn && (this.cca = e, -1 === this.u9e) || SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(this.u9e, e; this.CreatureData.GetRemoveState(), t, i)
     }
-    SwitchToState(t, e, i)
+    SwitchToState(e, t, i)
     {
-        -1 !== this.u9e && this.imn !== t && (this.pmn(t; this.imn); this.imn = t, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.u9e; this.imn, e, !1, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "场景交互物改变状态", ["targetState", t], ["HandleId";
+        -1 !== this.u9e && this.imn !== e && (this.pmn(e; this.imn); this.imn = e, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.u9e; this.imn, t, !1, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "场景交互物改变状态", ["targetState", e], ["HandleId";
 this.u9e], ["ModelId";
-this.CreatureDataInternal.GetModelConfig().ID], ["needTransition", e], ["jumpToEnd", i]); this.RefreshShowActor())
+this.CreatureDataInternal.GetModelConfig().ID], ["needTransition", t], ["jumpToEnd", i]); this.RefreshShowActor())
     }
     fmn()
     {
-        var t;
-        20 === this.imn && (t = this.GetInteractionMainActor()) && !t.States.Get(this.imn) && this.pmn(this.imn)
+        var e;
+        20 === this.imn && (e = this.GetInteractionMainActor()) && !e.States.Get(this.imn) && this.pmn(this.imn)
     }
-    pmn(t; e = 22)
+    pmn(e; t = 22)
     {
-        20 === t && this.SetSceneItemActorHide(!0);
-        20 === e && this.SetSceneItemActorHide(!1)
+        20 === e && this.SetSceneItemActorHide(!0);
+        20 === t && this.SetSceneItemActorHide(!1)
     }
-    PlaySceneInteractionEffect(t)
+    PlaySceneInteractionEffect(e)
     {
-        -1 !== this.u9e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "场景交互物播放特效", ["effectKey", t], ["HandleId";
+        -1 !== this.u9e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "场景交互物播放特效", ["effectKey", e], ["HandleId";
 this.u9e], ["ModelId";
-this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.SceneInteractionManager.Get().PlaySceneInteractionEffect(this.u9e, t))
+this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.SceneInteractionManager.Get().PlaySceneInteractionEffect(this.u9e, e))
     }
-    EndSceneInteractionEffect(t)
+    EndSceneInteractionEffect(e)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().EndSceneInteractionEffect(this.u9e, t)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().EndSceneInteractionEffect(this.u9e, e)
     }
-    PlayExtraEffect(t; e = !0)
+    PlayExtraEffect(e; t = !0)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().PlayExtraEffectByTag(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().PlayExtraEffectByTag(this.u9e, e, t)
     }
-    StopExtraEffect(t)
+    StopExtraEffect(e)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().StopExtraEffectByTag(this.u9e, t)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().StopExtraEffectByTag(this.u9e, e)
     }
-    UpdateHitInfo(t, e)
+    UpdateHitInfo(e, t)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().UpdateHitInfo(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().UpdateHitInfo(this.u9e, e, t)
     }
-    SetOverrideSeqBindActor(t, e)
+    SetOverrideSeqBindActor(e, t)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetOverrideSeqBindActor(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetOverrideSeqBindActor(this.u9e, e, t)
     }
-    UnsetOverrideSeqBindActor(t, e)
+    UnsetOverrideSeqBindActor(e, t)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().UnsetOverrideSeqBindActor(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().UnsetOverrideSeqBindActor(this.u9e, e, t)
     }
-    PlaySceneInteractionEndEffect(t)
+    PlaySceneInteractionEndEffect(e)
     {
-        -1 !== this.u9e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 7, "场景交互物播放结束特效", ["effectKey", t], ["HandleId";
+        -1 !== this.u9e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 7, "场景交互物播放结束特效", ["effectKey", e], ["HandleId";
 this.u9e], ["ModelId";
-this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.SceneInteractionManager.Get().PlaySceneInteractionEndEffect(this.u9e, t))
+this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.SceneInteractionManager.Get().PlaySceneInteractionEndEffect(this.u9e, e))
     }
-    GetActorInSceneInteraction(t)
+    GetActorInSceneInteraction(e)
     {
-        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(this.u9e, t)
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(this.u9e, e)
     }
-    GetActorInSceneInteractionOriginalRelTransform(t)
+    GetActorInSceneInteractionOriginalRelTransform(e)
     {
-        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActorOriginalRelTransform(this.u9e, t)
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActorOriginalRelTransform(this.u9e, e)
     }
-    GetRefActorsInSceneInteractionByTag(t)
+    GetRefActorsInSceneInteractionByTag(e)
     {
-        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetRefSceneInteractionActorsByTag(this.u9e, t)
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetRefSceneInteractionActorsByTag(this.u9e, e)
     }
     GetAllActorsInSceneInteractionLevel()
     {
@@ -575,159 +586,159 @@ this.CreatureDataInternal.GetModelConfig().ID]), SceneInteractionManager_1.Scene
     }
     gmn()
     {
-        var t, e, i, n; -
-        1 !== this.u9e && (i = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e)) && (t = i.GetComponentByClass(UE.StaticMeshComponent.StaticClass()); e = this.Owner.GetComponentByClass(UE.StaticMeshComponent.StaticClass()), t) && e && (i = t.StaticMesh, (n = UE.NewArray(UE.Transform)).Add(t.GetRelativeTransform()), UE.KuroStaticMeshLibrary.MergeSimpleCollisions(t, n); e.SetStaticMesh(t.StaticMesh); this.zGa(e.GetCollisionEnabled()) && e.SetCollisionEnabled(0); this.YGa = !0; e.SetCollisionEnabled(3); e.SetHiddenInGame(!0); t.SetStaticMesh(i))
+        var e, t, i, n; -
+        1 !== this.u9e && (i = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e)) && (e = i.GetComponentByClass(UE.StaticMeshComponent.StaticClass()); t = this.Owner.GetComponentByClass(UE.StaticMeshComponent.StaticClass()), e) && t && (i = e.StaticMesh, (n = UE.NewArray(UE.Transform)).Add(e.GetRelativeTransform()), UE.KuroStaticMeshLibrary.MergeSimpleCollisions(e, n); t.SetStaticMesh(e.StaticMesh); this.zGa(t.GetCollisionEnabled()) && t.SetCollisionEnabled(0); this.YGa = !0; t.SetCollisionEnabled(3); t.SetHiddenInGame(!0); e.SetStaticMesh(i))
     }
     lua()
     {
-        var e = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e);
-        if (e)
+        var t = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e);
+        if (t)
         {
-            let t = e.GetComponentByClass(UE.ShapeComponent.StaticClass());
-            (t = t || e.GetComponentByClass(UE.StaticMeshComponent.StaticClass())) && (this.zGa(t.GetCollisionEnabled()) && t.SetCollisionEnabled(0); this.YGa = !0; t.SetCollisionEnabled(3))
+            let e = t.GetComponentByClass(UE.ShapeComponent.StaticClass());
+            (e = e || t.GetComponentByClass(UE.StaticMeshComponent.StaticClass())) && (this.zGa(e.GetCollisionEnabled()) && e.SetCollisionEnabled(0); this.YGa = !0; e.SetCollisionEnabled(3))
         }
     }
-    zGa(t)
+    zGa(e)
     {
-        return 2 === t || 3 === t
+        return 2 === e || 3 === e
     }
-    ChangeSceneInteractionPlayDirection(t)
+    ChangeSceneInteractionPlayDirection(e)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().ChangeSceneInteractionPlayDirection(this.u9e, t)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().ChangeSceneInteractionPlayDirection(this.u9e, e)
     }
-    GetActiveTagSequencePlaybackProgress(t)
+    GetActiveTagSequencePlaybackProgress(e)
     {
-        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActiveTagSequencePlaybackProgress(this.u9e, t)
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActiveTagSequencePlaybackProgress(this.u9e, e)
     }
-    SetActiveTagSequencePlaybackProgress(t, e)
+    SetActiveTagSequencePlaybackProgress(e, t)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetActiveTagSequencePlaybackProgress(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetActiveTagSequencePlaybackProgress(this.u9e, e, t)
     }
-    GetActiveTagSequenceDurationTime(t)
+    GetActiveTagSequenceDurationTime(e)
     {
-        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActiveTagSequenceDurationTime(this.u9e, t)
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActiveTagSequenceDurationTime(this.u9e, e)
     }
-    SetActiveTagSequenceDurationTime(t, e)
+    SetActiveTagSequenceDurationTime(e, t)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetActiveTagSequenceDurationTime(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetActiveTagSequenceDurationTime(this.u9e, e, t)
     }
-    PauseActiveTagSequence(t)
+    PauseActiveTagSequence(e)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().PauseActiveTagSequence(this.u9e, t)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().PauseActiveTagSequence(this.u9e, e)
     }
-    ResumeActiveTagSequence(t; e = !1)
+    ResumeActiveTagSequence(e; t = !1)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().ResumeActiveTagSequence(this.u9e, t, e)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().ResumeActiveTagSequence(this.u9e, e, t)
     }
-    GetIsActiveTagSequencePlayReverseFromConfig(t)
+    GetIsActiveTagSequencePlayReverseFromConfig(e)
     {
-        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetIsActiveTagSequencePlayReverseFromConfig(this.u9e, t)
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetIsActiveTagSequencePlayReverseFromConfig(this.u9e, e)
     }
-    PlayActiveTagSequenceTo(t, e; i = !1)
+    PlayActiveTagSequenceTo(e, t; i = !1)
     {
-        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().PlayActiveTagSequenceTo(this.u9e, t, e, i)
+        -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().PlayActiveTagSequenceTo(this.u9e, e, t, i)
     }
-    FixBornLocation(t, e)
+    FixBornLocation(e, t)
     {
         var [i, n] = this.CheckGround();
-        i && n.bBlockingHit && (t && (i = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, 0, i); this.SetActorLocation(i.ToUeVector(); this.constructor.name, !1)), e) && (t = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, t), (i = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(this.ActorInternal.GetActorUpVector()); e = MathUtils_1.MathUtils.CommonTempQuat, Quat_1.Quat.FindBetweenVectors(i, t, e); n = MathUtils_1.MathUtils.CommonTempRotator, MathUtils_1.MathUtils.ComposeRotator(this.ActorRotationProxy, e.Rotator(), n); this.SetActorRotation(n.ToUeRotator(); this.constructor.name, !1)), ModelManager_1.ModelManager.TraceElementModel.ClearLineTrace()
+        i && n.bBlockingHit && (e && (i = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, 0, i); this.SetActorLocation(i.ToUeVector(); this.constructor.name, !1)), t) && (e = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, e), (i = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(this.ActorInternal.GetActorUpVector()); t = MathUtils_1.MathUtils.CommonTempQuat, Quat_1.Quat.FindBetweenVectors(i, e, t); n = MathUtils_1.MathUtils.CommonTempRotator, MathUtils_1.MathUtils.ComposeRotator(this.ActorRotationProxy, t.Rotator(), n); this.SetActorRotation(n.ToUeRotator(); this.constructor.name, !1)), ModelManager_1.ModelManager.TraceElementModel.ClearLineTrace()
     }
     CheckGround()
     {
-        var t = this.ActorLocationProxy;
-        e = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation;
-        i = (e.Set(t.X, t.Y, t.Z + FIX_SPAWN_TRACE_UP), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation);
-        t = (i.Set(t.X, t.Y, t.Z + FIX_SPAWN_TRACE_DOWN), ModelManager_1.ModelManager.TraceElementModel.GetLineTrace());
-        e = (t.WorldContextObject = this.ActorInternal, t.ActorsToIgnore.Empty(), t.ActorsToIgnore.Add(Global_1.Global.BaseCharacter), TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, i), TraceElementCommon_1.TraceElementCommon.LineTrace(t, PROFILE_KEY));
-        i = t.HitResult;
-        return t.ClearCacheData(), [e, i]
+        var e = this.ActorLocationProxy;
+        t = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation;
+        i = (t.Set(e.X, e.Y, e.Z + FIX_SPAWN_TRACE_UP), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation);
+        e = (i.Set(e.X, e.Y, e.Z + FIX_SPAWN_TRACE_DOWN), ModelManager_1.ModelManager.TraceElementModel.GetLineTrace());
+        t = (e.WorldContextObject = this.ActorInternal, e.ActorsToIgnore.Empty(), e.ActorsToIgnore.Add(Global_1.Global.BaseCharacter), TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, i), TraceElementCommon_1.TraceElementCommon.LineTrace(e, PROFILE_KEY));
+        i = e.HitResult;
+        return e.ClearCacheData(), [t, i]
     }
     CheckGoundWithBox()
     {
-        var t, e, i, n;
-        s = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e);
-        return void 0 === s ? [!1, void 0] : (t = s.K2_GetActorRotation(), s.K2_SetActorRotation(new UE.Rotator(0, 0, 0), !1), s.D_GetActorBounds(!1; this.mri; this.smn), s.K2_SetActorRotation(t, !1), (s = MathUtils_1.MathUtils.CommonTempVector).FromUeVector((0, puerts_1.$unref)(this.mri)), (n = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation).Set(s.X, s.Y, s.Z + FIX_SPAWN_TRACE_UP), (e = ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation).Set(s.X, s.Y, s.Z + FIX_SPAWN_TRACE_DOWN), (s = ModelManager_1.ModelManager.TraceElementModel.GetBoxTrace()).WorldContextObject = this.ActorInternal; i = (0, puerts_1.$unref)(this.smn); s.HalfSizeX = i.X - 2; s.HalfSizeY = i.Y - 2; s.HalfSizeZ = i.Z - 2, TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, n), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s, e), TraceElementCommon_1.TraceElementCommon.SetBoxOrientation(s, t); i = TraceElementCommon_1.TraceElementCommon.BoxTrace(s, PROFILE_KEY); n = s.HitResult, s.ClearCacheData(), [i, n])
+        var e, t, i, n;
+        r = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e);
+        return void 0 === r ? [!1, void 0] : (e = r.K2_GetActorRotation(), r.K2_SetActorRotation(new UE.Rotator(0, 0, 0), !1), r.D_GetActorBounds(!1; this.mri; this.smn), r.K2_SetActorRotation(e, !1), (r = MathUtils_1.MathUtils.CommonTempVector).FromUeVector((0, puerts_1.$unref)(this.mri)), (n = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation).Set(r.X, r.Y, r.Z + FIX_SPAWN_TRACE_UP), (t = ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation).Set(r.X, r.Y, r.Z + FIX_SPAWN_TRACE_DOWN), (r = ModelManager_1.ModelManager.TraceElementModel.GetBoxTrace()).WorldContextObject = this.ActorInternal; i = (0, puerts_1.$unref)(this.smn); r.HalfSizeX = i.X - 2; r.HalfSizeY = i.Y - 2; r.HalfSizeZ = i.Z - 2, TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, n), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, t), TraceElementCommon_1.TraceElementCommon.SetBoxOrientation(r, e); i = TraceElementCommon_1.TraceElementCommon.BoxTrace(r, PROFILE_KEY); n = r.HitResult, r.ClearCacheData(), [i, n])
     }
-    SetSceneItemActorHide(t)
+    SetSceneItemActorHide(e)
     {
-        this.ActorInternal?.IsValid() && this.vmn(this.ActorInternal, t)
+        this.ActorInternal?.IsValid() && this.vmn(this.ActorInternal, e)
     }
-    vmn(t, e)
+    vmn(e, t)
     {
-        if (t?.IsValid())
+        if (e?.IsValid())
         {
             var i = (0, puerts_1.$ref)(void 0);
-            n = (t.GetAttachedActors(i, !0), (0, puerts_1.$unref)(i));
+            n = (e.GetAttachedActors(i, !0), (0, puerts_1.$unref)(i));
             if (n && 0 < n.Num())
-                for (let t = 0; t < n.Num(); t++)
+                for (let e = 0; e < n.Num(); e++)
                 {
-                    var s = n.Get(t);
-                    s && this.vmn(s, e)
+                    var r = n.Get(e);
+                    r && this.vmn(r, t)
                 }
-            t !== this.ActorInternal ? (t.SetActorHiddenInGame(e); t.SetActorEnableCollision(!e)) : (i = this.GetPrimitiveComponent())?.IsValid() && (e && 4 === this.amn && (this.amn = i.GetCollisionEnabled()); i.SetCollisionEnabled(e ? 0 : this.amn))
+            e !== this.ActorInternal ? (e.SetActorHiddenInGame(t); e.SetActorEnableCollision(!t)) : (i = this.GetPrimitiveComponent())?.IsValid() && (t && 4 === this.amn && (this.amn = i.GetCollisionEnabled()); i.SetCollisionEnabled(t ? 0 : this.amn))
         }
     }
-    OnChangeTimeDilation(t)
+    OnChangeTimeDilation(e)
     {
-        var t = t * (this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1);
-        e = (this.ActorInternal.CustomTimeDilation = t; this.GetInteractionMainActor());
-        e?.IsValid() && e.SetTimeDilation(t)
+        var e = e * (this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1);
+        t = (this.ActorInternal.CustomTimeDilation = e; this.GetInteractionMainActor());
+        t?.IsValid() && t.SetTimeDilation(e)
     }
-    GetSocketLocation(t)
+    GetSocketLocation(e)
     {
-        if (this.omn && !FNameUtil_1.FNameUtil.IsNothing(t))
+        if (this.omn && !FNameUtil_1.FNameUtil.IsNothing(e))
         {
-            t = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(this.u9e, t.toString());
-            if (t?.IsValid()) return t.D_K2_GetActorLocation()
+            e = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(this.u9e, e.toString());
+            if (e?.IsValid()) return e.D_K2_GetActorLocation()
         }
         return this.ActorLocation
     }
-    GetSocketTransform(t)
+    GetSocketTransform(e)
     {
-        if (this.omn && !FNameUtil_1.FNameUtil.IsNothing(t))
+        if (this.omn && !FNameUtil_1.FNameUtil.IsNothing(e))
         {
-            t = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(this.u9e, t.toString());
-            if (t?.IsValid()) return t.D_GetTransform()
+            e = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionActorByKey(this.u9e, e.toString());
+            if (e?.IsValid()) return e.D_GetTransform()
         }
         return this.ActorTransform
     }
-    UpdateInteractionMaterialColorParam(t, e, i, n; s = 1)
+    UpdateInteractionMaterialColorParam(e, t, i, n; r = 1)
     {
-        var r = this.GetInteractionMainActor();
-        r && r.InteractionMaterialController && (this.mmn || (this.mmn = new UE.LinearColor); this.mmn.R = e; this.mmn.G = i; this.mmn.B = n; this.mmn.A = s, r.InteractionMaterialController.ChangeVectorParameter(this.mmn, t))
+        var s = this.GetInteractionMainActor();
+        s && s.InteractionMaterialController && (this.mmn || (this.mmn = new UE.LinearColor); this.mmn.R = t; this.mmn.G = i; this.mmn.B = n; this.mmn.A = r, s.InteractionMaterialController.ChangeVectorParameter(this.mmn, e))
     }
     GetInteractCollisionActor()
     {
         return -1 === this.u9e ? this.HasMesh() ? this.Owner : void 0 : SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.u9e)
     }
-    GetReferenceActor(t)
+    GetReferenceActor(e)
     {
-        var e = this.GetInteractionMainActor();
-        return e && e instanceof SceneInteractionActor_1.default ? e.GetActorByKey(t) : void 0
+        var t = this.GetInteractionMainActor();
+        return t && t instanceof SceneInteractionActor_1.default ? t.GetActorByKey(e) : void 0
     }
-    UpdateAkFinalTimeScale(t; e = !1)
+    UpdateAkFinalTimeScale(e; t = !1)
     {
-        !e && t === this.pKc || ((e = this.Owner) && this.vKc(e, t; this.pKc), (e = this.GetInteractionMainActor()) && this.vKc(e, t; this.pKc); this.pKc = t)
+        !t && e === this.pKc || ((t = this.Owner) && this.vKc(t, e; this.pKc), (t = this.GetInteractionMainActor()) && this.vKc(t, e; this.pKc); this.pKc = e)
     }
-    vKc(t, e, i)
+    vKc(e, t, i)
     {
-        AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", e,
+        AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", t,
         {
-            Actor: t
-        }), e < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && i >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", t) : e >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && i < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", t)
+            Actor: e
+        }), t < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && i >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", e) : t >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && i < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", e)
     }
-    SetActorLocationAndRotationExceptSkeletalMesh(t, e, i, n; s = !0)
+    SetActorLocationAndRotationExceptSkeletalMesh(e, t, i, n; r = !0)
     {
-        return this.CachedDesiredActorLocation.FromUeVector(e);
+        return this.CachedDesiredActorLocation.FromUeVector(t);
         this.IsChangingLocation = !0;
-        t = t.SetActorTransformExceptSkeletalMesh(e, i, s, void 0, !0, !0);
+        e = e.SetActorTransformExceptSkeletalMesh(t, i, r, void 0, !0, !0);
         this.IsChangingLocation = !1;
         this.CheckIsForbidSettingLocAndRot(!0, !0);
         this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(n + ".SetActorLocationAndRotationExceptMesh", 1);
-        this.ResetTransformCachedTime(), t
+        this.ResetTransformCachedTime(), e
     }
 };
 SceneItemActorComponent.Zsh = void 0;
-SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], SceneItemActorComponent);
+SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(222)], SceneItemActorComponent);
 exports.SceneItemActorComponent = SceneItemActorComponent;
 //# sourceMappingURL=SceneItemActorComponent.js.map

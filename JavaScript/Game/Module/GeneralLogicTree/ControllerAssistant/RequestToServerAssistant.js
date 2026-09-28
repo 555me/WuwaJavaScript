@@ -55,7 +55,7 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
     {
         var t;
         i = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(e.BtType, e.TreeConfigId, e.NodeId);
-        i ? "ChildQuest" !== i.Type ? r(!1) : ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition.PreConditions, void 0, e, "ClientPreCheck") ? (TimeOfDayController_1.TimeOfDayController.SyncServerGameTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second); i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e.TreeIncId), (t = Protocol_1.Aki.Protocol.rJn.create()).d9n = i ?? 0; t.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId); t.b5n = e.NodeId, Net_1.Net.Call(27075, t; e =>
+        i ? "ChildQuest" !== i.Type ? r(!1) : ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition.PreConditions, void 0, e, "ClientPreCheck") ? (TimeOfDayController_1.TimeOfDayController.SyncServerGameTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second); i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e.TreeIncId), (t = Protocol_1.Aki.Protocol.rJn.create()).d9n = i ?? 0; t.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId); t.b5n = e.NodeId, Net_1.Net.Call(19815, t; e =>
         {
             var o;
             e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.BEs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreeNodeNotActive && (o = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.BEs), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GeneralLogicTree", 19, o), r(e.BEs === Protocol_1.Aki.Protocol.Q4n.KRs)
@@ -67,7 +67,7 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
         t = Protocol_1.Aki.Protocol.Rf_.create();
         t.d9n = o ?? 0;
         t.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId);
-        t.b5n = e.NodeId, Net_1.Net.Call(23335, t; e =>
+        t.b5n = e.NodeId, Net_1.Net.Call(26833, t; e =>
         {
             var o;
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (o = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GeneralLogicTree", 19, o), r(e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
@@ -85,51 +85,51 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
             f9n: t,
             W4n: i
         });
-        Net_1.Net.Call(29019, n; e =>
+        Net_1.Net.Call(16825, n; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 15221), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeTimerInfoChanged, o, r, t, i)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 26365), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeTimerInfoChanged, o, r, t, i)
         })
     }
     RequestQuestFastReturnPos(e, o, r)
     {
         var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e);
-        t = Protocol_1.Aki.Protocol.epv.create(
+        t = Protocol_1.Aki.Protocol.pMv.create(
         {
             d9n: t,
             C9n: MathUtils_1.MathUtils.BigIntToLong(e),
             b5n: o
         });
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "GeneralLogicTree:RequestQuestFastReturnPos", ["treeIncId", e], ["nodeId", o]), Net_1.Net.Call(21932, t; e =>
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "GeneralLogicTree:RequestQuestFastReturnPos", ["treeIncId", e], ["nodeId", o]), Net_1.Net.Call(19158, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16789), r(!1)) : r(!0)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19847), r(!1)) : r(!0)
         })
     }
     RequestLevelPlayFastReturnPos(e, o, r, t)
     {
         var i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(o);
-        i = Protocol_1.Aki.Protocol.ipv.create(
+        i = Protocol_1.Aki.Protocol.yMv.create(
         {
             _ps: e,
             d9n: i,
             C9n: MathUtils_1.MathUtils.BigIntToLong(o),
             b5n: r
         });
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "GeneralLogicTree:RequestLevelPlayFastReturnPos", ["levelPlayId", e], ["treeIncId", o], ["nodeId", r]), Net_1.Net.Call(27117, i; e =>
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "GeneralLogicTree:RequestLevelPlayFastReturnPos", ["levelPlayId", e], ["treeIncId", o], ["nodeId", r]), Net_1.Net.Call(16463, i; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24985), t(!1)) : t(!0)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18541), t(!1)) : t(!0)
         })
     }
     RequestFastReturnDungeon(e, o, r, t, i)
     {
         var n = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e);
-        l = Protocol_1.Aki.Protocol.opv.create();
+        l = Protocol_1.Aki.Protocol.MMv.create();
         l.d9n = n;
         l.C9n = MathUtils_1.MathUtils.BigIntToLong(e);
         l.b5n = o;
-        l.xKv = r;
-        l.C5n = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "GeneralLogicTree:RequestFastReturnDungeon", ["treeIncId", e], ["nodeId", o]), Net_1.Net.Call(17237, l; e =>
+        l.fgy = r;
+        l.C5n = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "GeneralLogicTree:RequestFastReturnDungeon", ["treeIncId", e], ["nodeId", o]), Net_1.Net.Call(26075, l; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22320), i(!1)) : i(!0)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22693), i(!1)) : i(!0)
         })
     }
     RequestGiveUp(o, r)
@@ -142,9 +142,9 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
             d9n: i,
             C9n: MathUtils_1.MathUtils.BigIntToLong(o),
             b5n: e.NodeId
-        }), Net_1.Net.Call(18407, t; e =>
+        }), Net_1.Net.Call(20571, t; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e.BEs === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreeNotFailedNode ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree:请求放弃失败,不是失败节点", ["TreeIncId", o]) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 23552), r(!1)) : r(!0)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e.BEs === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreeNotFailedNode ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree:请求放弃失败,不是失败节点", ["TreeIncId", o]) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 23416), r(!1)) : r(!0)
         })) : r(!1)
     }
     async RequestRollback(o, r)
@@ -177,9 +177,9 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
             d9n: r,
             C9n: MathUtils_1.MathUtils.BigIntToLong(e),
             p9n: o ? 1 : 2
-        }), Net_1.Net.Call(16166, r; e =>
+        }), Net_1.Net.Call(27940, r; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollback"), e.BEs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSaveNewNotRollback) && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 29258, void 0, !1)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollback"), e.BEs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSaveNewNotRollback) && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25479, void 0, !1)
         })) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "请求回退失败，行为树不存在, 并离开黑幕", ["treeId", e]), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollback"))
     }
     RequestTimerEnd(e, o)
@@ -191,7 +191,7 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
             C9n: MathUtils_1.MathUtils.BigIntToLong(e),
             c9n: o
         });
-        Net_1.Net.Call(26053, r; e =>
+        Net_1.Net.Call(15205, r; e =>
         {
             e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.BEs), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GeneralLogicTree", 19, e)
         })
@@ -200,7 +200,7 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
     {
         var r = Protocol_1.Aki.Protocol.wJn.create();
         r.a5n = o;
-        r.h5n = e, Net_1.Net.Call(24544, r; e =>
+        r.h5n = e, Net_1.Net.Call(20564, r; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "GeneralLogicTree:RequestFinishUiGameplay", ["gameplayId", o])
         })
@@ -211,7 +211,7 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
         {
             C9n: MathUtils_1.MathUtils.BigIntToLong(o)
         });
-        Net_1.Net.Call(20455, e; e =>
+        Net_1.Net.Call(20760, e; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "GeneralLogicTree:RequestForcedOccupation", ["treeId", o]), r()
         })
@@ -224,7 +224,7 @@ class RequestToServerAssistant extends ControllerAssistantBase_1.ControllerAssis
         {
             v9n: r,
             M9n: o
-        }); this.pct = !0, Net_1.Net.Call(27346, t; e =>
+        }); this.pct = !0, Net_1.Net.Call(16467, t; e =>
         {
             e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = Vector_1.Vector.Create(e.l8n); this.hkn(o, r, e));
             this.pct = !1

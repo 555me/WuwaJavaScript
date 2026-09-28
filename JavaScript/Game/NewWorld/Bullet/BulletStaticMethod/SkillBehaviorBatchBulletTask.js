@@ -303,7 +303,7 @@ class SkillBehaviorBatchBulletTask
         var i = ResourceSystem_1.ResourceSystem.Load(i.ToAssetPathName(), UE.DAC_BatchCreateBullet_C);
         e = i.Base;
         r = new SkillBehaviorBatchBulletTask;
-        s = (r.wmo = s; r.OQt = t.GetComponent(3)?.Actor, StringUtils_1.NONE_STRING !== e.ContinueWithTag.TagName && (r.Xte = t.GetComponent(222)); r.tRr = t.GetComponent(44); r.Hhc = e.StopOnSkillEnd; t.GetComponent(317));
+        s = (r.wmo = s; r.OQt = t.GetComponent(3)?.Actor, StringUtils_1.NONE_STRING !== e.ContinueWithTag.TagName && (r.Xte = t.GetComponent(225)); r.tRr = t.GetComponent(44); r.Hhc = e.StopOnSkillEnd; t.GetComponent(320));
         h = (r.IQ_ = e.ContinueWithTag.TagId; r.xe = new Array, e.Id.Num());
         for (let t = 0; t < h; t++) r.xe.push(e.Id.Get(t));
         return r.ZZt = e.Interval;

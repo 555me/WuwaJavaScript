@@ -18,12 +18,12 @@ class WheelTowerSeasonOverviewItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.Y5c = 0;
-        this.ehv = void 0;
+        this.Z_v = void 0;
         this.w0f = void 0;
         this.NTt = void 0;
-        this.$av = () => new WheelTowerSeasonMedalSmallItem_1.WheelTowerSeasonMedalSmallItem;
+        this.j_v = () => new WheelTowerSeasonMedalSmallItem_1.WheelTowerSeasonMedalSmallItem;
         this.uD_ = () => new WheelTowerStageMedalSmallItem_1.WheelTowerStageMedalSmallItem;
-        this.shv = () =>
+        this.nuv = () =>
         {
             this.NTt?.(this.Y5c)
         }
@@ -32,20 +32,20 @@ class WheelTowerSeasonOverviewItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.shv]]
+this.nuv]]
     }
     OnStart()
     {
-        this.ehv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.$av; this.GetItem(8).GetOwner());
+        this.Z_v = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.j_v; this.GetItem(8).GetOwner());
         this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9); this.uD_; this.GetItem(10).GetOwner())
     }
     Refresh(e, t, i)
     {
         this.Y5c = e;
         var r = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(e);
-        r && (this.AMv(r); this.UMv(e); this.SetSelected(t))
+        r && (this.abv(r); this.hbv(e); this.SetSelected(t))
     }
-    AMv(e)
+    abv(e)
     {
         this.GetText(2)?.SetText("S" + this.Y5c), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Name);
         this.GetText(3)?.SetText(e.StartVersionId + "-" + e.EndVersionId);
@@ -54,7 +54,7 @@ this.shv]]
         this.GetItem(12)?.SetUIActive(e);
         this.GetItem(14)?.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "NewTower_CurrentSeason")
     }
-    UMv(e)
+    hbv(e)
     {
         var t = ModelManager_1.ModelManager.WheelTowerModel;
         i = t.GetSeasonMedalGroupList(e, 0);
@@ -62,7 +62,7 @@ this.shv]]
         e = i.filter(e => 0 !== e.CurrentMedalId);
         r = t.filter(e => 0 !== e.CurrentMedalId);
         s = 0 < e.length || 0 < r.length;
-        e = (this.GetItem(5)?.SetUIActive(s); this.GetItem(6)?.SetUIActive(!s); this.ehv?.SetActive(0 < e.length); this.w0f?.SetActive(0 < r.length); this.ehv?.RefreshByData(e.map(e => (
+        e = (this.GetItem(5)?.SetUIActive(s); this.GetItem(6)?.SetUIActive(!s); this.Z_v?.SetActive(0 < e.length); this.w0f?.SetActive(0 < r.length); this.Z_v?.RefreshByData(e.map(e => (
         {
             GroupId: e.GroupId
         }))); this.w0f?.RefreshByData(r.map(e => (

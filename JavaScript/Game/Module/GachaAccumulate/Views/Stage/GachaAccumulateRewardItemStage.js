@@ -57,11 +57,11 @@ class GachaAccumulateRewardItemStage extends GridProxyAbstract_1.GridProxyAbstra
     Refresh(t, e, r)
     {
         this.Pe = t;
-        this.Vz0(t);
+        this.QZ0(t);
         this.sbi(t);
         this.GetText(5).SetText(t.Data.GachaNum.toString())
     }
-    Vz0(t)
+    QZ0(t)
     {
         t = t.Data.Status;
         this.GetItem(1).SetUIActive(0 === t);

@@ -36,7 +36,7 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
     OnStart()
     {
         return this.MontageComponent = this.Entity.GetComponent(26);
-        this.TimeScaleComponent = this.Entity.GetComponent(137);
+        this.TimeScaleComponent = this.Entity.GetComponent(139);
         this.d2c(), !0
     }
     IsDead()
@@ -82,7 +82,7 @@ this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.Ti
     TryPlayDeathMontageWithTag(t, e, a)
     {
         let o = void 0;
-        var i = this.Entity.GetComponent(222);
+        var i = this.Entity.GetComponent(225);
         if (i && 0 < this.VCC.size)
             for (const h of this.VCC.values())
                 if (i.HasTag(h.TagId))

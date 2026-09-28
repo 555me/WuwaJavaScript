@@ -46,7 +46,7 @@ class WorldMapAlterMapComponent extends MapComponent_1.MapComponent
         this.AUc?.SetResult(!1);
         this.AUc = void 0
     }
-    async ChangeMapAsync(e, t)
+    async ChangeMapAsync(e, t; a = 0)
     {
         var i = this.NYa.Map;
         i.UnBindMapTileDelegate(), ControllerHolder_1.ControllerHolder.WorldMapController.ClearFocalMarkItem();
@@ -54,12 +54,12 @@ class WorldMapAlterMapComponent extends MapComponent_1.MapComponent
         this.NYa.ReloadComponent(8), void 0 !== t && e === i.MapId && (this.InverseTowerCtrlRoot.SetUIActive(!0); this.PUc(); this.AUc = new CustomPromise_1.CustomPromise; this.WorldMapViewPlaySequenceFunction?.("InverTower", !0).then(() =>
         {
             this.InverseTowerCtrlRoot.SetUIActive(!1)
-        })), await this.xUc(e, t)
+        })), await this.xUc(e, t, a)
     }
-    async xUc(e, t)
+    async xUc(e, t, a)
     {
         var i;
-        !1 === await this.AUc?.Promise ? this.AUc = void 0 : (i = this.NYa.Map, ModelManager_1.ModelManager.WorldMapModel.SetWorldMapSelectedGravity(e, t), await i.ChangeMapAsync(e, ModelManager_1.ModelManager.WorldMapModel.WorldMapSelectGravity ?? 1); this.NYa.MapId = e; this.NYa.RecalculateMapSize(); this.NYa.ReloadComponent(2); this.NYa.MultiFloorComponent.Reset(); this.NYa.Reset(void 0 === t); this.NYa.WorldMapStreamingComponent.BindAll(i.GetAllMapTileItems()); this.NYa.WorldMapStreamingComponent.Update())
+        !1 === await this.AUc?.Promise ? this.AUc = void 0 : (i = this.NYa.Map, ModelManager_1.ModelManager.WorldMapModel.SetWorldMapSelectedGravity(e, t), ModelManager_1.ModelManager.WorldMapModel.InitScaleTier(e, a), ModelManager_1.ModelManager.WorldMapModel.ResetMapScale(e), await i.ChangeMapAsync(e, ModelManager_1.ModelManager.WorldMapModel.WorldMapSelectGravity ?? 1); this.NYa.MapId = e; this.NYa.RecalculateMapSize(); this.NYa.ReloadComponent(2); this.NYa.MultiFloorComponent.Reset(); this.NYa.Reset(void 0 === t); this.NYa.WorldMapStreamingComponent.BindAll(i.GetAllMapTileItems()); this.NYa.WorldMapStreamingComponent.Update())
     }
     ChangeMapGravity()
     {

@@ -30,8 +30,8 @@ class RoverlikeRoleSelectTitlePanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.aly = void 0;
-        this.hly = void 0
+        this.EBy = void 0;
+        this.IBy = void 0
     }
     OnRegisterComponent()
     {
@@ -39,14 +39,14 @@ class RoverlikeRoleSelectTitlePanel extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.aly = new RoverlikeRoleEelmentTagPanel;
-        this.hly = new RoverlikeRoleEelmentTagPanel, await Promise.all([this.aly.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
-this.hly.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
+        this.EBy = new RoverlikeRoleEelmentTagPanel;
+        this.IBy = new RoverlikeRoleEelmentTagPanel, await Promise.all([this.EBy.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
+this.IBy.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
     }
     OnBeforeDestroy()
     {
-        this.aly = void 0;
-        this.hly = void 0
+        this.EBy = void 0;
+        this.IBy = void 0
     }
     RefreshElement(e, t)
     {
@@ -54,14 +54,14 @@ this.hly.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
         this.GetSprite(2)?.SetUIActive(!e);
         var i = this.GetText(0);
         i = (i && (t?.Element ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Element) : i.SetText(""); 1 === t.Id ? i.useChangeColor = !1 : i.useChangeColor = !0), t ? Array.from(t.Tag.entries()) : []);
-        t = e ? this.aly : this.hly;
-        s = e ? this.hly : this.aly;
-        this.lly(t, i[0]);
-        this.lly(s, i[1]);
+        t = e ? this.EBy : this.IBy;
+        s = e ? this.IBy : this.EBy;
+        this.TBy(t, i[0]);
+        this.TBy(s, i[1]);
         this.GetItem(3)?.SetUIActive(e);
         this.GetItem(4)?.SetUIActive(!e)
     }
-    lly(e, t)
+    TBy(e, t)
     {
         e && (t ? (e.SetActive(!0), e.Refresh(t[0], t[1])) : e.SetActive(!1))
     }
@@ -72,10 +72,10 @@ class RoverlikeRoleSelectUnlockPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Xqv = void 0;
+        this.O$v = void 0;
         this.GGt = () =>
         {
-            this.Xqv?.()
+            this.O$v?.()
         }
     }
     OnRegisterComponent()
@@ -86,7 +86,7 @@ this.GGt]]
     }
     SetFunctionCallback(e)
     {
-        this.Xqv = e
+        this.O$v = e
     }
     SetFunctionButtonActive(e)
     {

@@ -70,20 +70,20 @@ class VoiceLanguageSelectView extends LanguageSettingViewBase_1.LanguageSettingV
     {
         super.OnRefreshView(e);
         var a = this.MenuDataIns.OptionsNameList[e.GetIndex()];
-        e.SetMainText(a), void 0 !== this.SelectedToggle && (this.Hzv(this.SelectedToggle); this.Gny(this.SelectedToggle))
+        e.SetMainText(a), void 0 !== this.SelectedToggle && (this.dvy(this.SelectedToggle); this.WPy(this.SelectedToggle))
     }
     OnSelected(e, a)
     {
         2 === e.Updater.Status ? this.ConfirmButton.SetLocalText("PowerConfirm") : this.ConfirmButton.SetLocalText("GoToDownload");
-        this.Hzv(e);
-        this.Gny(e)
+        this.dvy(e);
+        this.WPy(e)
     }
-    Hzv(e)
+    dvy(e)
     {
         var a;
         !CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") || !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 === (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size || (a = 2 === e.Updater.Status, GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(e.GetIndex()) === LanguageSystem_1.LanguageSystem.PackageAudio) ? this.CoverRoleLangToggle.RootUIComp.SetUIActive(!1) : this.CoverRoleLangToggle.RootUIComp.SetUIActive(a)
     }
-    Gny(e)
+    WPy(e)
     {
         GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(e.GetIndex()) === LanguageSystem_1.LanguageSystem.PackageAudio ? this.RoleLangDeleteHint.SetUIActive(!1) : (e = 2 === e.Updater.Status; this.RoleLangDeleteHint.SetUIActive(e))
     }

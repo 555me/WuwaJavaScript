@@ -1,0 +1,621 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.DangoBrawlPnlBackpack = exports.ESlotBgColorReason = void 0;
+const UE = require("ue");
+Info_1 = require("../../../../../../../Core/Common/Info");
+Log_1 = require("../../../../../../../Core/Common/Log");
+TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem");
+EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../../../../../Util/LguiUtil");
+DangoBrawlDefine_1 = require("../../DangoBrawlDefine");
+DangoBrawlInterface_1 = require("../../DangoBrawlInterface");
+DangoBrawlBackpackItemData_1 = require("../../Datas/DangoBrawlBackpackItemData");
+InteractionStateDefine_1 = require("../../Interaction/InteractionStateDefine");
+DangoBrawlCombineUtil_1 = require("../../Util/DangoBrawlCombineUtil");
+DangoBrawlUtil_1 = require("../../Util/DangoBrawlUtil");
+DangoBrawlSmallTips_1 = require("../ItemTips/DangoBrawlSmallTips");
+DangoBrawlCombineEnsureLineHost_1 = require("./DangoBrawlCombineEnsureLineHost");
+DangoBrawlCombineItem_1 = require("./DangoBrawlCombineItem");
+DangoBrawlPnlBackpackGrid_1 = require("./DangoBrawlPnlBackpackGrid");
+DangoBrawlPnlBagItemView_1 = require("./DangoBrawlPnlBagItemView");
+DangoBrawlPnlBagView_1 = require("./DangoBrawlPnlBagView");
+var ESlotBgColorReason;
+! function (i)
+{
+    i[i.None = 0] = "None";
+    i[i.Dragging = 1] = "Dragging";
+    i[i.Sticky = 2] = "Sticky";
+    i[i.LayerMode = 4] = "LayerMode"
+}(ESlotBgColorReason = exports.ESlotBgColorReason || (exports.ESlotBgColorReason = {}));
+class DangoBrawlPnlBackpack extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ActData = void 0;
+        this.mTv = [];
+        this.gTv = [];
+        this.I9v = [];
+        this.dTv = new Map;
+        this.EVv = [];
+        this.dB = 0;
+        this.J0y = 0;
+        this.tGS = void 0;
+        this.X8u = void 0;
+        this.iGS = void 0;
+        this.rGS = void 0;
+        this.oGS = !1;
+        this.nGS = !1;
+        this.sGS = void 0;
+        this.aGS = void 0;
+        this.hGS = void 0;
+        this.lGS = void 0;
+        this._GS = void 0;
+        this.uGS = () =>
+        {
+            DangoBrawlPnlBackpack.cGS() && !this.oGS && (this.dGS(); this.mGS(); this.iGS?.ShowTips(!1))
+        };
+        this.gGS = () =>
+        {
+            DangoBrawlPnlBackpack.cGS() && !this.oGS && this.fGS()
+        };
+        this.CGS = () =>
+        {
+            DangoBrawlPnlBackpack.cGS() && !this.nGS && (this.pGS(); this.vGS(); this.rGS?.ShowTips(!1))
+        };
+        this.yGS = () =>
+        {
+            DangoBrawlPnlBackpack.cGS() && !this.nGS && this.SGS()
+        };
+        this.MGS = () =>
+        {
+            this.oGS = !1;
+            this.dGS()
+        };
+        this.EGS = () =>
+        {
+            this.nGS = !1;
+            this.pGS()
+        };
+        this.IGS = !1;
+        this.TGS = new Set;
+        this.RGS = !1;
+        this.qQv = () =>
+        {
+            this.w9v()
+        };
+        this.wGS = () =>
+        {
+            this.dGS();
+            this.oGS ? this.vGS() : (this.mGS(); this.oGS = !0; this.iGS?.ShowTips(!0))
+        };
+        this.LGS = () =>
+        {
+            this.pGS();
+            this.nGS ? this.mGS() : (this.vGS(); this.nGS = !0; this.rGS?.ShowTips(!0))
+        };
+        this.vPS = i =>
+        {
+            i === InteractionStateDefine_1.EInteractionState.Sticky ? this.tGS |= ESlotBgColorReason.Sticky : this.tGS &= ~ESlotBgColorReason.Sticky;
+            this.PGS()
+        };
+        this.Pgt = (i, t) =>
+        {
+            ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigTypeById(t) === DangoBrawlDefine_1.EDangoBrawlItemType.Bag && (this.tGS |= ESlotBgColorReason.Dragging);
+            this.PGS()
+        };
+        this.QxS = () =>
+        {
+            this.tGS &= ~ESlotBgColorReason.Dragging;
+            this.PGS()
+        };
+        this.b9v = i =>
+        {
+            i ? this.tGS |= ESlotBgColorReason.LayerMode : this.tGS &= ~ESlotBgColorReason.LayerMode;
+            this.PGS()
+        };
+        this.tm = () =>
+        {
+            var i = this.Phy();
+            for (const t of this.mTv) t.SetSelectedVisualState(t.MyUid === i);
+            for (const e of this.gTv) e.SetSelectedVisualState(e.MyUid === i)
+        };
+        this.TVv = i =>
+        {
+            this.RemoveItemPanel(i);
+            this.bGS()
+        };
+        this.DGS = (i, t, e, s, a, n) =>
+        {
+            this.AGS(t, s, i, a, n)
+        };
+        this.wVv = (i, t) =>
+        {
+            i === DangoBrawlDefine_1.EBagOpKind.BagToBag && (void 0 !== (i = this.LVv(t)) ? (this.OQv(i), i.RefreshView()) : this.FallbackAddItemPanel(t));
+            this.bGS();
+            this.UGS(t)
+        };
+        this.UUS = () =>
+        {
+            var i, t, e, s;
+            a = new Map(this.ActData.BagpackData?.GetItemList().map(i => [i.MyUid, i]) ?? []);
+            n = new Set;
+            for (const o of this.mTv) n.add(o.MyUid);
+            for (const r of this.gTv) n.add(r.MyUid);
+            for (const h of n) a.has(h) || this.RemoveItemPanel(h);
+            for ([i, t] of a) n.has(i) && void 0 !== (e = this.LVv(i)) && (s = !((s = e.MyItemData) instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData) || s.MyLeftTopPos.RowIndex !== t.MyLeftTopPos.RowIndex || s.MyLeftTopPos.ColIndex !== t.MyLeftTopPos.ColIndex || s.MyRotation !== t.MyRotation || s.MyConfigId !== t.MyConfigId, e.BindData(this.ActData, t; this.dB), s) && e.RefreshView();
+            this.BGS(a, n)
+        };
+        this.xGS = (i, t) =>
+        {
+            i !== DangoBrawlDefine_1.EDangoBrawlModifyType.Add && i !== DangoBrawlDefine_1.EDangoBrawlModifyType.Modify || this.UGS(t), i !== DangoBrawlDefine_1.EDangoBrawlModifyType.Modify && (this.kGS(); this.GGS())
+        };
+        this.OGS = (i, t) =>
+        {
+            i !== DangoBrawlDefine_1.EDangoBrawlModifyType.Modify && (this.kGS(); this.GGS())
+        }
+    }
+    get wTv()
+    {
+        return ModelManager_1.ModelManager.DangoBrawlModel.GetTouchController()
+    }
+    get PPS()
+    {
+        return ModelManager_1.ModelManager.DangoBrawlModel.GetViewRegistry()
+    }
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [16, UE.UIButtonComponent], [18, UE.UIButtonComponent], [17, UE.UIItem], [19, UE.UIItem], [20, UE.UISprite]];
+        this.BtnBindInfo = [[16;
+this.wGS], [18;
+this.LGS]]
+    }
+    async OnBeforeStartAsync()
+    {
+        var i = this.OpenParam;
+        void 0 !== i && (this.ActData = i; this.qGS(), await Promise.all([this.yTv();
+this.STv();
+this.FGS();
+this.L9v()]); this.w9v(); this.bGS(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlSelectionChanged; this.tm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.DGS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.wVv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.xGS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.OGS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.qQv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlFighterAttrChanged; this.qQv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.vPS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.UUS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlDragBegin; this.Pgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlDragEndAnyWay; this.QxS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged; this.b9v))
+    }
+    OnBeforeDestroy()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlSelectionChanged; this.tm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopSold; this.TVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopComposed; this.DGS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagOperated; this.wVv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.xGS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.OGS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlCostChanged; this.qQv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlFighterAttrChanged; this.qQv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlInteractionStateChanged; this.vPS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.UUS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlDragBegin; this.Pgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlDragEndAnyWay; this.QxS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlLayerModeChanged; this.b9v);
+        this.ClearHighlight();
+        this.NGS();
+        this.VGS();
+        this.HGS()
+    }
+    get HitItem()
+    {
+        return this.GetItem(5)
+    }
+    SetBagTemplate(i)
+    {
+        this.lGS = i
+    }
+    SetBagItemTemplate(i)
+    {
+        this._GS = i
+    }
+    SetItemTips(i)
+    {
+        this.X8u = i
+    }
+    SetOffsetY(i)
+    {
+        this.J0y = i
+    }
+    SetGridSize(i)
+    {
+        this.dB = i
+    }
+    SetCombineActive(i)
+    {
+        this.GetItem(7)?.SetUIActive(i)
+    }
+    SetDragOtherVisualState(i; t = void 0)
+    {
+        for (const e of this.mTv) !0 !== t?.has(e.MyUid) && e.SetDragOtherVisualState(i);
+        for (const s of this.gTv) !0 !== t?.has(s.MyUid) && s.SetDragOtherVisualState(i)
+    }
+    w9v()
+    {
+        var i = ModelManager_1.ModelManager.DangoBrawlModel.GetDataController()?.GetDisplayCost() ?? 0;
+        t = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0;
+        t = (this.GetText(2)?.SetText(i + "/" + t), t < i);
+        this.GetItem(0)?.SetUIActive(t);
+        this.GetItem(1)?.SetUIActive(!t);
+        this.GetText(2)?.SetColor(UE.Color.FromHex(t ? "ee4d4d" : "ffffff"))
+    }
+    bGS()
+    {
+        var t = this.ActData.FightersServerData.GetSelfFighter()?.RoleConfigId ?? 0;
+        t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(t)?.NoSpeItemLimit ?? !1;
+        if (this.GetItem(14)?.SetUIActive(t); this.GetText(13)?.SetUIActive(!t), !t)
+        {
+            let i = 0;
+            t = this.ActData.BagpackData?.GetItemList();
+            t = (void 0 !== t && (i += t.filter(i => !0 === ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(i.MyConfigId)?.IsSpeItem).length); this.ActData.BenchData?.GetItemList());
+            t = (void 0 !== t && (i += t.filter(i => !0 === ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(i.MyConfigId)?.IsSpeItem).length); this.GetText(13));
+            t?.SetText(i + "/1"), t?.SetChangeColor(1 <= i, t.changeColor)
+        }
+    }
+    RefreshItemTips(i, t)
+    {
+        var e;
+        i !== DangoBrawlDefine_1.DangoBrawlConst.UnvalidId && void 0 !== this.X8u && void 0 !== (e = this.LVv(i)) && (i = Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
+        {
+            ItemId: e.MyConfigId,
+            ItemUid: i,
+            From: DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Bag,
+            GridItem: e.GetRootItem(),
+            GridSize: this.dB,
+            ChangeY: this.J0y,
+            ShowCombine: !0,
+            OperationMode: t
+        }); this.X8u.RefreshAndShow(i))
+    }
+    OQv(i)
+    {
+        var t = i.GetRootItem();
+        void 0 !== t && t.IsValid() && (i = i.MyType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag, void 0 !== (i = this.GetItem(i ? 3 : 4))) && i.IsValid() && t.GetParentAsUIItem() !== i && DangoBrawlUtil_1.DangoBrawlUtil.ReparentMoveKeepWorld(t, i)
+    }
+    LVv(i)
+    {
+        for (const t of this.mTv)
+            if (t.MyUid === i) return t;
+        for (const e of this.gTv)
+            if (e.MyUid === i) return e
+    }
+    async BGS(i, t)
+    {
+        var e, s;
+        a = [];
+        for ([e, s] of i) t.has(e) || a.push(this.IVv(s));
+        0 < a.length && await Promise.all(a);
+        this.kGS();
+        this.w9v();
+        this.bGS()
+    }
+    Phy()
+    {
+        var i = ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController()?.GetContext().GetSelection();
+        return i?.Source === DangoBrawlDefine_1.EDragSourceKind.Bag ? i.Id : DangoBrawlDefine_1.DangoBrawlConst.UnvalidId
+    }
+    GetFirstCombineItemRootItem()
+    {
+        return 0 < this.I9v.length ? this.I9v[0].GetRootItem() : void 0
+    }
+    GetCombineItemRootItem(i)
+    {
+        if (!(i < 0 || i >= this.I9v.length)) return this.I9v[i].GetRootItem()
+    }
+    GetBagRootItem(i)
+    {
+        if (!(i < 0))
+        {
+            var t = [...this.mTv];
+            if (t.sort((i, t) =>
+                {
+                    i = i.MyItemData?.MyLeftTopPos ?? void 0;
+                    t = t.MyItemData?.MyLeftTopPos ?? void 0;
+                    return i.RowIndex !== t.RowIndex ? i.RowIndex - t.RowIndex : i.ColIndex - t.ColIndex
+                }), !(t.length <= i)) return t[i].GetRootItem()
+        }
+    }
+    GetFirstWeaponWeightRootItem()
+    {
+        for (const i of this.gTv)
+            if (i.MyItemData?.MyType === DangoBrawlDefine_1.EDangoBrawlItemType.Weapon) return i.GetWeightRootItem()
+    }
+    async yTv()
+    {
+        var i = this.ActData.BagpackData;
+        if (void 0 !== i)
+        {
+            var e = i.GetPanelPosDoublyList();
+            s = this.GetItem(6);
+            a = this.GetItem(5);
+            n = (s.SetUIActive(!1); this.dB);
+            o = [];
+            for (let t = 0; t < e.length; t++)
+                for (let i = 0; i < e[t].length; i++)
+                {
+                    var r = LguiUtil_1.LguiUtil.CopyItem(s, a);
+                    r.SetUIActive(!0);
+                    r.SetUIRelativeLocation(new UE.Vector(i * n, -t * n, 0));
+                    const h = new DangoBrawlPnlBackpackGrid_1.DangoBrawlPnlBackpackGrid;
+                    l = e[t][i];
+                    this.dTv.set(DangoBrawlUtil_1.DangoBrawlUtil.GetPanelPosKey(l), h), o.push(h.CreateThenShowByActorAsync(r.GetOwner()).then(() =>
+                    {
+                        h.BindData(l)
+                    }))
+                }
+            await Promise.all(o)
+        }
+    }
+    async STv()
+    {
+        var i = this.ActData.BagpackData;
+        if (void 0 !== i)
+        {
+            this.lGS?.SetUIActive(!1);
+            this._GS?.SetUIActive(!1);
+            var t = [];
+            for (const e of i.GetItemList()) t.push(this.IVv(e));
+            await Promise.all(t)
+        }
+    }
+    async ETv(i)
+    {
+        var t = this.lGS;
+        e = this.GetItem(3);
+        void 0 !== t && void 0 !== e && ((t = LguiUtil_1.LguiUtil.CopyItem(t, e)).SetUIActive(!0), (e = new DangoBrawlPnlBagView_1.DangoBrawlPnlBagView).SetSourceKind(DangoBrawlDefine_1.EDragSourceKind.Bag), e.BindData(this.ActData, i; this.dB); this.mTv.push(e), await e.CreateThenShowByActorAsync(t.GetOwner()); this.PPS?.Register(i.MyUid, e); this.PPS?.ConsumePendingProxy(i.MyUid)?.Destroy())
+    }
+    async ITv(i)
+    {
+        var t = this._GS;
+        e = this.GetItem(4);
+        void 0 !== t && void 0 !== e && ((t = LguiUtil_1.LguiUtil.CopyItem(t, e)).SetUIActive(!0), (e = new DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView).SetSourceKind(DangoBrawlDefine_1.EDragSourceKind.Bag), e.BindData(this.ActData, i; this.dB); this.gTv.push(e), await e.CreateThenShowByActorAsync(t.GetOwner()); this.PPS?.Register(i.MyUid, e); this.PPS?.ConsumePendingProxy(i.MyUid)?.Destroy())
+    }
+    async IVv(i)
+    {
+        switch (i.MyTemplateType)
+        {
+            default:
+            case DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag:
+                await this.ETv(i);
+                break;
+            case DangoBrawlDefine_1.EDangoBrawlTemplateType.Item:
+                await this.ITv(i)
+        }
+    }
+    RemoveItemPanel(i)
+    {
+        (this.jGS(this.mTv, i) || this.jGS(this.gTv, i)) && this.PPS?.Unregister(i)
+    }
+    CollectPanelUids(i)
+    {
+        for (const t of this.mTv) i.push(t.MyUid);
+        for (const e of this.gTv) i.push(e.MyUid)
+    }
+    jGS(i, t)
+    {
+        var e = i.findIndex(i => i.MyUid === t);
+        return !(e < 0 || (i[e].Destroy(), i.splice(e, 1), ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController()?.GetContext().ClearSelectionIfMatch(DangoBrawlDefine_1.EDragSourceKind.Bag, t), 0))
+    }
+    async FGS()
+    {
+        this.iGS = new DangoBrawlSmallTips_1.DangoBrawlSmallTips;
+        this.rGS = new DangoBrawlSmallTips_1.DangoBrawlSmallTips, await Promise.all([this.iGS.CreateByActorAsync(this.GetItem(17).GetOwner());
+this.rGS.CreateByActorAsync(this.GetItem(19).GetOwner())]);
+        this.iGS.SetUiActive(!1);
+        this.rGS.SetUiActive(!1);
+        this.iGS.SetKeepOpenItem(this.GetButton(16)?.GetRootComponent());
+        this.rGS.SetKeepOpenItem(this.GetButton(18)?.GetRootComponent());
+        this.iGS.OnTipsClosed = this.MGS;
+        this.rGS.OnTipsClosed = this.EGS;
+        this.iGS.Refresh(DangoBrawlDefine_1.EDangoBrawlTextKey.WeightTipsKey, DangoBrawlDefine_1.EDangoBrawlTextKey.WeightTipsDesc);
+        this.rGS.Refresh(DangoBrawlDefine_1.EDangoBrawlTextKey.UniqueWeaponTipsKey, DangoBrawlDefine_1.EDangoBrawlTextKey.UniqueWeaponTipsDesc);
+        var i = this.GetButton(16);
+        i = (i?.OnPointEnterCallBack.Bind(this.uGS), i?.OnPointExitCallBack.Bind(this.gGS); this.GetButton(18));
+        i?.OnPointEnterCallBack.Bind(this.CGS), i?.OnPointExitCallBack.Bind(this.yGS)
+    }
+    HGS()
+    {
+        this.dGS();
+        this.pGS();
+        this.oGS = !1;
+        this.nGS = !1;
+        var i = this.GetButton(16);
+        i = (i?.OnPointEnterCallBack.Unbind(), i?.OnPointExitCallBack.Unbind(); this.GetButton(18));
+        i?.OnPointEnterCallBack.Unbind(), i?.OnPointExitCallBack.Unbind(), void 0 !== this.iGS && (this.iGS.OnTipsClosed = void 0), void 0 !== this.rGS && (this.rGS.OnTipsClosed = void 0)
+    }
+    static cGS()
+    {
+        return !Info_1.Info.IsMobileInputModel()
+    }
+    fGS()
+    {
+        this.dGS();
+        this.sGS = TimerSystem_1.TimerSystem.Delay(i =>
+        {
+            this.sGS = void 0;
+            this.oGS || this.iGS?.Hide()
+        }, DangoBrawlDefine_1.DangoBrawlConst.TipsHoverHideDelayMs)
+    }
+    SGS()
+    {
+        this.pGS();
+        this.aGS = TimerSystem_1.TimerSystem.Delay(i =>
+        {
+            this.aGS = void 0;
+            this.nGS || this.rGS?.Hide()
+        }, DangoBrawlDefine_1.DangoBrawlConst.TipsHoverHideDelayMs)
+    }
+    dGS()
+    {
+        this.sGS?.Remove();
+        this.sGS = void 0
+    }
+    pGS()
+    {
+        this.aGS?.Remove();
+        this.aGS = void 0
+    }
+    vGS()
+    {
+        this.dGS(), !(this.oGS = !1) === this.iGS?.GetActive() && this.iGS.Hide()
+    }
+    mGS()
+    {
+        this.pGS(), !(this.nGS = !1) === this.rGS?.GetActive() && this.rGS.Hide()
+    }
+    qGS()
+    {
+        this.hGS = new DangoBrawlCombineEnsureLineHost_1.DangoBrawlCombineEnsureLineHost(this.ActData; this.GetItem(11); this.GetItem(10); this.GetItem(5); this.dB)
+    }
+    VGS()
+    {
+        this.hGS?.Destroy();
+        this.hGS = void 0
+    }
+    async AGS(i, t, e, s, a)
+    {
+        var n = this.LVv(e);
+        o = void 0 !== n;
+        if (o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[PlayComposeFxAsync] 跳过合成飞行动效：mainUid=${e} mainPanel=` + (void 0 !== n)), o)
+        {
+            var r;
+            h = n.GetCombineFxAbsPos();
+            l = [];
+            for (let i = 0; i < s.length; i++)(i < a.length ? a[i] : DangoBrawlDefine_1.EDragSourceKind.Bag) === DangoBrawlDefine_1.EDragSourceKind.Bag && s[i] !== e && (r = this.LVv(s[i]) instanceof DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView ? this.LVv(s[i]) : void 0) instanceof DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView && l.push(r.PlayCombineSubAsync(h));
+            0 < l.length && await Promise.all(l)
+        }
+        await Promise.all([this.$GS(o ? n : void 0, s, a);
+this.WGS(i, t)]);
+        this.bGS()
+    }
+    async $GS(i, t, e)
+    {
+        void 0 !== i && await i.PlayCombineMainAsync();
+        for (let i = 0; i < t.length; i++)(i < e.length ? e[i] : DangoBrawlDefine_1.EDragSourceKind.Bag) === DangoBrawlDefine_1.EDragSourceKind.Bag && this.RemoveItemPanel(t[i])
+    }
+    async WGS(i, t)
+    {
+        t || void 0 !== (t = this.ActData.BagpackData?.GetItem(i)) && (await this.IVv(t), (t = this.LVv(i) instanceof DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView ? this.LVv(i) : void 0) instanceof DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView) && await t.PlayCombineFinishAsync()
+    }
+    kGS()
+    {
+        this.IGS || (this.IGS = !0; this.KGS())
+    }
+    async KGS()
+    {
+        await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
+        this.IGS = !1, await this.L9v()
+    }
+    async L9v()
+    {
+        for (const i of this.I9v) i.Destroy();
+        this.I9v.length = 0;
+        var t = this.GetItem(9);
+        e = this.GetItem(8);
+        if (void 0 !== t && void 0 !== e)
+        {
+            t.SetUIActive(!1);
+            let i = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.GetCombineDataListAll(this.ActData, [DangoBrawlDefine_1.EDragSourceKind.Bag, DangoBrawlDefine_1.EDragSourceKind.Bench]);
+            if (0 !== (i = i.filter(i => !DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.IsBlockedByUniqueWeapon(this.ActData, i))).length)
+            {
+                var s = [];
+                for (const n of i)
+                {
+                    var a = LguiUtil_1.LguiUtil.CopyItem(t, e);
+                    a.SetUIActive(!0);
+                    const o = new DangoBrawlCombineItem_1.DangoBrawlCombineItem;
+                    r = (this.I9v.push(o), n);
+                    s.push(o.CreateThenShowByActorAsync(a.GetOwner(); this.ActData).then(() =>
+                    {
+                        o.Refresh(r)
+                    }))
+                }
+                await Promise.all(s)
+            }
+        }
+    }
+    NGS()
+    {
+        for (const i of this.I9v) i.Destroy();
+        this.I9v.length = 0
+    }
+    UGS(i)
+    {
+        i <= 0 || (this.TGS.add(i); this.QGS())
+    }
+    async QGS()
+    {
+        if (!this.RGS && (this.RGS = !0, await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame(), await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame(); this.RGS = !1, 0 !== this.TGS.size))
+        {
+            var i = new Set(this.TGS);
+            t = (this.TGS.clear(); this.ActData.BagpackData?.CollectStarMatches());
+            if (void 0 !== t)
+                for (const e of t) i.has(e.OwnerUid) ? this.LVv(e.OwnerUid)?.PlayStarActiveSeq(e.StarIndex) : i.has(e.SatisfierUid) && this.LVv(e.OwnerUid)?.PlayItemActiveSeq()
+        }
+    }
+    PGS()
+    {
+        var i = this.GetSprite(20);
+        i?.SetChangeColor(this.tGS !== ESlotBgColorReason.None, i.changeColor)
+    }
+    GGS()
+    {
+        for (const i of this.gTv) i.RebuildCombineGuideLinesIfShowing()
+    }
+    GetGridContainer()
+    {
+        return this.GetItem(5)
+    }
+    HighlightGrids(t, e)
+    {
+        if (Array.isArray(e)) this.XGS(t, e);
+        else
+        {
+            var s = [];
+            for (let i = 0; i < t.length; i++) s[i] = e;
+            this.XGS(t, s)
+        }
+    }
+    XGS(t, e)
+    {
+        var s = [];
+        a = [];
+        n = this.ActData.BagpackData?.GetPanelPosDoublyList();
+        for (let i = 0; i < t.length; i++)
+        {
+            var o;
+            r = t[i];
+            void 0 === n || r.RowIndex < 0 || r.RowIndex >= n.length || (o = n[r.RowIndex], r.ColIndex < 0) || r.ColIndex >= o.length || (o = o[r.ColIndex], void 0 !== (r = this.dTv.get(DangoBrawlUtil_1.DangoBrawlUtil.GetPanelPosKey(o))) && (s.push(r), a.push(i < e.length ? e[i] : DangoBrawlDefine_1.EDangoBrawlGridState.Default)))
+        }
+        for (const i of this.EVv) s.includes(i) || i.SetGridState(DangoBrawlDefine_1.EDangoBrawlGridState.Default);
+        for (let i = 0; i < s.length; i++) s[i].SetGridState(a[i]);
+        this.EVv.length = 0;
+        this.EVv.push(...s)
+    }
+    ClearHighlight()
+    {
+        for (const i of this.EVv) i.SetGridState(DangoBrawlDefine_1.EDangoBrawlGridState.Default);
+        this.EVv.length = 0
+    }
+    DetachPanel(t)
+    {
+        let i = void 0;
+        var e = this.mTv.findIndex(i => i.MyUid === t);
+        s = this.gTv.findIndex(i => i.MyUid === t);
+        if (0 <= e ? (i = this.mTv[e]; this.mTv.splice(e, 1)) : 0 <= s && (i = this.gTv[s]; this.gTv.splice(s, 1)), void 0 !== i) return this.PPS?.Unregister(t);
+        this.wTv?.GetContext().ClearSelectionIfMatch(DangoBrawlDefine_1.EDragSourceKind.Bag, t), i
+    }
+    AcceptPanel(i, t; e = 0)
+    {
+        var s;
+        t instanceof DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData && void 0 !== (s = this.GetItem((t = t).MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag ? 3 : 4)) && (i.Migrate(s, DangoBrawlDefine_1.EDragSourceKind.Bag, t; this.dB), (s = i) instanceof DangoBrawlPnlBagView_1.DangoBrawlPnlBagView ? this.mTv.push(s) : s instanceof DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView && this.gTv.push(s); this.PPS?.Register(t.MyUid, i); s = i instanceof DangoBrawlPnlBagItemView_1.DangoBrawlPnlBagItemView ? i : void 0) && this.PPS?.RegisterLineOwner(t.MyUid, s)
+    }
+    TryRefreshPanel(i)
+    {
+        i = this.LVv(i);
+        return void 0 !== i && (this.OQv(i), i.RefreshView(), !0)
+    }
+    FallbackAddItemPanel(i; t = 0)
+    {
+        i = this.ActData.BagpackData?.GetItem(i);
+        void 0 !== i && this.IVv(i)
+    }
+}
+exports.DangoBrawlPnlBackpack = DangoBrawlPnlBackpack;
+//# sourceMappingURL=DangoBrawlPnlBackpack.js.map

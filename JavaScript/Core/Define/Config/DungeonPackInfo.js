@@ -36,6 +36,10 @@ class DungeonPackInfo
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.reachableumapsLength(); this.reachableumaps, this)
     }
+    get Branch()
+    {
+        return this.branch()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -114,6 +118,12 @@ class DungeonPackInfo
     {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    branch(t)
+    {
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.DungeonPackInfo = DungeonPackInfo;

@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, n)
 {
-    var o;
-    s = arguments.length;
-    h = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
+    var s;
+    o = arguments.length;
+    h = o < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, n);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(o = e[a]) && (h = (s < 3 ? o(h) : 3 < s ? o(t, i, h) : o(t, i)) || h);
-    return 3 < s && h && Object.defineProperty(t, i, h), h
+        for (var a = e.length - 1; 0 <= a; a--)(s = e[a]) && (h = (o < 3 ? s(h) : 3 < o ? s(t, i, h) : s(t, i)) || h);
+    return 3 < o && h && Object.defineProperty(t, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -38,13 +38,13 @@ SCENEITEM_MOVE_DEBUG_KEY = "SCENEITEM_MOVE_DEBUG";
 OFFSET = 100;
 class MoveTarget
 {
-    constructor(e, t; i = 0; n = -1; o = -1)
+    constructor(e, t; i = 0; n = -1; s = -1)
     {
         this.TargetPosData = e;
         this.MoveTime = t;
         this.StayTime = i;
         this.MaxSpeed = n;
-        this.Acceleration = o
+        this.Acceleration = s
     }
 }
 exports.MoveTarget = MoveTarget;
@@ -116,6 +116,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
         this.Lie = void 0;
         this.U4u = void 0;
         this.CZu = 0;
+        this.qLy = 0;
         this.kln = !1;
         this.ZPl = !1;
         this.Anr = Vector_1.Vector.Create();
@@ -134,6 +135,10 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()]); this.StopMove(!0))
         };
+        this.xie = e =>
+        {
+            1 === this.qLy && (e = e.Entity.GetComponent(3)?.Actor) && this.OLy(e)
+        };
         this.pZu = e =>
         {
             this.vZu(e)
@@ -144,7 +149,7 @@ this.EIe?.GetPbDataId()]); this.StopMove(!0))
             var e = this.CZu;
             this.CZu = 0;
             this.Lie?.RemoveTag(-1837945403);
-            1 === e ? this.SZu() : 2 === e && this.MZu()
+            1 === e ? this.SZu() : 2 === e ? this.MZu() : 3 === e && this.FLy()
         };
         this.SZu = () =>
         {
@@ -161,12 +166,19 @@ this.Entity.Id]);
             this.EZu();
             this.IZu(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveStopped; this.Entity), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStopped; this.Entity)
         };
+        this.FLy = () =>
+        {
+            this.ActorComp?.ResetAllCachedTime();
+            this.NLy();
+            this.EZu();
+            this.IZu(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveStopped; this.Entity)
+        };
         this.Nbu = [];
         this.Fbu = []
     }
     static get Dependencies()
     {
-        return [219, 0]
+        return [222, 0]
     }
     get IsMovingPrepareCompleted()
     {
@@ -200,17 +212,18 @@ this.Entity.Id]);
     OnStart()
     {
         var e;
-        return this.ActorComp = this.Entity.GetComponent(219);
-        this.Nln = this.Entity.GetComponent(173);
-        this.Oln = this.Entity.GetComponent(145);
-        this.Lie = this.Entity.GetComponent(222);
-        this.U4u = this.Entity.GetComponent(335);
+        return this.ActorComp = this.Entity.GetComponent(222);
+        this.Nln = this.Entity.GetComponent(176);
+        this.Oln = this.Entity.GetComponent(147);
+        this.Lie = this.Entity.GetComponent(225);
+        this.U4u = this.Entity.GetComponent(338);
         this.Nln?.SetEnableMovementSync(!1, "SceneItemMoveComponent OnStart");
         this.EIe && this.EIe.GetPbEntityInitData() && (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), Info_1.Info.EnableForceTick || (this.o4o = this.ActorComp.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()); this.o4o?.IsValid() || (this.o4o = this.ActorComp.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1)); this.o4o.Kuro_SetGravityDirect(this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld()); this.o4o.SetTickingMoveEnable(!1); this.TZu(this.pZu); this.Qbu(this.yZu); this.H7u && this.o4o.SetKuroOnlyTickOutside(!0), (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id)) && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.ued) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.ued), ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (this.o4o.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceGroupMask); this.o4o.SetGroupsToAvoidMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemGroupsToAvoidMask); this.o4o.AvoidanceRadius = ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceRadius; this.o4o.SetAvoidanceEnabled(!0)))), !0
     }
     OnEnd()
     {
-        return this.o4o?.IsValid() && (this.bZu(this.pZu); this.jbu(this.yZu)), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
+        return this.o4o?.IsValid() && (this.bZu(this.pZu); this.jbu(this.yZu)), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
+        this.NLy(), !0
     }
     OnActivate()
     {
@@ -293,7 +306,7 @@ this.Entity.IsInit]),
         t.M0a.g0a = e.MoveTime;
         t.M0a.f0a = e.StayTime;
         t.M0a.v0a = e.MaxSpeed;
-        t.M0a.p0a = e.Acceleration, Net_1.Net.Call(18022, t; e =>
+        t.M0a.p0a = e.Acceleration, Net_1.Net.Call(20302, t; e =>
         {})
     }
     HandleMoveToTarget(e)
@@ -305,6 +318,33 @@ this.Entity.IsInit]),
             Z: e.M0a.P5n.Z
         }, e.M0a.g0a, e.M0a.f0a, e.M0a.v0a, e.M0a.p0a);
         this.bSa(e)
+    }
+    StartTrackPlayer(e, t, i)
+    {
+        var n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        return !(!n?.Valid || ((n = n.Entity.GetComponent(3)?.Actor) ? !this.VLy(n, e, t, i) || (this.qLy = 1, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "SceneItemMoveComponent 追踪当前角色失败，当前角色Actor无效", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.EIe?.GetPbDataId()]), 1)))
+    }
+    NLy()
+    {
+        1 === this.qLy && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.qLy = 0)
+    }
+    VLy(e, t, i, n)
+    {
+        return this.o4o?.IsValid() ? e.IsValid() ? !!this.o4o.StartTrackMove(e, t, i, n) && (this.CZu = 3; this.Oln.IsMoving = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "SceneItemMoveComponent 追踪移动开始", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.EIe?.GetPbDataId()]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "SceneItemMoveComponent 追踪移动开始失败，目标Actor无效", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.EIe?.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 49, "SceneItemMoveComponent 追踪移动开始失败，MoveComponent不存在", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.EIe?.GetPbDataId()]), !1)
+    }
+    OLy(e)
+    {
+        return !!this.o4o?.IsValid() && (e?.IsValid() ? this.o4o.SwitchTrackTarget(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 49, "SceneItemMoveComponent 切换追踪目标失败，目标Actor无效", ["EntityId";
+this.Entity.Id], ["PbDataId";
+this.EIe?.GetPbDataId()]), !1))
     }
     StartSplineMoveTask(e)
     {
@@ -444,34 +484,34 @@ this.ActorComp.ActorRotationProxy], ["NewRot", e.CurRot])
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()], ["SplineEntityId", e]);
         var n;
-        o = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
-        SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(e, t, o) ? (t = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(i, t) ? (i = this.GetCurSplineMoveTask()) ? i.CheckSplineMoveConfigEqual(o) ? this.IsSplineMoving() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task参数与同步信息相同，更新样条运行时数据", ["EntityId";
+        s = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
+        SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(e, t, s) ? (t = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(i, t) ? (i = this.GetCurSplineMoveTask()) ? i.CheckSplineMoveConfigEqual(s) ? this.IsSplineMoving() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task参数与同步信息相同，更新样条运行时数据", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]); n = !1, (n = (n ||= this.UpdateSplineMoveDistanceByRuntimeData(t)) || this.UpdateSplineMoveRotationByRuntimeData(t)) && this.U4u?.TickMovement(0, !0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task未在进行样条移动，中断并开始新的样条移动task", ["EntityId";
-this.Entity.Id], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]), i.EndTask(!1); this.StartSplineMoveTask(
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]); n = !1, (n = (n ||= this.UpdateSplineMoveDistanceByRuntimeData(t)) || this.UpdateSplineMoveRotationByRuntimeData(t)) && this.U4u?.TickMovement(0, !0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task未在进行样条移动，中断并开始新的样条移动task", ["EntityId";
+this.Entity.Id], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]), i.EndTask(!1); this.StartSplineMoveTask(
         {
             SplineId: e,
-            SplineMoveConfig: o,
+            SplineMoveConfig: s,
             EnableSplineMoveSync: !0,
             EnableMovementSync: !1,
             NeedMoveToStartPoint: !1,
             SplineMoveRuntimeData: t
         })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task参数与同步信息不同，中断并开始新的样条移动task", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]), i.EndTask(!1); this.StartSplineMoveTask(
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]), i.EndTask(!1); this.StartSplineMoveTask(
         {
             SplineId: e,
-            SplineMoveConfig: o,
+            SplineMoveConfig: s,
             EnableSplineMoveSync: !0,
             EnableMovementSync: !1,
             NeedMoveToStartPoint: !1,
             SplineMoveRuntimeData: t
         })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前没有样条移动task，直接开始新的样条移动task", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]); this.StartSplineMoveTask(
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]); this.StartSplineMoveTask(
         {
             SplineId: e,
-            SplineMoveConfig: o,
+            SplineMoveConfig: s,
             EnableSplineMoveSync: !0,
             EnableMovementSync: !1,
             NeedMoveToStartPoint: !1,
@@ -488,12 +528,12 @@ this.EIe?.GetPbDataId()], ["SplineEntityId", e])
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()], ["SplineEntityId", e]);
         var n;
-        o = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
-        SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(e, t, o) ? (t = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(i, t) ? (i = this.GetCurSplineMoveTask()) ? i.CheckSplineMoveConfigEqual(o) ? (this.o4o && this.IsSplineMoving() && (n = !1; n = (n ||= this.UpdateSplineMoveDistanceByRuntimeData(t, 0)) || this.UpdateSplineMoveRotationByRuntimeData(t, 0)) && this.U4u?.TickMovement(0, !0), i.EndTask(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前样条移动task参数与同步信息不同，不处理停止", ["EntityId";
+        s = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
+        SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(e, t, s) ? (t = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(i, t) ? (i = this.GetCurSplineMoveTask()) ? i.CheckSplineMoveConfigEqual(s) ? (this.o4o && this.IsSplineMoving() && (n = !1; n = (n ||= this.UpdateSplineMoveDistanceByRuntimeData(t, 0)) || this.UpdateSplineMoveRotationByRuntimeData(t, 0)) && this.U4u?.TickMovement(0, !0), i.EndTask(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前样条移动task参数与同步信息不同，不处理停止", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前没有样条移动task，不需要处理停止", ["EntityId";
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前没有样条移动task，不需要处理停止", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动运行时数据失败", ["EntityId";
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动运行时数据失败", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()], ["SplineEntityId", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动配置失败", ["EntityId";
 this.Entity.Id], ["PbDataId";
@@ -505,12 +545,12 @@ this.EIe?.GetPbDataId()], ["SplineEntityId", e])
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()], ["SplineEntityId", e]);
         var n;
-        o = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
-        SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(e, t, o) ? (t = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(i, t) ? (i = this.GetCurSplineMoveTask()) ? i.CheckSplineMoveConfigEqual(o) ? (this.o4o && this.IsSplineMoving() && (n = !1; n = (n ||= this.UpdateSplineMoveDistanceByRuntimeData(t, 0)) || this.UpdateSplineMoveRotationByRuntimeData(t, 0)) && this.U4u?.TickMovement(0, !0), i?.EndTask(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前样条移动task参数与同步信息不同，不处理中断", ["EntityId";
+        s = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
+        SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(e, t, s) ? (t = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData(), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(i, t) ? (i = this.GetCurSplineMoveTask()) ? i.CheckSplineMoveConfigEqual(s) ? (this.o4o && this.IsSplineMoving() && (n = !1; n = (n ||= this.UpdateSplineMoveDistanceByRuntimeData(t, 0)) || this.UpdateSplineMoveRotationByRuntimeData(t, 0)) && this.U4u?.TickMovement(0, !0), i?.EndTask(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前样条移动task参数与同步信息不同，不处理中断", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前没有样条移动task，不需要处理中断", ["EntityId";
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前没有样条移动task，不需要处理中断", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动运行时数据失败", ["EntityId";
+this.EIe?.GetPbDataId()], ["SplineEntityId", e], ["SplineMoveRuntimeData", t], ["SplineMoveConfig", s]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动运行时数据失败", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()], ["SplineEntityId", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动配置失败", ["EntityId";
 this.Entity.Id], ["PbDataId";
@@ -539,11 +579,11 @@ this.EIe?.GetPbDataId()], ["NewSplineEntityId", e])
     StopMove(e = !0; t = !0)
     {
         var i, n;
-        Info_1.Info.EnableForceTick ? (this.Fln = []; this._ii = 1) : this.IsMovingPrepareCompleted ? (n = !!(i = this.o4o?.IsMoving(!0)) && 0 !== this.o4o?.GetSimpleRunState(), i && (n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "SceneItemMoveComponent 简单移动中断", ["EntityId";
+        Info_1.Info.EnableForceTick ? (this.Fln = []; this._ii = 1) : this.IsMovingPrepareCompleted ? (n = !!(i = this.o4o?.IsMoving(!0)) && 0 !== this.o4o?.GetSplineRunState(), i && (n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "SceneItemMoveComponent 样条移动中断", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveBroken; this.Entity)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "SceneItemMoveComponent 样条移动中断", ["EntityId";
+this.EIe?.GetPbDataId()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveBroken; this.Entity), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveBroken; this.Entity)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "SceneItemMoveComponent 非样条移动中断", ["EntityId";
 this.Entity.Id], ["PbDataId";
-this.EIe?.GetPbDataId()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveBroken; this.Entity), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveBroken; this.Entity))); this.o4o.StopAllMove(e, t)) : this.Fln = []
+this.EIe?.GetPbDataId()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveBroken; this.Entity))); this.o4o.StopAllMove(e, t)) : this.Fln = []
     }
     TZu(e)
     {
@@ -629,6 +669,6 @@ this.EIe?.GetPbDataId()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
 `), e
     }
 };
-SceneItemMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(143)], SceneItemMoveComponent);
+SceneItemMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], SceneItemMoveComponent);
 exports.SceneItemMoveComponent = SceneItemMoveComponent;
 //# sourceMappingURL=SceneItemMoveComponent.js.map

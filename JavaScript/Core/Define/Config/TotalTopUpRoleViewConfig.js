@@ -24,6 +24,10 @@ class TotalTopUpRoleViewConfig
     {
         return this.texturepath()
     }
+    get RoleBackgroundPath()
+    {
+        return this.rolebackgroundpath()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -47,6 +51,12 @@ class TotalTopUpRoleViewConfig
     texturepath(t)
     {
         var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    rolebackgroundpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 10);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

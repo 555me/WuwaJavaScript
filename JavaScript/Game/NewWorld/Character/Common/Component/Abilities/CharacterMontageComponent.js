@@ -29,7 +29,7 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
     }
     OnStart()
     {
-        return this.AnimationComponent = this.Entity.CheckGetComponent(192), !!super.OnStart()
+        return this.AnimationComponent = this.Entity.CheckGetComponent(195), !!super.OnStart()
     }
     GetMainAnimInstance()
     {
@@ -39,7 +39,7 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
     {
         if (this.$Rc)
         {
-            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(318);
+            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(321);
             var r = this.MorphComponent;
             if (r)
             {

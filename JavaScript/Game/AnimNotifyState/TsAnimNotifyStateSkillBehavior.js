@@ -25,7 +25,7 @@ class TsAnimNotifyStateSkillBehavior extends TsAnimNotifyStateBase_1.default
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var t = t.CharacterActorComponent.Entity;
         a = t.GetComponent(45);
-        o = t.GetComponent(227);
+        o = t.GetComponent(230);
         l = t.GetComponent(45)?.CurrentSkill;
         if (!a || !l || a.IsSkillMontageInvalid(e.GetName())) return !1;
         let s = skillBehaviorMap.get(i);

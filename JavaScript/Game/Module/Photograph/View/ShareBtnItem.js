@@ -36,9 +36,9 @@ this.FWt]]
     SetShareActionId(e)
     {
         this.$Wi = e;
-        this.p3v()
+        this.yYv()
     }
-    p3v()
+    yYv()
     {
         var e = ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.$Wi);
         this.GetItem(1).SetUIActive(e), e && (e = [...ShareRewardById_1.configShareRewardById.GetConfig(this.$Wi).Reward][0]; this.GetText(3).SetText(e[1].toString()); this.GetTexture(2).SetUIActive(!0); e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e[0]).Icon; this.SetTextureByPath(e; this.GetTexture(2)))

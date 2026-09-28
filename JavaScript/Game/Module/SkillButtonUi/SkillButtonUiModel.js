@@ -54,9 +54,8 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
         for (const e of ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillPriorityButtonConfig()) this.SkillPriorityButtonConfigMap.set(e.ButtonType, e);
         Info_1.Info.IsInTouch() || this.Khf();
         var t = 2 === Info_1.Info.OperationType;
-        i = ConfigManager_1.ConfigManager.SkillButtonConfig.GetSkillIndexConfig(0);
-        return this.DefaultSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData;
-        this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfig(i, t);
+        i = ConfigManager_1.ConfigManager.SkillButtonConfig.GetSkillIndexConfigListByRoleType(1);
+        return this.DefaultSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, i && this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfigList(i, t);
         this.DefaultSkillButtonIndexData.InitMotorPadSkillButtonIndexConfig();
         this.OtherSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData;
         this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData;
@@ -155,7 +154,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
             t || (this.uIo = this.CreateSkillButtonEntityData(i, !0))
         }
         var n = this.uIo.SkillButtonIndexConfig;
-        n && (0 === n.Id ? this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData : (this.OtherSkillButtonIndexData.UpdateSkillButtonIndexConfig(n, t); this.CurSkillButtonIndexData = this.OtherSkillButtonIndexData));
+        n ? (this.OtherSkillButtonIndexData.UpdateSkillButtonIndexConfig(n, t); this.CurSkillButtonIndexData = this.OtherSkillButtonIndexData) : this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData;
         this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i);
         this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystickButtonLayout());
         this.Feh?.RefreshSkillButtonData(e);
@@ -176,7 +175,15 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     }
     RefreshSkillButtonIndexByTag(t, i, e, n)
     {
-        t.Id === this.CurSkillButtonIndexData?.ButtonIndexConfigId && (n && this.CurSkillButtonIndexData.IsNormalButtonTypeList && !this.CurSkillButtonIndexData.ButtonIndexTagIdSet.has(e) ? this.CurSkillButtonIndexData.RefreshSkillButtonIndexByTag(i, e) : this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i))
+        if (this.CurSkillButtonIndexData && !(this.CurSkillButtonIndexData.ButtonIndexConfigList.length <= 0))
+        {
+            if (t)
+            {
+                if (t.Id !== this.CurSkillButtonIndexData.ButtonIndexConfigList[0].Id) return
+            }
+            else if (this.CurSkillButtonIndexData !== this.DefaultSkillButtonIndexData) return;
+            n && this.CurSkillButtonIndexData.IsNormalButtonTypeList && !this.CurSkillButtonIndexData.ButtonIndexTagIdSet.has(e) ? this.CurSkillButtonIndexData.RefreshSkillButtonIndexByTag(i, e) : this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i)
+        }
     }
     RefreshMotorPadSkillButtonIndexOnJoystickChange(t)
     {
@@ -187,8 +194,8 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     RefreshSkillButtonIndexOnOperationTypeChanged()
     {
         var t = 2 === Info_1.Info.OperationType;
-        this.CurSkillButtonIndexData.UpdateSkillButtonIndexConfig(this.CurSkillButtonIndexData.ButtonIndexConfig, t);
-        this.DefaultSkillButtonIndexData !== this.uIo && this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfig(this.DefaultSkillButtonIndexData.ButtonIndexConfig, t)
+        this.CurSkillButtonIndexData.UpdateIsDesktop(t);
+        this.DefaultSkillButtonIndexData !== this.CurSkillButtonIndexData && this.DefaultSkillButtonIndexData.UpdateIsDesktop(t)
     }
     GetMotorPadSkillButtonIndexByButton(t)
     {
@@ -200,7 +207,15 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     }
     RefreshMotorPadSkillButtonIndex(t, i)
     {
-        t.Id === this.CurSkillButtonIndexData?.ButtonIndexConfigId && this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i; this.CurSkillButtonIndexData.IsRoundJoystick)
+        if (this.CurSkillButtonIndexData && !(this.CurSkillButtonIndexData.ButtonIndexConfigList.length <= 0))
+        {
+            if (t)
+            {
+                if (t.Id !== this.CurSkillButtonIndexData.ButtonIndexConfigList[0].Id) return
+            }
+            else if (this.CurSkillButtonIndexData !== this.DefaultSkillButtonIndexData) return;
+            this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i; this.CurSkillButtonIndexData.IsRoundJoystick)
+        }
     }
     ExecuteMultiSkillIdChanged(t, i, e)
     {

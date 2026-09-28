@@ -4,64 +4,44 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.SkillButtonFollowerEntityData = void 0;
-const Stats_1 = require("../../../Core/Common/Stats");
-TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
-GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
+const TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 SkillButtonData_1 = require("./SkillButtonData");
+SkillButtonEntityDataBase_1 = require("./SkillButtonEntityDataBase");
 SkillButtonMapping_1 = require("./SkillButtonMapping");
-class SkillButtonFollowerEntityData
+class SkillButtonFollowerEntityData extends SkillButtonEntityDataBase_1.SkillButtonEntityDataBase
 {
     constructor()
     {
+        super(...arguments);
         this.IsEnable = !1;
-        this.EntityHandle = void 0;
         this.PbDataId = 0;
-        this.AttributeComponent = void 0;
-        this.GameplayTagComponent = void 0;
-        this.SkillComponent = void 0;
         this.SkillButtonConfigList = void 0;
-        this.SkillButtonDataMap = new Map;
-        this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
         this.NotOccupyTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
-        this.XSo = new Set;
-        this.GYe = new Map;
         this.wXe = void 0;
-        this.$So = new Set;
-        this.YSo = new Set;
-        this.JSo = new Set;
-        this.zSo = new Set;
-        this.ZSo = new Set;
-        this.tyo = new Set;
-        this.pdt = new Set;
         this.oyo = !1;
         this.ryo = 5;
         this.GXe = () =>
         {
             this.wXe = void 0;
-            for (const t of this.$So) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonEnableRefresh; t.GetButtonType(), -1);
-            this.$So.clear();
-            for (const i of this.YSo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh; i.GetButtonType());
-            this.YSo.clear();
-            for (const s of this.JSo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh; s.GetButtonType());
-            this.JSo.clear();
-            for (const h of this.zSo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh; h.GetButtonType());
-            this.zSo.clear();
-            for (const e of this.ZSo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh; e.GetButtonType());
-            this.ZSo.clear();
-            for (const o of this.tyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh; o.GetButtonType());
-            this.tyo.clear();
-            for (const n of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh; n.GetButtonType());
-            this.pdt.clear();
+            for (const h of this.EnableChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonEnableRefresh; h.GetButtonType(), -1);
+            this.EnableChanged.clear();
+            for (const o of this.VisibleChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh; o.GetButtonType());
+            this.VisibleChanged.clear();
+            for (const e of this.SkillIdChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh; e.GetButtonType());
+            this.SkillIdChanged.clear();
+            for (const n of this.SkillIconChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh; n.GetButtonType());
+            this.SkillIconChanged.clear();
+            for (const r of this.DynamicEffectChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh; r.GetButtonType());
+            this.DynamicEffectChanged.clear();
+            for (var [t, i, s] of this.CustomHdChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh; t.GetButtonType(), i, s);
+            this.CustomHdChanged.clear();
+            for (const f of this.SkillCdChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh; f.GetButtonType());
+            this.SkillCdChanged.clear();
+            for (const a of this.AttributeChanged) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh; a.GetButtonType());
+            this.AttributeChanged.clear();
             this.oyo && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDataRefresh; this.ryo); this.oyo = !1)
         };
         this.hyo = (t, i) =>
@@ -72,9 +52,9 @@ class SkillButtonFollowerEntityData
                 {
                     var s = n.AttributeId;
                     h = n.MaxAttributeId;
-                    e = (n.RefreshAttributeId(), n.AttributeId);
-                    o = n.MaxAttributeId;
-                    s === e && h === o || (n.RefreshFrameSpriteColor(); this.AttributeIdSkillButtonMapping.RemoveSingle(s, n); this.AttributeIdSkillButtonMapping.RemoveSingle(h, n), 0 < e && (this.AttributeIdSkillButtonMapping.AddSingle(e, n); this.AttributeIdSkillButtonMapping.AddSingle(o, n); this.GYe.has(e) || this.lyo(e; this._yo); this.GYe.has(o) || this.lyo(o; this._yo)); s = n.IsEnable(), n.RefreshIsEnable(); this.pdt.add(n), s !== n.IsEnable() && this.$So.add(n); this.VXe())
+                    o = (n.RefreshAttributeId(), n.AttributeId);
+                    e = n.MaxAttributeId;
+                    s === o && h === e || (n.RefreshFrameSpriteColor(); this.AttributeIdSkillButtonMapping.RemoveSingle(s, n); this.AttributeIdSkillButtonMapping.RemoveSingle(h, n), 0 < o && (this.AttributeIdSkillButtonMapping.AddSingle(o, n); this.AttributeIdSkillButtonMapping.AddSingle(e, n); this.AttributeChangedCallbackMap.has(o) || this.ListenForAttributeChanged(o; this._yo); this.AttributeChangedCallbackMap.has(e) || this.ListenForAttributeChanged(e; this._yo)); s = n.IsEnable(), n.RefreshIsEnable(); this.AttributeChanged.add(n), s !== n.IsEnable() && this.EnableChanged.add(n); this.EnableNextTick())
                 }
         };
         this.Sri = (t, i) =>
@@ -85,19 +65,19 @@ class SkillButtonFollowerEntityData
                 {
                     let t = !1;
                     var s = h.IsEnable();
-                    s === i && (t = i ? (h.SetEnable(!1, 4), !0) : (h.RefreshIsEnable(), h.IsEnable() !== s); this.IsEnable && t) && (this.$So.add(h); this.VXe())
+                    s === i && (t = i ? (h.SetEnable(!1, 4), !0) : (h.RefreshIsEnable(), h.IsEnable() !== s); this.IsEnable && t) && (this.EnableChanged.add(h); this.EnableNextTick())
                 }
         };
         this.cyo = (i, s) =>
         {
             var t = this.GetSkillButtonDataByDisableSkillIdTag(i);
             if (t)
-                for (const o of t)
+                for (const e of t)
                 {
                     let t = !1;
                     var h;
-                    e = o.IsEnable();
-                    e === s && (s ? (h = o.GetSkillId()) && o.GetDisableSkillIdTagIds().get(i)?.has(h) && (o.SetEnable(!1, 5); t = !0) : (o.RefreshIsEnable(); t = o.IsEnable() !== e); this.IsEnable && t) && (this.$So.add(o); this.VXe())
+                    o = e.IsEnable();
+                    o === s && (s ? (h = e.GetSkillId()) && e.GetDisableSkillIdTagIds().get(i)?.has(h) && (e.SetEnable(!1, 5); t = !0) : (e.RefreshIsEnable(); t = e.IsEnable() !== o); this.IsEnable && t) && (this.EnableChanged.add(e); this.EnableNextTick())
                 }
         };
         this.qY_ = (t, i) =>
@@ -108,29 +88,29 @@ class SkillButtonFollowerEntityData
                 {
                     let t = !1;
                     var s = h.IsOccupy();
-                    s === i && (t = i ? (h.SetNotOccupy(), !0) : (h.RefreshIsOccupy(), h.IsOccupy() !== s)) && (this.JSo.add(h); this.VXe())
+                    s === i && (t = i ? (h.SetNotOccupy(), !0) : (h.RefreshIsOccupy(), h.IsOccupy() !== s)) && (this.SkillIdChanged.add(h); this.EnableNextTick())
                 }
         };
         this.myo = (t, i) =>
         {
             var s = this.GetSkillButtonDataBySkillIdTag(t);
             if (s)
-                for (const o of s)
+                for (const e of s)
                 {
-                    var h = o.GetSkillId();
-                    e = (i ? o.RefreshSkillIdByTag(t) : o.RefreshSkillId(); o.GetSkillId());
-                    h !== e && (o.RefreshSkillTexturePath(), o.RefreshIsEnable(); this.IsEnable) && (this.JSo.add(o); this.VXe())
+                    var h = e.GetSkillId();
+                    o = (i ? e.RefreshSkillIdByTag(t) : e.RefreshSkillId(); e.GetSkillId());
+                    h !== o && (e.RefreshSkillTexturePath(), e.RefreshIsEnable(); this.IsEnable) && (this.SkillIdChanged.add(e); this.EnableNextTick())
                 }
         };
         this.dyo = (t, i) =>
         {
             var s = this.GetSkillButtonDataBySkillIconTag(t);
             if (s)
-                for (const e of s)
+                for (const o of s)
                 {
-                    var h = e.GetSkillTexturePath();
-                    i ? e.RefreshSkillTexturePathBySkillIconTag(t) : e.RefreshSkillTexturePath();
-                    this.IsEnable && h !== e.GetSkillTexturePath() && (this.zSo.add(e); this.VXe())
+                    var h = o.GetSkillTexturePath();
+                    i ? o.RefreshSkillTexturePathBySkillIconTag(t) : o.RefreshSkillTexturePath();
+                    this.IsEnable && h !== o.GetSkillTexturePath() && (this.SkillIconChanged.add(o); this.EnableNextTick())
                 }
         };
         this.Cyo = (t, i) =>
@@ -138,14 +118,15 @@ class SkillButtonFollowerEntityData
             t = this.GetSkillButtonDataByDynamicEffectTag(t);
             if (t)
                 for (const s of t) s.RefreshDynamicEffect();
-            this.IsEnable && (this.ZSo.add(s); this.VXe())
+            this.IsEnable && (this.DynamicEffectChanged.add(s); this.EnableNextTick())
         };
         this.Wpl = (t, i) =>
         {
-            var s;
             i = this.CustomHandleSkillButtonMapping?.Get(i);
             if (i)
-                for (const h of i) h.CustomHandle && (h.CustomHandle.RefreshByTagChanged(), h.CustomHandle.SkillCdModifyMark && (this.tyo.add(h); this.VXe()), h.CustomHandle.EnableModifyMark && (s = h.IsEnable(), h.RefreshIsEnable(), s !== h.IsEnable()) && (this.$So.add(h); this.VXe()), h.CustomHandle.ClearModifyMark())
+                for (const s of i)
+                    for (const h of s.CustomHandleList) h.RefreshByTagChanged();
+            this.CheckCustomHdModify(h, s)
         };
         this._yo = (t, i, s) =>
         {
@@ -153,19 +134,20 @@ class SkillButtonFollowerEntityData
             t = this.GetSkillButtonDataByAttributeId(t);
             if (t)
             {
-                for (const h of t) this.pdt.add(h);
-                this.VXe()
+                for (const h of t) this.AttributeChanged.add(h);
+                this.EnableNextTick()
             }
         }
     }
     Init(t, i)
     {
         t = (this.EntityHandle = t).Entity;
+        this.IsCurEntity = i;
         this.IsEnable = i;
         i = t.GetComponent(0);
         this.PbDataId = i.GetPbDataId();
-        this.AttributeComponent = t.GetComponent(187);
-        this.GameplayTagComponent = t.GetComponent(222);
+        this.AttributeComponent = t.GetComponent(190);
+        this.GameplayTagComponent = t.GetComponent(225);
         this.SkillComponent = t.GetComponent(45);
         i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillFollowerButtonConfig(this.PbDataId);
@@ -176,33 +158,22 @@ class SkillButtonFollowerEntityData
     SetEnable(t)
     {
         this.IsEnable = t;
+        this.IsCurEntity = t;
         this.RefreshAllSkillButton()
     }
     RefreshAllSkillButton()
     {
         if (this.SkillButtonDataMap)
         {
-            this.VXe();
-            for (const t of this.SkillButtonDataMap.values()) this.JSo.add(t)
+            this.EnableNextTick();
+            for (const t of this.SkillButtonDataMap.values()) this.SkillIdChanged.add(t)
         }
     }
     Clear()
     {
+        super.Clear();
         this.Eyo();
-        for (const t of this.SkillButtonDataMap.values()) t.Reset();
-        this.SkillButtonDataMap = void 0;
-        this.AttributeIdSkillButtonMapping = void 0;
-        this.AttributeIdTagSkillButtonMapping = void 0;
-        this.DisableTagSkillButtonMapping = void 0;
-        this.DisableSkillIdTagSkillButtonMapping = void 0;
         this.NotOccupyTagSkillButtonMapping = void 0;
-        this.DynamicEffectTagSkillButtonMapping = void 0;
-        this.SkillIconTagSkillButtonMapping = void 0;
-        this.SkillIdTagSkillButtonMapping = void 0;
-        for (const i of this.XSo) i?.EndTask();
-        this.XSo = void 0;
-        this.GYe = void 0;
-        this.CustomHandleSkillButtonMapping = void 0;
         this.EntityHandle = void 0;
         this.PbDataId = 0;
         this.AttributeComponent = void 0;
@@ -237,7 +208,7 @@ class SkillButtonFollowerEntityData
         this.DynamicEffectTagSkillButtonMapping.Add(t.DynamicEffectTagIdMap.keys(), t);
         this.SkillIconTagSkillButtonMapping.Add(t.SkillIconTagIds, t);
         for (const h of t.SkillIdTagMap.keys()) this.SkillIdTagSkillButtonMapping.AddSingle(h, t);
-        t.CustomHandle && 0 < t.CustomHandle.TagIds.length && this.CustomHandleSkillButtonMapping.Add(t.CustomHandle.TagIds, t)
+        for (const o of t.CustomHandleList) 0 < o.TagIds.length && this.CustomHandleSkillButtonMapping.Add(o.TagIds, t)
     }
     c$e()
     {
@@ -247,19 +218,18 @@ class SkillButtonFollowerEntityData
     yyo()
     {
         if (!(this.PbDataId <= 0))
-            for (const i of this.SkillButtonDataMap.values())
-                if (i.GetEntityHandle())
+            for (const t of this.SkillButtonDataMap.values())
+                if (t.GetEntityHandle())
                 {
-                    for (const s of i.AttributeIdTagMap.keys()) this.Tyo(s; this.hyo);
-                    for (const h of i.GetDisableTagIds()) this.Tyo(h; this.Sri);
-                    for (const e of i.GetDisableSkillIdTagIds().keys()) this.Tyo(e; this.cyo);
-                    for (const o of i.GetNotOccupyTagIds()) this.Tyo(o; this.qY_);
-                    for (const n of i.SkillIdTagMap.keys()) this.Tyo(n; this.myo);
-                    for (const r of i.SkillIconTagIds) this.Tyo(r; this.dyo);
-                    for (const a of i.DynamicEffectTagIdMap.keys()) this.Tyo(a; this.Cyo);
-                    var t = i.CustomHandle?.TagIds;
-                    if (t)
-                        for (const f of t) this.Qpl(f; this.Wpl)
+                    for (const i of t.AttributeIdTagMap.keys()) this.ListenForTagSignificantChangedWithTag(i; this.hyo);
+                    for (const s of t.GetDisableTagIds()) this.ListenForTagSignificantChangedWithTag(s; this.Sri);
+                    for (const h of t.GetDisableSkillIdTagIds().keys()) this.ListenForTagSignificantChangedWithTag(h; this.cyo);
+                    for (const o of t.GetNotOccupyTagIds()) this.ListenForTagSignificantChangedWithTag(o; this.qY_);
+                    for (const e of t.SkillIdTagMap.keys()) this.ListenForTagSignificantChangedWithTag(e; this.myo);
+                    for (const n of t.SkillIconTagIds) this.ListenForTagSignificantChangedWithTag(n; this.dyo);
+                    for (const r of t.DynamicEffectTagIdMap.keys()) this.ListenForTagSignificantChangedWithTag(r; this.Cyo);
+                    for (const f of t.CustomHandleList)
+                        for (const a of f.TagIds) this.ListenForTagAnyCountChanged(a; this.Wpl)
                 }
     }
     Iyo()
@@ -267,34 +237,20 @@ class SkillButtonFollowerEntityData
         for (const s of this.SkillButtonDataMap.values())
         {
             var t, i;
-            s.GetEntityHandle() && (t = s.AttributeId; i = s.MaxAttributeId, !t || t <= 0 || !i || i <= 0 || (this.lyo(t; this._yo); this.lyo(i; this._yo)))
+            s.GetEntityHandle() && (t = s.AttributeId; i = s.MaxAttributeId, !t || t <= 0 || !i || i <= 0 || (this.ListenForAttributeChanged(t; this._yo); this.ListenForAttributeChanged(i; this._yo)))
         }
     }
-    Tyo(t, i)
+    EnableNextTick()
     {
-        let s = void 0;
-        (s = "string" == typeof t ? GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t) : t) && (t = this.GameplayTagComponent.ListenForTagAddOrRemove(s, i)) && this.XSo.add(t)
-    }
-    Qpl(t, i)
-    {
-        t && (t = this.GameplayTagComponent.ListenForTagAnyCountChanged(t, i)) && this.XSo.add(t)
-    }
-    lyo(t, i)
-    {
-        this.AttributeComponent.AddListener(t, i, "SkillButtonUiController");
-        this.GYe.set(t, i)
-    }
-    VXe()
-    {
-        this.wXe || (this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, SkillButtonFollowerEntityData.jXe))
+        this.wXe || (this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, SkillButtonFollowerEntityData.NextTickStat))
     }
     OXe()
     {
-        this.wXe || (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe); this.wXe = void 0; this.$So.clear(); this.YSo.clear(); this.JSo.clear(); this.zSo.clear(); this.ZSo.clear(); this.tyo.clear(); this.pdt.clear())
+        this.wXe && (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe); this.wXe = void 0; this.EnableChanged.clear(); this.VisibleChanged.clear(); this.SkillIdChanged.clear(); this.SkillIconChanged.clear(); this.DynamicEffectChanged.clear(); this.SkillCdChanged.clear(); this.AttributeChanged.clear())
     }
     RefreshSkillButtonData(t)
     {
-        this.oyo ? t < this.ryo && (this.ryo = t) : (this.oyo = !0; this.ryo = t; this.VXe())
+        this.oyo ? t < this.ryo && (this.ryo = t) : (this.oyo = !0; this.ryo = t; this.EnableNextTick())
     }
     RefreshSkillButtonEnableByAttributeId(t)
     {
@@ -304,7 +260,7 @@ class SkillButtonFollowerEntityData
             {
                 var i = h.IsEnable();
                 s = (h.RefreshIsEnable(), h.IsEnable());
-                i !== s && (this.$So.add(h); this.VXe())
+                i !== s && (this.EnableChanged.add(h); this.EnableNextTick())
             }
     }
     RefreshEnableByInputEvent(t, i)
@@ -312,7 +268,7 @@ class SkillButtonFollowerEntityData
         for (const h of this.SkillButtonDataMap.values())
         {
             var s;
-            h.GetActionType() === t && (s = h.IsEnable(), h.RefreshIsEnable(); this.IsEnable && s !== h.IsEnable()) && (this.$So.add(h); this.VXe())
+            h.GetActionType() === t && (s = h.IsEnable(), h.RefreshIsEnable(); this.IsEnable && s !== h.IsEnable()) && (this.EnableChanged.add(h); this.EnableNextTick())
         }
     }
     RefreshVisibleByInputEvent(t, i)
@@ -320,78 +276,37 @@ class SkillButtonFollowerEntityData
         for (const h of this.SkillButtonDataMap.values())
         {
             var s;
-            h.GetActionType() === t && (s = h.IsVisible(), i ? h.RefreshIsVisible() : h.SetInvisible(); this.IsEnable && s !== h.IsVisible()) && (this.YSo.add(h); this.VXe())
+            h.GetActionType() === t && (s = h.IsVisible(), i ? h.RefreshIsVisible() : h.SetInvisible(); this.IsEnable && s !== h.IsVisible()) && (this.VisibleChanged.add(h); this.EnableNextTick())
         }
     }
     RefreshEnableByButtonType(t)
     {
         var i;
         t = this.GetSkillButtonDataByButton(t);
-        t && (i = t.IsEnable(), t.RefreshIsEnable(); this.IsEnable) && i !== t.IsEnable() && (this.$So.add(t); this.VXe())
+        t && (i = t.IsEnable(), t.RefreshIsEnable(); this.IsEnable) && i !== t.IsEnable() && (this.EnableChanged.add(t); this.EnableNextTick())
     }
     RefreshVisibleByButtonType(t)
     {
         var i;
         t = this.GetSkillButtonDataByButton(t);
-        t && (i = t.IsVisible(), t.RefreshIsVisible(); this.IsEnable) && i !== t.IsVisible() && (this.YSo.add(t); this.VXe())
+        t && (i = t.IsVisible(), t.RefreshIsVisible(); this.IsEnable) && i !== t.IsVisible() && (this.VisibleChanged.add(t); this.EnableNextTick())
     }
     RefreshSkillTexturePath(t)
     {
         var i;
         t = this.GetSkillButtonDataByButton(t);
-        t && (i = t.GetSkillTexturePath(), t.RefreshSkillTexturePath(); this.IsEnable) && i !== t.GetSkillTexturePath() && (this.zSo.add(t); this.VXe())
+        t && (i = t.GetSkillTexturePath(), t.RefreshSkillTexturePath(); this.IsEnable) && i !== t.GetSkillTexturePath() && (this.SkillIconChanged.add(t); this.EnableNextTick())
     }
     RefreshSkillCd(t)
     {
-        for (const i of this.SkillButtonDataMap.values()) i.GetSkillId() === t && (i.RefreshIsEnable(); this.IsEnable) && i.IsOccupy() && (this.tyo.add(i); this.VXe())
+        for (const i of this.SkillButtonDataMap.values()) i.GetSkillId() === t && (i.RefreshIsEnable(); this.IsEnable) && i.IsOccupy() && (this.SkillCdChanged.add(i); this.EnableNextTick())
     }
     Eyo()
     {
-        this.EntityHandle?.Valid && (this.OXe(); this.Lyo(); this.Dyo())
-    }
-    Lyo()
-    {
-        for (const t of this.XSo) t?.EndTask();
-        this.XSo.clear()
-    }
-    Dyo()
-    {
-        for (var [t, i] of this.GYe) this.AttributeComponent.RemoveListener(t, i)
-    }
-    GetSkillButtonDataByButton(t)
-    {
-        return this.SkillButtonDataMap.get(t)
+        this.OXe()
     }
     GetBehaviorButtonDataByButton(t)
     {}
-    GetSkillButtonDataBySkillId(t)
-    {
-        for (const i of this.SkillButtonDataMap.values())
-            if (i.GetSkillId() === t) return i
-    }
-    GetSkillButtonDataByAttributeId(t)
-    {
-        return this.AttributeIdSkillButtonMapping.Get(t)
-    }
-    GetSkillButtonDataByDisableTag(t)
-    {
-        return this.DisableTagSkillButtonMapping.Get(t)
-    }
-    GetSkillButtonDataByDisableSkillIdTag(t)
-    {
-        return this.DisableSkillIdTagSkillButtonMapping.Get(t)
-    }
-    GetSkillButtonDataBySkillIdTag(t)
-    {
-        return this.SkillIdTagSkillButtonMapping.Get(t)
-    }
-    GetSkillButtonDataBySkillIconTag(t)
-    {
-        return this.SkillIconTagSkillButtonMapping.Get(t)
-    }
-    GetSkillButtonDataByDynamicEffectTag(t)
-    {
-        return this.DynamicEffectTagSkillButtonMapping.Get(t)
-    }
-}(exports.SkillButtonFollowerEntityData = SkillButtonFollowerEntityData).jXe = Stats_1.Stat.Create("SkillButtonEntityDataNextTick");
+}
+exports.SkillButtonFollowerEntityData = SkillButtonFollowerEntityData;
 //# sourceMappingURL=SkillButtonFollowerEntityData.js.map

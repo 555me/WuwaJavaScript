@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, t, i, o)
+var __decorate = this && this.__decorate || function (e, i, t, o)
 {
     var n;
     s = arguments.length;
-    a = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, i, o);
+    a = s < 3 ? i : null === o ? o = Object.getOwnPropertyDescriptor(i, t) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, i, t, o);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(n = e[r]) && (a = (s < 3 ? n(a) : 3 < s ? n(t, i, a) : n(t, i)) || a);
-    return 3 < s && a && Object.defineProperty(t, i, a), a
+        for (var r = e.length - 1; 0 <= r; r--)(n = e[r]) && (a = (s < 3 ? n(a) : 3 < s ? n(i, t, a) : n(i, t)) || a);
+    return 3 < s && a && Object.defineProperty(i, t, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -18,6 +18,7 @@ const Log_1 = require("../../../../../Core/Common/Log");
 GameplayTagUtils_1 = require("../../../../../Core/Utils/GameplayTagUtils");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelDefine_1 = require("../../Define/UiModelDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
@@ -28,7 +29,8 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
         super(...arguments);
         this.mBr = void 0;
         this.Xte = void 0;
-        this.mov = void 0;
+        this.Eav = void 0;
+        this.B0S = [];
         this.CBr = () =>
         {
             this.bl()
@@ -47,39 +49,78 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
     OnEnd()
     {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleConfigIdChange; this.CBr);
-        this.mov = void 0
+        this.Eav = void 0;
+        this.B0S = []
     }
     bl()
     {
         var e = this.mBr?.RoleConfigId ?? 0;
         e = UiModelDefine_1.roleSpecialCaseMap.get(e);
-        e !== this.mov && (this.gov(this.mov); this.rNi(e); this.mov = e)
+        e !== this.Eav && (this.Iav(this.Eav); this.rNi(e); this.Eav = e);
+        this.k0S()
+    }
+    k0S()
+    {
+        if (this.Xte)
+        {
+            var e = this.G0S();
+            if (!this.O0S(e; this.B0S))
+            {
+                for (const i of this.B0S) this.Xte.ReduceTagById(i);
+                for (const t of e) this.Xte.AddTagById(t);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiComponent", 99, "UiRoleSpecialCaseComponent: 刷新皮肤Tag", ["skinId";
+this.mBr?.RoleSkinId], ["oldTagNames";
+this.B0S.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))], ["newTagNames", e.map(e => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e))]);
+                this.B0S = e
+            }
+        }
+    }
+    G0S()
+    {
+        var e = this.mBr?.RoleSkinId ?? 0;
+        if (e <= 0) return [];
+        e = (ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinData(e))?.GetRoleSkinConfig().UiModelEquipTags;
+        if (!e || 0 === e.length) return [];
+        var i = [];
+        for (const o of e)
+        {
+            var t = this.Tav(o);
+            void 0 !== t && i.push(t)
+        }
+        return i
+    }
+    O0S(i, t)
+    {
+        if (i.length !== t.length) return !1;
+        for (let e = 0; e < i.length; e++)
+            if (i[e] !== t[e]) return !1;
+        return !0
     }
     rNi(e)
     {
         if (e && this.Xte && e.Tags)
-            for (const i of e.Tags)
+            for (const t of e.Tags)
             {
-                var t = this.Cov(i);
-                void 0 !== t && (this.Xte.AddTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 98, "UiRoleSpecialCaseComponent: 添加Tag", ["tagName", i], ["roleConfigId";
+                var i = this.Tav(t);
+                void 0 !== i && (this.Xte.AddTagById(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 99, "UiRoleSpecialCaseComponent: 添加Tag", ["tagName", t], ["roleConfigId";
 this.mBr?.RoleConfigId])
             }
     }
-    gov(e)
+    Iav(e)
     {
         if (e && this.Xte && e.Tags)
-            for (const i of e.Tags)
+            for (const t of e.Tags)
             {
-                var t = this.Cov(i);
-                void 0 !== t && (this.Xte.ReduceTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 98, "UiRoleSpecialCaseComponent: 移除Tag", ["tagName", i], ["roleConfigId";
+                var i = this.Tav(t);
+                void 0 !== i && (this.Xte.ReduceTagById(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 99, "UiRoleSpecialCaseComponent: 移除Tag", ["tagName", t], ["roleConfigId";
 this.mBr?.RoleConfigId])
             }
     }
-    Cov(e)
+    Tav(e)
     {
-        var t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
-        if (GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 98, "UiRoleSpecialCaseComponent: GameplayTag 不存在", ["tagName", e], ["roleConfigId";
+        var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
+        if (GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(i)) return i;
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 99, "UiRoleSpecialCaseComponent: GameplayTag 不存在", ["tagName", e], ["roleConfigId";
 this.mBr?.RoleConfigId])
     }
 };

@@ -9,7 +9,7 @@ StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
+FormationDefine_1 = require("../../Formation/FormationDefine");
 class RewardExploreOnlineChallengePlayerItem extends UiPanelBase_1.UiPanelBase
 {
     OnRegisterComponent()
@@ -37,7 +37,7 @@ class RewardExploreOnlineChallengePlayerItem extends UiPanelBase_1.UiPanelBase
                         n.SetUIActive(!0)
                     });
                     let e = void 0;
-                    e = i === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+                    e = i === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? FormationDefine_1.SELF_ONLINE_INDEX_SPRITE : FormationDefine_1.OTHER_ONLINE_INDEX_SPRITE;
                     a = this.GetSprite(1);
                     i = StringUtils_1.StringUtils.Format(e, ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(i)?.PlayerNumber.toString() ?? "1");
                     i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);

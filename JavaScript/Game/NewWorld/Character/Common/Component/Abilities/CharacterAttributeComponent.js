@@ -94,7 +94,7 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
     }
     static AttributeChangedNotify(t, e)
     {
-        var r = t?.GetComponent(187);
+        var r = t?.GetComponent(190);
         if (t && r)
         {
             for (const i of e.GSs) CharacterAttributeTypes_1.stateAttributeIds.has(i.tSs) && (i.y6n = i.eSs), i.tSs && r.SyncValueFromServer(i.tSs, i.eSs, i.y6n);
@@ -103,7 +103,7 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
     }
     static RecoverPropChangedNotify(t, e)
     {
-        var r = t?.GetComponent(187);
+        var r = t?.GetComponent(190);
         if (r)
         {
             var i = Time_1.Time.ServerCombatStopTime - Number(MathUtils_1.MathUtils.LongToBigInt(e.S6n));
@@ -113,7 +113,7 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
     OnInit()
     {
         return super.OnInit();
-        this.BuffComponent = this.Entity.CheckGetComponent(189), !0
+        this.BuffComponent = this.Entity.CheckGetComponent(192), !0
     }
     OnStart()
     {
@@ -150,6 +150,6 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("OFn", !0)], CharacterAttributeComponent, "AttributeChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("v3n", !0)], CharacterAttributeComponent, "RecoverPropChangedNotify", null);
-CharacterAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(188)], CharacterAttributeComponent);
+CharacterAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(191)], CharacterAttributeComponent);
 exports.CharacterAttributeComponent = CharacterAttributeComponent;
 //# sourceMappingURL=CharacterAttributeComponent.js.map
