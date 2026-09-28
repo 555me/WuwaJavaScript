@@ -29,7 +29,9 @@ Global_1 = require("../../../../Global");
 GlobalData_1 = require("../../../../GlobalData");
 KscEnv_1 = require("../../../../KuroSimpleCombat/KscEnv");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+ServerGmController_1 = require("../../../../World/Controller/ServerGmController");
 FeatureRestrictionTemplate_1 = require("../../../Common/FeatureRestrictionTemplate");
+LoginModel_1 = require("../../../Login/LoginModel");
 BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 ENTITY_SCORE_PATH = "../Config/Raw/Tables/k.可视化编辑/EntityPerformanceData.json";
 SIMPLE_NPC_PERFORMANCE_SCORE = 25;
@@ -157,6 +159,12 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         var t = TimeUtil_1.TimeUtil.DateFormat8(this.Lac; this.Hwu);
         this.bac.SetText(t)
     }
+    static rRM(e, t, i)
+    {
+        var r = Number(t.trim());
+        e = e + ` C:${""!==t.trim()&&Number.isInteger(r)?r.toString():"N/A"} S:` + (i?.toString() ?? "N/A");
+        return LoginModel_1.LoginModel.IsConfigVersionMismatch(t, i) ? `<color=red><b>${e}</b></color>` : e
+    }
     Iet(t, i)
     {
         var r = t.X.toFixed(0);
@@ -193,7 +201,8 @@ C# Enable:${o} Inited:${l} Hit:` + t);
             r = BaseConfigController_1.BaseConfigController.GetPublicValue("AppTag");
             o = cpp_1.KuroApplication.IsWithEditor();
             i.push(`
-Editor: ` + o), i.push(" Branch: " + _), o || (i.push(`
+Editor: ` + o), i.push(" Branch: " + _), ServerGmController_1.ServerGmController.ShowConfigVersion && (l = PositionPanel.rRM("EditorVersion", BaseConfigController_1.BaseConfigController.GetConfigVersion("UniverseEditorVersion"), ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion), i.push(`
+` + l)), o || (i.push(`
 PatchVer: ` + t), i.push(" Changelist: " + a), i.push(" Tag: " + r)), s?.UseWorldPartition && 0 < (l = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2)) && (o = ModelManager_1.ModelManager.AreaModel.GetArea(l), i.push(`
 Second Map Name: ` + o?.ActorLabel));
             e = e || "Unknown", i.push(`

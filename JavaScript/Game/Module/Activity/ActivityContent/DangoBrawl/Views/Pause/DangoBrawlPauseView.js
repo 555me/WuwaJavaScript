@@ -46,11 +46,11 @@ class DangoBrawlPauseView extends UiViewBase_1.UiViewBase
         };
         this.y4S = () =>
         {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(551);
-            e.FunctionMap.set(2, () =>
+            var e;
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryLeaveIfActivityClosed() || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(551)).FunctionMap.set(2, () =>
             {
                 ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RestartInstanceDungeon(!0)
-            }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e))
         };
         this.h8f = () =>
         {

@@ -131,17 +131,22 @@ class MenuView extends UiViewBase_1.UiViewBase
         };
         this.PCg = () =>
         {
-            const e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
-            var t;
-            void 0 !== e && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(436)).FunctionMap.set(2, () =>
+            var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
+            if (void 0 !== e)
             {
-                ModelManager_1.ModelManager.MenuModel.HasApplyRecommendData = !0, ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(GameSettingsDefine_1.EFunction.IMAGEQUALITY), e);
-                this.X6d()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
+                const t = GameSettingsManager_1.GameSettingsManager.ClampQualityByResourceTier(e);
+                e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(436);
+                e.FunctionMap.set(2, () =>
+                {
+                    ModelManager_1.ModelManager.MenuModel.HasApplyRecommendData = !0, ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(GameSettingsDefine_1.EFunction.IMAGEQUALITY), t);
+                    this.X6d()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }
         };
         this.X6d = () =>
         {
             var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
+            e = void 0 !== e ? GameSettingsManager_1.GameSettingsManager.ClampQualityByResourceTier(e) : void 0;
             void 0 === e || ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) !== e || ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom ? this.YUg(!0) : this.YUg(!1)
         };
         this.Rla = t =>

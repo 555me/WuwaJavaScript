@@ -115,12 +115,8 @@ class FlowShowTalk
         this.H$i();
         this.O$i = !1;
         this.dbn = !1, await this.Cbn(), await this.gbn(t), await this.fbn();
-        this.dbn = !0;
-        this.Fc();
-        this.vbn();
-        this.vOC();
-        this.QCg(t.GamepadShake);
-        this.Context.IsBackground && this.mbn()
+        this.dbn = !0, void 0 === this.S$i ? ControllerHolder_1.ControllerHolder.FlowController.LogError("HandleShowTalkItem 中await完成后CurTalkItem已被清空", ["InvokeTalkId", t.Id], ["CurTalkSubtitleEnd";
+this.gjs]) : (this.Fc(); this.vbn(); this.vOC(); this.QCg(t.GamepadShake); this.Context.IsBackground && this.mbn())
     }
     vOC()
     {
@@ -129,7 +125,8 @@ class FlowShowTalk
     }
     mbn(t)
     {
-        !this.CurShowTalk || this.gjs || this.fOC || this.IsShowingSubtitle || (t = t ?? this.S$i, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowShowTalk][Subtitle] 字幕完成", ["id", t.Id]); this.gjs = !0; this.S$i = void 0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnSubmitSubtitle(), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(t.Actions; this.F$i))
+        var e;
+        !this.CurShowTalk || this.gjs || this.fOC || this.IsShowingSubtitle || (e = t ?? this.S$i; this.dbn || ControllerHolder_1.ControllerHolder.FlowController.LogError("HandleShowTalkItemEnd 在 IsShowCompleted==false 时被调用，展示流程可能被提前打断", ["InvokeTalkId", e?.Id], ["HasConfig", void 0 !== t]), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowShowTalk][Subtitle] 字幕完成", ["id", e.Id]); this.gjs = !0; this.S$i = void 0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnSubmitSubtitle(), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(e.Actions; this.F$i))
     }
     HandleShowTalkItemOption(t, e)
     {

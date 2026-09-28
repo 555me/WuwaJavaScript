@@ -66,11 +66,12 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         {
             var r;
             t = UE.NewArray(UE.Actor);
-            o = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera;
-            (this.Model.SequenceData.相机过渡时间 <= 0 || 0 !== this.Model.SubSeqIndex) && o.ResetSeqCineCamSetting(), t.Add(o);
+            o = ModelManager_1.ModelManager.CameraModel.MainModel;
+            a = o.SequenceCamera.DisplayComponent.CineCamera;
+            let e = 0 !== this.Model.SubSeqIndex ? a.D_GetTransform() : o.CameraTransform;
+            (this.Model.SequenceData.相机过渡时间 <= 0 || 0 !== this.Model.SubSeqIndex) && a.ResetSeqCineCamSetting(), t.Add(a);
             this.Model.CurLevelSeqActor.SetBindingByTag(SequenceDefine_1.CAMERA_TAG, t, !1, !0);
-            let e = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform;
-            this.Model.SequenceData.混入到相机首帧 && 0 === this.Model.SubSeqIndex && (o = Transform_1.Transform.Create(); t = (0, puerts_1.$ref)(o.ToUeTransformOld()); r = this.Model.CurLevelSeqActor.GetSequence(), UE.KuroSequenceRuntimeFunctionLibrary.GetFrameTransformByTag(r, SequenceDefine_1.CAMERA_TAG, UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(r), t) ? (o.FromUeTransform((0, puerts_1.$unref)(t)); e = o.ToUeTransform(); this.Model.RelativeTransform && (r = Transform_1.Transform.Create(), o.ComposeTransforms(this.Model.RelativeTransform, r); e = r.ToUeTransform())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "未能获取到Sequence起始帧的相机Transform，无法启用起始帧过渡")), CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera.D_K2_SetActorTransform(e, !1, void 0, !0);
+            this.Model.SequenceData.混入到相机首帧 && 0 === this.Model.SubSeqIndex && (o = Transform_1.Transform.Create(); t = (0, puerts_1.$ref)(o.ToUeTransformOld()); r = this.Model.CurLevelSeqActor.GetSequence(), UE.KuroSequenceRuntimeFunctionLibrary.GetFrameTransformByTag(r, SequenceDefine_1.CAMERA_TAG, UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(r), t) ? (o.FromUeTransform((0, puerts_1.$unref)(t)); e = o.ToUeTransform(); this.Model.RelativeTransform && (r = Transform_1.Transform.Create(), o.ComposeTransforms(this.Model.RelativeTransform, r); e = r.ToUeTransform())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "未能获取到Sequence起始帧的相机Transform，无法启用起始帧过渡")), a.D_K2_SetActorTransform(e, !1, void 0, !0);
             this.mZm?.IsValid() && ((t = UE.NewArray(UE.Actor)).Add(this.mZm); this.Model.CurLevelSeqActor.SetBindingByTag(SequenceDefine_1.SeqStreamingSourceProxy_TAG, t, !1, !0))
         }
     }

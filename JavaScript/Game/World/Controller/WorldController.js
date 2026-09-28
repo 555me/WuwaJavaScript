@@ -64,19 +64,34 @@ class WorldController extends ControllerBase_1.ControllerBase
     {
         var e;
         return ModelManager_1.ModelManager.WorldModel.CurrentSchedulerDelta = MAX_DELTA, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetMaximumFrameRate(e));
-        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(24775, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
+        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), LoadModeManager_1.LoadModeManager.AddLoadModeAppliedListener(WorldController.zwM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(24775, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
         this.qpr = TimerSystem_1.GameplayTimerSystem.Forever(this.Gpr, 18e5, 1, void 0, "WorldController.OnInit.MemoryGcCheck", !1);
         this.LTl = TimerSystem_1.GameplayTimerSystem.Forever(this.RTl, 5e3), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(24775);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), LoadModeManager_1.LoadModeManager.RemoveLoadModeAppliedListener(WorldController.zwM);
+        WorldController.JwM = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(24775);
         ModelManager_1.ModelManager.WorldModel.ControlPlayerLastLocation = void 0;
         this.LTl && (TimerSystem_1.GameplayTimerSystem.Remove(this.LTl); this.LTl = void 0), !0
     }
+    static SetLoopMapStreamingBudgetEnabled(e)
+    {
+        WorldController.JwM = e, WorldController.moh()
+    }
+    static zwM(e)
+    {
+        WorldController.moh()
+    }
     static moh()
     {
-        LoadModeManager_1.LoadModeManager.IsLoadModeInGameOrForceInGame() && (this.Kpr ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.MaxLoadingStreamingCells 1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.MaxLoadingStreamingCells 4"))
+        var t = LoadModeManager_1.LoadModeManager.GetLoadMode();
+        o = GlobalData_1.GlobalData.World;
+        if ("None" !== t && "Loading" !== t && o?.IsValid())
+        {
+            let e = "InGameLoading" === t ? 8 : 4;
+            WorldController.JwM && (e = 16), "InGame" !== t && "ForceInGame" !== t || !WorldController.Kpr || (e = 1), UE.KismetSystemLibrary.ExecuteConsoleCommand(o, "wp.Runtime.MaxLoadingStreamingCells " + e)
+        }
     }
     static ForceGarbageCollection(e)
     {
@@ -438,6 +453,12 @@ a.GetName()]))
     {
         this.EnableWorldOrigin = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "EnableWorldOrigin", ["EnableWorldOrigin", e])
     }
+    static SetEnableWorldOriginForPlot(e, t)
+    {
+        var o = e ? Global_1.Global.BaseCharacter.D_K2_GetActorLocation() : Vector_1.Vector.ZeroVector;
+        e && this.SetEnableWorldOrigin(!0);
+        this.C8l ? this.qbl.DeepCopy(o) : this.kbl(t, o), e || this.SetEnableWorldOrigin(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 75, "剧情临时世界偏移", ["enable", e], ["reason", t])
+    }
     static FixWorldOriginTickCheck(e)
     {
         this.f8l() && this.Fbl(e) && this.kbl("Tick", e)
@@ -490,6 +511,7 @@ a.GetName()]))
     }
 }
 exports.WorldController = WorldController, (_a = WorldController).Kpr = !1;
+WorldController.JwM = !1;
 WorldController.qpr = void 0;
 WorldController.LTl = void 0;
 WorldController.Qpr = !1;

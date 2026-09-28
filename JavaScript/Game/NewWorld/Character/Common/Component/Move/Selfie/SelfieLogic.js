@@ -97,8 +97,6 @@ class SelfieLogic
         this.UQy = !1;
         this.xQy = void 0;
         this.BQy = !1;
-        this.kQy = void 0;
-        this.GQy = void 0;
         this.qQy = !1;
         this.hrM = !1;
         this.OQy = new Map;
@@ -107,11 +105,11 @@ class SelfieLogic
         this.VQy = new Map;
         this.HQy = new Map
     }
-    EnterSelfie(t, i, e, s, h)
+    EnterSelfie(t, i, e, s)
     {
         return this.PQy && this.LeaveSelfie();
         this.eQt(t);
-        this.Gce && this.oRe && this.Lie ? (this.PQy = !0; this.jQy(); this.oRe.EnableSelfieSight(); this.$Qy(i, e, s, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 106, "[Selfie] Enter", ["EntityId", t.Id]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] Enter 组件无效", ["EntityId", t.Id]); this.uwp(), !1)
+        this.Gce && this.oRe && this.Lie ? (this.PQy = !0; this.jQy(); this.oRe.EnableSelfieSight(); this.$Qy(i, e, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 106, "[Selfie] Enter", ["EntityId", t.Id]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhotoCamera", 106, "[Selfie] Enter 组件无效", ["EntityId", t.Id]); this.uwp(), !1)
     }
     LeaveSelfie()
     {
@@ -195,19 +193,17 @@ this.Jh?.Id ?? 0]), o.Clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pho
     {
         this.LeaveSelfie()
     }
-    $Qy(t, i, e, s)
+    $Qy(t, i, e)
     {
         this.BQy || this.Lie?.AddTag(SELFIE_TAG_ID);
         this.oRe.EnableSightDirect = !0;
         this.DZy(t, i);
         this.tXy();
-        this.iXy(e);
-        this.lrM(s)
+        this.lrM(e)
     }
     KQy()
     {
-        this._rM();
-        this.rXy();
+        this.Gce?.ActorComp?.Owner && this._rM();
         this.oXy();
         this.BQy || this.Lie?.RemoveTag(SELFIE_TAG_ID);
         this.oRe && (this.oRe.EnableSightDirect = this.UQy; this.xQy?.Restore(this.oRe))
@@ -224,10 +220,7 @@ this.Jh?.Id ?? 0]), o.Clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pho
         this.UQy = this.oRe?.EnableSightDirect ?? !1;
         this.xQy = this.oRe ? new SelfieSightLimitSnapshot(this.oRe) : void 0;
         this.BQy = this.Lie?.HasTag(SELFIE_TAG_ID) ?? !1;
-        this.qQy = this.Lie?.HasTag(SELFIE_FORBID_CLIMB_TAG_ID) ?? !1;
-        var t = this.Gce?.ActorComp;
-        this.kQy = t?.Radius;
-        this.GQy = t?.HalfHeight
+        this.qQy = this.Lie?.HasTag(SELFIE_FORBID_CLIMB_TAG_ID) ?? !1
     }
     JQy(t)
     {
@@ -265,16 +258,6 @@ this.Jh?.Id ?? 0]), o.Clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pho
         var e;
         this.oRe && this.xQy && ((e = this.oRe?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)) && UE.KuroStaticLibrary.IsObjectClassByName(e, SELFIE_ABP_CLASS_NAME) ? this.xQy.ApplyLimit(this.oRe, t, i, e.SightDirectInSightBone, e.UpAxisInSightBone) : this.xQy.ApplyLimit(this.oRe, t, i, void 0, void 0))
     }
-    iXy(t)
-    {
-        var i = this.Gce?.ActorComp;
-        i && void 0 !== this.kQy && void 0 !== this.GQy && i.SetRadiusAndHalfHeight(this.kQy + t; this.GQy, !1)
-    }
-    rXy()
-    {
-        var t = this.Gce?.ActorComp;
-        t && void 0 !== this.kQy && void 0 !== this.GQy && t.SetRadiusAndHalfHeight(this.kQy; this.GQy, !1)
-    }
     lrM(t)
     {
         t <= 0 || !this.Gce || (this.hrM = !0; this.Gce.SetOverrideMaxSpeed(t))
@@ -303,8 +286,6 @@ this.Jh?.Id ?? 0]), o.Clear()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pho
         this.Lie = void 0;
         this.xQy = void 0;
         this.BQy = !1;
-        this.kQy = void 0;
-        this.GQy = void 0;
         this.qQy = !1;
         this.hrM = !1;
         this.OQy.clear()

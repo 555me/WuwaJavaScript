@@ -113,10 +113,12 @@ this.CreatureDataInternal.GetPbDataId()]);
             var i;
             5 === e && (e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params, (i = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("length"), e.Length], [FNameUtil_1.FNameUtil.GetDynamicFName("width"), e.Width], [FNameUtil_1.FNameUtil.GetDynamicFName("time"), e.Time]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(t, i))
         };
-        this.JIM = (e, t) =>
+        this.DLM = e =>
         {
-            var i;
-            5 === e && (e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId()); e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params.RangeRadius / CommonDefine_1.MTOCM, (i = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [[FNameUtil_1.FNameUtil.GetDynamicFName(FIRE_BOX_LAMP_RANGE_RADIUS_PARAM_NAME), e]], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(t, i))
+            var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
+            t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelPrefabPerformComponent").PrefabParams.Params.RangeRadius / CommonDefine_1.MTOCM;
+            i = new EffectParameterNiagara_1.EffectParameterNiagara;
+            i.UserParameterFloat = [[FNameUtil_1.FNameUtil.GetDynamicFName(FIRE_BOX_LAMP_RANGE_RADIUS_PARAM_NAME), t]], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, i)
         };
         this.cmn = e =>
         {
@@ -498,7 +500,7 @@ this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionMan
                                         EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(i.EffectComponent; this.Okl);
                                         break;
                                     case "FireBoxLamp":
-                                        EffectSystem_1.EffectSystem.DynamicRegisterSpawnCallback(i.EffectComponent; this.JIM)
+                                        this.DLM(i.EffectComponent)
                                 }
                             })
                         }

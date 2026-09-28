@@ -601,7 +601,7 @@ InstanceDungeonEntranceController.Ihi = o =>
             if (1 < o.B9n) switch (o.J1m)
             {
                 case Protocol_1.Aki.Protocol.Z1m.Proto_DoubleActivity:
-                    n = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivityFullTip([1, 2]);
+                    n = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivityFullTip([1, 2, 6]);
                     break;
                 case Protocol_1.Aki.Protocol.Z1m.Proto_FromRegress:
                     u && ([d, g, s, M, C] = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressDoubleDropTuple(u), d) && (d = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(C); C = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(M, g, s); n = "" + d + C)

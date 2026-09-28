@@ -25,7 +25,7 @@ class PhotoSliderSetItem extends PhotographSetupBase_1.PhotographSetupBase
             {
                 let t = e;
                 var i;
-                this.SetupConfig.IsReverseSet && (i = this.SetupConfig.ValueRange; t = MathUtils_1.MathUtils.RangeClamp(e, i[0], i[1], i[1], i[0])), ControllerHolder_1.ControllerHolder.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, MathUtils_1.MathUtils.GetFloatPointFloor(t; this.SetupConfig.Digits));
+                this.SetupConfig.IsReverseSet && (i = this.SetupConfig.ValueRange; t = MathUtils_1.MathUtils.RangeClamp(e, i[0], i[1], i[1], i[0])), ControllerHolder_1.ControllerHolder.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, MathUtils_1.MathUtils.GetFloatPointFloor(t; this.SetupConfig.Digits), !1, !1);
                 this.Jkl(t)
             }
         };

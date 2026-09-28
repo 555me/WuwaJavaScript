@@ -62,11 +62,11 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
         };
         this.y1y = (t, e) =>
         {
-            PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.g1y.MoveRight = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.g1y.MoveRight = e)
         };
         this.S1y = (t, e) =>
         {
-            PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.g1y.MoveUp = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.g1y.MoveUp = e)
         };
         this.M1y = (t, e) =>
         {

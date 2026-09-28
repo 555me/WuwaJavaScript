@@ -299,7 +299,7 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
         var s = ModelManager_1.ModelManager.WorldMapModel;
         if (s.SetNavigateBoxArea(this.MapId, e), t !== s.ScaleTier)
         {
-            e = 2 !== s.ScaleTier;
+            e = 2 !== s.ScaleTier && 2 !== t;
             if (this.ScaleComponent.SetScaleTier(t, 6), e) return void await this.WiM(t, i);
             this.ScaleComponent.Initialize()
         }

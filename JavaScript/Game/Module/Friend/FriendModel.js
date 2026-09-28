@@ -64,14 +64,19 @@ class FriendModel extends ModelBase_1.ModelBase
     }
     a8t()
     {
-        var e = new Map;
-        for (const i of this.z6t.keys())
+        if (LocalStorage_1.LocalStorage.HasPlayerId())
         {
-            var t = new LocalFriendApplication;
-            t.Fresh = this.z6t.get(i).Fresh;
-            t.CreatedTime = this.z6t.get(i).ApplyCreatedTime, e.set(i, t)
+            var e = new Map;
+            for (const i of this.z6t.keys())
+            {
+                var t = new LocalFriendApplication;
+                t.Fresh = this.z6t.get(i).Fresh;
+                t.CreatedTime = this.z6t.get(i).ApplyCreatedTime, e.set(i, t)
+            }
+            LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LocalFriendApplication, e)
         }
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LocalFriendApplication, e)
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Friend", 91, "尚未获取到playerId，跳过好友申请本地缓存", ["申请数";
+this.z6t.size])
     }
     GetFriendListCount()
     {

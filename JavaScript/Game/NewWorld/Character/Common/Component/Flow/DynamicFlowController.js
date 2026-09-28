@@ -95,6 +95,11 @@ class FlowTriggerRange
         this.InnerRange && (this.InnerRange.HalfHeight = r / 2; this.InnerRange.Radius = t.MinRadius);
         this.OuterRange && (this.OuterRange.HalfHeight = e / 2; this.OuterRange.Radius = t.MaxRadius)
     }
+    UpdateLocation(t)
+    {
+        this.InnerRange?.Transform.SetLocation(t);
+        this.OuterRange?.Transform.SetLocation(t)
+    }
     ClearObject()
     {
         return this.InnerRange = void 0, !(this.OuterRange = void 0)

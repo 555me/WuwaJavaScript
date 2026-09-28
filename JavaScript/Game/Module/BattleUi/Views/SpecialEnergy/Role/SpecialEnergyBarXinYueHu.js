@@ -169,7 +169,7 @@ this.InitKeyItem(this.GetItem(9))])
     cdm(i = !1)
     {
         let t = 0;
-        (t = 2 === this._ii && (this.myS && this.BuffComponent?.GetBuffByHandle(this.gyS) || this.LyS(); this.myS) ? this.myS.GetRemainDuration() / this.myS.Duration : t) === this.yyS && !i || (this.yyS = t; this.GetSprite(8).SetFillAmount(t))
+        (t = 2 === this._ii && (this.myS && this.BuffComponent?.GetBuffByHandle(this.gyS) || this.LyS(); this.myS) ? this.myS.GetRemainDuration() / this.myS.Duration : t) === this.yyS && !i || (this.yyS = t; this.GetSprite(8)?.SetFillAmount(t))
     }
     wyS(i)
     {

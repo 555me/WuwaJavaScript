@@ -62,7 +62,7 @@ class TsAiController extends UE.KuroAIController
     }
     SetupBehaviorTree(t)
     {
-        return this.BehaviorTree !== t && (this.BehaviorTree = t; this.RunBehaviorTree(t), !0)
+        return this.BehaviorTree !== t && (this.CharAiDesignComp?.ClearBehaviorTreeBubble(); this.BehaviorTree = t; this.RunBehaviorTree(t), !0)
     }
     InitAiController(t)
     {

@@ -49,6 +49,7 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase
     Destroy()
     {
         this.ohr?.K2_DestroyActor(), CharDecalShadow.hhr.delete(this);
+        this.ihr.clear();
         this.ohr = void 0;
         this.rhr = void 0;
         this.nhr = void 0
@@ -65,12 +66,12 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase
     }
     AddPrimitiveComponent(e, t)
     {
-        t.CastShadow && (this.RemovePrimitiveComponent(e); this.ihr.set(e, t); this.Nrm || (t.CastShadow = !1))
+        this.RemovePrimitiveComponent(e), t.IsValid() && t.CastShadow && (this.ihr.set(e, t); this.Nrm || (t.CastShadow = !1))
     }
     RemovePrimitiveComponent(e)
     {
         var t = this.ihr.get(e);
-        t && (t.CastShadow = !0; this.ihr.delete(e))
+        this.ihr.delete(e), t?.IsValid() && (t.CastShadow = !0)
     }
     EnableDecalShadow()
     {

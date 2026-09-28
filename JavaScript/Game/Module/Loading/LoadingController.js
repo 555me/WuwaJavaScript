@@ -21,6 +21,7 @@ UiControllerBase_1 = require("../../Ui/Base/UiControllerBase");
 UiManager_1 = require("../../Ui/UiManager");
 ELoadingPhase_1 = require("../../World/Define/ELoadingPhase");
 BlackScreenController_1 = require("../BlackScreen/BlackScreenController");
+LoginModel_1 = require("../Login/LoginModel");
 UiLoginSceneManager_1 = require("../UiComponent/UiLoginSceneManager");
 NormalLoadingViewGlobalData_1 = require("./Data/NormalLoadingViewGlobalData");
 class LoadingController extends UiControllerBase_1.UiControllerBase
@@ -35,11 +36,11 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(113, LoadingController.Svi)
+        Net_1.Net.Register(113, LoadingController.Svi), Net_1.Net.Register(19359, LoadingController.oRM)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(113)
+        Net_1.Net.UnRegister(113), Net_1.Net.UnRegister(19359)
     }
     static OnAddEvents()
     {
@@ -65,36 +66,36 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     }
     static async Ivi()
     {
-        var e, a;
-        o = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities();
-        for (const n of o) n.Valid && (e = n.Entity.GetComponent(192)) && e.AddBuff(CharacterBuffIds_1.buffId.Invisible,
+        var e, o;
+        a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities();
+        for (const n of a) n.Valid && (e = n.Entity.GetComponent(192)) && e.AddBuff(CharacterBuffIds_1.buffId.Invisible,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "HandleRoleBuffChangeInLoading"
         });
         await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishPromise?.Promise;
-        for (const i of o) i.Valid && (a = i.Entity.GetComponent(192)) && a.RemoveBuff(CharacterBuffIds_1.buffId.Invisible, -1, "HandleRoleBuffChangeInLoading")
+        for (const i of a) i.Valid && (o = i.Entity.GetComponent(192)) && o.RemoveBuff(CharacterBuffIds_1.buffId.Invisible, -1, "HandleRoleBuffChangeInLoading")
     }
     static async GameModeOpenLoading(e)
     {
-        var a;
-        NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 8, "Loading界面正在打开中") : (a = ModelManager_1.ModelManager.LoadingModel.GetIsLoginToWorld(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Loading", 8, "打开Loading界面", ["从登录界面进入大世界", a]), a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 64, "预备请求Loading配置"), UiLoginSceneManager_1.UiLoginSceneManager.Destroy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 64, "请求Loading配置"), await this.RequestLoadingConfigAsync(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 64, "结束请求Loading配置"), LoadingController.OpenLoadingView(void 0, e)), await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise.Promise, BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene")
+        var o;
+        NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 8, "Loading界面正在打开中") : (o = ModelManager_1.ModelManager.LoadingModel.GetIsLoginToWorld(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Loading", 8, "打开Loading界面", ["从登录界面进入大世界", o]), o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 64, "预备请求Loading配置"), UiLoginSceneManager_1.UiLoginSceneManager.Destroy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 64, "请求Loading配置"), await this.RequestLoadingConfigAsync(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 64, "结束请求Loading配置"), LoadingController.OpenLoadingView(void 0, e)), await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise.Promise, BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene")
     }
     static async GameModeCloseLoading()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Loading", 8, "关闭Loading界面"), await LoadingController.CloseLoadingView(), ModelManager_1.ModelManager.LoginModel.CleanCreateData()
     }
-    static OpenLoadingView(a, o)
+    static OpenLoadingView(o, a)
     {
         NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.CreateFirstProgressPromise(), NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.CreateFinishPromisePromise();
         LoadingController.SetProgress(ELoadingPhase_1.OPENLOADING_END_PROGRESS, void 0, 1, !0, !1), ModelManager_1.ModelManager.LoadingModel.SetIsLoading(!0);
         var e = ModelManager_1.ModelManager.LoadingModel.GetOpenLoadingViewName();
         UiManager_1.UiManager.OpenView(e, void 0; e =>
         {
-            a?.(e);
+            o?.(e);
             LoadingController.SetProgress(ELoadingPhase_1.OPENLOADING_END_PROGRESS, () =>
             {
-                NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishFirstProgressPromise(), o?.(!0)
+                NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishFirstProgressPromise(), a?.(!0)
             }, 1, !1, !1)
         })
     }
@@ -113,39 +114,39 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     {
         UiManager_1.UiManager.CloseView("FadeLoadingView", e)
     }
-    static OpenVideoCenterView(e, a)
+    static OpenVideoCenterView(e, o)
     {
-        UiManager_1.UiManager.OpenView("PlotTransitionView", a, e)
+        UiManager_1.UiManager.OpenView("PlotTransitionView", o, e)
     }
     static CloseVideoCenterView(e)
     {
         UiManager_1.UiManager.CloseView("PlotTransitionView", e)
     }
-    static OpenSpecialTransitionView(e, a)
+    static OpenSpecialTransitionView(e, o)
     {
-        UiManager_1.UiManager.OpenView("SpecialTransitionView", e, a)
+        UiManager_1.UiManager.OpenView("SpecialTransitionView", e, o)
     }
     static CloseSpecialTransitionView(e)
     {
         UiManager_1.UiManager.CloseView("SpecialTransitionView", e)
     }
-    static SetProgress(e; a = void 0; o = 1; n = !1; i = !0)
+    static SetProgress(e; o = void 0; a = 1; n = !1; i = !0)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "SetProgress", ["progress", e]);
         var r = ModelManager_1.ModelManager.LoadingModel;
-        a && r.ReachHandleQueue.Push([e, a]), n && (r.CurrentProgress = 0, r.ReachHandleQueue.Clear());
-        r.SpeedRate = o;
+        o && r.ReachHandleQueue.Push([e, o]), n && (r.CurrentProgress = 0, r.ReachHandleQueue.Clear());
+        r.SpeedRate = a;
         r.NextProgress = e;
         r.NextProgress = Math.min(r.NextProgress, MathCommon_1.MathCommon.ProgressTotalValue), i || (r.CurrentProgress = e)
     }
-    static AddProgress(e, a)
+    static AddProgress(e, o)
     {
-        var o = ModelManager_1.ModelManager.LoadingModel;
-        for (o.NextProgress = Math.min(o.NextProgress + e, a); o.NextProgress = Math.min(o.NextProgress, MathCommon_1.MathCommon.ProgressTotalValue); o.ReachHandleQueue.Size;)
+        var a = ModelManager_1.ModelManager.LoadingModel;
+        for (a.NextProgress = Math.min(a.NextProgress + e, o); a.NextProgress = Math.min(a.NextProgress, MathCommon_1.MathCommon.ProgressTotalValue); a.ReachHandleQueue.Size;)
         {
-            var n = o.ReachHandleQueue.Front;
-            if (n[0] > o.CurrentProgress) break;
-            o.ReachHandleQueue.Pop(), n[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "AddProgress", ["progress", e], ["maxProgress", a])
+            var n = a.ReachHandleQueue.Front;
+            if (n[0] > a.CurrentProgress) break;
+            a.ReachHandleQueue.Pop(), n[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "AddProgress", ["progress", e], ["maxProgress", o])
         }
     }
     static async RequestLoadingConfigAsync()
@@ -158,6 +159,12 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
 exports.LoadingController = LoadingController, (_a = LoadingController).Svi = e =>
 {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLoadingNetDataDone)
+};
+LoadingController.oRM = e =>
+{
+    ModelManager_1.ModelManager.LoginModel.ServerUniverseEditorVersion = e.MMM;
+    var o = BaseConfigController_1.BaseConfigController.GetConfigVersion("UniverseEditorVersion");
+    LoginModel_1.LoginModel.IsConfigVersionMismatch(o, e.MMM) && Log_1.Log.CheckError() && Log_1.Log.Error("Login", 119, "客户端与服务端配置版本不一致", ["ClientUniverseEditor", o], ["ServerUniverseEditor", e.MMM])
 };
 LoadingController.nye = () =>
 {

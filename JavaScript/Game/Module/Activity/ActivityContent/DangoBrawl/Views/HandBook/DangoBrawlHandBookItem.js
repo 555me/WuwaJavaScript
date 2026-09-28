@@ -70,7 +70,7 @@ this.N8e]]
         e = !t.IsUnlocked;
         o = !0 === t.IsNew;
         n = (n?.SetUIActive(e || o), e ? "Lock" : "Unlock");
-        o = (o ? (this.Hea?.PlayOrReplaySequenceByName(n); this.HrM = e; t.IsNew = !1; this.OnUnlockAnimPlayed?.(t.ItemId)) : this.HrM !== e && (this.Hea?.PlayOrReplaySequenceByName(n); this.Hea?.EndSequenceLastFrame(n); this.HrM = e); this.IsSelected(t.ItemId));
+        o = (o ? (this.Hea?.PlayOrReplaySequenceByName(n); this.HrM = e; t.IsNew = !1; this.OnUnlockAnimPlayed?.(t.ItemId)) : void 0 !== this.HrM && this.HrM !== e && (this.Hea?.PlayOrReplaySequenceByName(n); this.Hea?.EndSequenceLastFrame(n); this.HrM = e); this.IsSelected(t.ItemId));
         n = o ? 1 : 0;
         e = (this.GetExtendToggle(EHandBookItemComponent.TogItem)?.SetToggleStateForce(n, !1), DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(t.ItemId, DangoBrawlDefine_1.EDangoBrawlRotate.Direction0));
         this.N2S(e)

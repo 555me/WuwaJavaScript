@@ -35,7 +35,7 @@ class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e; e =>
         {
             i.SetResult()
-        }), t && ("BorderAnimFinished" === t.Type ? await i.Promise : "FixedTime" === t.Type && await TimerSystem_1.GameplayTimerSystem.Wait(t.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
+        }), t && ("BorderAnimFinished" === t.Type ? await i.Promise : "FixedTime" === t.Type && t.Duration * TimeUtil_1.TimeUtil.InverseMillisecond >= TimerSystem_1.MIN_TIME && await TimerSystem_1.GameplayTimerSystem.Wait(t.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
         this.FinishExecute(!0)
     }
     ExecuteInGm(e, t)

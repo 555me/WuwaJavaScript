@@ -302,6 +302,13 @@ class LauncherSdkAndroid extends LauncherSdkBase
 }
 class LauncherSdkOpenHarmony extends LauncherSdkBase
 {
+    CloseWebView(e)
+    {
+        PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? super.CloseWebView(e) : (LauncherLog_1.LauncherLog.Info("LauncherSdkOpenHarmony CloseWebView", ["reason", e]), (0, exports.canUseSdk)() && (e = JSON.stringify(
+        {
+            identifier: "Default"
+        }), ue_1.KuroSDKManager.CloseWebView(e)))
+    }
     OpenUrl(e, r, t, a, n; o = "Default")
     {
         var s = JSON.stringify(
@@ -320,7 +327,7 @@ class LauncherSdkOpenHarmony extends LauncherSdkBase
     }
     GetPlatformFontStr()
     {
-        var e = this.GetDeviceFontAsset();
+        var e = "Font/" + this.GetDeviceFontAsset();
         r = this.GetCurrentFontName();
         return JSON.stringify(
         {

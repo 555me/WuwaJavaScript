@@ -49,6 +49,7 @@ UiResourceById_1 = require("../../../Core/Define/ConfigQuery/UiResourceById");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../Manager/ConfigManager");
+ModelManager_1 = require("../../Manager/ModelManager");
 MapDefine_1 = require("./MapDefine");
 class MapConfig extends ConfigBase_1.ConfigBase
     {
@@ -247,15 +248,15 @@ class MapConfig extends ConfigBase_1.ConfigBase
         BuildRecallFilteredNavigateBundle(e)
         {
             const r = new Set;
-            for (const y of e)
+            for (const f of e)
             {
-                var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceMapConfigId(y);
+                var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceMapConfigId(f);
                 void 0 !== i && r.add(i)
             }
             var t = new MapDefine_1.WorldMapNavigateBundle;
-            for (const f of this.dfc)
+            for (const y of this.dfc)
             {
-                var a = f.NavigateCountry;
+                var a = y.NavigateCountry;
                 n = a.AreaNavigateList.filter(e => r.has(e.MapConfigId));
                 if (0 !== n.length)
                 {
@@ -276,9 +277,9 @@ class MapConfig extends ConfigBase_1.ConfigBase
                         }
                     t.CountryList.push(
                     {
-                        CountryId: f.CountryId,
+                        CountryId: y.CountryId,
                         NavigateCountry: o
-                    }), t.CountryMap.set(f.CountryId, o);
+                    }), t.CountryMap.set(y.CountryId, o);
                     for (const p of n) t.AreaMap.set(p.AreaId, p)
                 }
             }
@@ -391,8 +392,11 @@ class MapConfig extends ConfigBase_1.ConfigBase
                             }
                             GetEntityConfigByMapIdAndEntityId(e, r)
                             {
-                                var i = e + "-" + r;
-                                if (!this.mlh.has(i)) return void 0 === (e = LevelEntityConfigByMapIdAndEntityId_1.configLevelEntityConfigByMapIdAndEntityId.GetConfig(e, r)) && this.mlh.set(i, !0), e
+                                if (0 !== r)
+                                {
+                                    var i = (e = ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() ? ModelManager_1.ModelManager.RecallQuestModel.GetMapId(e) : e) + "-" + r;
+                                    if (!this.mlh.has(i)) return void 0 === (e = LevelEntityConfigByMapIdAndEntityId_1.configLevelEntityConfigByMapIdAndEntityId.GetConfig(e, r)) && this.mlh.set(i, !0), e
+                                }
                             }
                             Xy1(e, r)
                             {

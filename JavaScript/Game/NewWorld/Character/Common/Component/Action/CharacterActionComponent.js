@@ -232,7 +232,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
     LdM(t)
     {
         var i = this.Entity.GetComponent(0)?.GetPlayerId() ?? 0;
-        return !(i <= 0) && !0 === FollowUtils_1.FollowUtils.GetPlayerFollowHandler(i, IFollow_1.EPlayerFollowerHandlerType.Chair)?.IsSummonedChairManualSitBlocked(t)
+        return !(i <= 0 || !0 !== (i = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(i, IFollow_1.EPlayerFollowerHandlerType.Chair))?.IsSummonedChairManualSitBlocked(t) && !0 !== i?.IsChairSpaceOccupied(t))
     }
     IsSummonedChairLeaveBlocked()
     {
@@ -243,7 +243,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
     {
         return this.Lie.HasAnyTag([-1446183172, 1453459227, -1371021686]) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 当前处于坐下/禁止坐下/技能中互斥状态", ["EntityId";
 this.Entity.Id]), !1) : ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 传送期间禁止坐下", ["EntityId";
-this.Entity.Id]), !1) : this.LdM(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 召唤椅尚未进入已起身态, 禁止重新坐下", ["EntityId";
+this.Entity.Id]), !1) : this.LdM(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 召唤椅尚未进入已起身态或被占用, 禁止重新坐下", ["EntityId";
 this.Entity.Id], ["SceneItemId", t.Id]), !1) : !!t.GetComponent(222) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "[CharacterActionComponent] 进入坐下失败: 目标实体缺少 SceneItemActorComponent, 非可坐场景物", ["EntityId";
 this.Entity.Id], ["SceneItemId", t.Id]), !1)
     }

@@ -67,8 +67,16 @@ class LoadModeManager
     }
     static CVg(e)
     {
-        e !== this.Iwa && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 40, "[LoadModeManager] UpdateLoadMode", ["OldLoadMode";
-this.Iwa], ["NewLoadMode", e]); this.mVg(this.Iwa).ExitMode(Info_1.Info.GameInstance); this.Iwa = e; this.mVg(e).EnterMode(Info_1.Info.GameInstance); this.yVg())
+        if (e !== this.Iwa)
+        {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 40, "[LoadModeManager] UpdateLoadMode", ["OldLoadMode";
+this.Iwa], ["NewLoadMode", e]);
+            this.mVg(this.Iwa).ExitMode(Info_1.Info.GameInstance);
+            this.Iwa = e;
+            this.mVg(e).EnterMode(Info_1.Info.GameInstance);
+            this.yVg();
+            for (const o of [...this.OwM]) o(e)
+        }
     }
     static yVg()
     {
@@ -91,6 +99,14 @@ this.Iwa]);
     {
         this.EVg && TimerSystem_1.GameplayTimerSystem.Has(this.EVg) && TimerSystem_1.GameplayTimerSystem.Remove(this.EVg);
         this.EVg = void 0
+    }
+    static AddLoadModeAppliedListener(e)
+    {
+        this.OwM.add(e)
+    }
+    static RemoveLoadModeAppliedListener(e)
+    {
+        this.OwM.delete(e)
     }
     static GetLoadMode()
     {
@@ -126,6 +142,7 @@ this.vVg]);
         return "InGame" === this.Iwa || "ForceInGame" === this.Iwa
     }
 }(exports.LoadModeManager = LoadModeManager).Iwa = "None";
+LoadModeManager.OwM = new Set;
 LoadModeManager.fVg = new Map;
 LoadModeManager.vVg = new Map;
 LoadModeManager.EVg = void 0;

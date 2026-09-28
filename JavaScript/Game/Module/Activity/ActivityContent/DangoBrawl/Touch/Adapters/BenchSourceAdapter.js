@@ -88,6 +88,7 @@ class BenchSourceAdapter
         var n = this.Pe.BagpackData;
         i = this.Pe.BenchData;
         if (void 0 === a.Bag) return !1;
+        if (e.IsBagOperatePending) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[协议闸门] 拦截落定 uid=${r.SourceUid} source=Bench target=Bag（上一发背包操作未回包）`), !1;
         var l = DangoBrawlServerData_1.DangoBrawlBackPackItemServerData.MakeData(o.MyUid, o.MyConfigId, a.Bag.LeftTopPos, a.Bag.Rotate);
         l = new DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData(l);
         _ = o.MyDropLguiPos;

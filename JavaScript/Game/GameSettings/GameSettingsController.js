@@ -124,8 +124,8 @@ GameSettingsController.OnUEGameUserSettingsUpdate = () =>
     var e, t;
     a = UE.GameUserSettings.GetGameUserSettings();
     i = 2 === a.GetFullscreenMode() ? 1 : 0;
-    r = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.DISPLAYMODE);
-    n = (r !== i && GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.DISPLAYMODE, i, 0), GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RESOLUTION));
+    r = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.DISPLAYMODE);
+    n = (r !== i && GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.DISPLAYMODE, i, 0), GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.RESOLUTION));
     _ = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetResolutionIndexByList(a.GetScreenResolution());
     n !== _ && GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.RESOLUTION, _, 0), Macro_1.NOT_SHIPPING_ENVIRONMENT && void 0 !== n && void 0 !== r && (e = ["全屏", "窗口全屏", "窗口"]; t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetResolutionByList(n), r !== i || n !== _) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 70, "窗口模式和分辨率更新", ["窗口模式(实际)", e[a.GetFullscreenMode()]], ["(转换后)", e[1 + i]], ["(显示)", e[r + 1]], ["分辨率索引(实际)", _], ["(显示)", n], ["实际分辨率", a?.GetScreenResolution().ToString()], ["显示分辨率", t.ToString()])
 };

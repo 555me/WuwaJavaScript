@@ -6,16 +6,13 @@ Object.defineProperty(exports, "__esModule",
 exports.MatchThreeSelectLevelView = void 0;
 const UE = require("ue");
 Info_1 = require("../../../../../../Core/Common/Info");
-EventDefine_1 = require("../../../../../Common/Event/EventDefine");
-EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
-UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase");
+UiTickViewBase_1 = require("../../../../../Ui/Base/UiTickViewBase");
 PopupCaptionItem_1 = require("../../../../../Ui/Common/PopupCaptionItem");
 MultiTemplateComponent_1 = require("../../../../Util/ScrollView/MultiTemplateComponent");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 MatchThreeLevelItem_1 = require("./MatchThreeLevelItem");
-LEVEL_NAVIGATION_GROUP = "Group1";
-class MatchThreeSelectLevelView extends UiViewBase_1.UiViewBase
+class MatchThreeSelectLevelView extends UiTickViewBase_1.UiTickViewBase
 {
     constructor()
     {
@@ -26,23 +23,12 @@ class MatchThreeSelectLevelView extends UiViewBase_1.UiViewBase
         this.vzf = void 0;
         this.tIM = void 0;
         this.iIM = -1;
-        this.qTM = !1;
-        this.FTM = !1;
         this.NTM = 0;
-        this.oIM = !1;
+        this.cRM = !1;
         this.Scg = [];
-        this.nIM = t =>
+        this.nIM = () =>
         {
-            this.qTM && (0 < this.NTM ? this.NTM-- : (this.qTM = !1; this.SUl?.OnLateUpdate.Unbind(); this.IsShowOrShowing && this.OTM && (this.lIM(this.iIM); this.FTM && (this.FTM = !1; this.vzf?.Play("Start"; this.OTM.GetDisplayGridNum(), !1)), Info_1.Info.IsInGamepad()) && (this.vzf?.IsValid() && this.vzf.IsPlaying() ? (this.oIM = !0; this.vzf.OnFinish.Bind(this.sIM)) : this.aIM())))
-        };
-        this.sIM = () =>
-        {
-            this.oIM && (this.hIM(); this.aIM())
-        };
-        this.n5S = t =>
-        {
-            var e;
-            this.IsShowOrShowing && (e = this.wRv(); this.VTM(e); this.$KS())
+            0 < this.NTM ? this.NTM-- : (this.SUl?.OnLateUpdate.Unbind(); this.IsShowOrShowing && this.lIM(this.iIM))
         };
         this.uIM = t =>
         {
@@ -73,32 +59,23 @@ class MatchThreeSelectLevelView extends UiViewBase_1.UiViewBase
 this.GetItem(2)], [MatchThreeLevelItem_1.MatchThreeLevelItem.TemplateEndless;
 this.GetItem(3)]]); this.OTM = new MultiTemplateComponent_1.MultiTemplateComponent(e.GetUIItem(), t); this.vzf = this.OTM.GetUiAnimController()), await Promise.resolve()
     }
-    OnAddEventListener()
-    {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.n5S)
-    }
-    OnRemoveEventListener()
-    {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.n5S)
-    }
     OnBeforeShow()
     {
         var t = this.wRv();
-        this.VTM(t, !0);
-        this.$KS()
+        this.dRM();
+        this.mRM(t)
     }
     OnBeforeHide()
     {
-        this.hIM();
-        this.qTM = !1;
-        this.FTM = !1;
+        this.cRM = !1;
+        this.gRM(!0);
         this.NTM = 0;
         this.iIM = -1;
         this.SUl?.OnLateUpdate.Unbind()
     }
-    $KS()
+    OnTick()
     {
-        this.GetItem(0)?.SetAsLastHierarchy()
+        !this.cRM || this.vzf?.IsValid() && this.vzf.IsPlaying() || this.OTM?.GetProxyByDisplayIndex(this.iIM) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (this.fRM() || (this.cRM = !1; this.gRM(!0); this._IM(this.iIM)))
     }
     lIM(i)
     {
@@ -119,23 +96,44 @@ this.GetItem(3)]]); this.OTM = new MultiTemplateComponent_1.MultiTemplateCompone
             }
         }
     }
-    VTM(t; e = !1)
+    _IM(t)
     {
-        this.hIM();
-        this.qTM = !1;
-        this.FTM = !1;
+        Info_1.Info.IsInGamepad() && this.OTM && (t < 0 || (t = this.OTM.GetProxyByDisplayIndex(t)) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (t = t.GetNavigationItem())?.IsValid() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0, !0, !0))
+    }
+    gRM(e)
+    {
+        if (this.OTM)
+        {
+            var i = this.OTM.GetDisplayGridNum();
+            for (let t = 0; t < i; t++)
+            {
+                var s = this.OTM.GetProxyByDisplayIndex(t);
+                s instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (s = s.GetNavigationItem())?.IsValid() && s.SetUIActive(e)
+            }
+        }
+    }
+    fRM()
+    {
+        if (this.OTM)
+        {
+            var e = this.OTM.GetDisplayGridNum();
+            for (let t = 0; t < e; t++)
+            {
+                var i = this.OTM.GetProxyByDisplayIndex(t);
+                if (i instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && i.IsStartAnimationPlaying()) return !0
+            }
+        }
+        return !1
+    }
+    dRM()
+    {
+        this.OTM && this.vzf?.IsValid() && (Info_1.Info.IsInGamepad() && (this.gRM(!1); this.cRM = !0); this.vzf.Play("Start"; this.OTM.GetDisplayGridNum(), !1))
+    }
+    mRM(t)
+    {
         this.NTM = 0;
         this.iIM = -1;
-        this.SUl?.OnLateUpdate.Unbind(), !this.SUl || t < 0 || (this.iIM = t; this.FTM = e; this.NTM = 1; this.qTM = !0; this.SUl.OnLateUpdate.Bind(this.nIM))
-    }
-    aIM()
-    {
-        var t;
-        this.IsShowOrShowing && Info_1.Info.IsInGamepad() && this.OTM && (t = this.OTM.GetProxyByDisplayIndex(this.iIM)) instanceof MatchThreeLevelItem_1.MatchThreeLevelItem && (t = t.GetRootItem())?.IsValid() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(t, LEVEL_NAVIGATION_GROUP, !0)
-    }
-    hIM()
-    {
-        this.oIM && (this.vzf?.IsValid() && this.vzf.OnFinish.Unbind(); this.oIM = !1)
+        this.SUl?.OnLateUpdate.Unbind(), !this.SUl || t < 0 || (this.iIM = t; this.NTM = 1; this.SUl.OnLateUpdate.Bind(this.nIM))
     }
     wRv()
     {

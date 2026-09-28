@@ -219,7 +219,7 @@ this.Entity.Id]); this.iES = !0; t = ControllerHolder_1.ControllerHolder.Element
     }
     CES()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送成功", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送等待条件已满足", ["EntityId";
 this.Entity.Id]);
         this.mES(2);
         this.pES();
@@ -227,7 +227,7 @@ this.Entity.Id]);
     }
     fES()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送失败", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送等待失败或无需等待", ["EntityId";
 this.Entity.Id]);
         this.mES(3);
         this.pES();
@@ -248,19 +248,19 @@ this.Entity.Id]);
             {
                 var e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent();
                 i = e?.ElementalCoreState;
-                if (!(e?.MatchWell?.Id === this.Entity.Id) || !(4 === i || 5 === i) || e?.PendingMismatch) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井流送完成，等待核心匹配状态稳定后上报", ["EntityId";
+                if (!(e?.MatchWell?.Id === this.Entity.Id) || !(4 === i || 5 === i) || e?.PendingMismatch) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井等待流程结束，等待核心匹配状态稳定后上报", ["EntityId";
 this.Entity.Id], ["CoreState", i]))
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井流送完成，开始上报");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井等待流程结束，开始上报");
             this.evM = !1;
             e = this.Entity.GetComponent(0);
             i = new Protocol_1.Aki.Protocol.w0S;
             i.Ox0 = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), Net_1.Net.Call(25917, i; t =>
             {
-                t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "心玥井请求流送完成失败")
+                t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "心玥井等待结束上报请求失败")
             })
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井流送完成，不符合上报条件", ["IsStreamingFinishPending";
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井等待流程结束，暂不满足上报条件", ["IsStreamingFinishPending";
 this.evM], ["IsMatch";
 this.iES], ["IsPlayerInRange", t])
     }
@@ -268,7 +268,7 @@ this.iES], ["IsPlayerInRange", t])
     {
         if (t !== this.Qju)
         {
-            2 !== t && (this.z0M(), (e = this.Lo?.StreamingRenderConfig.SelfConfig?.RtActorRefKey) ? this.K0M.delete(e) : this.K0M.clear()), 3 !== t && (this.J0M(); e = this.Lo?.StreamingRenderConfig.SelfConfig?.FallbackCubeMapKey) && this.K0M.delete(e);
+            2 !== t && (this.z0M(); e = this.Lo?.StreamingRenderConfig.SelfConfig?.RtActorRefKey) && this.K0M.delete(e), 3 !== t && (this.J0M(); e = this.Lo?.StreamingRenderConfig.SelfConfig?.FallbackCubeMapKey) && this.K0M.delete(e);
             this.Qju = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井表现态切换", ["EntityId";
 this.Entity.Id], ["State", t]);
             var e;
@@ -340,12 +340,13 @@ this.Entity.Id], ["State", t]);
     Z0M()
     {
         var t, e, i, s, r, n;
-        this.$0M === INVALID_RENDER_CAPTURE_HANDLE && (t = this.tpM(); e = this.Lo?.StreamingRenderConfig.SelfConfig; s = this.Lo?.StreamingRenderConfig.AsStreamPointConfig, t && s && e?.RtActorRefKey ? (r = this.t1n()?.GetActorByKey(e.RtActorRefKey))?.IsValid() && r.RootComponent ? (r = r.RootComponent.D_K2_GetComponentToWorld(), (n = this.ipM()) ? (i = this.rpM(r, t.TargetConfig)) ? (this.X0M(i), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M); this.$vM(i, t.TargetConfig); s = this.opM(s), (r = PortalRenderController_1.PortalRenderController.RegisterCapture(new PortalRenderController_1.PortalRenderCaptureParams(i, r, n, s); this.Entity.Id)) === INVALID_RENDER_CAPTURE_HANDLE ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井注册RT捕获失败，回落保底CubeMap", ["EntityId";
+        this.$0M === INVALID_RENDER_CAPTURE_HANDLE && (t = this.tpM(); e = this.Lo?.StreamingRenderConfig.SelfConfig; s = this.Lo?.StreamingRenderConfig.AsStreamPointConfig, t && s && e ? e.RtActorRefKey ? (r = this.t1n()?.GetActorByKey(e.RtActorRefKey))?.IsValid() && r.RootComponent ? (r = r.RootComponent.D_K2_GetComponentToWorld(), (n = this.ipM()) ? (i = this.rpM(r, t.TargetConfig)) ? (this.X0M(i), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M); this.$vM(i, t.TargetConfig); s = this.opM(s), (r = PortalRenderController_1.PortalRenderController.RegisterCapture(new PortalRenderController_1.PortalRenderCaptureParams(i, r, n, s); this.Entity.Id)) === INVALID_RENDER_CAPTURE_HANDLE ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井注册RT捕获失败，回落保底CubeMap", ["EntityId";
 this.Entity.Id]); this.npM(); this.epM()) : (this.$0M = r, PortalRenderController_1.PortalRenderController.SetCaptureMaxViewDistance(r; this.spM(t.TargetConfig)), PortalRenderController_1.PortalRenderController.SetCaptureEnabled(r, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井启用RT捕获", ["EntityId";
 this.Entity.Id], ["Handle", r]), (n = i.TextureTarget) && this.apM(e.RtActorRefKey, WELL_RENDER_TEXTURE_PARAM, n))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井创建捕获组件失败，回落保底CubeMap", ["EntityId";
 this.Entity.Id]); this.epM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到对端门世界变换，回落保底CubeMap", ["EntityId";
 this.Entity.Id]); this.epM())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到RT承载Actor，回落保底CubeMap", ["EntityId";
-this.Entity.Id], ["RtActorRefKey", e.RtActorRefKey]); this.epM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井缺少流送渲染配置，回落保底CubeMap", ["EntityId";
+this.Entity.Id], ["RtActorRefKey", e.RtActorRefKey]); this.epM()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井未配置RT表现，使用保底CubeMap", ["EntityId";
+this.Entity.Id]); this.epM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井缺少流送渲染配置，回落保底CubeMap", ["EntityId";
 this.Entity.Id]); this.epM()))
     }
     X0M(e)

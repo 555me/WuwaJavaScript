@@ -52,6 +52,18 @@ class PhotoMode
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.bansubtablistLength(); this.bansubtablist, this)
     }
+    get CollisionRadius()
+    {
+        return this.collisionradius()
+    }
+    get CollisionRadiusOffset()
+    {
+        return this.collisionradiusoffset()
+    }
+    get CollisionBlockedTip()
+    {
+        return this.collisionblockedtip()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -155,6 +167,22 @@ class PhotoMode
     {
         var t = this.J7.__offset(this.z7, 22);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    collisionradius()
+    {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readFloat32(this.z7 + t) : 0
+    }
+    collisionradiusoffset()
+    {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readFloat32(this.z7 + t) : 0
+    }
+    collisionblockedtip(t)
+    {
+        var s = this.J7.__offset(this.z7, 28);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.PhotoMode = PhotoMode;

@@ -46,7 +46,8 @@ class DangoBrawlCombineViewListItem extends GridProxyAbstract_1.GridProxyAbstrac
         };
         this.afv = () =>
         {
-            void 0 !== this.$8i && this.$8i.AllowCombine && (this.$8i.RowData.IsLock ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(DangoBrawlDefine_1.EDangoBrawlTextKey.OnlyCombineOneSpeWeapon) : DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || this.OnCombineClick?.(this.$8i.RowData))
+            var e = this.$8i;
+            void 0 !== e && e.AllowCombine && e.RowData.CanCombine && (e.RowData.IsLock ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(DangoBrawlDefine_1.EDangoBrawlTextKey.OnlyCombineOneSpeWeapon) : DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || this.OnCombineClick?.(e.RowData))
         }
     }
     OnRegisterComponent()
@@ -88,7 +89,7 @@ this.j2S.CreateThenShowByActorAsync(this.GetItem(EItemComponents.BtnCombine).Get
     }
     K2S(e)
     {
-        e.OnGridClick = e => this.OnGridClick?.(e);
+        e.OnGridClick = (e, t) => this.OnGridClick?.(e, t);
         e.IsSelected = e => this.IsGridSelected?.(e) ?? !1
     }
     Refresh(e, t, i)

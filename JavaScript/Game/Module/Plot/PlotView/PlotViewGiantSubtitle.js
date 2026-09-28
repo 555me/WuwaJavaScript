@@ -37,6 +37,7 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
             this.GetText(0)?.SetUIActive(!1);
             this.GetText(1)?.SetUIActive(!1);
             this.GetItem(3)?.SetUIActive(!1);
+            this.GetText(14)?.SetUIActive(!1);
             this.X1S?.StopPlayingSequence();
             this.X1S?.PlayLevelSequenceByName(startSeqByStyle[this.J1S()])
         }
@@ -50,7 +51,8 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
     {
         super.OnStart();
         this.X1S = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(13));
-        this.GetText(14)?.SetGameRichText(!0)
+        this.GetText(14)?.SetGameRichText(!0);
+        this.GetText(14)?.SetUIActive(!1)
     }
     OnAddEventListener()
     {
@@ -77,7 +79,7 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
     }
     OnPlotContentUpdated(e)
     {
-        this.WpM() && (this.GetText(2)?.SetUIActive(!1); this.GetText(14)?.SetText(e))
+        this.WpM() && (this.GetText(2)?.SetUIActive(!1); this.GetText(14)?.SetText(e); this.GetText(14)?.SetUIActive(!0))
     }
     OnBeforeDestroy()
     {

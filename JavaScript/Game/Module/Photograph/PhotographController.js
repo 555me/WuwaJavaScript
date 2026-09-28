@@ -151,7 +151,8 @@ class PhotographController extends UiControllerBase_1.UiControllerBase
     }
     static OnLeaveLevel()
     {
-        return this.ResetPhotograph();
+        return this.ResetPhotoCamera();
+        this.ResetPhotograph();
         this.mWi?.ActorsToIgnore?.Empty(), !0
     }
     static OnAddEvents()
@@ -272,7 +273,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase
     }
     static async ResetPhotoCameraAsync(t = !0)
     {
-        ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph && (ModelManager_1.ModelManager.PhotographModel.ResetEntityEnable(); 1 === this.GetPhotoCamera()?.CurrentMode && (this.sXy()?.LeaveSelfie(), t ? await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait() : PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()); this.x5_(); this.ctM(), CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.ExitPhotoCamera(), ControllerHolder_1.ControllerHolder.FilterSettingController?.SwitchFilter(!0), ControllerHolder_1.ControllerHolder.FilterSettingController?.ApplyFilterSetting(); this._tM = 0; this.SetSelfPortraitSwitchedRole(!1))
+        ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph && (ModelManager_1.ModelManager.PhotographModel.ResetEntityEnable(), (1 === this.GetPhotoCamera()?.CurrentMode || 0 < this._tM) && (this.sXy()?.LeaveSelfie(), t ? await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait() : PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()); this.x5_(); this.ctM(), CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.ExitPhotoCamera(), ControllerHolder_1.ControllerHolder.FilterSettingController?.SwitchFilter(!0), ControllerHolder_1.ControllerHolder.FilterSettingController?.ApplyFilterSetting(); this._tM = 0; this.SetSelfPortraitSwitchedRole(!1))
     }
     static async ClosePhotoCamera()
     {
@@ -350,8 +351,22 @@ this.xMa.get(t)?.BehaviorNode?.NodeId], ["NewBehaviorTree", e?.NodeId]) : (this.
             this.CheckIfInTogetherCamera() ? (this.v_m ? (e = new UE.VectorDouble(this.v_m.CameraPos?.X ?? r.X; this.v_m.CameraPos?.Y ?? r.Y; this.v_m.CameraPos?.Z ?? r.Z), (t = a.SpawnPhotographerStructure(e, new UE.Rotator(this.v_m.CameraRot?.Y ?? 0; this.v_m.CameraRot?.Z ?? 0; this.v_m.CameraRot?.X ?? 0).Quaternion(); h.GetScale3D(); h.GetLocation()))?.SetPlayerSourceLocation(e), t?.SetCameraInitializeTransform(new UE.TransformDouble(new UE.Rotator(this.v_m.CameraRot?.Y ?? 0; this.v_m.CameraRot?.Z ?? 0; this.v_m.CameraRot?.X ?? 0).Quaternion(), new UE.VectorDouble(this.v_m.CameraPos?.X ?? r.X; this.v_m.CameraPos?.Y ?? r.Y; this.v_m.CameraPos?.Z ?? r.Z); h.GetScale3D()))) : (t = a.SpawnPhotographerStructure(r; h.GetRotation(); h.GetScale3D(); h.GetLocation()))?.SetCameraInitializeTransform(h); this.TogetherCameraFov && (t.SetCameraInitializeFov(this.TogetherCameraFov); PhotographController.SetFov(this.TogetherCameraFov)), t?.ResetCamera(), ModelManager_1.ModelManager.PhotographModel.PlayerActionSortId && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && (o = (e.Entity.GetComponent(3)?.CreatureData)?.GetRoleId()) && (o = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o); o = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoMontageConfigByRoleId(o, ModelManager_1.ModelManager.PhotographModel.PlayerActionSortId)) && 0 < o.length && PhotographController.PlayPhotoMontage(e, o[0]?.Id ?? 0)) : ((t = a.SpawnPhotographerStructure(r; h.GetRotation(); h.GetScale3D(); h.GetLocation()))?.SetCameraInitializeTransform(h), t?.SetPlayerSourceLocation(r));
             this.CheckIfInFightPhotographCamera() && (this.DPd = !1; this.NBm = !1; t.SetCameraInitializeFov(i.Fov); this.SetTargetActorAndSkeletalMesh(); this.InitFightPhotoTask(), ModelManager_1.ModelManager.FightPhotoModel.ParseCameraConditionRecommend(this.CurrentBtNode?.CameraCondition));
             this.TWi.FocusSettings.ManualFocusDistance = PhotographDefine_1.DEFAULT_MANUAL_FOCUS_DISTANCE, UiCameraManager_1.UiCameraManager.Get().Enter(this.CheckIfInTogetherCamera() ? 0 : .5);
-            this.CheckIfInFightPhotographCamera() && ModelManager_1.ModelManager.FightPhotoModel.ApplyAllOptionsToCamera();
+            this.CheckIfInFightPhotographCamera() ? ModelManager_1.ModelManager.FightPhotoModel.ApplyAllOptionsToCamera() : this.jcu();
             2 === this.CameraCaptureType && this.SetNpcFocusPhotograph(!0)
+        }
+    }
+    static jcu()
+    {
+        var t = ConfigManager_1.ConfigManager.PhotographConfig.GetOldPhotoSetupConfigList();
+        if (0 !== t.length)
+        {
+            var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map;
+            this.ptM = new Set(t.map(t => t.ValueType));
+            for (const i of t)
+            {
+                var o = this.vtM(i, e);
+                this.SetPhotographOption(i.ValueType, o, !0)
+            }
         }
     }
     static async c7t(t)
@@ -696,22 +711,26 @@ this.xMa.get(t)?.BehaviorNode?.NodeId], ["NewBehaviorTree", e?.NodeId]) : (this.
     }
     static ApplyModeSetupOptions(t, e)
     {
-        t = this.CtM(t);
-        if (0 !== t.size)
+        if (ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph)
         {
-            var o, i;
-            r = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map;
-            ModelManager_1.ModelManager.PhotographModel.ClearPhotographOption();
-            this.utM = t;
-            this.ptM = new Set(t.keys());
-            for ([o, i] of t)
+            var o = this.CtM(t);
+            if (0 !== o.size)
             {
-                let t = e?.TryGetValue(o) ?? this.vtM(i, r);
-                1 !== i.Type && 3 !== i.Type || (t = MathUtils_1.MathUtils.Clamp(t, i.ValueRange[0], i.ValueRange[1]));
-                this.SetPhotographOption(o, t, !0)
+                var i, r;
+                a = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map;
+                ModelManager_1.ModelManager.PhotographModel.ClearPhotographOption();
+                this.utM = o;
+                this.ptM = new Set(o.keys());
+                for ([i, r] of o)
+                {
+                    let t = e?.TryGetValue(i) ?? this.vtM(r, a);
+                    1 !== r.Type && 3 !== r.Type || (t = MathUtils_1.MathUtils.Clamp(t, r.ValueRange[0], r.ValueRange[1]));
+                    this.SetPhotographOption(i, t, !0)
+                }
+                for (const h of this.OnAuxiliaryLineChanged) h(this.IsAuxiliaryLineOn())
             }
-            for (const a of this.OnAuxiliaryLineChanged) a(this.IsAuxiliaryLineOn())
         }
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照:相机已关闭,跳过模式设置项应用", ["Target", t])
     }
     static OzS(t)
     {
@@ -857,41 +876,43 @@ this.xMa.get(t)?.BehaviorNode?.NodeId], ["NewBehaviorTree", e?.NodeId]) : (this.
     {
         return void 0 !== this.GetPhotoCamera()
     }
-    static SetPhotographOption(t, e; o = !1)
+    static SetPhotographOption(t, e; o = !1; i = !0)
     {
-        var i = ModelManager_1.ModelManager.PhotographModel;
-        switch (i.SetPhotographOption(t, e), t)
+        var r = ModelManager_1.ModelManager.PhotographModel;
+        switch (r.SetPhotographOption(t, e), t)
         {
             case 3:
-                this.LtM(i, e);
+                this.LtM(r, e);
                 this.SetManualFocusOn(1 === e);
                 break;
             case 4:
-                this.PtM(i, e, o);
+                this.PtM(r, e, o);
                 break;
             case 5:
-                this.btM(i, e, o);
+                this.btM(r, e, o);
                 break;
             case 0:
-                this.DtM(i, e);
+                this.DtM(r, e);
                 break;
             case 2:
                 this.AtM();
                 break;
             case 6:
-                this.UtM(i, e);
+                this.UtM(r, e);
                 break;
             case 7:
-                this.BtM(i, e, o);
+                this.BtM(r, e, o);
                 break;
             case 10:
-                for (const r of this.OnAuxiliaryLineChanged) r(1 === e)
+                for (const a of this.OnAuxiliaryLineChanged) a(1 === e)
         }
-        for (const a of this.OnPhotographOptionChanged) a(t, e)
+        if (i)
+            for (const h of this.OnPhotographOptionChanged) h(t, e)
     }
     static LtM(t, e)
     {
-        this.ntM || (e = 1 === e; this.wtM() ? e ? this.GetPhotoCamera()?.ApplyDepthOfField(t.GetPhotographOption(5); t.GetPhotographOption(4)) : this.GetPhotoCamera()?.ClearDepthOfField() : e ? (this.TWi.FocusSettings.ManualFocusDistance = t.GetPhotographOption(4); this.TWi.CurrentAperture = t.GetPhotographOption(5)) : (this.TWi.FocusSettings.ManualFocusDistance = PhotographDefine_1.DEFAULT_FOCAL_LENTGH; this.TWi.CurrentAperture = PhotographDefine_1.DEFAULT_APERTURE))
+        e = 1 === e;
+        this.wtM() ? e ? this.GetPhotoCamera()?.ApplyDepthOfField(t.GetPhotographOption(5); t.GetPhotographOption(4)) : this.GetPhotoCamera()?.ClearDepthOfField() : e ? (this.TWi.FocusSettings.ManualFocusDistance = t.GetPhotographOption(4); this.TWi.CurrentAperture = t.GetPhotographOption(5)) : (this.TWi.FocusSettings.ManualFocusDistance = PhotographDefine_1.DEFAULT_FOCAL_LENTGH; this.TWi.CurrentAperture = PhotographDefine_1.DEFAULT_APERTURE)
     }
     static PtM(t, e, o)
     {

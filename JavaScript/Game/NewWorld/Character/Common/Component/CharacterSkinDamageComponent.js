@@ -1,14 +1,14 @@
 "use strict";
 var CharacterSkinDamageComponent_1;
-__decorate = this && this.__decorate || function (e, t, i, s)
+__decorate = this && this.__decorate || function (t, e, i, s)
 {
     var n;
     a = arguments.length;
-    h = a < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, s);
+    h = a < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(n = e[r]) && (h = (a < 3 ? n(h) : 3 < a ? n(t, i, h) : n(t, i)) || h);
-    return 3 < a && h && Object.defineProperty(t, i, h), h
+        for (var r = t.length - 1; 0 <= r; r--)(n = t[r]) && (h = (a < 3 ? n(h) : 3 < a ? n(e, i, h) : n(e, i)) || h);
+    return 3 < a && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -53,18 +53,20 @@ let CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = class Charac
         this.eWr = void 0;
         this.CuePath = "";
         this.IsCueIgnoreEnableSetting = !1;
-        this.Zpe = e =>
+        this.lwM = void 0;
+        this._wM = -1;
+        this.Zpe = t =>
         {
-            this.BCe(), e ? (this.wNr = Time_1.Time.WorldTimeSeconds; this.zjr = 0) : (this.wNr = 0; this.zjr = Time_1.Time.WorldTimeSeconds; this.tWr());
+            this.BCe(), t ? (this.wNr = Time_1.Time.WorldTimeSeconds; this.zjr = 0) : (this.wNr = 0; this.zjr = Time_1.Time.WorldTimeSeconds; this.tWr());
             this.Zjr = 0
         };
-        this.gne = e =>
+        this.gne = t =>
         {
             if (0 !== this.wNr)
             {
-                e = e.Attacker.GetComponent(3);
-                if (e)
-                    if (2 !== CampUtils_1.CampUtils.GetCampRelationship(e.Actor.Camp; this.Hte.Actor.Camp)) return;
+                t = t.Attacker.GetComponent(3);
+                if (t)
+                    if (2 !== CampUtils_1.CampUtils.GetCampRelationship(t.Actor.Camp; this.Hte.Actor.Camp)) return;
                 this.Zjr++;
                 this.gRu()
             }
@@ -77,9 +79,24 @@ let CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = class Charac
         {
             this.ApplySkinDamageByType(0, !1, "战损恢复（传送）")
         };
-        this.q2t = e =>
+        this._7_ = (t, e, i) =>
         {
-            e === this.Entity.Id && 0 !== this.zjr && Time_1.Time.WorldTimeSeconds - this.zjr > SKIN_DAMAGE_TIME && this.ApplySkinDamageByType(0, !1, "战损恢复（下场）")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "战损 OnCharacterMorphTypeChanged", ["EntityId";
+this.Entity.Id]);
+            this.uwM();
+            this.lwM = TimerSystem_1.TimerSystem.Delay(this.cwM, 100)
+        };
+        this.cwM = t =>
+        {
+            this.lwM = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "战损 OnDelayAfterMorphTypeChanged", ["EntityId";
+this.Entity.Id], ["MaterialPropertyValue";
+this._wM], ["path";
+this.n8]);
+            this._wM < 0 || this.Hte?.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName; this._wM, 1, 2, 17)
+        };
+        this.q2t = t =>
+        {
+            t === this.Entity.Id && 0 !== this.zjr && Time_1.Time.WorldTimeSeconds - this.zjr > SKIN_DAMAGE_TIME && this.ApplySkinDamageByType(0, !1, "战损恢复（下场）")
         };
         this.Mi_ = () =>
         {
@@ -91,12 +108,14 @@ let CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = class Charac
         return this.EIe = this.Entity.CheckGetComponent(0);
         this.Hte = this.Entity.CheckGetComponent(3);
         this.Lie = this.Entity.CheckGetComponent(225);
-        this.SkinDamageType = 0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleGoDown; this.q2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResetSkinDamageMode; this.Mi_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.UQe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity; this.bpr), !0
+        this._wM = -1;
+        this.SkinDamageType = 0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleGoDown; this.q2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResetSkinDamageMode; this.Mi_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.UQe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity; this.bpr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0
     }
     OnEnd()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleGoDown; this.q2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResetSkinDamageMode; this.Mi_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.UQe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity; this.bpr);
-        this.BCe(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleGoDown; this.q2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResetSkinDamageMode; this.Mi_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.UQe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity; this.bpr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_);
+        this.BCe();
+        this.uwM(), !0
     }
     oWr()
     {
@@ -105,10 +124,14 @@ let CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = class Charac
     }
     gRu()
     {
-        var e = Time_1.Time.WorldTimeSeconds - this.wNr;
-        e > SKIN_DAMAGE_TIME && (this.Zjr > SKIN_DAMAGE_LEVEL2_COUNT ? this.ApplySkinDamageByType(2, !1, "加载2级战损贴图（受击）", ["battleStartDuration", e], ["BeHitCount";
-this.Zjr]) : this.Zjr > SKIN_DAMAGE_LEVEL1_COUNT && this.ApplySkinDamageByType(1, !1, "加载1级战损贴图（受击）", ["battleStartDuration", e], ["BeHitCount";
+        var t = Time_1.Time.WorldTimeSeconds - this.wNr;
+        t > SKIN_DAMAGE_TIME && (this.Zjr > SKIN_DAMAGE_LEVEL2_COUNT ? this.ApplySkinDamageByType(2, !1, "加载2级战损贴图（受击）", ["battleStartDuration", t], ["BeHitCount";
+this.Zjr]) : this.Zjr > SKIN_DAMAGE_LEVEL1_COUNT && this.ApplySkinDamageByType(1, !1, "加载1级战损贴图（受击）", ["battleStartDuration", t], ["BeHitCount";
 this.Zjr]))
+    }
+    uwM()
+    {
+        this.lwM && TimerSystem_1.TimerSystem.Has(this.lwM) && (TimerSystem_1.TimerSystem.Remove(this.lwM); this.lwM = void 0)
     }
     BCe()
     {
@@ -121,33 +144,33 @@ this.Zjr]))
             this.eWr = void 0, ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id !== this.Entity.Id && this.ApplySkinDamageByType(0, !1, "战损恢复（定时器）")
         }, SKIN_DAMAGE_TIME)
     }
-    rWr(e)
+    rWr(t)
     {
-        e = this.EIe.GetRoleConfig()?.SkinDamage[e];
-        let t = void 0;
-        return (t = e ? this.Hte.GetReplaceEffect(e) : t) || e
+        t = this.EIe.GetRoleConfig()?.SkinDamage[t];
+        let e = void 0;
+        return (e = t ? this.Hte.GetReplaceEffect(t) : e) || t
     }
-    ApplySkinDamageByType(e, t, i, ...s)
+    ApplySkinDamageByType(t, e, i, ...s)
     {
-        this.SkinDamageType === e && !t || !CharacterSkinDamageComponent_1.EnableSkinDamage && !t || (this.SkinDamageType = e; this.CuePath && !t) || (e = this.rWr(e)) && this.ApplySkinDamage(e, t, i, ...s)
+        this.SkinDamageType === t && !e || !CharacterSkinDamageComponent_1.EnableSkinDamage && !e || (this.SkinDamageType = t; this.CuePath && !e) || (t = this.rWr(t)) && this.ApplySkinDamage(t, e, i, ...s)
     }
-    ApplySkinDamage(e, t, i, ...s)
+    ApplySkinDamage(t, e, i, ...s)
     {
-        (CharacterSkinDamageComponent_1.EnableSkinDamage || t) && this.n8 !== e && (this.n8 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, i, ...s), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.KuroChangeMaterialsTextures, (e, t) =>
+        (CharacterSkinDamageComponent_1.EnableSkinDamage || e) && this.n8 !== t && (this.n8 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, i, ...s), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroChangeMaterialsTextures, (t, e) =>
         {
-            e && this.Entity?.Valid && this.Hte.Actor?.IsValid() && t === this.n8 && (this.Yjr?.IsValid() || this.oWr(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "战损贴图生效", ["EntityId";
-this.Entity.Id], ["path", t]), e.ParameterName.op_Equality(newDamageOnName) ? this.Hte.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName, 1, 1, 2, 17) : e.ParameterName.op_Equality(newDamageOffName) ? this.Hte.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName, 0, 1, 2, 17) : this.Yjr?.ChangeMaterialsWithDataAsset(e))
+            t && this.Entity?.Valid && this.Hte.Actor?.IsValid() && e === this.n8 && (this.Yjr?.IsValid() || this.oWr(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "战损贴图生效", ["EntityId";
+this.Entity.Id], ["path", e]), t.ParameterName.op_Equality(newDamageOnName) ? (this._wM = 1; this.Hte.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName, 1, 1, 2, 17)) : t.ParameterName.op_Equality(newDamageOffName) ? (this._wM = 0; this.Hte.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName, 0, 1, 2, 17)) : (this._wM = -1; this.Yjr?.ChangeMaterialsWithDataAsset(t)))
         }))
     }
     ResetCueSkinDamage()
     {
-        var e;
-        this.CuePath && (this.CuePath = ""; e = this.IsCueIgnoreEnableSetting; this.IsCueIgnoreEnableSetting = !1, CharacterSkinDamageComponent_1.EnableSkinDamage ? this.ApplySkinDamageByType(this.SkinDamageType, e, "GameplayCueSkinDamage销毁") : this.ApplySkinDamageByType(0, e, "GameplayCueSkinDamage销毁"))
+        var t;
+        this.CuePath && (this.CuePath = ""; t = this.IsCueIgnoreEnableSetting; this.IsCueIgnoreEnableSetting = !1, CharacterSkinDamageComponent_1.EnableSkinDamage ? this.ApplySkinDamageByType(this.SkinDamageType, t, "GameplayCueSkinDamage销毁") : this.ApplySkinDamageByType(0, t, "GameplayCueSkinDamage销毁"))
     }
-    set SkinDamageType(e)
+    set SkinDamageType(t)
     {
         this.Lie.RemoveTag(skinDamageTagMap.get(this.tec));
-        this.tec = e;
+        this.tec = t;
         this.Lie.AddTag(skinDamageTagMap.get(this.tec))
     }
     get SkinDamageType()

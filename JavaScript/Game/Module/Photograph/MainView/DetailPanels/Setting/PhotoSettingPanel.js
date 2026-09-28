@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PhotoSettingPanel = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../../Core/Common/Info");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
@@ -29,9 +30,9 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
         this.vzS = 1;
         this.vZS = (t, e, i) =>
         {
-            for (const h of t)
+            for (const o of t)
             {
-                var s = this.fQi(h);
+                var s = this.fQi(o);
                 s && (s.SetUiActive(!0); s.SetLock(!1))
             }
             for (const a of e)
@@ -134,25 +135,32 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.ViewModel.CurrentMode);
         if (t)
         {
-            const a = this.GetItem(9);
-            o = this.GetItem(4);
-            n = this.GetItem(5);
-            l = this.GetItem(6);
-            var e = [...t.PhotoSetupList];
-            t = e.filter(t => !this.gZS.has(t));
-            for (const _ of this.fZS)
+            const _ = this.GetItem(9);
+            f = this.GetItem(4);
+            g = this.GetItem(5);
+            p = this.GetItem(6);
+            var e = 8 === Info_1.Info.PlatformType;
+            i = 9 === Info_1.Info.PlatformType;
+            s = [];
+            r = [];
+            for (const u of t.PhotoSetupList)
             {
-                var i = this.gZS.get(_);
-                i && (i.SetInCurrentMode(!1); i.SetUiActive(!1))
+                var o = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(u);
+                e && o && !o.IsShowInPS5 || i && o && !o.IsShowInXbox || (s.push(u); this.gZS.has(u)) || r.push(u)
+            }
+            for (const c of this.fZS)
+            {
+                var a = this.gZS.get(c);
+                a && (a.SetInCurrentMode(!1); a.SetUiActive(!1))
             }
             this.fZS.clear();
-            this.kKi.clear(), 0 < t.length && (o.SetUIActive(!0); n.SetUIActive(!0); l.SetUIActive(!0), await Promise.all(t.map(async t => this.Rx0(t, a, o, n, l))); o.SetUIActive(!1); n.SetUIActive(!1); l.SetUIActive(!1));
-            for (let t = 0; t < e.length; t++)
+            this.kKi.clear(), 0 < r.length && (f.SetUIActive(!0); g.SetUIActive(!0); p.SetUIActive(!0), await Promise.all(r.map(async t => this.Rx0(t, _, f, g, p))); f.SetUIActive(!1); g.SetUIActive(!1); p.SetUIActive(!1));
+            for (let t = 0; t < s.length; t++)
             {
-                var s = e[t];
-                r = this.gZS.get(s);
-                h = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(s);
-                r && h && (r.InitializeById(s); r.SetInCurrentMode(!0); r.SetUiActive(!0); this.TZS(r, t); this.fZS.add(s); this.kKi.set(h.ValueType, r))
+                var h = s[t];
+                n = this.gZS.get(h);
+                l = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(h);
+                n && l && (n.InitializeById(h); n.SetInCurrentMode(!0); n.SetUiActive(!0); this.TZS(n, t); this.fZS.add(h); this.kKi.set(l.ValueType, n))
             }
             this.XaM();
             this.RZS()
@@ -181,7 +189,7 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     {
         return this.kKi.get(t)
     }
-    async Rx0(e, i, s, r, h)
+    async Rx0(e, i, s, r, o)
     {
         var a = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfigById(e);
         if (a)
@@ -190,16 +198,16 @@ class PhotoSettingPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
             switch (a.Type)
             {
                 case 1:
-                    var o = LguiUtil_1.LguiUtil.DuplicateActor(s.GetOwner(), i);
-                    await (t = new PhotoSliderSetItem_1.PhotoSliderSetItem).CreateThenShowByActorAsync(o);
+                    var h = LguiUtil_1.LguiUtil.DuplicateActor(s.GetOwner(), i);
+                    await (t = new PhotoSliderSetItem_1.PhotoSliderSetItem).CreateThenShowByActorAsync(h);
                     break;
                 case 0:
-                    var o = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
+                    var h = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
                     n = new PhotoToggleSetItem_1.PhotoToggleSetItem;
-                    n.BindRefreshSubOptions(this.vZS), await (t = n).CreateThenShowByActorAsync(o);
+                    n.BindRefreshSubOptions(this.vZS), await (t = n).CreateThenShowByActorAsync(h);
                     break;
                 case 2:
-                    n = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), i);
+                    n = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
                     await (t = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateThenShowByActorAsync(n)
             }
             t && this.gZS.set(e, t)

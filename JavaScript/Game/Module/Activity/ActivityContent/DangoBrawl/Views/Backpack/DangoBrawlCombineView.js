@@ -61,9 +61,9 @@ class DangoBrawlCombineView extends UiViewBase_1.UiViewBase
         {
             this.h2S && i.CanCombine && this.S2S(i)
         };
-        this.M2S = i =>
+        this.M2S = (i, t) =>
         {
-            i <= 0 || (this.UiViewSequence?.PlayOrReplaySequenceByName("Switch01"); this.xuo = i; this.E2S(); this.r8l(i); this.I2S(i))
+            i <= 0 || (this.UiViewSequence?.PlayOrReplaySequenceByName("Switch01"); this.xuo = i; this.E2S(); this.r8l(i); this.I2S(i); this.sRM(t))
         }
     }
     OnRegisterComponent()
@@ -230,9 +230,9 @@ this.DDl()]);
         s = [];
         let n = !0;
         h = !1;
-        for (const w of t)
+        for (const _ of t)
         {
-            var l = this.O2S(w, e, o, a);
+            var l = this.O2S(_, e, o, a);
             void 0 === l ? (n = !1, s.push(Object.assign(new DangoBrawlInterface_1.CombineItem,
             {
                 Uid: 0,
@@ -312,6 +312,10 @@ this.BMM(this.f2S; this.p2S)]);
         r = i.SourceItems.map(i => i.Source);
         o = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.ResolveMainUid(i; this.Wim?.BagpackData);
         await ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestShopCompose(o, a, r, i.ComposeId, i.ResultItemId, t, e) && this.CloseMe()
+    }
+    sRM(i)
+    {
+        void 0 !== i && i.IsValid() && Info_1.Info.IsInGamepad() && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForViewSameGroup(i)
     }
 }(exports.DangoBrawlCombineView = DangoBrawlCombineView).A2S = (i, t) =>
 {

@@ -9,6 +9,7 @@ TickSystem_1 = require("../../../../../../Core/Tick/TickSystem");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
+TsUiNavigationBehaviorListener_1 = require("../../../../UiNavigation/New/TsUiNavigationBehaviorListener");
 SyncGridProxyAbstract_1 = require("../../../../Util/Grid/SyncGridProxyAbstract");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
@@ -23,15 +24,8 @@ class MatchThreeLevelItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         this.oKS = 0;
         this.sKe = TickSystem_1.TickSystem.InvalidId;
         this.$pt = void 0;
+        this.uRM = void 0;
         this.OnSelected = void 0;
-        this.eIM = () =>
-        {
-            this.$pt?.PlayOrReplaySequenceByName("Loop")
-        };
-        this.lKS = () =>
-        {
-            this.$pt?.StopSequenceByKey("Loop", !1, !0)
-        };
         this.sKS = e =>
         {
             var t;
@@ -56,8 +50,8 @@ this.Qbg]]
         this.sKe = TickSystem_1.TickSystem.Add(this.sKS, "MatchThreeLevelItem", 0, !0, 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId;
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9));
-        var e = this.GetButton(0);
-        e.FocusListenerDelegate.Bind(this.eIM), e.UnFocusListenerDelegate.Bind(this.lKS)
+        var e = UE.LGUIBPLibrary.GetComponentsInChildren(this.RootActor, TsUiNavigationBehaviorListener_1.TsUiNavigationBehaviorListener.StaticClass(), !0);
+        e && 0 < e.Num() && (e = e.Get(e.Num() - 1); this.uRM = e?.RootUIComp)
     }
     OnBeforeDestroy()
     {
@@ -65,6 +59,7 @@ this.Qbg]]
         e.FocusListenerDelegate.Unbind(), e.UnFocusListenerDelegate.Unbind();
         this.$pt?.Clear();
         this.$pt = void 0;
+        this.uRM = void 0;
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Remove(this.sKe);
         this.sKe = TickSystem_1.TickSystem.InvalidId
     }
@@ -72,6 +67,14 @@ this.Qbg]]
     {
         this.vxc = e;
         this.PKt()
+    }
+    GetNavigationItem()
+    {
+        return this.uRM
+    }
+    IsStartAnimationPlaying()
+    {
+        return this.$pt?.CheckSeqActorIsSeqPlaying("Start") ?? !1
     }
     PKt()
     {

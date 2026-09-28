@@ -334,7 +334,7 @@ this.Cun], ["State";
 this.ac]), !1) : this.Cun === t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Target Floor Already Running", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["FloorCount", e], ["State";
-this.ac]), !1) : 0 === this.Cun || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Elevator Is Running", ["EntityConfigId";
+this.ac]); this.kv0 = 0, !1) : 0 === this.Cun || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Elevator Is Running", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["RunningTargetFloor";
 this.Cun], ["FloorCount", e], ["State";

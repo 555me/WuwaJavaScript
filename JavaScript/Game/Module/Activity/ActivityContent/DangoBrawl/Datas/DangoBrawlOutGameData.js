@@ -27,7 +27,7 @@ class DangoBrawlOutGameData
         this.q6c = new Map;
         this.rwg = 0;
         this.fOp = new Set;
-        this.xPS = 0
+        this.XTM = 0
     }
     PhraseEx(e, t)
     {
@@ -36,7 +36,7 @@ class DangoBrawlOutGameData
         this.UpdateRoleDataList(t.vgp);
         this.UpdateItemDataList(t.Auv);
         this.UpdateLevelDataList(t.M3c);
-        this.UpdateLimitCoinCost(t.drS);
+        this.UpdateShopCoinCost(t.drS);
         this.UpdateSaveData(t.Uuv);
         this.COp(t.pfg)
     }
@@ -264,27 +264,18 @@ this.GetTaskTotalNum(e)]
     {
         return void 0 !== this.ar && 0 < this.ar.LevelId
     }
-    GetLimitCoinCost()
+    GetShopCoinCost()
     {
-        return this.xPS
+        return this.XTM
     }
-    UpdateLimitCoinCost(e)
+    UpdateShopCoinCost(e)
     {
-        this.xPS = e
+        this.XTM = e
     }
     IsAllShopGoodsSoldOut()
     {
         var e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetActivityConfigById(this.LOe);
-        if (void 0 === e) return !1;
-        e = e.ShopId;
-        if (e <= 0) return !1;
-        let t = !1;
-        for (const a of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e))
-        {
-            var r = a.GetGoodsData();
-            if (!(void 0 === r || r.BuyLimit <= 0) && (t = !0, !a.IsSoldOut())) return !1
-        }
-        return t
+        return void 0 !== e && !((e = e.LimitCoinMax) <= 0) && this.XTM >= e
     }
 }
 exports.DangoBrawlOutGameData = DangoBrawlOutGameData;

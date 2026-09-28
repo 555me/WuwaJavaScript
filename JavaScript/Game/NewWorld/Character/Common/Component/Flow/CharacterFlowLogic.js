@@ -150,7 +150,7 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
         {
             i = this.CurrentFlowInfo.Flow;
             let t = DEFAULT_LOOP_TIME;
-            i.WaitTime && (t = i.WaitTime);
+            i && i.WaitTime && (t = i.WaitTime);
             this.WaitSecondsRemain = t
         }
         this.ResetFlowState()

@@ -924,8 +924,13 @@ class MapModel extends ModelBase_1.ModelBase
         let i = void 0;
         return r instanceof Vector_1.Vector ? i = r : r instanceof Vector2D_1.Vector2D && (i = Vector_1.Vector.Create(r.X, r.Y, 0)), i && (t = MapUtil_1.MapUtil.GetTilePosition(i), (r = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(t.X + "_" + t.Y, e, 1))?.MapTilePath) ? r.TileLoadFilterByArea?.[0] ?? 0 : 0
     }
+    GetPlayerMarkAreaId(e)
+    {
+        return ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(e)?.GetAreaId() ?? ModelManager_1.ModelManager.OnlineModel.GetOtherScenePlayerDataByPlayerId(e)?.Area
+    }
     GetWorldMapMarkAreaId(e, t)
     {
+        if (11 === t) return this.GetPlayerMarkAreaId(e) ?? 0;
         var r = this.GetMarkAreaId(e, t);
         if (0 !== r) return r;
         r = this.GetMarkMapConfigId(e, t);

@@ -2,12 +2,12 @@
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
     var r;
-    n = arguments.length;
-    h = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
+    h = arguments.length;
+    n = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (h = (n < 3 ? r(h) : 3 < n ? r(e, i, h) : r(e, i)) || h);
-    return 3 < n && h && Object.defineProperty(e, i, h), h
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (n = (h < 3 ? r(n) : 3 < h ? r(e, i, n) : r(e, i)) || n);
+    return 3 < h && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -71,18 +71,19 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
         this.IVy = void 0;
         this.nTS = void 0;
         this.ElementalCoreHandleId = 0;
-        this.ElementalCoreState = 0;
+        this.ZwM = 0;
         this.ElementalCoreVisible = !1;
         this.SES = void 0;
         this.MatchWell = void 0;
         this.PendingMismatch = !1;
+        this.eRM = !1;
         this.tz_ = void 0;
         this.E_M = !1;
         this.gTS = !1;
         this.IsBlockElemental = !1;
         this.HcS = () =>
         {
-            0 === this.ElementalCoreState || (this.ElementalCoreVisible = !0; this.d3y) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心加载结束"); this.d3y = !0; this.M3y())
+            0 !== this.ElementalCoreState && (this.ElementalCoreVisible = !0; this.d3y ? this.SES && this.Bhi(this.SES) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心加载结束"); this.d3y = !0; this.M3y()))
         };
         this.jcS = () =>
         {
@@ -124,6 +125,15 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     set FieldOpened(t)
     {
         this.IsBlockElemental && t || (this.VcS = t)
+    }
+    get ElementalCoreState()
+    {
+        return this.ZwM
+    }
+    set ElementalCoreState(t)
+    {
+        this.ZwM = t;
+        this.eRM && !this.tRM() && (this.eRM = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子核心延迟隐藏兑现", ["state", t]); this.XcS(!1))
     }
     get pmy()
     {
@@ -243,6 +253,10 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     {
         return 1 === this.ElementalCoreState
     }
+    tRM()
+    {
+        return 4 === this.ZwM || 5 === this.ZwM || 6 === this.ZwM
+    }
     RefreshElementalCore(t)
     {
         var e, i;
@@ -360,7 +374,7 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     Bhi(t)
     {
         var e;
-        2 !== this.ElementalCoreState && 1 !== this.ElementalCoreState || (e = t?.Entity?.GetComponent(388); this.GetElementalCoreActor()?.IsValid() && e?.GetCoreBindActor()?.IsValid() && (this.bVy(); this.MatchWell = t; this.ElementalCoreState = 4))
+        this.IsBlockElemental || !this.ElementalCoreVisible || 2 !== this.ElementalCoreState && 1 !== this.ElementalCoreState || (e = t?.Entity?.GetComponent(388); this.GetElementalCoreActor()?.IsValid() && e?.GetCoreBindActor()?.IsValid() && (this.bVy(); this.MatchWell = t; this.ElementalCoreState = 4))
     }
     BackToHolding()
     {
@@ -405,7 +419,12 @@ let PlayerElementalCasketComponent = class PlayerElementalCasketComponent extend
     $cS()
     {
         var t = this.YcS();
-        t !== this.IsBlockElemental && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子能力屏蔽", ["isBlock", t]); this.IsBlockElemental = t; this.XcS(!t), t) && (this.FieldOpened = !1)
+        if (t !== this.IsBlockElemental)
+        {
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "匣子能力屏蔽", ["isBlock", t]); this.IsBlockElemental = t) return this.FieldOpened = !1;
+            this.tRM() ? void(this.eRM = !0) : void this.XcS(!1);
+            this.eRM ? this.eRM = !1 : this.XcS(!0)
+        }
     }
     YcS()
     {

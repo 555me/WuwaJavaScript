@@ -65,7 +65,7 @@ class TsAnimNotifyStateEnterVehicleFixOffset extends TsAnimNotifyStateBase_1.def
         N = TsAnimNotifyStateEnterVehicleFixOffset.TmpQuat2;
         o = (o.Multiply(l, N), new FixOffsetParams);
         l = (o.TotalDuration = i; this.GetCurrentTimeLength());
-        m = l <= TsAnimNotifyStateEnterVehicleFixOffset.START_FRAME_EPSILON ? NpcVehicleRiderController_1.NpcVehicleRiderController.GetEnterVehicleStartTransform(s.Id) : void 0;
+        m = NpcVehicleRiderController_1.NpcVehicleRiderController.GetEnterVehicleStartTransform(s.Id);
         _ = TsAnimNotifyStateEnterVehicleFixOffset.TmpVector3;
         N = (m ? _.DeepCopy(m.RootPos) : _.FromUeVector(r.GetSocketLocation(CharacterNameDefines_1.CharacterNameDefines.ROOT)), c.Subtraction(_, o.DeltaPos), N.Rotator(TsAnimNotifyStateEnterVehicleFixOffset.TmpRotator1).Yaw);
         V = (m || r.ActorRotationProxy).Yaw;
@@ -133,7 +133,6 @@ class TsAnimNotifyStateEnterVehicleFixOffset extends TsAnimNotifyStateBase_1.def
     }
 }
 TsAnimNotifyStateEnterVehicleFixOffset.EnableDebugLog = !1;
-TsAnimNotifyStateEnterVehicleFixOffset.START_FRAME_EPSILON = .05;
 TsAnimNotifyStateEnterVehicleFixOffset.IsInit = !1;
 TsAnimNotifyStateEnterVehicleFixOffset.CachedMap = void 0;
 TsAnimNotifyStateEnterVehicleFixOffset.TmpQuat1 = Quat_1.Quat.Create();

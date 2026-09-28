@@ -671,7 +671,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
                                         n = n.Option?.Type;
                                         if (n === IAction_1.ELeisureInteract.SitDown)
                                         {
-                                            if (r.IsSummonedChairManualSitBlocked(i)) return !0
+                                            if (r.IsSummonedChairManualSitBlocked(i) || r.IsChairSpaceOccupied(i)) return !0
                                         }
                                         else if (n === IAction_1.ELeisureInteract.GetUp && r.IsSummonedChairSitDownNotSettled(i)) return !0
                                     }

@@ -179,7 +179,7 @@ let PhotoCameraLogicComponent = PhotoCameraLogicComponent_1 = class PhotoCameraL
         var i;
         s = this.Host.Character;
         h = this.Host.VirtualCamera;
-        s && (i = FNameUtil_1.FNameUtil.GetDynamicFName(t.CenterLocationSocketName) ?? CharacterNameDefines_1.CharacterNameDefines.ROOT, s.Mesh ? h.Pivot.FromUeVector(s.Mesh.D_GetSocketLocation(i)) : h.Pivot.FromUeVector(s.D_K2_GetActorLocation()), h.PivotRotation.FromUeRotator(s.K2_GetActorRotation()));
+        s?.IsValid() && (i = FNameUtil_1.FNameUtil.GetDynamicFName(t.CenterLocationSocketName) ?? CharacterNameDefines_1.CharacterNameDefines.ROOT, s.Mesh?.IsValid() ? h.Pivot.FromUeVector(s.Mesh.D_GetSocketLocation(i)) : h.Pivot.FromUeVector(s.D_K2_GetActorLocation()), h.PivotRotation.FromUeRotator(s.K2_GetActorRotation()));
         this.Lz.FromUeVector(t.InitCenterOffset), h.PivotRotation.Quaternion(this.az);
         this.az.RotateVector(this.Lz; this.Tz), h.Pivot.AdditionEqual(this.Tz);
         this.wwS(h.PivotRotation), h.PivotRotation.Quaternion(this.az);

@@ -515,7 +515,7 @@ this.dyr]);
             }
             ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.DeleteByVideoIds(e)
         }
-        new HotPatchLogReport_1.MobileResCleanUpStateLog(i; this.LoginData?.Uid ?? "", ResourceUpdateManager_1.ResourceDiffUpdaterManager.TraceId.toString(), a, 1).Report(), new HotPatchLogReport_1.MobileResCleanUpFinishStateLog(this.LoginData?.Uid ?? "", ResourceUpdateManager_1.ResourceDiffUpdaterManager.TraceId.toString()).Report()
+        new HotPatchLogReport_1.MobileResCleanUpStateLog(Math.floor(i / MB_BYTES); this.LoginData?.Uid ?? "", ResourceUpdateManager_1.ResourceDiffUpdaterManager.TraceId.toString(), a, 1).Report(), new HotPatchLogReport_1.MobileResCleanUpFinishStateLog(this.LoginData?.Uid ?? "", ResourceUpdateManager_1.ResourceDiffUpdaterManager.TraceId.toString()).Report()
     }
 }
 exports.HotFixManager = HotFixManager, (_a = HotFixManager).HandleAutoClear = !1;

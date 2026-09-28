@@ -205,13 +205,12 @@ this.G2e], ["hasVictoryMontage", e]), e) && (this.G2e = EDangoBrawlMontageState.
     }
     PauseMontage()
     {
-        this.Suo()?.Montage_Pause(void 0)
+        !0 === this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent)?.IsAnimationReady && this.Suo()?.Montage_Pause(void 0)
     }
     ResumeMontage()
     {
-        var t;
-        a = this.Suo();
-        void 0 !== a && void 0 !== (t = this.F$.get(this.G2e)) && a.Montage_Resume(t)
+        var t, a;
+        !0 === this.OwnerEntity.GetComponent(DangoBrawlActorComponent_1.DangoBrawlActorComponent)?.IsAnimationReady && void 0 !== (t = this.Suo()) && void 0 !== (a = this.F$.get(this.G2e)) && t.Montage_Resume(a)
     }
     ebS()
     {

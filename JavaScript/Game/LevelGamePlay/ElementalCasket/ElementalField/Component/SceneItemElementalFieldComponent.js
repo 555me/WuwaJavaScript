@@ -24,6 +24,7 @@ IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 ElementalCasketDefine_1 = require("../../ElementalCasketDefine");
 ElementalFieldVolume_1 = require("../ElementalFieldVolume");
 SceneItemElementalFieldShapeStrategy_1 = require("../SceneItemElementalFieldShapeStrategy");
@@ -44,6 +45,10 @@ let SceneItemElementalFieldComponent = class SceneItemElementalFieldComponent ex
         this.PSy = () =>
         {
             this.SyncShapeTransform()
+        };
+        this.CRM = (e, t) =>
+        {
+            this.Entity.Id === t.Id && this.DSy()
         }
     }
     OnInitData(e)
@@ -82,8 +87,7 @@ let SceneItemElementalFieldComponent = class SceneItemElementalFieldComponent ex
         this.eNy && (ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.UnregisterProvider(this.Entity.Id); this.eNy = void 0);
         this.Kpy = !1, EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.GetSnapshot()), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterSceneItemFieldRenderMask(this.Entity.Id);
         this.bSy = void 0;
-        this.LSy = void 0;
-        this.DSy(), !(this.QJr = void 0)
+        this.LSy = void 0, !(this.QJr = void 0)
     }
     OnClear()
     {
@@ -126,7 +130,9 @@ this.Entity.Id]));
                     this.LSy.ApplyStaticConfig(e);
                     e.Channel = ElementalCasketDefine_1.sceneItemFieldChannel;
                     e.QueryMask = ElementalCasketDefine_1.SCENE_ITEM_FIELD_QUERY_MASK, ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterField(this.Entity.Id, e), ControllerHolder_1.ControllerHolder.ElementalCasketController.SetFieldReactions(this.Entity.Id; this.ASy(this.Wpy)), ControllerHolder_1.ControllerHolder.ElementalCasketController.RegisterFieldNeedPlayerDetectable(this.Entity.Id);
-                    this.amy = e
+                    this.amy = e;
+                    e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id);
+                    void 0 !== e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.CRM)
                 }
                 this.SyncShapeTransform()
             }
@@ -136,8 +142,8 @@ this.Entity.Id]));
     }
     DSy()
     {
-        ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterField(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterFieldNeedPlayerDetectable(this.Entity.Id);
-        var e = this.amy;
+        var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id);
+        e = (void 0 !== e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.CRM), ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterField(this.Entity.Id), ControllerHolder_1.ControllerHolder.ElementalCasketController.UnregisterFieldNeedPlayerDetectable(this.Entity.Id); this.amy);
         e && (this.amy = void 0, e.IsValid()) && e.K2_DestroyComponent(e)
     }
     SyncShapeTransform()

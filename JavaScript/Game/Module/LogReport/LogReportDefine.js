@@ -2763,12 +2763,12 @@ PhotographTakePhotoLogData = (ActivityGotoClickLogData = __decorate([CheckEventI
         this.i_rotate = 0;
         this.i_zoom = 0;
         this.f_radius = 0;
+        this.f_focus_distance = 0;
         this.i_line = 0;
         this.i_hide = 0;
         this.i_face = 0;
         this.i_camera = 0;
         this.i_action = 0;
-        this.i_pause = 0;
         this.i_expression = 0;
         this.i_filter = 0;
         this.i_filter_intensity = 0;

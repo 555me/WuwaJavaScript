@@ -12,6 +12,7 @@ LauncherSdk_1 = require("../../HotPatchKuroSdk/LauncherSdk");
 Platform_1 = require("../../Platform/Platform");
 HotPatchEventSystem_1 = require("../../PlayerInput/HotPatchEventSystem");
 HotPatchInputManager_1 = require("../../PlayerInput/HotPatchInputManager");
+ResourceUpdateManager_1 = require("../../Update/ResourceDiffUpdate/ResourceUpdateManager");
 LauncherLanguageLib_1 = require("../../Util/LauncherLanguageLib");
 LauncherLog_1 = require("../../Util/LauncherLog");
 LauncherResourceLib_1 = require("../../Util/LauncherResourceLib");
@@ -62,7 +63,21 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
         {
             LauncherLog_1.LauncherLog.Info("HotFixDownSubPackageDownLoadMobileClearPopView", ["value", t]);
             var e = this.GetElement(104);
-            e.SetActive(t), t && i && (e.OnCloseCallBack = i)
+            if (t && i)
+            {
+                var o = this.GetElement(102).GetClearResourceQualityTier();
+                if (void 0 !== o)
+                {
+                    const a = HotFixManager_1.HotFixManager.LocalResourceQualityTier;
+                    ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(o);
+                    e.OnCloseCallBack = () =>
+                    {
+                        ResourceUpdateManager_1.ResourceDiffUpdaterManager.SwitchResTier(a), i()
+                    }
+                }
+                else e.OnCloseCallBack = i
+            }
+            e.SetActive(t)
         };
         this.ShowClearSubPackagePopConfirmBox = t =>
         {

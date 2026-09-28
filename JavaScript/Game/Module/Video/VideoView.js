@@ -215,7 +215,7 @@ this.ONo])
             e = this.wNo.GetVideoTrackAspectRatio(0, 0);
             t = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
             s = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "SizeSelfAdaption", ["videoAspect", e], ["uiAspect", t], ["needAdaptation", s]), e < t ? (i = UiLayer_1.UiLayer.UiRootItem.GetWidth() / e; this.xNo.SetHeight(i); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()), 2.38 < t && s && (i = UiLayer_1.UiLayer.UiRootItem.GetHeight() * e; this.xNo.SetWidth(i); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight()))) : t < e && (i = UiLayer_1.UiLayer.UiRootItem.GetHeight() * e; this.xNo.SetWidth(i); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())), 2.3 < e && s && (e < t ? (i = UiLayer_1.UiLayer.UiRootItem.GetHeight() * e; this.xNo.SetWidth(i); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())) : t < e && (i = UiLayer_1.UiLayer.UiRootItem.GetWidth() / e; this.xNo.SetHeight(i); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth())));
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "SizeSelfAdaption", ["videoAspect", e], ["uiAspect", t], ["needAdaptation", s]), e < t ? (i = UiLayer_1.UiLayer.UiRootItem.GetWidth() / e; this.xNo.SetHeight(i); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()), 2.38 < t && s && (i = UiLayer_1.UiLayer.UiRootItem.GetHeight() * e; this.xNo.SetWidth(i); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight()))) : (t < e ? (i = UiLayer_1.UiLayer.UiRootItem.GetHeight() * e; this.xNo.SetWidth(i)) : this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())), 2.3 < e && s && (e < t ? (i = UiLayer_1.UiLayer.UiRootItem.GetHeight() * e; this.xNo.SetWidth(i); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())) : t < e && (i = UiLayer_1.UiLayer.UiRootItem.GetWidth() / e; this.xNo.SetHeight(i); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth())));
             ModelManager_1.ModelManager.PlotModel.LastPlotAspect = e, s && BlackScreenFadeController_1.BlackScreenFadeController.ChangeAspect(ModelManager_1.ModelManager.PlotModel.LastPlotAspect, !0);
             ModelManager_1.ModelManager.PlotModel.LastPlotColor = this.b3c === IAction_1.EMovieBackgroundType.White ? PlotModel_1.COLOR_WHITE : PlotModel_1.COLOR_BLACK
         };
@@ -273,7 +273,7 @@ this.OEp]);
     {
         var e;
         t = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
-        i < t ? (e = UiLayer_1.UiLayer.UiRootItem.GetHeight() * i; this.xNo.SetWidth(e); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())) : t < i && (e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / i; this.xNo.SetHeight(e); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()))
+        i < t ? (e = UiLayer_1.UiLayer.UiRootItem.GetHeight() * i; this.xNo.SetWidth(e); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())) : t < i ? (e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / i; this.xNo.SetHeight(e); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth())) : (this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight()))
     }
     async OnPlayingStartSequenceAsync()
     {

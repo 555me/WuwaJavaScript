@@ -49,6 +49,19 @@ class OpenHarmonySdkParam extends Json_1.JsonObjBase
     }
 }
 exports.OpenHarmonySdkParam = OpenHarmonySdkParam;
+class OpenCustomerServiceParamOpenHarmony extends Json_1.JsonObjBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.IsLogin = "";
+        this.FromLogin = "";
+        this.RoleId = "";
+        this.ServerId = "";
+        this.IsLandscape = "";
+        this.ExtendsInfo = []
+    }
+}
 class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
 {
     constructor()
@@ -81,9 +94,9 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var i = new KuroSdkData_1.OpenWebViewParamAndroid;
-        i = (i.title = e; i.url = r; i.isLandscape = o; i.transparent = t; i.webAccelerated = n; i.identifier = KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER; i.showInDialog = !1, Json_1.Json.Stringify(i));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER, i)
+        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
+        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER; s.showInDialog = !1, Json_1.Json.Stringify(s));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER, s)
     }
     OpenFeedback()
     {
@@ -91,13 +104,21 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         r = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
         r ? (e = this.GetFeedBackOpenUrl(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? this.OpenWebView(r.title, e, !0, !1, !0, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER) : UE.KismetSystemLibrary.LaunchURL(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CDN没有反馈配置")
     }
-    OpenWebView(e, r, o, t, n, i)
+    OpenWebView(e, r, o, t, n, s)
     {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
-        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = i; s.showInDialog = !1, Json_1.Json.Stringify(s));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, i, s)
+        var i = new KuroSdkData_1.OpenWebViewParamAndroid;
+        i = (i.title = e; i.url = r; i.isLandscape = o; i.transparent = t; i.webAccelerated = n; i.identifier = s; i.showInDialog = !1, Json_1.Json.Stringify(i));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, s, i)
+    }
+    CloseWebView(e)
+    {
+        e = JSON.stringify(
+        {
+            identifier: e
+        });
+        ue_1.KuroSDKManager.CloseWebView(e)
     }
     HZv()
     {
@@ -141,15 +162,22 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     {
         var e = new KuroSdkData_1.SetFontParamOpenHarmony;
         r = ModelManager_1.ModelManager.KuroSdkModel.GetCurrentFontName();
-        o = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
+        o = "Font/" + ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
         r = (e.fontName = r; e.fontPath = o, Json_1.Json.Stringify(e));
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SetFont", ["json", r]), ue_1.KuroSDKManager.SetFont(r)
+    }
+    GetCustomServerExtendsInfo()
+    {
+        var e = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
+        return e.key = "version";
+        e.label = "version";
+        e.value = BaseConfigController_1.BaseConfigController.GetP4Version(), JSON.stringify([e])
     }
     OpenCustomerService(e)
     {
         var r = ModelManager_1.ModelManager.LoginModel;
-        o = new KuroSdkData_1.OpenCustomerServiceParamAndroid;
-        e = (o.IsLogin = r.IsSdkLoggedIn() ? "1" : "0"; o.FromLogin = e.toString(); o.RoleId = this.GetCustomServerRoleId(); o.ServerId = r.GetServerId() ?? ""; o.IsLandscape = "1"; o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
+        o = new OpenCustomerServiceParamOpenHarmony;
+        e = (o.IsLogin = r.IsSdkLoggedIn() ? "1" : "0"; o.FromLogin = e.toString(); o.RoleId = this.GetCustomServerRoleId(); o.ServerId = r.GetServerId() ?? ""; o.IsLandscape = "1"; o.ExtendsInfo = Json_1.Json.Parse(this.GetCustomServerExtendsInfo()) ?? [], Json_1.Json.Stringify(o));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "AndroidCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
     }
     SdkPay(e)

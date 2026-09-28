@@ -49,7 +49,7 @@ class PlayerMarkItem extends MarkItem_1.MarkItem
     }
     get TrackAreaId()
     {
-        return ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.PlayerId)?.GetAreaId() ?? ModelManager_1.ModelManager.OnlineModel.GetOtherScenePlayerDataByPlayerId(this.PlayerId)?.Area
+        return ModelManager_1.ModelManager.MapModel.GetPlayerMarkAreaId(this.PlayerId)
     }
     OnInitialize()
     {

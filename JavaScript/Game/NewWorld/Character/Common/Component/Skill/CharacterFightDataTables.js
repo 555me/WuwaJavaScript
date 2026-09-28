@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.FightDataTableCollection = exports.HitEffectDataTableRepository = exports.BulletDataTableRepository = exports.SkillDataTableRepository = exports.getCommonBulletDataTable = void 0;
+exports.FightDataTableCollection = exports.HitEffectDataTableRepository = exports.BulletDataTableRepository = exports.SkillDataTableRepository = exports.getCommonHitEffectDataTable = exports.getCommonBulletDataTable = void 0;
 const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 DataTableUtil_1 = require("../../../../../../Core/Utils/DataTableUtil");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
@@ -23,9 +23,9 @@ function* enumerateIdsFromTable(t, e, a)
     {
         var i = new Array;
         DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(t, i);
-        for (const r of i)
+        for (const o of i)
         {
-            var s = a(r);
+            var s = a(o);
             e.has(s) || (e.add(s), yield s)
         }
     }
@@ -85,6 +85,7 @@ function getCommonHitEffectDataTable()
     return ConfigManager_1.ConfigManager.WorldConfig.GetCommonHitEffectData()
 }
 exports.getCommonBulletDataTable = getCommonBulletDataTable;
+exports.getCommonHitEffectDataTable = getCommonHitEffectDataTable;
 class BaseFightDataTableRepository
 {
     constructor(t)
@@ -172,9 +173,9 @@ class SkillDataTableRepository extends BaseFightDataTableRepository
         if (this.SelfTable && 1 & t && (yield* enumerateIdsFromTable(this.SelfTable, a, Number)), 2 & t)
         {
             yield* enumerateIdsFromTable(this.CommonOverrideTable, a, Number);
-            for (const r of getCommonSkillRowNames(e))
+            for (const o of getCommonSkillRowNames(e))
             {
-                var i = Number(r);
+                var i = Number(o);
                 a.has(i) || (a.add(i), yield i)
             }
         }

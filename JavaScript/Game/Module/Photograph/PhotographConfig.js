@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PhotographConfig = void 0;
 const Log_1 = require("../../../Core/Common/Log");
+CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
 FightPhotoFrameStyleAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoFrameStyleAll");
 FightPhotoFrameStyleById_1 = require("../../../Core/Define/ConfigQuery/FightPhotoFrameStyleById");
 FightPhotoOptionAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoOptionAll");
@@ -65,6 +66,18 @@ class PhotographConfig extends ConfigBase_1.ConfigBase
     GetAllPhotoSetupConfig()
     {
         return PhotoSetupAll_1.configPhotoSetupAll.GetConfigList()
+    }
+    GetOldPhotoSetupConfigList()
+    {
+        var e = [];
+        o = CommonParamById_1.configCommonParamById.GetIntArrayConfig("OldPhotoSetupList");
+        if (o)
+            for (const r of o)
+            {
+                var t = this.GetPhotoSetupConfigById(r);
+                t && e.push(t)
+            }
+        return e
     }
     GetDepthDistanceDefaultValue()
     {
@@ -140,6 +153,11 @@ class PhotographConfig extends ConfigBase_1.ConfigBase
     IsSubTabBanned(e, o)
     {
         return !(o <= 0) && (this.GetPhotoModeConfigByType(e)?.BanSubTabList.includes(o) ?? !1)
+    }
+    GetModeCollisionRadius(e, o)
+    {
+        e = this.GetPhotoModeConfigByType(e);
+        return e ? 0 < e.CollisionRadius ? e.CollisionRadius : o + e.CollisionRadiusOffset : o
     }
     GetPhotoTemplateListByGroupId(e)
     {

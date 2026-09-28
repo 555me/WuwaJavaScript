@@ -49,6 +49,18 @@ class RecallConfig
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.dungeonidsLength(); this.dungeonids, this)
     }
+    get DungeonIdMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.dungeonidmapLength(); this.dungeonidmapKey; this.dungeonidmapValue, this)
+    }
+    dungeonidmapKey(t)
+    {
+        return this.dungeonidmap(t)?.key()
+    }
+    dungeonidmapValue(t)
+    {
+        return this.dungeonidmap(t)?.value()
+    }
     get LevelPlayIds()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.levelplayidsLength(); this.levelplayids, this)
@@ -200,23 +212,37 @@ class RecallConfig
         var t = this.J7.__offset(this.z7, 16);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
+    GetDungeonidmapAt(t, s)
+    {
+        return this.dungeonidmap(t)
+    }
+    dungeonidmap(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
+    }
+    dungeonidmapLength()
+    {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
     GetLevelplayidsAt(t)
     {
         return this.levelplayids(t)
     }
     levelplayids(t)
     {
-        var s = this.J7.__offset(this.z7, 18);
+        var s = this.J7.__offset(this.z7, 20);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     levelplayidsLength()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     levelplayidsArray()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecalllevelsAt(t, s)
@@ -225,12 +251,12 @@ class RecallConfig
     }
     recalllevels(t, s)
     {
-        var i = this.J7.__offset(this.z7, 20);
+        var i = this.J7.__offset(this.z7, 22);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     recalllevelsLength()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetEntrytagsAt(t)
@@ -239,13 +265,13 @@ class RecallConfig
     }
     entrytags(t, s)
     {
-        var i = this.J7.__offset(this.z7, 22);
+        var i = this.J7.__offset(this.z7, 24);
         i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     entrytagsLength()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetFunctionidsAt(t)
@@ -254,40 +280,40 @@ class RecallConfig
     }
     functionids(t)
     {
-        var s = this.J7.__offset(this.z7, 24);
+        var s = this.J7.__offset(this.z7, 26);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     functionidsLength()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     functionidsArray()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     questname(t)
-    {
-        var s = this.J7.__offset(this.z7, 26);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
-    }
-    chaptername(t)
     {
         var s = this.J7.__offset(this.z7, 28);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    smallchaptername(t)
+    chaptername(t)
     {
         var s = this.J7.__offset(this.z7, 30);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    areatexture(t)
+    smallchaptername(t)
     {
         var s = this.J7.__offset(this.z7, 32);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    areatexture(t)
+    {
+        var s = this.J7.__offset(this.z7, 34);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
@@ -297,23 +323,23 @@ class RecallConfig
     }
     functionviewtexture(t, s)
     {
-        var i = this.J7.__offset(this.z7, 34);
+        var i = this.J7.__offset(this.z7, 36);
         i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     functionviewtextureLength()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     loadingid()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     videodownloadversion()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetBlocklistAt(t)
@@ -322,17 +348,17 @@ class RecallConfig
     }
     blocklist(t)
     {
-        var s = this.J7.__offset(this.z7, 40);
+        var s = this.J7.__offset(this.z7, 42);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     blocklistLength()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     blocklistArray()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

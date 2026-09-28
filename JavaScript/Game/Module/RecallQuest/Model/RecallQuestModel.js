@@ -161,8 +161,7 @@ this.CurrentRecallTrackQuestId]); this.CurrentRecallTrackQuestId = 0)
     }
     GetMapId(e)
     {
-        var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceMapConfigId(ModelManager_1.ModelManager.CreatureModel.GetInstanceId());
-        return t || (void 0 !== e ? e : ModelManager_1.ModelManager.CreatureModel.GetInstanceId())
+        return void 0 !== e ? ConfigManager_1.ConfigManager.RecallQuestConfig.GetRecallQuestConfig(this.dlv)?.DungeonIdMap?.get(e) ?? e : ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceMapConfigId(ModelManager_1.ModelManager.CreatureModel.GetInstanceId()) || ModelManager_1.ModelManager.CreatureModel.GetInstanceId()
     }
     CanMissionShowFirstRow()
     {

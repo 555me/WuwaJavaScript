@@ -195,10 +195,9 @@ class DangoBrawlBackpackView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Pgt = (e, i) =>
         {
-            this.jxS(!0; this.$xS());
+            this.jxS(!0);
             this.WxS(!this.KxS && (e === DangoBrawlDefine_1.EDragSourceKind.Bag || e === DangoBrawlDefine_1.EDragSourceKind.Bench), i);
-            this.wTv?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackTipsIn);
-            this.BtnRoleOccupation?.OnDragStart()
+            this.wTv?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackTipsIn)
         };
         this.Kgo = () =>
         {
@@ -207,8 +206,7 @@ class DangoBrawlBackpackView extends UiTickViewBase_1.UiTickViewBase
         };
         this.QxS = () =>
         {
-            this.wTv?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackTipsOut);
-            this.BtnRoleOccupation?.OnDragEndAnyWay()
+            this.wTv?.GetInputPlatform() === DangoBrawlDefine_1.EInputPlatform.Mobile && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackTipsOut)
         };
         this.vPS = e =>
         {
@@ -219,7 +217,7 @@ class DangoBrawlBackpackView extends UiTickViewBase_1.UiTickViewBase
                     break;
                 case InteractionStateDefine_1.EInteractionState.Holding:
                 case InteractionStateDefine_1.EInteractionState.Sticky:
-                    this.jxS(!0; this.$xS());
+                    this.jxS(!0);
                     var i = this.wTv?.GetInteractionFsm().GetPayLoad();
                     t = i?.Visual.Source;
                     t = !this.KxS && (t === DangoBrawlDefine_1.EDragSourceKind.Bag || t === DangoBrawlDefine_1.EDragSourceKind.Bench);
@@ -471,6 +469,13 @@ this.ikS()]); this.Lio(); this.k0y(); this.rkS(); this.okS(); this.M9v(); i = th
         this.exS?.SetRefreshBtnInteractive(!e);
         this.HXl?.SetCombineActive(!e)
     }
+    mLM()
+    {
+        var e = this.Zzl;
+        i = e ? this.$xS() : void 0;
+        this.HXl?.SetDragOtherVisualState(e, i);
+        this.txS?.SetDragOtherVisualState(e, i)
+    }
     wxS(e; i = !1)
     {
         i && this._xS !== e ? this.CxS?.PlayTween(this._xS, e, DangoBrawlDefine_1.DangoBrawlConst.HpAddTipsValTweenDuring) : (this.CxS?.KillTween(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), DangoBrawlDefine_1.EDangoBrawlTextKey.BackpackViewHp, e));
@@ -486,14 +491,14 @@ this.ikS()]); this.Lio(); this.k0y(); this.rkS(); this.okS(); this.M9v(); i = th
         var e = this.ukS();
         e !== this.uxS && (this.uxS = e; this.$pt?.PlaySequencePurely(e ? DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackOverweightIn : DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackOverweightOut))
     }
-    jxS(e; i = void 0)
+    jxS(e)
     {
-        this.HXl?.SetDragOtherVisualState(e, i);
-        this.txS?.SetDragOtherVisualState(e, i);
         this.zxS?.SetUIActive(!e);
         this.lqe?.SetUiActive(!e);
         this.ZxS?.GetRootComponent()?.SetUIActive(!e);
-        this.HxS()
+        this.BtnRoleOccupation?.SetUiActive(!e);
+        this.HxS();
+        this.mLM()
     }
     $xS()
     {

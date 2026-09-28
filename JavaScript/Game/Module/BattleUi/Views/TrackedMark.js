@@ -318,6 +318,12 @@ this.MCt])); this.CurShowTime += t / CommonDefine_1.MILLIONSECOND_PER_SECOND; s 
     }
     tgt()
     {
+        if (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance())
+        {
+            var t = this.Wza?.BtType;
+            if (t === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return !1;
+            if ((1 === this.ECt || 2 === this.ECt) && t !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall && this.$pl !== ModelManager_1.ModelManager.CreatureModel.GetInstanceId()) return !1
+        }
         if (this.TempTrackPosition?.IsNearlyZero()) return !1;
         if (this.pCt || this.Xq1) return !1;
         if (this.ACt && this.CurShowTime > this.kCt) return !1;

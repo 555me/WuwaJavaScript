@@ -24,7 +24,7 @@ class PhotoSelfieTeamHelper
     static async ExitSelfPortrait()
     {
         var e;
-        return ControllerHolder_1.ControllerHolder.PhotographController.GetSelfPortraitSwitchedRole() ? ((e = await this.ttM(Protocol_1.Aki.Protocol.FaS.Proto_SelfPortraitExit)) && ControllerHolder_1.ControllerHolder.PhotographController.SetSelfPortraitSwitchedRole(!1), e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "自拍切主角:进入时未切人,跳过退出请求"), !0)
+        return ControllerHolder_1.ControllerHolder.PhotographController.GetSelfPortraitSwitchedRole() ? (e = ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType) !== Protocol_1.Aki.Protocol.Z7s.Proto_SelfPortrait ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "自拍切主角:已不在自拍编队,跳过退出请求", ["CurrentGroupType", e]), ControllerHolder_1.ControllerHolder.PhotographController.SetSelfPortraitSwitchedRole(!1), !0) : ((e = await this.ttM(Protocol_1.Aki.Protocol.FaS.Proto_SelfPortraitExit)) && ControllerHolder_1.ControllerHolder.PhotographController.SetSelfPortraitSwitchedRole(!1), e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "自拍切主角:进入时未切人,跳过退出请求"), !0)
     }
     static PUv()
     {

@@ -20,7 +20,7 @@ class DangoBrawlCombineViewGrid extends GridProxyAbstract_1.GridProxyAbstract
         this.gke = () => 1 !== this.GetExtendToggle(4)?.GetToggleState();
         this.N8e = i =>
         {
-            1 === i && this.Pe && 0 < this.Pe.ItemId && this.OnGridClick?.(this.Pe.ItemId)
+            1 !== i || void 0 === this.Pe || this.Pe.ItemId <= 0 || this.OnGridClick?.(this.Pe.ItemId; this.GetNavigationItem())
         }
     }
     get ItemId()
@@ -95,6 +95,10 @@ this.N8e]]
     SetSelected(i)
     {
         this.GetExtendToggle(4)?.SetToggleStateForce(i ? 1 : 0, !1)
+    }
+    GetNavigationItem()
+    {
+        return this.GetExtendToggle(4)?.RootUIComp
     }
 }
 exports.DangoBrawlCombineViewGrid = DangoBrawlCombineViewGrid;

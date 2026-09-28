@@ -195,6 +195,7 @@ DangoBrawlSeqKey.BackpackTipsIn = "TipsIn";
 DangoBrawlSeqKey.BackpackTipsOut = "TipsOut";
 class DangoBrawlAudioEvent
 {}(exports.DangoBrawlAudioEvent = DangoBrawlAudioEvent).BackpackItemRotate = "play_ui_tuanzi37_return";
+DangoBrawlAudioEvent.BackpackShopItemUnlock = "play_ui_tuanzi37_button_unlock";
 DangoBrawlAudioEvent.BattleBgm = "play_music_ui_3_7_tuanzi_battle";
 class EDangoBrawlTextKey
 {}

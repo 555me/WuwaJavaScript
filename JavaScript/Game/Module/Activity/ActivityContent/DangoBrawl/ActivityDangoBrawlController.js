@@ -67,7 +67,8 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
         this.KmM = .3;
         this.QmM = 3e3;
         this.XmM = 1500;
-        this.YmM = 5
+        this.YmM = 5;
+        this.BLM = new Set
     }
     get MyActivityId()
     {
@@ -100,7 +101,7 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     }
     OnGetIsOpeningActivityRelativeView()
     {
-        for (const e of ["DangoBrawlMainView", "DangoBrawlBackpackView", "DangoBrawlRewardsView", "DangoBrawlLevelView"])
+        for (const e of ["DangoBrawlMainView", "DangoBrawlRewardsView", "DangoBrawlLevelView", "DangoBrawlRoleView", "DangoBrawlRoleHandBookView", "DangoBrawlHandBookView", "DangoBrawlShopView"])
             if (UiManager_1.UiManager.IsViewOpen(e)) return !0;
         return !1
     }
@@ -249,7 +250,7 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     }
     gLS(e)
     {
-        (this.CNe?.GetOutGameData())?.UpdateLimitCoinCost(e.drS), void 0 !== this.CNe && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.CNe.Id)
+        (this.CNe?.GetOutGameData())?.UpdateShopCoinCost(e.drS), void 0 !== this.CNe && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.CNe.Id)
     }
     Zov(e)
     {
@@ -259,6 +260,7 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
             void 0 !== e && await e.Promise
         });
         this.CNe?.ProtoInstBaseNotify(e), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData();
+        this.xLM();
         this.oLS = e.SZ0 === Protocol_1.Aki.Protocol.Tnv.Proto_EventSelect && void 0 !== e.mlu && 0 < e.mlu.DEs.length;
         this.MLS()
     }
@@ -275,6 +277,7 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     rnv(e)
     {
         this.CNe?.ProtoRoundSwitchNotify(e);
+        this.xLM();
         this.oLS = void 0 !== e.mlu && 0 < e.mlu.DEs.length;
         this.MLS()
     }
@@ -284,7 +287,8 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     }
     fLS(e)
     {
-        this.CNe?.ProtoBagUpdateNotify(e), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagUpdated)
+        this.CNe?.ProtoBagUpdateNotify(e), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData();
+        this.kLM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagUpdated)
     }
     nnv(e)
     {
@@ -320,45 +324,96 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     }
     async RequestShopRefresh()
     {
+        if (!this.GLM(27387, "[商店] 上一发刷新未回，忽略本次请求")) return !1;
         var e = Protocol_1.Aki.Protocol.OY0.create();
-        e = await Net_1.Net.CallAsync(27387, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 22722) && (this.CNe?.OnShopRefreshed(e.flu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed), !0)
+        try
+        {
+            var t = await Net_1.Net.CallAsync(27387, e);
+            return void 0 === t ? !1 : !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 22722) && (this.CNe?.OnShopRefreshed(t.flu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopRefreshed), !0)
+        }
+        finally
+        {
+            this.BLM.delete(27387)
+        }
     }
     async RequestShopLock(e, t)
     {
+        if (!this.GLM(15276, "[商店] 上一发锁定未回，忽略本次请求")) return !1;
         var i = Protocol_1.Aki.Protocol.NY0.create();
-        i = (i.pz0 = e; i.pBs = t, await Net_1.Net.CallAsync(15276, i));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(i, 16429) && (this.CNe?.OnShopSlotLocked(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify, e, t), !0)
+        i.pz0 = e;
+        i.pBs = t;
+        try
+        {
+            var r = await Net_1.Net.CallAsync(15276, i);
+            return void 0 === r ? !1 : !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 16429) && (this.CNe?.OnShopSlotLocked(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify, e, t), !0)
+        }
+        finally
+        {
+            this.BLM.delete(15276)
+        }
     }
-    async RequestShopBuy(e, t, i; r = void 0; o = void 0)
+    async RequestShopBuy(e, t, i; r = void 0; n = void 0)
     {
-        let n = this.CNe.GetShopGoodsSlotIndex(e);
-        var a;
-        return !(n < 0 || ((a = Protocol_1.Aki.Protocol.HY0.create()).pz0 = e; a.vz0 = i; a.q6n = r, a.nPv.push(...o ?? []); o = await Net_1.Net.CallAsync(16336, a), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 15499)) || (o.EIy || (n = this.CNe?.OnShopBought(e, t, i, r) ?? -1, ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopBought, n, e, t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DangoBrawlShopBought"), 0))
+        let o = this.CNe.GetShopGoodsSlotIndex(e);
+        if (o < 0) return !1;
+        if (!this.GLM(16336, "[商店] 上一发购买未回，忽略本次点击")) return !1;
+        var a = Protocol_1.Aki.Protocol.HY0.create();
+        a.pz0 = e;
+        a.vz0 = i;
+        a.q6n = r, a.nPv.push(...n ?? []);
+        try
+        {
+            var s = await Net_1.Net.CallAsync(16336, a);
+            return void 0 === s ? !1 : !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(s, 15499) && (s.EIy || (o = this.CNe?.OnShopBought(e, t, i, r) ?? -1, ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopBought, o, e, t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DangoBrawlShopBought"), !0)
+        }
+        finally
+        {
+            this.BLM.delete(16336)
+        }
     }
     async RequestShopSell(e; t = !1; i = void 0; r = !1)
     {
-        var o = Protocol_1.Aki.Protocol.$Y0.create();
-        t = (o.dYd = e; o.Icv = t, void 0 !== i && o.nPv.push(...i), await Net_1.Net.CallAsync(17114, o));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 20763) && (this.CNe?.OnShopSold(e), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), r || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopSold, e), !0)
+        if (!this.GLM(17114, "[商店] 上一发售卖未回，忽略本次请求")) return !1;
+        var n = Protocol_1.Aki.Protocol.$Y0.create();
+        n.dYd = e;
+        n.Icv = t, void 0 !== i && n.nPv.push(...i);
+        try
+        {
+            var o = await Net_1.Net.CallAsync(17114, n);
+            return void 0 === o ? !1 : !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 20763) && (this.CNe?.OnShopSold(e), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), r || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopSold, e), !0)
+        }
+        finally
+        {
+            this.BLM.delete(17114)
+        }
     }
     get ConsumeComposeFirstUnlock()
     {
         var e = this.rLS;
         return this.rLS = !1, e
     }
-    async RequestShopCompose(e, t, i, r, o, n; a = void 0)
+    async RequestShopCompose(e, t, i, r, n, o; a = void 0)
     {
-        var s = !1 === this.CNe?.GetOutGameData()?.IsItemUnlocked(o);
+        var s = !1 === this.CNe?.GetOutGameData()?.IsItemUnlocked(n);
         _ = Protocol_1.Aki.Protocol.KY0.create();
-        r = (_.Sz0.push(...t); _.qpv = r; _.vz0 = n, void 0 !== a && (_.q6n = a), await Net_1.Net.CallAsync(18102, _));
-        return void 0 !== r && ((_ = !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 25732)) && (this.rLS = s; this.CNe?.OnShopComposed(t, i, r.yz0, o, n, a), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopComposed, e, r.yz0, o, n, t, i)), _)
+        r = (_.Sz0.push(...t); _.qpv = r; _.vz0 = o, void 0 !== a && (_.q6n = a), await Net_1.Net.CallAsync(18102, _));
+        return void 0 !== r && ((_ = !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 25732)) && (this.rLS = s; this.CNe?.OnShopComposed(t, i, r.yz0, n, o, a), ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopComposed, e, r.yz0, n, o, t, i)), _)
     }
     async RequestBagOperate(e)
     {
+        if (!this.GLM(16736, "[协议闸门] 拒绝请求：上一发背包操作未回包")) return !1;
         var t = Protocol_1.Aki.Protocol.kY0.create();
-        e = (t.mz0.push(...e), await Net_1.Net.CallAsync(16736, t));
-        return void 0 !== e && ((t = !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26530)) && ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), t)
+        t.mz0.push(...e);
+        try
+        {
+            var i;
+            r = await Net_1.Net.CallAsync(16736, t);
+            return void 0 === r ? !1 : ((i = !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 26530)) && ModelManager_1.ModelManager.DangoBrawlModel?.GetRollbackController()?.RebuildFromServerData(), i)
+        }
+        finally
+        {
+            this.BLM.delete(16736)
+        }
     }
     async RequestEventRefresh(e)
     {
@@ -394,8 +449,12 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     async RequestEnterInstanceDungeon(e, t; i = 0)
     {
         var r = Protocol_1.Aki.Protocol.u_v.create();
-        o = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(e);
-        return void 0 !== o && (o = o.InstanceId; r.e8n = e; r.Q6n = i; r.__v = t; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.u_v = r, ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(o, []))
+        n = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(e);
+        return void 0 !== n && (n = n.InstanceId; r.e8n = e; r.Q6n = i; r.__v = t; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.u_v = r, ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n, []))
+    }
+    TryLeaveIfActivityClosed()
+    {
+        return !(void 0 !== this.CNe && !this.CNe.CheckIfClose() || (this.RequestLeaveInstanceDungeon(), 0))
     }
     async RequestLeaveInstanceDungeon(e = new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam)
     {
@@ -506,6 +565,22 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     UnRegisterTermHyperlink(e)
     {
         ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) && ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(e)
+    }
+    GLM(e, t)
+    {
+        return this.BLM.has(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, t), !1) : (this.BLM.add(e), !0)
+    }
+    xLM()
+    {
+        this.BLM.clear()
+    }
+    kLM()
+    {
+        this.BLM.delete(16736)
+    }
+    get IsBagOperatePending()
+    {
+        return this.BLM.has(16736)
     }
 }
 exports.ActivityDangoBrawlController = ActivityDangoBrawlController;

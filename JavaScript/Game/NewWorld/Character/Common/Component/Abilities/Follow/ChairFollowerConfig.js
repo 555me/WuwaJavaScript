@@ -8,6 +8,7 @@ const UE = require("ue");
 Log_1 = require("../../../../../../../Core/Common/Log");
 QueryTypeDefine_1 = require("../../../../../../../Core/Define/QueryTypeDefine");
 ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem");
+FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil");
 MathCommon_1 = require("../../../../../../../Core/Utils/Math/MathCommon");
 Vector_1 = require("../../../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils");
@@ -22,11 +23,18 @@ DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_UP = 30;
 DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_DOWN = 10;
 DEFAULT_CHAIR_GROUND_PROBE_DEPTH = 30;
 DEFAULT_CHAIR_GROUND_FLAT_TOLERANCE = 15;
-DEFAULT_CHAIR_SUMMON_BLOCK_RANGE = 0;
+DEFAULT_RE_SUMMON_BLOCK_DISTANCE = 200;
+DEFAULT_MIN_DISTANCE_TO_OTHER_CHAIR = 200;
 DEFAULT_CHAIR_FRONT_YAW_OFFSET = 0;
 DEFAULT_CHAIR_MAX_WATER_DEPTH = 20;
-DEFAULT_ENABLE_BLOCK_TRACE_CHECK = !0;
+DEFAULT_ENABLE_BLOCK_TRACE_CHECK = !1;
 DEFAULT_ENABLE_BLOCK_OBJECT_CHECK = !1;
+DEFAULT_ENABLE_BLOCK_PROFILE_CHECK = !1;
+defaultBlockCheckProfileName = new UE.FName("Pawn");
+DEFAULT_ENABLE_OVERLAP_CHECK = !1;
+defaultOverlapProfileName = new UE.FName("TriggerComponent");
+DEFAULT_ENABLE_TICK_GROUND_CHECK = !1;
+DEFAULT_TICK_GROUND_CHECK_INTERVAL_MS = 500;
 class ChairFollowerConfig
 {
     constructor()
@@ -43,13 +51,20 @@ class ChairFollowerConfig
         this.MaxSummonHeightDown = DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_DOWN;
         this.GroundProbeDepth = DEFAULT_CHAIR_GROUND_PROBE_DEPTH;
         this.GroundFlatTolerance = DEFAULT_CHAIR_GROUND_FLAT_TOLERANCE;
-        this.SummonBlockRangeSquared = 0 < DEFAULT_CHAIR_SUMMON_BLOCK_RANGE ? DEFAULT_CHAIR_SUMMON_BLOCK_RANGE * DEFAULT_CHAIR_SUMMON_BLOCK_RANGE : 0;
+        this.ReSummonBlockDistanceSquared = 0 < DEFAULT_RE_SUMMON_BLOCK_DISTANCE ? DEFAULT_RE_SUMMON_BLOCK_DISTANCE * DEFAULT_RE_SUMMON_BLOCK_DISTANCE : 0;
+        this.MinDistanceToOtherChairSquared = DEFAULT_MIN_DISTANCE_TO_OTHER_CHAIR * DEFAULT_MIN_DISTANCE_TO_OTHER_CHAIR;
         this.ChairFrontYawOffset = DEFAULT_CHAIR_FRONT_YAW_OFFSET;
         this.MaxWaterDepth = DEFAULT_CHAIR_MAX_WATER_DEPTH;
         this.EnableBlockTraceCheck = DEFAULT_ENABLE_BLOCK_TRACE_CHECK;
         this.BlockCheckTraceType = QueryTypeDefine_1.KuroTraceTypeQuery.AcrossBlock;
         this.EnableBlockObjectCheck = DEFAULT_ENABLE_BLOCK_OBJECT_CHECK;
-        this.BlockCheckObjectType = QueryTypeDefine_1.KuroObjectTypeQuery.Pawn;
+        this.BlockCheckObjectTypes = [];
+        this.EnableBlockProfileCheck = DEFAULT_ENABLE_BLOCK_PROFILE_CHECK;
+        this.BlockCheckProfileName = defaultBlockCheckProfileName;
+        this.EnableOverlapCheck = DEFAULT_ENABLE_OVERLAP_CHECK;
+        this.OverlapProfileName = defaultOverlapProfileName;
+        this.EnableTickGroundCheck = DEFAULT_ENABLE_TICK_GROUND_CHECK;
+        this.TickGroundCheckIntervalMs = DEFAULT_TICK_GROUND_CHECK_INTERVAL_MS;
         this.NvS = !1;
         this.NeedExternalPerformanceControl = !0
     }
@@ -71,62 +86,92 @@ class ChairFollowerConfig
         _ = _.CollisionDetectionRange;
         "Box" === _?.Type && (this.BoxHalfSizeX = this.cgS(_.Size?.X, DEFAULT_CHAIR_BOX_HALF_SIZE_X); this.BoxHalfSizeY = this.cgS(_.Size?.Y, DEFAULT_CHAIR_BOX_HALF_SIZE_Y); this.BoxHalfSizeZ = this.cgS(_.Size?.Z, DEFAULT_CHAIR_BOX_HALF_SIZE_Z); this.BoxCenterOffsetZ = _.Center?.Z ?? DEFAULT_CHAIR_BOX_CENTER_OFFSET_Z)
     }
-    Load(A)
+    Load(e)
     {
         if (this.lvc)
         {
-            const e = this.lvc;
+            const E = this.lvc;
             ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PlayerFollowerChairConfig_C", () =>
             {
-                ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.BP_PlayerFollowerChairConfig_C; _ =>
+                ResourceSystem_1.ResourceSystem.LoadAsync(E, UE.BP_PlayerFollowerChairConfig_C; _ =>
                 {
-                    this.NvS = !0, _?.IsValid() ? this.rNi(_) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[ChairFollowerConfig] 加载椅子配置 DA 失败, 使用默认值", ["Path", e]), A()
+                    this.NvS = !0, _?.IsValid() ? this.rNi(_) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[ChairFollowerConfig] 加载椅子配置 DA 失败, 使用默认值", ["Path", E]), e()
                 })
             })
         }
-        else this.NvS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[ChairFollowerConfig] 未配置 DA 路径, 使用默认配置"), A()
+        else this.NvS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[ChairFollowerConfig] 未配置 DA 路径, 使用默认配置"), e()
     }
     rNi(_)
     {
-        var A = this.cgS(_.AutoHideDistance, DEFAULT_CHAIR_HIDE_DISTANCE);
-        e = this.cgS(_.AutoHideDelayMs, DEFAULT_CHAIR_HIDE_DELAY_MS);
-        E = (this.HideDistanceSquared = A * A; this.HideDelayMs = e; this.cgS(_.MaxSummonHeightUp, DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_UP));
-        t = this.cgS(_.MaxSummonHeightDown, DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_DOWN);
-        i = this.cgS(_.GroundProbeDepth, DEFAULT_CHAIR_GROUND_PROBE_DEPTH);
+        var e = this.cgS(_.AutoHideDistance, DEFAULT_CHAIR_HIDE_DISTANCE);
+        E = this.cgS(_.AutoHideDelayMs, DEFAULT_CHAIR_HIDE_DELAY_MS);
+        t = (this.HideDistanceSquared = e * e; this.HideDelayMs = E; this.cgS(_.MaxSummonHeightUp, DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_UP));
+        i = this.cgS(_.MaxSummonHeightDown, DEFAULT_CHAIR_MAX_SUMMON_HEIGHT_DOWN);
+        A = this.cgS(_.GroundProbeDepth, DEFAULT_CHAIR_GROUND_PROBE_DEPTH);
         C = this.cgS(_.GroundFlatTolerance, DEFAULT_CHAIR_GROUND_FLAT_TOLERANCE);
         T = _.SummonHeightOffset ?? DEFAULT_CHAIR_SUMMON_HEIGHT_OFFSET;
-        s = this.dgS(_.SummonBlockRange, DEFAULT_CHAIR_SUMMON_BLOCK_RANGE);
-        h = this.mgS(_.FrontDirection);
-        H = this.DyM(_.MaxWaterDepth);
-        this.MaxSummonHeightUp = E;
-        this.MaxSummonHeightDown = t;
-        this.GroundProbeDepth = i;
+        h = this.dgS(_.ReSummonBlockDistance, DEFAULT_RE_SUMMON_BLOCK_DISTANCE);
+        s = this.cgS(_.MinDistanceToOtherChair, DEFAULT_MIN_DISTANCE_TO_OTHER_CHAIR);
+        o = this.mgS(_.FrontDirection);
+        L = this.DyM(_.MaxWaterDepth);
+        D = _.BlockCheckProfileName.Name;
+        r = this.YTM(_.BlockCheckObjectTypes);
+        F = _.OverlapProfileName.Name;
+        this.MaxSummonHeightUp = t;
+        this.MaxSummonHeightDown = i;
+        this.GroundProbeDepth = A;
         this.GroundFlatTolerance = C;
         this.SummonHeightOffset = T;
-        this.SummonBlockRangeSquared = 0 < s ? s * s : 0;
-        this.ChairFrontYawOffset = h;
-        this.MaxWaterDepth = H;
+        this.ReSummonBlockDistanceSquared = 0 < h ? h * h : 0;
+        this.MinDistanceToOtherChairSquared = s * s;
+        this.ChairFrontYawOffset = o;
+        this.MaxWaterDepth = L;
         this.EnableBlockTraceCheck = _.EnableBlockTraceCheck;
         this.BlockCheckTraceType = _.BlockCheckTraceType;
         this.EnableBlockObjectCheck = _.EnableBlockObjectCheck;
-        this.BlockCheckObjectType = _.BlockCheckObjectType, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[ChairFollowerConfig] 椅子配置加载完成", ["AutoHideDistance", A], ["AutoHideDelayMs", e], ["MaxSummonHeightUp", E], ["MaxSummonHeightDown", t], ["GroundProbeDepth", i], ["GroundFlatTolerance", C], ["SummonHeightOffset", T], ["SummonBlockRange", s], ["ChairFrontYawOffset", h], ["MaxWaterDepth", H], ["EnableBlockTraceCheck";
+        this.BlockCheckObjectTypes = r;
+        this.EnableBlockProfileCheck = _.EnableBlockProfileCheck;
+        this.BlockCheckProfileName = FNameUtil_1.FNameUtil.IsNothing(D) ? defaultBlockCheckProfileName : D;
+        this.EnableOverlapCheck = _.EnableOverlapCheck;
+        this.OverlapProfileName = FNameUtil_1.FNameUtil.IsNothing(F) ? defaultOverlapProfileName : F;
+        this.EnableTickGroundCheck = _.EnableTickGroundCheck;
+        this.TickGroundCheckIntervalMs = this.cgS(_.TickGroundCheckIntervalMs, DEFAULT_TICK_GROUND_CHECK_INTERVAL_MS);
+        this.EnableBlockObjectCheck && 0 === this.BlockCheckObjectTypes.length && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[ChairFollowerConfig] 已开启ObjectType检测,但BlockCheckObjectTypes为空"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[ChairFollowerConfig] 椅子配置加载完成", ["AutoHideDistance", e], ["AutoHideDelayMs", E], ["MaxSummonHeightUp", t], ["MaxSummonHeightDown", i], ["GroundProbeDepth", A], ["GroundFlatTolerance", C], ["SummonHeightOffset", T], ["ReSummonBlockDistance", h], ["MinDistanceToOtherChair", s], ["ChairFrontYawOffset", o], ["MaxWaterDepth", L], ["EnableBlockTraceCheck";
 this.EnableBlockTraceCheck], ["BlockCheckTraceType";
 this.BlockCheckTraceType], ["EnableBlockObjectCheck";
-this.EnableBlockObjectCheck], ["BlockCheckObjectType";
-this.BlockCheckObjectType])
+this.EnableBlockObjectCheck], ["BlockCheckObjectTypes";
+this.BlockCheckObjectTypes.join(",")], ["EnableBlockProfileCheck";
+this.EnableBlockProfileCheck], ["BlockCheckProfileName";
+this.BlockCheckProfileName], ["EnableOverlapCheck";
+this.EnableOverlapCheck], ["OverlapProfileName";
+this.OverlapProfileName], ["EnableTickGroundCheck";
+this.EnableTickGroundCheck], ["TickGroundCheckIntervalMs";
+this.TickGroundCheckIntervalMs])
+    }
+    YTM(e)
+    {
+        var E = [];
+        t = new Set;
+        for (let _ = 0; _ < e.Num();
+            ++_)
+        {
+            var i = e.Get(_);
+            t.has(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[ChairFollowerConfig] BlockCheckObjectTypes存在重复配置", ["ObjectType", i]) : (t.add(i), E.push(i))
+        }
+        return E
     }
     mgS(_)
     {
         _ = Vector_1.Vector.Create(_.X, _.Y, 0);
         return _.IsNearlyZero() ? DEFAULT_CHAIR_FRONT_YAW_OFFSET : _.HeadingAngle() * MathCommon_1.MathCommon.RadToDeg
     }
-    cgS(_, A)
+    cgS(_, e)
     {
-        return void 0 !== _ && 0 < _ ? _ : A
+        return void 0 !== _ && 0 < _ ? _ : e
     }
-    dgS(_, A)
+    dgS(_, e)
     {
-        return void 0 !== _ && Number.isFinite(_) && 0 <= _ ? _ : A
+        return void 0 !== _ && Number.isFinite(_) && 0 <= _ ? _ : e
     }
     DyM(_)
     {

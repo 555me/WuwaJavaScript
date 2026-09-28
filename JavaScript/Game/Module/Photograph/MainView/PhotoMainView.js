@@ -166,7 +166,7 @@ class PhotoMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.ZaM = async t =>
         {
-            3 === t ? AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_zoom_out") : (t = new CustomPromise_1.CustomPromise; this.zaM = t; this.RootActor?.OnSequencePlayEvent.Bind(this.ehM); this.UiViewSequence?.RemoveSequenceFinishEvent("Switch3"; this.yTM); this.UiViewSequence?.AddSequenceFinishEvent("Switch3"; this.yTM); this.PlayOrReplaySequence("Switch3"), await t.Promise; this.zaM === t && (this.zaM = void 0; this.RootActor?.OnSequencePlayEvent.Unbind()))
+            3 === t ? AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_zoom_out") : (t = new CustomPromise_1.CustomPromise; this.zaM = t; this.RootActor?.OnSequencePlayEvent.Bind(this.ehM); this.UiViewSequence?.RemoveSequenceFinishEvent("Switch3"; this.yTM); this.UiViewSequence?.AddSequenceFinishEvent("Switch3"; this.yTM); this.PlayOrReplaySequence("Switch3", !0), await t.Promise; this.zaM === t && (this.zaM = void 0; this.RootActor?.OnSequencePlayEvent.Unbind()))
         };
         this.STM = async t =>
         {
@@ -609,18 +609,19 @@ this.NlM]]
     }
     IJo()
     {
-        var t, i, e, s, h, r, o, n, _;
-        l = this.GetText(13);
-        l && (t = !Info_1.Info.IsBuildShipping && ControllerHolder_1.ControllerHolder.PhotographController.ShowPhotoDebugInfo; l.SetUIActive(t), t) && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode); i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; e = FilterSettingById_1.configFilterSettingById.GetConfig(i); s = PhotoLightById_1.configPhotoLightById.GetConfig(this.yil.CurrentLightId); h = PhotoWindDirectionById_1.configPhotoWindDirectionById.GetConfig(this.yil.CurrentWindId); o = (r = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8))?.GetCurrentWeatherId() ?? 0; n = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(225); _ = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(0)?.GetLensState(); l.SetText(`拍照调试信息(引擎下默认打开)
+        var t, i, e, s, h, r, o, n, _, l;
+        a = this.GetText(13);
+        a && (t = !Info_1.Info.IsBuildShipping && ControllerHolder_1.ControllerHolder.PhotographController.ShowPhotoDebugInfo; a.SetUIActive(t), t) && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode); i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; e = FilterSettingById_1.configFilterSettingById.GetConfig(i); s = PhotoLightById_1.configPhotoLightById.GetConfig(this.yil.CurrentLightId); h = PhotoWindDirectionById_1.configPhotoWindDirectionById.GetConfig(this.yil.CurrentWindId); o = (r = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(8))?.GetCurrentWeatherId() ?? 0; n = ModelManager_1.ModelManager.AreaModel.AreaInfo; _ = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(225); l = ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCameraComponent(0)?.GetLensState(); a.SetText(`拍照调试信息(引擎下默认打开)
 输入GM ShowPhotoDebugInfo#0 可关闭
 模式:${this.ldM(t?.Name)},FOV:${ControllerHolder_1.ControllerHolder.PhotographController.GetPhotoCamera()?.VirtualCamera.Fov.toFixed(1)??"-"}
-${this.pvM(_)}
+${this.pvM(l)}
 滤镜:${this.ldM(e?.NameTextId)}(${this._dM(this.udM(i))}),强度:${this.cdM(i)}
 灯光:${this.ldM(s?.Name)}(${this._dM(this.ddM(s))}),方向:${this.yil.CurrentLightDirection}
 时间(拍照停留):${r?.GetPhotoTime().toFixed(1)??"-"},真实时间:${ModelManager_1.ModelManager.TimeOfDayModel.GameTime.HourMinuteString}
 天气(PPV盒子):${this.mdM(o)}(${this._dM(0<o)}),天气Id:${o},大世界天气Id:${ModelManager_1.ModelManager.WeatherModel.CurrentWeatherId},天气禁用:${ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().IsWeatherForbidden}
+区域Id:${n?.AreaId??"-"},天气库Id:${n?.WeatherGroupId??"-"}
 植被风向:${this.ldM(h?.Name)}(${this._dM(this.gdM(h))}),强度:${this.yil.CurrentWindStrength}
-禁用休闲动作:` + (n?.HasTag(698343876) ?? !1)))
+禁用休闲动作:` + (_?.HasTag(698343876) ?? !1)))
     }
     pvM(t)
     {

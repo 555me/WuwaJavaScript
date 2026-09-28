@@ -93,26 +93,30 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
             i = (i && (this.MarkItemEntity.GetComponent(11).RangeSize = i / ONE_HUNDRED); this.Tree.GetRangeMarkShowDis(this.NodeId));
             i ? (this.RangeMarkShowDis = i / ONE_HUNDRED; this.iRi = Math.pow(i, 2)) : (i = CommonParamById_1.configCommonParamById.GetIntConfig("dailyquest_trackinfo_mini"); this.iRi = Math.pow(i, 2))
         }
-        else this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest;
-        this.TreeConfigId = e.TreeId;
-        i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
-        if (i)
+        else
+        {
+            this.TreeConfigId = e.TreeId;
+            i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId);
+            this.BtType = 15 === i?.Type ? Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall : Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest
+        }
+        e = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
+        if (e)
         {
             let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? this.TreeConfigId : 0;
-            0 === t && (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId); t = e?.RelatedQuestId ?? 0);
-            e = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
-            e = e ? i.MarkPic : i.MarkAcceptablePic;
-            this.TrackFxScale = i.FxScale;
+            0 === t && (i = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId); t = i?.RelatedQuestId ?? 0);
+            i = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
+            i = i ? e.MarkPic : e.MarkAcceptablePic;
+            this.TrackFxScale = e.FxScale;
             this.OnAfterSetConfigId(
             {
-                ShowRange: i.ShowRange,
-                MarkPic: e,
-                ShowPriority: i.ShowPriority,
-                Scale: i.Scale
+                ShowRange: e.ShowRange,
+                MarkPic: i,
+                ShowPriority: e.ShowPriority,
+                Scale: e.Scale
             })
         }
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e && (i = e.Entity.GetComponent(3)) && (e = i.ActorLocationProxy; this.UpdateItemIsInDistance(e));
+        i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        i && (e = i.Entity.GetComponent(3)) && (i = e.ActorLocationProxy; this.UpdateItemIsInDistance(i));
         this.UpdateVisibleRelativeState();
         this.UpdateMultiMapFloorSelectedState()
     }

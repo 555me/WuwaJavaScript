@@ -41,11 +41,11 @@ class DangoBrawlFailureSettleView extends UiViewBase_1.UiViewBase
         this.$4S = () =>
         {
             var e;
-            this.j4S ? (e = Object.assign(new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam,
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryLeaveIfActivityClosed() || (this.j4S ? (e = Object.assign(new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam,
             {
                 OpenViewName: DangoBrawlDefine_1.EDangoBrawlViewName.RoleSelectView,
                 LevelId: this.x9l
-            }), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestLeaveInstanceDungeon(e)) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RestartInstanceDungeon()
+            }), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestLeaveInstanceDungeon(e)) : ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RestartInstanceDungeon())
         };
         this.W4S = e =>
         {
@@ -107,13 +107,13 @@ this.H4S.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())])
         t = e?.e8n ?? 0;
         i = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData?.GetOutGameData();
         r = i?.GetLevelData(t);
-        a = e?.sz0 ?? 0;
+        o = e?.sz0 ?? 0;
         e = e?.nz0 ?? 0;
-        o = r?.MaxRetryCount ?? 0;
+        a = r?.MaxRetryCount ?? 0;
         n = r?.WinCount ?? 0;
-        r = r?.PassConditionDesc ?? "", [a, n] = (this.GetText(0)?.SetText(a + "/" + n), i?.GetLevelModeInfo(t) ?? ["", 0]);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), DangoBrawlDefine_1.EDangoBrawlTextKey.SettleTitle, a, n);
-        this.B3S?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(o, e)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r)
+        r = r?.PassConditionDesc ?? "", [o, n] = (this.GetText(0)?.SetText(o + "/" + n), i?.GetLevelModeInfo(t) ?? ["", 0]);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), DangoBrawlDefine_1.EDangoBrawlTextKey.SettleTitle, o, n);
+        this.B3S?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(a, e)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r)
     }
 }
 exports.DangoBrawlFailureSettleView = DangoBrawlFailureSettleView;

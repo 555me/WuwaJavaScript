@@ -150,7 +150,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     GetBulletHitData(t, e)
     {
-        if (!FNameUtil_1.FNameUtil.IsNothing(e)) return e = e.toString(), (t?.GetComponent(44))?.GetHitEffectInfo(e)
+        if (!FNameUtil_1.FNameUtil.IsNothing(e)) return e = e.toString(), (t = t?.GetComponent(44)) ? t.GetHitEffectInfo(e) : DataTableUtil_1.DataTableUtil.GetDataTableRow((0, CharacterFightDataTables_1.getCommonHitEffectDataTable)(), e)
     }
     static dIv(t, e)
     {

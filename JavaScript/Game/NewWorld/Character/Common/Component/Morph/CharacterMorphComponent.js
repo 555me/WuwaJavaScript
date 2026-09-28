@@ -418,7 +418,7 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     gZ_()
     {
         var t;
-        this.Hte?.Actor.Mesh && (t = (this.CW_?.ComponentVectorParams?.get(MESH_COMPONENT))?.get(MESH_LOCATION)) && this.nnf?.SetOriginLocation(t)
+        this.Hte?.Actor.Mesh && (t = (this.CW_?.ComponentVectorParams?.get(MESH_COMPONENT))?.get(MESH_LOCATION)) && (t.X = 0; t.Y = 0; this.nnf?.SetOriginLocation(t))
     }
     LGC(t)
     {

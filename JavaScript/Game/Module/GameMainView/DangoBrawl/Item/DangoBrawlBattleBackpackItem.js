@@ -27,7 +27,7 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         this.YnM = 0;
         this.znM = 0;
         this.JnM = void 0;
-        this.ZnM = !1;
+        this.nwM = !1;
         this.esM = t =>
         {
             this.YnM <= 0 || (0 < this.znM ? (t = Math.min(t; this.znM); this.XnM += t; this.YnM += t; this.znM -= t) : this.tsM())
@@ -85,7 +85,7 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         this.YnM = 0;
         this.znM = 0;
         this.JnM = void 0;
-        this.ZnM = !1;
+        this.nwM = !1;
         this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM);
         this.GetUiNiagara(20)?.SetUIActive(!1)
     }
@@ -99,6 +99,7 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         this.XnM = a?.FightingElapsed ?? 0;
         this.YnM = t;
         this.znM = 0;
+        this.nwM = !1;
         this.tsM()
     }
     OnWeaponStop(t)
@@ -107,15 +108,16 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
     }
     TryGetCdSnapshot()
     {
-        if (!(this.YnM <= 0)) return {
+        if (!(this.YnM <= 0) || this.nwM) return {
             StartMs: this.XnM,
             ReadyMs: this.YnM,
-            FreezeRemainMs: this.znM
+            FreezeRemainMs: this.znM,
+            IsTriggerLimit: this.nwM
         }
     }
     ApplyCdSnapshot(t)
     {
-        t.ReadyMs <= 0 || (this.XnM = t.StartMs; this.YnM = t.ReadyMs; this.znM = t.FreezeRemainMs; this.tsM(!0))
+        t.ReadyMs <= 0 && !t.IsTriggerLimit || (this.XnM = t.StartMs; this.YnM = t.ReadyMs; this.znM = t.FreezeRemainMs; this.nwM = t.IsTriggerLimit; this.tsM(!0))
     }
     OnItemEffectShow(a)
     {
@@ -124,9 +126,9 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
         if (void 0 !== i)
         {
             var e = i.UIAnimShowType === DangoBrawlDefine_1.EDangoBrawlUIItemAnimType.Grayable;
-            s = i.UIAnimSeqName;
+            a = (this.nwM = e && a.IsTriggerLimit, i.UIAnimSeqName);
             let t = !1;
-            s && (this.SequencePlayer?.PlayOrReplaySequenceByName(s); t = !0), t ? (this.JnM = s; this.ZnM = e && a.IsTriggerLimit; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM)) : e && (s = a.IsTriggerLimit ? DangoBrawlBattleBackpackItem.ssM : DangoBrawlBattleBackpackItem.osM; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, s));
+            a && (this.SequencePlayer?.PlayOrReplaySequenceByName(a); t = !0), t ? (this.JnM = a; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM)) : e && (a = this.nwM ? DangoBrawlBattleBackpackItem.ssM : DangoBrawlBattleBackpackItem.osM; this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, a));
             this.asM(i)
         }
     }
@@ -136,7 +138,7 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
     }
     hsM(t)
     {
-        void 0 !== this.JnM && this.JnM === t && (t = this.ZnM; this.JnM = void 0; this.ZnM = !1, t ? this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.ssM) : this.tsM())
+        void 0 !== this.JnM && this.JnM === t && (this.JnM = void 0; this.tsM())
     }
     asM(s)
     {
@@ -170,6 +172,7 @@ class DangoBrawlBattleBackpackItem extends DangoBrawlItemViewBase_1.DangoBrawlIt
     tsM(a = !1)
     {
         if (void 0 !== this.JnM) this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.osM);
+        else if (this.nwM) this.GetTexture(DangoBrawlItemViewBase_1.EBaseComponents.Icon)?.SetCustomMaterialScalarParameter(DangoBrawlBattleBackpackItem.awl, DangoBrawlBattleBackpackItem.ssM);
         else if (!(0 < this.znM) || a)
         {
             var a = (ModelManager_1.ModelManager.DangoBrawlModel.GetBattleManager()?.FightingClock)?.FightingElapsed ?? 0;

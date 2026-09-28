@@ -7,6 +7,7 @@ exports.TotalTopUp37View = void 0;
 const UE = require("ue");
 AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem");
 Info_1 = require("../../../../../../../Core/Common/Info");
+Time_1 = require("../../../../../../../Core/Common/Time");
 StringUtils_1 = require("../../../../../../../Core/Utils/StringUtils");
 TimeUtil_1 = require("../../../../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
@@ -24,6 +25,7 @@ PROGRESS_SCORE_FORMAT = "<size=64>{0}/</size>{1}";
 VIDEO_NAME = "TotalTopUp37View";
 VIDEO_MATERIAL_ID = "M_VideoTextureMat_TextureClip";
 SWITCH_SEQUENCE_NAME = "Switch";
+ROTATION_SWITCH_INTERVAL = .3;
 VIDEO_VOLUME_STATE_GROUP = "ui_video_volume";
 VIDEO_VOLUME_MUTE = "mute";
 VIDEO_VOLUME_NORMAL = "normal";
@@ -37,6 +39,7 @@ class TotalTopUp37View extends ActivitySubViewBase_1.ActivitySubViewBase
         this.MQS = 0;
         this.EQS = 0;
         this.IQS = 0;
+        this.RwM = 0;
         this.TQS = 0;
         this.RQS = !1;
         this.wQS = [];
@@ -124,12 +127,12 @@ this.kQS]]
     }
     async OnBeforeHideSelfAsync()
     {
-        this.EuM(VIDEO_VOLUME_NONE, "离开页签");
+        this.EuM(VIDEO_VOLUME_MUTE, "离开页签");
         this.yQS()
     }
     OnBeforeHide()
     {
-        this.EuM(VIDEO_VOLUME_NONE, "切走活动页暂停视频与音乐");
+        this.EuM(VIDEO_VOLUME_MUTE, "切走活动页暂停视频与音乐");
         this.LQS?.PauseVideo(VIDEO_NAME);
         this.Jsi()
     }
@@ -230,8 +233,9 @@ this.kQS]]
     }
     BQS(i)
     {
-        var t = this.qQS();
-        i < 0 || i >= t.length || (this.TQS = 0; this.IQS = i; this.PlaySubViewSequence(SWITCH_SEQUENCE_NAME))
+        var t;
+        e = Time_1.Time.NowSeconds;
+        e < this.RwM || (t = this.qQS(), i < 0) || i >= t.length || (this.RwM = e + ROTATION_SWITCH_INTERVAL; this.TQS = 0; this.IQS = i; this.PlaySubViewSequence(SWITCH_SEQUENCE_NAME))
     }
     AQS(i)
     {

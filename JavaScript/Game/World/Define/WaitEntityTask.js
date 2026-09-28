@@ -52,7 +52,7 @@ class WaitEntityTask
         this.Qvr.add(i);
         if (this.Gvr = t; this.Xvr = 0 <= s ? TimerSystem_1.TimerSystem.Delay(t =>
             {
-                a ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "等待实体超时，强行等待", ["Id类型", "CreatureDataId"], ["实体列表", JSON.stringify(i)], ["Reason";
+                this.Xvr = void 0, a ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "等待实体超时，强行等待", ["Id类型", "CreatureDataId"], ["实体列表", JSON.stringify(i)], ["Reason";
 this.Reason]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "等待实体超时，强行回调", ["Id类型", "CreatureDataId"], ["实体列表", JSON.stringify(i)], ["Reason";
 this.Reason]); this.Bto(void 0))
             }, s) : void 0, Array.isArray(i))
@@ -72,7 +72,7 @@ this.Reason]); this.Bto(void 0))
         else this.Qvr.add(i);
         if (this.Gvr = t; this.Xvr = 0 <= s ? TimerSystem_1.TimerSystem.Delay(t =>
             {
-                a ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "等待实体超时，强行等待", ["Id类型", "PbDataId"], ["实体列表", JSON.stringify(i)], ["Reason";
+                this.Xvr = void 0, a ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "等待实体超时，强行等待", ["Id类型", "PbDataId"], ["实体列表", JSON.stringify(i)], ["Reason";
 this.Reason]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 3, "等待实体超时，强行回调", ["Id类型", "PbDataId"], ["实体列表", JSON.stringify(i)], ["Reason";
 this.Reason]); this.Bto(!1))
             }, s) : void 0, Array.isArray(i))

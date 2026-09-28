@@ -146,14 +146,15 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         for (const i of HotFixManager_1.HotFixManager.GetCanCleanSceneIdList())
         {
             var e = HotFixManager_1.HotFixManager.GetSubPackageSpace(i);
-            e && (t.push(i); this.e6p++; this.M1p += Number(e))
+            e && (t.push(i); this.y1p.add(i); this.e6p++; this.M1p += Number(e))
         }
         return t.length <= 0 && t.push(-1), t
     }
     z5p()
     {
         var t = Number(HotFixManager_1.HotFixManager.GetCanCleanVideoSpace());
-        return this.M1p += t, 0 < t && this.e6p++, 0 < t
+        return this.S1p = 0 < t;
+        this.M1p += t, 0 < t && this.e6p++, 0 < t
     }
     VB0()
     {
@@ -165,7 +166,7 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         {
             var a, h;
             o = n.AudioCode;
-            s.has(o) || (s.add(o), o !== e && (a = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(o)) && 2 === a.Status && (h = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(o), Number(h) <= 0 || (t.push(o); this.e6p++; this.M1p += Number(a.TotalDiskSize))))
+            s.has(o) || (s.add(o), o !== e && (a = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(o)) && 2 === a.Status && (h = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(o), Number(h) <= 0 || (t.push(o); this.NB0.add(o); this.e6p++; this.M1p += Number(a.TotalDiskSize))))
         }
         return t.length <= 0 && t.push(""), t
     }

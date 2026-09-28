@@ -123,7 +123,7 @@ this.cxl.CreateThenShowByActorAsync(this.GetItem(EComp.RecommendQuestTips).GetOw
     d3v()
     {
         var i;
-        void 0 !== this.BLS && (i = this.nQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.nQv.GetLimitCoinCost()); this.uuf?.SetProgressText(i[0] + "/" + i[1]))
+        void 0 !== this.BLS && (i = this.nQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.nQv.GetShopCoinCost()); this.uuf?.SetProgressText(i[0] + "/" + i[1]))
     }
     BNe()
     {

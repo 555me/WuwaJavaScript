@@ -5,10 +5,12 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.DangoBrawlOutBackpackItemBase = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../../../Core/Common/Info");
 ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem");
 Vector_1 = require("../../../../../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../../../../../Core/Utils/Math/Vector2D");
 ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
+InputMappingsDefine_1 = require("../../../../../../Ui/InputDistribute/InputMappingsDefine");
 DangoBrawlDefine_1 = require("../../DangoBrawlDefine");
 DangoBrawlItemViewBase_1 = require("../DangoBrawlItemViewBase");
 class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlItemViewBase
@@ -28,7 +30,7 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
         this.n4S = void 0;
         this.GFo = t =>
         {
-            void 0 !== this.MyItemData && this.CanSelect && (this.RootItem?.SetAsLastHierarchy(); this.d0y(!0); this.OnClickItem?.(this))
+            void 0 !== this.MyItemData && this.CanSelect && this.TLM(t) && (this.RootItem?.SetAsLastHierarchy(); this.d0y(!0); this.OnClickItem?.(this))
         }
     }
     get MyItemData()
@@ -109,23 +111,23 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
             var i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(t.MyConfigId);
             if (void 0 !== i)
             {
-                const h = t.MyConfigId;
+                const o = t.MyConfigId;
                 t = i.IconRaycast;
-                if ((h !== this.o4S || t !== this.n4S) && t)
+                if ((o !== this.o4S || t !== this.n4S) && t)
                 {
-                    const o = [];
-                    this.CollectIconTextures(o), 0 !== o.length && (this.s4S(!1); this.o4S = h; this.n4S = t, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUIVertsData, (t, i) =>
+                    const h = [];
+                    this.CollectIconTextures(h), 0 !== h.length && (this.s4S(!1); this.o4S = o; this.n4S = t, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUIVertsData, (t, i) =>
                     {
-                        if (void 0 !== t && t.IsValid() && void 0 !== this.MyItemData && h === this.MyItemData.MyConfigId)
+                        if (void 0 !== t && t.IsValid() && void 0 !== this.MyItemData && o === this.MyItemData.MyConfigId)
                         {
                             var e = void 0 === t.SourceAsset ? "" : UE.KismetSystemLibrary.GetPathName(t.SourceAsset);
-                            for (const s of o)
+                            for (const s of h)
                                 if (void 0 !== s && s.IsValid())
                                 {
                                     const r = s;
                                     this.SetTextureByPath(e, r, void 0; t =>
                                     {
-                                        t && void 0 !== this.MyItemData && h === this.MyItemData.MyConfigId && (r?.SetSizeFromTexture(), r?.SetUIActive(!0))
+                                        t && void 0 !== this.MyItemData && o === this.MyItemData.MyConfigId && (r?.SetSizeFromTexture(), r?.SetUIActive(!0))
                                     })
                                 }(this.DraggableComponent?.GetOwner()?.GetComponentByClass(UE.UIRaycastRangeComponent.StaticClass()))?. SetVertsData(t)
                         }
@@ -158,6 +160,10 @@ class DangoBrawlOutBackpackItemBase extends DangoBrawlItemViewBase_1.DangoBrawlI
     {
         var t = this.DraggableComponent;
         void 0 !== t && (t.OnPointerUpCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind())
+    }
+    TLM(t)
+    {
+        return Info_1.Info.IsInKeyBoard() ? 2 !== t?.mouseButtonType : !Info_1.Info.IsInTouch() || void 0 === t || t.pointerID === InputMappingsDefine_1.touchIdMappings.Touch1
     }
 }
 exports.DangoBrawlOutBackpackItemBase = DangoBrawlOutBackpackItemBase;

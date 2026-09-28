@@ -38,7 +38,7 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase
         this.I6e = 0;
         this.wXS = (e, i) =>
         {
-            this.aji === e && void 0 !== ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i) && (this.aji = i; this.OpenParam.UniqueId = i)
+            this.aji === e && void 0 !== ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i) && (this.aji = i; e = this.OpenParam) && (e.UniqueId = i)
         };
         this.lji = e =>
         {

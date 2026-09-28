@@ -6,14 +6,17 @@ Object.defineProperty(exports, "__esModule",
 exports.WheelTowerSeasonBgItem = exports.WheelTowerSeasonMedalView = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../../../../../Core/Common/CustomPromise");
+Info_1 = require("../../../../../../../Core/Common/Info");
 Log_1 = require("../../../../../../../Core/Common/Log");
 TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
+GlobalData_1 = require("../../../../../../GlobalData");
 ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
 UiAsyncTask_1 = require("../../../../../../Ui/Base/UiAsyncTask");
+UiBlurLogic_1 = require("../../../../../../Ui/Base/UiBlur/UiBlurLogic");
 UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 UiSequencePlayer_1 = require("../../../../../../Ui/Base/UiSequencePlayer");
 UiViewBase_1 = require("../../../../../../Ui/Base/UiViewBase");
@@ -232,7 +235,7 @@ this.Fwn]]
             t = this.GetButton(6);
             i = this.GetItem(15);
             r = !this.OpenParam?.HideAllSeasonBtn;
-            a = (e.RootUIComp.SetUIActive(!1), t.RootUIComp.SetUIActive(!1); this.lqe?.SetCloseBtnShowState(!1); this.lqe?.SetHomeBtnShowState(!1), i?.SetUIActive(!1), await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync());
+            a = (e.RootUIComp.SetUIActive(!1), t.RootUIComp.SetUIActive(!1); this.lqe?.SetCloseBtnShowState(!1); this.lqe?.SetHomeBtnShowState(!1), i?.SetUIActive(!1), await this.QTM());
             s = {
                 ScreenShot: !1,
                 IsHiddenBattleView: !1,
@@ -267,6 +270,19 @@ this.Fwn]]
                 e()
             })
         })
+    }
+    async QTM()
+    {
+        if (!Info_1.Info.IsPs5Platform() && !Info_1.Info.IsXSXPlatform()) return ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync();
+        UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld());
+        try
+        {
+            return await this.c2a(), await this.c2a(), await this.c2a(), await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync()
+        }
+        finally
+        {
+            UiBlurLogic_1.UiBlurLogic.ResumeTopUiRenderAfterBlur()
+        }
     }
 }
 exports.WheelTowerSeasonMedalView = WheelTowerSeasonMedalView;

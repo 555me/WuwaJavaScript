@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 const Log_1 = require("../../../../../../Core/Common/Log");
 GlobalData_1 = require("../../../../../GlobalData");
-ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 DynamicFlowController_1 = require("../../../../../NewWorld/Character/Common/Component/Flow/DynamicFlowController");
 TsAiController_1 = require("../../../../Controller/TsAiController");
 TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
@@ -34,36 +33,49 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
     {
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsFlowListName = this.FlowListName; this.TsFlowId = this.FlowId; this.TsStateId = this.StateId)
     }
-    ReceiveExecuteAI(e, o)
+    ReceiveExecuteAI(e, t)
     {
-        var t, r;
-        this.InitTsVariables(), e instanceof TsAiController_1.default ? this.TsFlowListName ? (r = e.AiController.CharActorComp) ? (t = {
-            FlowListName: this.TsFlowListName,
-            FlowId: this.TsFlowId,
-            StateId: this.TsStateId
-        }; r = r.CreatureData.GetCreatureDataId(); r = this.CreateCharacterFlowData(r, t), ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
-e.GetClass().GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的FlowListName", ["Type";
-e.GetClass().GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        if (this.InitTsVariables(), e instanceof TsAiController_1.default)
+            if (this.TsFlowListName)
+            {
+                var s = e.AiController.CharActorComp;
+                if (s)
+                {
+                    var o = {
+                        FlowListName: this.TsFlowListName,
+                        FlowId: this.TsFlowId,
+                        StateId: this.TsStateId
+                    };
+                    const r = e.GetAiComp();
+                    if (r)
+                    {
+                        s = s.CreatureData.GetCreatureDataId();
+                        const i = this.CreateCharacterFlowData(s, o);
+                        i.Callback = () => r.RemoveBehaviorTreeBubble(i), r.AddBehaviorTreeBubble(i)
+                    }
+                }
+                else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
+e.GetClass().GetName()])
+            }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的FlowListName", ["Type";
+e.GetClass().GetName()]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]);
         this.FinishExecute(!0)
     }
-    CreateCharacterFlowData(e, o)
+    CreateCharacterFlowData(e, t)
     {
-        var t = new DynamicFlowController_1.CharacterDynamicFlowData;
-        o = {
+        var s = new DynamicFlowController_1.CharacterDynamicFlowData;
+        t = {
             EntityIds: [],
-            Flow: o,
+            Flow: t,
             WaitTime: 0,
             RedDot: !1
         };
-        const r = new DynamicFlowController_1.DynamicFlowActorInfo;
-        return r.CreatureId = e;
-        t.MasterInfo = r;
-        t.BubbleData = o;
-        t.Callback = () =>
-        {
-            ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(r)
-        }, t
+        o = new DynamicFlowController_1.DynamicFlowActorInfo;
+        return o.CreatureId = e;
+        s.MasterInfo = o;
+        s.BubbleData = t, s
     }
 }
 exports.default = TsTaskPlayBubble;

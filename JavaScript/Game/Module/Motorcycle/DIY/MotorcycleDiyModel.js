@@ -107,25 +107,25 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     }
     TEg(t)
     {
-        this.mEg = t.$pf;
-        var e = t.Gpf;
-        if (e)
-            for (let t = 0; t < e.length; t++)
+        var e = this.mEg;
+        i = (this.mEg = t.$pf, t.Gpf);
+        if (i)
+            for (let t = 0; t < i.length; t++)
             {
-                var i = e[t];
-                r = t + 1;
-                this.Dtg.set(r, i)
+                var r = i[t];
+                s = t + 1;
+                this.Dtg.set(s, r)
             }
         this.fEg = t.bvg;
-        var s = t.Tvg;
-        if (s)
-            for (let t = 0; t < s.length; t++)
+        var o = t.Tvg;
+        if (o)
+            for (let t = 0; t < o.length; t++)
             {
-                var o = s[t];
-                n = t + 1;
-                this.gEg.set(n, o)
+                var n = o[t];
+                a = t + 1;
+                this.gEg.set(a, n)
             }
-        this.MEg || (this.ResetSelectedItemInfo(); this.MEg = !0)
+        this.MEg && e === this.mEg || (this.ResetSelectedItemInfo(); this.MEg = !0)
     }
     UpdateSkinSuitInfo(t)
     {

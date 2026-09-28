@@ -131,7 +131,7 @@ this.NpcEntityId]), NpcVehicleRiderController_1.NpcVehicleRiderController.Releas
     }
     OnAbort()
     {
-        this.MoveComp && (this.MoveComp.StopMoveByHandleId(this.MoveHandleId, "TsTaskNpcMoveToVehicle.OnAbort"); this.MoveComp = void 0), NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId)
+        this.MoveComp && (this.MoveComp.StopMoveByHandleId(this.MoveHandleId, "TsTaskNpcMoveToVehicle.OnAbort"); this.MoveComp = void 0), void 0 !== NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(this.NpcEntityId) && NpcVehicleRiderController_1.NpcVehicleRiderController.ReleaseVehicle(this.NpcEntityId)
     }
 }
 exports.default = TsTaskNpcMoveToVehicle;

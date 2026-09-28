@@ -11,6 +11,7 @@ Log_1 = require("../../Core/Common/Log");
 MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 Platform_1 = require("../../Launcher/Platform/Platform");
+RemoteConfig_1 = require("../../Launcher/RemoteConfig");
 EventDefine_1 = require("../Common/Event/EventDefine");
 EventSystem_1 = require("../Common/Event/EventSystem");
 GlobalData_1 = require("../GlobalData");
@@ -97,7 +98,9 @@ this.DeviceType]));
         this.CPUBrand = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUBrand();
         this.IsSupportedAFME = UE.KismetRenderingLibrary.IsSupportedAFME();
         this.LowMemoryDeviceMark = UE.KismetSystemLibrary.GetConsoleVariableIntValue("memory.LowMemoryDeviceMark"), UE.KuroFFXFSR3BlueprintLibrary.IsSupported() && (UE.KuroFFXFSR3BlueprintLibrary.DumpAMDGPUInfos(), UE.KuroFFXFSR3BlueprintLibrary.SupportFI()) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, GameSettingsDeviceRender.TempDisableFFXFIWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFinishLoadingState, GameSettingsDeviceRender.RecoverFFXFITempStateWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, GameSettingsDeviceRender.TempDisableFFXFIWhenSeqC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, GameSettingsDeviceRender.RecoverFFXFITempStateFromSeqC)), Info_1.Info.IsMobilePlatform() && !this.IsVulkanRHI() && this.Qud.includes("Xiaomi") && (this.Kud = !0), Platform_1.Platform.IsMobilePlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading 2"), Platform_1.Platform.IsIOSPlatform() ? (this.DeviceType = 32; this.DeviceScore < 150 ? this.DeviceType = 31 : 250 < this.DeviceScore && this.DeviceScore < 360 ? this.DeviceType = 33 : 360 <= this.DeviceScore ? this.DeviceType = 34 : 650 <= this.DeviceScore && (this.DeviceType = 35), UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.DeviceType = 31)) : Platform_1.Platform.IsAndroidPlatform() || 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World) ? ("Android_Lowest" === this.UNa ? this.DeviceType = 21 : "Android_Low" === this.UNa ? this.DeviceType = 22 : "Android_Mid" === this.UNa ? this.DeviceType = 23 : "Android_High" === this.UNa ? this.DeviceType = 24 : "Android_VeryHigh" === this.UNa ? this.DeviceType = 25 : this.DeviceType = 22; this.IsHuaweiAndroid() || this.IsMaliNewSocOrXclipseOrPowerVR() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HZBOcclusion 2")) : Platform_1.Platform.IsPs5Platform() ? this.DeviceType = 41 : Platform_1.Platform.IsMacPlatform() ? "Mac_Low" === this.UNa ? this.DeviceType = 11 : "Mac_Mid" === this.UNa || "Mac_High" === this.UNa ? this.DeviceType = 12 : "Mac_VeryHigh" === this.UNa ? (this.DeviceType = 13; this.DeviceScore = 550) : this.DeviceType = 13 : Platform_1.Platform.IsCloudGame() ? this.DeviceType = 51 : "Windows_Lowest" === this.UNa ? this.DeviceType = 11 : "Windows_Low" === this.UNa ? this.DeviceType = 12 : "Windows_Mid" === this.UNa ? this.DeviceType = 13 : "Windows_High" === this.UNa ? this.DeviceType = 14 : "Windows_VeryHigh" === this.UNa ? this.DeviceType = 15 : "Windows_Highest" === this.UNa ? this.DeviceType = 16 : "Windows" === this.UNa ? this.DeviceType = 14 : this.DeviceType = 13;
-        this.iml(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "初始化当前设备基本信息", ["VendorName";
+        this.iml();
+        var e = RemoteConfig_1.RemoteInfo.ActiveTier;
+        PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(839, e.toString()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "初始化当前设备基本信息", ["VendorName";
 this.DNa], ["CPUBrand";
 this.CPUBrand], ["DeviceName";
 this.RNa], ["BaseProfileName";
@@ -112,7 +115,7 @@ this.xNa], ["WindowsVersion";
 this.WindowsVersion], ["IsSSDDevice";
 this.IsSSDDevice], ["HardwareLevel";
 this.PNa], ["DeviceType";
-this.DeviceType], ["QualityRange";
+this.DeviceType], ["ResourceQualityTier", e], ["QualityRange";
 this.rml], ["platform", Platform_1.Platform.Type], ["MobileDeviceModel";
 this.HU1], ["LowMemoryDeviceMark";
 this.LowMemoryDeviceMark])
@@ -298,31 +301,30 @@ this.LowMemoryDeviceMark])
     {
         return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
-    static xcM()
+    static bLM()
     {
         var e;
-        return this.RNa && (e = /Maleoon\s*(\d+)/i.exec(this.RNa)) ? parseInt(e[1], 10) : 0
+        return this.RNa && (e = /Maleoon\s*(\d+[A-Z]?)(?![A-Z0-9])/i.exec(this.RNa)) ? e[1].toUpperCase() : ""
     }
     static uMM()
     {
         var e = UE.KuroStaticLibrary.GetOSVersion();
         return (e = e && /(\d+)\.\d+\.\d+/.exec(e)) ? parseInt(e[1], 10) : 0
     }
-    static cTM()
-    {
-        return !!this.RNa && /Maleoon\s*935F/i.test(this.RNa)
-    }
     static IsMaleoonSuperResolutionSupported()
     {
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.cTM() && 935 <= this.xcM() && 7 <= this.uMM()
+        var e;
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.bLM()) || "935A" === e || "955" === e || "955A" === e) && 7 <= this.uMM()
     }
     static IsMaleoonRayTracingNormalSupported()
     {
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.cTM() && 935 === this.xcM()
+        var e;
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.bLM()) || "935A" === e)
     }
     static IsMaleoonRayTracingSuperSupported()
     {
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && 955 <= this.xcM()
+        var e;
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("955" === (e = this.bLM()) || "955A" === e)
     }
     static IsNvidiaGPU()
     {

@@ -19,6 +19,7 @@ CommonQteDragContext_1 = require("../CommonQte/CommonQteDragContext");
 CommonQteItemBase_1 = require("./CommonQteItemBase");
 GAMEPAD_ENHANCE_RATE = 1.43;
 DRAG_SEQUENCE = "Drag";
+RESET_SEQUENCE = "Reset";
 class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
 {
     constructor()
@@ -29,6 +30,7 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
         this.GRS = void 0;
         this.ORS = void 0;
         this.OZu = void 0;
+        this.hLM = void 0;
         this.glm = Vector_1.Vector.Create();
         this.qRS = 0;
         this.PSm = 0;
@@ -45,6 +47,8 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
         };
         this.lqt = (t, i) =>
         {
+            this.hLM?.SetGameRichText(!1);
+            this.hLM?.SetGameRichText(!0);
             this.OZu = void 0;
             this.glm.Reset();
             this.Wad = !1;
@@ -75,12 +79,12 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
     OnRegisterComponent()
     {
         super.OnRegisterComponent();
-        this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIItem]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([2, UE.UIItem])
+        this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIItem], [2, UE.UIText]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([3, UE.UIItem])
     }
     async OnBeforeStartAsync()
     {
         var t;
-        !this.IsMobile && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(2)) && await this.Qtt.CreateByActorAsync(t.GetOwner())
+        !this.IsMobile && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(3)) && await this.Qtt.CreateByActorAsync(t.GetOwner())
     }
     OnStart()
     {
@@ -88,6 +92,7 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
         this.SetUiActive(!1);
         this.GRS = this.GetDraggable(0);
         this.ORS = this.GetItem(1);
+        this.hLM = this.GetText(2);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(this.$xt);
         this.GRS.OnPointerBeginDragCallBack.Bind(this.w8i);
@@ -150,7 +155,7 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
     }
     Kad(t)
     {
-        t !== this.bzt && ((this.bzt = t) ? (this.SPe?.PlayLevelSequenceByName(DRAG_SEQUENCE); this.CommonQteContext?.Response()) : (this.SPe?.StopSequenceByKey(DRAG_SEQUENCE); this.SPe?.PlayLevelSequenceByName("Loop"); this.CommonQteContext?.ResponseEnd()))
+        t !== this.bzt && ((this.bzt = t) ? (this.SPe?.PlayLevelSequenceByName(DRAG_SEQUENCE); this.CommonQteContext?.Response()) : (this.SPe?.StopSequenceByKey(DRAG_SEQUENCE); this.SPe?.PlayLevelSequenceByName(RESET_SEQUENCE); this.CommonQteContext?.ResponseEnd()))
     }
     OnTickQteItem(i)
     {

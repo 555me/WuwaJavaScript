@@ -8,18 +8,24 @@ const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 class ElementalFieldBlockReactionForFire
 {
+    constructor()
+    {
+        this.pRM = new Set
+    }
     USy(e, r)
     {
-        var o;
-        return !!r.Valid && (o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o) === r.Entity)
+        var t;
+        return !!r.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t) === r.Entity)
     }
     ExecuteEnter(e, r)
     {
-        this.USy(e, r) && ModelManager_1.ModelManager.ElementalCasketModel?.RequestFireFieldBlock()
+        var t = ModelManager_1.ModelManager.ElementalCasketModel;
+        t && !this.pRM.has(r.Id) && this.USy(e, r) && (t.RequestFireFieldBlock(); this.pRM.add(r.Id))
     }
     ExecuteLeave(e, r)
     {
-        this.USy(e, r) && ModelManager_1.ModelManager.ElementalCasketModel?.ReleaseFireFieldBlock()
+        var t = ModelManager_1.ModelManager.ElementalCasketModel;
+        t && this.pRM.has(r.Id) && (t.ReleaseFireFieldBlock(); this.pRM.delete(r.Id))
     }
 }
 exports.ElementalFieldBlockReactionForFire = ElementalFieldBlockReactionForFire;

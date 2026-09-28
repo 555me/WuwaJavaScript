@@ -27,10 +27,14 @@ class TaskTrackedMarkItem
             i = (i && (this.MarkRange = i / ONE_HUNDRED); this.Tree.GetRangeMarkShowDis(this.NodeId));
             i && (this.RangeMarkShowDis = i / ONE_HUNDRED)
         }
-        else this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest;
-        this.TreeConfigId = t.TreeId;
-        i = this.MarkRange;
-        this.NRi = 0 < i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.ECt; this.TreeIncId; this.MarkPointInfo.NodeId; this.MarkPointInfo.MarkId, !1)
+        else
+        {
+            this.TreeConfigId = t.TreeId;
+            i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId);
+            this.BtType = 15 === i?.Type ? Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall : Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest
+        }
+        t = this.MarkRange;
+        this.NRi = 0 < t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.ECt; this.TreeIncId; this.MarkPointInfo.NodeId; this.MarkPointInfo.MarkId, !1)
     }
     Update()
     {
@@ -43,12 +47,12 @@ class TaskTrackedMarkItem
         {
             var h;
             r = this.RangeMarkShowDis;
-            n = r + 2;
+            o = r + 2;
             let t = 0;
             i = !1;
             e = !0;
             i = 0 !== this.RangeMarkShowDisUp || 0 !== this.RangeMarkShowDisDown ? (h = (s.Z - this.WorldPosition.Z) * MapDefine_1.FLOAT_0_01; t = Vector_1.Vector.Dist2D(s; this.WorldPosition) * MapDefine_1.FLOAT_0_01; e = h < this.RangeMarkShowDisUp && h > this.RangeMarkShowDisDown, t > r && h > this.RangeMarkShowDisUp && h < this.RangeMarkShowDisDown) : (t = Vector_1.Vector.Dist(s; this.WorldPosition) * MapDefine_1.FLOAT_0_01) > r;
-            this.ige ? (this.vNa(!i); this.ige = !1) : this.vNa(t < n && e)
+            this.ige ? (this.vNa(!i); this.ige = !1) : this.vNa(t < o && e)
         }
     }
     get WorldPosition()

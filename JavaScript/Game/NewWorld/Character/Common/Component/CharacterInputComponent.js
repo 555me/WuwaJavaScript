@@ -377,6 +377,8 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         this.QMe = new Map;
         this.XMe = void 0;
         this.W6r = Vector_1.Vector.Create();
+        this.ywM = Vector_1.Vector.Create();
+        this.SwM = void 0;
         this.icM = 0;
         this.K6r = Vector_1.Vector.Create();
         this.Q6r = Vector_1.Vector.Create();
@@ -436,6 +438,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         this.a8r = [];
         this.h8r = Quat_1.Quat.Create();
         this.D_y = Vector_1.Vector.Create();
+        this.cv0 = Vector_1.Vector.Create();
         this.l8r = void 0;
         this._8r = void 0;
         this.u8r = void 0;
@@ -670,9 +673,17 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     GetWorldMoveDirectionCache()
     {
-        var t, i;
-        return this.Hte.IsAutonomousProxy && (this.k_y() ? (this.D_y.DeepCopy(this.K6r); this.x_y && (this.D_y.X = -this.D_y.X); this.B_y && (this.D_y.Y = -this.D_y.Y); this.cie.DeepCopy(this.Hte.ActorRotationProxy), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.Hte; this.cie; this.h8r); this.h8r.RotateVector(this.D_y; this.Q6r)) : (ControllerHolder_1.ControllerHolder.CameraController.GetCameraRotation(this.cie), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.Hte; this.cie; this.h8r); this.rJo?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection && (i = (t = ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent)?.TargetEntity) && this.GetNewQuatInLockMode(i, t.TargetSocketName; this.h8r); this.h8r.RotateVector(this.K6r; this.Q6r)));
+        return this.Hte.IsAutonomousProxy && this.MwM(this.K6r; this.Q6r);
         this.Q6r
+    }
+    TryGetManualWorldMoveDirection(t)
+    {
+        return !(!this.Hte?.IsAutonomousProxy || this.t6c || this.Y6r || this.Ukl || this.Gce?.MoveController.IsMoving() || this.W6r.IsNearlyZero() && (this.olc?.GetAutoMovingState() || this.Lie?.HasTag(1336868783)) || (this.cv0.DeepCopy(this.W6r); this.cv0.Normalize() && !1 !== this.Gce?.CanResponseInput() ? this.MwM(this.cv0, t) : t.Reset(), 0))
+    }
+    MwM(t, i)
+    {
+        var e, s;
+        this.k_y() ? (this.D_y.DeepCopy(t); this.x_y && (this.D_y.X = -this.D_y.X); this.B_y && (this.D_y.Y = -this.D_y.Y); this.cie.DeepCopy(this.Hte.ActorRotationProxy), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.Hte; this.cie; this.h8r); this.h8r.RotateVector(this.D_y, i)) : (ControllerHolder_1.ControllerHolder.CameraController.GetCameraRotation(this.cie), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.Hte; this.cie; this.h8r); this.rJo?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection && (s = (e = ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent)?.TargetEntity) && this.GetNewQuatInLockMode(s, e.TargetSocketName; this.h8r); this.h8r.RotateVector(t, i))
     }
     GetMoveVector(t)
     {
@@ -765,7 +776,9 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         this.j6r.length = 0;
         this.QMe.clear();
         this.V8r();
-        this.b7g(), !0
+        this.b7g();
+        this.SwM = void 0;
+        this.ywM.Reset(), !0
     }
     OnTick(t)
     {
@@ -833,18 +846,50 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     {
         return this.Gce?.CharacterMovement?.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_LEISURE && (this.Entity.GetComponent(37)?.LockRotator ?? !1)
     }
+    SetInputAngleRanges(t)
+    {
+        this.SwM = t && 0 < t.length ? t : void 0
+    }
+    ApplyInputAngleRanges(t, i)
+    {
+        i.DeepCopy(t);
+        this.Hte && this.SwM && !i.IsNearlyZero() && this.l8y(t, i)
+    }
+    static _8y(t, i, e)
+    {
+        return i <= e ? i <= t && t <= e : i <= t || t <= e
+    }
+    static u8y(t, i)
+    {
+        t = Math.abs(t - i);
+        return Math.min(t, 360 - t)
+    }
+    l8y(t, i)
+    {
+        var e;
+        s = this.Hte.ActorForwardProxy;
+        h = this.Hte.ActorUpProxy;
+        n = (MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(s, t, h) % 360 + 360) % 360;
+        for (const r of this.SwM)
+            if (CharacterInputComponent_1._8y(n, r.PassRange[0], r.PassRange[1])) return CharacterInputComponent_1._8y(n, r.ClampRange[0], r.ClampRange[1]) ? void 0 : (e = CharacterInputComponent_1.u8y(n, r.ClampRange[0]) <= CharacterInputComponent_1.u8y(n, r.ClampRange[1]) ? r.ClampRange[0] : r.ClampRange[1], void s.RotateAngleAxis(e <= 180 ? e : e - 360, h, i))
+    }
+    EwM(t, i)
+    {
+        this.t6c ? this.ywM.DeepCopy(t) : this.ApplyInputAngleRanges(t; this.ywM);
+        this.Hte.SetInputDirect(this.ywM, i)
+    }
     i8r(t)
     {
         let i = Vector_1.Vector.ZeroVectorProxy;
         if (this.Lie?.Valid && this.mBe.Valid)
             if (this.Lie.HasTag(1996624497))(i = this.GetWorldMoveDirectionCache()).IsNearlyZero() && (this.Lie.HasTag(1336868783) || this.nlc.GetAutoMovingState()) && (i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy);
-        this.Hte.SetInputDirect(i, !0);
+        this.EwM(i, !0);
         this.K8r() ? this.Hte.SetInputFacing(this.Hte.ActorForwardProxy) : this.Q8r();
         else
         {
             var e;
             this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.t6c = !0; i = this.GetMoveDirectionCache(); this._Cc(i, t); this.nlc.GetAutoMovingState() && (i = Vector_1.Vector.ForwardVectorProxy)) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar ? (this.t6c = !0; this.cz.DeepCopy(this.GetMoveVectorCache()); 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.FlyControlMode) && (this.cz.X = -this.cz.X), 1 < (e = i.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)); i = this.cz; this.InterruptAutoMoving("翱翔状态")) : (i = this.GetWorldMoveDirectionCache(); this._Cc(i, t); e = this.nlc.GetAutoMovingState(), i.IsNearlyZero() && (this.Lie.HasTag(1336868783) || e) && ((i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy), e) && (this.zC1(this.fz); this.fz.IsNearlyZero() || (this.fz.Normalize(), i.DeepCopy(this.fz))), i.IsNearlyZero() || (FormationDataController_1.FormationDataController.GlobalIsInFight || !e && !ModelManager_1.ModelManager.BattleUiModel?.FormationData?.AutoSprintSettingEnable) && !this.CheckAutoSprintTag() ? this.jT1 = 0 : this.JC1(e, t));
-            if (this.Lzg.Reset(); this.Hte.SetInputDirect(i, !this.t6c); this.Hte.UseControllerRotation) this.Hte.SetInputFacing(this.Hte.Actor.Controller.GetActorForwardVector(), !0);
+            if (this.Lzg.Reset(); this.EwM(i, !this.t6c); this.Hte.UseControllerRotation) this.Hte.SetInputFacing(this.Hte.Actor.Controller.GetActorForwardVector(), !0);
             else switch (this.mBe.PositionState)
             {
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
@@ -861,7 +906,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
             }
         }
         else i = this.GetWorldMoveDirectionCache();
-        this.Hte.SetInputDirect(i, !0);
+        this.EwM(i, !0);
         this.Q8r()
     }
     CheckAutoSprintTag()
@@ -1515,12 +1560,12 @@ this.Lie?.Entity.Id], ["context", t]), !1))
         {
             var t = this.Lie.HasTag(1336868783);
             s = this.Lie.HasTag(1996624497);
-            if ((e = this.GetWorldMoveDirectionCache()).IsNearlyZero() && t && (e = this.Hte.InputDirectProxy).IsNearlyZero() && (e = this.Hte.ActorForwardProxy), s) this.Hte.SetInputDirect(e, !0);
+            if ((e = this.GetWorldMoveDirectionCache()).IsNearlyZero() && t && (e = this.Hte.InputDirectProxy).IsNearlyZero() && (e = this.Hte.ActorForwardProxy), s) this.EwM(e, !0);
             this.K8r() ? this.Hte.SetInputFacing(this.Hte.ActorForwardProxy) : this.qMC(i);
             else
             {
                 let t = !1;
-                switch (this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && (e.IsNearlyZero() ? (this.bzg = STAND_INPUT_DELAY; this.Lzg.Reset(); t = !0) : 0 < this.bzg && (this.bzg -= i; this.Lzg.DeepCopy(e); t = !0)), t || (this.Lzg.Reset(); this.Hte.SetInputDirect(e, !this.t6c)); this.mBe.PositionState)
+                switch (this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && (e.IsNearlyZero() ? (this.bzg = STAND_INPUT_DELAY; this.Lzg.Reset(); t = !0) : 0 < this.bzg && (this.bzg -= i; this.Lzg.DeepCopy(e); t = !0)), t || (this.Lzg.Reset(); this.EwM(e, !this.t6c)); this.mBe.PositionState)
                 {
                     case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
                         this.OMC(i);
@@ -1535,7 +1580,7 @@ this.Lie?.Entity.Id], ["context", t]), !1))
             }
         }
         else e = this.GetWorldMoveDirectionCache();
-        this.Hte.SetInputDirect(e, !0);
+        this.EwM(e, !0);
         this.qMC(i)
     }
     OMC(t)

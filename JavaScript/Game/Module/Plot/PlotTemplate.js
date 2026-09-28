@@ -37,6 +37,7 @@ ModelManager_1 = require("../../Manager/ModelManager");
 CharacterNameDefines_1 = require("../../NewWorld/Character/Common/CharacterNameDefines");
 GameplayCueController_1 = require("../../NewWorld/Character/Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController");
 NpcPerformController_1 = require("../../NewWorld/Character/Npc/Controller/NpcPerformController");
+NpcTurnToLookAtUtils_1 = require("../../NewWorld/Character/Npc/Logics/NpcTurnToLookAtUtils");
 GravityUtils_1 = require("../../Utils/GravityUtils");
 WaitEntityTask_1 = require("../../World/Define/WaitEntityTask");
 HoldingHandsController_1 = require("../HoldHands/HoldingHandsController");
@@ -44,7 +45,6 @@ TeleportController_1 = require("../Teleport/TeleportController");
 MovingShotManager_1 = require("./MovingShotManager");
 PlotAudioModel_1 = require("./PlotAudioModel");
 SequenceDefine_1 = require("./Sequence/SequenceDefine");
-NpcTurnToLookAtUtils_1 = require("../../NewWorld/Character/Npc/Logics/NpcTurnToLookAtUtils");
 PLAYER_UNUSED_INDEX = -1;
 PLAYER_USED_ID = -1;
 ACTOR_EMPTY_INDEX = -1;
@@ -1532,7 +1532,7 @@ s.GetName()])
     Nip(t; e = !1)
     {
         var i, o, s;
-        t.PositionLocked ? ControllerHolder_1.ControllerHolder.FlowController.LogError("演员位置锁定，无法设置固定位置状态", ["演员", t.PbDataId]) : e !== t.NoFixLocation && (t.NoFixLocation = e, t.Valid) && (i = EntitySystem_1.EntitySystem.Get(t.EntityId)) && (s = "剧情设置固定位置状态"; o = "剧情解除固定位置状态", e ? ((e = i.GetComponent(3)) && (i.GetComponent(250)?.IsOnVehicle || e.Actor.KuroSetMovementMode(
+        e !== t.NoFixLocation && (t.PositionLocked ? ControllerHolder_1.ControllerHolder.FlowController.LogError("演员位置锁定，无法设置固定位置状态", ["演员", t.PbDataId]) : (t.NoFixLocation = e, t.Valid && (i = EntitySystem_1.EntitySystem.Get(t.EntityId)) && (s = "剧情设置固定位置状态"; o = "剧情解除固定位置状态", e ? ((e = i.GetComponent(3)) && (i.GetComponent(250)?.IsOnVehicle || e.Actor.KuroSetMovementMode(
         {
             Mode: 0,
             Context: s
@@ -1540,7 +1540,7 @@ s.GetName()])
         {
             Mode: 1,
             Context: "[PlotTemplate.ControlActor]"
-        }); e.NeedFixBornLocation = !0), (s = i.GetComponent(199)) && void 0 !== t.FixLocationMoveCompHandle && (s.Enable(t.FixLocationMoveCompHandle, o); t.FixLocationMoveCompHandle = void 0), (e = i.GetComponent(130)) && void 0 !== t.FixLocationUeMoveCompHandle && (e.Enable(t.FixLocationUeMoveCompHandle, o); t.FixLocationUeMoveCompHandle = void 0), t.IsPlayer() ? (s = i.GetComponent(225)) && s.RemoveTag(241043321) : (e = i.GetComponent(195)) && (e.DisableHumanIk = !1)))
+        }); e.NeedFixBornLocation = !0), (s = i.GetComponent(199)) && void 0 !== t.FixLocationMoveCompHandle && (s.Enable(t.FixLocationMoveCompHandle, o); t.FixLocationMoveCompHandle = void 0), (e = i.GetComponent(130)) && void 0 !== t.FixLocationUeMoveCompHandle && (e.Enable(t.FixLocationUeMoveCompHandle, o); t.FixLocationUeMoveCompHandle = void 0), t.IsPlayer() ? (s = i.GetComponent(225)) && s.RemoveTag(241043321) : (e = i.GetComponent(195)) && (e.DisableHumanIk = !1)))))
     }
 }(exports.PlotTemplate = PlotTemplate).HJi = new UE.FName("Bip001_Pupil_Bone01_L");
 PlotTemplate.jJi = new UE.FName("Bip001Head");

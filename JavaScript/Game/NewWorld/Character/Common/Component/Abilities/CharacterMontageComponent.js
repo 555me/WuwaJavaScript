@@ -1,13 +1,14 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, t, o, r)
+var CharacterMontageComponent_1;
+__decorate = this && this.__decorate || function (e, t, o, r)
 {
     var n;
-    s = arguments.length;
-    i = s < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
+    a = arguments.length;
+    i = a < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, o, r);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (i = (s < 3 ? n(i) : 3 < s ? n(t, o, i) : n(t, o)) || i);
-    return 3 < s && i && Object.defineProperty(t, o, i), i
+        for (var s = e.length - 1; 0 <= s; s--)(n = e[s]) && (i = (a < 3 ? n(i) : 3 < a ? n(t, o, i) : n(t, o)) || i);
+    return 3 < a && i && Object.defineProperty(t, o, i), i
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -18,7 +19,7 @@ const UE = require("ue");
 Log_1 = require("../../../../../../Core/Common/Log");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
 BaseMontageComponent_1 = require("./BaseMontageComponent");
-let CharacterMontageComponent = class CharacterMontageComponent extends BaseMontageComponent_1.BaseMontageComponent
+let CharacterMontageComponent = CharacterMontageComponent_1 = class CharacterMontageComponent extends BaseMontageComponent_1.BaseMontageComponent
 {
     constructor()
     {
@@ -44,7 +45,12 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
             if (r)
             {
                 var n = r.GetMontagePathMorphType(o);
-                if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE.KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "添加的多形态蒙太奇不存在", ["Name", e]))
+                if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE.KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "添加的多形态蒙太奇不存在", ["Name", e]));
+                if (CharacterMontageComponent_1.aLM(o))
+                {
+                    n = this.MontagePathMapByName.get(e);
+                    if (void 0 !== n && !CharacterMontageComponent_1.aLM(n)) return
+                }
             }
         }
         super.AddMontage(e, t, o)
@@ -79,7 +85,11 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
     {
         this.$Rc = e
     }
+    static aLM(e)
+    {
+        return e.includes("/BaseAnim/")
+    }
 };
-CharacterMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(27)], CharacterMontageComponent);
+CharacterMontageComponent = CharacterMontageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(27)], CharacterMontageComponent);
 exports.CharacterMontageComponent = CharacterMontageComponent;
 //# sourceMappingURL=CharacterMontageComponent.js.map

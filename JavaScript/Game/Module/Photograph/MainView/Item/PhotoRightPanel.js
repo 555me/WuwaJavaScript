@@ -13,6 +13,7 @@ EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 GameUtils_1 = require("../../../../GameUtils");
 Global_1 = require("../../../../Global");
+GlobalData_1 = require("../../../../GlobalData");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
@@ -23,6 +24,7 @@ LogReportController_1 = require("../../../LogReport/LogReportController");
 LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
 ScreenShotManager_1 = require("../../../ScreenShot/ScreenShotManager");
 TimeOfDayModel_1 = require("../../../TimeOfDay/TimeOfDayModel");
+PhotoModeCollisionHelper_1 = require("../../PhotoModeCollisionHelper");
 PhotoSelfieTeamHelper_1 = require("../../PhotoSelfieTeamHelper");
 FOV_AXIS_VALUE = .1;
 FOV_SYNC_TOLERANCE = .01;
@@ -33,6 +35,8 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.yil = void 0;
         this.KZS = !1;
+        this.BwM = new Map([["r.PSO.IgnoreCreationHints", 1], ["r.PSO.CompilationMode", 1]]);
+        this.xwM = new Map;
         this.QZS = t =>
         {
             var t = this.XZS(t);
@@ -74,7 +78,7 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
         };
         this.seM = t =>
         {
-            this.neM(t, 1)
+            1 !== t || ModelManager_1.ModelManager.FunctionModel.IsOpen(10160) ? this.neM(t, 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConditionGroup_13000273_Description"); this.T_y(this.yil.CurrentMode))
         };
         this.aeM = t =>
         {
@@ -175,20 +179,27 @@ this.reM]]
             if (e)
             {
                 var i = this.yil.CurrentMode;
-                this.yil.SetSwitchingMode(!0);
-                this._MM(!1);
-                try
+                r = PhotoModeCollisionHelper_1.PhotoModeCollisionHelper.IsModeCollisionBlocked(t);
+                if (r.Blocked) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(r.Tips ?? "");
+                this.T_y(i);
+                else
                 {
-                    this.T_y(t);
-                    var r;
-                    s = this.yil.PlaySwitchModeAnimAsync(t);
-                    o = await (1 === t ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
-                    await s, o ? (r = this.ceM(e, i, t), await e.SwitchMode(t, r); 1 === i && 1 !== t && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.T_y(i), await this.yil.WaitSwitchModeAnimEndAsync(t)
-                }
-                finally
-                {
-                    this.yil.SetSwitchingMode(!1);
-                    this._MM(!0)
+                    this.yil.SetSwitchingMode(!0);
+                    this._MM(!1);
+                    try
+                    {
+                        this.T_y(t);
+                        var o;
+                        s = this.yil.PlaySwitchModeAnimAsync(t);
+                        a = await (1 === t ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
+                        await s;
+                        this.M_y() && (a ? (o = this.ceM(e, i, t), await e.SwitchMode(t, o); 1 === i && 1 !== t && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.T_y(i), await this.yil.WaitSwitchModeAnimEndAsync(t))
+                    }
+                    finally
+                    {
+                        this.yil.SetSwitchingMode(!1);
+                        this._MM(!0)
+                    }
                 }
             }
         }
@@ -232,7 +243,7 @@ this.reM]]
     async ieM()
     {
         let t = void 0;
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
+        this.kwM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
         try
         {
             await GameUtils_1.GameUtils.WaitFrame();
@@ -244,7 +255,7 @@ this.reM]]
         }
         finally
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
+            this.GwM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
             this.KZS = !1
         }
         Net_1.Net.Send(26905, Protocol_1.Aki.Protocol._Zn.create());
@@ -265,11 +276,29 @@ this.reM]]
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnScreenShotDone)
         })
     }
+    kwM()
+    {
+        if (GlobalData_1.GlobalData.World && !(0 < this.xwM.size))
+            for (var [t, e] of this.BwM)
+            {
+                var i = UE.KismetSystemLibrary.GetConsoleVariableIntValue(t);
+                this.xwM.set(t, i), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 72, "[拍照]截图前修改PSO CVar", ["cvar", t], ["origin", i], ["target", e])
+            }
+    }
+    GwM()
+    {
+        if (!(this.xwM.size <= 0))
+        {
+            if (GlobalData_1.GlobalData.World)
+                for (var [t, e] of this.xwM) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 72, "[拍照]截图后恢复PSO CVar", ["cvar", t], ["origin", e]);
+            this.xwM.clear()
+        }
+    }
     q1M()
     {
         var t, e, i;
         r = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(0);
-        r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (e = ModelManager_1.ModelManager.AreaModel?.AreaInfo, (i = new LogReportDefine_1.PhotographTakePhotoLogData).i_area_id = e?.AreaId ?? 0; i.i_father_area_id = e?.Father ?? 0; i.f_pos_x = t.X; i.f_pos_y = t.Y; i.f_pos_z = t.Z; i.i_role_id = r.GetRoleId(); i.i_mode = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.yil.CurrentMode); i.i_rotate = this.F1M(7); i.i_zoom = this.F1M(3); i.f_radius = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(5) ?? 0; i.i_line = this.F1M(10); i.i_hide = 0 < this.F1M(0) ? 0 : 1; i.i_face = this.F1M(2); i.i_camera = this.yil.CurrentTemplateId; i.i_action = this.N1M(); i.i_expression = this.yil.CurrentExpressionId; i.i_filter = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; i.i_filter_intensity = this.V1M(i.i_filter); i.i_light = this.yil.CurrentLightId; i.i_light_direction = this.yil.CurrentLightDirection; i.s_time = this.H1M(); i.i_weather = this.yil.CurrentWeatherId; i.i_wind = this.yil.CurrentWindId; i.i_wind_intensity = this.yil.CurrentWindStrength; i.i_vibe = this.yil.CurrentAtmosphereId; i.i_frame = this.yil.CurrentFrameId; i.i_watermark = this.yil.CurrentStickerId, LogReportController_1.LogReportController.LogReport(i))
+        r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (e = ModelManager_1.ModelManager.AreaModel?.AreaInfo, (i = new LogReportDefine_1.PhotographTakePhotoLogData).i_area_id = e?.AreaId ?? 0; i.i_father_area_id = e?.Father ?? 0; i.f_pos_x = t.X; i.f_pos_y = t.Y; i.f_pos_z = t.Z; i.i_role_id = r.GetRoleId(); i.i_mode = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.yil.CurrentMode); i.i_rotate = this.F1M(7); i.i_zoom = this.F1M(3); i.f_radius = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(5) ?? 0; i.f_focus_distance = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(4) ?? 0; i.i_line = this.F1M(10); i.i_hide = 0 < this.F1M(0) ? 0 : 1; i.i_face = this.F1M(2); i.i_camera = this.yil.CurrentTemplateId; i.i_action = this.N1M(); i.i_expression = this.yil.CurrentExpressionId; i.i_filter = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; i.i_filter_intensity = this.V1M(i.i_filter); i.i_light = this.yil.CurrentLightId; i.i_light_direction = this.yil.CurrentLightDirection; i.s_time = this.H1M(); i.i_weather = this.yil.CurrentWeatherId; i.i_wind = this.yil.CurrentWindId; i.i_wind_intensity = this.yil.CurrentWindStrength; i.i_vibe = this.yil.CurrentAtmosphereId; i.i_frame = this.yil.CurrentFrameId; i.i_watermark = this.yil.CurrentStickerId, LogReportController_1.LogReportController.LogReport(i))
     }
     N1M()
     {

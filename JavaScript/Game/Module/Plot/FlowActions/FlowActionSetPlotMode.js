@@ -19,6 +19,7 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
 LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController");
+FlowLaunchResCheckHardCodingList_1 = require("../Flow/FlowLaunchResCheckHardCodingList");
 FlowNetworks_1 = require("../Flow/FlowNetworks");
 PlotSequenceInertiaKeeper_1 = require("../PlotSequenceInertiaKeeper");
 FlowActionBase_1 = require("./FlowActionBase");
@@ -59,7 +60,7 @@ this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z
         this.Context.IsWaitRenderData = !e.NoUiEnterAnimation && !this.Context.SeamlessPlot;
         ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = this.Context.SeamlessPlot, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]);
         this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName";
-this.Context.UiParam.ViewName]); this.Context.IsBackground = !0; this.FinishExecute(!0)) : (!this.Context?.SeamlessPlot || "LevelA" !== e.Mode && "LevelB" !== e.Mode || PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionSetPlotMode.OnExecute"); this.Nnp = this.Context?.NeedPreloadUiSequenceData, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode); e = [this.A31();
+this.Context.UiParam.ViewName]); this.Context.IsBackground = !0; this.FinishExecute(!0)) : (!this.Context?.SeamlessPlot || FlowLaunchResCheckHardCodingList_1.FlowLaunchResCheckHardCodingList.TempDisableSequenceInertiaKeeper.has(this.Context.FormatId) || "LevelA" !== e.Mode && "LevelB" !== e.Mode || PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionSetPlotMode.OnExecute"); this.Nnp = this.Context?.NeedPreloadUiSequenceData, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode); e = [this.A31();
 this.b9s();
 this.tJ();
 this.JDp(e)], Promise.all(e).finally(() =>

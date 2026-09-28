@@ -181,9 +181,9 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     {
         this.cYt(2).TriggerCountDownSkip(t)
     }
-    static CheckDisableInput(t, i)
+    static CheckDisableInput(t, i; e = !1)
     {
-        this.cYt(2).HandleInputBeforePlay(t, i)
+        this.cYt(2).HandleInputBeforePlay(t, i, e)
     }
     static GetNextAction(t = !0)
     {

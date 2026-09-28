@@ -23,6 +23,7 @@ MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 TraceElementCommon_1 = require("../../../../../../Core/Utils/TraceElementCommon");
 TsBaseCharacter_1 = require("../../../../../Character/TsBaseCharacter");
 GlobalData_1 = require("../../../../../GlobalData");
+ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 PhotoCameraDefine_1 = require("../PhotoCameraDefine");
@@ -47,7 +48,8 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
         this.Lz = Vector_1.Vector.Create();
         this.Kae = new Set;
         this.Qae = new Map;
-        this.DMM = []
+        this.DMM = [];
+        this.IRM = void 0
     }
     OnInit()
     {
@@ -62,19 +64,27 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     }
     OnModeChangeStart(t, e)
     {
-        this.ilM()
+        this.ilM();
+        this.TRM(this.Host.Character, e)
     }
     OnModeChangeFinish(t, e)
     {
+        this.js1();
         this.o1y();
         var i = this.Host.Character;
         r = this.Host.CurrentConfig;
         !(i && i.IsValid() && r) || 0 !== r.Type && 3 !== r.Type ? this.r1y() : this.nEM(i, r)
     }
+    js1()
+    {
+        var t = this.Host?.Character;
+        t && t.IsValid() && t.GetEntityNoBlueprint()?.GetComponent(70)?.InterruptAutoMoving("拍照切换模式")
+    }
     OnCharacterChanged(t)
     {
         this.r1y();
         this.o1y();
+        this.TRM(t; this.Host.CurrentMode);
         this.Zly && (this.Zly.ActorsToIgnore.Empty(), t) && this.Zly.ActorsToIgnore.Add(t)
     }
     OnActivate()
@@ -85,6 +95,7 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
     OnDeactivate()
     {
         this.rlM();
+        this.wRM();
         this.r1y();
         this.o1y();
         this.sEM(!0)
@@ -220,6 +231,16 @@ let PhotoCameraCharacterComponent = class PhotoCameraCharacterComponent extends 
             for (const e of this.DMM) ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e);
             this.DMM.length = 0
         }
+    }
+    TRM(t, e)
+    {
+        var i, r;
+        this.wRM(), t && void 0 !== e && (i = t.CharacterActorComponent) && (r = i.DefaultRadius, (e = ConfigManager_1.ConfigManager.PhotographConfig.GetModeCollisionRadius(e, r)) !== r) && (this.IRM = t; i.SetRadiusAndHalfHeight(e, i.HalfHeight, !1))
+    }
+    wRM()
+    {
+        var t;
+        this.IRM && (t = this.IRM.IsValid() ? this.IRM.CharacterActorComponent : void 0; this.IRM = void 0, t) && t.SetRadiusAndHalfHeight(t.DefaultRadius, t.HalfHeight, !1)
     }
 };
 PhotoCameraCharacterComponent = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(3)], PhotoCameraCharacterComponent);

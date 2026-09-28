@@ -6,7 +6,6 @@ Object.defineProperty(exports, "__esModule",
 exports.PhotographValueSetup = void 0;
 const UE = require("ue");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
-ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../Util/LguiUtil");
@@ -44,7 +43,7 @@ class PhotographValueSetup extends PhotographSetupBase_1.PhotographSetupBase
     }
     Refresh()
     {
-        if (this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType), 0 !== this.SetupConfig.Type)
+        if (this.SetupConfig && 0 !== this.SetupConfig.Type)
         {
             var t = this.SetupConfig.Name;
             r = this.GetText(0);

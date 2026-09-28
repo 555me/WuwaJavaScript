@@ -86,7 +86,7 @@ let PhotoCameraSelfieComponent = class PhotoCameraSelfieComponent extends PhotoC
     dQy(t)
     {
         var e = this.Host.Character?.GetEntityNoBlueprint();
-        e && this.oQy.EnterSelfie(e; this.RZy; this.wZy, t.SelfieIkConfig.CollisionRadiusOffset, t.CharacterMoveSpeed)
+        e && this.oQy.EnterSelfie(e; this.RZy; this.wZy, t.CharacterMoveSpeed)
     }
     mQy()
     {

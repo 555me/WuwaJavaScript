@@ -23,7 +23,7 @@ FormationDefine_1 = require("../FormationDefine");
 FormationEventBridge_1 = require("./FormationEventBridge");
 FormationNetHandler_1 = require("./FormationNetHandler");
 FormationValidators_1 = require("./FormationValidators");
-DEFAULT_USE_FORMATION_3D_VIEW = !0;
+DEFAULT_USE_FORMATION_3D_VIEW = !1;
 class FormationController extends UiControllerBase_1.UiControllerBase
 {
     static OnClear()

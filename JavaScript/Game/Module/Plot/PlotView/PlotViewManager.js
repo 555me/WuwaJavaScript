@@ -196,6 +196,13 @@ this.Lto]); this.uG0()))
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, t, e, i)
         })
     }
+    EnableSkipPlotByReason(t, e)
+    {
+        this.RunWithPlotSubtitleView("EnableSkipPlotByReason", () =>
+        {
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableSkipPlotByReason, t, e)
+        })
+    }
     UpdateSeqSubtitle(t)
     {
         this.RunWhenCurrentViewReady("UpdateSeqSubtitle", () =>

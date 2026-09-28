@@ -29,6 +29,10 @@ this.awi], ["sourceType", t], ["value", e])
     {
         return this.mac.has(e)
     }
+    GetCachedValueBySourceType(e)
+    {
+        return this.mac.get(e)
+    }
     get ValidInitValue()
     {
         for (const t of GameSettingsDefine_1.gameSettingsInitSourceTypePriority)

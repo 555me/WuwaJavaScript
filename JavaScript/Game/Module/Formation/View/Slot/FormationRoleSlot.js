@@ -246,7 +246,7 @@ this.OnClickChooseButton]]
     ResetRole()
     {
         var t = 2 === this.mOv;
-        this.ConfigId && !t ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !0); this.V5t?.PlayLevelSequenceByName("PlayerOut")) : this.GetItem(5).SetUIActive(!1);
+        this.ConfigId && !t ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !0); this.V5t?.PlayLevelSequenceByName("PlayerOut")) : (this.GetItem(5).SetUIActive(!1), t || this.V5t?.IsPlayingSequence("PlayerOut") || this.GetItem(1).SetAlpha(1));
         this.PlayerInternal = void 0;
         this.ConfigId = void 0;
         this.OnlineIndex = void 0;

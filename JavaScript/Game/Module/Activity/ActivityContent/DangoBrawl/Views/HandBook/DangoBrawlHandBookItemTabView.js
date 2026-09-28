@@ -149,9 +149,7 @@ this.X8u.CreateThenShowByActorAsync(this.GetItem(ETabViewComponent.ItemDetailTip
 this.eFS.RefreshByDataAsync(this.tFS)]);
         this.nnr.OnClickFilter = this.uDt;
         this.nnr.OnClickDelete = this.lFS;
-        this.eFS.SelectGridProxy(0, !0);
-        this.Djc = this.ZqS[0];
-        this.aFS(this.Djc, !0)
+        this.eFS.SelectGridProxy(0, !0)
     }
     dFS()
     {

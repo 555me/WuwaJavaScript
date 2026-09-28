@@ -343,7 +343,8 @@ this.GetItem(13)]]);
         s = (e && t.BgName ? (this.SetSpriteByPath(t.BgName, e, !1); e.SetUIActive(!0)) : e?.SetUIActive(!1); this.GetSprite(19));
         h = (s && t.BgDescri ? (this.SetSpriteByPath(t.BgDescri, s, !1); s.SetUIActive(this.zIM())) : s?.SetUIActive(!1); this.GetText(1));
         i = (h && t.TxtDescri && h.SetColor(UE.Color.FromHex(t.TxtDescri)); this.GetText(3));
-        i && t.TxtGroup && i.SetColor(UE.Color.FromHex(t.TxtGroup))
+        e = (i && t.TxtGroup && i.SetColor(UE.Color.FromHex(t.TxtGroup)); this.GetSprite(20));
+        e && t.BgGroupChat && this.SetSpriteByPath(t.BgGroupChat, e, !1)
     }
     async sSM(t, i)
     {

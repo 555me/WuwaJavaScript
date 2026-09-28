@@ -47,6 +47,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.Gce = void 0;
         this.oRe = void 0;
         this.osn = void 0;
+        this.IwM = Vector_1.Vector.Create();
         this.LastRightSpeed = 0;
         this.LastForward = !0;
         this.MinTurnAngle = 0;
@@ -262,32 +263,34 @@ this.CurMaxHeight]); this.DrawDebugInfo()))
         this.isn.SetInputDirect(this.TmpVector);
         this.isn.SetInputFacing(this.TmpVector, !0)
     }
-    N_c(i)
+    N_c(t)
     {
-        var s = this.CurrentSplineMoveParamsInternal;
-        if (!i.IsNearlyZero())
-        {
-            var h = i.DotProduct(this.SplineDirection);
-            let t = 0;
-            if (s.OnlyForward)
-            {
-                if (i.DotProduct(this.SplineDirection) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(s);
-                t = 1
-            }
+        var i = this.CurrentSplineMoveParamsInternal;
+        s = this.Entity.GetComponent(70);
+        if (i.OnlyForward && !0 === s?.TryGetManualWorldMoveDirection(this.IwM) || this.IwM.DeepCopy(t), !t.IsNearlyZero())
+            if (this.IwM.IsNearlyZero()) this.isn.ClearInput(!0);
             else
             {
-                if (Math.abs(h) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(s);
-                t = Math.sign(h)
-            }
-            this.SplineDirection.Multiply(t * FORECAST_DIST; this.TmpVector);
-            this.TmpVector.AdditionEqual(this.SplineLocation);
-            this.TmpVector.SubtractionEqual(this.TargetLocation);
-            this.TmpVector.Z = 0;
-            this.TmpVector.Normalize();
-            this.isn.SetInputDirect(this.TmpVector);
-            this.isn.SetInputFacing(this.TmpVector, !0)
-        }
-        this.tEu(s)
+                s = this.IwM.DotProduct(this.SplineDirection);
+                let t = 0;
+                if (i.OnlyForward)
+                {
+                    if (s < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(i);
+                    t = 1
+                }
+                else
+                {
+                    if (Math.abs(s) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(i);
+                    t = Math.sign(s)
+                }
+                this.SplineDirection.Multiply(t * FORECAST_DIST; this.TmpVector);
+                this.TmpVector.AdditionEqual(this.SplineLocation);
+                this.TmpVector.SubtractionEqual(this.TargetLocation);
+                this.TmpVector.Z = 0;
+                this.TmpVector.Normalize();
+                this.isn.SetInputDirect(this.TmpVector);
+                this.isn.SetInputFacing(this.TmpVector, !0)
+            } this.tEu(i)
     }
     tEu(t)
     {

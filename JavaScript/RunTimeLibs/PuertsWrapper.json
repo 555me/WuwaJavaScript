@@ -1913,6 +1913,12 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "CollisionEnabled",
+						"ObfuscationName": "CollisionEnabled",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "bLockXRotation",
 						"ObfuscationName": "bLockXRotation",
 						"IsWrapper": true,
@@ -18905,12 +18911,6 @@
 				"IsWrapper": true,
 				"Properties": [],
 				"Functions": [
-					{
-						"FunctionName": "OverrideSystemUserVariableStaticMesh",
-						"ObfuscationName": "OverrideSystemUserVariableStaticMesh",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
 					{
 						"FunctionName": "MarkNiagaraScalabilityNeedUpdate",
 						"ObfuscationName": "MarkNiagaraScalabilityNeedUpdate",
@@ -37265,54 +37265,6 @@
 				"Functions": []
 			},
 			{
-				"ClassPathName": "/Script/ReactUMG.ReactWidget",
-				"JsName": "ReactWidget",
-				"ObfuscationName": "ReactWidget",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveChild",
-						"ObfuscationName": "RemoveChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddChild",
-						"ObfuscationName": "AddChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.UMGManager",
-				"JsName": "UMGManager",
-				"ObfuscationName": "UMGManager",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SynchronizeWidgetProperties",
-						"ObfuscationName": "SynchronizeWidgetProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SynchronizeSlotProperties",
-						"ObfuscationName": "SynchronizeSlotProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CreateWidget",
-						"ObfuscationName": "CreateWidget",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/KuroEditorThumbnail.KuroThumbnailLibrary",
 				"JsName": "KuroThumbnailLibrary",
 				"ObfuscationName": "KuroThumbnailLibrary",
@@ -38257,6 +38209,54 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/ReactUMG.ReactWidget",
+				"JsName": "ReactWidget",
+				"ObfuscationName": "ReactWidget",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveChild",
+						"ObfuscationName": "RemoveChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddChild",
+						"ObfuscationName": "AddChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/ReactUMG.UMGManager",
+				"JsName": "UMGManager",
+				"ObfuscationName": "UMGManager",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SynchronizeWidgetProperties",
+						"ObfuscationName": "SynchronizeWidgetProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SynchronizeSlotProperties",
+						"ObfuscationName": "SynchronizeSlotProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CreateWidget",
+						"ObfuscationName": "CreateWidget",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/RawInput.RawInputFunctionLibrary",
 				"JsName": "RawInputFunctionLibrary",
 				"ObfuscationName": "RawInputFunctionLibrary",
@@ -38551,14 +38551,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
-				"JsName": "FileSystemOperation",
-				"ObfuscationName": "FileSystemOperation",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroEditorRuntime.CommandService",
@@ -42183,33 +42175,6 @@
 				"Functions": []
 			},
 			{
-				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
-				"JsName": "KuroDataTableFunctionLibrary",
-				"ObfuscationName": "KuroDataTableFunctionLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveOnDataTableChangedDelegate",
-						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetDataTableRowFromName",
-						"ObfuscationName": "GetDataTableRowFromName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddOnDataTableChangedDelegate",
-						"ObfuscationName": "AddOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
 				"JsName": "KuroPakKeyLibrary",
 				"ObfuscationName": "KuroPakKeyLibrary",
@@ -42456,6 +42421,41 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
+				"JsName": "KuroDataTableFunctionLibrary",
+				"ObfuscationName": "KuroDataTableFunctionLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveOnDataTableChangedDelegate",
+						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetDataTableRowFromName",
+						"ObfuscationName": "GetDataTableRowFromName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddOnDataTableChangedDelegate",
+						"ObfuscationName": "AddOnDataTableChangedDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
+				"JsName": "FileSystemOperation",
+				"ObfuscationName": "FileSystemOperation",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG",
 				"JsName": "StreamlineLibraryDLSSG",
 				"ObfuscationName": "StreamlineLibraryDLSSG",
@@ -42495,14 +42495,6 @@
 				"ClassPathName": "/Script/KuroDynamicMeshBatchEditor.PropBatchFunctionLibrary",
 				"JsName": "PropBatchFunctionLibrary",
 				"ObfuscationName": "PropBatchFunctionLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
-				"JsName": "KuroAiEdLibrary",
-				"ObfuscationName": "KuroAiEdLibrary",
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
@@ -42642,6 +42634,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
+				"JsName": "KuroAiEdLibrary",
+				"ObfuscationName": "KuroAiEdLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			}
 		],
 		"ReflectionClassArray": [
@@ -48572,12 +48572,6 @@
 					{
 						"PropertyName": "HeadIKYawLimitMax",
 						"ObfuscationName": "HeadIKYawLimitMax",
-						"IsWrapper": true,
-						"IsCache": true
-					},
-					{
-						"PropertyName": "CollisionRadiusOffset",
-						"ObfuscationName": "CollisionRadiusOffset",
 						"IsWrapper": true,
 						"IsCache": true
 					},
@@ -61015,12 +61009,6 @@
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "SetPPVBlendWeight",
-						"ObfuscationName": "SetPPVBlendWeight",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
 						"FunctionName": "SetPPVPriority",
 						"ObfuscationName": "SetPPVPriority",
 						"IsWrapper": true,
@@ -67827,6 +67815,12 @@
 					{
 						"PropertyName": "DebugDraw",
 						"ObfuscationName": "DebugDraw",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "CanStandFarther",
+						"ObfuscationName": "CanStandFarther",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -76810,12 +76804,6 @@
 						"ObfuscationName": "CheckTag",
 						"IsWrapper": true,
 						"IsCache": false
-					},
-					{
-						"PropertyName": "EventRegistered",
-						"ObfuscationName": "EventRegistered",
-						"IsWrapper": true,
-						"IsCache": false
 					}
 				],
 				"Functions": [
@@ -80278,6 +80266,18 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "EntityId",
+						"ObfuscationName": "EntityId",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "CurrentStateAkEventHandle",
+						"ObfuscationName": "CurrentStateAkEventHandle",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "EndEffects",
 						"ObfuscationName": "EndEffects",
 						"IsWrapper": true,
@@ -80350,12 +80350,6 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "CurrentStateAkEventHandle",
-						"ObfuscationName": "CurrentStateAkEventHandle",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "需要过渡状态",
 						"ObfuscationName": "需要过渡状态",
 						"IsWrapper": true,
@@ -80400,12 +80394,6 @@
 					{
 						"PropertyName": "RangeOtherActorVelocitySource",
 						"ObfuscationName": "RangeOtherActorVelocitySource",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EntityId",
-						"ObfuscationName": "EntityId",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -88498,8 +88486,14 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "SummonBlockRange",
-						"ObfuscationName": "SummonBlockRange",
+						"PropertyName": "ReSummonBlockDistance",
+						"ObfuscationName": "ReSummonBlockDistance",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "MinDistanceToOtherChair",
+						"ObfuscationName": "MinDistanceToOtherChair",
 						"IsWrapper": true,
 						"IsCache": false
 					},
@@ -88528,8 +88522,44 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "BlockCheckObjectType",
-						"ObfuscationName": "BlockCheckObjectType",
+						"PropertyName": "BlockCheckObjectTypes",
+						"ObfuscationName": "BlockCheckObjectTypes",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "EnableBlockProfileCheck",
+						"ObfuscationName": "EnableBlockProfileCheck",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "BlockCheckProfileName",
+						"ObfuscationName": "BlockCheckProfileName",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "EnableOverlapCheck",
+						"ObfuscationName": "EnableOverlapCheck",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "OverlapProfileName",
+						"ObfuscationName": "OverlapProfileName",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "EnableTickGroundCheck",
+						"ObfuscationName": "EnableTickGroundCheck",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "TickGroundCheckIntervalMs",
+						"ObfuscationName": "TickGroundCheckIntervalMs",
 						"IsWrapper": true,
 						"IsCache": false
 					}

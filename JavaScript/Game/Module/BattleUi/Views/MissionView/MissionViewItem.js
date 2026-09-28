@@ -38,6 +38,7 @@ class ShortcutKeyController
 {
     constructor()
     {
+        this.OQt = void 0;
         this.v9a = 0;
         this.ShortcutKeyRoot = void 0;
         this.ShortcutKeySprite = void 0;
@@ -59,12 +60,13 @@ class ShortcutKeyController
     {
         return ModelManager_1.ModelManager.BattleUiModel.GetMissionViewData(this.v9a)
     }
-    Init(t, e, i, s)
+    Init(t, e, i, s, n)
     {
-        this.v9a = t;
-        this.ShortcutKeyRoot = e;
-        this.ShortcutKeySprite = i;
-        this.ShortcutTextComp = s
+        this.OQt = t;
+        this.v9a = e;
+        this.ShortcutKeyRoot = i;
+        this.ShortcutKeySprite = s;
+        this.ShortcutTextComp = n
     }
     OnPanelShow()
     {
@@ -471,102 +473,108 @@ class ShortcutKeyController
     }
     OnShortcutKeyClick()
     {
-        if (this.ShowData && 0 === this.ShowData.DataSource && !this.pct)
+        if (this.OQt && this.OQt.CheckVisible())
         {
-            this.pct = !0;
-            const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-            if (e) switch (this.vct)
+            if (this.ShowData && 0 === this.ShowData.DataSource && !this.pct)
             {
-                case 1:
-                    var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(114);
-                    t.SetCloseFunction(() =>
-                    {
-                        e.ContainTag(6) && EventSystem_1.EventSystem.EmitWithTarget(e.GetBlackBoard(), EventDefine_1.EEventName.GeneralLogicTreeRollbackWaitingUpdate)
-                    }), t.FunctionMap.set(1, () =>
-                    {
-                        this.pct = !1
-                    }), t.FunctionMap.set(2, () =>
-                    {
-                        !this.ShowData || e.ContainTag(6) ? this.pct = !1 : GeneralLogicTreeController_1.GeneralLogicTreeController.RequestGiveUp(this.ShowData.Id, () =>
+                this.pct = !0;
+                const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                if (e) switch (this.vct)
+                {
+                    case 1:
+                        var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(114);
+                        t.SetCloseFunction(() =>
+                        {
+                            e.ContainTag(6) && EventSystem_1.EventSystem.EmitWithTarget(e.GetBlackBoard(), EventDefine_1.EEventName.GeneralLogicTreeRollbackWaitingUpdate)
+                        }), t.FunctionMap.set(1, () =>
                         {
                             this.pct = !1
-                        })
-                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
-                    break;
-                case 2:
-                    t = e.GetBlackBoard().GetCurrentCommunicateId();
-                    void 0 !== t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommunicateAgain, t); this.UpdateShortcutButton(); this.pct = !1);
-                    break;
-                case 3:
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1.actionMappings.重新挑战);
-                    this.UpdateShortcutButton();
-                    this.pct = !1;
-                    break;
-                case 4:
-                    this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1); this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", e.TreeConfigId], ["FailedReason";
+                        }), t.FunctionMap.set(2, () =>
+                        {
+                            !this.ShowData || e.ContainTag(6) ? this.pct = !1 : GeneralLogicTreeController_1.GeneralLogicTreeController.RequestGiveUp(this.ShowData.Id, () =>
+                            {
+                                this.pct = !1
+                            })
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
+                        break;
+                    case 2:
+                        t = e.GetBlackBoard().GetCurrentCommunicateId();
+                        void 0 !== t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommunicateAgain, t); this.UpdateShortcutButton(); this.pct = !1);
+                        break;
+                    case 3:
+                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1.actionMappings.重新挑战);
+                        this.UpdateShortcutButton();
+                        this.pct = !1;
+                        break;
+                    case 4:
+                        this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1); this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", e.TreeConfigId], ["FailedReason";
 this.mW1.FailedReason]));
-                    break;
-                case 5:
-                {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = e?.GetCurrentNodeCustomTrackBoard();
-                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
-                    this.pct = !1;
-                    break
-                }
-                case 6:
-                {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = FastReturnUtil_1.FastReturnUtil.Resolve(e);
-                    e && t ? FastReturnUtil_1.FastReturnUtil.Trigger(e, t, void 0, () =>
+                        break;
+                    case 5:
                     {
-                        this.pct = !1
-                    }) : this.pct = !1;
-                    break
-                }
-                case 7:
-                {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = e?.GetCurrentNodeCustomTrackBoard();
-                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
-                    this.pct = !1;
-                    break
-                }
-                case 8:
-                {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = e?.GetCurrentNodeCustomTrackBoard();
-                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
-                    this.pct = !1;
-                    break
-                }
-                case 9:
-                {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = e?.GetCurrentNodeCustomTrackBoard();
-                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
-                    this.pct = !1;
-                    break
-                }
-                case 10:
-                    ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenSheriffMap(
+                        const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                        t = e?.GetCurrentNodeCustomTrackBoard();
+                        t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
+                        this.pct = !1;
+                        break
+                    }
+                    case 6:
                     {
-                        OnPanelOpened: () =>
+                        const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                        t = FastReturnUtil_1.FastReturnUtil.Resolve(e);
+                        e && t ? FastReturnUtil_1.FastReturnUtil.Trigger(e, t, void 0, () =>
                         {
                             this.pct = !1
-                        }
-                    });
-                    break;
-                case 11:
-                {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = e?.GetCurrentNodeCustomTrackBoard();
-                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
-                    this.pct = !1;
-                    break
+                        }) : this.pct = !1;
+                        break
+                    }
+                    case 7:
+                    {
+                        const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                        t = e?.GetCurrentNodeCustomTrackBoard();
+                        t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
+                        this.pct = !1;
+                        break
+                    }
+                    case 8:
+                    {
+                        const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                        t = e?.GetCurrentNodeCustomTrackBoard();
+                        t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
+                        this.pct = !1;
+                        break
+                    }
+                    case 9:
+                    {
+                        const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                        t = e?.GetCurrentNodeCustomTrackBoard();
+                        t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
+                        this.pct = !1;
+                        break
+                    }
+                    case 10:
+                        ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenSheriffMap(
+                        {
+                            OnPanelOpened: () =>
+                            {
+                                this.pct = !1
+                            }
+                        });
+                        break;
+                    case 11:
+                    {
+                        const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                        t = e?.GetCurrentNodeCustomTrackBoard();
+                        t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0);
+                        this.pct = !1;
+                        break
+                    }
                 }
             }
         }
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 75, "MissionViewItem.OnShortcutKeyClick:该行不可见，忽略残留的快捷键响应", ["ViewType";
+this.v9a], ["CurShortcutType";
+this.vct])
     }
 }
 class MissionViewItem extends BattleChildView_1.BattleChildView
@@ -687,7 +695,7 @@ this.wct]]
     }
     jU_()
     {
-        this.OU_.Init(this.ViewType; this.GetItem(11); this.GetSprite(10); this.GetText(2))
+        this.OU_.Init(this; this.ViewType; this.GetItem(11); this.GetSprite(10); this.GetText(2))
     }
     VU_()
     {

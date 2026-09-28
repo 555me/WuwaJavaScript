@@ -282,9 +282,9 @@ this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackgrou
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 普通对话");
         this.FlowShowTalk.Skip()
     }
-    HandleInputBeforePlay(t = "LevelC"; i = !1)
+    HandleInputBeforePlay(t = "LevelC"; i = !1; e = !1)
     {
-        "LevelD" !== t && "Prompt" !== t && "ControlEntity" !== t ? (ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Start Plot"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), (this.nx?.SeamlessPlot || i) && "LevelC" != t && PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionRunner.HandleInputBeforePlay")) : ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1
+        "LevelD" !== t && "Prompt" !== t && "ControlEntity" !== t ? (ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Start Plot"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), e || !this.nx?.SeamlessPlot && !i || "LevelC" == t || PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionRunner.HandleInputBeforePlay")) : ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1
     }
     WXi()
     {

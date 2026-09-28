@@ -30,7 +30,8 @@ class TsParkourCheckPoint extends UE.Actor
     }
     Constructor()
     {
-        this.EffectViewHandler = 0
+        this.EffectViewHandler = 0;
+        this.EventRegistered = !1
     }
     ReceiveBeginPlay()
     {

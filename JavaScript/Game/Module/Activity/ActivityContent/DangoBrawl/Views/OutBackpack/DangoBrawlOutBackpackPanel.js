@@ -38,6 +38,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
         this.h4S = DangoBrawlDefine_1.EDangoBrawlOutIconScale.None;
         this.avM = !1;
         this.Xpt = void 0;
+        this.qGe = [];
         this.OnItemClick = void 0;
         this.OnItemDeselect = void 0;
         this.l4S = t =>
@@ -123,7 +124,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     async Refresh(t)
     {
-        if (this.ClearItemSelected(); this.jFS(); this.GetItem(2)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!1); this.u4S(t); this.c4S(t), 0 !== t.length)
+        if (this.ClearItemSelected(); this.jFS(); this.GetItem(2)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!1); this.u4S(t); this.c4S(t); this.qGe.length = 0; this.qGe.push(...t), 0 !== t.length)
         {
             var a = [];
             i = [];
@@ -246,7 +247,7 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
     }
     fhM(t)
     {
-        this.Xpt !== t && (this.ClearItemSelected(), (this.Xpt = t).SetSelected(!0));
+        this.Xpt !== t && (this.ClearItemSelected(), (this.Xpt = t) instanceof DangoBrawlOutBackpackBagItem_1.DangoBrawlOutBackpackBagItem ? t.SetSelected(!0; this.qGe) : t.SetSelected(!0));
         this.OnItemClick?.(t)
     }
     jFS()
@@ -258,7 +259,8 @@ class DangoBrawlOutBackpackPanel extends UiPanelBase_1.UiPanelBase
         for (const a of this.gTv) a.OnClickItem = void 0, a.ResetOnInit();
         this.GFS.Push(a);
         this.mTv.splice(0);
-        this.gTv.splice(0)
+        this.gTv.splice(0);
+        this.qGe.length = 0
     }
     $FS(t)
     {

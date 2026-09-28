@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, o, e)
 {
-    var r;
-    s = arguments.length;
-    n = s < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, o) : e;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, i, o, e);
+    var s;
+    r = arguments.length;
+    h = r < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, o) : e;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, i, o, e);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (n = (s < 3 ? r(n) : 3 < s ? r(i, o, n) : r(i, o)) || n);
-    return 3 < s && n && Object.defineProperty(i, o, n), n
+        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(i, o, h) : s(i, o)) || h);
+    return 3 < r && h && Object.defineProperty(i, o, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -36,15 +36,16 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
         this.IsEnter = !1;
         this.FlowData = void 0;
         this.IsPlayDynamicFlow = !1;
+        this.IsRangeFollowEntity = !1;
         this.FlowRange = new DynamicFlowController_1.FlowTriggerRange;
-        this.TmpVector = Vector_1.Vector.Create()
+        this.StaticFlowRangePosition = Vector_1.Vector.Create()
     }
     OnStart()
     {
         this.ActorComp = this.Entity.GetComponent(1);
         this.HeadInfoComp = this.Entity.GetComponent(90);
         var t = this.ActorComp?.CreatureData.GetPbEntityInitData();
-        return t && (this.FlowData = (0, IComponent_1.getComponent)(t.ComponentsData, "BubbleComponent"); this.InitFlowLogic(this.FlowData); this.InitCachedDynamicFlow(); this.HeadInfoComp?.UpdateDialogScale(this.FlowData?.Scale ?? .5)), !0
+        return t && (this.FlowData = (0, IComponent_1.getComponent)(t.ComponentsData, "BubbleComponent"); this.InitFlowLogic(this.FlowData); this.IsRangeFollowEntity = this.FlowData?.IsRangeFollowEntity ?? !1; this.InitCachedDynamicFlow(); this.HeadInfoComp?.UpdateDialogScale(this.FlowData?.Scale ?? .5)), !0
     }
     OnActivate()
     {
@@ -58,7 +59,7 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
     }
     InitFlowLogic(t)
     {
-        t && (this.FlowLogic = new CharacterFlowLogic_1.CharacterFlowLogic(this.ActorComp, t); this.FlowRange.Init(this.ActorComp.ActorTransform); this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig); this.IsEnter = !1; this.IsInit = !0)
+        t && (this.FlowLogic = new CharacterFlowLogic_1.CharacterFlowLogic(this.ActorComp, t); t = this.ActorComp.ActorTransform; this.FlowRange.Init(t); this.StaticFlowRangePosition.FromUeVector(t.GetLocation()); this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig); this.IsEnter = !1; this.IsInit = !0)
     }
     InitFlowLogicRange(t, i, o)
     {
@@ -69,9 +70,9 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
         var t = this.ActorComp.CreatureData;
         i = t.ComponentDataMap.get("Oys")?.Oys?.RIs;
         if (i)
-            for (const r of i)
+            for (const s of i)
             {
-                var o = ConfigManager_1.ConfigManager.BubbleConfig.GetBubbleData(r.LIs);
+                var o = ConfigManager_1.ConfigManager.BubbleConfig.GetBubbleData(s.LIs);
                 if (o)
                 {
                     var e = t.GetCreatureDataId();
@@ -88,7 +89,7 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
     OnTick(t)
     {
         var i;
-        this.CheckCondition() && (i = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy; this.FlowRange.IsInRangeInner(i) ? (this.IsEnter || this.FlowLogic.IsPlaying || (this.FlowLogic.EnableUpdate = !0); this.IsEnter = !0; this.FlowLogic.IsPause = !1) : this.FlowRange.IsInRangeOuter(i) ? (this.IsEnter = !1; this.FlowLogic.IsPause = !0) : this.ForceStopFlow(); this.FlowLogic.Tick(t * MathUtils_1.MathUtils.MillisecondToSecond))
+        this.CheckCondition() && (this.IsRangeFollowEntity && this.FlowRange.UpdateLocation(this.ActorComp.ActorLocationProxy); i = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy; this.FlowRange.UpdateLocation(this.ActorComp.ActorLocationProxy); this.FlowRange.IsInRangeInner(i) ? (this.IsEnter || this.FlowLogic.IsPlaying || (this.FlowLogic.EnableUpdate = !0); this.IsEnter = !0; this.FlowLogic.IsPause = !1) : this.FlowRange.IsInRangeOuter(i) ? (this.IsEnter = !1; this.FlowLogic.IsPause = !0) : this.ForceStopFlow(); this.FlowLogic.Tick(t * MathUtils_1.MathUtils.MillisecondToSecond))
     }
     RemoveFlowActions()
     {
@@ -111,12 +112,14 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
     {
         this.ForceStopFlow();
         this.IsPlayDynamicFlow = !0;
+        this.IsRangeFollowEntity = t.BubbleData?.IsRangeFollowEntity ?? !1;
+        this.FlowRange.UpdateLocation(this.ActorComp.ActorLocationProxy);
         this.InitFlowLogicRange(t.BubbleData?.EnterRadius, t.BubbleData?.LeaveRadius, t.BubbleData?.TriggerCylinderConfig);
         this.ResetFlowPlayCoolDownTime()
     }
     PlayDynamicFlowEnd()
     {
-        this.IsPlayDynamicFlow && (this.ForceStopFlow(); this.IsPlayDynamicFlow = !1; this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig))
+        this.IsPlayDynamicFlow && (this.ForceStopFlow(); this.IsPlayDynamicFlow = !1; this.IsRangeFollowEntity = this.FlowData?.IsRangeFollowEntity ?? !1; this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig); this.FlowRange.UpdateLocation(this.IsRangeFollowEntity ? this.ActorComp.ActorLocationProxy : this.StaticFlowRangePosition))
     }
 };
 CharacterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(34)], CharacterFlowComponent);

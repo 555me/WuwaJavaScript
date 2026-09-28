@@ -195,15 +195,16 @@ this.OnClickChooseButton]]
         this.J4y(h.ConfigId, h.SkinId), SlotExtensionRegistry_1.SlotExtensionRegistry.InvokeRefresh(this.Extensions, h);
         var t = h.IsSelf ? void 0 : h.Equip;
         const a = this.dVi.Model.CheckGetComponent(24);
-        t && (i = t.DressList.length ? t.DressList.map(t => UiModelUtil_1.UiModelUtil.BuildOrnamentModelContext(h.SkinId, t)) : [
+        t && (e = t.DressList.length ? t.DressList.map(t => UiModelUtil_1.UiModelUtil.BuildOrnamentModelContext(h.SkinId, t)) : [
         {
             ModelId: 0,
             HideInUi: !0,
             OrnamentUiBuff: [],
             EquipTags: []
-        }], a?.SetPendingContexts(i));
-        var i = this.dVi.Model.CheckGetComponent(16);
-        e = (this.Nqy = !0, () =>
+        }], a?.SetPendingContexts(e));
+        var i;
+        e = this.dVi.Model.CheckGetComponent(16);
+        s = (this.Nqy = !0, () =>
         {
             var t = this.dVi?.Model;
             if (this.gLy && this.ConfigId === h.ConfigId && this.SkinId === h.SkinId)
@@ -227,7 +228,7 @@ this.OnClickChooseButton]]
                 this.Hqy()
             }
         });
-        h.IsSelf ? i.LoadModelByRoleDataId(h.ConfigId, h.SkinId, !0, e) : i.LoadModelByRoleConfigId(h.ConfigId, h.SkinId, !0, e), t && 0 < t.WeaponId && (i = this.dVi.Model.CheckGetComponent(19), (e = new FormationData_1.TeammateWeaponSnapshotData(t.WeaponId, t.WeaponBreachLevel)).SetRoleId(h.ConfigId); t = 0 < t.WeaponSkinId ? t.WeaponSkinId : WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, i?.SetWeaponByWeaponData(e, t))
+        h.IsSelf ? e.LoadModelByRoleDataId(h.ConfigId, h.SkinId, !0, s) : e.LoadModelByRoleConfigId(h.ConfigId, h.SkinId, !0, s), t && 0 < t.WeaponId && (e = this.dVi.Model.CheckGetComponent(19), (s = new FormationData_1.TeammateWeaponSnapshotData(t.WeaponId, t.WeaponBreachLevel)).SetRoleId(h.ConfigId); t = 0 < t.WeaponSkinId ? t.WeaponSkinId : WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID; i = e?.GetWeaponCount() ?? 0, e?.RefreshWeaponCase(), e?.SetWeaponByWeaponData(s, t); 0 === i) && e?.AttachWeaponToRole()
     }
     ResetRole()
     {

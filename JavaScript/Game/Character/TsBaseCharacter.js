@@ -7,7 +7,6 @@ const puerts_1 = require("puerts");
 UE = require("ue");
 Log_1 = require("../../Core/Common/Log");
 Queue_1 = require("../../Core/Container/Queue");
-EntitySystem_1 = require("../../Core/Entity/EntitySystem");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 ObjectUtils_1 = require("../../Core/Utils/ObjectUtils");
 EventDefine_1 = require("../Common/Event/EventDefine");
@@ -50,8 +49,6 @@ class TsBaseCharacter extends UE.BaseCharacter
         this.CharacterActorComponent = void 0;
         this.SimpleNpcActorComponent = void 0;
         this.AbpGameplayEnableState = void 0;
-        this.CachedEntity = void 0;
-        this.CanNotGetEntity = !1;
         this.DitherEffectControllerInternal = void 0;
         this.MovementModeInfoUid = 0;
         this.Count = 0;
@@ -65,8 +62,6 @@ class TsBaseCharacter extends UE.BaseCharacter
         this.CharacterActorComponent = void 0;
         this.SimpleNpcActorComponent = void 0;
         this.AbpGameplayEnableState = void 0;
-        this.CachedEntity = void 0;
-        this.CanNotGetEntity = !1;
         this.DitherEffectControllerInternal = void 0;
         this.MovementModeInfoUid = 0;
         this.Count = 0;
@@ -74,40 +69,40 @@ class TsBaseCharacter extends UE.BaseCharacter
         this.MovementModeLayer = [new Queue_1.Queue, new Queue_1.Queue, new Queue_1.Queue, new Queue_1.Queue];
         this.CurrentMovementParam = void 0
     }
-    SetEntityId(t)
+    SetEntityId(e)
     {
-        this.EntityId = t;
-        this.EntityIdInternal = t
+        this.EntityId = e;
+        this.EntityIdInternal = e
     }
     TryAddTsAbilitySystemComponent()
     {
         this.AbilitySystemComponent || (this.AbilitySystemComponent = this.AddComponentByClass(UE.BaseAbilitySystemComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1))
     }
-    SetCamp(t)
+    SetCamp(e)
     {
-        this.Camp = t
+        this.Camp = e
     }
-    K2_OnMovementModeChanged(t, e, i, s)
+    K2_OnMovementModeChanged(e, t, i, s)
     {
-        this.CharacterActorComponent && (this.OnMovementModeChanged = !0, EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.CharacterActorComponent.Entity.Id, t, e, i, s); this.OnMovementModeChanged = !1)
+        this.CharacterActorComponent && (this.OnMovementModeChanged = !0, EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.CharacterActorComponent.Entity.Id, e, t, i, s); this.OnMovementModeChanged = !1)
     }
-    BindGameplayEnableState(t)
+    BindGameplayEnableState(e)
     {
-        this.AbpGameplayEnableState = t
+        this.AbpGameplayEnableState = e
     }
-    SetGameplayEnableState(t)
+    SetGameplayEnableState(e)
     {
-        void 0 !== this.AbpGameplayEnableState && (0, puerts_1.$set)(this.AbpGameplayEnableState, t)
+        void 0 !== this.AbpGameplayEnableState && (0, puerts_1.$set)(this.AbpGameplayEnableState, e)
     }
-    ReceivePossessed(t)
+    ReceivePossessed(e)
     {
-        super.ReceivePossessed(t);
-        this.CharacterActorComponent && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.BP_CHARACTERCONTROLLER) && EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CharPossessed; this.CharacterActorComponent.Entity, t)
+        super.ReceivePossessed(e);
+        this.CharacterActorComponent && UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.BP_CHARACTERCONTROLLER) && EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CharPossessed; this.CharacterActorComponent.Entity, e)
     }
-    ReceiveUnpossessed(t)
+    ReceiveUnpossessed(e)
     {
-        super.ReceiveUnpossessed(t);
-        this.CharacterActorComponent && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.BP_CHARACTERCONTROLLER) && EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CharUnpossessed; this.CharacterActorComponent.Entity, t)
+        super.ReceiveUnpossessed(e);
+        this.CharacterActorComponent && UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.BP_CHARACTERCONTROLLER) && EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CharUnpossessed; this.CharacterActorComponent.Entity, e)
     }
     GetEntityId()
     {
@@ -119,20 +114,14 @@ class TsBaseCharacter extends UE.BaseCharacter
     }
     GetEntityNoBlueprint()
     {
-        if (!this.CanNotGetEntity)
-        {
-            if (this.CachedEntity) return this.CachedEntity;
-            let t = void 0;
-            return (this.CharacterActorComponent ? t = this.CharacterActorComponent.Entity : this.SimpleNpcActorComponent && (t = this.SimpleNpcActorComponent.Entity), t) ? this.CachedEntity = t : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "[GetEntityNoBlueprint] 获取Entity失败，尝试从EntityId重新获取", ["EntityId";
-this.EntityId], ["CharacterActorComponent";
-this.CharacterActorComponent]), (t = EntitySystem_1.EntitySystem.Get(this.EntityId)) ? this.CachedEntity = t : void(this.CanNotGetEntity = !0))
-        }
+        let e = void 0;
+        return this.CharacterActorComponent ? e = this.CharacterActorComponent.Entity : this.SimpleNpcActorComponent && (e = this.SimpleNpcActorComponent.Entity), e
     }
     Initialize()
     {}
-    set DitherEffectController(t)
+    set DitherEffectController(e)
     {
-        this.DitherEffectControllerInternal = t
+        this.DitherEffectControllerInternal = e
     }
     get DitherEffectController()
     {
@@ -143,61 +132,61 @@ this.CharacterActorComponent]), (t = EntitySystem_1.EntitySystem.Get(this.Entity
     {
         return void 0 !== this.DitherEffectControllerInternal
     }
-    SetDitherEffect(t; e = 3)
+    SetDitherEffect(e; t = 3)
     {
-        this.HasDitherEffectController && this.DitherEffectController?.SetDitherEffect(t, e)
+        this.HasDitherEffectController && this.DitherEffectController?.SetDitherEffect(e, t)
     }
-    K2_UpdateCustomMovement(t)
+    K2_UpdateCustomMovement(e)
     {
-        switch (super.K2_UpdateCustomMovement(t); this.CharacterMovement.CustomMovementMode)
+        switch (super.K2_UpdateCustomMovement(e); this.CharacterMovement.CustomMovementMode)
         {
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveClimb, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveClimb, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSwim, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSwim, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveGlide, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveGlide, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_PENDULUM:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMovePendulum, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMovePendulum, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSlide, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSlide, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveWalkOnWater, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveWalkOnWater, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_LEISURE:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveCatapult, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveCatapult, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SOAR:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSoar, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSoar, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSki, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSki, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_ROLL:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRoll, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRoll, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE:
-                this.CharacterActorComponent?.Entity.GetComponent(43)?.KiteMove(t);
+                this.CharacterActorComponent?.Entity.GetComponent(43)?.KiteMove(e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRailSlide, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRailSlide, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRide, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRide, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOATING:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveFloating, t);
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveFloating, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SPLINE_CLIMB:
-                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb, t)
+                EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb, e)
         }
     }
-    FightCommand(t)
+    FightCommand(e)
     {}
     ReceiveDestroyed()
     {
@@ -207,8 +196,8 @@ this.CharacterActorComponent]), (t = EntitySystem_1.EntitySystem.Get(this.Entity
     {
         if (this.CharacterMovement)
         {
-            let e = 0;
-            if (this.CharacterActorComponent ? e = this.CharacterActorComponent.Entity.Id : this.SimpleNpcActorComponent && (e = this.SimpleNpcActorComponent.Entity.Id); this.Mutex) return this.Count > MOVEMENT_MODE_MAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[SetMovementMode] 产生嵌套循环层数过高，不往后执行", ["EntityId", e])) : (i.Uid = this.MovementModeInfoUid++, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[SetMovementMode] 产生嵌套设置，加入队列", ["EntityId", e], ["UID", i.Uid], ["Count";
+            let t = 0;
+            if (this.CharacterActorComponent ? t = this.CharacterActorComponent.Entity.Id : this.SimpleNpcActorComponent && (t = this.SimpleNpcActorComponent.Entity.Id); this.Mutex) return this.Count > MOVEMENT_MODE_MAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[SetMovementMode] 产生嵌套循环层数过高，不往后执行", ["EntityId", t])) : (i.Uid = this.MovementModeInfoUid++, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[SetMovementMode] 产生嵌套设置，加入队列", ["EntityId", t], ["UID", i.Uid], ["Count";
 this.Count], ["Mode", i.Mode], ["Context", i.Context], ["CustomMode", i.CustomMode], ["now Mode";
 this.CurrentMovementParam?.Mode], ["now Context";
 this.CurrentMovementParam?.Context], ["now CustomMode";
@@ -216,21 +205,21 @@ this.CurrentMovementParam?.CustomMode]), void this.MovementModeLayer[this.Count]
             this.Mutex = !0;
             this.Count++;
             this.CurrentMovementParam = i;
-            var t = this.CharacterMovement.MovementMode;
+            var e = this.CharacterMovement.MovementMode;
             s = this.CharacterMovement.CustomMovementMode;
-            if ((t !== i.Mode || s !== (i.CustomMode ?? 0)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SetMovementMode] 设置MovementMode", ["EntityId", e], ["Count";
+            if ((e !== i.Mode || s !== (i.CustomMode ?? 0)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SetMovementMode] 设置MovementMode", ["EntityId", t], ["Count";
 this.Count], ["Mode";
 this.CurrentMovementParam?.Mode], ["Context";
 this.CurrentMovementParam?.Context], ["CustomMode";
-this.CurrentMovementParam?.CustomMode], ["OldMode", t], ["OldCustomMode", s]); 3 === i.Mode) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，移动模式继承", ["Name";
+this.CurrentMovementParam?.CustomMode], ["OldMode", e], ["OldCustomMode", s]); 3 === i.Mode) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，移动模式继承", ["Name";
 this.GetName()], ["Velocity";
 this.CharacterMovement.Velocity]); this.CharacterMovement.SetMovementMode(i.Mode, i.CustomMode), i.Callback) try
             {
                 i.Callback()
             }
-            catch (t)
+            catch (e)
             {
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 43, "[SetMovementMode] 回调执行异常", t, ["EntityId", e], ["Error", t.message], ["Context", i.Context]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[SetMovementMode] 回调执行异常", ["EntityId", e], ["stack", t], ["Context", i.Context])
+                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 43, "[SetMovementMode] 回调执行异常", e, ["EntityId", t], ["Error", e.message], ["Context", i.Context]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[SetMovementMode] 回调执行异常", ["EntityId", t], ["stack", e], ["Context", i.Context])
             }
             this.Mutex = !1;
             var o = this.Count;
@@ -238,7 +227,7 @@ this.CharacterMovement.Velocity]); this.CharacterMovement.SetMovementMode(i.Mode
                 for (; !this.MovementModeLayer[o].Empty;)
                 {
                     var h = this.MovementModeLayer[o].Pop();
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SetMovementMode] 执行队列中的MovementMode", ["EntityId", e], ["UID", h.Uid], ["Count";
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SetMovementMode] 执行队列中的MovementMode", ["EntityId", t], ["UID", h.Uid], ["Count";
 this.Count], ["Mode", h.Mode], ["Context", h.Context], ["CustomMode", h.CustomMode]);
                     this.KuroSetMovementMode(h)
                 }

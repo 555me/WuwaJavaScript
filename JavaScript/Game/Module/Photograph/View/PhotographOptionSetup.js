@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PhotographOptionSetup = void 0;
 const UE = require("ue");
-ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../Util/LguiUtil");
@@ -61,6 +60,12 @@ this.UFe]]
         this.SetEnable(!0);
         this.BNe()
     }
+    InitializeById(t)
+    {
+        super.InitializeById(t);
+        this.SetEnable(!0);
+        this.BNe()
+    }
     BNe()
     {
         var t = this.GetItem(2);
@@ -75,8 +80,7 @@ this.UFe]]
     Refresh()
     {
         var t, e;
-        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType);
-        0 === this.SetupConfig.Type && (t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType); this.Mqt(t); t = this.SetupConfig.Name; e = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t))
+        this.SetupConfig && 0 === this.SetupConfig.Type && (t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType); this.Mqt(t); t = this.SetupConfig.Name; e = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t))
     }
     SetEnable(t)
     {

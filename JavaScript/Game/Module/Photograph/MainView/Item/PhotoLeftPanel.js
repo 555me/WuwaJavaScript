@@ -142,7 +142,7 @@ this.zJS]]
     OpenLastDetailPanel()
     {
         var t;
-        this.xZS || (t = 0 < this.yil.LastTabId ? ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigById(this.yil.LastTabId) : this.wlM()) && (this.hTM = !0; this.n81(t))
+        this.xZS ? (this.hTM = !0; this.uTM()) : (t = 0 < this.yil.LastTabId ? ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigById(this.yil.LastTabId) : this.wlM()) && (this.hTM = !0; this.n81(t))
     }
     wlM()
     {

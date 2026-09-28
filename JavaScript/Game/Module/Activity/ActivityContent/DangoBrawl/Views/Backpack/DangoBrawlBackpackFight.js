@@ -31,6 +31,7 @@ class DangoBrawlBackpackFight extends UiPanelBase_1.UiPanelBase
         this.tBS = 0;
         this.iBS = !1;
         this.fTM = -1n;
+        this.PLM = !1;
         this.rBS = void 0;
         this.oBS = void 0;
         this.nBS = 1e4;
@@ -43,13 +44,13 @@ class DangoBrawlBackpackFight extends UiPanelBase_1.UiPanelBase
         {
             i === DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching && this.hBS()
         };
-        this.lBS = (i, e, t) =>
+        this.gLM = (i, t) =>
         {
-            0 === e && UE.KismetSystemLibrary.GetFrameCount() !== this.fTM && this._BS()
+            i && UE.KismetSystemLibrary.GetFrameCount() !== this.fTM && this._BS()
         };
-        this.uBS = (i, e, t) =>
+        this.uBS = (i, t, e) =>
         {
-            1 === e.TouchType && UE.KismetSystemLibrary.GetFrameCount() !== this.fTM && this._BS()
+            1 === t.TouchType && UE.KismetSystemLibrary.GetFrameCount() !== this.fTM && this._BS()
         };
         this.hfv = () =>
         {
@@ -116,11 +117,11 @@ this.hfv]]
     }
     pBS()
     {
-        this.fTM = UE.KismetSystemLibrary.GetFrameCount(), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.Ui左键点击; this.lBS), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.UI键盘F手柄A; this.lBS), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.uBS)
+        this.PLM || (this.PLM = !0; this.fTM = UE.KismetSystemLibrary.GetFrameCount(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.gLM), ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.uBS))
     }
     fBS()
     {
-        this.fTM = -1n, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.Ui左键点击; this.lBS), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.UI键盘F手柄A; this.lBS), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.uBS)
+        this.PLM && (this.PLM = !1; this.fTM = -1n, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.gLM), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.uBS))
     }
     _BS()
     {
@@ -140,14 +141,14 @@ this.hfv]]
     {
         if (void 0 !== i)
         {
-            var t = this.gBS?.GetRootComponent();
-            if (void 0 !== t)
+            var e = this.gBS?.GetRootComponent();
+            if (void 0 !== e)
             {
-                let e = i;
-                for (let i = 0; void 0 !== e && i < 32; i++)
+                let t = i;
+                for (let i = 0; void 0 !== t && i < 32; i++)
                 {
-                    if (e === t) return !0;
-                    e = e.GetParentAsUIItem() ?? void 0
+                    if (t === e) return !0;
+                    t = t.GetParentAsUIItem() ?? void 0
                 }
             }
         }
@@ -155,9 +156,9 @@ this.hfv]]
     }
     Owt(i)
     {
-        var e = this.ac;
-        this.ac = i, e !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i === DangoBrawlDefine_1.EDangoBrawlFightState.Matching ? (this.pBS(); this.oBS = new CustomPromise_1.CustomPromise; this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching)) : e === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && (this.fBS(); i === DangoBrawlDefine_1.EDangoBrawlFightState.Default) && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackReturn);
-        this.lfv(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlFightStateModify, i, e)
+        var t = this.ac;
+        this.ac = i, t !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i === DangoBrawlDefine_1.EDangoBrawlFightState.Matching ? (this.pBS(); this.oBS = new CustomPromise_1.CustomPromise; this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackMatching)) : t === DangoBrawlDefine_1.EDangoBrawlFightState.Matching && i !== DangoBrawlDefine_1.EDangoBrawlFightState.Matching && (this.fBS(); i === DangoBrawlDefine_1.EDangoBrawlFightState.Default) && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BaqckpackReturn);
+        this.lfv(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlFightStateModify, i, t)
     }
     lfv()
     {
@@ -181,9 +182,9 @@ this.hfv]]
     }
     Og()
     {
-        var i, e, t, s, a;
+        var i, t, e, s, a;
         n = this.Wim.InstBase;
-        void 0 !== n && void 0 !== (s = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(n.e8n)) && (i = n.sz0; n = n.nz0; e = s.WinCount; t = s.AdditionRound; s = s.HpCount; a = e <= i && 0 < t; this.GetItem(8)?.SetUIActive(!a); this.GetItem(9)?.SetUIActive(a); this.GetText(5)?.SetText(a ? i - e + "/" + t : i + "/" + e); this.GetText(6)?.SetText(s - n + "/" + s), 0 <= this.hFg && this.hFg > n && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackHeartUp); this.WinCount = i; this.hFg = n)
+        void 0 !== n && void 0 !== (s = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(n.e8n)) && (i = n.sz0; n = n.nz0; t = s.WinCount; e = s.AdditionRound; s = s.HpCount; a = t <= i && 0 < e; this.GetItem(8)?.SetUIActive(!a); this.GetItem(9)?.SetUIActive(a); this.GetText(5)?.SetText(a ? i - t + "/" + e : i + "/" + t); this.GetText(6)?.SetText(s - n + "/" + s), 0 <= this.hFg && this.hFg > n && this.$pt?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackHeartUp); this.WinCount = i; this.hFg = n)
     }
     cfv(i)
     {
@@ -208,12 +209,12 @@ this.hfv]]
         this.tBS = 0;
         this.iBS = !1;
         this.cfv(0);
-        const e = new CustomPromise_1.CustomPromise;
-        this.rBS = e;
+        const t = new CustomPromise_1.CustomPromise;
+        this.rBS = t;
         this.eBS = TickSystem_1.TickSystem.Add(i =>
         {
-            this.MBS(i, e)
-        }, "DangoBrawlMatchingProgress", 0, !0, 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, await e.Promise;
+            this.MBS(i, t)
+        }, "DangoBrawlMatchingProgress", 0, !0, 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, await t.Promise;
         this.rBS = void 0
     }
     CBS()
@@ -229,18 +230,18 @@ this.hfv]]
         this.OrM = i;
         this.yBS()
     }
-    MBS(i, e)
+    MBS(i, t)
     {
         this.tBS += i;
-        let t = this.tBS / this.nBS;
-        1 <= t ? (t = 1; this.cfv(t); this.CBS(); e.SetResult(void 0)) : this.cfv(t)
+        let e = this.tBS / this.nBS;
+        1 <= e ? (e = 1; this.cfv(e); this.CBS(); t.SetResult(void 0)) : this.cfv(e)
     }
     async dBS(i)
     {
-        var e;
+        var t;
         this.iBS = !1;
         this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Matching), void 0 !== this.oBS && await this.oBS.Promise;
-        this.iBS || (await Promise.all([this.SBS(), i.LoadEntityResource()]); this.iBS) || (this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Enter); e = i.NeedTrashTalk ? DangoBrawlDefine_1.EDangoBrawlFsmState.TrashTalkState : DangoBrawlDefine_1.EDangoBrawlFsmState.FightingState; i.GetBattleFsm()?.ChangeState(e); i.NeedTrashTalk = !1)
+        this.iBS || (await Promise.all([this.SBS(), i.LoadEntityResource()]); this.iBS) || (this.Owt(DangoBrawlDefine_1.EDangoBrawlFightState.Enter); t = i.NeedTrashTalk ? DangoBrawlDefine_1.EDangoBrawlFsmState.TrashTalkState : DangoBrawlDefine_1.EDangoBrawlFsmState.FightingState; i.GetBattleFsm()?.ChangeState(t); i.NeedTrashTalk = !1)
     }
 }
 exports.DangoBrawlBackpackFight = DangoBrawlBackpackFight;

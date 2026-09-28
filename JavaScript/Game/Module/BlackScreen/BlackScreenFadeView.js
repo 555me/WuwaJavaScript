@@ -81,6 +81,10 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.$ug = () =>
         {
             this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
+        };
+        this.ULM = e =>
+        {
+            this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
         }
     }
     OnRegisterComponent()
@@ -93,7 +97,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.C0t.RegisterStateDelegate(4; this.M0t);
         this.g0t = this.GetTexture(1);
         this.XCl = this.GetTexture(0), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.RootActor, !0, !0);
-        this.C0t.TriggerCurrentStateDelegate(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug)
+        this.C0t.TriggerCurrentStateDelegate(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.ULM)
     }
     OnBeforeDestroy()
     {
@@ -106,7 +110,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.g0t = void 0;
         this.XCl = void 0;
         this.S0t(this.m0t);
-        this.S0t(this.d0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug)
+        this.S0t(this.d0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate; this.ULM)
     }
     yAl()
     {
@@ -177,9 +181,9 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
     }
     ZCl(e)
     {
-        e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / e;
+        e = this.RootItem.GetWidth() / e;
         this.g0t?.SetHeight(e);
-        this.g0t?.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth())
+        this.g0t?.SetWidth(this.RootItem.GetWidth())
     }
     y0t()
     {

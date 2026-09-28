@@ -9,6 +9,7 @@ Queue_1 = require("../../../../../../../../../Core/Container/Queue");
 TimerSystem_1 = require("../../../../../../../../../Core/Timer/TimerSystem");
 CodeAnimNotifyBase_1 = require("../CodeAnimNotifyBase");
 DELAY_CLOSED_MOUTH = 200;
+OPERATION_FALLBACK_DELAY = 1e3;
 class CodeAnimNotifyFoxPickUp extends CodeAnimNotifyBase_1.CodeAnimNotifyBase
 {
     constructor()
@@ -18,13 +19,18 @@ class CodeAnimNotifyFoxPickUp extends CodeAnimNotifyBase_1.CodeAnimNotifyBase
         this.IcS = 0;
         this.p1S = 0;
         this.v1S = 0;
-        this.y1S = new Queue_1.Queue
+        this.y1S = new Queue_1.Queue;
+        this.aRM = void 0
     }
     OnNotify(e)
     {
+        this.hRM(!1)
+    }
+    hRM(e)
+    {
         var i;
-        this.y1S.Empty ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[FoxPickUp] OnNotify: 操作队列为空") : (i = this.y1S.Pop()) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] ConsumeOperation", ["handle", i.Handle], ["isPickUp", i.IsPickUp], ["pickUpHandle", i.PickUpHandle], ["itemId", i.ItemId], ["keepMouthClosed", i.KeepMouthClosed], ["pendingCount";
-this.y1S.Size]), i.IsPickUp ? this.TcS(i.ItemId, i.KeepMouthClosed, i.PickUpHandle) : this.RcS(i.Handle, i.PickUpHandle))
+        this.y1S.Empty || (i = this.y1S.Pop()) && (this.lRM(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] ConsumeOperation", ["handle", i.Handle], ["isPickUp", i.IsPickUp], ["pickUpHandle", i.PickUpHandle], ["itemId", i.ItemId], ["keepMouthClosed", i.KeepMouthClosed], ["isFallback", e], ["pendingCount";
+this.y1S.Size]), i.IsPickUp ? this.TcS(i.ItemId, i.KeepMouthClosed, i.PickUpHandle) : this.RcS(i.Handle, i.PickUpHandle); this._RM())
     }
     RequestPickUp(e, i)
     {
@@ -78,7 +84,27 @@ this.y1S.Size]), i.IsPickUp ? this.TcS(i.ItemId, i.KeepMouthClosed, i.PickUpHand
     M1S(e)
     {
         this.y1S.Push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPickUp] EnqueueOperation", ["handle", e.Handle], ["isPickUp", e.IsPickUp], ["pickUpHandle", e.PickUpHandle], ["itemId", e.ItemId], ["keepMouthClosed", e.KeepMouthClosed], ["pendingCount";
-this.y1S.Size])
+this.y1S.Size]);
+        this._RM()
+    }
+    _RM()
+    {
+        this.aRM || this.y1S.Empty || (this.aRM = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+        {
+            this.aRM = void 0;
+            this.hRM(!0)
+        }, OPERATION_FALLBACK_DELAY))
+    }
+    lRM()
+    {
+        this.aRM && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.aRM); this.aRM = void 0)
+    }
+    Clear()
+    {
+        this.lRM();
+        this.y1S.Clear();
+        this.v1S = 0;
+        this.IcS++
     }
     S1S()
     {

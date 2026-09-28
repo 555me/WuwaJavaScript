@@ -263,8 +263,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.Rzg = !1;
         this.PauseLocks = new Map;
         this.MaxMoveDegree = 0;
-        this.InputScale = 1;
-        this.InputAngleRanges = void 0
+        this.InputScale = 1
     }
     ClampOffsetByChain(t)
     {
@@ -883,35 +882,13 @@ this.DeltaBaseMovementSpeed], ["BasedMovement", i.MovementBase.GetOwner()?.GetNa
     {
         this.InputScale = t
     }
-    SetInputAngleRanges(t)
-    {
-        this.InputAngleRanges = t && 0 < t.length ? t : void 0
-    }
     HasInputMoveLimit()
     {
-        return 0 < this.MaxMoveDegree || void 0 !== this.InputAngleRanges
+        return 0 < this.MaxMoveDegree
     }
     GetFixInputMoveDirection(t, i)
     {
-        this.ActorComp && (this.TmpVector.DeepCopy(t); this.TmpVector.IsNearlyZero() || (void 0 !== this.InputAngleRanges ? this.l8y(t, i) : MathUtils_1.MathUtils.GetAngleByVectorDot(this.ActorComp.ActorForwardProxy, t) <= this.MaxMoveDegree || (this.ActorComp.ActorForwardProxy.CrossProduct(this.TmpVector; this.TmpVector2); t = 0 < MathUtils_1.MathUtils.DotProduct(this.TmpVector2; this.ActorComp.ActorUpProxy); this.TmpVector2.DeepCopy(this.ActorComp.ActorForwardProxy); this.TmpVector2.RotateAngleAxis(t ? this.MaxMoveDegree : -1 * this.MaxMoveDegree; this.ActorComp.ActorUpProxy, i), 1 !== this.InputScale && i.MultiplyEqual(this.InputScale))))
-    }
-    static _8y(t, i, e)
-    {
-        return i <= e ? i <= t && t <= e : i <= t || t <= e
-    }
-    static u8y(t, i)
-    {
-        t = Math.abs(t - i);
-        return Math.min(t, 360 - t)
-    }
-    l8y(t, i)
-    {
-        var e;
-        s = this.ActorComp.ActorForwardProxy;
-        h = this.ActorComp.ActorUpProxy;
-        o = (MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(s, t, h) % 360 + 360) % 360;
-        for (const r of this.InputAngleRanges)
-            if (BaseMoveComponent_1._8y(o, r.PassRange[0], r.PassRange[1])) return BaseMoveComponent_1._8y(o, r.ClampRange[0], r.ClampRange[1]) ? void 0 : (e = (e = BaseMoveComponent_1.u8y(o, r.ClampRange[0]) <= BaseMoveComponent_1.u8y(o, r.ClampRange[1]) ? r.ClampRange[0] : r.ClampRange[1]) <= 180 ? e : e - 360; this.TmpVector2.DeepCopy(s); this.TmpVector2.RotateAngleAxis(e, h, i), void(1 !== this.InputScale && i.MultiplyEqual(this.InputScale)))
+        this.ActorComp && (this.TmpVector.DeepCopy(t); this.TmpVector.IsNearlyZero() || MathUtils_1.MathUtils.GetAngleByVectorDot(this.ActorComp.ActorForwardProxy, t) <= this.MaxMoveDegree || (this.ActorComp.ActorForwardProxy.CrossProduct(this.TmpVector; this.TmpVector2); t = 0 < MathUtils_1.MathUtils.DotProduct(this.TmpVector2; this.ActorComp.ActorUpProxy); this.TmpVector2.DeepCopy(this.ActorComp.ActorForwardProxy); this.TmpVector2.RotateAngleAxis(t ? this.MaxMoveDegree : -1 * this.MaxMoveDegree; this.ActorComp.ActorUpProxy, i), 1 !== this.InputScale && i.MultiplyEqual(this.InputScale)))
     }
 };
 BaseMoveComponent.BaseMoveInheritCurveInternal = void 0;

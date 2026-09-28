@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DangobrawlLockShopGoodsComponent = void 0;
-const EventDefine_1 = require("../../../Common/Event/EventDefine");
+const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 DangoBrawlDefine_1 = require("../../Activity/ActivityContent/DangoBrawl/DangoBrawlDefine");
@@ -45,7 +46,7 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     OnRelease(e)
     {
         var t = this.CurrentHovered;
-        t?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || t.Id <= 0 || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopToggleLock, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangobrawlLockShopGoodsHotKeyNotify))
+        t?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || t.Id <= 0 || (this.shM() && AudioSystem_1.AudioSystem.PostEvent(DangoBrawlDefine_1.DangoBrawlAudioEvent.BackpackShopItemUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopToggleLock, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangobrawlLockShopGoodsHotKeyNotify))
     }
 }
 exports.DangobrawlLockShopGoodsComponent = DangobrawlLockShopGoodsComponent;

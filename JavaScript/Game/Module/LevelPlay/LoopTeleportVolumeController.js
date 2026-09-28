@@ -11,6 +11,9 @@ LoopTeleportVolumeFunctionByVolumeId_1 = require("../../../Core/Define/ConfigQue
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
 Net_1 = require("../../../Core/Net/Net");
+ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem");
+TickSystem_1 = require("../../../Core/Tick/TickSystem");
+TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 Quat_1 = require("../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../Core/Utils/Math/Rotator");
 Transform_1 = require("../../../Core/Utils/Math/Transform");
@@ -22,6 +25,7 @@ Global_1 = require("../../Global");
 GlobalData_1 = require("../../GlobalData");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
+ScreenEffectSystem_1 = require("../../Render/Effect/ScreenEffectSystem/ScreenEffectSystem");
 class LoopVolumeRuntime
 {
     constructor(o)
@@ -77,11 +81,11 @@ e.GetVolumeId()]), !1)
     }
     static OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, LoopTeleportVolumeController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, LoopTeleportVolumeController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, LoopTeleportVolumeController.bpr), LoopTeleportVolumeController.PauseTick(), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 控制器初始化完成, Tick 已暂停"), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, LoopTeleportVolumeController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, LoopTeleportVolumeController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, LoopTeleportVolumeController.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, LoopTeleportVolumeController.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, LoopTeleportVolumeController.qwM), LoopTeleportVolumeController.PauseTick(), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 控制器初始化完成, Tick 已暂停"), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, LoopTeleportVolumeController.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, LoopTeleportVolumeController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, LoopTeleportVolumeController.bpr), LoopTeleportVolumeController.qFt(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, LoopTeleportVolumeController.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, LoopTeleportVolumeController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, LoopTeleportVolumeController.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, LoopTeleportVolumeController.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, LoopTeleportVolumeController.qwM), LoopTeleportVolumeController.qFt(), !0
     }
     static OnTick(l)
     {
@@ -103,21 +107,27 @@ e.GetVolumeId()]), !1)
             }
         }
     }
-    static OdS(e, o)
+    static OdS(e, l)
     {
         if (0 !== e)
         {
-            var l = LoopTeleportVolumeFunctionByVolumeId_1.configLoopTeleportVolumeFunctionByVolumeId.GetConfigList(e);
-            if (l && 0 !== l.length)
+            var r = LoopTeleportVolumeFunctionByVolumeId_1.configLoopTeleportVolumeFunctionByVolumeId.GetConfigList(e);
+            if (r && 0 !== r.length)
             {
-                const r = Vector_1.Vector.Create(o.X, o.Y, o.Z);
-                t = [];
-                for (const p of l) p.Conditions ? t.push(p) : LoopTeleportVolumeController.nTM(p, r);
-                o = new Protocol_1.Aki.Protocol.IuS;
-                o.hdS = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 请求服务器执行循环传送功能行为", ["VolumeId", e]), Net_1.Net.Call(17374, o; o =>
+                const u = Vector_1.Vector.Create(l.X, l.Y, l.Z);
+                m = [];
+                let o = 0;
+                for (const L of r)
                 {
-                    o ? o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[LoopTeleportVolumeController] 循环传送功能请求返回错误码", ["VolumeId", e], ["ErrorCode", o.Q4n], ["ResponseMessageId", 18393]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 服务器已执行循环传送功能行为", ["VolumeId", e], ["ConditionMetIds", o.ldS]), LoopTeleportVolumeController.qdS(o.ldS, t, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[LoopTeleportVolumeController] 循环传送功能请求无响应", ["VolumeId", e])
-                })
+                    var [t, p] = LoopTeleportVolumeController.AwM(L.Conditions, L.Id);
+                    !t || p?.Conditions?.length ? m.push(L) : (++o, LoopTeleportVolumeController.nTM(L, u))
+                }
+                var l = ModelManager_1.ModelManager.GameModeModel.IsMulti;
+                n = !l || ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam();
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 已处理循环传送功能配置", ["VolumeId", e], ["ConfigCount", r.length], ["UnconditionalConfigCount", o], ["ConditionalConfigCount", m.length], ["IsMulti", l], ["IsHost", n]), n ? ((r = new Protocol_1.Aki.Protocol.IuS).hdS = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 请求服务器执行循环传送功能行为", ["VolumeId", e]), Net_1.Net.Call(17374, r; o =>
+                {
+                    o ? o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[LoopTeleportVolumeController] 循环传送功能请求返回错误码", ["VolumeId", e], ["ErrorCode", o.Q4n], ["ResponseMessageId", 18393]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 服务器已执行循环传送功能行为", ["VolumeId", e], ["ConditionMetIds", o.ldS]), LoopTeleportVolumeController.qdS(o.ldS, m, u)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[LoopTeleportVolumeController] 循环传送功能请求无响应", ["VolumeId", e])
+                })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 联机非主机已执行无条件客户端行为, 跳过服务器请求", ["VolumeId", e], ["UnconditionalConfigCount", o], ["ConditionalConfigCount", m.length])
             }
         }
     }
@@ -132,8 +142,9 @@ e.GetVolumeId()]), !1)
     }
     static nTM(o, e)
     {
-        var l = o.ClientLogic;
-        l && (o = o.Id; l = LoopTeleportVolumeController.FdS(l, o)) && 0 !== l.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 执行循环传送功能客户端行为", ["FunctionId", o]), LoopTeleportVolumeController.NdS(l, e, o))
+        var l;
+        r = o.ClientLogic;
+        r ? (l = o.Id, (r = LoopTeleportVolumeController.FdS(r, l)) && 0 !== r.length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 执行循环传送功能客户端行为", ["FunctionId", l], ["ItemCount", r.length], ["EffectPosition", e]), LoopTeleportVolumeController.NdS(r, e, l)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 客户端行为解析结果为空, 跳过执行", ["FunctionId", l])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 客户端行为配置为空, 跳过执行", ["FunctionId", o.Id])
     }
     static FdS(o, e)
     {
@@ -149,6 +160,20 @@ e.GetVolumeId()]), !1)
             Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[LoopTeleportVolumeController] ClientLogic JSON 解析失败", ["FunctionId", e], ["Error", o instanceof Error ? o.message : String(o)])
         }
     }
+    static AwM(o, e)
+    {
+        if (LoopTeleportVolumeController.UwM.has(e)) return [!0, LoopTeleportVolumeController.UwM.get(e)];
+        if (!o) return LoopTeleportVolumeController.UwM.set(e, void 0), [!0, void 0];
+        try
+        {
+            var l = JSON.parse(o);
+            return LoopTeleportVolumeController.UwM.set(e, l), [!0, l]
+        }
+        catch (o)
+        {
+            return Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[LoopTeleportVolumeController] Conditions JSON 解析失败", ["FunctionId", e], ["Error", o instanceof Error ? o.message : String(o)]), [!1, void 0]
+        }
+    }
     static NdS(o, e, l)
     {
         for (const r of o) "PlayEffect" === r.Type ? LoopTeleportVolumeController.HdS(r.EffectConfig, e, l) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[LoopTeleportVolumeController] 未支持的客户端逻辑类型, 已忽略", ["FunctionId", l], ["Type", r.Type])
@@ -159,21 +184,65 @@ e.GetVolumeId()]), !1)
         if (r) switch (o.Type)
         {
             case "ScreenEffect":
-                ModelManager_1.ModelManager.ScreenEffectModel?.PlayScreenEffectForce(r);
+                var t = ModelManager_1.ModelManager.ScreenEffectModel;
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 播放循环传送屏幕特效", ["FunctionId", l], ["Path", r]), t.PlayScreenEffectForce(r), LoopTeleportVolumeController.iLM(r);
                 break;
             case "MpcEffect":
-                var t = Transform_1.Transform.Create(Quat_1.Quat.IdentityProxy, Vector_1.Vector.Create(e.X, e.Y, e.Z), Vector_1.Vector.OneVectorProxy);
-                EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.ToUeTransform(), r, "[LoopTeleportVolumeController.PlayEffect]", void 0, 3);
+                t = Transform_1.Transform.Create(Quat_1.Quat.IdentityProxy, Vector_1.Vector.Create(e.X, e.Y, e.Z), Vector_1.Vector.OneVectorProxy);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 播放循环传送场景特效", ["FunctionId", l], ["Path", r], ["EffectPosition", e]), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.ToUeTransform(), r, "[LoopTeleportVolumeController.PlayEffect]", void 0, 3);
                 break;
             default:
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[LoopTeleportVolumeController] 未支持的特效类型, 已忽略", ["FunctionId", l], ["EffectType", o.Type])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[LoopTeleportVolumeController] 特效路径为空, 跳过播放", ["FunctionId", l], ["EffectType", o.Type])
     }
+    static iLM(l)
+    {
+        LoopTeleportVolumeController.rLM(l), LoopTeleportVolumeController.oLM.set(l, TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            LoopTeleportVolumeController.oLM.delete(l);
+            var o = ResourceSystem_1.ResourceSystem.GetLoadedAsset(l, UE.EffectScreenPlayData_C);
+            e = (ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffectByPath(l), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance());
+            e?.IsValid() && o?.IsValid() && e.DestroyScreenEffect(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 循环传送屏幕特效已到达强制销毁时间", ["Path", l], ["DelayMs", LoopTeleportVolumeController.nLM], ["HasPlayData", void 0 !== o])
+        }, LoopTeleportVolumeController.nLM, void 0, "LoopTeleportVolume.ScreenEffectForceEnd"))
+    }
+    static rLM(o)
+    {
+        var e = LoopTeleportVolumeController.oLM.get(o);
+        e && (LoopTeleportVolumeController.oLM.delete(o), e.Remove())
+    }
+    static sLM()
+    {
+        for (const o of LoopTeleportVolumeController.oLM.values()) o?.Remove();
+        LoopTeleportVolumeController.oLM.clear()
+    }
     static Jby()
     {
         var o = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(Global_1.Global.BaseCharacter, UE.KuroLevelPlaySubsystem.StaticClass());
         return o?.IsValid() ? o : void 0
+    }
+    static FwM()
+    {
+        LoopTeleportVolumeController.NwM && LoopTeleportVolumeController.VwM && GlobalData_1.GlobalData.World?.IsValid() && (ControllerHolder_1.ControllerHolder.WorldController.SetLoopMapStreamingBudgetEnabled(!0); LoopTeleportVolumeController.HwM = !0)
+    }
+    static jwM()
+    {
+        LoopTeleportVolumeController.NwM = !1;
+        LoopTeleportVolumeController.VwM = !1, LoopTeleportVolumeController.HwM && (LoopTeleportVolumeController.HwM = !1, ControllerHolder_1.ControllerHolder.WorldController.SetLoopMapStreamingBudgetEnabled(!1))
+    }
+    static qwM(o)
+    {
+        var e;
+        !LoopTeleportVolumeController.NwM || "LoopTeleportVolume.LoopTeleport" !== o?.ClientReason && "LoopTeleportVolume.LoopTeleport.InVehicle" !== o?.ClientReason || (e = GlobalData_1.GlobalData.World)?.IsValid() && ("LoopTeleportVolume.LoopTeleport.InVehicle" === o?.ClientReason && Global_1.Global.BaseCharacter?.IsValid() && (Global_1.Global.BaseCharacter.D_GetTransformWithUpdate(), ControllerHolder_1.ControllerHolder.RoleTriggerController.UpdateTransform("LoopTeleportVolume.TeleportComplete")); o = UE.KismetSystemLibrary.GetConsoleVariableIntValue("wp.Runtime.ModifyStreamingUpdateInterval"), LoopTeleportVolumeController.$wM && 1 === o || (LoopTeleportVolumeController.WwM = o); LoopTeleportVolumeController.KwM = UE.KismetSystemLibrary.GetFrameCount() + LoopTeleportVolumeController.QwM, LoopTeleportVolumeController.$wM ??= TickSystem_1.TickSystem.Add(LoopTeleportVolumeController.XwM, "LoopTeleportVolume.RestoreStreamingUpdateInterval", 0, !0, 0, !0), LoopTeleportVolumeController.$wM) && UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "wp.Runtime.ModifyStreamingUpdateInterval 1")
+    }
+    static XwM(o)
+    {
+        UE.KismetSystemLibrary.GetFrameCount() > LoopTeleportVolumeController.KwM && LoopTeleportVolumeController.YwM()
+    }
+    static YwM()
+    {
+        var o = LoopTeleportVolumeController.$wM;
+        o && (TickSystem_1.TickSystem.Remove(o.Id), LoopTeleportVolumeController.$wM = void 0; LoopTeleportVolumeController.KwM = 0n; 1 === UE.KismetSystemLibrary.GetConsoleVariableIntValue("wp.Runtime.ModifyStreamingUpdateInterval")) && (o = GlobalData_1.GlobalData.World, UE.KismetSystemLibrary.ExecuteConsoleCommand(o?.IsValid() ? o : void 0, "wp.Runtime.ModifyStreamingUpdateInterval " + LoopTeleportVolumeController.WwM))
     }
     static ayM()
     {
@@ -189,6 +258,7 @@ e.GetVolumeId()]), !1)
     }
     static BdS(o)
     {
+        LoopTeleportVolumeController.NwM || (LoopTeleportVolumeController.NwM = !0, LoopTeleportVolumeController.FwM());
         var e = LoopTeleportVolumeController.jby.get(o);
         return e || (e = new LoopVolumeRuntime(o), LoopTeleportVolumeController.jdS(e) ? (LoopTeleportVolumeController.jby.set(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[LoopTeleportVolumeController] 循环 Volume runtime 初始化成功", ["Actor";
 o.GetName()], ["VolumeId";
@@ -308,26 +378,26 @@ o.GetVolumeId()])
             m = e.Center.Y + e.Extent.Y;
             L = e.Center.Z - e.Extent.Z;
             a = e.Center.Z + e.Extent.Z;
-            V = LoopTeleportVolumeController.UEM(2 * e.Extent.X);
+            i = LoopTeleportVolumeController.UEM(2 * e.Extent.X);
+            for (let o = 1; o < i;
+                ++o)
+            {
+                var C = p + 2 * e.Extent.X * o / i;
+                LoopTeleportVolumeController.BEM(l, C, u, L, C, u, a, LoopTeleportVolumeController.oPy), LoopTeleportVolumeController.BEM(l, C, m, L, C, m, a, LoopTeleportVolumeController.oPy)
+            }
+            var V = LoopTeleportVolumeController.UEM(2 * e.Extent.Y);
             for (let o = 1; o < V;
                 ++o)
             {
-                var i = p + 2 * e.Extent.X * o / V;
-                LoopTeleportVolumeController.BEM(l, i, u, L, i, u, a, LoopTeleportVolumeController.oPy), LoopTeleportVolumeController.BEM(l, i, m, L, i, m, a, LoopTeleportVolumeController.oPy)
-            }
-            var C = LoopTeleportVolumeController.UEM(2 * e.Extent.Y);
-            for (let o = 1; o < C;
-                ++o)
-            {
-                var T = u + 2 * e.Extent.Y * o / C;
+                var T = u + 2 * e.Extent.Y * o / V;
                 LoopTeleportVolumeController.BEM(l, p, T, L, p, T, a, LoopTeleportVolumeController.oPy), LoopTeleportVolumeController.BEM(l, n, T, L, n, T, a, LoopTeleportVolumeController.oPy)
             }
             t = e.BufferDistance;
             if (0 < t)
             {
                 var _ = new UE.VectorDouble(e.Extent.X + t, e.Extent.Y + t, e.Extent.Z + t);
-                s = (UE.KismetSystemLibrary.D_DrawDebugBox(l, o, _, LoopTeleportVolumeController.sPy, r, 0, LoopTeleportVolumeController.nPy), e.Center.X - _.X);
-                c = e.Center.X + _.X;
+                c = (UE.KismetSystemLibrary.D_DrawDebugBox(l, o, _, LoopTeleportVolumeController.sPy, r, 0, LoopTeleportVolumeController.nPy), e.Center.X - _.X);
+                s = e.Center.X + _.X;
                 d = e.Center.Y - _.Y;
                 v = e.Center.Y + _.Y;
                 g = e.Center.Z - _.Z;
@@ -336,7 +406,7 @@ o.GetVolumeId()])
                     ++o)
                 {
                     var E = g + 2 * _.Z * o / f;
-                    LoopTeleportVolumeController.BEM(l, s, d, E, c, d, E, LoopTeleportVolumeController.sPy), LoopTeleportVolumeController.BEM(l, c, d, E, c, v, E, LoopTeleportVolumeController.sPy), LoopTeleportVolumeController.BEM(l, c, v, E, s, v, E, LoopTeleportVolumeController.sPy), LoopTeleportVolumeController.BEM(l, s, v, E, s, d, E, LoopTeleportVolumeController.sPy)
+                    LoopTeleportVolumeController.BEM(l, c, d, E, s, d, E, LoopTeleportVolumeController.sPy), LoopTeleportVolumeController.BEM(l, s, d, E, s, v, E, LoopTeleportVolumeController.sPy), LoopTeleportVolumeController.BEM(l, s, v, E, c, v, E, LoopTeleportVolumeController.sPy), LoopTeleportVolumeController.BEM(l, c, v, E, c, d, E, LoopTeleportVolumeController.sPy)
                 }
             }
         }
@@ -358,6 +428,7 @@ o.GetVolumeId()])
     }
     static lyM()
     {
+        LoopTeleportVolumeController.YwM(), LoopTeleportVolumeController.jwM(), LoopTeleportVolumeController.sLM();
         var o = LoopTeleportVolumeController.jby.size;
         e = LoopTeleportVolumeController.SrM();
         LoopTeleportVolumeController.jby.clear(), LoopTeleportVolumeController.kiS.clear(), LoopTeleportVolumeController.$by = 0;
@@ -365,16 +436,25 @@ o.GetVolumeId()])
     }
     static qFt()
     {
-        LoopTeleportVolumeController.hyM(), LoopTeleportVolumeController.lyM(), LoopTeleportVolumeController.VdS.clear()
+        LoopTeleportVolumeController.hyM(), LoopTeleportVolumeController.lyM(), LoopTeleportVolumeController.VdS.clear(), LoopTeleportVolumeController.UwM.clear()
     }
 }(exports.LoopTeleportVolumeController = LoopTeleportVolumeController).jby = new Map;
 LoopTeleportVolumeController.kiS = new Map;
 LoopTeleportVolumeController.DebugDraw = !1;
 LoopTeleportVolumeController.MrM = !0;
 LoopTeleportVolumeController.tPy = 300, LoopTeleportVolumeController.$by = 0;
+LoopTeleportVolumeController.nLM = 1500;
+LoopTeleportVolumeController.oLM = new Map;
 LoopTeleportVolumeController.nyM = !1;
 LoopTeleportVolumeController.P6y = void 0;
+LoopTeleportVolumeController.NwM = !1;
+LoopTeleportVolumeController.VwM = !1;
+LoopTeleportVolumeController.HwM = !1;
+LoopTeleportVolumeController.QwM = 4n;
+LoopTeleportVolumeController.KwM = 0n;
+LoopTeleportVolumeController.WwM = 4, LoopTeleportVolumeController.$wM = void 0;
 LoopTeleportVolumeController.VdS = new Map;
+LoopTeleportVolumeController.UwM = new Map;
 LoopTeleportVolumeController.bpr = () =>
 {
     for (var [, o] of LoopTeleportVolumeController.jby) o.Entered = !1
@@ -392,6 +472,10 @@ LoopTeleportVolumeController.nye = () =>
         for (let o = 0; e = l.Num(); o < e;
             ++o) LoopTeleportVolumeController.uPy(l.Get(o))
     }
+};
+LoopTeleportVolumeController.FWe = () =>
+{
+    LoopTeleportVolumeController.VwM = !0, LoopTeleportVolumeController.FwM()
 };
 LoopTeleportVolumeController.uPy = o =>
 {

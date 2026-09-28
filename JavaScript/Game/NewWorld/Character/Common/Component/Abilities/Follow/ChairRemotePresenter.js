@@ -105,7 +105,7 @@ this.Em0.ChairCreatureDataId]), 1)))
     {
         var o;
         this.Em0.IsLocalOwner() || (this.Em0.ChairCreatureDataId <= 0 || this.Em0.ChairCreatureDataId !== e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子表现 Notify id 不匹配, 忽略", ["NotifyChairId", e], ["CurrentChairId";
-this.Em0.ChairCreatureDataId]) : (this.ByM(), (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Em0.ChairCreatureDataId)?.Entity)?.Valid && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 收到椅子表现 Notify", ["ChairCreatureDataId", e], ["IsShow", t]), t ? !this.Em0.IsChairShown || this.t0M(o, r, i) ? (this.i0M(o, r, i); this.e0M(o)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子已显示且位置基本一致, 跳过重设", ["ChairCreatureDataId", e]) : this.r0M("PlayerFollowerChairHandler.RemotePresentationHide"))))
+this.Em0.ChairCreatureDataId]) : (this.ByM(), (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Em0.ChairCreatureDataId)?.Entity)?.Valid && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 收到椅子表现 Notify", ["ChairCreatureDataId", e], ["IsShow", t]), t ? !this.Em0.IsChairShown || this.t0M(o, r, i) ? (this.i0M(o, r, i); this.e0M(o)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 椅子已显示且位置基本一致, 跳过重设", ["ChairCreatureDataId", e]), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(o, !0, "PlayerFollowerChairHandler.RemoteEnsureShown", !1)) : this.r0M("PlayerFollowerChairHandler.RemotePresentationHide"))))
     }
     t0M(e, t, r)
     {
@@ -118,7 +118,7 @@ this.Em0.ChairCreatureDataId]) : (this.ByM(), (o = ModelManager_1.ModelManager.C
     e0M(t)
     {
         this.ByM();
-        this.Em0.IsChairShown || (this.Em0.ChangeChairPerformanceState(t, 0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !0, "PlayerFollowerChairHandler.ShowChairRemote", !1); this.Em0.IsChairShown = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 远端显示椅子", ["ChairId", t.Id]));
+        this.Em0.IsChairShown || (this.Em0.ChangeChairPerformanceState(t, 0); this.Em0.IsChairShown = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[PlayerFollowerChairHandler.Remote] 远端显示椅子", ["ChairId", t.Id])), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !0, "PlayerFollowerChairHandler.ShowChairRemote", !1);
         const r = this.Em0.ChairCreatureDataId;
         TimerSystem_1.TimerSystem.Next(() =>
         {

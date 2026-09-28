@@ -47,14 +47,14 @@ class DangoBrawlPnlBagItemView extends DangoBrawlViewItemBase_1.DangoBrawlViewIt
         {
             this.ZGS()
         };
-        this.ExS = (t, i) =>
+        this.ExS = (t, e) =>
         {
             this.ZGS()
         };
         this.qQv = () =>
         {
-            var t, i;
-            void 0 !== this.gkv && (t = this.wPS?.GetDisplayCost() ?? 0; i = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(i < t))
+            var t, e;
+            void 0 !== this.gkv && (t = this.wPS?.GetDisplayCost() ?? 0; e = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(e < t))
         }
     }
     get eOS()
@@ -210,14 +210,14 @@ this.NQv()]);
         var t;
         void 0 !== this.eOS && void 0 !== this.RootItem && this.RootItem.IsValid() && (t = this.eOS.MyLeftTopPos; this.RootItem.SetUIRelativeLocation(new UE.Vector(t.ColIndex * this.GridSize, -t.RowIndex * this.GridSize, 0)))
     }
-    async LTv(i)
+    async LTv(e)
     {
-        var e = this.GetItem(10);
-        a = (e?.SetUIActive(!1); this.GetItem(9));
+        var i = this.GetItem(10);
+        a = (i?.SetUIActive(!1); this.GetItem(9));
         s = (a?.SetAlpha(0), a?.SetUIActive(!0), []);
-        for (let t = 0; t < i; t++)
+        for (let t = 0; t < e; t++)
         {
-            var r = LguiUtil_1.LguiUtil.CopyItem(e, a);
+            var r = LguiUtil_1.LguiUtil.CopyItem(i, a);
             n = (r.SetUIActive(!0), new DangoBrawlGeneralStar_1.DangoBrawlGeneralStar);
             this.RTv.push(n), s.push(n.CreateThenShowByActorAsync(r.GetOwner()))
         }
@@ -225,12 +225,17 @@ this.NQv()]);
     }
     ZFv(t)
     {
-        this.GetItem(9)?.SetAlpha(t ? 1 : 0), t && (t = void 0 !== this.Touch && this.Touch.DraggingUid === this.Uid && void 0 !== this.Touch.DraggingVisual ? this.Touch.DraggingVisual.Rotate : this.GetBoundRotate(); this.uOS(t))
+        this.GetItem(9)?.SetAlpha(t ? 1 : 0), t && (t = this.gwM(); this.uOS(t))
     }
-    cOS(t, i)
+    gwM()
     {
-        i = i ? this.YGS | t : this.YGS & ~t;
-        i !== this.YGS && (this.YGS = i; this.ZFv(this.YGS !== EStarShowReason.None))
+        var t = this.Touch?.DraggingVisual;
+        return void 0 !== t && t.SourceUid === this.Uid || void 0 !== (t = this.Touch?.GetInteractionFsm().GetPayLoad()?.Visual) && t.SourceUid === this.Uid ? t.Rotate : this.GetBoundRotate()
+    }
+    cOS(t, e)
+    {
+        e = e ? this.YGS | t : this.YGS & ~t;
+        e !== this.YGS && (this.YGS = e; this.ZFv(this.YGS !== EStarShowReason.None))
     }
     oOS()
     {
@@ -243,20 +248,20 @@ this.NQv()]);
     async mOS(t)
     {
         await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame(), await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
-        var i = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.eOS.MyConfigId, t);
-        for (let t = 0; t < i.length && t < this.RTv.length; t++)
+        var e = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.eOS.MyConfigId, t);
+        for (let t = 0; t < e.length && t < this.RTv.length; t++)
         {
-            var e = i[t];
-            this.RTv[t].SetUiRelativeLocation(new UE.Vector2D(e.ColIndex * this.GridSize, -e.RowIndex * this.GridSize))
+            var i = e[t];
+            this.RTv[t].SetUiRelativeLocation(new UE.Vector2D(i.ColIndex * this.GridSize, -i.RowIndex * this.GridSize))
         }
         this.dOS()
     }
     async gOS(t)
     {
         await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame(), await DangoBrawlUtil_1.DangoBrawlUtil.WaitFrame();
-        var i;
-        e = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.tOS.MyConfigId, t);
-        for (let t = 0; t < this.RTv.length; t++) this.RTv[t].SetStarVisible(!1), t < e.length && (i = e[t]; this.RTv[t].SetUiRelativeLocation(new UE.Vector2D(i.ColIndex * this.GridSize, -i.RowIndex * this.GridSize)))
+        var e;
+        i = DangoBrawlUtil_1.DangoBrawlUtil.RotateStarPanelPosList(this.tOS.MyConfigId, t);
+        for (let t = 0; t < this.RTv.length; t++) this.RTv[t].SetStarVisible(!1), t < i.length && (e = i[t]; this.RTv[t].SetUiRelativeLocation(new UE.Vector2D(e.ColIndex * this.GridSize, -e.RowIndex * this.GridSize)))
     }
     dOS()
     {
@@ -273,8 +278,8 @@ this.NQv()]);
     }
     w9v()
     {
-        var t, i;
-        void 0 !== this.gkv && (this.gkv.BindData(this.ItemData.MyConfigId); t = this.wPS?.GetDisplayCost() ?? 0; i = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(i < t))
+        var t, e;
+        void 0 !== this.gkv && (this.gkv.BindData(this.ItemData.MyConfigId); t = this.wPS?.GetDisplayCost() ?? 0; e = this.ActData.FightersServerData.GetSelfFighter()?.Cost ?? 0; this.gkv.RefreshOverLimitView(e < t))
     }
     bGS()
     {
@@ -284,8 +289,8 @@ this.NQv()]);
     nOS()
     {
         var t = this.GetItem(15);
-        i = this.GetItem(14);
-        void 0 === t || void 0 === i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagItemView] InitCombineLines template or container null uid=" + this.ItemData?.MyUid) : (this.zGS?.Destroy(); this.zGS = new DangoBrawlCombineGuideLineHost_1.DangoBrawlCombineGuideLineHost(this; this.GetDragSourceKind(); this.ActData, t, i))
+        e = this.GetItem(14);
+        void 0 === t || void 0 === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagItemView] InitCombineLines template or container null uid=" + this.ItemData?.MyUid) : (this.zGS?.Destroy(); this.zGS = new DangoBrawlCombineGuideLineHost_1.DangoBrawlCombineGuideLineHost(this; this.GetDragSourceKind(); this.ActData, t, e))
     }
     hOS()
     {
@@ -300,9 +305,9 @@ this.NQv()]);
     {
         this.zGS?.RebuildShowing()
     }
-    SetCombineGuideLineReason(t, i)
+    SetCombineGuideLineReason(t, e)
     {
-        i && !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1) ? this.zGS?.SetReason(t, !0) : this.zGS?.SetReason(t, i)
+        e && !DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfLayerMode(!1) ? this.zGS?.SetReason(t, !0) : this.zGS?.SetReason(t, e)
     }
     ClearCombineFlyTween()
     {
@@ -311,24 +316,24 @@ this.NQv()]);
     }
     async PlayCombineSubAsync(t)
     {
-        var i = this.GetItem(19);
-        e = i?.GetParentAsUIItem();
-        if (void 0 !== i && i.IsValid() && void 0 !== e && e.IsValid())
+        var e = this.GetItem(19);
+        i = e?.GetParentAsUIItem();
+        if (void 0 !== e && e.IsValid() && void 0 !== i && i.IsValid())
         {
-            const n = i;
-            var e = e.GetLGUISpaceAbsolutePosition();
-            a = this.RootItem?.GetLGUISpaceAbsolutePosition() ?? e;
+            const n = e;
+            var i = i.GetLGUISpaceAbsolutePosition();
+            a = this.RootItem?.GetLGUISpaceAbsolutePosition() ?? i;
             s = .5 * (this.RootItem?.GetWidth() ?? 0);
             r = .5 * (this.RootItem?.GetHeight() ?? 0);
-            const h = a.X + s - e.X;
-            o = a.Y - r - e.Y;
-            _ = t.X - e.X;
-            l = t.Y - e.Y;
-            g = (i.SetUIRelativeLocation(new UE.Vector(h, o, 0)); i.SetUIActive(!0); this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinB); this.ClearCombineFlyTween(); this.JGS = new LguiFloatTween_1.LguiFloatTween, new CustomPromise_1.CustomPromise);
+            const o = a.X + s - i.X;
+            h = a.Y - r - i.Y;
+            _ = t.X - i.X;
+            l = t.Y - i.Y;
+            g = (e.SetUIRelativeLocation(new UE.Vector(o, h, 0)); e.SetUIActive(!0); this.SequencePlayer?.PlaySequencePurely(DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinB); this.ClearCombineFlyTween(); this.JGS = new LguiFloatTween_1.LguiFloatTween, new CustomPromise_1.CustomPromise);
             this.JGS.BindUpdateTween(t =>
             {
-                var i;
-                n.IsValid() && (i = h + (_ - h) * t; t = o + (l - o) * t; n.SetUIRelativeLocation(new UE.Vector(i, t, 0)))
+                var e;
+                n.IsValid() && (e = o + (_ - o) * t; t = h + (l - h) * t; n.SetUIRelativeLocation(new UE.Vector(e, t, 0)))
             });
             this.JGS.BindCompleteTween(() =>
             {
@@ -345,15 +350,15 @@ this.NQv()]);
     }
     async PlayCombineFinishAsync()
     {
-        var t, i;
-        void 0 !== this.SequencePlayer && (t = new CustomPromise_1.CustomPromise; i = (ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(this.MyConfigId)?.Quality ?? 0) >= DangoBrawlDefine_1.EDangoBrawlItemQuality.Orange ? DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinFinishRG : DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinFinish, await this.SequencePlayer.PlaySequenceAsync(i, t))
+        var t, e;
+        void 0 !== this.SequencePlayer && (t = new CustomPromise_1.CustomPromise; e = (ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigById(this.MyConfigId)?.Quality ?? 0) >= DangoBrawlDefine_1.EDangoBrawlItemQuality.Orange ? DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinFinishRG : DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackCombinFinish, await this.SequencePlayer.PlaySequenceAsync(e, t))
     }
     GetCombineFxAbsPos()
     {
         var t = this.RootItem?.GetLGUISpaceAbsolutePosition() ?? new UE.Vector(0, 0, 0);
-        i = .5 * (this.RootItem?.GetWidth() ?? 0);
-        e = .5 * (this.RootItem?.GetHeight() ?? 0);
-        return new UE.Vector(t.X + i, t.Y - e, 0)
+        e = .5 * (this.RootItem?.GetWidth() ?? 0);
+        i = .5 * (this.RootItem?.GetHeight() ?? 0);
+        return new UE.Vector(t.X + e, t.Y - i, 0)
     }
     GetOwnerUid()
     {
@@ -367,9 +372,9 @@ this.NQv()]);
     {
         return this.RootItem
     }
-    NotifyAsPartner(t, i)
+    NotifyAsPartner(t, e)
     {
-        this.zGS?.SetPartnerReason(t, i)
+        this.zGS?.SetPartnerReason(t, e)
     }
     RefreshLineAngles()
     {

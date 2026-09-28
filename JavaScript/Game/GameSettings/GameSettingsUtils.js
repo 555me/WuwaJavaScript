@@ -87,7 +87,7 @@ class GameSettingsUtils
     }
     static ApplyShadowQuality(e)
     {
-        return UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "sg.ShadowQuality " + e), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.SCENEAO), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(808, e.toString()), !0
+        return UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "sg.ShadowQuality " + e), GameSettingsManager_1.GameSettingsManager.IsValid(GameSettingsDefine_1.EFunction.SCENEAO) && this.ApplySceneAo(GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.SCENEAO), e), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(808, e.toString()), !0
     }
     static ApplyDisplayMode(e)
     {
@@ -153,22 +153,10 @@ class GameSettingsUtils
     {
         return Info_1.Info.IsPcOrGamepadPlatform(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing " + (0 === e ? 0 : 2)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(802, e.toString()), !0
     }
-    static ApplySceneAo(e)
+    static ApplySceneAo(e, a)
     {
-        if (Info_1.Info.IsPcOrGamepadPlatform())
-        {
-            var a = 0 < e ? -1 : 0;
-            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AmbientOcclusionLevels " + a), RenderDataManager_1.RenderDataManager.Get().SetGrassAo(e), 1 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DistanceFieldAO 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DistanceFieldAOQuality " + e)) : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DistanceFieldAO 0"), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(810, e.toString())
-        }
-        else
-        {
-            var a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsIOSPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsOpenHarmonyPlatformAOValid();
-            t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.SHADOWQUALITY);
-            if (void 0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "【移动端】设定场景AO时，不能获得阴影质量保存值"), !1;
-            t = 0 < t && a ? e : 0;
-            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.SSAO " + t), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetGlobalShaderParameters(), new UE.FName("EnableMobileScreenAO"), t), RenderDataManager_1.RenderDataManager.Get().SetGrassAo(t), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(810, t.toString())
-        }
-        return !0
+        var t;
+        return Info_1.Info.IsPcOrGamepadPlatform() ? (t = 0 < e ? -1 : 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AmbientOcclusionLevels " + t), RenderDataManager_1.RenderDataManager.Get().SetGrassAo(e), 1 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DistanceFieldAO 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DistanceFieldAOQuality " + e)) : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DistanceFieldAO 0"), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(810, e.toString())) : (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsIOSPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsOpenHarmonyPlatformAOValid(); a = 0 < (a ?? GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.SHADOWQUALITY)) && t ? e : 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.SSAO " + a), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetGlobalShaderParameters(), new UE.FName("EnableMobileScreenAO"), a), RenderDataManager_1.RenderDataManager.Get().SetGrassAo(a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(810, a.toString())), !0
     }
     static ApplyNpcDensity(e)
     {
@@ -465,7 +453,7 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     {
         let a = 0;
         t = 0;
-        2 === e && (a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.HorizontalViewRevert) ?? 0; t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.VerticalViewRevert) ?? 0);
+        2 === e && (a = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.HorizontalViewRevert); t = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.VerticalViewRevert));
         this.ApplyHorizontalViewRevert(a);
         this.ApplyVerticalViewRevert(t)
     }

@@ -88,9 +88,9 @@ class DangoBrawlStickyCtrl
     }
     Shy(i, t)
     {
-        var a, e, r, o;
-        s = this.yQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
-        void 0 !== s?.BagExtra && void 0 !== (s = s.BagExtra.GetGridContainer()) && s.IsValid() && (a = DangoBrawlDefine_1.DangoBrawlConst.GridSize; s = s.GetLGUISpaceAbsolutePosition(); e = i.GetLguiTopLeft(); o = Math.round((e.X - s.X) / a); r = Math.round((s.Y - e.Y) / a); o = s.X + o * a - e.X; s = s.Y - r * a - e.Y, i.MoveTo(new UE.Vector2D(t.X + o, t.Y + s)))
+        var a;
+        e = this.yQv.GetZone(DangoBrawlDefine_1.EDragTargetKind.Bag);
+        void 0 !== e?.BagExtra && void 0 !== (e = e.BagExtra.GetGridContainer()) && e.IsValid() && (a = DangoBrawlDefine_1.DangoBrawlConst.GridSize; e = DangoBrawlUtil_1.DangoBrawlUtil.CalcGridSnapByPointer(e, i, t, a), i.MoveTo(e.CorrectedPointer))
     }
     static nDS()
     {

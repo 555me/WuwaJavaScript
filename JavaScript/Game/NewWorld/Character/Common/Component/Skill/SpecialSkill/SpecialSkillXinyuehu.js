@@ -23,6 +23,7 @@ class SpecialSkillXinyuehu extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     {
         super(...arguments);
         this.Nce = void 0;
+        this.TwM = !0;
         this.mBe = void 0;
         this.UMS = void 0;
         this.xMS = !1;
@@ -64,8 +65,20 @@ class SpecialSkillXinyuehu extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
         super.OnActivate();
         this.xMS && this.GoS()
     }
+    OnEnable()
+    {
+        super.OnEnable();
+        this.TwM = !0;
+        this.xMS && this.GoS()
+    }
+    OnDisable()
+    {
+        this.TwM = !1;
+        this.xMS && this.Nce?.SetInputAngleRanges(void 0), super.OnDisable()
+    }
     OnEnd()
     {
+        this.TwM = !1;
         this.OMS();
         this.TagComp?.RemoveTagAddOrRemoveListener(903316220; this.kMS);
         this.BMS?.EndTask();
@@ -119,7 +132,7 @@ class SpecialSkillXinyuehu extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     }
     OMS()
     {
-        this.xMS && (this.xMS = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun; this.EtS); this.FMS(); this.TagComp?.RemoveTag(-1940792318); this.TagComp?.RemoveTag(1204758503); this.ActorComp?.MoveComp?.SetInputAngleRanges(void 0); this.gTM())
+        this.xMS && (this.xMS = !1; this.Nce?.SetInputAngleRanges(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun; this.EtS); this.FMS(); this.TagComp?.RemoveTag(-1940792318); this.TagComp?.RemoveTag(1204758503); this.gTM())
     }
     ItS()
     {
@@ -160,11 +173,11 @@ this.StS], ["angleDeg", i]))
     GoS()
     {
         var t;
-        this.xMS && ((t = !!this.mBe?.IsWalkMode) ? (this.TagComp?.RemoveTag(1204758503); this.TagComp?.HasTag(-1940792318) || this.TagComp?.AddTag(-1940792318)) : (this.TagComp?.RemoveTag(-1940792318); this.TagComp?.HasTag(1204758503) || this.TagComp?.AddTag(1204758503)); this.ActorComp?.MoveComp) && (!!this.TagComp?.HasTag(500869503) ? this.ActorComp.MoveComp.SetInputAngleRanges(void 0) : t ? this.ActorComp.MoveComp.SetInputAngleRanges([
+        this.xMS && ((t = !!this.mBe?.IsWalkMode) ? (this.TagComp?.RemoveTag(1204758503); this.TagComp?.HasTag(-1940792318) || this.TagComp?.AddTag(-1940792318)) : (this.TagComp?.RemoveTag(-1940792318); this.TagComp?.HasTag(1204758503) || this.TagComp?.AddTag(1204758503)); this.TwM) && this.Nce && this.ActorComp?.MoveComp && (!!this.TagComp?.HasTag(500869503) ? this.Nce.SetInputAngleRanges(void 0) : t ? this.Nce.SetInputAngleRanges([
         {
             PassRange: [0, 360],
             ClampRange: [285, 75]
-        }]) : (this.ActorComp.MoveComp.ResetTurnRate(); this.ActorComp.MoveComp.SetInputAngleRanges([
+        }]) : (this.ActorComp.MoveComp.ResetTurnRate(); this.Nce.SetInputAngleRanges([
         {
             PassRange: [210, 150],
             ClampRange: [285, 75]

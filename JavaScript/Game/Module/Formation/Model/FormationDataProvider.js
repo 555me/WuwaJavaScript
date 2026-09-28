@@ -56,28 +56,37 @@ class FormationDataProvider
     }
     Yqv(e, r, a)
     {
-        var l, o, n, i;
         e = ModelManager_1.ModelManager.FormationModel.GetFormationData(e)?.GetRoleDataByPosition(r);
-        return !e || (l = e.PlayerId; o = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance(); n = ModelManager_1.ModelManager.CreatureModel?.GetScenePlayerData(l), o && !n) ? this.Bqv() : (o = ModelManager_1.ModelManager.OnlineModel?.GetWorldTeamPlayerFightInfo(l); n = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(l)?.PlayerNumber ?? 1; i = ModelManager_1.ModelManager.GameModeModel?.IsMulti ?? !1,
-        {
+        if (!e) return this.Bqv();
+        var l = e.PlayerId;
+        o = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
+        n = ModelManager_1.ModelManager.CreatureModel?.GetScenePlayerData(l);
+        if (o && !n) return this.Bqv();
+        var o = ModelManager_1.ModelManager.OnlineModel?.GetWorldTeamPlayerFightInfo(l);
+        n = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(l);
+        i = n?.PlayerNumber ?? 1;
+        let t = o?.Name ?? "";
+        "" !== t && (t = n?.GetRawName() ?? t);
+        n = ModelManager_1.ModelManager.GameModeModel?.IsMulti ?? !1;
+        return {
             ConfigId: e.ConfigId,
             SkinId: e.RoleSkinId,
             Level: e.Level,
-            Name: o?.Name ?? "",
-            OnlineIndex: n,
+            Name: t,
+            OnlineIndex: i,
             PlayerId: l,
             ThirdPartyOnlineId: o?.ThirdPartyOnlineName ?? "",
             CanUseSpecialTrialRole: !1,
             IsDead: !1,
             IsTrialRole: !1,
             IsSelf: l === a,
-            IsMultiContext: i,
-            IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && i,
+            IsMultiContext: n,
+            IsThirdPartyVisible: ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() && n,
             SkillBranch: this.kqv(e.ConfigId, r, l),
             WeeklyRogue: this.Ciy(e.ConfigId),
             TowerCost: this.piy(e.ConfigId),
             Equip: e.Equip
-        })
+        }
     }
     Bqv()
     {

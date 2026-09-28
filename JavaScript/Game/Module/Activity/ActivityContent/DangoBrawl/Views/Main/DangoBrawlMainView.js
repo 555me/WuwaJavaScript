@@ -143,7 +143,7 @@ this.P3v.CreateThenShowByActorAsync(this.GetButton(10).GetOwner())]);
     D3v()
     {
         var t;
-        void 0 !== this.CNe && (t = this.nQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.nQv.GetLimitCoinCost()); this.b3v?.SetProgressText(t[0] + "/" + t[1]); this.P3v?.SetButtonState(); this.uXg?.SetButtonState())
+        void 0 !== this.CNe && (t = this.nQv.GetTaskProgress(); this.c3v?.SetProgressText(DangoBrawlDefine_1.EDangoBrawlTextKey.ActShopNumFormat; this.nQv.GetShopCoinCost()); this.b3v?.SetProgressText(t[0] + "/" + t[1]); this.P3v?.SetButtonState(); this.uXg?.SetButtonState())
     }
     Bs0()
     {

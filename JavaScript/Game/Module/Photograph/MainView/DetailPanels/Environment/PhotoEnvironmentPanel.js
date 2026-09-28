@@ -45,7 +45,7 @@ class PhotoEnvironmentPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
         };
         this.TJS = t =>
         {
-            t < 0 || t >= this.MJS.length || (this.fJS?.SelectGridProxy(t); t = this.MJS[t]; this.ViewModel.CurrentWeatherId = t.WeatherId; this.wJS()?.SelectWeather(t.WeatherId, t.IsDefault, 0))
+            t < 0 || t >= this.MJS.length || (this.fJS?.SelectGridProxy(t); t = this.MJS[t]; this.ViewModel.CurrentWeatherId = t.WeatherId; this.wJS()?.SelectWeather(t.WeatherId, t.IsDefault))
         };
         this.RJS = t =>
         {

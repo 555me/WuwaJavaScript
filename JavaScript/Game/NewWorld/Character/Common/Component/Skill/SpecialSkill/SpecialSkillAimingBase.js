@@ -129,11 +129,11 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
                             {
                                 o.add(m);
                                 var n = m.Entity.GetComponent(3);
-                                h = n?.GetMapPartCollision();
+                                l = n?.GetMapPartCollision();
                                 if (n?.LockOnParts?.size)
-                                    for (var [, l] of n.LockOnParts) l.SoftLockValid && (l = this.CheckLockOnPoint(m, "", l.BoneNameString, t)) && (!r || l.Score < r.Score) && (r = l);
-                                else if (h?.size)
-                                    for (var [a] of h)
+                                    for (var [, h] of n.LockOnParts) h.SoftLockValid && (h = this.CheckLockOnPoint(m, "", h.BoneNameString, t)) && (!r || h.Score < r.Score) && (r = h);
+                                else if (l?.size)
+                                    for (var [a] of l)
                                     {
                                         a = this.CheckLockOnPoint(m, a, "", t);
                                         a && (!r || a.Score < r.Score) && (r = a)
@@ -153,19 +153,22 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     CheckLockOnPoint(i, t, e, s)
     {
-        t = this.kxv(i, t, e);
-        if (HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t.ToUeVector(); this.jma))
+        var r = this.kxv(i, t, e);
+        if (HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(r.ToUeVector(); this.jma))
         {
             s = s(this.jma);
             if (s !== Number.MAX_VALUE)
             {
-                var r = i.Entity.GetComponent(1).Owner;
-                if (!r?.IsValid() || r.WasRecentlyPassVisibilityTest(.1)) return {
+                var o = i.Entity.GetComponent(1).Owner;
+                if (!o?.IsValid() || o.WasRecentlyPassVisibilityTest(.1)) return {
                     Handle: i,
                     SocketName: e,
                     Score: s,
-                    TargetLocation: Vector_1.Vector.Create(t)
-                }
+                    TargetLocation: Vector_1.Vector.Create(r)
+                };
+                CombatLog_1.CombatLog.Warn("Skill"; this.SpecialSkillComponent.Entity, "SpecialSkillAimingBase.CheckLockOnPoint - Target not recently pass visibility test", ["Target", i.Id], ["Part", t], ["Socket", e], ["ScreenX";
+this.jma.X], ["ScreenY";
+this.jma.Y], ["VisibilityTolerance", .1])
             }
         }
     }

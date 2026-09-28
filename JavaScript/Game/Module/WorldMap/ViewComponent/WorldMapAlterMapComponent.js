@@ -51,7 +51,7 @@ class WorldMapAlterMapComponent extends MapComponent_1.MapComponent
         var i = this.NYa.Map;
         i.UnBindMapTileDelegate(), ControllerHolder_1.ControllerHolder.WorldMapController.ClearFocalMarkItem();
         this.NYa.CancelAllTasks();
-        this.NYa.ReloadComponent(8), void 0 !== t && e === i.MapId && (this.InverseTowerCtrlRoot.SetUIActive(!0); this.PUc(); this.AUc = new CustomPromise_1.CustomPromise; this.WorldMapViewPlaySequenceFunction?.("InverTower", !0).then(() =>
+        this.NYa.ReloadComponent(8), void 0 !== t && e === i.MapId && t !== i.MapGravity && (this.InverseTowerCtrlRoot.SetUIActive(!0); this.PUc(); this.AUc = new CustomPromise_1.CustomPromise; this.WorldMapViewPlaySequenceFunction?.("InverTower", !0).then(() =>
         {
             this.InverseTowerCtrlRoot.SetUIActive(!1)
         })), await this.xUc(e, t, a)

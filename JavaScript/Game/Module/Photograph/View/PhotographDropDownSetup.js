@@ -35,11 +35,11 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase
                 this.GetItem(2)?.SetUIActive(!1)
             })
         };
-        this.ELt = (e, o) =>
+        this.ELt = (e, t) =>
         {
-            var t;
-            8 === this.SetupValueType && PhotographController_1.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, o.Id);
-            this.SetupConfig.IsLocalStorage && ((t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).set(this.SetupValueType, o.Id), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption, t))
+            var o;
+            8 === this.SetupValueType && PhotographController_1.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, t.Id);
+            this.SetupConfig.IsLocalStorage && ((o = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).set(this.SetupValueType, t.Id), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption, o))
         }
     }
     OnRegisterComponent()
@@ -66,6 +66,11 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase
         this.Refresh();
         this.BNe()
     }
+    InitializeById(e)
+    {
+        super.InitializeById(e);
+        this.BNe()
+    }
     BNe()
     {
         var e = this.GetItem(2);
@@ -73,14 +78,14 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase
     }
     Refresh()
     {
-        var e, o;
-        this.SetupConfig && 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name; o = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(o, e); this._bi())
+        var e, t;
+        this.SetupConfig && 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name; t = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e); this._bi())
     }
     _bi()
     {
         var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoDropDownDataList(this.SetupValueType).filter(e => e.IsShowInLowDevice || !Info_1.Info.IsLowMemoryDevice);
-        const o = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType);
-        this.hbi.InitScroll(e; this.g8e, e.findIndex(e => e.Id === o))
+        const t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType);
+        this.hbi.InitScroll(e; this.g8e, e.findIndex(e => e.Id === t))
     }
     OnBeforeDestroy()
     {

@@ -79,6 +79,7 @@ class BagSourceAdapter
         var n = t.GetItem(r.SourceUid) ?? r.DraggableItem?.MyItemData;
         if (void 0 === n) return !1;
         var l = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController;
+        if (l.IsBagOperatePending) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[协议闸门] 拦截落定 uid=${r.SourceUid} source=Bag target=${e.Kind}（上一发背包操作未回包）`), !1;
         switch (e.Kind)
         {
             case DangoBrawlDefine_1.EDragTargetKind.Bag:
@@ -120,19 +121,19 @@ class BagSourceAdapter
                 if (void 0 === a) return [];
                 var t = [];
                 t.push(BagSourceAdapter.CUS(r.SourceUid, a.MyLeftTopPos, a.MyRotation));
-                for (const _ of r.Followers)
+                for (const g of r.Followers)
                 {
                     var i;
-                    n = _.View.MyItemData?.MyUid;
+                    n = g.View.MyItemData?.MyUid;
                     void 0 === n || n <= 0 || void 0 !== (i = o.GetItem(n)) && t.push(BagSourceAdapter.CUS(n, i.MyLeftTopPos, i.MyRotation))
                 }
                 return [...t];
             case DangoBrawlDefine_1.EDragTargetKind.Bench:
                 var l = [];
                 l.push(BagSourceAdapter.pUS(r.SourceUid));
-                for (const s of r.Followers)
+                for (const _ of r.Followers)
                 {
-                    var v = s.View.MyItemData?.MyUid;
+                    var v = _.View.MyItemData?.MyUid;
                     void 0 === v || v <= 0 || l.push(BagSourceAdapter.pUS(v))
                 }
                 return [...l];
@@ -165,7 +166,7 @@ class BagSourceAdapter
         var t = [];
         i = this.Pe.BagpackData;
         n = i?.GetItem(r.SourceUid) ?? r.DraggableItem?.MyItemData;
-        return void 0 === i || void 0 === n ? [!1, t] : (i = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController, [await this.vUS(r, e, n, i, a, !0, t), t])
+        return void 0 === i || void 0 === n ? [!1, t] : (i = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController).IsBagOperatePending ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[协议闸门] 拦截落定 uid=${r.SourceUid} source=Bag target=BestEffort（上一发背包操作未回包）`), [!1, t]) : [await this.vUS(r, e, n, i, a, !0, t), t]
     }
     async vUS(e, o, r, a, t, i; n = void 0)
     {
@@ -173,21 +174,21 @@ class BagSourceAdapter
         var l = this.Pe.BagpackData;
         if (void 0 === l) return !1;
         var v = r.MyLeftTopPos.RowIndex === o.Bag.LeftTopPos.RowIndex && r.MyLeftTopPos.ColIndex === o.Bag.LeftTopPos.ColIndex && r.MyRotation === o.Bag.Rotate;
-        _ = t?.length ?? 0;
-        s = void 0 !== l.GetItem(e.SourceUid);
-        if (v && 0 === _ && s) return this.fUS(e), !0;
+        g = t?.length ?? 0;
+        _ = void 0 !== l.GetItem(e.SourceUid);
+        if (v && 0 === g && _) return this.fUS(e), !0;
         var v = DangoBrawlUtil_1.DangoBrawlUtil.GetRotatedLeftTopPos(r.MyLeftTopPos, r.MyRotation, o.Bag.Rotate, r.MyConfigId);
-        g = o.Bag.LeftTopPos.RowIndex - v.RowIndex;
+        s = o.Bag.LeftTopPos.RowIndex - v.RowIndex;
         f = o.Bag.LeftTopPos.ColIndex - v.ColIndex;
-        c = r.MyLeftTopPos;
-        B = r.MyRotation;
+        B = r.MyLeftTopPos;
+        c = r.MyRotation;
         u = this.Aay(e);
         D = [];
         D[0] = Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
         {
             Item: r,
-            Pos: c,
-            Rot: B
+            Pos: B,
+            Rot: c
         });
         for (let r = 0; r < u.length; r++)
         {
@@ -208,7 +209,7 @@ class BagSourceAdapter
         for (let r = 0; r < u.length; r++)
         {
             var h = u[r],
-                [S, C] = DangoBrawlUtil_1.DangoBrawlUtil.RotateFollower(h, c, e.ConfigId, B, o.Bag.Rotate, g, f);
+                [S, C] = DangoBrawlUtil_1.DangoBrawlUtil.RotateFollower(h, B, e.ConfigId, c, o.Bag.Rotate, s, f);
             if (h.MyLeftTopPos = S; h.MyRotation = C, l.AddItemData(h, !1)) p.push(BagSourceAdapter.CUS(h.MyUid, S, C));
             else
             {
@@ -219,9 +220,9 @@ class BagSourceAdapter
             }
         }
         this.fUS(e);
-        _ = i && 0 < m.length ? BagSourceAdapter.MUS(m, t) : t;
-        s = await this.gQv(a, e.SourceUid, DangoBrawlDefine_1.EBagOpKind.BagToBag, o, [...p], _);
-        return s || (BagSourceAdapter.abS.RestoreToServerAnchor(BagSourceAdapter.EUS(e, u)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[CommitToBagCore] 主体 uid=${e.SourceUid} 本地已落定但服务端拒绝(RPC 失败)，已回滚至服务器锚点 target=[${o.Bag.LeftTopPos.RowIndex},${o.Bag.LeftTopPos.ColIndex}]r` + o.Bag.Rotate)), s
+        g = i && 0 < m.length ? BagSourceAdapter.MUS(m, t) : t;
+        _ = await this.gQv(a, e.SourceUid, DangoBrawlDefine_1.EBagOpKind.BagToBag, o, [...p], g);
+        return _ || (BagSourceAdapter.abS.RestoreToServerAnchor(BagSourceAdapter.EUS(e, u)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[CommitToBagCore] 主体 uid=${e.SourceUid} 本地已落定但服务端拒绝(RPC 失败)，已回滚至服务器锚点 target=[${o.Bag.LeftTopPos.RowIndex},${o.Bag.LeftTopPos.ColIndex}]r` + o.Bag.Rotate)), _
     }
     async cQv(r, e, o, a)
     {
@@ -231,12 +232,12 @@ class BagSourceAdapter
         n = this.Aay(r);
         l = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(o.MyUid, o.MyConfigId);
         v = (t.RemoveItemData(r.SourceUid), i.AddItemDataToMap(l, e.Bench.LguiPos, o.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, r.SourceUid), []);
-        for (const s of n)
+        for (const _ of n)
         {
-            var _ = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(s.MyUid, s.MyConfigId);
-            _ = (t.RemoveItemData(s.MyUid), i.AddItemDataToMap(_, void 0, s.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, s.MyUid), Protocol_1.Aki.Protocol.Sev.create());
-            _.gz0 = s.MyUid;
-            _.nKn = Protocol_1.Aki.Protocol.Yz0.vz0, v.push(_)
+            var g = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(_.MyUid, _.MyConfigId);
+            g = (t.RemoveItemData(_.MyUid), i.AddItemDataToMap(g, void 0, _.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, _.MyUid), Protocol_1.Aki.Protocol.Sev.create());
+            g.gz0 = _.MyUid;
+            g.nKn = Protocol_1.Aki.Protocol.Yz0.vz0, v.push(g)
         }
         l = await this.gQv(a, r.SourceUid, DangoBrawlDefine_1.EBagOpKind.BagToBench, e, [...v]);
         return l || (BagSourceAdapter.abS.RestoreToServerAnchor(BagSourceAdapter.EUS(r, n)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagSourceAdapter] Bag→Bench RPC 失败，已回滚至服务器锚点")), l
@@ -260,15 +261,15 @@ class BagSourceAdapter
         for (let r = 0; r < t.length; r++) l[r] = t[r].MyUid;
         var n = void 0 !== i;
         v = 0 < DangoBrawlUtil_1.DangoBrawlUtil.GetSellPrice(r.ConfigId);
-        _ = i?.BeginSellCoinHold() ?? 0;
-        if (!await e.RequestShopSell(r.SourceUid, !1, l, n)) return i?.CancelSell(_), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagSourceAdapter] Bag → Shop 失败"), !1;
-        for (const g of t)
+        g = i?.BeginSellCoinHold() ?? 0;
+        if (!await e.RequestShopSell(r.SourceUid, !1, l, n)) return i?.CancelSell(g), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BagSourceAdapter] Bag → Shop 失败"), !1;
+        for (const s of t)
         {
-            var s = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(g.MyUid, g.MyConfigId);
-            o.RemoveItemData(g.MyUid), a.AddItemDataToMap(s)
+            var _ = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(s.MyUid, s.MyConfigId);
+            o.RemoveItemData(s.MyUid), a.AddItemDataToMap(_)
         }
         for (const f of t) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, f.MyUid);
-        return await DangoBrawlUtil_1.DangoBrawlUtil.FinishSellAsync(r.SourceUid, _, DangoBrawlDefine_1.DangoBrawlConst.SellFlyDurationDrag, DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackShopSell, v), !0
+        return await DangoBrawlUtil_1.DangoBrawlUtil.FinishSellAsync(r.SourceUid, g, DangoBrawlDefine_1.DangoBrawlConst.SellFlyDurationDrag, DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackShopSell, v), !0
     }
     Uay(r, e, o)
     {
@@ -289,46 +290,46 @@ class BagSourceAdapter
             var n = DangoBrawlUtil_1.DangoBrawlUtil.GetRotatedLeftTopPos(r.MyLeftTopPos, r.MyRotation, o.Bag.Rotate, r.MyConfigId);
             l = o.Bag.LeftTopPos.RowIndex - n.RowIndex;
             v = o.Bag.LeftTopPos.ColIndex - n.ColIndex;
-            _ = r.MyLeftTopPos;
-            s = r.MyRotation;
-            g = this.Aay(e);
+            g = r.MyLeftTopPos;
+            _ = r.MyRotation;
+            s = this.Aay(e);
             f = [];
             f[0] = Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
             {
                 Item: r,
-                Pos: _,
-                Rot: s
+                Pos: g,
+                Rot: _
             });
-            for (let r = 0; r < g.length; r++)
+            for (let r = 0; r < s.length; r++)
             {
-                var c = g[r];
+                var B = s[r];
                 f[r + 1] = Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
                 {
-                    Item: c,
-                    Pos: c.MyLeftTopPos,
-                    Rot: c.MyRotation
+                    Item: B,
+                    Pos: B.MyLeftTopPos,
+                    Rot: B.MyRotation
                 })
             }
-            var B = BagSourceAdapter.abS.TakeSnapshot(f);
+            var c = BagSourceAdapter.abS.TakeSnapshot(f);
             i.RemoveItemData(e.SourceUid, !1);
-            for (const w of g) i.RemoveItemData(w.MyUid, !1);
+            for (const w of s) i.RemoveItemData(w.MyUid, !1);
             if (r.MyLeftTopPos = o.Bag.LeftTopPos; r.MyRotation = o.Bag.Rotate, i.AddItemData(r, !1))
             {
-                for (let r = 0; r < g.length; r++)
+                for (let r = 0; r < s.length; r++)
                 {
-                    var u = g[r],
-                        [D, d] = DangoBrawlUtil_1.DangoBrawlUtil.RotateFollower(u, _, e.ConfigId, s, o.Bag.Rotate, l, v);
+                    var u = s[r],
+                        [D, d] = DangoBrawlUtil_1.DangoBrawlUtil.RotateFollower(u, g, e.ConfigId, _, o.Bag.Rotate, l, v);
                     if (u.MyLeftTopPos = D; u.MyRotation = d, !i.AddItemData(u, !1))
                     {
-                        if (!a) return void BagSourceAdapter.abS.RestoreSnapshot(B);
+                        if (!a) return void BagSourceAdapter.abS.RestoreSnapshot(c);
                         u.MyLeftTopPos = f[r + 1].Pos;
                         u.MyRotation = f[r + 1].Rot;
                         this.SUS(u), t.push(u.MyUid), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoBrawl", 109, `[ApplyLocalBagToBagCore] best-effort follower uid=${u.MyUid} 落地失败，移入备战席`)
                     }
                 }
-                return this.fUS(e), B
+                return this.fUS(e), c
             }
-            BagSourceAdapter.abS.RestoreSnapshot(B)
+            BagSourceAdapter.abS.RestoreSnapshot(c)
         }
     }
     xay(r, e, o)
@@ -356,12 +357,12 @@ class BagSourceAdapter
                 })
             }
             var v = BagSourceAdapter.abS.TakeSnapshot(n);
-            _ = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(o.MyUid, o.MyConfigId);
-            a.RemoveItemData(r.SourceUid), t.AddItemDataToMap(_, e.Bench.LguiPos, o.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, r.SourceUid);
-            for (const g of i)
+            g = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(o.MyUid, o.MyConfigId);
+            a.RemoveItemData(r.SourceUid), t.AddItemDataToMap(g, e.Bench.LguiPos, o.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, r.SourceUid);
+            for (const s of i)
             {
-                var s = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(g.MyUid, g.MyConfigId);
-                a.RemoveItemData(g.MyUid), t.AddItemDataToMap(s, void 0, g.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, g.MyUid)
+                var _ = DangoBrawlServerData_1.DangoBrawlBenchServerData.MakeData(s.MyUid, s.MyConfigId);
+                a.RemoveItemData(s.MyUid), t.AddItemDataToMap(_, void 0, s.MyRotation), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BagToBench, s.MyUid)
             }
             return v
         }
@@ -468,16 +469,16 @@ class BagSourceAdapter
             {
                 var i, n;
                 l = e.GetLGUISpaceAbsolutePosition();
-                for (const _ of a.GetItemList())
-                    if (_.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Item)
+                for (const g of a.GetItemList())
+                    if (g.MyTemplateType === DangoBrawlDefine_1.EDangoBrawlTemplateType.Item)
                     {
                         let r = !1;
-                        for (const s of _.MyPanelPosList)
-                            if (t.has(_.MyLeftTopPos.RowIndex + s.RowIndex + "," + (_.MyLeftTopPos.ColIndex + s.ColIndex)))
+                        for (const _ of g.MyPanelPosList)
+                            if (t.has(g.MyLeftTopPos.RowIndex + _.RowIndex + "," + (g.MyLeftTopPos.ColIndex + _.ColIndex)))
                             {
                                 r = !0;
                                 break
-                            } r && (n = (i = BagSourceAdapter.m7.GetView(_.MyUid))?.GetDraggableRootItem(), void 0 !== i) && void 0 !== n && n.IsValid() && (n = n.GetLGUISpaceAbsolutePosition(), o.push(Object.assign(new DangoBrawlInterface_1.DragPayloadFollower,
+                            } r && (n = (i = BagSourceAdapter.m7.GetView(g.MyUid))?.GetDraggableRootItem(), void 0 !== i) && void 0 !== n && n.IsValid() && (n = n.GetLGUISpaceAbsolutePosition(), o.push(Object.assign(new DangoBrawlInterface_1.DragPayloadFollower,
                         {
                             View: i,
                             OffsetToPrimary: new UE.Vector2D(n.X - l.X, n.Y - l.Y)

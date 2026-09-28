@@ -50,7 +50,7 @@ class HotFixChangeTierPopupView extends HotFixPopupUiView_1.HotFixPopupUiView
         this.SetConfirmationCloseButtonCallBack(() =>
         {
             this.tHy()
-        }), h < s ? (h = HotFixManager_1.HotFixManager.ByteToGbNumber(s - h); this.SetConfirmationContent("ResourceQualityTier_ChangeTierSpaceTips", r, a, h); this.SetConfirmationLeftButtonActive(!1); this.SetConfirmationRightButtonActive(!1); this.SetConfirmationMiddleButtonActive(!0); this.SetConfirmationMiddleButtonText("ConfirmText"); this.SetConfirmationMiddleButtonCallBack(() =>
+        }), h < s ? (h = HotFixManager_1.HotFixManager.ByteToGbNumber(s - o); this.SetConfirmationContent("ResourceQualityTier_ChangeTierSpaceTips", r, a, h); this.SetConfirmationLeftButtonActive(!1); this.SetConfirmationRightButtonActive(!1); this.SetConfirmationMiddleButtonActive(!0); this.SetConfirmationMiddleButtonText("ConfirmText"); this.SetConfirmationMiddleButtonCallBack(() =>
         {
             this.tHy()
         })) : (h = HotFixManager_1.HotFixManager.ByteToGbNumber(o); o = HotFixManager_1.HotFixManager.ByteToGbNumber(s); this.SetConfirmationContent("ResourceQualityTier_ChangeTierSpaceTips2", r, a, h, o); this.SetConfirmationMiddleButtonActive(!1); this.SetConfirmationLeftButtonActive(!0); this.SetConfirmationRightButtonActive(!0); this.SetConfirmationLeftButtonText("HotFixCancel"); this.SetConfirmationRightButtonText("ConfirmText"); this.SetConfirmationLeftButtonCallBack(() =>

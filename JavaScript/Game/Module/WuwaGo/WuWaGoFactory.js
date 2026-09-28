@@ -42,7 +42,7 @@ class WuWaGoFactory
             });
             o = await a.Promise;
             r = Transform_1.Transform.Create(r.Quaternion(), e, Vector_1.Vector.OneVector);
-            o = ActorSystem_1.ActorSystem.Get(o, r.ToUeTransform(), void 0);
+            o = UE.ObjectPool.D_SpawnActor(GlobalData_1.GlobalData.World, o, r.ToUeTransform(), 1);
             if (o?.IsValid())
             {
                 GlobalData_1.GlobalData.IsPlayInEditor && o.SetActorLabel(`WuWaGo_RoleActor_${e.X}_${e.Y}_` + e.Z);
@@ -72,7 +72,7 @@ class WuWaGoFactory
     }
     static DestroyRole(t)
     {
-        return t.CharRenderingComponent?.Destroy(), ActorSystem_1.ActorSystem.Put("WuWaGoFactory.DestroyRole", t)
+        return t.CharRenderingComponent?.Destroy(), UE.ObjectPool.DespawnActor(t), !0
     }
     static async CreateGridLinkApplique(t, e, r, o)
     {

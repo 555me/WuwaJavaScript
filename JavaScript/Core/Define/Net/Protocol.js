@@ -41377,7 +41377,7 @@ $root.Aki = function ()
                 low: 0,
                 high: 0,
                 unsigned: !1
-            }; this.V4n = !1, r)
+            }; this.V4n = !1; this.SRM = 0, r)
             for (var t = Object.keys(r); e = 0; e < t.length;
                 ++e) null != r[t[e]] && (this[t[e]] = r[t[e]])
     }
@@ -44070,7 +44070,7 @@ $root.Aki = function ()
             i >>> 3 == 9 ? (n.gxc && n.gxc.length || (n.gxc = []), n.gxc.push($root.Aki.Protocol.Cxc.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Dr); o.pOs = (e = {}, (t = Object.create(e))[e[0] = "Proto_RouteNone"] = 0, t[e[1] = "Proto_Gateway"] = 1, t[e[2] = "Proto_GameServer"] = 2, t); o.MOs = (e = {}, (t = Object.create(e))[e[0] = "FunctionNone"] = 0, t[e[1] = "_nc"] = 1, t); o.wb_ = (Mr.create = function r(t)
+    }, Dr); o.pOs = (r = {}, (e = Object.create(r))[r[0] = "Proto_RouteNone"] = 0, e[r[1] = "Proto_Gateway"] = 1, e[r[2] = "Proto_GameServer"] = 2, e); o.MOs = (r = {}, (e = Object.create(r))[r[0] = "FunctionNone"] = 0, e[r[1] = "_nc"] = 1, e); o.wb_ = (Mr.create = function r(t)
     {
         return new Mr(t)
     }; Mr.encode = function r(t, e)
@@ -44098,7 +44098,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Mr); o.Z1m = (e = {}, (t = Object.create(e))[e[0] = "Proto_UnDefineDouble"] = 0, t[e[1] = "Proto_DoubleActivity"] = 1, t[e[2] = "Proto_FromRegress"] = 2, t); o.RR_ = (Lr.create = function r(t)
+    }, Mr); o.Z1m = (r = {}, (e = Object.create(r))[r[0] = "Proto_UnDefineDouble"] = 0, e[r[1] = "Proto_DoubleActivity"] = 1, e[r[2] = "Proto_FromRegress"] = 2, e); o.RR_ = (Lr.create = function r(t)
     {
         return new Lr(t)
     }; Lr.encode = function r(t, e)
@@ -44357,7 +44357,7 @@ $root.Aki = function ()
             i >>> 3 == 12 ? n.G9n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Xr); o.Tdy = (e = {}, (t = Object.create(e))[e[0] = "Proto_OpEnter"] = 0, t[e[1] = "Proto_OpExit"] = 1, t); o.ydy = (Yr.create = function r(t)
+    }, Xr); o.Tdy = (r = {}, (e = Object.create(r))[r[0] = "Proto_OpEnter"] = 0, e[r[1] = "Proto_OpExit"] = 1, e); o.ydy = (Yr.create = function r(t)
     {
         return new Yr(t)
     }; Yr.encode = function r(t, e)
@@ -45983,7 +45983,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ne); o.Q4n = (e = {}, (t = Object.create(e))[e[0] = "KRs"] = 0, t[e[1] = "Proto_RequestParamError"] = 1, t[e[2] = "Proto_InternalError"] = 2, t[e[3] = "Proto_UnKnownError"] = 3, t[e[4] = "Proto_ServerNotReady"] = 4, t[e[5] = "Proto_ServerFullLoad"] = 5, t[e[6] = "Proto_InvalidUserId"] = 6, t[e[7] = "Proto_InvalidToken"] = 7, t[e[8] = "Proto_InvalidRequest"] = 8, t[e[9] = "Proto_GmFail"] = 9, t[e[10] = "Proto_GmParamError"] = 10, t[e[11] = "Proto_GmException"] = 11, t[e[12] = "Proto_NotEnableGm"] = 12, t[e[13] = "Proto_NotElegantName"] = 13, t[e[14] = "Proto_ContainsDirtyWord"] = 14, t[e[15] = "Proto_DirtyWordServerError"] = 15, t[e[16] = "Proto_DirtyWordServerReturnEmpty"] = 16, t[e[17] = "Proto_DirtyWordCheckException"] = 17, t[e[18] = "Proto_ComponentNotExist"] = 18, t[e[19] = "Proto_ServerFullLoadGame"] = 19, t[e[20] = "Proto_ServerFullLoadGate"] = 20, t[e[21] = "Proto_PlayerLoggingInFlag"] = 21, t[e[22] = "Proto_GateLoginException"] = 22, t[e[23] = "Proto_GateLoginSeverSelectErr"] = 23, t[e[24] = "Proto_GateTokenAccessErr"] = 24, t[e[25] = "Proto_GateTokenAccessException"] = 25, t[e[26] = "Proto_GateLoginUserIdErr"] = 26, t[e[27] = "Proto_GateLoginNodeIdErr"] = 27, t[e[28] = "Proto_GateLoginCreateCharacterErr"] = 28, t[e[29] = "Proto_GateCreateCharacterException"] = 29, t[e[30] = "Proto_GateEnterGameAddressNotFound"] = 30, t[e[31] = "Proto_GateEnterGameException"] = 31, t[e[32] = "Proto_GateEnterGameCreatePlayerErr"] = 32, t[e[33] = "Proto_GateEnterGameAddPlayerErr"] = 33, t[e[34] = "Proto_GameGateNodeNotFound"] = 34, t[e[35] = "Proto_GamePlayerAdminExist"] = 35, t[e[36] = "Proto_GameReloginGateNodeNotFound"] = 36, t[e[37] = "Proto_GameReloginPlayerNotFound"] = 37, t[e[38] = "Proto_ServerNotOpen"] = 38, t[e[39] = "Proto_ServerMaintenance"] = 39, t[e[40] = "Proto_InvalidLoginType"] = 40, t[e[41] = "Proto_InvalidGateway"] = 41, t[e[42] = "Proto_SDKServerError"] = 42, t[e[43] = "Proto_TokenNotAuthrized"] = 43, t[e[44] = "Proto_HadBan"] = 44, t[e[45] = "Proto_NotInUserIdWhiteList"] = 45, t[e[46] = "Proto_NoHealthyGamesvr"] = 46, t[e[47] = "Proto_NoHealthyGateway"] = 47, t[e[48] = "Proto_GarFailed"] = 48, t[e[49] = "Proto_GarSdkCheckFail"] = 49, t[e[50] = "Proto_GarNoneUserInfo"] = 50, t[e[51] = "Proto_GarQueryUserInfoError"] = 51, t[e[52] = "Proto_GarNoRegion"] = 52, t[e[53] = "Proto_InternalExceptionCode"] = 53, t[e[54] = "Proto_DecodeExceptionCode"] = 54, t[e[55] = "Proto_EncodeExceptionCode"] = 55, t[e[56] = "Proto_InvalidRequestExceptionCode"] = 56, t[e[57] = "Proto_MessageOutOfLimitExceptionCode"] = 57, t[e[58] = "Proto_MessageNoHandler"] = 58, t[e[59] = "Proto_EncryptionNoCreate"] = 59, t[e[60] = "Proto_DecryptFail"] = 60, t[e[61] = "Proto_PlayerNotInTheScene"] = 61, t[e[62] = "Proto_NonReentrantExceptionCode"] = 62, t[e[63] = "Proto_PlayerLoggedOut"] = 63, t[e[64] = "Proto_MsgFunctionClose"] = 64, t[e[65] = "Proto_SeqNoError"] = 65, t[e[66] = "Proto_InvalidMessageType"] = 66, t[e[67] = "Proto_InvalidMessageHeader"] = 67, t[e[68] = "Proto_InvalidSeqNo"] = 68, t[e[69] = "Proto_InvalidMessageId"] = 69, t[e[70] = "Proto_ProtobufDecodeFailed"] = 70, t[e[71] = "Proto_ErrProtoSeedCheck"] = 71, t[e[72] = "Proto_MessageCouldNotBeRouted"] = 72, t[e[73] = "Proto_ErrPlayerLogined"] = 73, t[e[1e5] = "Proto_ClosedRegister"] = 1e5, t[e[100001] = "Proto_RegisterOutOfLimit"] = 100001, t[e[100002] = "Proto_HaveNoCharacter"] = 100002, t[e[100003] = "Proto_InvalidCharacterName"] = 100003, t[e[100004] = "Proto_CreateCharacterFailed"] = 100004, t[e[100005] = "Proto_CreateCharacterDuplicateKey"] = 100005, t[e[100006] = "Proto_PlayerAlreadyLogin"] = 100006, t[e[100007] = "Proto_PlayerLoggingIn"] = 100007, t[e[100008] = "Proto_ErrLoginGWReconnecting"] = 100008, t[e[100009] = "Proto_LoginRetry"] = 100009, t[e[100010] = "Proto_QueryPlayerDataFailed"] = 100010, t[e[100011] = "Proto_CheckPlayerDataFailed"] = 100011, t[e[100012] = "Proto_CheckPlayerDataFailedDebug"] = 100012, t[e[100013] = "Proto_LogoutUnknownError"] = 100013, t[e[100014] = "Proto_AccountLoggedInElsewhere"] = 100014, t[e[100015] = "Proto_AccountIsBlocked"] = 100015, t[e[100016] = "Proto_DataOverflow"] = 100016, t[e[100017] = "Proto_AccountBeKick"] = 100017, t[e[100018] = "Proto_AppVersionNotMatch"] = 100018, t[e[100019] = "Proto_LauncherVersionIsTooLow"] = 100019, t[e[100020] = "Proto_ResourceVersionIsTooLow"] = 100020, t[e[100021] = "Proto_CloseConnection"] = 100021, t[e[100022] = "Proto_ErrAcquirePlayerLockFailed"] = 100022, t[e[100023] = "Proto_ErrPlayerLoggingOut"] = 100023, t[e[100024] = "Proto_MessageChecksumFailed"] = 100024, t[e[100025] = "Proto_LoginTimeout"] = 100025, t[e[2e5] = "Proto_ErrWeaponDefault"] = 2e5, t[e[200001] = "Proto_ErrWeaponLevelLimit"] = 200001, t[e[200002] = "Proto_ErrWeaponBreachLimit"] = 200002, t[e[200003] = "Proto_ErrWeaponConsumeInvalid"] = 200003, t[e[200004] = "Proto_ErrWeaponPkgFull"] = 200004, t[e[200005] = "Proto_ErrRoleNoConfig"] = 200005, t[e[200006] = "Proto_ErrRoleIsActive"] = 200006, t[e[200007] = "Proto_ErrRoleNotActive"] = 200007, t[e[200008] = "Proto_ErrRoleOverNotEnough"] = 200008, t[e[200009] = "Proto_ErrRoleLevelNotEnough"] = 200009, t[e[200010] = "Proto_ErrRoleException"] = 200010, t[e[200011] = "Proto_ErrRoleNotExchange"] = 200011, t[e[200012] = "Proto_ErrRoleResonNotActive"] = 200012, t[e[200013] = "Proto_ErrRoleResonIsActive"] = 200013, t[e[200014] = "Proto_ErrRoleConfigNotRight"] = 200014, t[e[200015] = "Proto_ErrRoleLevelMax"] = 200015, t[e[200016] = "Proto_ErrRolePerResonNotActive"] = 200016, t[e[200017] = "Proto_ErrRoleConditionNotFind"] = 200017, t[e[200018] = "Proto_ErrRoleConditionNoEnough"] = 200018, t[e[200019] = "Proto_ErrRoleInvalidNameLength"] = 200019, t[e[200020] = "Proto_ErrRoleExpInvalid"] = 200020, t[e[200021] = "Proto_ErrRoleActiveNeedNoEnough"] = 200021, t[e[200022] = "Proto_ErrRoleResonMaxLevel"] = 200022, t[e[200023] = "Proto_ErrRoleProtoError"] = 200023, t[e[200024] = "Proto_ErrRoleItemListEmpty"] = 200024, t[e[200025] = "Proto_ErrRoleItemListCountOutRange"] = 200025, t[e[200026] = "Proto_ErrRoleItemExpError"] = 200026, t[e[200027] = "Proto_ErrRolePhantPosError"] = 200027, t[e[200028] = "Proto_ErrRolePhantSameError"] = 200028, t[e[200029] = "Proto_ErrRolePhantEmptyError"] = 200029, t[e[200030] = "Proto_ErrRoleItemListNoEnough"] = 200030, t[e[200031] = "Proto_ErrRoleGetSkillByIdFailed"] = 200031, t[e[200032] = "Proto_ErrRoleFavorLevelNotEnough"] = 200032, t[e[200033] = "Proto_ErrRolSkillNodeType"] = 200033, t[e[200034] = "Proto_ErrRolSkillNodeTypeActive"] = 200034, t[e[200035] = "Proto_ErrRolSkillNodeTypeUlock"] = 200035, t[e[200036] = "Proto_ErrRolSkillPointsNotEnough"] = 200036, t[e[200037] = "Proto_ErrTrialRoleExist"] = 200037, t[e[200038] = "Proto_ErrTrialRoleNotExist"] = 200038, t[e[200039] = "Proto_ErrTrialRoleRegionDataExist"] = 200039, t[e[200040] = "Proto_ErrTrialRoleBtObjDataExist"] = 200040, t[e[200041] = "Proto_ErrTrialRoleRegionExist"] = 200041, t[e[200042] = "Proto_ErrTrialRoleRegionNotExist"] = 200042, t[e[200043] = "Proto_ErrLoadEquipDefault"] = 200043, t[e[200044] = "Proto_ErrLoadEquipInvalidPos"] = 200044, t[e[200045] = "Proto_ErrLoadEquipInvalidRole"] = 200045, t[e[200046] = "Proto_ErrLoadEquipRoleConfig"] = 200046, t[e[200047] = "Proto_ErrPhantomIdNotExist"] = 200047, t[e[200048] = "Proto_ErrPhantomNotExist"] = 200048, t[e[200049] = "Proto_ErrPhantomLvupMax"] = 200049, t[e[200050] = "Proto_ErrPhantomLvupMismatchItemId"] = 200050, t[e[200051] = "Proto_ErrPhantomLvupNoItem"] = 200051, t[e[200052] = "Proto_ErrPhantomLvupLimit"] = 200052, t[e[200053] = "Proto_ErrPhantomItemType"] = 200053, t[e[200054] = "Proto_ErrPhantomInvalidPos"] = 200054, t[e[200055] = "Proto_ErrPhantomConfigNotFound"] = 200055, t[e[200056] = "Proto_ErrPhantomItemNotExist"] = 200056, t[e[200057] = "Proto_ErrPhantomPropNotExist"] = 200057, t[e[200058] = "Proto_ErrPhantomQaulityNotExist"] = 200058, t[e[200059] = "Proto_ErrPhantomBreachNotExist"] = 200059, t[e[200060] = "Proto_ErrPhantomLevelNotEnough"] = 200060, t[e[200061] = "Proto_ErrPhantomExpItemNotExist"] = 200061, t[e[200062] = "Proto_ErrPhantomSubPropRandomErr"] = 200062, t[e[200063] = "Proto_ErrPhantomSubPropNotEnough"] = 200063, t[e[200064] = "Proto_ErrPhantomSubPropGenDupicate"] = 200064, t[e[200065] = "Proto_ErrPhantomSubStrengthenPropNotExist"] = 200065, t[e[200066] = "Proto_ErrPhantomLevelConfigNotExist"] = 200066, t[e[200067] = "Proto_ErrPhantomLevelUpConsumeItemNotEnough"] = 200067, t[e[200068] = "Proto_ErrPhantomLevelUpMaterialLock"] = 200068, t[e[200069] = "Proto_ErrPhantomLevelUpConsumeItemErr"] = 200069, t[e[200070] = "Proto_ErrPhantomLevelUpRepeatItem"] = 200070, t[e[200071] = "Proto_ErrPhantomMainPropNotExist"] = 200071, t[e[200072] = "Proto_ErrPhantomGrowthNotExist"] = 200072, t[e[200073] = "Proto_ErrPhantomBreachItemCount"] = 200073, t[e[200074] = "Proto_ErrPhantomBreachRepeatItem"] = 200074, t[e[200075] = "Proto_ErrPhantomDecomposeEquiped"] = 200075, t[e[200076] = "Proto_ErrPhantomDecomposeFail"] = 200076, t[e[200077] = "Proto_ErrPhantomBreachBindItem"] = 200077, t[e[200078] = "Proto_ErrPhantomBreachErrItem"] = 200078, t[e[200079] = "Proto_ErrPhantomRecommendNoData"] = 200079, t[e[200080] = "Proto_ErrPhantomCannotTakeOff"] = 200080, t[e[200081] = "Proto_ErrPhantomCannotReplace"] = 200081, t[e[200082] = "Proto_ErrVisionSkillFavoriteTypeLimit"] = 200082, t[e[200083] = "Proto_ErrVisionSkillFavoriteCountLimit"] = 200083, t[e[200084] = "Proto_ErrVisionSkillCfgNotFound"] = 200084, t[e[200085] = "Proto_ErrVisionSkillNotFound"] = 200085, t[e[200086] = "Proto_ErrVisionSkillLevelUpMax"] = 200086, t[e[200087] = "Proto_ErrVisionSkillLevelUpLimit"] = 200087, t[e[200088] = "Proto_ErrVisionSkillSlotNotFound"] = 200088, t[e[200089] = "Proto_ErrVisionSkillEquipTypeLimit"] = 200089, t[e[200090] = "Proto_ErrVisionSkillUnEquipLimit"] = 200090, t[e[200091] = "Proto_ErrVisionSkillGemCfgNotFound"] = 200091, t[e[200092] = "Proto_ErrVisionSkillEquipLimit"] = 200092, t[e[200093] = "Proto_ErrVisionSkillGemLimit"] = 200093, t[e[200094] = "Proto_ErrVisionSkillOperFail"] = 200094, t[e[200095] = "Proto_ErrVisionSkillSlotEquipLimit"] = 200095, t[e[200096] = "Proto_ErrExploreSkillRouletteRepeat"] = 200096, t[e[200097] = "Proto_ErrItemCfgNotFound"] = 200097, t[e[200098] = "Proto_ErrItemNotFound"] = 200098, t[e[200099] = "Proto_ErrItemNotEnough"] = 200099, t[e[200100] = "Proto_ErrItemDecomposeLimit"] = 200100, t[e[200101] = "Proto_ErrItemUseLevelLimit"] = 200101, t[e[200102] = "Proto_ErrItemLockLimit"] = 200102, t[e[200103] = "Proto_ErrItemInvalidParams"] = 200103, t[e[200104] = "Proto_ErrItemDecomposeFail"] = 200104, t[e[200105] = "Proto_ErrItemUseFail"] = 200105, t[e[200106] = "Proto_ErrExchangeRewardCostItemNotEnough"] = 200106, t[e[200107] = "Proto_ExchangeRewardSuccess"] = 200107, t[e[200108] = "Proto_ErrPkgCapacityNotEnough"] = 200108, t[e[200109] = "Proto_ErrGiftOptionalCount"] = 200109, t[e[200110] = "Proto_ErrGiftOptionalNotExists"] = 200110, t[e[200111] = "Proto_ErrGiftNotExists"] = 200111, t[e[200112] = "Proto_ErrItemCount"] = 200112, t[e[200113] = "Proto_ErrItemIdNotContain"] = 200113, t[e[200114] = "Proto_ErrItemTypeNotContain"] = 200114, t[e[200115] = "Proto_ErrCalabashMaxLevel"] = 200115, t[e[200116] = "Proto_ErrCalabashConfig"] = 200116, t[e[200117] = "Proto_ErrCalabashLevelUp"] = 200117, t[e[200118] = "Proto_ErrCalabashExp"] = 200118, t[e[200119] = "Proto_ErrCalabashDevelopNoReward"] = 200119, t[e[200120] = "Proto_ErrCalabashMonsterNotFound"] = 200120, t[e[200121] = "Proto_PropRewardTips"] = 200121, t[e[200122] = "Proto_ErrEnergyMaxCharge"] = 200122, t[e[200123] = "Proto_ErrStateCanotTeleport"] = 200123, t[e[200124] = "Proto_ErrStateCannotEnterInst"] = 200124, t[e[200125] = "Proto_ErrStateCannotOnline"] = 200125, t[e[200126] = "Proto_ErrStateCannotChangeFormation"] = 200126, t[e[200127] = "Proto_ErrReportPlayerCountLimit"] = 200127, t[e[200128] = "Proto_ErrReportPlayerReasonNotFound"] = 200128, t[e[200129] = "Proto_ErrReportMessageLengthLimit"] = 200129, t[e[200130] = "Proto_ErrCookingToolFixed"] = 200130, t[e[200131] = "Proto_ErrCookingFormulaNotFound"] = 200131, t[e[200132] = "Proto_ErrCookingCount"] = 200132, t[e[200133] = "Proto_ErrCookingProcessNotFound"] = 200133, t[e[200134] = "Proto_ErrCookingLevelNotFound"] = 200134, t[e[200135] = "Proto_ErrCookingLevelLimt"] = 200135, t[e[200136] = "Proto_ErrCookingInteractiveNotFound"] = 200136, t[e[200137] = "Proto_ErrCookingFuncNotOpen"] = 200137, t[e[200138] = "Proto_ErrChallengeNotFound"] = 200138, t[e[200139] = "Proto_ErrChallengeNoTeam"] = 200139, t[e[200140] = "Proto_ErrChallengeTeamLimit"] = 200140, t[e[200141] = "Proto_ErrChallengeTeamMemLimit"] = 200141, t[e[200142] = "Proto_ErrChallengeChangeFormation"] = 200142, t[e[200143] = "Proto_ErrChallengeFunNotOpen"] = 200143, t[e[200144] = "Proto_ErrChallengeSeasonUpdate"] = 200144, t[e[200145] = "Proto_ErrChallengeLockRoleLimit"] = 200145, t[e[200146] = "Proto_ErrChallengeRoleLocked"] = 200146, t[e[200147] = "Proto_ErrChallengeNoRoleAlive"] = 200147, t[e[200148] = "Proto_ErrChallengeFormationEmpty"] = 200148, t[e[200149] = "Proto_ErrCycleChallengeNoRoleAlive"] = 200149, t[e[200150] = "Proto_ErrCycleChallengeFormationEmpty"] = 200150, t[e[200151] = "Proto_ErrInfluenceLocked"] = 200151, t[e[200152] = "Proto_ErrInfluenceRewardNotFound"] = 200152, t[e[200153] = "Proto_ErrInfluenceConfigNotFound"] = 200153, t[e[200154] = "Proto_ErrReputationLimit"] = 200154, t[e[200155] = "Proto_ErrInfluenceRewardFailed"] = 200155, t[e[200156] = "Proto_ErrInfluenceFunNotOpen"] = 200156, t[e[200157] = "Proto_ErrForgeFuncNotOpen"] = 200157, t[e[200158] = "Proto_ErrForgeCountLimit"] = 200158, t[e[200159] = "Proto_ErrForgeLocked"] = 200159, t[e[200160] = "Proto_ErrForgeConfigNotFound"] = 200160, t[e[200161] = "Proto_ErrForgeUnlocked"] = 200161, t[e[200162] = "Proto_ErrSynthesisFuncNotOpen"] = 200162, t[e[200163] = "Proto_ErrSynthesisConfigNotFound"] = 200163, t[e[200164] = "Proto_ErrSynthesisCountLimit"] = 200164, t[e[200165] = "Proto_ErrSynthesisLocked"] = 200165, t[e[200166] = "Proto_ErrSynthesisLevelNotFound"] = 200166, t[e[200167] = "Proto_ErrSynthesisLevelLimit"] = 200167, t[e[200168] = "Proto_ErrSynthesisCannotUnlock"] = 200168, t[e[200169] = "Proto_ErrSynthesisUnlocked"] = 200169, t[e[200170] = "Proto_ErrTrialRoleCannotMatch"] = 200170, t[e[200171] = "Proto_ErrPhantomFormationTeleport"] = 200171, t[e[200172] = "Proto_ErrPhantomFormationEnterInst"] = 200172, t[e[200173] = "Proto_ErrPhantomFormationMultiPlay"] = 200173, t[e[200174] = "Proto_ErrPhantomFormationAdvice"] = 200174, t[e[200175] = "Proto_ErrPhantomFormationChangeFormation"] = 200175, t[e[200176] = "Proto_ErrPhantomFormationRepeat"] = 200176, t[e[200177] = "Proto_ErrPhantomFormationChangeFailed"] = 200177, t[e[200178] = "Proto_ErrRoleChangeRoleCreateFailed"] = 200178, t[e[200179] = "Proto_ErrRoleChangeRoleUpdateCreateFailed"] = 200179, t[e[200180] = "Proto_ErrRoleChangeRoleNotUnlock"] = 200180, t[e[200181] = "Proto_ErrRoleChangeMultiPlay"] = 200181, t[e[200182] = "Proto_ErrRoleChangeInst"] = 200182, t[e[200183] = "Proto_ErrRoleChangeElementFunc"] = 200183, t[e[200184] = "Proto_ErrPhantomFormationCannotJoin"] = 200184, t[e[200185] = "Proto_ErrPhantomFormationHost"] = 200185, t[e[200186] = "Proto_ErrRoleChangeShowAllRole"] = 200186, t[e[200187] = "Proto_ErrInteractBoardEntityNotFound"] = 200187, t[e[200188] = "Proto_ErrInteractBoardRange"] = 200188, t[e[200189] = "Proto_ErrInteractBoardSystemNotFound"] = 200189, t[e[200190] = "Proto_ErrInteractBoardEntityConfig"] = 200190, t[e[200191] = "Proto_ErrInteractEntranceNotFound"] = 200191, t[e[200192] = "Proto_ErrInteractEntranceNotMatch"] = 200192, t[e[200193] = "Proto_ErrItemMaxUseCount"] = 200193, t[e[200194] = "Proto_ErrFuncNotExist"] = 200194, t[e[200195] = "Proto_ErrPhantomChangeInBattle"] = 200195, t[e[200196] = "Proto_ErrItemCanNotDestroy"] = 200196, t[e[200197] = "Proto_ErrPhantomEquipSourceCost"] = 200197, t[e[200198] = "Proto_ErrPhantomEquipTargetCost"] = 200198, t[e[200199] = "Proto_ErrPhantomEquipDuplicate"] = 200199, t[e[200200] = "Proto_ErrPhantomAutoEquipFromOther"] = 200200, t[e[200201] = "Proto_ErrPhantomConsumeItemCount"] = 200201, t[e[200202] = "Proto_ErrPhantomConsumeItemDuplicate"] = 200202, t[e[200203] = "Proto_ErrPhantomConsumeItemIncrDuplicate"] = 200203, t[e[200204] = "Proto_ErrPhantomConsumeItem"] = 200204, t[e[200205] = "Proto_ErrPhantomConsumeNoExp"] = 200205, t[e[200206] = "Proto_ErrPhantomBreachPos"] = 200206, t[e[200207] = "Proto_ErrPhantomBreachSuspend"] = 200207, t[e[200208] = "Proto_ErrPhantomBreachQuality"] = 200208, t[e[200209] = "Proto_ErrPhantomBreachExp"] = 200209, t[e[200210] = "Proto_ErrPhantomBreachConsumeItem"] = 200210, t[e[200211] = "Proto_ErrPhantomBreachNoSuspend"] = 200211, t[e[200212] = "Proto_ErrPhantomSpecialSkillRole"] = 200212, t[e[200213] = "Proto_ErrPhantomNotEquip"] = 200213, t[e[200214] = "Proto_ErrPhantomSpecilSkillPos"] = 200214, t[e[200215] = "Proto_ErrPhantomSubPropPlanConfig"] = 200215, t[e[200216] = "Proto_ErrPhantomMainPropGenFail"] = 200216, t[e[200217] = "Proto_ErrLivenessFuncNotOpen"] = 200217, t[e[200218] = "Proto_ErrLivenessTaskNotFound"] = 200218, t[e[200219] = "Proto_ErrLivenessTaskDataNotFound"] = 200219, t[e[200220] = "Proto_ErrLivenessTaskNotFinish"] = 200220, t[e[200221] = "Proto_ErrLivenessTaskRewarded"] = 200221, t[e[200222] = "Proto_ErrLivenessRewardNotFound"] = 200222, t[e[200223] = "Proto_ErrLivenessGoalNotReach"] = 200223, t[e[200224] = "Proto_ErrLivenessRewardParam"] = 200224, t[e[200225] = "Proto_ErrLivenessTaskRewardParam"] = 200225, t[e[200226] = "Proto_ErrWeaponLevelUpComsumeCount"] = 200226, t[e[200227] = "Proto_ErrWeaponConsumeSelf"] = 200227, t[e[200228] = "Proto_ErrWeaponConsumeItemNotFound"] = 200228, t[e[200229] = "Proto_ErrWeaponConsumeItemIdNotFound"] = 200229, t[e[200230] = "Proto_ErrWeaponLocked"] = 200230, t[e[200231] = "Proto_ErrWeaponConsumeDuplicate"] = 200231, t[e[200232] = "Proto_ErrWeaponEquiped"] = 200232, t[e[200233] = "Proto_ErrWeaponLevelUpItemDuplicate"] = 200233, t[e[200234] = "Proto_ErrWeaponLevelUpNoExp"] = 200234, t[e[200235] = "Proto_ErrWeaponLevelUpLevel"] = 200235, t[e[200236] = "Proto_ErrPhantomMainPropNotMatch"] = 200236, t[e[200237] = "Proto_ErrPhantomSubPropNotMatch"] = 200237, t[e[200238] = "Proto_ErrPhantomEquiped"] = 200238, t[e[200239] = "Proto_ErrAdviceNotInit"] = 200239, t[e[200240] = "Proto_ErrTowerChallengeNotOpen"] = 200240, t[e[200241] = "Proto_ErrTowerNotInChallenge"] = 200241, t[e[200242] = "Proto_ErrTowerConfigNotFound"] = 200242, t[e[200243] = "Proto_ErrTowerChallengeNotInOpenTime"] = 200243, t[e[200244] = "Proto_ErrTowerInChallenge"] = 200244, t[e[200245] = "Proto_ErrTowerFormationCount"] = 200245, t[e[200246] = "Proto_ErrTowerFormationRoleDuplicate"] = 200246, t[e[200247] = "Proto_ErrTowerRoleCost"] = 200247, t[e[200248] = "Proto_ErrTowerDifficultyNotClear"] = 200248, t[e[200249] = "Proto_ErrTowerFloorNotClear"] = 200249, t[e[200250] = "Proto_ErrTowerAreaNotClear"] = 200250, t[e[200251] = "Proto_ErrTowerRecommendNotSettle"] = 200251, t[e[200252] = "Proto_ErrTowerRewardNotFound"] = 200252, t[e[200253] = "Proto_ErrTowerNoReward"] = 200253, t[e[200254] = "Proto_ErrTowerRewarded"] = 200254, t[e[200255] = "Proto_ErrTowerRewardTarget"] = 200255, t[e[200256] = "Proto_ErrTowerSeasonUpdate"] = 200256, t[e[200257] = "Proto_ErrLordGymConfigNotFound"] = 200257, t[e[200258] = "Proto_ErrLordGymNotInPlay"] = 200258, t[e[200259] = "Proto_ErrLordGymLock"] = 200259, t[e[200260] = "Proto_ErrLordGymBtTreeNotFound"] = 200260, t[e[200261] = "Proto_ErrRoleSexFuncNotOpen"] = 200261, t[e[200262] = "Proto_ErrPhantomSubPropLocked"] = 200262, t[e[200263] = "Proto_ErrPhantomIdentifyNoCost"] = 200263, t[e[200264] = "Proto_ErrGiftPackType"] = 200264, t[e[200265] = "Proto_ErrGiftPackUseLimit"] = 200265, t[e[200266] = "Proto_ErrCdKeyNotEnable"] = 200266, t[e[200267] = "Proto_ErrCdKeyRequestCount"] = 200267, t[e[200268] = "Proto_ErrCdKeyRequestErr"] = 200268, t[e[200269] = "Proto_ErrCdKeyRequestDataErr"] = 200269, t[e[200270] = "Proto_ErrCdKeyException"] = 200270, t[e[200271] = "Proto_ErrCdKeyProcessCount"] = 200271, t[e[200272] = "Proto_ErrCdKeyNotFound"] = 200272, t[e[200273] = "Proto_ErrCdKeyBatchNotFound"] = 200273, t[e[200274] = "Proto_ErrCdKeyNotInValidTime"] = 200274, t[e[200275] = "Proto_ErrCdKeyBatchMaxCount"] = 200275, t[e[200276] = "Proto_ErrCdKeyEachPlayerMaxCount"] = 200276, t[e[200277] = "Proto_ErrCdKeyGroupCount"] = 200277, t[e[200278] = "Proto_ErrCdKeyCondition"] = 200278, t[e[200279] = "Proto_ErrCdKeyAddCountFail"] = 200279, t[e[200280] = "Proto_ErrCdKeyLength"] = 200280, t[e[200281] = "Proto_ErrCdKeyCharacter"] = 200281, t[e[200282] = "Proto_ErrGiftPackRandomErr"] = 200282, t[e[200283] = "Proto_ErrReconnectUserWhiteList"] = 200283, t[e[200284] = "Proto_ErrReconnectChannelWhiteList"] = 200284, t[e[200285] = "Proto_ErrReconnectIpInvalid"] = 200285, t[e[200286] = "Proto_ErrReconnectIpWhiteList"] = 200286, t[e[200287] = "Proto_ErrCdKeyExpire"] = 200287, t[e[200288] = "Proto_ErrWeaponResonLevelLimit"] = 200288, t[e[200289] = "Proto_ErrWeaponConfigNotFound"] = 200289, t[e[200290] = "Proto_ErrWeaponResonConfigNotFound"] = 200290, t[e[200291] = "Proto_ErrWeaponResonConsumeItem"] = 200291, t[e[200292] = "Proto_ErrWeaponResonConsumeGold"] = 200292, t[e[200293] = "Proto_ErrDestroyItemDuplicate"] = 200293, t[e[200294] = "Proto_ErrDestroyWeapon"] = 200294, t[e[200295] = "Proto_ErrCannotDestroyItem"] = 200295, t[e[200296] = "Proto_ErrCannotDestroyPhantom"] = 200296, t[e[200297] = "Proto_ErrCannotDestroyWeaponForm"] = 200297, t[e[200298] = "Proto_ErrCannotDestroyItemUnknown"] = 200298, t[e[200299] = "Proto_ErrWeaponConsumeQuality"] = 200299, t[e[200300] = "Proto_ErrPhantomSkinChangeCd"] = 200300, t[e[200301] = "Proto_ErrPhantomSkinUnlock"] = 200301, t[e[200302] = "Proto_ErrPhantomSkinMatch"] = 200302, t[e[200303] = "Proto_ErrLoginGameTainted"] = 200303, t[e[200304] = "Proto_ErrCookLimitCount"] = 200304, t[e[200305] = "Proto_ErrCookLimitTime"] = 200305, t[e[200306] = "Proto_ErrForgeLimitCount"] = 200306, t[e[200307] = "Proto_ErrForgeLimitTime"] = 200307, t[e[200308] = "Proto_ErrSynthesisLimitCount"] = 200308, t[e[200309] = "Proto_ErrSynthesisLimitTime"] = 200309, t[e[200310] = "Proto_ErrLoginIpBan"] = 200310, t[e[200311] = "Proto_ErrLoginDeviceBan"] = 200311, t[e[200312] = "Proto_ErrRoleNameEmpty"] = 200312, t[e[200313] = "Proto_ErrAdviceLength"] = 200313, t[e[200314] = "Proto_ErrPhantomRefiningCount"] = 200314, t[e[200315] = "Proto_ErrPhantomRefiningScore"] = 200315, t[e[200316] = "Proto_ErrPhantomRefiningTotalScore"] = 200316, t[e[200317] = "Proto_ErrPhantomRefiningDeveloped"] = 200317, t[e[200318] = "Proto_ErrPhotoMemoryCollectConfig"] = 200318, t[e[200319] = "Proto_ErrPhotoMemoryFuncNotOpen"] = 200319, t[e[200320] = "Proto_ErrPhotoMemoryCollectLock"] = 200320, t[e[200321] = "Proto_ErrPhotoMemoryCollectRewarded"] = 200321, t[e[200322] = "Proto_ErrRoleCount"] = 200322, t[e[200323] = "Proto_ErrCookFormulaUnlocked"] = 200323, t[e[200324] = "Proto_ErrForgeFormulaUnlocked"] = 200324, t[e[200325] = "Proto_ErrSynthesisFormulaUnlocked"] = 200325, t[e[200326] = "Proto_ErrCookFormulaBuyCount"] = 200326, t[e[200327] = "Proto_ErrForgeFormulaBuyCount"] = 200327, t[e[200328] = "Proto_ErrSynthesisFormulaBuyCount"] = 200328, t[e[200329] = "Proto_ErrCdKeyDailyVerifyCount"] = 200329, t[e[200330] = "Proto_ErrLongShanTaskNotFound"] = 200330, t[e[200331] = "Proto_ErrLongShanActivityClosed"] = 200331, t[e[200332] = "Proto_ErrLongShanTaskNotAccept"] = 200332, t[e[200333] = "Proto_ErrLongShanTaskNotComplete"] = 200333, t[e[200334] = "Proto_ErrLongShanTaskRewarded"] = 200334, t[e[200335] = "Proto_ErrTowerDefenceRewardParamErr"] = 200335, t[e[200336] = "Proto_ErrTowerDefenceInstanceNotFound"] = 200336, t[e[200337] = "Proto_ErrTowerDefenceActivityNotOpen"] = 200337, t[e[200338] = "Proto_ErrTowerDefenceActivityDataNotFound"] = 200338, t[e[200339] = "Proto_ErrTowerDefenceInstDataNotFound"] = 200339, t[e[200340] = "Proto_ErrTowerDefenceInstRewarded"] = 200340, t[e[200341] = "Proto_ErrTowerDefenceInstScoreNotEnough"] = 200341, t[e[200342] = "Proto_ErrTowerDefenceScoreRewarded"] = 200342, t[e[200343] = "Proto_ErrTowerDefenceScoreRewardNotEnough"] = 200343, t[e[200344] = "Proto_ErrTowerDefenceScoreRewardNotFound"] = 200344, t[e[200345] = "Proto_ErrTowerDefenceInstBuffNotEnable"] = 200345, t[e[200346] = "Proto_ErrTowerDefencePhantomDuplicate"] = 200346, t[e[200347] = "Proto_ErrTowerDefencePhantomNotSelect"] = 200347, t[e[200348] = "Proto_ErrorTowerDefenceInstNotOpen"] = 200348, t[e[200349] = "Proto_ErrorTowerDefenceInstCondition"] = 200349, t[e[200350] = "Proto_ErrNameModifyCd"] = 200350, t[e[200351] = "Proto_ErrNameVerifying"] = 200351, t[e[200352] = "Proto_ErrTimePointRewardActivityConfigNotFound"] = 200352, t[e[200353] = "Proto_ErrTimePointRewardActivityNotOpen"] = 200353, t[e[200354] = "Proto_ErrTimePointRewardActivityRewarded"] = 200354, t[e[200355] = "Proto_ErrTimePointRewardActivityTime"] = 200355, t[e[200356] = "Proto_ErrCDKeyVerifying"] = 200356, t[e[200357] = "Proto_ErrorTowerDefenceInstLocked"] = 200357, t[e[200358] = "Proto_ErrTrackMoonEntrustLocked"] = 200358, t[e[200359] = "Proto_ErrTrackMoonRoleLocked"] = 200359, t[e[200360] = "Proto_ErrTrackMoonBuildLocked"] = 200360, t[e[200361] = "Proto_ErrTrackMoonBuildEntity"] = 200361, t[e[200362] = "Proto_ErrCopyUserRequestErr"] = 200362, t[e[200363] = "Proto_ErrCopyUserInserting"] = 200363, t[e[200364] = "Proto_ErrCopyUserErr"] = 200364, t[e[200365] = "Proto_ErrCopyUserDataErr"] = 200365, t[e[200366] = "Proto_ErrCopyUserInsertErr"] = 200366, t[e[200367] = "Proto_ErrCopyUserInsertFailed"] = 200367, t[e[200368] = "Proto_ErrRiskHarvestBuffGroupNotFound"] = 200368, t[e[200369] = "Proto_ErrRiskHarvestActivityClosePlay"] = 200369, t[e[200370] = "Proto_ErrRiskHarvestModeChangeClosePlay"] = 200370, t[e[200371] = "Proto_ErrRiskHarvestLeaveClosePlay"] = 200371, t[e[200372] = "Proto_ErrRiskHarvestInstNotFound"] = 200372, t[e[200373] = "Proto_ErrRiskHarvestActivityNotOpen"] = 200373, t[e[200374] = "Proto_ErrRiskHarvestInstDataNotFound"] = 200374, t[e[200375] = "Proto_ErrRiskHarvestInstRewarded"] = 200375, t[e[200376] = "Proto_ErrRiskHarvestInstNotPass"] = 200376, t[e[200377] = "Proto_ErrRiskHarvestScoreRewardNotFound"] = 200377, t[e[200378] = "Proto_ErrRiskHarvestScoreRewarded"] = 200378, t[e[200379] = "Proto_ErrRiskHarvestScoreNotEnough"] = 200379, t[e[200380] = "Proto_ErrRiskHarvestRoleTrial"] = 200380, t[e[200381] = "Proto_ErrRiskHarvestMatching"] = 200381, t[e[200382] = "Proto_ErrRiskHarvestNotDefaultWorld"] = 200382, t[e[200383] = "Proto_ErrRiskHarvestMultiMode"] = 200383, t[e[200384] = "Proto_ErrRiskHarvestInstLocked"] = 200384, t[e[200385] = "Proto_ErrRiskHarvestInstTeleportEntityNotFound"] = 200385, t[e[200386] = "Proto_ErrRiskHarvestInstOpen"] = 200386, t[e[200387] = "Proto_ErrRiskHarvestPlayOpenFailed"] = 200387, t[e[200388] = "Proto_ErrRiskHarvestPlayDataNotFound"] = 200388, t[e[200389] = "Proto_ErrRiskHarvestBuffNoReward"] = 200389, t[e[200390] = "Proto_ErrRiskHarvestBuffRewarded"] = 200390, t[e[200391] = "Proto_ErrRiskHarvestBuffLocked"] = 200391, t[e[200392] = "Proto_ErrRiskHarvestBuffCountRewardNotFound"] = 200392, t[e[200393] = "Proto_ErrRiskHarvestBuffCountRewarded"] = 200393, t[e[200394] = "Proto_ErrRiskHarvestBuffCountNotEnough"] = 200394, t[e[200395] = "Proto_ErrRiskHarvestInstScoreNotEnough"] = 200395, t[e[200396] = "Proto_ErrItemDisuseLimit"] = 200396, t[e[200397] = "Proto_ErrItemDisuseFunc"] = 200397, t[e[200398] = "Proto_ErrPhantomRefiningMaxCount"] = 200398, t[e[200399] = "Proto_ErrPhantomRefiningDulplicate"] = 200399, t[e[200400] = "Proto_ErrPhantomNotNormal"] = 200400, t[e[200401] = "Proto_ErrGetSelfPsnOnlineId"] = 200401, t[e[200402] = "Proto_ErrGetPsnUserPlayerErr"] = 200402, t[e[200403] = "Proto_ErrTowerDefenceHostLeave"] = 200403, t[e[200404] = "Proto_ErrRiskHarvestNotInInst"] = 200404, t[e[200405] = "Proto_ErrEnterInstTypeErr"] = 200405, t[e[200406] = "Proto_ErrInputSettingCount"] = 200406, t[e[200407] = "Proto_ErrInputSettingDeviceType"] = 200407, t[e[200408] = "Proto_ErrInputSettingActionCount"] = 200408, t[e[200409] = "Proto_ErrInputSettingAxisCount"] = 200409, t[e[200410] = "Proto_ErrInputCombinationActionCount"] = 200410, t[e[200411] = "Proto_ErrInputCombinationAxisCount"] = 200411, t[e[200412] = "Proto_ErrInputSettingActionName"] = 200412, t[e[200413] = "Proto_ErrInputSettingAxisName"] = 200413, t[e[200414] = "Proto_ErrInputCombinationActionName"] = 200414, t[e[200415] = "Proto_ErrInputCombinationAxisName"] = 200415, t[e[200416] = "Proto_ErrInputActionKeyNameLength"] = 200416, t[e[200417] = "Proto_ErrInputActionKeyLength"] = 200417, t[e[200418] = "Proto_ErrInputAxisKeyNameLength"] = 200418, t[e[200419] = "Proto_ErrInputAxisKeyLength"] = 200419, t[e[200420] = "Proto_ErrInputCombinationActionKeyNameLength"] = 200420, t[e[200421] = "Proto_ErrInputCombinationActionKeyLength"] = 200421, t[e[200422] = "Proto_ErrInputCombinationActionKeyListLength"] = 200422, t[e[200423] = "Proto_ErrInputCombinationAxisKeyNameLength"] = 200423, t[e[200424] = "Proto_ErrInputCombinationAxisKeyLength"] = 200424, t[e[200425] = "Proto_ErrInputCombinationAxisKeyListLength"] = 200425, t[e[200426] = "Proto_ErrInputDeviceSubTypeLength"] = 200426, t[e[200427] = "Proto_ErrPSNAccountBlocked"] = 200427, t[e[200428] = "Proto_ErrRoleNameInvalid"] = 200428, t[e[200429] = "Proto_ErrMailBindRewardNotBind"] = 200429, t[e[200430] = "Proto_ErrMailBindRewarded"] = 200430, t[e[200431] = "Proto_ErrInputSettingNull"] = 200431, t[e[200432] = "Proto_ErrMultiInstExchangeCountErr"] = 200432, t[e[200433] = "Proto_ErrMultiInstExchangeFirstPass"] = 200433, t[e[200434] = "Proto_ErrMultiInstExchangeActivity"] = 200434, t[e[200435] = "Proto_ErrMultiInstExchangeFuncNotOpen"] = 200435, t[e[200436] = "Proto_ErrMultiInstExchangeTypeErr"] = 200436, t[e[200437] = "Proto_ErrMultiInstExchangeLevelTypeErr"] = 200437, t[e[200438] = "Proto_ErrRoleSkinLocked"] = 200438, t[e[200439] = "Proto_ErrRoleSkinConfig"] = 200439, t[e[200440] = "Proto_ErrRoleSkinNotMatch"] = 200440, t[e[200441] = "Proto_ErrRoleSkinWeaponNotSuit"] = 200441, t[e[200442] = "Proto_ErrSdkLoginResetByPeer"] = 200442, t[e[200443] = "Proto_ErrSdkLoginHttpRequestException"] = 200443, t[e[200444] = "Proto_ErrSdkLoginTaskTimeout"] = 200444, t[e[200445] = "Proto_ErrSdkLoginTaskCanceled"] = 200445, t[e[200446] = "Proto_ErrSexChangeCd"] = 200446, t[e[200447] = "Proto_ErrSexChangeLogout"] = 200447, t[e[200448] = "Proto_ErrSexChangeTrialActive"] = 200448, t[e[200449] = "Proto_ErrLobbyListRequestLimit"] = 200449, t[e[200450] = "Proto_ErrLobbyQueryPlayerRequestLimit"] = 200450, t[e[200451] = "Proto_ErrPlayerBasicInfoRequestLimit"] = 200451, t[e[200452] = "Proto_ErrBlockPlayerRequestLimit"] = 200452, t[e[200453] = "Proto_ErrPsnPlayerInfoRequestLimit"] = 200453, t[e[200454] = "Proto_ErrFishingPosInvalidX"] = 200454, t[e[200455] = "Proto_ErrFishingPosInvalidY"] = 200455, t[e[200456] = "Proto_ErrFishingPosOverlap"] = 200456, t[e[200457] = "Proto_ErrFishingParamLengthCabinLeft"] = 200457, t[e[200458] = "Proto_ErrFishingParamLengthCabinRight"] = 200458, t[e[200459] = "Proto_ErrFishingCabinNotOpen"] = 200459, t[e[200460] = "Proto_ErrFishingCabinNotFound"] = 200460, t[e[200461] = "Proto_ErrFishingCountNotMatch"] = 200461, t[e[200462] = "Proto_ErrFishingDuplicate"] = 200462, t[e[200463] = "Proto_ErrFishingRemoveItemErr"] = 200463, t[e[200464] = "Proto_ErrFishingItemNotFound"] = 200464, t[e[200465] = "Proto_ErrFishingCountNotMatchRequest"] = 200465, t[e[200466] = "Proto_ErrFishingCountNotMatchCabin"] = 200466, t[e[200467] = "Proto_ErrFishingHandInNotMatch"] = 200467, t[e[200468] = "Proto_ErrFishingQuickSellNoItem"] = 200468, t[e[200469] = "Proto_ErrFishingNoQuickSell"] = 200469, t[e[200470] = "Proto_ErrFishingQuickSellConfig"] = 200470, t[e[200471] = "Proto_ErrFishingQuickSellNotFilled"] = 200471, t[e[200472] = "Proto_ErrFishingQuickSellItemErr"] = 200472, t[e[200473] = "Proto_ErrFishingNoSellItem"] = 200473, t[e[200474] = "Proto_ErrFishingCanNotSell"] = 200474, t[e[200475] = "Proto_ErrFishingItemConfigNotFound"] = 200475, t[e[200476] = "Proto_ErrFishingSellItemDuplicate"] = 200476, t[e[200477] = "Proto_ErrFishingPriceCalFailed"] = 200477, t[e[200478] = "Proto_ErrFishingSellCount"] = 200478, t[e[200479] = "Proto_ErrFishingPointNotOpen"] = 200479, t[e[200480] = "Proto_ErrFishingPointConfig"] = 200480, t[e[200481] = "Proto_ErrFishingPointCount"] = 200481, t[e[200482] = "Proto_ErrFishingTempCabinMax"] = 200482, t[e[200483] = "Proto_ErrFishingPointGenFail"] = 200483, t[e[200484] = "Proto_ErrFishingTechLevel"] = 200484, t[e[200485] = "Proto_ErrFishingPreNodeLock"] = 200485, t[e[200486] = "Proto_ErrFishingTechLock"] = 200486, t[e[200487] = "Proto_ErrFishingTechConfig"] = 200487, t[e[200488] = "Proto_ErrFishingLevelMax"] = 200488, t[e[200489] = "Proto_ErrFishingSkinConfig"] = 200489, t[e[200490] = "Proto_ErrFishingPortConfig"] = 200490, t[e[200491] = "Proto_ErrFishingEntrustConfig"] = 200491, t[e[200492] = "Proto_ErrFishingEntrustNotAccepted"] = 200492, t[e[200493] = "Proto_ErrFishingEntrustNotFound"] = 200493, t[e[200494] = "Proto_ErrFishingEntrustDestination"] = 200494, t[e[200495] = "Proto_ErrFishingEntrustItemNotEnough"] = 200495, t[e[200496] = "Proto_ErrFishingEntrustItemTotalNotMatch"] = 200496, t[e[200497] = "Proto_ErrFishingEntrustDumplicate"] = 200497, t[e[200498] = "Proto_ErrFishingEntrustEmptyItem"] = 200498, t[e[200499] = "Proto_ErrFishingEntrustItemNotMatch"] = 200499, t[e[200500] = "Proto_ErrFishingEntrustRefreshInitial"] = 200500, t[e[200501] = "Proto_ErrFishingEntrustRefreshPrice"] = 200501, t[e[200502] = "Proto_ErrFishingEntrustNotAcceptable"] = 200502, t[e[200503] = "Proto_ErrFishingNotInBigWorld"] = 200503, t[e[200504] = "Proto_ErrFishingMultiMode"] = 200504, t[e[200505] = "Proto_ErrFishingNotOwner"] = 200505, t[e[200506] = "Proto_ErrFishingSkinLock"] = 200506, t[e[200507] = "Proto_ErrFishingPortLock"] = 200507, t[e[200508] = "Proto_ErrFishingCageLock"] = 200508, t[e[200509] = "Proto_ErrFishingCageConfig"] = 200509, t[e[200510] = "Proto_ErrFishingHandInConfig"] = 200510, t[e[200511] = "Proto_ErrFishingHandInCountNotMatch"] = 200511, t[e[200512] = "Proto_ErrFishingTempPointData"] = 200512, t[e[200513] = "Proto_ErrFishingTempPointConfig"] = 200513, t[e[200514] = "Proto_ErrFishingBombItem"] = 200514, t[e[200515] = "Proto_ErrFishingBombNoPoint"] = 200515, t[e[200516] = "Proto_ErrFishingBaitArea"] = 200516, t[e[200517] = "Proto_ErrFishingNotSailing"] = 200517, t[e[200518] = "Proto_ErrFishingInPort"] = 200518, t[e[200519] = "Proto_ErrFishingInShip"] = 200519, t[e[200520] = "Proto_ErrFishingIllustratedRewardNotFound"] = 200520, t[e[200521] = "Proto_ErrFishingIllustratedRewarded"] = 200521, t[e[200522] = "Proto_ErrFishingIllustratedCondition"] = 200522, t[e[200523] = "Proto_ErrFishingTechOutputNotFound"] = 200523, t[e[200524] = "Proto_ErrFishingShipNotFound"] = 200524, t[e[200525] = "Proto_ErrFishingPortTech"] = 200525, t[e[200526] = "Proto_ErrFishingRemoveFuncNotOpen"] = 200526, t[e[200527] = "Proto_ErrFishingIllustratedFuncNotOpen"] = 200527, t[e[200528] = "Proto_ErrFishingSellFuncNotOpen"] = 200528, t[e[200529] = "Proto_ErrFishingTechFuncNotOpen"] = 200529, t[e[200530] = "Proto_ErrFishingEntrustHandInQuickSell"] = 200530, t[e[200531] = "Proto_ErrActivityPreOpenLock"] = 200531, t[e[200532] = "Proto_ErrActivityShowLock"] = 200532, t[e[200533] = "Proto_ErrShopGoodsVisibleCondition"] = 200533, t[e[200534] = "Proto_ErrShopGoodsDisableCondition"] = 200534, t[e[200535] = "Proto_ErrFishingEntrustRefreshFail"] = 200535, t[e[200536] = "Proto_ErrPlayerDataVersion"] = 200536, t[e[200537] = "Proto_ErrBrokenCircuitRejected"] = 200537, t[e[200538] = "Proto_ErrRateLimiterRejected"] = 200538, t[e[200539] = "Proto_ErrTimeoutRejected"] = 200539, t[e[200540] = "Proto_ErrLoginEnvironment"] = 200540, t[e[200541] = "Proto_ErrLoginUserEmpty"] = 200541, t[e[200542] = "Proto_ErrOldGameNodeLogoutFail"] = 200542, t[e[200543] = "Proto_ErrOldGameNodeLogoutOffline"] = 200543, t[e[200544] = "Proto_ErrReloginBranchNameNotMatch"] = 200544, t[e[200545] = "Proto_ErrReLoginFightDataInConsistent"] = 200545, t[e[200546] = "Proto_ErrCreatePlayerData"] = 200546, t[e[200547] = "Proto_ErrReLoginPlayerLoggingOut"] = 200547, t[e[200548] = "Proto_ErrAccountLoggedInElsewhere"] = 200548, t[e[200551] = "Proto_ErrTowerChallengeTeleportLocked"] = 200551, t[e[200552] = "Proto_ErrTowerDefenceGroupConfig"] = 200552, t[e[200553] = "Proto_ErrTowerDefencePreInstNotPass"] = 200553, t[e[200554] = "Proto_ErrTowerDefenceRankCd"] = 200554, t[e[200549] = "Proto_ErrFishingFixItemNotEnough"] = 200549, t[e[200550] = "Proto_ErrFishingEntrustUpdateItemNotEnough"] = 200550, t[e[200555] = "Proto_ErrTowerDefenceGroupActivityC"] = 200555, t[e[200556] = "Proto_ErrTowerDefenceGroupActivity"] = 200556, t[e[200557] = "Proto_ErrAbyssComNotFound"] = 200557, t[e[200558] = "Proto_ErrAbyssInstConfig"] = 200558, t[e[200559] = "Proto_ErrAbyssRoomConfig"] = 200559, t[e[200560] = "Proto_ErrAbyssEnterCtx"] = 200560, t[e[200561] = "Proto_ErrAbyssActivityNotOpen"] = 200561, t[e[200562] = "Proto_ErrAbyssRewardConfig"] = 200562, t[e[200563] = "Proto_ErrAbyssRewardNotOpen"] = 200563, t[e[200564] = "Proto_ErrAbyssRewardClosed"] = 200564, t[e[200565] = "Proto_ErrAbyssRewarded"] = 200565, t[e[200566] = "Proto_ErrAbyssRewardCondition"] = 200566, t[e[200567] = "Proto_ErrAbyssLastActionNotFinish"] = 200567, t[e[200568] = "Proto_ErrAbyssNextRoomNotFound"] = 200568, t[e[200569] = "Proto_ErrAbyssRoleNotEquip"] = 200569, t[e[200570] = "Proto_ErrAbyssEquipRoleNotExist"] = 200570, t[e[200571] = "Proto_ErrAbyssEquipRoleDuplicate"] = 200571, t[e[200572] = "Proto_ErrAbyssRoomNoBox"] = 200572, t[e[200573] = "Proto_ErrAbyssRewardPlayerCount"] = 200573, t[e[200574] = "Proto_ErrAbyssRewardBoxEntityIncId"] = 200574, t[e[200575] = "Proto_ErrAbyssBoxRewarded"] = 200575, t[e[200576] = "Proto_ErrAbyssBoxNotBelong"] = 200576, t[e[200577] = "Proto_ErrAbyssBoxConfigNotFound"] = 200577, t[e[200578] = "Proto_ErrAbyssBoxDropFailed"] = 200578, t[e[200579] = "Proto_ErrAbyssChallengeLocked"] = 200579, t[e[200580] = "Proto_ErrAbyssChallengeNoConsume"] = 200580, t[e[200581] = "Proto_ErrAbyssChallengeUnlockItem"] = 200581, t[e[200582] = "Proto_ErrAbyssLikePlayerNotInScene"] = 200582, t[e[200583] = "Proto_ErrAbyssLikeDuplicate"] = 200583, t[e[200584] = "Proto_ErrAbyssRoleItemNotFound"] = 200584, t[e[200585] = "Proto_ErrAbyssRoleConfig"] = 200585, t[e[200586] = "Proto_ErrAbyssRoleLevelConfig"] = 200586, t[e[200587] = "Proto_ErrAbyssRoleMaxPluginCount"] = 200587, t[e[200588] = "Proto_ErrAbyssRoleLevelMaxPlugin"] = 200588, t[e[200589] = "Proto_ErrAbyssPutOnDuplicate"] = 200589, t[e[200590] = "Proto_ErrAbyssEquipOldRoleFailed"] = 200590, t[e[200591] = "Proto_ErrAbyssSysthesisMaxCount"] = 200591, t[e[200592] = "Proto_ErrAbyssSysthesisItemDuplicate"] = 200592, t[e[200593] = "Proto_ErrAbyssPluginItemNotFound"] = 200593, t[e[200594] = "Proto_ErrAbyssPluginItemLocked"] = 200594, t[e[200595] = "Proto_ErrAbyssPluginConfigNotFound"] = 200595, t[e[200596] = "Proto_ErrAbyssPluginEquipped"] = 200596, t[e[200597] = "Proto_ErrAbyssQuialityConfig"] = 200597, t[e[200598] = "Proto_ErrAbyssSysthesisConsumeItemDuplicate"] = 200598, t[e[200599] = "Proto_ErrAbyssRankListCd"] = 200599, t[e[200600] = "Proto_ErrAbyssRoleUpLevel"] = 200600, t[e[200601] = "Proto_ErrAbyssRoleUpItem"] = 200601, t[e[200602] = "Proto_ErrAbyssRoleUpNoComsume"] = 200602, t[e[200603] = "Proto_ErrAbyssPreChallengeNotPass"] = 200603, t[e[200604] = "Proto_ErrAbyssSlotConfig"] = 200604, t[e[200605] = "Proto_ErrAbyssSlotNotMatch"] = 200605, t[e[200606] = "Proto_ErrAbyssInstUnlockTime"] = 200606, t[e[200607] = "Proto_ErrAbyssSettled"] = 200607, t[e[200608] = "Proto_ErrFormationTrailGender"] = 200608, t[e[200609] = "Proto_ErrLongShanStageLocked"] = 200609, t[e[200610] = "Proto_ErrAbyssRewardIdRepeated"] = 200610, t[e[200611] = "Proto_ErrAbyssRewardCount"] = 200611, t[e[200612] = "Proto_ErrOtherPlayerCondition"] = 200612, t[e[200613] = "Proto_ErrAbyssItemSkillBelongTo"] = 200613, t[e[200614] = "Proto_ErrLongShanScoreRewardCount"] = 200614, t[e[200615] = "Proto_ErrLongShanScoreRewardDuplicate"] = 200615, t[e[200616] = "Proto_ErrLongShanScoreRewardConfig"] = 200616, t[e[200617] = "Proto_ErrLongShanScoreRewardActivity"] = 200617, t[e[200618] = "Proto_ErrLongShanScoreRewarded"] = 200618, t[e[200619] = "Proto_ErrLongShanScoreNotEnough"] = 200619, t[e[200620] = "Proto_ErrAbyssDuplicatePassive"] = 200620, t[e[200621] = "Proto_ErrActivityLifePointChallengeNotFound"] = 200621, t[e[200622] = "Proto_ErrActivityLifePointNotOpen"] = 200622, t[e[200623] = "Proto_ErrActivityLifePointPreLocked"] = 200623, t[e[200624] = "Proto_ErrPhantomSettingRuleDuplicate"] = 200624, t[e[200625] = "Proto_ErrPhantomSettingRuleNotFound"] = 200625, t[e[200626] = "Proto_ErrPhantomSettingEmpty"] = 200626, t[e[200627] = "Proto_ErrPhantomSettingType"] = 200627, t[e[200628] = "Proto_ErrPhantomSettingNameLength"] = 200628, t[e[200629] = "Proto_ErrPhantomSettingNull"] = 200629, t[e[200630] = "Proto_ErrPhantomSettingIndexRange"] = 200630, t[e[200631] = "Proto_ErrPhantomRuleIndexRange"] = 200631, t[e[200632] = "Proto_ErrPhantomRuleCount"] = 200632, t[e[200633] = "Proto_ErrPhantomBathchOperCount"] = 200633, t[e[200634] = "Proto_ErrPhantomBathchType"] = 200634, t[e[200635] = "Proto_ErrMobileSettingRequestParam"] = 200635, t[e[200636] = "Proto_ErrMobileSettingParamDuplicate"] = 200636, t[e[200637] = "Proto_ErrCommonUiSettingRequestParam"] = 200637, t[e[200638] = "Proto_ErrCommonUiSettingParamDuplicate"] = 200638, t[e[200639] = "Proto_ErrCommonUiSettingConfig"] = 200639, t[e[200640] = "Proto_ErrActivityNotOpenTip"] = 200640, t[e[200641] = "Proto_ErrLineCrossChallengeNotFound"] = 200641, t[e[200642] = "Proto_ErrActivitylineCrossNotOpen"] = 200642, t[e[200643] = "Proto_ErrActivitylineCrossPreLocked"] = 200643, t[e[200644] = "Proto_ErrPhantomSettingFuncNotOpen"] = 200644, t[e[200645] = "Proto_ErrTowerSeasonConfig"] = 200645, t[e[200646] = "Proto_ErrAccountDeactivation"] = 200646, t[e[200647] = "Proto_ErrPlayerAccountDeactivation"] = 200647, t[e[200648] = "Proto_ErrPlayerSkinChange"] = 200648, t[e[200649] = "Proto_ErrTrapDefenseNotMulti"] = 200649, t[e[200650] = "Proto_ErrNotInTrapDefenseInst"] = 200650, t[e[200651] = "Proto_ErrBossRushTaskNoConfig"] = 200651, t[e[200652] = "Proto_ErrBossRushRequestActivityNotMatch"] = 200652, t[e[200653] = "Proto_ErrPhantomBatchPolishCount"] = 200653, t[e[200654] = "Proto_ErrPhantomBatchPolishDuplicate"] = 200654, t[e[200655] = "Proto_ErrPhantomBatchPolishPropNotMatch"] = 200655, t[e[200656] = "Proto_ErrPhantomBatchPolishNoValidItem"] = 200656, t[e[200657] = "Proto_ErrLoginEmptyToken"] = 200657, t[e[200658] = "Proto_ErrPhantomVicePolishLimit"] = 200658, t[e[200659] = "Proto_ErrPhantomVicePolishParam"] = 200659, t[e[200660] = "Proto_ErrPhantomVicePolishItemPropLimit"] = 200660, t[e[200661] = "Proto_ErrPhantomVicePolishItemLevelLimit"] = 200661, t[e[200662] = "Proto_ErrPhantomVicePolishParamDuplicate"] = 200662, t[e[200663] = "Proto_ErrPhantomVicePolishPropGen"] = 200663, t[e[200664] = "Proto_ErrPhantomVicePolishNoneProp"] = 200664, t[e[200665] = "Proto_ErrSkinRewardNotFound"] = 200665, t[e[200666] = "Proto_ErrSkinRewardState"] = 200666, t[e[200667] = "Proto_ErrTowerForbidRechallenge"] = 200667, t[e[200668] = "Proto_ErrInputSettingActoinType"] = 200668, t[e[200669] = "Proto_ErrCreateCharacterGender"] = 200669, t[e[200670] = "Proto_ErrSkillBranchRoleValid"] = 200670, t[e[200671] = "Proto_ErrSkillBranchNotValid"] = 200671, t[e[200672] = "Proto_ErrTrailRoleSkillBranchNotValid"] = 200672, t[e[200673] = "Proto_ErrRoleDevConfigVersion"] = 200673, t[e[200674] = "Proto_ErrRoleDevConfigVersionTime"] = 200674, t[e[200675] = "Proto_ErrRoleDevConfigNoUpdate"] = 200675, t[e[200676] = "Proto_ErrMotorDevelopRequestParam"] = 200676, t[e[200677] = "Proto_ErrMotorDevelopParamDuplicate"] = 200677, t[e[200678] = "Proto_ErrMotorDevelopTaskNotFound"] = 200678, t[e[200679] = "Proto_ErrMotorDevelopActivityNotOpen"] = 200679, t[e[200680] = "Proto_ErrMotorDevelopTaskNotComplete"] = 200680, t[e[200681] = "Proto_ErrPhantomVicePolishNoAck"] = 200681, t[e[200682] = "Proto_ErrClientStorageSystemCount"] = 200682, t[e[200683] = "Proto_ErrClientStorageSystemDuplicate"] = 200683, t[e[200684] = "Proto_ErrClientStorageSystem"] = 200684, t[e[200685] = "Proto_ErrClientStorageStringLength"] = 200685, t[e[200686] = "Proto_ErrClientStorageType"] = 200686, t[e[200687] = "Proto_ErrClientStorageCapacity"] = 200687, t[e[200688] = "Proto_ErrClientStorageSystemTypeErr"] = 200688, t[e[200689] = "Proto_ErrXboxRegionNotFound"] = 200689, t[e[200690] = "Proto_ErrNotXboxChannelId"] = 200690, t[e[200691] = "Proto_ErrXboxRegionSet"] = 200691, t[e[200692] = "Proto_ErrXboxRegionSetException"] = 200692, t[e[200693] = "Proto_ErrXboxRegionGetException"] = 200693, t[e[200694] = "Proto_ErrXboxRegionGetFailed"] = 200694, t[e[200695] = "Proto_ErrQuestBranchPageNotFound"] = 200695, t[e[200696] = "Proto_ErrQuestBranchQuestState"] = 200696, t[e[200697] = "Proto_ErrQuestBranchComplete"] = 200697, t[e[200698] = "Proto_ErrQuestBranchNotComplete"] = 200698, t[e[200699] = "Proto_ErrFightFormationNameChangeCd"] = 200699, t[e[200700] = "Proto_ErrFightFormationNameLength"] = 200700, t[e[200701] = "Proto_ErrRoleSkillLevel"] = 200701, t[e[200702] = "Proto_ErrQuestBranchConfig"] = 200702, t[e[200703] = "Proto_ErrConditionStateRequestParam"] = 200703, t[e[200704] = "Proto_ErrConditionStateRequestModule"] = 200704, t[e[200705] = "Proto_ErrPolishPhantomStackKey"] = 200705, t[e[200706] = "Proto_ErrSplitPhantomStackKey"] = 200706, t[e[200707] = "Proto_ErrConsumePhantomStackKey"] = 200707, t[e[200708] = "Proto_ErrBatchPolishPhantomStackKey"] = 200708, t[e[200709] = "Proto_ErrPhantomMaxStackCount"] = 200709, t[e[200710] = "Proto_ErrReturnPhantomStackKey"] = 200710, t[e[200711] = "Proto_ErrRefiningPhantomStackKey"] = 200711, t[e[200712] = "Proto_ErrPhantomPkgFull"] = 200712, t[e[3e5] = "Proto_ErrMapDefault"] = 3e5, t[e[300001] = "Proto_ErrMapMarkNumLimit"] = 300001, t[e[300002] = "Proto_ErrMapNoFogConfig"] = 300002, t[e[300003] = "Proto_ErrMapFogAlreadyUnlock"] = 300003, t[e[300004] = "Proto_ErrFormationEmpty"] = 300004, t[e[300005] = "Proto_ErrFormationUnknown"] = 300005, t[e[300006] = "Proto_ErrFormationDead"] = 300006, t[e[300007] = "Proto_ErrFormationRoleRepeat"] = 300007, t[e[300008] = "Proto_ErrFormationRoleNotActive"] = 300008, t[e[300009] = "Proto_ErrFormationRoleIndexOut"] = 300009, t[e[300010] = "Proto_ErrFormationRoleCountOut"] = 300010, t[e[300011] = "Proto_ErrFightFormationRoleNotExist"] = 300011, t[e[300012] = "Proto_ErrFightFormationRoleIdNotMatch"] = 300012, t[e[300013] = "Proto_ErrFightFormationRoleCountNotMatch"] = 300013, t[e[300014] = "Proto_ErrFightFormationRoleCareerNotMatch"] = 300014, t[e[300015] = "Proto_ErrFightFormationRoleElementNotMatch"] = 300015, t[e[300016] = "Proto_ErrFightFormationCannotTrial"] = 300016, t[e[300017] = "Proto_ErrFightFormationTrialRoleNotMatch"] = 300017, t[e[300018] = "Proto_ErrFormationOverSize"] = 300018, t[e[300019] = "Proto_ErrSwitchRoleIsDead"] = 300019, t[e[300020] = "Proto_ErrUpdateFormationCurRoleIsDead"] = 300020, t[e[300021] = "Proto_ErrUpdateFormationRoleIdsIsNull"] = 300021, t[e[300022] = "Proto_ErrFormationIdOutOfRange"] = 300022, t[e[300023] = "Proto_ErrCanNotCancelCurFormation"] = 300023, t[e[300024] = "Proto_ErrCurRoleNotInFormationRoleIds"] = 300024, t[e[300025] = "Proto_ErrUpateFormationNotInSingleWorld"] = 300025, t[e[300026] = "Proto_ErrSwitchRoleTypeSignleWorld"] = 300026, t[e[300027] = "Proto_ErrSwitchRoleTypeMultiWorld"] = 300027, t[e[300028] = "Proto_ErrSwitchRoleTypeFbInstance"] = 300028, t[e[300029] = "Proto_ErrSwitchRoleTypeUndefine"] = 300029, t[e[300030] = "Proto_ErrSingWorldCanNotUpdateFightRoles"] = 300030, t[e[300031] = "Proto_ErrUpdateFightRolesIsNull"] = 300031, t[e[300032] = "Proto_ErrUpdateFightRolesCurIdNotExist"] = 300032, t[e[300033] = "Proto_ErrInStroyCharacterCanNotSwitchRole"] = 300033, t[e[300034] = "Proto_ErrSwitchRoleNotInFightRoles"] = 300034, t[e[300035] = "Proto_ErrCanNotSwitchRepeat"] = 300035, t[e[300036] = "Proto_ErrSwitchRoleEntityIdNotExist"] = 300036, t[e[300037] = "Proto_ErrSwitchRoleEntityNotExist"] = 300037, t[e[300038] = "Proto_ErrSitchRoleEntityIsDead"] = 300038, t[e[300039] = "Proto_ErrorTeamOperaFail"] = 300039, t[e[300040] = "Proto_ErrorPlayerAlreadyHaveTeam"] = 300040, t[e[300041] = "Proto_ErrorTeamInviteContentInvalid"] = 300041, t[e[300042] = "Proto_ErrorPlayerInBanTime"] = 300042, t[e[300043] = "Proto_ErrorPlayerInInviteCd"] = 300043, t[e[300044] = "Proto_ErrorPlayerAlreadyInTeam"] = 300044, t[e[300045] = "Proto_ErrorKickOutPermissionNotEnough"] = 300045, t[e[300046] = "Proto_ErrorTeamIsFull"] = 300046, t[e[300047] = "Proto_ErrorTeamServiceNotReady"] = 300047, t[e[300048] = "Proto_ErrorTeamPlayerJoinRepeat"] = 300048, t[e[300049] = "Proto_ErrorPlayerNotInTeam"] = 300049, t[e[300050] = "Proto_ErrorInvitePlayerNotExist"] = 300050, t[e[300051] = "Proto_ErrorKickPlayerNotInTeam"] = 300051, t[e[300052] = "Proto_ErrorDismissPermissionNotEnough"] = 300052, t[e[300053] = "Proto_ErrorTeamRoleIdNotActive"] = 300053, t[e[300054] = "Proto_ErrorTeamRoleIdRepeat"] = 300054, t[e[300055] = "Proto_ErrorJoinOtherWorldOtherNotExist"] = 300055, t[e[300056] = "Proto_ErrorJoinOtherWorldOtherNotInScene"] = 300056, t[e[300057] = "Proto_ErrorJoinOtherWorldSceneNotExist"] = 300057, t[e[300058] = "Proto_ErrorTeamNotExist"] = 300058, t[e[300059] = "Proto_ErrRewardCfgNotFound"] = 300059, t[e[300060] = "Proto_ErrTeleportIdNotExist"] = 300060, t[e[300061] = "Proto_ErrTeleportIdNotActivate"] = 300061, t[e[300062] = "Proto_ErrTeleportCreatureIdNotExist"] = 300062, t[e[300063] = "Proto_ErrTeleportIdAlreadyActivate"] = 300063, t[e[300064] = "Proto_ErrTeleportGmGetPlayerFailed"] = 300064, t[e[300065] = "Proto_ErrTeleportGmGetCreatureGenCfgFailed"] = 300065, t[e[300066] = "Proto_ErrTgmNotExitst"] = 300066, t[e[300067] = "Proto_ErrTgmNotPlayer"] = 300067, t[e[300068] = "Proto_ErrTgmNotGenCfg"] = 300068, t[e[300069] = "Proto_ErrTgmInsId"] = 300069, t[e[300070] = "Proto_ErrTeleportEntityNotExist"] = 300070, t[e[300071] = "Proto_ErrTeleportComponentNotExist"] = 300071, t[e[300072] = "Proto_ErrTeleportComponentNotMatch"] = 300072, t[e[300073] = "Proto_ErrAreaEnterRepeated"] = 300073, t[e[300074] = "Proto_ErrAreaIdNotExist"] = 300074, t[e[300075] = "Proto_ErrAreaIdNoNeedRecord"] = 300075, t[e[300076] = "Proto_ErrPlayerIsNotDead"] = 300076, t[e[300077] = "Proto_ErrPlayerCanNotRevive"] = 300077, t[e[300078] = "Proto_ErrPlayerReviveCountReachMax"] = 300078, t[e[300079] = "Proto_ErrPlayerReviveDelayNotReach"] = 300079, t[e[300080] = "Proto_ErrAutoReviveNotRequest"] = 300080, t[e[300081] = "Proto_ErrReviveRegionExisted"] = 300081, t[e[300082] = "Proto_ErrReviveRegionNotExisted"] = 300082, t[e[300083] = "Proto_ErrReviveRegionConfigNotExist"] = 300083, t[e[300084] = "Proto_ErrCanNotUseItemRevive"] = 300084, t[e[300085] = "Proto_ErrIsMatching"] = 300085, t[e[300086] = "Proto_ErrNotInMatcing"] = 300086, t[e[300087] = "Proto_ErrMatchPoolNotExist"] = 300087, t[e[300088] = "Proto_ErrNotFindMatchResult"] = 300088, t[e[300089] = "Proto_ErrConfirmResultRepeat"] = 300089, t[e[300090] = "Proto_ErrAlreadyHaveFbTeam"] = 300090, t[e[300091] = "Proto_ErrFbTeamNotExist"] = 300091, t[e[300092] = "Proto_ErrPlayerNotInFbTeam"] = 300092, t[e[300093] = "Proto_ErrHostCanNotReady"] = 300093, t[e[300094] = "Proto_ErrChangeReadyRepeat"] = 300094, t[e[300095] = "Proto_ErrFbTeamHaveSameRole"] = 300095, t[e[300096] = "Proto_ErrReadyStateCanNotChangeRole"] = 300096, t[e[300097] = "Proto_ErrChangeSameRole"] = 300097, t[e[300098] = "Proto_ErrNotHaveKickPermission"] = 300098, t[e[300099] = "Proto_ErrBeKickNotInFbTeam"] = 300099, t[e[300100] = "Proto_ErrNotHaveFightPermission"] = 300100, t[e[300101] = "Proto_ErrFbTeamNotAllReady"] = 300101, t[e[300102] = "Proto_ErrFbInstIdNotExist"] = 300102, t[e[300103] = "Proto_ErrFbMatchRoleNotMatch"] = 300103, t[e[300104] = "Proto_ErrSingleInstCanNotMatch"] = 300104, t[e[300105] = "Proto_ErrWaitOtherEnterSceneForbidMatch"] = 300105, t[e[300106] = "Proto_ErrIsEnteringOtherSceneForbidMatch"] = 300106, t[e[300107] = "Proto_InstPlayBtObjNotFound"] = 300107, t[e[300108] = "Proto_InstPlayNotSuccess"] = 300108, t[e[300109] = "Proto_InstPlayAlreadyGetReward"] = 300109, t[e[300110] = "Proto_InstPlayExchangeRewardFail"] = 300110, t[e[300111] = "Proto_InstPlaySetterRepeat"] = 300111, t[e[300112] = "Proto_InstEntranceNotUnlock"] = 300112, t[e[300113] = "Proto_InstEntranceNotOpen"] = 300113, t[e[300114] = "Proto_EnterInstLevelNotEnough"] = 300114, t[e[300115] = "Proto_EnterInstWorldLevelNotEnough"] = 300115, t[e[300116] = "Proto_EnterInstQuestNotEnough"] = 300116, t[e[300117] = "Proto_ErrForbidEnterInstInMatch"] = 300117, t[e[300118] = "Proto_ErrForbidEnterInstInEnteringOtherWorld"] = 300118, t[e[300119] = "Proto_ErrForbidEnterInstInWaitingOtherEnterWorld"] = 300119, t[e[300120] = "Proto_ErrEnterInstTypeNotMatch"] = 300120, t[e[300121] = "Proto_ErrNotHaveGetRewardCount"] = 300121, t[e[300122] = "Proto_ErrInMatching"] = 300122, t[e[300123] = "Proto_ErrNotInMatching"] = 300123, t[e[300124] = "Proto_ErrNotFindValidMatchServer"] = 300124, t[e[300125] = "Proto_ErrNotFindMatchServerPrx"] = 300125, t[e[300126] = "Proto_ErrNotHaveMatchTeamInfo"] = 300126, t[e[300127] = "Proto_ErrAlreadyConfirmMatchResult"] = 300127, t[e[300128] = "Proto_ErrMatchTeamNotInReadyState"] = 300128, t[e[300129] = "Proto_ErrMatchRoleNotActive"] = 300129, t[e[300130] = "Proto_ErrMatchReadyRepeat"] = 300130, t[e[300131] = "Proto_ErrMatchPlayerNotReady"] = 300131, t[e[300132] = "Proto_ErrMatchNotHostCanNotKick"] = 300132, t[e[300133] = "Proto_ErrMatchNotHostCanNotSetMatching"] = 300133, t[e[300134] = "Proto_ErrSetMatchFlagRepeat"] = 300134, t[e[300135] = "Proto_ErrPlayerNotInMatchTeam"] = 300135, t[e[300136] = "Proto_ErrGetMatchPoolFail"] = 300136, t[e[300137] = "Proto_ErrPlayerInMatchPool"] = 300137, t[e[300138] = "Proto_ErrPlayerNotInMatchPool"] = 300138, t[e[300139] = "Proto_ErrPlayerInMatchTeamCanNotCancel"] = 300139, t[e[300140] = "Proto_ErrPlayerIsConfirmResult"] = 300140, t[e[300141] = "Proto_ErrNotFindMatchTeam"] = 300141, t[e[300142] = "Proto_ErrPlayerIsReadyCanNotChangeRole"] = 300142, t[e[300143] = "Proto_ErrNotHostCanNotSetMultRoles"] = 300143, t[e[300144] = "Proto_ErrCanNotSetRepeatRole"] = 300144, t[e[300145] = "Proto_ErrPlayerNotReadyCanNotCancel"] = 300145, t[e[300146] = "Proto_ErrRoleRepeatCanNotReady"] = 300146, t[e[300147] = "Proto_ErrBeKickNotInMatchTeam"] = 300147, t[e[300148] = "Proto_ErrNotHostCanNotKick"] = 300148, t[e[300149] = "Proto_ErrNotHostCanNotSetTeamState"] = 300149, t[e[300150] = "Proto_ErrTeamMatchingCanNotStartInst"] = 300150, t[e[300151] = "Proto_ErrMatchTeamHavePlayerNotReady"] = 300151, t[e[300152] = "Proto_ErrNotHostCanNotEnterInst"] = 300152, t[e[300153] = "Proto_ErrMatchTeamIsNotEnterInstState"] = 300153, t[e[300154] = "Proto_ErrMatchInstIdNotExist"] = 300154, t[e[300155] = "Proto_ErrSingleInstanceCanNotMatch"] = 300155, t[e[300156] = "Proto_ErrOnlineStateCanNotMatch"] = 300156, t[e[300157] = "Proto_ErrTeamHaveSameRoleCanNotBegin"] = 300157, t[e[300158] = "Proto_ErrNotJoinChatChannel"] = 300158, t[e[300159] = "Proto_ErrChatChannelNotFound"] = 300159, t[e[300160] = "Proto_ErrChatChannelTypeNotMatch"] = 300160, t[e[300161] = "Proto_ErrChatContentTooLong"] = 300161, t[e[300162] = "Proto_ErrFightRoleIsAllDied"] = 300162, t[e[300163] = "Proto_ErrLoadingSceneIdNotMatch"] = 300163, t[e[300164] = "Proto_ErrLoadingPlayerNotInScene"] = 300164, t[e[300165] = "Proto_ErrPlayerIsSceneLoadingCanNotBeKick"] = 300165, t[e[300166] = "Proto_ErrTeamPlayerIsSceneLoadingCanNotDissolve"] = 300166, t[e[300167] = "Proto_ErrIsSceneLoadingCanNotDissolve"] = 300167, t[e[300168] = "Proto_ErrSceneLoadingCanNotEnterInst"] = 300168, t[e[300169] = "Proto_ErrActivateResetPointNotEntity"] = 300169, t[e[300170] = "Proto_ErrHostIsLoadingScene"] = 300170, t[e[300171] = "Proto_ErrHostIsLoadingSceneCanNotApply"] = 300171, t[e[300172] = "Proto_ErrIsLoadingSceneCanNotAcceptApply"] = 300172, t[e[300173] = "Proto_ErrNotFindHostWorldScene"] = 300173, t[e[300174] = "Proto_ErrCanNotRepeatCreateNeedSaveScene"] = 300174, t[e[300175] = "Proto_DeadStateCanNotAgreeOherEnter"] = 300175, t[e[300176] = "Proto_HostIsDeadStateCanNotEnter"] = 300176, t[e[300177] = "Proto_ErrSceneIsLoadingCanNotLeave"] = 300177, t[e[300178] = "Proto_ErrInstCanNotReChallenge"] = 300178, t[e[300179] = "Proto_ErrInstMemberNotEnoughCanNotReChallenge"] = 300179, t[e[300180] = "Proto_ErrInstHavePlayerLeaveCanNotReChallenge"] = 300180, t[e[300181] = "Proto_ErrInstHavePlayerNotDeadCanNotReChallenge"] = 300181, t[e[300182] = "Proto_ErrInstNotSettleCanNotReChallenge"] = 300182, t[e[300183] = "Proto_ErrInstCanNotRepetApplyRechallenge"] = 300183, t[e[300184] = "Proto_ErrInstCanNotRepetReceiveRechallenge"] = 300184, t[e[300185] = "Proto_ErrInstOwnerCanIniviteRechallenge"] = 300185, t[e[300186] = "Proto_ErrInstOwnerCanNotReceiveRechallenge"] = 300186, t[e[300187] = "Proto_ErrPlayerIsLogoutCanNotCreateScene"] = 300187, t[e[300188] = "Proto_ErrPlayerIsCreatingScene"] = 300188, t[e[300189] = "Proto_ErrPlayerCreateSceneFail"] = 300189, t[e[300190] = "Proto_ErrBigWorldCanNotReset"] = 300190, t[e[300191] = "Proto_ErrMultiGameModeCanNotReset"] = 300191, t[e[300192] = "Proto_ErrIsEnterSceneApplyingCanNotDoRepeate"] = 300192, t[e[300193] = "Proto_ErrIsQueryLobbyFriendDetailCanNotDoRepeate"] = 300193, t[e[300194] = "Proto_ErrIsQueryLobbyPlayerDetailCanNotDoRepeate"] = 300194, t[e[300195] = "Proto_ErrPlayerIsLoadingCanNotDoTeleport"] = 300195, t[e[300196] = "Proto_ErrPlayerIsTeleportCanNotDoTeleport"] = 300196, t[e[300197] = "Proto_ErrTeleportPositionIllegal"] = 300197, t[e[300198] = "Proto_ErrPlayerIsLoadingCanNotRevive"] = 300198, t[e[300199] = "Proto_ErrPlayerIsTeleportCanNotRevive"] = 300199, t[e[300200] = "Proto_ErrPlayerIsInTeleportCanNotBeKick"] = 300200, t[e[300201] = "Proto_ErrTeamPlayerIsInTeleportCanNotDissolve"] = 300201, t[e[300202] = "Proto_ErrHostIsInTeleportCanNotApply"] = 300202, t[e[300203] = "Proto_ErrIsInTeleportCanNotAcceptApply"] = 300203, t[e[4e5] = "Proto_ErrStrNotIllegal"] = 4e5, t[e[400001] = "Proto_ErrBasicInfoPhotoUnlocked"] = 400001, t[e[400002] = "Proto_ErrBasicInfoFrameUnlocked"] = 400002, t[e[400003] = "Proto_ErrCanNotGetSelfBasicInfo"] = 400003, t[e[400004] = "Proto_ErrMailNotExist"] = 400004, t[e[400005] = "Proto_ErrMailAlreadyRead"] = 400005, t[e[400006] = "Proto_ErrNoMailCanGet"] = 400006, t[e[400007] = "Proto_ErrMailNoAttachment"] = 400007, t[e[400008] = "Proto_ErrMailAttachmentIsGet"] = 400008, t[e[400009] = "Proto_ErrMailAttachmentNotGet"] = 400009, t[e[400010] = "Proto_ErrMailNotRead"] = 400010, t[e[400011] = "Proto_ErrNoMailCanDelete"] = 400011, t[e[400012] = "Proto_ErrMailItemBagFull"] = 400012, t[e[400013] = "Proto_ErrMailFuncNotOpen"] = 400013, t[e[400014] = "Proto_ErrMailOverSize"] = 400014, t[e[400015] = "Proto_ErrMailTakeLimit"] = 400015, t[e[400016] = "Proto_ErrMailAttachmentItemInvalidCount"] = 400016, t[e[400017] = "Proto_ErrMailAttachmentItemNoConf"] = 400017, t[e[400018] = "Proto_ErrMailNoConf"] = 400018, t[e[400019] = "Proto_ErrShopIdNotExit"] = 400019, t[e[400020] = "Proto_ErrShopInfoExist"] = 400020, t[e[400021] = "Proto_ErrShopTimeLimit"] = 400021, t[e[400022] = "Proto_ErrShopMoneyId"] = 400022, t[e[400023] = "Proto_ErrShopNumLimit"] = 400023, t[e[400024] = "Proto_ErrShopCondLimit"] = 400024, t[e[400025] = "Proto_ErrShopBankNoExit"] = 400025, t[e[400026] = "Proto_ErrShopNoShow"] = 400026, t[e[400027] = "Proto_ErrShopVersion"] = 400027, t[e[400028] = "Proto_ErrShopIlligalParam"] = 400028, t[e[400029] = "Proto_ErrDragonPoolConf"] = 400029, t[e[400030] = "Proto_ErrFullLevel"] = 400030, t[e[400031] = "Proto_ErrItemConf"] = 400031, t[e[400032] = "Proto_ErrNotEnoughItem"] = 400032, t[e[400033] = "Proto_NotMingSuTi"] = 400033, t[e[400034] = "Proto_HadFinishMingSuTi"] = 400034, t[e[400035] = "Proto_MingSuCallEntityFail"] = 400035, t[e[400036] = "Proto_ErrDragonPoolFuncNotOpen"] = 400036, t[e[400037] = "Proto_ErrWorldLevelHadDown"] = 400037, t[e[400038] = "Proto_ErrWorldLevelNotDown"] = 400038, t[e[400039] = "Proto_ErrWorldLevelMin"] = 400039, t[e[400040] = "Proto_ErrWorldLevelCd"] = 400040, t[e[400041] = "Proto_ErrIsBlockedPlayer"] = 400041, t[e[400042] = "Proto_ErrIsNotBlockedPlayer"] = 400042, t[e[400043] = "Proto_ErrBlockListCountMax"] = 400043, t[e[400044] = "Proto_ErrYouAreBlocked"] = 400044, t[e[400045] = "Proto_ErrAlreadyOnFriendList"] = 400045, t[e[400046] = "Proto_ErrNotOnFriendList"] = 400046, t[e[400047] = "Proto_ErrAlreadyOnFriendApplyList"] = 400047, t[e[400048] = "Proto_ErrFriendApplyNotExists"] = 400048, t[e[400049] = "Proto_ErrFriendListCountMax"] = 400049, t[e[400050] = "Proto_ErrInitiatorFriendListCountMax"] = 400050, t[e[400051] = "Proto_ErrReceiverApplyListCountMax"] = 400051, t[e[400052] = "Proto_ErrCanNotFriendApplySendToSelf"] = 400052, t[e[400053] = "Proto_ErrFriendApplySended"] = 400053, t[e[400054] = "Proto_ErrFriendRemarkLengthLimit"] = 400054, t[e[400055] = "Proto_ErrFriendApplyRequestLimit"] = 400055, t[e[400056] = "Proto_ErrFriendRequestEmpty"] = 400056, t[e[400057] = "Proto_ErrFriendRequestOverSize"] = 400057, t[e[400058] = "Proto_ErrPayShopNotExists"] = 400058, t[e[400059] = "Proto_ErrPayShopDisabled"] = 400059, t[e[400060] = "Proto_ErrPayShopGoodsNotExists"] = 400060, t[e[400061] = "Proto_ErrPayShopGoodsDisabled"] = 400061, t[e[400062] = "Proto_ErrPayShopGoodsLocked"] = 400062, t[e[400063] = "Proto_ErrPayShopGoodsOutSellTime"] = 400063, t[e[400064] = "Proto_ErrPayShopGoodsBuyLimit"] = 400064, t[e[400065] = "Proto_ErrPayShopDataChanged"] = 400065, t[e[400066] = "Proto_ErrPayShopIllegalBuyCount"] = 400066, t[e[400067] = "Proto_ErrPayShopIsDirect"] = 400067, t[e[400068] = "Proto_ErrPayShopIsNotDirect"] = 400068, t[e[400069] = "Proto_ErrPayShopTabDisabled"] = 400069, t[e[400070] = "Proto_ErrMonthCardWithoutValidity"] = 400070, t[e[400071] = "Proto_ErrMonthCardUpdateConfNotExist"] = 400071, t[e[400072] = "Proto_ErrMonthCardDaysMax"] = 400072, t[e[400073] = "Proto_ErrMonthCardRewardGot"] = 400073, t[e[400074] = "Proto_ErrMonthCardConfNotExist"] = 400074, t[e[400075] = "Proto_ErrIsNotSpecialItem"] = 400075, t[e[400076] = "Proto_ErrNoEquipSpecialItem"] = 400076, t[e[400077] = "Proto_ErrNoValidBattlePass"] = 400077, t[e[400078] = "Proto_ErrBattlePassRewardNotFound"] = 400078, t[e[400079] = "Proto_ErrBattlePassNotPaid"] = 400079, t[e[400080] = "Proto_ErrBattlePassIsPaid"] = 400080, t[e[400081] = "Proto_ErrBattlePassRewardLocked"] = 400081, t[e[400082] = "Proto_ErrBattlePassRewardTaken"] = 400082, t[e[400083] = "Proto_ErrBattlePassCanNotRepeatActive"] = 400083, t[e[400084] = "Proto_BattlePassNoRecurringReward"] = 400084, t[e[400085] = "Proto_ErrBattlePassIsAdvanced"] = 400085, t[e[400086] = "Proto_ErrBattlePassTaskNotFound"] = 400086, t[e[400087] = "Proto_ErrBattlePassTaskNotFinished"] = 400087, t[e[400088] = "Proto_ErrBattlePassTaskTaken"] = 400088, t[e[400089] = "Proto_ErrBattlePassExpIsFull"] = 400089, t[e[400090] = "Proto_ErrAdviceNotFound"] = 400090, t[e[400091] = "Proto_ErrConjunctionCanNotWord"] = 400091, t[e[400092] = "Proto_ErrAdviceTextNotExists"] = 400092, t[e[400093] = "Proto_ErrAdviceWordNotExists"] = 400093, t[e[400094] = "Proto_ErrAdviceTemplateNotExists"] = 400094, t[e[400095] = "Proto_ErrAdviceCellCalcException"] = 400095, t[e[400096] = "Proto_ErrIsNotAdviceEntity"] = 400096, t[e[400097] = "Proto_ErrAdviceCreateLimit"] = 400097, t[e[400098] = "Proto_ErrAdviceContentCanNotEmpty"] = 400098, t[e[400099] = "Proto_ErrAdviceEntityNotFount"] = 400099, t[e[400100] = "Proto_ErrAdviceVoteLimit"] = 400100, t[e[400101] = "Proto_ErrAdviceIsVoteUp"] = 400101, t[e[400102] = "Proto_ErrAdviceIsVoteDown"] = 400102, t[e[400103] = "Proto_ErrNoAdviceItem"] = 400103, t[e[400104] = "Proto_ErrAdviceCreateNotOpen"] = 400104, t[e[400105] = "Proto_ErrAdviceCanNotCreateByVisitor"] = 400105, t[e[400106] = "Proto_ErrAdviceSetingIsShow"] = 400106, t[e[400107] = "Proto_ErrAdviceSetingIsNoShow"] = 400107, t[e[400108] = "Proto_ErrAdviceUpMaxValue"] = 400108, t[e[400109] = "Proto_ErrAdviceDownMaxValue"] = 400109, t[e[400110] = "Proto_ProtoVersionCheckFail"] = 400110, t[e[400111] = "Proto_ProtoMd5CheckFail"] = 400111, t[e[400112] = "Proto_ConfigVersionCheckFail"] = 400112, t[e[400113] = "Proto_ConfigMd5CheckFail"] = 400113, t[e[400114] = "Proto_ErrInvalidMonthCardDays"] = 400114, t[e[400115] = "Proto_ErrMonthCardExtendedDaysMax"] = 400115, t[e[400116] = "Proto_ErrMobileButtonNoCfg"] = 400116, t[e[400117] = "Proto_ErrMoneyWrongPayCount"] = 400117, t[e[400118] = "Proto_ErrMailTextSenderNotFound"] = 400118, t[e[400119] = "Proto_ErrMailTextTitleNotFound"] = 400119, t[e[400120] = "Proto_ErrMailTextContentNotFound"] = 400120, t[e[400121] = "Proto_ErrAdviceIsNotVoteUp"] = 400121, t[e[400122] = "Proto_ErrParkourChallengeNoConf"] = 400122, t[e[400123] = "Proto_ErrParkourLocationNoConf"] = 400123, t[e[400124] = "Proto_ErrParkourChallengeNotOpen"] = 400124, t[e[400125] = "Proto_ErrParkourChallengeNoData"] = 400125, t[e[400126] = "Proto_ErrParkourChallengeTaken"] = 400126, t[e[400127] = "Proto_ErrParkourChallengeUnderscore"] = 400127, t[e[400128] = "Proto_ErrParkourChallengeScoreNoConf"] = 400128, t[e[400129] = "Proto_ErrParkourTakeFail"] = 400129, t[e[400130] = "Proto_ErrShopIllegalBuyCount"] = 400130, t[e[5e5] = "Proto_ErrQuestErrTaskId"] = 5e5, t[e[500001] = "Proto_ErrQuestErrStepId"] = 500001, t[e[500002] = "Proto_ErrQuestErrTaskBag"] = 500002, t[e[500003] = "Proto_ErrQuestStepStatusNotCanAccept"] = 500003, t[e[500004] = "Proto_ErrQuestStepStatusNotCanCommit"] = 500004, t[e[500005] = "Proto_ErrQuestStepConf"] = 500005, t[e[500006] = "Proto_ErrQuestStepData"] = 500006, t[e[500007] = "Proto_ErrQuestCanNotAccept"] = 500007, t[e[500008] = "Proto_ErrAreaQuestDelegationBoardRequest"] = 500008, t[e[500009] = "Proto_ErrAreaQuestAreaIdErr"] = 500009, t[e[500010] = "Proto_ErrAreaQuestExpired"] = 500010, t[e[500011] = "Proto_ErrDevoteLevel"] = 500011, t[e[500012] = "Proto_ErrDevoteRewardReceived"] = 500012, t[e[500013] = "Proto_ErrQuestNotFinish"] = 500013, t[e[500014] = "Proto_ErrDevoteId"] = 500014, t[e[500015] = "Proto_ErrAreaQuestLimit"] = 500015, t[e[500016] = "Proto_ErrQuestNodeNotActive"] = 500016, t[e[500017] = "Proto_ErrQuestNotActiveId"] = 500017, t[e[500018] = "Proto_ErrQuestNodeNotFound"] = 500018, t[e[500019] = "Proto_ErrQuestComNotFound"] = 500019, t[e[500020] = "Proto_ErrQuestTraceType"] = 500020, t[e[500021] = "Proto_ErrQuestNotProgress"] = 500021, t[e[500022] = "Proto_ErrQuestNoCombatState"] = 500022, t[e[500023] = "Proto_ErrQuestNodeData"] = 500023, t[e[500024] = "Proto_ErrQuestNotChildQuestNode"] = 500024, t[e[500025] = "Proto_ErrQuestNotClientSubmit"] = 500025, t[e[500026] = "Proto_ErrQuestAccepted"] = 500026, t[e[500027] = "Proto_ErrResourceOccupation"] = 500027, t[e[500028] = "Proto_ErrRequestOccupationType"] = 500028, t[e[500029] = "Proto_ErrNotFoundOccupation"] = 500029, t[e[500030] = "Proto_ErrNotOnlineQuestAccept"] = 500030, t[e[500031] = "Proto_ErrQuestDestroy"] = 500031, t[e[500032] = "Proto_ErrTreeNodeNotFind"] = 500032, t[e[500033] = "Proto_ErrTreeNodeNotActive"] = 500033, t[e[500034] = "Proto_ErrIsNotChildQuestNode"] = 500034, t[e[500035] = "Proto_ErrChildQuestConditionCanNotSubmit"] = 500035, t[e[500036] = "Proto_ErrNodeNotFindAction"] = 500036, t[e[500037] = "Proto_ErrNodeActionIsFinish"] = 500037, t[e[500038] = "Proto_ErrNodeActionGetItemIsNotQuestItem"] = 500038, t[e[500039] = "Proto_ErrNodeActionGetItemHasNotFreeSize"] = 500039, t[e[500040] = "Proto_ErrInvalidBtType"] = 500040, t[e[500041] = "Proto_ErrTimerNotFind"] = 500041, t[e[500042] = "Proto_ErrPreCondition"] = 500042, t[e[500043] = "Proto_ErrHandIdItemData"] = 500043, t[e[500044] = "Proto_ErrTreeNotFailedNode"] = 500044, t[e[500045] = "Proto_ErrTreeNotFailConf"] = 500045, t[e[500046] = "Proto_ErrTreeNotGiveUpConf"] = 500046, t[e[500047] = "Proto_ErrTreeNotRollback"] = 500047, t[e[500048] = "Proto_ErrNodeNotFindNpcId"] = 500048, t[e[500049] = "Proto_ErrNotRollbackPermission"] = 500049, t[e[500050] = "Proto_ErrNotRollbackRepeat"] = 500050, t[e[500051] = "Proto_ErrTreeSuspend"] = 500051, t[e[500052] = "Proto_ErrPlayerNotInQuestMap"] = 500052, t[e[500053] = "Proto_ErrSaveNewNotRollback"] = 500053, t[e[500054] = "Proto_ErrUiPlayType"] = 500054, t[e[500055] = "Proto_ErrOccupationTime"] = 500055, t[e[500056] = "Proto_ErrReleaseTime"] = 500056, t[e[500057] = "Proto_ErrActionSetTime"] = 500057, t[e[500058] = "Proto_ErrForcedOccupationResource"] = 500058, t[e[500059] = "Proto_ErrAddPlayBubble"] = 500059, t[e[500060] = "Proto_ErrDisableSwitchOccupation"] = 500060, t[e[500061] = "Proto_ErrOpenSystemBoardResultFail"] = 500061, t[e[500062] = "Proto_ErrEntityNoInhaledComponent"] = 500062, t[e[500063] = "Proto_ErrEntityInhaledStrength"] = 500063, t[e[500064] = "Proto_ErrDisableSwitchGender"] = 500064, t[e[6e5] = "Proto_ErrTapeDefault"] = 6e5, t[e[600001] = "Proto_ErrTapeInvalidPos"] = 600001, t[e[600002] = "Proto_ErrTapeIsNotActiveRole"] = 600002, t[e[600003] = "Proto_ErrTapeItemTypeFail"] = 600003, t[e[600004] = "Proto_ErrTapeNotExistTapeItem"] = 600004, t[e[600005] = "Proto_ErrTapeNotExistTapeConfig"] = 600005, t[e[600006] = "Proto_ErrTapeNotExistTapeProps"] = 600006, t[e[600007] = "Proto_ErrTapeHasTakeOnTape"] = 600007, t[e[600008] = "Proto_ErrTapeHasNotTakeOnTape"] = 600008, t[e[600009] = "Proto_ErrTapeNotExistTapeQualityConfig"] = 600009, t[e[600010] = "Proto_ErrTapeNotExistLevelUpExpConfig"] = 600010, t[e[600011] = "Proto_ErrTapeInvalidLevelUpExpValue"] = 600011, t[e[600012] = "Proto_ErrTapeNotExistExpDecayRatioConfig"] = 600012, t[e[600013] = "Proto_ErrTapeLevelUpEqualItem"] = 600013, t[e[600014] = "Proto_ErrTapeLevelUpRepeatItem"] = 600014, t[e[600015] = "Proto_ErrTapeLevelUpInvalidExpItemNum"] = 600015, t[e[600016] = "Proto_ErrTapeLevelUpInvalidExpRate"] = 600016, t[e[600017] = "Proto_ErrTapeLevelUpInvalidAddExp"] = 600017, t[e[600018] = "Proto_ErrTapeLevelUpMaxLevel"] = 600018, t[e[600019] = "Proto_ErrTapeLevelUpConsumeItemNotEnough"] = 600019, t[e[600020] = "Proto_ErrTapeLevelUpMaterialLock"] = 600020, t[e[600021] = "Proto_ErrTapeTransferEqualItem"] = 600021, t[e[600022] = "Proto_ErrTapeTransferQualityNotEqual"] = 600022, t[e[600023] = "Proto_ErrTapeTransferSuitNotEqual"] = 600023, t[e[600024] = "Proto_ErrTapeTransferMaterialLock"] = 600024, t[e[600025] = "Proto_ErrTapeTransferMaterialEquipped"] = 600025, t[e[600026] = "Proto_ErrTapeNotExistTransferPropNumConfig"] = 600026, t[e[600027] = "Proto_ErrTapeTransferPropNumIsMax"] = 600027, t[e[600028] = "Proto_ErrTapeTransferRandomSubPropFail"] = 600028, t[e[600029] = "Proto_ErrTapeResetTransferHasNotProp"] = 600029, t[e[600030] = "Proto_ErrTapeResetTransferMaterialNotEnough"] = 600030, t[e[600031] = "Proto_ErrTapeNotExistTapeExpItem"] = 600031, t[e[600032] = "Proto_ErrTapeNotExistTapeExpItemConfig"] = 600032, t[e[600033] = "Proto_ErrCollectEntityNotExist"] = 600033, t[e[600034] = "Proto_ErrCollectInvalidEntityMainType"] = 600034, t[e[600035] = "Proto_ErrRunningLevelPlayNotFind"] = 600035, t[e[600036] = "Proto_ErrLevelPlayInteractionEntity"] = 600036, t[e[600037] = "Proto_ErrLevelPlayNotExistByConfId"] = 600037, t[e[600038] = "Proto_ErrLevelPlayNotCreate"] = 600038, t[e[600039] = "Proto_ErrLevelPlayRewarded"] = 600039, t[e[600040] = "Proto_ErrLevelPlayInteractionType"] = 600040, t[e[600041] = "Proto_ErrLevelPlayNotPlayer"] = 600041, t[e[600042] = "Proto_ErrLevelPlayNotComplete"] = 600042, t[e[600043] = "Proto_ErrLevelPlayRewardFail"] = 600043, t[e[600044] = "Proto_ErrLevelPlayNotWaitState"] = 600044, t[e[600045] = "Proto_ErrLevelPlayAction"] = 600045, t[e[600046] = "Proto_ErrLevelPlayGetRewardLimit"] = 600046, t[e[600047] = "Proto_ErrFlowNotExist"] = 600047, t[e[600048] = "Proto_ErrFlowHaveNotActionWait"] = 600048, t[e[600049] = "Proto_ErrFlowHaveNotTalkWait"] = 600049, t[e[600050] = "Proto_ErrFlowHaveNotOptionWait"] = 600050, t[e[600051] = "Proto_ErrFlowInvalidOptionId"] = 600051, t[e[600052] = "Proto_ErrInteractFlowCanNotPlay"] = 600052, t[e[600053] = "Proto_ErrInteractInvalidFlowState"] = 600053, t[e[600054] = "Proto_ErrInteractOptionOwnerIsNotFlowOwner"] = 600054, t[e[600055] = "Proto_ErrInteractOptionOwnerIsNotActionOwner"] = 600055, t[e[600056] = "Proto_ErrActionOwnerIsNotEntity"] = 600056, t[e[600057] = "Proto_ErrActionOwnerNotFound"] = 600057, t[e[600058] = "Proto_ErrActionSceneNotFound"] = 600058, t[e[600059] = "Proto_ErrActionGroupNotFound"] = 600059, t[e[600060] = "Proto_ErrFinishClientActionFail"] = 600060, t[e[600061] = "Proto_ErrActionHostPlayerNotFound"] = 600061, t[e[600062] = "Proto_ErrActionFail"] = 600062, t[e[600063] = "Proto_ErrActionPlayerNotFound"] = 600063, t[e[600064] = "Proto_ErrInteractMultiGameMode"] = 600064, t[e[600065] = "Proto_ErrInteractAddFlowFail"] = 600065, t[e[600066] = "Proto_ErrBehaviorTreeOwnerNotFound"] = 600066, t[e[600067] = "Proto_ErrBehaviorTreeNotFound"] = 600067, t[e[600068] = "Proto_ErrBehaviorTreePending"] = 600068, t[e[600069] = "Proto_ErrBehaviorTreeTimerTypeNotFound"] = 600069, t[e[600070] = "Proto_ErrBehaviorTreeStopTimerFail"] = 600070, t[e[600071] = "Proto_ErrBehaviorTreeTimerCompNotFound"] = 600071, t[e[600072] = "Proto_ErrInteractCd"] = 600072, t[e[600073] = "Proto_ErrInteractRange"] = 600073, t[e[600074] = "Proto_ErrDropPickRange"] = 600074, t[e[600075] = "Proto_ErrBtTmpItemContextNotExist"] = 600075, t[e[600076] = "Proto_ErrBtTmpItemBtObjNotExist"] = 600076, t[e[600077] = "Proto_ErrPlayerBigWorldNotExist"] = 600077, t[e[600078] = "Proto_ErrRoleEntityNotExist"] = 600078, t[e[600079] = "Proto_ErrAddFlowFail"] = 600079, t[e[600080] = "Proto_ErrInteracting"] = 600080, t[e[600081] = "Proto_ErrInteractCollectBagFull"] = 600081, t[e[600082] = "Proto_ErrBtObjIsNotInstPlay"] = 600082, t[e[600083] = "Proto_ErrReviveConfigNotExist"] = 600083, t[e[600084] = "Proto_ErrFinishFlowFail"] = 600084, t[e[600085] = "Proto_ErrFlowActionFail"] = 600085, t[e[600086] = "Proto_ErrGmSubmitChildQuestNodeMaxDepth"] = 600086, t[e[600087] = "Proto_ErrGmSubmitChildQuestNodeIsNotProgress"] = 600087, t[e[600088] = "Proto_ErrEntityPatrolComponentNotExist"] = 600088, t[e[600089] = "Proto_ErrInteractIsNotParticipant"] = 600089, t[e[600090] = "Proto_ErrVisionEntityInteractFail"] = 600090, t[e[600091] = "Proto_ErrMaxDropTimes"] = 600091, t[e[600092] = "Proto_ErrStateEntityMultiHang"] = 600092, t[e[600093] = "Proto_ErrPlayerLoading"] = 600093, t[e[600094] = "Proto_ErrPlayerTeleporting"] = 600094, t[e[600095] = "Proto_ErrInteractBtPending"] = 600095, t[e[600096] = "Proto_ErrInteractDead"] = 600096, t[e[600097] = "Proto_ErrMultiHangEntity"] = 600097, t[e[600098] = "Proto_ErrRenjuCanNotResetWhenComplete"] = 600098, t[e[600099] = "Proto_ErrRenjuCanNotMove"] = 600099, t[e[600100] = "Proto_ErrEntityNotFound"] = 600100, t[e[600101] = "Proto_ErrSceneHostPlayerNotMatch"] = 600101, t[e[600102] = "Proto_ErrVehicleComponentNotFound"] = 600102, t[e[600103] = "Proto_ErrVehicleSeatNotFound"] = 600103, t[e[600104] = "Proto_ErrVehicleGettingOn"] = 600104, t[e[600105] = "Proto_ErrPortalEntityNotFound"] = 600105, t[e[600106] = "Proto_ErrPortalCompNotFound"] = 600106, t[e[600107] = "Proto_ErrPortalTeleportPosNotEqual"] = 600107, t[e[600108] = "Proto_ErrPlayerNotInVehicle"] = 600108, t[e[600109] = "Proto_ErrVehiclePassengerRoleExist"] = 600109, t[e[600110] = "Proto_ErrCreateVehiclePassengerEntityFail"] = 600110, t[e[600111] = "Proto_ErrVehiclePassengerNotFound"] = 600111, t[e[600112] = "Proto_ErrCanNotMovePlacement"] = 600112, t[e[600113] = "Proto_ErrGmSetLimitTeleportDungeon"] = 600113, t[e[600114] = "Proto_ErrMaxSetTagIdDepth"] = 600114, t[e[600115] = "Proto_ErrBeforeSetStateTagId"] = 600115, t[e[600116] = "Proto_ErrSetStateTagIdLock"] = 600116, t[e[600117] = "Proto_ErrDangoMonopolyActivityDataNotFound"] = 600117, t[e[600118] = "Proto_ErrDangoMonopolyReqTaskRewardMax"] = 600118, t[e[600119] = "Proto_ErrDangoMonopolyTaskConfigNotFound"] = 600119, t[e[600120] = "Proto_ErrDangoMonopolyTaskNotCompleted"] = 600120, t[e[600121] = "Proto_ErrDangoMonopolyTaskRewardHasGet"] = 600121, t[e[600122] = "Proto_ErrDangoMonopolyBoardConfigNotFound"] = 600122, t[e[600123] = "Proto_ErrDangoMonopolyGridRewardNotGet"] = 600123, t[e[600124] = "Proto_ErrDangoMonopolyHasNotDiceItem"] = 600124, t[e[600125] = "Proto_ErrDangoMonopolyHasNotGridReward"] = 600125, t[e[600126] = "Proto_ErrDangoMonopolyGridConfigNotFound"] = 600126, t[e[600127] = "Proto_ErrDangoMonopolyReqBoardRewardMax"] = 600127, t[e[600128] = "Proto_ErrDangoMonopolyBoardNotCompleted"] = 600128, t[e[600129] = "Proto_ErrDangoMonopolyBoardRewardHasGet"] = 600129, t[e[600130] = "Proto_ErrDangoMonopolyActivityConfigNotFound"] = 600130, t[e[600131] = "Proto_ErrDangoMonopolyBoardLock"] = 600131, t[e[600132] = "Proto_ErrChangeEntityStateActionEntityNotFound"] = 600132, t[e[600133] = "Proto_ErrDangoMonopolyDiceNumInvalid"] = 600133, t[e[600134] = "Proto_ErrDangoMonopolyBoardCompleted"] = 600134, t[e[600135] = "Proto_ErrLevelSequenceFrameEventCompNotFound"] = 600135, t[e[600136] = "Proto_ErrLevelSequenceFrameEventDataNotFound"] = 600136, t[e[600137] = "Proto_ErrLevelSequenceFrameEventSectionsNotFound"] = 600137, t[e[600138] = "Proto_ErrActionCtxInvalid"] = 600138, t[e[600139] = "Proto_ErrActionOwnerInvalid"] = 600139, t[e[600140] = "Proto_ErrGlobalFixCfgNotFound"] = 600140, t[e[600141] = "Proto_ErrActionGetItemIsNotQuestItem"] = 600141, t[e[600142] = "Proto_ErrGlobalFixExecuteCountMax"] = 600142, t[e[600143] = "Proto_ErrActionGroupCreateTooFrequently"] = 600143, t[e[600144] = "Proto_ErrActionGroupParallelTooMuch"] = 600144, t[e[600145] = "Proto_ErrCanNotRemoveLastTrialRole"] = 600145, t[e[600146] = "Proto_ErrEntityIsNotActivateState"] = 600146, t[e[600147] = "Proto_ErrRestoreTrialRoleNotInRegion"] = 600147, t[e[600148] = "Proto_ErrRemoveTrialRoleNotExist"] = 600148, t[e[600149] = "Proto_ErrRemoveLastTrialRole"] = 600149, t[e[600150] = "Proto_ErrSaveNodeDeActiveTrialRoleEmpty"] = 600150, t[e[600151] = "Proto_ErrNewHandInItemTypeInvalid"] = 600151, t[e[600152] = "Proto_ErrIGameObjectHostIsNotIPlayer"] = 600152, t[e[7e5] = "Proto_ErrSceneWorldNotExist"] = 7e5, t[e[700001] = "Proto_ErrPlayerNotInScene"] = 700001, t[e[700002] = "Proto_ErrDropEntityNotExist"] = 700002, t[e[700003] = "Proto_ErrDropComponentNotExist"] = 700003, t[e[700004] = "Proto_ErrDropOwnerError"] = 700004, t[e[700005] = "Proto_ErrPlayerAlreadyInScene"] = 700005, t[e[700006] = "Proto_ErrSceneIdParseError"] = 700006, t[e[700007] = "Proto_ErrJoinSceneIdNotExist"] = 700007, t[e[700008] = "Proto_ErrSceneInviteFail"] = 700008, t[e[700009] = "Proto_ErrSceneInvitePlayerNotExist"] = 700009, t[e[700010] = "Proto_ErrSceneInviteTokenInvalid"] = 700010, t[e[700011] = "Proto_ErrSceneInviterNotExist"] = 700011, t[e[700012] = "Proto_ErrSceneInviteeIdNotMatch"] = 700012, t[e[700013] = "Proto_ErrSceneTeamIsFull"] = 700013, t[e[700014] = "Proto_ErrScenePlayerIsInTeam"] = 700014, t[e[700015] = "Proto_ErrSceneInviteerIsInPlayeInst"] = 700015, t[e[700016] = "Proto_ErrBeKickerNotInScene"] = 700016, t[e[700017] = "Proto_ErrorCanNotSceneKickSelf"] = 700017, t[e[700018] = "Proto_ErrCanNotKickOtherInPlayInst"] = 700018, t[e[700019] = "Proto_ErrCanNotKickOtherWhoIsInPlayInst"] = 700019, t[e[700020] = "Proto_ErrNoSceneKickPermission"] = 700020, t[e[700021] = "Proto_ErrInviterIsInOtherScene"] = 700021, t[e[700022] = "Proto_ErrInOtherSceneCanNotInvite"] = 700022, t[e[700023] = "Proto_ErrSceneBackSceneFlagError"] = 700023, t[e[700024] = "Proto_ErrLeaveSceneIdNotMatch"] = 700024, t[e[700025] = "Proto_ErrPrewarTeamAlreadyExist"] = 700025, t[e[700026] = "Proto_ErrPrewarTeamNotExist"] = 700026, t[e[700027] = "Proto_ErrCreatePrewarTeamPermissionNotEnough"] = 700027, t[e[700028] = "Proto_ErrPrewarTeamInvitePermissionNotEnough"] = 700028, t[e[700029] = "Proto_ErrPrewarBeInviterNotInScene"] = 700029, t[e[700030] = "Proto_ErrPrewarBeInviterInInstance"] = 700030, t[e[700031] = "Proto_ErrPlayerAlreadyInPrewarTeam"] = 700031, t[e[700032] = "Proto_ErrPlayerNotInPrewarTeam"] = 700032, t[e[700033] = "Proto_ErrPlayerSetPrewarReadyStateRepeat"] = 700033, t[e[700034] = "Proto_ErrPrewarTeamBeKickerNotInScene"] = 700034, t[e[700035] = "Proto_ErrPrewarTeamKickPermissionNotEnough"] = 700035, t[e[700036] = "Proto_ErrPrewarIniviteTooFrequently"] = 700036, t[e[700037] = "Proto_ErrPrewarJoinInstanceIdNotMatch"] = 700037, t[e[700038] = "Proto_ErrPrewarCaptainCanNotLeave"] = 700038, t[e[700039] = "Proto_ErrPrewarReadyStateCanNotChangeRole"] = 700039, t[e[700040] = "Proto_ErrScenePrewarTeamHavePlayerNotReady"] = 700040, t[e[700041] = "Proto_ErrAlreadyInMultiScene"] = 700041, t[e[700042] = "Proto_ErrOnlyCaptainCanDissolvePrewarTeam"] = 700042, t[e[700043] = "Proto_ErrMultiChangeRoleIndexInvalid"] = 700043, t[e[700044] = "Proto_ErrMultiCanNotChangeOtherRole"] = 700044, t[e[700045] = "Proto_ErrMultiChangeRoleEntityNorExist"] = 700045, t[e[700046] = "Proto_ErrSceneCanNotUseThisFunc"] = 700046, t[e[700047] = "Proto_ErrSceneCanNotUseThisItem"] = 700047, t[e[700048] = "Proto_ErrSceneFightRoleIdRepeat"] = 700048, t[e[700049] = "Proto_ErrShieldAddEntityNotExist"] = 700049, t[e[700050] = "Proto_ErrShieldAddShieldIdExisted"] = 700050, t[e[700051] = "Proto_ErrShieldChangeEntityNotExist"] = 700051, t[e[700052] = "Proto_ErrShieldChangeShieldIdNotExist"] = 700052, t[e[700053] = "Proto_ErrShieldRemoveEntityNotExist"] = 700053, t[e[700054] = "Proto_ErrShieldRemoveShieldIdNotExist"] = 700054, t[e[700055] = "Proto_ErrHardnessModeChangedEntityNotExist"] = 700055, t[e[700056] = "Proto_ErrSceneEntityNotExist"] = 700056, t[e[700057] = "Proto_ErrSceneEntityNotHavePartData"] = 700057, t[e[700058] = "Proto_ErrsceneEntityNotHavePartId"] = 700058, t[e[700059] = "Proto_ErrChangeControlRoleRepeat"] = 700059, t[e[700060] = "Proto_ErrVisionSkillCallEntityFail"] = 700060, t[e[700061] = "Proto_ErrSceneDataLoadError"] = 700061, t[e[700062] = "Proto_ErrCreatureDataError"] = 700062, t[e[700063] = "Proto_ErrCreatureGenIsExist"] = 700063, t[e[700064] = "Proto_ErrCreatureGenIsNotExist"] = 700064, t[e[700065] = "Proto_ErrCreatureGenIsControlByOther"] = 700065, t[e[700066] = "Proto_ErrCreatureGenNotHaveControlPerm"] = 700066, t[e[700067] = "Proto_ErrCreatureReachMaxCount"] = 700067, t[e[700068] = "Proto_ErrCreatureConditionNotMatch"] = 700068, t[e[700069] = "Proto_ErrCreatureTimeIntervalError"] = 700069, t[e[700070] = "Proto_ErrCreatureCfgNotExist"] = 700070, t[e[700071] = "Proto_ErrCreatureEntityIsNotValidity"] = 700071, t[e[700072] = "Proto_ErrUniqueEntityCanNotCreateTwice"] = 700072, t[e[700073] = "Proto_ErrRoleNotHaveVisionSkill"] = 700073, t[e[700074] = "Proto_ErrHitGearEntityNotExist"] = 700074, t[e[700075] = "Proto_ErrHitGearHaveNotEntityConfig"] = 700075, t[e[700076] = "Proto_ErrHitGearHaveNotGearConfig"] = 700076, t[e[700077] = "Proto_ErrHitGearHaveNotGameplayConfig"] = 700077, t[e[700078] = "Proto_ErrHitGearHaveNotStepConfig"] = 700078, t[e[700079] = "Proto_ErrHitGearHaveEntityCommonTag"] = 700079, t[e[700080] = "Proto_ErrHitGearEntityFunctionTypeFail"] = 700080, t[e[700081] = "Proto_ErrHitGearAcceptStepFail"] = 700081, t[e[700082] = "Proto_ErrCreateInstanceNotContainEntrance"] = 700082, t[e[700083] = "Proto_ErrCreateInstanceHaveNotEntranceConfig"] = 700083, t[e[700084] = "Proto_ErrCreateInstanceEntranceLock"] = 700084, t[e[700085] = "Proto_ErrCreateInstanceHaveNotConfig"] = 700085, t[e[700086] = "Proto_ErrCreateInstanceEnterCountNotEnough"] = 700086, t[e[700087] = "Proto_ErrCreateInstanceConditionNotMatch"] = 700087, t[e[700088] = "Proto_ErrEnterCountRequestHaveNotConfig"] = 700088, t[e[700089] = "Proto_ErrUnlockInstanceEntranceHaveNotConfig"] = 700089, t[e[700090] = "Proto_ErrUnlockInstanceEntranceNotNeedUnlock"] = 700090, t[e[700091] = "Proto_ErrUnlockInstanceEntranceUnlocked"] = 700091, t[e[700092] = "Proto_ErrUnlockInstanceEntranceCondiitonNotMatch"] = 700092, t[e[700093] = "Proto_ErrEnterSceneGameplayRequestHaveNotConfig"] = 700093, t[e[700094] = "Proto_ErrEnterSceneGameplayRequestAccepted"] = 700094, t[e[700095] = "Proto_ErrEnterSceneGameplayRequestAcceptFail"] = 700095, t[e[700096] = "Proto_ErrStoryCharacterCreatFail"] = 700096, t[e[700097] = "Proto_ErrStoryCharacterCreatRepeat"] = 700097, t[e[700098] = "Proto_ErrStoryCharacterNotExist"] = 700098, t[e[700099] = "Proto_ErrCheckGearEntityNotExist"] = 700099, t[e[700100] = "Proto_ErrCheckGearType"] = 700100, t[e[700101] = "Proto_ErrCheckGearNotEntityConfig"] = 700101, t[e[700102] = "Proto_ErrCheckGearActive"] = 700102, t[e[700103] = "Proto_ErrCheckGearInactive"] = 700103, t[e[700104] = "Proto_ErrTargetGearGroupEntityNotExist"] = 700104, t[e[700105] = "Proto_ErrTargetGearGroupConfigNotExist"] = 700105, t[e[700106] = "Proto_ErrTargetGearEntityNotExist"] = 700106, t[e[700107] = "Proto_ErrTargetGearConfigNotExist"] = 700107, t[e[700108] = "Proto_ErrTargetGearStartTypeIsNotHit"] = 700108, t[e[700109] = "Proto_ErrTargetGearStartTypeIsNotAction"] = 700109, t[e[700110] = "Proto_ErrTargetGearStarted"] = 700110, t[e[700111] = "Proto_ErrTargetGearFinished"] = 700111, t[e[700112] = "Proto_ErrTargetGearIsNotInCreatedConsole"] = 700112, t[e[700113] = "Proto_ErrTargetGearGroupEntityIsNotAllInit"] = 700113, t[e[700114] = "Proto_ErrLanternCatNotExit"] = 700114, t[e[700115] = "Proto_ErrLanternCatConfNotExit"] = 700115, t[e[700116] = "Proto_ErrLanternCatType"] = 700116, t[e[700117] = "Proto_ErrLanternActived"] = 700117, t[e[700118] = "Proto_ErrLanternTargetNotExit"] = 700118, t[e[700119] = "Proto_ErrCaptureFail"] = 700119, t[e[700120] = "Proto_ErrDyingFail"] = 700120, t[e[700121] = "Proto_ErrThrowDamageEntityNotExit"] = 700121, t[e[700122] = "Proto_ErrThrowDamageCalculateId"] = 700122, t[e[700123] = "Proto_ErrThrowDamageIdNotExit"] = 700123, t[e[700124] = "Proto_ErrThrowDamageRoleIdConf"] = 700124, t[e[700125] = "Proto_ErrThrowDamageTypeNotExit"] = 700125, t[e[700126] = "Proto_InstIdNotExist"] = 700126, t[e[700127] = "Proto_ErrControlObjectEntityNotExist"] = 700127, t[e[700128] = "Proto_ErrControlObjectConfigNotExist"] = 700128, t[e[700129] = "Proto_ErrControlGroupConfigNotExist"] = 700129, t[e[700130] = "Proto_ErrControlObjectLocked"] = 700130, t[e[700131] = "Proto_ErrControlGroupLocked"] = 700131, t[e[700132] = "Proto_ErrControlCanNotPutTarget"] = 700132, t[e[700133] = "Proto_ErrControlTargetOccupied"] = 700133, t[e[700134] = "Proto_ErrControlObjectCatching"] = 700134, t[e[700135] = "Proto_ErrControlObjectNotCatching"] = 700135, t[e[700136] = "Proto_ErrControlObjectOtherCatching"] = 700136, t[e[700137] = "Proto_ErrEntityPositionIllegal"] = 700137, t[e[700138] = "Proto_ErrTreasureBoxNot"] = 700138, t[e[700139] = "Proto_ErrTreasureBoxNotInit"] = 700139, t[e[700140] = "Proto_ErrTreasureBoxNotConfig"] = 700140, t[e[700141] = "Proto_ErrTreasureBoxHadReward"] = 700141, t[e[700142] = "Proto_ErrTreasureBoxNotInteraction"] = 700142, t[e[700143] = "Proto_ErrTreasureBoxNotDropId"] = 700143, t[e[700144] = "Proto_ErrTreasureBoxDropErr"] = 700144, t[e[700145] = "Proto_ErrTreasureBoxNotExist"] = 700145, t[e[700146] = "Proto_ErrTreasureBoxInvalidTag"] = 700146, t[e[700147] = "Proto_ErrTreasureBoxHadTag"] = 700147, t[e[700148] = "Proto_ErrTreasureBoxNotTag"] = 700148, t[e[700149] = "Proto_ErrSneakGameNotOpen"] = 700149, t[e[700150] = "Proto_ErrSneakFinishRepeat"] = 700150, t[e[700151] = "Proto_ErrClientControlDamage"] = 700151, t[e[700152] = "Proto_ErrSceneDataSaveFail"] = 700152, t[e[700153] = "Proto_NotInFbInstance"] = 700153, t[e[700154] = "Proto_GMErrCanNotCreateWorldInst"] = 700154, t[e[700155] = "Proto_GMErrPlayerAlreadyInFbInst"] = 700155, t[e[700156] = "Proto_GMErrTagetInstanceIsNotMulti"] = 700156, t[e[700157] = "Proto_GMErrPlayerNotFound"] = 700157, t[e[700158] = "Proto_ErrEntityFlowTooMuch"] = 700158, t[e[700159] = "Proto_GmErrIsWalkable"] = 700159, t[e[700160] = "Proto_GmErrIsNotWalkable"] = 700160, t[e[700161] = "Proto_GmErrNoNavmesh"] = 700161, t[e[700162] = "Proto_ErrBigWorldInstIdNotExist"] = 700162, t[e[700163] = "Proto_ErrInstIdNotBigWorld"] = 700163, t[e[700164] = "Proto_ErrInInstanceNotSwitchBigWorld"] = 700164, t[e[700165] = "Proto_ErrAlreadyInThisBigWorld"] = 700165, t[e[700166] = "Proto_ErrNoPermissionGetTreasureBox"] = 700166, t[e[700167] = "Proto_ErrCreateBigWorldRepeat"] = 700167, t[e[700168] = "Proto_DebugErrInstIdNotExist"] = 700168, t[e[700169] = "Proto_ErrSceneAiStopped"] = 700169, t[e[700170] = "Proto_ErrGlobalEntityConfigNotExist"] = 700170, t[e[700171] = "Proto_ErrSceneFixedConfigNotExist"] = 700171, t[e[700172] = "Proto_ErrSceneFixedEntityNotFound"] = 700172, t[e[700173] = "Proto_ErrSceneGlobalEntityNotFount"] = 700173, t[e[700174] = "Proto_ErrEntityNotHaveVarComponent"] = 700174, t[e[700175] = "Proto_ErrEntityVarNameNotExist"] = 700175, t[e[700176] = "Proto_ErrEntityVarTypeError"] = 700176, t[e[700177] = "Proto_ErrEntityConfigNotOffer"] = 700177, t[e[700178] = "Proto_ErrConfigTypeNotGloabl"] = 700178, t[e[700179] = "Proto_ErrConfigTypeNotSceneFixed"] = 700179, t[e[700180] = "Proto_ErrConfigTypeNotCharacter"] = 700180, t[e[700181] = "Proto_ErrEntityPosNotOffer"] = 700181, t[e[700182] = "Proto_ErrSceneCellPosNotFount"] = 700182, t[e[700183] = "Proto_ErrEntityCongigNotInSleep"] = 700183, t[e[700184] = "Proto_ErrSummonCfgNotFound"] = 700184, t[e[700185] = "Proto_ErrSummonAddEntityFail"] = 700185, t[e[700186] = "Proto_ErrSummonMaxCount"] = 700186, t[e[700187] = "Proto_ErrSummonMaxGenerations"] = 700187, t[e[700188] = "Proto_ErrSummonEntityIdAlreadyExist"] = 700188, t[e[700189] = "Proto_ErrSummonerEntityType"] = 700189, t[e[700190] = "Proto_ErrEntityStatusIsNotDead"] = 700190, t[e[700191] = "Proto_ErrEntityNotHaveAttributeComp"] = 700191, t[e[700192] = "Proto_ErrEntityDbData"] = 700192, t[e[700193] = "Proto_ErrSceneFixedEntityCreated"] = 700193, t[e[700194] = "Proto_ErrInvalidAwakeEntityContext"] = 700194, t[e[700195] = "Proto_ErrTriggerComponentNotExist"] = 700195, t[e[700196] = "Proto_ErrTriggerComponentMaxCount"] = 700196, t[e[700197] = "Proto_ErrNotSelfRole"] = 700197, t[e[700198] = "Proto_ErrNoControlRights"] = 700198, t[e[700199] = "Proto_ErrEntityHaveNotEntityOwner"] = 700199, t[e[700200] = "Proto_ErrEntityOwnerNotMatch"] = 700200, t[e[700201] = "Proto_ErrCreateSceneFixedEntitiesEmpty"] = 700201, t[e[700202] = "Proto_ErrInteractComponentNotExist"] = 700202, t[e[700203] = "Proto_ErrInteractOptionIndexInvalid"] = 700203, t[e[700204] = "Proto_ErrOnlineInteractNoPermission"] = 700204, t[e[700205] = "Proto_ErrOnlineInteractNotOpen"] = 700205, t[e[700206] = "Proto_ErrAwakeEntityNoPermission"] = 700206, t[e[700207] = "Proto_ErrCannotUseSkillStatus"] = 700207, t[e[700208] = "Proto_ErrInteractOptionGuidInvalid"] = 700208, t[e[700209] = "Proto_ErrAddInteractOptionFail"] = 700209, t[e[700210] = "Proto_ErrRemoveInteractOptionFail"] = 700210, t[e[700211] = "Proto_ErrInteractOptionOwnerNotFound"] = 700211, t[e[700212] = "Proto_ErrSummonPlayerId"] = 700212, t[e[700213] = "Proto_ErrSummonTemplateCfgNotFound"] = 700213, t[e[700214] = "Proto_ErrAttributeComponent"] = 700214, t[e[700215] = "Proto_ErrAnimFsmComponent"] = 700215, t[e[700216] = "Proto_ErrStateComponent"] = 700216, t[e[700217] = "Proto_ErrBattleComponent"] = 700217, t[e[700218] = "Proto_ErrPartComponent"] = 700218, t[e[700219] = "Proto_ErrAiControlComponent"] = 700219, t[e[700220] = "Proto_ErrSummonsComponent"] = 700220, t[e[700221] = "Proto_ErrAiBlackboardComponent"] = 700221, t[e[700222] = "Proto_ErrSetVarInvalidContext"] = 700222, t[e[700223] = "Proto_ErrSetVarInvalidVarRefPb"] = 700223, t[e[700224] = "Proto_ErrSetVarGetRightVarDefineFail"] = 700224, t[e[700225] = "Proto_ErrSetVarSetLeftVarDefineFail"] = 700225, t[e[700226] = "Proto_ErrCalcVarInvalidContext"] = 700226, t[e[700227] = "Proto_ErrCalcVarInvalidVarRef"] = 700227, t[e[700228] = "Proto_ErrCalcVarGetVarDefineFail"] = 700228, t[e[700229] = "Proto_ErrCalcVarInvalidVarType"] = 700229, t[e[700230] = "Proto_ErrCalcVarInvalidOp"] = 700230, t[e[700231] = "Proto_ErrCalcVarSetResultFail"] = 700231, t[e[700232] = "Proto_ErrActionEntityNoExist"] = 700232, t[e[700233] = "Proto_ErrActionNoInteractConfig"] = 700233, t[e[700234] = "Proto_ErrActionIdNoExist"] = 700234, t[e[700235] = "Proto_ErrActionBtObjNoExist"] = 700235, t[e[700236] = "Proto_ErrActionNodeNoExist"] = 700236, t[e[700237] = "Proto_ErrActionNoChildQuest"] = 700237, t[e[700238] = "Proto_ErrActionParams"] = 700238, t[e[700239] = "Proto_ErrActionNotEntityContext"] = 700239, t[e[700240] = "Proto_ErrActionExecutorNotFind"] = 700240, t[e[700241] = "Proto_ErrActionSessionNotFind"] = 700241, t[e[700242] = "Proto_ErrActionCreateSessionIdFail"] = 700242, t[e[700243] = "Proto_ErrActionPathConvertFail"] = 700243, t[e[700244] = "Proto_ErrActionConfigNotFind"] = 700244, t[e[700245] = "Proto_ErrActionHaveNotHandler"] = 700245, t[e[700246] = "Proto_ErrActionInternalError"] = 700246, t[e[700247] = "Proto_ErrActionInvalidIndex"] = 700247, t[e[700248] = "Proto_ErrActionIsNotServer"] = 700248, t[e[700249] = "Proto_ErrActionRemainActionNotFinish"] = 700249, t[e[700250] = "Proto_ErrActionExecutorIsNotBlackbard"] = 700250, t[e[700251] = "Proto_ErrContinuityActionNotFinish"] = 700251, t[e[700252] = "Proto_ErrActionIsNotContinuity"] = 700252, t[e[700253] = "Proto_ErrResetLocationEntityNotExist"] = 700253, t[e[700254] = "Proto_ErrEntityPosAbnormalNotExists"] = 700254, t[e[700255] = "Proto_ErrGmRemoveEntityNotExists"] = 700255, t[e[700256] = "Proto_ErrDrownEntityNotExists"] = 700256, t[e[700257] = "Proto_ErrTargetGearNotExists"] = 700257, t[e[700258] = "Proto_ErrOutofBattleEntityNotExists"] = 700258, t[e[700259] = "Proto_ErrOrderAddBuffEntityNotExists"] = 700259, t[e[700260] = "Proto_ErrOrderRemoveBuffEntityNotExists"] = 700260, t[e[700261] = "Proto_ErrActivateBuffEntityNotExists"] = 700261, t[e[700262] = "Proto_ErrToughCalcExtraRatioChangeEntityNotExists"] = 700262, t[e[700263] = "Proto_ErrAdsorbEntityNotExist"] = 700263, t[e[700264] = "Proto_ErrAdsorbCondNotMeet"] = 700264, t[e[700265] = "Proto_ErrTimelineTrackMultiGameForbid"] = 700265, t[e[700266] = "Proto_ErrTimelineTraceEntityNotExists"] = 700266, t[e[700267] = "Proto_ErrTimelineTraceComponentNotExists"] = 700267, t[e[700268] = "Proto_ErrTimelineTraceGroupIndex"] = 700268, t[e[700269] = "Proto_ErrTimelineTraceFinish"] = 700269, t[e[700270] = "Proto_ErrTimelineTraceCondition"] = 700270, t[e[700271] = "Proto_ErrTimelineTraceTargetEmpty"] = 700271, t[e[700272] = "Proto_ErrTimelineTraceControl"] = 700272, t[e[700273] = "Proto_ErrTimelineTraceFinishCondition"] = 700273, t[e[700274] = "Proto_ErrTimelineTraceNotInControl"] = 700274, t[e[700275] = "Proto_ErrForbidEnterInstance"] = 700275, t[e[700276] = "Proto_ErrForbitEnterBigWorld"] = 700276, t[e[700277] = "Proto_ErrPrefabIncIdExist"] = 700277, t[e[700278] = "Proto_ErrPrefabIdExist"] = 700278, t[e[700279] = "Proto_ErrPrefabNumberIsZero"] = 700279, t[e[700280] = "Proto_ErrPrefabEntityIsExist"] = 700280, t[e[700281] = "Proto_ErrPrefabTreasureBox"] = 700281, t[e[700282] = "Proto_ErrPrefabActionCreate"] = 700282, t[e[700283] = "Proto_ErrPrefabVarNoExist"] = 700283, t[e[700284] = "Proto_ErrClientOnlyEntityCantCreate"] = 700284, t[e[700285] = "Proto_ErrTimelineTraceActionRun"] = 700285, t[e[700286] = "Proto_ErrGmActivateTeleportSceneNotExist"] = 700286, t[e[700287] = "Proto_ErrGmCreateInstSceneHasExist"] = 700287, t[e[700288] = "Proto_ErrVfxNpcNotExist"] = 700288, t[e[700289] = "Proto_ErrVfxNpcIsNotVfxNpc"] = 700289, t[e[700290] = "Proto_ErrBlackboardLimit"] = 700290, t[e[700291] = "Proto_ErrBlackboardArrayLimit"] = 700291, t[e[700292] = "Proto_ErrBlackboardStringLimit"] = 700292, t[e[8e5] = "Proto_ErrReconnectGWGetGatePlayerFailed"] = 8e5, t[e[800001] = "Proto_ErrGWReconnectGWInvalidPlayerState"] = 800001, t[e[800002] = "Proto_ErrGWReconnectGWVerifyTokenFailed"] = 800002, t[e[800003] = "Proto_ErrGWReconnectGWBackOnlineAsyncFailed"] = 800003, t[e[800004] = "Proto_ErrGWReconnectGWBackOnlineAsyncException"] = 800004, t[e[800005] = "Proto_ErrReconnectGwclientLatestSeqNoNotHit"] = 800005, t[e[800006] = "Proto_ErrGWReconnectConfirmGetPlayerFailed"] = 800006, t[e[800007] = "Proto_ErrAttrChangeHandleInvalidClientAction"] = 800007, t[e[800008] = "Proto_ErrThrowDamageReqGetStateComponentFailed"] = 800008, t[e[800009] = "Proto_ErrThrowDamageReqEntityIsAlreadyDead"] = 800009, t[e[800010] = "Proto_ErrAnimalDieRequestForceSetDieError"] = 800010, t[e[800011] = "Proto_ErrCollectEntityForceSetEntityDieError"] = 800011, t[e[800012] = "Proto_ErrMonsterBoomForceSetDieError"] = 800012, t[e[800013] = "Proto_ErrAttrChangeReqReplaceAttrListFailed"] = 800013, t[e[800014] = "Proto_ErrReconnectInvalidOperation"] = 800014, t[e[800015] = "Proto_ErrReconnectGwNodeTainted"] = 800015, t[e[9e5] = "Proto_ErrFavorRoleNotFound"] = 9e5, t[e[900001] = "Proto_ErrFavorConfNotFound"] = 900001, t[e[900002] = "Proto_ErrFavorQuestNotFound"] = 900002, t[e[900003] = "Proto_ErrFavorLevelRewardLimit"] = 900003, t[e[900004] = "Proto_ErrFavorQuestAcceptLimit"] = 900004, t[e[900005] = "Proto_ErrFavorItemLocked"] = 900005, t[e[900006] = "Proto_ErrFavorItemHasUnLocked"] = 900006, t[e[900007] = "Proto_ErrElevatorEntityNotExit"] = 900007, t[e[900008] = "Proto_ErrElevatorConfigNotExit"] = 900008, t[e[900009] = "Proto_ErrElevatorLocked"] = 900009, t[e[900010] = "Proto_ErrElevatorIsNotReverse"] = 900010, t[e[900011] = "Proto_ErrElevatorIsNotForward"] = 900011, t[e[900012] = "Proto_ErrElevatorIsNotStart"] = 900012, t[e[900013] = "Proto_ErrElevatorIsNotEnd"] = 900013, t[e[900014] = "Proto_ErrElevatorFloorError"] = 900014, t[e[900015] = "Proto_ErrHostRefuse"] = 900015, t[e[900016] = "Proto_ErrHostOffline"] = 900016, t[e[900017] = "Proto_ErrHostHasOnline"] = 900017, t[e[900018] = "Proto_ErrHostPlayerMax"] = 900018, t[e[900019] = "Proto_ErrHostRefuseStrangers"] = 900019, t[e[900020] = "Proto_ErrHostForbidJoin"] = 900020, t[e[900021] = "Proto_ErrHostTemporarilyForbidJoin"] = 900021, t[e[900022] = "Proto_ErrSlaveInBlockList"] = 900022, t[e[900023] = "Proto_ErrExceedJoinLevelDiff"] = 900023, t[e[900024] = "Proto_ErrHostNotOpenOnlineFunc"] = 900024, t[e[900025] = "Proto_ErrHostInOtherPlayer"] = 900025, t[e[900026] = "Proto_ErrHostInForbidOnlineQuest"] = 900026, t[e[900027] = "Proto_ErrSlaveHasOnline"] = 900027, t[e[900028] = "Proto_ErrSlaveInForbidOnlineQuest"] = 900028, t[e[900029] = "Proto_ErrSlaveNotOpenOnlineFunc"] = 900029, t[e[900030] = "Proto_ErrSlaveApplyRepeated"] = 900030, t[e[900031] = "Proto_ErrSlaveTryApplySelf"] = 900031, t[e[900032] = "Proto_ErrLobbyTryQuerySelf"] = 900032, t[e[900033] = "Proto_ErrSlaveRequestExpired"] = 900033, t[e[900034] = "Proto_ErrEnterringOtherScene"] = 900034, t[e[900035] = "Proto_ErrWaitingOtherJoin"] = 900035, t[e[900036] = "Proto_ErrWaitListFull"] = 900036, t[e[900037] = "Proto_ErrAlreayInWaitEnterList"] = 900037, t[e[900038] = "Proto_ErrHostNotInBigWorld"] = 900038, t[e[900039] = "Proto_ErrPlayerNotInBigWorld"] = 900039, t[e[900040] = "Proto_ErrPlayerNotInWaitList"] = 900040, t[e[900041] = "Proto_ErrForbidOperaInMatching"] = 900041, t[e[900042] = "Proto_ErrLobbyNotFoundPlayer"] = 900042, t[e[900043] = "Proto_ErrRoleTrailCannotOnline"] = 900043, t[e[900044] = "Proto_ErrHostRoleTrail"] = 900044, t[e[900045] = "Proto_ErrInMatchingCanNotJoinOther"] = 900045, t[e[900046] = "Proto_ErrInMatchCanNotBeApply"] = 900046, t[e[900047] = "Proto_ErrInMatchCanNotAcceptApply"] = 900047, t[e[900048] = "Proto_ErrSlaveInFlow"] = 900048, t[e[900049] = "Proto_ErrHostInFlow"] = 900049, t[e[900050] = "Proto_ErrAchievementNotClinet"] = 900050, t[e[900051] = "Proto_ErrTriggerConditionNotMet"] = 900051, t[e[900052] = "Proto_ErrNpcTraceNotConf"] = 900052, t[e[900053] = "Proto_ErrBuffProducerConfNotFound"] = 900053, t[e[900054] = "Proto_ErrBuffProducerHasDone"] = 900054, t[e[900055] = "Proto_ErrBuffConsumerConfNotFound"] = 900055, t[e[900056] = "Proto_ErrBuffConsumerBuffNotFound"] = 900056, t[e[900057] = "Proto_ErrBuffConsumerEntityNotFound"] = 900057, t[e[900058] = "Proto_ErrItemPosInvaild"] = 900058, t[e[900059] = "Proto_ErrItemIdInvaild"] = 900059, t[e[900060] = "Proto_ErrRouletteFuncIdInvaild"] = 900060, t[e[900061] = "Proto_ErrStateIsRunning"] = 900061, t[e[900062] = "Proto_ErrSceneEntityNotFind"] = 900062, t[e[900063] = "Proto_ErrActionPlayersIsEmpty"] = 900063, t[e[900064] = "Proto_ErrFireBulletNoLauncher"] = 900064, t[e[900065] = "Proto_ErrFireBulletNoTarget"] = 900065, t[e[900066] = "Proto_ErrTurntableConfigNotFound"] = 900066, t[e[900067] = "Proto_ErrTurntableActivityNotOpen"] = 900067, t[e[900068] = "Proto_ErrTurntableActivityIsFinish"] = 900068, t[e[900069] = "Proto_ErrTurntableActivityQuestNotFinish"] = 900069, t[e[900070] = "Proto_ErrTurntableActivityRoundConfigNotFound"] = 900070, t[e[900071] = "Proto_ErrEnrichmentAreaIsEmpty"] = 900071, t[e[900072] = "Proto_ErrEnrichmentAreaNotFind"] = 900072, t[e[900073] = "Proto_ErrEnrichmentAreaInCD"] = 900073, t[e[900074] = "Proto_ErrEnrichmentAreaInFog"] = 900074, t[e[900075] = "Proto_ErrEntityWalkingPoint"] = 900075, t[e[900076] = "Proto_ErrServerConfigReload"] = 900076, t[e[900077] = "Proto_ErrAreaCheckFailed"] = 900077, t[e[900078] = "Proto_ErrHostSceneBlockSplitFail"] = 900078, t[e[900079] = "Proto_ErrSlaveSceneBlockSplitFail"] = 900079, t[e[900080] = "Proto_ErrHookLockBatchCollectMaxCount"] = 900080, t[e[900081] = "Proto_ErrHookLockBatchCollectFail"] = 900081, t[e[900082] = "Proto_ErrEntityPackIdErr"] = 900082, t[e[900083] = "Proto_ErrEntityInQuickHackSkill"] = 900083, t[e[900084] = "Proto_ErrEntityQuickHackSkillNoAction"] = 900084, t[e[900085] = "Proto_ErrVehicleInPhantomFormation"] = 900085, t[e[900086] = "Proto_ErrGiantSystemNotOpen"] = 900086, t[e[900087] = "Proto_ErrGiantEcoIsLock"] = 900087, t[e[900088] = "Proto_ErrGiantItemInvaild"] = 900088, t[e[900089] = "Proto_ErrGiantItemNotEnough"] = 900089, t[e[900090] = "Proto_ErrGiantItemNotMatch"] = 900090, t[e[900091] = "Proto_ErrGiantMaxLevel"] = 900091, t[e[900092] = "Proto_ErrGiantMaxLevelDropLimit"] = 900092, t[e[900093] = "Proto_ErrGiantNotMaxLevel"] = 900093, t[e[900094] = "Proto_ErrGiantActivityReward"] = 900094, t[e[900095] = "Proto_ErrGiantActivityNodeNotActive"] = 900095, t[e[900096] = "Proto_ErrLoopTeleportVolumeConfig"] = 900096, t[e[900097] = "Proto_ErrLoopTeleportVolumeCondition"] = 900097, t[e[1e6] = "Proto_ErrBuffItemConfig"] = 1e6, t[e[1000001] = "Proto_ErrBuffItemNotShare"] = 1000001, t[e[1000002] = "Proto_ErrBuffItemShareRoleId"] = 1000002, t[e[1000003] = "Proto_ErrBuffItemRoleIdNotExist"] = 1000003, t[e[1000004] = "Proto_ErrBuffItemNotEnough"] = 1000004, t[e[1000005] = "Proto_ErrBuffItemMultiUse"] = 1000005, t[e[1000006] = "Proto_ErrBuffItemCdLimit"] = 1000006, t[e[1000007] = "Proto_ErrBuffItemNumZero"] = 1000007, t[e[1000008] = "Proto_ErrBuffItemNotPlayer"] = 1000008, t[e[1000009] = "Proto_ErrSceneItemNotExit"] = 1000009, t[e[1000010] = "Proto_ErrSceneItemType"] = 1000010, t[e[1000011] = "Proto_ErrSceneItemOperate"] = 1000011, t[e[1000012] = "Proto_ErrSceneItemState"] = 1000012, t[e[1000013] = "Proto_ErrStateEntityNoExit"] = 1000013, t[e[1000014] = "Proto_ErrStateEntityNotTagComp"] = 1000014, t[e[1000015] = "Proto_ErrStateEntityTypeNotExit"] = 1000015, t[e[1000016] = "Proto_ErrStateEntityStateNotExit"] = 1000016, t[e[1000017] = "Proto_ErrStateEntityNotConfig"] = 1000017, t[e[1000018] = "Proto_ErrStateEntityStateType"] = 1000018, t[e[1000019] = "Proto_ErrStateEntityStateNoChange"] = 1000019, t[e[1000020] = "Proto_ErrStateEntitySilent"] = 1000020, t[e[1000021] = "Proto_ErrStateEntityComplete"] = 1000021, t[e[1000022] = "Proto_ErrStateEntityLock"] = 1000022, t[e[1000023] = "Proto_ErrStateEntityNotBorn"] = 1000023, t[e[1000024] = "Proto_ErrStateNameNoExit"] = 1000024, t[e[1000025] = "Proto_ErrStateInBorn"] = 1000025, t[e[1000026] = "Proto_ErrStateCondition"] = 1000026, t[e[1000027] = "Proto_ErrStateNotOwner"] = 1000027, t[e[1000028] = "Proto_ErrChangeSelfStateObjNotEntity"] = 1000028, t[e[1000029] = "Proto_ErrFoundationNotExists"] = 1000029, t[e[1000030] = "Proto_ErrTeleControlNotExists"] = 1000030, t[e[1000031] = "Proto_ErrFoundationNotComponent"] = 1000031, t[e[1000032] = "Proto_ErrFoundationActived"] = 1000032, t[e[1000033] = "Proto_ErrFoundationUnActived"] = 1000033, t[e[1000034] = "Proto_ErrFoundationNotMatch"] = 1000034, t[e[1000035] = "Proto_ErrFoundationNotInRange"] = 1000035, t[e[1000036] = "Proto_ErrFoundationNotStateId"] = 1000036, t[e[1000037] = "Proto_ErrGravityGearNotExists"] = 1000037, t[e[1000038] = "Proto_ErrGravityGearNotConfig"] = 1000038, t[e[1000039] = "Proto_ErrGravityGearForbidReset"] = 1000039, t[e[1000040] = "Proto_ErrFollowTrackEntityNoExist"] = 1000040, t[e[1000041] = "Proto_ErrFollowTrackNotComp"] = 1000041, t[e[1000042] = "Proto_ErrFollowTrackNotFoundationId"] = 1000042, t[e[1000043] = "Proto_ErrFollowTrackNotFoundation"] = 1000043, t[e[1000044] = "Proto_ErrFollowTrackActiveed"] = 1000044, t[e[1000045] = "Proto_ErrThrowPlayerNotExit"] = 1000045, t[e[1000046] = "Proto_ErrAnimalEntityNotExist"] = 1000046, t[e[1000047] = "Proto_ErrNotAnimalEntity"] = 1000047, t[e[1000048] = "Proto_ErrSneakBtObjNotExist"] = 1000048, t[e[1000049] = "Proto_ErrSneakNodeIdNotExist"] = 1000049, t[e[1000050] = "Proto_ErrSneakNotFailedNode"] = 1000050, t[e[1000051] = "Proto_ErrSneakNotTime"] = 1000051, t[e[1000052] = "Proto_ErrSneakTime"] = 1000052, t[e[1000053] = "Proto_ErrInSneak"] = 1000053, t[e[1000054] = "Proto_ErrNotInSneak"] = 1000054, t[e[1000055] = "Proto_ErrBeControlledEntityNotExist"] = 1000055, t[e[1000056] = "Proto_ErrNotBeControlledEntity"] = 1000056, t[e[1000057] = "Proto_ErrNotBeControlledPlayer"] = 1000057, t[e[1000058] = "Proto_ErrNotBeControlledNotPlayer"] = 1000058, t[e[1000059] = "Proto_ErrBeControlledShowEntityNotExist"] = 1000059, t[e[1000060] = "Proto_ErrNotBeControlledShowEntity"] = 1000060, t[e[1000061] = "Proto_ErrNotBeControlledShowPlayer"] = 1000061, t[e[1000062] = "Proto_ErrBeControlledShowNoChange"] = 1000062, t[e[1000063] = "Proto_ErrGravityGearCondition"] = 1000063, t[e[1000064] = "Proto_ErrChairEntityNoExist"] = 1000064, t[e[1000065] = "Proto_ErrChairSitDownErr"] = 1000065, t[e[1000066] = "Proto_ErrChairEntity"] = 1000066, t[e[1000067] = "Proto_ErrPlayerAlreadySit"] = 1000067, t[e[1000068] = "Proto_ErrChairNotStateConfig"] = 1000068, t[e[1000069] = "Proto_ErrSneakBtObjIncId"] = 1000069, t[e[1000070] = "Proto_ErrTimelineMove"] = 1000070, t[e[1000071] = "Proto_ErrBeControlledConfig"] = 1000071, t[e[1000072] = "Proto_ErrBeControlledThrow"] = 1000072, t[e[1000073] = "Proto_ErrBeControlledTimeNull"] = 1000073, t[e[1000074] = "Proto_ErrTriggerEnterActionEffective"] = 1000074, t[e[1000075] = "Proto_ErrTriggerLeaveActionEffective"] = 1000075, t[e[1000076] = "Proto_ErrTriggerLastActionStateError"] = 1000076, t[e[11e5] = "Proto_GuideGroupInfoIsNull"] = 11e5, t[e[1100001] = "Proto_GuideStateError"] = 1100001, t[e[1100002] = "Proto_GuideConfigNotFind"] = 1100002, t[e[1100003] = "Proto_GuideNoEnough"] = 1100003, t[e[1100004] = "Proto_GuideIsFinish"] = 1100004, t[e[1100005] = "Proto_GuidePerIsNotFinish"] = 1100005, t[e[1100006] = "Proto_GuideNoCondition"] = 1100006, t[e[1100007] = "Proto_GuideNoCurGroup"] = 1100007, t[e[1100008] = "Proto_GuideIsServerMonitor"] = 1100008, t[e[1100009] = "Proto_GuideNoPending"] = 1100009, t[e[1100010] = "Proto_GuideStepRepeat"] = 1100010, t[e[1100011] = "Proto_GuideGroupNoClient"] = 1100011, t[e[1100012] = "Proto_GuideGroupDoing"] = 1100012, t[e[1100013] = "Proto_GuideGroupIsNotRepeat"] = 1100013, t[e[1100014] = "Proto_GuideTutorialConfigNotFind"] = 1100014, t[e[1100015] = "Proto_GuideTutorialIsUnlock"] = 1100015, t[e[1100016] = "Proto_GuideTutorialNotUnlock"] = 1100016, t[e[1100017] = "Proto_GuideTutorialIsReceive"] = 1100017, t[e[1100018] = "Proto_GuideTutorialAwardConfigNotFind"] = 1100018, t[e[1100019] = "Proto_GuideTutorialAwardError"] = 1100019, t[e[1100020] = "Proto_GuideGroupIdNoMatch"] = 1100020, t[e[1100021] = "Proto_ErrRequestTypeNotExist"] = 1100021, t[e[1100022] = "Proto_ErrIllustratedEntryLock"] = 1100022, t[e[1100023] = "Proto_ErrIllustratedEntryBanUnlock"] = 1100023, t[e[1100024] = "Proto_ErrRequestTypeMax"] = 1100024, t[e[1100025] = "Proto_AchievementEntryNotExist"] = 1100025, t[e[1100026] = "Proto_AchievementEntryNotFinish"] = 1100026, t[e[1100027] = "Proto_AchievementEntryIsReceive"] = 1100027, t[e[1100028] = "Proto_AchievementEntryNoConfig"] = 1100028, t[e[1100029] = "Proto_AchievementEntryNotOpen"] = 1100029, t[e[1100030] = "Proto_AchievementGroupEntryNotExist"] = 1100030, t[e[1100031] = "Proto_AchievementGroupEntryNotFinish"] = 1100031, t[e[1100032] = "Proto_AchievementGroupEntryIsReceive"] = 1100032, t[e[1100033] = "Proto_AchievementGroupEntryNoConfig"] = 1100033, t[e[1100034] = "Proto_AchievementGroupEntryNotOpen"] = 1100034, t[e[1100035] = "Proto_SilentAreaNotConfig"] = 1100035, t[e[1100036] = "Proto_SilentAreaNotUnlock"] = 1100036, t[e[1100037] = "Proto_SilentAreaNotFinish"] = 1100037, t[e[1100038] = "Proto_SilentAreaReceive"] = 1100038, t[e[1100039] = "Proto_AchievementEntryIsFinish"] = 1100039, t[e[1100040] = "Proto_AchievementEntryNeedCondition"] = 1100040, t[e[1100041] = "Proto_AchievementSceneNotFind"] = 1100041, t[e[1100042] = "Proto_BirthdayIsSetting"] = 1100042, t[e[1100043] = "Proto_BirthdayInValid"] = 1100043, t[e[1100044] = "Proto_RoleShowListMaxCount"] = 1100044, t[e[1100045] = "Proto_RoleShowListHasRepeatId"] = 1100045, t[e[1100046] = "Proto_RoleShowListHasInValidId"] = 1100046, t[e[1100047] = "Proto_CardShowListMaxCount"] = 1100047, t[e[1100048] = "Proto_CardShowListHasRepeatId"] = 1100048, t[e[1100049] = "Proto_CardShowListHasInValidId"] = 1100049, t[e[1100050] = "Proto_CardRepeatSet"] = 1100050, t[e[1100051] = "Proto_CardIsInValidId"] = 1100051, t[e[1100052] = "Proto_CardIsRead"] = 1100052, t[e[1100053] = "Proto_RoleShowListEmpty"] = 1100053, t[e[1100054] = "Proto_SettingNotFind"] = 1100054, t[e[1100055] = "Proto_RogueRoadConfigNotFind"] = 1100055, t[e[1100056] = "Proto_RollRogueRoomError"] = 1100056, t[e[1100057] = "Proto_RollRogueBuffError"] = 1100057, t[e[1100058] = "Proto_GetRogueRoomIdsError"] = 1100058, t[e[1100059] = "Proto_GetRoguePortalEntityNotFind"] = 1100059, t[e[1100060] = "Proto_GetRoguePortalLocationNotFind"] = 1100060, t[e[1100061] = "Proto_HttpTimeout"] = 1100061, t[e[1100062] = "Proto_HttpResultUndefine"] = 1100062, t[e[1100063] = "Proto_ConvGateTimeout"] = 1100063, t[e[1100064] = "Proto_ProtoKeyTimeout"] = 1100064, t[e[1100065] = "Proto_LoginReqTimeout"] = 1100065, t[e[1100066] = "Proto_EnterGameTimeout"] = 1100066, t[e[1100067] = "Proto_ReReconvReqTimeout"] = 1100067, t[e[1100068] = "Proto_RecvSeqNoNotHit"] = 1100068, t[e[1100069] = "Proto_AchievementFuncNotOpen"] = 1100069, t[e[1100070] = "Proto_RoguelikeInstComponentNotFind"] = 1100070, t[e[1100071] = "Proto_RogueCurRoomDataIsNull"] = 1100071, t[e[1100072] = "Proto_LevelPlayComponentNotFind"] = 1100072, t[e[1100073] = "Proto_OpenLevelPlayFail"] = 1100073, t[e[1100074] = "Proto_CloseLevelPlayFail"] = 1100074, t[e[1100075] = "Proto_RogueRoomConfigNotFind"] = 1100075, t[e[1100076] = "Proto_RogueRoomTypeNotRight"] = 1100076, t[e[1100077] = "Proto_RogueRoomTypeNotConfig"] = 1100077, t[e[1100078] = "Proto_RogueRoomSubLevelNotFind"] = 1100078, t[e[1100079] = "Proto_SelectNextRoomIsValid"] = 1100079, t[e[1100080] = "Proto_RogueGainPackageFail"] = 1100080, t[e[1100081] = "Proto_RogueGainListIsNull"] = 1100081, t[e[1100082] = "Proto_RogueGainIdValid"] = 1100082, t[e[1100083] = "Proto_QulityListCountNotRight"] = 1100083, t[e[1100084] = "Proto_RandomResultCountNotRight"] = 1100084, t[e[1100085] = "Proto_GuaranteeRogueBuffInValid"] = 1100085, t[e[1100086] = "Proto_RoleBuffPoolNotFind"] = 1100086, t[e[1100087] = "Proto_NotValidBuff"] = 1100087, t[e[1100088] = "Proto_NotValidPhantom"] = 1100088, t[e[1100089] = "Proto_RandomPhantomFail"] = 1100089, t[e[1100090] = "Proto_NotValidRole"] = 1100090, t[e[1100091] = "Proto_RandomRoleFail"] = 1100091, t[e[1100092] = "Proto_RogueRoadNotFind"] = 1100092, t[e[1100093] = "Proto_ResultCountNotMatch"] = 1100093, t[e[1100094] = "Proto_InValidRoomCountNotMatch"] = 1100094, t[e[1100095] = "Proto_GuaranteeRogueRoomInValid"] = 1100095, t[e[1100096] = "Proto_InstIdNotMatchLevelPlayId"] = 1100096, t[e[1100097] = "Proto_GetRoomBornPositionFail"] = 1100097, t[e[1100098] = "Proto_RoguePortalDataNotClean"] = 1100098, t[e[1100099] = "Proto_RoguePortalRoomDataNotFind"] = 1100099, t[e[1100100] = "Proto_RogueSelectRoomFail"] = 1100100, t[e[1100101] = "Proto_RogueProgressDataIsEmpty"] = 1100101, t[e[1100102] = "Proto_RogueGainTypeIsValid"] = 1100102, t[e[1100103] = "Proto_RougeNotOpen"] = 1100103, t[e[1100104] = "Proto_RougeInstIdIsValid"] = 1100104, t[e[1100105] = "Proto_RogueRoleListCountNotRight"] = 1100105, t[e[1100106] = "Proto_RogueMainRoleConfigNotFind"] = 1100106, t[e[1100107] = "Proto_RogueGainDataDictError"] = 1100107, t[e[1100108] = "Proto_RogueDiscountedBuffConfigNotFind"] = 1100108, t[e[1100109] = "Proto_RogueDiscountedRoomTypeConfigNotFind"] = 1100109, t[e[1100110] = "Proto_RogueDiscountedShopConfigNotFind"] = 1100110, t[e[1100111] = "Proto_RogueDiscountedCalculateFail"] = 1100111, t[e[1100112] = "Proto_RogueMoneyNotEnough"] = 1100112, t[e[1100113] = "Proto_RougeShopRefreshTimeEmpyt"] = 1100113, t[e[1100114] = "Proto_RougeCurRoomNotFinish"] = 1100114, t[e[1100115] = "Proto_PlayerDataRepairErrorDebug"] = 1100115, t[e[1100116] = "Proto_PlayerDataRepairError"] = 1100116, t[e[1100117] = "Proto_CreateCharacterReqTimeout"] = 1100117, t[e[1100118] = "Proto_SignActivityNotOpen"] = 1100118, t[e[1100119] = "Proto_SignActivityNoConfig"] = 1100119, t[e[1100120] = "Proto_SignActivityIndexValid"] = 1100120, t[e[1100121] = "Proto_SignActivityNoData"] = 1100121, t[e[1100122] = "Proto_SignActivityStateNotRight"] = 1100122, t[e[1100123] = "Proto_RogueSeasonDataNull"] = 1100123, t[e[1100124] = "Proto_RogueSeasonConfigNotFind"] = 1100124, t[e[1100125] = "Proto_RogueTokenConfigNotFind"] = 1100125, t[e[1100126] = "Proto_RogueTokenStatusVaild"] = 1100126, t[e[1100127] = "Proto_RogueSeasonRewardConfigNotFind"] = 1100127, t[e[1100128] = "Proto_RogueSeasonRewardIsReceive"] = 1100128, t[e[1100129] = "Proto_RougeSeasonPointNotEnough"] = 1100129, t[e[1100130] = "Proto_RougeRoomDataError"] = 1100130, t[e[1100131] = "Proto_RogueGainDataError"] = 1100131, t[e[1100132] = "Proto_RogueRoleIdsError"] = 1100132, t[e[1100133] = "Proto_RogueRogueRoomRouteError"] = 1100133, t[e[1100134] = "Proto_RogueGetCurRoomLevelPlayError"] = 1100134, t[e[1100135] = "Proto_RogueTalentTreeConfigNotFind"] = 1100135, t[e[1100136] = "Proto_RogueTalentTreeConditionNotMet"] = 1100136, t[e[1100137] = "Proto_RogueTalentTreePerNodeLock"] = 1100137, t[e[1100138] = "Proto_RogueTalentTreeNodeMaxLevel"] = 1100138, t[e[1100139] = "Proto_RogueTalentTreeConsumeNoEnough"] = 1100139, t[e[1100140] = "Proto_RogueRoadRandomRoleBuffError"] = 1100140, t[e[1100141] = "Proto_ActivityFuncNotOpen"] = 1100141, t[e[1100142] = "Proto_RogueGuideInstNotSupport"] = 1100142, t[e[1100143] = "Proto_ErrPayReceiptCannotRefundClose"] = 1100143, t[e[1100144] = "Proto_ErrPayReceiptRefundCloseFail"] = 1100144, t[e[1100145] = "Proto_PayRefundOverdueBan"] = 1100145, t[e[1100146] = "Proto_UnknowChannelId"] = 1100146, t[e[1100147] = "Proto_LoginServerNotFind"] = 1100147, t[e[1100148] = "Proto_OldGameNodeLogoutFail"] = 1100148, t[e[1100149] = "Proto_LoginHandleSwitchError"] = 1100149, t[e[1100150] = "Proto_NoAvailableLoginService"] = 1100150, t[e[1100151] = "Proto_ServerIsClosing"] = 1100151, t[e[1100152] = "Proto_AddPlayerRecordFail"] = 1100152, t[e[1100153] = "Proto_FindGatewayFail"] = 1100153, t[e[1100154] = "Proto_CommonFightRolesInfoError"] = 1100154, t[e[1100155] = "Proto_CurRoleEntityNotFind"] = 1100155, t[e[1100156] = "Proto_ScenePlayerInfoNotFind"] = 1100156, t[e[1100157] = "Proto_IncrAdviceVoteError"] = 1100157, t[e[1100158] = "Proto_InsertAdviceError"] = 1100158, t[e[1100159] = "Proto_UpdateAdviceError"] = 1100159, t[e[1100160] = "Proto_DeleteAdviceError"] = 1100160, t[e[1100161] = "Proto_EntityNoInWater"] = 1100161, t[e[1100162] = "Proto_AttributeComponentNotFind"] = 1100162, t[e[1100163] = "Proto_TryAddItemDataFail"] = 1100163, t[e[1100164] = "Proto_ItemConfigTypeNotRight"] = 1100164, t[e[1100165] = "Proto_ItemLogicNotFind"] = 1100165, t[e[1100166] = "Proto_RemoveItemLogicNotFind"] = 1100166, t[e[1100167] = "Proto_AddItemLogicNotFind"] = 1100167, t[e[1100168] = "Proto_AddItemFail"] = 1100168, t[e[1100169] = "Proto_UpdatePlayerARemarkFail"] = 1100169, t[e[1100170] = "Proto_DeleteFriendApplyFail"] = 1100170, t[e[1100171] = "Proto_DeleteFriendshipFail"] = 1100171, t[e[1100172] = "Proto_WorldTeamIsNull"] = 1100172, t[e[1100173] = "Proto_TeamCountNotRight"] = 1100173, t[e[1100174] = "Proto_AddCalabashExpFail"] = 1100174, t[e[1100175] = "Proto_SendRequestToSdkFail"] = 1100175, t[e[1100176] = "Proto_DirtyWordErrorCode"] = 1100176, t[e[1100177] = "Proto_HarvestActivityNotOpen"] = 1100177, t[e[1100178] = "Proto_HarvestActivityPointReceived"] = 1100178, t[e[1100179] = "Proto_HarvestActivityPointNotConfig"] = 1100179, t[e[1100180] = "Proto_HarvestActivityPointNotEnough"] = 1100180, t[e[1100181] = "Proto_HarvestActivityLevelNoData"] = 1100181, t[e[1100182] = "Proto_HarvestActivityLevelReceived"] = 1100182, t[e[1100183] = "Proto_HarvestActivityLevelNotConfig"] = 1100183, t[e[1100184] = "Proto_HarvestActivityLevelNotEnough"] = 1100184, t[e[1100185] = "Proto_HarvestActivityLevelDiffNotConfig"] = 1100185, t[e[1100186] = "Proto_RoguelikeEventConfigNotFind"] = 1100186, t[e[1100187] = "Proto_RoguelikeEventIndexError"] = 1100187, t[e[1100188] = "Proto_RoguelikeInstConfigNotFind"] = 1100188, t[e[1100189] = "Proto_RoguelikeMainRoleError"] = 1100189, t[e[1100190] = "Proto_RoguelikeEventIsEmpty"] = 1100190, t[e[1100191] = "Proto_RoguelikeEventRandomError"] = 1100191, t[e[1100192] = "Proto_RoguelikeEventRandomEmpty"] = 1100192, t[e[1100193] = "Proto_PhantomCollectActivityNotOpen"] = 1100193, t[e[1100194] = "Proto_PhantomCollectActivitynNotConfig"] = 1100194, t[e[1100195] = "Proto_PhantomCollectActivitynNoData"] = 1100195, t[e[1100196] = "Proto_PhantomCollectActivityReceived"] = 1100196, t[e[1100197] = "Proto_HarvestInstIdInValid"] = 1100197, t[e[1100198] = "Proto_HarvestVarNotExist"] = 1100198, t[e[1100199] = "Proto_HarvestResultCacheNotExist"] = 1100199, t[e[1100200] = "Proto_HarvestInstNotOpen"] = 1100200, t[e[1100201] = "Proto_HarvestActivityLimitDataNotFind"] = 1100201, t[e[1100202] = "Proto_HarvestDiffConfigNotFind"] = 1100202, t[e[1100203] = "Proto_HarvestActivityDiffConfigNotFind"] = 1100203, t[e[1100204] = "Proto_ErrIllustratedConfigNotFind"] = 1100204, t[e[1100205] = "Proto_CharacterAlreadyCreated"] = 1100205, t[e[1100206] = "Proto_SdkHelperInternalError"] = 1100206, t[e[1100207] = "Proto_GameServiceControllerInternalError"] = 1100207, t[e[1100208] = "Proto_DoGetCacheInfoInternalError"] = 1100208, t[e[1100209] = "Proto_DoGetCacheInfosInternalError"] = 1100209, t[e[1100210] = "Proto_DeleteFriendLoadedInternalError"] = 1100210, t[e[1100211] = "Proto_UpdateFriendRemarkInternalError"] = 1100211, t[e[1100212] = "Proto_CheckApplyRequestInternalError"] = 1100212, t[e[1100213] = "Proto_OnReLoginInternalError"] = 1100213, t[e[1100214] = "Proto_CreateCharacterRequestInternalError"] = 1100214, t[e[1100215] = "Proto_LoginRequestInternalError"] = 1100215, t[e[1100216] = "Proto_LoginRequestInternalError2"] = 1100216, t[e[1100217] = "Proto_EnterGameRequestInternalError"] = 1100217, t[e[1100218] = "Proto_ReconnectRequestInternalError"] = 1100218, t[e[1100219] = "Proto_ReconnectRequestInternalError2"] = 1100219, t[e[1100220] = "Proto_SwitchNodeInternalError"] = 1100220, t[e[1100221] = "Proto_InnerLoginInternalError"] = 1100221, t[e[1100222] = "Proto_AccessTokenInternalError"] = 1100222, t[e[1100223] = "Proto_CreateCharacterInternalError"] = 1100223, t[e[1100224] = "Proto_RogueSeasonNotValid"] = 1100224, t[e[1100225] = "Proto_RogueCurRoleNotFind"] = 1100225, t[e[1100226] = "Proto_RogueSeasonNotMatch"] = 1100226, t[e[1100227] = "Proto_RogueGainLogicNotFind"] = 1100227, t[e[1100228] = "Proto_RogueBuffConfigNotFind"] = 1100228, t[e[1100229] = "Proto_RoguePhantomNotConfig"] = 1100229, t[e[1100230] = "Proto_RogueRoleNotConfig"] = 1100230, t[e[1100231] = "Proto_RoguePopularSlotConfigNotFind"] = 1100231, t[e[1100232] = "Proto_RoguePopularCountIsMax"] = 1100232, t[e[1100233] = "Proto_RoguePopularConfigNotFind"] = 1100233, t[e[1100234] = "Proto_RogueRoleNotOpen"] = 1100234, t[e[1100235] = "Proto_RogueGuideInstError"] = 1100235, t[e[1100236] = "Proto_RogueMainRoleChange"] = 1100236, t[e[1100237] = "Proto_RogueShopConfigNull"] = 1100237, t[e[1100238] = "Proto_RogueGainIsSelect"] = 1100238, t[e[1100239] = "Proto_RogueGainNoRefresh"] = 1100239, t[e[1100240] = "Proto_RogueRefreshCostNotFind"] = 1100240, t[e[1100241] = "Proto_RogueNotMaxLayer"] = 1100241, t[e[1100242] = "Proto_RogueRoomSubLevelNotFind2"] = 1100242, t[e[1100243] = "Proto_RoguePopularSlotArgConfigNotFind"] = 1100243, t[e[1100244] = "Proto_RogueInstSeasonNotMatch"] = 1100244, t[e[1100245] = "Proto_RogueSeasonTalentTreeNotFind"] = 1100245, t[e[1100246] = "Proto_RogueGainOptionsNotFind"] = 1100246, t[e[1100247] = "Proto_RogueGainIsSell"] = 1100247, t[e[1100248] = "Proto_RogueMiracleCreationConfNotFind"] = 1100248, t[e[1100249] = "Proto_RogueGainPackageError"] = 1100249, t[e[1100250] = "Proto_RogueTrialRoleIdsCountNotRight"] = 1100250, t[e[1100251] = "Proto_RogueVarNotExist"] = 1100251, t[e[1100252] = "Proto_RougeWhiteCatConfigNotFind"] = 1100252, t[e[1100253] = "Proto_RougeWhiteCatNotOpen"] = 1100253, t[e[1100254] = "Proto_RougeWhiteCatLimitedTime"] = 1100254, t[e[1100255] = "Proto_RougeWhiteCatRewardLock"] = 1100255, t[e[1100256] = "Proto_RougeWhiteCatRewardIsReceive"] = 1100256, t[e[1100257] = "Proto_RougeWhiteCatRewardIndexErr"] = 1100257, t[e[1100258] = "Proto_RougeWhiteCatInstIndexErr"] = 1100258, t[e[1100259] = "Proto_RougeWhiteCatInstLock"] = 1100259, t[e[1100260] = "Proto_RougeWhiteCatBossRewardIndexErr"] = 1100260, t[e[1100261] = "Proto_RougeWhiteCatBossRewardLock"] = 1100261, t[e[1100262] = "Proto_RougeWhiteCatBossRewardIsReceive"] = 1100262, t[e[1100263] = "Proto_RougeWhiteCatLevelPlayIndexErr"] = 1100263, t[e[1100264] = "Proto_RougeWhiteCatLevelPlayLock"] = 1100264, t[e[1100265] = "Proto_RougeWhiteCatLevelPlayIsReceive"] = 1100265, t[e[1100266] = "Proto_ResourceVersionTooLow"] = 1100266, t[e[1100267] = "Proto_RogueLimitTimeRewardConfigNotFind"] = 1100267, t[e[1100268] = "Proto_RogueWhiteCatLimitedTimeOut"] = 1100268, t[e[1100269] = "Proto_RougeWhiteCatLimitedRewardLock"] = 1100269, t[e[1100270] = "Proto_RougeWhiteCatLimitedRewardIsReceive"] = 1100270, t[e[1100271] = "Proto_RougeWhiteCatBlackFlowerNoCount"] = 1100271, t[e[1100272] = "Proto_RogueInstCountNotRight"] = 1100272, t[e[1100273] = "Proto_RogueInstFightFormationNotConfig"] = 1100273, t[e[1100274] = "Proto_RogueTrialRoleNotValid"] = 1100274, t[e[1100275] = "Proto_RogueRoleNotValid"] = 1100275, t[e[1100276] = "Proto_ErrorBlackFlowerEntityNotRight"] = 1100276, t[e[1100277] = "Proto_ErrorBlackFlowerStatus"] = 1100277, t[e[1100278] = "Proto_ErrorBlackFlowerCanNotReward"] = 1100278, t[e[1100279] = "Proto_ErrorBlackFlowerRewardFail"] = 1100279, t[e[1100280] = "Proto_ErrorPhantomUnlockError"] = 1100280, t[e[1100281] = "Proto_ErrorPhantomSwitchError"] = 1100281, t[e[1100282] = "Proto_ActivityConfigNotFind"] = 1100282, t[e[1100283] = "Proto_ActivityNotOpen"] = 1100283, t[e[1100284] = "Proto_DirectTrainActivityConfigNotFind"] = 1100284, t[e[1100285] = "Proto_ActivityTypeNotFind"] = 1100285, t[e[1100286] = "Proto_SetGlobalVarFail"] = 1100286, t[e[1100287] = "Proto_ErrMultigame"] = 1100287, t[e[1100288] = "Proto_RogueWeeklyCycleNoFind"] = 1100288, t[e[1100289] = "Proto_RogueWeeklyCycleIdNotMatch"] = 1100289, t[e[1100290] = "Proto_RogueWeeklyCycleInstIdNotMatch"] = 1100290, t[e[1100291] = "Proto_RogueWeeklyCycleSexNotMatch"] = 1100291, t[e[1100292] = "Proto_RogueWeeklyCycleActivityIdNotMatch"] = 1100292, t[e[1100293] = "Proto_RogueWeeklyCycleAwardNotFind"] = 1100293, t[e[1100294] = "Proto_RogueWeeklyCycleAwardStateNotMatch"] = 1100294, t[e[1100295] = "Proto_RogueWeeklyInstResultFail"] = 1100295, t[e[1100296] = "Proto_RogueWeeklyGoldNoEnough"] = 1100296, t[e[1100297] = "Proto_HasRogueProgressCanNotChangeSex"] = 1100297, t[e[1100298] = "Proto_RogueWeeklyWorldLevelNotMatch"] = 1100298, t[e[1100299] = "Proto_ResourceVersionIsTooLowWithTips"] = 1100299, t[e[1100300] = "Proto_RogueResInstIdNotMatch"] = 1100300, t[e[1100301] = "Proto_RogueResInstGridConfigNotFind"] = 1100301, t[e[1100302] = "Proto_RogueResInBossInst"] = 1100302, t[e[1100303] = "Proto_RogueResCurGridIsNull"] = 1100303, t[e[1100304] = "Proto_RogueResPathCountFail"] = 1100304, t[e[1100305] = "Proto_RogueResPathRepeat"] = 1100305, t[e[1100306] = "Proto_RogueResPathGridNoNear"] = 1100306, t[e[1100307] = "Proto_RogueResPathGridNoValid"] = 1100307, t[e[1100308] = "Proto_RogueResPathGridNoVision"] = 1100308, t[e[1100309] = "Proto_RogueResPathGridBlock"] = 1100309, t[e[1100310] = "Proto_RogueResPlayerBanMove"] = 1100310, t[e[1100311] = "Proto_RogueResHasOp"] = 1100311, t[e[1100312] = "Proto_RogueResTrialRoleNotFind"] = 1100312, t[e[1100313] = "Proto_RogueResTrialRoleNoValid"] = 1100313, t[e[1100314] = "Proto_RogueResThemeConfNotFind"] = 1100314, t[e[1100315] = "Proto_RogueResCrossInstDataIsNull"] = 1100315, t[e[1100316] = "Proto_RogueResOpEmpty"] = 1100316, t[e[1100317] = "Proto_RogueResOpNotMatch"] = 1100317, t[e[1100318] = "Proto_RogueResCollectionConfNotFind"] = 1100318, t[e[1100319] = "Proto_RogueResCollectionStateErr"] = 1100319, t[e[1100320] = "Proto_RogueResEndingAwardConfNotFind"] = 1100320, t[e[1100321] = "Proto_RogueResEndingAwardIsReceived"] = 1100321, t[e[1100322] = "Proto_RogueResEndingAwardNotFinish"] = 1100322, t[e[1100323] = "Proto_RogueResTalentConfNotFind"] = 1100323, t[e[1100324] = "Proto_RogueResTaskConfNotFind"] = 1100324, t[e[1100325] = "Proto_RogueResTaskDatanotFind"] = 1100325, t[e[1100326] = "Proto_RogueResTaskAwardIsReceived"] = 1100326, t[e[1100327] = "Proto_RogueResTaskAwardNotFinish"] = 1100327, t[e[1100328] = "Proto_RogueResEffectConfNoFind"] = 1100328, t[e[1100329] = "Proto_RogueResOptionNoRestCount"] = 1100329, t[e[1100330] = "Proto_RogueResOptionCantMulti"] = 1100330, t[e[1100331] = "Proto_RogueResOptionRepeat"] = 1100331, t[e[1100332] = "Proto_RogueResOptionCantGiveUp"] = 1100332, t[e[1100333] = "Proto_RogueResOptionCantRefresh"] = 1100333, t[e[1100334] = "Proto_RogueResOptionIndexNoValid"] = 1100334, t[e[1100335] = "Proto_RogueResOptionTypeError"] = 1100335, t[e[1100336] = "Proto_RogueResOptionIsSelect"] = 1100336, t[e[1100337] = "Proto_RogueResCollectionIndexMax"] = 1100337, t[e[1100338] = "Proto_RogueResCollectionDropConfigNoFind"] = 1100338, t[e[1100339] = "Proto_RogueResNoBaseGainLogic"] = 1100339, t[e[1100340] = "Proto_RogueResGridAwardNoConf"] = 1100340, t[e[1100341] = "Proto_RogueResBornPositionNoConf"] = 1100341, t[e[1100342] = "Proto_RogueResEffectExecFail"] = 1100342, t[e[1100343] = "Proto_RogueResOptionFinish"] = 1100343, t[e[1100344] = "Proto_RogueResOpTypeErr"] = 1100344, t[e[1100345] = "Proto_RogueResGridEventNoConf"] = 1100345, t[e[1100346] = "Proto_RogueResGridEventStepNoConf"] = 1100346, t[e[1100347] = "Proto_RogueResStepOptionNoValid"] = 1100347, t[e[1100348] = "Proto_RogueResGridEventNoData"] = 1100348, t[e[1100349] = "Proto_RogueResSelectIndexNoValid"] = 1100349, t[e[1100350] = "Proto_RogueResGotoNextRoomNoData"] = 1100350, t[e[1100351] = "Proto_RogueResSelectOpNoData"] = 1100351, t[e[1100352] = "Proto_RogueResBranchTaskNoConf"] = 1100352, t[e[1100353] = "Proto_RogueResBranchTaskNoData"] = 1100353, t[e[1100354] = "Proto_RogueResBranchTaskIsReceive"] = 1100354, t[e[1100355] = "Proto_RogueResBranchTaskNoFinish"] = 1100355, t[e[1100356] = "Proto_RogueResTokenShopPriceErr"] = 1100356, t[e[1100357] = "Proto_RogueResTaskTypeErr"] = 1100357, t[e[1100358] = "Proto_RogueRandomNoPoolName"] = 1100358, t[e[1100359] = "Proto_RogueRandomNoHit"] = 1100359, t[e[1100360] = "Proto_RogueRandomNoValidResult"] = 1100360, t[e[1100361] = "Proto_RogueResFormationIdNoValid"] = 1100361, t[e[1100362] = "Proto_RogueResFormationRoleCountErr"] = 1100362, t[e[1100363] = "Proto_RogueResRandomNoShopGoods"] = 1100363, t[e[1100364] = "Proto_RogueResRandomShopGoodsNoEnough"] = 1100364, t[e[1100365] = "Proto_RogueResFormationRoleNoValid"] = 1100365, t[e[1100366] = "Proto_RogueResFormationNoData"] = 1100366, t[e[1100367] = "Proto_RogueResGainRoleNoFind"] = 1100367, t[e[1100368] = "Proto_RogueResGainRoleLvNoConf"] = 1100368, t[e[1100369] = "Proto_RogueResGainRoleLvNoLv"] = 1100369, t[e[1100370] = "Proto_RogueResGainRoleNoBuffPool"] = 1100370, t[e[1100371] = "Proto_RogueResGainRoleNoMaxlv"] = 1100371, t[e[1100372] = "Proto_RogueResGainRoleRollEffectNoValid"] = 1100372, t[e[1100373] = "Proto_RogueResGainRoleRollRetNoMatch"] = 1100373, t[e[1100374] = "Proto_RogueResGainRoleShopNoConf"] = 1100374, t[e[1100375] = "Proto_RogueResGainRoleRollEmpty"] = 1100375, t[e[1100376] = "Proto_RogueResGainRoleBondNoValid"] = 1100376, t[e[1100377] = "Proto_RogueResRoleBuffGuaranteeFail"] = 1100377, t[e[1100378] = "Proto_RogueResRoleBuffNoMore"] = 1100378, t[e[1100379] = "Proto_RogueResRoleBuffRandomFail"] = 1100379, t[e[1100380] = "Proto_RogueRoleShopRollFail"] = 1100380, t[e[1100381] = "Proto_RogueResGridRangeTrigger"] = 1100381, t[e[1100382] = "Proto_RogueResCurGridTrigger"] = 1100382, t[e[1100383] = "Proto_RogueResEventTypeErr"] = 1100383, t[e[1100384] = "Proto_RogueResEventOpNoData"] = 1100384, t[e[1100385] = "Proto_RogueResGridNoConf"] = 1100385, t[e[1100386] = "Proto_RogueResEffectExceFail"] = 1100386, t[e[1100387] = "Proto_RogueResNoInBattle"] = 1100387, t[e[1100388] = "Proto_RogueResStepCondLock"] = 1100388, t[e[1100389] = "Proto_RogueResGridEventOpNotFind"] = 1100389, t[e[1100390] = "Proto_RogueNoLastInstData"] = 1100390, t[e[1100391] = "Proto_RogueNoRollBuffBondLinkOp"] = 1100391, t[e[1100392] = "Proto_RogueTokenCantRepeat"] = 1100392, t[e[1100393] = "Proto_RogueFailCountMax"] = 1100393, t[e[1100394] = "Proto_RogueResRoleMaxLv"] = 1100394, t[e[1100395] = "Proto_RogueResPerInstNoPass"] = 1100395, t[e[1100396] = "Proto_RogueResCreateInstCacheErr"] = 1100396, t[e[1100397] = "Proto_LordGymRepeatChallenge"] = 1100397, t[e[1100398] = "Proto_NewbieCarnivalNoLicense"] = 1100398, t[e[1100399] = "Proto_NewbieCarnivalParamNoConf"] = 1100399, t[e[1100400] = "Proto_NewbieCarnivalNoRoleId"] = 1100400, t[e[1100401] = "Proto_NewbieCarnivalNoData"] = 1100401, t[e[1100402] = "Proto_NewbieCarnivalTaskNoConf"] = 1100402, t[e[1100403] = "Proto_NewbieCarnivalTaskTaken"] = 1100403, t[e[1100404] = "Proto_NewbieCarnivalTaskRunning"] = 1100404, t[e[1100405] = "Proto_ErrShopFixeNotExist"] = 1100405, t[e[1100406] = "Proto_ErrShopBankNoExist"] = 1100406, t[e[1100407] = "Proto_ErrShopBankNoMatch"] = 1100407, t[e[1100408] = "Proto_ErrPayShopBuyCountOverFlow"] = 1100408, t[e[1100409] = "Proto_ErrShopBuyCountOverFlow"] = 1100409, t[e[1100410] = "Proto_EnergyOverFlow"] = 1100410, t[e[1100411] = "Proto_EnergyNotEnough"] = 1100411, t[e[1100412] = "Proto_StoreEnergyNotEnough"] = 1100412, t[e[1100413] = "Proto_ErrPayShopBuyLimitCondition"] = 1100413, t[e[1100414] = "Proto_ErrPayShopEchoItemOver2"] = 1100414, t[e[1100415] = "Proto_ErrPayShopEchoItemOver3"] = 1100415, t[e[1100416] = "Proto_ErrPayShopEchoItemOver4"] = 1100416, t[e[1100417] = "Proto_CreateReceiptCoreParamError"] = 1100417, t[e[1100418] = "Proto_ReceiptsDealCloseCoreParamError"] = 1100418, t[e[1100419] = "Proto_ReceiptsRefundCloseCoreParamError"] = 1100419, t[e[1100420] = "Proto_CreateReceiptCoreException"] = 1100420, t[e[1100421] = "Proto_ReceiptsDealCloseCoreException"] = 1100421, t[e[1100422] = "Proto_ReceiptsRefundCloseCoreFail"] = 1100422, t[e[1100423] = "Proto_ReceiptsRefundCloseCoreException"] = 1100423, t[e[1100424] = "Proto_ErrPayConfigClientCantBuy"] = 1100424, t[e[1100425] = "Proto_RecyclePersonalGiftNoData"] = 1100425, t[e[1100426] = "Proto_ErrPersonalGiftBuyLimit"] = 1100426, t[e[1100427] = "Proto_CreateReceiptNoConf"] = 1100427, t[e[1100428] = "Proto_CreateReceiptFail"] = 1100428, t[e[1100429] = "Proto_ReceiptDealCloseNoData"] = 1100429, t[e[1100430] = "Proto_ReceiptDealClosePlayerIdUnMatch"] = 1100430, t[e[1100431] = "Proto_ReceiptCannotDealClose"] = 1100431, t[e[1100432] = "Proto_ReceiptDealCloseFail"] = 1100432, t[e[1100433] = "Proto_ReceiptRefundCloseNoData"] = 1100433, t[e[1100434] = "Proto_ReceiptRefundClosePlayerIdUnMatch"] = 1100434, t[e[1100435] = "Proto_ReceiptCannotRefundClose"] = 1100435, t[e[1100436] = "Proto_ReceiptRefundCloseFail"] = 1100436, t[e[1100437] = "Proto_ReceiptRefundNoData"] = 1100437, t[e[1100438] = "Proto_CreateReceiptParamError"] = 1100438, t[e[1100439] = "Proto_CreateReceiptException"] = 1100439, t[e[1100440] = "Proto_ReceiptsDealCloseParamError"] = 1100440, t[e[1100441] = "Proto_ReceiptsDealCloseException"] = 1100441, t[e[1100442] = "Proto_ReceiptRefundCloseParamError"] = 1100442, t[e[1100443] = "Proto_ReceiptRefundCloseException"] = 1100443, t[e[1100444] = "Proto_ReceiptRefundParamError"] = 1100444, t[e[1100445] = "Proto_UpdateRogueWeeklyArtifactsFail"] = 1100445, t[e[1100446] = "Proto_RogueWeeklyArtifactsEmpty"] = 1100446, t[e[1100447] = "Proto_RogueWeeklyArtifactsIndexErr"] = 1100447, t[e[1100448] = "Proto_RogueResSkipBattleLvNoEnough"] = 1100448, t[e[1100449] = "Proto_RogueResCanNotSkipBattle"] = 1100449, t[e[1100450] = "Proto_RogueResRandomGridNoConf"] = 1100450, t[e[1100451] = "Proto_StrangerHostCount"] = 1100451, t[e[1100452] = "Proto_SurvivorsNotInitOp"] = 1100452, t[e[1100453] = "Proto_SurvivorsNotSelectOp"] = 1100453, t[e[1100454] = "Proto_SurvivorsNoRoleAndWeapon"] = 1100454, t[e[1100455] = "Proto_SurvivorsRandomEmpty"] = 1100455, t[e[1100456] = "Proto_SurvivorsOptionEmpty"] = 1100456, t[e[1100457] = "Proto_SurvivorsSelectEmpty"] = 1100457, t[e[1100458] = "Proto_SurvivorsRandomGuaranteedEmpty"] = 1100458, t[e[1100459] = "Proto_SurvivorsLevelNoConf"] = 1100459, t[e[1100460] = "Proto_SurvivorsWeaponPoolEmpty"] = 1100460, t[e[1100461] = "Proto_SurvivorsWeaponEmpty"] = 1100461, t[e[1100462] = "Proto_SurvivorsGoldNoEnough"] = 1100462, t[e[1100463] = "Proto_SurvivorsWeaponMax"] = 1100463, t[e[1100464] = "Proto_SurvivorsNoSupportGiveUp"] = 1100464, t[e[1100465] = "Proto_SurvivorsNoRestSelectCount"] = 1100465, t[e[1100466] = "Proto_SurvivorsNoSupportMultiSelect"] = 1100466, t[e[1100467] = "Proto_SurvivorsRepeatSelect"] = 1100467, t[e[1100468] = "Proto_SurvivorsComponentNoFind"] = 1100468, t[e[1100469] = "Proto_SurvivorsOpNotFind"] = 1100469, t[e[1100470] = "Proto_SurvivorsSelectErr"] = 1100470, t[e[1100471] = "Proto_SurvivorsNoVar"] = 1100471, t[e[1100472] = "Proto_SurvivorsInstIdErr"] = 1100472, t[e[1100473] = "Proto_SurvivorsInstLock"] = 1100473, t[e[1100474] = "Proto_SurvivorsInstNotTime"] = 1100474, t[e[1100475] = "Proto_SurvivorsInstNoEndlessMode"] = 1100475, t[e[1100476] = "Proto_SurvivorsNeedContinue"] = 1100476, t[e[1100477] = "Proto_SurvivorsLevelCantUseRole"] = 1100477, t[e[1100478] = "Proto_SurvivorsLevelCantUseWeapon"] = 1100478, t[e[1100479] = "Proto_SurvivorsRoleNoMatch"] = 1100479, t[e[1100480] = "Proto_SurvivorsStepErr1"] = 1100480, t[e[1100481] = "Proto_SurvivorsStepErr2"] = 1100481, t[e[1100482] = "Proto_SurvivorsStepErr3"] = 1100482, t[e[1100483] = "Proto_SurvivorsCantBuy"] = 1100483, t[e[1100484] = "Proto_SurvivorsRoleLvNoConf"] = 1100484, t[e[1100485] = "Proto_SurvivorsWeaponLvNoConf"] = 1100485, t[e[1100486] = "Proto_SurvivorsRoleNoFind"] = 1100486, t[e[1100487] = "Proto_SurvivorsWaponNoFind"] = 1100487, t[e[1100488] = "Proto_SurvivorsItemNoFind"] = 1100488, t[e[1100489] = "Proto_SurvivorsRoleLvMax"] = 1100489, t[e[1100490] = "Proto_SurvivorsWeaponLvMax"] = 1100490, t[e[1100491] = "Proto_SurvivorsRefreshOpFail"] = 1100491, t[e[1100492] = "Proto_SurvivorsWeightEmpty"] = 1100492, t[e[1100493] = "Proto_SurvivorsActivityNoData"] = 1100493, t[e[1100494] = "Proto_SurvivorsRefreshCostFail"] = 1100494, t[e[1100495] = "Proto_SurvivorsNoLastInstData"] = 1100495, t[e[1100496] = "Proto_SurvivorsActivityNoConf"] = 1100496, t[e[1100497] = "Proto_SurvivorsTalentNoConf"] = 1100497, t[e[1100498] = "Proto_SurvivorsTaskCountMax"] = 1100498, t[e[1100499] = "Proto_SurvivorsTaskNoConf"] = 1100499, t[e[1100500] = "Proto_SurvivorsTaskCantReward"] = 1100500, t[e[1100501] = "Proto_SurvivorsTaskRepeat"] = 1100501, t[e[1100502] = "Proto_SurvivorsTaskEmpty"] = 1100502, t[e[1100503] = "Proto_SurvivorsAllLock"] = 1100503, t[e[1100504] = "Proto_RogueResNoGlobalConf"] = 1100504, t[e[1100506] = "Proto_SurvivorsNeedPassNormalMode"] = 1100506, t[e[1100507] = "Proto_SurvivorsOptionIsSelect"] = 1100507, t[e[1100508] = "Proto_SurvivorsTalentTreeConditionNotMet"] = 1100508, t[e[1100509] = "Proto_SurvivorsTalentTreePerNodeLock"] = 1100509, t[e[1100510] = "Proto_SurvivorsTalentTreeNodeMaxLevel"] = 1100510, t[e[1100511] = "Proto_SurvivorsTalentTreeConsumeNoEnough"] = 1100511, t[e[1100512] = "Proto_ShortMessageNoConf"] = 1100512, t[e[1100513] = "Proto_ShortMessageOptionNoConf"] = 1100513, t[e[1100514] = "Proto_ShortMessageNoData"] = 1100514, t[e[1100515] = "Proto_ShortMessageNoData2"] = 1100515, t[e[1100516] = "Proto_ShortMessageIsRead"] = 1100516, t[e[1100517] = "Proto_ShortMessageNoMatch"] = 1100517, t[e[1100518] = "Proto_ShortMessageNoReply"] = 1100518, t[e[1100519] = "Proto_ShortMessageIsReply"] = 1100519, t[e[1100520] = "Proto_ShortMessageNoReward"] = 1100520, t[e[1100521] = "Proto_ShortMessageIsReward"] = 1100521, t[e[1100522] = "Proto_ShortMessageNoFinish"] = 1100522, t[e[1100523] = "Proto_ErrorPhantomCollectMax"] = 1100523, t[e[1100524] = "Proto_ErrorPhantomCollectRepeated"] = 1100524, t[e[1100525] = "Proto_ErrorPhantomCollectLock"] = 1100525, t[e[1100526] = "Proto_ErrorNoSceneComp"] = 1100526, t[e[1100527] = "Proto_ErrorNewTowerIsInChallenge"] = 1100527, t[e[1100528] = "Proto_ErrorNewTowerIsNoChallenge"] = 1100528, t[e[1100529] = "Proto_ErrorNewTowerLevelIdNotMatch"] = 1100529, t[e[1100530] = "Proto_ErrorNewTowerLevelNoConf"] = 1100530, t[e[1100531] = "Proto_ErrorNewTowerCycleNoConf"] = 1100531, t[e[1100532] = "Proto_ErrorNewTowerLevelNoData"] = 1100532, t[e[1100533] = "Proto_ErrorNewTowerNoTeamCache"] = 1100533, t[e[1100534] = "Proto_ErrorNewTowerNoIndexTeamCache"] = 1100534, t[e[1100535] = "Proto_ErrorNewTowerScoreRewardMax"] = 1100535, t[e[1100536] = "Proto_ErrorNewTowerScoreNoConf"] = 1100536, t[e[1100537] = "Proto_ErrorNewTowerScoreRepeat"] = 1100537, t[e[1100538] = "Proto_ErrorNewTowerScoreEmpty"] = 1100538, t[e[1100539] = "Proto_ErrorNewTowerCycleNoInTime"] = 1100539, t[e[1100540] = "Proto_ErrorNewTowerCurCycleNoConf"] = 1100540, t[e[1100541] = "Proto_ErrorNewTowerCycleNoLevel"] = 1100541, t[e[1100542] = "Proto_ErrorNewTowerTeamIndexErr"] = 1100542, t[e[1100543] = "Proto_ErrorNewTowerTeamMax"] = 1100543, t[e[1100544] = "Proto_ErrorNewTowerBuffMax"] = 1100544, t[e[1100545] = "Proto_ErrorNewTowerBuffRepeat"] = 1100545, t[e[1100546] = "Proto_ErrorNewTowerRoleRepeat"] = 1100546, t[e[1100547] = "Proto_ErrorNewTowerRoleEmpty"] = 1100547, t[e[1100548] = "Proto_ErrorNewTowerRoleNoMatch"] = 1100548, t[e[1100549] = "Proto_ErrorNewTowerRoleMax"] = 1100549, t[e[1100550] = "Proto_ErrorNewTowerBuffNoMatch"] = 1100550, t[e[1100551] = "Proto_ErrorNewTowerRoleNoEnergy"] = 1100551, t[e[1100552] = "Proto_ErrorNewTowerWaveNoInfo"] = 1100552, t[e[1100553] = "Proto_ErrorNewTowerWaveFinish"] = 1100553, t[e[1100554] = "Proto_ErrorShortMessageNoOpen"] = 1100554, t[e[1100555] = "Proto_ErrorShortMessageOptionMax"] = 1100555, t[e[1100556] = "Proto_ErrorShortMessageBubbleNoData"] = 1100556, t[e[1100557] = "Proto_ErrorShortMessageBubbleNoConf"] = 1100557, t[e[1100558] = "Proto_ErrorShortMessageChatBgNoData"] = 1100558, t[e[1100559] = "Proto_ErrorShortMessageChatBgNoConf"] = 1100559, t[e[1100560] = "Proto_ErrorNewTowerInstStateErr"] = 1100560, t[e[1100561] = "Proto_ErrorNewTowerRoleWeaponPhantom"] = 1100561, t[e[1100562] = "Proto_ErrorNewTowerNoTeamData"] = 1100562, t[e[1100563] = "Proto_ErrorNewTowerNoCacheSet"] = 1100563, t[e[1100564] = "Proto_ErrorNewTowerRoleWeaponNoMatch"] = 1100564, t[e[1100565] = "Proto_ErrorNewTowerRolePhantomNoMatch"] = 1100565, t[e[1100566] = "Proto_ShortMessageOptionNoConf2"] = 1100566, t[e[1100567] = "Proto_ShortMessageOptionNoConf3"] = 1100567, t[e[1100568] = "Proto_ErrorNewTowerEntityNoFind"] = 1100568, t[e[1100569] = "Proto_ErrorNewTowerSeasonAwardNoConf"] = 1100569, t[e[1100570] = "Proto_ErrorNewTowerSeasonNoConf"] = 1100570, t[e[1100571] = "Proto_ErrorNewTowerSeasonNotOpen"] = 1100571, t[e[1100572] = "Proto_ErrorNewTowerSeasonAwardRepeat"] = 1100572, t[e[1100573] = "Proto_ErrorNewTowerSeasonAwardEmpty"] = 1100573, t[e[1100574] = "Proto_NewTowerNoLastCycleIdReview"] = 1100574, t[e[1100575] = "Proto_NewTowerNoActivityData"] = 1100575, t[e[1100576] = "Proto_NewTowerNoHistoryData"] = 1100576, t[e[1100577] = "Proto_ErrorNewTowerSeasonAwardTimeout"] = 1100577, t[e[1100578] = "Proto_RogueInstConfNoFind"] = 1100578, t[e[1100579] = "Proto_RoguePhantomLock"] = 1100579, t[e[1100580] = "Proto_RogueRoleLock"] = 1100580, t[e[1100581] = "Proto_RogueHotEntryLock"] = 1100581, t[e[1100582] = "Proto_KurotatoNoActivityData"] = 1100582, t[e[1100583] = "Proto_KurotatoNoActivityConf"] = 1100583, t[e[1100584] = "Proto_KurotatoTaskLenghMax"] = 1100584, t[e[1100585] = "Proto_KurotatoTaskNoConf"] = 1100585, t[e[1100586] = "Proto_KurotatoTaskNoFinish"] = 1100586, t[e[1100587] = "Proto_KurotatoTaskIsAward"] = 1100587, t[e[1100588] = "Proto_KurotatoTaskRepeat"] = 1100588, t[e[1100589] = "Proto_KurotatoTaskZero"] = 1100589, t[e[1100590] = "Proto_KurotatoCanNotSaveRole"] = 1100590, t[e[1100591] = "Proto_KurotatoIsSaveRole"] = 1100591, t[e[1100592] = "Proto_KurotatoIsInInst"] = 1100592, t[e[1100593] = "Proto_KurotatoNoLevelData"] = 1100593, t[e[1100594] = "Proto_KurotatoNoRoleData"] = 1100594, t[e[1100595] = "Proto_KurotatoNoRecord"] = 1100595, t[e[1100596] = "Proto_KurotatoHasRecord"] = 1100596, t[e[1100597] = "Proto_KurotatoRoleNoRecord"] = 1100597, t[e[1100598] = "Proto_KurotatoRecordLevelNotMatch"] = 1100598, t[e[1100599] = "Proto_KurotatoRoleNotMatch"] = 1100599, t[e[1100600] = "Proto_HasRoguelikeProgressCanNotChangeSex"] = 1100600, t[e[1100601] = "Proto_WeeklyFrameNoData"] = 1100601, t[e[1100602] = "Proto_WeeklyFrameScoreAwardMax"] = 1100602, t[e[1100603] = "Proto_WeeklyFrameNotInTime"] = 1100603, t[e[1100604] = "Proto_WeeklyFrameNoConf"] = 1100604, t[e[1100605] = "Proto_WeeklyFrameScoreAwardNoConf"] = 1100605, t[e[1100606] = "Proto_WeeklyFrameScoreAwardGroupNotMatch"] = 1100606, t[e[1100607] = "Proto_WeeklyFrameScoreAwardNotFinish"] = 1100607, t[e[1100608] = "Proto_WeeklyFrameScoreAwardTaken"] = 1100608, t[e[1100609] = "Proto_WeeklyFrameScoreAwardRepeat"] = 1100609, t[e[1100610] = "Proto_WeeklyFrameScoreAwardZero"] = 1100610, t[e[1100611] = "Proto_KurotatoItemLock"] = 1100611, t[e[1100612] = "Proto_KurotatoWeaponLock"] = 1100612, t[e[1100613] = "Proto_KurotatoLevelNotOpen"] = 1100613, t[e[1100614] = "Proto_HasTempRogueArchive"] = 1100614, t[e[1100615] = "Proto_NoTempRogueArchive"] = 1100615, t[e[1100616] = "Proto_RogueArchiveSlotErr"] = 1100616, t[e[1100617] = "Proto_NoRogueTowerTrial"] = 1100617, t[e[1100618] = "Proto_RogueTowerTrialInstNoConf"] = 1100618, t[e[1100619] = "Proto_RogueTowerTrialNoConf"] = 1100619, t[e[1100620] = "Proto_RogueTowerTrialInstNoData"] = 1100620, t[e[1100621] = "Proto_RogueTowerTrialInstInChallenge"] = 1100621, t[e[1100622] = "Proto_RogueTowerTrialInstBossErr"] = 1100622, t[e[1100623] = "Proto_NoRogueArchive"] = 1100623, t[e[1100624] = "Proto_RogueArchiveInvalid"] = 1100624, t[e[1100625] = "Proto_KurotatoStepErr1"] = 1100625, t[e[1100626] = "Proto_KurotatoStepErr2"] = 1100626, t[e[1100627] = "Proto_ErrorNewTowerAwardCantGet"] = 1100627, t[e[1100628] = "Proto_KurotatoShopProductIsBought"] = 1100628, t[e[1100629] = "Proto_KurotatoShopProductAllLock"] = 1100629, t[e[1100630] = "Proto_ErrorShortMessageChatThemeNoData"] = 1100630, t[e[1100631] = "Proto_ErrorShortMessageChatThemeNoConf"] = 1100631, t[e[1100632] = "Proto_ErrorShortMessageChatCharmNoData"] = 1100632, t[e[1100633] = "Proto_ErrorShortMessageChatCharmNoConf"] = 1100633, t[e[1100505] = "Proto_RogueResLimitedRoles"] = 1100505, t[e[12e5] = "Proto_ErrChatNotFriendNorOnline"] = 12e5, t[e[1200001] = "Proto_ErrChatContentFilterFailed"] = 1200001, t[e[1200002] = "Proto_ErrChatLockState"] = 1200002, t[e[1200003] = "Proto_ErrChatEmojiNotValid"] = 1200003, t[e[1200004] = "Proto_ErrChatSendTooFast"] = 1200004, t[e[1200005] = "Proto_ErrChatMuteNotValidId"] = 1200005, t[e[1200006] = "Proto_ErrBanChatDefault"] = 1200006, t[e[1200007] = "Proto_ErrRoleQuestFuncNotOpen"] = 1200007, t[e[1200008] = "Proto_ErrRoleQuestMaxCount"] = 1200008, t[e[1200009] = "Proto_ErrRoleQuestUnlockPointNotEnough"] = 1200009, t[e[1200010] = "Proto_ErrDailyQuestNotFoundArea"] = 1200010, t[e[1200011] = "Proto_ErrDailyQuestNotFoundInfluence"] = 1200011, t[e[1200012] = "Proto_ErrDailyQuestRewardAlreadyGet"] = 1200012, t[e[1200013] = "Proto_ErrDailyQuestDataError"] = 1200013, t[e[1200014] = "Proto_ErrDailyQuestCantGetReward"] = 1200014, t[e[1200015] = "Proto_ErrEntityBuffProducerStateError"] = 1200015, t[e[1200016] = "Proto_ErrEntityBuffProducerNotFound"] = 1200016, t[e[1200017] = "Proto_ErrVoiceRemainChangeRoleNotInFormation"] = 1200017, t[e[1200018] = "Proto_ErrVoiceRemainChangeRoleNotAlive"] = 1200018, t[e[13e5] = "Proto_ErrApplyEffectFail"] = 13e5, t[e[1300001] = "Proto_ErrOutofBattleTargetNotMonster"] = 1300001, t[e[1300002] = "Proto_ErrMonsterBoomEntityNotExists"] = 1300002, t[e[1300003] = "Proto_ErrMonsterBoomNotMonster"] = 1300003, t[e[1300004] = "Proto_ErrMonsterBoomIsDead"] = 1300004, t[e[1300005] = "Proto_ErrAnimationStateSpecialFuncException"] = 1300005, t[e[14e5] = "Proto_ErrPayConfigNotFound"] = 14e5, t[e[1400001] = "Proto_ErrPayCreateReceiptFail"] = 1400001, t[e[1400002] = "Proto_ErrPayReceiptNotFound"] = 1400002, t[e[1400003] = "Proto_ErrPayReceiptPlayerIdUnMatch"] = 1400003, t[e[1400004] = "Proto_ErrPayReceiptCannotDealClose"] = 1400004, t[e[1400005] = "Proto_ErrPayReceiptDealCloseFail"] = 1400005, t[e[1400006] = "Proto_ErrPayNotEnable"] = 1400006, t[e[1400007] = "Proto_ErrPayDataChanged"] = 1400007, t[e[1400008] = "Proto_ErrPayUpdateReceiptFail"] = 1400008, t[e[1400009] = "Proto_ErrGachaConfigNotFound"] = 1400009, t[e[1400010] = "Proto_ErrGachaRuleGroupConfigNotFound"] = 1400010, t[e[1400011] = "Proto_ErrGachaRulesNotFound"] = 1400011, t[e[1400012] = "Proto_ErrGachaTypeKnowns"] = 1400012, t[e[1400013] = "Proto_ErrGachaDailyTimesLimit"] = 1400013, t[e[1400014] = "Proto_ErrGachaTotalTimesLimit"] = 1400014, t[e[1400015] = "Proto_ErrGachaDailyTotalTimesLimit"] = 1400015, t[e[1400016] = "Proto_ErrGachaIsNotOpen"] = 1400016, t[e[1400017] = "Proto_ErrGachaIsNotInOpenTime"] = 1400017, t[e[1400018] = "Proto_ErrGachaFuncIsNotOpen"] = 1400018, t[e[1400019] = "Proto_ErrItemExchageConfigNotFound"] = 1400019, t[e[1400020] = "Proto_ErrItemExchageDailyTimesLimit"] = 1400020, t[e[1400021] = "Proto_ErrItemExchangeTotalTimesLimit"] = 1400021, t[e[1400022] = "Proto_ErrGachaLimitNotFound"] = 1400022, t[e[1400023] = "Proto_ErrGachaLimitsEmpty"] = 1400023, t[e[1400024] = "Proto_ErrTextServerTimeout"] = 1400024, t[e[1400025] = "Proto_ErrTextServerResFail"] = 1400025, t[e[1400026] = "Proto_ErrTextServerResEmpty"] = 1400026, t[e[1400027] = "Proto_ErrTextServerResException"] = 1400027, t[e[1400028] = "Proto_ErrItemExchageParamError"] = 1400028, t[e[1400029] = "Proto_ErrBattlePassFuncIsNotOpen"] = 1400029, t[e[1400030] = "Proto_ErrPayShopFuncIsNotOpen"] = 1400030, t[e[1400031] = "Proto_ErrGachaPoolConfigNotFound"] = 1400031, t[e[1400032] = "Proto_ErrGachaPoolIsNotOpen"] = 1400032, t[e[1400033] = "Proto_ErrGachaPoolIsNotInOpenTime"] = 1400033, t[e[1400034] = "Proto_ErrGachaPoolLimitNotFound"] = 1400034, t[e[1400035] = "Proto_ErrGachaPoolNotBelongToGacha"] = 1400035, t[e[1400036] = "Proto_ErrGachaUsePoolIdNotSet"] = 1400036, t[e[1400037] = "Proto_ErrGachaTimesNonsupport"] = 1400037, t[e[1400038] = "Proto_ErrGachaFrontRuleGroupNotFinish"] = 1400038, t[e[1400039] = "Proto_ErrGachaRuleGroupFinish"] = 1400039, t[e[1400040] = "Proto_ErrPayGiftBuyLimit"] = 1400040, t[e[1400041] = "Proto_ErrPayGiftTypeUnknown"] = 1400041, t[e[1400042] = "Proto_ErrPayGiftNotInSellTime"] = 1400042, t[e[1400043] = "Proto_ErrBattlePassBuyLevelLimit"] = 1400043, t[e[1400044] = "Proto_ErrBattlePassBuyLevelError"] = 1400044, t[e[1400045] = "Proto_ErrJsFileNotFound"] = 1400045, t[e[1400046] = "Proto_ErrPayReceiptIsRefunded"] = 1400046, t[e[1400047] = "Proto_ErrPayReceiptIsNotPay"] = 1400047, t[e[1400048] = "Proto_ErrPayReceiptRefundFail"] = 1400048, t[e[1400049] = "Proto_ErrPayGiftLocked"] = 1400049, t[e[1400050] = "Proto_ErrPayGiftBuyConditionLimit"] = 1400050, t[e[1400051] = "Proto_ErrMapMarkConfigIdNotExist"] = 1400051, t[e[1400052] = "Proto_ErrTreasureSlotMarkNotExist"] = 1400052, t[e[1400053] = "Proto_ErrTreasureBoxMarkNotExist"] = 1400053, t[e[1400054] = "Proto_ErrTreasureSlotMarkExist"] = 1400054, t[e[1400055] = "Proto_ErrMapMarkTypeNotCustom"] = 1400055, t[e[1400056] = "Proto_ErrPayShopIsNotOpen"] = 1400056, t[e[1400057] = "Proto_ErrConsumptiveActivityNotOpen"] = 1400057, t[e[1400058] = "Proto_ErrConsumptiveTaskNotFound"] = 1400058, t[e[1400059] = "Proto_ErrConsumptiveTaskNotFinish"] = 1400059, t[e[1400060] = "Proto_ErrConsumptiveTaskRewarded"] = 1400060, t[e[1400061] = "Proto_ErrConsumptiveActivityNotFound"] = 1400061, t[e[1400062] = "Proto_ErrPayGiftPersonalNoPermission"] = 1400062, t[e[1400063] = "Proto_ErrPayGiftPersonalPermissionExpired"] = 1400063, t[e[1400064] = "Proto_ErrPayGiftNotPersonal"] = 1400064, t[e[1400065] = "Proto_ErrPayGiftPersonalPermissionExist"] = 1400065, t[e[1400066] = "Proto_ErrCouponId"] = 1400066, t[e[1400067] = "Proto_ErrCouponConfigNotFound"] = 1400067, t[e[1400068] = "Proto_ErrCouponNotEnough"] = 1400068, t[e[1400069] = "Proto_ErrCouponTargetItemNotFound"] = 1400069, t[e[1400070] = "Proto_ErrCouponTargetItemCount"] = 1400070, t[e[1400071] = "Proto_ErrGachaTypeNotPersonal"] = 1400071, t[e[1400072] = "Proto_ErrGachaPersonalPermissionExist"] = 1400072, t[e[1400073] = "Proto_ErrGachaPersonalNoPermission"] = 1400073, t[e[1400074] = "Proto_ErrGachaPersonalPermissionExpired"] = 1400074, t[e[1400075] = "Proto_ErrPayGiftVersionConfigNotFound"] = 1400075, t[e[1400076] = "Proto_ErrPayGiftSelfDefineVersionError"] = 1400076, t[e[15e5] = "Proto_ErrInfoDisplayId"] = 15e5, t[e[1500001] = "Proto_ErrItemAlreadyInCd"] = 1500001, t[e[1500002] = "Proto_ErrCantFinAdventureConfig"] = 1500002, t[e[1500003] = "Proto_ErrAdventureRewardReceived"] = 1500003, t[e[1500004] = "Proto_ErrAdventureTaskCache"] = 1500004, t[e[1500005] = "Proto_ErrAdventureState"] = 1500005, t[e[1500006] = "Proto_ErrAdventureRewardOrder"] = 1500006, t[e[1500007] = "Proto_ErrAdventureChapterState"] = 1500007, t[e[1500008] = "Proto_ErrCantDetectRepeat"] = 1500008, t[e[1500009] = "Proto_ErrNotInCurrentFollowList"] = 1500009, t[e[1500010] = "Proto_ErrCantDetectOtherDetectionType"] = 1500010, t[e[1500011] = "Proto_ErrNotSelectCurrentDetectionId"] = 1500011, t[e[1500012] = "Proto_ErrDetectionConfigNotFound"] = 1500012, t[e[1500013] = "Proto_ErrDetectionListCantBeEmpty"] = 1500013, t[e[1500014] = "Proto_ErrCantFindAnyDetectionTarget"] = 1500014, t[e[1500015] = "Proto_ErrCantFindTurntableComponentEntity"] = 1500015, t[e[1500016] = "Proto_ErrHaveNoTurntableControlComponent"] = 1500016, t[e[1500017] = "Proto_ErrCantFindLevitationMagnetComponentEntity"] = 1500017, t[e[1500018] = "Proto_ErrHaveNoLevitaionMagnetComponent"] = 1500018, t[e[1500019] = "Proto_ErrCantFindBoardEntity"] = 1500019, t[e[1500020] = "Proto_ErrCantFindPlacementEntity"] = 1500020, t[e[1500021] = "Proto_ErrHaveNoPlacementComponent"] = 1500021, t[e[1500022] = "Proto_ErrCantFindBoardEntityComponent"] = 1500022, t[e[1500023] = "Proto_ErrBoardHaveNoAnyPlacement"] = 1500023, t[e[1500024] = "Proto_ErrBoardNotActiveAllGrid"] = 1500024, t[e[1500025] = "Proto_ErrNeedBeControlledBefore"] = 1500025, t[e[1500026] = "Proto_ErrPlaceFailOfAlreadyOnBoard"] = 1500026, t[e[1500027] = "Proto_ErrInvalidBoardPosition"] = 1500027, t[e[1500028] = "Proto_ErrNeedRemoveControlRelation"] = 1500028, t[e[1500029] = "Proto_ErrNotOccupyOnBoard"] = 1500029, t[e[1500030] = "Proto_ErrHaveNoFillRule"] = 1500030, t[e[1500031] = "Proto_ErrGridPosAlreadyOccupied"] = 1500031, t[e[1500032] = "Proto_ErrHaveNoJigsawFoundationConfig"] = 1500032, t[e[1500033] = "Proto_ErrInvalidGridPos"] = 1500033, t[e[1500034] = "Proto_ErrGridPosAlreadyActive"] = 1500034, t[e[1500035] = "Proto_ErrCantPlaceItemOnBoard"] = 1500035, t[e[1500036] = "Proto_ErrNeedJigsawFoundationComponentWhenBeControlled"] = 1500036, t[e[1500037] = "Proto_ErrHaveNoBoardComponentConfig"] = 1500037, t[e[1500038] = "Proto_ErrNeedJigsawItemComponentWhenBeControlled"] = 1500038, t[e[1500039] = "Proto_ErrCantFindOriginBoardEntity"] = 1500039, t[e[1500040] = "Proto_ErrDistanceNotInRangeBetweenEntity"] = 1500040, t[e[1500041] = "Proto_ErrJigsawFoundationIsAlreadySilent"] = 1500041, t[e[1500042] = "Proto_ErrCrystalEntityNotFound"] = 1500042, t[e[1500043] = "Proto_ErrGachaBoardEntityNotFound"] = 1500043, t[e[1500044] = "Proto_ErrNotCrystalEntity"] = 1500044, t[e[1500045] = "Proto_ErrNotGachaFoundationEntity"] = 1500045, t[e[1500046] = "Proto_ErrGachaHoleIsFull"] = 1500046, t[e[1500047] = "Proto_ErrJigsawItemSilent"] = 1500047, t[e[1500048] = "Proto_ErrThrowDamageConfigNotExists"] = 1500048, t[e[1500049] = "Proto_ErrThrowDamageComponetNotExists"] = 1500049, t[e[1500050] = "Proto_ErrEggNotMatchEggFoundation"] = 1500050, t[e[1500051] = "Proto_ProgressBarEntityNotFound"] = 1500051, t[e[1500052] = "Proto_NotProgressBarEntity"] = 1500052, t[e[1500053] = "Proto_ProgressBarIsSilent"] = 1500053, t[e[1500054] = "Proto_ScenePlayerInfoNotFound"] = 1500054, t[e[1500055] = "Proto_PlayerNotInAnyScene"] = 1500055, t[e[1500056] = "Proto_TeleportNotInValidDistance"] = 1500056, t[e[1500057] = "Proto_AddMapMarkInfoLackOfTeleportParam"] = 1500057, t[e[1500058] = "Proto_TemporaryTeleportNotExists"] = 1500058, t[e[1500059] = "Proto_ErrNotHostPlayer"] = 1500059, t[e[1500060] = "Proto_ErrMarkIdNotExists"] = 1500060, t[e[1500061] = "Proto_ErrCantUpdateTemporaryTeleportMarkInfo"] = 1500061, t[e[1500062] = "Proto_NotHostCantAddTemporaty"] = 1500062, t[e[1500063] = "Proto_TemporaryTeleportPosIsNotWalkable"] = 1500063, t[e[1500064] = "Proto_BadTemporaryTeleportConfig"] = 1500064, t[e[1500065] = "Proto_HaveNoTemporaryTeleportComponent"] = 1500065, t[e[1500066] = "Proto_ErrCantDetectAtInvalidPoint"] = 1500066, t[e[1500067] = "Proto_ErrNotDetectionTreasureBoxBefore"] = 1500067, t[e[1500068] = "Proto_ErrJigsawFoundationIsCompleteCantModifyGridState"] = 1500068, t[e[1500069] = "Proto_GridIsActiveCantSwitchState"] = 1500069, t[e[1500070] = "Proto_GridIsOccupiedCantSwitchState"] = 1500070, t[e[1500071] = "Proto_ErrHaveNoBaseInfoComponent"] = 1500071, t[e[1500072] = "Proto_ErrHaveNoParentEntity"] = 1500072, t[e[1500073] = "Proto_NotRelationEntity"] = 1500073, t[e[1500074] = "Proto_ErrLevelPlayNotRunning"] = 1500074, t[e[1500075] = "Proto_ErrStateCantChangeWhenLifeCycleDestroy"] = 1500075, t[e[1500076] = "Proto_ErrRangeEntityIdNotFoundWhenForbidTempTeleport"] = 1500076, t[e[1500077] = "Proto_TemporaryTeleportIsForbidden"] = 1500077, t[e[1500078] = "Proto_ErrGravityGearIsComplete"] = 1500078, t[e[1500079] = "Proto_ErrInvalidRoleWhenUpdatePassiveSkill"] = 1500079, t[e[1500080] = "Proto_ErrInvalidRolePassiveSkillId"] = 1500080, t[e[1500081] = "Proto_ErrPassiveSkillNotAddBuff"] = 1500081, t[e[1500082] = "Proto_ErrPassiveSkillCantSpecifyBuff"] = 1500082, t[e[1500083] = "Proto_ErrPassiveSkillAddBuffFail"] = 1500083, t[e[1500084] = "Proto_ErrPassiveSkillAddBulletFail"] = 1500084, t[e[1500085] = "Proto_ErrBuffCreatePassiveSkillFail"] = 1500085, t[e[1500086] = "Proto_ErrInvalidPreContext"] = 1500086, t[e[1500087] = "Proto_ErrBadPassiveSkillId"] = 1500087, t[e[1500088] = "Proto_ErrPassiveSkillComponentNotFound"] = 1500088, t[e[1500089] = "Proto_ErrRepeatePassiveSkill"] = 1500089, t[e[1500090] = "Proto_ErrBadPassiveSkillTriggerType"] = 1500090, t[e[1500091] = "Proto_ErrAddPassiveSkillFailOfEntityNotFound"] = 1500091, t[e[1500092] = "Proto_ErrEntityNotClientControlWhenAddPassiveSkill"] = 1500092, t[e[1500093] = "Proto_ErrEntityNotClientControlWhenRemovePassiveSkill"] = 1500093, t[e[1500094] = "Proto_ErrPassiveSkillNotFoundWhenRemovePassiveSkill"] = 1500094, t[e[1500095] = "Proto_ErrRepeatedBattleContext"] = 1500095, t[e[1500096] = "Proto_ErrPassiveSkillAddSkillFail"] = 1500096, t[e[1500097] = "Proto_ErrCombatSendPackAbnormal"] = 1500097, t[e[1500098] = "Proto_ErrContextCheckFail"] = 1500098, t[e[1500099] = "Proto_ErrFsmComponentNotFound"] = 1500099, t[e[1500100] = "Proto_ErrFsmCreateContextFail"] = 1500100, t[e[1500101] = "Proto_ErrFsmStateBehaviorPreMessageCantBeZero"] = 1500101, t[e[1500102] = "Proto_ErrFsmBehaviorCheckBattleContextFail"] = 1500102, t[e[1500103] = "Proto_ErrFsmPlayMontageLackPreMessage"] = 1500103, t[e[1500104] = "Proto_ErrFsmPlayMontageCheckContextFail"] = 1500104, t[e[1500105] = "Proto_ErrFsmPlayMontageConfigCheckFail"] = 1500105, t[e[1500106] = "Proto_ErrSkillFlowNotExist"] = 1500106, t[e[1500107] = "Proto_ErrGetReportDataOverLimit"] = 1500107, t[e[1500108] = "Proto_ErrGetReportDataTooFast"] = 1500108, t[e[1500109] = "Proto_ErrNotInAnyScene"] = 1500109, t[e[1500110] = "Proto_ErrAceLogDataNotFound"] = 1500110, t[e[1500111] = "Proto_ErrAceLogDataRepeatReport"] = 1500111, t[e[1500112] = "Proto_ErrAceInvalidLogId"] = 1500112, t[e[1500113] = "Proto_ErrAceSceneGlobalObjNotFound"] = 1500113, t[e[1500114] = "Proto_ErrAceBadParam"] = 1500114, t[e[1500115] = "Proto_ErrS2CConfirmIdNotExists"] = 1500115, t[e[1500116] = "Proto_ErrPassiveSkillConfigNotFound"] = 1500116, t[e[1500117] = "Proto_ErrNotBehaviorController"] = 1500117, t[e[1500118] = "Proto_ErrPlayMontageFail"] = 1500118, t[e[1500119] = "Proto_ErrFightDataInConsistent"] = 1500119, t[e[1500120] = "Proto_ErrNotInAoiSight"] = 1500120, t[e[1500121] = "Proto_ErrPassiveSkillNotOwner"] = 1500121, t[e[1500122] = "Proto_ErrReportStartFirstly"] = 1500122, t[e[1500123] = "Proto_ErrBattleEntityNotFound"] = 1500123, t[e[1500124] = "Proto_ErrBattleCampNotDefined"] = 1500124, t[e[1500125] = "Proto_ErrOtherInternalError"] = 1500125, t[e[1500126] = "Proto_ErrHaventBattleComponent"] = 1500126, t[e[1500127] = "Proto_ErrLackCombinePartInfoParam"] = 1500127, t[e[1500128] = "Proto_ErrCombinerEntityNotExists"] = 1500128, t[e[1500129] = "Proto_ErrTargetEntityNotExists"] = 1500129, t[e[1500130] = "Proto_ErrTargetPartNotExists"] = 1500130, t[e[1500131] = "Proto_ErrCombineComponentNotExists"] = 1500131, t[e[1500132] = "Proto_ErrAlreadyCombineToOtherEntity"] = 1500132, t[e[1500133] = "Proto_ErrLackCombinerOffsetPos"] = 1500133, t[e[1500134] = "Proto_ErrLackCombinerOffsetRotate"] = 1500134, t[e[1500135] = "Proto_ErrCombineEntityNotFound"] = 1500135, t[e[1500136] = "Proto_ErrDissolveCheckBattleContextFail"] = 1500136, t[e[1500137] = "Proto_ErrRepeatedRole"] = 1500137, t[e[1500138] = "Proto_ErrNotStateMachineBehavior"] = 1500138, t[e[1500140] = "Proto_ErrDiscardMsgWhenChangeSceneMultiMode"] = 1500140, t[e[1500139] = "Proto_ErrMayOccurDbAbnormal"] = 1500139, t[e[1500141] = "Proto_ErrEntityLivingStatusNotifyCheckFsmPlayMontageOfFsmGroupConfigNotExists"] = 1500141, t[e[1500142] = "Proto_ErrEntityLivingStatusNotifyCheckFsmPlayMontageOfConfigNotExists"] = 1500142, t[e[1500143] = "Proto_ErrEntityLivingStatusNotifyCheckFsmPlayMontageFail"] = 1500143, t[e[1500144] = "Proto_ErrFsmActionCheckFsmPlayMontageFail"] = 1500144, t[e[1500145] = "Proto_ErrFsmActionCheckSkillFail"] = 1500145, t[e[1500146] = "Proto_ErrFsmActionCheckBufflFail"] = 1500146, t[e[1500147] = "Proto_ErrFsmPlayMontageCheckAnParamError"] = 1500147, t[e[1500148] = "Proto_ErrFsmPlayMontageCheckAnMontageConfigNotFound"] = 1500148, t[e[1500149] = "Proto_ErrFsmPlayMontageCheckAnMontageFail"] = 1500149, t[e[1500150] = "Proto_ErrMontageConfigNotFound"] = 1500150, t[e[1500151] = "Proto_ErrANConfigNotFound"] = 1500151, t[e[1500152] = "Proto_ErrBulletConfigNotFound"] = 1500152, t[e[1500153] = "Proto_ErrFsmVersion"] = 1500153, t[e[1500154] = "Proto_ErrUpdateFightRoleRepeated"] = 1500154, t[e[1500155] = "Proto_TrialRoleEntityOverLimit"] = 1500155, t[e[1500156] = "Proto_ErrHaveNoRoleInfos"] = 1500156, t[e[1500157] = "Proto_ErrTeamHaveNoAnyRoles"] = 1500157, t[e[1500158] = "Proto_ErrSkillMontageNotNormalMontage"] = 1500158, t[e[1500159] = "Proto_ErrMontageContextConfigNotFound"] = 1500159, t[e[1500160] = "Proto_ErrMontageContextCheckAnFail"] = 1500160, t[e[1500161] = "Proto_ErrLivingStatusContextCheckPlayMontageContextFail"] = 1500161, t[e[1500162] = "Proto_ErrContextHaveNoFsmGroupConfig"] = 1500162, t[e[1500163] = "Proto_ErrLivingStatusContextFsmGroupConfigNotFound"] = 1500163, t[e[1500164] = "Proto_ErrFsmActionCheckPlayEntityMontageFail"] = 1500164, t[e[1500165] = "Proto_ErrMontageContext1CheckPlayEntityMontageFail"] = 1500165, t[e[1500166] = "Proto_ErrSkillGAHaveNoModifyCommonEnemyPro"] = 1500166, t[e[1500167] = "Proto_ErrNotSummonEntity"] = 1500167, t[e[1500168] = "Proto_ErrSkillGAHaveNoTagId"] = 1500168, t[e[16e5] = "Proto_ErrCombatSkillGAHandleGetEntityFailed"] = 16e5, t[e[1600001] = "Proto_ErrCombatMaterialHandleGetEntityFailed"] = 1600001, t[e[1600002] = "Proto_ErrCombatParticleHandleGetEntityFailed"] = 1600002, t[e[1600003] = "Proto_ErrCombatPartLifeChangeEntityNotExisted"] = 1600003, t[e[1600004] = "Proto_ErrCombatCreateBulletTargetNotExisted"] = 1600004, t[e[1600005] = "Proto_ErrCombatDeleteBulletTargetNotExisted"] = 1600005, t[e[1600006] = "Proto_ErrCombatDeleteBulletGetEntityFailed"] = 1600006, t[e[1600007] = "Proto_ErrCombatBulletTargetNoExist"] = 1600007, t[e[1600008] = "Proto_ErrPartEntityNotExisted"] = 1600008, t[e[1600009] = "Proto_ErrNoAiControlRights"] = 1600009, t[e[1600010] = "Proto_ErrAiHateComponent"] = 1600010, t[e[1600011] = "Proto_ErrSummonerPlayerControl"] = 1600011, t[e[1600012] = "Proto_ErrConfDamageNotFound"] = 1600012, t[e[1600013] = "Proto_ErrProcessDamageFailed"] = 1600013, t[e[1600014] = "Proto_ErrInjuryFreeLandingTag"] = 1600014, t[e[1600015] = "Proto_ErrNotFindActiveGameplayEffect"] = 1600015, t[e[1600016] = "Proto_NotClientControlBuff"] = 1600016, t[e[1600017] = "Proto_ErrBuffNoEffectConf"] = 1600017, t[e[1600018] = "Proto_ErrBuffCannotCreateBullet"] = 1600018, t[e[1600019] = "Proto_ErrBuffCannotCreateBuff"] = 1600019, t[e[1600020] = "Proto_ErrNoBuffConf"] = 1600020, t[e[1600021] = "Proto_ErrStoppedAi"] = 1600021, t[e[1600022] = "Proto_ErrEntityIsNotAlive"] = 1600022, t[e[1600023] = "Proto_ErrSummonCannotSwitchAiControl"] = 1600023, t[e[1600024] = "Proto_ErrAiControlNotChange"] = 1600024, t[e[1600025] = "Proto_ErrPlayerCannotControlEntity"] = 1600025, t[e[1600026] = "Proto_ErrNotFoundBuffEffect"] = 1600026, t[e[1600027] = "Proto_ErrBuffEffectAuthority"] = 1600027, t[e[1600028] = "Proto_ErrConcomitantDestroy"] = 1600028, t[e[1600029] = "Proto_ErrPlayerFollowersComponent"] = 1600029, t[e[1600030] = "Proto_ErrBuffComponentNotExist"] = 1600030, t[e[1600031] = "Proto_ErrOrderApplyBuffFailed"] = 1600031, t[e[1600032] = "Proto_ErrPlayerBuff"] = 1600032, t[e[1600033] = "Proto_ErrFindPathNoEndPos"] = 1600033, t[e[1600034] = "Proto_ErrNotGetCurRole"] = 1600034, t[e[1600035] = "Proto_ErrFindPathFailed"] = 1600035, t[e[17e5] = "Proto_ErrEntityFsmMachineNotExist"] = 17e5, t[e[1700001] = "Proto_ErrEntityFsmStateIncorrect"] = 1700001, t[e[1700002] = "Proto_ErrIsNotAiControler"] = 1700002, t[e[1700003] = "Proto_ErrIEntityFsmCantTransit"] = 1700003, t[e[1700004] = "Proto_ErrIEntityFsmTransitCondition"] = 1700004, t[e[1700005] = "Proto_ErrIEntityFsmTransitToState"] = 1700005, t[e[1700006] = "Proto_ErrIEntityFsmConfirmNotExist"] = 1700006, t[e[1700007] = "Proto_ErrIEntityFsmConfirmNotWait"] = 1700007, t[e[1700008] = "Proto_ErrITest"] = 1700008, t[e[1700009] = "Proto_ErrITest1"] = 1700009, t[e[1700010] = "Proto_ErrITest2"] = 1700010, t[e[1700011] = "Proto_ErrIEntityFsmCondCantPass"] = 1700011, t[e[1700012] = "Proto_ErrIEntityFsmActionParamType"] = 1700012, t[e[1700013] = "Proto_ErrIEntityFsmActionParam"] = 1700013, t[e[1700014] = "Proto_ErrIEntityFsmActionExecuted"] = 1700014, t[e[1700015] = "Proto_ErrIEntityFsmActionNotMatchState"] = 1700015, t[e[1700016] = "Proto_ErrSkillNotExecuting"] = 1700016, t[e[1700017] = "Proto_ErrExecuteSkillNotMatch"] = 1700017, t[e[1700018] = "Proto_ErrBlueprintPinNotSupport"] = 1700018, t[e[1700019] = "Proto_ErrBlueprintPinNotMontage"] = 1700019, t[e[1700020] = "Proto_ErrBlueprintPinMontageIndex"] = 1700020, t[e[1700021] = "Proto_ErrConfSkillNotExist"] = 1700021, t[e[1700022] = "Proto_ErrSkillGANotExist"] = 1700022, t[e[1700023] = "Proto_ErrSkillGAHaveNoBuff"] = 1700023, t[e[1700024] = "Proto_ErrSkillGAHaveNoBuffId"] = 1700024, t[e[1700025] = "Proto_ErrSkillGAHaveNoBullet"] = 1700025, t[e[1700026] = "Proto_ErrSkillGAHaveNoBulletId"] = 1700026, t[e[1700027] = "Proto_ErrMontageNotMatchSkill"] = 1700027, t[e[1700028] = "Proto_ErrMontageIndexError"] = 1700028, t[e[1700029] = "Proto_ErrVisiionSkillNotEquip"] = 1700029, t[e[1700030] = "Proto_ErrSkillCD"] = 1700030, t[e[1700031] = "Proto_ErrHaveNoBattleContext"] = 1700031, t[e[1700032] = "Proto_ErrContextFsmActionOnce"] = 1700032, t[e[1700033] = "Proto_ErrPlayMontageButNoSkill"] = 1700033, t[e[1700034] = "Proto_ErrMontageNotExist"] = 1700034, t[e[1700035] = "Proto_ErrMontageNotContainBuff"] = 1700035, t[e[1700036] = "Proto_ErrMontageNotContainBullet"] = 1700036, t[e[1700037] = "Proto_ErrMontageCantBring"] = 1700037, t[e[1700038] = "Proto_ErrSkillInfoParamError"] = 1700038, t[e[18e5] = "Proto_ErrNoWorldTeam"] = 18e5, t[e[1800001] = "Proto_ErrWorldTeamNoMember"] = 1800001, t[e[1800002] = "Proto_ErrNoHostIs"] = 1800002, t[e[1800003] = "Proto_ErrNoInstId"] = 1800003, t[e[1800004] = "Proto_ErrNoTeamInfo"] = 1800004, t[e[1800005] = "Proto_ErrHostNoTeamInfo"] = 1800005, t[e[1800006] = "Proto_ErrHasInMatchTeam"] = 1800006, t[e[1800007] = "Proto_ErrNotInMatchTeam"] = 1800007, t[e[1800008] = "Proto_ErrHostIsParam"] = 1800008, t[e[1800009] = "Proto_ErrMatchModeIParam"] = 1800009, t[e[1800010] = "Proto_ErrMatchTeamFull"] = 1800010, t[e[1800011] = "Proto_ErrLocalTeamCanNotOpt"] = 1800011, t[e[1800012] = "Proto_ErrHostInLocalTeam"] = 1800012, t[e[1800013] = "Proto_ErrNoMatchNodeId"] = 1800013, t[e[1800014] = "Proto_ErrPlayerSceneIsNull"] = 1800014, t[e[1800015] = "Proto_ErrPlayerSceneRolesNull"] = 1800015, t[e[1800016] = "Proto_ErrInvalidMatchState"] = 1800016, t[e[1800017] = "Proto_ErrRepeatedMatchState"] = 1800017, t[e[1800018] = "Proto_ErrApplyrPlayerInMatchNotEnterMatchTeam"] = 1800018, t[e[1800019] = "Proto_ErrOtherVersionLowNoOperate"] = 1800019, t[e[1800020] = "Proto_ErrPlayerVersionLowNeedUpdate"] = 1800020, t[e[1800021] = "Proto_ErrMultiGameModeNoWorldLevelDown"] = 1800021, t[e[1800022] = "Proto_ErrMultiGameModeNoWorldLevelRegain"] = 1800022, t[e[1800023] = "Proto_ErrOtherHasOnline"] = 1800023, t[e[1800024] = "Proto_SwitchRoleNotInCurrentFormation"] = 1800024, t[e[1800025] = "Proto_ErrNoChangeRoles"] = 1800025, t[e[1800026] = "Proto_ErrExploreSkillPullGiantMultiGame"] = 1800026, t[e[1800027] = "Proto_ErrExploreSkillPullGiantNotExist"] = 1800027, t[e[1800028] = "Proto_ErrHttpRpcParam"] = 1800028, t[e[1800029] = "Proto_ErrPlayerNotInGameNode"] = 1800029, t[e[1800030] = "Proto_ErrApplyJoinPlayerCurRoleIsDead"] = 1800030, t[e[1800031] = "Proto_ErrPlayerCurRoleIsDeadNoJoin"] = 1800031, t[e[1800032] = "Proto_ErrPlayerCurRoleIsDead"] = 1800032, t[e[1800033] = "Proto_ErrSwitchMultiverse"] = 1800033, t[e[1800034] = "Proto_ErrSwitchNode"] = 1800034, t[e[1800035] = "Proto_ErrMatchConfirmPlayerDead"] = 1800035, t[e[1800036] = "Proto_ErrCheckPublicResourceVersionLower"] = 1800036, t[e[1800037] = "Proto_ErrCheckPublicResourceVersionHigher"] = 1800037, t[e[1800038] = "Proto_ErrCheckPublicResourceClientVersionErr"] = 1800038, t[e[1800039] = "Proto_ErrCheckPublicResourceServerVersionErr"] = 1800039, t[e[1800040] = "Proto_ErrCheckPublicResourceClientVersionParamErr"] = 1800040, t[e[1800041] = "Proto_ErrCheckClientVersionNeedUpdate"] = 1800041, t[e[1800042] = "Proto_ErrBranchNameNotMatch"] = 1800042, t[e[1800043] = "Proto_ErrMatchRpcAlready"] = 1800043, t[e[1800044] = "Proto_ErrOtherPlayerEnterHost"] = 1800044, t[e[1800045] = "Proto_ErrPlayerEnterHost"] = 1800045, t[e[1800046] = "Proto_ErrLevelPlayChangeSprotModeInMutile"] = 1800046, t[e[1800047] = "Proto_ErrMatchingNotInvite"] = 1800047, t[e[1800048] = "Proto_ErrEnableFunctionFB"] = 1800048, t[e[1800049] = "Proto_ErrMatchSelectTrialRole"] = 1800049, t[e[1800050] = "Proto_ErrNoFindLastBigScene"] = 1800050, t[e[1800051] = "Proto_ErrExploreSkillCustomMultiGame"] = 1800051, t[e[1800052] = "Proto_ErrExploreSkillCustomNotExist"] = 1800052, t[e[1800053] = "Proto_ErrMatchInviteMemberDead"] = 1800053, t[e[1800054] = "Proto_ErrMatchAcceptInviteMemberDead"] = 1800054, t[e[1800055] = "Proto_ErrNoFishBoat"] = 1800055, t[e[1800056] = "Proto_ErrTemplateNotExists"] = 1800056, t[e[1800058] = "Proto_ErrDisableSubLevels"] = 1800058, t[e[1800059] = "Proto_ErrSubLevelsClientNoPermission"] = 1800059, t[e[1800057] = "Proto_ErrExploreSkillCustomNoActions"] = 1800057, t[e[1800060] = "Proto_ErrMatchClientVersion"] = 1800060, t[e[1800061] = "Proto_ErrCurNodeIsTainted"] = 1800061, t[e[1800062] = "Proto_ErrTeamMateNodeIsTainted"] = 1800062, t[e[1800063] = "Proto_ErrMapFuctionNotOpen"] = 1800063, t[e[1800064] = "Proto_ErrNotSceneOwner"] = 1800064, t[e[1800065] = "Proto_ErrLevelPlayUiListIsNull"] = 1800065, t[e[1800066] = "Proto_ErrOpenLevelPlayNotClientUi"] = 1800066, t[e[1800067] = "Proto_ErrOpenLevelPlayFailed"] = 1800067, t[e[1800068] = "Proto_ErrBlackSwordChallengeId"] = 1800068, t[e[19e5] = "Proto_ErrCalabashLevelRequest"] = 19e5, t[e[1900001] = "Proto_ErrCalabashLevelRewardDone"] = 1900001, t[e[1900002] = "Proto_ErrCalabashLevelConfig"] = 1900002, t[e[1900003] = "Proto_ErrSkillTreeActiveConsume"] = 1900003, t[e[1900004] = "Proto_ErrLoadFriendData"] = 1900004, t[e[1900005] = "Proto_ErrNoLoadPrivateChatData"] = 1900005, t[e[1900006] = "Proto_ErrNotInWolrd"] = 1900006, t[e[1900007] = "Proto_ErrNotInGround"] = 1900007, t[e[1900008] = "Proto_ErrInFighting"] = 1900008, t[e[1900009] = "Proto_ErrNotHaveCountryAccess"] = 1900009, t[e[1900010] = "Proto_ErrSkillIsEffect"] = 1900010, t[e[1900011] = "Proto_ErrNoSoundBox"] = 1900011, t[e[1900012] = "Proto_ErrConsumeNotEnough"] = 1900012, t[e[1900013] = "Proto_ErrExploreSkillCountLimit"] = 1900013, t[e[1900014] = "Proto_ErrLegalAreaNoTreasureBox"] = 1900014, t[e[1900015] = "Proto_ErrTreasureBoxAllActive"] = 1900015, t[e[1900016] = "Proto_ExploreProgressNoCountry"] = 1900016, t[e[1900017] = "Proto_ExploreProgressNoScoreCfg"] = 1900017, t[e[1900018] = "Proto_ExploreProgressLackProgress"] = 1900018, t[e[1900019] = "Proto_ExploreProgressRewardDone"] = 1900019, t[e[1900020] = "Proto_ExploreProgressNoArea"] = 1900020, t[e[1900021] = "Proto_ExploreToolNotConfirm"] = 1900021, t[e[1900022] = "Proto_ExploreToolNotOpen"] = 1900022, t[e[1900023] = "Proto_ErrTreasureBoxPlaceFail"] = 1900023, t[e[1900024] = "Proto_ErrTreasureBoxData"] = 1900024, t[e[1900025] = "Proto_ErrPayShopBuyCondition"] = 1900025, t[e[1900026] = "Proto_ErrGatherActivityData"] = 1900026, t[e[1900027] = "Proto_ErrGatherTaskNoFinish"] = 1900027, t[e[1900028] = "Proto_ErrHadGatherReward"] = 1900028, t[e[1900029] = "Proto_ErrHadGetSharedReward"] = 1900029, t[e[1900030] = "Proto_ErrSharedPlat"] = 1900030, t[e[1900031] = "Proto_ErrTowerTargetComplete"] = 1900031, t[e[1900032] = "Proto_ErrTowerGuideRewardHad"] = 1900032, t[e[1900033] = "Proto_ErrTowerGuideNoOpen"] = 1900033, t[e[1900034] = "Proto_ErrTowerGuideConfig"] = 1900034, t[e[1900035] = "Proto_ErrNewBieCourseConfig"] = 1900035, t[e[1900036] = "Proto_ErrNewBieCourseRewardHad"] = 1900036, t[e[1900037] = "Proto_ErrNewBieCourseLevel"] = 1900037, t[e[1900038] = "Proto_ErrDetectionTargetSilence"] = 1900038, t[e[1900039] = "Proto_ErrRoleTrialNotInit"] = 1900039, t[e[1900040] = "Proto_ErrRoleTrialNoFinish"] = 1900040, t[e[1900041] = "Proto_ErrRoleTrialReward"] = 1900041, t[e[1900042] = "Proto_ErrRoleTrialRewardDone"] = 1900042, t[e[1900043] = "Proto_ErrAdventureTaskReward"] = 1900043, t[e[1900044] = "Proto_ErrChapterReward"] = 1900044, t[e[1900045] = "Proto_ErrSilentFirstPassStatus"] = 1900045, t[e[1900046] = "Proto_ErrSilentFirstPassReward"] = 1900046, t[e[1900047] = "Proto_ErrPayShopEchoRole"] = 1900047, t[e[1900048] = "Proto_ErrPayShopEchoItemOver"] = 1900048, t[e[1900049] = "Proto_ErrDailyAdventureActivityInit"] = 1900049, t[e[1900050] = "Proto_ErrDailyAdventureActivityPtEnough"] = 1900050, t[e[1900051] = "Proto_ErrDailyAdventureActivityRewardDone"] = 1900051, t[e[1900052] = "Proto_ErrDailyAdventureActivityRewardTake"] = 1900052, t[e[1900053] = "Proto_ErrDailyAdventureActivityTaskDone"] = 1900053, t[e[1900054] = "Proto_ErrRoleTrialTimeOut"] = 1900054, t[e[1900055] = "Proto_ErrFriendRemarkNull"] = 1900055, t[e[1900056] = "Proto_ErrTrackMoonRoleUnLock"] = 1900056, t[e[1900057] = "Proto_ErrTrackMoonTrigger"] = 1900057, t[e[1900058] = "Proto_ErrTrackMoonBuildingUnLock"] = 1900058, t[e[1900059] = "Proto_ErrTrackMoonBuildingCurve"] = 1900059, t[e[1900060] = "Proto_ErrTrackMoonBuildingLock"] = 1900060, t[e[1900061] = "Proto_ErrMoonEntrustCfg"] = 1900061, t[e[1900062] = "Proto_ErrMoonRoleCfg"] = 1900062, t[e[1900063] = "Proto_ErrMoonRoleTrailCurve"] = 1900063, t[e[1900064] = "Proto_ErrMoonBuildingCfg"] = 1900064, t[e[1900065] = "Proto_ErrMoonItemConsume"] = 1900065, t[e[1900066] = "Proto_ErrDirtyWordDeserialize"] = 1900066, t[e[1900067] = "Proto_ErrMoonTargetNoFinish"] = 1900067, t[e[1900068] = "Proto_ErrMoonActivityReward"] = 1900068, t[e[1900069] = "Proto_ErrMoonActivityOpen"] = 1900069, t[e[1900070] = "Proto_ErrCircumDoReward"] = 1900070, t[e[1900071] = "Proto_ErrRetrunRewardCfg"] = 1900071, t[e[1900072] = "Proto_ErrRetrunRewardLevel"] = 1900072, t[e[1900073] = "Proto_ErrRetrunHaddone"] = 1900073, t[e[1900074] = "Proto_ErrSignRewardCfg"] = 1900074, t[e[1900075] = "Proto_ErrCircumSignHadRwd"] = 1900075, t[e[1900076] = "Proto_ErrCircumNoSign"] = 1900076, t[e[1900077] = "Proto_ErrScoreRewardCfg"] = 1900077, t[e[1900078] = "Proto_ErrCircumScoreHadRwd"] = 1900078, t[e[1900079] = "Proto_ErrCircumScoreLack"] = 1900079, t[e[1900080] = "Proto_ErrCircumTaskNoFinish"] = 1900080, t[e[1900081] = "Proto_LoginServiceInvalidToken"] = 1900081, t[e[1900082] = "Proto_LoginFusing"] = 1900082, t[e[1900083] = "Proto_LoginRateLimiterRejected"] = 1900083, t[e[1900084] = "Proto_LoginTimeoutRejected"] = 1900084, t[e[1900085] = "Proto_AccountInputErr"] = 1900085, t[e[1900086] = "Proto_DevInvalidLoginType"] = 1900086, t[e[1900087] = "Proto_GARInvalidLoginType"] = 1900087, t[e[1900088] = "Proto_GARDevInvalidLoginType"] = 1900088, t[e[1900089] = "Proto_SdkserverTimeOut"] = 1900089, t[e[1900090] = "Proto_ReconnectInvalidOperation"] = 1900090, t[e[1900091] = "Proto_PbMessageAppVersionNotMatch"] = 1900091, t[e[1900092] = "Proto_ErrPluginReconnectIpWhiteList"] = 1900092, t[e[1900093] = "Proto_NotInUserIdWhiteListWithChannel"] = 1900093, t[e[1900094] = "Proto_ErrPluginReconnectChannelWhiteList"] = 1900094, t[e[1900095] = "Proto_PluginPlayerLoggingIn"] = 1900095, t[e[1900096] = "Proto_LoginFusing2"] = 1900096, t[e[1900097] = "Proto_SoundBoxExploreFull"] = 1900097, t[e[1900098] = "Proto_ErrMoonEntrustNoData"] = 1900098, t[e[1900099] = "Proto_ErrMoonMoneyNotEnough"] = 1900099, t[e[1900100] = "Proto_ErrCircumFluenceTimeIn"] = 1900100, t[e[1900101] = "Proto_DragonPoolRewardWayErr"] = 1900101, t[e[1900102] = "Proto_DragonPoolNoHandIn"] = 1900102, t[e[1900103] = "Proto_WeaponSkinNoEquiped"] = 1900103, t[e[1900104] = "Proto_WeaponSkinDataErr"] = 1900104, t[e[1900105] = "Proto_WeaponSkinUnLockErr"] = 1900105, t[e[1900106] = "Proto_WeaponSkinEquipDone"] = 1900106, t[e[1900107] = "Proto_WeaponSkinTypeErr"] = 1900107, t[e[1900108] = "Proto_FriendOfflineMsgErr"] = 1900108, t[e[1900109] = "Proto_FindSpringSignConfigErr"] = 1900109, t[e[1900110] = "Proto_SpringSignDataErr"] = 1900110, t[e[1900111] = "Proto_SpringSignRewardDone"] = 1900111, t[e[1900112] = "Proto_SpringSignRewardGetErr"] = 1900112, t[e[1900113] = "Proto_SpringSignNoOpen"] = 1900113, t[e[1900114] = "Proto_SpringSignNoTask"] = 1900114, t[e[1900115] = "Proto_SpringSignInviteNum"] = 1900115, t[e[1900116] = "Proto_SpringSignRolePool"] = 1900116, t[e[1900117] = "Proto_SpringSignDrawPoolNull"] = 1900117, t[e[1900118] = "Proto_FarmGoldActivityNotOpen"] = 1900118, t[e[1900119] = "Proto_FarmGoldActivityPointReceived"] = 1900119, t[e[1900120] = "Proto_FarmGoldActivityPointNotConfig"] = 1900120, t[e[1900121] = "Proto_FarmGoldActivityPointNotEnough"] = 1900121, t[e[1900122] = "Proto_FarmGoldActivityLevelNoData"] = 1900122, t[e[1900123] = "Proto_FarmGoldActivityLevelReceived"] = 1900123, t[e[1900124] = "Proto_FarmGoldActivityLevelNotConfig"] = 1900124, t[e[1900125] = "Proto_FarmGoldActivityLevelDiffNotConfig"] = 1900125, t[e[1900126] = "Proto_FarmGoldInstIdInValid"] = 1900126, t[e[1900127] = "Proto_FarmGoldVarNotExist"] = 1900127, t[e[1900128] = "Proto_FarmGoldResultCacheNotExist"] = 1900128, t[e[1900129] = "Proto_FarmGoldInstNotOpen"] = 1900129, t[e[1900130] = "Proto_FarmGoldActivityLimitDataNotFind"] = 1900130, t[e[1900131] = "Proto_MapTravelDataErr"] = 1900131, t[e[1900132] = "Proto_MapTravelConfigErr"] = 1900132, t[e[1900133] = "Proto_MapTravelCannotReward"] = 1900133, t[e[1900134] = "Proto_MapTravelRewardGet"] = 1900134, t[e[1900135] = "Proto_MapTravelMaxLevel"] = 1900135, t[e[1900136] = "Proto_MapTravelLackExp"] = 1900136, t[e[1900137] = "Proto_FarmGoldLevelNotOpen"] = 1900137, t[e[1900138] = "Proto_MapTravelAreaLock"] = 1900138, t[e[1900139] = "Proto_MapTravelAreaConfigErr"] = 1900139, t[e[1900142] = "Proto_SlashAndTowerCacheErr"] = 1900142, t[e[1900143] = "Proto_SlashAndTowerConfigErr"] = 1900143, t[e[1900144] = "Proto_SlashAndTowerDataErr"] = 1900144, t[e[1900145] = "Proto_SlashAndTowerReceivedLevelAward"] = 1900145, t[e[1900146] = "Proto_SlashAndTowerNotReward"] = 1900146, t[e[1900147] = "Proto_SlashAndTowerRoleNum"] = 1900147, t[e[1900148] = "Proto_SlashAndTowerBuffNum"] = 1900148, t[e[1900149] = "Proto_SlashAndTowerBuffConfig"] = 1900149, t[e[1900150] = "Proto_SlashAndTowerBuffAccess"] = 1900150, t[e[1900151] = "Proto_SlashAndTowerRoleSame"] = 1900151, t[e[1900152] = "Proto_SlashAndTowerSeasonErr"] = 1900152, t[e[1900153] = "Proto_SlashAndTowerBuffLack"] = 1900153, t[e[1900140] = "Proto_MapTravelLevelUpCfgErr"] = 1900140, t[e[1900141] = "Proto_MapTravelLevelCfgErr"] = 1900141, t[e[1900154] = "Proto_TeamParkOurTaskCfgErr"] = 1900154, t[e[1900155] = "Proto_TeamParkOurDataErr"] = 1900155, t[e[1900156] = "Proto_TeamParkOurCfgNoMatch"] = 1900156, t[e[1900157] = "Proto_TeamParkOurTaskDoing"] = 1900157, t[e[1900158] = "Proto_TeamParkOurTaskTaken"] = 1900158, t[e[1900159] = "Proto_TeamParkOurLevelLock"] = 1900159, t[e[1900160] = "Proto_TeamParkOurFindNoLevel"] = 1900160, t[e[1900161] = "Proto_SlashAndTowerRewardErr"] = 1900161, t[e[1900162] = "Proto_SlashAndTowerBuffSeasonErr"] = 1900162, t[e[1900163] = "Proto_SlashAndTowerNotOpen"] = 1900163, t[e[1900164] = "Proto_SlashAndTowerSeasonToCfgErr"] = 1900164, t[e[1900165] = "Proto_SlashAndTowerSeasonNoUpdate"] = 1900165, t[e[1900166] = "Proto_SlashAndTowerFirstNoPass"] = 1900166, t[e[1900167] = "Proto_SlashAndTowerLevelErr"] = 1900167, t[e[1900168] = "Proto_TeamParkMemberErr"] = 1900168, t[e[1900172] = "Proto_AvignonNotOpen"] = 1900172, t[e[1900173] = "Proto_AvignonNotConfig"] = 1900173, t[e[1900174] = "Proto_AvignonTaskNotFinish"] = 1900174, t[e[1900175] = "Proto_AvignonTaskNotData"] = 1900175, t[e[1900176] = "Proto_AvignonHadReward"] = 1900176, t[e[1900169] = "Proto_SlashAndTowerTeamErr"] = 1900169, t[e[1900170] = "Proto_SlashAndTowerBuffErr"] = 1900170, t[e[1900171] = "Proto_SeasonTowerNoMatch"] = 1900171, t[e[1900177] = "Proto_TeamParkOurMemberErr"] = 1900177, t[e[1900178] = "Proto_BattlePassRewardDone"] = 1900178, t[e[1900179] = "Proto_SlashAndTowerAwardCfgErr"] = 1900179, t[e[1900180] = "Proto_NoFlySkinItem"] = 1900180, t[e[1900181] = "Proto_FlySkinHadWear"] = 1900181, t[e[1900182] = "Proto_NoOldFlySkinItem"] = 1900182, t[e[1900183] = "Proto_OldFlySkinNoWear"] = 1900183, t[e[1900184] = "Proto_RoleWearNoFlySkin"] = 1900184, t[e[1900185] = "Proto_FlySkinParaGliderNoOpen"] = 1900185, t[e[1900186] = "Proto_FlySkinSoaringWingNoOpen"] = 1900186, t[e[1900187] = "Proto_NoRoleWearFlySkinSucc"] = 1900187, t[e[1900188] = "Proto_FlySkinItemNoConfig"] = 1900188, t[e[1900189] = "Proto_SlashAndTowerLevelSettle"] = 1900189, t[e[1900190] = "Proto_FlySkinTypeErr"] = 1900190, t[e[1900191] = "Proto_FlySkinTrialRole"] = 1900191, t[e[1900192] = "Proto_RegreeNotOpen"] = 1900192, t[e[1900193] = "Proto_RegressNoConfig"] = 1900193, t[e[1900194] = "Proto_RegressWrongId"] = 1900194, t[e[1900195] = "Proto_NoRegressRoundData"] = 1900195, t[e[1900196] = "Proto_NotInRegress"] = 1900196, t[e[1900197] = "Proto_AskRewardNoFinish"] = 1900197, t[e[1900198] = "Proto_BirthdayNotArrived"] = 1900198, t[e[1900199] = "Proto_BirthdayRoleInvalid"] = 1900199, t[e[1900200] = "Proto_BirthdayNoCfg"] = 1900200, t[e[1900201] = "Proto_HadBirthDayReward"] = 1900201, t[e[1900202] = "Proto_BirthdayNoReset"] = 1900202, t[e[1900203] = "Proto_BirthDayRewardTimeInvalid"] = 1900203, t[e[1900204] = "Proto_BirthdayMustNowYear"] = 1900204, t[e[1900205] = "Proto_BirthDayNotOpen"] = 1900205, t[e[1900206] = "Proto_BirthDayRewardNotFinish"] = 1900206, t[e[1900207] = "Proto_BirthdayRoleDone"] = 1900207, t[e[1900208] = "Proto_MoraleNoRewardGet"] = 1900208, t[e[1900209] = "Proto_FloroNoRanchData"] = 1900209, t[e[1900210] = "Proto_FloroNoRanchTech"] = 1900210, t[e[1900211] = "Proto_FloroTechUnLock"] = 1900211, t[e[1900212] = "Proto_FloroPreNodeLock"] = 1900212, t[e[1900213] = "Proto_FloroTechPoint"] = 1900213, t[e[1900214] = "Proto_FloroNoFindActivityTask"] = 1900214, t[e[1900215] = "Proto_FloroNoFindTaskCfg"] = 1900215, t[e[1900216] = "Proto_FloroTaskIsRunning"] = 1900216, t[e[1900217] = "Proto_FloroTaskInValidTime"] = 1900217, t[e[1900218] = "Proto_FloroRewardDone"] = 1900218, t[e[1900219] = "Proto_FloroMilestoneNoFind"] = 1900219, t[e[1900220] = "Proto_FloroDropNoFind"] = 1900220, t[e[1900221] = "Proto_FloroNoReward"] = 1900221, t[e[1900222] = "Proto_FloroActivityParamErr"] = 1900222, t[e[1900223] = "Proto_ConditionTimeOut"] = 1900223, t[e[1900224] = "Proto_ConditionModuleErr"] = 1900224, t[e[1900225] = "Proto_ConditionGroupIdErr"] = 1900225, t[e[1900226] = "Proto_ConditionRegisterFail"] = 1900226, t[e[1900227] = "Proto_FloroRanchSetAgain"] = 1900227, t[e[1900228] = "Proto_MoonPhaseNoOpen"] = 1900228, t[e[1900229] = "Proto_MoonPhaseNoCount"] = 1900229, t[e[1900230] = "Proto_ErrRandomDone"] = 1900230, t[e[1900231] = "Proto_PhaseMoonRandomErr"] = 1900231, t[e[1900232] = "Proto_PhaseMoonCfgErr"] = 1900232, t[e[1900233] = "Proto_MoonLabelErr"] = 1900233, t[e[1900234] = "Proto_MoonPhaseRewardErr"] = 1900234, t[e[1900235] = "Proto_MoonPhaseRewardDone"] = 1900235, t[e[1900236] = "Proto_PhaseMoonItemErr"] = 1900236, t[e[1900237] = "Proto_MoonPhaseBuffFail"] = 1900237, t[e[1900238] = "Proto_CoopRoleMaxLevelErr"] = 1900238, t[e[1900239] = "Proto_CoopRoleNoUnLock"] = 1900239, t[e[1900240] = "Proto_CoopRoleSpRewradErr"] = 1900240, t[e[1900241] = "Proto_CoopRoleRewardErr"] = 1900241, t[e[1900242] = "Proto_NoRewardCanGain"] = 1900242, t[e[1900243] = "Proto_CoopRoleDataErr"] = 1900243, t[e[1900244] = "Proto_CoopIdErr"] = 1900244, t[e[1900245] = "Proto_MotorcycleMotorIpErr"] = 1900245, t[e[1900246] = "Proto_MotorcycleRewardEmpty"] = 1900246, t[e[1900247] = "Proto_RoadBookNotData"] = 1900247, t[e[1900248] = "Proto_RoadBookNotInOpen"] = 1900248, t[e[1900249] = "Proto_RoadBookTaskCannotReward"] = 1900249, t[e[1900250] = "Proto_RoadBookRewardHad"] = 1900250, t[e[1900251] = "Proto_RoadBookOverMaxLevel"] = 1900251, t[e[1900252] = "Proto_RoadBookCfgErr"] = 1900252, t[e[1900253] = "Proto_RoadBookTaskLock"] = 1900253, t[e[1900254] = "Proto_RoadBookChallengeScoreErr"] = 1900254, t[e[1900255] = "Proto_RoadBookDuplicateReward"] = 1900255, t[e[1900256] = "Proto_RoadBookNoRewardGet"] = 1900256, t[e[1900257] = "Proto_GuessJokerLevelErr"] = 1900257, t[e[1900258] = "Proto_GuessJokerNotInScene"] = 1900258, t[e[1900259] = "Proto_GuessJokerNotGameObj"] = 1900259, t[e[1900260] = "Proto_GuessJokerPlayCardErr"] = 1900260, t[e[1900261] = "Proto_GuessJokerActionPhaseErr"] = 1900261, t[e[1900262] = "Proto_GuessJokerDeckErr"] = 1900262, t[e[1900263] = "Proto_GuessJokerNoHandCard"] = 1900263, t[e[1900264] = "Proto_GuessJokerBanCard"] = 1900264, t[e[1900265] = "Proto_GuessJokerOnlyPair"] = 1900265, t[e[1900266] = "Proto_GuessJokerPairAll"] = 1900266, t[e[1900267] = "Proto_GuessJokerCardRefuse"] = 1900267, t[e[1900268] = "Proto_GuessJokerDrawCardErr"] = 1900268, t[e[1900269] = "Proto_JokerSkillTriggerFail"] = 1900269, t[e[1900270] = "Proto_JokerSkillNoConfig"] = 1900270, t[e[1900271] = "Proto_JokerSkillOwnerErr"] = 1900271, t[e[1900272] = "Proto_GuessJokerPlayCardOver"] = 1900272, t[e[1900273] = "Proto_GuessJokerPlayCardAgain"] = 1900273, t[e[1900274] = "Proto_JokerGuessLevelLock"] = 1900274, t[e[1900275] = "Proto_JokerGuessPreLevelLock"] = 1900275, t[e[1900276] = "Proto_GuessJokerInitErr"] = 1900276, t[e[1900277] = "Proto_NoDrinkRequireListConfig"] = 1900277, t[e[1900278] = "Proto_DrinkBaseCountError"] = 1900278, t[e[1900279] = "Proto_DrinkBaseNoConfig"] = 1900279, t[e[1900280] = "Proto_DrinkBatchingCountErr"] = 1900280, t[e[1900281] = "Proto_DrinkBatchingConfigErr"] = 1900281, t[e[1900282] = "Proto_DrinkOrnaNoConfig"] = 1900282, t[e[1900283] = "Proto_DrinkRoleLikeNoConfig"] = 1900283, t[e[1900284] = "Proto_DrinkLikePointErr"] = 1900284, t[e[1900285] = "Proto_GuessJokerScriptPlayErr"] = 1900285, t[e[1900286] = "Proto_GuessJokerScriptDrawErr"] = 1900286, t[e[1900287] = "Proto_GuessJokerNoPlayerWait"] = 1900287, t[e[1900288] = "Proto_GuessJokerSkillUseOver"] = 1900288, t[e[1900289] = "Proto_DrinkBatchingRepeate"] = 1900289, t[e[1900290] = "Proto_SpringFestivalNoReward"] = 1900290, t[e[1900291] = "Proto_SpringFestivalDropNoFind"] = 1900291, t[e[1900292] = "Proto_SpringFestivalTaskRunning"] = 1900292, t[e[1900293] = "Proto_SpringFestivalHadReward"] = 1900293, t[e[1900294] = "Proto_SpringFestivalActivityIdErr"] = 1900294, t[e[1900295] = "Proto_SpringFestivalTaskFindErr"] = 1900295, t[e[1900296] = "Proto_SpringFestivalNoActivityCfg"] = 1900296, t[e[1900297] = "Proto_SpringFestivalParamCountErr"] = 1900297, t[e[1900298] = "Proto_SpringFestivalParamAgainErr"] = 1900298, t[e[1900299] = "Proto_PayShopGoodsIdRepeatErr"] = 1900299, t[e[1900300] = "Proto_PayShopBindActivityErr"] = 1900300, t[e[1900301] = "Proto_PayShopActivityFromErr"] = 1900301, t[e[1900302] = "Proto_PayShopFromErr"] = 1900302, t[e[1900303] = "Proto_ErrPayShopGoodsTypeCountOverFlow"] = 1900303, t[e[1900304] = "Proto_ErrPayShopTotalCountOverFlow"] = 1900304, t[e[1900305] = "Proto_ErrRegressDevelopTask"] = 1900305, t[e[1900306] = "Proto_ErrRegressVersion"] = 1900306, t[e[1900307] = "Proto_DrinksLevelLock"] = 1900307, t[e[1900308] = "Proto_DrinksRoleInviteErr"] = 1900308, t[e[1900309] = "Proto_DrinksNoRoleData"] = 1900309, t[e[1900310] = "Proto_GuessJokerTraceOver"] = 1900310, t[e[1900311] = "Proto_GuessJokerDataErr"] = 1900311, t[e[1900312] = "Proto_GuessJokerTaskRunning"] = 1900312, t[e[1900313] = "Proto_GuessJokerTaskDone"] = 1900313, t[e[1900314] = "Proto_DrinksRewardTaskRunning"] = 1900314, t[e[1900315] = "Proto_DrinksRewardTaskDone"] = 1900315, t[e[1900316] = "Proto_CoopReqLenthOver"] = 1900316, t[e[1900317] = "Proto_CoopRewardIdErr"] = 1900317, t[e[1900318] = "Proto_CoopRewardConfigNotFind"] = 1900318, t[e[1900319] = "Proto_CoopRewardDiff"] = 1900319, t[e[1900320] = "Proto_CoopActivityDataErr"] = 1900320, t[e[1900321] = "Proto_CoopRewardDone"] = 1900321, t[e[1900322] = "Proto_CoopRewardNoFinish"] = 1900322, t[e[1900323] = "Proto_CoopItemDropErr"] = 1900323, t[e[1900324] = "Proto_CoopItemDropErr2"] = 1900324, t[e[1900325] = "Proto_PinballParamLimitOver"] = 1900325, t[e[1900326] = "Proto_PinballTaskConfigLoss"] = 1900326, t[e[1900327] = "Proto_PinballActivityErr"] = 1900327, t[e[1900328] = "Proto_PinballActivityHadReward"] = 1900328, t[e[1900329] = "Proto_PinballActivityTaskRunning"] = 1900329, t[e[1900330] = "Proto_PinballActivityTaskDropNoFind"] = 1900330, t[e[1900331] = "Proto_PinballActivityTaskParamAgainErr"] = 1900331, t[e[1900332] = "Proto_PinballActivityTaskNoReward"] = 1900332, t[e[1900333] = "Proto_PinballRoleAddLevelErr"] = 1900333, t[e[1900334] = "Proto_PinballRoleConfigLoss"] = 1900334, t[e[1900335] = "Proto_PinballRoleDataLoss"] = 1900335, t[e[1900336] = "Proto_PinballRoleDataMaxLvLoss"] = 1900336, t[e[1900337] = "Proto_PinballRoleMaxLvErr"] = 1900337, t[e[1900338] = "Proto_PinballActivityConfigLoss"] = 1900338, t[e[1900339] = "Proto_PinballRoleExpItemLack"] = 1900339, t[e[1900340] = "Proto_PinballWeaponIsTrail"] = 1900340, t[e[1900341] = "Proto_PinballWeaponNoExist"] = 1900341, t[e[1900342] = "Proto_PinballWeaponConfigNoExist"] = 1900342, t[e[1900343] = "Proto_PinballRoleNoExist"] = 1900343, t[e[1900344] = "Proto_PinballRoleConfigNoExist"] = 1900344, t[e[1900345] = "Proto_PinballWeaponRoleMismatch"] = 1900345, t[e[1900346] = "Proto_PinballPersonWeaponChangeErr"] = 1900346, t[e[1900347] = "Proto_PinballWearRepeat"] = 1900347, t[e[1900348] = "Proto_PinballWeaponOverLimit"] = 1900348, t[e[1900349] = "Proto_PinballWeaponRepeat"] = 1900349, t[e[1900350] = "Proto_PinballWeaponLock"] = 1900350, t[e[1900351] = "Proto_PinballWeaponIsEquip"] = 1900351, t[e[1900352] = "Proto_PinballWeaponNoDel"] = 1900352, t[e[1900353] = "Proto_ActivityRewardParamOver"] = 1900353, t[e[1900354] = "Proto_ActivityNotSame"] = 1900354, t[e[1900355] = "Proto_ActivityRewardDropErr"] = 1900355, t[e[1900356] = "Proto_ActivityNoRewardCanGet"] = 1900356, t[e[1900357] = "Proto_ActivityTaskTimeErr"] = 1900357, t[e[1900358] = "Proto_ActivityTaskRewardRepeat"] = 1900358, t[e[1900359] = "Proto_ActivityDataNotFind"] = 1900359, t[e[1900360] = "Proto_PinballWeaponInitErr"] = 1900360, t[e[1900361] = "Proto_PinballNoFriend"] = 1900361, t[e[1900362] = "Proto_PinballTowerRankCd"] = 1900362, t[e[1900363] = "Proto_PinballRankDataEmpty"] = 1900363, t[e[1900364] = "Proto_PinballLevelLock"] = 1900364, t[e[1900365] = "Proto_PinballDailyInstErr"] = 1900365, t[e[1900366] = "Proto_PinballRoleNotOpen"] = 1900366, t[e[1900367] = "Proto_PinballDailyNotOpen"] = 1900367, t[e[1900368] = "Proto_PinballWeaponPersonMismatch"] = 1900368, t[e[1900369] = "Proto_NoRoleVoiceDataSet"] = 1900369, t[e[1900370] = "Proto_RoleVoiceSettingParamOver"] = 1900370, t[e[1900371] = "Proto_RoleVoiceParamRepeat"] = 1900371, t[e[1900372] = "Proto_PlayerUsingSkill"] = 1900372, t[e[1900373] = "Proto_PlayerClimbing"] = 1900373, t[e[1900374] = "Proto_PlayerInWater"] = 1900374, t[e[1900375] = "Proto_PlayerInAir"] = 1900375, t[e[1900376] = "Proto_OnlineMotorLevelLock"] = 1900376, t[e[1900377] = "Proto_OnlineMotorMemberErr"] = 1900377, t[e[1900378] = "Proto_OnlineMotorMemberActivityClose"] = 1900378, t[e[1900379] = "Proto_RealmBetweenOverMaxLevel"] = 1900379, t[e[1900380] = "Proto_ActivityTaskLock"] = 1900380, t[e[1900381] = "Proto_ErrRecallItemBagItemTypeNotSupport"] = 1900381, t[e[1900382] = "Proto_ErrRecallItemBagFull"] = 1900382, t[e[1900383] = "Proto_ActivityPlayingCanNotDissolve"] = 1900383, t[e[1900384] = "Proto_ErrRecallActionNotSupport"] = 1900384, t[e[1900385] = "Proto_ErrAdventureSilentCtxNull"] = 1900385, t[e[1900386] = "Proto_ErrAdventureSilentId"] = 1900386, t[e[1900387] = "Proto_RoverRogueTalentAlreadyUnlock"] = 1900387, t[e[1900388] = "Proto_RoverRoguePreTalentNotUnlock"] = 1900388, t[e[1900389] = "Proto_RoverRogueTalentConditionNotFinish"] = 1900389, t[e[1900390] = "Proto_ErrMailFavoriteCannotDelete"] = 1900390, t[e[1900391] = "Proto_ErrMailFavoriteNeedRead"] = 1900391, t[e[1900392] = "Proto_ErrMailFavoriteNeedTake"] = 1900392, t[e[1900393] = "Proto_ErrMailFavoriteFull"] = 1900393, t[e[1900394] = "Proto_ErrPhantomItemUse"] = 1900394, t[e[1900395] = "Proto_ErrRoleTrailItemUse"] = 1900395, t[e[1900396] = "Proto_ErrInFlowItemUse"] = 1900396, t[e[1900397] = "Proto_ErrInVehicleItemUse"] = 1900397, t[e[1900398] = "Proto_ErrZitherNoMainRoleInFormation"] = 1900398, t[e[1900399] = "Proto_ErrTrialFollowShooterItemUse"] = 1900399, t[e[1900400] = "Proto_ErrMainRoleVoiceRoleId"] = 1900400, t[e[1900401] = "Proto_ErrTrackMoonNotInRecall"] = 1900401, t[e[1900402] = "Proto_MatchThreeRoleLock"] = 1900402, t[e[1900403] = "Proto_ErrMatchThreeScoreInvalid"] = 1900403, t[e[1900404] = "Proto_ErrMatchThreeHourGlassInvalid"] = 1900404, t[e[1900405] = "Proto_ErrMatchThreeBottleInvalid"] = 1900405, t[e[1900406] = "Proto_ErrMatchThreeRecordTypeMismatch"] = 1900406, t[e[1900407] = "Proto_CameraModeNotOpen"] = 1900407, t[e[1900408] = "Proto_ErrItemUseBanned"] = 1900408, t[e[1900409] = "Proto_ErrItemUseMainRoleDead"] = 1900409, t[e[1900410] = "Proto_ErrWaitingOtherJoinBanUse"] = 1900410, t[e[1900411] = "Proto_ErrPhantomSelfPortrait"] = 1900411, t[e[1900412] = "Proto_ErrRoleTrailSelfPortrait"] = 1900412, t[e[1900413] = "Proto_ErrPlayerStateSelfPortrait"] = 1900413, t[e[1900414] = "Proto_ErrMainRoleDeadSelfPortrait"] = 1900414, t[e[1900415] = "Proto_ErrInFlowSelfPortrait"] = 1900415, t[e[1900416] = "Proto_ErrInVehicleSelfPortrait"] = 1900416, t[e[1900417] = "Proto_ErrMainRoleActiveSelfPortrait"] = 1900417, t[e[1900418] = "Proto_ErrZitherItemUse"] = 1900418, t[e[1900419] = "Proto_InTeleportItemUse"] = 1900419, t[e[1900420] = "Proto_IsMatchingItemUse"] = 1900420, t[e[1900421] = "Proto_InTeleportSelfPortrait"] = 1900421, t[e[1900422] = "Proto_IsMatchingSelfPortrait"] = 1900422, t[e[1900460] = "Proto_ErrRecallItemUseFail"] = 1900460, t[e[1900461] = "Proto_ErrRecallItemUseTypeNotSupport"] = 1900461, t[e[1900462] = "Proto_ErrRecallItemTypeNotSupport"] = 1900462, t[e[1900463] = "Proto_ErrRecallItemCountInvalid"] = 1900463, t[e[1900464] = "Proto_ErrRecallItemCanNotUse"] = 1900464, t[e[2e6] = "Proto_ErrDoCommonRewardConfigError"] = 2e6, t[e[2000001] = "Proto_InstPlayNotSettle"] = 2000001, t[e[2000002] = "Proto_InstPlayNotFinishExecute"] = 2000002, t[e[2000003] = "Proto_ErrResetItemEntityNotContain"] = 2000003, t[e[2000004] = "Proto_InstPlayExchangeRewardNotExist"] = 2000004, t[e[2000005] = "Proto_MapConfigNull"] = 2000005, t[e[2000006] = "Proto_MapConfigError"] = 2000006, t[e[2000007] = "Proto_InstPlayComponentNotExist"] = 2000007, t[e[2000008] = "Proto_InstTeleportResetPlayerDead"] = 2000008, t[e[2000009] = "Proto_DrownEndTeleportInBigWorld"] = 2000009, t[e[2000010] = "Proto_ErrFightTrialRoleRoldIdsError"] = 2000010, t[e[2000011] = "Proto_ErrFightTrialRoleFromationError"] = 2000011, t[e[2000012] = "Proto_ErrInstSaveFail"] = 2000012, t[e[2000013] = "Proto_ErrActiveFoundationControlPlayerError"] = 2000013, t[e[2000014] = "Proto_ErrActiveFoundationOccupation"] = 2000014, t[e[2000015] = "Proto_ErrSingleInstanceCanNotOnline"] = 2000015, t[e[2000016] = "Proto_ErrInstanceRechallengeLimit"] = 2000016, t[e[2000017] = "Proto_ErrTargetSame"] = 2000017, t[e[2000018] = "Proto_ErrAttachTargetType"] = 2000018, t[e[2000019] = "Proto_ErrAttachInfoNull"] = 2000019, t[e[2000020] = "Proto_ErrLevelPlayChallengeFail"] = 2000020, t[e[2000021] = "Proto_ErrGMTip"] = 2000021, t[e[2000022] = "Proto_ErrPosSenderEntityNoExist"] = 2000022, t[e[2000023] = "Proto_ErrPosSenderComponentNoExist"] = 2000023, t[e[2000024] = "Proto_ErrPosSenderParamError"] = 2000024, t[e[2000025] = "Proto_ErrPosSenderRemoveSenderNotSame"] = 2000025, t[e[2000026] = "Proto_ErrConnectorEntityNoExist"] = 2000026, t[e[2000027] = "Proto_ErrConnectorCompNoExist"] = 2000027, t[e[2000028] = "Proto_ErrConnectorPreIdError"] = 2000028, t[e[2000029] = "Proto_ErrConnectorCompleteState"] = 2000029, t[e[2000030] = "Proto_ErrConnectorActiveStateError"] = 2000030, t[e[2000031] = "Proto_ErrConnectorMatchErro"] = 2000031, t[e[2000032] = "Proto_ErrActiveControlOccupation"] = 2000032, t[e[2000033] = "Proto_ErrPortalCreatorActive"] = 2000033, t[e[2000034] = "Proto_ErrComponentNull"] = 2000034, t[e[2000035] = "Proto_ErrPortalCreatorConfigError"] = 2000035, t[e[2000036] = "Proto_ErrPortalCreatorCreateFail"] = 2000036, t[e[2000037] = "Proto_ErrTrialRoleEnterInst"] = 2000037, t[e[2000038] = "Proto_ErrNpcInVehicle"] = 2000038, t[e[2000039] = "Proto_ErrSceneItemBBNotChange"] = 2000039, t[e[2000040] = "Proto_ErrInitMatchNotSuccess"] = 2000040, t[e[2000041] = "Proto_ErrFightFormationSameRoleError"] = 2000041, t[e[2000042] = "Proto_ErrFightMainRoleConflict"] = 2000042, t[e[2000043] = "Proto_ErrVehicleItemConfigError"] = 2000043, t[e[2000044] = "Proto_ErrVehicleCreateError"] = 2000044, t[e[2000045] = "Proto_ErrVehicleEntityTypeError"] = 2000045, t[e[2000046] = "Proto_ErrInstanceActivityExpire"] = 2000046, t[e[2000047] = "Proto_ErrSlashAndTowerLevelUnlock"] = 2000047, t[e[2000048] = "Proto_ErrInstLevelUnlock"] = 2000048, t[e[2000049] = "Proto_ErrEnterInstConfigError"] = 2000049, t[e[2000050] = "Proto_ErrMoveWithSplineConfigError"] = 2000050, t[e[2000051] = "Proto_ErrMoveWithSplineIdError"] = 2000051, t[e[2000052] = "Proto_ErrMoveWithSplineStop"] = 2000052, t[e[2000053] = "Proto_ErrMoveWithSplineEntityConfigError"] = 2000053, t[e[2000054] = "Proto_ErrMoveWithSplineControlPlayerError"] = 2000054, t[e[2000055] = "Proto_ErrLeaveSceneStarted"] = 2000055, t[e[2000056] = "Proto_ErrInstTeleportInstLimit"] = 2000056, t[e[2000057] = "Proto_ErrGetOnVehicleNotInAoiSight"] = 2000057, t[e[2000058] = "Proto_ErrHoldHandCharacterNotCurrent"] = 2000058, t[e[2000059] = "Proto_ErrEnterInstPreInstNotComplete"] = 2000059, t[e[2000060] = "Proto_ErrSetSystemVarError"] = 2000060, t[e[2000061] = "Proto_ErrSetVarPermission"] = 2000061, t[e[2000062] = "Proto_ErrSetVarCtxError"] = 2000062, t[e[2000063] = "Proto_ErrSetVarGameCtxSceneError"] = 2000063, t[e[2000064] = "Proto_ErrSetVarNotPublic"] = 2000064, t[e[2000065] = "Proto_ErrSetVarComponent"] = 2000065, t[e[2000066] = "Proto_ErrSetVarTargetNull"] = 2000066, t[e[2000067] = "Proto_ErrVehicleNotMotor"] = 2000067, t[e[2000068] = "Proto_ErrVehicleFormationError"] = 2000068, t[e[2000069] = "Proto_ErrShareRideConflict"] = 2000069, t[e[2000070] = "Proto_ErrShareRideNotExist"] = 2000070, t[e[2000071] = "Proto_ErrNotInShareRide"] = 2000071, t[e[2000072] = "Proto_ErrNotInVehicle"] = 2000072, t[e[2000073] = "Proto_ErrSceneRoadGraphNotExist"] = 2000073, t[e[2000074] = "Proto_ErrVehicleFlowRewardMax"] = 2000074, t[e[2000075] = "Proto_ErrGetOnVehicleFailInFlow"] = 2000075, t[e[2000076] = "Proto_ErrGetOnPlayerVechielGravityDifferent"] = 2000076, t[e[21e5] = "Proto_ErrChangeFightState"] = 21e5, t[e[2100001] = "Proto_ErrAddFragileFail"] = 2100001, t[e[2100002] = "Proto_ErrStoreEnergyClose"] = 2100002, t[e[2100003] = "Proto_ErrAttrOverMax"] = 2100003, t[e[2100004] = "Proto_ErrBattleVersion"] = 2100004, t[e[22e5] = "Proto_ErrGmkillEntityNotValid"] = 22e5, t[e[2200001] = "Proto_ErrSplineConfigNotExist"] = 2200001, t[e[2200002] = "Proto_BossRushActivityNotOpen"] = 2200002, t[e[2200003] = "Proto_BossRushActivityScoreRewardNotExist"] = 2200003, t[e[2200004] = "Proto_BossRushActivityLevelRewardNotExist"] = 2200004, t[e[2200005] = "Proto_BossRushActivityScoreNotEnough"] = 2200005, t[e[2200006] = "Proto_BossRushActivityLevelNotPass"] = 2200006, t[e[2200007] = "Proto_BossRushActivityRewardClaimed"] = 2200007, t[e[2200008] = "Proto_BossRushActivityBuffSelectionNotValid"] = 2200008, t[e[2200009] = "Proto_BossRushActivityConfigNotExist"] = 2200009, t[e[2200010] = "Proto_BossRushActivityCharacterSelectionNotValid"] = 2200010, t[e[2200011] = "Proto_BossRushActivityComponentNotExist"] = 2200011, t[e[2200012] = "Proto_BossRushActivityCharacterSelectionEmpty"] = 2200012, t[e[2200013] = "Proto_BossRushActivityBuffSelectionEmpty"] = 2200013, t[e[2200014] = "Proto_BossRushActivityLevelNotOpen"] = 2200014, t[e[2200015] = "Proto_InRangeEntityDuplicate"] = 2200015, t[e[2200016] = "Proto_InRangeEntityNotExist"] = 2200016, t[e[2200017] = "Proto_NpcPerformComponentNotExist"] = 2200017, t[e[2200018] = "Proto_NpcPerformStateNotInit"] = 2200018, t[e[2200019] = "Proto_NpcPerformActionTargetEntityNotExist"] = 2200019, t[e[2200020] = "Proto_ActionQueueTypeNotExist"] = 2200020, t[e[2200021] = "Proto_ActionQueueCtxTypeNotExist"] = 2200021, t[e[2200022] = "Proto_ExecuteQueueOwnerHasAction"] = 2200022, t[e[2200023] = "Proto_ActionQueueExceedMaxCount"] = 2200023, t[e[2200024] = "Proto_ActionQueueStartActionGroupFail"] = 2200024, t[e[2200025] = "Proto_ActionQueueComponentNotExist"] = 2200025, t[e[2200026] = "Proto_ActionQueueNotInit"] = 2200026, t[e[2200027] = "Proto_ChangeBatchEntitiesStateError"] = 2200027, t[e[2200028] = "Proto_EnableNearbyTrackingTargetEntityNotExist"] = 2200028, t[e[2200029] = "Proto_EnableNearbyTrackingSelfNotEntity"] = 2200029, t[e[2200030] = "Proto_EnableNearbyTrackingSelfComponentNotExist"] = 2200030, t[e[2200031] = "Proto_SetTeleControlEntityNotExist"] = 2200031, t[e[2200032] = "Proto_SetTeleControlTypeNotExist"] = 2200032, t[e[2200033] = "Proto_SetTeleControlComponentNotExist"] = 2200033, t[e[2200034] = "Proto_SetTeleControlCoordEntityNotExist"] = 2200034, t[e[2200035] = "Proto_SceneItemAttributeIdNotInType"] = 2200035, t[e[2200036] = "Proto_SceneItemAttributeIdNotExist"] = 2200036, t[e[2200037] = "Proto_ModifySceneItemAttributeEntityNotExist"] = 2200037, t[e[2200038] = "Proto_AddSceneItemAttributeTagDuplicate"] = 2200038, t[e[2200039] = "Proto_RemoveSceneItemAttributeTagNotExist"] = 2200039, t[e[2200040] = "Proto_AttributeEntityLock"] = 2200040, t[e[2200041] = "Proto_AttributeEntitySilent"] = 2200041, t[e[2200042] = "Proto_ModifySceneItemAttributeTagNotExist"] = 2200042, t[e[2200043] = "Proto_ErrEnterInstCtx"] = 2200043, t[e[2200044] = "Proto_ErrEnterInstBlackboardValueNotExist"] = 2200044, t[e[2200045] = "Proto_TriggerLocked"] = 2200045, t[e[2200046] = "Proto_TriggerIgnore"] = 2200046, t[e[2200047] = "Proto_TriggerEntityNull"] = 2200047, t[e[2200048] = "Proto_TriggerEntityNotMatch"] = 2200048, t[e[2200049] = "Proto_TriggerMatchCountNotMet"] = 2200049, t[e[2200050] = "Proto_TriggerActionEmpty"] = 2200050, t[e[2200051] = "Proto_ExceedMaxTriggerCount"] = 2200051, t[e[2200052] = "Proto_TriggerAlreadyLeaveWhenEnterCondFail"] = 2200052, t[e[2200053] = "Proto_TriggerLeaveConfigEmpty"] = 2200053, t[e[2200054] = "Proto_TriggerConditionNotMet"] = 2200054, t[e[2200055] = "Proto_TriggerRangeRationalityFail"] = 2200055, t[e[2200056] = "Proto_TrampleEntityNotMatch"] = 2200056, t[e[2200057] = "Proto_TrampleConditionNotMet"] = 2200057, t[e[2200058] = "Proto_TrampleMatchCountNotMet"] = 2200058, t[e[2200059] = "Proto_HasDestroySelfActionInQueue"] = 2200059, t[e[2200060] = "Proto_EntityWillDestroy"] = 2200060, t[e[2200061] = "Proto_AddInRangePlayerDuplicate"] = 2200061, t[e[2200062] = "Proto_AddInRangeEntityDuplicate"] = 2200062, t[e[2200063] = "Proto_RemoveInRangePlayerNotExist"] = 2200063, t[e[2200064] = "Proto_RemoveInRangeEntityNotExist"] = 2200064, t[e[2200072] = "Proto_GravityDirectionNoChange"] = 2200072, t[e[2200065] = "Proto_HookExitWayNotExist"] = 2200065, t[e[2200066] = "Proto_HookLockPointLocked"] = 2200066, t[e[2200067] = "Proto_HookLockAddPlayerDuplicate"] = 2200067, t[e[2200068] = "Proto_HookLockRemovePlayerNotExist"] = 2200068, t[e[2200069] = "Proto_KiteHookLockPointOnlyOnePlayer"] = 2200069, t[e[2200073] = "Proto_EffectAreaAddBuffFail"] = 2200073, t[e[2200074] = "Proto_ErrGravityInteractNoPermission"] = 2200074, t[e[2200075] = "Proto_PlayerNotInAnyGravityRegion"] = 2200075, t[e[2200070] = "Proto_ErrSceneEntityAlreadyExist"] = 2200070, t[e[2200076] = "Proto_PlayerLeaveGravityRegionInAbnormalGravity"] = 2200076, t[e[2200071] = "Proto_HookLockPointConditionNotMet"] = 2200071, t[e[2200077] = "Proto_PlayerInAbnormalGravity"] = 2200077, t[e[2200078] = "Proto_GravityFlipIndexNoChange"] = 2200078, t[e[2200079] = "Proto_GravityFlipIndexNotExist"] = 2200079, t[e[2200080] = "Proto_GravityFlipTypeNoChange"] = 2200080, t[e[2200081] = "Proto_GravityFlipTypeNotExist"] = 2200081, t[e[2200082] = "Proto_GravityFlipNotUpdateToTargetDirection"] = 2200082, t[e[2200083] = "Proto_ReliablePosNotInGravityRegion"] = 2200083, t[e[2200084] = "Proto_TargetPosNotInGravityRegion"] = 2200084, t[e[2200085] = "Proto_PlayerCurGravityDirectionNotInOptions"] = 2200085, t[e[2200086] = "Proto_WaterfallClimbingParticipatorCountErr"] = 2200086, t[e[2200087] = "Proto_WaterfallClimbingParticipatorNoVehicle"] = 2200087, t[e[2200088] = "Proto_WaterfallClimbingVehicleNoPassenger"] = 2200088, t[e[2200089] = "Proto_WaterfallClimbingPlayerNotInPassenger"] = 2200089, t[e[2200090] = "Proto_ErrVehicleEntityNotExist"] = 2200090, t[e[2200091] = "Proto_GravityFlipLocked"] = 2200091, t[e[2200092] = "Proto_ClientActionSkipped"] = 2200092, t[e[2200093] = "Proto_AbnormalGravityCannotAddTemporary"] = 2200093, t[e[2200094] = "Proto_ErrReliablePosEntityNotExist"] = 2200094, t[e[2200095] = "Proto_UpdateReliablePosGravityDirNotMatch"] = 2200095, t[e[2200096] = "Proto_UpdateReliablePosNotWalkable"] = 2200096, t[e[2200097] = "Proto_UpdateReliablePosSelfNotEntity"] = 2200097, t[e[2200098] = "Proto_GravityDirectionHasNaN"] = 2200098, t[e[2200099] = "Proto_ErrHostInAbnormalGravity"] = 2200099, t[e[2200100] = "Proto_MultiModeCannotTeleport"] = 2200100, t[e[2200101] = "Proto_NotTrapDefenseInst"] = 2200101, t[e[2200102] = "Proto_GridCellCreateFuncNotFound"] = 2200102, t[e[2200103] = "Proto_GridSystemNotExist"] = 2200103, t[e[2200104] = "Proto_ErrGridCellType"] = 2200104, t[e[2200105] = "Proto_GridCellDirectionNotSpecified"] = 2200105, t[e[2200106] = "Proto_NotGridObjectEntity"] = 2200106, t[e[2200107] = "Proto_GridNotExist"] = 2200107, t[e[2200108] = "Proto_GridCellNotExist"] = 2200108, t[e[2200109] = "Proto_GridCellAlreadyOccupied"] = 2200109, t[e[2200110] = "Proto_GridCellDisabled"] = 2200110, t[e[2200111] = "Proto_GridCellPositionNotValid"] = 2200111, t[e[2200112] = "Proto_SimpleCombatEntityNotMonster"] = 2200112, t[e[2200113] = "Proto_GridObjectEntityNotFound"] = 2200113, t[e[2200114] = "Proto_NotLowMemoryPlatform"] = 2200114, t[e[2200115] = "Proto_ErrLowMemorySwitchingScene"] = 2200115, t[e[2200116] = "Proto_SimpleCombatEntityBuffNotExist"] = 2200116, t[e[2200117] = "Proto_SimpleCombatEntityBuffDuplicate"] = 2200117, t[e[2200118] = "Proto_TrapDefenseRandomBdFail"] = 2200118, t[e[2200119] = "Proto_TrapDefenseBdConfigNotExist"] = 2200119, t[e[2200120] = "Proto_TrapDefenseBdGroupConfigOfBdNotExist"] = 2200120, t[e[2200121] = "Proto_TrapDefenseRandomQualityFail"] = 2200121, t[e[2200122] = "Proto_TrapDefenseRandomBdGroupFail"] = 2200122, t[e[2200123] = "Proto_TrapDefenseBdGroupPoolEmpty"] = 2200123, t[e[2200124] = "Proto_TrapDefenseNoAvailableBd"] = 2200124, t[e[2200125] = "Proto_TrapDefenseNoAvailableQuality"] = 2200125, t[e[2200126] = "Proto_TrapDefenseDrawActionConfigNotExist"] = 2200126, t[e[2200127] = "Proto_TrapDefenseInstConfigNotExist"] = 2200127, t[e[2200128] = "Proto_TrapDefenseWaveConfigNotExist"] = 2200128, t[e[2200129] = "Proto_TrapDefenseSpawnMonsterWaveConfigNotExist"] = 2200129, t[e[2200130] = "Proto_TrapDefenseMonsterConfigNotExist"] = 2200130, t[e[2200131] = "Proto_TrapDefenseMonsterDataDuplicate"] = 2200131, t[e[2200132] = "Proto_TrapDefenseTrapConfigNotExist"] = 2200132, t[e[2200133] = "Proto_TrapDefenseTrapEntityNotFound"] = 2200133, t[e[2200134] = "Proto_TrapDefenseNotPreviewStep"] = 2200134, t[e[2200135] = "Proto_TrapDefenseBdGroupConfigNotExist"] = 2200135, t[e[2200136] = "Proto_TrapDefenseBdPoolEmpty"] = 2200136, t[e[2200137] = "Proto_TrapDefenseQualityPoolEmpty"] = 2200137, t[e[2200138] = "Proto_ErrTrapDefenseRequestParam"] = 2200138, t[e[2200139] = "Proto_ErrTrapDefenseRequestParamDuplicate"] = 2200139, t[e[2200140] = "Proto_ErrTrapDefenseRewardConfig"] = 2200140, t[e[2200141] = "Proto_ErrTrapDefenseRewardTime"] = 2200141, t[e[2200142] = "Proto_ErrTrapDefenseRewardReceived"] = 2200142, t[e[2200143] = "Proto_ErrTrapDefenseRewardNotComplete"] = 2200143, t[e[2200144] = "Proto_ErrTrapDefenseSceneErr"] = 2200144, t[e[2200145] = "Proto_ErrTrapDefenseContextEmpty"] = 2200145, t[e[2200146] = "Proto_ErrTrapDefenseChallengeConfig"] = 2200146, t[e[2200147] = "Proto_ErrTrapDefenseChallengeNotOpen"] = 2200147, t[e[2200148] = "Proto_ErrTrapDefenseBuildingLock"] = 2200148, t[e[2200149] = "Proto_ErrTrapDefenseAuxiliaryLock"] = 2200149, t[e[2200150] = "Proto_ErrTrapDefenseSlotCount"] = 2200150, t[e[2200151] = "Proto_ErrTrapDefenseSlotBuildingDuplicate"] = 2200151, t[e[2200152] = "Proto_ErrTrapDefenseSlotDuplicate"] = 2200152, t[e[2200153] = "Proto_ErrTrapDefenseBuildingConfig"] = 2200153, t[e[2200154] = "Proto_ErrTrapDefenseAuxiliaryConfig"] = 2200154, t[e[2200155] = "Proto_ErrTrapDefenseSlotAuxiliaryDuplicate"] = 2200155, t[e[2200156] = "Proto_ErrTrapDefenseForceBuilding"] = 2200156, t[e[2200157] = "Proto_ErrTrapDefenseForceAuxiliary"] = 2200157, t[e[2200158] = "Proto_ErrTrapDefenseBuildingLevelConfig"] = 2200158, t[e[2200159] = "Proto_ErrTrapDefenseBuildingMaxLevel"] = 2200159, t[e[2200160] = "Proto_ErrTrapDefenseActivityConfig"] = 2200160, t[e[2200161] = "Proto_ErrTrapDefenseAuxiliaryLevelConfig"] = 2200161, t[e[2200162] = "Proto_ErrTrapDefenseAuxiliaryMaxLevel"] = 2200162, t[e[2200163] = "Proto_ErrTrapDefenseAuxiliaryBranch"] = 2200163, t[e[2200164] = "Proto_ErrTrapDefenseBuildingBranch"] = 2200164, t[e[2200165] = "Proto_ErrTrapDefenseAuxiliaryReset"] = 2200165, t[e[2200166] = "Proto_ErrTrapDefenseBuildingReset"] = 2200166, t[e[2200167] = "Proto_ErrTrapDefenseTechConfig"] = 2200167, t[e[2200168] = "Proto_ErrTrapDefenseTechUnlock"] = 2200168, t[e[2200169] = "Proto_ErrTrapDefenseTechPreNodeConfig"] = 2200169, t[e[2200170] = "Proto_ErrTrapDefenseTechPreNodeLock"] = 2200170, t[e[2200171] = "Proto_ErrTrapDefenseTechCostNotEnough"] = 2200171, t[e[2200172] = "Proto_TrapDefenseItemConfigNotExist"] = 2200172, t[e[2200173] = "Proto_TrapDefenseItemExceedCarryLimit"] = 2200173, t[e[2200174] = "Proto_TrapDefenseItemNotEnough"] = 2200174, t[e[2200175] = "Proto_TrapDefenseBuyShopBdGroupNotExist"] = 2200175, t[e[2200176] = "Proto_TrapDefenseBuyShopItemNotExist"] = 2200176, t[e[2200177] = "Proto_TrapDefenseGoldNotEnough"] = 2200177, t[e[2200178] = "Proto_TrapDefensePayGoldFail"] = 2200178, t[e[2200179] = "Proto_TrapDefenseBuyShopItemNotEnough"] = 2200179, t[e[2200180] = "Proto_TrapDefenseShopDataNotExist"] = 2200180, t[e[2200181] = "Proto_TrapDefenseShopConfigNotExist"] = 2200181, t[e[2200182] = "Proto_TrapDefenseShopRefreshCountNotEnough"] = 2200182, t[e[2200183] = "Proto_TrapDefenseGoldenCoinConfigNotExist"] = 2200183, t[e[2200184] = "Proto_TrapDefenseNotGoldenCoinEntity"] = 2200184, t[e[2200185] = "Proto_TrapDefenseNotMonsterEntity"] = 2200185, t[e[2200186] = "Proto_TrapDefenseNotBuildingEntity"] = 2200186, t[e[2200187] = "Proto_TrapDefenseVarCannotUnderZero"] = 2200187, t[e[2200188] = "Proto_TrapDefenseVarTypeNotExist"] = 2200188, t[e[2200189] = "Proto_TrapDefenseBuyShopBdGroupSold"] = 2200189, t[e[2200190] = "Proto_TrapDefenseTrapAmountExceedLimit"] = 2200190, t[e[2200191] = "Proto_TrapDefenseNotRewardStep"] = 2200191, t[e[2200192] = "Proto_TrapDefenseBdDrawDataNotExist"] = 2200192, t[e[2200193] = "Proto_TrapDefenseBdDrawRefreshCountNotEnough"] = 2200193, t[e[2200194] = "Proto_TrapDefenseSpecialCellConfigNotExist"] = 2200194, t[e[2200195] = "Proto_TrapDefenseSpecialCellCertainLevelConfigNotExist"] = 2200195, t[e[2200196] = "Proto_ErrActionTargetEntityNotExist"] = 2200196, t[e[2200197] = "Proto_TrapDefenseCleanerNotEnough"] = 2200197, t[e[2200198] = "Proto_TrapDefenseItemConfigError"] = 2200198, t[e[2200199] = "Proto_TrapDefenseSpecialCellTypeNotSame"] = 2200199, t[e[2200200] = "Proto_TrapDefenseCellNotSpecialCell"] = 2200200, t[e[2200201] = "Proto_TrapDefenseExceedMaxTrapCount"] = 2200201, t[e[2200202] = "Proto_GridSystemCannotGetWorldGridPos"] = 2200202, t[e[2200203] = "Proto_TrapDefenseTrapCannotSelfDestruct"] = 2200203, t[e[2200204] = "Proto_TrapDefenseBdDrawResultEmpty"] = 2200204, t[e[2200205] = "Proto_TrapDefenseBdGroupMaxLevel"] = 2200205, t[e[2200206] = "Proto_TrapDefenseCannotDeductHealth"] = 2200206, t[e[2200207] = "Proto_SimpleCombatBuffConfigNotExist"] = 2200207, t[e[2200208] = "Proto_SimpleCombatSubTypeNotExist"] = 2200208, t[e[2200209] = "Proto_TrapDefenseBdGroupDisabled"] = 2200209, t[e[2200210] = "Proto_TrapDefenseMonsterDisabled"] = 2200210, t[e[2200211] = "Proto_TrapDefenseGainExceedLimit"] = 2200211, t[e[2200212] = "Proto_OnlyOneRollBlockCanBeActivated"] = 2200212, t[e[2200213] = "Proto_RollBlockGroupConfigNotExist"] = 2200213, t[e[2200214] = "Proto_RollBlockDifficultyConfigNotExist"] = 2200214, t[e[2200215] = "Proto_RollBlockNextDifficultyConfigNotExist"] = 2200215, t[e[2200216] = "Proto_RollBlockGamePlayIdNotExist"] = 2200216, t[e[2200217] = "Proto_RollBlockGamePlayNotExist"] = 2200217, t[e[2200218] = "Proto_RollBlockMovementEntityNotExist"] = 2200218, t[e[2200219] = "Proto_RollBlockMovementEntityNotBlock"] = 2200219, t[e[2200220] = "Proto_RollBlockMainControlPlayerNotExist"] = 2200220, t[e[2200221] = "Proto_RollBlockEntityNotMoving"] = 2200221, t[e[2200222] = "Proto_RollBlockNoGridAfterRoll"] = 2200222, t[e[2200223] = "Proto_RollBlockTemplateConfigNotExist"] = 2200223, t[e[2200224] = "Proto_RollBlockNotMainControlPlayer"] = 2200224, t[e[2200225] = "Proto_RollBlockEntityNotExist"] = 2200225, t[e[2200226] = "Proto_RollBlockBlockWillChangeState"] = 2200226, t[e[2200227] = "Proto_RollBlockBlockStateNoChange"] = 2200227, t[e[2200228] = "Proto_RollBlockMainControlBlockNotExist"] = 2200228, t[e[2200229] = "Proto_RollBlockDifficultyDataNotExist"] = 2200229, t[e[2200230] = "Proto_RollBlockPositionNoFloor"] = 2200230, t[e[2200231] = "Proto_RollBlockPositionItemCannotPass"] = 2200231, t[e[2200232] = "Proto_RollBlockPositionBlockCannotPass"] = 2200232, t[e[2200233] = "Proto_RollBlockInputCannotMove"] = 2200233, t[e[2200234] = "Proto_RollBlockPositionFloorCannotPass"] = 2200234, t[e[2200235] = "Proto_RollBlockHintAlreadyActive"] = 2200235, t[e[2200236] = "Proto_RollBlockHintBlockNotExist"] = 2200236, t[e[2200237] = "Proto_RollBlockHintEmpty"] = 2200237, t[e[2200238] = "Proto_RollBlockAlreadyRewarded"] = 2200238, t[e[2200239] = "Proto_RollBlockDifficultyNotPassed"] = 2200239, t[e[2200240] = "Proto_RollBlockHintStepNotExecuting"] = 2200240, t[e[2200241] = "Proto_RollBlockCurDifficultyConfigNotExist"] = 2200241, t[e[2200242] = "Proto_RollBlockHintStepExecuting"] = 2200242, t[e[2200243] = "Proto_RollBlockChildQuestGamePlayActived"] = 2200243, t[e[2200244] = "Proto_RollBlockOnlyOneControllableBlock"] = 2200244, t[e[2200245] = "Proto_RollBlockGamePlayStateNoChange"] = 2200245, t[e[2200246] = "Proto_RollBlockGamePlayCannotReady"] = 2200246, t[e[2200247] = "Proto_RollBlockGamePlayNotReady"] = 2200247, t[e[2200248] = "Proto_RollBlockSendResetTooFrequently"] = 2200248, t[e[2200249] = "Proto_EasterEggIdNotExist"] = 2200249, t[e[2200250] = "Proto_TargetSceneNotBigWorldInst"] = 2200250, t[e[2200251] = "Proto_EnterBigWorldInstCtxNotImplemented"] = 2200251, t[e[2200252] = "Proto_EasterEggOwnerTypeNotImplemented"] = 2200252, t[e[2200253] = "Proto_RollBlockCannotReset"] = 2200253, t[e[2200254] = "Proto_CurSceneNotBigWorld"] = 2200254, t[e[2200255] = "Proto_KurotatoCharacterConfigNotExist"] = 2200255, t[e[2200256] = "Proto_KurotatoLevelInfoNotExist"] = 2200256, t[e[2200257] = "Proto_KurotatoUpgradeRewardStepNotActive"] = 2200257, t[e[2200258] = "Proto_KurotatoUpgradeRewardItemNotFound"] = 2200258, t[e[2200259] = "Proto_KurotatoUpgradeRewardDataNotExist"] = 2200259, t[e[2200260] = "Proto_KurotatoActivityConfigNotExist"] = 2200260, t[e[2200261] = "Proto_KurotatoWeaponConfigNotExist"] = 2200261, t[e[2200262] = "Proto_KurotatoWeaponNotExist"] = 2200262, t[e[2200263] = "Proto_KurotatoItemConfigNotExist"] = 2200263, t[e[2200264] = "Proto_KurotatoItemNotExist"] = 2200264, t[e[2200265] = "Proto_KurotatoChestRewardStepNotActive"] = 2200265, t[e[2200266] = "Proto_KurotatoChestRewardItemNotExist"] = 2200266, t[e[2200267] = "Proto_KurotatoEffectConfigNotExist"] = 2200267, t[e[2200268] = "Proto_KurotatoEffectNotExist"] = 2200268, t[e[2200269] = "Proto_KurotatoDrawConfigNotExist"] = 2200269, t[e[2200270] = "Proto_KurotatoPropertyConfigNotExist"] = 2200270, t[e[2200271] = "Proto_KurotatoPropertyNotInSimpleCombatDefine"] = 2200271, t[e[2200272] = "Proto_KurotatoShopStepNotActive"] = 2200272, t[e[2200273] = "Proto_KurotatoShopProductNotFound"] = 2200273, t[e[2200274] = "Proto_KurotatoShopGoldNotEnough"] = 2200274, t[e[2200275] = "Proto_KurotatoVarNameNotExist"] = 2200275, t[e[2200276] = "Proto_KurotatoVarNotExist"] = 2200276, t[e[2200277] = "Proto_KurotatoRoleLevelConfigNotExist"] = 2200277, t[e[2200278] = "Proto_KurotatoCharacterEntityNotExist"] = 2200278, t[e[2200279] = "Proto_KurotatoGoldNotEnough"] = 2200279, t[e[2200280] = "Proto_KurotatoMonsterConfigNotExist"] = 2200280, t[e[2200281] = "Proto_KurotatoMultiModeNotSupported"] = 2200281, t[e[2200282] = "Proto_KurotatoLevelConfigNotExist"] = 2200282, t[e[2200283] = "Proto_KurotatoDropInfoNotExist"] = 2200283, t[e[2200284] = "Proto_KurotatoDropConfigNotExist"] = 2200284, t[e[2200285] = "Proto_KurotatoWaveConfigNotExist"] = 2200285, t[e[2200286] = "Proto_KurotatoWeaponCountReachLimit"] = 2200286, t[e[2200287] = "Proto_KurotatoWeaponRefineNotEnoughSameQuality"] = 2200287, t[e[2200288] = "Proto_KurotatoItemStackFull"] = 2200288, t[e[2200289] = "Proto_KurotatoCharacterUpgradeConfigNotExist"] = 2200289, t[e[2200290] = "Proto_KurotatoUpgradeRewardDrawIdNotExist"] = 2200290, t[e[2200291] = "Proto_KurotatoDrawResultEmpty"] = 2200291, t[e[2200292] = "Proto_KurotatoLuckPropertyNotExist"] = 2200292, t[e[2200293] = "Proto_KurotatoGoldGainPropertyNotExist"] = 2200293, t[e[2200294] = "Proto_KurotatoCharacterAlreadyExist"] = 2200294, t[e[2200295] = "Proto_KurotatoCombatStepNotActive"] = 2200295, t[e[2200296] = "Proto_KurotatoNotInSpecialWave"] = 2200296, t[e[2200297] = "Proto_KurotatoWeaponCountReachMin"] = 2200297, t[e[2200298] = "Proto_KurotatoNotSupportedProductType"] = 2200298, t[e[2200299] = "Proto_KurotatoStructureConfigNotExist"] = 2200299, t[e[2200300] = "Proto_KurotatoStructureCannotCreate"] = 2200300, t[e[23e5] = "Proto_NotQaAccountWithHIddenServer"] = 23e5, t[e[2300001] = "Proto_DisabledFuncInHIddenServer"] = 2300001, t[e[24e5] = "Proto_ErrActionExecutorFinishConditionNotSport"] = 24e5, t[e[2400001] = "Proto_ErrAlreadyInSwitchNode"] = 2400001, t[e[25e5] = "Proto_ErrCornActivityId"] = 25e5, t[e[2500001] = "Proto_ErrCornActivityNoOpen"] = 2500001, t[e[2500002] = "Proto_ErrCornNoActivityData"] = 2500002, t[e[2500003] = "Proto_NoPlayIdCorniceReward"] = 2500003, t[e[2500004] = "Proto_ActivityNoOpenCorniceReward"] = 2500004, t[e[2500005] = "Proto_ScoreLimitCorniceReward"] = 2500005, t[e[2500006] = "Proto_RewardedCorniceReward"] = 2500006, t[e[2500007] = "Proto_NoUnlockCorniceReward"] = 2500007, t[e[2500008] = "Proto_NoScoreCorniceReward"] = 2500008, t[e[2500009] = "Proto_TrackMoonPhaseNoConfig"] = 2500009, t[e[2500010] = "Proto_TrackMoonPhaseActivityNoOpen"] = 2500010, t[e[2500011] = "Proto_TrackMoonPhaseNoPolulary"] = 2500011, t[e[2500012] = "Proto_TrackMoonPhaseNoData"] = 2500012, t[e[2500013] = "Proto_TrackMoonPhaseRewarded"] = 2500013, t[e[2500014] = "Proto_TrackMoonPhaseDataNoConfig"] = 2500014, t[e[2500015] = "Proto_TrackMoonPhaseDataNoOpen"] = 2500015, t[e[2500016] = "Proto_TrackMoonPhaseDataNoData"] = 2500016, t[e[2500017] = "Proto_BCTRewardNoTConfig"] = 2500017, t[e[2500018] = "Proto_BCTRewardNoOpenActivity"] = 2500018, t[e[2500019] = "Proto_BCTRewardNoData"] = 2500019, t[e[2500020] = "Proto_BCTRewardNoUnlock"] = 2500020, t[e[2500021] = "Proto_BCTRewardNoComplete"] = 2500021, t[e[2500022] = "Proto_BCARewardNoRConfig"] = 2500022, t[e[2500023] = "Proto_BCARewardNoOpenActivity"] = 2500023, t[e[2500024] = "Proto_BCARewardNoData"] = 2500024, t[e[2500025] = "Proto_BCARewardNoActive"] = 2500025, t[e[2500026] = "Proto_BCARewarded"] = 2500026, t[e[2500027] = "Proto_BCARewardNoActiveReward"] = 2500027, t[e[2500028] = "Proto_CornTranNoPlayConfig"] = 2500028, t[e[2500029] = "Proto_CornTranNoOpenPlay"] = 2500029, t[e[2500030] = "Proto_CornTranNoOpenActivity"] = 2500030, t[e[2500031] = "Proto_CornTranNoEntityConfig"] = 2500031, t[e[2500032] = "Proto_BCARewardRepeatRewardId"] = 2500032, t[e[2500033] = "Proto_BCARewardDifferActivityId"] = 2500033, t[e[2500034] = "Proto_BCTRewardNoActivity"] = 2500034, t[e[2500035] = "Proto_BCTRewardIllegalRewardNum"] = 2500035, t[e[2500036] = "Proto_BCTRewardNoUnlockStage"] = 2500036, t[e[2500037] = "Proto_PreheatSignNodeNoConfig"] = 2500037, t[e[2500038] = "Proto_PreheatSignNodeNoData"] = 2500038, t[e[2500039] = "Proto_PreheatSignActivityOnOpen"] = 2500039, t[e[2500040] = "Proto_PreheatSignNodeNoUnlock"] = 2500040, t[e[2500041] = "Proto_PreheatSignNodeNoRewardStatus"] = 2500041, t[e[2500042] = "Proto_PreheatSignNodeNoAnswer"] = 2500042, t[e[2500043] = "Proto_ScratchCardNoRoundConfig"] = 2500043, t[e[2500044] = "Proto_ScratchCardNoActivityConfig"] = 2500044, t[e[2500045] = "Proto_ScratchCardNoDbData"] = 2500045, t[e[2500046] = "Proto_ScratchCardIllegalIndex"] = 2500046, t[e[2500047] = "Proto_ScratchCardIndexRewarded"] = 2500047, t[e[2500048] = "Proto_ScratchCardNoTime"] = 2500048, t[e[2500049] = "Proto_ScratchCardNoRandomReward"] = 2500049, t[e[2500050] = "Proto_ScratchCardRoundNoUnlock"] = 2500050, t[e[2500051] = "Proto_BossRushPlayerNoSceneData"] = 2500051, t[e[2500052] = "Proto_BossRushPlayerCanNoChooseBuff"] = 2500052, t[e[2500053] = "Proto_BossRushPlayerIllegalIndex"] = 2500053, t[e[2500054] = "Proto_BossRushHadSameBuffId"] = 2500054, t[e[2500055] = "Proto_BossRushBuffCountLimit"] = 2500055, t[e[2500056] = "Proto_BossRushBuffIllegal"] = 2500056, t[e[2500057] = "Proto_BossRushBuffNoConfig"] = 2500057, t[e[2500058] = "Proto_ScratchCardActivityNoOpen"] = 2500058, t[e[2500059] = "Proto_MowToweNoLevelConfig"] = 2500059, t[e[2500060] = "Proto_MowTowerActivityNoOpen"] = 2500060, t[e[2500061] = "Proto_MowToweNoCacheData"] = 2500061, t[e[2500062] = "Proto_MowTowerNoPassFirstInst"] = 2500062, t[e[2500063] = "Proto_MowTowerLevelsIdError"] = 2500063, t[e[2500064] = "Proto_MowTowerRoleIdError"] = 2500064, t[e[2500065] = "Proto_MowTowerBuffIdError"] = 2500065, t[e[2500066] = "Proto_MowTowerNoComponent"] = 2500066, t[e[2500067] = "Proto_MowTowerHadSameRole"] = 2500067, t[e[2500068] = "Proto_MowTowerBuffCountError"] = 2500068, t[e[2500069] = "Proto_MowTowerNoFirstInst"] = 2500069, t[e[2500070] = "Proto_MowTowerNoActivityData"] = 2500070, t[e[2500071] = "Proto_MowTowerScoreLimit"] = 2500071, t[e[2500072] = "Proto_MowTowerScoreRewarded"] = 2500072, t[e[2500073] = "Proto_MowTowerScoreRewardConfig"] = 2500073, t[e[2500074] = "Proto_MowTowerNoInScene"] = 2500074, t[e[2500075] = "Proto_MowTowerNoRewardConfig"] = 2500075, t[e[2500076] = "Proto_MaterialReplaceNoTargetConfig"] = 2500076, t[e[2500077] = "Proto_MaterialReplaceNoConsumeConfig"] = 2500077, t[e[2500078] = "Proto_MaterialReplaceNoSameGroup"] = 2500078, t[e[2500079] = "Proto_MaterialReplaceErrConsumeNum"] = 2500079, t[e[2500080] = "Proto_ErrRoleSkinTrialNotInit"] = 2500080, t[e[2500081] = "Proto_ErrRoleSkinTrialNoFinish"] = 2500081, t[e[2500082] = "Proto_ErrRoleSkinTrialReward"] = 2500082, t[e[2500083] = "Proto_ErrRoleSkinTrialRewardDone"] = 2500083, t[e[2500084] = "Proto_ErrRoleSkinTrialTimeOut"] = 2500084, t[e[2500085] = "Proto_PhantomEquipGroupNoEquipPhantom"] = 2500085, t[e[2500086] = "Proto_PhantomEquipGroupCountLimit"] = 2500086, t[e[2500087] = "Proto_PhantomEquipGroupHadInTop"] = 2500087, t[e[2500088] = "Proto_PhantomEquipGroupNameEmpty"] = 2500088, t[e[2500089] = "Proto_PhantomEquipGroupNameCountLimiy"] = 2500089, t[e[2500090] = "Proto_PhantomRecommendFuncNoOpen"] = 2500090, t[e[2500091] = "Proto_BossRushTaskNoFinish"] = 2500091, t[e[2500092] = "Proto_PhantomGroupUseSame"] = 2500092, t[e[2500093] = "Proto_PhantomGroupFunNoOpen"] = 2500093, t[e[2500094] = "Proto_NoFishingActivityConfig"] = 2500094, t[e[2500095] = "Proto_NoInFishingActivityTime"] = 2500095, t[e[2500096] = "Proto_FishingActivityCanNoReward"] = 2500096, t[e[2500097] = "Proto_NoFishingActivityMileConfig"] = 2500097, t[e[2500098] = "Proto_FishingActivitySameMileId"] = 2500098, t[e[2500099] = "Proto_FishingActivityRewarded"] = 2500099, t[e[2500100] = "Proto_PlayerTitleFuncNoOpen"] = 2500100, t[e[2500101] = "Proto_PlayerTitleHadUndress"] = 2500101, t[e[2500102] = "Proto_PlayerTitleHadDress"] = 2500102, t[e[2500103] = "Proto_PlayerTitleNoUnlock"] = 2500103, t[e[2500104] = "Proto_BabelTowerActivityNoOpen"] = 2500104, t[e[2500105] = "Proto_BabelTowerLevelNoOpen"] = 2500105, t[e[2500106] = "Proto_BabelTowerDeEffectNoFind"] = 2500106, t[e[2500107] = "Proto_BabelTowerDeEffectCanNoChoose"] = 2500107, t[e[2500108] = "Proto_BabelTowerDeEffectMutex"] = 2500108, t[e[2500109] = "Proto_BabelTowerNoDailyTask"] = 2500109, t[e[2500110] = "Proto_BabelTowerTaskNoComplete"] = 2500110, t[e[2500111] = "Proto_BabelTowerTaskRewarded"] = 2500111, t[e[2500112] = "Proto_BabelTowerRoleLimit"] = 2500112, t[e[2500113] = "Proto_BabelTowerNoBuffConfig"] = 2500113, t[e[2500114] = "Proto_BabelTowerBuffCanNoChoose"] = 2500114, t[e[2500115] = "Proto_BabelTowerBuffNumIllegal"] = 2500115, t[e[2500116] = "Proto_BabelTowerBuffChooseCountLimit"] = 2500116, t[e[2500117] = "Proto_NoBabelTowerInsComponent"] = 2500117, t[e[2500118] = "Proto_BabelTowerNoSelectBuff"] = 2500118, t[e[2500119] = "Proto_PhantomPolishFuncNoOpen"] = 2500119, t[e[2500120] = "Proto_PhantomPolishHadLevelUp"] = 2500120, t[e[2500121] = "Proto_PhantomPolishQualityLimit"] = 2500121, t[e[2500122] = "Proto_PhantomPolishSamePro"] = 2500122, t[e[2500123] = "Proto_ExploreActivityNoOpen"] = 2500123, t[e[2500124] = "Proto_ExploreActivityTaskNoFinish"] = 2500124, t[e[2500125] = "Proto_ExploreActivityTaskRewarded"] = 2500125, t[e[2500126] = "Proto_BabelTowerDeTermNoUnlock"] = 2500126, t[e[2500127] = "Proto_BabelTowerBuffNoUnlock"] = 2500127, t[e[2500128] = "Proto_BabelTowerIsNoDifficult"] = 2500128, t[e[2500129] = "Proto_PlayerTitleNoConfig"] = 2500129, t[e[2500130] = "Proto_PlayerFixIndexIllegal"] = 2500130, t[e[2500131] = "Proto_PlayerFixHadFlag"] = 2500131, t[e[2500132] = "Proto_PlayerFixFrontNoFlag"] = 2500132, t[e[2500133] = "Proto_BabelTowerNoSelectRoles"] = 2500133, t[e[2500134] = "Proto_PhBaErrSelectNum"] = 2500134, t[e[2500135] = "Proto_PhBaErrSelectTarget"] = 2500135, t[e[2500136] = "Proto_PhBaNoFighterLogic"] = 2500136, t[e[2500137] = "Proto_PhBaNoChallengeConf"] = 2500137, t[e[2500138] = "Proto_PhBaSlotIllegal"] = 2500138, t[e[2500139] = "Proto_PhBaNoEvolveNum"] = 2500139, t[e[2500140] = "Proto_PhBaNoFighter"] = 2500140, t[e[2500141] = "Proto_PhBaNoHandCard"] = 2500141, t[e[2500142] = "Proto_PhBaNoCardConf"] = 2500142, t[e[2500143] = "Proto_PhBaNoCardEvolveCountInValid"] = 2500143, t[e[2500144] = "Proto_PhBaErrCostNoMatch"] = 2500144, t[e[2500145] = "Proto_PhBaNoCardRoleConf"] = 2500145, t[e[2500146] = "Proto_PhBaNoContainSkill"] = 2500146, t[e[2500147] = "Proto_PhBaNoSkillConf"] = 2500147, t[e[2500148] = "Proto_PhBaNoCardCanNoUse"] = 2500148, t[e[2500149] = "Proto_PhBaIsWaitClient"] = 2500149, t[e[2500150] = "Proto_PhBaNoDeployRound"] = 2500150, t[e[2500151] = "Proto_PhBaNoClientParam"] = 2500151, t[e[2500152] = "Proto_PhBaNoClientParamMatch"] = 2500152, t[e[2500153] = "Proto_PhBaErrSelectCardNum"] = 2500153, t[e[2500154] = "Proto_PhBaErrSelectReplace"] = 2500154, t[e[2500155] = "Proto_PhBaErrPreStep"] = 2500155, t[e[2500156] = "Proto_PhBaCanNoSelect"] = 2500156, t[e[2500157] = "Proto_PhBaConditionLimit"] = 2500157, t[e[2500158] = "Proto_PhBaNoOwnerFighter"] = 2500158, t[e[2500159] = "Proto_PhBaNoTriggerFighter"] = 2500159, t[e[2500160] = "Proto_PhBaSelectParamNull"] = 2500160, t[e[2500161] = "Proto_PhBaNoBuffData"] = 2500161, t[e[2500162] = "Proto_PhBaNoBuffConf"] = 2500162, t[e[2500163] = "Proto_PhBaErrCardGroupIndex"] = 2500163, t[e[2500164] = "Proto_PhBaCardRoleUnlock"] = 2500164, t[e[2500165] = "Proto_PhBaNoCardGroupConf"] = 2500165, t[e[2500166] = "Proto_PhBaSloFull"] = 2500166, t[e[2500167] = "Proto_PhBaHandCardEmpty"] = 2500167, t[e[2500168] = "Proto_PbSelectCardNotFound"] = 2500168, t[e[2500169] = "Proto_PbSelectCardCount"] = 2500169, t[e[2500170] = "Proto_PbNoNpcFighter"] = 2500170, t[e[2500171] = "Proto_PbNoPlayerFighter"] = 2500171, t[e[2500172] = "Proto_PbBTEventDataIllegal"] = 2500172, t[e[2500173] = "Proto_PbNoCardFighter"] = 2500173, t[e[2500174] = "Proto_PbNoHandCardVarData"] = 2500174, t[e[2500175] = "Proto_PbNoPosVarData"] = 2500175, t[e[2500176] = "Proto_PbNoHandCard"] = 2500176, t[e[2500177] = "Proto_PbNoCardFighterVarData"] = 2500177, t[e[2500178] = "Proto_PbNoNpcConfig"] = 2500178, t[e[2500179] = "Proto_PbNoCostPoint"] = 2500179, t[e[2500180] = "Proto_PbNoActiveSkill"] = 2500180, t[e[2500181] = "Proto_PbErrSelectTargets"] = 2500181, t[e[2500182] = "Proto_PbErrHadFighter"] = 2500182, t[e[2500183] = "Proto_PbErrCardUnmovable"] = 2500183, t[e[2500184] = "Proto_PbNoCanSelectTarget"] = 2500184, t[e[2500185] = "Proto_PbCanNotOpOtherUnit"] = 2500185, t[e[2500186] = "Proto_PbCanNoBeEvolve"] = 2500186, t[e[2500187] = "Proto_PbKeyCostCanNotOp"] = 2500187, t[e[2500188] = "Proto_PbNoReChallenge"] = 2500188, t[e[2500189] = "Proto_PbFuncNoOpen"] = 2500189, t[e[2500190] = "Proto_PbNoRequestReChallenge"] = 2500190, t[e[2500191] = "Proto_PbNoSameSlotIndex"] = 2500191, t[e[2500192] = "Proto_PhBaHaCardEmpty"] = 2500192, t[e[2500193] = "Proto_PhBaPassedChallenge"] = 2500193, t[e[2500194] = "Proto_FunPlayNoConfig"] = 2500194, t[e[2500195] = "Proto_FunPlayNoFinish"] = 2500195, t[e[2500196] = "Proto_FunPlayHadRewarded"] = 2500196, t[e[2500197] = "Proto_PbCardSkillCountLimit"] = 2500197, t[e[2500248] = "Proto_BabelRoleIsSelected"] = 2500248, t[e[2500249] = "Proto_BabelNoTalentConfig"] = 2500249, t[e[2500250] = "Proto_BabelInnerCanNoOpe"] = 2500250, t[e[2500251] = "Proto_BabelTalentIsLearned"] = 2500251, t[e[2500252] = "Proto_BabelTalentNoFinish"] = 2500252, t[e[2500253] = "Proto_BabelNoActivityConfig"] = 2500253, t[e[2500254] = "Proto_BabelRankListInCd"] = 2500254, t[e[2500255] = "Proto_FunPlayDayNoOpen"] = 2500255, t[e[2500262] = "Proto_CheckShopConditionFail"] = 2500262, t[e[2500263] = "Proto_HonamiStoryBagUpdateRepeat"] = 2500263, t[e[2500264] = "Proto_HonamiStoryBagNoConfig"] = 2500264, t[e[2500265] = "Proto_HonamiStoryNormalAddItemErr"] = 2500265, t[e[2500266] = "Proto_HonamiStoryNoBagDb"] = 2500266, t[e[2500267] = "Proto_HonamiStoryUpdateItemSizeIllegal"] = 2500267, t[e[2500268] = "Proto_HonamiStoryItemUpdateRepeat"] = 2500268, t[e[2500269] = "Proto_HonamiStoryBagHadItem"] = 2500269, t[e[2500270] = "Proto_HonamiStoryBagPosIllegal"] = 2500270, t[e[2500271] = "Proto_HonamiStoryItemUpdateTypeErr"] = 2500271, t[e[2500272] = "Proto_HonamiStoryBagNoHadItem"] = 2500272, t[e[2500273] = "Proto_HonamiStoryDropItemNoEntityId"] = 2500273, t[e[2500274] = "Proto_HonamiStoryDropItemNoEntity"] = 2500274, t[e[2500275] = "Proto_HonamiStoryNoDropEntity"] = 2500275, t[e[2500276] = "Proto_HonamiStoryDropNoItemDb"] = 2500276, t[e[2500277] = "Proto_HonamiStoryItemNoBalance"] = 2500277, t[e[2500278] = "Proto_HonamiStoryNoUpdateItem"] = 2500278, t[e[2500279] = "Proto_HonamiStoryCheckMarkNoItemConfig"] = 2500279, t[e[2500280] = "Proto_HonamiStoryCheckMarkOverSize"] = 2500280, t[e[2500281] = "Proto_HonamiStoryCheckWideOverSize"] = 2500281, t[e[2500282] = "Proto_HonamiStoryCheckMarkRepeat"] = 2500282, t[e[2500283] = "Proto_HonamiStoryActivityNoSame"] = 2500283, t[e[2500284] = "Proto_HonamiStoryNoEquipRackData"] = 2500284, t[e[2500285] = "Proto_HonamiStoryNoEquipType"] = 2500285, t[e[2500286] = "Proto_HonamiStoryNoEquipConfig"] = 2500286, t[e[2500287] = "Proto_HonamiStoryNoEquipTypeNoMatch"] = 2500287, t[e[2500288] = "Proto_HonamiStoryActivityIdErr"] = 2500288, t[e[2500289] = "Proto_HonamiStoryInnerCanNoModifyRole"] = 2500289, t[e[2500290] = "Proto_HonamiStoryRoleNoValid"] = 2500290, t[e[2500291] = "Proto_HonamiStoryNoChallengeConfig"] = 2500291, t[e[2500292] = "Proto_NoHonamiStoryInstType"] = 2500292, t[e[2500293] = "Proto_HonamiStoryNoItemConfig"] = 2500293, t[e[2500294] = "Proto_HonamiStoryPickDistanceErr"] = 2500294, t[e[2500295] = "Proto_HonamiStoryNoDressWeapon"] = 2500295, t[e[2500296] = "Proto_HonamiStoryNoWeaponConfig"] = 2500296, t[e[2500297] = "Proto_HonamiStoryWeaponPluginPosErr"] = 2500297, t[e[2500298] = "Proto_HonamiStoryWeaponPluginTypeNoMatch"] = 2500298, t[e[2500299] = "Proto_HonamiStoryWareHouseOverSize"] = 2500299, t[e[2500300] = "Proto_HonamiStoryNoOpenSafeBag"] = 2500300, t[e[2500301] = "Proto_HonamiStoryNoOpenSafeBagItem"] = 2500301, t[e[2500302] = "Proto_HonamiStoryBagTypeNoMatch"] = 2500302, t[e[2500303] = "Proto_HonamiStoryWeaponPluginNoUnDress"] = 2500303, t[e[2500304] = "Proto_HonamiStoryChangeItemPosSame"] = 2500304, t[e[2500305] = "Proto_HonamiStoryEquipPosError"] = 2500305, t[e[2500306] = "Proto_HonamiStoryEquipPosRepeat"] = 2500306, t[e[2500307] = "Proto_HonamiStoryOriPosErr"] = 2500307, t[e[2500308] = "Proto_HonamiStoryInstCanNoOpe"] = 2500308, t[e[2500309] = "Proto_HonamiStoryIsRewarded"] = 2500309, t[e[2500310] = "Proto_HonamiStoryNoFinish"] = 2500310, t[e[2500311] = "Proto_HonamiStoryNoConfig"] = 2500311, t[e[2500312] = "Proto_HonamiStoryHadActivateTalent"] = 2500312, t[e[2500313] = "Proto_HonamiStoryIsUnlocked"] = 2500313, t[e[2500314] = "Proto_HonamiStoryItemCanNoSell"] = 2500314, t[e[2500315] = "Proto_HonamiStoryRewardRepeat"] = 2500315, t[e[2500316] = "Proto_HonamiStoryInstHadFinish"] = 2500316, t[e[2500317] = "Proto_HonamiStoryLifeSupportFullLevel"] = 2500317, t[e[2500318] = "Proto_HonamiStoryDangerLevelIllegal"] = 2500318, t[e[2500319] = "Proto_HonamiStoryWeaponHadDress"] = 2500319, t[e[2500320] = "Proto_HonamiStoryItemIsLock"] = 2500320, t[e[2500321] = "Proto_HonamiStoryFunNoOpen"] = 2500321, t[e[2500322] = "Proto_HonamiStoryHadSafeLeave"] = 2500322, t[e[2500323] = "Proto_HonamiStoryInTop"] = 2500323, t[e[2500324] = "Proto_HonamiStoryAreaNoUnlock"] = 2500324, t[e[2500325] = "Proto_HonamiStoryPreSlotUnlock"] = 2500325, t[e[2500326] = "Proto_TotalTopUpNoActivityConfig"] = 2500326, t[e[2500327] = "Proto_TotalTopUpNoFinish"] = 2500327, t[e[2500328] = "Proto_TotalTopUpRewarded"] = 2500328, t[e[2500329] = "Proto_TotalTopUpRoleFullChain"] = 2500329, t[e[2500330] = "Proto_WeekCardUseRepeat"] = 2500330, t[e[2500331] = "Proto_WeekCardNoConfig"] = 2500331, t[e[2500332] = "Proto_WeekCardNoActive"] = 2500332, t[e[2500333] = "Proto_WeekCardCanNoReward"] = 2500333, t[e[2500334] = "Proto_WeekCardRewarded"] = 2500334, t[e[2500335] = "Proto_WeekCardNoEffect"] = 2500335, t[e[2500336] = "Proto_FlagChallengeTaskNoFinish"] = 2500336, t[e[2500337] = "Proto_FlagChallengeNoConfig"] = 2500337, t[e[2500338] = "Proto_FlagChallengeTaskRewarded"] = 2500338, t[e[2500339] = "Proto_FlagChallengeRewardRepeat"] = 2500339, t[e[2500340] = "Proto_FlagChallengeNoUnlock"] = 2500340, t[e[2500341] = "Proto_FeiXuePreheatNoFinish"] = 2500341, t[e[2500342] = "Proto_FeiXuePreheatNoConfig"] = 2500342, t[e[2500343] = "Proto_FeiXuePreheatRewarded"] = 2500343, t[e[2500344] = "Proto_FeiXuePreheatRewardRepeat"] = 2500344, t[e[2500345] = "Proto_ErrOrnamentConfig"] = 2500345, t[e[2500346] = "Proto_ErrOrnamentLocked"] = 2500346, t[e[2500347] = "Proto_ErrOrnamentDressed"] = 2500347, t[e[2500348] = "Proto_ErrOrnamentCanNoDress"] = 2500348, t[e[2500349] = "Proto_ErrOrnamentNoDress"] = 2500349, t[e[2500350] = "Proto_BossPilingTaskNoFinish"] = 2500350, t[e[2500351] = "Proto_BossPilingNoConfig"] = 2500351, t[e[2500352] = "Proto_BossPilingTaskRewarded"] = 2500352, t[e[2500353] = "Proto_BossPilingRewardRepeat"] = 2500353, t[e[2500354] = "Proto_BossPilingNoUnlock"] = 2500354, t[e[2500355] = "Proto_FlagChallengePassed"] = 2500355, t[e[2500356] = "Proto_BossPilingFirstNoFinish"] = 2500356, t[e[2500357] = "Proto_BossPilingRoleErr"] = 2500357, t[e[2500358] = "Proto_GachaAccumulateNoConfig"] = 2500358, t[e[2500359] = "Proto_GachaAccumulateNoInTime"] = 2500359, t[e[2500360] = "Proto_GachaAccumulateRewarded"] = 2500360, t[e[2500361] = "Proto_GachaAccumulateNoFinish"] = 2500361, t[e[2500362] = "Proto_GachaAccumulateErrSelectParam"] = 2500362, t[e[2500363] = "Proto_RequestParamRepeat"] = 2500363, t[e[2500364] = "Proto_BossPilingActivityNoOpen"] = 2500364, t[e[2500365] = "Proto_BossPilingErrMultiGame"] = 2500365, t[e[2500366] = "Proto_SheriffNoConfig"] = 2500366, t[e[2500367] = "Proto_SheriffActivityNoOpen"] = 2500367, t[e[2500368] = "Proto_SheriffFuncNotOpen"] = 2500368, t[e[2500369] = "Proto_SheriffClueNotUnlock"] = 2500369, t[e[2500370] = "Proto_SheriffEndingAlreadyFinish"] = 2500370, t[e[2500371] = "Proto_ErrGiftResonantChainOptionalLimit"] = 2500371, t[e[2500372] = "Proto_DangoBrawlNoConfig"] = 2500372, t[e[2500373] = "Proto_DangoBrawlErrMultiGame"] = 2500373, t[e[2500374] = "Proto_DangoBrawlRoleErr"] = 2500374, t[e[2500375] = "Proto_DangoBrawlNoComponent"] = 2500375, t[e[2500376] = "Proto_DangoBrawlSceneStateErr"] = 2500376, t[e[2500377] = "Proto_DangoBrawlCoinNotEnough"] = 2500377, t[e[2500378] = "Proto_DangoBrawlShopSlotErr"] = 2500378, t[e[2500379] = "Proto_DangoBrawlBagOpTypeErr"] = 2500379, t[e[2500380] = "Proto_DangoBrawlBagItemNotFound"] = 2500380, t[e[2500381] = "Proto_DangoBrawlBagSlotErr"] = 2500381, t[e[2500382] = "Proto_DangoBrawlBagSlotOccupied"] = 2500382, t[e[2500383] = "Proto_DangoBrawlBagOpDuplicateUid"] = 2500383, t[e[2500384] = "Proto_DangoBrawlComposeNoRecipe"] = 2500384, t[e[2500385] = "Proto_DangoBrawlSpeItemLimit"] = 2500385, t[e[2500386] = "Proto_DangoBrawlCostOverLimit"] = 2500386, t[e[2500387] = "Proto_DangoBrawlBenchFull"] = 2500387, t[e[2500388] = "Proto_CreateCharacterNoContext"] = 2500388, t[e[2500389] = "Proto_CreateCharacterStateErr"] = 2500389, t[e[2500390] = "Proto_CreateCharacterFlagErr"] = 2500390, t[e[26e5] = "Proto_ErrAlertAreaId"] = 26e5, t[e[2600001] = "Proto_ErrAlertAreaEnable"] = 2600001, t[e[2600002] = "Proto_ErrAlertAreaDisable"] = 2600002, t[e[2600003] = "Proto_ErrAlertUiEnable"] = 2600003, t[e[2600004] = "Proto_ErrAlertUiDisable"] = 2600004, t[e[2600005] = "Proto_ErrAlertUiVisible"] = 2600005, t[e[2600006] = "Proto_ErrAlertUiInvisible"] = 2600006, t[e[2600007] = "Proto_ErrAlertValueError"] = 2600007, t[e[2600008] = "Proto_ErrAlertSetAlertValueType"] = 2600008, t[e[2600009] = "Proto_LevelPlayReportConfigNotExist"] = 2600009, t[e[2600010] = "Proto_LevelPlayReportTypeError"] = 2600010, t[e[2600011] = "Proto_LevelPlayReportVarsEmpty"] = 2600011, t[e[2600012] = "Proto_LevelPlayReportPlayVarsError"] = 2600012, t[e[2600013] = "Proto_CameraAlertHasAlert"] = 2600013, t[e[2600014] = "Proto_CameraAlertHasNotAlert"] = 2600014, t[e[2600015] = "Proto_CameraAlertTagIdNotExist"] = 2600015, t[e[2600016] = "Proto_LevelPlayConfigNotExist"] = 2600016, t[e[2600017] = "Proto_LevelPlayRepeateInstId"] = 2600017, t[e[2600018] = "Proto_LevelPlayNotBelongInst"] = 2600018, t[e[2600019] = "Proto_LevelPlayIdsNotExist"] = 2600019, t[e[2600020] = "Proto_LevelPlayInstCountError"] = 2600020, t[e[2600021] = "Proto_LevelPlayCountError"] = 2600021, t[e[2600022] = "Proto_TimerHasPause"] = 2600022, t[e[2600023] = "Proto_TimerHasNotPause"] = 2600023, t[e[2600024] = "Proto_TimerHasFinish"] = 2600024, t[e[2600025] = "Proto_CanNotContinueInst"] = 2600025, t[e[2600026] = "Proto_ChapterNotExist"] = 2600026, t[e[2600027] = "Proto_ChapterResultHasFinish"] = 2600027, t[e[2600028] = "Proto_ChapterResultNotFinish"] = 2600028, t[e[2600029] = "Proto_ChapterResultRewardCanNotTake"] = 2600029, t[e[2600030] = "Proto_ChoiceHasUnlock"] = 2600030, t[e[2600031] = "Proto_ChoiceNotUnlock"] = 2600031, t[e[2600032] = "Proto_ChapterResultNotExist"] = 2600032, t[e[2600033] = "Proto_ChapterResultRewardHasTake"] = 2600033, t[e[2600034] = "Proto_ChoiceNotExist"] = 2600034, t[e[2600035] = "Proto_InspirationNotEnough"] = 2600035, t[e[2600036] = "Proto_ActivityRewardCanNotTake"] = 2600036, t[e[2600037] = "Proto_ActivityResultNotExist"] = 2600037, t[e[2600038] = "Proto_ScheduleRewardNotExist"] = 2600038, t[e[2600039] = "Proto_ScheduleRewardHasTake"] = 2600039, t[e[2600040] = "Proto_ScheduleRewardCanNotTake"] = 2600040, t[e[2600041] = "Proto_ActivityRewardHasTake"] = 2600041, t[e[2600042] = "Proto_QuestWaitConfirmResource"] = 2600042, t[e[2600043] = "Proto_HasGuest"] = 2600043, t[e[2600044] = "Proto_QuestConfigNotExist"] = 2600044, t[e[2600045] = "Proto_QuestDataNotExist"] = 2600045, t[e[2600046] = "Proto_ErrorQuestState"] = 2600046, t[e[2600047] = "Proto_QuestCanNotSetFocus"] = 2600047, t[e[2600048] = "Proto_ErrorQuestNotFocus"] = 2600048, t[e[2600049] = "Proto_QuestIncDicNotExist"] = 2600049, t[e[2600050] = "Proto_QuestFocusWaitAccept"] = 2600050, t[e[2600051] = "Proto_ErrQuestResourceState"] = 2600051, t[e[2600052] = "Proto_NoNeedDownloadQuestResource"] = 2600052, t[e[2600053] = "Proto_HasFinishQuestResource"] = 2600053, t[e[2600054] = "Proto_ErrInteracTreeSuspend"] = 2600054, t[e[2600055] = "Proto_InQuestFocusMode"] = 2600055, t[e[2600056] = "Proto_MultiModeCannotSetQuestFocus"] = 2600056, t[e[2600057] = "Proto_MultiModeCannotCancelQuestFocus"] = 2600057, t[e[2600058] = "Proto_InstanceCannotSetQuestFocus"] = 2600058, t[e[2600059] = "Proto_InstanceCannotCancelQuestFocus"] = 2600059, t[e[2600060] = "Proto_QuestFocusModeCannotAcceptQuest"] = 2600060, t[e[2600061] = "Proto_ErrorNotFocusWaitQuest"] = 2600061, t[e[2600062] = "Proto_ErrorBanInteractEntity"] = 2600062, t[e[2600063] = "Proto_DisabledFocusMode"] = 2600063, t[e[2600064] = "Proto_ErrorNotVaildGlobalSetting"] = 2600064, t[e[2600065] = "Proto_ErrorSameGlobalSetting"] = 2600065, t[e[2600066] = "Proto_ErrorNotVaildBtObjSetting"] = 2600066, t[e[2600067] = "Proto_ErrorSameBtObjSetting"] = 2600067, t[e[2600068] = "Proto_CopyUserLoginInvalidToken"] = 2600068, t[e[2600069] = "Proto_LoginInvalidToken"] = 2600069, t[e[2600070] = "Proto_AccessInvalidToken"] = 2600070, t[e[2600071] = "Proto_ErrNotAtomicProcessChildQuest"] = 2600071, t[e[2600072] = "Proto_ErrNotAtomicProcessStoveCoreFall"] = 2600072, t[e[2600073] = "Proto_ErrSplineEntityIdNotExist"] = 2600073, t[e[2600074] = "Proto_ErrSplineEntityNotExist"] = 2600074, t[e[2600075] = "Proto_MotorFightInstNotLevelConfig"] = 2600075, t[e[2600076] = "Proto_MotorFightSubLevelNotFind"] = 2600076, t[e[2600077] = "Proto_MotorFightNextSubLevelNotExist"] = 2600077, t[e[2600078] = "Proto_MotorFightErrorSubLevel"] = 2600078, t[e[2600079] = "Proto_MotorFightHasEnterSubLevel"] = 2600079, t[e[2600080] = "Proto_MotorFightCurSubLevelNotKillFinish"] = 2600080, t[e[2600081] = "Proto_MotorFightHasNotEnterSubLevel"] = 2600081, t[e[2600082] = "Proto_MotorFightCusSubLevelHasNotKillFinish"] = 2600082, t[e[2600083] = "Proto_MotorFightCurWaveNotFound"] = 2600083, t[e[2600084] = "Proto_MotorFightErrorKillParams"] = 2600084, t[e[2600085] = "Proto_MotorFighttExceedRefreshMonster"] = 2600085, t[e[2600086] = "Proto_MotorFighttExceedRefreshBoss"] = 2600086, t[e[2600087] = "Proto_MotorFightNotKillBoss"] = 2600087, t[e[2600088] = "Proto_MotorFightBossDropCollectionHasSelect"] = 2600088, t[e[2600089] = "Proto_MotorFightSelectPosCollectionNotExist"] = 2600089, t[e[2600090] = "Proto_MotorFightCollectionConfigNotExist"] = 2600090, t[e[2600091] = "Proto_MotorFightWaveGroupNotExist"] = 2600091, t[e[2600092] = "Proto_MotorFightBossMustKilled"] = 2600092, t[e[2600093] = "Proto_MotorFightBossNotExist"] = 2600093, t[e[2600094] = "Proto_MotorFightSelectBuffGateNotExist"] = 2600094, t[e[2600095] = "Proto_MotorFightCurSubLevelCollectionNoSelectFinish"] = 2600095, t[e[2600096] = "Proto_MotorFightSubLevelConfigNotFind"] = 2600096, t[e[2600097] = "Proto_MotorFightSubLevelIndexError"] = 2600097, t[e[2600098] = "Proto_MotorFightBossHasKilled"] = 2600098, t[e[2600099] = "Proto_MotorFightBossHasNotRefreshTimes"] = 2600099, t[e[2600100] = "Proto_MotorFightBossDropCollectionError"] = 2600100, t[e[2600101] = "Proto_MotorFightHasNotKillBossInfo"] = 2600101, t[e[2600102] = "Proto_MotorFightIsLastBoss"] = 2600102, t[e[2600103] = "Proto_MotorFightBuffGateHasSelect"] = 2600103, t[e[2600104] = "Proto_MotorFightSubLevelStateError"] = 2600104, t[e[2600105] = "Proto_MotorFightSubLevelNotFound"] = 2600105, t[e[2600106] = "Proto_MotorFightHasGameOver"] = 2600106, t[e[2600107] = "Proto_MotorFightCurWaveNotExist"] = 2600107, t[e[2600108] = "Proto_MotorFightCurWaveNotKillFinish"] = 2600108, t[e[2600109] = "Proto_SpecificInstDbDataLoading"] = 2600109, t[e[2600110] = "Proto_SpecificInstDbDataLoadError"] = 2600110, t[e[2600111] = "Proto_RecallConfigNotExist"] = 2600111, t[e[2600112] = "Proto_QuestNotFinish"] = 2600112, t[e[2600113] = "Proto_HasInRecallScene"] = 2600113, t[e[2600114] = "Proto_EntityConfigNotFound"] = 2600114, t[e[2600115] = "Proto_InstConfigNotFound"] = 2600115, t[e[2600116] = "Proto_FastReturnPosTypeNotSupport"] = 2600116, t[e[2600117] = "Proto_FastReturnPosConfigError"] = 2600117, t[e[2600118] = "Proto_TrackCustomBoardIsNull"] = 2600118, t[e[2600119] = "Proto_BtNodeConfigNotExist"] = 2600119, t[e[2600120] = "Proto_BtNodeObjNotExist"] = 2600120, t[e[2600121] = "Proto_LevelPlayNotExist"] = 2600121, t[e[2600122] = "Proto_LevelPlayDbDataNotExist"] = 2600122, t[e[2600123] = "Proto_NotInRecallInst"] = 2600123, t[e[2600124] = "Proto_SpecificRecallInfoNotExist"] = 2600124, t[e[2600125] = "Proto_ElementalTypeNotMatch"] = 2600125, t[e[2600126] = "Proto_ElementalMatchTypeIsEmpty"] = 2600126, t[e[2600127] = "Proto_ErrComponentConfigNotExist"] = 2600127, t[e[2600128] = "Proto_ErrHasHandCasketCore"] = 2600128, t[e[2600129] = "Proto_ErrNotHandCasketCore"] = 2600129, t[e[2600130] = "Proto_ErrFoundationHasCore"] = 2600130, t[e[2600131] = "Proto_ErrFoundationHasNotCore"] = 2600131, t[e[2600132] = "Proto_ErrFoundationInteractCondNotMatch"] = 2600132, t[e[2600133] = "Proto_ErrElementalTypeNotMatch"] = 2600133, t[e[2600134] = "Proto_ErrElementalHolderNotEnable"] = 2600134, t[e[2600135] = "Proto_ElementalBoxNotInFoundation"] = 2600135, t[e[2600136] = "Proto_ErrElementalBoxConfigNotExist"] = 2600136, t[e[2600137] = "Proto_ErrMultigameQuestRecall"] = 2600137, t[e[2600138] = "Proto_ErrActionGetItemHasNotFreeSize"] = 2600138, t[e[2700001] = "Proto_ErrorCodeIdCreateRuleChange2"] = 2700001, t[e[2700002] = "Proto_RacingBetsActivityIdErr"] = 2700002, t[e[2700003] = "Proto_RacingBetsActivityDataErr"] = 2700003, t[e[2700004] = "Proto_RacingBetsRewardConfErr"] = 2700004, t[e[2700005] = "Proto_RacingBetsTaskIdNotExist"] = 2700005, t[e[2700006] = "Proto_RacingBetsTaskRewarded"] = 2700006, t[e[2700007] = "Proto_RacingBetsTaskUndone"] = 2700007, t[e[2700008] = "Proto_RacingBetsTaskRewardFail"] = 2700008, t[e[2700009] = "Proto_RacingBetsSeasonConfErr"] = 2700009, t[e[2700010] = "Proto_RacingBetsLegMatchIdNotExist"] = 2700010, t[e[2700011] = "Proto_RacingBetsOddsTimesErr"] = 2700011, t[e[2700012] = "Proto_RacingBetsOddsVersionErr"] = 2700012, t[e[2700013] = "Proto_RacingBetsOddsVersionCodeErr"] = 2700013, t[e[2700014] = "Proto_RacingBetsOddsConfErr"] = 2700014, t[e[2700015] = "Proto_RacingBetsOddsDangoErr"] = 2700015, t[e[2700016] = "Proto_RacingBetsOddsDangoConfErr"] = 2700016, t[e[2700017] = "Proto_RacingBetsOddsTimeErr"] = 2700017, t[e[2700018] = "Proto_RacingBetsOddsRetry"] = 2700018, t[e[2700019] = "Proto_RacingBetsCostFundsErr"] = 2700019, t[e[2700020] = "Proto_RacingBetsGearTimesLimit"] = 2700020, t[e[2700021] = "Proto_RacingBetsGearInfoErr"] = 2700021, t[e[2700022] = "Proto_RacingBetsGearRefundParamErr"] = 2700022, t[e[2700023] = "Proto_RacingBetsGearRefundFail"] = 2700023, t[e[2700024] = "Proto_RacingBetsGearNotRefund"] = 2700024, t[e[2700025] = "Proto_RacingBetsActivityConfErr"] = 2700025, t[e[2700026] = "Proto_RacingBetsOddsFundsLack"] = 2700026, t[e[2700027] = "Proto_RacingBetsOddsLack"] = 2700027, t[e[2700028] = "Proto_RacingBetsGroupNotExist"] = 2700028, t[e[2700029] = "Proto_RacingBetsGroupConfNotExist"] = 2700029, t[e[2700030] = "Proto_RacingBetsGroupConfError"] = 2700030, t[e[2700031] = "Proto_RacingBetsNotInInst"] = 2700031, t[e[2700032] = "Proto_RacingBetsFundsNotEnough"] = 2700032, t[e[2700033] = "Proto_RacingBetsFundsCalcErr"] = 2700033, t[e[2700034] = "Proto_RacingBetsLegMatchNotOpen"] = 2700034, t[e[2700035] = "Proto_RacingBetsDangoActionTypeErr"] = 2700035, t[e[2700036] = "Proto_RacingBetsDangoMatchParamErr"] = 2700036, t[e[2700037] = "Proto_RacingBetsInstSubTypeErr"] = 2700037, t[e[2700038] = "Proto_RacingBetsEntityErr"] = 2700038, t[e[2700039] = "Proto_RacingBetsLegMatchIdErr"] = 2700039, t[e[2700040] = "Proto_RacingBetsBulletScreenTableNotExist"] = 2700040, t[e[2700041] = "Proto_RacingBetsBulletScreenIdErr"] = 2700041, t[e[2700042] = "Proto_RacingBetsBulletActionIndexNotExist"] = 2700042, t[e[2700043] = "Proto_RacingBetsBulletScreenLegMatchNotExist"] = 2700043, t[e[2700044] = "Proto_RacingBetsBulletNotFundOpenRankCurTime"] = 2700044, t[e[2700045] = "Proto_RacingBetsBulletGetRankErr"] = 2700045, t[e[2700046] = "Proto_RacingBetsBulletCD"] = 2700046, t[e[2700047] = "Proto_ActivityLinkageActivityIdConfErr"] = 2700047, t[e[2700048] = "Proto_ActivityLinkageConfErr"] = 2700048, t[e[2700049] = "Proto_ActivityLinkageRewardErr"] = 2700049, t[e[2700050] = "Proto_ActivityLinkageDataErr"] = 2700050, t[e[2700051] = "Proto_ActivityLinkageConfIndexErr"] = 2700051, t[e[2700052] = "Proto_ActivityLinkageRewardStatusErr"] = 2700052, t[e[2700053] = "Proto_ActivityLinkagePageTimeErr"] = 2700053, t[e[2700054] = "Proto_RacingBetsdynamicOddsConfErr"] = 2700054, t[e[2700055] = "Proto_RacingBetsdynamicOddsProportionErr"] = 2700055, t[e[2700056] = "Proto_RacingBetsDangoDataNotExist"] = 2700056, t[e[2700057] = "Proto_RacingBetsMatchDataErr"] = 2700057, t[e[2700058] = "Proto_RacingBetsMatchRoundTimeErr"] = 2700058, t[e[2700059] = "Proto_RacingBetsNotGear"] = 2700059, t[e[2700060] = "Proto_RacingBetsLegSettle"] = 2700060, t[e[2700061] = "Proto_RacingBetsRankNotOpen"] = 2700061, t[e[2700062] = "Proto_RacingBetsActionIndexErr"] = 2700062, t[e[2700063] = "Proto_RacingBetsMatchRoundNotFund"] = 2700063, t[e[2700064] = "Proto_RacingBetsDangoConfNotExist"] = 2700064, t[e[2700065] = "Proto_RacingBetsDangoTemplateConfNotExist"] = 2700065, t[e[2700066] = "Proto_RacingBetsDangoEntityCreateFail"] = 2700066, t[e[2700067] = "Proto_RacingBetsLegMatchConfNotExist"] = 2700067, t[e[2700068] = "Proto_PhantomBattleCardUnlocked"] = 2700068, t[e[2700069] = "Proto_PhantomBattleActDataNotExist"] = 2700069, t[e[2700070] = "Proto_RacingBetsLegNextOddsErr"] = 2700070, t[e[2700071] = "Proto_RacingBetsRankNotExist"] = 2700071, t[e[2700072] = "Proto_RacingBetsPlayerNotExistInRank"] = 2700072, t[e[2700073] = "Proto_PhantomBattleCardTableNotExist"] = 2700073, t[e[2700074] = "Proto_PhantomBattleCardNumLimit"] = 2700074, t[e[2700075] = "Proto_PhantomBattleActTableNotExist"] = 2700075, t[e[2700076] = "Proto_PhantomBattleCardGroupLimit"] = 2700076, t[e[2700077] = "Proto_PhantomBattleGroupLimit"] = 2700077, t[e[2700078] = "Proto_PhantomBattleMainCostLimit"] = 2700078, t[e[2700079] = "Proto_PhantomBattleCardLocked"] = 2700079, t[e[2700080] = "Proto_PhantomBattleGroupNameLimit"] = 2700080, t[e[2700081] = "Proto_PhantomBattleGroupNotExist"] = 2700081, t[e[2700082] = "Proto_PhantomBattleRomoveReason"] = 2700082, t[e[2700083] = "Proto_RacingBetsBulletIdErr"] = 2700083, t[e[2700084] = "Proto_RacingBetsPlayerDataNotExist"] = 2700084, t[e[2700085] = "Proto_RacingBetsTaskDataNotExist"] = 2700085, t[e[2700086] = "Proto_PhantomBattleGroupElementLimit"] = 2700086, t[e[2700087] = "Proto_PhantomBattleOutLookUped"] = 2700087, t[e[2700088] = "Proto_PhantomBattleTaskConfNotExist"] = 2700088, t[e[2700089] = "Proto_PhantomBattleConditionDataErr"] = 2700089, t[e[2700090] = "Proto_PhantomBattleConditionConfNotExist"] = 2700090, t[e[2700091] = "Proto_PhantomBattleConditionGroupConfNotExist"] = 2700091, t[e[2700092] = "Proto_PhantomBattleTaskStutas"] = 2700092, t[e[2700093] = "Proto_PhantomBattleTaskReward"] = 2700093, t[e[2700094] = "Proto_PhantomBattleTaskNotFinish"] = 2700094, t[e[2700095] = "Proto_PhantomBattleTaskProgressErr"] = 2700095, t[e[2700096] = "Proto_PhantomBattleBadgeUnlocked"] = 2700096, t[e[2700097] = "Proto_PhantomBattleLevelConfNotExist"] = 2700097, t[e[2700098] = "Proto_PhantomBattBadgeRewardConfNotExist"] = 2700098, t[e[2700099] = "Proto_PhantomBattCardRewardConfNotExist"] = 2700099, t[e[2700100] = "Proto_PhantomBattBadgeUnlockNotEnough"] = 2700100, t[e[2700101] = "Proto_PhantomBattBadgeConfErr"] = 2700101, t[e[2700102] = "Proto_PhantomBattBadgeRewardErr"] = 2700102, t[e[2700103] = "Proto_PhantomBattleLevelRewardConfNotExist"] = 2700103, t[e[2700104] = "Proto_PhantomBattCardUnlockNotEnough"] = 2700104, t[e[2700105] = "Proto_PhantomBattCardRewardConfErr"] = 2700105, t[e[2700106] = "Proto_PhantomBattLvNotEnough"] = 2700106, t[e[2700107] = "Proto_PhantomBattLvRewardConfErr"] = 2700107, t[e[2700108] = "Proto_PhantomBattCardRewardErr"] = 2700108, t[e[2700109] = "Proto_PhantomBattLvRewardErr"] = 2700109, t[e[2700110] = "Proto_PhantomBattLvRewardConfNotExist"] = 2700110, t[e[2700111] = "Proto_PhantomBattRoleLock"] = 2700111, t[e[2700112] = "Proto_PhantomBattRoleReward"] = 2700112, t[e[2700113] = "Proto_PhantomBattRoleRewardErr"] = 2700113, t[e[2700114] = "Proto_PhantomBattPassRewardErr"] = 2700114, t[e[2700115] = "Proto_PhantomBattFirstPassRewardErr"] = 2700115, t[e[2700116] = "Proto_PhantomBattleChallengeConfNotFind"] = 2700116, t[e[2700117] = "Proto_PhantomBattleChallengeOpenLimit"] = 2700117, t[e[2700118] = "Proto_PhantomBattleParamLimit"] = 2700118, t[e[2700119] = "Proto_PhantomBattleParamRepeat"] = 2700119, t[e[2700120] = "Proto_PhantomBattleFuncOpenChallengeRepeat"] = 2700120, t[e[2700121] = "Proto_PhantomBattleFuncOpenCardGroup"] = 2700121, t[e[2700122] = "Proto_PhantomBattleFuncOpenCard"] = 2700122, t[e[2700123] = "Proto_PhantomBattleFuncOpenCardOutlookUp"] = 2700123, t[e[2700124] = "Proto_PhantomBattleCardNotAllowBuy"] = 2700124, t[e[2700125] = "Proto_FloroRanchHasUnSettleIns"] = 2700125, t[e[2700126] = "Proto_FloroRanchSubInsConfNotExist"] = 2700126, t[e[2700127] = "Proto_FloroRanchRacesLimit"] = 2700127, t[e[2700128] = "Proto_FloroRanchBaseTerrainLimit"] = 2700128, t[e[2700129] = "Proto_FloroRanchBaseCardLimit"] = 2700129, t[e[2700130] = "Proto_FloroRanchRaceRepeat"] = 2700130, t[e[2700131] = "Proto_FloroRanchGamePlayNotExist"] = 2700131, t[e[2700132] = "Proto_FloroRanchGamePlayGachaNotExist"] = 2700132, t[e[2700133] = "Proto_FloroRanchCardNotExistInGacha"] = 2700133, t[e[2700134] = "Proto_FloroRanchPhantomCreateFail"] = 2700134, t[e[2700135] = "Proto_FloroRanchTributeCoinLimit"] = 2700135, t[e[2700136] = "Proto_FloroRanchRaceNotEnough"] = 2700136, t[e[2700137] = "Proto_FloroRanchStageNotSettle"] = 2700137, t[e[2700138] = "Proto_FloroRanchActivitysNotFind"] = 2700138, t[e[2700139] = "Proto_FloroRanchGamePlayShopNotExist"] = 2700139, t[e[2700140] = "Proto_FloroRanchGamePlayShopItemNotExist"] = 2700140, t[e[2700141] = "Proto_FloroRanchDiamondNotEnough"] = 2700141, t[e[2700142] = "Proto_FloroRanchCardTableNotExist"] = 2700142, t[e[2700143] = "Proto_FloroRanchToyTableNotExist"] = 2700143, t[e[2700144] = "Proto_FloroRanchTerrainTableNotExist"] = 2700144, t[e[2700145] = "Proto_FloroRanchToyNumLimit"] = 2700145, t[e[2700146] = "Proto_FloroRanchNotEnoughToyIndex"] = 2700146, t[e[2700147] = "Proto_FloroRanchToyCreateFail"] = 2700147, t[e[2700148] = "Proto_FloroRanchCardGroupTableNotExist"] = 2700148, t[e[2700149] = "Proto_FloroRanchCardGroupNotExist"] = 2700149, t[e[2700150] = "Proto_FloroRanchBuffTableNotExist"] = 2700150, t[e[2700151] = "Proto_FloroRanchRemoveUnitNotExist"] = 2700151, t[e[2700152] = "Proto_PhantomBattleCardMaxLimit"] = 2700152, t[e[2700153] = "Proto_FloroRanchRefreshTableNotExist"] = 2700153, t[e[2700154] = "Proto_FloroRanchPlayTaskNotExist"] = 2700154, t[e[2700155] = "Proto_FloroRanchSkillTableNotExist"] = 2700155, t[e[2700156] = "Proto_FloroRanchSkillUseTimesLimit"] = 2700156, t[e[2700157] = "Proto_FloroRanchSkillLogicNotExist"] = 2700157, t[e[2700158] = "Proto_FloroRanchSkillLogicErr"] = 2700158, t[e[2700159] = "Proto_FloroRanchSkillLogicFail"] = 2700159, t[e[2700160] = "Proto_PhantomBattleNameLimitConfErr"] = 2700160, t[e[2700161] = "Proto_FloroRanchNotEnableUnlimitedMode"] = 2700161, t[e[2700162] = "Proto_PhantomBattleLimitTime"] = 2700162, t[e[2700163] = "Proto_FloroRanchToyWeightConfErr"] = 2700163, t[e[2700164] = "Proto_FloroRanchAnimalNumLimit"] = 2700164, t[e[2700165] = "Proto_FloroRanchRaceTableNotFind"] = 2700165, t[e[2700166] = "Proto_FloroRanchRaceLock"] = 2700166, t[e[2700167] = "Proto_FloroRanchSkillLock"] = 2700167, t[e[2700168] = "Proto_FloroRanchSubInsLock"] = 2700168, t[e[2700169] = "Proto_RoleSelfBgmUnableOperate"] = 2700169, t[e[2700170] = "Proto_RoleSelfBgmFlyTableNotExist"] = 2700170, t[e[2700171] = "Proto_RoleSelfBgmUnableOp"] = 2700171, t[e[2700172] = "Proto_FloroRanchInsLock"] = 2700172, t[e[2700173] = "Proto_FloroRanchInsConfNotFind"] = 2700173, t[e[2700174] = "Proto_FloroRanchInsIdNotFind"] = 2700174, t[e[2700175] = "Proto_FloroRanchInsRaceNotInReq"] = 2700175, t[e[2700176] = "Proto_FloroRanchUnEnableTribute"] = 2700176, t[e[2700177] = "Proto_FloroRanchIsMulti"] = 2700177, t[e[2700178] = "Proto_ButtonLockParamLimit"] = 2700178, t[e[2700179] = "Proto_ButtonLockParamRepeat"] = 2700179, t[e[2700180] = "Proto_PhantomBattlePlayerCardGroupBuildErr"] = 2700180, t[e[2700181] = "Proto_PhantomBattleNpcCardGroupBuildErr"] = 2700181, t[e[2700182] = "Proto_PhantomBattleNpcRecordLoadFail"] = 2700182, t[e[2700183] = "Proto_PhantomBattleCardTypeErr"] = 2700183, t[e[2700184] = "Proto_PhantomBattleActTypeErr"] = 2700184, t[e[2700185] = "Proto_PhantomNoDurableSkill"] = 2700185, t[e[2700186] = "Proto_PhantomBattleAreaCardNumLimit"] = 2700186, t[e[2700187] = "Proto_PhantomBattleItemCardNumLimit"] = 2700187, t[e[2700188] = "Proto_PhantomBattleCallTaskNumErr"] = 2700188, t[e[2700189] = "Proto_PhantomBattleNotCanSoltIndex"] = 2700189, t[e[2700190] = "Proto_PhantomBattleSoltMaxLimit"] = 2700190, t[e[2700191] = "Proto_PhantomBattleTaskIdErr"] = 2700191, t[e[2700192] = "Proto_PhantomBattleActIdErr"] = 2700192, t[e[2700193] = "Proto_PhantomBattleConditionParamErr"] = 2700193, t[e[2700194] = "Proto_PhantomBattleAreaCardConfigErr"] = 2700194, t[e[2700195] = "Proto_PhantomBattleAreaLock"] = 2700195, t[e[2700196] = "Proto_PhantomBattleGuideActTableNotExist"] = 2700196, t[e[2700197] = "Proto_NewPlayerSupportTaskConfNotExist"] = 2700197, t[e[2700198] = "Proto_NewPlayerSupportTaskRewardIndex"] = 2700198, t[e[2700199] = "Proto_NewPlayerSupportTaskParamLimit"] = 2700199, t[e[2700200] = "Proto_NewPlayerSupportTaskParamRepeat"] = 2700200, t[e[2700201] = "Proto_NewPlayerSupportTaskReward"] = 2700201, t[e[2700202] = "Proto_NewPlayerSupportTaskNotFinish"] = 2700202, t[e[2700203] = "Proto_NewPlayerSupportDataNotEixst"] = 2700203, t[e[2700204] = "Proto_NewPlayerSupportNotFindTrialRole"] = 2700204, t[e[2700205] = "Proto_NewPlayerSupportRoleLock"] = 2700205, t[e[2700206] = "Proto_NewPlayerSupportWorldLvErr"] = 2700206, t[e[2700207] = "Proto_NewPlayerSupportRolePageErr"] = 2700207, t[e[2700208] = "Proto_NewTrialRoleActivityRoleCheckErr"] = 2700208, t[e[2700209] = "Proto_NewTrialRoleActivityInsNotFind"] = 2700209, t[e[2700210] = "Proto_NewTrialRoleActivityInsUnableUse"] = 2700210, t[e[2700211] = "Proto_NewTrialRoleActivityLogicNotFind"] = 2700211, t[e[2700212] = "Proto_NewTrialRoleActivityDelegateNotFind"] = 2700212, t[e[2700213] = "Proto_RegressNotFindTrialRole"] = 2700213, t[e[2700214] = "Proto_RegressNotFindActivityTrialRole"] = 2700214, t[e[2700215] = "Proto_RegressDisposableReward"] = 2700215, t[e[2700216] = "Proto_RegressDisposableRewardConfigNotFind"] = 2700216, t[e[2700217] = "Proto_RegressPayBonusLimit"] = 2700217, t[e[2700218] = "Proto_GachaRoleDevelopInsNotOpen"] = 2700218, t[e[2700219] = "Proto_PhantomBattleNoComponent"] = 2700219, t[e[2700220] = "Proto_PhantomBattleUnableSkip"] = 2700220, t[e[2700221] = "Proto_RegressMaxBonusItemNum"] = 2700221, t[e[2700222] = "Proto_RegressBonusRewardNoConfig"] = 2700222, t[e[2700223] = "Proto_RegressBonusBuyLvLimit"] = 2700223, t[e[2700224] = "Proto_PhantomBattleCallCardLimt"] = 2700224, t[e[2700225] = "Proto_PhantomBattleCallItemLimt"] = 2700225, t[e[2700226] = "Proto_GachaRoleDevelopInsLimit"] = 2700226, t[e[2700227] = "Proto_GachaRolesilentAreaIdNotFind"] = 2700227, t[e[2700228] = "Proto_GachaRolesilentAreaUnlock"] = 2700228, t[e[2700229] = "Proto_NewTrialRoleActivityNotFindTrialRoleConf"] = 2700229, t[e[2700230] = "Proto_PhantomBattleSkipErr"] = 2700230, t[e[2700231] = "Proto_NewTrialRoleGachaRoleDevelopNotFind"] = 2700231, t[e[2700232] = "Proto_RegressTrialRoleLock"] = 2700232, t[e[2700233] = "Proto_NewPlayerSupportTrialRoleLock"] = 2700233, t[e[2700234] = "Proto_PhantomBattleCopyCardLimit"] = 2700234, t[e[2700235] = "Proto_RegressTrialNoCanRewardTask"] = 2700235, t[e[2700236] = "Proto_NewPlayerSupportNoCanRewardTask"] = 2700236, t[e[2700237] = "Proto_FarmGoldPointReqLimit"] = 2700237, t[e[2700238] = "Proto_FarmGoldPointReqErr"] = 2700238, t[e[2700239] = "Proto_FarmGoldPointReqRe"] = 2700239, t[e[2700240] = "Proto_FarmGoldLevelReqLimit"] = 2700240, t[e[2700241] = "Proto_FarmGoldLevelReqErr"] = 2700241, t[e[2700242] = "Proto_FarmGoldLevelReqRe"] = 2700242, t[e[2700243] = "Proto_FarmGoldPointRewardDropErr"] = 2700243, t[e[2700244] = "Proto_FarmGoldLevelRewardDropErr"] = 2700244, t[e[2700245] = "Proto_NewTrialRoleInCurTeam"] = 2700245, t[e[2700246] = "Proto_RegressEndTimeErr"] = 2700246, t[e[2700247] = "Proto_NewTrialRoleMatchingUnableTrial"] = 2700247, t[e[2700248] = "Proto_PhBaFindCd"] = 2700248, t[e[2700249] = "Proto_PhBaTargetPlanNotExist"] = 2700249, t[e[2700250] = "Proto_PhBaPlanUploadErr"] = 2700250, t[e[2700251] = "Proto_PhBaPlanErr"] = 2700251, t[e[2700252] = "Proto_PhBaSaveCd"] = 2700252, t[e[2700253] = "Proto_PhBaAttrNotInCost"] = 2700253, t[e[2700254] = "Proto_PhBaCostMainPropNotExist"] = 2700254, t[e[2700255] = "Proto_PhBaFetterGroupLimit"] = 2700255, t[e[2700256] = "Proto_PhBaAttrTypeLimit"] = 2700256, t[e[2700257] = "Proto_PhBaCostTypeNumLimit"] = 2700257, t[e[2700258] = "Proto_PhBaCodeLimit"] = 2700258, t[e[2700259] = "Proto_PhBaCodeIllegal"] = 2700259, t[e[2700260] = "Proto_PhBaCurUsePlanNotExist"] = 2700260, t[e[2700261] = "Proto_PhBaTargetSuitNotExist"] = 2700261, t[e[2700262] = "Proto_PhBaPlanFuncNotOpen"] = 2700262, t[e[2700263] = "Proto_InsUnableMultiEnter"] = 2700263, t[e[2700264] = "Proto_PhBaPlanSuitCountErr"] = 2700264, t[e[2700265] = "Proto_PhBaPlanTargetSuitNotExist"] = 2700265, t[e[2700266] = "Proto_NewTrialRoleNumLimit"] = 2700266, t[e[2700267] = "Proto_PhBaPlanCostTypeRepeat"] = 2700267, t[e[2700268] = "Proto_PhBaPlanSuitIdRepeat"] = 2700268, t[e[2700269] = "Proto_RacingBetsNotFindOrderListDango"] = 2700269, t[e[2700270] = "Proto_PhBaPlanBatchOperEnumErr"] = 2700270, t[e[2700271] = "Proto_PhBaPlanRemotePlanNotExist"] = 2700271, t[e[2700272] = "Proto_H5ViewActivityNotFindDb"] = 2700272, t[e[2700273] = "Proto_ForoRanchWeekInsNotFind"] = 2700273, t[e[2700274] = "Proto_PhBaPlanCodeCreateErr"] = 2700274, t[e[2700275] = "Proto_RacingBetsOddsDangoIllegal"] = 2700275, t[e[2700276] = "Proto_ForoRanchNotCurEvent"] = 2700276, t[e[2700277] = "Proto_ForoRanchEventIncIdErr"] = 2700277, t[e[2700278] = "Proto_ForoRanchEventChoiceErr"] = 2700278, t[e[2700279] = "Proto_ForoRanchEventSubChoicesConfNotExist"] = 2700279, t[e[2700280] = "Proto_ForoRanchEventChoicesConfNotExist"] = 2700280, t[e[2700281] = "Proto_ForoRanchSubInsIdNoActivityId"] = 2700281, t[e[2700282] = "Proto_ForoRanchGetSubWeekInsErr"] = 2700282, t[e[2700283] = "Proto_ForoRanchSubInsNotOpen"] = 2700283, t[e[2700284] = "Proto_ForoRanchVoidToyNotEnough"] = 2700284, t[e[2700285] = "Proto_ForoRanchToyNotEnough"] = 2700285, t[e[2700286] = "Proto_RoverRogueInsNotExist"] = 2700286, t[e[2700287] = "Proto_RoverRogueCompCreateFail"] = 2700287, t[e[2700288] = "Proto_RoverRogueNotFindRoomConf"] = 2700288, t[e[2700289] = "Proto_RoverRogueNotFindBornEntityId"] = 2700289, t[e[2700290] = "Proto_RoverRogueLootLock"] = 2700290, t[e[2700291] = "Proto_RoverRogueComponentNotFind"] = 2700291, t[e[2700292] = "Proto_RoverRogueGetNextRoomFail"] = 2700292, t[e[2700293] = "Proto_RoverRogueExitNumLess"] = 2700293, t[e[2700294] = "Proto_RoverRogueExitEntityConfNotFind"] = 2700294, t[e[2700295] = "Proto_RoverRogueCreateExitEntityFail"] = 2700295, t[e[2700296] = "Proto_RoverRogueNotFindRoomTypeConf"] = 2700296, t[e[2700297] = "Proto_RoverRoguePortalEntityNotFind"] = 2700297, t[e[2700298] = "Proto_RoverRogueNotFindEntityLogic"] = 2700298, t[e[2700299] = "Proto_RoverRogueInsCtxNotExist"] = 2700299, t[e[2700300] = "Proto_RoverRogueRoleConfNotExist"] = 2700300, t[e[2700301] = "Proto_RoverRogueGainDataTypeErr"] = 2700301, t[e[2700302] = "Proto_RoverRogueGainActiveErr"] = 2700302, t[e[2700303] = "Proto_RoverRogueRewardDbNotExist"] = 2700303, t[e[2700304] = "Proto_RoverRogueGainSelectNotExist"] = 2700304, t[e[2700305] = "Proto_RoverRogueGainTagChangeErr"] = 2700305, t[e[2700306] = "Proto_RoverRogueGainLogicNotFind"] = 2700306, t[e[2700307] = "Proto_RoverRogueGainLogicErr"] = 2700307, t[e[2700308] = "Proto_ForoRanchWeeklyCanNotMilestone"] = 2700308, t[e[2700309] = "Proto_RoverRogueRewardDbToken"] = 2700309, t[e[2700310] = "Proto_RoverRogueRoleTypeConfNotExist"] = 2700310, t[e[2700311] = "Proto_RoverRogueRoomRewardNotInit"] = 2700311, t[e[2700312] = "Proto_RoverRogueRoomTaskNotExist"] = 2700312, t[e[2700313] = "Proto_RoverRogueRoomBlessGroupTaskNotExist"] = 2700313, t[e[2700314] = "Proto_RoverRogueRoomTaskTypeErr"] = 2700314, t[e[2700315] = "Proto_RoverRogueRoomTaskParamErr"] = 2700315, t[e[2700316] = "Proto_RoverRogueRoomTaskIsToken"] = 2700316, t[e[2700317] = "Proto_RoverRogueNotCompletedInsErr"] = 2700317, t[e[2700318] = "Proto_RoverRogueNotFindRoomRewardConf"] = 2700318, t[e[2700319] = "Proto_RoverRogueRoomNotFinish"] = 2700319, t[e[2700320] = "Proto_RoverRogueRoomRewardNotActivate"] = 2700320, t[e[2700321] = "Proto_RoverRogueRoomRewardCache"] = 2700321, t[e[2700322] = "Proto_RoverRogueRoleListErr"] = 2700322, t[e[2700323] = "Proto_RoverRogueRoleTypeErr"] = 2700323, t[e[2700324] = "Proto_RoverRogueNotFindActConf"] = 2700324, t[e[2700325] = "Proto_RoverRogueLootNumLimit"] = 2700325, t[e[2700326] = "Proto_RoverRogueNotFindBlessRoleConf"] = 2700326, t[e[2700327] = "Proto_RoverRogueNotFindBollToPortal"] = 2700327, t[e[2700328] = "Proto_RoverRogueNotFindBollNotExist"] = 2700328, t[e[2700329] = "Proto_RoverRogueNotFindRoomRoadConf"] = 2700329, t[e[2700330] = "Proto_RoverRogueNotFindChaosConf"] = 2700330, t[e[2700331] = "Proto_RoverRogueChaosExitNotEnough"] = 2700331, t[e[2700332] = "Proto_RoverRoguePosNotFind"] = 2700332, t[e[2700333] = "Proto_RoverRogueChangeSameLoot"] = 2700333, t[e[28e5] = "Proto_GateUdpPortNotExist"] = 28e5, t[e[2800001] = "Proto_GateKcpGetConvFail"] = 2800001, t[e[29e5] = "Proto_ErrScreenActionExecutorNotFind"] = 29e5, t[e[2900001] = "Proto_ErrScreenActionInfoNotFind"] = 2900001, t[e[2900002] = "Proto_ErrScreenActionTypeNotMatch"] = 2900002, t[e[2900003] = "Proto_ErrScreenActionNotFadeInScreen"] = 2900003, t[e[2900004] = "Proto_ErrScreenActionNotFadeOutScreen"] = 2900004, t[e[2900005] = "Proto_ErrSceneItemSequenceFrameRegister"] = 2900005, t[e[2900006] = "Proto_ErrSceneItemSequenceFrameComponentConfig"] = 2900006, t[e[2900007] = "Proto_ErrSceneItemSequenceFrameComponent"] = 2900007, t[e[2900008] = "Proto_ErrSceneItemSequenceFrame"] = 2900008, t[e[2900009] = "Proto_ErrSceneItemSequenceFrameMatchEventCbType"] = 2900009, t[e[2900010] = "Proto_ErrSceneItemSequenceFrameNeedServerAction"] = 2900010, t[e[2900011] = "Proto_ErrSceneItemSequenceFrameUnAnsEvent"] = 2900011, t[e[2900027] = "Proto_ErrSceneBlockSplitNotBlock"] = 2900027, t[e[2900012] = "Proto_ErrSunSpiritCollectOverNum"] = 2900012, t[e[2900013] = "Proto_ErrSunSpiritInteractAction"] = 2900013, t[e[2900014] = "Proto_ErrSunSpiritGetComponentConfig"] = 2900014, t[e[2900015] = "Proto_ErrSunSpiritEntityRemove"] = 2900015, t[e[2900016] = "Proto_ErrSunSpiritRepeateAdd"] = 2900016, t[e[2900017] = "Proto_ErrSunSpiritNumUnEnough"] = 2900017, t[e[2900018] = "Proto_ErrSunSpiritEnableEntityHistoryUse"] = 2900018, t[e[2900019] = "Proto_ErrSunSpiritGetPlayerTempOccupySunSpiritInfo"] = 2900019, t[e[2900020] = "Proto_ErrSunSpiritActionExecutorNotFind"] = 2900020, t[e[2900021] = "Proto_ErrSunSpiritActionInfoNotFind"] = 2900021, t[e[2900022] = "Proto_ErrSunSpiritActionIndexNotMatch"] = 2900022, t[e[2900023] = "Proto_ErrSunSpiritActionTypeNotMatch"] = 2900023, t[e[2900024] = "Proto_ErrSunSpiritActionParamOperationType"] = 2900024, t[e[2900025] = "Proto_ErrSunSpiritAreaConfig"] = 2900025, t[e[2900026] = "Proto_ErrSunSpiritNotHostPlayer"] = 2900026, t[e[2900028] = "Proto_ErrResourcePackageSdkCheck"] = 2900028, t[e[2900029] = "Proto_ErrResourcePackageFuncClose"] = 2900029, t[e[2900030] = "Proto_ErrResourcePackageRedisWrite"] = 2900030, t[e[2900031] = "Proto_ErrResourcePackageInvalidToken"] = 2900031, t[e[2900032] = "Proto_ErrResourcePackageRateLimiterCircuit"] = 2900032, t[e[2900033] = "Proto_ErrResourcePackageRateLimiterRejected"] = 2900033, t[e[2900034] = "Proto_ErrResourcePackageException"] = 2900034, t[e[2900035] = "Proto_ErrResourcePackageTimeoutRejected"] = 2900035, t[e[2900036] = "Proto_ErrAvoidBlockGetInstComponent"] = 2900036, t[e[3e6] = "Proto_ErrLoadCalabashDefault"] = 3e6, t[e[3000001] = "Proto_CalabashSkinUnLockErr"] = 3000001, t[e[3000002] = "Proto_RepeqtedRequest"] = 3000002, t[e[3000003] = "Proto_ErrSynthesisBatchItemNotSupport"] = 3000003, t[e[3000004] = "Proto_ErrSynthesisBatchItemDeadLoop"] = 3000004, t[e[3000005] = "Proto_ErrSynthesisBatchItemCntNotMatch"] = 3000005, t[e[3000006] = "Proto_ErrSynthesisBatchItemReapeat"] = 3000006, t[e[3000007] = "Proto_ErrBatchSynthesisCoinOverflow"] = 3000007, t[e[3000008] = "Proto_ErrPhantomSkinNotExist"] = 3000008, t[e[3000009] = "Proto_ErrPhantomSkinNotUnlock"] = 3000009, t[e[3000010] = "Proto_ErrPhantomInteractionNotUnlock"] = 3000010, t[e[3000011] = "Proto_ErrIllustratedNotUnlock"] = 3000011, t[e[3000012] = "Proto_ErrPhantomInteractionEquipCountNotMatch"] = 3000012, t[e[3000013] = "Proto_ErrPhantomInteractionConfigNotFind"] = 3000013, t[e[3000044] = "Proto_ErrPhantomSkinRepeatOperation"] = 3000044, t[e[3000045] = "Proto_ErrPhantomInteractionNotShowable"] = 3000045, t[e[3000014] = "Proto_ErrArtemisNodeNoConfig"] = 3000014, t[e[3000015] = "Proto_ErrArtemisActivityNotOpen"] = 3000015, t[e[3000016] = "Proto_ErrArtemisNodeNoData"] = 3000016, t[e[3000017] = "Proto_ErrArtemisNodeNoUnlock"] = 3000017, t[e[3000018] = "Proto_ErrArtemisNodeNotRewardStatus"] = 3000018, t[e[3000019] = "Proto_ErrArtemisNodeAlreadyFixed"] = 3000019, t[e[3000020] = "Proto_ErrArtemisNodeAlreadyFinished"] = 3000020, t[e[3000021] = "Proto_ErrArtemisState"] = 3000021, t[e[3000022] = "Proto_ErrArtemisInvalidUpdate"] = 3000022, t[e[3000023] = "Proto_ErrIndexOutOfRange"] = 3000023, t[e[3000024] = "Proto_ErrArtemisActivityNotExist"] = 3000024, t[e[3000025] = "Proto_MotorParkourLevelNoOpen"] = 3000025, t[e[3000026] = "Proto_MotorParkourNoConfig"] = 3000026, t[e[3000027] = "Proto_MotorParkourInstComponentNotExist"] = 3000027, t[e[3000028] = "Proto_MotorParkourGetTimeRecordFailed"] = 3000028, t[e[3000029] = "Proto_ErrMotorParkourLevelRewardIndexLengthError"] = 3000029, t[e[3000030] = "Proto_ErrMotorParkourActivityDataNotExist"] = 3000030, t[e[3000031] = "Proto_ErrMotorParkourLevelRewardIndexInvalid"] = 3000031, t[e[3000032] = "Proto_ErrMotorParkourRecordCfgNotExist"] = 3000032, t[e[3000033] = "Proto_ErrMotorParkourGetRewardStatusFail"] = 3000033, t[e[3000034] = "Proto_ErrMotorParkourRewardNotAvailable"] = 3000034, t[e[3000035] = "Proto_ErrMotorParkourLevelRewardIndexDuplicate"] = 3000035, t[e[3000043] = "Proto_ErrMotorParkourRewardCfgNotExist"] = 3000043, t[e[3000046] = "Proto_ErrMotorParkourLevelInfoFailed"] = 3000046, t[e[3000073] = "Proto_ErrMotorParkourPreLevelNotComplete"] = 3000073, t[e[3000036] = "Proto_ErrAreaTerminalPinFull"] = 3000036, t[e[3000037] = "Proto_ErrAreaTerminalPinExist"] = 3000037, t[e[3000038] = "Proto_ErrAreaTerminalPinNotExist"] = 3000038, t[e[3000039] = "Proto_ErrAreaTerminalParamError"] = 3000039, t[e[3000040] = "Proto_ErrActivityLock"] = 3000040, t[e[3000041] = "Proto_ErrFuncLock"] = 3000041, t[e[3000042] = "Proto_ErrNoAreaTerminalCfg"] = 3000042, t[e[3000068] = "Proto_ErrSpringFestivalActivityConfigNotFound"] = 3000068, t[e[3000069] = "Proto_ErrSpringFestivalActivityDataNotFound"] = 3000069, t[e[3000070] = "Proto_ErrSpringFestivalComponentNotFound"] = 3000070, t[e[3000071] = "Proto_ErrSpringFestivalRuntimeInfoNotFound"] = 3000071, t[e[3000083] = "Proto_ErrMultiModeCanNotRequest"] = 3000083, t[e[3000084] = "Proto_ErrSpringFestivalActivityNotOpen"] = 3000084, t[e[3000100] = "Proto_ErrSpringFestivalFuncNotExist"] = 3000100, t[e[3000101] = "Proto_ErrSpringFestivalFuncLock"] = 3000101, t[e[3000103] = "Proto_ErrSpringFestivalActivityIdNotMatch"] = 3000103, t[e[3000047] = "Proto_ErrFurnitureDiyActivityConfigNotFound"] = 3000047, t[e[3000048] = "Proto_ErrFurnitureAreaIdNotExistInActivity"] = 3000048, t[e[3000049] = "Proto_ErrFurnitureAreaConfigNotFound"] = 3000049, t[e[3000050] = "Proto_ErrFurnitureDiyActivityDataNotFound"] = 3000050, t[e[3000051] = "Proto_ErrFurnitureSlotConfigNotExist"] = 3000051, t[e[3000052] = "Proto_ErrFurnitureConfigNotExist"] = 3000052, t[e[3000053] = "Proto_ErrFurnitureNotAvailable"] = 3000053, t[e[3000054] = "Proto_ErrFurnitureAreaDataNotFound"] = 3000054, t[e[3000055] = "Proto_ErrSpecificFurnitureCount"] = 3000055, t[e[3000056] = "Proto_ErrFurnitureSlotNotSupportChildTag"] = 3000056, t[e[3000057] = "Proto_ErrFurnitureSlotNotSupportFurniture"] = 3000057, t[e[3000058] = "Proto_ErrFurnitureDiyComponentNotFound"] = 3000058, t[e[3000059] = "Proto_ErrNotFurnitureSlotConfig"] = 3000059, t[e[3000060] = "Proto_ErrFurnitureSlotConfigSlotCountError"] = 3000060, t[e[3000061] = "Proto_ErrFurnitureSlotSubFurnitureCount"] = 3000061, t[e[3000062] = "Proto_ErrFurnitureEntityConfigNotFound"] = 3000062, t[e[3000063] = "Proto_ErrEntityCreateFailed"] = 3000063, t[e[3000064] = "Proto_ErrFurnitureUnloadSubFurnitureNotEmpty"] = 3000064, t[e[3000065] = "Proto_ErrEntitiesNull"] = 3000065, t[e[3000066] = "Proto_ErrConvertShortIdToFurnitureIdFailed"] = 3000066, t[e[3000067] = "Proto_ErrFurnitureSlotDuplicateInRequest"] = 3000067, t[e[3000106] = "Proto_ErrFurnitureSlotNotBelongToArea"] = 3000106, t[e[3000117] = "Proto_ErrSpringFestivalFurnitureHadUnlock"] = 3000117, t[e[3000072] = "Proto_ErrExploreDegreeTypeNotFound"] = 3000072, t[e[3000074] = "Proto_ErrActivityBrochureCfgNotFound"] = 3000074, t[e[3000075] = "Proto_ErrBrochureRewardRequestEmptyBookItems"] = 3000075, t[e[3000076] = "Proto_ErrBrochureCfgNotFound"] = 3000076, t[e[3000077] = "Proto_ErrBrochureNotBelongToActivity"] = 3000077, t[e[3000078] = "Proto_ErrBrochureNotUnlock"] = 3000078, t[e[3000079] = "Proto_ErrBrochureRewardRequestDuplicateBookItem"] = 3000079, t[e[3000080] = "Proto_ErrBookItemCfgNotFound"] = 3000080, t[e[3000081] = "Proto_ErrBookItemNotFinish"] = 3000081, t[e[3000082] = "Proto_ErrBookItemAlreadyRewarded"] = 3000082, t[e[3000091] = "Proto_ErrBrochureRewardTimeInvalid"] = 3000091, t[e[3000104] = "Proto_ErrBookItemNotBelongToBrochure"] = 3000104, t[e[3000085] = "Proto_ErrExhibitionComponentCfgNotExist"] = 3000085, t[e[3000086] = "Proto_ErrItemTypeNotMatchExhibitType"] = 3000086, t[e[3000087] = "Proto_ErrExhibitConfigTypeInvalid"] = 3000087, t[e[3000088] = "Proto_ErrExhibitionComponentNotExist"] = 3000088, t[e[3000089] = "Proto_ErrExhibitionPhantomNotExist"] = 3000089, t[e[3000092] = "Proto_ErrRepeatedEntity"] = 3000092, t[e[3000093] = "Proto_ErrPhonographMusicNotExist"] = 3000093, t[e[3000102] = "Proto_ErrMusicNotUnlocked"] = 3000102, t[e[3000090] = "Proto_ErrInstanceConfigNotFound"] = 3000090, t[e[3000094] = "Proto_ErrInvalidEnterContextCase"] = 3000094, t[e[3000095] = "Proto_ErrTetrisLevelInfoDuplicate"] = 3000095, t[e[3000096] = "Proto_ErrTetrisActivityDataNotFound"] = 3000096, t[e[3000097] = "Proto_ErrTetrisLevelConfigNotExist"] = 3000097, t[e[3000098] = "Proto_ErrTetrisLevelRewardDuplicate"] = 3000098, t[e[3000099] = "Proto_ErrTetrisLevelStateInvalid"] = 3000099, t[e[3000118] = "Proto_ErrActivityNotMatchTetrisLevel"] = 3000118, t[e[3000119] = "Proto_ErrTetrisTargetScoreIdNotExist"] = 3000119, t[e[3000120] = "Proto_ErrTetrisLevelHasRewarded"] = 3000120, t[e[3000121] = "Proto_ErrTetrisLevelNotFinished"] = 3000121, t[e[3000126] = "Proto_ErrTetrisLevelDifficultyIndexInvalid"] = 3000126, t[e[3000127] = "Proto_ErrTetrisTargetScoreCountNotMatch"] = 3000127, t[e[3000128] = "Proto_ErrTetrisScoreInvalid"] = 3000128, t[e[3000129] = "Proto_ErrGetVarDefine"] = 3000129, t[e[3000130] = "Proto_ErrDataPersistenceTetrisBoardGame"] = 3000130, t[e[3000131] = "Proto_ErrTetrisTargetScoreNotEnough"] = 3000131, t[e[3000132] = "Proto_ErrTetrisConfigInvalid"] = 3000132, t[e[3000137] = "Proto_ErrTetrisPreLevelNotFinished"] = 3000137, t[e[3000105] = "Proto_Wlf_test"] = 3000105, t[e[3000107] = "Proto_DropCatchNoConfig"] = 3000107, t[e[3000108] = "Proto_DropCatchLevelNotOpen"] = 3000108, t[e[3000109] = "Proto_ErrDropCatchLevelRewardIndexLengthError"] = 3000109, t[e[3000110] = "Proto_ErrDropCatchActivityDataNotExist"] = 3000110, t[e[3000111] = "Proto_ErrDropCatchLevelRewardIndexDuplicate"] = 3000111, t[e[3000112] = "Proto_ErrDropCatchLevelRewardIndexInvalid"] = 3000112, t[e[3000113] = "Proto_ErrDropCatchRewardCfgNotExist"] = 3000113, t[e[3000114] = "Proto_ErrDropCatchRewardNotAvailable"] = 3000114, t[e[3000115] = "Proto_ErrDropCatchLevelInfoFailed"] = 3000115, t[e[3000116] = "Proto_ErrDropCatchLevelScoreInvalid"] = 3000116, t[e[3000122] = "Proto_ErrDropCatchEntityComponentNotExist"] = 3000122, t[e[3000123] = "Proto_ErrDropCatchComponentNotExist"] = 3000123, t[e[3000124] = "Proto_ErrDropCatchRewardCfgNotActivity"] = 3000124, t[e[3000125] = "Proto_ErrDropCatchDataNotExist"] = 3000125, t[e[3000133] = "Proto_ErrGetSelfXboxOnlineId"] = 3000133, t[e[3000134] = "Proto_ErrXboxPlayerInfoRequestLimit"] = 3000134, t[e[3000135] = "Proto_ErrGetXboxUserPlayerErr"] = 3000135, t[e[3000136] = "Proto_ErrXboxAccountBlocked"] = 3000136, t[e[3000138] = "Proto_InfrV2LevelCfgNotFound"] = 3000138, t[e[3000139] = "Proto_InfrV2ShopPhaseCfgNotFound"] = 3000139, t[e[3000140] = "Proto_InfrV2ShopGoodsCfgNotFound"] = 3000140, t[e[3000141] = "Proto_InfrV2FireAddExpNegative"] = 3000141, t[e[3000142] = "Proto_InfrV2FireAlreadyMaxLevel"] = 3000142, t[e[3000143] = "Proto_InfrV2FireConditionNotMet"] = 3000143, t[e[3000144] = "Proto_InfrV2FireExpNotEnough"] = 3000144, t[e[3000145] = "Proto_InfrV2TreeNotInProgress"] = 3000145, t[e[3000146] = "Proto_InfrV2FireLevelNotInProgress"] = 3000146, t[e[3000147] = "Proto_InfrV2TreeConditionNotMet"] = 3000147, t[e[3000148] = "Proto_InfrV2NotOpen"] = 3000148, t[e[3000149] = "Proto_InfrV2TreeBuildCfgNotFound"] = 3000149, t[e[3000150] = "Proto_InfrV2TreeCannotTrace"] = 3000150, t[e[3000151] = "Proto_InfrV2TreeSwitchTraceInMulti"] = 3000151, t[e[3000152] = "Proto_InfrV2TaskFindErr"] = 3000152, t[e[3000153] = "Proto_InfrV2HadReward"] = 3000153, t[e[3000154] = "Proto_InfrV2TaskRunning"] = 3000154, t[e[3000155] = "Proto_InfrV2DropNoFind"] = 3000155, t[e[3000156] = "Proto_InfrV2ParamAgainErr"] = 3000156, t[e[3000157] = "Proto_InfrV2NoReward"] = 3000157, t[e[3000158] = "Proto_InfrV2ParamCountErr"] = 3000158, t[e[3000159] = "Proto_SlashAndTowerParamErr"] = 3000159, t[e[3000160] = "Proto_RogueWeeklyParamErr"] = 3000160, t[e[3000161] = "Proto_ErrMatchRoleChangeSkillBranchCountNotEqualRoleCount"] = 3000161, t[e[3000162] = "Proto_ErrActivityPreQuestNotFinished"] = 3000162, t[e[3000163] = "Proto_ErrInstNotEdgeRunnerLordGym"] = 3000163, t[e[3000164] = "Proto_ErrEdgeRunnerLordGymConfigNotExist"] = 3000164, t[e[3000165] = "Proto_ErrEdgeRunnerDbDataNotExist"] = 3000165, t[e[3000166] = "Proto_ErrEdgeRunnerPreLordGymNotPassed"] = 3000166, t[e[3000167] = "Proto_EdgeRunnerParamCountErr"] = 3000167, t[e[3000168] = "Proto_EdgeRunnerDropNoFind"] = 3000168, t[e[3000169] = "Proto_EdgeRunnerNoReward"] = 3000169, t[e[3000170] = "Proto_EdgeRunnerTaskFindErr"] = 3000170, t[e[3000171] = "Proto_EdgeRunnerActivityIdErr"] = 3000171, t[e[3000172] = "Proto_EdgeRunnerHadReward"] = 3000172, t[e[3000173] = "Proto_EdgeRunnerTaskRunning"] = 3000173, t[e[3000174] = "Proto_EdgeRunnerParamAgainErr"] = 3000174, t[e[3000175] = "Proto_ErrEdgeRunnerActivityConfigNotFound"] = 3000175, t[e[3000176] = "Proto_ErrEdgeRunnerActivityFuncUnlockConfigNotFound"] = 3000176, t[e[3000177] = "Proto_ErrEdgeRunnerActivityFuncAlreadyUnlock"] = 3000177, t[e[3000178] = "Proto_ErrEdgeRunnerActivityFuncUnlockConditionNotReached"] = 3000178, t[e[3000179] = "Proto_ErrEdgeRunnerActivityFuncUnlockFailed"] = 3000179, t[e[3000187] = "Proto_ErrEdgeRunnerLordGymLevelVarNotExist"] = 3000187, t[e[3000188] = "Proto_EdgeRunnerLordGymRepeatChallenge"] = 3000188, t[e[3000189] = "Proto_ErrEdgeRunnerLordGymBtTreeNotFound"] = 3000189, t[e[3000190] = "Proto_ErrEdgeRunnerLordGymNotInPlay"] = 3000190, t[e[3000180] = "Proto_ErrGolemCrackLevelConfigNotExist"] = 3000180, t[e[3000181] = "Proto_ErrActivityNotMatchGolemCrackLevel"] = 3000181, t[e[3000182] = "Proto_ErrGolemCrackActivityDataNotFound"] = 3000182, t[e[3000183] = "Proto_ErrGolemCrackPreLevelNotFinished"] = 3000183, t[e[3000184] = "Proto_ErrGolemCrackLevelRewardDuplicate"] = 3000184, t[e[3000186] = "Proto_ErrGolemCrackPreLevelLocked"] = 3000186, t[e[3000185] = "Proto_ErrPhantomRecommendConfigNotFound"] = 3000185, t[e[3000191] = "Proto_ErrXboxGiftNotEnable"] = 3000191, t[e[3000192] = "Proto_ErrXboxGiftDbError"] = 3000192, t[e[3000193] = "Proto_ErrXboxGiftAlreadyClaimed"] = 3000193, t[e[3000194] = "Proto_ErrXboxGiftNotXboxUser"] = 3000194, t[e[3000195] = "Proto_ErrXboxGiftRequestErr"] = 3000195, t[e[3000196] = "Proto_ErrXboxGiftRequestDataErr"] = 3000196, t[e[3000197] = "Proto_ErrXboxGiftNotFound"] = 3000197, t[e[3000198] = "Proto_ErrXboxGiftException"] = 3000198, t[e[3000199] = "Proto_ErrXboxGiftHttpError"] = 3000199, t[e[3000201] = "Proto_ErrXboxGiftXstsTokenInvalid"] = 3000201, t[e[3000202] = "Proto_ErrXboxGiftXstsTokenMismatch"] = 3000202, t[e[3000200] = "Proto_DangoBrawlActivityNotExist"] = 3000200, t[e[3000218] = "Proto_DangoBrawlParamCountErr"] = 3000218, t[e[3000219] = "Proto_DangoBrawlTaskFindErr"] = 3000219, t[e[3000220] = "Proto_DangoBrawlActivityIdErr"] = 3000220, t[e[3000221] = "Proto_DangoBrawlHadReward"] = 3000221, t[e[3000222] = "Proto_DangoBrawlTaskRunning"] = 3000222, t[e[3000223] = "Proto_DangoBrawlDropNoFind"] = 3000223, t[e[3000224] = "Proto_DangoBrawlParamAgainErr"] = 3000224, t[e[3000225] = "Proto_DangoBrawlNoReward"] = 3000225, t[e[3000226] = "Proto_DangoBrawlPreChallengeNotPass"] = 3000226, t[e[3000227] = "Proto_DangoBrawlWinError"] = 3000227, t[e[3000203] = "Proto_QingXiaoParamCountErr"] = 3000203, t[e[3000204] = "Proto_QingXiaoTaskFindErr"] = 3000204, t[e[3000205] = "Proto_QingXiaoActivityIdErr"] = 3000205, t[e[3000206] = "Proto_QingXiaoHadReward"] = 3000206, t[e[3000207] = "Proto_QingXiaoTaskRunning"] = 3000207, t[e[3000208] = "Proto_QingXiaoDropNoFind"] = 3000208, t[e[3000209] = "Proto_QingXiaoParamAgainErr"] = 3000209, t[e[3000210] = "Proto_QingXiaoNoReward"] = 3000210, t[e[3000211] = "Proto_ErrVersionSignInNotOpen"] = 3000211, t[e[3000212] = "Proto_ErrVersionSignInNoData"] = 3000212, t[e[3000213] = "Proto_ErrVersionSignInRewardNotExist"] = 3000213, t[e[3000214] = "Proto_ErrVersionSignInRewardAlreadyTaken"] = 3000214, t[e[3000215] = "Proto_ErrVersionSignInDaysNotEnough"] = 3000215, t[e[3000216] = "Proto_ErrVersionSignInParamError"] = 3000216, t[e[3000217] = "Proto_ErrTimePointRewardActivityConditionNotFinish"] = 3000217, t[e[3000228] = "Proto_MaterialReplaceTargetMismatch"] = 3000228, t[e[3000229] = "Proto_MaterialReplaceNoExchangeParamConfig"] = 3000229, t[e[3000230] = "Proto_ErrMotorParkourNotFound"] = 3000230, t[e[31e5] = "Proto_PhotoFightLevelNotFound"] = 31e5, t[e[3100001] = "Proto_PhotoFightActivityNotOpen"] = 3100001, t[e[3100002] = "Proto_PhotoFightSceneComponentInfoLost"] = 3100002, t[e[3100003] = "Proto_PhotoFightGroupNotFound"] = 3100003, t[e[3100004] = "Proto_PhotoFightLevelNotOpen"] = 3100004, t[e[3100005] = "Proto_PhotoFightPreInstNotCleared"] = 3100005, t[e[3100006] = "Proto_PhotoFightSceneComponentLost"] = 3100006, t[e[3100007] = "Proto_PhotoFightTargetStatusHigher"] = 3100007, t[e[3100008] = "Proto_PhotoFightNoTargetRole"] = 3100008, t[e[3100009] = "Proto_PhotoFightRoleInvalid"] = 3100009, t[e[3100010] = "Proto_PhotoFightRewardCfgNotFound"] = 3100010, t[e[3100011] = "Proto_PhotoFightRewardInvalidInput"] = 3100011, t[e[3100012] = "Proto_PhotoFightAlreadyRewarded"] = 3100012, t[e[3100081] = "Proto_PhotoFightCannotRewarded"] = 3100081, t[e[3100306] = "Proto_PhotoFightInvalidInstType"] = 3100306, t[e[3100013] = "Proto_WuWuKujiQuestNotFound"] = 3100013, t[e[3100014] = "Proto_WuWuKujiQuestNotOpenDay"] = 3100014, t[e[3100015] = "Proto_WuWuKujiQuestAllFinished"] = 3100015, t[e[3100016] = "Proto_WuWuKujiActivityNotOpen"] = 3100016, t[e[3100017] = "Proto_WuWuKujiPreGuideNotFinished"] = 3100017, t[e[3100018] = "Proto_WuWuKujiPreQuestNotFinished"] = 3100018, t[e[3100019] = "Proto_WuWuKujiActivityConfigNotFound"] = 3100019, t[e[3100020] = "Proto_WuWuKujiTrickTypeInvalid"] = 3100020, t[e[3100021] = "Proto_WuWuKujiNoAvailableTrick"] = 3100021, t[e[3100022] = "Proto_WuWuKujiAwardGroupCfgNotFound"] = 3100022, t[e[3100023] = "Proto_WuWuKujiNoAvailableGroup"] = 3100023, t[e[3100024] = "Proto_WuWuKujiGroupRewardTimesExceededMax"] = 3100024, t[e[3100025] = "Proto_WuWuKujiGroupRemainTimesError"] = 3100025, t[e[3100026] = "Proto_WeatherCtlInvalidInMulti"] = 3100026, t[e[3100027] = "Proto_WeatherCtlMapDataNotFound"] = 3100027, t[e[3100028] = "Proto_WeatherCtlSwitchCfgNotFound"] = 3100028, t[e[3100029] = "Proto_WeatherCtlSwitchLocked"] = 3100029, t[e[3100030] = "Proto_WeatherCtlAreaWeatherLocked"] = 3100030, t[e[3100031] = "Proto_WeatherCtlAreaDateLocked"] = 3100031, t[e[3100032] = "Proto_WeatherCtlAddHourNoNegative"] = 3100032, t[e[3100052] = "Proto_WeatherCtlInMulti"] = 3100052, t[e[3100053] = "Proto_WeatherCtlInBattle"] = 3100053, t[e[3100054] = "Proto_WeatherCtlInQuest"] = 3100054, t[e[3100082] = "Proto_WeatherCtlNotInBigWorld"] = 3100082, t[e[3100162] = "Proto_WeatherCtlNotOpen"] = 3100162, t[e[3100033] = "Proto_InfrArchiveTaskCfgNotFound"] = 3100033, t[e[3100034] = "Proto_InfrLevelCfgNotFound"] = 3100034, t[e[3100035] = "Proto_InfrShopPhaseCfgNotFound"] = 3100035, t[e[3100036] = "Proto_InfrShopGoodsCfgNotFound"] = 3100036, t[e[3100037] = "Proto_InfrFireAddExpNegative"] = 3100037, t[e[3100038] = "Proto_InfrFireAlreadyMaxLevel"] = 3100038, t[e[3100039] = "Proto_InfrFireConditionNotMet"] = 3100039, t[e[3100040] = "Proto_InfrRoadBuildCfgNotFound"] = 3100040, t[e[3100041] = "Proto_InfrRoadCannotTrace"] = 3100041, t[e[3100042] = "Proto_InfrFireShopGoodsNotFound"] = 3100042, t[e[3100043] = "Proto_InfrFireShopPhaseNotUnlocked"] = 3100043, t[e[3100044] = "Proto_InfrFireShopBuyLimitExceeded"] = 3100044, t[e[3100045] = "Proto_InfrFireShopBuyTimesInvalid"] = 3100045, t[e[3100046] = "Proto_InfrArchiveTaskInvalidInput"] = 3100046, t[e[3100047] = "Proto_InfrArchiveTaskCannotRewarded"] = 3100047, t[e[3100048] = "Proto_InfrFireExpNotEnough"] = 3100048, t[e[3100049] = "Proto_InfrRoadNotInProgress"] = 3100049, t[e[3100050] = "Proto_InfrFireLevelNotInProgress"] = 3100050, t[e[3100051] = "Proto_InfrRoadConditionNotMet"] = 3100051, t[e[3100073] = "Proto_InfrNotOpen"] = 3100073, t[e[3100083] = "Proto_InfrPhoneTaskInvalidInput"] = 3100083, t[e[3100084] = "Proto_InfrPhoneTaskCannotRewarded"] = 3100084, t[e[3100085] = "Proto_InfrPhoneTaskCfgNotFound"] = 3100085, t[e[3100173] = "Proto_InfrRoadSwitchTraceInMulti"] = 3100173, t[e[3100074] = "Proto_InfrThemeActivityTaskNotFound"] = 3100074, t[e[3100075] = "Proto_InfrThemeActivityTaskRewarded"] = 3100075, t[e[3100076] = "Proto_InfrThemeActivityTaskNotComplete"] = 3100076, t[e[3100077] = "Proto_InfrThemeActivityInputInvalid"] = 3100077, t[e[3100094] = "Proto_InfrThemeActivityIdMisMatch"] = 3100094, t[e[3100078] = "Proto_InfrThemeActivityTaskCannotRewarded"] = 3100078, t[e[3100055] = "Proto_MotorTechPreNodeLock"] = 3100055, t[e[3100056] = "Proto_MotorTechPreNotUpgraded"] = 3100056, t[e[3100057] = "Proto_MotorTechLevelLower"] = 3100057, t[e[3100058] = "Proto_MotorTechNotUnlocked"] = 3100058, t[e[3100059] = "Proto_MotorTechLevelMax"] = 3100059, t[e[3100060] = "Proto_MotorTechCfgNotFound"] = 3100060, t[e[3100061] = "Proto_MotorLvlConfigNotFound"] = 3100061, t[e[3100062] = "Proto_MotorFuncNotOpen"] = 3100062, t[e[3100063] = "Proto_MotorTaskCannotRewarded"] = 3100063, t[e[3100064] = "Proto_MotorTaskInvalidParam"] = 3100064, t[e[3100065] = "Proto_MotorTaskCfgNotFound"] = 3100065, t[e[3100066] = "Proto_MotorTechTreeCfgNotFound"] = 3100066, t[e[3100067] = "Proto_MotorTechTreeLocked"] = 3100067, t[e[3100068] = "Proto_MotorPlayerUsingSkill"] = 3100068, t[e[3100069] = "Proto_MotorPlayerClimbing"] = 3100069, t[e[3100070] = "Proto_MotorPlayerInWater"] = 3100070, t[e[3100071] = "Proto_MotorPlayerInAir"] = 3100071, t[e[3100072] = "Proto_MotorPlayerOnMotor"] = 3100072, t[e[3100079] = "Proto_MotorTaskNotInOneTree"] = 3100079, t[e[3100080] = "Proto_MotorExpInvalid"] = 3100080, t[e[3100086] = "Proto_MotorOutlookLocked"] = 3100086, t[e[3100087] = "Proto_MotorFrameCfgNotFound"] = 3100087, t[e[3100088] = "Proto_MotorStickerCfgNotFound"] = 3100088, t[e[3100089] = "Proto_MotorOutlookBanInRegion"] = 3100089, t[e[3100090] = "Proto_MotorOutlookConflict"] = 3100090, t[e[3100091] = "Proto_MotorStickerPartCountError"] = 3100091, t[e[3100092] = "Proto_MotorStickerPartIdError"] = 3100092, t[e[3100093] = "Proto_MotorOutlookNotOwned"] = 3100093, t[e[3100320] = "Proto_MotorOutlookNotShow"] = 3100320, t[e[3100159] = "Proto_MotorLevelRewardAllClaimed"] = 3100159, t[e[3100160] = "Proto_PlayerNotInMotorArea"] = 3100160, t[e[3100164] = "Proto_MotorDecorationsCfgNotFound"] = 3100164, t[e[3100165] = "Proto_MotorDecorationsPartCountError"] = 3100165, t[e[3100166] = "Proto_MotorDecorationsPartIdError"] = 3100166, t[e[3100175] = "Proto_MotorTechTreeInCd"] = 3100175, t[e[3100095] = "Proto_ArrowSwordLevelCfgNotFound"] = 3100095, t[e[3100096] = "Proto_ArrowSwordTalentCfgNotFound"] = 3100096, t[e[3100097] = "Proto_ArrowSwordTaskCfgNotFound"] = 3100097, t[e[3100098] = "Proto_ArrowSwordItemCfgNotFound"] = 3100098, t[e[3100099] = "Proto_ArrowSwordRoleCfgNotFound"] = 3100099, t[e[3100100] = "Proto_ArrowSwordPreNotCleared"] = 3100100, t[e[3100101] = "Proto_ArrowSwordActivityTypeNotMatch"] = 3100101, t[e[3100102] = "Proto_ArrowSwordTaskStatusHigher"] = 3100102, t[e[3100103] = "Proto_ArrowSwordInvalidInput"] = 3100103, t[e[3100104] = "Proto_ArrowSwordDataOwnerErr"] = 3100104, t[e[3100105] = "Proto_ArrowSwordActivityIdMisMatch"] = 3100105, t[e[3100106] = "Proto_ArrowSwordTalentLocked"] = 3100106, t[e[3100107] = "Proto_ArrowSwordTalentAlreadyInUse"] = 3100107, t[e[3100108] = "Proto_ArrowSwordTalentPreNodeNotInUse"] = 3100108, t[e[3100109] = "Proto_ArrowSwordActivityCfgNotFound"] = 3100109, t[e[3100110] = "Proto_ArrowSwordTalentNotInUse"] = 3100110, t[e[3100111] = "Proto_ArrowSwordActivityNotOpen"] = 3100111, t[e[3100112] = "Proto_ArrowSwordActivityEnd"] = 3100112, t[e[3100113] = "Proto_ArrowSwordComponentNoFind"] = 3100113, t[e[3100114] = "Proto_ArrowSwordSaveDataLost"] = 3100114, t[e[3100115] = "Proto_ArrowSwordRoleNotUnlock"] = 3100115, t[e[3100116] = "Proto_ArrowSwordRankListCd"] = 3100116, t[e[3100117] = "Proto_ArrowSwordComponentInstLost"] = 3100117, t[e[3100118] = "Proto_ArrowSwordInstNotInProgress"] = 3100118, t[e[3100119] = "Proto_ArrowSwordInstNotInitialized"] = 3100119, t[e[3100120] = "Proto_ArrowSwordHaveUnfinishedInst"] = 3100120, t[e[3100121] = "Proto_MotorFightLevelCfgNotFound"] = 3100121, t[e[3100122] = "Proto_MotorFightTalentCfgNotFound"] = 3100122, t[e[3100123] = "Proto_MotorFightTaskCfgNotFound"] = 3100123, t[e[3100124] = "Proto_MotorFightItemCfgNotFound"] = 3100124, t[e[3100125] = "Proto_MotorFightRoleCfgNotFound"] = 3100125, t[e[3100126] = "Proto_MotorFightPreNotCleared"] = 3100126, t[e[3100127] = "Proto_MotorFightActivityTypeNotMatch"] = 3100127, t[e[3100128] = "Proto_MotorFightTaskStatusHigher"] = 3100128, t[e[3100129] = "Proto_MotorFightInvalidInput"] = 3100129, t[e[3100130] = "Proto_MotorFightDataOwnerErr"] = 3100130, t[e[3100131] = "Proto_MotorFightActivityIdMisMatch"] = 3100131, t[e[3100132] = "Proto_MotorFightTalentLocked"] = 3100132, t[e[3100133] = "Proto_MotorFightTalentAlreadyInUse"] = 3100133, t[e[3100134] = "Proto_MotorFightTalentPreNodeNotInUse"] = 3100134, t[e[3100135] = "Proto_MotorFightActivityCfgNotFound"] = 3100135, t[e[3100136] = "Proto_MotorFightTalentNotInUse"] = 3100136, t[e[3100137] = "Proto_MotorFightActivityNotOpen"] = 3100137, t[e[3100138] = "Proto_MotorFightActivityEnd"] = 3100138, t[e[3100139] = "Proto_MotorFightComponentNoFind"] = 3100139, t[e[3100140] = "Proto_MotorFightSaveDataLost"] = 3100140, t[e[3100141] = "Proto_MotorFightRoleNotUnlock"] = 3100141, t[e[3100142] = "Proto_MotorFightRankListCd"] = 3100142, t[e[3100143] = "Proto_MotorFightComponentInstLost"] = 3100143, t[e[3100144] = "Proto_MotorFightInstNotInProgress"] = 3100144, t[e[3100145] = "Proto_MotorFightInstNotInitialized"] = 3100145, t[e[3100146] = "Proto_MotorFightHaveUnfinishedInst"] = 3100146, t[e[3100147] = "Proto_MotorFightAlreadySettle"] = 3100147, t[e[3100161] = "Proto_MotorFightNoInfiniteLevel"] = 3100161, t[e[3100163] = "Proto_MotorFightNoRoundData"] = 3100163, t[e[3100170] = "Proto_MotorFightLevelNotOpen"] = 3100170, t[e[3100171] = "Proto_MotorFightFirstClearRewardFail"] = 3100171, t[e[3100172] = "Proto_MotorFightSettleResultNull"] = 3100172, t[e[3100148] = "Proto_EncircleChallengeCfgNotFound"] = 3100148, t[e[3100149] = "Proto_EncircleChallengeNotOpen"] = 3100149, t[e[3100150] = "Proto_EncirclePreChallengeNotPass"] = 3100150, t[e[3100151] = "Proto_EncircleChallengeStepErr"] = 3100151, t[e[3100174] = "Proto_EncircleActivityTypeNotMatch"] = 3100174, t[e[3100177] = "Proto_EncircleChallengeNotStart"] = 3100177, t[e[3100179] = "Proto_EncircleMultiGame"] = 3100179, t[e[3100206] = "Proto_EncircleActivityNotOpen"] = 3100206, t[e[3100152] = "Proto_FetterGroupNotExist"] = 3100152, t[e[3100153] = "Proto_DirectRefiningQualityErr"] = 3100153, t[e[3100154] = "Proto_FetterGroupConfigErr"] = 3100154, t[e[3100155] = "Proto_FetterGroupDirectRefineLocked"] = 3100155, t[e[3100156] = "Proto_PhantomDirectRefiningFetterNotFound"] = 3100156, t[e[3100157] = "Proto_PhantomDirectRefiningWeekTimesLimit"] = 3100157, t[e[3100158] = "Proto_PhantomMonsterConfNotFound"] = 3100158, t[e[3100167] = "Proto_GivebackScoreCannotReward"] = 3100167, t[e[3100168] = "Proto_GivebackScoreCfgNotFound"] = 3100168, t[e[3100169] = "Proto_GivebackNotOpen"] = 3100169, t[e[3100176] = "Proto_GivebackInvalidInput"] = 3100176, t[e[3100178] = "Proto_GivebackParseDataError"] = 3100178, t[e[3100180] = "Proto_RhythmNotInLimitTime"] = 3100180, t[e[3100181] = "Proto_RhythmTaskCfgNotFound"] = 3100181, t[e[3100182] = "Proto_RhythmActivityCfgNotFound"] = 3100182, t[e[3100183] = "Proto_RhythmPlanetCfgNotFound"] = 3100183, t[e[3100184] = "Proto_RhythmLevelCfgNotFound"] = 3100184, t[e[3100185] = "Proto_RhythmSubLevelCfgNotFound"] = 3100185, t[e[3100190] = "Proto_RhythmRoleCfgNotFound"] = 3100190, t[e[3100186] = "Proto_RhythmInputInvalid"] = 3100186, t[e[3100187] = "Proto_RhythmActivityDataNotExist"] = 3100187, t[e[3100188] = "Proto_RhythmTaskCannotReward"] = 3100188, t[e[3100189] = "Proto_RhythmInMulti"] = 3100189, t[e[3100191] = "Proto_RhythmSubLevelNotOpen"] = 3100191, t[e[3100192] = "Proto_RhythmPreSubLevelNotCompleted"] = 3100192, t[e[3100193] = "Proto_RhythmLevelNotOpen"] = 3100193, t[e[3100194] = "Proto_RhythmPlanetNotOpen"] = 3100194, t[e[3100195] = "Proto_RhythmRoleLock"] = 3100195, t[e[3100196] = "Proto_RhythmActivityIdMisMatch"] = 3100196, t[e[3100197] = "Proto_RhythmInvalidPayload"] = 3100197, t[e[3100198] = "Proto_RhythmActivityTypeNotMatch"] = 3100198, t[e[3100199] = "Proto_RhythmNoPartnerRoleId"] = 3100199, t[e[3100200] = "Proto_RhythmGetRankInCd"] = 3100200, t[e[3100201] = "Proto_RhythmInstNotMatch"] = 3100201, t[e[3100202] = "Proto_RhythmActivityEnd"] = 3100202, t[e[3100203] = "Proto_RhythmPartnerNotSet"] = 3100203, t[e[3100204] = "Proto_RhythmStartInfoLost"] = 3100204, t[e[3100205] = "Proto_RhythmSubLevelNotMatch"] = 3100205, t[e[3100207] = "Proto_PinballLevelCfgNotFound"] = 3100207, t[e[3100208] = "Proto_PinballActivityNotOpen"] = 3100208, t[e[3100209] = "Proto_PinballTrialLevelNotUseRole"] = 3100209, t[e[3100210] = "Proto_PinballRoleCountInvalid"] = 3100210, t[e[3100211] = "Proto_PinballRoleNotOwn"] = 3100211, t[e[3100212] = "Proto_PinballSceneNotExists"] = 3100212, t[e[3100213] = "Proto_PinballComponentNotExists"] = 3100213, t[e[3100214] = "Proto_PinballEnterCtxInvalid"] = 3100214, t[e[3100215] = "Proto_PinballCompStateInvalid"] = 3100215, t[e[3100216] = "Proto_PinballGameAlreadySettled"] = 3100216, t[e[3100217] = "Proto_PinballBonusScoreNotFull"] = 3100217, t[e[3100218] = "Proto_PinballLevelTypeInvalid"] = 3100218, t[e[3100219] = "Proto_PinballAlreadySettled"] = 3100219, t[e[3100220] = "Proto_PinballNoReviveTimesLeft"] = 3100220, t[e[3100221] = "Proto_PinballCompStateChangeReasonInvalid"] = 3100221, t[e[3100222] = "Proto_PinballSettlePayloadInvalid"] = 3100222, t[e[3100223] = "Proto_PinballRoleCfgNotFound"] = 3100223, t[e[3100224] = "Proto_PinballTemplateEntityConfigNotFound"] = 3100224, t[e[3100225] = "Proto_PinballLevelNotBonus"] = 3100225, t[e[3100226] = "Proto_PinballLevelTargetCondTypeNotSupport"] = 3100226, t[e[3100227] = "Proto_PinballEffectCfgNotFound"] = 3100227, t[e[3100228] = "Proto_PinballEffectHandlerNotFound"] = 3100228, t[e[3100229] = "Proto_PinballTrialLevelEnterWithRoles"] = 3100229, t[e[3100230] = "Proto_PinballBtObjNotExists"] = 3100230, t[e[3100231] = "Proto_PinballLevelEnterWithNoRole"] = 3100231, t[e[3100238] = "Proto_PinballRoleLevelCfgNotFound"] = 3100238, t[e[3100239] = "Proto_PinballDailyConfigInvalid"] = 3100239, t[e[3100232] = "Proto_MotorOutlookPresetNameInvalid"] = 3100232, t[e[3100233] = "Proto_MotorOutlookPresetNotOwn"] = 3100233, t[e[3100234] = "Proto_MotorOutlookPresetMax"] = 3100234, t[e[3100235] = "Proto_MotorOutlookPresetNotExist"] = 3100235, t[e[3100236] = "Proto_MotorOutlookPresetInputInvalid"] = 3100236, t[e[3100237] = "Proto_MotorOutlookPresetIdInvalid"] = 3100237, t[e[3100243] = "Proto_MotorSkinCfgNotFound"] = 3100243, t[e[3100244] = "Proto_MotorSkinNotEditable"] = 3100244, t[e[3100289] = "Proto_MotorSceneCfgNotFound"] = 3100289, t[e[3100240] = "Proto_CdkGiftCdkBatchAlreadyGot"] = 3100240, t[e[3100241] = "Proto_CdkGiftCdkPayGiftAlreadyBought"] = 3100241, t[e[3100242] = "Proto_CdkGiftCdkPayGiftTypeErr"] = 3100242, t[e[3100287] = "Proto_CdkGiftCdkPayGiftOldVersion"] = 3100287, t[e[3100245] = "Proto_NewBieMainlineActivityNotOpen"] = 3100245, t[e[3100246] = "Proto_NewBieMainlineActivityEnd"] = 3100246, t[e[3100247] = "Proto_NewBieMainlineInvalidInput"] = 3100247, t[e[3100248] = "Proto_NewBieMainlineRewardActivityMismatch"] = 3100248, t[e[3100249] = "Proto_NewBieMainlineTabTaskCfgNotFound"] = 3100249, t[e[3100250] = "Proto_NewBieMainlineTabRewardCfgNotFound"] = 3100250, t[e[3100251] = "Proto_NewBieMainlineRewardAlreadyTaken"] = 3100251, t[e[3100252] = "Proto_NewBieMainlineScoreNotEnough"] = 3100252, t[e[3100253] = "Proto_NewBieMainlineRewardDropFail"] = 3100253, t[e[3100254] = "Proto_NewBieAdventureActivityNotOpen"] = 3100254, t[e[3100255] = "Proto_NewBieAdventureActivityCfgNotFound"] = 3100255, t[e[3100256] = "Proto_NewBieAdventureActivityEnd"] = 3100256, t[e[3100257] = "Proto_NewBieAdventureInvalidInput"] = 3100257, t[e[3100258] = "Proto_NewBieAdventureChapterV2CfgNotFound"] = 3100258, t[e[3100259] = "Proto_NewBieAdventureTaskV2CfgNotFound"] = 3100259, t[e[3100260] = "Proto_NewBieAdventureV2RewardAlreadyTaken"] = 3100260, t[e[3100261] = "Proto_NewBieAdventureV2RewardDropFail"] = 3100261, t[e[3100262] = "Proto_NewBieAdventureV2ChapterLocked"] = 3100262, t[e[3100263] = "Proto_NewBieAdventureV2ChapterRewardNotReady"] = 3100263, t[e[3100264] = "Proto_NewBieAdventureV2NoTaskConfig"] = 3100264, t[e[3100265] = "Proto_NewBieAdventureV2RoleNotSet"] = 3100265, t[e[3100266] = "Proto_NewBieAdventureV2RoleInvalid"] = 3100266, t[e[3100267] = "Proto_NewBieAdventureV2TasksCrossChapter"] = 3100267, t[e[3100268] = "Proto_NewBieAdventureV2TaskNotComplete"] = 3100268, t[e[3100269] = "Proto_GeneralDailyResetCronNotFound"] = 3100269, t[e[3100270] = "Proto_ActivitySignConfigNotFound"] = 3100270, t[e[3100271] = "Proto_SignActivityFreeDropNoConfig"] = 3100271, t[e[3100272] = "Proto_SignActivityFreeDropAlreadyTaken"] = 3100272, t[e[3100273] = "Proto_NewBieV2NoLicense"] = 3100273, t[e[3100274] = "Proto_NewBieV1NoLicense"] = 3100274, t[e[3100275] = "Proto_WeekCardPersonalNoPermission"] = 3100275, t[e[3100276] = "Proto_WeekCardPersonalPermissionExpired"] = 3100276, t[e[3100277] = "Proto_WeekCardNotPersonal"] = 3100277, t[e[3100286] = "Proto_WeekCardInputErr"] = 3100286, t[e[3100278] = "Proto_WeekCardRecycleNoPermission"] = 3100278, t[e[3100323] = "Proto_NewPlayerSupportSameParent"] = 3100323, t[e[3100279] = "Proto_NewBieCourseV2ActivityNotOpen"] = 3100279, t[e[3100280] = "Proto_NewBieCourseV2ActivityCfgNotFound"] = 3100280, t[e[3100281] = "Proto_NewBieCourseV2ActivityEnd"] = 3100281, t[e[3100282] = "Proto_NewBieCourseV2InvalidInput"] = 3100282, t[e[3100283] = "Proto_NewBieCourseV2CfgNotFound"] = 3100283, t[e[3100284] = "Proto_NewBieCourseV2LevelNotEnough"] = 3100284, t[e[3100285] = "Proto_NewBieCourseV2RewardAlreadyTaken"] = 3100285, t[e[32e5] = "Proto_ErrNotGetFightInfoDtType"] = 32e5, t[e[3200001] = "Proto_ErrFightInfoDtType"] = 3200001, t[e[3200002] = "Proto_ErrSetFightInfoDtType"] = 3200002, t[e[3200003] = "Proto_ErrChangeDtTypeParamError"] = 3200003, t[e[33e5] = "Proto_ErrCurSceneNotMatch"] = 33e5, t[e[3300001] = "Proto_ErrTargetNotForDeadEye"] = 3300001, t[e[3300002] = "Proto_ErrDeadEyeCount"] = 3300002, t[e[3300003] = "Proto_ErrNoMoveEvent"] = 3300003, t[e[3300004] = "Proto_ErrEntityTypeNotSupport"] = 3300004, t[e[3300005] = "Proto_ErrExploreSkillNoActions"] = 3300005, t[e[3300006] = "Proto_ErrExploreSkillActionMultiGame"] = 3300006, t[e[3300007] = "Proto_ErrExploreSkillActionNotExist"] = 3300007, t[e[3300008] = "Proto_ErrMonsterNotGameplayTagComp"] = 3300008, t[e[3300009] = "Proto_ErrDecalEffectNotFound"] = 3300009, t[e[3300010] = "Proto_ErrEntityNotInCurMap"] = 3300010, t[e[3300011] = "Proto_ErrEntityNotInCurScene"] = 3300011, t[e[3300012] = "Proto_ErrEntityNotForNpcTimeSchedule"] = 3300012, t[e[3300013] = "Proto_ErrEntityNotInAnySchedule"] = 3300013, t[e[3300014] = "Proto_ErrSplineConfigNotFound"] = 3300014, t[e[3300015] = "Proto_ErrSplineIdxOutofBound"] = 3300015, t[e[3300016] = "Proto_ErrPositionConfig"] = 3300016, t[e[3300017] = "Proto_ErrSplineNotForTimeSchedule"] = 3300017, t[e[3300018] = "Proto_ErrHostPlayerNotSame"] = 3300018, t[e[3300019] = "Proto_ErrInteractType"] = 3300019, t[e[3300020] = "Proto_ErrEntityAlreadyDie"] = 3300020, t[e[3300021] = "Proto_ErrEntityAlreadyDestroyed"] = 3300021, t[e[3300022] = "Proto_ErrRequestLimitExceeded"] = 3300022, t[e[3300023] = "Proto_ErrOptionOutofBound"] = 3300023, t[e[3300024] = "Proto_ErrHoldHandInvalidActionType"] = 3300024, t[e[3300025] = "Proto_ErrMultiPreconditionChainError"] = 3300025, t[e[34e5] = "Proto_ErrBlackScreenIllegalSource"] = 34e5, t[e[3400001] = "Proto_ErrBeamReceiveEntityNotConfig"] = 3400001, t[e[3400002] = "Proto_ErrBeamReceiveCondition"] = 3400002, t[e[3400003] = "Proto_ErrBeamReceiveEntityNotConfig2"] = 3400003, t[e[3400004] = "Proto_ErrFlowerPollutionNotConfig"] = 3400004, t[e[3400005] = "Proto_ErrorFlowerPollutionState"] = 3400005, t[e[3400006] = "Proto_ErrDollGarbTimeOut"] = 3400006, t[e[3400007] = "Proto_ErrGrabMachineEntityNotConfig"] = 3400007, t[e[3400008] = "Proto_ErrGrabItemNotInConfig"] = 3400008, t[e[3400009] = "Proto_ErrItemHasBeenClipped"] = 3400009, t[e[3400010] = "Proto_ErrDollGrabNoCsvConfig"] = 3400010, t[e[3400011] = "Proto_ErrPlayerNotStartedPlaying"] = 3400011, t[e[3400012] = "Proto_ErrGrabShowcaseEntityNotConfig"] = 3400012, t[e[3400013] = "Proto_ErrPlayerBagNotDoll"] = 3400013, t[e[3400014] = "Proto_ErrDollIsDelivered"] = 3400014, t[e[3400015] = "Proto_ErrPlayerAlreadyPlaying"] = 3400015, t[e[3400016] = "Proto_ErrGrabItemTypeMismatch"] = 3400016, t[e[3400017] = "Proto_ErrDollGrabAlreadyPaused"] = 3400017, t[e[3400018] = "Proto_ErrDollGrabNotPaused"] = 3400018, t[e[3400019] = "Proto_ErrDollMachineDropReward"] = 3400019, t); o.yOs = (ie.create = function r(t)
+    }, ne); o.Q4n = (r = {}, (e = Object.create(r))[r[0] = "KRs"] = 0, e[r[1] = "Proto_RequestParamError"] = 1, e[r[2] = "Proto_InternalError"] = 2, e[r[3] = "Proto_UnKnownError"] = 3, e[r[4] = "Proto_ServerNotReady"] = 4, e[r[5] = "Proto_ServerFullLoad"] = 5, e[r[6] = "Proto_InvalidUserId"] = 6, e[r[7] = "Proto_InvalidToken"] = 7, e[r[8] = "Proto_InvalidRequest"] = 8, e[r[9] = "Proto_GmFail"] = 9, e[r[10] = "Proto_GmParamError"] = 10, e[r[11] = "Proto_GmException"] = 11, e[r[12] = "Proto_NotEnableGm"] = 12, e[r[13] = "Proto_NotElegantName"] = 13, e[r[14] = "Proto_ContainsDirtyWord"] = 14, e[r[15] = "Proto_DirtyWordServerError"] = 15, e[r[16] = "Proto_DirtyWordServerReturnEmpty"] = 16, e[r[17] = "Proto_DirtyWordCheckException"] = 17, e[r[18] = "Proto_ComponentNotExist"] = 18, e[r[19] = "Proto_ServerFullLoadGame"] = 19, e[r[20] = "Proto_ServerFullLoadGate"] = 20, e[r[21] = "Proto_PlayerLoggingInFlag"] = 21, e[r[22] = "Proto_GateLoginException"] = 22, e[r[23] = "Proto_GateLoginSeverSelectErr"] = 23, e[r[24] = "Proto_GateTokenAccessErr"] = 24, e[r[25] = "Proto_GateTokenAccessException"] = 25, e[r[26] = "Proto_GateLoginUserIdErr"] = 26, e[r[27] = "Proto_GateLoginNodeIdErr"] = 27, e[r[28] = "Proto_GateLoginCreateCharacterErr"] = 28, e[r[29] = "Proto_GateCreateCharacterException"] = 29, e[r[30] = "Proto_GateEnterGameAddressNotFound"] = 30, e[r[31] = "Proto_GateEnterGameException"] = 31, e[r[32] = "Proto_GateEnterGameCreatePlayerErr"] = 32, e[r[33] = "Proto_GateEnterGameAddPlayerErr"] = 33, e[r[34] = "Proto_GameGateNodeNotFound"] = 34, e[r[35] = "Proto_GamePlayerAdminExist"] = 35, e[r[36] = "Proto_GameReloginGateNodeNotFound"] = 36, e[r[37] = "Proto_GameReloginPlayerNotFound"] = 37, e[r[38] = "Proto_ServerNotOpen"] = 38, e[r[39] = "Proto_ServerMaintenance"] = 39, e[r[40] = "Proto_InvalidLoginType"] = 40, e[r[41] = "Proto_InvalidGateway"] = 41, e[r[42] = "Proto_SDKServerError"] = 42, e[r[43] = "Proto_TokenNotAuthrized"] = 43, e[r[44] = "Proto_HadBan"] = 44, e[r[45] = "Proto_NotInUserIdWhiteList"] = 45, e[r[46] = "Proto_NoHealthyGamesvr"] = 46, e[r[47] = "Proto_NoHealthyGateway"] = 47, e[r[48] = "Proto_GarFailed"] = 48, e[r[49] = "Proto_GarSdkCheckFail"] = 49, e[r[50] = "Proto_GarNoneUserInfo"] = 50, e[r[51] = "Proto_GarQueryUserInfoError"] = 51, e[r[52] = "Proto_GarNoRegion"] = 52, e[r[53] = "Proto_InternalExceptionCode"] = 53, e[r[54] = "Proto_DecodeExceptionCode"] = 54, e[r[55] = "Proto_EncodeExceptionCode"] = 55, e[r[56] = "Proto_InvalidRequestExceptionCode"] = 56, e[r[57] = "Proto_MessageOutOfLimitExceptionCode"] = 57, e[r[58] = "Proto_MessageNoHandler"] = 58, e[r[59] = "Proto_EncryptionNoCreate"] = 59, e[r[60] = "Proto_DecryptFail"] = 60, e[r[61] = "Proto_PlayerNotInTheScene"] = 61, e[r[62] = "Proto_NonReentrantExceptionCode"] = 62, e[r[63] = "Proto_PlayerLoggedOut"] = 63, e[r[64] = "Proto_MsgFunctionClose"] = 64, e[r[65] = "Proto_SeqNoError"] = 65, e[r[66] = "Proto_InvalidMessageType"] = 66, e[r[67] = "Proto_InvalidMessageHeader"] = 67, e[r[68] = "Proto_InvalidSeqNo"] = 68, e[r[69] = "Proto_InvalidMessageId"] = 69, e[r[70] = "Proto_ProtobufDecodeFailed"] = 70, e[r[71] = "Proto_ErrProtoSeedCheck"] = 71, e[r[72] = "Proto_MessageCouldNotBeRouted"] = 72, e[r[73] = "Proto_ErrPlayerLogined"] = 73, e[r[1e5] = "Proto_ClosedRegister"] = 1e5, e[r[100001] = "Proto_RegisterOutOfLimit"] = 100001, e[r[100002] = "Proto_HaveNoCharacter"] = 100002, e[r[100003] = "Proto_InvalidCharacterName"] = 100003, e[r[100004] = "Proto_CreateCharacterFailed"] = 100004, e[r[100005] = "Proto_CreateCharacterDuplicateKey"] = 100005, e[r[100006] = "Proto_PlayerAlreadyLogin"] = 100006, e[r[100007] = "Proto_PlayerLoggingIn"] = 100007, e[r[100008] = "Proto_ErrLoginGWReconnecting"] = 100008, e[r[100009] = "Proto_LoginRetry"] = 100009, e[r[100010] = "Proto_QueryPlayerDataFailed"] = 100010, e[r[100011] = "Proto_CheckPlayerDataFailed"] = 100011, e[r[100012] = "Proto_CheckPlayerDataFailedDebug"] = 100012, e[r[100013] = "Proto_LogoutUnknownError"] = 100013, e[r[100014] = "Proto_AccountLoggedInElsewhere"] = 100014, e[r[100015] = "Proto_AccountIsBlocked"] = 100015, e[r[100016] = "Proto_DataOverflow"] = 100016, e[r[100017] = "Proto_AccountBeKick"] = 100017, e[r[100018] = "Proto_AppVersionNotMatch"] = 100018, e[r[100019] = "Proto_LauncherVersionIsTooLow"] = 100019, e[r[100020] = "Proto_ResourceVersionIsTooLow"] = 100020, e[r[100021] = "Proto_CloseConnection"] = 100021, e[r[100022] = "Proto_ErrAcquirePlayerLockFailed"] = 100022, e[r[100023] = "Proto_ErrPlayerLoggingOut"] = 100023, e[r[100024] = "Proto_MessageChecksumFailed"] = 100024, e[r[100025] = "Proto_LoginTimeout"] = 100025, e[r[2e5] = "Proto_ErrWeaponDefault"] = 2e5, e[r[200001] = "Proto_ErrWeaponLevelLimit"] = 200001, e[r[200002] = "Proto_ErrWeaponBreachLimit"] = 200002, e[r[200003] = "Proto_ErrWeaponConsumeInvalid"] = 200003, e[r[200004] = "Proto_ErrWeaponPkgFull"] = 200004, e[r[200005] = "Proto_ErrRoleNoConfig"] = 200005, e[r[200006] = "Proto_ErrRoleIsActive"] = 200006, e[r[200007] = "Proto_ErrRoleNotActive"] = 200007, e[r[200008] = "Proto_ErrRoleOverNotEnough"] = 200008, e[r[200009] = "Proto_ErrRoleLevelNotEnough"] = 200009, e[r[200010] = "Proto_ErrRoleException"] = 200010, e[r[200011] = "Proto_ErrRoleNotExchange"] = 200011, e[r[200012] = "Proto_ErrRoleResonNotActive"] = 200012, e[r[200013] = "Proto_ErrRoleResonIsActive"] = 200013, e[r[200014] = "Proto_ErrRoleConfigNotRight"] = 200014, e[r[200015] = "Proto_ErrRoleLevelMax"] = 200015, e[r[200016] = "Proto_ErrRolePerResonNotActive"] = 200016, e[r[200017] = "Proto_ErrRoleConditionNotFind"] = 200017, e[r[200018] = "Proto_ErrRoleConditionNoEnough"] = 200018, e[r[200019] = "Proto_ErrRoleInvalidNameLength"] = 200019, e[r[200020] = "Proto_ErrRoleExpInvalid"] = 200020, e[r[200021] = "Proto_ErrRoleActiveNeedNoEnough"] = 200021, e[r[200022] = "Proto_ErrRoleResonMaxLevel"] = 200022, e[r[200023] = "Proto_ErrRoleProtoError"] = 200023, e[r[200024] = "Proto_ErrRoleItemListEmpty"] = 200024, e[r[200025] = "Proto_ErrRoleItemListCountOutRange"] = 200025, e[r[200026] = "Proto_ErrRoleItemExpError"] = 200026, e[r[200027] = "Proto_ErrRolePhantPosError"] = 200027, e[r[200028] = "Proto_ErrRolePhantSameError"] = 200028, e[r[200029] = "Proto_ErrRolePhantEmptyError"] = 200029, e[r[200030] = "Proto_ErrRoleItemListNoEnough"] = 200030, e[r[200031] = "Proto_ErrRoleGetSkillByIdFailed"] = 200031, e[r[200032] = "Proto_ErrRoleFavorLevelNotEnough"] = 200032, e[r[200033] = "Proto_ErrRolSkillNodeType"] = 200033, e[r[200034] = "Proto_ErrRolSkillNodeTypeActive"] = 200034, e[r[200035] = "Proto_ErrRolSkillNodeTypeUlock"] = 200035, e[r[200036] = "Proto_ErrRolSkillPointsNotEnough"] = 200036, e[r[200037] = "Proto_ErrTrialRoleExist"] = 200037, e[r[200038] = "Proto_ErrTrialRoleNotExist"] = 200038, e[r[200039] = "Proto_ErrTrialRoleRegionDataExist"] = 200039, e[r[200040] = "Proto_ErrTrialRoleBtObjDataExist"] = 200040, e[r[200041] = "Proto_ErrTrialRoleRegionExist"] = 200041, e[r[200042] = "Proto_ErrTrialRoleRegionNotExist"] = 200042, e[r[200043] = "Proto_ErrLoadEquipDefault"] = 200043, e[r[200044] = "Proto_ErrLoadEquipInvalidPos"] = 200044, e[r[200045] = "Proto_ErrLoadEquipInvalidRole"] = 200045, e[r[200046] = "Proto_ErrLoadEquipRoleConfig"] = 200046, e[r[200047] = "Proto_ErrPhantomIdNotExist"] = 200047, e[r[200048] = "Proto_ErrPhantomNotExist"] = 200048, e[r[200049] = "Proto_ErrPhantomLvupMax"] = 200049, e[r[200050] = "Proto_ErrPhantomLvupMismatchItemId"] = 200050, e[r[200051] = "Proto_ErrPhantomLvupNoItem"] = 200051, e[r[200052] = "Proto_ErrPhantomLvupLimit"] = 200052, e[r[200053] = "Proto_ErrPhantomItemType"] = 200053, e[r[200054] = "Proto_ErrPhantomInvalidPos"] = 200054, e[r[200055] = "Proto_ErrPhantomConfigNotFound"] = 200055, e[r[200056] = "Proto_ErrPhantomItemNotExist"] = 200056, e[r[200057] = "Proto_ErrPhantomPropNotExist"] = 200057, e[r[200058] = "Proto_ErrPhantomQaulityNotExist"] = 200058, e[r[200059] = "Proto_ErrPhantomBreachNotExist"] = 200059, e[r[200060] = "Proto_ErrPhantomLevelNotEnough"] = 200060, e[r[200061] = "Proto_ErrPhantomExpItemNotExist"] = 200061, e[r[200062] = "Proto_ErrPhantomSubPropRandomErr"] = 200062, e[r[200063] = "Proto_ErrPhantomSubPropNotEnough"] = 200063, e[r[200064] = "Proto_ErrPhantomSubPropGenDupicate"] = 200064, e[r[200065] = "Proto_ErrPhantomSubStrengthenPropNotExist"] = 200065, e[r[200066] = "Proto_ErrPhantomLevelConfigNotExist"] = 200066, e[r[200067] = "Proto_ErrPhantomLevelUpConsumeItemNotEnough"] = 200067, e[r[200068] = "Proto_ErrPhantomLevelUpMaterialLock"] = 200068, e[r[200069] = "Proto_ErrPhantomLevelUpConsumeItemErr"] = 200069, e[r[200070] = "Proto_ErrPhantomLevelUpRepeatItem"] = 200070, e[r[200071] = "Proto_ErrPhantomMainPropNotExist"] = 200071, e[r[200072] = "Proto_ErrPhantomGrowthNotExist"] = 200072, e[r[200073] = "Proto_ErrPhantomBreachItemCount"] = 200073, e[r[200074] = "Proto_ErrPhantomBreachRepeatItem"] = 200074, e[r[200075] = "Proto_ErrPhantomDecomposeEquiped"] = 200075, e[r[200076] = "Proto_ErrPhantomDecomposeFail"] = 200076, e[r[200077] = "Proto_ErrPhantomBreachBindItem"] = 200077, e[r[200078] = "Proto_ErrPhantomBreachErrItem"] = 200078, e[r[200079] = "Proto_ErrPhantomRecommendNoData"] = 200079, e[r[200080] = "Proto_ErrPhantomCannotTakeOff"] = 200080, e[r[200081] = "Proto_ErrPhantomCannotReplace"] = 200081, e[r[200082] = "Proto_ErrVisionSkillFavoriteTypeLimit"] = 200082, e[r[200083] = "Proto_ErrVisionSkillFavoriteCountLimit"] = 200083, e[r[200084] = "Proto_ErrVisionSkillCfgNotFound"] = 200084, e[r[200085] = "Proto_ErrVisionSkillNotFound"] = 200085, e[r[200086] = "Proto_ErrVisionSkillLevelUpMax"] = 200086, e[r[200087] = "Proto_ErrVisionSkillLevelUpLimit"] = 200087, e[r[200088] = "Proto_ErrVisionSkillSlotNotFound"] = 200088, e[r[200089] = "Proto_ErrVisionSkillEquipTypeLimit"] = 200089, e[r[200090] = "Proto_ErrVisionSkillUnEquipLimit"] = 200090, e[r[200091] = "Proto_ErrVisionSkillGemCfgNotFound"] = 200091, e[r[200092] = "Proto_ErrVisionSkillEquipLimit"] = 200092, e[r[200093] = "Proto_ErrVisionSkillGemLimit"] = 200093, e[r[200094] = "Proto_ErrVisionSkillOperFail"] = 200094, e[r[200095] = "Proto_ErrVisionSkillSlotEquipLimit"] = 200095, e[r[200096] = "Proto_ErrExploreSkillRouletteRepeat"] = 200096, e[r[200097] = "Proto_ErrItemCfgNotFound"] = 200097, e[r[200098] = "Proto_ErrItemNotFound"] = 200098, e[r[200099] = "Proto_ErrItemNotEnough"] = 200099, e[r[200100] = "Proto_ErrItemDecomposeLimit"] = 200100, e[r[200101] = "Proto_ErrItemUseLevelLimit"] = 200101, e[r[200102] = "Proto_ErrItemLockLimit"] = 200102, e[r[200103] = "Proto_ErrItemInvalidParams"] = 200103, e[r[200104] = "Proto_ErrItemDecomposeFail"] = 200104, e[r[200105] = "Proto_ErrItemUseFail"] = 200105, e[r[200106] = "Proto_ErrExchangeRewardCostItemNotEnough"] = 200106, e[r[200107] = "Proto_ExchangeRewardSuccess"] = 200107, e[r[200108] = "Proto_ErrPkgCapacityNotEnough"] = 200108, e[r[200109] = "Proto_ErrGiftOptionalCount"] = 200109, e[r[200110] = "Proto_ErrGiftOptionalNotExists"] = 200110, e[r[200111] = "Proto_ErrGiftNotExists"] = 200111, e[r[200112] = "Proto_ErrItemCount"] = 200112, e[r[200113] = "Proto_ErrItemIdNotContain"] = 200113, e[r[200114] = "Proto_ErrItemTypeNotContain"] = 200114, e[r[200115] = "Proto_ErrCalabashMaxLevel"] = 200115, e[r[200116] = "Proto_ErrCalabashConfig"] = 200116, e[r[200117] = "Proto_ErrCalabashLevelUp"] = 200117, e[r[200118] = "Proto_ErrCalabashExp"] = 200118, e[r[200119] = "Proto_ErrCalabashDevelopNoReward"] = 200119, e[r[200120] = "Proto_ErrCalabashMonsterNotFound"] = 200120, e[r[200121] = "Proto_PropRewardTips"] = 200121, e[r[200122] = "Proto_ErrEnergyMaxCharge"] = 200122, e[r[200123] = "Proto_ErrStateCanotTeleport"] = 200123, e[r[200124] = "Proto_ErrStateCannotEnterInst"] = 200124, e[r[200125] = "Proto_ErrStateCannotOnline"] = 200125, e[r[200126] = "Proto_ErrStateCannotChangeFormation"] = 200126, e[r[200127] = "Proto_ErrReportPlayerCountLimit"] = 200127, e[r[200128] = "Proto_ErrReportPlayerReasonNotFound"] = 200128, e[r[200129] = "Proto_ErrReportMessageLengthLimit"] = 200129, e[r[200130] = "Proto_ErrCookingToolFixed"] = 200130, e[r[200131] = "Proto_ErrCookingFormulaNotFound"] = 200131, e[r[200132] = "Proto_ErrCookingCount"] = 200132, e[r[200133] = "Proto_ErrCookingProcessNotFound"] = 200133, e[r[200134] = "Proto_ErrCookingLevelNotFound"] = 200134, e[r[200135] = "Proto_ErrCookingLevelLimt"] = 200135, e[r[200136] = "Proto_ErrCookingInteractiveNotFound"] = 200136, e[r[200137] = "Proto_ErrCookingFuncNotOpen"] = 200137, e[r[200138] = "Proto_ErrChallengeNotFound"] = 200138, e[r[200139] = "Proto_ErrChallengeNoTeam"] = 200139, e[r[200140] = "Proto_ErrChallengeTeamLimit"] = 200140, e[r[200141] = "Proto_ErrChallengeTeamMemLimit"] = 200141, e[r[200142] = "Proto_ErrChallengeChangeFormation"] = 200142, e[r[200143] = "Proto_ErrChallengeFunNotOpen"] = 200143, e[r[200144] = "Proto_ErrChallengeSeasonUpdate"] = 200144, e[r[200145] = "Proto_ErrChallengeLockRoleLimit"] = 200145, e[r[200146] = "Proto_ErrChallengeRoleLocked"] = 200146, e[r[200147] = "Proto_ErrChallengeNoRoleAlive"] = 200147, e[r[200148] = "Proto_ErrChallengeFormationEmpty"] = 200148, e[r[200149] = "Proto_ErrCycleChallengeNoRoleAlive"] = 200149, e[r[200150] = "Proto_ErrCycleChallengeFormationEmpty"] = 200150, e[r[200151] = "Proto_ErrInfluenceLocked"] = 200151, e[r[200152] = "Proto_ErrInfluenceRewardNotFound"] = 200152, e[r[200153] = "Proto_ErrInfluenceConfigNotFound"] = 200153, e[r[200154] = "Proto_ErrReputationLimit"] = 200154, e[r[200155] = "Proto_ErrInfluenceRewardFailed"] = 200155, e[r[200156] = "Proto_ErrInfluenceFunNotOpen"] = 200156, e[r[200157] = "Proto_ErrForgeFuncNotOpen"] = 200157, e[r[200158] = "Proto_ErrForgeCountLimit"] = 200158, e[r[200159] = "Proto_ErrForgeLocked"] = 200159, e[r[200160] = "Proto_ErrForgeConfigNotFound"] = 200160, e[r[200161] = "Proto_ErrForgeUnlocked"] = 200161, e[r[200162] = "Proto_ErrSynthesisFuncNotOpen"] = 200162, e[r[200163] = "Proto_ErrSynthesisConfigNotFound"] = 200163, e[r[200164] = "Proto_ErrSynthesisCountLimit"] = 200164, e[r[200165] = "Proto_ErrSynthesisLocked"] = 200165, e[r[200166] = "Proto_ErrSynthesisLevelNotFound"] = 200166, e[r[200167] = "Proto_ErrSynthesisLevelLimit"] = 200167, e[r[200168] = "Proto_ErrSynthesisCannotUnlock"] = 200168, e[r[200169] = "Proto_ErrSynthesisUnlocked"] = 200169, e[r[200170] = "Proto_ErrTrialRoleCannotMatch"] = 200170, e[r[200171] = "Proto_ErrPhantomFormationTeleport"] = 200171, e[r[200172] = "Proto_ErrPhantomFormationEnterInst"] = 200172, e[r[200173] = "Proto_ErrPhantomFormationMultiPlay"] = 200173, e[r[200174] = "Proto_ErrPhantomFormationAdvice"] = 200174, e[r[200175] = "Proto_ErrPhantomFormationChangeFormation"] = 200175, e[r[200176] = "Proto_ErrPhantomFormationRepeat"] = 200176, e[r[200177] = "Proto_ErrPhantomFormationChangeFailed"] = 200177, e[r[200178] = "Proto_ErrRoleChangeRoleCreateFailed"] = 200178, e[r[200179] = "Proto_ErrRoleChangeRoleUpdateCreateFailed"] = 200179, e[r[200180] = "Proto_ErrRoleChangeRoleNotUnlock"] = 200180, e[r[200181] = "Proto_ErrRoleChangeMultiPlay"] = 200181, e[r[200182] = "Proto_ErrRoleChangeInst"] = 200182, e[r[200183] = "Proto_ErrRoleChangeElementFunc"] = 200183, e[r[200184] = "Proto_ErrPhantomFormationCannotJoin"] = 200184, e[r[200185] = "Proto_ErrPhantomFormationHost"] = 200185, e[r[200186] = "Proto_ErrRoleChangeShowAllRole"] = 200186, e[r[200187] = "Proto_ErrInteractBoardEntityNotFound"] = 200187, e[r[200188] = "Proto_ErrInteractBoardRange"] = 200188, e[r[200189] = "Proto_ErrInteractBoardSystemNotFound"] = 200189, e[r[200190] = "Proto_ErrInteractBoardEntityConfig"] = 200190, e[r[200191] = "Proto_ErrInteractEntranceNotFound"] = 200191, e[r[200192] = "Proto_ErrInteractEntranceNotMatch"] = 200192, e[r[200193] = "Proto_ErrItemMaxUseCount"] = 200193, e[r[200194] = "Proto_ErrFuncNotExist"] = 200194, e[r[200195] = "Proto_ErrPhantomChangeInBattle"] = 200195, e[r[200196] = "Proto_ErrItemCanNotDestroy"] = 200196, e[r[200197] = "Proto_ErrPhantomEquipSourceCost"] = 200197, e[r[200198] = "Proto_ErrPhantomEquipTargetCost"] = 200198, e[r[200199] = "Proto_ErrPhantomEquipDuplicate"] = 200199, e[r[200200] = "Proto_ErrPhantomAutoEquipFromOther"] = 200200, e[r[200201] = "Proto_ErrPhantomConsumeItemCount"] = 200201, e[r[200202] = "Proto_ErrPhantomConsumeItemDuplicate"] = 200202, e[r[200203] = "Proto_ErrPhantomConsumeItemIncrDuplicate"] = 200203, e[r[200204] = "Proto_ErrPhantomConsumeItem"] = 200204, e[r[200205] = "Proto_ErrPhantomConsumeNoExp"] = 200205, e[r[200206] = "Proto_ErrPhantomBreachPos"] = 200206, e[r[200207] = "Proto_ErrPhantomBreachSuspend"] = 200207, e[r[200208] = "Proto_ErrPhantomBreachQuality"] = 200208, e[r[200209] = "Proto_ErrPhantomBreachExp"] = 200209, e[r[200210] = "Proto_ErrPhantomBreachConsumeItem"] = 200210, e[r[200211] = "Proto_ErrPhantomBreachNoSuspend"] = 200211, e[r[200212] = "Proto_ErrPhantomSpecialSkillRole"] = 200212, e[r[200213] = "Proto_ErrPhantomNotEquip"] = 200213, e[r[200214] = "Proto_ErrPhantomSpecilSkillPos"] = 200214, e[r[200215] = "Proto_ErrPhantomSubPropPlanConfig"] = 200215, e[r[200216] = "Proto_ErrPhantomMainPropGenFail"] = 200216, e[r[200217] = "Proto_ErrLivenessFuncNotOpen"] = 200217, e[r[200218] = "Proto_ErrLivenessTaskNotFound"] = 200218, e[r[200219] = "Proto_ErrLivenessTaskDataNotFound"] = 200219, e[r[200220] = "Proto_ErrLivenessTaskNotFinish"] = 200220, e[r[200221] = "Proto_ErrLivenessTaskRewarded"] = 200221, e[r[200222] = "Proto_ErrLivenessRewardNotFound"] = 200222, e[r[200223] = "Proto_ErrLivenessGoalNotReach"] = 200223, e[r[200224] = "Proto_ErrLivenessRewardParam"] = 200224, e[r[200225] = "Proto_ErrLivenessTaskRewardParam"] = 200225, e[r[200226] = "Proto_ErrWeaponLevelUpComsumeCount"] = 200226, e[r[200227] = "Proto_ErrWeaponConsumeSelf"] = 200227, e[r[200228] = "Proto_ErrWeaponConsumeItemNotFound"] = 200228, e[r[200229] = "Proto_ErrWeaponConsumeItemIdNotFound"] = 200229, e[r[200230] = "Proto_ErrWeaponLocked"] = 200230, e[r[200231] = "Proto_ErrWeaponConsumeDuplicate"] = 200231, e[r[200232] = "Proto_ErrWeaponEquiped"] = 200232, e[r[200233] = "Proto_ErrWeaponLevelUpItemDuplicate"] = 200233, e[r[200234] = "Proto_ErrWeaponLevelUpNoExp"] = 200234, e[r[200235] = "Proto_ErrWeaponLevelUpLevel"] = 200235, e[r[200236] = "Proto_ErrPhantomMainPropNotMatch"] = 200236, e[r[200237] = "Proto_ErrPhantomSubPropNotMatch"] = 200237, e[r[200238] = "Proto_ErrPhantomEquiped"] = 200238, e[r[200239] = "Proto_ErrAdviceNotInit"] = 200239, e[r[200240] = "Proto_ErrTowerChallengeNotOpen"] = 200240, e[r[200241] = "Proto_ErrTowerNotInChallenge"] = 200241, e[r[200242] = "Proto_ErrTowerConfigNotFound"] = 200242, e[r[200243] = "Proto_ErrTowerChallengeNotInOpenTime"] = 200243, e[r[200244] = "Proto_ErrTowerInChallenge"] = 200244, e[r[200245] = "Proto_ErrTowerFormationCount"] = 200245, e[r[200246] = "Proto_ErrTowerFormationRoleDuplicate"] = 200246, e[r[200247] = "Proto_ErrTowerRoleCost"] = 200247, e[r[200248] = "Proto_ErrTowerDifficultyNotClear"] = 200248, e[r[200249] = "Proto_ErrTowerFloorNotClear"] = 200249, e[r[200250] = "Proto_ErrTowerAreaNotClear"] = 200250, e[r[200251] = "Proto_ErrTowerRecommendNotSettle"] = 200251, e[r[200252] = "Proto_ErrTowerRewardNotFound"] = 200252, e[r[200253] = "Proto_ErrTowerNoReward"] = 200253, e[r[200254] = "Proto_ErrTowerRewarded"] = 200254, e[r[200255] = "Proto_ErrTowerRewardTarget"] = 200255, e[r[200256] = "Proto_ErrTowerSeasonUpdate"] = 200256, e[r[200257] = "Proto_ErrLordGymConfigNotFound"] = 200257, e[r[200258] = "Proto_ErrLordGymNotInPlay"] = 200258, e[r[200259] = "Proto_ErrLordGymLock"] = 200259, e[r[200260] = "Proto_ErrLordGymBtTreeNotFound"] = 200260, e[r[200261] = "Proto_ErrRoleSexFuncNotOpen"] = 200261, e[r[200262] = "Proto_ErrPhantomSubPropLocked"] = 200262, e[r[200263] = "Proto_ErrPhantomIdentifyNoCost"] = 200263, e[r[200264] = "Proto_ErrGiftPackType"] = 200264, e[r[200265] = "Proto_ErrGiftPackUseLimit"] = 200265, e[r[200266] = "Proto_ErrCdKeyNotEnable"] = 200266, e[r[200267] = "Proto_ErrCdKeyRequestCount"] = 200267, e[r[200268] = "Proto_ErrCdKeyRequestErr"] = 200268, e[r[200269] = "Proto_ErrCdKeyRequestDataErr"] = 200269, e[r[200270] = "Proto_ErrCdKeyException"] = 200270, e[r[200271] = "Proto_ErrCdKeyProcessCount"] = 200271, e[r[200272] = "Proto_ErrCdKeyNotFound"] = 200272, e[r[200273] = "Proto_ErrCdKeyBatchNotFound"] = 200273, e[r[200274] = "Proto_ErrCdKeyNotInValidTime"] = 200274, e[r[200275] = "Proto_ErrCdKeyBatchMaxCount"] = 200275, e[r[200276] = "Proto_ErrCdKeyEachPlayerMaxCount"] = 200276, e[r[200277] = "Proto_ErrCdKeyGroupCount"] = 200277, e[r[200278] = "Proto_ErrCdKeyCondition"] = 200278, e[r[200279] = "Proto_ErrCdKeyAddCountFail"] = 200279, e[r[200280] = "Proto_ErrCdKeyLength"] = 200280, e[r[200281] = "Proto_ErrCdKeyCharacter"] = 200281, e[r[200282] = "Proto_ErrGiftPackRandomErr"] = 200282, e[r[200283] = "Proto_ErrReconnectUserWhiteList"] = 200283, e[r[200284] = "Proto_ErrReconnectChannelWhiteList"] = 200284, e[r[200285] = "Proto_ErrReconnectIpInvalid"] = 200285, e[r[200286] = "Proto_ErrReconnectIpWhiteList"] = 200286, e[r[200287] = "Proto_ErrCdKeyExpire"] = 200287, e[r[200288] = "Proto_ErrWeaponResonLevelLimit"] = 200288, e[r[200289] = "Proto_ErrWeaponConfigNotFound"] = 200289, e[r[200290] = "Proto_ErrWeaponResonConfigNotFound"] = 200290, e[r[200291] = "Proto_ErrWeaponResonConsumeItem"] = 200291, e[r[200292] = "Proto_ErrWeaponResonConsumeGold"] = 200292, e[r[200293] = "Proto_ErrDestroyItemDuplicate"] = 200293, e[r[200294] = "Proto_ErrDestroyWeapon"] = 200294, e[r[200295] = "Proto_ErrCannotDestroyItem"] = 200295, e[r[200296] = "Proto_ErrCannotDestroyPhantom"] = 200296, e[r[200297] = "Proto_ErrCannotDestroyWeaponForm"] = 200297, e[r[200298] = "Proto_ErrCannotDestroyItemUnknown"] = 200298, e[r[200299] = "Proto_ErrWeaponConsumeQuality"] = 200299, e[r[200300] = "Proto_ErrPhantomSkinChangeCd"] = 200300, e[r[200301] = "Proto_ErrPhantomSkinUnlock"] = 200301, e[r[200302] = "Proto_ErrPhantomSkinMatch"] = 200302, e[r[200303] = "Proto_ErrLoginGameTainted"] = 200303, e[r[200304] = "Proto_ErrCookLimitCount"] = 200304, e[r[200305] = "Proto_ErrCookLimitTime"] = 200305, e[r[200306] = "Proto_ErrForgeLimitCount"] = 200306, e[r[200307] = "Proto_ErrForgeLimitTime"] = 200307, e[r[200308] = "Proto_ErrSynthesisLimitCount"] = 200308, e[r[200309] = "Proto_ErrSynthesisLimitTime"] = 200309, e[r[200310] = "Proto_ErrLoginIpBan"] = 200310, e[r[200311] = "Proto_ErrLoginDeviceBan"] = 200311, e[r[200312] = "Proto_ErrRoleNameEmpty"] = 200312, e[r[200313] = "Proto_ErrAdviceLength"] = 200313, e[r[200314] = "Proto_ErrPhantomRefiningCount"] = 200314, e[r[200315] = "Proto_ErrPhantomRefiningScore"] = 200315, e[r[200316] = "Proto_ErrPhantomRefiningTotalScore"] = 200316, e[r[200317] = "Proto_ErrPhantomRefiningDeveloped"] = 200317, e[r[200318] = "Proto_ErrPhotoMemoryCollectConfig"] = 200318, e[r[200319] = "Proto_ErrPhotoMemoryFuncNotOpen"] = 200319, e[r[200320] = "Proto_ErrPhotoMemoryCollectLock"] = 200320, e[r[200321] = "Proto_ErrPhotoMemoryCollectRewarded"] = 200321, e[r[200322] = "Proto_ErrRoleCount"] = 200322, e[r[200323] = "Proto_ErrCookFormulaUnlocked"] = 200323, e[r[200324] = "Proto_ErrForgeFormulaUnlocked"] = 200324, e[r[200325] = "Proto_ErrSynthesisFormulaUnlocked"] = 200325, e[r[200326] = "Proto_ErrCookFormulaBuyCount"] = 200326, e[r[200327] = "Proto_ErrForgeFormulaBuyCount"] = 200327, e[r[200328] = "Proto_ErrSynthesisFormulaBuyCount"] = 200328, e[r[200329] = "Proto_ErrCdKeyDailyVerifyCount"] = 200329, e[r[200330] = "Proto_ErrLongShanTaskNotFound"] = 200330, e[r[200331] = "Proto_ErrLongShanActivityClosed"] = 200331, e[r[200332] = "Proto_ErrLongShanTaskNotAccept"] = 200332, e[r[200333] = "Proto_ErrLongShanTaskNotComplete"] = 200333, e[r[200334] = "Proto_ErrLongShanTaskRewarded"] = 200334, e[r[200335] = "Proto_ErrTowerDefenceRewardParamErr"] = 200335, e[r[200336] = "Proto_ErrTowerDefenceInstanceNotFound"] = 200336, e[r[200337] = "Proto_ErrTowerDefenceActivityNotOpen"] = 200337, e[r[200338] = "Proto_ErrTowerDefenceActivityDataNotFound"] = 200338, e[r[200339] = "Proto_ErrTowerDefenceInstDataNotFound"] = 200339, e[r[200340] = "Proto_ErrTowerDefenceInstRewarded"] = 200340, e[r[200341] = "Proto_ErrTowerDefenceInstScoreNotEnough"] = 200341, e[r[200342] = "Proto_ErrTowerDefenceScoreRewarded"] = 200342, e[r[200343] = "Proto_ErrTowerDefenceScoreRewardNotEnough"] = 200343, e[r[200344] = "Proto_ErrTowerDefenceScoreRewardNotFound"] = 200344, e[r[200345] = "Proto_ErrTowerDefenceInstBuffNotEnable"] = 200345, e[r[200346] = "Proto_ErrTowerDefencePhantomDuplicate"] = 200346, e[r[200347] = "Proto_ErrTowerDefencePhantomNotSelect"] = 200347, e[r[200348] = "Proto_ErrorTowerDefenceInstNotOpen"] = 200348, e[r[200349] = "Proto_ErrorTowerDefenceInstCondition"] = 200349, e[r[200350] = "Proto_ErrNameModifyCd"] = 200350, e[r[200351] = "Proto_ErrNameVerifying"] = 200351, e[r[200352] = "Proto_ErrTimePointRewardActivityConfigNotFound"] = 200352, e[r[200353] = "Proto_ErrTimePointRewardActivityNotOpen"] = 200353, e[r[200354] = "Proto_ErrTimePointRewardActivityRewarded"] = 200354, e[r[200355] = "Proto_ErrTimePointRewardActivityTime"] = 200355, e[r[200356] = "Proto_ErrCDKeyVerifying"] = 200356, e[r[200357] = "Proto_ErrorTowerDefenceInstLocked"] = 200357, e[r[200358] = "Proto_ErrTrackMoonEntrustLocked"] = 200358, e[r[200359] = "Proto_ErrTrackMoonRoleLocked"] = 200359, e[r[200360] = "Proto_ErrTrackMoonBuildLocked"] = 200360, e[r[200361] = "Proto_ErrTrackMoonBuildEntity"] = 200361, e[r[200362] = "Proto_ErrCopyUserRequestErr"] = 200362, e[r[200363] = "Proto_ErrCopyUserInserting"] = 200363, e[r[200364] = "Proto_ErrCopyUserErr"] = 200364, e[r[200365] = "Proto_ErrCopyUserDataErr"] = 200365, e[r[200366] = "Proto_ErrCopyUserInsertErr"] = 200366, e[r[200367] = "Proto_ErrCopyUserInsertFailed"] = 200367, e[r[200368] = "Proto_ErrRiskHarvestBuffGroupNotFound"] = 200368, e[r[200369] = "Proto_ErrRiskHarvestActivityClosePlay"] = 200369, e[r[200370] = "Proto_ErrRiskHarvestModeChangeClosePlay"] = 200370, e[r[200371] = "Proto_ErrRiskHarvestLeaveClosePlay"] = 200371, e[r[200372] = "Proto_ErrRiskHarvestInstNotFound"] = 200372, e[r[200373] = "Proto_ErrRiskHarvestActivityNotOpen"] = 200373, e[r[200374] = "Proto_ErrRiskHarvestInstDataNotFound"] = 200374, e[r[200375] = "Proto_ErrRiskHarvestInstRewarded"] = 200375, e[r[200376] = "Proto_ErrRiskHarvestInstNotPass"] = 200376, e[r[200377] = "Proto_ErrRiskHarvestScoreRewardNotFound"] = 200377, e[r[200378] = "Proto_ErrRiskHarvestScoreRewarded"] = 200378, e[r[200379] = "Proto_ErrRiskHarvestScoreNotEnough"] = 200379, e[r[200380] = "Proto_ErrRiskHarvestRoleTrial"] = 200380, e[r[200381] = "Proto_ErrRiskHarvestMatching"] = 200381, e[r[200382] = "Proto_ErrRiskHarvestNotDefaultWorld"] = 200382, e[r[200383] = "Proto_ErrRiskHarvestMultiMode"] = 200383, e[r[200384] = "Proto_ErrRiskHarvestInstLocked"] = 200384, e[r[200385] = "Proto_ErrRiskHarvestInstTeleportEntityNotFound"] = 200385, e[r[200386] = "Proto_ErrRiskHarvestInstOpen"] = 200386, e[r[200387] = "Proto_ErrRiskHarvestPlayOpenFailed"] = 200387, e[r[200388] = "Proto_ErrRiskHarvestPlayDataNotFound"] = 200388, e[r[200389] = "Proto_ErrRiskHarvestBuffNoReward"] = 200389, e[r[200390] = "Proto_ErrRiskHarvestBuffRewarded"] = 200390, e[r[200391] = "Proto_ErrRiskHarvestBuffLocked"] = 200391, e[r[200392] = "Proto_ErrRiskHarvestBuffCountRewardNotFound"] = 200392, e[r[200393] = "Proto_ErrRiskHarvestBuffCountRewarded"] = 200393, e[r[200394] = "Proto_ErrRiskHarvestBuffCountNotEnough"] = 200394, e[r[200395] = "Proto_ErrRiskHarvestInstScoreNotEnough"] = 200395, e[r[200396] = "Proto_ErrItemDisuseLimit"] = 200396, e[r[200397] = "Proto_ErrItemDisuseFunc"] = 200397, e[r[200398] = "Proto_ErrPhantomRefiningMaxCount"] = 200398, e[r[200399] = "Proto_ErrPhantomRefiningDulplicate"] = 200399, e[r[200400] = "Proto_ErrPhantomNotNormal"] = 200400, e[r[200401] = "Proto_ErrGetSelfPsnOnlineId"] = 200401, e[r[200402] = "Proto_ErrGetPsnUserPlayerErr"] = 200402, e[r[200403] = "Proto_ErrTowerDefenceHostLeave"] = 200403, e[r[200404] = "Proto_ErrRiskHarvestNotInInst"] = 200404, e[r[200405] = "Proto_ErrEnterInstTypeErr"] = 200405, e[r[200406] = "Proto_ErrInputSettingCount"] = 200406, e[r[200407] = "Proto_ErrInputSettingDeviceType"] = 200407, e[r[200408] = "Proto_ErrInputSettingActionCount"] = 200408, e[r[200409] = "Proto_ErrInputSettingAxisCount"] = 200409, e[r[200410] = "Proto_ErrInputCombinationActionCount"] = 200410, e[r[200411] = "Proto_ErrInputCombinationAxisCount"] = 200411, e[r[200412] = "Proto_ErrInputSettingActionName"] = 200412, e[r[200413] = "Proto_ErrInputSettingAxisName"] = 200413, e[r[200414] = "Proto_ErrInputCombinationActionName"] = 200414, e[r[200415] = "Proto_ErrInputCombinationAxisName"] = 200415, e[r[200416] = "Proto_ErrInputActionKeyNameLength"] = 200416, e[r[200417] = "Proto_ErrInputActionKeyLength"] = 200417, e[r[200418] = "Proto_ErrInputAxisKeyNameLength"] = 200418, e[r[200419] = "Proto_ErrInputAxisKeyLength"] = 200419, e[r[200420] = "Proto_ErrInputCombinationActionKeyNameLength"] = 200420, e[r[200421] = "Proto_ErrInputCombinationActionKeyLength"] = 200421, e[r[200422] = "Proto_ErrInputCombinationActionKeyListLength"] = 200422, e[r[200423] = "Proto_ErrInputCombinationAxisKeyNameLength"] = 200423, e[r[200424] = "Proto_ErrInputCombinationAxisKeyLength"] = 200424, e[r[200425] = "Proto_ErrInputCombinationAxisKeyListLength"] = 200425, e[r[200426] = "Proto_ErrInputDeviceSubTypeLength"] = 200426, e[r[200427] = "Proto_ErrPSNAccountBlocked"] = 200427, e[r[200428] = "Proto_ErrRoleNameInvalid"] = 200428, e[r[200429] = "Proto_ErrMailBindRewardNotBind"] = 200429, e[r[200430] = "Proto_ErrMailBindRewarded"] = 200430, e[r[200431] = "Proto_ErrInputSettingNull"] = 200431, e[r[200432] = "Proto_ErrMultiInstExchangeCountErr"] = 200432, e[r[200433] = "Proto_ErrMultiInstExchangeFirstPass"] = 200433, e[r[200434] = "Proto_ErrMultiInstExchangeActivity"] = 200434, e[r[200435] = "Proto_ErrMultiInstExchangeFuncNotOpen"] = 200435, e[r[200436] = "Proto_ErrMultiInstExchangeTypeErr"] = 200436, e[r[200437] = "Proto_ErrMultiInstExchangeLevelTypeErr"] = 200437, e[r[200438] = "Proto_ErrRoleSkinLocked"] = 200438, e[r[200439] = "Proto_ErrRoleSkinConfig"] = 200439, e[r[200440] = "Proto_ErrRoleSkinNotMatch"] = 200440, e[r[200441] = "Proto_ErrRoleSkinWeaponNotSuit"] = 200441, e[r[200442] = "Proto_ErrSdkLoginResetByPeer"] = 200442, e[r[200443] = "Proto_ErrSdkLoginHttpRequestException"] = 200443, e[r[200444] = "Proto_ErrSdkLoginTaskTimeout"] = 200444, e[r[200445] = "Proto_ErrSdkLoginTaskCanceled"] = 200445, e[r[200446] = "Proto_ErrSexChangeCd"] = 200446, e[r[200447] = "Proto_ErrSexChangeLogout"] = 200447, e[r[200448] = "Proto_ErrSexChangeTrialActive"] = 200448, e[r[200449] = "Proto_ErrLobbyListRequestLimit"] = 200449, e[r[200450] = "Proto_ErrLobbyQueryPlayerRequestLimit"] = 200450, e[r[200451] = "Proto_ErrPlayerBasicInfoRequestLimit"] = 200451, e[r[200452] = "Proto_ErrBlockPlayerRequestLimit"] = 200452, e[r[200453] = "Proto_ErrPsnPlayerInfoRequestLimit"] = 200453, e[r[200454] = "Proto_ErrFishingPosInvalidX"] = 200454, e[r[200455] = "Proto_ErrFishingPosInvalidY"] = 200455, e[r[200456] = "Proto_ErrFishingPosOverlap"] = 200456, e[r[200457] = "Proto_ErrFishingParamLengthCabinLeft"] = 200457, e[r[200458] = "Proto_ErrFishingParamLengthCabinRight"] = 200458, e[r[200459] = "Proto_ErrFishingCabinNotOpen"] = 200459, e[r[200460] = "Proto_ErrFishingCabinNotFound"] = 200460, e[r[200461] = "Proto_ErrFishingCountNotMatch"] = 200461, e[r[200462] = "Proto_ErrFishingDuplicate"] = 200462, e[r[200463] = "Proto_ErrFishingRemoveItemErr"] = 200463, e[r[200464] = "Proto_ErrFishingItemNotFound"] = 200464, e[r[200465] = "Proto_ErrFishingCountNotMatchRequest"] = 200465, e[r[200466] = "Proto_ErrFishingCountNotMatchCabin"] = 200466, e[r[200467] = "Proto_ErrFishingHandInNotMatch"] = 200467, e[r[200468] = "Proto_ErrFishingQuickSellNoItem"] = 200468, e[r[200469] = "Proto_ErrFishingNoQuickSell"] = 200469, e[r[200470] = "Proto_ErrFishingQuickSellConfig"] = 200470, e[r[200471] = "Proto_ErrFishingQuickSellNotFilled"] = 200471, e[r[200472] = "Proto_ErrFishingQuickSellItemErr"] = 200472, e[r[200473] = "Proto_ErrFishingNoSellItem"] = 200473, e[r[200474] = "Proto_ErrFishingCanNotSell"] = 200474, e[r[200475] = "Proto_ErrFishingItemConfigNotFound"] = 200475, e[r[200476] = "Proto_ErrFishingSellItemDuplicate"] = 200476, e[r[200477] = "Proto_ErrFishingPriceCalFailed"] = 200477, e[r[200478] = "Proto_ErrFishingSellCount"] = 200478, e[r[200479] = "Proto_ErrFishingPointNotOpen"] = 200479, e[r[200480] = "Proto_ErrFishingPointConfig"] = 200480, e[r[200481] = "Proto_ErrFishingPointCount"] = 200481, e[r[200482] = "Proto_ErrFishingTempCabinMax"] = 200482, e[r[200483] = "Proto_ErrFishingPointGenFail"] = 200483, e[r[200484] = "Proto_ErrFishingTechLevel"] = 200484, e[r[200485] = "Proto_ErrFishingPreNodeLock"] = 200485, e[r[200486] = "Proto_ErrFishingTechLock"] = 200486, e[r[200487] = "Proto_ErrFishingTechConfig"] = 200487, e[r[200488] = "Proto_ErrFishingLevelMax"] = 200488, e[r[200489] = "Proto_ErrFishingSkinConfig"] = 200489, e[r[200490] = "Proto_ErrFishingPortConfig"] = 200490, e[r[200491] = "Proto_ErrFishingEntrustConfig"] = 200491, e[r[200492] = "Proto_ErrFishingEntrustNotAccepted"] = 200492, e[r[200493] = "Proto_ErrFishingEntrustNotFound"] = 200493, e[r[200494] = "Proto_ErrFishingEntrustDestination"] = 200494, e[r[200495] = "Proto_ErrFishingEntrustItemNotEnough"] = 200495, e[r[200496] = "Proto_ErrFishingEntrustItemTotalNotMatch"] = 200496, e[r[200497] = "Proto_ErrFishingEntrustDumplicate"] = 200497, e[r[200498] = "Proto_ErrFishingEntrustEmptyItem"] = 200498, e[r[200499] = "Proto_ErrFishingEntrustItemNotMatch"] = 200499, e[r[200500] = "Proto_ErrFishingEntrustRefreshInitial"] = 200500, e[r[200501] = "Proto_ErrFishingEntrustRefreshPrice"] = 200501, e[r[200502] = "Proto_ErrFishingEntrustNotAcceptable"] = 200502, e[r[200503] = "Proto_ErrFishingNotInBigWorld"] = 200503, e[r[200504] = "Proto_ErrFishingMultiMode"] = 200504, e[r[200505] = "Proto_ErrFishingNotOwner"] = 200505, e[r[200506] = "Proto_ErrFishingSkinLock"] = 200506, e[r[200507] = "Proto_ErrFishingPortLock"] = 200507, e[r[200508] = "Proto_ErrFishingCageLock"] = 200508, e[r[200509] = "Proto_ErrFishingCageConfig"] = 200509, e[r[200510] = "Proto_ErrFishingHandInConfig"] = 200510, e[r[200511] = "Proto_ErrFishingHandInCountNotMatch"] = 200511, e[r[200512] = "Proto_ErrFishingTempPointData"] = 200512, e[r[200513] = "Proto_ErrFishingTempPointConfig"] = 200513, e[r[200514] = "Proto_ErrFishingBombItem"] = 200514, e[r[200515] = "Proto_ErrFishingBombNoPoint"] = 200515, e[r[200516] = "Proto_ErrFishingBaitArea"] = 200516, e[r[200517] = "Proto_ErrFishingNotSailing"] = 200517, e[r[200518] = "Proto_ErrFishingInPort"] = 200518, e[r[200519] = "Proto_ErrFishingInShip"] = 200519, e[r[200520] = "Proto_ErrFishingIllustratedRewardNotFound"] = 200520, e[r[200521] = "Proto_ErrFishingIllustratedRewarded"] = 200521, e[r[200522] = "Proto_ErrFishingIllustratedCondition"] = 200522, e[r[200523] = "Proto_ErrFishingTechOutputNotFound"] = 200523, e[r[200524] = "Proto_ErrFishingShipNotFound"] = 200524, e[r[200525] = "Proto_ErrFishingPortTech"] = 200525, e[r[200526] = "Proto_ErrFishingRemoveFuncNotOpen"] = 200526, e[r[200527] = "Proto_ErrFishingIllustratedFuncNotOpen"] = 200527, e[r[200528] = "Proto_ErrFishingSellFuncNotOpen"] = 200528, e[r[200529] = "Proto_ErrFishingTechFuncNotOpen"] = 200529, e[r[200530] = "Proto_ErrFishingEntrustHandInQuickSell"] = 200530, e[r[200531] = "Proto_ErrActivityPreOpenLock"] = 200531, e[r[200532] = "Proto_ErrActivityShowLock"] = 200532, e[r[200533] = "Proto_ErrShopGoodsVisibleCondition"] = 200533, e[r[200534] = "Proto_ErrShopGoodsDisableCondition"] = 200534, e[r[200535] = "Proto_ErrFishingEntrustRefreshFail"] = 200535, e[r[200536] = "Proto_ErrPlayerDataVersion"] = 200536, e[r[200537] = "Proto_ErrBrokenCircuitRejected"] = 200537, e[r[200538] = "Proto_ErrRateLimiterRejected"] = 200538, e[r[200539] = "Proto_ErrTimeoutRejected"] = 200539, e[r[200540] = "Proto_ErrLoginEnvironment"] = 200540, e[r[200541] = "Proto_ErrLoginUserEmpty"] = 200541, e[r[200542] = "Proto_ErrOldGameNodeLogoutFail"] = 200542, e[r[200543] = "Proto_ErrOldGameNodeLogoutOffline"] = 200543, e[r[200544] = "Proto_ErrReloginBranchNameNotMatch"] = 200544, e[r[200545] = "Proto_ErrReLoginFightDataInConsistent"] = 200545, e[r[200546] = "Proto_ErrCreatePlayerData"] = 200546, e[r[200547] = "Proto_ErrReLoginPlayerLoggingOut"] = 200547, e[r[200548] = "Proto_ErrAccountLoggedInElsewhere"] = 200548, e[r[200551] = "Proto_ErrTowerChallengeTeleportLocked"] = 200551, e[r[200552] = "Proto_ErrTowerDefenceGroupConfig"] = 200552, e[r[200553] = "Proto_ErrTowerDefencePreInstNotPass"] = 200553, e[r[200554] = "Proto_ErrTowerDefenceRankCd"] = 200554, e[r[200549] = "Proto_ErrFishingFixItemNotEnough"] = 200549, e[r[200550] = "Proto_ErrFishingEntrustUpdateItemNotEnough"] = 200550, e[r[200555] = "Proto_ErrTowerDefenceGroupActivityC"] = 200555, e[r[200556] = "Proto_ErrTowerDefenceGroupActivity"] = 200556, e[r[200557] = "Proto_ErrAbyssComNotFound"] = 200557, e[r[200558] = "Proto_ErrAbyssInstConfig"] = 200558, e[r[200559] = "Proto_ErrAbyssRoomConfig"] = 200559, e[r[200560] = "Proto_ErrAbyssEnterCtx"] = 200560, e[r[200561] = "Proto_ErrAbyssActivityNotOpen"] = 200561, e[r[200562] = "Proto_ErrAbyssRewardConfig"] = 200562, e[r[200563] = "Proto_ErrAbyssRewardNotOpen"] = 200563, e[r[200564] = "Proto_ErrAbyssRewardClosed"] = 200564, e[r[200565] = "Proto_ErrAbyssRewarded"] = 200565, e[r[200566] = "Proto_ErrAbyssRewardCondition"] = 200566, e[r[200567] = "Proto_ErrAbyssLastActionNotFinish"] = 200567, e[r[200568] = "Proto_ErrAbyssNextRoomNotFound"] = 200568, e[r[200569] = "Proto_ErrAbyssRoleNotEquip"] = 200569, e[r[200570] = "Proto_ErrAbyssEquipRoleNotExist"] = 200570, e[r[200571] = "Proto_ErrAbyssEquipRoleDuplicate"] = 200571, e[r[200572] = "Proto_ErrAbyssRoomNoBox"] = 200572, e[r[200573] = "Proto_ErrAbyssRewardPlayerCount"] = 200573, e[r[200574] = "Proto_ErrAbyssRewardBoxEntityIncId"] = 200574, e[r[200575] = "Proto_ErrAbyssBoxRewarded"] = 200575, e[r[200576] = "Proto_ErrAbyssBoxNotBelong"] = 200576, e[r[200577] = "Proto_ErrAbyssBoxConfigNotFound"] = 200577, e[r[200578] = "Proto_ErrAbyssBoxDropFailed"] = 200578, e[r[200579] = "Proto_ErrAbyssChallengeLocked"] = 200579, e[r[200580] = "Proto_ErrAbyssChallengeNoConsume"] = 200580, e[r[200581] = "Proto_ErrAbyssChallengeUnlockItem"] = 200581, e[r[200582] = "Proto_ErrAbyssLikePlayerNotInScene"] = 200582, e[r[200583] = "Proto_ErrAbyssLikeDuplicate"] = 200583, e[r[200584] = "Proto_ErrAbyssRoleItemNotFound"] = 200584, e[r[200585] = "Proto_ErrAbyssRoleConfig"] = 200585, e[r[200586] = "Proto_ErrAbyssRoleLevelConfig"] = 200586, e[r[200587] = "Proto_ErrAbyssRoleMaxPluginCount"] = 200587, e[r[200588] = "Proto_ErrAbyssRoleLevelMaxPlugin"] = 200588, e[r[200589] = "Proto_ErrAbyssPutOnDuplicate"] = 200589, e[r[200590] = "Proto_ErrAbyssEquipOldRoleFailed"] = 200590, e[r[200591] = "Proto_ErrAbyssSysthesisMaxCount"] = 200591, e[r[200592] = "Proto_ErrAbyssSysthesisItemDuplicate"] = 200592, e[r[200593] = "Proto_ErrAbyssPluginItemNotFound"] = 200593, e[r[200594] = "Proto_ErrAbyssPluginItemLocked"] = 200594, e[r[200595] = "Proto_ErrAbyssPluginConfigNotFound"] = 200595, e[r[200596] = "Proto_ErrAbyssPluginEquipped"] = 200596, e[r[200597] = "Proto_ErrAbyssQuialityConfig"] = 200597, e[r[200598] = "Proto_ErrAbyssSysthesisConsumeItemDuplicate"] = 200598, e[r[200599] = "Proto_ErrAbyssRankListCd"] = 200599, e[r[200600] = "Proto_ErrAbyssRoleUpLevel"] = 200600, e[r[200601] = "Proto_ErrAbyssRoleUpItem"] = 200601, e[r[200602] = "Proto_ErrAbyssRoleUpNoComsume"] = 200602, e[r[200603] = "Proto_ErrAbyssPreChallengeNotPass"] = 200603, e[r[200604] = "Proto_ErrAbyssSlotConfig"] = 200604, e[r[200605] = "Proto_ErrAbyssSlotNotMatch"] = 200605, e[r[200606] = "Proto_ErrAbyssInstUnlockTime"] = 200606, e[r[200607] = "Proto_ErrAbyssSettled"] = 200607, e[r[200608] = "Proto_ErrFormationTrailGender"] = 200608, e[r[200609] = "Proto_ErrLongShanStageLocked"] = 200609, e[r[200610] = "Proto_ErrAbyssRewardIdRepeated"] = 200610, e[r[200611] = "Proto_ErrAbyssRewardCount"] = 200611, e[r[200612] = "Proto_ErrOtherPlayerCondition"] = 200612, e[r[200613] = "Proto_ErrAbyssItemSkillBelongTo"] = 200613, e[r[200614] = "Proto_ErrLongShanScoreRewardCount"] = 200614, e[r[200615] = "Proto_ErrLongShanScoreRewardDuplicate"] = 200615, e[r[200616] = "Proto_ErrLongShanScoreRewardConfig"] = 200616, e[r[200617] = "Proto_ErrLongShanScoreRewardActivity"] = 200617, e[r[200618] = "Proto_ErrLongShanScoreRewarded"] = 200618, e[r[200619] = "Proto_ErrLongShanScoreNotEnough"] = 200619, e[r[200620] = "Proto_ErrAbyssDuplicatePassive"] = 200620, e[r[200621] = "Proto_ErrActivityLifePointChallengeNotFound"] = 200621, e[r[200622] = "Proto_ErrActivityLifePointNotOpen"] = 200622, e[r[200623] = "Proto_ErrActivityLifePointPreLocked"] = 200623, e[r[200624] = "Proto_ErrPhantomSettingRuleDuplicate"] = 200624, e[r[200625] = "Proto_ErrPhantomSettingRuleNotFound"] = 200625, e[r[200626] = "Proto_ErrPhantomSettingEmpty"] = 200626, e[r[200627] = "Proto_ErrPhantomSettingType"] = 200627, e[r[200628] = "Proto_ErrPhantomSettingNameLength"] = 200628, e[r[200629] = "Proto_ErrPhantomSettingNull"] = 200629, e[r[200630] = "Proto_ErrPhantomSettingIndexRange"] = 200630, e[r[200631] = "Proto_ErrPhantomRuleIndexRange"] = 200631, e[r[200632] = "Proto_ErrPhantomRuleCount"] = 200632, e[r[200633] = "Proto_ErrPhantomBathchOperCount"] = 200633, e[r[200634] = "Proto_ErrPhantomBathchType"] = 200634, e[r[200635] = "Proto_ErrMobileSettingRequestParam"] = 200635, e[r[200636] = "Proto_ErrMobileSettingParamDuplicate"] = 200636, e[r[200637] = "Proto_ErrCommonUiSettingRequestParam"] = 200637, e[r[200638] = "Proto_ErrCommonUiSettingParamDuplicate"] = 200638, e[r[200639] = "Proto_ErrCommonUiSettingConfig"] = 200639, e[r[200640] = "Proto_ErrActivityNotOpenTip"] = 200640, e[r[200641] = "Proto_ErrLineCrossChallengeNotFound"] = 200641, e[r[200642] = "Proto_ErrActivitylineCrossNotOpen"] = 200642, e[r[200643] = "Proto_ErrActivitylineCrossPreLocked"] = 200643, e[r[200644] = "Proto_ErrPhantomSettingFuncNotOpen"] = 200644, e[r[200645] = "Proto_ErrTowerSeasonConfig"] = 200645, e[r[200646] = "Proto_ErrAccountDeactivation"] = 200646, e[r[200647] = "Proto_ErrPlayerAccountDeactivation"] = 200647, e[r[200648] = "Proto_ErrPlayerSkinChange"] = 200648, e[r[200649] = "Proto_ErrTrapDefenseNotMulti"] = 200649, e[r[200650] = "Proto_ErrNotInTrapDefenseInst"] = 200650, e[r[200651] = "Proto_ErrBossRushTaskNoConfig"] = 200651, e[r[200652] = "Proto_ErrBossRushRequestActivityNotMatch"] = 200652, e[r[200653] = "Proto_ErrPhantomBatchPolishCount"] = 200653, e[r[200654] = "Proto_ErrPhantomBatchPolishDuplicate"] = 200654, e[r[200655] = "Proto_ErrPhantomBatchPolishPropNotMatch"] = 200655, e[r[200656] = "Proto_ErrPhantomBatchPolishNoValidItem"] = 200656, e[r[200657] = "Proto_ErrLoginEmptyToken"] = 200657, e[r[200658] = "Proto_ErrPhantomVicePolishLimit"] = 200658, e[r[200659] = "Proto_ErrPhantomVicePolishParam"] = 200659, e[r[200660] = "Proto_ErrPhantomVicePolishItemPropLimit"] = 200660, e[r[200661] = "Proto_ErrPhantomVicePolishItemLevelLimit"] = 200661, e[r[200662] = "Proto_ErrPhantomVicePolishParamDuplicate"] = 200662, e[r[200663] = "Proto_ErrPhantomVicePolishPropGen"] = 200663, e[r[200664] = "Proto_ErrPhantomVicePolishNoneProp"] = 200664, e[r[200665] = "Proto_ErrSkinRewardNotFound"] = 200665, e[r[200666] = "Proto_ErrSkinRewardState"] = 200666, e[r[200667] = "Proto_ErrTowerForbidRechallenge"] = 200667, e[r[200668] = "Proto_ErrInputSettingActoinType"] = 200668, e[r[200669] = "Proto_ErrCreateCharacterGender"] = 200669, e[r[200670] = "Proto_ErrSkillBranchRoleValid"] = 200670, e[r[200671] = "Proto_ErrSkillBranchNotValid"] = 200671, e[r[200672] = "Proto_ErrTrailRoleSkillBranchNotValid"] = 200672, e[r[200673] = "Proto_ErrRoleDevConfigVersion"] = 200673, e[r[200674] = "Proto_ErrRoleDevConfigVersionTime"] = 200674, e[r[200675] = "Proto_ErrRoleDevConfigNoUpdate"] = 200675, e[r[200676] = "Proto_ErrMotorDevelopRequestParam"] = 200676, e[r[200677] = "Proto_ErrMotorDevelopParamDuplicate"] = 200677, e[r[200678] = "Proto_ErrMotorDevelopTaskNotFound"] = 200678, e[r[200679] = "Proto_ErrMotorDevelopActivityNotOpen"] = 200679, e[r[200680] = "Proto_ErrMotorDevelopTaskNotComplete"] = 200680, e[r[200681] = "Proto_ErrPhantomVicePolishNoAck"] = 200681, e[r[200682] = "Proto_ErrClientStorageSystemCount"] = 200682, e[r[200683] = "Proto_ErrClientStorageSystemDuplicate"] = 200683, e[r[200684] = "Proto_ErrClientStorageSystem"] = 200684, e[r[200685] = "Proto_ErrClientStorageStringLength"] = 200685, e[r[200686] = "Proto_ErrClientStorageType"] = 200686, e[r[200687] = "Proto_ErrClientStorageCapacity"] = 200687, e[r[200688] = "Proto_ErrClientStorageSystemTypeErr"] = 200688, e[r[200689] = "Proto_ErrXboxRegionNotFound"] = 200689, e[r[200690] = "Proto_ErrNotXboxChannelId"] = 200690, e[r[200691] = "Proto_ErrXboxRegionSet"] = 200691, e[r[200692] = "Proto_ErrXboxRegionSetException"] = 200692, e[r[200693] = "Proto_ErrXboxRegionGetException"] = 200693, e[r[200694] = "Proto_ErrXboxRegionGetFailed"] = 200694, e[r[200695] = "Proto_ErrQuestBranchPageNotFound"] = 200695, e[r[200696] = "Proto_ErrQuestBranchQuestState"] = 200696, e[r[200697] = "Proto_ErrQuestBranchComplete"] = 200697, e[r[200698] = "Proto_ErrQuestBranchNotComplete"] = 200698, e[r[200699] = "Proto_ErrFightFormationNameChangeCd"] = 200699, e[r[200700] = "Proto_ErrFightFormationNameLength"] = 200700, e[r[200701] = "Proto_ErrRoleSkillLevel"] = 200701, e[r[200702] = "Proto_ErrQuestBranchConfig"] = 200702, e[r[200703] = "Proto_ErrConditionStateRequestParam"] = 200703, e[r[200704] = "Proto_ErrConditionStateRequestModule"] = 200704, e[r[200705] = "Proto_ErrPolishPhantomStackKey"] = 200705, e[r[200706] = "Proto_ErrSplitPhantomStackKey"] = 200706, e[r[200707] = "Proto_ErrConsumePhantomStackKey"] = 200707, e[r[200708] = "Proto_ErrBatchPolishPhantomStackKey"] = 200708, e[r[200709] = "Proto_ErrPhantomMaxStackCount"] = 200709, e[r[200710] = "Proto_ErrReturnPhantomStackKey"] = 200710, e[r[200711] = "Proto_ErrRefiningPhantomStackKey"] = 200711, e[r[200712] = "Proto_ErrPhantomPkgFull"] = 200712, e[r[3e5] = "Proto_ErrMapDefault"] = 3e5, e[r[300001] = "Proto_ErrMapMarkNumLimit"] = 300001, e[r[300002] = "Proto_ErrMapNoFogConfig"] = 300002, e[r[300003] = "Proto_ErrMapFogAlreadyUnlock"] = 300003, e[r[300004] = "Proto_ErrFormationEmpty"] = 300004, e[r[300005] = "Proto_ErrFormationUnknown"] = 300005, e[r[300006] = "Proto_ErrFormationDead"] = 300006, e[r[300007] = "Proto_ErrFormationRoleRepeat"] = 300007, e[r[300008] = "Proto_ErrFormationRoleNotActive"] = 300008, e[r[300009] = "Proto_ErrFormationRoleIndexOut"] = 300009, e[r[300010] = "Proto_ErrFormationRoleCountOut"] = 300010, e[r[300011] = "Proto_ErrFightFormationRoleNotExist"] = 300011, e[r[300012] = "Proto_ErrFightFormationRoleIdNotMatch"] = 300012, e[r[300013] = "Proto_ErrFightFormationRoleCountNotMatch"] = 300013, e[r[300014] = "Proto_ErrFightFormationRoleCareerNotMatch"] = 300014, e[r[300015] = "Proto_ErrFightFormationRoleElementNotMatch"] = 300015, e[r[300016] = "Proto_ErrFightFormationCannotTrial"] = 300016, e[r[300017] = "Proto_ErrFightFormationTrialRoleNotMatch"] = 300017, e[r[300018] = "Proto_ErrFormationOverSize"] = 300018, e[r[300019] = "Proto_ErrSwitchRoleIsDead"] = 300019, e[r[300020] = "Proto_ErrUpdateFormationCurRoleIsDead"] = 300020, e[r[300021] = "Proto_ErrUpdateFormationRoleIdsIsNull"] = 300021, e[r[300022] = "Proto_ErrFormationIdOutOfRange"] = 300022, e[r[300023] = "Proto_ErrCanNotCancelCurFormation"] = 300023, e[r[300024] = "Proto_ErrCurRoleNotInFormationRoleIds"] = 300024, e[r[300025] = "Proto_ErrUpateFormationNotInSingleWorld"] = 300025, e[r[300026] = "Proto_ErrSwitchRoleTypeSignleWorld"] = 300026, e[r[300027] = "Proto_ErrSwitchRoleTypeMultiWorld"] = 300027, e[r[300028] = "Proto_ErrSwitchRoleTypeFbInstance"] = 300028, e[r[300029] = "Proto_ErrSwitchRoleTypeUndefine"] = 300029, e[r[300030] = "Proto_ErrSingWorldCanNotUpdateFightRoles"] = 300030, e[r[300031] = "Proto_ErrUpdateFightRolesIsNull"] = 300031, e[r[300032] = "Proto_ErrUpdateFightRolesCurIdNotExist"] = 300032, e[r[300033] = "Proto_ErrInStroyCharacterCanNotSwitchRole"] = 300033, e[r[300034] = "Proto_ErrSwitchRoleNotInFightRoles"] = 300034, e[r[300035] = "Proto_ErrCanNotSwitchRepeat"] = 300035, e[r[300036] = "Proto_ErrSwitchRoleEntityIdNotExist"] = 300036, e[r[300037] = "Proto_ErrSwitchRoleEntityNotExist"] = 300037, e[r[300038] = "Proto_ErrSitchRoleEntityIsDead"] = 300038, e[r[300039] = "Proto_ErrorTeamOperaFail"] = 300039, e[r[300040] = "Proto_ErrorPlayerAlreadyHaveTeam"] = 300040, e[r[300041] = "Proto_ErrorTeamInviteContentInvalid"] = 300041, e[r[300042] = "Proto_ErrorPlayerInBanTime"] = 300042, e[r[300043] = "Proto_ErrorPlayerInInviteCd"] = 300043, e[r[300044] = "Proto_ErrorPlayerAlreadyInTeam"] = 300044, e[r[300045] = "Proto_ErrorKickOutPermissionNotEnough"] = 300045, e[r[300046] = "Proto_ErrorTeamIsFull"] = 300046, e[r[300047] = "Proto_ErrorTeamServiceNotReady"] = 300047, e[r[300048] = "Proto_ErrorTeamPlayerJoinRepeat"] = 300048, e[r[300049] = "Proto_ErrorPlayerNotInTeam"] = 300049, e[r[300050] = "Proto_ErrorInvitePlayerNotExist"] = 300050, e[r[300051] = "Proto_ErrorKickPlayerNotInTeam"] = 300051, e[r[300052] = "Proto_ErrorDismissPermissionNotEnough"] = 300052, e[r[300053] = "Proto_ErrorTeamRoleIdNotActive"] = 300053, e[r[300054] = "Proto_ErrorTeamRoleIdRepeat"] = 300054, e[r[300055] = "Proto_ErrorJoinOtherWorldOtherNotExist"] = 300055, e[r[300056] = "Proto_ErrorJoinOtherWorldOtherNotInScene"] = 300056, e[r[300057] = "Proto_ErrorJoinOtherWorldSceneNotExist"] = 300057, e[r[300058] = "Proto_ErrorTeamNotExist"] = 300058, e[r[300059] = "Proto_ErrRewardCfgNotFound"] = 300059, e[r[300060] = "Proto_ErrTeleportIdNotExist"] = 300060, e[r[300061] = "Proto_ErrTeleportIdNotActivate"] = 300061, e[r[300062] = "Proto_ErrTeleportCreatureIdNotExist"] = 300062, e[r[300063] = "Proto_ErrTeleportIdAlreadyActivate"] = 300063, e[r[300064] = "Proto_ErrTeleportGmGetPlayerFailed"] = 300064, e[r[300065] = "Proto_ErrTeleportGmGetCreatureGenCfgFailed"] = 300065, e[r[300066] = "Proto_ErrTgmNotExitst"] = 300066, e[r[300067] = "Proto_ErrTgmNotPlayer"] = 300067, e[r[300068] = "Proto_ErrTgmNotGenCfg"] = 300068, e[r[300069] = "Proto_ErrTgmInsId"] = 300069, e[r[300070] = "Proto_ErrTeleportEntityNotExist"] = 300070, e[r[300071] = "Proto_ErrTeleportComponentNotExist"] = 300071, e[r[300072] = "Proto_ErrTeleportComponentNotMatch"] = 300072, e[r[300073] = "Proto_ErrAreaEnterRepeated"] = 300073, e[r[300074] = "Proto_ErrAreaIdNotExist"] = 300074, e[r[300075] = "Proto_ErrAreaIdNoNeedRecord"] = 300075, e[r[300076] = "Proto_ErrPlayerIsNotDead"] = 300076, e[r[300077] = "Proto_ErrPlayerCanNotRevive"] = 300077, e[r[300078] = "Proto_ErrPlayerReviveCountReachMax"] = 300078, e[r[300079] = "Proto_ErrPlayerReviveDelayNotReach"] = 300079, e[r[300080] = "Proto_ErrAutoReviveNotRequest"] = 300080, e[r[300081] = "Proto_ErrReviveRegionExisted"] = 300081, e[r[300082] = "Proto_ErrReviveRegionNotExisted"] = 300082, e[r[300083] = "Proto_ErrReviveRegionConfigNotExist"] = 300083, e[r[300084] = "Proto_ErrCanNotUseItemRevive"] = 300084, e[r[300085] = "Proto_ErrIsMatching"] = 300085, e[r[300086] = "Proto_ErrNotInMatcing"] = 300086, e[r[300087] = "Proto_ErrMatchPoolNotExist"] = 300087, e[r[300088] = "Proto_ErrNotFindMatchResult"] = 300088, e[r[300089] = "Proto_ErrConfirmResultRepeat"] = 300089, e[r[300090] = "Proto_ErrAlreadyHaveFbTeam"] = 300090, e[r[300091] = "Proto_ErrFbTeamNotExist"] = 300091, e[r[300092] = "Proto_ErrPlayerNotInFbTeam"] = 300092, e[r[300093] = "Proto_ErrHostCanNotReady"] = 300093, e[r[300094] = "Proto_ErrChangeReadyRepeat"] = 300094, e[r[300095] = "Proto_ErrFbTeamHaveSameRole"] = 300095, e[r[300096] = "Proto_ErrReadyStateCanNotChangeRole"] = 300096, e[r[300097] = "Proto_ErrChangeSameRole"] = 300097, e[r[300098] = "Proto_ErrNotHaveKickPermission"] = 300098, e[r[300099] = "Proto_ErrBeKickNotInFbTeam"] = 300099, e[r[300100] = "Proto_ErrNotHaveFightPermission"] = 300100, e[r[300101] = "Proto_ErrFbTeamNotAllReady"] = 300101, e[r[300102] = "Proto_ErrFbInstIdNotExist"] = 300102, e[r[300103] = "Proto_ErrFbMatchRoleNotMatch"] = 300103, e[r[300104] = "Proto_ErrSingleInstCanNotMatch"] = 300104, e[r[300105] = "Proto_ErrWaitOtherEnterSceneForbidMatch"] = 300105, e[r[300106] = "Proto_ErrIsEnteringOtherSceneForbidMatch"] = 300106, e[r[300107] = "Proto_InstPlayBtObjNotFound"] = 300107, e[r[300108] = "Proto_InstPlayNotSuccess"] = 300108, e[r[300109] = "Proto_InstPlayAlreadyGetReward"] = 300109, e[r[300110] = "Proto_InstPlayExchangeRewardFail"] = 300110, e[r[300111] = "Proto_InstPlaySetterRepeat"] = 300111, e[r[300112] = "Proto_InstEntranceNotUnlock"] = 300112, e[r[300113] = "Proto_InstEntranceNotOpen"] = 300113, e[r[300114] = "Proto_EnterInstLevelNotEnough"] = 300114, e[r[300115] = "Proto_EnterInstWorldLevelNotEnough"] = 300115, e[r[300116] = "Proto_EnterInstQuestNotEnough"] = 300116, e[r[300117] = "Proto_ErrForbidEnterInstInMatch"] = 300117, e[r[300118] = "Proto_ErrForbidEnterInstInEnteringOtherWorld"] = 300118, e[r[300119] = "Proto_ErrForbidEnterInstInWaitingOtherEnterWorld"] = 300119, e[r[300120] = "Proto_ErrEnterInstTypeNotMatch"] = 300120, e[r[300121] = "Proto_ErrNotHaveGetRewardCount"] = 300121, e[r[300122] = "Proto_ErrInMatching"] = 300122, e[r[300123] = "Proto_ErrNotInMatching"] = 300123, e[r[300124] = "Proto_ErrNotFindValidMatchServer"] = 300124, e[r[300125] = "Proto_ErrNotFindMatchServerPrx"] = 300125, e[r[300126] = "Proto_ErrNotHaveMatchTeamInfo"] = 300126, e[r[300127] = "Proto_ErrAlreadyConfirmMatchResult"] = 300127, e[r[300128] = "Proto_ErrMatchTeamNotInReadyState"] = 300128, e[r[300129] = "Proto_ErrMatchRoleNotActive"] = 300129, e[r[300130] = "Proto_ErrMatchReadyRepeat"] = 300130, e[r[300131] = "Proto_ErrMatchPlayerNotReady"] = 300131, e[r[300132] = "Proto_ErrMatchNotHostCanNotKick"] = 300132, e[r[300133] = "Proto_ErrMatchNotHostCanNotSetMatching"] = 300133, e[r[300134] = "Proto_ErrSetMatchFlagRepeat"] = 300134, e[r[300135] = "Proto_ErrPlayerNotInMatchTeam"] = 300135, e[r[300136] = "Proto_ErrGetMatchPoolFail"] = 300136, e[r[300137] = "Proto_ErrPlayerInMatchPool"] = 300137, e[r[300138] = "Proto_ErrPlayerNotInMatchPool"] = 300138, e[r[300139] = "Proto_ErrPlayerInMatchTeamCanNotCancel"] = 300139, e[r[300140] = "Proto_ErrPlayerIsConfirmResult"] = 300140, e[r[300141] = "Proto_ErrNotFindMatchTeam"] = 300141, e[r[300142] = "Proto_ErrPlayerIsReadyCanNotChangeRole"] = 300142, e[r[300143] = "Proto_ErrNotHostCanNotSetMultRoles"] = 300143, e[r[300144] = "Proto_ErrCanNotSetRepeatRole"] = 300144, e[r[300145] = "Proto_ErrPlayerNotReadyCanNotCancel"] = 300145, e[r[300146] = "Proto_ErrRoleRepeatCanNotReady"] = 300146, e[r[300147] = "Proto_ErrBeKickNotInMatchTeam"] = 300147, e[r[300148] = "Proto_ErrNotHostCanNotKick"] = 300148, e[r[300149] = "Proto_ErrNotHostCanNotSetTeamState"] = 300149, e[r[300150] = "Proto_ErrTeamMatchingCanNotStartInst"] = 300150, e[r[300151] = "Proto_ErrMatchTeamHavePlayerNotReady"] = 300151, e[r[300152] = "Proto_ErrNotHostCanNotEnterInst"] = 300152, e[r[300153] = "Proto_ErrMatchTeamIsNotEnterInstState"] = 300153, e[r[300154] = "Proto_ErrMatchInstIdNotExist"] = 300154, e[r[300155] = "Proto_ErrSingleInstanceCanNotMatch"] = 300155, e[r[300156] = "Proto_ErrOnlineStateCanNotMatch"] = 300156, e[r[300157] = "Proto_ErrTeamHaveSameRoleCanNotBegin"] = 300157, e[r[300158] = "Proto_ErrNotJoinChatChannel"] = 300158, e[r[300159] = "Proto_ErrChatChannelNotFound"] = 300159, e[r[300160] = "Proto_ErrChatChannelTypeNotMatch"] = 300160, e[r[300161] = "Proto_ErrChatContentTooLong"] = 300161, e[r[300162] = "Proto_ErrFightRoleIsAllDied"] = 300162, e[r[300163] = "Proto_ErrLoadingSceneIdNotMatch"] = 300163, e[r[300164] = "Proto_ErrLoadingPlayerNotInScene"] = 300164, e[r[300165] = "Proto_ErrPlayerIsSceneLoadingCanNotBeKick"] = 300165, e[r[300166] = "Proto_ErrTeamPlayerIsSceneLoadingCanNotDissolve"] = 300166, e[r[300167] = "Proto_ErrIsSceneLoadingCanNotDissolve"] = 300167, e[r[300168] = "Proto_ErrSceneLoadingCanNotEnterInst"] = 300168, e[r[300169] = "Proto_ErrActivateResetPointNotEntity"] = 300169, e[r[300170] = "Proto_ErrHostIsLoadingScene"] = 300170, e[r[300171] = "Proto_ErrHostIsLoadingSceneCanNotApply"] = 300171, e[r[300172] = "Proto_ErrIsLoadingSceneCanNotAcceptApply"] = 300172, e[r[300173] = "Proto_ErrNotFindHostWorldScene"] = 300173, e[r[300174] = "Proto_ErrCanNotRepeatCreateNeedSaveScene"] = 300174, e[r[300175] = "Proto_DeadStateCanNotAgreeOherEnter"] = 300175, e[r[300176] = "Proto_HostIsDeadStateCanNotEnter"] = 300176, e[r[300177] = "Proto_ErrSceneIsLoadingCanNotLeave"] = 300177, e[r[300178] = "Proto_ErrInstCanNotReChallenge"] = 300178, e[r[300179] = "Proto_ErrInstMemberNotEnoughCanNotReChallenge"] = 300179, e[r[300180] = "Proto_ErrInstHavePlayerLeaveCanNotReChallenge"] = 300180, e[r[300181] = "Proto_ErrInstHavePlayerNotDeadCanNotReChallenge"] = 300181, e[r[300182] = "Proto_ErrInstNotSettleCanNotReChallenge"] = 300182, e[r[300183] = "Proto_ErrInstCanNotRepetApplyRechallenge"] = 300183, e[r[300184] = "Proto_ErrInstCanNotRepetReceiveRechallenge"] = 300184, e[r[300185] = "Proto_ErrInstOwnerCanIniviteRechallenge"] = 300185, e[r[300186] = "Proto_ErrInstOwnerCanNotReceiveRechallenge"] = 300186, e[r[300187] = "Proto_ErrPlayerIsLogoutCanNotCreateScene"] = 300187, e[r[300188] = "Proto_ErrPlayerIsCreatingScene"] = 300188, e[r[300189] = "Proto_ErrPlayerCreateSceneFail"] = 300189, e[r[300190] = "Proto_ErrBigWorldCanNotReset"] = 300190, e[r[300191] = "Proto_ErrMultiGameModeCanNotReset"] = 300191, e[r[300192] = "Proto_ErrIsEnterSceneApplyingCanNotDoRepeate"] = 300192, e[r[300193] = "Proto_ErrIsQueryLobbyFriendDetailCanNotDoRepeate"] = 300193, e[r[300194] = "Proto_ErrIsQueryLobbyPlayerDetailCanNotDoRepeate"] = 300194, e[r[300195] = "Proto_ErrPlayerIsLoadingCanNotDoTeleport"] = 300195, e[r[300196] = "Proto_ErrPlayerIsTeleportCanNotDoTeleport"] = 300196, e[r[300197] = "Proto_ErrTeleportPositionIllegal"] = 300197, e[r[300198] = "Proto_ErrPlayerIsLoadingCanNotRevive"] = 300198, e[r[300199] = "Proto_ErrPlayerIsTeleportCanNotRevive"] = 300199, e[r[300200] = "Proto_ErrPlayerIsInTeleportCanNotBeKick"] = 300200, e[r[300201] = "Proto_ErrTeamPlayerIsInTeleportCanNotDissolve"] = 300201, e[r[300202] = "Proto_ErrHostIsInTeleportCanNotApply"] = 300202, e[r[300203] = "Proto_ErrIsInTeleportCanNotAcceptApply"] = 300203, e[r[4e5] = "Proto_ErrStrNotIllegal"] = 4e5, e[r[400001] = "Proto_ErrBasicInfoPhotoUnlocked"] = 400001, e[r[400002] = "Proto_ErrBasicInfoFrameUnlocked"] = 400002, e[r[400003] = "Proto_ErrCanNotGetSelfBasicInfo"] = 400003, e[r[400004] = "Proto_ErrMailNotExist"] = 400004, e[r[400005] = "Proto_ErrMailAlreadyRead"] = 400005, e[r[400006] = "Proto_ErrNoMailCanGet"] = 400006, e[r[400007] = "Proto_ErrMailNoAttachment"] = 400007, e[r[400008] = "Proto_ErrMailAttachmentIsGet"] = 400008, e[r[400009] = "Proto_ErrMailAttachmentNotGet"] = 400009, e[r[400010] = "Proto_ErrMailNotRead"] = 400010, e[r[400011] = "Proto_ErrNoMailCanDelete"] = 400011, e[r[400012] = "Proto_ErrMailItemBagFull"] = 400012, e[r[400013] = "Proto_ErrMailFuncNotOpen"] = 400013, e[r[400014] = "Proto_ErrMailOverSize"] = 400014, e[r[400015] = "Proto_ErrMailTakeLimit"] = 400015, e[r[400016] = "Proto_ErrMailAttachmentItemInvalidCount"] = 400016, e[r[400017] = "Proto_ErrMailAttachmentItemNoConf"] = 400017, e[r[400018] = "Proto_ErrMailNoConf"] = 400018, e[r[400019] = "Proto_ErrShopIdNotExit"] = 400019, e[r[400020] = "Proto_ErrShopInfoExist"] = 400020, e[r[400021] = "Proto_ErrShopTimeLimit"] = 400021, e[r[400022] = "Proto_ErrShopMoneyId"] = 400022, e[r[400023] = "Proto_ErrShopNumLimit"] = 400023, e[r[400024] = "Proto_ErrShopCondLimit"] = 400024, e[r[400025] = "Proto_ErrShopBankNoExit"] = 400025, e[r[400026] = "Proto_ErrShopNoShow"] = 400026, e[r[400027] = "Proto_ErrShopVersion"] = 400027, e[r[400028] = "Proto_ErrShopIlligalParam"] = 400028, e[r[400029] = "Proto_ErrDragonPoolConf"] = 400029, e[r[400030] = "Proto_ErrFullLevel"] = 400030, e[r[400031] = "Proto_ErrItemConf"] = 400031, e[r[400032] = "Proto_ErrNotEnoughItem"] = 400032, e[r[400033] = "Proto_NotMingSuTi"] = 400033, e[r[400034] = "Proto_HadFinishMingSuTi"] = 400034, e[r[400035] = "Proto_MingSuCallEntityFail"] = 400035, e[r[400036] = "Proto_ErrDragonPoolFuncNotOpen"] = 400036, e[r[400037] = "Proto_ErrWorldLevelHadDown"] = 400037, e[r[400038] = "Proto_ErrWorldLevelNotDown"] = 400038, e[r[400039] = "Proto_ErrWorldLevelMin"] = 400039, e[r[400040] = "Proto_ErrWorldLevelCd"] = 400040, e[r[400041] = "Proto_ErrIsBlockedPlayer"] = 400041, e[r[400042] = "Proto_ErrIsNotBlockedPlayer"] = 400042, e[r[400043] = "Proto_ErrBlockListCountMax"] = 400043, e[r[400044] = "Proto_ErrYouAreBlocked"] = 400044, e[r[400045] = "Proto_ErrAlreadyOnFriendList"] = 400045, e[r[400046] = "Proto_ErrNotOnFriendList"] = 400046, e[r[400047] = "Proto_ErrAlreadyOnFriendApplyList"] = 400047, e[r[400048] = "Proto_ErrFriendApplyNotExists"] = 400048, e[r[400049] = "Proto_ErrFriendListCountMax"] = 400049, e[r[400050] = "Proto_ErrInitiatorFriendListCountMax"] = 400050, e[r[400051] = "Proto_ErrReceiverApplyListCountMax"] = 400051, e[r[400052] = "Proto_ErrCanNotFriendApplySendToSelf"] = 400052, e[r[400053] = "Proto_ErrFriendApplySended"] = 400053, e[r[400054] = "Proto_ErrFriendRemarkLengthLimit"] = 400054, e[r[400055] = "Proto_ErrFriendApplyRequestLimit"] = 400055, e[r[400056] = "Proto_ErrFriendRequestEmpty"] = 400056, e[r[400057] = "Proto_ErrFriendRequestOverSize"] = 400057, e[r[400058] = "Proto_ErrPayShopNotExists"] = 400058, e[r[400059] = "Proto_ErrPayShopDisabled"] = 400059, e[r[400060] = "Proto_ErrPayShopGoodsNotExists"] = 400060, e[r[400061] = "Proto_ErrPayShopGoodsDisabled"] = 400061, e[r[400062] = "Proto_ErrPayShopGoodsLocked"] = 400062, e[r[400063] = "Proto_ErrPayShopGoodsOutSellTime"] = 400063, e[r[400064] = "Proto_ErrPayShopGoodsBuyLimit"] = 400064, e[r[400065] = "Proto_ErrPayShopDataChanged"] = 400065, e[r[400066] = "Proto_ErrPayShopIllegalBuyCount"] = 400066, e[r[400067] = "Proto_ErrPayShopIsDirect"] = 400067, e[r[400068] = "Proto_ErrPayShopIsNotDirect"] = 400068, e[r[400069] = "Proto_ErrPayShopTabDisabled"] = 400069, e[r[400070] = "Proto_ErrMonthCardWithoutValidity"] = 400070, e[r[400071] = "Proto_ErrMonthCardUpdateConfNotExist"] = 400071, e[r[400072] = "Proto_ErrMonthCardDaysMax"] = 400072, e[r[400073] = "Proto_ErrMonthCardRewardGot"] = 400073, e[r[400074] = "Proto_ErrMonthCardConfNotExist"] = 400074, e[r[400075] = "Proto_ErrIsNotSpecialItem"] = 400075, e[r[400076] = "Proto_ErrNoEquipSpecialItem"] = 400076, e[r[400077] = "Proto_ErrNoValidBattlePass"] = 400077, e[r[400078] = "Proto_ErrBattlePassRewardNotFound"] = 400078, e[r[400079] = "Proto_ErrBattlePassNotPaid"] = 400079, e[r[400080] = "Proto_ErrBattlePassIsPaid"] = 400080, e[r[400081] = "Proto_ErrBattlePassRewardLocked"] = 400081, e[r[400082] = "Proto_ErrBattlePassRewardTaken"] = 400082, e[r[400083] = "Proto_ErrBattlePassCanNotRepeatActive"] = 400083, e[r[400084] = "Proto_BattlePassNoRecurringReward"] = 400084, e[r[400085] = "Proto_ErrBattlePassIsAdvanced"] = 400085, e[r[400086] = "Proto_ErrBattlePassTaskNotFound"] = 400086, e[r[400087] = "Proto_ErrBattlePassTaskNotFinished"] = 400087, e[r[400088] = "Proto_ErrBattlePassTaskTaken"] = 400088, e[r[400089] = "Proto_ErrBattlePassExpIsFull"] = 400089, e[r[400090] = "Proto_ErrAdviceNotFound"] = 400090, e[r[400091] = "Proto_ErrConjunctionCanNotWord"] = 400091, e[r[400092] = "Proto_ErrAdviceTextNotExists"] = 400092, e[r[400093] = "Proto_ErrAdviceWordNotExists"] = 400093, e[r[400094] = "Proto_ErrAdviceTemplateNotExists"] = 400094, e[r[400095] = "Proto_ErrAdviceCellCalcException"] = 400095, e[r[400096] = "Proto_ErrIsNotAdviceEntity"] = 400096, e[r[400097] = "Proto_ErrAdviceCreateLimit"] = 400097, e[r[400098] = "Proto_ErrAdviceContentCanNotEmpty"] = 400098, e[r[400099] = "Proto_ErrAdviceEntityNotFount"] = 400099, e[r[400100] = "Proto_ErrAdviceVoteLimit"] = 400100, e[r[400101] = "Proto_ErrAdviceIsVoteUp"] = 400101, e[r[400102] = "Proto_ErrAdviceIsVoteDown"] = 400102, e[r[400103] = "Proto_ErrNoAdviceItem"] = 400103, e[r[400104] = "Proto_ErrAdviceCreateNotOpen"] = 400104, e[r[400105] = "Proto_ErrAdviceCanNotCreateByVisitor"] = 400105, e[r[400106] = "Proto_ErrAdviceSetingIsShow"] = 400106, e[r[400107] = "Proto_ErrAdviceSetingIsNoShow"] = 400107, e[r[400108] = "Proto_ErrAdviceUpMaxValue"] = 400108, e[r[400109] = "Proto_ErrAdviceDownMaxValue"] = 400109, e[r[400110] = "Proto_ProtoVersionCheckFail"] = 400110, e[r[400111] = "Proto_ProtoMd5CheckFail"] = 400111, e[r[400112] = "Proto_ConfigVersionCheckFail"] = 400112, e[r[400113] = "Proto_ConfigMd5CheckFail"] = 400113, e[r[400114] = "Proto_ErrInvalidMonthCardDays"] = 400114, e[r[400115] = "Proto_ErrMonthCardExtendedDaysMax"] = 400115, e[r[400116] = "Proto_ErrMobileButtonNoCfg"] = 400116, e[r[400117] = "Proto_ErrMoneyWrongPayCount"] = 400117, e[r[400118] = "Proto_ErrMailTextSenderNotFound"] = 400118, e[r[400119] = "Proto_ErrMailTextTitleNotFound"] = 400119, e[r[400120] = "Proto_ErrMailTextContentNotFound"] = 400120, e[r[400121] = "Proto_ErrAdviceIsNotVoteUp"] = 400121, e[r[400122] = "Proto_ErrParkourChallengeNoConf"] = 400122, e[r[400123] = "Proto_ErrParkourLocationNoConf"] = 400123, e[r[400124] = "Proto_ErrParkourChallengeNotOpen"] = 400124, e[r[400125] = "Proto_ErrParkourChallengeNoData"] = 400125, e[r[400126] = "Proto_ErrParkourChallengeTaken"] = 400126, e[r[400127] = "Proto_ErrParkourChallengeUnderscore"] = 400127, e[r[400128] = "Proto_ErrParkourChallengeScoreNoConf"] = 400128, e[r[400129] = "Proto_ErrParkourTakeFail"] = 400129, e[r[400130] = "Proto_ErrShopIllegalBuyCount"] = 400130, e[r[5e5] = "Proto_ErrQuestErrTaskId"] = 5e5, e[r[500001] = "Proto_ErrQuestErrStepId"] = 500001, e[r[500002] = "Proto_ErrQuestErrTaskBag"] = 500002, e[r[500003] = "Proto_ErrQuestStepStatusNotCanAccept"] = 500003, e[r[500004] = "Proto_ErrQuestStepStatusNotCanCommit"] = 500004, e[r[500005] = "Proto_ErrQuestStepConf"] = 500005, e[r[500006] = "Proto_ErrQuestStepData"] = 500006, e[r[500007] = "Proto_ErrQuestCanNotAccept"] = 500007, e[r[500008] = "Proto_ErrAreaQuestDelegationBoardRequest"] = 500008, e[r[500009] = "Proto_ErrAreaQuestAreaIdErr"] = 500009, e[r[500010] = "Proto_ErrAreaQuestExpired"] = 500010, e[r[500011] = "Proto_ErrDevoteLevel"] = 500011, e[r[500012] = "Proto_ErrDevoteRewardReceived"] = 500012, e[r[500013] = "Proto_ErrQuestNotFinish"] = 500013, e[r[500014] = "Proto_ErrDevoteId"] = 500014, e[r[500015] = "Proto_ErrAreaQuestLimit"] = 500015, e[r[500016] = "Proto_ErrQuestNodeNotActive"] = 500016, e[r[500017] = "Proto_ErrQuestNotActiveId"] = 500017, e[r[500018] = "Proto_ErrQuestNodeNotFound"] = 500018, e[r[500019] = "Proto_ErrQuestComNotFound"] = 500019, e[r[500020] = "Proto_ErrQuestTraceType"] = 500020, e[r[500021] = "Proto_ErrQuestNotProgress"] = 500021, e[r[500022] = "Proto_ErrQuestNoCombatState"] = 500022, e[r[500023] = "Proto_ErrQuestNodeData"] = 500023, e[r[500024] = "Proto_ErrQuestNotChildQuestNode"] = 500024, e[r[500025] = "Proto_ErrQuestNotClientSubmit"] = 500025, e[r[500026] = "Proto_ErrQuestAccepted"] = 500026, e[r[500027] = "Proto_ErrResourceOccupation"] = 500027, e[r[500028] = "Proto_ErrRequestOccupationType"] = 500028, e[r[500029] = "Proto_ErrNotFoundOccupation"] = 500029, e[r[500030] = "Proto_ErrNotOnlineQuestAccept"] = 500030, e[r[500031] = "Proto_ErrQuestDestroy"] = 500031, e[r[500032] = "Proto_ErrTreeNodeNotFind"] = 500032, e[r[500033] = "Proto_ErrTreeNodeNotActive"] = 500033, e[r[500034] = "Proto_ErrIsNotChildQuestNode"] = 500034, e[r[500035] = "Proto_ErrChildQuestConditionCanNotSubmit"] = 500035, e[r[500036] = "Proto_ErrNodeNotFindAction"] = 500036, e[r[500037] = "Proto_ErrNodeActionIsFinish"] = 500037, e[r[500038] = "Proto_ErrNodeActionGetItemIsNotQuestItem"] = 500038, e[r[500039] = "Proto_ErrNodeActionGetItemHasNotFreeSize"] = 500039, e[r[500040] = "Proto_ErrInvalidBtType"] = 500040, e[r[500041] = "Proto_ErrTimerNotFind"] = 500041, e[r[500042] = "Proto_ErrPreCondition"] = 500042, e[r[500043] = "Proto_ErrHandIdItemData"] = 500043, e[r[500044] = "Proto_ErrTreeNotFailedNode"] = 500044, e[r[500045] = "Proto_ErrTreeNotFailConf"] = 500045, e[r[500046] = "Proto_ErrTreeNotGiveUpConf"] = 500046, e[r[500047] = "Proto_ErrTreeNotRollback"] = 500047, e[r[500048] = "Proto_ErrNodeNotFindNpcId"] = 500048, e[r[500049] = "Proto_ErrNotRollbackPermission"] = 500049, e[r[500050] = "Proto_ErrNotRollbackRepeat"] = 500050, e[r[500051] = "Proto_ErrTreeSuspend"] = 500051, e[r[500052] = "Proto_ErrPlayerNotInQuestMap"] = 500052, e[r[500053] = "Proto_ErrSaveNewNotRollback"] = 500053, e[r[500054] = "Proto_ErrUiPlayType"] = 500054, e[r[500055] = "Proto_ErrOccupationTime"] = 500055, e[r[500056] = "Proto_ErrReleaseTime"] = 500056, e[r[500057] = "Proto_ErrActionSetTime"] = 500057, e[r[500058] = "Proto_ErrForcedOccupationResource"] = 500058, e[r[500059] = "Proto_ErrAddPlayBubble"] = 500059, e[r[500060] = "Proto_ErrDisableSwitchOccupation"] = 500060, e[r[500061] = "Proto_ErrOpenSystemBoardResultFail"] = 500061, e[r[500062] = "Proto_ErrEntityNoInhaledComponent"] = 500062, e[r[500063] = "Proto_ErrEntityInhaledStrength"] = 500063, e[r[500064] = "Proto_ErrDisableSwitchGender"] = 500064, e[r[6e5] = "Proto_ErrTapeDefault"] = 6e5, e[r[600001] = "Proto_ErrTapeInvalidPos"] = 600001, e[r[600002] = "Proto_ErrTapeIsNotActiveRole"] = 600002, e[r[600003] = "Proto_ErrTapeItemTypeFail"] = 600003, e[r[600004] = "Proto_ErrTapeNotExistTapeItem"] = 600004, e[r[600005] = "Proto_ErrTapeNotExistTapeConfig"] = 600005, e[r[600006] = "Proto_ErrTapeNotExistTapeProps"] = 600006, e[r[600007] = "Proto_ErrTapeHasTakeOnTape"] = 600007, e[r[600008] = "Proto_ErrTapeHasNotTakeOnTape"] = 600008, e[r[600009] = "Proto_ErrTapeNotExistTapeQualityConfig"] = 600009, e[r[600010] = "Proto_ErrTapeNotExistLevelUpExpConfig"] = 600010, e[r[600011] = "Proto_ErrTapeInvalidLevelUpExpValue"] = 600011, e[r[600012] = "Proto_ErrTapeNotExistExpDecayRatioConfig"] = 600012, e[r[600013] = "Proto_ErrTapeLevelUpEqualItem"] = 600013, e[r[600014] = "Proto_ErrTapeLevelUpRepeatItem"] = 600014, e[r[600015] = "Proto_ErrTapeLevelUpInvalidExpItemNum"] = 600015, e[r[600016] = "Proto_ErrTapeLevelUpInvalidExpRate"] = 600016, e[r[600017] = "Proto_ErrTapeLevelUpInvalidAddExp"] = 600017, e[r[600018] = "Proto_ErrTapeLevelUpMaxLevel"] = 600018, e[r[600019] = "Proto_ErrTapeLevelUpConsumeItemNotEnough"] = 600019, e[r[600020] = "Proto_ErrTapeLevelUpMaterialLock"] = 600020, e[r[600021] = "Proto_ErrTapeTransferEqualItem"] = 600021, e[r[600022] = "Proto_ErrTapeTransferQualityNotEqual"] = 600022, e[r[600023] = "Proto_ErrTapeTransferSuitNotEqual"] = 600023, e[r[600024] = "Proto_ErrTapeTransferMaterialLock"] = 600024, e[r[600025] = "Proto_ErrTapeTransferMaterialEquipped"] = 600025, e[r[600026] = "Proto_ErrTapeNotExistTransferPropNumConfig"] = 600026, e[r[600027] = "Proto_ErrTapeTransferPropNumIsMax"] = 600027, e[r[600028] = "Proto_ErrTapeTransferRandomSubPropFail"] = 600028, e[r[600029] = "Proto_ErrTapeResetTransferHasNotProp"] = 600029, e[r[600030] = "Proto_ErrTapeResetTransferMaterialNotEnough"] = 600030, e[r[600031] = "Proto_ErrTapeNotExistTapeExpItem"] = 600031, e[r[600032] = "Proto_ErrTapeNotExistTapeExpItemConfig"] = 600032, e[r[600033] = "Proto_ErrCollectEntityNotExist"] = 600033, e[r[600034] = "Proto_ErrCollectInvalidEntityMainType"] = 600034, e[r[600035] = "Proto_ErrRunningLevelPlayNotFind"] = 600035, e[r[600036] = "Proto_ErrLevelPlayInteractionEntity"] = 600036, e[r[600037] = "Proto_ErrLevelPlayNotExistByConfId"] = 600037, e[r[600038] = "Proto_ErrLevelPlayNotCreate"] = 600038, e[r[600039] = "Proto_ErrLevelPlayRewarded"] = 600039, e[r[600040] = "Proto_ErrLevelPlayInteractionType"] = 600040, e[r[600041] = "Proto_ErrLevelPlayNotPlayer"] = 600041, e[r[600042] = "Proto_ErrLevelPlayNotComplete"] = 600042, e[r[600043] = "Proto_ErrLevelPlayRewardFail"] = 600043, e[r[600044] = "Proto_ErrLevelPlayNotWaitState"] = 600044, e[r[600045] = "Proto_ErrLevelPlayAction"] = 600045, e[r[600046] = "Proto_ErrLevelPlayGetRewardLimit"] = 600046, e[r[600047] = "Proto_ErrFlowNotExist"] = 600047, e[r[600048] = "Proto_ErrFlowHaveNotActionWait"] = 600048, e[r[600049] = "Proto_ErrFlowHaveNotTalkWait"] = 600049, e[r[600050] = "Proto_ErrFlowHaveNotOptionWait"] = 600050, e[r[600051] = "Proto_ErrFlowInvalidOptionId"] = 600051, e[r[600052] = "Proto_ErrInteractFlowCanNotPlay"] = 600052, e[r[600053] = "Proto_ErrInteractInvalidFlowState"] = 600053, e[r[600054] = "Proto_ErrInteractOptionOwnerIsNotFlowOwner"] = 600054, e[r[600055] = "Proto_ErrInteractOptionOwnerIsNotActionOwner"] = 600055, e[r[600056] = "Proto_ErrActionOwnerIsNotEntity"] = 600056, e[r[600057] = "Proto_ErrActionOwnerNotFound"] = 600057, e[r[600058] = "Proto_ErrActionSceneNotFound"] = 600058, e[r[600059] = "Proto_ErrActionGroupNotFound"] = 600059, e[r[600060] = "Proto_ErrFinishClientActionFail"] = 600060, e[r[600061] = "Proto_ErrActionHostPlayerNotFound"] = 600061, e[r[600062] = "Proto_ErrActionFail"] = 600062, e[r[600063] = "Proto_ErrActionPlayerNotFound"] = 600063, e[r[600064] = "Proto_ErrInteractMultiGameMode"] = 600064, e[r[600065] = "Proto_ErrInteractAddFlowFail"] = 600065, e[r[600066] = "Proto_ErrBehaviorTreeOwnerNotFound"] = 600066, e[r[600067] = "Proto_ErrBehaviorTreeNotFound"] = 600067, e[r[600068] = "Proto_ErrBehaviorTreePending"] = 600068, e[r[600069] = "Proto_ErrBehaviorTreeTimerTypeNotFound"] = 600069, e[r[600070] = "Proto_ErrBehaviorTreeStopTimerFail"] = 600070, e[r[600071] = "Proto_ErrBehaviorTreeTimerCompNotFound"] = 600071, e[r[600072] = "Proto_ErrInteractCd"] = 600072, e[r[600073] = "Proto_ErrInteractRange"] = 600073, e[r[600074] = "Proto_ErrDropPickRange"] = 600074, e[r[600075] = "Proto_ErrBtTmpItemContextNotExist"] = 600075, e[r[600076] = "Proto_ErrBtTmpItemBtObjNotExist"] = 600076, e[r[600077] = "Proto_ErrPlayerBigWorldNotExist"] = 600077, e[r[600078] = "Proto_ErrRoleEntityNotExist"] = 600078, e[r[600079] = "Proto_ErrAddFlowFail"] = 600079, e[r[600080] = "Proto_ErrInteracting"] = 600080, e[r[600081] = "Proto_ErrInteractCollectBagFull"] = 600081, e[r[600082] = "Proto_ErrBtObjIsNotInstPlay"] = 600082, e[r[600083] = "Proto_ErrReviveConfigNotExist"] = 600083, e[r[600084] = "Proto_ErrFinishFlowFail"] = 600084, e[r[600085] = "Proto_ErrFlowActionFail"] = 600085, e[r[600086] = "Proto_ErrGmSubmitChildQuestNodeMaxDepth"] = 600086, e[r[600087] = "Proto_ErrGmSubmitChildQuestNodeIsNotProgress"] = 600087, e[r[600088] = "Proto_ErrEntityPatrolComponentNotExist"] = 600088, e[r[600089] = "Proto_ErrInteractIsNotParticipant"] = 600089, e[r[600090] = "Proto_ErrVisionEntityInteractFail"] = 600090, e[r[600091] = "Proto_ErrMaxDropTimes"] = 600091, e[r[600092] = "Proto_ErrStateEntityMultiHang"] = 600092, e[r[600093] = "Proto_ErrPlayerLoading"] = 600093, e[r[600094] = "Proto_ErrPlayerTeleporting"] = 600094, e[r[600095] = "Proto_ErrInteractBtPending"] = 600095, e[r[600096] = "Proto_ErrInteractDead"] = 600096, e[r[600097] = "Proto_ErrMultiHangEntity"] = 600097, e[r[600098] = "Proto_ErrRenjuCanNotResetWhenComplete"] = 600098, e[r[600099] = "Proto_ErrRenjuCanNotMove"] = 600099, e[r[600100] = "Proto_ErrEntityNotFound"] = 600100, e[r[600101] = "Proto_ErrSceneHostPlayerNotMatch"] = 600101, e[r[600102] = "Proto_ErrVehicleComponentNotFound"] = 600102, e[r[600103] = "Proto_ErrVehicleSeatNotFound"] = 600103, e[r[600104] = "Proto_ErrVehicleGettingOn"] = 600104, e[r[600105] = "Proto_ErrPortalEntityNotFound"] = 600105, e[r[600106] = "Proto_ErrPortalCompNotFound"] = 600106, e[r[600107] = "Proto_ErrPortalTeleportPosNotEqual"] = 600107, e[r[600108] = "Proto_ErrPlayerNotInVehicle"] = 600108, e[r[600109] = "Proto_ErrVehiclePassengerRoleExist"] = 600109, e[r[600110] = "Proto_ErrCreateVehiclePassengerEntityFail"] = 600110, e[r[600111] = "Proto_ErrVehiclePassengerNotFound"] = 600111, e[r[600112] = "Proto_ErrCanNotMovePlacement"] = 600112, e[r[600113] = "Proto_ErrGmSetLimitTeleportDungeon"] = 600113, e[r[600114] = "Proto_ErrMaxSetTagIdDepth"] = 600114, e[r[600115] = "Proto_ErrBeforeSetStateTagId"] = 600115, e[r[600116] = "Proto_ErrSetStateTagIdLock"] = 600116, e[r[600117] = "Proto_ErrDangoMonopolyActivityDataNotFound"] = 600117, e[r[600118] = "Proto_ErrDangoMonopolyReqTaskRewardMax"] = 600118, e[r[600119] = "Proto_ErrDangoMonopolyTaskConfigNotFound"] = 600119, e[r[600120] = "Proto_ErrDangoMonopolyTaskNotCompleted"] = 600120, e[r[600121] = "Proto_ErrDangoMonopolyTaskRewardHasGet"] = 600121, e[r[600122] = "Proto_ErrDangoMonopolyBoardConfigNotFound"] = 600122, e[r[600123] = "Proto_ErrDangoMonopolyGridRewardNotGet"] = 600123, e[r[600124] = "Proto_ErrDangoMonopolyHasNotDiceItem"] = 600124, e[r[600125] = "Proto_ErrDangoMonopolyHasNotGridReward"] = 600125, e[r[600126] = "Proto_ErrDangoMonopolyGridConfigNotFound"] = 600126, e[r[600127] = "Proto_ErrDangoMonopolyReqBoardRewardMax"] = 600127, e[r[600128] = "Proto_ErrDangoMonopolyBoardNotCompleted"] = 600128, e[r[600129] = "Proto_ErrDangoMonopolyBoardRewardHasGet"] = 600129, e[r[600130] = "Proto_ErrDangoMonopolyActivityConfigNotFound"] = 600130, e[r[600131] = "Proto_ErrDangoMonopolyBoardLock"] = 600131, e[r[600132] = "Proto_ErrChangeEntityStateActionEntityNotFound"] = 600132, e[r[600133] = "Proto_ErrDangoMonopolyDiceNumInvalid"] = 600133, e[r[600134] = "Proto_ErrDangoMonopolyBoardCompleted"] = 600134, e[r[600135] = "Proto_ErrLevelSequenceFrameEventCompNotFound"] = 600135, e[r[600136] = "Proto_ErrLevelSequenceFrameEventDataNotFound"] = 600136, e[r[600137] = "Proto_ErrLevelSequenceFrameEventSectionsNotFound"] = 600137, e[r[600138] = "Proto_ErrActionCtxInvalid"] = 600138, e[r[600139] = "Proto_ErrActionOwnerInvalid"] = 600139, e[r[600140] = "Proto_ErrGlobalFixCfgNotFound"] = 600140, e[r[600141] = "Proto_ErrActionGetItemIsNotQuestItem"] = 600141, e[r[600142] = "Proto_ErrGlobalFixExecuteCountMax"] = 600142, e[r[600143] = "Proto_ErrActionGroupCreateTooFrequently"] = 600143, e[r[600144] = "Proto_ErrActionGroupParallelTooMuch"] = 600144, e[r[600145] = "Proto_ErrCanNotRemoveLastTrialRole"] = 600145, e[r[600146] = "Proto_ErrEntityIsNotActivateState"] = 600146, e[r[600147] = "Proto_ErrRestoreTrialRoleNotInRegion"] = 600147, e[r[600148] = "Proto_ErrRemoveTrialRoleNotExist"] = 600148, e[r[600149] = "Proto_ErrRemoveLastTrialRole"] = 600149, e[r[600150] = "Proto_ErrSaveNodeDeActiveTrialRoleEmpty"] = 600150, e[r[600151] = "Proto_ErrNewHandInItemTypeInvalid"] = 600151, e[r[600152] = "Proto_ErrIGameObjectHostIsNotIPlayer"] = 600152, e[r[7e5] = "Proto_ErrSceneWorldNotExist"] = 7e5, e[r[700001] = "Proto_ErrPlayerNotInScene"] = 700001, e[r[700002] = "Proto_ErrDropEntityNotExist"] = 700002, e[r[700003] = "Proto_ErrDropComponentNotExist"] = 700003, e[r[700004] = "Proto_ErrDropOwnerError"] = 700004, e[r[700005] = "Proto_ErrPlayerAlreadyInScene"] = 700005, e[r[700006] = "Proto_ErrSceneIdParseError"] = 700006, e[r[700007] = "Proto_ErrJoinSceneIdNotExist"] = 700007, e[r[700008] = "Proto_ErrSceneInviteFail"] = 700008, e[r[700009] = "Proto_ErrSceneInvitePlayerNotExist"] = 700009, e[r[700010] = "Proto_ErrSceneInviteTokenInvalid"] = 700010, e[r[700011] = "Proto_ErrSceneInviterNotExist"] = 700011, e[r[700012] = "Proto_ErrSceneInviteeIdNotMatch"] = 700012, e[r[700013] = "Proto_ErrSceneTeamIsFull"] = 700013, e[r[700014] = "Proto_ErrScenePlayerIsInTeam"] = 700014, e[r[700015] = "Proto_ErrSceneInviteerIsInPlayeInst"] = 700015, e[r[700016] = "Proto_ErrBeKickerNotInScene"] = 700016, e[r[700017] = "Proto_ErrorCanNotSceneKickSelf"] = 700017, e[r[700018] = "Proto_ErrCanNotKickOtherInPlayInst"] = 700018, e[r[700019] = "Proto_ErrCanNotKickOtherWhoIsInPlayInst"] = 700019, e[r[700020] = "Proto_ErrNoSceneKickPermission"] = 700020, e[r[700021] = "Proto_ErrInviterIsInOtherScene"] = 700021, e[r[700022] = "Proto_ErrInOtherSceneCanNotInvite"] = 700022, e[r[700023] = "Proto_ErrSceneBackSceneFlagError"] = 700023, e[r[700024] = "Proto_ErrLeaveSceneIdNotMatch"] = 700024, e[r[700025] = "Proto_ErrPrewarTeamAlreadyExist"] = 700025, e[r[700026] = "Proto_ErrPrewarTeamNotExist"] = 700026, e[r[700027] = "Proto_ErrCreatePrewarTeamPermissionNotEnough"] = 700027, e[r[700028] = "Proto_ErrPrewarTeamInvitePermissionNotEnough"] = 700028, e[r[700029] = "Proto_ErrPrewarBeInviterNotInScene"] = 700029, e[r[700030] = "Proto_ErrPrewarBeInviterInInstance"] = 700030, e[r[700031] = "Proto_ErrPlayerAlreadyInPrewarTeam"] = 700031, e[r[700032] = "Proto_ErrPlayerNotInPrewarTeam"] = 700032, e[r[700033] = "Proto_ErrPlayerSetPrewarReadyStateRepeat"] = 700033, e[r[700034] = "Proto_ErrPrewarTeamBeKickerNotInScene"] = 700034, e[r[700035] = "Proto_ErrPrewarTeamKickPermissionNotEnough"] = 700035, e[r[700036] = "Proto_ErrPrewarIniviteTooFrequently"] = 700036, e[r[700037] = "Proto_ErrPrewarJoinInstanceIdNotMatch"] = 700037, e[r[700038] = "Proto_ErrPrewarCaptainCanNotLeave"] = 700038, e[r[700039] = "Proto_ErrPrewarReadyStateCanNotChangeRole"] = 700039, e[r[700040] = "Proto_ErrScenePrewarTeamHavePlayerNotReady"] = 700040, e[r[700041] = "Proto_ErrAlreadyInMultiScene"] = 700041, e[r[700042] = "Proto_ErrOnlyCaptainCanDissolvePrewarTeam"] = 700042, e[r[700043] = "Proto_ErrMultiChangeRoleIndexInvalid"] = 700043, e[r[700044] = "Proto_ErrMultiCanNotChangeOtherRole"] = 700044, e[r[700045] = "Proto_ErrMultiChangeRoleEntityNorExist"] = 700045, e[r[700046] = "Proto_ErrSceneCanNotUseThisFunc"] = 700046, e[r[700047] = "Proto_ErrSceneCanNotUseThisItem"] = 700047, e[r[700048] = "Proto_ErrSceneFightRoleIdRepeat"] = 700048, e[r[700049] = "Proto_ErrShieldAddEntityNotExist"] = 700049, e[r[700050] = "Proto_ErrShieldAddShieldIdExisted"] = 700050, e[r[700051] = "Proto_ErrShieldChangeEntityNotExist"] = 700051, e[r[700052] = "Proto_ErrShieldChangeShieldIdNotExist"] = 700052, e[r[700053] = "Proto_ErrShieldRemoveEntityNotExist"] = 700053, e[r[700054] = "Proto_ErrShieldRemoveShieldIdNotExist"] = 700054, e[r[700055] = "Proto_ErrHardnessModeChangedEntityNotExist"] = 700055, e[r[700056] = "Proto_ErrSceneEntityNotExist"] = 700056, e[r[700057] = "Proto_ErrSceneEntityNotHavePartData"] = 700057, e[r[700058] = "Proto_ErrsceneEntityNotHavePartId"] = 700058, e[r[700059] = "Proto_ErrChangeControlRoleRepeat"] = 700059, e[r[700060] = "Proto_ErrVisionSkillCallEntityFail"] = 700060, e[r[700061] = "Proto_ErrSceneDataLoadError"] = 700061, e[r[700062] = "Proto_ErrCreatureDataError"] = 700062, e[r[700063] = "Proto_ErrCreatureGenIsExist"] = 700063, e[r[700064] = "Proto_ErrCreatureGenIsNotExist"] = 700064, e[r[700065] = "Proto_ErrCreatureGenIsControlByOther"] = 700065, e[r[700066] = "Proto_ErrCreatureGenNotHaveControlPerm"] = 700066, e[r[700067] = "Proto_ErrCreatureReachMaxCount"] = 700067, e[r[700068] = "Proto_ErrCreatureConditionNotMatch"] = 700068, e[r[700069] = "Proto_ErrCreatureTimeIntervalError"] = 700069, e[r[700070] = "Proto_ErrCreatureCfgNotExist"] = 700070, e[r[700071] = "Proto_ErrCreatureEntityIsNotValidity"] = 700071, e[r[700072] = "Proto_ErrUniqueEntityCanNotCreateTwice"] = 700072, e[r[700073] = "Proto_ErrRoleNotHaveVisionSkill"] = 700073, e[r[700074] = "Proto_ErrHitGearEntityNotExist"] = 700074, e[r[700075] = "Proto_ErrHitGearHaveNotEntityConfig"] = 700075, e[r[700076] = "Proto_ErrHitGearHaveNotGearConfig"] = 700076, e[r[700077] = "Proto_ErrHitGearHaveNotGameplayConfig"] = 700077, e[r[700078] = "Proto_ErrHitGearHaveNotStepConfig"] = 700078, e[r[700079] = "Proto_ErrHitGearHaveEntityCommonTag"] = 700079, e[r[700080] = "Proto_ErrHitGearEntityFunctionTypeFail"] = 700080, e[r[700081] = "Proto_ErrHitGearAcceptStepFail"] = 700081, e[r[700082] = "Proto_ErrCreateInstanceNotContainEntrance"] = 700082, e[r[700083] = "Proto_ErrCreateInstanceHaveNotEntranceConfig"] = 700083, e[r[700084] = "Proto_ErrCreateInstanceEntranceLock"] = 700084, e[r[700085] = "Proto_ErrCreateInstanceHaveNotConfig"] = 700085, e[r[700086] = "Proto_ErrCreateInstanceEnterCountNotEnough"] = 700086, e[r[700087] = "Proto_ErrCreateInstanceConditionNotMatch"] = 700087, e[r[700088] = "Proto_ErrEnterCountRequestHaveNotConfig"] = 700088, e[r[700089] = "Proto_ErrUnlockInstanceEntranceHaveNotConfig"] = 700089, e[r[700090] = "Proto_ErrUnlockInstanceEntranceNotNeedUnlock"] = 700090, e[r[700091] = "Proto_ErrUnlockInstanceEntranceUnlocked"] = 700091, e[r[700092] = "Proto_ErrUnlockInstanceEntranceCondiitonNotMatch"] = 700092, e[r[700093] = "Proto_ErrEnterSceneGameplayRequestHaveNotConfig"] = 700093, e[r[700094] = "Proto_ErrEnterSceneGameplayRequestAccepted"] = 700094, e[r[700095] = "Proto_ErrEnterSceneGameplayRequestAcceptFail"] = 700095, e[r[700096] = "Proto_ErrStoryCharacterCreatFail"] = 700096, e[r[700097] = "Proto_ErrStoryCharacterCreatRepeat"] = 700097, e[r[700098] = "Proto_ErrStoryCharacterNotExist"] = 700098, e[r[700099] = "Proto_ErrCheckGearEntityNotExist"] = 700099, e[r[700100] = "Proto_ErrCheckGearType"] = 700100, e[r[700101] = "Proto_ErrCheckGearNotEntityConfig"] = 700101, e[r[700102] = "Proto_ErrCheckGearActive"] = 700102, e[r[700103] = "Proto_ErrCheckGearInactive"] = 700103, e[r[700104] = "Proto_ErrTargetGearGroupEntityNotExist"] = 700104, e[r[700105] = "Proto_ErrTargetGearGroupConfigNotExist"] = 700105, e[r[700106] = "Proto_ErrTargetGearEntityNotExist"] = 700106, e[r[700107] = "Proto_ErrTargetGearConfigNotExist"] = 700107, e[r[700108] = "Proto_ErrTargetGearStartTypeIsNotHit"] = 700108, e[r[700109] = "Proto_ErrTargetGearStartTypeIsNotAction"] = 700109, e[r[700110] = "Proto_ErrTargetGearStarted"] = 700110, e[r[700111] = "Proto_ErrTargetGearFinished"] = 700111, e[r[700112] = "Proto_ErrTargetGearIsNotInCreatedConsole"] = 700112, e[r[700113] = "Proto_ErrTargetGearGroupEntityIsNotAllInit"] = 700113, e[r[700114] = "Proto_ErrLanternCatNotExit"] = 700114, e[r[700115] = "Proto_ErrLanternCatConfNotExit"] = 700115, e[r[700116] = "Proto_ErrLanternCatType"] = 700116, e[r[700117] = "Proto_ErrLanternActived"] = 700117, e[r[700118] = "Proto_ErrLanternTargetNotExit"] = 700118, e[r[700119] = "Proto_ErrCaptureFail"] = 700119, e[r[700120] = "Proto_ErrDyingFail"] = 700120, e[r[700121] = "Proto_ErrThrowDamageEntityNotExit"] = 700121, e[r[700122] = "Proto_ErrThrowDamageCalculateId"] = 700122, e[r[700123] = "Proto_ErrThrowDamageIdNotExit"] = 700123, e[r[700124] = "Proto_ErrThrowDamageRoleIdConf"] = 700124, e[r[700125] = "Proto_ErrThrowDamageTypeNotExit"] = 700125, e[r[700126] = "Proto_InstIdNotExist"] = 700126, e[r[700127] = "Proto_ErrControlObjectEntityNotExist"] = 700127, e[r[700128] = "Proto_ErrControlObjectConfigNotExist"] = 700128, e[r[700129] = "Proto_ErrControlGroupConfigNotExist"] = 700129, e[r[700130] = "Proto_ErrControlObjectLocked"] = 700130, e[r[700131] = "Proto_ErrControlGroupLocked"] = 700131, e[r[700132] = "Proto_ErrControlCanNotPutTarget"] = 700132, e[r[700133] = "Proto_ErrControlTargetOccupied"] = 700133, e[r[700134] = "Proto_ErrControlObjectCatching"] = 700134, e[r[700135] = "Proto_ErrControlObjectNotCatching"] = 700135, e[r[700136] = "Proto_ErrControlObjectOtherCatching"] = 700136, e[r[700137] = "Proto_ErrEntityPositionIllegal"] = 700137, e[r[700138] = "Proto_ErrTreasureBoxNot"] = 700138, e[r[700139] = "Proto_ErrTreasureBoxNotInit"] = 700139, e[r[700140] = "Proto_ErrTreasureBoxNotConfig"] = 700140, e[r[700141] = "Proto_ErrTreasureBoxHadReward"] = 700141, e[r[700142] = "Proto_ErrTreasureBoxNotInteraction"] = 700142, e[r[700143] = "Proto_ErrTreasureBoxNotDropId"] = 700143, e[r[700144] = "Proto_ErrTreasureBoxDropErr"] = 700144, e[r[700145] = "Proto_ErrTreasureBoxNotExist"] = 700145, e[r[700146] = "Proto_ErrTreasureBoxInvalidTag"] = 700146, e[r[700147] = "Proto_ErrTreasureBoxHadTag"] = 700147, e[r[700148] = "Proto_ErrTreasureBoxNotTag"] = 700148, e[r[700149] = "Proto_ErrSneakGameNotOpen"] = 700149, e[r[700150] = "Proto_ErrSneakFinishRepeat"] = 700150, e[r[700151] = "Proto_ErrClientControlDamage"] = 700151, e[r[700152] = "Proto_ErrSceneDataSaveFail"] = 700152, e[r[700153] = "Proto_NotInFbInstance"] = 700153, e[r[700154] = "Proto_GMErrCanNotCreateWorldInst"] = 700154, e[r[700155] = "Proto_GMErrPlayerAlreadyInFbInst"] = 700155, e[r[700156] = "Proto_GMErrTagetInstanceIsNotMulti"] = 700156, e[r[700157] = "Proto_GMErrPlayerNotFound"] = 700157, e[r[700158] = "Proto_ErrEntityFlowTooMuch"] = 700158, e[r[700159] = "Proto_GmErrIsWalkable"] = 700159, e[r[700160] = "Proto_GmErrIsNotWalkable"] = 700160, e[r[700161] = "Proto_GmErrNoNavmesh"] = 700161, e[r[700162] = "Proto_ErrBigWorldInstIdNotExist"] = 700162, e[r[700163] = "Proto_ErrInstIdNotBigWorld"] = 700163, e[r[700164] = "Proto_ErrInInstanceNotSwitchBigWorld"] = 700164, e[r[700165] = "Proto_ErrAlreadyInThisBigWorld"] = 700165, e[r[700166] = "Proto_ErrNoPermissionGetTreasureBox"] = 700166, e[r[700167] = "Proto_ErrCreateBigWorldRepeat"] = 700167, e[r[700168] = "Proto_DebugErrInstIdNotExist"] = 700168, e[r[700169] = "Proto_ErrSceneAiStopped"] = 700169, e[r[700170] = "Proto_ErrGlobalEntityConfigNotExist"] = 700170, e[r[700171] = "Proto_ErrSceneFixedConfigNotExist"] = 700171, e[r[700172] = "Proto_ErrSceneFixedEntityNotFound"] = 700172, e[r[700173] = "Proto_ErrSceneGlobalEntityNotFount"] = 700173, e[r[700174] = "Proto_ErrEntityNotHaveVarComponent"] = 700174, e[r[700175] = "Proto_ErrEntityVarNameNotExist"] = 700175, e[r[700176] = "Proto_ErrEntityVarTypeError"] = 700176, e[r[700177] = "Proto_ErrEntityConfigNotOffer"] = 700177, e[r[700178] = "Proto_ErrConfigTypeNotGloabl"] = 700178, e[r[700179] = "Proto_ErrConfigTypeNotSceneFixed"] = 700179, e[r[700180] = "Proto_ErrConfigTypeNotCharacter"] = 700180, e[r[700181] = "Proto_ErrEntityPosNotOffer"] = 700181, e[r[700182] = "Proto_ErrSceneCellPosNotFount"] = 700182, e[r[700183] = "Proto_ErrEntityCongigNotInSleep"] = 700183, e[r[700184] = "Proto_ErrSummonCfgNotFound"] = 700184, e[r[700185] = "Proto_ErrSummonAddEntityFail"] = 700185, e[r[700186] = "Proto_ErrSummonMaxCount"] = 700186, e[r[700187] = "Proto_ErrSummonMaxGenerations"] = 700187, e[r[700188] = "Proto_ErrSummonEntityIdAlreadyExist"] = 700188, e[r[700189] = "Proto_ErrSummonerEntityType"] = 700189, e[r[700190] = "Proto_ErrEntityStatusIsNotDead"] = 700190, e[r[700191] = "Proto_ErrEntityNotHaveAttributeComp"] = 700191, e[r[700192] = "Proto_ErrEntityDbData"] = 700192, e[r[700193] = "Proto_ErrSceneFixedEntityCreated"] = 700193, e[r[700194] = "Proto_ErrInvalidAwakeEntityContext"] = 700194, e[r[700195] = "Proto_ErrTriggerComponentNotExist"] = 700195, e[r[700196] = "Proto_ErrTriggerComponentMaxCount"] = 700196, e[r[700197] = "Proto_ErrNotSelfRole"] = 700197, e[r[700198] = "Proto_ErrNoControlRights"] = 700198, e[r[700199] = "Proto_ErrEntityHaveNotEntityOwner"] = 700199, e[r[700200] = "Proto_ErrEntityOwnerNotMatch"] = 700200, e[r[700201] = "Proto_ErrCreateSceneFixedEntitiesEmpty"] = 700201, e[r[700202] = "Proto_ErrInteractComponentNotExist"] = 700202, e[r[700203] = "Proto_ErrInteractOptionIndexInvalid"] = 700203, e[r[700204] = "Proto_ErrOnlineInteractNoPermission"] = 700204, e[r[700205] = "Proto_ErrOnlineInteractNotOpen"] = 700205, e[r[700206] = "Proto_ErrAwakeEntityNoPermission"] = 700206, e[r[700207] = "Proto_ErrCannotUseSkillStatus"] = 700207, e[r[700208] = "Proto_ErrInteractOptionGuidInvalid"] = 700208, e[r[700209] = "Proto_ErrAddInteractOptionFail"] = 700209, e[r[700210] = "Proto_ErrRemoveInteractOptionFail"] = 700210, e[r[700211] = "Proto_ErrInteractOptionOwnerNotFound"] = 700211, e[r[700212] = "Proto_ErrSummonPlayerId"] = 700212, e[r[700213] = "Proto_ErrSummonTemplateCfgNotFound"] = 700213, e[r[700214] = "Proto_ErrAttributeComponent"] = 700214, e[r[700215] = "Proto_ErrAnimFsmComponent"] = 700215, e[r[700216] = "Proto_ErrStateComponent"] = 700216, e[r[700217] = "Proto_ErrBattleComponent"] = 700217, e[r[700218] = "Proto_ErrPartComponent"] = 700218, e[r[700219] = "Proto_ErrAiControlComponent"] = 700219, e[r[700220] = "Proto_ErrSummonsComponent"] = 700220, e[r[700221] = "Proto_ErrAiBlackboardComponent"] = 700221, e[r[700222] = "Proto_ErrSetVarInvalidContext"] = 700222, e[r[700223] = "Proto_ErrSetVarInvalidVarRefPb"] = 700223, e[r[700224] = "Proto_ErrSetVarGetRightVarDefineFail"] = 700224, e[r[700225] = "Proto_ErrSetVarSetLeftVarDefineFail"] = 700225, e[r[700226] = "Proto_ErrCalcVarInvalidContext"] = 700226, e[r[700227] = "Proto_ErrCalcVarInvalidVarRef"] = 700227, e[r[700228] = "Proto_ErrCalcVarGetVarDefineFail"] = 700228, e[r[700229] = "Proto_ErrCalcVarInvalidVarType"] = 700229, e[r[700230] = "Proto_ErrCalcVarInvalidOp"] = 700230, e[r[700231] = "Proto_ErrCalcVarSetResultFail"] = 700231, e[r[700232] = "Proto_ErrActionEntityNoExist"] = 700232, e[r[700233] = "Proto_ErrActionNoInteractConfig"] = 700233, e[r[700234] = "Proto_ErrActionIdNoExist"] = 700234, e[r[700235] = "Proto_ErrActionBtObjNoExist"] = 700235, e[r[700236] = "Proto_ErrActionNodeNoExist"] = 700236, e[r[700237] = "Proto_ErrActionNoChildQuest"] = 700237, e[r[700238] = "Proto_ErrActionParams"] = 700238, e[r[700239] = "Proto_ErrActionNotEntityContext"] = 700239, e[r[700240] = "Proto_ErrActionExecutorNotFind"] = 700240, e[r[700241] = "Proto_ErrActionSessionNotFind"] = 700241, e[r[700242] = "Proto_ErrActionCreateSessionIdFail"] = 700242, e[r[700243] = "Proto_ErrActionPathConvertFail"] = 700243, e[r[700244] = "Proto_ErrActionConfigNotFind"] = 700244, e[r[700245] = "Proto_ErrActionHaveNotHandler"] = 700245, e[r[700246] = "Proto_ErrActionInternalError"] = 700246, e[r[700247] = "Proto_ErrActionInvalidIndex"] = 700247, e[r[700248] = "Proto_ErrActionIsNotServer"] = 700248, e[r[700249] = "Proto_ErrActionRemainActionNotFinish"] = 700249, e[r[700250] = "Proto_ErrActionExecutorIsNotBlackbard"] = 700250, e[r[700251] = "Proto_ErrContinuityActionNotFinish"] = 700251, e[r[700252] = "Proto_ErrActionIsNotContinuity"] = 700252, e[r[700253] = "Proto_ErrResetLocationEntityNotExist"] = 700253, e[r[700254] = "Proto_ErrEntityPosAbnormalNotExists"] = 700254, e[r[700255] = "Proto_ErrGmRemoveEntityNotExists"] = 700255, e[r[700256] = "Proto_ErrDrownEntityNotExists"] = 700256, e[r[700257] = "Proto_ErrTargetGearNotExists"] = 700257, e[r[700258] = "Proto_ErrOutofBattleEntityNotExists"] = 700258, e[r[700259] = "Proto_ErrOrderAddBuffEntityNotExists"] = 700259, e[r[700260] = "Proto_ErrOrderRemoveBuffEntityNotExists"] = 700260, e[r[700261] = "Proto_ErrActivateBuffEntityNotExists"] = 700261, e[r[700262] = "Proto_ErrToughCalcExtraRatioChangeEntityNotExists"] = 700262, e[r[700263] = "Proto_ErrAdsorbEntityNotExist"] = 700263, e[r[700264] = "Proto_ErrAdsorbCondNotMeet"] = 700264, e[r[700265] = "Proto_ErrTimelineTrackMultiGameForbid"] = 700265, e[r[700266] = "Proto_ErrTimelineTraceEntityNotExists"] = 700266, e[r[700267] = "Proto_ErrTimelineTraceComponentNotExists"] = 700267, e[r[700268] = "Proto_ErrTimelineTraceGroupIndex"] = 700268, e[r[700269] = "Proto_ErrTimelineTraceFinish"] = 700269, e[r[700270] = "Proto_ErrTimelineTraceCondition"] = 700270, e[r[700271] = "Proto_ErrTimelineTraceTargetEmpty"] = 700271, e[r[700272] = "Proto_ErrTimelineTraceControl"] = 700272, e[r[700273] = "Proto_ErrTimelineTraceFinishCondition"] = 700273, e[r[700274] = "Proto_ErrTimelineTraceNotInControl"] = 700274, e[r[700275] = "Proto_ErrForbidEnterInstance"] = 700275, e[r[700276] = "Proto_ErrForbitEnterBigWorld"] = 700276, e[r[700277] = "Proto_ErrPrefabIncIdExist"] = 700277, e[r[700278] = "Proto_ErrPrefabIdExist"] = 700278, e[r[700279] = "Proto_ErrPrefabNumberIsZero"] = 700279, e[r[700280] = "Proto_ErrPrefabEntityIsExist"] = 700280, e[r[700281] = "Proto_ErrPrefabTreasureBox"] = 700281, e[r[700282] = "Proto_ErrPrefabActionCreate"] = 700282, e[r[700283] = "Proto_ErrPrefabVarNoExist"] = 700283, e[r[700284] = "Proto_ErrClientOnlyEntityCantCreate"] = 700284, e[r[700285] = "Proto_ErrTimelineTraceActionRun"] = 700285, e[r[700286] = "Proto_ErrGmActivateTeleportSceneNotExist"] = 700286, e[r[700287] = "Proto_ErrGmCreateInstSceneHasExist"] = 700287, e[r[700288] = "Proto_ErrVfxNpcNotExist"] = 700288, e[r[700289] = "Proto_ErrVfxNpcIsNotVfxNpc"] = 700289, e[r[700290] = "Proto_ErrBlackboardLimit"] = 700290, e[r[700291] = "Proto_ErrBlackboardArrayLimit"] = 700291, e[r[700292] = "Proto_ErrBlackboardStringLimit"] = 700292, e[r[8e5] = "Proto_ErrReconnectGWGetGatePlayerFailed"] = 8e5, e[r[800001] = "Proto_ErrGWReconnectGWInvalidPlayerState"] = 800001, e[r[800002] = "Proto_ErrGWReconnectGWVerifyTokenFailed"] = 800002, e[r[800003] = "Proto_ErrGWReconnectGWBackOnlineAsyncFailed"] = 800003, e[r[800004] = "Proto_ErrGWReconnectGWBackOnlineAsyncException"] = 800004, e[r[800005] = "Proto_ErrReconnectGwclientLatestSeqNoNotHit"] = 800005, e[r[800006] = "Proto_ErrGWReconnectConfirmGetPlayerFailed"] = 800006, e[r[800007] = "Proto_ErrAttrChangeHandleInvalidClientAction"] = 800007, e[r[800008] = "Proto_ErrThrowDamageReqGetStateComponentFailed"] = 800008, e[r[800009] = "Proto_ErrThrowDamageReqEntityIsAlreadyDead"] = 800009, e[r[800010] = "Proto_ErrAnimalDieRequestForceSetDieError"] = 800010, e[r[800011] = "Proto_ErrCollectEntityForceSetEntityDieError"] = 800011, e[r[800012] = "Proto_ErrMonsterBoomForceSetDieError"] = 800012, e[r[800013] = "Proto_ErrAttrChangeReqReplaceAttrListFailed"] = 800013, e[r[800014] = "Proto_ErrReconnectInvalidOperation"] = 800014, e[r[800015] = "Proto_ErrReconnectGwNodeTainted"] = 800015, e[r[9e5] = "Proto_ErrFavorRoleNotFound"] = 9e5, e[r[900001] = "Proto_ErrFavorConfNotFound"] = 900001, e[r[900002] = "Proto_ErrFavorQuestNotFound"] = 900002, e[r[900003] = "Proto_ErrFavorLevelRewardLimit"] = 900003, e[r[900004] = "Proto_ErrFavorQuestAcceptLimit"] = 900004, e[r[900005] = "Proto_ErrFavorItemLocked"] = 900005, e[r[900006] = "Proto_ErrFavorItemHasUnLocked"] = 900006, e[r[900007] = "Proto_ErrElevatorEntityNotExit"] = 900007, e[r[900008] = "Proto_ErrElevatorConfigNotExit"] = 900008, e[r[900009] = "Proto_ErrElevatorLocked"] = 900009, e[r[900010] = "Proto_ErrElevatorIsNotReverse"] = 900010, e[r[900011] = "Proto_ErrElevatorIsNotForward"] = 900011, e[r[900012] = "Proto_ErrElevatorIsNotStart"] = 900012, e[r[900013] = "Proto_ErrElevatorIsNotEnd"] = 900013, e[r[900014] = "Proto_ErrElevatorFloorError"] = 900014, e[r[900015] = "Proto_ErrHostRefuse"] = 900015, e[r[900016] = "Proto_ErrHostOffline"] = 900016, e[r[900017] = "Proto_ErrHostHasOnline"] = 900017, e[r[900018] = "Proto_ErrHostPlayerMax"] = 900018, e[r[900019] = "Proto_ErrHostRefuseStrangers"] = 900019, e[r[900020] = "Proto_ErrHostForbidJoin"] = 900020, e[r[900021] = "Proto_ErrHostTemporarilyForbidJoin"] = 900021, e[r[900022] = "Proto_ErrSlaveInBlockList"] = 900022, e[r[900023] = "Proto_ErrExceedJoinLevelDiff"] = 900023, e[r[900024] = "Proto_ErrHostNotOpenOnlineFunc"] = 900024, e[r[900025] = "Proto_ErrHostInOtherPlayer"] = 900025, e[r[900026] = "Proto_ErrHostInForbidOnlineQuest"] = 900026, e[r[900027] = "Proto_ErrSlaveHasOnline"] = 900027, e[r[900028] = "Proto_ErrSlaveInForbidOnlineQuest"] = 900028, e[r[900029] = "Proto_ErrSlaveNotOpenOnlineFunc"] = 900029, e[r[900030] = "Proto_ErrSlaveApplyRepeated"] = 900030, e[r[900031] = "Proto_ErrSlaveTryApplySelf"] = 900031, e[r[900032] = "Proto_ErrLobbyTryQuerySelf"] = 900032, e[r[900033] = "Proto_ErrSlaveRequestExpired"] = 900033, e[r[900034] = "Proto_ErrEnterringOtherScene"] = 900034, e[r[900035] = "Proto_ErrWaitingOtherJoin"] = 900035, e[r[900036] = "Proto_ErrWaitListFull"] = 900036, e[r[900037] = "Proto_ErrAlreayInWaitEnterList"] = 900037, e[r[900038] = "Proto_ErrHostNotInBigWorld"] = 900038, e[r[900039] = "Proto_ErrPlayerNotInBigWorld"] = 900039, e[r[900040] = "Proto_ErrPlayerNotInWaitList"] = 900040, e[r[900041] = "Proto_ErrForbidOperaInMatching"] = 900041, e[r[900042] = "Proto_ErrLobbyNotFoundPlayer"] = 900042, e[r[900043] = "Proto_ErrRoleTrailCannotOnline"] = 900043, e[r[900044] = "Proto_ErrHostRoleTrail"] = 900044, e[r[900045] = "Proto_ErrInMatchingCanNotJoinOther"] = 900045, e[r[900046] = "Proto_ErrInMatchCanNotBeApply"] = 900046, e[r[900047] = "Proto_ErrInMatchCanNotAcceptApply"] = 900047, e[r[900048] = "Proto_ErrSlaveInFlow"] = 900048, e[r[900049] = "Proto_ErrHostInFlow"] = 900049, e[r[900050] = "Proto_ErrAchievementNotClinet"] = 900050, e[r[900051] = "Proto_ErrTriggerConditionNotMet"] = 900051, e[r[900052] = "Proto_ErrNpcTraceNotConf"] = 900052, e[r[900053] = "Proto_ErrBuffProducerConfNotFound"] = 900053, e[r[900054] = "Proto_ErrBuffProducerHasDone"] = 900054, e[r[900055] = "Proto_ErrBuffConsumerConfNotFound"] = 900055, e[r[900056] = "Proto_ErrBuffConsumerBuffNotFound"] = 900056, e[r[900057] = "Proto_ErrBuffConsumerEntityNotFound"] = 900057, e[r[900058] = "Proto_ErrItemPosInvaild"] = 900058, e[r[900059] = "Proto_ErrItemIdInvaild"] = 900059, e[r[900060] = "Proto_ErrRouletteFuncIdInvaild"] = 900060, e[r[900061] = "Proto_ErrStateIsRunning"] = 900061, e[r[900062] = "Proto_ErrSceneEntityNotFind"] = 900062, e[r[900063] = "Proto_ErrActionPlayersIsEmpty"] = 900063, e[r[900064] = "Proto_ErrFireBulletNoLauncher"] = 900064, e[r[900065] = "Proto_ErrFireBulletNoTarget"] = 900065, e[r[900066] = "Proto_ErrTurntableConfigNotFound"] = 900066, e[r[900067] = "Proto_ErrTurntableActivityNotOpen"] = 900067, e[r[900068] = "Proto_ErrTurntableActivityIsFinish"] = 900068, e[r[900069] = "Proto_ErrTurntableActivityQuestNotFinish"] = 900069, e[r[900070] = "Proto_ErrTurntableActivityRoundConfigNotFound"] = 900070, e[r[900071] = "Proto_ErrEnrichmentAreaIsEmpty"] = 900071, e[r[900072] = "Proto_ErrEnrichmentAreaNotFind"] = 900072, e[r[900073] = "Proto_ErrEnrichmentAreaInCD"] = 900073, e[r[900074] = "Proto_ErrEnrichmentAreaInFog"] = 900074, e[r[900075] = "Proto_ErrEntityWalkingPoint"] = 900075, e[r[900076] = "Proto_ErrServerConfigReload"] = 900076, e[r[900077] = "Proto_ErrAreaCheckFailed"] = 900077, e[r[900078] = "Proto_ErrHostSceneBlockSplitFail"] = 900078, e[r[900079] = "Proto_ErrSlaveSceneBlockSplitFail"] = 900079, e[r[900080] = "Proto_ErrHookLockBatchCollectMaxCount"] = 900080, e[r[900081] = "Proto_ErrHookLockBatchCollectFail"] = 900081, e[r[900082] = "Proto_ErrEntityPackIdErr"] = 900082, e[r[900083] = "Proto_ErrEntityInQuickHackSkill"] = 900083, e[r[900084] = "Proto_ErrEntityQuickHackSkillNoAction"] = 900084, e[r[900085] = "Proto_ErrVehicleInPhantomFormation"] = 900085, e[r[900086] = "Proto_ErrGiantSystemNotOpen"] = 900086, e[r[900087] = "Proto_ErrGiantEcoIsLock"] = 900087, e[r[900088] = "Proto_ErrGiantItemInvaild"] = 900088, e[r[900089] = "Proto_ErrGiantItemNotEnough"] = 900089, e[r[900090] = "Proto_ErrGiantItemNotMatch"] = 900090, e[r[900091] = "Proto_ErrGiantMaxLevel"] = 900091, e[r[900092] = "Proto_ErrGiantMaxLevelDropLimit"] = 900092, e[r[900093] = "Proto_ErrGiantNotMaxLevel"] = 900093, e[r[900094] = "Proto_ErrGiantActivityReward"] = 900094, e[r[900095] = "Proto_ErrGiantActivityNodeNotActive"] = 900095, e[r[900096] = "Proto_ErrLoopTeleportVolumeConfig"] = 900096, e[r[900097] = "Proto_ErrLoopTeleportVolumeCondition"] = 900097, e[r[1e6] = "Proto_ErrBuffItemConfig"] = 1e6, e[r[1000001] = "Proto_ErrBuffItemNotShare"] = 1000001, e[r[1000002] = "Proto_ErrBuffItemShareRoleId"] = 1000002, e[r[1000003] = "Proto_ErrBuffItemRoleIdNotExist"] = 1000003, e[r[1000004] = "Proto_ErrBuffItemNotEnough"] = 1000004, e[r[1000005] = "Proto_ErrBuffItemMultiUse"] = 1000005, e[r[1000006] = "Proto_ErrBuffItemCdLimit"] = 1000006, e[r[1000007] = "Proto_ErrBuffItemNumZero"] = 1000007, e[r[1000008] = "Proto_ErrBuffItemNotPlayer"] = 1000008, e[r[1000009] = "Proto_ErrSceneItemNotExit"] = 1000009, e[r[1000010] = "Proto_ErrSceneItemType"] = 1000010, e[r[1000011] = "Proto_ErrSceneItemOperate"] = 1000011, e[r[1000012] = "Proto_ErrSceneItemState"] = 1000012, e[r[1000013] = "Proto_ErrStateEntityNoExit"] = 1000013, e[r[1000014] = "Proto_ErrStateEntityNotTagComp"] = 1000014, e[r[1000015] = "Proto_ErrStateEntityTypeNotExit"] = 1000015, e[r[1000016] = "Proto_ErrStateEntityStateNotExit"] = 1000016, e[r[1000017] = "Proto_ErrStateEntityNotConfig"] = 1000017, e[r[1000018] = "Proto_ErrStateEntityStateType"] = 1000018, e[r[1000019] = "Proto_ErrStateEntityStateNoChange"] = 1000019, e[r[1000020] = "Proto_ErrStateEntitySilent"] = 1000020, e[r[1000021] = "Proto_ErrStateEntityComplete"] = 1000021, e[r[1000022] = "Proto_ErrStateEntityLock"] = 1000022, e[r[1000023] = "Proto_ErrStateEntityNotBorn"] = 1000023, e[r[1000024] = "Proto_ErrStateNameNoExit"] = 1000024, e[r[1000025] = "Proto_ErrStateInBorn"] = 1000025, e[r[1000026] = "Proto_ErrStateCondition"] = 1000026, e[r[1000027] = "Proto_ErrStateNotOwner"] = 1000027, e[r[1000028] = "Proto_ErrChangeSelfStateObjNotEntity"] = 1000028, e[r[1000029] = "Proto_ErrFoundationNotExists"] = 1000029, e[r[1000030] = "Proto_ErrTeleControlNotExists"] = 1000030, e[r[1000031] = "Proto_ErrFoundationNotComponent"] = 1000031, e[r[1000032] = "Proto_ErrFoundationActived"] = 1000032, e[r[1000033] = "Proto_ErrFoundationUnActived"] = 1000033, e[r[1000034] = "Proto_ErrFoundationNotMatch"] = 1000034, e[r[1000035] = "Proto_ErrFoundationNotInRange"] = 1000035, e[r[1000036] = "Proto_ErrFoundationNotStateId"] = 1000036, e[r[1000037] = "Proto_ErrGravityGearNotExists"] = 1000037, e[r[1000038] = "Proto_ErrGravityGearNotConfig"] = 1000038, e[r[1000039] = "Proto_ErrGravityGearForbidReset"] = 1000039, e[r[1000040] = "Proto_ErrFollowTrackEntityNoExist"] = 1000040, e[r[1000041] = "Proto_ErrFollowTrackNotComp"] = 1000041, e[r[1000042] = "Proto_ErrFollowTrackNotFoundationId"] = 1000042, e[r[1000043] = "Proto_ErrFollowTrackNotFoundation"] = 1000043, e[r[1000044] = "Proto_ErrFollowTrackActiveed"] = 1000044, e[r[1000045] = "Proto_ErrThrowPlayerNotExit"] = 1000045, e[r[1000046] = "Proto_ErrAnimalEntityNotExist"] = 1000046, e[r[1000047] = "Proto_ErrNotAnimalEntity"] = 1000047, e[r[1000048] = "Proto_ErrSneakBtObjNotExist"] = 1000048, e[r[1000049] = "Proto_ErrSneakNodeIdNotExist"] = 1000049, e[r[1000050] = "Proto_ErrSneakNotFailedNode"] = 1000050, e[r[1000051] = "Proto_ErrSneakNotTime"] = 1000051, e[r[1000052] = "Proto_ErrSneakTime"] = 1000052, e[r[1000053] = "Proto_ErrInSneak"] = 1000053, e[r[1000054] = "Proto_ErrNotInSneak"] = 1000054, e[r[1000055] = "Proto_ErrBeControlledEntityNotExist"] = 1000055, e[r[1000056] = "Proto_ErrNotBeControlledEntity"] = 1000056, e[r[1000057] = "Proto_ErrNotBeControlledPlayer"] = 1000057, e[r[1000058] = "Proto_ErrNotBeControlledNotPlayer"] = 1000058, e[r[1000059] = "Proto_ErrBeControlledShowEntityNotExist"] = 1000059, e[r[1000060] = "Proto_ErrNotBeControlledShowEntity"] = 1000060, e[r[1000061] = "Proto_ErrNotBeControlledShowPlayer"] = 1000061, e[r[1000062] = "Proto_ErrBeControlledShowNoChange"] = 1000062, e[r[1000063] = "Proto_ErrGravityGearCondition"] = 1000063, e[r[1000064] = "Proto_ErrChairEntityNoExist"] = 1000064, e[r[1000065] = "Proto_ErrChairSitDownErr"] = 1000065, e[r[1000066] = "Proto_ErrChairEntity"] = 1000066, e[r[1000067] = "Proto_ErrPlayerAlreadySit"] = 1000067, e[r[1000068] = "Proto_ErrChairNotStateConfig"] = 1000068, e[r[1000069] = "Proto_ErrSneakBtObjIncId"] = 1000069, e[r[1000070] = "Proto_ErrTimelineMove"] = 1000070, e[r[1000071] = "Proto_ErrBeControlledConfig"] = 1000071, e[r[1000072] = "Proto_ErrBeControlledThrow"] = 1000072, e[r[1000073] = "Proto_ErrBeControlledTimeNull"] = 1000073, e[r[1000074] = "Proto_ErrTriggerEnterActionEffective"] = 1000074, e[r[1000075] = "Proto_ErrTriggerLeaveActionEffective"] = 1000075, e[r[1000076] = "Proto_ErrTriggerLastActionStateError"] = 1000076, e[r[11e5] = "Proto_GuideGroupInfoIsNull"] = 11e5, e[r[1100001] = "Proto_GuideStateError"] = 1100001, e[r[1100002] = "Proto_GuideConfigNotFind"] = 1100002, e[r[1100003] = "Proto_GuideNoEnough"] = 1100003, e[r[1100004] = "Proto_GuideIsFinish"] = 1100004, e[r[1100005] = "Proto_GuidePerIsNotFinish"] = 1100005, e[r[1100006] = "Proto_GuideNoCondition"] = 1100006, e[r[1100007] = "Proto_GuideNoCurGroup"] = 1100007, e[r[1100008] = "Proto_GuideIsServerMonitor"] = 1100008, e[r[1100009] = "Proto_GuideNoPending"] = 1100009, e[r[1100010] = "Proto_GuideStepRepeat"] = 1100010, e[r[1100011] = "Proto_GuideGroupNoClient"] = 1100011, e[r[1100012] = "Proto_GuideGroupDoing"] = 1100012, e[r[1100013] = "Proto_GuideGroupIsNotRepeat"] = 1100013, e[r[1100014] = "Proto_GuideTutorialConfigNotFind"] = 1100014, e[r[1100015] = "Proto_GuideTutorialIsUnlock"] = 1100015, e[r[1100016] = "Proto_GuideTutorialNotUnlock"] = 1100016, e[r[1100017] = "Proto_GuideTutorialIsReceive"] = 1100017, e[r[1100018] = "Proto_GuideTutorialAwardConfigNotFind"] = 1100018, e[r[1100019] = "Proto_GuideTutorialAwardError"] = 1100019, e[r[1100020] = "Proto_GuideGroupIdNoMatch"] = 1100020, e[r[1100021] = "Proto_ErrRequestTypeNotExist"] = 1100021, e[r[1100022] = "Proto_ErrIllustratedEntryLock"] = 1100022, e[r[1100023] = "Proto_ErrIllustratedEntryBanUnlock"] = 1100023, e[r[1100024] = "Proto_ErrRequestTypeMax"] = 1100024, e[r[1100025] = "Proto_AchievementEntryNotExist"] = 1100025, e[r[1100026] = "Proto_AchievementEntryNotFinish"] = 1100026, e[r[1100027] = "Proto_AchievementEntryIsReceive"] = 1100027, e[r[1100028] = "Proto_AchievementEntryNoConfig"] = 1100028, e[r[1100029] = "Proto_AchievementEntryNotOpen"] = 1100029, e[r[1100030] = "Proto_AchievementGroupEntryNotExist"] = 1100030, e[r[1100031] = "Proto_AchievementGroupEntryNotFinish"] = 1100031, e[r[1100032] = "Proto_AchievementGroupEntryIsReceive"] = 1100032, e[r[1100033] = "Proto_AchievementGroupEntryNoConfig"] = 1100033, e[r[1100034] = "Proto_AchievementGroupEntryNotOpen"] = 1100034, e[r[1100035] = "Proto_SilentAreaNotConfig"] = 1100035, e[r[1100036] = "Proto_SilentAreaNotUnlock"] = 1100036, e[r[1100037] = "Proto_SilentAreaNotFinish"] = 1100037, e[r[1100038] = "Proto_SilentAreaReceive"] = 1100038, e[r[1100039] = "Proto_AchievementEntryIsFinish"] = 1100039, e[r[1100040] = "Proto_AchievementEntryNeedCondition"] = 1100040, e[r[1100041] = "Proto_AchievementSceneNotFind"] = 1100041, e[r[1100042] = "Proto_BirthdayIsSetting"] = 1100042, e[r[1100043] = "Proto_BirthdayInValid"] = 1100043, e[r[1100044] = "Proto_RoleShowListMaxCount"] = 1100044, e[r[1100045] = "Proto_RoleShowListHasRepeatId"] = 1100045, e[r[1100046] = "Proto_RoleShowListHasInValidId"] = 1100046, e[r[1100047] = "Proto_CardShowListMaxCount"] = 1100047, e[r[1100048] = "Proto_CardShowListHasRepeatId"] = 1100048, e[r[1100049] = "Proto_CardShowListHasInValidId"] = 1100049, e[r[1100050] = "Proto_CardRepeatSet"] = 1100050, e[r[1100051] = "Proto_CardIsInValidId"] = 1100051, e[r[1100052] = "Proto_CardIsRead"] = 1100052, e[r[1100053] = "Proto_RoleShowListEmpty"] = 1100053, e[r[1100054] = "Proto_SettingNotFind"] = 1100054, e[r[1100055] = "Proto_RogueRoadConfigNotFind"] = 1100055, e[r[1100056] = "Proto_RollRogueRoomError"] = 1100056, e[r[1100057] = "Proto_RollRogueBuffError"] = 1100057, e[r[1100058] = "Proto_GetRogueRoomIdsError"] = 1100058, e[r[1100059] = "Proto_GetRoguePortalEntityNotFind"] = 1100059, e[r[1100060] = "Proto_GetRoguePortalLocationNotFind"] = 1100060, e[r[1100061] = "Proto_HttpTimeout"] = 1100061, e[r[1100062] = "Proto_HttpResultUndefine"] = 1100062, e[r[1100063] = "Proto_ConvGateTimeout"] = 1100063, e[r[1100064] = "Proto_ProtoKeyTimeout"] = 1100064, e[r[1100065] = "Proto_LoginReqTimeout"] = 1100065, e[r[1100066] = "Proto_EnterGameTimeout"] = 1100066, e[r[1100067] = "Proto_ReReconvReqTimeout"] = 1100067, e[r[1100068] = "Proto_RecvSeqNoNotHit"] = 1100068, e[r[1100069] = "Proto_AchievementFuncNotOpen"] = 1100069, e[r[1100070] = "Proto_RoguelikeInstComponentNotFind"] = 1100070, e[r[1100071] = "Proto_RogueCurRoomDataIsNull"] = 1100071, e[r[1100072] = "Proto_LevelPlayComponentNotFind"] = 1100072, e[r[1100073] = "Proto_OpenLevelPlayFail"] = 1100073, e[r[1100074] = "Proto_CloseLevelPlayFail"] = 1100074, e[r[1100075] = "Proto_RogueRoomConfigNotFind"] = 1100075, e[r[1100076] = "Proto_RogueRoomTypeNotRight"] = 1100076, e[r[1100077] = "Proto_RogueRoomTypeNotConfig"] = 1100077, e[r[1100078] = "Proto_RogueRoomSubLevelNotFind"] = 1100078, e[r[1100079] = "Proto_SelectNextRoomIsValid"] = 1100079, e[r[1100080] = "Proto_RogueGainPackageFail"] = 1100080, e[r[1100081] = "Proto_RogueGainListIsNull"] = 1100081, e[r[1100082] = "Proto_RogueGainIdValid"] = 1100082, e[r[1100083] = "Proto_QulityListCountNotRight"] = 1100083, e[r[1100084] = "Proto_RandomResultCountNotRight"] = 1100084, e[r[1100085] = "Proto_GuaranteeRogueBuffInValid"] = 1100085, e[r[1100086] = "Proto_RoleBuffPoolNotFind"] = 1100086, e[r[1100087] = "Proto_NotValidBuff"] = 1100087, e[r[1100088] = "Proto_NotValidPhantom"] = 1100088, e[r[1100089] = "Proto_RandomPhantomFail"] = 1100089, e[r[1100090] = "Proto_NotValidRole"] = 1100090, e[r[1100091] = "Proto_RandomRoleFail"] = 1100091, e[r[1100092] = "Proto_RogueRoadNotFind"] = 1100092, e[r[1100093] = "Proto_ResultCountNotMatch"] = 1100093, e[r[1100094] = "Proto_InValidRoomCountNotMatch"] = 1100094, e[r[1100095] = "Proto_GuaranteeRogueRoomInValid"] = 1100095, e[r[1100096] = "Proto_InstIdNotMatchLevelPlayId"] = 1100096, e[r[1100097] = "Proto_GetRoomBornPositionFail"] = 1100097, e[r[1100098] = "Proto_RoguePortalDataNotClean"] = 1100098, e[r[1100099] = "Proto_RoguePortalRoomDataNotFind"] = 1100099, e[r[1100100] = "Proto_RogueSelectRoomFail"] = 1100100, e[r[1100101] = "Proto_RogueProgressDataIsEmpty"] = 1100101, e[r[1100102] = "Proto_RogueGainTypeIsValid"] = 1100102, e[r[1100103] = "Proto_RougeNotOpen"] = 1100103, e[r[1100104] = "Proto_RougeInstIdIsValid"] = 1100104, e[r[1100105] = "Proto_RogueRoleListCountNotRight"] = 1100105, e[r[1100106] = "Proto_RogueMainRoleConfigNotFind"] = 1100106, e[r[1100107] = "Proto_RogueGainDataDictError"] = 1100107, e[r[1100108] = "Proto_RogueDiscountedBuffConfigNotFind"] = 1100108, e[r[1100109] = "Proto_RogueDiscountedRoomTypeConfigNotFind"] = 1100109, e[r[1100110] = "Proto_RogueDiscountedShopConfigNotFind"] = 1100110, e[r[1100111] = "Proto_RogueDiscountedCalculateFail"] = 1100111, e[r[1100112] = "Proto_RogueMoneyNotEnough"] = 1100112, e[r[1100113] = "Proto_RougeShopRefreshTimeEmpyt"] = 1100113, e[r[1100114] = "Proto_RougeCurRoomNotFinish"] = 1100114, e[r[1100115] = "Proto_PlayerDataRepairErrorDebug"] = 1100115, e[r[1100116] = "Proto_PlayerDataRepairError"] = 1100116, e[r[1100117] = "Proto_CreateCharacterReqTimeout"] = 1100117, e[r[1100118] = "Proto_SignActivityNotOpen"] = 1100118, e[r[1100119] = "Proto_SignActivityNoConfig"] = 1100119, e[r[1100120] = "Proto_SignActivityIndexValid"] = 1100120, e[r[1100121] = "Proto_SignActivityNoData"] = 1100121, e[r[1100122] = "Proto_SignActivityStateNotRight"] = 1100122, e[r[1100123] = "Proto_RogueSeasonDataNull"] = 1100123, e[r[1100124] = "Proto_RogueSeasonConfigNotFind"] = 1100124, e[r[1100125] = "Proto_RogueTokenConfigNotFind"] = 1100125, e[r[1100126] = "Proto_RogueTokenStatusVaild"] = 1100126, e[r[1100127] = "Proto_RogueSeasonRewardConfigNotFind"] = 1100127, e[r[1100128] = "Proto_RogueSeasonRewardIsReceive"] = 1100128, e[r[1100129] = "Proto_RougeSeasonPointNotEnough"] = 1100129, e[r[1100130] = "Proto_RougeRoomDataError"] = 1100130, e[r[1100131] = "Proto_RogueGainDataError"] = 1100131, e[r[1100132] = "Proto_RogueRoleIdsError"] = 1100132, e[r[1100133] = "Proto_RogueRogueRoomRouteError"] = 1100133, e[r[1100134] = "Proto_RogueGetCurRoomLevelPlayError"] = 1100134, e[r[1100135] = "Proto_RogueTalentTreeConfigNotFind"] = 1100135, e[r[1100136] = "Proto_RogueTalentTreeConditionNotMet"] = 1100136, e[r[1100137] = "Proto_RogueTalentTreePerNodeLock"] = 1100137, e[r[1100138] = "Proto_RogueTalentTreeNodeMaxLevel"] = 1100138, e[r[1100139] = "Proto_RogueTalentTreeConsumeNoEnough"] = 1100139, e[r[1100140] = "Proto_RogueRoadRandomRoleBuffError"] = 1100140, e[r[1100141] = "Proto_ActivityFuncNotOpen"] = 1100141, e[r[1100142] = "Proto_RogueGuideInstNotSupport"] = 1100142, e[r[1100143] = "Proto_ErrPayReceiptCannotRefundClose"] = 1100143, e[r[1100144] = "Proto_ErrPayReceiptRefundCloseFail"] = 1100144, e[r[1100145] = "Proto_PayRefundOverdueBan"] = 1100145, e[r[1100146] = "Proto_UnknowChannelId"] = 1100146, e[r[1100147] = "Proto_LoginServerNotFind"] = 1100147, e[r[1100148] = "Proto_OldGameNodeLogoutFail"] = 1100148, e[r[1100149] = "Proto_LoginHandleSwitchError"] = 1100149, e[r[1100150] = "Proto_NoAvailableLoginService"] = 1100150, e[r[1100151] = "Proto_ServerIsClosing"] = 1100151, e[r[1100152] = "Proto_AddPlayerRecordFail"] = 1100152, e[r[1100153] = "Proto_FindGatewayFail"] = 1100153, e[r[1100154] = "Proto_CommonFightRolesInfoError"] = 1100154, e[r[1100155] = "Proto_CurRoleEntityNotFind"] = 1100155, e[r[1100156] = "Proto_ScenePlayerInfoNotFind"] = 1100156, e[r[1100157] = "Proto_IncrAdviceVoteError"] = 1100157, e[r[1100158] = "Proto_InsertAdviceError"] = 1100158, e[r[1100159] = "Proto_UpdateAdviceError"] = 1100159, e[r[1100160] = "Proto_DeleteAdviceError"] = 1100160, e[r[1100161] = "Proto_EntityNoInWater"] = 1100161, e[r[1100162] = "Proto_AttributeComponentNotFind"] = 1100162, e[r[1100163] = "Proto_TryAddItemDataFail"] = 1100163, e[r[1100164] = "Proto_ItemConfigTypeNotRight"] = 1100164, e[r[1100165] = "Proto_ItemLogicNotFind"] = 1100165, e[r[1100166] = "Proto_RemoveItemLogicNotFind"] = 1100166, e[r[1100167] = "Proto_AddItemLogicNotFind"] = 1100167, e[r[1100168] = "Proto_AddItemFail"] = 1100168, e[r[1100169] = "Proto_UpdatePlayerARemarkFail"] = 1100169, e[r[1100170] = "Proto_DeleteFriendApplyFail"] = 1100170, e[r[1100171] = "Proto_DeleteFriendshipFail"] = 1100171, e[r[1100172] = "Proto_WorldTeamIsNull"] = 1100172, e[r[1100173] = "Proto_TeamCountNotRight"] = 1100173, e[r[1100174] = "Proto_AddCalabashExpFail"] = 1100174, e[r[1100175] = "Proto_SendRequestToSdkFail"] = 1100175, e[r[1100176] = "Proto_DirtyWordErrorCode"] = 1100176, e[r[1100177] = "Proto_HarvestActivityNotOpen"] = 1100177, e[r[1100178] = "Proto_HarvestActivityPointReceived"] = 1100178, e[r[1100179] = "Proto_HarvestActivityPointNotConfig"] = 1100179, e[r[1100180] = "Proto_HarvestActivityPointNotEnough"] = 1100180, e[r[1100181] = "Proto_HarvestActivityLevelNoData"] = 1100181, e[r[1100182] = "Proto_HarvestActivityLevelReceived"] = 1100182, e[r[1100183] = "Proto_HarvestActivityLevelNotConfig"] = 1100183, e[r[1100184] = "Proto_HarvestActivityLevelNotEnough"] = 1100184, e[r[1100185] = "Proto_HarvestActivityLevelDiffNotConfig"] = 1100185, e[r[1100186] = "Proto_RoguelikeEventConfigNotFind"] = 1100186, e[r[1100187] = "Proto_RoguelikeEventIndexError"] = 1100187, e[r[1100188] = "Proto_RoguelikeInstConfigNotFind"] = 1100188, e[r[1100189] = "Proto_RoguelikeMainRoleError"] = 1100189, e[r[1100190] = "Proto_RoguelikeEventIsEmpty"] = 1100190, e[r[1100191] = "Proto_RoguelikeEventRandomError"] = 1100191, e[r[1100192] = "Proto_RoguelikeEventRandomEmpty"] = 1100192, e[r[1100193] = "Proto_PhantomCollectActivityNotOpen"] = 1100193, e[r[1100194] = "Proto_PhantomCollectActivitynNotConfig"] = 1100194, e[r[1100195] = "Proto_PhantomCollectActivitynNoData"] = 1100195, e[r[1100196] = "Proto_PhantomCollectActivityReceived"] = 1100196, e[r[1100197] = "Proto_HarvestInstIdInValid"] = 1100197, e[r[1100198] = "Proto_HarvestVarNotExist"] = 1100198, e[r[1100199] = "Proto_HarvestResultCacheNotExist"] = 1100199, e[r[1100200] = "Proto_HarvestInstNotOpen"] = 1100200, e[r[1100201] = "Proto_HarvestActivityLimitDataNotFind"] = 1100201, e[r[1100202] = "Proto_HarvestDiffConfigNotFind"] = 1100202, e[r[1100203] = "Proto_HarvestActivityDiffConfigNotFind"] = 1100203, e[r[1100204] = "Proto_ErrIllustratedConfigNotFind"] = 1100204, e[r[1100205] = "Proto_CharacterAlreadyCreated"] = 1100205, e[r[1100206] = "Proto_SdkHelperInternalError"] = 1100206, e[r[1100207] = "Proto_GameServiceControllerInternalError"] = 1100207, e[r[1100208] = "Proto_DoGetCacheInfoInternalError"] = 1100208, e[r[1100209] = "Proto_DoGetCacheInfosInternalError"] = 1100209, e[r[1100210] = "Proto_DeleteFriendLoadedInternalError"] = 1100210, e[r[1100211] = "Proto_UpdateFriendRemarkInternalError"] = 1100211, e[r[1100212] = "Proto_CheckApplyRequestInternalError"] = 1100212, e[r[1100213] = "Proto_OnReLoginInternalError"] = 1100213, e[r[1100214] = "Proto_CreateCharacterRequestInternalError"] = 1100214, e[r[1100215] = "Proto_LoginRequestInternalError"] = 1100215, e[r[1100216] = "Proto_LoginRequestInternalError2"] = 1100216, e[r[1100217] = "Proto_EnterGameRequestInternalError"] = 1100217, e[r[1100218] = "Proto_ReconnectRequestInternalError"] = 1100218, e[r[1100219] = "Proto_ReconnectRequestInternalError2"] = 1100219, e[r[1100220] = "Proto_SwitchNodeInternalError"] = 1100220, e[r[1100221] = "Proto_InnerLoginInternalError"] = 1100221, e[r[1100222] = "Proto_AccessTokenInternalError"] = 1100222, e[r[1100223] = "Proto_CreateCharacterInternalError"] = 1100223, e[r[1100224] = "Proto_RogueSeasonNotValid"] = 1100224, e[r[1100225] = "Proto_RogueCurRoleNotFind"] = 1100225, e[r[1100226] = "Proto_RogueSeasonNotMatch"] = 1100226, e[r[1100227] = "Proto_RogueGainLogicNotFind"] = 1100227, e[r[1100228] = "Proto_RogueBuffConfigNotFind"] = 1100228, e[r[1100229] = "Proto_RoguePhantomNotConfig"] = 1100229, e[r[1100230] = "Proto_RogueRoleNotConfig"] = 1100230, e[r[1100231] = "Proto_RoguePopularSlotConfigNotFind"] = 1100231, e[r[1100232] = "Proto_RoguePopularCountIsMax"] = 1100232, e[r[1100233] = "Proto_RoguePopularConfigNotFind"] = 1100233, e[r[1100234] = "Proto_RogueRoleNotOpen"] = 1100234, e[r[1100235] = "Proto_RogueGuideInstError"] = 1100235, e[r[1100236] = "Proto_RogueMainRoleChange"] = 1100236, e[r[1100237] = "Proto_RogueShopConfigNull"] = 1100237, e[r[1100238] = "Proto_RogueGainIsSelect"] = 1100238, e[r[1100239] = "Proto_RogueGainNoRefresh"] = 1100239, e[r[1100240] = "Proto_RogueRefreshCostNotFind"] = 1100240, e[r[1100241] = "Proto_RogueNotMaxLayer"] = 1100241, e[r[1100242] = "Proto_RogueRoomSubLevelNotFind2"] = 1100242, e[r[1100243] = "Proto_RoguePopularSlotArgConfigNotFind"] = 1100243, e[r[1100244] = "Proto_RogueInstSeasonNotMatch"] = 1100244, e[r[1100245] = "Proto_RogueSeasonTalentTreeNotFind"] = 1100245, e[r[1100246] = "Proto_RogueGainOptionsNotFind"] = 1100246, e[r[1100247] = "Proto_RogueGainIsSell"] = 1100247, e[r[1100248] = "Proto_RogueMiracleCreationConfNotFind"] = 1100248, e[r[1100249] = "Proto_RogueGainPackageError"] = 1100249, e[r[1100250] = "Proto_RogueTrialRoleIdsCountNotRight"] = 1100250, e[r[1100251] = "Proto_RogueVarNotExist"] = 1100251, e[r[1100252] = "Proto_RougeWhiteCatConfigNotFind"] = 1100252, e[r[1100253] = "Proto_RougeWhiteCatNotOpen"] = 1100253, e[r[1100254] = "Proto_RougeWhiteCatLimitedTime"] = 1100254, e[r[1100255] = "Proto_RougeWhiteCatRewardLock"] = 1100255, e[r[1100256] = "Proto_RougeWhiteCatRewardIsReceive"] = 1100256, e[r[1100257] = "Proto_RougeWhiteCatRewardIndexErr"] = 1100257, e[r[1100258] = "Proto_RougeWhiteCatInstIndexErr"] = 1100258, e[r[1100259] = "Proto_RougeWhiteCatInstLock"] = 1100259, e[r[1100260] = "Proto_RougeWhiteCatBossRewardIndexErr"] = 1100260, e[r[1100261] = "Proto_RougeWhiteCatBossRewardLock"] = 1100261, e[r[1100262] = "Proto_RougeWhiteCatBossRewardIsReceive"] = 1100262, e[r[1100263] = "Proto_RougeWhiteCatLevelPlayIndexErr"] = 1100263, e[r[1100264] = "Proto_RougeWhiteCatLevelPlayLock"] = 1100264, e[r[1100265] = "Proto_RougeWhiteCatLevelPlayIsReceive"] = 1100265, e[r[1100266] = "Proto_ResourceVersionTooLow"] = 1100266, e[r[1100267] = "Proto_RogueLimitTimeRewardConfigNotFind"] = 1100267, e[r[1100268] = "Proto_RogueWhiteCatLimitedTimeOut"] = 1100268, e[r[1100269] = "Proto_RougeWhiteCatLimitedRewardLock"] = 1100269, e[r[1100270] = "Proto_RougeWhiteCatLimitedRewardIsReceive"] = 1100270, e[r[1100271] = "Proto_RougeWhiteCatBlackFlowerNoCount"] = 1100271, e[r[1100272] = "Proto_RogueInstCountNotRight"] = 1100272, e[r[1100273] = "Proto_RogueInstFightFormationNotConfig"] = 1100273, e[r[1100274] = "Proto_RogueTrialRoleNotValid"] = 1100274, e[r[1100275] = "Proto_RogueRoleNotValid"] = 1100275, e[r[1100276] = "Proto_ErrorBlackFlowerEntityNotRight"] = 1100276, e[r[1100277] = "Proto_ErrorBlackFlowerStatus"] = 1100277, e[r[1100278] = "Proto_ErrorBlackFlowerCanNotReward"] = 1100278, e[r[1100279] = "Proto_ErrorBlackFlowerRewardFail"] = 1100279, e[r[1100280] = "Proto_ErrorPhantomUnlockError"] = 1100280, e[r[1100281] = "Proto_ErrorPhantomSwitchError"] = 1100281, e[r[1100282] = "Proto_ActivityConfigNotFind"] = 1100282, e[r[1100283] = "Proto_ActivityNotOpen"] = 1100283, e[r[1100284] = "Proto_DirectTrainActivityConfigNotFind"] = 1100284, e[r[1100285] = "Proto_ActivityTypeNotFind"] = 1100285, e[r[1100286] = "Proto_SetGlobalVarFail"] = 1100286, e[r[1100287] = "Proto_ErrMultigame"] = 1100287, e[r[1100288] = "Proto_RogueWeeklyCycleNoFind"] = 1100288, e[r[1100289] = "Proto_RogueWeeklyCycleIdNotMatch"] = 1100289, e[r[1100290] = "Proto_RogueWeeklyCycleInstIdNotMatch"] = 1100290, e[r[1100291] = "Proto_RogueWeeklyCycleSexNotMatch"] = 1100291, e[r[1100292] = "Proto_RogueWeeklyCycleActivityIdNotMatch"] = 1100292, e[r[1100293] = "Proto_RogueWeeklyCycleAwardNotFind"] = 1100293, e[r[1100294] = "Proto_RogueWeeklyCycleAwardStateNotMatch"] = 1100294, e[r[1100295] = "Proto_RogueWeeklyInstResultFail"] = 1100295, e[r[1100296] = "Proto_RogueWeeklyGoldNoEnough"] = 1100296, e[r[1100297] = "Proto_HasRogueProgressCanNotChangeSex"] = 1100297, e[r[1100298] = "Proto_RogueWeeklyWorldLevelNotMatch"] = 1100298, e[r[1100299] = "Proto_ResourceVersionIsTooLowWithTips"] = 1100299, e[r[1100300] = "Proto_RogueResInstIdNotMatch"] = 1100300, e[r[1100301] = "Proto_RogueResInstGridConfigNotFind"] = 1100301, e[r[1100302] = "Proto_RogueResInBossInst"] = 1100302, e[r[1100303] = "Proto_RogueResCurGridIsNull"] = 1100303, e[r[1100304] = "Proto_RogueResPathCountFail"] = 1100304, e[r[1100305] = "Proto_RogueResPathRepeat"] = 1100305, e[r[1100306] = "Proto_RogueResPathGridNoNear"] = 1100306, e[r[1100307] = "Proto_RogueResPathGridNoValid"] = 1100307, e[r[1100308] = "Proto_RogueResPathGridNoVision"] = 1100308, e[r[1100309] = "Proto_RogueResPathGridBlock"] = 1100309, e[r[1100310] = "Proto_RogueResPlayerBanMove"] = 1100310, e[r[1100311] = "Proto_RogueResHasOp"] = 1100311, e[r[1100312] = "Proto_RogueResTrialRoleNotFind"] = 1100312, e[r[1100313] = "Proto_RogueResTrialRoleNoValid"] = 1100313, e[r[1100314] = "Proto_RogueResThemeConfNotFind"] = 1100314, e[r[1100315] = "Proto_RogueResCrossInstDataIsNull"] = 1100315, e[r[1100316] = "Proto_RogueResOpEmpty"] = 1100316, e[r[1100317] = "Proto_RogueResOpNotMatch"] = 1100317, e[r[1100318] = "Proto_RogueResCollectionConfNotFind"] = 1100318, e[r[1100319] = "Proto_RogueResCollectionStateErr"] = 1100319, e[r[1100320] = "Proto_RogueResEndingAwardConfNotFind"] = 1100320, e[r[1100321] = "Proto_RogueResEndingAwardIsReceived"] = 1100321, e[r[1100322] = "Proto_RogueResEndingAwardNotFinish"] = 1100322, e[r[1100323] = "Proto_RogueResTalentConfNotFind"] = 1100323, e[r[1100324] = "Proto_RogueResTaskConfNotFind"] = 1100324, e[r[1100325] = "Proto_RogueResTaskDatanotFind"] = 1100325, e[r[1100326] = "Proto_RogueResTaskAwardIsReceived"] = 1100326, e[r[1100327] = "Proto_RogueResTaskAwardNotFinish"] = 1100327, e[r[1100328] = "Proto_RogueResEffectConfNoFind"] = 1100328, e[r[1100329] = "Proto_RogueResOptionNoRestCount"] = 1100329, e[r[1100330] = "Proto_RogueResOptionCantMulti"] = 1100330, e[r[1100331] = "Proto_RogueResOptionRepeat"] = 1100331, e[r[1100332] = "Proto_RogueResOptionCantGiveUp"] = 1100332, e[r[1100333] = "Proto_RogueResOptionCantRefresh"] = 1100333, e[r[1100334] = "Proto_RogueResOptionIndexNoValid"] = 1100334, e[r[1100335] = "Proto_RogueResOptionTypeError"] = 1100335, e[r[1100336] = "Proto_RogueResOptionIsSelect"] = 1100336, e[r[1100337] = "Proto_RogueResCollectionIndexMax"] = 1100337, e[r[1100338] = "Proto_RogueResCollectionDropConfigNoFind"] = 1100338, e[r[1100339] = "Proto_RogueResNoBaseGainLogic"] = 1100339, e[r[1100340] = "Proto_RogueResGridAwardNoConf"] = 1100340, e[r[1100341] = "Proto_RogueResBornPositionNoConf"] = 1100341, e[r[1100342] = "Proto_RogueResEffectExecFail"] = 1100342, e[r[1100343] = "Proto_RogueResOptionFinish"] = 1100343, e[r[1100344] = "Proto_RogueResOpTypeErr"] = 1100344, e[r[1100345] = "Proto_RogueResGridEventNoConf"] = 1100345, e[r[1100346] = "Proto_RogueResGridEventStepNoConf"] = 1100346, e[r[1100347] = "Proto_RogueResStepOptionNoValid"] = 1100347, e[r[1100348] = "Proto_RogueResGridEventNoData"] = 1100348, e[r[1100349] = "Proto_RogueResSelectIndexNoValid"] = 1100349, e[r[1100350] = "Proto_RogueResGotoNextRoomNoData"] = 1100350, e[r[1100351] = "Proto_RogueResSelectOpNoData"] = 1100351, e[r[1100352] = "Proto_RogueResBranchTaskNoConf"] = 1100352, e[r[1100353] = "Proto_RogueResBranchTaskNoData"] = 1100353, e[r[1100354] = "Proto_RogueResBranchTaskIsReceive"] = 1100354, e[r[1100355] = "Proto_RogueResBranchTaskNoFinish"] = 1100355, e[r[1100356] = "Proto_RogueResTokenShopPriceErr"] = 1100356, e[r[1100357] = "Proto_RogueResTaskTypeErr"] = 1100357, e[r[1100358] = "Proto_RogueRandomNoPoolName"] = 1100358, e[r[1100359] = "Proto_RogueRandomNoHit"] = 1100359, e[r[1100360] = "Proto_RogueRandomNoValidResult"] = 1100360, e[r[1100361] = "Proto_RogueResFormationIdNoValid"] = 1100361, e[r[1100362] = "Proto_RogueResFormationRoleCountErr"] = 1100362, e[r[1100363] = "Proto_RogueResRandomNoShopGoods"] = 1100363, e[r[1100364] = "Proto_RogueResRandomShopGoodsNoEnough"] = 1100364, e[r[1100365] = "Proto_RogueResFormationRoleNoValid"] = 1100365, e[r[1100366] = "Proto_RogueResFormationNoData"] = 1100366, e[r[1100367] = "Proto_RogueResGainRoleNoFind"] = 1100367, e[r[1100368] = "Proto_RogueResGainRoleLvNoConf"] = 1100368, e[r[1100369] = "Proto_RogueResGainRoleLvNoLv"] = 1100369, e[r[1100370] = "Proto_RogueResGainRoleNoBuffPool"] = 1100370, e[r[1100371] = "Proto_RogueResGainRoleNoMaxlv"] = 1100371, e[r[1100372] = "Proto_RogueResGainRoleRollEffectNoValid"] = 1100372, e[r[1100373] = "Proto_RogueResGainRoleRollRetNoMatch"] = 1100373, e[r[1100374] = "Proto_RogueResGainRoleShopNoConf"] = 1100374, e[r[1100375] = "Proto_RogueResGainRoleRollEmpty"] = 1100375, e[r[1100376] = "Proto_RogueResGainRoleBondNoValid"] = 1100376, e[r[1100377] = "Proto_RogueResRoleBuffGuaranteeFail"] = 1100377, e[r[1100378] = "Proto_RogueResRoleBuffNoMore"] = 1100378, e[r[1100379] = "Proto_RogueResRoleBuffRandomFail"] = 1100379, e[r[1100380] = "Proto_RogueRoleShopRollFail"] = 1100380, e[r[1100381] = "Proto_RogueResGridRangeTrigger"] = 1100381, e[r[1100382] = "Proto_RogueResCurGridTrigger"] = 1100382, e[r[1100383] = "Proto_RogueResEventTypeErr"] = 1100383, e[r[1100384] = "Proto_RogueResEventOpNoData"] = 1100384, e[r[1100385] = "Proto_RogueResGridNoConf"] = 1100385, e[r[1100386] = "Proto_RogueResEffectExceFail"] = 1100386, e[r[1100387] = "Proto_RogueResNoInBattle"] = 1100387, e[r[1100388] = "Proto_RogueResStepCondLock"] = 1100388, e[r[1100389] = "Proto_RogueResGridEventOpNotFind"] = 1100389, e[r[1100390] = "Proto_RogueNoLastInstData"] = 1100390, e[r[1100391] = "Proto_RogueNoRollBuffBondLinkOp"] = 1100391, e[r[1100392] = "Proto_RogueTokenCantRepeat"] = 1100392, e[r[1100393] = "Proto_RogueFailCountMax"] = 1100393, e[r[1100394] = "Proto_RogueResRoleMaxLv"] = 1100394, e[r[1100395] = "Proto_RogueResPerInstNoPass"] = 1100395, e[r[1100396] = "Proto_RogueResCreateInstCacheErr"] = 1100396, e[r[1100397] = "Proto_LordGymRepeatChallenge"] = 1100397, e[r[1100398] = "Proto_NewbieCarnivalNoLicense"] = 1100398, e[r[1100399] = "Proto_NewbieCarnivalParamNoConf"] = 1100399, e[r[1100400] = "Proto_NewbieCarnivalNoRoleId"] = 1100400, e[r[1100401] = "Proto_NewbieCarnivalNoData"] = 1100401, e[r[1100402] = "Proto_NewbieCarnivalTaskNoConf"] = 1100402, e[r[1100403] = "Proto_NewbieCarnivalTaskTaken"] = 1100403, e[r[1100404] = "Proto_NewbieCarnivalTaskRunning"] = 1100404, e[r[1100405] = "Proto_ErrShopFixeNotExist"] = 1100405, e[r[1100406] = "Proto_ErrShopBankNoExist"] = 1100406, e[r[1100407] = "Proto_ErrShopBankNoMatch"] = 1100407, e[r[1100408] = "Proto_ErrPayShopBuyCountOverFlow"] = 1100408, e[r[1100409] = "Proto_ErrShopBuyCountOverFlow"] = 1100409, e[r[1100410] = "Proto_EnergyOverFlow"] = 1100410, e[r[1100411] = "Proto_EnergyNotEnough"] = 1100411, e[r[1100412] = "Proto_StoreEnergyNotEnough"] = 1100412, e[r[1100413] = "Proto_ErrPayShopBuyLimitCondition"] = 1100413, e[r[1100414] = "Proto_ErrPayShopEchoItemOver2"] = 1100414, e[r[1100415] = "Proto_ErrPayShopEchoItemOver3"] = 1100415, e[r[1100416] = "Proto_ErrPayShopEchoItemOver4"] = 1100416, e[r[1100417] = "Proto_CreateReceiptCoreParamError"] = 1100417, e[r[1100418] = "Proto_ReceiptsDealCloseCoreParamError"] = 1100418, e[r[1100419] = "Proto_ReceiptsRefundCloseCoreParamError"] = 1100419, e[r[1100420] = "Proto_CreateReceiptCoreException"] = 1100420, e[r[1100421] = "Proto_ReceiptsDealCloseCoreException"] = 1100421, e[r[1100422] = "Proto_ReceiptsRefundCloseCoreFail"] = 1100422, e[r[1100423] = "Proto_ReceiptsRefundCloseCoreException"] = 1100423, e[r[1100424] = "Proto_ErrPayConfigClientCantBuy"] = 1100424, e[r[1100425] = "Proto_RecyclePersonalGiftNoData"] = 1100425, e[r[1100426] = "Proto_ErrPersonalGiftBuyLimit"] = 1100426, e[r[1100427] = "Proto_CreateReceiptNoConf"] = 1100427, e[r[1100428] = "Proto_CreateReceiptFail"] = 1100428, e[r[1100429] = "Proto_ReceiptDealCloseNoData"] = 1100429, e[r[1100430] = "Proto_ReceiptDealClosePlayerIdUnMatch"] = 1100430, e[r[1100431] = "Proto_ReceiptCannotDealClose"] = 1100431, e[r[1100432] = "Proto_ReceiptDealCloseFail"] = 1100432, e[r[1100433] = "Proto_ReceiptRefundCloseNoData"] = 1100433, e[r[1100434] = "Proto_ReceiptRefundClosePlayerIdUnMatch"] = 1100434, e[r[1100435] = "Proto_ReceiptCannotRefundClose"] = 1100435, e[r[1100436] = "Proto_ReceiptRefundCloseFail"] = 1100436, e[r[1100437] = "Proto_ReceiptRefundNoData"] = 1100437, e[r[1100438] = "Proto_CreateReceiptParamError"] = 1100438, e[r[1100439] = "Proto_CreateReceiptException"] = 1100439, e[r[1100440] = "Proto_ReceiptsDealCloseParamError"] = 1100440, e[r[1100441] = "Proto_ReceiptsDealCloseException"] = 1100441, e[r[1100442] = "Proto_ReceiptRefundCloseParamError"] = 1100442, e[r[1100443] = "Proto_ReceiptRefundCloseException"] = 1100443, e[r[1100444] = "Proto_ReceiptRefundParamError"] = 1100444, e[r[1100445] = "Proto_UpdateRogueWeeklyArtifactsFail"] = 1100445, e[r[1100446] = "Proto_RogueWeeklyArtifactsEmpty"] = 1100446, e[r[1100447] = "Proto_RogueWeeklyArtifactsIndexErr"] = 1100447, e[r[1100448] = "Proto_RogueResSkipBattleLvNoEnough"] = 1100448, e[r[1100449] = "Proto_RogueResCanNotSkipBattle"] = 1100449, e[r[1100450] = "Proto_RogueResRandomGridNoConf"] = 1100450, e[r[1100451] = "Proto_StrangerHostCount"] = 1100451, e[r[1100452] = "Proto_SurvivorsNotInitOp"] = 1100452, e[r[1100453] = "Proto_SurvivorsNotSelectOp"] = 1100453, e[r[1100454] = "Proto_SurvivorsNoRoleAndWeapon"] = 1100454, e[r[1100455] = "Proto_SurvivorsRandomEmpty"] = 1100455, e[r[1100456] = "Proto_SurvivorsOptionEmpty"] = 1100456, e[r[1100457] = "Proto_SurvivorsSelectEmpty"] = 1100457, e[r[1100458] = "Proto_SurvivorsRandomGuaranteedEmpty"] = 1100458, e[r[1100459] = "Proto_SurvivorsLevelNoConf"] = 1100459, e[r[1100460] = "Proto_SurvivorsWeaponPoolEmpty"] = 1100460, e[r[1100461] = "Proto_SurvivorsWeaponEmpty"] = 1100461, e[r[1100462] = "Proto_SurvivorsGoldNoEnough"] = 1100462, e[r[1100463] = "Proto_SurvivorsWeaponMax"] = 1100463, e[r[1100464] = "Proto_SurvivorsNoSupportGiveUp"] = 1100464, e[r[1100465] = "Proto_SurvivorsNoRestSelectCount"] = 1100465, e[r[1100466] = "Proto_SurvivorsNoSupportMultiSelect"] = 1100466, e[r[1100467] = "Proto_SurvivorsRepeatSelect"] = 1100467, e[r[1100468] = "Proto_SurvivorsComponentNoFind"] = 1100468, e[r[1100469] = "Proto_SurvivorsOpNotFind"] = 1100469, e[r[1100470] = "Proto_SurvivorsSelectErr"] = 1100470, e[r[1100471] = "Proto_SurvivorsNoVar"] = 1100471, e[r[1100472] = "Proto_SurvivorsInstIdErr"] = 1100472, e[r[1100473] = "Proto_SurvivorsInstLock"] = 1100473, e[r[1100474] = "Proto_SurvivorsInstNotTime"] = 1100474, e[r[1100475] = "Proto_SurvivorsInstNoEndlessMode"] = 1100475, e[r[1100476] = "Proto_SurvivorsNeedContinue"] = 1100476, e[r[1100477] = "Proto_SurvivorsLevelCantUseRole"] = 1100477, e[r[1100478] = "Proto_SurvivorsLevelCantUseWeapon"] = 1100478, e[r[1100479] = "Proto_SurvivorsRoleNoMatch"] = 1100479, e[r[1100480] = "Proto_SurvivorsStepErr1"] = 1100480, e[r[1100481] = "Proto_SurvivorsStepErr2"] = 1100481, e[r[1100482] = "Proto_SurvivorsStepErr3"] = 1100482, e[r[1100483] = "Proto_SurvivorsCantBuy"] = 1100483, e[r[1100484] = "Proto_SurvivorsRoleLvNoConf"] = 1100484, e[r[1100485] = "Proto_SurvivorsWeaponLvNoConf"] = 1100485, e[r[1100486] = "Proto_SurvivorsRoleNoFind"] = 1100486, e[r[1100487] = "Proto_SurvivorsWaponNoFind"] = 1100487, e[r[1100488] = "Proto_SurvivorsItemNoFind"] = 1100488, e[r[1100489] = "Proto_SurvivorsRoleLvMax"] = 1100489, e[r[1100490] = "Proto_SurvivorsWeaponLvMax"] = 1100490, e[r[1100491] = "Proto_SurvivorsRefreshOpFail"] = 1100491, e[r[1100492] = "Proto_SurvivorsWeightEmpty"] = 1100492, e[r[1100493] = "Proto_SurvivorsActivityNoData"] = 1100493, e[r[1100494] = "Proto_SurvivorsRefreshCostFail"] = 1100494, e[r[1100495] = "Proto_SurvivorsNoLastInstData"] = 1100495, e[r[1100496] = "Proto_SurvivorsActivityNoConf"] = 1100496, e[r[1100497] = "Proto_SurvivorsTalentNoConf"] = 1100497, e[r[1100498] = "Proto_SurvivorsTaskCountMax"] = 1100498, e[r[1100499] = "Proto_SurvivorsTaskNoConf"] = 1100499, e[r[1100500] = "Proto_SurvivorsTaskCantReward"] = 1100500, e[r[1100501] = "Proto_SurvivorsTaskRepeat"] = 1100501, e[r[1100502] = "Proto_SurvivorsTaskEmpty"] = 1100502, e[r[1100503] = "Proto_SurvivorsAllLock"] = 1100503, e[r[1100504] = "Proto_RogueResNoGlobalConf"] = 1100504, e[r[1100506] = "Proto_SurvivorsNeedPassNormalMode"] = 1100506, e[r[1100507] = "Proto_SurvivorsOptionIsSelect"] = 1100507, e[r[1100508] = "Proto_SurvivorsTalentTreeConditionNotMet"] = 1100508, e[r[1100509] = "Proto_SurvivorsTalentTreePerNodeLock"] = 1100509, e[r[1100510] = "Proto_SurvivorsTalentTreeNodeMaxLevel"] = 1100510, e[r[1100511] = "Proto_SurvivorsTalentTreeConsumeNoEnough"] = 1100511, e[r[1100512] = "Proto_ShortMessageNoConf"] = 1100512, e[r[1100513] = "Proto_ShortMessageOptionNoConf"] = 1100513, e[r[1100514] = "Proto_ShortMessageNoData"] = 1100514, e[r[1100515] = "Proto_ShortMessageNoData2"] = 1100515, e[r[1100516] = "Proto_ShortMessageIsRead"] = 1100516, e[r[1100517] = "Proto_ShortMessageNoMatch"] = 1100517, e[r[1100518] = "Proto_ShortMessageNoReply"] = 1100518, e[r[1100519] = "Proto_ShortMessageIsReply"] = 1100519, e[r[1100520] = "Proto_ShortMessageNoReward"] = 1100520, e[r[1100521] = "Proto_ShortMessageIsReward"] = 1100521, e[r[1100522] = "Proto_ShortMessageNoFinish"] = 1100522, e[r[1100523] = "Proto_ErrorPhantomCollectMax"] = 1100523, e[r[1100524] = "Proto_ErrorPhantomCollectRepeated"] = 1100524, e[r[1100525] = "Proto_ErrorPhantomCollectLock"] = 1100525, e[r[1100526] = "Proto_ErrorNoSceneComp"] = 1100526, e[r[1100527] = "Proto_ErrorNewTowerIsInChallenge"] = 1100527, e[r[1100528] = "Proto_ErrorNewTowerIsNoChallenge"] = 1100528, e[r[1100529] = "Proto_ErrorNewTowerLevelIdNotMatch"] = 1100529, e[r[1100530] = "Proto_ErrorNewTowerLevelNoConf"] = 1100530, e[r[1100531] = "Proto_ErrorNewTowerCycleNoConf"] = 1100531, e[r[1100532] = "Proto_ErrorNewTowerLevelNoData"] = 1100532, e[r[1100533] = "Proto_ErrorNewTowerNoTeamCache"] = 1100533, e[r[1100534] = "Proto_ErrorNewTowerNoIndexTeamCache"] = 1100534, e[r[1100535] = "Proto_ErrorNewTowerScoreRewardMax"] = 1100535, e[r[1100536] = "Proto_ErrorNewTowerScoreNoConf"] = 1100536, e[r[1100537] = "Proto_ErrorNewTowerScoreRepeat"] = 1100537, e[r[1100538] = "Proto_ErrorNewTowerScoreEmpty"] = 1100538, e[r[1100539] = "Proto_ErrorNewTowerCycleNoInTime"] = 1100539, e[r[1100540] = "Proto_ErrorNewTowerCurCycleNoConf"] = 1100540, e[r[1100541] = "Proto_ErrorNewTowerCycleNoLevel"] = 1100541, e[r[1100542] = "Proto_ErrorNewTowerTeamIndexErr"] = 1100542, e[r[1100543] = "Proto_ErrorNewTowerTeamMax"] = 1100543, e[r[1100544] = "Proto_ErrorNewTowerBuffMax"] = 1100544, e[r[1100545] = "Proto_ErrorNewTowerBuffRepeat"] = 1100545, e[r[1100546] = "Proto_ErrorNewTowerRoleRepeat"] = 1100546, e[r[1100547] = "Proto_ErrorNewTowerRoleEmpty"] = 1100547, e[r[1100548] = "Proto_ErrorNewTowerRoleNoMatch"] = 1100548, e[r[1100549] = "Proto_ErrorNewTowerRoleMax"] = 1100549, e[r[1100550] = "Proto_ErrorNewTowerBuffNoMatch"] = 1100550, e[r[1100551] = "Proto_ErrorNewTowerRoleNoEnergy"] = 1100551, e[r[1100552] = "Proto_ErrorNewTowerWaveNoInfo"] = 1100552, e[r[1100553] = "Proto_ErrorNewTowerWaveFinish"] = 1100553, e[r[1100554] = "Proto_ErrorShortMessageNoOpen"] = 1100554, e[r[1100555] = "Proto_ErrorShortMessageOptionMax"] = 1100555, e[r[1100556] = "Proto_ErrorShortMessageBubbleNoData"] = 1100556, e[r[1100557] = "Proto_ErrorShortMessageBubbleNoConf"] = 1100557, e[r[1100558] = "Proto_ErrorShortMessageChatBgNoData"] = 1100558, e[r[1100559] = "Proto_ErrorShortMessageChatBgNoConf"] = 1100559, e[r[1100560] = "Proto_ErrorNewTowerInstStateErr"] = 1100560, e[r[1100561] = "Proto_ErrorNewTowerRoleWeaponPhantom"] = 1100561, e[r[1100562] = "Proto_ErrorNewTowerNoTeamData"] = 1100562, e[r[1100563] = "Proto_ErrorNewTowerNoCacheSet"] = 1100563, e[r[1100564] = "Proto_ErrorNewTowerRoleWeaponNoMatch"] = 1100564, e[r[1100565] = "Proto_ErrorNewTowerRolePhantomNoMatch"] = 1100565, e[r[1100566] = "Proto_ShortMessageOptionNoConf2"] = 1100566, e[r[1100567] = "Proto_ShortMessageOptionNoConf3"] = 1100567, e[r[1100568] = "Proto_ErrorNewTowerEntityNoFind"] = 1100568, e[r[1100569] = "Proto_ErrorNewTowerSeasonAwardNoConf"] = 1100569, e[r[1100570] = "Proto_ErrorNewTowerSeasonNoConf"] = 1100570, e[r[1100571] = "Proto_ErrorNewTowerSeasonNotOpen"] = 1100571, e[r[1100572] = "Proto_ErrorNewTowerSeasonAwardRepeat"] = 1100572, e[r[1100573] = "Proto_ErrorNewTowerSeasonAwardEmpty"] = 1100573, e[r[1100574] = "Proto_NewTowerNoLastCycleIdReview"] = 1100574, e[r[1100575] = "Proto_NewTowerNoActivityData"] = 1100575, e[r[1100576] = "Proto_NewTowerNoHistoryData"] = 1100576, e[r[1100577] = "Proto_ErrorNewTowerSeasonAwardTimeout"] = 1100577, e[r[1100578] = "Proto_RogueInstConfNoFind"] = 1100578, e[r[1100579] = "Proto_RoguePhantomLock"] = 1100579, e[r[1100580] = "Proto_RogueRoleLock"] = 1100580, e[r[1100581] = "Proto_RogueHotEntryLock"] = 1100581, e[r[1100582] = "Proto_KurotatoNoActivityData"] = 1100582, e[r[1100583] = "Proto_KurotatoNoActivityConf"] = 1100583, e[r[1100584] = "Proto_KurotatoTaskLenghMax"] = 1100584, e[r[1100585] = "Proto_KurotatoTaskNoConf"] = 1100585, e[r[1100586] = "Proto_KurotatoTaskNoFinish"] = 1100586, e[r[1100587] = "Proto_KurotatoTaskIsAward"] = 1100587, e[r[1100588] = "Proto_KurotatoTaskRepeat"] = 1100588, e[r[1100589] = "Proto_KurotatoTaskZero"] = 1100589, e[r[1100590] = "Proto_KurotatoCanNotSaveRole"] = 1100590, e[r[1100591] = "Proto_KurotatoIsSaveRole"] = 1100591, e[r[1100592] = "Proto_KurotatoIsInInst"] = 1100592, e[r[1100593] = "Proto_KurotatoNoLevelData"] = 1100593, e[r[1100594] = "Proto_KurotatoNoRoleData"] = 1100594, e[r[1100595] = "Proto_KurotatoNoRecord"] = 1100595, e[r[1100596] = "Proto_KurotatoHasRecord"] = 1100596, e[r[1100597] = "Proto_KurotatoRoleNoRecord"] = 1100597, e[r[1100598] = "Proto_KurotatoRecordLevelNotMatch"] = 1100598, e[r[1100599] = "Proto_KurotatoRoleNotMatch"] = 1100599, e[r[1100600] = "Proto_HasRoguelikeProgressCanNotChangeSex"] = 1100600, e[r[1100601] = "Proto_WeeklyFrameNoData"] = 1100601, e[r[1100602] = "Proto_WeeklyFrameScoreAwardMax"] = 1100602, e[r[1100603] = "Proto_WeeklyFrameNotInTime"] = 1100603, e[r[1100604] = "Proto_WeeklyFrameNoConf"] = 1100604, e[r[1100605] = "Proto_WeeklyFrameScoreAwardNoConf"] = 1100605, e[r[1100606] = "Proto_WeeklyFrameScoreAwardGroupNotMatch"] = 1100606, e[r[1100607] = "Proto_WeeklyFrameScoreAwardNotFinish"] = 1100607, e[r[1100608] = "Proto_WeeklyFrameScoreAwardTaken"] = 1100608, e[r[1100609] = "Proto_WeeklyFrameScoreAwardRepeat"] = 1100609, e[r[1100610] = "Proto_WeeklyFrameScoreAwardZero"] = 1100610, e[r[1100611] = "Proto_KurotatoItemLock"] = 1100611, e[r[1100612] = "Proto_KurotatoWeaponLock"] = 1100612, e[r[1100613] = "Proto_KurotatoLevelNotOpen"] = 1100613, e[r[1100614] = "Proto_HasTempRogueArchive"] = 1100614, e[r[1100615] = "Proto_NoTempRogueArchive"] = 1100615, e[r[1100616] = "Proto_RogueArchiveSlotErr"] = 1100616, e[r[1100617] = "Proto_NoRogueTowerTrial"] = 1100617, e[r[1100618] = "Proto_RogueTowerTrialInstNoConf"] = 1100618, e[r[1100619] = "Proto_RogueTowerTrialNoConf"] = 1100619, e[r[1100620] = "Proto_RogueTowerTrialInstNoData"] = 1100620, e[r[1100621] = "Proto_RogueTowerTrialInstInChallenge"] = 1100621, e[r[1100622] = "Proto_RogueTowerTrialInstBossErr"] = 1100622, e[r[1100623] = "Proto_NoRogueArchive"] = 1100623, e[r[1100624] = "Proto_RogueArchiveInvalid"] = 1100624, e[r[1100625] = "Proto_KurotatoStepErr1"] = 1100625, e[r[1100626] = "Proto_KurotatoStepErr2"] = 1100626, e[r[1100627] = "Proto_ErrorNewTowerAwardCantGet"] = 1100627, e[r[1100628] = "Proto_KurotatoShopProductIsBought"] = 1100628, e[r[1100629] = "Proto_KurotatoShopProductAllLock"] = 1100629, e[r[1100630] = "Proto_ErrorShortMessageChatThemeNoData"] = 1100630, e[r[1100631] = "Proto_ErrorShortMessageChatThemeNoConf"] = 1100631, e[r[1100632] = "Proto_ErrorShortMessageChatCharmNoData"] = 1100632, e[r[1100633] = "Proto_ErrorShortMessageChatCharmNoConf"] = 1100633, e[r[1100505] = "Proto_RogueResLimitedRoles"] = 1100505, e[r[12e5] = "Proto_ErrChatNotFriendNorOnline"] = 12e5, e[r[1200001] = "Proto_ErrChatContentFilterFailed"] = 1200001, e[r[1200002] = "Proto_ErrChatLockState"] = 1200002, e[r[1200003] = "Proto_ErrChatEmojiNotValid"] = 1200003, e[r[1200004] = "Proto_ErrChatSendTooFast"] = 1200004, e[r[1200005] = "Proto_ErrChatMuteNotValidId"] = 1200005, e[r[1200006] = "Proto_ErrBanChatDefault"] = 1200006, e[r[1200007] = "Proto_ErrRoleQuestFuncNotOpen"] = 1200007, e[r[1200008] = "Proto_ErrRoleQuestMaxCount"] = 1200008, e[r[1200009] = "Proto_ErrRoleQuestUnlockPointNotEnough"] = 1200009, e[r[1200010] = "Proto_ErrDailyQuestNotFoundArea"] = 1200010, e[r[1200011] = "Proto_ErrDailyQuestNotFoundInfluence"] = 1200011, e[r[1200012] = "Proto_ErrDailyQuestRewardAlreadyGet"] = 1200012, e[r[1200013] = "Proto_ErrDailyQuestDataError"] = 1200013, e[r[1200014] = "Proto_ErrDailyQuestCantGetReward"] = 1200014, e[r[1200015] = "Proto_ErrEntityBuffProducerStateError"] = 1200015, e[r[1200016] = "Proto_ErrEntityBuffProducerNotFound"] = 1200016, e[r[1200017] = "Proto_ErrVoiceRemainChangeRoleNotInFormation"] = 1200017, e[r[1200018] = "Proto_ErrVoiceRemainChangeRoleNotAlive"] = 1200018, e[r[13e5] = "Proto_ErrApplyEffectFail"] = 13e5, e[r[1300001] = "Proto_ErrOutofBattleTargetNotMonster"] = 1300001, e[r[1300002] = "Proto_ErrMonsterBoomEntityNotExists"] = 1300002, e[r[1300003] = "Proto_ErrMonsterBoomNotMonster"] = 1300003, e[r[1300004] = "Proto_ErrMonsterBoomIsDead"] = 1300004, e[r[1300005] = "Proto_ErrAnimationStateSpecialFuncException"] = 1300005, e[r[14e5] = "Proto_ErrPayConfigNotFound"] = 14e5, e[r[1400001] = "Proto_ErrPayCreateReceiptFail"] = 1400001, e[r[1400002] = "Proto_ErrPayReceiptNotFound"] = 1400002, e[r[1400003] = "Proto_ErrPayReceiptPlayerIdUnMatch"] = 1400003, e[r[1400004] = "Proto_ErrPayReceiptCannotDealClose"] = 1400004, e[r[1400005] = "Proto_ErrPayReceiptDealCloseFail"] = 1400005, e[r[1400006] = "Proto_ErrPayNotEnable"] = 1400006, e[r[1400007] = "Proto_ErrPayDataChanged"] = 1400007, e[r[1400008] = "Proto_ErrPayUpdateReceiptFail"] = 1400008, e[r[1400009] = "Proto_ErrGachaConfigNotFound"] = 1400009, e[r[1400010] = "Proto_ErrGachaRuleGroupConfigNotFound"] = 1400010, e[r[1400011] = "Proto_ErrGachaRulesNotFound"] = 1400011, e[r[1400012] = "Proto_ErrGachaTypeKnowns"] = 1400012, e[r[1400013] = "Proto_ErrGachaDailyTimesLimit"] = 1400013, e[r[1400014] = "Proto_ErrGachaTotalTimesLimit"] = 1400014, e[r[1400015] = "Proto_ErrGachaDailyTotalTimesLimit"] = 1400015, e[r[1400016] = "Proto_ErrGachaIsNotOpen"] = 1400016, e[r[1400017] = "Proto_ErrGachaIsNotInOpenTime"] = 1400017, e[r[1400018] = "Proto_ErrGachaFuncIsNotOpen"] = 1400018, e[r[1400019] = "Proto_ErrItemExchageConfigNotFound"] = 1400019, e[r[1400020] = "Proto_ErrItemExchageDailyTimesLimit"] = 1400020, e[r[1400021] = "Proto_ErrItemExchangeTotalTimesLimit"] = 1400021, e[r[1400022] = "Proto_ErrGachaLimitNotFound"] = 1400022, e[r[1400023] = "Proto_ErrGachaLimitsEmpty"] = 1400023, e[r[1400024] = "Proto_ErrTextServerTimeout"] = 1400024, e[r[1400025] = "Proto_ErrTextServerResFail"] = 1400025, e[r[1400026] = "Proto_ErrTextServerResEmpty"] = 1400026, e[r[1400027] = "Proto_ErrTextServerResException"] = 1400027, e[r[1400028] = "Proto_ErrItemExchageParamError"] = 1400028, e[r[1400029] = "Proto_ErrBattlePassFuncIsNotOpen"] = 1400029, e[r[1400030] = "Proto_ErrPayShopFuncIsNotOpen"] = 1400030, e[r[1400031] = "Proto_ErrGachaPoolConfigNotFound"] = 1400031, e[r[1400032] = "Proto_ErrGachaPoolIsNotOpen"] = 1400032, e[r[1400033] = "Proto_ErrGachaPoolIsNotInOpenTime"] = 1400033, e[r[1400034] = "Proto_ErrGachaPoolLimitNotFound"] = 1400034, e[r[1400035] = "Proto_ErrGachaPoolNotBelongToGacha"] = 1400035, e[r[1400036] = "Proto_ErrGachaUsePoolIdNotSet"] = 1400036, e[r[1400037] = "Proto_ErrGachaTimesNonsupport"] = 1400037, e[r[1400038] = "Proto_ErrGachaFrontRuleGroupNotFinish"] = 1400038, e[r[1400039] = "Proto_ErrGachaRuleGroupFinish"] = 1400039, e[r[1400040] = "Proto_ErrPayGiftBuyLimit"] = 1400040, e[r[1400041] = "Proto_ErrPayGiftTypeUnknown"] = 1400041, e[r[1400042] = "Proto_ErrPayGiftNotInSellTime"] = 1400042, e[r[1400043] = "Proto_ErrBattlePassBuyLevelLimit"] = 1400043, e[r[1400044] = "Proto_ErrBattlePassBuyLevelError"] = 1400044, e[r[1400045] = "Proto_ErrJsFileNotFound"] = 1400045, e[r[1400046] = "Proto_ErrPayReceiptIsRefunded"] = 1400046, e[r[1400047] = "Proto_ErrPayReceiptIsNotPay"] = 1400047, e[r[1400048] = "Proto_ErrPayReceiptRefundFail"] = 1400048, e[r[1400049] = "Proto_ErrPayGiftLocked"] = 1400049, e[r[1400050] = "Proto_ErrPayGiftBuyConditionLimit"] = 1400050, e[r[1400051] = "Proto_ErrMapMarkConfigIdNotExist"] = 1400051, e[r[1400052] = "Proto_ErrTreasureSlotMarkNotExist"] = 1400052, e[r[1400053] = "Proto_ErrTreasureBoxMarkNotExist"] = 1400053, e[r[1400054] = "Proto_ErrTreasureSlotMarkExist"] = 1400054, e[r[1400055] = "Proto_ErrMapMarkTypeNotCustom"] = 1400055, e[r[1400056] = "Proto_ErrPayShopIsNotOpen"] = 1400056, e[r[1400057] = "Proto_ErrConsumptiveActivityNotOpen"] = 1400057, e[r[1400058] = "Proto_ErrConsumptiveTaskNotFound"] = 1400058, e[r[1400059] = "Proto_ErrConsumptiveTaskNotFinish"] = 1400059, e[r[1400060] = "Proto_ErrConsumptiveTaskRewarded"] = 1400060, e[r[1400061] = "Proto_ErrConsumptiveActivityNotFound"] = 1400061, e[r[1400062] = "Proto_ErrPayGiftPersonalNoPermission"] = 1400062, e[r[1400063] = "Proto_ErrPayGiftPersonalPermissionExpired"] = 1400063, e[r[1400064] = "Proto_ErrPayGiftNotPersonal"] = 1400064, e[r[1400065] = "Proto_ErrPayGiftPersonalPermissionExist"] = 1400065, e[r[1400066] = "Proto_ErrCouponId"] = 1400066, e[r[1400067] = "Proto_ErrCouponConfigNotFound"] = 1400067, e[r[1400068] = "Proto_ErrCouponNotEnough"] = 1400068, e[r[1400069] = "Proto_ErrCouponTargetItemNotFound"] = 1400069, e[r[1400070] = "Proto_ErrCouponTargetItemCount"] = 1400070, e[r[1400071] = "Proto_ErrGachaTypeNotPersonal"] = 1400071, e[r[1400072] = "Proto_ErrGachaPersonalPermissionExist"] = 1400072, e[r[1400073] = "Proto_ErrGachaPersonalNoPermission"] = 1400073, e[r[1400074] = "Proto_ErrGachaPersonalPermissionExpired"] = 1400074, e[r[1400075] = "Proto_ErrPayGiftVersionConfigNotFound"] = 1400075, e[r[1400076] = "Proto_ErrPayGiftSelfDefineVersionError"] = 1400076, e[r[15e5] = "Proto_ErrInfoDisplayId"] = 15e5, e[r[1500001] = "Proto_ErrItemAlreadyInCd"] = 1500001, e[r[1500002] = "Proto_ErrCantFinAdventureConfig"] = 1500002, e[r[1500003] = "Proto_ErrAdventureRewardReceived"] = 1500003, e[r[1500004] = "Proto_ErrAdventureTaskCache"] = 1500004, e[r[1500005] = "Proto_ErrAdventureState"] = 1500005, e[r[1500006] = "Proto_ErrAdventureRewardOrder"] = 1500006, e[r[1500007] = "Proto_ErrAdventureChapterState"] = 1500007, e[r[1500008] = "Proto_ErrCantDetectRepeat"] = 1500008, e[r[1500009] = "Proto_ErrNotInCurrentFollowList"] = 1500009, e[r[1500010] = "Proto_ErrCantDetectOtherDetectionType"] = 1500010, e[r[1500011] = "Proto_ErrNotSelectCurrentDetectionId"] = 1500011, e[r[1500012] = "Proto_ErrDetectionConfigNotFound"] = 1500012, e[r[1500013] = "Proto_ErrDetectionListCantBeEmpty"] = 1500013, e[r[1500014] = "Proto_ErrCantFindAnyDetectionTarget"] = 1500014, e[r[1500015] = "Proto_ErrCantFindTurntableComponentEntity"] = 1500015, e[r[1500016] = "Proto_ErrHaveNoTurntableControlComponent"] = 1500016, e[r[1500017] = "Proto_ErrCantFindLevitationMagnetComponentEntity"] = 1500017, e[r[1500018] = "Proto_ErrHaveNoLevitaionMagnetComponent"] = 1500018, e[r[1500019] = "Proto_ErrCantFindBoardEntity"] = 1500019, e[r[1500020] = "Proto_ErrCantFindPlacementEntity"] = 1500020, e[r[1500021] = "Proto_ErrHaveNoPlacementComponent"] = 1500021, e[r[1500022] = "Proto_ErrCantFindBoardEntityComponent"] = 1500022, e[r[1500023] = "Proto_ErrBoardHaveNoAnyPlacement"] = 1500023, e[r[1500024] = "Proto_ErrBoardNotActiveAllGrid"] = 1500024, e[r[1500025] = "Proto_ErrNeedBeControlledBefore"] = 1500025, e[r[1500026] = "Proto_ErrPlaceFailOfAlreadyOnBoard"] = 1500026, e[r[1500027] = "Proto_ErrInvalidBoardPosition"] = 1500027, e[r[1500028] = "Proto_ErrNeedRemoveControlRelation"] = 1500028, e[r[1500029] = "Proto_ErrNotOccupyOnBoard"] = 1500029, e[r[1500030] = "Proto_ErrHaveNoFillRule"] = 1500030, e[r[1500031] = "Proto_ErrGridPosAlreadyOccupied"] = 1500031, e[r[1500032] = "Proto_ErrHaveNoJigsawFoundationConfig"] = 1500032, e[r[1500033] = "Proto_ErrInvalidGridPos"] = 1500033, e[r[1500034] = "Proto_ErrGridPosAlreadyActive"] = 1500034, e[r[1500035] = "Proto_ErrCantPlaceItemOnBoard"] = 1500035, e[r[1500036] = "Proto_ErrNeedJigsawFoundationComponentWhenBeControlled"] = 1500036, e[r[1500037] = "Proto_ErrHaveNoBoardComponentConfig"] = 1500037, e[r[1500038] = "Proto_ErrNeedJigsawItemComponentWhenBeControlled"] = 1500038, e[r[1500039] = "Proto_ErrCantFindOriginBoardEntity"] = 1500039, e[r[1500040] = "Proto_ErrDistanceNotInRangeBetweenEntity"] = 1500040, e[r[1500041] = "Proto_ErrJigsawFoundationIsAlreadySilent"] = 1500041, e[r[1500042] = "Proto_ErrCrystalEntityNotFound"] = 1500042, e[r[1500043] = "Proto_ErrGachaBoardEntityNotFound"] = 1500043, e[r[1500044] = "Proto_ErrNotCrystalEntity"] = 1500044, e[r[1500045] = "Proto_ErrNotGachaFoundationEntity"] = 1500045, e[r[1500046] = "Proto_ErrGachaHoleIsFull"] = 1500046, e[r[1500047] = "Proto_ErrJigsawItemSilent"] = 1500047, e[r[1500048] = "Proto_ErrThrowDamageConfigNotExists"] = 1500048, e[r[1500049] = "Proto_ErrThrowDamageComponetNotExists"] = 1500049, e[r[1500050] = "Proto_ErrEggNotMatchEggFoundation"] = 1500050, e[r[1500051] = "Proto_ProgressBarEntityNotFound"] = 1500051, e[r[1500052] = "Proto_NotProgressBarEntity"] = 1500052, e[r[1500053] = "Proto_ProgressBarIsSilent"] = 1500053, e[r[1500054] = "Proto_ScenePlayerInfoNotFound"] = 1500054, e[r[1500055] = "Proto_PlayerNotInAnyScene"] = 1500055, e[r[1500056] = "Proto_TeleportNotInValidDistance"] = 1500056, e[r[1500057] = "Proto_AddMapMarkInfoLackOfTeleportParam"] = 1500057, e[r[1500058] = "Proto_TemporaryTeleportNotExists"] = 1500058, e[r[1500059] = "Proto_ErrNotHostPlayer"] = 1500059, e[r[1500060] = "Proto_ErrMarkIdNotExists"] = 1500060, e[r[1500061] = "Proto_ErrCantUpdateTemporaryTeleportMarkInfo"] = 1500061, e[r[1500062] = "Proto_NotHostCantAddTemporaty"] = 1500062, e[r[1500063] = "Proto_TemporaryTeleportPosIsNotWalkable"] = 1500063, e[r[1500064] = "Proto_BadTemporaryTeleportConfig"] = 1500064, e[r[1500065] = "Proto_HaveNoTemporaryTeleportComponent"] = 1500065, e[r[1500066] = "Proto_ErrCantDetectAtInvalidPoint"] = 1500066, e[r[1500067] = "Proto_ErrNotDetectionTreasureBoxBefore"] = 1500067, e[r[1500068] = "Proto_ErrJigsawFoundationIsCompleteCantModifyGridState"] = 1500068, e[r[1500069] = "Proto_GridIsActiveCantSwitchState"] = 1500069, e[r[1500070] = "Proto_GridIsOccupiedCantSwitchState"] = 1500070, e[r[1500071] = "Proto_ErrHaveNoBaseInfoComponent"] = 1500071, e[r[1500072] = "Proto_ErrHaveNoParentEntity"] = 1500072, e[r[1500073] = "Proto_NotRelationEntity"] = 1500073, e[r[1500074] = "Proto_ErrLevelPlayNotRunning"] = 1500074, e[r[1500075] = "Proto_ErrStateCantChangeWhenLifeCycleDestroy"] = 1500075, e[r[1500076] = "Proto_ErrRangeEntityIdNotFoundWhenForbidTempTeleport"] = 1500076, e[r[1500077] = "Proto_TemporaryTeleportIsForbidden"] = 1500077, e[r[1500078] = "Proto_ErrGravityGearIsComplete"] = 1500078, e[r[1500079] = "Proto_ErrInvalidRoleWhenUpdatePassiveSkill"] = 1500079, e[r[1500080] = "Proto_ErrInvalidRolePassiveSkillId"] = 1500080, e[r[1500081] = "Proto_ErrPassiveSkillNotAddBuff"] = 1500081, e[r[1500082] = "Proto_ErrPassiveSkillCantSpecifyBuff"] = 1500082, e[r[1500083] = "Proto_ErrPassiveSkillAddBuffFail"] = 1500083, e[r[1500084] = "Proto_ErrPassiveSkillAddBulletFail"] = 1500084, e[r[1500085] = "Proto_ErrBuffCreatePassiveSkillFail"] = 1500085, e[r[1500086] = "Proto_ErrInvalidPreContext"] = 1500086, e[r[1500087] = "Proto_ErrBadPassiveSkillId"] = 1500087, e[r[1500088] = "Proto_ErrPassiveSkillComponentNotFound"] = 1500088, e[r[1500089] = "Proto_ErrRepeatePassiveSkill"] = 1500089, e[r[1500090] = "Proto_ErrBadPassiveSkillTriggerType"] = 1500090, e[r[1500091] = "Proto_ErrAddPassiveSkillFailOfEntityNotFound"] = 1500091, e[r[1500092] = "Proto_ErrEntityNotClientControlWhenAddPassiveSkill"] = 1500092, e[r[1500093] = "Proto_ErrEntityNotClientControlWhenRemovePassiveSkill"] = 1500093, e[r[1500094] = "Proto_ErrPassiveSkillNotFoundWhenRemovePassiveSkill"] = 1500094, e[r[1500095] = "Proto_ErrRepeatedBattleContext"] = 1500095, e[r[1500096] = "Proto_ErrPassiveSkillAddSkillFail"] = 1500096, e[r[1500097] = "Proto_ErrCombatSendPackAbnormal"] = 1500097, e[r[1500098] = "Proto_ErrContextCheckFail"] = 1500098, e[r[1500099] = "Proto_ErrFsmComponentNotFound"] = 1500099, e[r[1500100] = "Proto_ErrFsmCreateContextFail"] = 1500100, e[r[1500101] = "Proto_ErrFsmStateBehaviorPreMessageCantBeZero"] = 1500101, e[r[1500102] = "Proto_ErrFsmBehaviorCheckBattleContextFail"] = 1500102, e[r[1500103] = "Proto_ErrFsmPlayMontageLackPreMessage"] = 1500103, e[r[1500104] = "Proto_ErrFsmPlayMontageCheckContextFail"] = 1500104, e[r[1500105] = "Proto_ErrFsmPlayMontageConfigCheckFail"] = 1500105, e[r[1500106] = "Proto_ErrSkillFlowNotExist"] = 1500106, e[r[1500107] = "Proto_ErrGetReportDataOverLimit"] = 1500107, e[r[1500108] = "Proto_ErrGetReportDataTooFast"] = 1500108, e[r[1500109] = "Proto_ErrNotInAnyScene"] = 1500109, e[r[1500110] = "Proto_ErrAceLogDataNotFound"] = 1500110, e[r[1500111] = "Proto_ErrAceLogDataRepeatReport"] = 1500111, e[r[1500112] = "Proto_ErrAceInvalidLogId"] = 1500112, e[r[1500113] = "Proto_ErrAceSceneGlobalObjNotFound"] = 1500113, e[r[1500114] = "Proto_ErrAceBadParam"] = 1500114, e[r[1500115] = "Proto_ErrS2CConfirmIdNotExists"] = 1500115, e[r[1500116] = "Proto_ErrPassiveSkillConfigNotFound"] = 1500116, e[r[1500117] = "Proto_ErrNotBehaviorController"] = 1500117, e[r[1500118] = "Proto_ErrPlayMontageFail"] = 1500118, e[r[1500119] = "Proto_ErrFightDataInConsistent"] = 1500119, e[r[1500120] = "Proto_ErrNotInAoiSight"] = 1500120, e[r[1500121] = "Proto_ErrPassiveSkillNotOwner"] = 1500121, e[r[1500122] = "Proto_ErrReportStartFirstly"] = 1500122, e[r[1500123] = "Proto_ErrBattleEntityNotFound"] = 1500123, e[r[1500124] = "Proto_ErrBattleCampNotDefined"] = 1500124, e[r[1500125] = "Proto_ErrOtherInternalError"] = 1500125, e[r[1500126] = "Proto_ErrHaventBattleComponent"] = 1500126, e[r[1500127] = "Proto_ErrLackCombinePartInfoParam"] = 1500127, e[r[1500128] = "Proto_ErrCombinerEntityNotExists"] = 1500128, e[r[1500129] = "Proto_ErrTargetEntityNotExists"] = 1500129, e[r[1500130] = "Proto_ErrTargetPartNotExists"] = 1500130, e[r[1500131] = "Proto_ErrCombineComponentNotExists"] = 1500131, e[r[1500132] = "Proto_ErrAlreadyCombineToOtherEntity"] = 1500132, e[r[1500133] = "Proto_ErrLackCombinerOffsetPos"] = 1500133, e[r[1500134] = "Proto_ErrLackCombinerOffsetRotate"] = 1500134, e[r[1500135] = "Proto_ErrCombineEntityNotFound"] = 1500135, e[r[1500136] = "Proto_ErrDissolveCheckBattleContextFail"] = 1500136, e[r[1500137] = "Proto_ErrRepeatedRole"] = 1500137, e[r[1500138] = "Proto_ErrNotStateMachineBehavior"] = 1500138, e[r[1500140] = "Proto_ErrDiscardMsgWhenChangeSceneMultiMode"] = 1500140, e[r[1500139] = "Proto_ErrMayOccurDbAbnormal"] = 1500139, e[r[1500141] = "Proto_ErrEntityLivingStatusNotifyCheckFsmPlayMontageOfFsmGroupConfigNotExists"] = 1500141, e[r[1500142] = "Proto_ErrEntityLivingStatusNotifyCheckFsmPlayMontageOfConfigNotExists"] = 1500142, e[r[1500143] = "Proto_ErrEntityLivingStatusNotifyCheckFsmPlayMontageFail"] = 1500143, e[r[1500144] = "Proto_ErrFsmActionCheckFsmPlayMontageFail"] = 1500144, e[r[1500145] = "Proto_ErrFsmActionCheckSkillFail"] = 1500145, e[r[1500146] = "Proto_ErrFsmActionCheckBufflFail"] = 1500146, e[r[1500147] = "Proto_ErrFsmPlayMontageCheckAnParamError"] = 1500147, e[r[1500148] = "Proto_ErrFsmPlayMontageCheckAnMontageConfigNotFound"] = 1500148, e[r[1500149] = "Proto_ErrFsmPlayMontageCheckAnMontageFail"] = 1500149, e[r[1500150] = "Proto_ErrMontageConfigNotFound"] = 1500150, e[r[1500151] = "Proto_ErrANConfigNotFound"] = 1500151, e[r[1500152] = "Proto_ErrBulletConfigNotFound"] = 1500152, e[r[1500153] = "Proto_ErrFsmVersion"] = 1500153, e[r[1500154] = "Proto_ErrUpdateFightRoleRepeated"] = 1500154, e[r[1500155] = "Proto_TrialRoleEntityOverLimit"] = 1500155, e[r[1500156] = "Proto_ErrHaveNoRoleInfos"] = 1500156, e[r[1500157] = "Proto_ErrTeamHaveNoAnyRoles"] = 1500157, e[r[1500158] = "Proto_ErrSkillMontageNotNormalMontage"] = 1500158, e[r[1500159] = "Proto_ErrMontageContextConfigNotFound"] = 1500159, e[r[1500160] = "Proto_ErrMontageContextCheckAnFail"] = 1500160, e[r[1500161] = "Proto_ErrLivingStatusContextCheckPlayMontageContextFail"] = 1500161, e[r[1500162] = "Proto_ErrContextHaveNoFsmGroupConfig"] = 1500162, e[r[1500163] = "Proto_ErrLivingStatusContextFsmGroupConfigNotFound"] = 1500163, e[r[1500164] = "Proto_ErrFsmActionCheckPlayEntityMontageFail"] = 1500164, e[r[1500165] = "Proto_ErrMontageContext1CheckPlayEntityMontageFail"] = 1500165, e[r[1500166] = "Proto_ErrSkillGAHaveNoModifyCommonEnemyPro"] = 1500166, e[r[1500167] = "Proto_ErrNotSummonEntity"] = 1500167, e[r[1500168] = "Proto_ErrSkillGAHaveNoTagId"] = 1500168, e[r[16e5] = "Proto_ErrCombatSkillGAHandleGetEntityFailed"] = 16e5, e[r[1600001] = "Proto_ErrCombatMaterialHandleGetEntityFailed"] = 1600001, e[r[1600002] = "Proto_ErrCombatParticleHandleGetEntityFailed"] = 1600002, e[r[1600003] = "Proto_ErrCombatPartLifeChangeEntityNotExisted"] = 1600003, e[r[1600004] = "Proto_ErrCombatCreateBulletTargetNotExisted"] = 1600004, e[r[1600005] = "Proto_ErrCombatDeleteBulletTargetNotExisted"] = 1600005, e[r[1600006] = "Proto_ErrCombatDeleteBulletGetEntityFailed"] = 1600006, e[r[1600007] = "Proto_ErrCombatBulletTargetNoExist"] = 1600007, e[r[1600008] = "Proto_ErrPartEntityNotExisted"] = 1600008, e[r[1600009] = "Proto_ErrNoAiControlRights"] = 1600009, e[r[1600010] = "Proto_ErrAiHateComponent"] = 1600010, e[r[1600011] = "Proto_ErrSummonerPlayerControl"] = 1600011, e[r[1600012] = "Proto_ErrConfDamageNotFound"] = 1600012, e[r[1600013] = "Proto_ErrProcessDamageFailed"] = 1600013, e[r[1600014] = "Proto_ErrInjuryFreeLandingTag"] = 1600014, e[r[1600015] = "Proto_ErrNotFindActiveGameplayEffect"] = 1600015, e[r[1600016] = "Proto_NotClientControlBuff"] = 1600016, e[r[1600017] = "Proto_ErrBuffNoEffectConf"] = 1600017, e[r[1600018] = "Proto_ErrBuffCannotCreateBullet"] = 1600018, e[r[1600019] = "Proto_ErrBuffCannotCreateBuff"] = 1600019, e[r[1600020] = "Proto_ErrNoBuffConf"] = 1600020, e[r[1600021] = "Proto_ErrStoppedAi"] = 1600021, e[r[1600022] = "Proto_ErrEntityIsNotAlive"] = 1600022, e[r[1600023] = "Proto_ErrSummonCannotSwitchAiControl"] = 1600023, e[r[1600024] = "Proto_ErrAiControlNotChange"] = 1600024, e[r[1600025] = "Proto_ErrPlayerCannotControlEntity"] = 1600025, e[r[1600026] = "Proto_ErrNotFoundBuffEffect"] = 1600026, e[r[1600027] = "Proto_ErrBuffEffectAuthority"] = 1600027, e[r[1600028] = "Proto_ErrConcomitantDestroy"] = 1600028, e[r[1600029] = "Proto_ErrPlayerFollowersComponent"] = 1600029, e[r[1600030] = "Proto_ErrBuffComponentNotExist"] = 1600030, e[r[1600031] = "Proto_ErrOrderApplyBuffFailed"] = 1600031, e[r[1600032] = "Proto_ErrPlayerBuff"] = 1600032, e[r[1600033] = "Proto_ErrFindPathNoEndPos"] = 1600033, e[r[1600034] = "Proto_ErrNotGetCurRole"] = 1600034, e[r[1600035] = "Proto_ErrFindPathFailed"] = 1600035, e[r[17e5] = "Proto_ErrEntityFsmMachineNotExist"] = 17e5, e[r[1700001] = "Proto_ErrEntityFsmStateIncorrect"] = 1700001, e[r[1700002] = "Proto_ErrIsNotAiControler"] = 1700002, e[r[1700003] = "Proto_ErrIEntityFsmCantTransit"] = 1700003, e[r[1700004] = "Proto_ErrIEntityFsmTransitCondition"] = 1700004, e[r[1700005] = "Proto_ErrIEntityFsmTransitToState"] = 1700005, e[r[1700006] = "Proto_ErrIEntityFsmConfirmNotExist"] = 1700006, e[r[1700007] = "Proto_ErrIEntityFsmConfirmNotWait"] = 1700007, e[r[1700008] = "Proto_ErrITest"] = 1700008, e[r[1700009] = "Proto_ErrITest1"] = 1700009, e[r[1700010] = "Proto_ErrITest2"] = 1700010, e[r[1700011] = "Proto_ErrIEntityFsmCondCantPass"] = 1700011, e[r[1700012] = "Proto_ErrIEntityFsmActionParamType"] = 1700012, e[r[1700013] = "Proto_ErrIEntityFsmActionParam"] = 1700013, e[r[1700014] = "Proto_ErrIEntityFsmActionExecuted"] = 1700014, e[r[1700015] = "Proto_ErrIEntityFsmActionNotMatchState"] = 1700015, e[r[1700016] = "Proto_ErrSkillNotExecuting"] = 1700016, e[r[1700017] = "Proto_ErrExecuteSkillNotMatch"] = 1700017, e[r[1700018] = "Proto_ErrBlueprintPinNotSupport"] = 1700018, e[r[1700019] = "Proto_ErrBlueprintPinNotMontage"] = 1700019, e[r[1700020] = "Proto_ErrBlueprintPinMontageIndex"] = 1700020, e[r[1700021] = "Proto_ErrConfSkillNotExist"] = 1700021, e[r[1700022] = "Proto_ErrSkillGANotExist"] = 1700022, e[r[1700023] = "Proto_ErrSkillGAHaveNoBuff"] = 1700023, e[r[1700024] = "Proto_ErrSkillGAHaveNoBuffId"] = 1700024, e[r[1700025] = "Proto_ErrSkillGAHaveNoBullet"] = 1700025, e[r[1700026] = "Proto_ErrSkillGAHaveNoBulletId"] = 1700026, e[r[1700027] = "Proto_ErrMontageNotMatchSkill"] = 1700027, e[r[1700028] = "Proto_ErrMontageIndexError"] = 1700028, e[r[1700029] = "Proto_ErrVisiionSkillNotEquip"] = 1700029, e[r[1700030] = "Proto_ErrSkillCD"] = 1700030, e[r[1700031] = "Proto_ErrHaveNoBattleContext"] = 1700031, e[r[1700032] = "Proto_ErrContextFsmActionOnce"] = 1700032, e[r[1700033] = "Proto_ErrPlayMontageButNoSkill"] = 1700033, e[r[1700034] = "Proto_ErrMontageNotExist"] = 1700034, e[r[1700035] = "Proto_ErrMontageNotContainBuff"] = 1700035, e[r[1700036] = "Proto_ErrMontageNotContainBullet"] = 1700036, e[r[1700037] = "Proto_ErrMontageCantBring"] = 1700037, e[r[1700038] = "Proto_ErrSkillInfoParamError"] = 1700038, e[r[18e5] = "Proto_ErrNoWorldTeam"] = 18e5, e[r[1800001] = "Proto_ErrWorldTeamNoMember"] = 1800001, e[r[1800002] = "Proto_ErrNoHostIs"] = 1800002, e[r[1800003] = "Proto_ErrNoInstId"] = 1800003, e[r[1800004] = "Proto_ErrNoTeamInfo"] = 1800004, e[r[1800005] = "Proto_ErrHostNoTeamInfo"] = 1800005, e[r[1800006] = "Proto_ErrHasInMatchTeam"] = 1800006, e[r[1800007] = "Proto_ErrNotInMatchTeam"] = 1800007, e[r[1800008] = "Proto_ErrHostIsParam"] = 1800008, e[r[1800009] = "Proto_ErrMatchModeIParam"] = 1800009, e[r[1800010] = "Proto_ErrMatchTeamFull"] = 1800010, e[r[1800011] = "Proto_ErrLocalTeamCanNotOpt"] = 1800011, e[r[1800012] = "Proto_ErrHostInLocalTeam"] = 1800012, e[r[1800013] = "Proto_ErrNoMatchNodeId"] = 1800013, e[r[1800014] = "Proto_ErrPlayerSceneIsNull"] = 1800014, e[r[1800015] = "Proto_ErrPlayerSceneRolesNull"] = 1800015, e[r[1800016] = "Proto_ErrInvalidMatchState"] = 1800016, e[r[1800017] = "Proto_ErrRepeatedMatchState"] = 1800017, e[r[1800018] = "Proto_ErrApplyrPlayerInMatchNotEnterMatchTeam"] = 1800018, e[r[1800019] = "Proto_ErrOtherVersionLowNoOperate"] = 1800019, e[r[1800020] = "Proto_ErrPlayerVersionLowNeedUpdate"] = 1800020, e[r[1800021] = "Proto_ErrMultiGameModeNoWorldLevelDown"] = 1800021, e[r[1800022] = "Proto_ErrMultiGameModeNoWorldLevelRegain"] = 1800022, e[r[1800023] = "Proto_ErrOtherHasOnline"] = 1800023, e[r[1800024] = "Proto_SwitchRoleNotInCurrentFormation"] = 1800024, e[r[1800025] = "Proto_ErrNoChangeRoles"] = 1800025, e[r[1800026] = "Proto_ErrExploreSkillPullGiantMultiGame"] = 1800026, e[r[1800027] = "Proto_ErrExploreSkillPullGiantNotExist"] = 1800027, e[r[1800028] = "Proto_ErrHttpRpcParam"] = 1800028, e[r[1800029] = "Proto_ErrPlayerNotInGameNode"] = 1800029, e[r[1800030] = "Proto_ErrApplyJoinPlayerCurRoleIsDead"] = 1800030, e[r[1800031] = "Proto_ErrPlayerCurRoleIsDeadNoJoin"] = 1800031, e[r[1800032] = "Proto_ErrPlayerCurRoleIsDead"] = 1800032, e[r[1800033] = "Proto_ErrSwitchMultiverse"] = 1800033, e[r[1800034] = "Proto_ErrSwitchNode"] = 1800034, e[r[1800035] = "Proto_ErrMatchConfirmPlayerDead"] = 1800035, e[r[1800036] = "Proto_ErrCheckPublicResourceVersionLower"] = 1800036, e[r[1800037] = "Proto_ErrCheckPublicResourceVersionHigher"] = 1800037, e[r[1800038] = "Proto_ErrCheckPublicResourceClientVersionErr"] = 1800038, e[r[1800039] = "Proto_ErrCheckPublicResourceServerVersionErr"] = 1800039, e[r[1800040] = "Proto_ErrCheckPublicResourceClientVersionParamErr"] = 1800040, e[r[1800041] = "Proto_ErrCheckClientVersionNeedUpdate"] = 1800041, e[r[1800042] = "Proto_ErrBranchNameNotMatch"] = 1800042, e[r[1800043] = "Proto_ErrMatchRpcAlready"] = 1800043, e[r[1800044] = "Proto_ErrOtherPlayerEnterHost"] = 1800044, e[r[1800045] = "Proto_ErrPlayerEnterHost"] = 1800045, e[r[1800046] = "Proto_ErrLevelPlayChangeSprotModeInMutile"] = 1800046, e[r[1800047] = "Proto_ErrMatchingNotInvite"] = 1800047, e[r[1800048] = "Proto_ErrEnableFunctionFB"] = 1800048, e[r[1800049] = "Proto_ErrMatchSelectTrialRole"] = 1800049, e[r[1800050] = "Proto_ErrNoFindLastBigScene"] = 1800050, e[r[1800051] = "Proto_ErrExploreSkillCustomMultiGame"] = 1800051, e[r[1800052] = "Proto_ErrExploreSkillCustomNotExist"] = 1800052, e[r[1800053] = "Proto_ErrMatchInviteMemberDead"] = 1800053, e[r[1800054] = "Proto_ErrMatchAcceptInviteMemberDead"] = 1800054, e[r[1800055] = "Proto_ErrNoFishBoat"] = 1800055, e[r[1800056] = "Proto_ErrTemplateNotExists"] = 1800056, e[r[1800058] = "Proto_ErrDisableSubLevels"] = 1800058, e[r[1800059] = "Proto_ErrSubLevelsClientNoPermission"] = 1800059, e[r[1800057] = "Proto_ErrExploreSkillCustomNoActions"] = 1800057, e[r[1800060] = "Proto_ErrMatchClientVersion"] = 1800060, e[r[1800061] = "Proto_ErrCurNodeIsTainted"] = 1800061, e[r[1800062] = "Proto_ErrTeamMateNodeIsTainted"] = 1800062, e[r[1800063] = "Proto_ErrMapFuctionNotOpen"] = 1800063, e[r[1800064] = "Proto_ErrNotSceneOwner"] = 1800064, e[r[1800065] = "Proto_ErrLevelPlayUiListIsNull"] = 1800065, e[r[1800066] = "Proto_ErrOpenLevelPlayNotClientUi"] = 1800066, e[r[1800067] = "Proto_ErrOpenLevelPlayFailed"] = 1800067, e[r[1800068] = "Proto_ErrBlackSwordChallengeId"] = 1800068, e[r[19e5] = "Proto_ErrCalabashLevelRequest"] = 19e5, e[r[1900001] = "Proto_ErrCalabashLevelRewardDone"] = 1900001, e[r[1900002] = "Proto_ErrCalabashLevelConfig"] = 1900002, e[r[1900003] = "Proto_ErrSkillTreeActiveConsume"] = 1900003, e[r[1900004] = "Proto_ErrLoadFriendData"] = 1900004, e[r[1900005] = "Proto_ErrNoLoadPrivateChatData"] = 1900005, e[r[1900006] = "Proto_ErrNotInWolrd"] = 1900006, e[r[1900007] = "Proto_ErrNotInGround"] = 1900007, e[r[1900008] = "Proto_ErrInFighting"] = 1900008, e[r[1900009] = "Proto_ErrNotHaveCountryAccess"] = 1900009, e[r[1900010] = "Proto_ErrSkillIsEffect"] = 1900010, e[r[1900011] = "Proto_ErrNoSoundBox"] = 1900011, e[r[1900012] = "Proto_ErrConsumeNotEnough"] = 1900012, e[r[1900013] = "Proto_ErrExploreSkillCountLimit"] = 1900013, e[r[1900014] = "Proto_ErrLegalAreaNoTreasureBox"] = 1900014, e[r[1900015] = "Proto_ErrTreasureBoxAllActive"] = 1900015, e[r[1900016] = "Proto_ExploreProgressNoCountry"] = 1900016, e[r[1900017] = "Proto_ExploreProgressNoScoreCfg"] = 1900017, e[r[1900018] = "Proto_ExploreProgressLackProgress"] = 1900018, e[r[1900019] = "Proto_ExploreProgressRewardDone"] = 1900019, e[r[1900020] = "Proto_ExploreProgressNoArea"] = 1900020, e[r[1900021] = "Proto_ExploreToolNotConfirm"] = 1900021, e[r[1900022] = "Proto_ExploreToolNotOpen"] = 1900022, e[r[1900023] = "Proto_ErrTreasureBoxPlaceFail"] = 1900023, e[r[1900024] = "Proto_ErrTreasureBoxData"] = 1900024, e[r[1900025] = "Proto_ErrPayShopBuyCondition"] = 1900025, e[r[1900026] = "Proto_ErrGatherActivityData"] = 1900026, e[r[1900027] = "Proto_ErrGatherTaskNoFinish"] = 1900027, e[r[1900028] = "Proto_ErrHadGatherReward"] = 1900028, e[r[1900029] = "Proto_ErrHadGetSharedReward"] = 1900029, e[r[1900030] = "Proto_ErrSharedPlat"] = 1900030, e[r[1900031] = "Proto_ErrTowerTargetComplete"] = 1900031, e[r[1900032] = "Proto_ErrTowerGuideRewardHad"] = 1900032, e[r[1900033] = "Proto_ErrTowerGuideNoOpen"] = 1900033, e[r[1900034] = "Proto_ErrTowerGuideConfig"] = 1900034, e[r[1900035] = "Proto_ErrNewBieCourseConfig"] = 1900035, e[r[1900036] = "Proto_ErrNewBieCourseRewardHad"] = 1900036, e[r[1900037] = "Proto_ErrNewBieCourseLevel"] = 1900037, e[r[1900038] = "Proto_ErrDetectionTargetSilence"] = 1900038, e[r[1900039] = "Proto_ErrRoleTrialNotInit"] = 1900039, e[r[1900040] = "Proto_ErrRoleTrialNoFinish"] = 1900040, e[r[1900041] = "Proto_ErrRoleTrialReward"] = 1900041, e[r[1900042] = "Proto_ErrRoleTrialRewardDone"] = 1900042, e[r[1900043] = "Proto_ErrAdventureTaskReward"] = 1900043, e[r[1900044] = "Proto_ErrChapterReward"] = 1900044, e[r[1900045] = "Proto_ErrSilentFirstPassStatus"] = 1900045, e[r[1900046] = "Proto_ErrSilentFirstPassReward"] = 1900046, e[r[1900047] = "Proto_ErrPayShopEchoRole"] = 1900047, e[r[1900048] = "Proto_ErrPayShopEchoItemOver"] = 1900048, e[r[1900049] = "Proto_ErrDailyAdventureActivityInit"] = 1900049, e[r[1900050] = "Proto_ErrDailyAdventureActivityPtEnough"] = 1900050, e[r[1900051] = "Proto_ErrDailyAdventureActivityRewardDone"] = 1900051, e[r[1900052] = "Proto_ErrDailyAdventureActivityRewardTake"] = 1900052, e[r[1900053] = "Proto_ErrDailyAdventureActivityTaskDone"] = 1900053, e[r[1900054] = "Proto_ErrRoleTrialTimeOut"] = 1900054, e[r[1900055] = "Proto_ErrFriendRemarkNull"] = 1900055, e[r[1900056] = "Proto_ErrTrackMoonRoleUnLock"] = 1900056, e[r[1900057] = "Proto_ErrTrackMoonTrigger"] = 1900057, e[r[1900058] = "Proto_ErrTrackMoonBuildingUnLock"] = 1900058, e[r[1900059] = "Proto_ErrTrackMoonBuildingCurve"] = 1900059, e[r[1900060] = "Proto_ErrTrackMoonBuildingLock"] = 1900060, e[r[1900061] = "Proto_ErrMoonEntrustCfg"] = 1900061, e[r[1900062] = "Proto_ErrMoonRoleCfg"] = 1900062, e[r[1900063] = "Proto_ErrMoonRoleTrailCurve"] = 1900063, e[r[1900064] = "Proto_ErrMoonBuildingCfg"] = 1900064, e[r[1900065] = "Proto_ErrMoonItemConsume"] = 1900065, e[r[1900066] = "Proto_ErrDirtyWordDeserialize"] = 1900066, e[r[1900067] = "Proto_ErrMoonTargetNoFinish"] = 1900067, e[r[1900068] = "Proto_ErrMoonActivityReward"] = 1900068, e[r[1900069] = "Proto_ErrMoonActivityOpen"] = 1900069, e[r[1900070] = "Proto_ErrCircumDoReward"] = 1900070, e[r[1900071] = "Proto_ErrRetrunRewardCfg"] = 1900071, e[r[1900072] = "Proto_ErrRetrunRewardLevel"] = 1900072, e[r[1900073] = "Proto_ErrRetrunHaddone"] = 1900073, e[r[1900074] = "Proto_ErrSignRewardCfg"] = 1900074, e[r[1900075] = "Proto_ErrCircumSignHadRwd"] = 1900075, e[r[1900076] = "Proto_ErrCircumNoSign"] = 1900076, e[r[1900077] = "Proto_ErrScoreRewardCfg"] = 1900077, e[r[1900078] = "Proto_ErrCircumScoreHadRwd"] = 1900078, e[r[1900079] = "Proto_ErrCircumScoreLack"] = 1900079, e[r[1900080] = "Proto_ErrCircumTaskNoFinish"] = 1900080, e[r[1900081] = "Proto_LoginServiceInvalidToken"] = 1900081, e[r[1900082] = "Proto_LoginFusing"] = 1900082, e[r[1900083] = "Proto_LoginRateLimiterRejected"] = 1900083, e[r[1900084] = "Proto_LoginTimeoutRejected"] = 1900084, e[r[1900085] = "Proto_AccountInputErr"] = 1900085, e[r[1900086] = "Proto_DevInvalidLoginType"] = 1900086, e[r[1900087] = "Proto_GARInvalidLoginType"] = 1900087, e[r[1900088] = "Proto_GARDevInvalidLoginType"] = 1900088, e[r[1900089] = "Proto_SdkserverTimeOut"] = 1900089, e[r[1900090] = "Proto_ReconnectInvalidOperation"] = 1900090, e[r[1900091] = "Proto_PbMessageAppVersionNotMatch"] = 1900091, e[r[1900092] = "Proto_ErrPluginReconnectIpWhiteList"] = 1900092, e[r[1900093] = "Proto_NotInUserIdWhiteListWithChannel"] = 1900093, e[r[1900094] = "Proto_ErrPluginReconnectChannelWhiteList"] = 1900094, e[r[1900095] = "Proto_PluginPlayerLoggingIn"] = 1900095, e[r[1900096] = "Proto_LoginFusing2"] = 1900096, e[r[1900097] = "Proto_SoundBoxExploreFull"] = 1900097, e[r[1900098] = "Proto_ErrMoonEntrustNoData"] = 1900098, e[r[1900099] = "Proto_ErrMoonMoneyNotEnough"] = 1900099, e[r[1900100] = "Proto_ErrCircumFluenceTimeIn"] = 1900100, e[r[1900101] = "Proto_DragonPoolRewardWayErr"] = 1900101, e[r[1900102] = "Proto_DragonPoolNoHandIn"] = 1900102, e[r[1900103] = "Proto_WeaponSkinNoEquiped"] = 1900103, e[r[1900104] = "Proto_WeaponSkinDataErr"] = 1900104, e[r[1900105] = "Proto_WeaponSkinUnLockErr"] = 1900105, e[r[1900106] = "Proto_WeaponSkinEquipDone"] = 1900106, e[r[1900107] = "Proto_WeaponSkinTypeErr"] = 1900107, e[r[1900108] = "Proto_FriendOfflineMsgErr"] = 1900108, e[r[1900109] = "Proto_FindSpringSignConfigErr"] = 1900109, e[r[1900110] = "Proto_SpringSignDataErr"] = 1900110, e[r[1900111] = "Proto_SpringSignRewardDone"] = 1900111, e[r[1900112] = "Proto_SpringSignRewardGetErr"] = 1900112, e[r[1900113] = "Proto_SpringSignNoOpen"] = 1900113, e[r[1900114] = "Proto_SpringSignNoTask"] = 1900114, e[r[1900115] = "Proto_SpringSignInviteNum"] = 1900115, e[r[1900116] = "Proto_SpringSignRolePool"] = 1900116, e[r[1900117] = "Proto_SpringSignDrawPoolNull"] = 1900117, e[r[1900118] = "Proto_FarmGoldActivityNotOpen"] = 1900118, e[r[1900119] = "Proto_FarmGoldActivityPointReceived"] = 1900119, e[r[1900120] = "Proto_FarmGoldActivityPointNotConfig"] = 1900120, e[r[1900121] = "Proto_FarmGoldActivityPointNotEnough"] = 1900121, e[r[1900122] = "Proto_FarmGoldActivityLevelNoData"] = 1900122, e[r[1900123] = "Proto_FarmGoldActivityLevelReceived"] = 1900123, e[r[1900124] = "Proto_FarmGoldActivityLevelNotConfig"] = 1900124, e[r[1900125] = "Proto_FarmGoldActivityLevelDiffNotConfig"] = 1900125, e[r[1900126] = "Proto_FarmGoldInstIdInValid"] = 1900126, e[r[1900127] = "Proto_FarmGoldVarNotExist"] = 1900127, e[r[1900128] = "Proto_FarmGoldResultCacheNotExist"] = 1900128, e[r[1900129] = "Proto_FarmGoldInstNotOpen"] = 1900129, e[r[1900130] = "Proto_FarmGoldActivityLimitDataNotFind"] = 1900130, e[r[1900131] = "Proto_MapTravelDataErr"] = 1900131, e[r[1900132] = "Proto_MapTravelConfigErr"] = 1900132, e[r[1900133] = "Proto_MapTravelCannotReward"] = 1900133, e[r[1900134] = "Proto_MapTravelRewardGet"] = 1900134, e[r[1900135] = "Proto_MapTravelMaxLevel"] = 1900135, e[r[1900136] = "Proto_MapTravelLackExp"] = 1900136, e[r[1900137] = "Proto_FarmGoldLevelNotOpen"] = 1900137, e[r[1900138] = "Proto_MapTravelAreaLock"] = 1900138, e[r[1900139] = "Proto_MapTravelAreaConfigErr"] = 1900139, e[r[1900142] = "Proto_SlashAndTowerCacheErr"] = 1900142, e[r[1900143] = "Proto_SlashAndTowerConfigErr"] = 1900143, e[r[1900144] = "Proto_SlashAndTowerDataErr"] = 1900144, e[r[1900145] = "Proto_SlashAndTowerReceivedLevelAward"] = 1900145, e[r[1900146] = "Proto_SlashAndTowerNotReward"] = 1900146, e[r[1900147] = "Proto_SlashAndTowerRoleNum"] = 1900147, e[r[1900148] = "Proto_SlashAndTowerBuffNum"] = 1900148, e[r[1900149] = "Proto_SlashAndTowerBuffConfig"] = 1900149, e[r[1900150] = "Proto_SlashAndTowerBuffAccess"] = 1900150, e[r[1900151] = "Proto_SlashAndTowerRoleSame"] = 1900151, e[r[1900152] = "Proto_SlashAndTowerSeasonErr"] = 1900152, e[r[1900153] = "Proto_SlashAndTowerBuffLack"] = 1900153, e[r[1900140] = "Proto_MapTravelLevelUpCfgErr"] = 1900140, e[r[1900141] = "Proto_MapTravelLevelCfgErr"] = 1900141, e[r[1900154] = "Proto_TeamParkOurTaskCfgErr"] = 1900154, e[r[1900155] = "Proto_TeamParkOurDataErr"] = 1900155, e[r[1900156] = "Proto_TeamParkOurCfgNoMatch"] = 1900156, e[r[1900157] = "Proto_TeamParkOurTaskDoing"] = 1900157, e[r[1900158] = "Proto_TeamParkOurTaskTaken"] = 1900158, e[r[1900159] = "Proto_TeamParkOurLevelLock"] = 1900159, e[r[1900160] = "Proto_TeamParkOurFindNoLevel"] = 1900160, e[r[1900161] = "Proto_SlashAndTowerRewardErr"] = 1900161, e[r[1900162] = "Proto_SlashAndTowerBuffSeasonErr"] = 1900162, e[r[1900163] = "Proto_SlashAndTowerNotOpen"] = 1900163, e[r[1900164] = "Proto_SlashAndTowerSeasonToCfgErr"] = 1900164, e[r[1900165] = "Proto_SlashAndTowerSeasonNoUpdate"] = 1900165, e[r[1900166] = "Proto_SlashAndTowerFirstNoPass"] = 1900166, e[r[1900167] = "Proto_SlashAndTowerLevelErr"] = 1900167, e[r[1900168] = "Proto_TeamParkMemberErr"] = 1900168, e[r[1900172] = "Proto_AvignonNotOpen"] = 1900172, e[r[1900173] = "Proto_AvignonNotConfig"] = 1900173, e[r[1900174] = "Proto_AvignonTaskNotFinish"] = 1900174, e[r[1900175] = "Proto_AvignonTaskNotData"] = 1900175, e[r[1900176] = "Proto_AvignonHadReward"] = 1900176, e[r[1900169] = "Proto_SlashAndTowerTeamErr"] = 1900169, e[r[1900170] = "Proto_SlashAndTowerBuffErr"] = 1900170, e[r[1900171] = "Proto_SeasonTowerNoMatch"] = 1900171, e[r[1900177] = "Proto_TeamParkOurMemberErr"] = 1900177, e[r[1900178] = "Proto_BattlePassRewardDone"] = 1900178, e[r[1900179] = "Proto_SlashAndTowerAwardCfgErr"] = 1900179, e[r[1900180] = "Proto_NoFlySkinItem"] = 1900180, e[r[1900181] = "Proto_FlySkinHadWear"] = 1900181, e[r[1900182] = "Proto_NoOldFlySkinItem"] = 1900182, e[r[1900183] = "Proto_OldFlySkinNoWear"] = 1900183, e[r[1900184] = "Proto_RoleWearNoFlySkin"] = 1900184, e[r[1900185] = "Proto_FlySkinParaGliderNoOpen"] = 1900185, e[r[1900186] = "Proto_FlySkinSoaringWingNoOpen"] = 1900186, e[r[1900187] = "Proto_NoRoleWearFlySkinSucc"] = 1900187, e[r[1900188] = "Proto_FlySkinItemNoConfig"] = 1900188, e[r[1900189] = "Proto_SlashAndTowerLevelSettle"] = 1900189, e[r[1900190] = "Proto_FlySkinTypeErr"] = 1900190, e[r[1900191] = "Proto_FlySkinTrialRole"] = 1900191, e[r[1900192] = "Proto_RegreeNotOpen"] = 1900192, e[r[1900193] = "Proto_RegressNoConfig"] = 1900193, e[r[1900194] = "Proto_RegressWrongId"] = 1900194, e[r[1900195] = "Proto_NoRegressRoundData"] = 1900195, e[r[1900196] = "Proto_NotInRegress"] = 1900196, e[r[1900197] = "Proto_AskRewardNoFinish"] = 1900197, e[r[1900198] = "Proto_BirthdayNotArrived"] = 1900198, e[r[1900199] = "Proto_BirthdayRoleInvalid"] = 1900199, e[r[1900200] = "Proto_BirthdayNoCfg"] = 1900200, e[r[1900201] = "Proto_HadBirthDayReward"] = 1900201, e[r[1900202] = "Proto_BirthdayNoReset"] = 1900202, e[r[1900203] = "Proto_BirthDayRewardTimeInvalid"] = 1900203, e[r[1900204] = "Proto_BirthdayMustNowYear"] = 1900204, e[r[1900205] = "Proto_BirthDayNotOpen"] = 1900205, e[r[1900206] = "Proto_BirthDayRewardNotFinish"] = 1900206, e[r[1900207] = "Proto_BirthdayRoleDone"] = 1900207, e[r[1900208] = "Proto_MoraleNoRewardGet"] = 1900208, e[r[1900209] = "Proto_FloroNoRanchData"] = 1900209, e[r[1900210] = "Proto_FloroNoRanchTech"] = 1900210, e[r[1900211] = "Proto_FloroTechUnLock"] = 1900211, e[r[1900212] = "Proto_FloroPreNodeLock"] = 1900212, e[r[1900213] = "Proto_FloroTechPoint"] = 1900213, e[r[1900214] = "Proto_FloroNoFindActivityTask"] = 1900214, e[r[1900215] = "Proto_FloroNoFindTaskCfg"] = 1900215, e[r[1900216] = "Proto_FloroTaskIsRunning"] = 1900216, e[r[1900217] = "Proto_FloroTaskInValidTime"] = 1900217, e[r[1900218] = "Proto_FloroRewardDone"] = 1900218, e[r[1900219] = "Proto_FloroMilestoneNoFind"] = 1900219, e[r[1900220] = "Proto_FloroDropNoFind"] = 1900220, e[r[1900221] = "Proto_FloroNoReward"] = 1900221, e[r[1900222] = "Proto_FloroActivityParamErr"] = 1900222, e[r[1900223] = "Proto_ConditionTimeOut"] = 1900223, e[r[1900224] = "Proto_ConditionModuleErr"] = 1900224, e[r[1900225] = "Proto_ConditionGroupIdErr"] = 1900225, e[r[1900226] = "Proto_ConditionRegisterFail"] = 1900226, e[r[1900227] = "Proto_FloroRanchSetAgain"] = 1900227, e[r[1900228] = "Proto_MoonPhaseNoOpen"] = 1900228, e[r[1900229] = "Proto_MoonPhaseNoCount"] = 1900229, e[r[1900230] = "Proto_ErrRandomDone"] = 1900230, e[r[1900231] = "Proto_PhaseMoonRandomErr"] = 1900231, e[r[1900232] = "Proto_PhaseMoonCfgErr"] = 1900232, e[r[1900233] = "Proto_MoonLabelErr"] = 1900233, e[r[1900234] = "Proto_MoonPhaseRewardErr"] = 1900234, e[r[1900235] = "Proto_MoonPhaseRewardDone"] = 1900235, e[r[1900236] = "Proto_PhaseMoonItemErr"] = 1900236, e[r[1900237] = "Proto_MoonPhaseBuffFail"] = 1900237, e[r[1900238] = "Proto_CoopRoleMaxLevelErr"] = 1900238, e[r[1900239] = "Proto_CoopRoleNoUnLock"] = 1900239, e[r[1900240] = "Proto_CoopRoleSpRewradErr"] = 1900240, e[r[1900241] = "Proto_CoopRoleRewardErr"] = 1900241, e[r[1900242] = "Proto_NoRewardCanGain"] = 1900242, e[r[1900243] = "Proto_CoopRoleDataErr"] = 1900243, e[r[1900244] = "Proto_CoopIdErr"] = 1900244, e[r[1900245] = "Proto_MotorcycleMotorIpErr"] = 1900245, e[r[1900246] = "Proto_MotorcycleRewardEmpty"] = 1900246, e[r[1900247] = "Proto_RoadBookNotData"] = 1900247, e[r[1900248] = "Proto_RoadBookNotInOpen"] = 1900248, e[r[1900249] = "Proto_RoadBookTaskCannotReward"] = 1900249, e[r[1900250] = "Proto_RoadBookRewardHad"] = 1900250, e[r[1900251] = "Proto_RoadBookOverMaxLevel"] = 1900251, e[r[1900252] = "Proto_RoadBookCfgErr"] = 1900252, e[r[1900253] = "Proto_RoadBookTaskLock"] = 1900253, e[r[1900254] = "Proto_RoadBookChallengeScoreErr"] = 1900254, e[r[1900255] = "Proto_RoadBookDuplicateReward"] = 1900255, e[r[1900256] = "Proto_RoadBookNoRewardGet"] = 1900256, e[r[1900257] = "Proto_GuessJokerLevelErr"] = 1900257, e[r[1900258] = "Proto_GuessJokerNotInScene"] = 1900258, e[r[1900259] = "Proto_GuessJokerNotGameObj"] = 1900259, e[r[1900260] = "Proto_GuessJokerPlayCardErr"] = 1900260, e[r[1900261] = "Proto_GuessJokerActionPhaseErr"] = 1900261, e[r[1900262] = "Proto_GuessJokerDeckErr"] = 1900262, e[r[1900263] = "Proto_GuessJokerNoHandCard"] = 1900263, e[r[1900264] = "Proto_GuessJokerBanCard"] = 1900264, e[r[1900265] = "Proto_GuessJokerOnlyPair"] = 1900265, e[r[1900266] = "Proto_GuessJokerPairAll"] = 1900266, e[r[1900267] = "Proto_GuessJokerCardRefuse"] = 1900267, e[r[1900268] = "Proto_GuessJokerDrawCardErr"] = 1900268, e[r[1900269] = "Proto_JokerSkillTriggerFail"] = 1900269, e[r[1900270] = "Proto_JokerSkillNoConfig"] = 1900270, e[r[1900271] = "Proto_JokerSkillOwnerErr"] = 1900271, e[r[1900272] = "Proto_GuessJokerPlayCardOver"] = 1900272, e[r[1900273] = "Proto_GuessJokerPlayCardAgain"] = 1900273, e[r[1900274] = "Proto_JokerGuessLevelLock"] = 1900274, e[r[1900275] = "Proto_JokerGuessPreLevelLock"] = 1900275, e[r[1900276] = "Proto_GuessJokerInitErr"] = 1900276, e[r[1900277] = "Proto_NoDrinkRequireListConfig"] = 1900277, e[r[1900278] = "Proto_DrinkBaseCountError"] = 1900278, e[r[1900279] = "Proto_DrinkBaseNoConfig"] = 1900279, e[r[1900280] = "Proto_DrinkBatchingCountErr"] = 1900280, e[r[1900281] = "Proto_DrinkBatchingConfigErr"] = 1900281, e[r[1900282] = "Proto_DrinkOrnaNoConfig"] = 1900282, e[r[1900283] = "Proto_DrinkRoleLikeNoConfig"] = 1900283, e[r[1900284] = "Proto_DrinkLikePointErr"] = 1900284, e[r[1900285] = "Proto_GuessJokerScriptPlayErr"] = 1900285, e[r[1900286] = "Proto_GuessJokerScriptDrawErr"] = 1900286, e[r[1900287] = "Proto_GuessJokerNoPlayerWait"] = 1900287, e[r[1900288] = "Proto_GuessJokerSkillUseOver"] = 1900288, e[r[1900289] = "Proto_DrinkBatchingRepeate"] = 1900289, e[r[1900290] = "Proto_SpringFestivalNoReward"] = 1900290, e[r[1900291] = "Proto_SpringFestivalDropNoFind"] = 1900291, e[r[1900292] = "Proto_SpringFestivalTaskRunning"] = 1900292, e[r[1900293] = "Proto_SpringFestivalHadReward"] = 1900293, e[r[1900294] = "Proto_SpringFestivalActivityIdErr"] = 1900294, e[r[1900295] = "Proto_SpringFestivalTaskFindErr"] = 1900295, e[r[1900296] = "Proto_SpringFestivalNoActivityCfg"] = 1900296, e[r[1900297] = "Proto_SpringFestivalParamCountErr"] = 1900297, e[r[1900298] = "Proto_SpringFestivalParamAgainErr"] = 1900298, e[r[1900299] = "Proto_PayShopGoodsIdRepeatErr"] = 1900299, e[r[1900300] = "Proto_PayShopBindActivityErr"] = 1900300, e[r[1900301] = "Proto_PayShopActivityFromErr"] = 1900301, e[r[1900302] = "Proto_PayShopFromErr"] = 1900302, e[r[1900303] = "Proto_ErrPayShopGoodsTypeCountOverFlow"] = 1900303, e[r[1900304] = "Proto_ErrPayShopTotalCountOverFlow"] = 1900304, e[r[1900305] = "Proto_ErrRegressDevelopTask"] = 1900305, e[r[1900306] = "Proto_ErrRegressVersion"] = 1900306, e[r[1900307] = "Proto_DrinksLevelLock"] = 1900307, e[r[1900308] = "Proto_DrinksRoleInviteErr"] = 1900308, e[r[1900309] = "Proto_DrinksNoRoleData"] = 1900309, e[r[1900310] = "Proto_GuessJokerTraceOver"] = 1900310, e[r[1900311] = "Proto_GuessJokerDataErr"] = 1900311, e[r[1900312] = "Proto_GuessJokerTaskRunning"] = 1900312, e[r[1900313] = "Proto_GuessJokerTaskDone"] = 1900313, e[r[1900314] = "Proto_DrinksRewardTaskRunning"] = 1900314, e[r[1900315] = "Proto_DrinksRewardTaskDone"] = 1900315, e[r[1900316] = "Proto_CoopReqLenthOver"] = 1900316, e[r[1900317] = "Proto_CoopRewardIdErr"] = 1900317, e[r[1900318] = "Proto_CoopRewardConfigNotFind"] = 1900318, e[r[1900319] = "Proto_CoopRewardDiff"] = 1900319, e[r[1900320] = "Proto_CoopActivityDataErr"] = 1900320, e[r[1900321] = "Proto_CoopRewardDone"] = 1900321, e[r[1900322] = "Proto_CoopRewardNoFinish"] = 1900322, e[r[1900323] = "Proto_CoopItemDropErr"] = 1900323, e[r[1900324] = "Proto_CoopItemDropErr2"] = 1900324, e[r[1900325] = "Proto_PinballParamLimitOver"] = 1900325, e[r[1900326] = "Proto_PinballTaskConfigLoss"] = 1900326, e[r[1900327] = "Proto_PinballActivityErr"] = 1900327, e[r[1900328] = "Proto_PinballActivityHadReward"] = 1900328, e[r[1900329] = "Proto_PinballActivityTaskRunning"] = 1900329, e[r[1900330] = "Proto_PinballActivityTaskDropNoFind"] = 1900330, e[r[1900331] = "Proto_PinballActivityTaskParamAgainErr"] = 1900331, e[r[1900332] = "Proto_PinballActivityTaskNoReward"] = 1900332, e[r[1900333] = "Proto_PinballRoleAddLevelErr"] = 1900333, e[r[1900334] = "Proto_PinballRoleConfigLoss"] = 1900334, e[r[1900335] = "Proto_PinballRoleDataLoss"] = 1900335, e[r[1900336] = "Proto_PinballRoleDataMaxLvLoss"] = 1900336, e[r[1900337] = "Proto_PinballRoleMaxLvErr"] = 1900337, e[r[1900338] = "Proto_PinballActivityConfigLoss"] = 1900338, e[r[1900339] = "Proto_PinballRoleExpItemLack"] = 1900339, e[r[1900340] = "Proto_PinballWeaponIsTrail"] = 1900340, e[r[1900341] = "Proto_PinballWeaponNoExist"] = 1900341, e[r[1900342] = "Proto_PinballWeaponConfigNoExist"] = 1900342, e[r[1900343] = "Proto_PinballRoleNoExist"] = 1900343, e[r[1900344] = "Proto_PinballRoleConfigNoExist"] = 1900344, e[r[1900345] = "Proto_PinballWeaponRoleMismatch"] = 1900345, e[r[1900346] = "Proto_PinballPersonWeaponChangeErr"] = 1900346, e[r[1900347] = "Proto_PinballWearRepeat"] = 1900347, e[r[1900348] = "Proto_PinballWeaponOverLimit"] = 1900348, e[r[1900349] = "Proto_PinballWeaponRepeat"] = 1900349, e[r[1900350] = "Proto_PinballWeaponLock"] = 1900350, e[r[1900351] = "Proto_PinballWeaponIsEquip"] = 1900351, e[r[1900352] = "Proto_PinballWeaponNoDel"] = 1900352, e[r[1900353] = "Proto_ActivityRewardParamOver"] = 1900353, e[r[1900354] = "Proto_ActivityNotSame"] = 1900354, e[r[1900355] = "Proto_ActivityRewardDropErr"] = 1900355, e[r[1900356] = "Proto_ActivityNoRewardCanGet"] = 1900356, e[r[1900357] = "Proto_ActivityTaskTimeErr"] = 1900357, e[r[1900358] = "Proto_ActivityTaskRewardRepeat"] = 1900358, e[r[1900359] = "Proto_ActivityDataNotFind"] = 1900359, e[r[1900360] = "Proto_PinballWeaponInitErr"] = 1900360, e[r[1900361] = "Proto_PinballNoFriend"] = 1900361, e[r[1900362] = "Proto_PinballTowerRankCd"] = 1900362, e[r[1900363] = "Proto_PinballRankDataEmpty"] = 1900363, e[r[1900364] = "Proto_PinballLevelLock"] = 1900364, e[r[1900365] = "Proto_PinballDailyInstErr"] = 1900365, e[r[1900366] = "Proto_PinballRoleNotOpen"] = 1900366, e[r[1900367] = "Proto_PinballDailyNotOpen"] = 1900367, e[r[1900368] = "Proto_PinballWeaponPersonMismatch"] = 1900368, e[r[1900369] = "Proto_NoRoleVoiceDataSet"] = 1900369, e[r[1900370] = "Proto_RoleVoiceSettingParamOver"] = 1900370, e[r[1900371] = "Proto_RoleVoiceParamRepeat"] = 1900371, e[r[1900372] = "Proto_PlayerUsingSkill"] = 1900372, e[r[1900373] = "Proto_PlayerClimbing"] = 1900373, e[r[1900374] = "Proto_PlayerInWater"] = 1900374, e[r[1900375] = "Proto_PlayerInAir"] = 1900375, e[r[1900376] = "Proto_OnlineMotorLevelLock"] = 1900376, e[r[1900377] = "Proto_OnlineMotorMemberErr"] = 1900377, e[r[1900378] = "Proto_OnlineMotorMemberActivityClose"] = 1900378, e[r[1900379] = "Proto_RealmBetweenOverMaxLevel"] = 1900379, e[r[1900380] = "Proto_ActivityTaskLock"] = 1900380, e[r[1900381] = "Proto_ErrRecallItemBagItemTypeNotSupport"] = 1900381, e[r[1900382] = "Proto_ErrRecallItemBagFull"] = 1900382, e[r[1900383] = "Proto_ActivityPlayingCanNotDissolve"] = 1900383, e[r[1900384] = "Proto_ErrRecallActionNotSupport"] = 1900384, e[r[1900385] = "Proto_ErrAdventureSilentCtxNull"] = 1900385, e[r[1900386] = "Proto_ErrAdventureSilentId"] = 1900386, e[r[1900387] = "Proto_RoverRogueTalentAlreadyUnlock"] = 1900387, e[r[1900388] = "Proto_RoverRoguePreTalentNotUnlock"] = 1900388, e[r[1900389] = "Proto_RoverRogueTalentConditionNotFinish"] = 1900389, e[r[1900390] = "Proto_ErrMailFavoriteCannotDelete"] = 1900390, e[r[1900391] = "Proto_ErrMailFavoriteNeedRead"] = 1900391, e[r[1900392] = "Proto_ErrMailFavoriteNeedTake"] = 1900392, e[r[1900393] = "Proto_ErrMailFavoriteFull"] = 1900393, e[r[1900394] = "Proto_ErrPhantomItemUse"] = 1900394, e[r[1900395] = "Proto_ErrRoleTrailItemUse"] = 1900395, e[r[1900396] = "Proto_ErrInFlowItemUse"] = 1900396, e[r[1900397] = "Proto_ErrInVehicleItemUse"] = 1900397, e[r[1900398] = "Proto_ErrZitherNoMainRoleInFormation"] = 1900398, e[r[1900399] = "Proto_ErrTrialFollowShooterItemUse"] = 1900399, e[r[1900400] = "Proto_ErrMainRoleVoiceRoleId"] = 1900400, e[r[1900401] = "Proto_ErrTrackMoonNotInRecall"] = 1900401, e[r[1900402] = "Proto_MatchThreeRoleLock"] = 1900402, e[r[1900403] = "Proto_ErrMatchThreeScoreInvalid"] = 1900403, e[r[1900404] = "Proto_ErrMatchThreeHourGlassInvalid"] = 1900404, e[r[1900405] = "Proto_ErrMatchThreeBottleInvalid"] = 1900405, e[r[1900406] = "Proto_ErrMatchThreeRecordTypeMismatch"] = 1900406, e[r[1900407] = "Proto_CameraModeNotOpen"] = 1900407, e[r[1900408] = "Proto_ErrItemUseBanned"] = 1900408, e[r[1900409] = "Proto_ErrItemUseMainRoleDead"] = 1900409, e[r[1900410] = "Proto_ErrWaitingOtherJoinBanUse"] = 1900410, e[r[1900411] = "Proto_ErrPhantomSelfPortrait"] = 1900411, e[r[1900412] = "Proto_ErrRoleTrailSelfPortrait"] = 1900412, e[r[1900413] = "Proto_ErrPlayerStateSelfPortrait"] = 1900413, e[r[1900414] = "Proto_ErrMainRoleDeadSelfPortrait"] = 1900414, e[r[1900415] = "Proto_ErrInFlowSelfPortrait"] = 1900415, e[r[1900416] = "Proto_ErrInVehicleSelfPortrait"] = 1900416, e[r[1900417] = "Proto_ErrMainRoleActiveSelfPortrait"] = 1900417, e[r[1900418] = "Proto_ErrZitherItemUse"] = 1900418, e[r[1900419] = "Proto_InTeleportItemUse"] = 1900419, e[r[1900420] = "Proto_IsMatchingItemUse"] = 1900420, e[r[1900421] = "Proto_InTeleportSelfPortrait"] = 1900421, e[r[1900422] = "Proto_IsMatchingSelfPortrait"] = 1900422, e[r[1900460] = "Proto_ErrRecallItemUseFail"] = 1900460, e[r[1900461] = "Proto_ErrRecallItemUseTypeNotSupport"] = 1900461, e[r[1900462] = "Proto_ErrRecallItemTypeNotSupport"] = 1900462, e[r[1900463] = "Proto_ErrRecallItemCountInvalid"] = 1900463, e[r[1900464] = "Proto_ErrRecallItemCanNotUse"] = 1900464, e[r[1900467] = "Proto_ErrWaitingOtherJoinSelfPortrait"] = 1900467, e[r[2e6] = "Proto_ErrDoCommonRewardConfigError"] = 2e6, e[r[2000001] = "Proto_InstPlayNotSettle"] = 2000001, e[r[2000002] = "Proto_InstPlayNotFinishExecute"] = 2000002, e[r[2000003] = "Proto_ErrResetItemEntityNotContain"] = 2000003, e[r[2000004] = "Proto_InstPlayExchangeRewardNotExist"] = 2000004, e[r[2000005] = "Proto_MapConfigNull"] = 2000005, e[r[2000006] = "Proto_MapConfigError"] = 2000006, e[r[2000007] = "Proto_InstPlayComponentNotExist"] = 2000007, e[r[2000008] = "Proto_InstTeleportResetPlayerDead"] = 2000008, e[r[2000009] = "Proto_DrownEndTeleportInBigWorld"] = 2000009, e[r[2000010] = "Proto_ErrFightTrialRoleRoldIdsError"] = 2000010, e[r[2000011] = "Proto_ErrFightTrialRoleFromationError"] = 2000011, e[r[2000012] = "Proto_ErrInstSaveFail"] = 2000012, e[r[2000013] = "Proto_ErrActiveFoundationControlPlayerError"] = 2000013, e[r[2000014] = "Proto_ErrActiveFoundationOccupation"] = 2000014, e[r[2000015] = "Proto_ErrSingleInstanceCanNotOnline"] = 2000015, e[r[2000016] = "Proto_ErrInstanceRechallengeLimit"] = 2000016, e[r[2000017] = "Proto_ErrTargetSame"] = 2000017, e[r[2000018] = "Proto_ErrAttachTargetType"] = 2000018, e[r[2000019] = "Proto_ErrAttachInfoNull"] = 2000019, e[r[2000020] = "Proto_ErrLevelPlayChallengeFail"] = 2000020, e[r[2000021] = "Proto_ErrGMTip"] = 2000021, e[r[2000022] = "Proto_ErrPosSenderEntityNoExist"] = 2000022, e[r[2000023] = "Proto_ErrPosSenderComponentNoExist"] = 2000023, e[r[2000024] = "Proto_ErrPosSenderParamError"] = 2000024, e[r[2000025] = "Proto_ErrPosSenderRemoveSenderNotSame"] = 2000025, e[r[2000026] = "Proto_ErrConnectorEntityNoExist"] = 2000026, e[r[2000027] = "Proto_ErrConnectorCompNoExist"] = 2000027, e[r[2000028] = "Proto_ErrConnectorPreIdError"] = 2000028, e[r[2000029] = "Proto_ErrConnectorCompleteState"] = 2000029, e[r[2000030] = "Proto_ErrConnectorActiveStateError"] = 2000030, e[r[2000031] = "Proto_ErrConnectorMatchErro"] = 2000031, e[r[2000032] = "Proto_ErrActiveControlOccupation"] = 2000032, e[r[2000033] = "Proto_ErrPortalCreatorActive"] = 2000033, e[r[2000034] = "Proto_ErrComponentNull"] = 2000034, e[r[2000035] = "Proto_ErrPortalCreatorConfigError"] = 2000035, e[r[2000036] = "Proto_ErrPortalCreatorCreateFail"] = 2000036, e[r[2000037] = "Proto_ErrTrialRoleEnterInst"] = 2000037, e[r[2000038] = "Proto_ErrNpcInVehicle"] = 2000038, e[r[2000039] = "Proto_ErrSceneItemBBNotChange"] = 2000039, e[r[2000040] = "Proto_ErrInitMatchNotSuccess"] = 2000040, e[r[2000041] = "Proto_ErrFightFormationSameRoleError"] = 2000041, e[r[2000042] = "Proto_ErrFightMainRoleConflict"] = 2000042, e[r[2000043] = "Proto_ErrVehicleItemConfigError"] = 2000043, e[r[2000044] = "Proto_ErrVehicleCreateError"] = 2000044, e[r[2000045] = "Proto_ErrVehicleEntityTypeError"] = 2000045, e[r[2000046] = "Proto_ErrInstanceActivityExpire"] = 2000046, e[r[2000047] = "Proto_ErrSlashAndTowerLevelUnlock"] = 2000047, e[r[2000048] = "Proto_ErrInstLevelUnlock"] = 2000048, e[r[2000049] = "Proto_ErrEnterInstConfigError"] = 2000049, e[r[2000050] = "Proto_ErrMoveWithSplineConfigError"] = 2000050, e[r[2000051] = "Proto_ErrMoveWithSplineIdError"] = 2000051, e[r[2000052] = "Proto_ErrMoveWithSplineStop"] = 2000052, e[r[2000053] = "Proto_ErrMoveWithSplineEntityConfigError"] = 2000053, e[r[2000054] = "Proto_ErrMoveWithSplineControlPlayerError"] = 2000054, e[r[2000055] = "Proto_ErrLeaveSceneStarted"] = 2000055, e[r[2000056] = "Proto_ErrInstTeleportInstLimit"] = 2000056, e[r[2000057] = "Proto_ErrGetOnVehicleNotInAoiSight"] = 2000057, e[r[2000058] = "Proto_ErrHoldHandCharacterNotCurrent"] = 2000058, e[r[2000059] = "Proto_ErrEnterInstPreInstNotComplete"] = 2000059, e[r[2000060] = "Proto_ErrSetSystemVarError"] = 2000060, e[r[2000061] = "Proto_ErrSetVarPermission"] = 2000061, e[r[2000062] = "Proto_ErrSetVarCtxError"] = 2000062, e[r[2000063] = "Proto_ErrSetVarGameCtxSceneError"] = 2000063, e[r[2000064] = "Proto_ErrSetVarNotPublic"] = 2000064, e[r[2000065] = "Proto_ErrSetVarComponent"] = 2000065, e[r[2000066] = "Proto_ErrSetVarTargetNull"] = 2000066, e[r[2000067] = "Proto_ErrVehicleNotMotor"] = 2000067, e[r[2000068] = "Proto_ErrVehicleFormationError"] = 2000068, e[r[2000069] = "Proto_ErrShareRideConflict"] = 2000069, e[r[2000070] = "Proto_ErrShareRideNotExist"] = 2000070, e[r[2000071] = "Proto_ErrNotInShareRide"] = 2000071, e[r[2000072] = "Proto_ErrNotInVehicle"] = 2000072, e[r[2000073] = "Proto_ErrSceneRoadGraphNotExist"] = 2000073, e[r[2000074] = "Proto_ErrVehicleFlowRewardMax"] = 2000074, e[r[2000075] = "Proto_ErrGetOnVehicleFailInFlow"] = 2000075, e[r[2000076] = "Proto_ErrGetOnPlayerVechielGravityDifferent"] = 2000076, e[r[21e5] = "Proto_ErrChangeFightState"] = 21e5, e[r[2100001] = "Proto_ErrAddFragileFail"] = 2100001, e[r[2100002] = "Proto_ErrStoreEnergyClose"] = 2100002, e[r[2100003] = "Proto_ErrAttrOverMax"] = 2100003, e[r[2100004] = "Proto_ErrBattleVersion"] = 2100004, e[r[22e5] = "Proto_ErrGmkillEntityNotValid"] = 22e5, e[r[2200001] = "Proto_ErrSplineConfigNotExist"] = 2200001, e[r[2200002] = "Proto_BossRushActivityNotOpen"] = 2200002, e[r[2200003] = "Proto_BossRushActivityScoreRewardNotExist"] = 2200003, e[r[2200004] = "Proto_BossRushActivityLevelRewardNotExist"] = 2200004, e[r[2200005] = "Proto_BossRushActivityScoreNotEnough"] = 2200005, e[r[2200006] = "Proto_BossRushActivityLevelNotPass"] = 2200006, e[r[2200007] = "Proto_BossRushActivityRewardClaimed"] = 2200007, e[r[2200008] = "Proto_BossRushActivityBuffSelectionNotValid"] = 2200008, e[r[2200009] = "Proto_BossRushActivityConfigNotExist"] = 2200009, e[r[2200010] = "Proto_BossRushActivityCharacterSelectionNotValid"] = 2200010, e[r[2200011] = "Proto_BossRushActivityComponentNotExist"] = 2200011, e[r[2200012] = "Proto_BossRushActivityCharacterSelectionEmpty"] = 2200012, e[r[2200013] = "Proto_BossRushActivityBuffSelectionEmpty"] = 2200013, e[r[2200014] = "Proto_BossRushActivityLevelNotOpen"] = 2200014, e[r[2200015] = "Proto_InRangeEntityDuplicate"] = 2200015, e[r[2200016] = "Proto_InRangeEntityNotExist"] = 2200016, e[r[2200017] = "Proto_NpcPerformComponentNotExist"] = 2200017, e[r[2200018] = "Proto_NpcPerformStateNotInit"] = 2200018, e[r[2200019] = "Proto_NpcPerformActionTargetEntityNotExist"] = 2200019, e[r[2200020] = "Proto_ActionQueueTypeNotExist"] = 2200020, e[r[2200021] = "Proto_ActionQueueCtxTypeNotExist"] = 2200021, e[r[2200022] = "Proto_ExecuteQueueOwnerHasAction"] = 2200022, e[r[2200023] = "Proto_ActionQueueExceedMaxCount"] = 2200023, e[r[2200024] = "Proto_ActionQueueStartActionGroupFail"] = 2200024, e[r[2200025] = "Proto_ActionQueueComponentNotExist"] = 2200025, e[r[2200026] = "Proto_ActionQueueNotInit"] = 2200026, e[r[2200027] = "Proto_ChangeBatchEntitiesStateError"] = 2200027, e[r[2200028] = "Proto_EnableNearbyTrackingTargetEntityNotExist"] = 2200028, e[r[2200029] = "Proto_EnableNearbyTrackingSelfNotEntity"] = 2200029, e[r[2200030] = "Proto_EnableNearbyTrackingSelfComponentNotExist"] = 2200030, e[r[2200031] = "Proto_SetTeleControlEntityNotExist"] = 2200031, e[r[2200032] = "Proto_SetTeleControlTypeNotExist"] = 2200032, e[r[2200033] = "Proto_SetTeleControlComponentNotExist"] = 2200033, e[r[2200034] = "Proto_SetTeleControlCoordEntityNotExist"] = 2200034, e[r[2200035] = "Proto_SceneItemAttributeIdNotInType"] = 2200035, e[r[2200036] = "Proto_SceneItemAttributeIdNotExist"] = 2200036, e[r[2200037] = "Proto_ModifySceneItemAttributeEntityNotExist"] = 2200037, e[r[2200038] = "Proto_AddSceneItemAttributeTagDuplicate"] = 2200038, e[r[2200039] = "Proto_RemoveSceneItemAttributeTagNotExist"] = 2200039, e[r[2200040] = "Proto_AttributeEntityLock"] = 2200040, e[r[2200041] = "Proto_AttributeEntitySilent"] = 2200041, e[r[2200042] = "Proto_ModifySceneItemAttributeTagNotExist"] = 2200042, e[r[2200043] = "Proto_ErrEnterInstCtx"] = 2200043, e[r[2200044] = "Proto_ErrEnterInstBlackboardValueNotExist"] = 2200044, e[r[2200045] = "Proto_TriggerLocked"] = 2200045, e[r[2200046] = "Proto_TriggerIgnore"] = 2200046, e[r[2200047] = "Proto_TriggerEntityNull"] = 2200047, e[r[2200048] = "Proto_TriggerEntityNotMatch"] = 2200048, e[r[2200049] = "Proto_TriggerMatchCountNotMet"] = 2200049, e[r[2200050] = "Proto_TriggerActionEmpty"] = 2200050, e[r[2200051] = "Proto_ExceedMaxTriggerCount"] = 2200051, e[r[2200052] = "Proto_TriggerAlreadyLeaveWhenEnterCondFail"] = 2200052, e[r[2200053] = "Proto_TriggerLeaveConfigEmpty"] = 2200053, e[r[2200054] = "Proto_TriggerConditionNotMet"] = 2200054, e[r[2200055] = "Proto_TriggerRangeRationalityFail"] = 2200055, e[r[2200056] = "Proto_TrampleEntityNotMatch"] = 2200056, e[r[2200057] = "Proto_TrampleConditionNotMet"] = 2200057, e[r[2200058] = "Proto_TrampleMatchCountNotMet"] = 2200058, e[r[2200059] = "Proto_HasDestroySelfActionInQueue"] = 2200059, e[r[2200060] = "Proto_EntityWillDestroy"] = 2200060, e[r[2200061] = "Proto_AddInRangePlayerDuplicate"] = 2200061, e[r[2200062] = "Proto_AddInRangeEntityDuplicate"] = 2200062, e[r[2200063] = "Proto_RemoveInRangePlayerNotExist"] = 2200063, e[r[2200064] = "Proto_RemoveInRangeEntityNotExist"] = 2200064, e[r[2200072] = "Proto_GravityDirectionNoChange"] = 2200072, e[r[2200065] = "Proto_HookExitWayNotExist"] = 2200065, e[r[2200066] = "Proto_HookLockPointLocked"] = 2200066, e[r[2200067] = "Proto_HookLockAddPlayerDuplicate"] = 2200067, e[r[2200068] = "Proto_HookLockRemovePlayerNotExist"] = 2200068, e[r[2200069] = "Proto_KiteHookLockPointOnlyOnePlayer"] = 2200069, e[r[2200073] = "Proto_EffectAreaAddBuffFail"] = 2200073, e[r[2200074] = "Proto_ErrGravityInteractNoPermission"] = 2200074, e[r[2200075] = "Proto_PlayerNotInAnyGravityRegion"] = 2200075, e[r[2200070] = "Proto_ErrSceneEntityAlreadyExist"] = 2200070, e[r[2200076] = "Proto_PlayerLeaveGravityRegionInAbnormalGravity"] = 2200076, e[r[2200071] = "Proto_HookLockPointConditionNotMet"] = 2200071, e[r[2200077] = "Proto_PlayerInAbnormalGravity"] = 2200077, e[r[2200078] = "Proto_GravityFlipIndexNoChange"] = 2200078, e[r[2200079] = "Proto_GravityFlipIndexNotExist"] = 2200079, e[r[2200080] = "Proto_GravityFlipTypeNoChange"] = 2200080, e[r[2200081] = "Proto_GravityFlipTypeNotExist"] = 2200081, e[r[2200082] = "Proto_GravityFlipNotUpdateToTargetDirection"] = 2200082, e[r[2200083] = "Proto_ReliablePosNotInGravityRegion"] = 2200083, e[r[2200084] = "Proto_TargetPosNotInGravityRegion"] = 2200084, e[r[2200085] = "Proto_PlayerCurGravityDirectionNotInOptions"] = 2200085, e[r[2200086] = "Proto_WaterfallClimbingParticipatorCountErr"] = 2200086, e[r[2200087] = "Proto_WaterfallClimbingParticipatorNoVehicle"] = 2200087, e[r[2200088] = "Proto_WaterfallClimbingVehicleNoPassenger"] = 2200088, e[r[2200089] = "Proto_WaterfallClimbingPlayerNotInPassenger"] = 2200089, e[r[2200090] = "Proto_ErrVehicleEntityNotExist"] = 2200090, e[r[2200091] = "Proto_GravityFlipLocked"] = 2200091, e[r[2200092] = "Proto_ClientActionSkipped"] = 2200092, e[r[2200093] = "Proto_AbnormalGravityCannotAddTemporary"] = 2200093, e[r[2200094] = "Proto_ErrReliablePosEntityNotExist"] = 2200094, e[r[2200095] = "Proto_UpdateReliablePosGravityDirNotMatch"] = 2200095, e[r[2200096] = "Proto_UpdateReliablePosNotWalkable"] = 2200096, e[r[2200097] = "Proto_UpdateReliablePosSelfNotEntity"] = 2200097, e[r[2200098] = "Proto_GravityDirectionHasNaN"] = 2200098, e[r[2200099] = "Proto_ErrHostInAbnormalGravity"] = 2200099, e[r[2200100] = "Proto_MultiModeCannotTeleport"] = 2200100, e[r[2200101] = "Proto_NotTrapDefenseInst"] = 2200101, e[r[2200102] = "Proto_GridCellCreateFuncNotFound"] = 2200102, e[r[2200103] = "Proto_GridSystemNotExist"] = 2200103, e[r[2200104] = "Proto_ErrGridCellType"] = 2200104, e[r[2200105] = "Proto_GridCellDirectionNotSpecified"] = 2200105, e[r[2200106] = "Proto_NotGridObjectEntity"] = 2200106, e[r[2200107] = "Proto_GridNotExist"] = 2200107, e[r[2200108] = "Proto_GridCellNotExist"] = 2200108, e[r[2200109] = "Proto_GridCellAlreadyOccupied"] = 2200109, e[r[2200110] = "Proto_GridCellDisabled"] = 2200110, e[r[2200111] = "Proto_GridCellPositionNotValid"] = 2200111, e[r[2200112] = "Proto_SimpleCombatEntityNotMonster"] = 2200112, e[r[2200113] = "Proto_GridObjectEntityNotFound"] = 2200113, e[r[2200114] = "Proto_NotLowMemoryPlatform"] = 2200114, e[r[2200115] = "Proto_ErrLowMemorySwitchingScene"] = 2200115, e[r[2200116] = "Proto_SimpleCombatEntityBuffNotExist"] = 2200116, e[r[2200117] = "Proto_SimpleCombatEntityBuffDuplicate"] = 2200117, e[r[2200118] = "Proto_TrapDefenseRandomBdFail"] = 2200118, e[r[2200119] = "Proto_TrapDefenseBdConfigNotExist"] = 2200119, e[r[2200120] = "Proto_TrapDefenseBdGroupConfigOfBdNotExist"] = 2200120, e[r[2200121] = "Proto_TrapDefenseRandomQualityFail"] = 2200121, e[r[2200122] = "Proto_TrapDefenseRandomBdGroupFail"] = 2200122, e[r[2200123] = "Proto_TrapDefenseBdGroupPoolEmpty"] = 2200123, e[r[2200124] = "Proto_TrapDefenseNoAvailableBd"] = 2200124, e[r[2200125] = "Proto_TrapDefenseNoAvailableQuality"] = 2200125, e[r[2200126] = "Proto_TrapDefenseDrawActionConfigNotExist"] = 2200126, e[r[2200127] = "Proto_TrapDefenseInstConfigNotExist"] = 2200127, e[r[2200128] = "Proto_TrapDefenseWaveConfigNotExist"] = 2200128, e[r[2200129] = "Proto_TrapDefenseSpawnMonsterWaveConfigNotExist"] = 2200129, e[r[2200130] = "Proto_TrapDefenseMonsterConfigNotExist"] = 2200130, e[r[2200131] = "Proto_TrapDefenseMonsterDataDuplicate"] = 2200131, e[r[2200132] = "Proto_TrapDefenseTrapConfigNotExist"] = 2200132, e[r[2200133] = "Proto_TrapDefenseTrapEntityNotFound"] = 2200133, e[r[2200134] = "Proto_TrapDefenseNotPreviewStep"] = 2200134, e[r[2200135] = "Proto_TrapDefenseBdGroupConfigNotExist"] = 2200135, e[r[2200136] = "Proto_TrapDefenseBdPoolEmpty"] = 2200136, e[r[2200137] = "Proto_TrapDefenseQualityPoolEmpty"] = 2200137, e[r[2200138] = "Proto_ErrTrapDefenseRequestParam"] = 2200138, e[r[2200139] = "Proto_ErrTrapDefenseRequestParamDuplicate"] = 2200139, e[r[2200140] = "Proto_ErrTrapDefenseRewardConfig"] = 2200140, e[r[2200141] = "Proto_ErrTrapDefenseRewardTime"] = 2200141, e[r[2200142] = "Proto_ErrTrapDefenseRewardReceived"] = 2200142, e[r[2200143] = "Proto_ErrTrapDefenseRewardNotComplete"] = 2200143, e[r[2200144] = "Proto_ErrTrapDefenseSceneErr"] = 2200144, e[r[2200145] = "Proto_ErrTrapDefenseContextEmpty"] = 2200145, e[r[2200146] = "Proto_ErrTrapDefenseChallengeConfig"] = 2200146, e[r[2200147] = "Proto_ErrTrapDefenseChallengeNotOpen"] = 2200147, e[r[2200148] = "Proto_ErrTrapDefenseBuildingLock"] = 2200148, e[r[2200149] = "Proto_ErrTrapDefenseAuxiliaryLock"] = 2200149, e[r[2200150] = "Proto_ErrTrapDefenseSlotCount"] = 2200150, e[r[2200151] = "Proto_ErrTrapDefenseSlotBuildingDuplicate"] = 2200151, e[r[2200152] = "Proto_ErrTrapDefenseSlotDuplicate"] = 2200152, e[r[2200153] = "Proto_ErrTrapDefenseBuildingConfig"] = 2200153, e[r[2200154] = "Proto_ErrTrapDefenseAuxiliaryConfig"] = 2200154, e[r[2200155] = "Proto_ErrTrapDefenseSlotAuxiliaryDuplicate"] = 2200155, e[r[2200156] = "Proto_ErrTrapDefenseForceBuilding"] = 2200156, e[r[2200157] = "Proto_ErrTrapDefenseForceAuxiliary"] = 2200157, e[r[2200158] = "Proto_ErrTrapDefenseBuildingLevelConfig"] = 2200158, e[r[2200159] = "Proto_ErrTrapDefenseBuildingMaxLevel"] = 2200159, e[r[2200160] = "Proto_ErrTrapDefenseActivityConfig"] = 2200160, e[r[2200161] = "Proto_ErrTrapDefenseAuxiliaryLevelConfig"] = 2200161, e[r[2200162] = "Proto_ErrTrapDefenseAuxiliaryMaxLevel"] = 2200162, e[r[2200163] = "Proto_ErrTrapDefenseAuxiliaryBranch"] = 2200163, e[r[2200164] = "Proto_ErrTrapDefenseBuildingBranch"] = 2200164, e[r[2200165] = "Proto_ErrTrapDefenseAuxiliaryReset"] = 2200165, e[r[2200166] = "Proto_ErrTrapDefenseBuildingReset"] = 2200166, e[r[2200167] = "Proto_ErrTrapDefenseTechConfig"] = 2200167, e[r[2200168] = "Proto_ErrTrapDefenseTechUnlock"] = 2200168, e[r[2200169] = "Proto_ErrTrapDefenseTechPreNodeConfig"] = 2200169, e[r[2200170] = "Proto_ErrTrapDefenseTechPreNodeLock"] = 2200170, e[r[2200171] = "Proto_ErrTrapDefenseTechCostNotEnough"] = 2200171, e[r[2200172] = "Proto_TrapDefenseItemConfigNotExist"] = 2200172, e[r[2200173] = "Proto_TrapDefenseItemExceedCarryLimit"] = 2200173, e[r[2200174] = "Proto_TrapDefenseItemNotEnough"] = 2200174, e[r[2200175] = "Proto_TrapDefenseBuyShopBdGroupNotExist"] = 2200175, e[r[2200176] = "Proto_TrapDefenseBuyShopItemNotExist"] = 2200176, e[r[2200177] = "Proto_TrapDefenseGoldNotEnough"] = 2200177, e[r[2200178] = "Proto_TrapDefensePayGoldFail"] = 2200178, e[r[2200179] = "Proto_TrapDefenseBuyShopItemNotEnough"] = 2200179, e[r[2200180] = "Proto_TrapDefenseShopDataNotExist"] = 2200180, e[r[2200181] = "Proto_TrapDefenseShopConfigNotExist"] = 2200181, e[r[2200182] = "Proto_TrapDefenseShopRefreshCountNotEnough"] = 2200182, e[r[2200183] = "Proto_TrapDefenseGoldenCoinConfigNotExist"] = 2200183, e[r[2200184] = "Proto_TrapDefenseNotGoldenCoinEntity"] = 2200184, e[r[2200185] = "Proto_TrapDefenseNotMonsterEntity"] = 2200185, e[r[2200186] = "Proto_TrapDefenseNotBuildingEntity"] = 2200186, e[r[2200187] = "Proto_TrapDefenseVarCannotUnderZero"] = 2200187, e[r[2200188] = "Proto_TrapDefenseVarTypeNotExist"] = 2200188, e[r[2200189] = "Proto_TrapDefenseBuyShopBdGroupSold"] = 2200189, e[r[2200190] = "Proto_TrapDefenseTrapAmountExceedLimit"] = 2200190, e[r[2200191] = "Proto_TrapDefenseNotRewardStep"] = 2200191, e[r[2200192] = "Proto_TrapDefenseBdDrawDataNotExist"] = 2200192, e[r[2200193] = "Proto_TrapDefenseBdDrawRefreshCountNotEnough"] = 2200193, e[r[2200194] = "Proto_TrapDefenseSpecialCellConfigNotExist"] = 2200194, e[r[2200195] = "Proto_TrapDefenseSpecialCellCertainLevelConfigNotExist"] = 2200195, e[r[2200196] = "Proto_ErrActionTargetEntityNotExist"] = 2200196, e[r[2200197] = "Proto_TrapDefenseCleanerNotEnough"] = 2200197, e[r[2200198] = "Proto_TrapDefenseItemConfigError"] = 2200198, e[r[2200199] = "Proto_TrapDefenseSpecialCellTypeNotSame"] = 2200199, e[r[2200200] = "Proto_TrapDefenseCellNotSpecialCell"] = 2200200, e[r[2200201] = "Proto_TrapDefenseExceedMaxTrapCount"] = 2200201, e[r[2200202] = "Proto_GridSystemCannotGetWorldGridPos"] = 2200202, e[r[2200203] = "Proto_TrapDefenseTrapCannotSelfDestruct"] = 2200203, e[r[2200204] = "Proto_TrapDefenseBdDrawResultEmpty"] = 2200204, e[r[2200205] = "Proto_TrapDefenseBdGroupMaxLevel"] = 2200205, e[r[2200206] = "Proto_TrapDefenseCannotDeductHealth"] = 2200206, e[r[2200207] = "Proto_SimpleCombatBuffConfigNotExist"] = 2200207, e[r[2200208] = "Proto_SimpleCombatSubTypeNotExist"] = 2200208, e[r[2200209] = "Proto_TrapDefenseBdGroupDisabled"] = 2200209, e[r[2200210] = "Proto_TrapDefenseMonsterDisabled"] = 2200210, e[r[2200211] = "Proto_TrapDefenseGainExceedLimit"] = 2200211, e[r[2200212] = "Proto_OnlyOneRollBlockCanBeActivated"] = 2200212, e[r[2200213] = "Proto_RollBlockGroupConfigNotExist"] = 2200213, e[r[2200214] = "Proto_RollBlockDifficultyConfigNotExist"] = 2200214, e[r[2200215] = "Proto_RollBlockNextDifficultyConfigNotExist"] = 2200215, e[r[2200216] = "Proto_RollBlockGamePlayIdNotExist"] = 2200216, e[r[2200217] = "Proto_RollBlockGamePlayNotExist"] = 2200217, e[r[2200218] = "Proto_RollBlockMovementEntityNotExist"] = 2200218, e[r[2200219] = "Proto_RollBlockMovementEntityNotBlock"] = 2200219, e[r[2200220] = "Proto_RollBlockMainControlPlayerNotExist"] = 2200220, e[r[2200221] = "Proto_RollBlockEntityNotMoving"] = 2200221, e[r[2200222] = "Proto_RollBlockNoGridAfterRoll"] = 2200222, e[r[2200223] = "Proto_RollBlockTemplateConfigNotExist"] = 2200223, e[r[2200224] = "Proto_RollBlockNotMainControlPlayer"] = 2200224, e[r[2200225] = "Proto_RollBlockEntityNotExist"] = 2200225, e[r[2200226] = "Proto_RollBlockBlockWillChangeState"] = 2200226, e[r[2200227] = "Proto_RollBlockBlockStateNoChange"] = 2200227, e[r[2200228] = "Proto_RollBlockMainControlBlockNotExist"] = 2200228, e[r[2200229] = "Proto_RollBlockDifficultyDataNotExist"] = 2200229, e[r[2200230] = "Proto_RollBlockPositionNoFloor"] = 2200230, e[r[2200231] = "Proto_RollBlockPositionItemCannotPass"] = 2200231, e[r[2200232] = "Proto_RollBlockPositionBlockCannotPass"] = 2200232, e[r[2200233] = "Proto_RollBlockInputCannotMove"] = 2200233, e[r[2200234] = "Proto_RollBlockPositionFloorCannotPass"] = 2200234, e[r[2200235] = "Proto_RollBlockHintAlreadyActive"] = 2200235, e[r[2200236] = "Proto_RollBlockHintBlockNotExist"] = 2200236, e[r[2200237] = "Proto_RollBlockHintEmpty"] = 2200237, e[r[2200238] = "Proto_RollBlockAlreadyRewarded"] = 2200238, e[r[2200239] = "Proto_RollBlockDifficultyNotPassed"] = 2200239, e[r[2200240] = "Proto_RollBlockHintStepNotExecuting"] = 2200240, e[r[2200241] = "Proto_RollBlockCurDifficultyConfigNotExist"] = 2200241, e[r[2200242] = "Proto_RollBlockHintStepExecuting"] = 2200242, e[r[2200243] = "Proto_RollBlockChildQuestGamePlayActived"] = 2200243, e[r[2200244] = "Proto_RollBlockOnlyOneControllableBlock"] = 2200244, e[r[2200245] = "Proto_RollBlockGamePlayStateNoChange"] = 2200245, e[r[2200246] = "Proto_RollBlockGamePlayCannotReady"] = 2200246, e[r[2200247] = "Proto_RollBlockGamePlayNotReady"] = 2200247, e[r[2200248] = "Proto_RollBlockSendResetTooFrequently"] = 2200248, e[r[2200249] = "Proto_EasterEggIdNotExist"] = 2200249, e[r[2200250] = "Proto_TargetSceneNotBigWorldInst"] = 2200250, e[r[2200251] = "Proto_EnterBigWorldInstCtxNotImplemented"] = 2200251, e[r[2200252] = "Proto_EasterEggOwnerTypeNotImplemented"] = 2200252, e[r[2200253] = "Proto_RollBlockCannotReset"] = 2200253, e[r[2200254] = "Proto_CurSceneNotBigWorld"] = 2200254, e[r[2200255] = "Proto_KurotatoCharacterConfigNotExist"] = 2200255, e[r[2200256] = "Proto_KurotatoLevelInfoNotExist"] = 2200256, e[r[2200257] = "Proto_KurotatoUpgradeRewardStepNotActive"] = 2200257, e[r[2200258] = "Proto_KurotatoUpgradeRewardItemNotFound"] = 2200258, e[r[2200259] = "Proto_KurotatoUpgradeRewardDataNotExist"] = 2200259, e[r[2200260] = "Proto_KurotatoActivityConfigNotExist"] = 2200260, e[r[2200261] = "Proto_KurotatoWeaponConfigNotExist"] = 2200261, e[r[2200262] = "Proto_KurotatoWeaponNotExist"] = 2200262, e[r[2200263] = "Proto_KurotatoItemConfigNotExist"] = 2200263, e[r[2200264] = "Proto_KurotatoItemNotExist"] = 2200264, e[r[2200265] = "Proto_KurotatoChestRewardStepNotActive"] = 2200265, e[r[2200266] = "Proto_KurotatoChestRewardItemNotExist"] = 2200266, e[r[2200267] = "Proto_KurotatoEffectConfigNotExist"] = 2200267, e[r[2200268] = "Proto_KurotatoEffectNotExist"] = 2200268, e[r[2200269] = "Proto_KurotatoDrawConfigNotExist"] = 2200269, e[r[2200270] = "Proto_KurotatoPropertyConfigNotExist"] = 2200270, e[r[2200271] = "Proto_KurotatoPropertyNotInSimpleCombatDefine"] = 2200271, e[r[2200272] = "Proto_KurotatoShopStepNotActive"] = 2200272, e[r[2200273] = "Proto_KurotatoShopProductNotFound"] = 2200273, e[r[2200274] = "Proto_KurotatoShopGoldNotEnough"] = 2200274, e[r[2200275] = "Proto_KurotatoVarNameNotExist"] = 2200275, e[r[2200276] = "Proto_KurotatoVarNotExist"] = 2200276, e[r[2200277] = "Proto_KurotatoRoleLevelConfigNotExist"] = 2200277, e[r[2200278] = "Proto_KurotatoCharacterEntityNotExist"] = 2200278, e[r[2200279] = "Proto_KurotatoGoldNotEnough"] = 2200279, e[r[2200280] = "Proto_KurotatoMonsterConfigNotExist"] = 2200280, e[r[2200281] = "Proto_KurotatoMultiModeNotSupported"] = 2200281, e[r[2200282] = "Proto_KurotatoLevelConfigNotExist"] = 2200282, e[r[2200283] = "Proto_KurotatoDropInfoNotExist"] = 2200283, e[r[2200284] = "Proto_KurotatoDropConfigNotExist"] = 2200284, e[r[2200285] = "Proto_KurotatoWaveConfigNotExist"] = 2200285, e[r[2200286] = "Proto_KurotatoWeaponCountReachLimit"] = 2200286, e[r[2200287] = "Proto_KurotatoWeaponRefineNotEnoughSameQuality"] = 2200287, e[r[2200288] = "Proto_KurotatoItemStackFull"] = 2200288, e[r[2200289] = "Proto_KurotatoCharacterUpgradeConfigNotExist"] = 2200289, e[r[2200290] = "Proto_KurotatoUpgradeRewardDrawIdNotExist"] = 2200290, e[r[2200291] = "Proto_KurotatoDrawResultEmpty"] = 2200291, e[r[2200292] = "Proto_KurotatoLuckPropertyNotExist"] = 2200292, e[r[2200293] = "Proto_KurotatoGoldGainPropertyNotExist"] = 2200293, e[r[2200294] = "Proto_KurotatoCharacterAlreadyExist"] = 2200294, e[r[2200295] = "Proto_KurotatoCombatStepNotActive"] = 2200295, e[r[2200296] = "Proto_KurotatoNotInSpecialWave"] = 2200296, e[r[2200297] = "Proto_KurotatoWeaponCountReachMin"] = 2200297, e[r[2200298] = "Proto_KurotatoNotSupportedProductType"] = 2200298, e[r[2200299] = "Proto_KurotatoStructureConfigNotExist"] = 2200299, e[r[2200300] = "Proto_KurotatoStructureCannotCreate"] = 2200300, e[r[23e5] = "Proto_NotQaAccountWithHIddenServer"] = 23e5, e[r[2300001] = "Proto_DisabledFuncInHIddenServer"] = 2300001, e[r[24e5] = "Proto_ErrActionExecutorFinishConditionNotSport"] = 24e5, e[r[2400001] = "Proto_ErrAlreadyInSwitchNode"] = 2400001, e[r[25e5] = "Proto_ErrCornActivityId"] = 25e5, e[r[2500001] = "Proto_ErrCornActivityNoOpen"] = 2500001, e[r[2500002] = "Proto_ErrCornNoActivityData"] = 2500002, e[r[2500003] = "Proto_NoPlayIdCorniceReward"] = 2500003, e[r[2500004] = "Proto_ActivityNoOpenCorniceReward"] = 2500004, e[r[2500005] = "Proto_ScoreLimitCorniceReward"] = 2500005, e[r[2500006] = "Proto_RewardedCorniceReward"] = 2500006, e[r[2500007] = "Proto_NoUnlockCorniceReward"] = 2500007, e[r[2500008] = "Proto_NoScoreCorniceReward"] = 2500008, e[r[2500009] = "Proto_TrackMoonPhaseNoConfig"] = 2500009, e[r[2500010] = "Proto_TrackMoonPhaseActivityNoOpen"] = 2500010, e[r[2500011] = "Proto_TrackMoonPhaseNoPolulary"] = 2500011, e[r[2500012] = "Proto_TrackMoonPhaseNoData"] = 2500012, e[r[2500013] = "Proto_TrackMoonPhaseRewarded"] = 2500013, e[r[2500014] = "Proto_TrackMoonPhaseDataNoConfig"] = 2500014, e[r[2500015] = "Proto_TrackMoonPhaseDataNoOpen"] = 2500015, e[r[2500016] = "Proto_TrackMoonPhaseDataNoData"] = 2500016, e[r[2500017] = "Proto_BCTRewardNoTConfig"] = 2500017, e[r[2500018] = "Proto_BCTRewardNoOpenActivity"] = 2500018, e[r[2500019] = "Proto_BCTRewardNoData"] = 2500019, e[r[2500020] = "Proto_BCTRewardNoUnlock"] = 2500020, e[r[2500021] = "Proto_BCTRewardNoComplete"] = 2500021, e[r[2500022] = "Proto_BCARewardNoRConfig"] = 2500022, e[r[2500023] = "Proto_BCARewardNoOpenActivity"] = 2500023, e[r[2500024] = "Proto_BCARewardNoData"] = 2500024, e[r[2500025] = "Proto_BCARewardNoActive"] = 2500025, e[r[2500026] = "Proto_BCARewarded"] = 2500026, e[r[2500027] = "Proto_BCARewardNoActiveReward"] = 2500027, e[r[2500028] = "Proto_CornTranNoPlayConfig"] = 2500028, e[r[2500029] = "Proto_CornTranNoOpenPlay"] = 2500029, e[r[2500030] = "Proto_CornTranNoOpenActivity"] = 2500030, e[r[2500031] = "Proto_CornTranNoEntityConfig"] = 2500031, e[r[2500032] = "Proto_BCARewardRepeatRewardId"] = 2500032, e[r[2500033] = "Proto_BCARewardDifferActivityId"] = 2500033, e[r[2500034] = "Proto_BCTRewardNoActivity"] = 2500034, e[r[2500035] = "Proto_BCTRewardIllegalRewardNum"] = 2500035, e[r[2500036] = "Proto_BCTRewardNoUnlockStage"] = 2500036, e[r[2500037] = "Proto_PreheatSignNodeNoConfig"] = 2500037, e[r[2500038] = "Proto_PreheatSignNodeNoData"] = 2500038, e[r[2500039] = "Proto_PreheatSignActivityOnOpen"] = 2500039, e[r[2500040] = "Proto_PreheatSignNodeNoUnlock"] = 2500040, e[r[2500041] = "Proto_PreheatSignNodeNoRewardStatus"] = 2500041, e[r[2500042] = "Proto_PreheatSignNodeNoAnswer"] = 2500042, e[r[2500043] = "Proto_ScratchCardNoRoundConfig"] = 2500043, e[r[2500044] = "Proto_ScratchCardNoActivityConfig"] = 2500044, e[r[2500045] = "Proto_ScratchCardNoDbData"] = 2500045, e[r[2500046] = "Proto_ScratchCardIllegalIndex"] = 2500046, e[r[2500047] = "Proto_ScratchCardIndexRewarded"] = 2500047, e[r[2500048] = "Proto_ScratchCardNoTime"] = 2500048, e[r[2500049] = "Proto_ScratchCardNoRandomReward"] = 2500049, e[r[2500050] = "Proto_ScratchCardRoundNoUnlock"] = 2500050, e[r[2500051] = "Proto_BossRushPlayerNoSceneData"] = 2500051, e[r[2500052] = "Proto_BossRushPlayerCanNoChooseBuff"] = 2500052, e[r[2500053] = "Proto_BossRushPlayerIllegalIndex"] = 2500053, e[r[2500054] = "Proto_BossRushHadSameBuffId"] = 2500054, e[r[2500055] = "Proto_BossRushBuffCountLimit"] = 2500055, e[r[2500056] = "Proto_BossRushBuffIllegal"] = 2500056, e[r[2500057] = "Proto_BossRushBuffNoConfig"] = 2500057, e[r[2500058] = "Proto_ScratchCardActivityNoOpen"] = 2500058, e[r[2500059] = "Proto_MowToweNoLevelConfig"] = 2500059, e[r[2500060] = "Proto_MowTowerActivityNoOpen"] = 2500060, e[r[2500061] = "Proto_MowToweNoCacheData"] = 2500061, e[r[2500062] = "Proto_MowTowerNoPassFirstInst"] = 2500062, e[r[2500063] = "Proto_MowTowerLevelsIdError"] = 2500063, e[r[2500064] = "Proto_MowTowerRoleIdError"] = 2500064, e[r[2500065] = "Proto_MowTowerBuffIdError"] = 2500065, e[r[2500066] = "Proto_MowTowerNoComponent"] = 2500066, e[r[2500067] = "Proto_MowTowerHadSameRole"] = 2500067, e[r[2500068] = "Proto_MowTowerBuffCountError"] = 2500068, e[r[2500069] = "Proto_MowTowerNoFirstInst"] = 2500069, e[r[2500070] = "Proto_MowTowerNoActivityData"] = 2500070, e[r[2500071] = "Proto_MowTowerScoreLimit"] = 2500071, e[r[2500072] = "Proto_MowTowerScoreRewarded"] = 2500072, e[r[2500073] = "Proto_MowTowerScoreRewardConfig"] = 2500073, e[r[2500074] = "Proto_MowTowerNoInScene"] = 2500074, e[r[2500075] = "Proto_MowTowerNoRewardConfig"] = 2500075, e[r[2500076] = "Proto_MaterialReplaceNoTargetConfig"] = 2500076, e[r[2500077] = "Proto_MaterialReplaceNoConsumeConfig"] = 2500077, e[r[2500078] = "Proto_MaterialReplaceNoSameGroup"] = 2500078, e[r[2500079] = "Proto_MaterialReplaceErrConsumeNum"] = 2500079, e[r[2500080] = "Proto_ErrRoleSkinTrialNotInit"] = 2500080, e[r[2500081] = "Proto_ErrRoleSkinTrialNoFinish"] = 2500081, e[r[2500082] = "Proto_ErrRoleSkinTrialReward"] = 2500082, e[r[2500083] = "Proto_ErrRoleSkinTrialRewardDone"] = 2500083, e[r[2500084] = "Proto_ErrRoleSkinTrialTimeOut"] = 2500084, e[r[2500085] = "Proto_PhantomEquipGroupNoEquipPhantom"] = 2500085, e[r[2500086] = "Proto_PhantomEquipGroupCountLimit"] = 2500086, e[r[2500087] = "Proto_PhantomEquipGroupHadInTop"] = 2500087, e[r[2500088] = "Proto_PhantomEquipGroupNameEmpty"] = 2500088, e[r[2500089] = "Proto_PhantomEquipGroupNameCountLimiy"] = 2500089, e[r[2500090] = "Proto_PhantomRecommendFuncNoOpen"] = 2500090, e[r[2500091] = "Proto_BossRushTaskNoFinish"] = 2500091, e[r[2500092] = "Proto_PhantomGroupUseSame"] = 2500092, e[r[2500093] = "Proto_PhantomGroupFunNoOpen"] = 2500093, e[r[2500094] = "Proto_NoFishingActivityConfig"] = 2500094, e[r[2500095] = "Proto_NoInFishingActivityTime"] = 2500095, e[r[2500096] = "Proto_FishingActivityCanNoReward"] = 2500096, e[r[2500097] = "Proto_NoFishingActivityMileConfig"] = 2500097, e[r[2500098] = "Proto_FishingActivitySameMileId"] = 2500098, e[r[2500099] = "Proto_FishingActivityRewarded"] = 2500099, e[r[2500100] = "Proto_PlayerTitleFuncNoOpen"] = 2500100, e[r[2500101] = "Proto_PlayerTitleHadUndress"] = 2500101, e[r[2500102] = "Proto_PlayerTitleHadDress"] = 2500102, e[r[2500103] = "Proto_PlayerTitleNoUnlock"] = 2500103, e[r[2500104] = "Proto_BabelTowerActivityNoOpen"] = 2500104, e[r[2500105] = "Proto_BabelTowerLevelNoOpen"] = 2500105, e[r[2500106] = "Proto_BabelTowerDeEffectNoFind"] = 2500106, e[r[2500107] = "Proto_BabelTowerDeEffectCanNoChoose"] = 2500107, e[r[2500108] = "Proto_BabelTowerDeEffectMutex"] = 2500108, e[r[2500109] = "Proto_BabelTowerNoDailyTask"] = 2500109, e[r[2500110] = "Proto_BabelTowerTaskNoComplete"] = 2500110, e[r[2500111] = "Proto_BabelTowerTaskRewarded"] = 2500111, e[r[2500112] = "Proto_BabelTowerRoleLimit"] = 2500112, e[r[2500113] = "Proto_BabelTowerNoBuffConfig"] = 2500113, e[r[2500114] = "Proto_BabelTowerBuffCanNoChoose"] = 2500114, e[r[2500115] = "Proto_BabelTowerBuffNumIllegal"] = 2500115, e[r[2500116] = "Proto_BabelTowerBuffChooseCountLimit"] = 2500116, e[r[2500117] = "Proto_NoBabelTowerInsComponent"] = 2500117, e[r[2500118] = "Proto_BabelTowerNoSelectBuff"] = 2500118, e[r[2500119] = "Proto_PhantomPolishFuncNoOpen"] = 2500119, e[r[2500120] = "Proto_PhantomPolishHadLevelUp"] = 2500120, e[r[2500121] = "Proto_PhantomPolishQualityLimit"] = 2500121, e[r[2500122] = "Proto_PhantomPolishSamePro"] = 2500122, e[r[2500123] = "Proto_ExploreActivityNoOpen"] = 2500123, e[r[2500124] = "Proto_ExploreActivityTaskNoFinish"] = 2500124, e[r[2500125] = "Proto_ExploreActivityTaskRewarded"] = 2500125, e[r[2500126] = "Proto_BabelTowerDeTermNoUnlock"] = 2500126, e[r[2500127] = "Proto_BabelTowerBuffNoUnlock"] = 2500127, e[r[2500128] = "Proto_BabelTowerIsNoDifficult"] = 2500128, e[r[2500129] = "Proto_PlayerTitleNoConfig"] = 2500129, e[r[2500130] = "Proto_PlayerFixIndexIllegal"] = 2500130, e[r[2500131] = "Proto_PlayerFixHadFlag"] = 2500131, e[r[2500132] = "Proto_PlayerFixFrontNoFlag"] = 2500132, e[r[2500133] = "Proto_BabelTowerNoSelectRoles"] = 2500133, e[r[2500134] = "Proto_PhBaErrSelectNum"] = 2500134, e[r[2500135] = "Proto_PhBaErrSelectTarget"] = 2500135, e[r[2500136] = "Proto_PhBaNoFighterLogic"] = 2500136, e[r[2500137] = "Proto_PhBaNoChallengeConf"] = 2500137, e[r[2500138] = "Proto_PhBaSlotIllegal"] = 2500138, e[r[2500139] = "Proto_PhBaNoEvolveNum"] = 2500139, e[r[2500140] = "Proto_PhBaNoFighter"] = 2500140, e[r[2500141] = "Proto_PhBaNoHandCard"] = 2500141, e[r[2500142] = "Proto_PhBaNoCardConf"] = 2500142, e[r[2500143] = "Proto_PhBaNoCardEvolveCountInValid"] = 2500143, e[r[2500144] = "Proto_PhBaErrCostNoMatch"] = 2500144, e[r[2500145] = "Proto_PhBaNoCardRoleConf"] = 2500145, e[r[2500146] = "Proto_PhBaNoContainSkill"] = 2500146, e[r[2500147] = "Proto_PhBaNoSkillConf"] = 2500147, e[r[2500148] = "Proto_PhBaNoCardCanNoUse"] = 2500148, e[r[2500149] = "Proto_PhBaIsWaitClient"] = 2500149, e[r[2500150] = "Proto_PhBaNoDeployRound"] = 2500150, e[r[2500151] = "Proto_PhBaNoClientParam"] = 2500151, e[r[2500152] = "Proto_PhBaNoClientParamMatch"] = 2500152, e[r[2500153] = "Proto_PhBaErrSelectCardNum"] = 2500153, e[r[2500154] = "Proto_PhBaErrSelectReplace"] = 2500154, e[r[2500155] = "Proto_PhBaErrPreStep"] = 2500155, e[r[2500156] = "Proto_PhBaCanNoSelect"] = 2500156, e[r[2500157] = "Proto_PhBaConditionLimit"] = 2500157, e[r[2500158] = "Proto_PhBaNoOwnerFighter"] = 2500158, e[r[2500159] = "Proto_PhBaNoTriggerFighter"] = 2500159, e[r[2500160] = "Proto_PhBaSelectParamNull"] = 2500160, e[r[2500161] = "Proto_PhBaNoBuffData"] = 2500161, e[r[2500162] = "Proto_PhBaNoBuffConf"] = 2500162, e[r[2500163] = "Proto_PhBaErrCardGroupIndex"] = 2500163, e[r[2500164] = "Proto_PhBaCardRoleUnlock"] = 2500164, e[r[2500165] = "Proto_PhBaNoCardGroupConf"] = 2500165, e[r[2500166] = "Proto_PhBaSloFull"] = 2500166, e[r[2500167] = "Proto_PhBaHandCardEmpty"] = 2500167, e[r[2500168] = "Proto_PbSelectCardNotFound"] = 2500168, e[r[2500169] = "Proto_PbSelectCardCount"] = 2500169, e[r[2500170] = "Proto_PbNoNpcFighter"] = 2500170, e[r[2500171] = "Proto_PbNoPlayerFighter"] = 2500171, e[r[2500172] = "Proto_PbBTEventDataIllegal"] = 2500172, e[r[2500173] = "Proto_PbNoCardFighter"] = 2500173, e[r[2500174] = "Proto_PbNoHandCardVarData"] = 2500174, e[r[2500175] = "Proto_PbNoPosVarData"] = 2500175, e[r[2500176] = "Proto_PbNoHandCard"] = 2500176, e[r[2500177] = "Proto_PbNoCardFighterVarData"] = 2500177, e[r[2500178] = "Proto_PbNoNpcConfig"] = 2500178, e[r[2500179] = "Proto_PbNoCostPoint"] = 2500179, e[r[2500180] = "Proto_PbNoActiveSkill"] = 2500180, e[r[2500181] = "Proto_PbErrSelectTargets"] = 2500181, e[r[2500182] = "Proto_PbErrHadFighter"] = 2500182, e[r[2500183] = "Proto_PbErrCardUnmovable"] = 2500183, e[r[2500184] = "Proto_PbNoCanSelectTarget"] = 2500184, e[r[2500185] = "Proto_PbCanNotOpOtherUnit"] = 2500185, e[r[2500186] = "Proto_PbCanNoBeEvolve"] = 2500186, e[r[2500187] = "Proto_PbKeyCostCanNotOp"] = 2500187, e[r[2500188] = "Proto_PbNoReChallenge"] = 2500188, e[r[2500189] = "Proto_PbFuncNoOpen"] = 2500189, e[r[2500190] = "Proto_PbNoRequestReChallenge"] = 2500190, e[r[2500191] = "Proto_PbNoSameSlotIndex"] = 2500191, e[r[2500192] = "Proto_PhBaHaCardEmpty"] = 2500192, e[r[2500193] = "Proto_PhBaPassedChallenge"] = 2500193, e[r[2500194] = "Proto_FunPlayNoConfig"] = 2500194, e[r[2500195] = "Proto_FunPlayNoFinish"] = 2500195, e[r[2500196] = "Proto_FunPlayHadRewarded"] = 2500196, e[r[2500197] = "Proto_PbCardSkillCountLimit"] = 2500197, e[r[2500248] = "Proto_BabelRoleIsSelected"] = 2500248, e[r[2500249] = "Proto_BabelNoTalentConfig"] = 2500249, e[r[2500250] = "Proto_BabelInnerCanNoOpe"] = 2500250, e[r[2500251] = "Proto_BabelTalentIsLearned"] = 2500251, e[r[2500252] = "Proto_BabelTalentNoFinish"] = 2500252, e[r[2500253] = "Proto_BabelNoActivityConfig"] = 2500253, e[r[2500254] = "Proto_BabelRankListInCd"] = 2500254, e[r[2500255] = "Proto_FunPlayDayNoOpen"] = 2500255, e[r[2500262] = "Proto_CheckShopConditionFail"] = 2500262, e[r[2500263] = "Proto_HonamiStoryBagUpdateRepeat"] = 2500263, e[r[2500264] = "Proto_HonamiStoryBagNoConfig"] = 2500264, e[r[2500265] = "Proto_HonamiStoryNormalAddItemErr"] = 2500265, e[r[2500266] = "Proto_HonamiStoryNoBagDb"] = 2500266, e[r[2500267] = "Proto_HonamiStoryUpdateItemSizeIllegal"] = 2500267, e[r[2500268] = "Proto_HonamiStoryItemUpdateRepeat"] = 2500268, e[r[2500269] = "Proto_HonamiStoryBagHadItem"] = 2500269, e[r[2500270] = "Proto_HonamiStoryBagPosIllegal"] = 2500270, e[r[2500271] = "Proto_HonamiStoryItemUpdateTypeErr"] = 2500271, e[r[2500272] = "Proto_HonamiStoryBagNoHadItem"] = 2500272, e[r[2500273] = "Proto_HonamiStoryDropItemNoEntityId"] = 2500273, e[r[2500274] = "Proto_HonamiStoryDropItemNoEntity"] = 2500274, e[r[2500275] = "Proto_HonamiStoryNoDropEntity"] = 2500275, e[r[2500276] = "Proto_HonamiStoryDropNoItemDb"] = 2500276, e[r[2500277] = "Proto_HonamiStoryItemNoBalance"] = 2500277, e[r[2500278] = "Proto_HonamiStoryNoUpdateItem"] = 2500278, e[r[2500279] = "Proto_HonamiStoryCheckMarkNoItemConfig"] = 2500279, e[r[2500280] = "Proto_HonamiStoryCheckMarkOverSize"] = 2500280, e[r[2500281] = "Proto_HonamiStoryCheckWideOverSize"] = 2500281, e[r[2500282] = "Proto_HonamiStoryCheckMarkRepeat"] = 2500282, e[r[2500283] = "Proto_HonamiStoryActivityNoSame"] = 2500283, e[r[2500284] = "Proto_HonamiStoryNoEquipRackData"] = 2500284, e[r[2500285] = "Proto_HonamiStoryNoEquipType"] = 2500285, e[r[2500286] = "Proto_HonamiStoryNoEquipConfig"] = 2500286, e[r[2500287] = "Proto_HonamiStoryNoEquipTypeNoMatch"] = 2500287, e[r[2500288] = "Proto_HonamiStoryActivityIdErr"] = 2500288, e[r[2500289] = "Proto_HonamiStoryInnerCanNoModifyRole"] = 2500289, e[r[2500290] = "Proto_HonamiStoryRoleNoValid"] = 2500290, e[r[2500291] = "Proto_HonamiStoryNoChallengeConfig"] = 2500291, e[r[2500292] = "Proto_NoHonamiStoryInstType"] = 2500292, e[r[2500293] = "Proto_HonamiStoryNoItemConfig"] = 2500293, e[r[2500294] = "Proto_HonamiStoryPickDistanceErr"] = 2500294, e[r[2500295] = "Proto_HonamiStoryNoDressWeapon"] = 2500295, e[r[2500296] = "Proto_HonamiStoryNoWeaponConfig"] = 2500296, e[r[2500297] = "Proto_HonamiStoryWeaponPluginPosErr"] = 2500297, e[r[2500298] = "Proto_HonamiStoryWeaponPluginTypeNoMatch"] = 2500298, e[r[2500299] = "Proto_HonamiStoryWareHouseOverSize"] = 2500299, e[r[2500300] = "Proto_HonamiStoryNoOpenSafeBag"] = 2500300, e[r[2500301] = "Proto_HonamiStoryNoOpenSafeBagItem"] = 2500301, e[r[2500302] = "Proto_HonamiStoryBagTypeNoMatch"] = 2500302, e[r[2500303] = "Proto_HonamiStoryWeaponPluginNoUnDress"] = 2500303, e[r[2500304] = "Proto_HonamiStoryChangeItemPosSame"] = 2500304, e[r[2500305] = "Proto_HonamiStoryEquipPosError"] = 2500305, e[r[2500306] = "Proto_HonamiStoryEquipPosRepeat"] = 2500306, e[r[2500307] = "Proto_HonamiStoryOriPosErr"] = 2500307, e[r[2500308] = "Proto_HonamiStoryInstCanNoOpe"] = 2500308, e[r[2500309] = "Proto_HonamiStoryIsRewarded"] = 2500309, e[r[2500310] = "Proto_HonamiStoryNoFinish"] = 2500310, e[r[2500311] = "Proto_HonamiStoryNoConfig"] = 2500311, e[r[2500312] = "Proto_HonamiStoryHadActivateTalent"] = 2500312, e[r[2500313] = "Proto_HonamiStoryIsUnlocked"] = 2500313, e[r[2500314] = "Proto_HonamiStoryItemCanNoSell"] = 2500314, e[r[2500315] = "Proto_HonamiStoryRewardRepeat"] = 2500315, e[r[2500316] = "Proto_HonamiStoryInstHadFinish"] = 2500316, e[r[2500317] = "Proto_HonamiStoryLifeSupportFullLevel"] = 2500317, e[r[2500318] = "Proto_HonamiStoryDangerLevelIllegal"] = 2500318, e[r[2500319] = "Proto_HonamiStoryWeaponHadDress"] = 2500319, e[r[2500320] = "Proto_HonamiStoryItemIsLock"] = 2500320, e[r[2500321] = "Proto_HonamiStoryFunNoOpen"] = 2500321, e[r[2500322] = "Proto_HonamiStoryHadSafeLeave"] = 2500322, e[r[2500323] = "Proto_HonamiStoryInTop"] = 2500323, e[r[2500324] = "Proto_HonamiStoryAreaNoUnlock"] = 2500324, e[r[2500325] = "Proto_HonamiStoryPreSlotUnlock"] = 2500325, e[r[2500326] = "Proto_TotalTopUpNoActivityConfig"] = 2500326, e[r[2500327] = "Proto_TotalTopUpNoFinish"] = 2500327, e[r[2500328] = "Proto_TotalTopUpRewarded"] = 2500328, e[r[2500329] = "Proto_TotalTopUpRoleFullChain"] = 2500329, e[r[2500330] = "Proto_WeekCardUseRepeat"] = 2500330, e[r[2500331] = "Proto_WeekCardNoConfig"] = 2500331, e[r[2500332] = "Proto_WeekCardNoActive"] = 2500332, e[r[2500333] = "Proto_WeekCardCanNoReward"] = 2500333, e[r[2500334] = "Proto_WeekCardRewarded"] = 2500334, e[r[2500335] = "Proto_WeekCardNoEffect"] = 2500335, e[r[2500336] = "Proto_FlagChallengeTaskNoFinish"] = 2500336, e[r[2500337] = "Proto_FlagChallengeNoConfig"] = 2500337, e[r[2500338] = "Proto_FlagChallengeTaskRewarded"] = 2500338, e[r[2500339] = "Proto_FlagChallengeRewardRepeat"] = 2500339, e[r[2500340] = "Proto_FlagChallengeNoUnlock"] = 2500340, e[r[2500341] = "Proto_FeiXuePreheatNoFinish"] = 2500341, e[r[2500342] = "Proto_FeiXuePreheatNoConfig"] = 2500342, e[r[2500343] = "Proto_FeiXuePreheatRewarded"] = 2500343, e[r[2500344] = "Proto_FeiXuePreheatRewardRepeat"] = 2500344, e[r[2500345] = "Proto_ErrOrnamentConfig"] = 2500345, e[r[2500346] = "Proto_ErrOrnamentLocked"] = 2500346, e[r[2500347] = "Proto_ErrOrnamentDressed"] = 2500347, e[r[2500348] = "Proto_ErrOrnamentCanNoDress"] = 2500348, e[r[2500349] = "Proto_ErrOrnamentNoDress"] = 2500349, e[r[2500350] = "Proto_BossPilingTaskNoFinish"] = 2500350, e[r[2500351] = "Proto_BossPilingNoConfig"] = 2500351, e[r[2500352] = "Proto_BossPilingTaskRewarded"] = 2500352, e[r[2500353] = "Proto_BossPilingRewardRepeat"] = 2500353, e[r[2500354] = "Proto_BossPilingNoUnlock"] = 2500354, e[r[2500355] = "Proto_FlagChallengePassed"] = 2500355, e[r[2500356] = "Proto_BossPilingFirstNoFinish"] = 2500356, e[r[2500357] = "Proto_BossPilingRoleErr"] = 2500357, e[r[2500358] = "Proto_GachaAccumulateNoConfig"] = 2500358, e[r[2500359] = "Proto_GachaAccumulateNoInTime"] = 2500359, e[r[2500360] = "Proto_GachaAccumulateRewarded"] = 2500360, e[r[2500361] = "Proto_GachaAccumulateNoFinish"] = 2500361, e[r[2500362] = "Proto_GachaAccumulateErrSelectParam"] = 2500362, e[r[2500363] = "Proto_RequestParamRepeat"] = 2500363, e[r[2500364] = "Proto_BossPilingActivityNoOpen"] = 2500364, e[r[2500365] = "Proto_BossPilingErrMultiGame"] = 2500365, e[r[2500366] = "Proto_SheriffNoConfig"] = 2500366, e[r[2500367] = "Proto_SheriffActivityNoOpen"] = 2500367, e[r[2500368] = "Proto_SheriffFuncNotOpen"] = 2500368, e[r[2500369] = "Proto_SheriffClueNotUnlock"] = 2500369, e[r[2500370] = "Proto_SheriffEndingAlreadyFinish"] = 2500370, e[r[2500371] = "Proto_ErrGiftResonantChainOptionalLimit"] = 2500371, e[r[2500372] = "Proto_DangoBrawlNoConfig"] = 2500372, e[r[2500373] = "Proto_DangoBrawlErrMultiGame"] = 2500373, e[r[2500374] = "Proto_DangoBrawlRoleErr"] = 2500374, e[r[2500375] = "Proto_DangoBrawlNoComponent"] = 2500375, e[r[2500376] = "Proto_DangoBrawlSceneStateErr"] = 2500376, e[r[2500377] = "Proto_DangoBrawlCoinNotEnough"] = 2500377, e[r[2500378] = "Proto_DangoBrawlShopSlotErr"] = 2500378, e[r[2500379] = "Proto_DangoBrawlBagOpTypeErr"] = 2500379, e[r[2500380] = "Proto_DangoBrawlBagItemNotFound"] = 2500380, e[r[2500381] = "Proto_DangoBrawlBagSlotErr"] = 2500381, e[r[2500382] = "Proto_DangoBrawlBagSlotOccupied"] = 2500382, e[r[2500383] = "Proto_DangoBrawlBagOpDuplicateUid"] = 2500383, e[r[2500384] = "Proto_DangoBrawlComposeNoRecipe"] = 2500384, e[r[2500385] = "Proto_DangoBrawlSpeItemLimit"] = 2500385, e[r[2500386] = "Proto_DangoBrawlCostOverLimit"] = 2500386, e[r[2500387] = "Proto_DangoBrawlBenchFull"] = 2500387, e[r[2500388] = "Proto_CreateCharacterNoContext"] = 2500388, e[r[2500389] = "Proto_CreateCharacterStateErr"] = 2500389, e[r[2500390] = "Proto_CreateCharacterFlagErr"] = 2500390, e[r[26e5] = "Proto_ErrAlertAreaId"] = 26e5, e[r[2600001] = "Proto_ErrAlertAreaEnable"] = 2600001, e[r[2600002] = "Proto_ErrAlertAreaDisable"] = 2600002, e[r[2600003] = "Proto_ErrAlertUiEnable"] = 2600003, e[r[2600004] = "Proto_ErrAlertUiDisable"] = 2600004, e[r[2600005] = "Proto_ErrAlertUiVisible"] = 2600005, e[r[2600006] = "Proto_ErrAlertUiInvisible"] = 2600006, e[r[2600007] = "Proto_ErrAlertValueError"] = 2600007, e[r[2600008] = "Proto_ErrAlertSetAlertValueType"] = 2600008, e[r[2600009] = "Proto_LevelPlayReportConfigNotExist"] = 2600009, e[r[2600010] = "Proto_LevelPlayReportTypeError"] = 2600010, e[r[2600011] = "Proto_LevelPlayReportVarsEmpty"] = 2600011, e[r[2600012] = "Proto_LevelPlayReportPlayVarsError"] = 2600012, e[r[2600013] = "Proto_CameraAlertHasAlert"] = 2600013, e[r[2600014] = "Proto_CameraAlertHasNotAlert"] = 2600014, e[r[2600015] = "Proto_CameraAlertTagIdNotExist"] = 2600015, e[r[2600016] = "Proto_LevelPlayConfigNotExist"] = 2600016, e[r[2600017] = "Proto_LevelPlayRepeateInstId"] = 2600017, e[r[2600018] = "Proto_LevelPlayNotBelongInst"] = 2600018, e[r[2600019] = "Proto_LevelPlayIdsNotExist"] = 2600019, e[r[2600020] = "Proto_LevelPlayInstCountError"] = 2600020, e[r[2600021] = "Proto_LevelPlayCountError"] = 2600021, e[r[2600022] = "Proto_TimerHasPause"] = 2600022, e[r[2600023] = "Proto_TimerHasNotPause"] = 2600023, e[r[2600024] = "Proto_TimerHasFinish"] = 2600024, e[r[2600025] = "Proto_CanNotContinueInst"] = 2600025, e[r[2600026] = "Proto_ChapterNotExist"] = 2600026, e[r[2600027] = "Proto_ChapterResultHasFinish"] = 2600027, e[r[2600028] = "Proto_ChapterResultNotFinish"] = 2600028, e[r[2600029] = "Proto_ChapterResultRewardCanNotTake"] = 2600029, e[r[2600030] = "Proto_ChoiceHasUnlock"] = 2600030, e[r[2600031] = "Proto_ChoiceNotUnlock"] = 2600031, e[r[2600032] = "Proto_ChapterResultNotExist"] = 2600032, e[r[2600033] = "Proto_ChapterResultRewardHasTake"] = 2600033, e[r[2600034] = "Proto_ChoiceNotExist"] = 2600034, e[r[2600035] = "Proto_InspirationNotEnough"] = 2600035, e[r[2600036] = "Proto_ActivityRewardCanNotTake"] = 2600036, e[r[2600037] = "Proto_ActivityResultNotExist"] = 2600037, e[r[2600038] = "Proto_ScheduleRewardNotExist"] = 2600038, e[r[2600039] = "Proto_ScheduleRewardHasTake"] = 2600039, e[r[2600040] = "Proto_ScheduleRewardCanNotTake"] = 2600040, e[r[2600041] = "Proto_ActivityRewardHasTake"] = 2600041, e[r[2600042] = "Proto_QuestWaitConfirmResource"] = 2600042, e[r[2600043] = "Proto_HasGuest"] = 2600043, e[r[2600044] = "Proto_QuestConfigNotExist"] = 2600044, e[r[2600045] = "Proto_QuestDataNotExist"] = 2600045, e[r[2600046] = "Proto_ErrorQuestState"] = 2600046, e[r[2600047] = "Proto_QuestCanNotSetFocus"] = 2600047, e[r[2600048] = "Proto_ErrorQuestNotFocus"] = 2600048, e[r[2600049] = "Proto_QuestIncDicNotExist"] = 2600049, e[r[2600050] = "Proto_QuestFocusWaitAccept"] = 2600050, e[r[2600051] = "Proto_ErrQuestResourceState"] = 2600051, e[r[2600052] = "Proto_NoNeedDownloadQuestResource"] = 2600052, e[r[2600053] = "Proto_HasFinishQuestResource"] = 2600053, e[r[2600054] = "Proto_ErrInteracTreeSuspend"] = 2600054, e[r[2600055] = "Proto_InQuestFocusMode"] = 2600055, e[r[2600056] = "Proto_MultiModeCannotSetQuestFocus"] = 2600056, e[r[2600057] = "Proto_MultiModeCannotCancelQuestFocus"] = 2600057, e[r[2600058] = "Proto_InstanceCannotSetQuestFocus"] = 2600058, e[r[2600059] = "Proto_InstanceCannotCancelQuestFocus"] = 2600059, e[r[2600060] = "Proto_QuestFocusModeCannotAcceptQuest"] = 2600060, e[r[2600061] = "Proto_ErrorNotFocusWaitQuest"] = 2600061, e[r[2600062] = "Proto_ErrorBanInteractEntity"] = 2600062, e[r[2600063] = "Proto_DisabledFocusMode"] = 2600063, e[r[2600064] = "Proto_ErrorNotVaildGlobalSetting"] = 2600064, e[r[2600065] = "Proto_ErrorSameGlobalSetting"] = 2600065, e[r[2600066] = "Proto_ErrorNotVaildBtObjSetting"] = 2600066, e[r[2600067] = "Proto_ErrorSameBtObjSetting"] = 2600067, e[r[2600068] = "Proto_CopyUserLoginInvalidToken"] = 2600068, e[r[2600069] = "Proto_LoginInvalidToken"] = 2600069, e[r[2600070] = "Proto_AccessInvalidToken"] = 2600070, e[r[2600071] = "Proto_ErrNotAtomicProcessChildQuest"] = 2600071, e[r[2600072] = "Proto_ErrNotAtomicProcessStoveCoreFall"] = 2600072, e[r[2600073] = "Proto_ErrSplineEntityIdNotExist"] = 2600073, e[r[2600074] = "Proto_ErrSplineEntityNotExist"] = 2600074, e[r[2600075] = "Proto_MotorFightInstNotLevelConfig"] = 2600075, e[r[2600076] = "Proto_MotorFightSubLevelNotFind"] = 2600076, e[r[2600077] = "Proto_MotorFightNextSubLevelNotExist"] = 2600077, e[r[2600078] = "Proto_MotorFightErrorSubLevel"] = 2600078, e[r[2600079] = "Proto_MotorFightHasEnterSubLevel"] = 2600079, e[r[2600080] = "Proto_MotorFightCurSubLevelNotKillFinish"] = 2600080, e[r[2600081] = "Proto_MotorFightHasNotEnterSubLevel"] = 2600081, e[r[2600082] = "Proto_MotorFightCusSubLevelHasNotKillFinish"] = 2600082, e[r[2600083] = "Proto_MotorFightCurWaveNotFound"] = 2600083, e[r[2600084] = "Proto_MotorFightErrorKillParams"] = 2600084, e[r[2600085] = "Proto_MotorFighttExceedRefreshMonster"] = 2600085, e[r[2600086] = "Proto_MotorFighttExceedRefreshBoss"] = 2600086, e[r[2600087] = "Proto_MotorFightNotKillBoss"] = 2600087, e[r[2600088] = "Proto_MotorFightBossDropCollectionHasSelect"] = 2600088, e[r[2600089] = "Proto_MotorFightSelectPosCollectionNotExist"] = 2600089, e[r[2600090] = "Proto_MotorFightCollectionConfigNotExist"] = 2600090, e[r[2600091] = "Proto_MotorFightWaveGroupNotExist"] = 2600091, e[r[2600092] = "Proto_MotorFightBossMustKilled"] = 2600092, e[r[2600093] = "Proto_MotorFightBossNotExist"] = 2600093, e[r[2600094] = "Proto_MotorFightSelectBuffGateNotExist"] = 2600094, e[r[2600095] = "Proto_MotorFightCurSubLevelCollectionNoSelectFinish"] = 2600095, e[r[2600096] = "Proto_MotorFightSubLevelConfigNotFind"] = 2600096, e[r[2600097] = "Proto_MotorFightSubLevelIndexError"] = 2600097, e[r[2600098] = "Proto_MotorFightBossHasKilled"] = 2600098, e[r[2600099] = "Proto_MotorFightBossHasNotRefreshTimes"] = 2600099, e[r[2600100] = "Proto_MotorFightBossDropCollectionError"] = 2600100, e[r[2600101] = "Proto_MotorFightHasNotKillBossInfo"] = 2600101, e[r[2600102] = "Proto_MotorFightIsLastBoss"] = 2600102, e[r[2600103] = "Proto_MotorFightBuffGateHasSelect"] = 2600103, e[r[2600104] = "Proto_MotorFightSubLevelStateError"] = 2600104, e[r[2600105] = "Proto_MotorFightSubLevelNotFound"] = 2600105, e[r[2600106] = "Proto_MotorFightHasGameOver"] = 2600106, e[r[2600107] = "Proto_MotorFightCurWaveNotExist"] = 2600107, e[r[2600108] = "Proto_MotorFightCurWaveNotKillFinish"] = 2600108, e[r[2600109] = "Proto_SpecificInstDbDataLoading"] = 2600109, e[r[2600110] = "Proto_SpecificInstDbDataLoadError"] = 2600110, e[r[2600111] = "Proto_RecallConfigNotExist"] = 2600111, e[r[2600112] = "Proto_QuestNotFinish"] = 2600112, e[r[2600113] = "Proto_HasInRecallScene"] = 2600113, e[r[2600114] = "Proto_EntityConfigNotFound"] = 2600114, e[r[2600115] = "Proto_InstConfigNotFound"] = 2600115, e[r[2600116] = "Proto_FastReturnPosTypeNotSupport"] = 2600116, e[r[2600117] = "Proto_FastReturnPosConfigError"] = 2600117, e[r[2600118] = "Proto_TrackCustomBoardIsNull"] = 2600118, e[r[2600119] = "Proto_BtNodeConfigNotExist"] = 2600119, e[r[2600120] = "Proto_BtNodeObjNotExist"] = 2600120, e[r[2600121] = "Proto_LevelPlayNotExist"] = 2600121, e[r[2600122] = "Proto_LevelPlayDbDataNotExist"] = 2600122, e[r[2600123] = "Proto_NotInRecallInst"] = 2600123, e[r[2600124] = "Proto_SpecificRecallInfoNotExist"] = 2600124, e[r[2600125] = "Proto_ElementalTypeNotMatch"] = 2600125, e[r[2600126] = "Proto_ElementalMatchTypeIsEmpty"] = 2600126, e[r[2600127] = "Proto_ErrComponentConfigNotExist"] = 2600127, e[r[2600128] = "Proto_ErrHasHandCasketCore"] = 2600128, e[r[2600129] = "Proto_ErrNotHandCasketCore"] = 2600129, e[r[2600130] = "Proto_ErrFoundationHasCore"] = 2600130, e[r[2600131] = "Proto_ErrFoundationHasNotCore"] = 2600131, e[r[2600132] = "Proto_ErrFoundationInteractCondNotMatch"] = 2600132, e[r[2600133] = "Proto_ErrElementalTypeNotMatch"] = 2600133, e[r[2600134] = "Proto_ErrElementalHolderNotEnable"] = 2600134, e[r[2600135] = "Proto_ElementalBoxNotInFoundation"] = 2600135, e[r[2600136] = "Proto_ErrElementalBoxConfigNotExist"] = 2600136, e[r[2600137] = "Proto_ErrMultigameQuestRecall"] = 2600137, e[r[2600138] = "Proto_ErrActionGetItemHasNotFreeSize"] = 2600138, e[r[2700001] = "Proto_ErrorCodeIdCreateRuleChange2"] = 2700001, e[r[2700002] = "Proto_RacingBetsActivityIdErr"] = 2700002, e[r[2700003] = "Proto_RacingBetsActivityDataErr"] = 2700003, e[r[2700004] = "Proto_RacingBetsRewardConfErr"] = 2700004, e[r[2700005] = "Proto_RacingBetsTaskIdNotExist"] = 2700005, e[r[2700006] = "Proto_RacingBetsTaskRewarded"] = 2700006, e[r[2700007] = "Proto_RacingBetsTaskUndone"] = 2700007, e[r[2700008] = "Proto_RacingBetsTaskRewardFail"] = 2700008, e[r[2700009] = "Proto_RacingBetsSeasonConfErr"] = 2700009, e[r[2700010] = "Proto_RacingBetsLegMatchIdNotExist"] = 2700010, e[r[2700011] = "Proto_RacingBetsOddsTimesErr"] = 2700011, e[r[2700012] = "Proto_RacingBetsOddsVersionErr"] = 2700012, e[r[2700013] = "Proto_RacingBetsOddsVersionCodeErr"] = 2700013, e[r[2700014] = "Proto_RacingBetsOddsConfErr"] = 2700014, e[r[2700015] = "Proto_RacingBetsOddsDangoErr"] = 2700015, e[r[2700016] = "Proto_RacingBetsOddsDangoConfErr"] = 2700016, e[r[2700017] = "Proto_RacingBetsOddsTimeErr"] = 2700017, e[r[2700018] = "Proto_RacingBetsOddsRetry"] = 2700018, e[r[2700019] = "Proto_RacingBetsCostFundsErr"] = 2700019, e[r[2700020] = "Proto_RacingBetsGearTimesLimit"] = 2700020, e[r[2700021] = "Proto_RacingBetsGearInfoErr"] = 2700021, e[r[2700022] = "Proto_RacingBetsGearRefundParamErr"] = 2700022, e[r[2700023] = "Proto_RacingBetsGearRefundFail"] = 2700023, e[r[2700024] = "Proto_RacingBetsGearNotRefund"] = 2700024, e[r[2700025] = "Proto_RacingBetsActivityConfErr"] = 2700025, e[r[2700026] = "Proto_RacingBetsOddsFundsLack"] = 2700026, e[r[2700027] = "Proto_RacingBetsOddsLack"] = 2700027, e[r[2700028] = "Proto_RacingBetsGroupNotExist"] = 2700028, e[r[2700029] = "Proto_RacingBetsGroupConfNotExist"] = 2700029, e[r[2700030] = "Proto_RacingBetsGroupConfError"] = 2700030, e[r[2700031] = "Proto_RacingBetsNotInInst"] = 2700031, e[r[2700032] = "Proto_RacingBetsFundsNotEnough"] = 2700032, e[r[2700033] = "Proto_RacingBetsFundsCalcErr"] = 2700033, e[r[2700034] = "Proto_RacingBetsLegMatchNotOpen"] = 2700034, e[r[2700035] = "Proto_RacingBetsDangoActionTypeErr"] = 2700035, e[r[2700036] = "Proto_RacingBetsDangoMatchParamErr"] = 2700036, e[r[2700037] = "Proto_RacingBetsInstSubTypeErr"] = 2700037, e[r[2700038] = "Proto_RacingBetsEntityErr"] = 2700038, e[r[2700039] = "Proto_RacingBetsLegMatchIdErr"] = 2700039, e[r[2700040] = "Proto_RacingBetsBulletScreenTableNotExist"] = 2700040, e[r[2700041] = "Proto_RacingBetsBulletScreenIdErr"] = 2700041, e[r[2700042] = "Proto_RacingBetsBulletActionIndexNotExist"] = 2700042, e[r[2700043] = "Proto_RacingBetsBulletScreenLegMatchNotExist"] = 2700043, e[r[2700044] = "Proto_RacingBetsBulletNotFundOpenRankCurTime"] = 2700044, e[r[2700045] = "Proto_RacingBetsBulletGetRankErr"] = 2700045, e[r[2700046] = "Proto_RacingBetsBulletCD"] = 2700046, e[r[2700047] = "Proto_ActivityLinkageActivityIdConfErr"] = 2700047, e[r[2700048] = "Proto_ActivityLinkageConfErr"] = 2700048, e[r[2700049] = "Proto_ActivityLinkageRewardErr"] = 2700049, e[r[2700050] = "Proto_ActivityLinkageDataErr"] = 2700050, e[r[2700051] = "Proto_ActivityLinkageConfIndexErr"] = 2700051, e[r[2700052] = "Proto_ActivityLinkageRewardStatusErr"] = 2700052, e[r[2700053] = "Proto_ActivityLinkagePageTimeErr"] = 2700053, e[r[2700054] = "Proto_RacingBetsdynamicOddsConfErr"] = 2700054, e[r[2700055] = "Proto_RacingBetsdynamicOddsProportionErr"] = 2700055, e[r[2700056] = "Proto_RacingBetsDangoDataNotExist"] = 2700056, e[r[2700057] = "Proto_RacingBetsMatchDataErr"] = 2700057, e[r[2700058] = "Proto_RacingBetsMatchRoundTimeErr"] = 2700058, e[r[2700059] = "Proto_RacingBetsNotGear"] = 2700059, e[r[2700060] = "Proto_RacingBetsLegSettle"] = 2700060, e[r[2700061] = "Proto_RacingBetsRankNotOpen"] = 2700061, e[r[2700062] = "Proto_RacingBetsActionIndexErr"] = 2700062, e[r[2700063] = "Proto_RacingBetsMatchRoundNotFund"] = 2700063, e[r[2700064] = "Proto_RacingBetsDangoConfNotExist"] = 2700064, e[r[2700065] = "Proto_RacingBetsDangoTemplateConfNotExist"] = 2700065, e[r[2700066] = "Proto_RacingBetsDangoEntityCreateFail"] = 2700066, e[r[2700067] = "Proto_RacingBetsLegMatchConfNotExist"] = 2700067, e[r[2700068] = "Proto_PhantomBattleCardUnlocked"] = 2700068, e[r[2700069] = "Proto_PhantomBattleActDataNotExist"] = 2700069, e[r[2700070] = "Proto_RacingBetsLegNextOddsErr"] = 2700070, e[r[2700071] = "Proto_RacingBetsRankNotExist"] = 2700071, e[r[2700072] = "Proto_RacingBetsPlayerNotExistInRank"] = 2700072, e[r[2700073] = "Proto_PhantomBattleCardTableNotExist"] = 2700073, e[r[2700074] = "Proto_PhantomBattleCardNumLimit"] = 2700074, e[r[2700075] = "Proto_PhantomBattleActTableNotExist"] = 2700075, e[r[2700076] = "Proto_PhantomBattleCardGroupLimit"] = 2700076, e[r[2700077] = "Proto_PhantomBattleGroupLimit"] = 2700077, e[r[2700078] = "Proto_PhantomBattleMainCostLimit"] = 2700078, e[r[2700079] = "Proto_PhantomBattleCardLocked"] = 2700079, e[r[2700080] = "Proto_PhantomBattleGroupNameLimit"] = 2700080, e[r[2700081] = "Proto_PhantomBattleGroupNotExist"] = 2700081, e[r[2700082] = "Proto_PhantomBattleRomoveReason"] = 2700082, e[r[2700083] = "Proto_RacingBetsBulletIdErr"] = 2700083, e[r[2700084] = "Proto_RacingBetsPlayerDataNotExist"] = 2700084, e[r[2700085] = "Proto_RacingBetsTaskDataNotExist"] = 2700085, e[r[2700086] = "Proto_PhantomBattleGroupElementLimit"] = 2700086, e[r[2700087] = "Proto_PhantomBattleOutLookUped"] = 2700087, e[r[2700088] = "Proto_PhantomBattleTaskConfNotExist"] = 2700088, e[r[2700089] = "Proto_PhantomBattleConditionDataErr"] = 2700089, e[r[2700090] = "Proto_PhantomBattleConditionConfNotExist"] = 2700090, e[r[2700091] = "Proto_PhantomBattleConditionGroupConfNotExist"] = 2700091, e[r[2700092] = "Proto_PhantomBattleTaskStutas"] = 2700092, e[r[2700093] = "Proto_PhantomBattleTaskReward"] = 2700093, e[r[2700094] = "Proto_PhantomBattleTaskNotFinish"] = 2700094, e[r[2700095] = "Proto_PhantomBattleTaskProgressErr"] = 2700095, e[r[2700096] = "Proto_PhantomBattleBadgeUnlocked"] = 2700096, e[r[2700097] = "Proto_PhantomBattleLevelConfNotExist"] = 2700097, e[r[2700098] = "Proto_PhantomBattBadgeRewardConfNotExist"] = 2700098, e[r[2700099] = "Proto_PhantomBattCardRewardConfNotExist"] = 2700099, e[r[2700100] = "Proto_PhantomBattBadgeUnlockNotEnough"] = 2700100, e[r[2700101] = "Proto_PhantomBattBadgeConfErr"] = 2700101, e[r[2700102] = "Proto_PhantomBattBadgeRewardErr"] = 2700102, e[r[2700103] = "Proto_PhantomBattleLevelRewardConfNotExist"] = 2700103, e[r[2700104] = "Proto_PhantomBattCardUnlockNotEnough"] = 2700104, e[r[2700105] = "Proto_PhantomBattCardRewardConfErr"] = 2700105, e[r[2700106] = "Proto_PhantomBattLvNotEnough"] = 2700106, e[r[2700107] = "Proto_PhantomBattLvRewardConfErr"] = 2700107, e[r[2700108] = "Proto_PhantomBattCardRewardErr"] = 2700108, e[r[2700109] = "Proto_PhantomBattLvRewardErr"] = 2700109, e[r[2700110] = "Proto_PhantomBattLvRewardConfNotExist"] = 2700110, e[r[2700111] = "Proto_PhantomBattRoleLock"] = 2700111, e[r[2700112] = "Proto_PhantomBattRoleReward"] = 2700112, e[r[2700113] = "Proto_PhantomBattRoleRewardErr"] = 2700113, e[r[2700114] = "Proto_PhantomBattPassRewardErr"] = 2700114, e[r[2700115] = "Proto_PhantomBattFirstPassRewardErr"] = 2700115, e[r[2700116] = "Proto_PhantomBattleChallengeConfNotFind"] = 2700116, e[r[2700117] = "Proto_PhantomBattleChallengeOpenLimit"] = 2700117, e[r[2700118] = "Proto_PhantomBattleParamLimit"] = 2700118, e[r[2700119] = "Proto_PhantomBattleParamRepeat"] = 2700119, e[r[2700120] = "Proto_PhantomBattleFuncOpenChallengeRepeat"] = 2700120, e[r[2700121] = "Proto_PhantomBattleFuncOpenCardGroup"] = 2700121, e[r[2700122] = "Proto_PhantomBattleFuncOpenCard"] = 2700122, e[r[2700123] = "Proto_PhantomBattleFuncOpenCardOutlookUp"] = 2700123, e[r[2700124] = "Proto_PhantomBattleCardNotAllowBuy"] = 2700124, e[r[2700125] = "Proto_FloroRanchHasUnSettleIns"] = 2700125, e[r[2700126] = "Proto_FloroRanchSubInsConfNotExist"] = 2700126, e[r[2700127] = "Proto_FloroRanchRacesLimit"] = 2700127, e[r[2700128] = "Proto_FloroRanchBaseTerrainLimit"] = 2700128, e[r[2700129] = "Proto_FloroRanchBaseCardLimit"] = 2700129, e[r[2700130] = "Proto_FloroRanchRaceRepeat"] = 2700130, e[r[2700131] = "Proto_FloroRanchGamePlayNotExist"] = 2700131, e[r[2700132] = "Proto_FloroRanchGamePlayGachaNotExist"] = 2700132, e[r[2700133] = "Proto_FloroRanchCardNotExistInGacha"] = 2700133, e[r[2700134] = "Proto_FloroRanchPhantomCreateFail"] = 2700134, e[r[2700135] = "Proto_FloroRanchTributeCoinLimit"] = 2700135, e[r[2700136] = "Proto_FloroRanchRaceNotEnough"] = 2700136, e[r[2700137] = "Proto_FloroRanchStageNotSettle"] = 2700137, e[r[2700138] = "Proto_FloroRanchActivitysNotFind"] = 2700138, e[r[2700139] = "Proto_FloroRanchGamePlayShopNotExist"] = 2700139, e[r[2700140] = "Proto_FloroRanchGamePlayShopItemNotExist"] = 2700140, e[r[2700141] = "Proto_FloroRanchDiamondNotEnough"] = 2700141, e[r[2700142] = "Proto_FloroRanchCardTableNotExist"] = 2700142, e[r[2700143] = "Proto_FloroRanchToyTableNotExist"] = 2700143, e[r[2700144] = "Proto_FloroRanchTerrainTableNotExist"] = 2700144, e[r[2700145] = "Proto_FloroRanchToyNumLimit"] = 2700145, e[r[2700146] = "Proto_FloroRanchNotEnoughToyIndex"] = 2700146, e[r[2700147] = "Proto_FloroRanchToyCreateFail"] = 2700147, e[r[2700148] = "Proto_FloroRanchCardGroupTableNotExist"] = 2700148, e[r[2700149] = "Proto_FloroRanchCardGroupNotExist"] = 2700149, e[r[2700150] = "Proto_FloroRanchBuffTableNotExist"] = 2700150, e[r[2700151] = "Proto_FloroRanchRemoveUnitNotExist"] = 2700151, e[r[2700152] = "Proto_PhantomBattleCardMaxLimit"] = 2700152, e[r[2700153] = "Proto_FloroRanchRefreshTableNotExist"] = 2700153, e[r[2700154] = "Proto_FloroRanchPlayTaskNotExist"] = 2700154, e[r[2700155] = "Proto_FloroRanchSkillTableNotExist"] = 2700155, e[r[2700156] = "Proto_FloroRanchSkillUseTimesLimit"] = 2700156, e[r[2700157] = "Proto_FloroRanchSkillLogicNotExist"] = 2700157, e[r[2700158] = "Proto_FloroRanchSkillLogicErr"] = 2700158, e[r[2700159] = "Proto_FloroRanchSkillLogicFail"] = 2700159, e[r[2700160] = "Proto_PhantomBattleNameLimitConfErr"] = 2700160, e[r[2700161] = "Proto_FloroRanchNotEnableUnlimitedMode"] = 2700161, e[r[2700162] = "Proto_PhantomBattleLimitTime"] = 2700162, e[r[2700163] = "Proto_FloroRanchToyWeightConfErr"] = 2700163, e[r[2700164] = "Proto_FloroRanchAnimalNumLimit"] = 2700164, e[r[2700165] = "Proto_FloroRanchRaceTableNotFind"] = 2700165, e[r[2700166] = "Proto_FloroRanchRaceLock"] = 2700166, e[r[2700167] = "Proto_FloroRanchSkillLock"] = 2700167, e[r[2700168] = "Proto_FloroRanchSubInsLock"] = 2700168, e[r[2700169] = "Proto_RoleSelfBgmUnableOperate"] = 2700169, e[r[2700170] = "Proto_RoleSelfBgmFlyTableNotExist"] = 2700170, e[r[2700171] = "Proto_RoleSelfBgmUnableOp"] = 2700171, e[r[2700172] = "Proto_FloroRanchInsLock"] = 2700172, e[r[2700173] = "Proto_FloroRanchInsConfNotFind"] = 2700173, e[r[2700174] = "Proto_FloroRanchInsIdNotFind"] = 2700174, e[r[2700175] = "Proto_FloroRanchInsRaceNotInReq"] = 2700175, e[r[2700176] = "Proto_FloroRanchUnEnableTribute"] = 2700176, e[r[2700177] = "Proto_FloroRanchIsMulti"] = 2700177, e[r[2700178] = "Proto_ButtonLockParamLimit"] = 2700178, e[r[2700179] = "Proto_ButtonLockParamRepeat"] = 2700179, e[r[2700180] = "Proto_PhantomBattlePlayerCardGroupBuildErr"] = 2700180, e[r[2700181] = "Proto_PhantomBattleNpcCardGroupBuildErr"] = 2700181, e[r[2700182] = "Proto_PhantomBattleNpcRecordLoadFail"] = 2700182, e[r[2700183] = "Proto_PhantomBattleCardTypeErr"] = 2700183, e[r[2700184] = "Proto_PhantomBattleActTypeErr"] = 2700184, e[r[2700185] = "Proto_PhantomNoDurableSkill"] = 2700185, e[r[2700186] = "Proto_PhantomBattleAreaCardNumLimit"] = 2700186, e[r[2700187] = "Proto_PhantomBattleItemCardNumLimit"] = 2700187, e[r[2700188] = "Proto_PhantomBattleCallTaskNumErr"] = 2700188, e[r[2700189] = "Proto_PhantomBattleNotCanSoltIndex"] = 2700189, e[r[2700190] = "Proto_PhantomBattleSoltMaxLimit"] = 2700190, e[r[2700191] = "Proto_PhantomBattleTaskIdErr"] = 2700191, e[r[2700192] = "Proto_PhantomBattleActIdErr"] = 2700192, e[r[2700193] = "Proto_PhantomBattleConditionParamErr"] = 2700193, e[r[2700194] = "Proto_PhantomBattleAreaCardConfigErr"] = 2700194, e[r[2700195] = "Proto_PhantomBattleAreaLock"] = 2700195, e[r[2700196] = "Proto_PhantomBattleGuideActTableNotExist"] = 2700196, e[r[2700197] = "Proto_NewPlayerSupportTaskConfNotExist"] = 2700197, e[r[2700198] = "Proto_NewPlayerSupportTaskRewardIndex"] = 2700198, e[r[2700199] = "Proto_NewPlayerSupportTaskParamLimit"] = 2700199, e[r[2700200] = "Proto_NewPlayerSupportTaskParamRepeat"] = 2700200, e[r[2700201] = "Proto_NewPlayerSupportTaskReward"] = 2700201, e[r[2700202] = "Proto_NewPlayerSupportTaskNotFinish"] = 2700202, e[r[2700203] = "Proto_NewPlayerSupportDataNotEixst"] = 2700203, e[r[2700204] = "Proto_NewPlayerSupportNotFindTrialRole"] = 2700204, e[r[2700205] = "Proto_NewPlayerSupportRoleLock"] = 2700205, e[r[2700206] = "Proto_NewPlayerSupportWorldLvErr"] = 2700206, e[r[2700207] = "Proto_NewPlayerSupportRolePageErr"] = 2700207, e[r[2700208] = "Proto_NewTrialRoleActivityRoleCheckErr"] = 2700208, e[r[2700209] = "Proto_NewTrialRoleActivityInsNotFind"] = 2700209, e[r[2700210] = "Proto_NewTrialRoleActivityInsUnableUse"] = 2700210, e[r[2700211] = "Proto_NewTrialRoleActivityLogicNotFind"] = 2700211, e[r[2700212] = "Proto_NewTrialRoleActivityDelegateNotFind"] = 2700212, e[r[2700213] = "Proto_RegressNotFindTrialRole"] = 2700213, e[r[2700214] = "Proto_RegressNotFindActivityTrialRole"] = 2700214, e[r[2700215] = "Proto_RegressDisposableReward"] = 2700215, e[r[2700216] = "Proto_RegressDisposableRewardConfigNotFind"] = 2700216, e[r[2700217] = "Proto_RegressPayBonusLimit"] = 2700217, e[r[2700218] = "Proto_GachaRoleDevelopInsNotOpen"] = 2700218, e[r[2700219] = "Proto_PhantomBattleNoComponent"] = 2700219, e[r[2700220] = "Proto_PhantomBattleUnableSkip"] = 2700220, e[r[2700221] = "Proto_RegressMaxBonusItemNum"] = 2700221, e[r[2700222] = "Proto_RegressBonusRewardNoConfig"] = 2700222, e[r[2700223] = "Proto_RegressBonusBuyLvLimit"] = 2700223, e[r[2700224] = "Proto_PhantomBattleCallCardLimt"] = 2700224, e[r[2700225] = "Proto_PhantomBattleCallItemLimt"] = 2700225, e[r[2700226] = "Proto_GachaRoleDevelopInsLimit"] = 2700226, e[r[2700227] = "Proto_GachaRolesilentAreaIdNotFind"] = 2700227, e[r[2700228] = "Proto_GachaRolesilentAreaUnlock"] = 2700228, e[r[2700229] = "Proto_NewTrialRoleActivityNotFindTrialRoleConf"] = 2700229, e[r[2700230] = "Proto_PhantomBattleSkipErr"] = 2700230, e[r[2700231] = "Proto_NewTrialRoleGachaRoleDevelopNotFind"] = 2700231, e[r[2700232] = "Proto_RegressTrialRoleLock"] = 2700232, e[r[2700233] = "Proto_NewPlayerSupportTrialRoleLock"] = 2700233, e[r[2700234] = "Proto_PhantomBattleCopyCardLimit"] = 2700234, e[r[2700235] = "Proto_RegressTrialNoCanRewardTask"] = 2700235, e[r[2700236] = "Proto_NewPlayerSupportNoCanRewardTask"] = 2700236, e[r[2700237] = "Proto_FarmGoldPointReqLimit"] = 2700237, e[r[2700238] = "Proto_FarmGoldPointReqErr"] = 2700238, e[r[2700239] = "Proto_FarmGoldPointReqRe"] = 2700239, e[r[2700240] = "Proto_FarmGoldLevelReqLimit"] = 2700240, e[r[2700241] = "Proto_FarmGoldLevelReqErr"] = 2700241, e[r[2700242] = "Proto_FarmGoldLevelReqRe"] = 2700242, e[r[2700243] = "Proto_FarmGoldPointRewardDropErr"] = 2700243, e[r[2700244] = "Proto_FarmGoldLevelRewardDropErr"] = 2700244, e[r[2700245] = "Proto_NewTrialRoleInCurTeam"] = 2700245, e[r[2700246] = "Proto_RegressEndTimeErr"] = 2700246, e[r[2700247] = "Proto_NewTrialRoleMatchingUnableTrial"] = 2700247, e[r[2700248] = "Proto_PhBaFindCd"] = 2700248, e[r[2700249] = "Proto_PhBaTargetPlanNotExist"] = 2700249, e[r[2700250] = "Proto_PhBaPlanUploadErr"] = 2700250, e[r[2700251] = "Proto_PhBaPlanErr"] = 2700251, e[r[2700252] = "Proto_PhBaSaveCd"] = 2700252, e[r[2700253] = "Proto_PhBaAttrNotInCost"] = 2700253, e[r[2700254] = "Proto_PhBaCostMainPropNotExist"] = 2700254, e[r[2700255] = "Proto_PhBaFetterGroupLimit"] = 2700255, e[r[2700256] = "Proto_PhBaAttrTypeLimit"] = 2700256, e[r[2700257] = "Proto_PhBaCostTypeNumLimit"] = 2700257, e[r[2700258] = "Proto_PhBaCodeLimit"] = 2700258, e[r[2700259] = "Proto_PhBaCodeIllegal"] = 2700259, e[r[2700260] = "Proto_PhBaCurUsePlanNotExist"] = 2700260, e[r[2700261] = "Proto_PhBaTargetSuitNotExist"] = 2700261, e[r[2700262] = "Proto_PhBaPlanFuncNotOpen"] = 2700262, e[r[2700263] = "Proto_InsUnableMultiEnter"] = 2700263, e[r[2700264] = "Proto_PhBaPlanSuitCountErr"] = 2700264, e[r[2700265] = "Proto_PhBaPlanTargetSuitNotExist"] = 2700265, e[r[2700266] = "Proto_NewTrialRoleNumLimit"] = 2700266, e[r[2700267] = "Proto_PhBaPlanCostTypeRepeat"] = 2700267, e[r[2700268] = "Proto_PhBaPlanSuitIdRepeat"] = 2700268, e[r[2700269] = "Proto_RacingBetsNotFindOrderListDango"] = 2700269, e[r[2700270] = "Proto_PhBaPlanBatchOperEnumErr"] = 2700270, e[r[2700271] = "Proto_PhBaPlanRemotePlanNotExist"] = 2700271, e[r[2700272] = "Proto_H5ViewActivityNotFindDb"] = 2700272, e[r[2700273] = "Proto_ForoRanchWeekInsNotFind"] = 2700273, e[r[2700274] = "Proto_PhBaPlanCodeCreateErr"] = 2700274, e[r[2700275] = "Proto_RacingBetsOddsDangoIllegal"] = 2700275, e[r[2700276] = "Proto_ForoRanchNotCurEvent"] = 2700276, e[r[2700277] = "Proto_ForoRanchEventIncIdErr"] = 2700277, e[r[2700278] = "Proto_ForoRanchEventChoiceErr"] = 2700278, e[r[2700279] = "Proto_ForoRanchEventSubChoicesConfNotExist"] = 2700279, e[r[2700280] = "Proto_ForoRanchEventChoicesConfNotExist"] = 2700280, e[r[2700281] = "Proto_ForoRanchSubInsIdNoActivityId"] = 2700281, e[r[2700282] = "Proto_ForoRanchGetSubWeekInsErr"] = 2700282, e[r[2700283] = "Proto_ForoRanchSubInsNotOpen"] = 2700283, e[r[2700284] = "Proto_ForoRanchVoidToyNotEnough"] = 2700284, e[r[2700285] = "Proto_ForoRanchToyNotEnough"] = 2700285, e[r[2700286] = "Proto_RoverRogueInsNotExist"] = 2700286, e[r[2700287] = "Proto_RoverRogueCompCreateFail"] = 2700287, e[r[2700288] = "Proto_RoverRogueNotFindRoomConf"] = 2700288, e[r[2700289] = "Proto_RoverRogueNotFindBornEntityId"] = 2700289, e[r[2700290] = "Proto_RoverRogueLootLock"] = 2700290, e[r[2700291] = "Proto_RoverRogueComponentNotFind"] = 2700291, e[r[2700292] = "Proto_RoverRogueGetNextRoomFail"] = 2700292, e[r[2700293] = "Proto_RoverRogueExitNumLess"] = 2700293, e[r[2700294] = "Proto_RoverRogueExitEntityConfNotFind"] = 2700294, e[r[2700295] = "Proto_RoverRogueCreateExitEntityFail"] = 2700295, e[r[2700296] = "Proto_RoverRogueNotFindRoomTypeConf"] = 2700296, e[r[2700297] = "Proto_RoverRoguePortalEntityNotFind"] = 2700297, e[r[2700298] = "Proto_RoverRogueNotFindEntityLogic"] = 2700298, e[r[2700299] = "Proto_RoverRogueInsCtxNotExist"] = 2700299, e[r[2700300] = "Proto_RoverRogueRoleConfNotExist"] = 2700300, e[r[2700301] = "Proto_RoverRogueGainDataTypeErr"] = 2700301, e[r[2700302] = "Proto_RoverRogueGainActiveErr"] = 2700302, e[r[2700303] = "Proto_RoverRogueRewardDbNotExist"] = 2700303, e[r[2700304] = "Proto_RoverRogueGainSelectNotExist"] = 2700304, e[r[2700305] = "Proto_RoverRogueGainTagChangeErr"] = 2700305, e[r[2700306] = "Proto_RoverRogueGainLogicNotFind"] = 2700306, e[r[2700307] = "Proto_RoverRogueGainLogicErr"] = 2700307, e[r[2700308] = "Proto_ForoRanchWeeklyCanNotMilestone"] = 2700308, e[r[2700309] = "Proto_RoverRogueRewardDbToken"] = 2700309, e[r[2700310] = "Proto_RoverRogueRoleTypeConfNotExist"] = 2700310, e[r[2700311] = "Proto_RoverRogueRoomRewardNotInit"] = 2700311, e[r[2700312] = "Proto_RoverRogueRoomTaskNotExist"] = 2700312, e[r[2700313] = "Proto_RoverRogueRoomBlessGroupTaskNotExist"] = 2700313, e[r[2700314] = "Proto_RoverRogueRoomTaskTypeErr"] = 2700314, e[r[2700315] = "Proto_RoverRogueRoomTaskParamErr"] = 2700315, e[r[2700316] = "Proto_RoverRogueRoomTaskIsToken"] = 2700316, e[r[2700317] = "Proto_RoverRogueNotCompletedInsErr"] = 2700317, e[r[2700318] = "Proto_RoverRogueNotFindRoomRewardConf"] = 2700318, e[r[2700319] = "Proto_RoverRogueRoomNotFinish"] = 2700319, e[r[2700320] = "Proto_RoverRogueRoomRewardNotActivate"] = 2700320, e[r[2700321] = "Proto_RoverRogueRoomRewardCache"] = 2700321, e[r[2700322] = "Proto_RoverRogueRoleListErr"] = 2700322, e[r[2700323] = "Proto_RoverRogueRoleTypeErr"] = 2700323, e[r[2700324] = "Proto_RoverRogueNotFindActConf"] = 2700324, e[r[2700325] = "Proto_RoverRogueLootNumLimit"] = 2700325, e[r[2700326] = "Proto_RoverRogueNotFindBlessRoleConf"] = 2700326, e[r[2700327] = "Proto_RoverRogueNotFindBollToPortal"] = 2700327, e[r[2700328] = "Proto_RoverRogueNotFindBollNotExist"] = 2700328, e[r[2700329] = "Proto_RoverRogueNotFindRoomRoadConf"] = 2700329, e[r[2700330] = "Proto_RoverRogueNotFindChaosConf"] = 2700330, e[r[2700331] = "Proto_RoverRogueChaosExitNotEnough"] = 2700331, e[r[2700332] = "Proto_RoverRoguePosNotFind"] = 2700332, e[r[2700333] = "Proto_RoverRogueChangeSameLoot"] = 2700333, e[r[28e5] = "Proto_GateUdpPortNotExist"] = 28e5, e[r[2800001] = "Proto_GateKcpGetConvFail"] = 2800001, e[r[29e5] = "Proto_ErrScreenActionExecutorNotFind"] = 29e5, e[r[2900001] = "Proto_ErrScreenActionInfoNotFind"] = 2900001, e[r[2900002] = "Proto_ErrScreenActionTypeNotMatch"] = 2900002, e[r[2900003] = "Proto_ErrScreenActionNotFadeInScreen"] = 2900003, e[r[2900004] = "Proto_ErrScreenActionNotFadeOutScreen"] = 2900004, e[r[2900005] = "Proto_ErrSceneItemSequenceFrameRegister"] = 2900005, e[r[2900006] = "Proto_ErrSceneItemSequenceFrameComponentConfig"] = 2900006, e[r[2900007] = "Proto_ErrSceneItemSequenceFrameComponent"] = 2900007, e[r[2900008] = "Proto_ErrSceneItemSequenceFrame"] = 2900008, e[r[2900009] = "Proto_ErrSceneItemSequenceFrameMatchEventCbType"] = 2900009, e[r[2900010] = "Proto_ErrSceneItemSequenceFrameNeedServerAction"] = 2900010, e[r[2900011] = "Proto_ErrSceneItemSequenceFrameUnAnsEvent"] = 2900011, e[r[2900027] = "Proto_ErrSceneBlockSplitNotBlock"] = 2900027, e[r[2900012] = "Proto_ErrSunSpiritCollectOverNum"] = 2900012, e[r[2900013] = "Proto_ErrSunSpiritInteractAction"] = 2900013, e[r[2900014] = "Proto_ErrSunSpiritGetComponentConfig"] = 2900014, e[r[2900015] = "Proto_ErrSunSpiritEntityRemove"] = 2900015, e[r[2900016] = "Proto_ErrSunSpiritRepeateAdd"] = 2900016, e[r[2900017] = "Proto_ErrSunSpiritNumUnEnough"] = 2900017, e[r[2900018] = "Proto_ErrSunSpiritEnableEntityHistoryUse"] = 2900018, e[r[2900019] = "Proto_ErrSunSpiritGetPlayerTempOccupySunSpiritInfo"] = 2900019, e[r[2900020] = "Proto_ErrSunSpiritActionExecutorNotFind"] = 2900020, e[r[2900021] = "Proto_ErrSunSpiritActionInfoNotFind"] = 2900021, e[r[2900022] = "Proto_ErrSunSpiritActionIndexNotMatch"] = 2900022, e[r[2900023] = "Proto_ErrSunSpiritActionTypeNotMatch"] = 2900023, e[r[2900024] = "Proto_ErrSunSpiritActionParamOperationType"] = 2900024, e[r[2900025] = "Proto_ErrSunSpiritAreaConfig"] = 2900025, e[r[2900026] = "Proto_ErrSunSpiritNotHostPlayer"] = 2900026, e[r[2900028] = "Proto_ErrResourcePackageSdkCheck"] = 2900028, e[r[2900029] = "Proto_ErrResourcePackageFuncClose"] = 2900029, e[r[2900030] = "Proto_ErrResourcePackageRedisWrite"] = 2900030, e[r[2900031] = "Proto_ErrResourcePackageInvalidToken"] = 2900031, e[r[2900032] = "Proto_ErrResourcePackageRateLimiterCircuit"] = 2900032, e[r[2900033] = "Proto_ErrResourcePackageRateLimiterRejected"] = 2900033, e[r[2900034] = "Proto_ErrResourcePackageException"] = 2900034, e[r[2900035] = "Proto_ErrResourcePackageTimeoutRejected"] = 2900035, e[r[2900036] = "Proto_ErrAvoidBlockGetInstComponent"] = 2900036, e[r[3e6] = "Proto_ErrLoadCalabashDefault"] = 3e6, e[r[3000001] = "Proto_CalabashSkinUnLockErr"] = 3000001, e[r[3000002] = "Proto_RepeqtedRequest"] = 3000002, e[r[3000003] = "Proto_ErrSynthesisBatchItemNotSupport"] = 3000003, e[r[3000004] = "Proto_ErrSynthesisBatchItemDeadLoop"] = 3000004, e[r[3000005] = "Proto_ErrSynthesisBatchItemCntNotMatch"] = 3000005, e[r[3000006] = "Proto_ErrSynthesisBatchItemReapeat"] = 3000006, e[r[3000007] = "Proto_ErrBatchSynthesisCoinOverflow"] = 3000007, e[r[3000008] = "Proto_ErrPhantomSkinNotExist"] = 3000008, e[r[3000009] = "Proto_ErrPhantomSkinNotUnlock"] = 3000009, e[r[3000010] = "Proto_ErrPhantomInteractionNotUnlock"] = 3000010, e[r[3000011] = "Proto_ErrIllustratedNotUnlock"] = 3000011, e[r[3000012] = "Proto_ErrPhantomInteractionEquipCountNotMatch"] = 3000012, e[r[3000013] = "Proto_ErrPhantomInteractionConfigNotFind"] = 3000013, e[r[3000044] = "Proto_ErrPhantomSkinRepeatOperation"] = 3000044, e[r[3000045] = "Proto_ErrPhantomInteractionNotShowable"] = 3000045, e[r[3000014] = "Proto_ErrArtemisNodeNoConfig"] = 3000014, e[r[3000015] = "Proto_ErrArtemisActivityNotOpen"] = 3000015, e[r[3000016] = "Proto_ErrArtemisNodeNoData"] = 3000016, e[r[3000017] = "Proto_ErrArtemisNodeNoUnlock"] = 3000017, e[r[3000018] = "Proto_ErrArtemisNodeNotRewardStatus"] = 3000018, e[r[3000019] = "Proto_ErrArtemisNodeAlreadyFixed"] = 3000019, e[r[3000020] = "Proto_ErrArtemisNodeAlreadyFinished"] = 3000020, e[r[3000021] = "Proto_ErrArtemisState"] = 3000021, e[r[3000022] = "Proto_ErrArtemisInvalidUpdate"] = 3000022, e[r[3000023] = "Proto_ErrIndexOutOfRange"] = 3000023, e[r[3000024] = "Proto_ErrArtemisActivityNotExist"] = 3000024, e[r[3000025] = "Proto_MotorParkourLevelNoOpen"] = 3000025, e[r[3000026] = "Proto_MotorParkourNoConfig"] = 3000026, e[r[3000027] = "Proto_MotorParkourInstComponentNotExist"] = 3000027, e[r[3000028] = "Proto_MotorParkourGetTimeRecordFailed"] = 3000028, e[r[3000029] = "Proto_ErrMotorParkourLevelRewardIndexLengthError"] = 3000029, e[r[3000030] = "Proto_ErrMotorParkourActivityDataNotExist"] = 3000030, e[r[3000031] = "Proto_ErrMotorParkourLevelRewardIndexInvalid"] = 3000031, e[r[3000032] = "Proto_ErrMotorParkourRecordCfgNotExist"] = 3000032, e[r[3000033] = "Proto_ErrMotorParkourGetRewardStatusFail"] = 3000033, e[r[3000034] = "Proto_ErrMotorParkourRewardNotAvailable"] = 3000034, e[r[3000035] = "Proto_ErrMotorParkourLevelRewardIndexDuplicate"] = 3000035, e[r[3000043] = "Proto_ErrMotorParkourRewardCfgNotExist"] = 3000043, e[r[3000046] = "Proto_ErrMotorParkourLevelInfoFailed"] = 3000046, e[r[3000073] = "Proto_ErrMotorParkourPreLevelNotComplete"] = 3000073, e[r[3000036] = "Proto_ErrAreaTerminalPinFull"] = 3000036, e[r[3000037] = "Proto_ErrAreaTerminalPinExist"] = 3000037, e[r[3000038] = "Proto_ErrAreaTerminalPinNotExist"] = 3000038, e[r[3000039] = "Proto_ErrAreaTerminalParamError"] = 3000039, e[r[3000040] = "Proto_ErrActivityLock"] = 3000040, e[r[3000041] = "Proto_ErrFuncLock"] = 3000041, e[r[3000042] = "Proto_ErrNoAreaTerminalCfg"] = 3000042, e[r[3000068] = "Proto_ErrSpringFestivalActivityConfigNotFound"] = 3000068, e[r[3000069] = "Proto_ErrSpringFestivalActivityDataNotFound"] = 3000069, e[r[3000070] = "Proto_ErrSpringFestivalComponentNotFound"] = 3000070, e[r[3000071] = "Proto_ErrSpringFestivalRuntimeInfoNotFound"] = 3000071, e[r[3000083] = "Proto_ErrMultiModeCanNotRequest"] = 3000083, e[r[3000084] = "Proto_ErrSpringFestivalActivityNotOpen"] = 3000084, e[r[3000100] = "Proto_ErrSpringFestivalFuncNotExist"] = 3000100, e[r[3000101] = "Proto_ErrSpringFestivalFuncLock"] = 3000101, e[r[3000103] = "Proto_ErrSpringFestivalActivityIdNotMatch"] = 3000103, e[r[3000047] = "Proto_ErrFurnitureDiyActivityConfigNotFound"] = 3000047, e[r[3000048] = "Proto_ErrFurnitureAreaIdNotExistInActivity"] = 3000048, e[r[3000049] = "Proto_ErrFurnitureAreaConfigNotFound"] = 3000049, e[r[3000050] = "Proto_ErrFurnitureDiyActivityDataNotFound"] = 3000050, e[r[3000051] = "Proto_ErrFurnitureSlotConfigNotExist"] = 3000051, e[r[3000052] = "Proto_ErrFurnitureConfigNotExist"] = 3000052, e[r[3000053] = "Proto_ErrFurnitureNotAvailable"] = 3000053, e[r[3000054] = "Proto_ErrFurnitureAreaDataNotFound"] = 3000054, e[r[3000055] = "Proto_ErrSpecificFurnitureCount"] = 3000055, e[r[3000056] = "Proto_ErrFurnitureSlotNotSupportChildTag"] = 3000056, e[r[3000057] = "Proto_ErrFurnitureSlotNotSupportFurniture"] = 3000057, e[r[3000058] = "Proto_ErrFurnitureDiyComponentNotFound"] = 3000058, e[r[3000059] = "Proto_ErrNotFurnitureSlotConfig"] = 3000059, e[r[3000060] = "Proto_ErrFurnitureSlotConfigSlotCountError"] = 3000060, e[r[3000061] = "Proto_ErrFurnitureSlotSubFurnitureCount"] = 3000061, e[r[3000062] = "Proto_ErrFurnitureEntityConfigNotFound"] = 3000062, e[r[3000063] = "Proto_ErrEntityCreateFailed"] = 3000063, e[r[3000064] = "Proto_ErrFurnitureUnloadSubFurnitureNotEmpty"] = 3000064, e[r[3000065] = "Proto_ErrEntitiesNull"] = 3000065, e[r[3000066] = "Proto_ErrConvertShortIdToFurnitureIdFailed"] = 3000066, e[r[3000067] = "Proto_ErrFurnitureSlotDuplicateInRequest"] = 3000067, e[r[3000106] = "Proto_ErrFurnitureSlotNotBelongToArea"] = 3000106, e[r[3000117] = "Proto_ErrSpringFestivalFurnitureHadUnlock"] = 3000117, e[r[3000072] = "Proto_ErrExploreDegreeTypeNotFound"] = 3000072, e[r[3000074] = "Proto_ErrActivityBrochureCfgNotFound"] = 3000074, e[r[3000075] = "Proto_ErrBrochureRewardRequestEmptyBookItems"] = 3000075, e[r[3000076] = "Proto_ErrBrochureCfgNotFound"] = 3000076, e[r[3000077] = "Proto_ErrBrochureNotBelongToActivity"] = 3000077, e[r[3000078] = "Proto_ErrBrochureNotUnlock"] = 3000078, e[r[3000079] = "Proto_ErrBrochureRewardRequestDuplicateBookItem"] = 3000079, e[r[3000080] = "Proto_ErrBookItemCfgNotFound"] = 3000080, e[r[3000081] = "Proto_ErrBookItemNotFinish"] = 3000081, e[r[3000082] = "Proto_ErrBookItemAlreadyRewarded"] = 3000082, e[r[3000091] = "Proto_ErrBrochureRewardTimeInvalid"] = 3000091, e[r[3000104] = "Proto_ErrBookItemNotBelongToBrochure"] = 3000104, e[r[3000085] = "Proto_ErrExhibitionComponentCfgNotExist"] = 3000085, e[r[3000086] = "Proto_ErrItemTypeNotMatchExhibitType"] = 3000086, e[r[3000087] = "Proto_ErrExhibitConfigTypeInvalid"] = 3000087, e[r[3000088] = "Proto_ErrExhibitionComponentNotExist"] = 3000088, e[r[3000089] = "Proto_ErrExhibitionPhantomNotExist"] = 3000089, e[r[3000092] = "Proto_ErrRepeatedEntity"] = 3000092, e[r[3000093] = "Proto_ErrPhonographMusicNotExist"] = 3000093, e[r[3000102] = "Proto_ErrMusicNotUnlocked"] = 3000102, e[r[3000090] = "Proto_ErrInstanceConfigNotFound"] = 3000090, e[r[3000094] = "Proto_ErrInvalidEnterContextCase"] = 3000094, e[r[3000095] = "Proto_ErrTetrisLevelInfoDuplicate"] = 3000095, e[r[3000096] = "Proto_ErrTetrisActivityDataNotFound"] = 3000096, e[r[3000097] = "Proto_ErrTetrisLevelConfigNotExist"] = 3000097, e[r[3000098] = "Proto_ErrTetrisLevelRewardDuplicate"] = 3000098, e[r[3000099] = "Proto_ErrTetrisLevelStateInvalid"] = 3000099, e[r[3000118] = "Proto_ErrActivityNotMatchTetrisLevel"] = 3000118, e[r[3000119] = "Proto_ErrTetrisTargetScoreIdNotExist"] = 3000119, e[r[3000120] = "Proto_ErrTetrisLevelHasRewarded"] = 3000120, e[r[3000121] = "Proto_ErrTetrisLevelNotFinished"] = 3000121, e[r[3000126] = "Proto_ErrTetrisLevelDifficultyIndexInvalid"] = 3000126, e[r[3000127] = "Proto_ErrTetrisTargetScoreCountNotMatch"] = 3000127, e[r[3000128] = "Proto_ErrTetrisScoreInvalid"] = 3000128, e[r[3000129] = "Proto_ErrGetVarDefine"] = 3000129, e[r[3000130] = "Proto_ErrDataPersistenceTetrisBoardGame"] = 3000130, e[r[3000131] = "Proto_ErrTetrisTargetScoreNotEnough"] = 3000131, e[r[3000132] = "Proto_ErrTetrisConfigInvalid"] = 3000132, e[r[3000137] = "Proto_ErrTetrisPreLevelNotFinished"] = 3000137, e[r[3000105] = "Proto_Wlf_test"] = 3000105, e[r[3000107] = "Proto_DropCatchNoConfig"] = 3000107, e[r[3000108] = "Proto_DropCatchLevelNotOpen"] = 3000108, e[r[3000109] = "Proto_ErrDropCatchLevelRewardIndexLengthError"] = 3000109, e[r[3000110] = "Proto_ErrDropCatchActivityDataNotExist"] = 3000110, e[r[3000111] = "Proto_ErrDropCatchLevelRewardIndexDuplicate"] = 3000111, e[r[3000112] = "Proto_ErrDropCatchLevelRewardIndexInvalid"] = 3000112, e[r[3000113] = "Proto_ErrDropCatchRewardCfgNotExist"] = 3000113, e[r[3000114] = "Proto_ErrDropCatchRewardNotAvailable"] = 3000114, e[r[3000115] = "Proto_ErrDropCatchLevelInfoFailed"] = 3000115, e[r[3000116] = "Proto_ErrDropCatchLevelScoreInvalid"] = 3000116, e[r[3000122] = "Proto_ErrDropCatchEntityComponentNotExist"] = 3000122, e[r[3000123] = "Proto_ErrDropCatchComponentNotExist"] = 3000123, e[r[3000124] = "Proto_ErrDropCatchRewardCfgNotActivity"] = 3000124, e[r[3000125] = "Proto_ErrDropCatchDataNotExist"] = 3000125, e[r[3000133] = "Proto_ErrGetSelfXboxOnlineId"] = 3000133, e[r[3000134] = "Proto_ErrXboxPlayerInfoRequestLimit"] = 3000134, e[r[3000135] = "Proto_ErrGetXboxUserPlayerErr"] = 3000135, e[r[3000136] = "Proto_ErrXboxAccountBlocked"] = 3000136, e[r[3000138] = "Proto_InfrV2LevelCfgNotFound"] = 3000138, e[r[3000139] = "Proto_InfrV2ShopPhaseCfgNotFound"] = 3000139, e[r[3000140] = "Proto_InfrV2ShopGoodsCfgNotFound"] = 3000140, e[r[3000141] = "Proto_InfrV2FireAddExpNegative"] = 3000141, e[r[3000142] = "Proto_InfrV2FireAlreadyMaxLevel"] = 3000142, e[r[3000143] = "Proto_InfrV2FireConditionNotMet"] = 3000143, e[r[3000144] = "Proto_InfrV2FireExpNotEnough"] = 3000144, e[r[3000145] = "Proto_InfrV2TreeNotInProgress"] = 3000145, e[r[3000146] = "Proto_InfrV2FireLevelNotInProgress"] = 3000146, e[r[3000147] = "Proto_InfrV2TreeConditionNotMet"] = 3000147, e[r[3000148] = "Proto_InfrV2NotOpen"] = 3000148, e[r[3000149] = "Proto_InfrV2TreeBuildCfgNotFound"] = 3000149, e[r[3000150] = "Proto_InfrV2TreeCannotTrace"] = 3000150, e[r[3000151] = "Proto_InfrV2TreeSwitchTraceInMulti"] = 3000151, e[r[3000152] = "Proto_InfrV2TaskFindErr"] = 3000152, e[r[3000153] = "Proto_InfrV2HadReward"] = 3000153, e[r[3000154] = "Proto_InfrV2TaskRunning"] = 3000154, e[r[3000155] = "Proto_InfrV2DropNoFind"] = 3000155, e[r[3000156] = "Proto_InfrV2ParamAgainErr"] = 3000156, e[r[3000157] = "Proto_InfrV2NoReward"] = 3000157, e[r[3000158] = "Proto_InfrV2ParamCountErr"] = 3000158, e[r[3000159] = "Proto_SlashAndTowerParamErr"] = 3000159, e[r[3000160] = "Proto_RogueWeeklyParamErr"] = 3000160, e[r[3000161] = "Proto_ErrMatchRoleChangeSkillBranchCountNotEqualRoleCount"] = 3000161, e[r[3000162] = "Proto_ErrActivityPreQuestNotFinished"] = 3000162, e[r[3000163] = "Proto_ErrInstNotEdgeRunnerLordGym"] = 3000163, e[r[3000164] = "Proto_ErrEdgeRunnerLordGymConfigNotExist"] = 3000164, e[r[3000165] = "Proto_ErrEdgeRunnerDbDataNotExist"] = 3000165, e[r[3000166] = "Proto_ErrEdgeRunnerPreLordGymNotPassed"] = 3000166, e[r[3000167] = "Proto_EdgeRunnerParamCountErr"] = 3000167, e[r[3000168] = "Proto_EdgeRunnerDropNoFind"] = 3000168, e[r[3000169] = "Proto_EdgeRunnerNoReward"] = 3000169, e[r[3000170] = "Proto_EdgeRunnerTaskFindErr"] = 3000170, e[r[3000171] = "Proto_EdgeRunnerActivityIdErr"] = 3000171, e[r[3000172] = "Proto_EdgeRunnerHadReward"] = 3000172, e[r[3000173] = "Proto_EdgeRunnerTaskRunning"] = 3000173, e[r[3000174] = "Proto_EdgeRunnerParamAgainErr"] = 3000174, e[r[3000175] = "Proto_ErrEdgeRunnerActivityConfigNotFound"] = 3000175, e[r[3000176] = "Proto_ErrEdgeRunnerActivityFuncUnlockConfigNotFound"] = 3000176, e[r[3000177] = "Proto_ErrEdgeRunnerActivityFuncAlreadyUnlock"] = 3000177, e[r[3000178] = "Proto_ErrEdgeRunnerActivityFuncUnlockConditionNotReached"] = 3000178, e[r[3000179] = "Proto_ErrEdgeRunnerActivityFuncUnlockFailed"] = 3000179, e[r[3000187] = "Proto_ErrEdgeRunnerLordGymLevelVarNotExist"] = 3000187, e[r[3000188] = "Proto_EdgeRunnerLordGymRepeatChallenge"] = 3000188, e[r[3000189] = "Proto_ErrEdgeRunnerLordGymBtTreeNotFound"] = 3000189, e[r[3000190] = "Proto_ErrEdgeRunnerLordGymNotInPlay"] = 3000190, e[r[3000180] = "Proto_ErrGolemCrackLevelConfigNotExist"] = 3000180, e[r[3000181] = "Proto_ErrActivityNotMatchGolemCrackLevel"] = 3000181, e[r[3000182] = "Proto_ErrGolemCrackActivityDataNotFound"] = 3000182, e[r[3000183] = "Proto_ErrGolemCrackPreLevelNotFinished"] = 3000183, e[r[3000184] = "Proto_ErrGolemCrackLevelRewardDuplicate"] = 3000184, e[r[3000186] = "Proto_ErrGolemCrackPreLevelLocked"] = 3000186, e[r[3000185] = "Proto_ErrPhantomRecommendConfigNotFound"] = 3000185, e[r[3000191] = "Proto_ErrXboxGiftNotEnable"] = 3000191, e[r[3000192] = "Proto_ErrXboxGiftDbError"] = 3000192, e[r[3000193] = "Proto_ErrXboxGiftAlreadyClaimed"] = 3000193, e[r[3000194] = "Proto_ErrXboxGiftNotXboxUser"] = 3000194, e[r[3000195] = "Proto_ErrXboxGiftRequestErr"] = 3000195, e[r[3000196] = "Proto_ErrXboxGiftRequestDataErr"] = 3000196, e[r[3000197] = "Proto_ErrXboxGiftNotFound"] = 3000197, e[r[3000198] = "Proto_ErrXboxGiftException"] = 3000198, e[r[3000199] = "Proto_ErrXboxGiftHttpError"] = 3000199, e[r[3000201] = "Proto_ErrXboxGiftXstsTokenInvalid"] = 3000201, e[r[3000202] = "Proto_ErrXboxGiftXstsTokenMismatch"] = 3000202, e[r[3000200] = "Proto_DangoBrawlActivityNotExist"] = 3000200, e[r[3000218] = "Proto_DangoBrawlParamCountErr"] = 3000218, e[r[3000219] = "Proto_DangoBrawlTaskFindErr"] = 3000219, e[r[3000220] = "Proto_DangoBrawlActivityIdErr"] = 3000220, e[r[3000221] = "Proto_DangoBrawlHadReward"] = 3000221, e[r[3000222] = "Proto_DangoBrawlTaskRunning"] = 3000222, e[r[3000223] = "Proto_DangoBrawlDropNoFind"] = 3000223, e[r[3000224] = "Proto_DangoBrawlParamAgainErr"] = 3000224, e[r[3000225] = "Proto_DangoBrawlNoReward"] = 3000225, e[r[3000226] = "Proto_DangoBrawlPreChallengeNotPass"] = 3000226, e[r[3000227] = "Proto_DangoBrawlWinError"] = 3000227, e[r[3000203] = "Proto_QingXiaoParamCountErr"] = 3000203, e[r[3000204] = "Proto_QingXiaoTaskFindErr"] = 3000204, e[r[3000205] = "Proto_QingXiaoActivityIdErr"] = 3000205, e[r[3000206] = "Proto_QingXiaoHadReward"] = 3000206, e[r[3000207] = "Proto_QingXiaoTaskRunning"] = 3000207, e[r[3000208] = "Proto_QingXiaoDropNoFind"] = 3000208, e[r[3000209] = "Proto_QingXiaoParamAgainErr"] = 3000209, e[r[3000210] = "Proto_QingXiaoNoReward"] = 3000210, e[r[3000211] = "Proto_ErrVersionSignInNotOpen"] = 3000211, e[r[3000212] = "Proto_ErrVersionSignInNoData"] = 3000212, e[r[3000213] = "Proto_ErrVersionSignInRewardNotExist"] = 3000213, e[r[3000214] = "Proto_ErrVersionSignInRewardAlreadyTaken"] = 3000214, e[r[3000215] = "Proto_ErrVersionSignInDaysNotEnough"] = 3000215, e[r[3000216] = "Proto_ErrVersionSignInParamError"] = 3000216, e[r[3000217] = "Proto_ErrTimePointRewardActivityConditionNotFinish"] = 3000217, e[r[3000228] = "Proto_MaterialReplaceTargetMismatch"] = 3000228, e[r[3000229] = "Proto_MaterialReplaceNoExchangeParamConfig"] = 3000229, e[r[3000230] = "Proto_ErrMotorParkourNotFound"] = 3000230, e[r[31e5] = "Proto_PhotoFightLevelNotFound"] = 31e5, e[r[3100001] = "Proto_PhotoFightActivityNotOpen"] = 3100001, e[r[3100002] = "Proto_PhotoFightSceneComponentInfoLost"] = 3100002, e[r[3100003] = "Proto_PhotoFightGroupNotFound"] = 3100003, e[r[3100004] = "Proto_PhotoFightLevelNotOpen"] = 3100004, e[r[3100005] = "Proto_PhotoFightPreInstNotCleared"] = 3100005, e[r[3100006] = "Proto_PhotoFightSceneComponentLost"] = 3100006, e[r[3100007] = "Proto_PhotoFightTargetStatusHigher"] = 3100007, e[r[3100008] = "Proto_PhotoFightNoTargetRole"] = 3100008, e[r[3100009] = "Proto_PhotoFightRoleInvalid"] = 3100009, e[r[3100010] = "Proto_PhotoFightRewardCfgNotFound"] = 3100010, e[r[3100011] = "Proto_PhotoFightRewardInvalidInput"] = 3100011, e[r[3100012] = "Proto_PhotoFightAlreadyRewarded"] = 3100012, e[r[3100081] = "Proto_PhotoFightCannotRewarded"] = 3100081, e[r[3100306] = "Proto_PhotoFightInvalidInstType"] = 3100306, e[r[3100013] = "Proto_WuWuKujiQuestNotFound"] = 3100013, e[r[3100014] = "Proto_WuWuKujiQuestNotOpenDay"] = 3100014, e[r[3100015] = "Proto_WuWuKujiQuestAllFinished"] = 3100015, e[r[3100016] = "Proto_WuWuKujiActivityNotOpen"] = 3100016, e[r[3100017] = "Proto_WuWuKujiPreGuideNotFinished"] = 3100017, e[r[3100018] = "Proto_WuWuKujiPreQuestNotFinished"] = 3100018, e[r[3100019] = "Proto_WuWuKujiActivityConfigNotFound"] = 3100019, e[r[3100020] = "Proto_WuWuKujiTrickTypeInvalid"] = 3100020, e[r[3100021] = "Proto_WuWuKujiNoAvailableTrick"] = 3100021, e[r[3100022] = "Proto_WuWuKujiAwardGroupCfgNotFound"] = 3100022, e[r[3100023] = "Proto_WuWuKujiNoAvailableGroup"] = 3100023, e[r[3100024] = "Proto_WuWuKujiGroupRewardTimesExceededMax"] = 3100024, e[r[3100025] = "Proto_WuWuKujiGroupRemainTimesError"] = 3100025, e[r[3100026] = "Proto_WeatherCtlInvalidInMulti"] = 3100026, e[r[3100027] = "Proto_WeatherCtlMapDataNotFound"] = 3100027, e[r[3100028] = "Proto_WeatherCtlSwitchCfgNotFound"] = 3100028, e[r[3100029] = "Proto_WeatherCtlSwitchLocked"] = 3100029, e[r[3100030] = "Proto_WeatherCtlAreaWeatherLocked"] = 3100030, e[r[3100031] = "Proto_WeatherCtlAreaDateLocked"] = 3100031, e[r[3100032] = "Proto_WeatherCtlAddHourNoNegative"] = 3100032, e[r[3100052] = "Proto_WeatherCtlInMulti"] = 3100052, e[r[3100053] = "Proto_WeatherCtlInBattle"] = 3100053, e[r[3100054] = "Proto_WeatherCtlInQuest"] = 3100054, e[r[3100082] = "Proto_WeatherCtlNotInBigWorld"] = 3100082, e[r[3100162] = "Proto_WeatherCtlNotOpen"] = 3100162, e[r[3100033] = "Proto_InfrArchiveTaskCfgNotFound"] = 3100033, e[r[3100034] = "Proto_InfrLevelCfgNotFound"] = 3100034, e[r[3100035] = "Proto_InfrShopPhaseCfgNotFound"] = 3100035, e[r[3100036] = "Proto_InfrShopGoodsCfgNotFound"] = 3100036, e[r[3100037] = "Proto_InfrFireAddExpNegative"] = 3100037, e[r[3100038] = "Proto_InfrFireAlreadyMaxLevel"] = 3100038, e[r[3100039] = "Proto_InfrFireConditionNotMet"] = 3100039, e[r[3100040] = "Proto_InfrRoadBuildCfgNotFound"] = 3100040, e[r[3100041] = "Proto_InfrRoadCannotTrace"] = 3100041, e[r[3100042] = "Proto_InfrFireShopGoodsNotFound"] = 3100042, e[r[3100043] = "Proto_InfrFireShopPhaseNotUnlocked"] = 3100043, e[r[3100044] = "Proto_InfrFireShopBuyLimitExceeded"] = 3100044, e[r[3100045] = "Proto_InfrFireShopBuyTimesInvalid"] = 3100045, e[r[3100046] = "Proto_InfrArchiveTaskInvalidInput"] = 3100046, e[r[3100047] = "Proto_InfrArchiveTaskCannotRewarded"] = 3100047, e[r[3100048] = "Proto_InfrFireExpNotEnough"] = 3100048, e[r[3100049] = "Proto_InfrRoadNotInProgress"] = 3100049, e[r[3100050] = "Proto_InfrFireLevelNotInProgress"] = 3100050, e[r[3100051] = "Proto_InfrRoadConditionNotMet"] = 3100051, e[r[3100073] = "Proto_InfrNotOpen"] = 3100073, e[r[3100083] = "Proto_InfrPhoneTaskInvalidInput"] = 3100083, e[r[3100084] = "Proto_InfrPhoneTaskCannotRewarded"] = 3100084, e[r[3100085] = "Proto_InfrPhoneTaskCfgNotFound"] = 3100085, e[r[3100173] = "Proto_InfrRoadSwitchTraceInMulti"] = 3100173, e[r[3100074] = "Proto_InfrThemeActivityTaskNotFound"] = 3100074, e[r[3100075] = "Proto_InfrThemeActivityTaskRewarded"] = 3100075, e[r[3100076] = "Proto_InfrThemeActivityTaskNotComplete"] = 3100076, e[r[3100077] = "Proto_InfrThemeActivityInputInvalid"] = 3100077, e[r[3100094] = "Proto_InfrThemeActivityIdMisMatch"] = 3100094, e[r[3100078] = "Proto_InfrThemeActivityTaskCannotRewarded"] = 3100078, e[r[3100055] = "Proto_MotorTechPreNodeLock"] = 3100055, e[r[3100056] = "Proto_MotorTechPreNotUpgraded"] = 3100056, e[r[3100057] = "Proto_MotorTechLevelLower"] = 3100057, e[r[3100058] = "Proto_MotorTechNotUnlocked"] = 3100058, e[r[3100059] = "Proto_MotorTechLevelMax"] = 3100059, e[r[3100060] = "Proto_MotorTechCfgNotFound"] = 3100060, e[r[3100061] = "Proto_MotorLvlConfigNotFound"] = 3100061, e[r[3100062] = "Proto_MotorFuncNotOpen"] = 3100062, e[r[3100063] = "Proto_MotorTaskCannotRewarded"] = 3100063, e[r[3100064] = "Proto_MotorTaskInvalidParam"] = 3100064, e[r[3100065] = "Proto_MotorTaskCfgNotFound"] = 3100065, e[r[3100066] = "Proto_MotorTechTreeCfgNotFound"] = 3100066, e[r[3100067] = "Proto_MotorTechTreeLocked"] = 3100067, e[r[3100068] = "Proto_MotorPlayerUsingSkill"] = 3100068, e[r[3100069] = "Proto_MotorPlayerClimbing"] = 3100069, e[r[3100070] = "Proto_MotorPlayerInWater"] = 3100070, e[r[3100071] = "Proto_MotorPlayerInAir"] = 3100071, e[r[3100072] = "Proto_MotorPlayerOnMotor"] = 3100072, e[r[3100079] = "Proto_MotorTaskNotInOneTree"] = 3100079, e[r[3100080] = "Proto_MotorExpInvalid"] = 3100080, e[r[3100086] = "Proto_MotorOutlookLocked"] = 3100086, e[r[3100087] = "Proto_MotorFrameCfgNotFound"] = 3100087, e[r[3100088] = "Proto_MotorStickerCfgNotFound"] = 3100088, e[r[3100089] = "Proto_MotorOutlookBanInRegion"] = 3100089, e[r[3100090] = "Proto_MotorOutlookConflict"] = 3100090, e[r[3100091] = "Proto_MotorStickerPartCountError"] = 3100091, e[r[3100092] = "Proto_MotorStickerPartIdError"] = 3100092, e[r[3100093] = "Proto_MotorOutlookNotOwned"] = 3100093, e[r[3100320] = "Proto_MotorOutlookNotShow"] = 3100320, e[r[3100159] = "Proto_MotorLevelRewardAllClaimed"] = 3100159, e[r[3100160] = "Proto_PlayerNotInMotorArea"] = 3100160, e[r[3100164] = "Proto_MotorDecorationsCfgNotFound"] = 3100164, e[r[3100165] = "Proto_MotorDecorationsPartCountError"] = 3100165, e[r[3100166] = "Proto_MotorDecorationsPartIdError"] = 3100166, e[r[3100175] = "Proto_MotorTechTreeInCd"] = 3100175, e[r[3100095] = "Proto_ArrowSwordLevelCfgNotFound"] = 3100095, e[r[3100096] = "Proto_ArrowSwordTalentCfgNotFound"] = 3100096, e[r[3100097] = "Proto_ArrowSwordTaskCfgNotFound"] = 3100097, e[r[3100098] = "Proto_ArrowSwordItemCfgNotFound"] = 3100098, e[r[3100099] = "Proto_ArrowSwordRoleCfgNotFound"] = 3100099, e[r[3100100] = "Proto_ArrowSwordPreNotCleared"] = 3100100, e[r[3100101] = "Proto_ArrowSwordActivityTypeNotMatch"] = 3100101, e[r[3100102] = "Proto_ArrowSwordTaskStatusHigher"] = 3100102, e[r[3100103] = "Proto_ArrowSwordInvalidInput"] = 3100103, e[r[3100104] = "Proto_ArrowSwordDataOwnerErr"] = 3100104, e[r[3100105] = "Proto_ArrowSwordActivityIdMisMatch"] = 3100105, e[r[3100106] = "Proto_ArrowSwordTalentLocked"] = 3100106, e[r[3100107] = "Proto_ArrowSwordTalentAlreadyInUse"] = 3100107, e[r[3100108] = "Proto_ArrowSwordTalentPreNodeNotInUse"] = 3100108, e[r[3100109] = "Proto_ArrowSwordActivityCfgNotFound"] = 3100109, e[r[3100110] = "Proto_ArrowSwordTalentNotInUse"] = 3100110, e[r[3100111] = "Proto_ArrowSwordActivityNotOpen"] = 3100111, e[r[3100112] = "Proto_ArrowSwordActivityEnd"] = 3100112, e[r[3100113] = "Proto_ArrowSwordComponentNoFind"] = 3100113, e[r[3100114] = "Proto_ArrowSwordSaveDataLost"] = 3100114, e[r[3100115] = "Proto_ArrowSwordRoleNotUnlock"] = 3100115, e[r[3100116] = "Proto_ArrowSwordRankListCd"] = 3100116, e[r[3100117] = "Proto_ArrowSwordComponentInstLost"] = 3100117, e[r[3100118] = "Proto_ArrowSwordInstNotInProgress"] = 3100118, e[r[3100119] = "Proto_ArrowSwordInstNotInitialized"] = 3100119, e[r[3100120] = "Proto_ArrowSwordHaveUnfinishedInst"] = 3100120, e[r[3100121] = "Proto_MotorFightLevelCfgNotFound"] = 3100121, e[r[3100122] = "Proto_MotorFightTalentCfgNotFound"] = 3100122, e[r[3100123] = "Proto_MotorFightTaskCfgNotFound"] = 3100123, e[r[3100124] = "Proto_MotorFightItemCfgNotFound"] = 3100124, e[r[3100125] = "Proto_MotorFightRoleCfgNotFound"] = 3100125, e[r[3100126] = "Proto_MotorFightPreNotCleared"] = 3100126, e[r[3100127] = "Proto_MotorFightActivityTypeNotMatch"] = 3100127, e[r[3100128] = "Proto_MotorFightTaskStatusHigher"] = 3100128, e[r[3100129] = "Proto_MotorFightInvalidInput"] = 3100129, e[r[3100130] = "Proto_MotorFightDataOwnerErr"] = 3100130, e[r[3100131] = "Proto_MotorFightActivityIdMisMatch"] = 3100131, e[r[3100132] = "Proto_MotorFightTalentLocked"] = 3100132, e[r[3100133] = "Proto_MotorFightTalentAlreadyInUse"] = 3100133, e[r[3100134] = "Proto_MotorFightTalentPreNodeNotInUse"] = 3100134, e[r[3100135] = "Proto_MotorFightActivityCfgNotFound"] = 3100135, e[r[3100136] = "Proto_MotorFightTalentNotInUse"] = 3100136, e[r[3100137] = "Proto_MotorFightActivityNotOpen"] = 3100137, e[r[3100138] = "Proto_MotorFightActivityEnd"] = 3100138, e[r[3100139] = "Proto_MotorFightComponentNoFind"] = 3100139, e[r[3100140] = "Proto_MotorFightSaveDataLost"] = 3100140, e[r[3100141] = "Proto_MotorFightRoleNotUnlock"] = 3100141, e[r[3100142] = "Proto_MotorFightRankListCd"] = 3100142, e[r[3100143] = "Proto_MotorFightComponentInstLost"] = 3100143, e[r[3100144] = "Proto_MotorFightInstNotInProgress"] = 3100144, e[r[3100145] = "Proto_MotorFightInstNotInitialized"] = 3100145, e[r[3100146] = "Proto_MotorFightHaveUnfinishedInst"] = 3100146, e[r[3100147] = "Proto_MotorFightAlreadySettle"] = 3100147, e[r[3100161] = "Proto_MotorFightNoInfiniteLevel"] = 3100161, e[r[3100163] = "Proto_MotorFightNoRoundData"] = 3100163, e[r[3100170] = "Proto_MotorFightLevelNotOpen"] = 3100170, e[r[3100171] = "Proto_MotorFightFirstClearRewardFail"] = 3100171, e[r[3100172] = "Proto_MotorFightSettleResultNull"] = 3100172, e[r[3100148] = "Proto_EncircleChallengeCfgNotFound"] = 3100148, e[r[3100149] = "Proto_EncircleChallengeNotOpen"] = 3100149, e[r[3100150] = "Proto_EncirclePreChallengeNotPass"] = 3100150, e[r[3100151] = "Proto_EncircleChallengeStepErr"] = 3100151, e[r[3100174] = "Proto_EncircleActivityTypeNotMatch"] = 3100174, e[r[3100177] = "Proto_EncircleChallengeNotStart"] = 3100177, e[r[3100179] = "Proto_EncircleMultiGame"] = 3100179, e[r[3100206] = "Proto_EncircleActivityNotOpen"] = 3100206, e[r[3100152] = "Proto_FetterGroupNotExist"] = 3100152, e[r[3100153] = "Proto_DirectRefiningQualityErr"] = 3100153, e[r[3100154] = "Proto_FetterGroupConfigErr"] = 3100154, e[r[3100155] = "Proto_FetterGroupDirectRefineLocked"] = 3100155, e[r[3100156] = "Proto_PhantomDirectRefiningFetterNotFound"] = 3100156, e[r[3100157] = "Proto_PhantomDirectRefiningWeekTimesLimit"] = 3100157, e[r[3100158] = "Proto_PhantomMonsterConfNotFound"] = 3100158, e[r[3100167] = "Proto_GivebackScoreCannotReward"] = 3100167, e[r[3100168] = "Proto_GivebackScoreCfgNotFound"] = 3100168, e[r[3100169] = "Proto_GivebackNotOpen"] = 3100169, e[r[3100176] = "Proto_GivebackInvalidInput"] = 3100176, e[r[3100178] = "Proto_GivebackParseDataError"] = 3100178, e[r[3100180] = "Proto_RhythmNotInLimitTime"] = 3100180, e[r[3100181] = "Proto_RhythmTaskCfgNotFound"] = 3100181, e[r[3100182] = "Proto_RhythmActivityCfgNotFound"] = 3100182, e[r[3100183] = "Proto_RhythmPlanetCfgNotFound"] = 3100183, e[r[3100184] = "Proto_RhythmLevelCfgNotFound"] = 3100184, e[r[3100185] = "Proto_RhythmSubLevelCfgNotFound"] = 3100185, e[r[3100190] = "Proto_RhythmRoleCfgNotFound"] = 3100190, e[r[3100186] = "Proto_RhythmInputInvalid"] = 3100186, e[r[3100187] = "Proto_RhythmActivityDataNotExist"] = 3100187, e[r[3100188] = "Proto_RhythmTaskCannotReward"] = 3100188, e[r[3100189] = "Proto_RhythmInMulti"] = 3100189, e[r[3100191] = "Proto_RhythmSubLevelNotOpen"] = 3100191, e[r[3100192] = "Proto_RhythmPreSubLevelNotCompleted"] = 3100192, e[r[3100193] = "Proto_RhythmLevelNotOpen"] = 3100193, e[r[3100194] = "Proto_RhythmPlanetNotOpen"] = 3100194, e[r[3100195] = "Proto_RhythmRoleLock"] = 3100195, e[r[3100196] = "Proto_RhythmActivityIdMisMatch"] = 3100196, e[r[3100197] = "Proto_RhythmInvalidPayload"] = 3100197, e[r[3100198] = "Proto_RhythmActivityTypeNotMatch"] = 3100198, e[r[3100199] = "Proto_RhythmNoPartnerRoleId"] = 3100199, e[r[3100200] = "Proto_RhythmGetRankInCd"] = 3100200, e[r[3100201] = "Proto_RhythmInstNotMatch"] = 3100201, e[r[3100202] = "Proto_RhythmActivityEnd"] = 3100202, e[r[3100203] = "Proto_RhythmPartnerNotSet"] = 3100203, e[r[3100204] = "Proto_RhythmStartInfoLost"] = 3100204, e[r[3100205] = "Proto_RhythmSubLevelNotMatch"] = 3100205, e[r[3100207] = "Proto_PinballLevelCfgNotFound"] = 3100207, e[r[3100208] = "Proto_PinballActivityNotOpen"] = 3100208, e[r[3100209] = "Proto_PinballTrialLevelNotUseRole"] = 3100209, e[r[3100210] = "Proto_PinballRoleCountInvalid"] = 3100210, e[r[3100211] = "Proto_PinballRoleNotOwn"] = 3100211, e[r[3100212] = "Proto_PinballSceneNotExists"] = 3100212, e[r[3100213] = "Proto_PinballComponentNotExists"] = 3100213, e[r[3100214] = "Proto_PinballEnterCtxInvalid"] = 3100214, e[r[3100215] = "Proto_PinballCompStateInvalid"] = 3100215, e[r[3100216] = "Proto_PinballGameAlreadySettled"] = 3100216, e[r[3100217] = "Proto_PinballBonusScoreNotFull"] = 3100217, e[r[3100218] = "Proto_PinballLevelTypeInvalid"] = 3100218, e[r[3100219] = "Proto_PinballAlreadySettled"] = 3100219, e[r[3100220] = "Proto_PinballNoReviveTimesLeft"] = 3100220, e[r[3100221] = "Proto_PinballCompStateChangeReasonInvalid"] = 3100221, e[r[3100222] = "Proto_PinballSettlePayloadInvalid"] = 3100222, e[r[3100223] = "Proto_PinballRoleCfgNotFound"] = 3100223, e[r[3100224] = "Proto_PinballTemplateEntityConfigNotFound"] = 3100224, e[r[3100225] = "Proto_PinballLevelNotBonus"] = 3100225, e[r[3100226] = "Proto_PinballLevelTargetCondTypeNotSupport"] = 3100226, e[r[3100227] = "Proto_PinballEffectCfgNotFound"] = 3100227, e[r[3100228] = "Proto_PinballEffectHandlerNotFound"] = 3100228, e[r[3100229] = "Proto_PinballTrialLevelEnterWithRoles"] = 3100229, e[r[3100230] = "Proto_PinballBtObjNotExists"] = 3100230, e[r[3100231] = "Proto_PinballLevelEnterWithNoRole"] = 3100231, e[r[3100238] = "Proto_PinballRoleLevelCfgNotFound"] = 3100238, e[r[3100239] = "Proto_PinballDailyConfigInvalid"] = 3100239, e[r[3100232] = "Proto_MotorOutlookPresetNameInvalid"] = 3100232, e[r[3100233] = "Proto_MotorOutlookPresetNotOwn"] = 3100233, e[r[3100234] = "Proto_MotorOutlookPresetMax"] = 3100234, e[r[3100235] = "Proto_MotorOutlookPresetNotExist"] = 3100235, e[r[3100236] = "Proto_MotorOutlookPresetInputInvalid"] = 3100236, e[r[3100237] = "Proto_MotorOutlookPresetIdInvalid"] = 3100237, e[r[3100243] = "Proto_MotorSkinCfgNotFound"] = 3100243, e[r[3100244] = "Proto_MotorSkinNotEditable"] = 3100244, e[r[3100289] = "Proto_MotorSceneCfgNotFound"] = 3100289, e[r[3100240] = "Proto_CdkGiftCdkBatchAlreadyGot"] = 3100240, e[r[3100241] = "Proto_CdkGiftCdkPayGiftAlreadyBought"] = 3100241, e[r[3100242] = "Proto_CdkGiftCdkPayGiftTypeErr"] = 3100242, e[r[3100287] = "Proto_CdkGiftCdkPayGiftOldVersion"] = 3100287, e[r[3100245] = "Proto_NewBieMainlineActivityNotOpen"] = 3100245, e[r[3100246] = "Proto_NewBieMainlineActivityEnd"] = 3100246, e[r[3100247] = "Proto_NewBieMainlineInvalidInput"] = 3100247, e[r[3100248] = "Proto_NewBieMainlineRewardActivityMismatch"] = 3100248, e[r[3100249] = "Proto_NewBieMainlineTabTaskCfgNotFound"] = 3100249, e[r[3100250] = "Proto_NewBieMainlineTabRewardCfgNotFound"] = 3100250, e[r[3100251] = "Proto_NewBieMainlineRewardAlreadyTaken"] = 3100251, e[r[3100252] = "Proto_NewBieMainlineScoreNotEnough"] = 3100252, e[r[3100253] = "Proto_NewBieMainlineRewardDropFail"] = 3100253, e[r[3100254] = "Proto_NewBieAdventureActivityNotOpen"] = 3100254, e[r[3100255] = "Proto_NewBieAdventureActivityCfgNotFound"] = 3100255, e[r[3100256] = "Proto_NewBieAdventureActivityEnd"] = 3100256, e[r[3100257] = "Proto_NewBieAdventureInvalidInput"] = 3100257, e[r[3100258] = "Proto_NewBieAdventureChapterV2CfgNotFound"] = 3100258, e[r[3100259] = "Proto_NewBieAdventureTaskV2CfgNotFound"] = 3100259, e[r[3100260] = "Proto_NewBieAdventureV2RewardAlreadyTaken"] = 3100260, e[r[3100261] = "Proto_NewBieAdventureV2RewardDropFail"] = 3100261, e[r[3100262] = "Proto_NewBieAdventureV2ChapterLocked"] = 3100262, e[r[3100263] = "Proto_NewBieAdventureV2ChapterRewardNotReady"] = 3100263, e[r[3100264] = "Proto_NewBieAdventureV2NoTaskConfig"] = 3100264, e[r[3100265] = "Proto_NewBieAdventureV2RoleNotSet"] = 3100265, e[r[3100266] = "Proto_NewBieAdventureV2RoleInvalid"] = 3100266, e[r[3100267] = "Proto_NewBieAdventureV2TasksCrossChapter"] = 3100267, e[r[3100268] = "Proto_NewBieAdventureV2TaskNotComplete"] = 3100268, e[r[3100269] = "Proto_GeneralDailyResetCronNotFound"] = 3100269, e[r[3100270] = "Proto_ActivitySignConfigNotFound"] = 3100270, e[r[3100271] = "Proto_SignActivityFreeDropNoConfig"] = 3100271, e[r[3100272] = "Proto_SignActivityFreeDropAlreadyTaken"] = 3100272, e[r[3100273] = "Proto_NewBieV2NoLicense"] = 3100273, e[r[3100274] = "Proto_NewBieV1NoLicense"] = 3100274, e[r[3100275] = "Proto_WeekCardPersonalNoPermission"] = 3100275, e[r[3100276] = "Proto_WeekCardPersonalPermissionExpired"] = 3100276, e[r[3100277] = "Proto_WeekCardNotPersonal"] = 3100277, e[r[3100286] = "Proto_WeekCardInputErr"] = 3100286, e[r[3100278] = "Proto_WeekCardRecycleNoPermission"] = 3100278, e[r[3100323] = "Proto_NewPlayerSupportSameParent"] = 3100323, e[r[3100279] = "Proto_NewBieCourseV2ActivityNotOpen"] = 3100279, e[r[3100280] = "Proto_NewBieCourseV2ActivityCfgNotFound"] = 3100280, e[r[3100281] = "Proto_NewBieCourseV2ActivityEnd"] = 3100281, e[r[3100282] = "Proto_NewBieCourseV2InvalidInput"] = 3100282, e[r[3100283] = "Proto_NewBieCourseV2CfgNotFound"] = 3100283, e[r[3100284] = "Proto_NewBieCourseV2LevelNotEnough"] = 3100284, e[r[3100285] = "Proto_NewBieCourseV2RewardAlreadyTaken"] = 3100285, e[r[32e5] = "Proto_ErrNotGetFightInfoDtType"] = 32e5, e[r[3200001] = "Proto_ErrFightInfoDtType"] = 3200001, e[r[3200002] = "Proto_ErrSetFightInfoDtType"] = 3200002, e[r[3200003] = "Proto_ErrChangeDtTypeParamError"] = 3200003, e[r[33e5] = "Proto_ErrCurSceneNotMatch"] = 33e5, e[r[3300001] = "Proto_ErrTargetNotForDeadEye"] = 3300001, e[r[3300002] = "Proto_ErrDeadEyeCount"] = 3300002, e[r[3300003] = "Proto_ErrNoMoveEvent"] = 3300003, e[r[3300004] = "Proto_ErrEntityTypeNotSupport"] = 3300004, e[r[3300005] = "Proto_ErrExploreSkillNoActions"] = 3300005, e[r[3300006] = "Proto_ErrExploreSkillActionMultiGame"] = 3300006, e[r[3300007] = "Proto_ErrExploreSkillActionNotExist"] = 3300007, e[r[3300008] = "Proto_ErrMonsterNotGameplayTagComp"] = 3300008, e[r[3300009] = "Proto_ErrDecalEffectNotFound"] = 3300009, e[r[3300010] = "Proto_ErrEntityNotInCurMap"] = 3300010, e[r[3300011] = "Proto_ErrEntityNotInCurScene"] = 3300011, e[r[3300012] = "Proto_ErrEntityNotForNpcTimeSchedule"] = 3300012, e[r[3300013] = "Proto_ErrEntityNotInAnySchedule"] = 3300013, e[r[3300014] = "Proto_ErrSplineConfigNotFound"] = 3300014, e[r[3300015] = "Proto_ErrSplineIdxOutofBound"] = 3300015, e[r[3300016] = "Proto_ErrPositionConfig"] = 3300016, e[r[3300017] = "Proto_ErrSplineNotForTimeSchedule"] = 3300017, e[r[3300018] = "Proto_ErrHostPlayerNotSame"] = 3300018, e[r[3300019] = "Proto_ErrInteractType"] = 3300019, e[r[3300020] = "Proto_ErrEntityAlreadyDie"] = 3300020, e[r[3300021] = "Proto_ErrEntityAlreadyDestroyed"] = 3300021, e[r[3300022] = "Proto_ErrRequestLimitExceeded"] = 3300022, e[r[3300023] = "Proto_ErrOptionOutofBound"] = 3300023, e[r[3300024] = "Proto_ErrHoldHandInvalidActionType"] = 3300024, e[r[3300025] = "Proto_ErrMultiPreconditionChainError"] = 3300025, e[r[34e5] = "Proto_ErrBlackScreenIllegalSource"] = 34e5, e[r[3400001] = "Proto_ErrBeamReceiveEntityNotConfig"] = 3400001, e[r[3400002] = "Proto_ErrBeamReceiveCondition"] = 3400002, e[r[3400003] = "Proto_ErrBeamReceiveEntityNotConfig2"] = 3400003, e[r[3400004] = "Proto_ErrFlowerPollutionNotConfig"] = 3400004, e[r[3400005] = "Proto_ErrorFlowerPollutionState"] = 3400005, e[r[3400006] = "Proto_ErrDollGarbTimeOut"] = 3400006, e[r[3400007] = "Proto_ErrGrabMachineEntityNotConfig"] = 3400007, e[r[3400008] = "Proto_ErrGrabItemNotInConfig"] = 3400008, e[r[3400009] = "Proto_ErrItemHasBeenClipped"] = 3400009, e[r[3400010] = "Proto_ErrDollGrabNoCsvConfig"] = 3400010, e[r[3400011] = "Proto_ErrPlayerNotStartedPlaying"] = 3400011, e[r[3400012] = "Proto_ErrGrabShowcaseEntityNotConfig"] = 3400012, e[r[3400013] = "Proto_ErrPlayerBagNotDoll"] = 3400013, e[r[3400014] = "Proto_ErrDollIsDelivered"] = 3400014, e[r[3400015] = "Proto_ErrPlayerAlreadyPlaying"] = 3400015, e[r[3400016] = "Proto_ErrGrabItemTypeMismatch"] = 3400016, e[r[3400017] = "Proto_ErrDollGrabAlreadyPaused"] = 3400017, e[r[3400018] = "Proto_ErrDollGrabNotPaused"] = 3400018, e[r[3400019] = "Proto_ErrDollMachineDropReward"] = 3400019, e); o.yOs = (ie.create = function r(t)
     {
         return new ie(t)
     }; ie.encode = function r(t, e)
@@ -47557,8 +47557,8 @@ $root.Aki = function ()
         return n
     }, io); o.imd = (Object.defineProperty(n.prototype, "OIg",
     {
-        get: $util.oneOfGetter(e = ["K7n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["K7n"]),
+        set: $util.oneOfSetter(r)
     }); n.create = function r(t)
     {
         return new n(t)
@@ -48107,7 +48107,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Wo); o.JL_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_LogType_SecGetReportData2Flow"] = 0, e[t[1] = "Proto_LogType_SecFBRoundStartFlow"] = 1, e[t[2] = "Proto_LogType_SecFBRoundEndFlow"] = 2, e[t[3] = "Proto_LogType_SecRoleFightFlow_BigWorldStart"] = 3, e[t[4] = "Proto_LogType_SecRoleFightFlow_BigWorldEnd"] = 4, e[t[5] = "Proto_LogType_SecRoleFightFlow_InstStart"] = 5, e[t[6] = "Proto_LogType_SecRoleFightFlow_InstEnd"] = 6, e[t[7] = "Proto_LogType_SecWorldInfoFlow_Start"] = 7, e[t[8] = "Proto_LogType_SecWorldInfoFlow_End"] = 8, e[t[9] = "Proto_LogType_SecWorldStartFlow"] = 9, e[t[10] = "Proto_LogType_SecWorldSEndFlow"] = 10, e); o.Yd_ = (go.create = function r(t)
+    }, Wo); o.JL_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_LogType_SecGetReportData2Flow"] = 0, r[e[1] = "Proto_LogType_SecFBRoundStartFlow"] = 1, r[e[2] = "Proto_LogType_SecFBRoundEndFlow"] = 2, r[e[3] = "Proto_LogType_SecRoleFightFlow_BigWorldStart"] = 3, r[e[4] = "Proto_LogType_SecRoleFightFlow_BigWorldEnd"] = 4, r[e[5] = "Proto_LogType_SecRoleFightFlow_InstStart"] = 5, r[e[6] = "Proto_LogType_SecRoleFightFlow_InstEnd"] = 6, r[e[7] = "Proto_LogType_SecWorldInfoFlow_Start"] = 7, r[e[8] = "Proto_LogType_SecWorldInfoFlow_End"] = 8, r[e[9] = "Proto_LogType_SecWorldStartFlow"] = 9, r[e[10] = "Proto_LogType_SecWorldSEndFlow"] = 10, r); o.Yd_ = (go.create = function r(t)
     {
         return new go(t)
     }; go.encode = function r(t, e)
@@ -48879,7 +48879,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Vo); o.kks = (t = {}, (e = Object.create(t))[t[0] = "Proto_Player"] = 0, e[t[1] = "Proto_Npc"] = 1, e[t[2] = "Proto_Monster"] = 2, e[t[5] = "Proto_SceneItem"] = 5, e[t[6] = "Proto_Custom"] = 6, e[t[7] = "Proto_Vision"] = 7, e[t[8] = "Proto_Animal"] = 8, e[t[9] = "Proto_ClientOnly"] = 9, e[t[10] = "HI_"] = 10, e[t[11] = "Proto_PlayerEntity"] = 11, e[t[12] = "Proto_SceneEntity"] = 12, e); o.Nks = (t = {}, (e = Object.create(t))[t[0] = "Proto_SceneInit"] = 0, e[t[1] = "Proto_Normal"] = 1, e); o.Fks = (t = {}, (e = Object.create(t))[t[0] = "Proto_RemoveTypeForce"] = 0, e[t[1] = "HpIsZero"] = 1, e[t[2] = "Proto_Destructible"] = 2, e[t[3] = "Proto_RemoveTypeNormal"] = 3, e[t[4] = "Proto_RemoveTypeCapture"] = 4, e[t[5] = "Proto_RemoveTypeTreasureBox"] = 5, e[t[6] = "Proto_RemoveTypeDrop"] = 6, e[t[7] = "Proto_MonsterBoom"] = 7, e[t[8] = "Proto_RemoveTypeResetByModeChange"] = 8, e[t[9] = "Proto_RemoveTypSimpleCombat"] = 9, e[t[10] = "Proto_RbBlockDestroyed"] = 10, e[t[11] = "Proto_AllRoleDying"] = 11, e[t[12] = "Proto_DyingTimeOut"] = 12, e); o.Vks = (t = {}, (e = Object.create(t))[t[0] = "Proto_EAttributeType_None"] = 0, e[t[1] = "Proto_Lv"] = 1, e[t[2] = "l5n"] = 2, e[t[3] = "Proto_Life"] = 3, e[t[4] = "Proto_Sheild"] = 4, e[t[5] = "Proto_SheildDamageChange"] = 5, e[t[6] = "Proto_SheildDamageReduce"] = 6, e[t[7] = "Proto_Atk"] = 7, e[t[8] = "Proto_Crit"] = 8, e[t[9] = "Proto_CritDamage"] = 9, e[t[10] = "Proto_Def"] = 10, e[t[11] = "Proto_EnergyEfficiency"] = 11, e[t[12] = "Proto_CdReduse"] = 12, e[t[13] = "Proto_ElementEfficiency"] = 13, e[t[14] = "Proto_DamageChangeNormalSkill"] = 14, e[t[15] = "Proto_DamageChange"] = 15, e[t[16] = "Proto_DamageReduce"] = 16, e[t[17] = "Proto_DamageChangeAuto"] = 17, e[t[18] = "Proto_DamageChangeCast"] = 18, e[t[19] = "Proto_DamageChangeUltra"] = 19, e[t[20] = "Proto_DamageChangeQte"] = 20, e[t[21] = "Proto_DamageChangePhys"] = 21, e[t[22] = "Proto_DamageChangeElement1"] = 22, e[t[23] = "Proto_DamageChangeElement2"] = 23, e[t[24] = "Proto_DamageChangeElement3"] = 24, e[t[25] = "Proto_DamageChangeElement4"] = 25, e[t[26] = "Proto_DamageChangeElement5"] = 26, e[t[27] = "Proto_DamageChangeElement6"] = 27, e[t[28] = "Proto_DamageResistancePhys"] = 28, e[t[29] = "Proto_DamageResistanceElement1"] = 29, e[t[30] = "Proto_DamageResistanceElement2"] = 30, e[t[31] = "Proto_DamageResistanceElement3"] = 31, e[t[32] = "Proto_DamageResistanceElement4"] = 32, e[t[33] = "Proto_DamageResistanceElement5"] = 33, e[t[34] = "Proto_DamageResistanceElement6"] = 34, e[t[35] = "Proto_HealChange"] = 35, e[t[36] = "Proto_HealedChange"] = 36, e[t[37] = "Proto_DamageReducePhys"] = 37, e[t[38] = "Proto_DamageReduceElement1"] = 38, e[t[39] = "Proto_DamageReduceElement2"] = 39, e[t[40] = "Proto_DamageReduceElement3"] = 40, e[t[41] = "Proto_DamageReduceElement4"] = 41, e[t[42] = "Proto_DamageReduceElement5"] = 42, e[t[43] = "Proto_DamageReduceElement6"] = 43, e[t[44] = "Proto_SpecialEnergy5Max"] = 44, e[t[45] = "Proto_SpecialEnergy5"] = 45, e[t[46] = "Proto_ReactionChange3"] = 46, e[t[47] = "Proto_ReactionChange4"] = 47, e[t[48] = "Proto_ReactionChange5"] = 48, e[t[49] = "Proto_ReactionChange6"] = 49, e[t[50] = "Proto_ReactionChange7"] = 50, e[t[51] = "Proto_ReactionChange8"] = 51, e[t[52] = "Proto_ReactionChange9"] = 52, e[t[53] = "Proto_ReactionChange10"] = 53, e[t[54] = "Proto_ReactionChange11"] = 54, e[t[55] = "Proto_ReactionChange12"] = 55, e[t[56] = "Proto_ReactionChange13"] = 56, e[t[57] = "Proto_ReactionChange14"] = 57, e[t[58] = "Proto_ReactionChange15"] = 58, e[t[59] = "Proto_EnergyMax"] = 59, e[t[60] = "Proto_Energy"] = 60, e[t[61] = "Proto_SpecialEnergy1Max"] = 61, e[t[62] = "Proto_SpecialEnergy1"] = 62, e[t[63] = "Proto_SpecialEnergy2Max"] = 63, e[t[64] = "Proto_SpecialEnergy2"] = 64, e[t[65] = "Proto_SpecialEnergy3Max"] = 65, e[t[66] = "Proto_SpecialEnergy3"] = 66, e[t[67] = "Proto_SpecialEnergy4Max"] = 67, e[t[68] = "Proto_SpecialEnergy4"] = 68, e[t[69] = "Proto_StrengthMax"] = 69, e[t[70] = "Proto_Strength"] = 70, e[t[71] = "Proto_StrengthRecover"] = 71, e[t[72] = "Proto_StrengthPunishTime"] = 72, e[t[73] = "Proto_StrengthRun"] = 73, e[t[74] = "Proto_StrengthSwim"] = 74, e[t[75] = "Proto_StrengthFastSwim"] = 75, e[t[76] = "Proto_ElementEnergyMax"] = 76, e[t[77] = "Proto_ElementEnergy"] = 77, e[t[78] = "Proto_HardnessMax"] = 78, e[t[79] = "Proto_Hardness"] = 79, e[t[80] = "Proto_HardnessRecover"] = 80, e[t[81] = "Proto_HardnessPunishTime"] = 81, e[t[82] = "Proto_HardnessChange"] = 82, e[t[83] = "Proto_HardnessReduce"] = 83, e[t[84] = "Proto_ToughMax"] = 84, e[t[85] = "Proto_Tough"] = 85, e[t[86] = "Proto_ToughRecover"] = 86, e[t[87] = "Proto_ToughChange"] = 87, e[t[88] = "Proto_ToughReduce"] = 88, e[t[89] = "Proto_ElementPower1"] = 89, e[t[90] = "Proto_ElementPower2"] = 90, e[t[91] = "Proto_ElementPower3"] = 91, e[t[92] = "Proto_ElementPower4"] = 92, e[t[93] = "Proto_ElementPower5"] = 93, e[t[94] = "Proto_ElementPower6"] = 94, e[t[95] = "Proto_SpecialDamageChange"] = 95, e[t[96] = "Proto_StrengthFastClimbCost"] = 96, e[t[97] = "Proto_ElementPropertyType"] = 97, e[t[98] = "Proto_WeakTime"] = 98, e[t[99] = "Proto_IgnoreDefRate"] = 99, e[t[100] = "Proto_IgnoreDamageResistancePhys"] = 100, e[t[101] = "Proto_IgnoreDamageResistanceElement1"] = 101, e[t[102] = "Proto_IgnoreDamageResistanceElement2"] = 102, e[t[103] = "Proto_IgnoreDamageResistanceElement3"] = 103, e[t[104] = "Proto_IgnoreDamageResistanceElement4"] = 104, e[t[105] = "Proto_IgnoreDamageResistanceElement5"] = 105, e[t[106] = "Proto_IgnoreDamageResistanceElement6"] = 106, e[t[107] = "Proto_SkillToughRatio"] = 107, e[t[108] = "Proto_StrengthClimbJump"] = 108, e[t[109] = "Proto_StrengthGliding"] = 109, e[t[110] = "Proto_Mass"] = 110, e[t[111] = "Proto_BrakingFrictionFactor"] = 111, e[t[112] = "Proto_GravityScale"] = 112, e[t[113] = "vVn"] = 113, e[t[114] = "Proto_DamageChangePhantom"] = 114, e[t[115] = "Proto_AutoAttackSpeed"] = 115, e[t[116] = "Proto_CastAttackSpeed"] = 116, e[t[117] = "Proto_StatusBuildUp1Max"] = 117, e[t[118] = "Proto_StatusBuildUp1"] = 118, e[t[119] = "Proto_StatusBuildUp2Max"] = 119, e[t[120] = "Proto_StatusBuildUp2"] = 120, e[t[121] = "Proto_StatusBuildUp3Max"] = 121, e[t[122] = "Proto_StatusBuildUp3"] = 122, e[t[123] = "Proto_StatusBuildUp4Max"] = 123, e[t[124] = "Proto_StatusBuildUp4"] = 124, e[t[125] = "Proto_StatusBuildUp5Max"] = 125, e[t[126] = "Proto_StatusBuildUp5"] = 126, e[t[127] = "Proto_RageMax"] = 127, e[t[128] = "Proto_Rage"] = 128, e[t[129] = "Proto_RageRecover"] = 129, e[t[130] = "Proto_RagePunishTime"] = 130, e[t[131] = "Proto_RageChange"] = 131, e[t[132] = "Proto_RageReduce"] = 132, e[t[133] = "Proto_ToughRecoverDelayTime"] = 133, e[t[134] = "jIm"] = 134, e[t[135] = "Proto_ParalysisTimeMax"] = 135, e[t[136] = "Proto_ParalysisTime"] = 136, e[t[137] = "Proto_ParalysisTimeRecover"] = 137, e[t[138] = "Proto_WeaknessBuildUp"] = 138, e[t[139] = "Proto_WeaknessBuildUpMax"] = 139, e[t[140] = "Proto_WeaknessTotalBonus"] = 140, e[t[141] = "Proto_BreakWeaknessRatio"] = 141, e[t[142] = "Proto_WeaknessMastery"] = 142, e[t[143] = "EAttributeType_MAX"] = 143, e), o.$ks = (Ko.create = function r(t)
+    }, Vo); o.kks = (e = {}, (r = Object.create(e))[e[0] = "Proto_Player"] = 0, r[e[1] = "Proto_Npc"] = 1, r[e[2] = "Proto_Monster"] = 2, r[e[5] = "Proto_SceneItem"] = 5, r[e[6] = "Proto_Custom"] = 6, r[e[7] = "Proto_Vision"] = 7, r[e[8] = "Proto_Animal"] = 8, r[e[9] = "Proto_ClientOnly"] = 9, r[e[10] = "HI_"] = 10, r[e[11] = "Proto_PlayerEntity"] = 11, r[e[12] = "Proto_SceneEntity"] = 12, r); o.Nks = (e = {}, (r = Object.create(e))[e[0] = "Proto_SceneInit"] = 0, r[e[1] = "Proto_Normal"] = 1, r); o.Fks = (e = {}, (r = Object.create(e))[e[0] = "Proto_RemoveTypeForce"] = 0, r[e[1] = "HpIsZero"] = 1, r[e[2] = "Proto_Destructible"] = 2, r[e[3] = "Proto_RemoveTypeNormal"] = 3, r[e[4] = "Proto_RemoveTypeCapture"] = 4, r[e[5] = "Proto_RemoveTypeTreasureBox"] = 5, r[e[6] = "Proto_RemoveTypeDrop"] = 6, r[e[7] = "Proto_MonsterBoom"] = 7, r[e[8] = "Proto_RemoveTypeResetByModeChange"] = 8, r[e[9] = "Proto_RemoveTypSimpleCombat"] = 9, r[e[10] = "Proto_RbBlockDestroyed"] = 10, r[e[11] = "Proto_AllRoleDying"] = 11, r[e[12] = "Proto_DyingTimeOut"] = 12, r); o.Vks = (e = {}, (r = Object.create(e))[e[0] = "Proto_EAttributeType_None"] = 0, r[e[1] = "Proto_Lv"] = 1, r[e[2] = "l5n"] = 2, r[e[3] = "Proto_Life"] = 3, r[e[4] = "Proto_Sheild"] = 4, r[e[5] = "Proto_SheildDamageChange"] = 5, r[e[6] = "Proto_SheildDamageReduce"] = 6, r[e[7] = "Proto_Atk"] = 7, r[e[8] = "Proto_Crit"] = 8, r[e[9] = "Proto_CritDamage"] = 9, r[e[10] = "Proto_Def"] = 10, r[e[11] = "Proto_EnergyEfficiency"] = 11, r[e[12] = "Proto_CdReduse"] = 12, r[e[13] = "Proto_ElementEfficiency"] = 13, r[e[14] = "Proto_DamageChangeNormalSkill"] = 14, r[e[15] = "Proto_DamageChange"] = 15, r[e[16] = "Proto_DamageReduce"] = 16, r[e[17] = "Proto_DamageChangeAuto"] = 17, r[e[18] = "Proto_DamageChangeCast"] = 18, r[e[19] = "Proto_DamageChangeUltra"] = 19, r[e[20] = "Proto_DamageChangeQte"] = 20, r[e[21] = "Proto_DamageChangePhys"] = 21, r[e[22] = "Proto_DamageChangeElement1"] = 22, r[e[23] = "Proto_DamageChangeElement2"] = 23, r[e[24] = "Proto_DamageChangeElement3"] = 24, r[e[25] = "Proto_DamageChangeElement4"] = 25, r[e[26] = "Proto_DamageChangeElement5"] = 26, r[e[27] = "Proto_DamageChangeElement6"] = 27, r[e[28] = "Proto_DamageResistancePhys"] = 28, r[e[29] = "Proto_DamageResistanceElement1"] = 29, r[e[30] = "Proto_DamageResistanceElement2"] = 30, r[e[31] = "Proto_DamageResistanceElement3"] = 31, r[e[32] = "Proto_DamageResistanceElement4"] = 32, r[e[33] = "Proto_DamageResistanceElement5"] = 33, r[e[34] = "Proto_DamageResistanceElement6"] = 34, r[e[35] = "Proto_HealChange"] = 35, r[e[36] = "Proto_HealedChange"] = 36, r[e[37] = "Proto_DamageReducePhys"] = 37, r[e[38] = "Proto_DamageReduceElement1"] = 38, r[e[39] = "Proto_DamageReduceElement2"] = 39, r[e[40] = "Proto_DamageReduceElement3"] = 40, r[e[41] = "Proto_DamageReduceElement4"] = 41, r[e[42] = "Proto_DamageReduceElement5"] = 42, r[e[43] = "Proto_DamageReduceElement6"] = 43, r[e[44] = "Proto_SpecialEnergy5Max"] = 44, r[e[45] = "Proto_SpecialEnergy5"] = 45, r[e[46] = "Proto_ReactionChange3"] = 46, r[e[47] = "Proto_ReactionChange4"] = 47, r[e[48] = "Proto_ReactionChange5"] = 48, r[e[49] = "Proto_ReactionChange6"] = 49, r[e[50] = "Proto_ReactionChange7"] = 50, r[e[51] = "Proto_ReactionChange8"] = 51, r[e[52] = "Proto_ReactionChange9"] = 52, r[e[53] = "Proto_ReactionChange10"] = 53, r[e[54] = "Proto_ReactionChange11"] = 54, r[e[55] = "Proto_ReactionChange12"] = 55, r[e[56] = "Proto_ReactionChange13"] = 56, r[e[57] = "Proto_ReactionChange14"] = 57, r[e[58] = "Proto_ReactionChange15"] = 58, r[e[59] = "Proto_EnergyMax"] = 59, r[e[60] = "Proto_Energy"] = 60, r[e[61] = "Proto_SpecialEnergy1Max"] = 61, r[e[62] = "Proto_SpecialEnergy1"] = 62, r[e[63] = "Proto_SpecialEnergy2Max"] = 63, r[e[64] = "Proto_SpecialEnergy2"] = 64, r[e[65] = "Proto_SpecialEnergy3Max"] = 65, r[e[66] = "Proto_SpecialEnergy3"] = 66, r[e[67] = "Proto_SpecialEnergy4Max"] = 67, r[e[68] = "Proto_SpecialEnergy4"] = 68, r[e[69] = "Proto_StrengthMax"] = 69, r[e[70] = "Proto_Strength"] = 70, r[e[71] = "Proto_StrengthRecover"] = 71, r[e[72] = "Proto_StrengthPunishTime"] = 72, r[e[73] = "Proto_StrengthRun"] = 73, r[e[74] = "Proto_StrengthSwim"] = 74, r[e[75] = "Proto_StrengthFastSwim"] = 75, r[e[76] = "Proto_ElementEnergyMax"] = 76, r[e[77] = "Proto_ElementEnergy"] = 77, r[e[78] = "Proto_HardnessMax"] = 78, r[e[79] = "Proto_Hardness"] = 79, r[e[80] = "Proto_HardnessRecover"] = 80, r[e[81] = "Proto_HardnessPunishTime"] = 81, r[e[82] = "Proto_HardnessChange"] = 82, r[e[83] = "Proto_HardnessReduce"] = 83, r[e[84] = "Proto_ToughMax"] = 84, r[e[85] = "Proto_Tough"] = 85, r[e[86] = "Proto_ToughRecover"] = 86, r[e[87] = "Proto_ToughChange"] = 87, r[e[88] = "Proto_ToughReduce"] = 88, r[e[89] = "Proto_ElementPower1"] = 89, r[e[90] = "Proto_ElementPower2"] = 90, r[e[91] = "Proto_ElementPower3"] = 91, r[e[92] = "Proto_ElementPower4"] = 92, r[e[93] = "Proto_ElementPower5"] = 93, r[e[94] = "Proto_ElementPower6"] = 94, r[e[95] = "Proto_SpecialDamageChange"] = 95, r[e[96] = "Proto_StrengthFastClimbCost"] = 96, r[e[97] = "Proto_ElementPropertyType"] = 97, r[e[98] = "Proto_WeakTime"] = 98, r[e[99] = "Proto_IgnoreDefRate"] = 99, r[e[100] = "Proto_IgnoreDamageResistancePhys"] = 100, r[e[101] = "Proto_IgnoreDamageResistanceElement1"] = 101, r[e[102] = "Proto_IgnoreDamageResistanceElement2"] = 102, r[e[103] = "Proto_IgnoreDamageResistanceElement3"] = 103, r[e[104] = "Proto_IgnoreDamageResistanceElement4"] = 104, r[e[105] = "Proto_IgnoreDamageResistanceElement5"] = 105, r[e[106] = "Proto_IgnoreDamageResistanceElement6"] = 106, r[e[107] = "Proto_SkillToughRatio"] = 107, r[e[108] = "Proto_StrengthClimbJump"] = 108, r[e[109] = "Proto_StrengthGliding"] = 109, r[e[110] = "Proto_Mass"] = 110, r[e[111] = "Proto_BrakingFrictionFactor"] = 111, r[e[112] = "Proto_GravityScale"] = 112, r[e[113] = "vVn"] = 113, r[e[114] = "Proto_DamageChangePhantom"] = 114, r[e[115] = "Proto_AutoAttackSpeed"] = 115, r[e[116] = "Proto_CastAttackSpeed"] = 116, r[e[117] = "Proto_StatusBuildUp1Max"] = 117, r[e[118] = "Proto_StatusBuildUp1"] = 118, r[e[119] = "Proto_StatusBuildUp2Max"] = 119, r[e[120] = "Proto_StatusBuildUp2"] = 120, r[e[121] = "Proto_StatusBuildUp3Max"] = 121, r[e[122] = "Proto_StatusBuildUp3"] = 122, r[e[123] = "Proto_StatusBuildUp4Max"] = 123, r[e[124] = "Proto_StatusBuildUp4"] = 124, r[e[125] = "Proto_StatusBuildUp5Max"] = 125, r[e[126] = "Proto_StatusBuildUp5"] = 126, r[e[127] = "Proto_RageMax"] = 127, r[e[128] = "Proto_Rage"] = 128, r[e[129] = "Proto_RageRecover"] = 129, r[e[130] = "Proto_RagePunishTime"] = 130, r[e[131] = "Proto_RageChange"] = 131, r[e[132] = "Proto_RageReduce"] = 132, r[e[133] = "Proto_ToughRecoverDelayTime"] = 133, r[e[134] = "jIm"] = 134, r[e[135] = "Proto_ParalysisTimeMax"] = 135, r[e[136] = "Proto_ParalysisTime"] = 136, r[e[137] = "Proto_ParalysisTimeRecover"] = 137, r[e[138] = "Proto_WeaknessBuildUp"] = 138, r[e[139] = "Proto_WeaknessBuildUpMax"] = 139, r[e[140] = "Proto_WeaknessTotalBonus"] = 140, r[e[141] = "Proto_BreakWeaknessRatio"] = 141, r[e[142] = "Proto_WeaknessMastery"] = 142, r[e[143] = "EAttributeType_MAX"] = 143, r), o.$ks = (Ko.create = function r(t)
     {
         return new Ko(t)
     }; Ko.encode = function r(t, e)
@@ -49472,7 +49472,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, cn); o.ADm = (t = {}, (e = Object.create(t))[t[0] = "Proto_BStateAll"] = 0, e[t[1] = "Proto_BStateSimple"] = 1, e[t[2] = "Proto_BStateComplete"] = 2, e), o.e$n = (un.create = function r(t)
+    }, cn); o.ADm = (e = {}, (r = Object.create(e))[e[0] = "Proto_BStateAll"] = 0, r[e[1] = "Proto_BStateSimple"] = 1, r[e[2] = "Proto_BStateComplete"] = 2, r), o.e$n = (un.create = function r(t)
     {
         return new un(t)
     }; un.encode = function r(t, e)
@@ -50167,7 +50167,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, An); o.tw_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_None"] = 0, e[t[1] = "Proto_ActionOpenSystem"] = 1, e[t[2] = "Proto_SoaringChallenge"] = 2, e[t[3] = "Proto_FishingHandIn"] = 3, e[t[4] = "Proto_GreatSwordChallenge"] = 4, e[t[5] = "Proto_InfrHandIn"] = 5, e[t[6] = "Proto_MotorRaceChallenge"] = 6, e[t[7] = "Proto_InfrV2HandIn"] = 7, e[t[8] = "Proto_GiantSystem"] = 8, e); o.mS_ = (Bn.create = function r(t)
+    }, An); o.tw_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_ActionOpenSystem"] = 1, r[e[2] = "Proto_SoaringChallenge"] = 2, r[e[3] = "Proto_FishingHandIn"] = 3, r[e[4] = "Proto_GreatSwordChallenge"] = 4, r[e[5] = "Proto_InfrHandIn"] = 5, r[e[6] = "Proto_MotorRaceChallenge"] = 6, r[e[7] = "Proto_InfrV2HandIn"] = 7, r[e[8] = "Proto_GiantSystem"] = 8, r); o.mS_ = (Bn.create = function r(t)
     {
         return new Bn(t)
     }; Bn.encode = function r(t, e)
@@ -50341,8 +50341,8 @@ $root.Aki = function ()
         return n
     }, Un); o.iw_ = (Object.defineProperty(i.prototype, "kFs",
     {
-        get: $util.oneOfGetter(t = ["dS_", "mS_", "fS_", "j$c", "O3m", "sAf", "n8C", "gAy"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["dS_", "mS_", "fS_", "j$c", "O3m", "sAf", "n8C", "gAy"]),
+        set: $util.oneOfSetter(e)
     }); i.create = function r(t)
     {
         return new i(t)
@@ -50769,7 +50769,7 @@ $root.Aki = function ()
             i >>> 3 == 4 ? n.Cvs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, ni); o.lyu = (e = {}, (t = Object.create(e))[e[0] = "Proto_Close"] = 0, t[e[1] = "V2_"] = 1, t); o.a4m = (e = {}, (t = Object.create(e))[e[0] = "Proto_Observatory"] = 0, t[e[1] = "Proto_Road"] = 1, t); o.h8C = (e = {}, (t = Object.create(e))[e[0] = "Proto_Village"] = 0, t[e[1] = "mcf"] = 1, t); o.wsg = (ii.create = function r(t)
+    }, ni); o.lyu = (r = {}, (e = Object.create(r))[r[0] = "Proto_Close"] = 0, e[r[1] = "V2_"] = 1, e); o.a4m = (r = {}, (e = Object.create(r))[r[0] = "Proto_Observatory"] = 0, e[r[1] = "Proto_Road"] = 1, e); o.h8C = (r = {}, (e = Object.create(r))[r[0] = "Proto_Village"] = 0, e[r[1] = "mcf"] = 1, e); o.wsg = (ii.create = function r(t)
     {
         return new ii(t)
     }; ii.encode = function r(t, e)
@@ -50849,10 +50849,10 @@ $root.Aki = function ()
             i >>> 3 == 2 ? n.Cvs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, fi); o.TOs = (e = {}, (t = Object.create(e))[e[0] = "vvs"] = 0, t[e[1] = "pvs"] = 1, t[e[2] = "Mvs"] = 2, t[e[3] = "Svs"] = 3, t[e[4] = "Evs"] = 4, t[e[5] = "Proto_EntityStateChangeAction"] = 5, t[e[6] = "Ivs"] = 6, t[e[7] = "Tvs"] = 7, t[e[8] = "Proto_EntityLeaveTrigger"] = 8, t[e[9] = "Rvs"] = 9, t[e[10] = "Dvs"] = 10, t[e[11] = "Avs"] = 11, t[e[12] = "Pvs"] = 12, t[e[13] = "Uvs"] = 13, t[e[14] = "wvs"] = 14, t[e[15] = "xvs"] = 15, t[e[16] = "bvs"] = 16, t[e[17] = "Bvs"] = 17, t[e[18] = "qvs"] = 18, t[e[19] = "Gvs"] = 19, t[e[20] = "Ovs"] = 20, t[e[21] = "kvs"] = 21, t[e[22] = "Nvs"] = 22, t[e[23] = "Fvs"] = 23, t[e[24] = "Vvs"] = 24, t[e[25] = "$vs"] = 25, t[e[26] = "Hvs"] = 26, t[e[27] = "jvs"] = 27, t[e[28] = "Wvs"] = 28, t[e[29] = "Proto_GmPlayFlow"] = 29, t[e[30] = "Proto_SceneItemLifeCycleComponentCreate"] = 30, t[e[31] = "Proto_SceneItemLifeCycleComponentDetroy"] = 31, t[e[32] = "Proto_GameCtxGm"] = 32, t[e[33] = "Proto_FlowActionCtx"] = 33, t[e[34] = "Yvs"] = 34, t[e[35] = "Proto_ChildQuestNodeFixAction"] = 35, t[e[36] = "Proto_ConditionNodeFixAction"] = 36, t[e[37] = "Proto_EntityFixAction"] = 37, t[e[38] = "Proto_ConditionNode"] = 38, t[e[39] = "Jvs"] = 39, t[e[40] = "zvs"] = 40, t[e[41] = "Proto_ChildQuestNodeCondition"] = 41, t[e[42] = "Proto_EntityStateChangeConditionAction"] = 42, t[e[43] = "Proto_RequestPlayerGameCurrStateBt"] = 43, t[e[44] = "Proto_RequestEntityCurrState"] = 44, t[e[45] = "Proto_TriggerConditionListeningAction"] = 45, t[e[46] = "F7s"] = 46, t[e[47] = "Proto_EntityVisibleCondition"] = 47, t[e[48] = "Proto_FailedNodeTeleport"] = 48, t[e[49] = "Proto_LeaveInstEscActionCtx"] = 49, t[e[50] = "Proto_TrampleActiveActionCtx"] = 50, t[e[51] = "Proto_TrampleDeActiveActionCtx"] = 51, t[e[52] = "Proto_DefaultGameCtx"] = 52, t[e[53] = "Proto_LevelPlayExploratoryCtx"] = 53, t[e[54] = "Proto_RenjuCompleteActionCtx"] = 54, t[e[55] = "Proto_JigsawFoundationMatchedActionCtx"] = 55, t[e[56] = "Proto_CompositionFixAction"] = 56, t[e[57] = "ES_"] = 57, t[e[58] = "Proto_HookLockPointActionCtx"] = 58, t[e[59] = "Proto_ClientTriggerActionCtx"] = 59, t[e[60] = "TS_"] = 60, t[e[61] = "Proto_LevelSequenceFrameEventAction"] = 61, t[e[62] = "Proto_JigsawFoundationMatchedConditionActionCtx"] = 62, t[e[63] = "Proto_CameraAlertComponentCreate"] = 63, t[e[64] = "Proto_RenjuExitMatchedAction"] = 64, t[e[65] = "Proto_RenjuExitUnMatchedAction"] = 65, t[e[66] = "ulc"] = 66, t[e[67] = "Proto_EffectAreaConditionListeningAction"] = 67, t[e[68] = "Proto_OccupationInfoAction"] = 68, t[e[69] = "Proto_EntityHeadInfoCondition"] = 69, t[e[70] = "Proto_TemplateSpawnerConditionListen"] = 70, t[e[71] = "Rm1"] = 71, t[e[72] = "Proto_BatchRefresherConditionListen"] = 72, t[e[73] = "u51"] = 73, t[e[74] = "Proto_RequestGameCurrState"] = 74, t[e[75] = "Proto_TemplateSpawnerStateConditionListen"] = 75, t[e[76] = "R3u"] = 76, t[e[77] = "Proto_TrapDefenseSystem"] = 77, t[e[78] = "Proto_SceneItemSequenceFrameEventActionCtx"] = 78, t[e[79] = "Proto_TargetGearHitPart"] = 79, t[e[80] = "Proto_GlobalFixCtx"] = 80, t[e[81] = "Proto_ChildQuestNodeStuckCheckAction"] = 81, t[e[82] = "Proto_GameCurrFetchVar"] = 82, t[e[83] = "Proto_EntityAfterConditionActionCtx"] = 83, t[e[84] = "Proto_ChildQuestNodePreCondition"] = 84, t[e[85] = "Proto_BtNodePreCondition"] = 85, t[e[86] = "Proto_DynamicSpawnMonsterRefresherConditionListen"] = 86, t[e[87] = "Proto_BeamCastHitPlayerActionCtx"] = 87, t[e[88] = "Proto_MotorSliderCtx"] = 88, t[e[89] = "Proto_RollBlockGamePlayActionCtx"] = 89, t[e[90] = "Proto_MotorParkourSystem"] = 90, t[e[91] = "Proto_TransferCtx"] = 91, t[e[92] = "Proto_SystemModuleDataSyncComponent"] = 92, t[e[93] = "Proto_DynamicEntityRewardCtx"] = 93, t[e[94] = "elf"] = 94, t[e[95] = "Proto_MotorFightActivity"] = 95, t[e[96] = "Proto_PasserByNpcSpawnerConditionListenCtx"] = 96, t[e[97] = "Proto_EffectAreaListeningAction"] = 97, t[e[98] = "Proto_SurvivorsSystem"] = 98, t[e[99] = "Proto_TimeScheduleConditionCtx"] = 99, t[e[100] = "Proto_EntityBeamReceiveConditionCtx"] = 100, t[e[101] = "Proto_FlowerPollutionActionCtx"] = 101, t[e[102] = "Proto_KurotatoSystem"] = 102, t[e[103] = "Proto_EntityQuickHackSkill"] = 103, t[e[104] = "EM0"] = 104, t[e[105] = "IM0"] = 105, t[e[106] = "TM0"] = 106, t[e[107] = "RM0"] = 107, t[e[3401] = "ejp"] = 3401, t[e[3402] = "Proto_SetClientGlobalVarAction"] = 3402, t[e[3501] = "ddy"] = 3501, t[e[3502] = "Proto_FoundationCoreOperate"] = 3502, t[e[3701] = "Proto_TargetGearActionByHitType"] = 3701, t[e[3702] = "Proto_LoopTeleportVolume"] = 3702, t[e[3703] = "Proto_LongPressInteract"] = 3703, t); o.IOs = (Object.defineProperty(a.prototype, "LOs",
+    }, fi); o.TOs = (r = {}, (e = Object.create(r))[r[0] = "vvs"] = 0, e[r[1] = "pvs"] = 1, e[r[2] = "Mvs"] = 2, e[r[3] = "Svs"] = 3, e[r[4] = "Evs"] = 4, e[r[5] = "Proto_EntityStateChangeAction"] = 5, e[r[6] = "Ivs"] = 6, e[r[7] = "Tvs"] = 7, e[r[8] = "Proto_EntityLeaveTrigger"] = 8, e[r[9] = "Rvs"] = 9, e[r[10] = "Dvs"] = 10, e[r[11] = "Avs"] = 11, e[r[12] = "Pvs"] = 12, e[r[13] = "Uvs"] = 13, e[r[14] = "wvs"] = 14, e[r[15] = "xvs"] = 15, e[r[16] = "bvs"] = 16, e[r[17] = "Bvs"] = 17, e[r[18] = "qvs"] = 18, e[r[19] = "Gvs"] = 19, e[r[20] = "Ovs"] = 20, e[r[21] = "kvs"] = 21, e[r[22] = "Nvs"] = 22, e[r[23] = "Fvs"] = 23, e[r[24] = "Vvs"] = 24, e[r[25] = "$vs"] = 25, e[r[26] = "Hvs"] = 26, e[r[27] = "jvs"] = 27, e[r[28] = "Wvs"] = 28, e[r[29] = "Proto_GmPlayFlow"] = 29, e[r[30] = "Proto_SceneItemLifeCycleComponentCreate"] = 30, e[r[31] = "Proto_SceneItemLifeCycleComponentDetroy"] = 31, e[r[32] = "Proto_GameCtxGm"] = 32, e[r[33] = "Proto_FlowActionCtx"] = 33, e[r[34] = "Yvs"] = 34, e[r[35] = "Proto_ChildQuestNodeFixAction"] = 35, e[r[36] = "Proto_ConditionNodeFixAction"] = 36, e[r[37] = "Proto_EntityFixAction"] = 37, e[r[38] = "Proto_ConditionNode"] = 38, e[r[39] = "Jvs"] = 39, e[r[40] = "zvs"] = 40, e[r[41] = "Proto_ChildQuestNodeCondition"] = 41, e[r[42] = "Proto_EntityStateChangeConditionAction"] = 42, e[r[43] = "Proto_RequestPlayerGameCurrStateBt"] = 43, e[r[44] = "Proto_RequestEntityCurrState"] = 44, e[r[45] = "Proto_TriggerConditionListeningAction"] = 45, e[r[46] = "F7s"] = 46, e[r[47] = "Proto_EntityVisibleCondition"] = 47, e[r[48] = "Proto_FailedNodeTeleport"] = 48, e[r[49] = "Proto_LeaveInstEscActionCtx"] = 49, e[r[50] = "Proto_TrampleActiveActionCtx"] = 50, e[r[51] = "Proto_TrampleDeActiveActionCtx"] = 51, e[r[52] = "Proto_DefaultGameCtx"] = 52, e[r[53] = "Proto_LevelPlayExploratoryCtx"] = 53, e[r[54] = "Proto_RenjuCompleteActionCtx"] = 54, e[r[55] = "Proto_JigsawFoundationMatchedActionCtx"] = 55, e[r[56] = "Proto_CompositionFixAction"] = 56, e[r[57] = "ES_"] = 57, e[r[58] = "Proto_HookLockPointActionCtx"] = 58, e[r[59] = "Proto_ClientTriggerActionCtx"] = 59, e[r[60] = "TS_"] = 60, e[r[61] = "Proto_LevelSequenceFrameEventAction"] = 61, e[r[62] = "Proto_JigsawFoundationMatchedConditionActionCtx"] = 62, e[r[63] = "Proto_CameraAlertComponentCreate"] = 63, e[r[64] = "Proto_RenjuExitMatchedAction"] = 64, e[r[65] = "Proto_RenjuExitUnMatchedAction"] = 65, e[r[66] = "ulc"] = 66, e[r[67] = "Proto_EffectAreaConditionListeningAction"] = 67, e[r[68] = "Proto_OccupationInfoAction"] = 68, e[r[69] = "Proto_EntityHeadInfoCondition"] = 69, e[r[70] = "Proto_TemplateSpawnerConditionListen"] = 70, e[r[71] = "Rm1"] = 71, e[r[72] = "Proto_BatchRefresherConditionListen"] = 72, e[r[73] = "u51"] = 73, e[r[74] = "Proto_RequestGameCurrState"] = 74, e[r[75] = "Proto_TemplateSpawnerStateConditionListen"] = 75, e[r[76] = "R3u"] = 76, e[r[77] = "Proto_TrapDefenseSystem"] = 77, e[r[78] = "Proto_SceneItemSequenceFrameEventActionCtx"] = 78, e[r[79] = "Proto_TargetGearHitPart"] = 79, e[r[80] = "Proto_GlobalFixCtx"] = 80, e[r[81] = "Proto_ChildQuestNodeStuckCheckAction"] = 81, e[r[82] = "Proto_GameCurrFetchVar"] = 82, e[r[83] = "Proto_EntityAfterConditionActionCtx"] = 83, e[r[84] = "Proto_ChildQuestNodePreCondition"] = 84, e[r[85] = "Proto_BtNodePreCondition"] = 85, e[r[86] = "Proto_DynamicSpawnMonsterRefresherConditionListen"] = 86, e[r[87] = "Proto_BeamCastHitPlayerActionCtx"] = 87, e[r[88] = "Proto_MotorSliderCtx"] = 88, e[r[89] = "Proto_RollBlockGamePlayActionCtx"] = 89, e[r[90] = "Proto_MotorParkourSystem"] = 90, e[r[91] = "Proto_TransferCtx"] = 91, e[r[92] = "Proto_SystemModuleDataSyncComponent"] = 92, e[r[93] = "Proto_DynamicEntityRewardCtx"] = 93, e[r[94] = "elf"] = 94, e[r[95] = "Proto_MotorFightActivity"] = 95, e[r[96] = "Proto_PasserByNpcSpawnerConditionListenCtx"] = 96, e[r[97] = "Proto_EffectAreaListeningAction"] = 97, e[r[98] = "Proto_SurvivorsSystem"] = 98, e[r[99] = "Proto_TimeScheduleConditionCtx"] = 99, e[r[100] = "Proto_EntityBeamReceiveConditionCtx"] = 100, e[r[101] = "Proto_FlowerPollutionActionCtx"] = 101, e[r[102] = "Proto_KurotatoSystem"] = 102, e[r[103] = "Proto_EntityQuickHackSkill"] = 103, e[r[104] = "EM0"] = 104, e[r[105] = "IM0"] = 105, e[r[106] = "TM0"] = 106, e[r[107] = "RM0"] = 107, e[r[3401] = "ejp"] = 3401, e[r[3402] = "Proto_SetClientGlobalVarAction"] = 3402, e[r[3501] = "ddy"] = 3501, e[r[3502] = "Proto_FoundationCoreOperate"] = 3502, e[r[3701] = "Proto_TargetGearActionByHitType"] = 3701, e[r[3702] = "Proto_LoopTeleportVolume"] = 3702, e[r[3703] = "Proto_LongPressInteract"] = 3703, e); o.IOs = (Object.defineProperty(a.prototype, "LOs",
     {
-        get: $util.oneOfGetter(e = ["vvs", "pvs", "Mvs", "Svs", "Evs", "yvs", "Ivs", "Tvs", "Lvs", "Rvs", "Dvs", "Avs", "Pvs", "Uvs", "wvs", "xvs", "bvs", "Bvs", "qvs", "Gvs", "Ovs", "kvs", "Nvs", "Fvs", "Vvs", "$vs", "Hvs", "jvs", "Wvs", "Kvs", "Qvs", "Xvs", "Yvs", "Jvs", "zvs", "Zvs", "F7s", "$ma", "Wga", "Qga", "SS_", "MS_", "ES_", "IS_", "dpl", "TS_", "bS_", "ulc", "Rm1", "u51", "R3u", "fed", "rnd", "IId", "DId", "INm", "sEf", "Rkf", "f6f", "u2m", "elf", "iap", "hap", "EM0", "IM0", "TM0", "RM0", "ejp", "ddy", "_2y", "kJy", "pcM"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["vvs", "pvs", "Mvs", "Svs", "Evs", "yvs", "Ivs", "Tvs", "Lvs", "Rvs", "Dvs", "Avs", "Pvs", "Uvs", "wvs", "xvs", "bvs", "Bvs", "qvs", "Gvs", "Ovs", "kvs", "Nvs", "Fvs", "Vvs", "$vs", "Hvs", "jvs", "Wvs", "Kvs", "Qvs", "Xvs", "Yvs", "Jvs", "zvs", "Zvs", "F7s", "$ma", "Wga", "Qga", "SS_", "MS_", "ES_", "IS_", "dpl", "TS_", "bS_", "ulc", "Rm1", "u51", "R3u", "fed", "rnd", "IId", "DId", "INm", "sEf", "Rkf", "f6f", "u2m", "elf", "iap", "hap", "EM0", "IM0", "TM0", "RM0", "ejp", "ddy", "_2y", "kJy", "pcM"]),
+        set: $util.oneOfSetter(r)
     }); a.create = function r(t)
     {
         return new a(t)
@@ -51405,7 +51405,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.eps = $root.Aki.Protocol.DOs.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, Pi); o.lks = (t = {}, (e = Object.create(t))[t[0] = "Proto_LeftIn"] = 0, e[t[1] = "Proto_LeftOut"] = 1, e[t[2] = "Proto_RightIn"] = 2, e[t[3] = "Proto_RightOut"] = 3, e); o.GOs = (_i.create = function r(t)
+    }, Pi); o.lks = (e = {}, (r = Object.create(e))[e[0] = "Proto_LeftIn"] = 0, r[e[1] = "Proto_LeftOut"] = 1, r[e[2] = "Proto_RightIn"] = 2, r[e[3] = "Proto_RightOut"] = 3, r); o.GOs = (_i.create = function r(t)
     {
         return new _i(t)
     }; _i.encode = function r(t, e)
@@ -52164,7 +52164,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, fa); o._ks = (t = {}, (e = Object.create(t))[t[0] = "Proto_BeginAction"] = 0, e[t[1] = "Proto_CompleteAction"] = 1, e[t[2] = "Proto_StopAction"] = 2, e); o.sks = (ca.create = function r(t)
+    }, fa); o._ks = (e = {}, (r = Object.create(e))[e[0] = "Proto_BeginAction"] = 0, r[e[1] = "Proto_CompleteAction"] = 1, r[e[2] = "Proto_StopAction"] = 2, r); o.sks = (ca.create = function r(t)
     {
         return new ca(t)
     }; ca.encode = function r(t, e)
@@ -52189,7 +52189,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ca); o.sap = (t = {}, (e = Object.create(t))[t[0] = "Proto_EnterAction"] = 0, e[t[1] = "Proto_ExitAction"] = 1, e); o.oap = (ua.create = function r(t)
+    }, ca); o.sap = (e = {}, (r = Object.create(e))[e[0] = "Proto_EnterAction"] = 0, r[e[1] = "Proto_ExitAction"] = 1, r); o.oap = (ua.create = function r(t)
     {
         return new ua(t)
     }; ua.encode = function r(t, e)
@@ -52242,7 +52242,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, sa); o.cw_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_Hooked"] = 0, e[t[1] = "Proto_ExitMidway"] = 1, e[t[2] = "Proto_ExitEndpoint"] = 2, e); o.sw_ = ($a.create = function r(t)
+    }, sa); o.cw_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Hooked"] = 0, r[e[1] = "Proto_ExitMidway"] = 1, r[e[2] = "Proto_ExitEndpoint"] = 2, r); o.sw_ = ($a.create = function r(t)
     {
         return new $a(t)
     }, $a.encode = function r(t, e)
@@ -52267,10 +52267,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $a); o.wm1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_Create"] = 0, e[t[1] = "Proto_Clear"] = 1, e); o.Lm1 = (Object.defineProperty(f.prototype, "Am1",
+    }, $a); o.wm1 = (e = {}, (r = Object.create(e))[e[0] = "Proto_Create"] = 0, r[e[1] = "Proto_Clear"] = 1, r); o.Lm1 = (Object.defineProperty(f.prototype, "Am1",
     {
-        get: $util.oneOfGetter(t = ["Q3s"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Q3s"]),
+        set: $util.oneOfSetter(e)
     }); f.create = function r(t)
     {
         return new f(t)
@@ -52296,7 +52296,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, f); o.pF1 = (e = {}, (t = Object.create(e))[e[0] = "Proto_BatchCreate"] = 0, t[e[1] = "Proto_BatchClear"] = 1, t); o.nnd = (va.create = function r(t)
+    }, f); o.pF1 = (r = {}, (e = Object.create(r))[r[0] = "Proto_BatchCreate"] = 0, e[r[1] = "Proto_BatchClear"] = 1, e); o.nnd = (va.create = function r(t)
     {
         return new va(t)
     }; va.encode = function r(t, e)
@@ -52311,7 +52311,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.ond = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, va); o.fnd = (e = {}, (t = Object.create(e))[e[0] = "Proto_SpawnerActive"] = 0, t[e[1] = "Proto_SpawnerInactive"] = 1, t); o.IId = (ha.create = function r(t)
+    }, va); o.fnd = (r = {}, (e = Object.create(r))[r[0] = "Proto_SpawnerActive"] = 0, e[r[1] = "Proto_SpawnerInactive"] = 1, e); o.IId = (ha.create = function r(t)
     {
         return new ha(t)
     }; ha.encode = function r(t, e)
@@ -52336,7 +52336,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ha); o.aEf = (e = {}, (t = Object.create(e))[e[0] = "Proto_RbMidWayExit"] = 0, t[e[1] = "Proto_RbPass"] = 1, t[e[2] = "Proto_RbEnter"] = 2, t); o.sEf = (da.create = function r(t)
+    }, ha); o.aEf = (r = {}, (e = Object.create(r))[r[0] = "Proto_RbMidWayExit"] = 0, e[r[1] = "Proto_RbPass"] = 1, e[r[2] = "Proto_RbEnter"] = 2, e); o.sEf = (da.create = function r(t)
     {
         return new da(t)
     }; da.encode = function r(t, e)
@@ -52693,10 +52693,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Na); o.v4s = (e = {}, (t = Object.create(e))[e[0] = "Proto_Transfer"] = 0, t[e[1] = "Proto_ApiTeleport"] = 1, t[e[2] = "Proto_BtRollbackFailed"] = 2, t[e[3] = "Proto_ParkourTrans"] = 3, t[e[4] = "cVu"] = 4, t[e[5] = "Proto_Rouge"] = 5, t[e[6] = "Proto_Fall"] = 6, t[e[7] = "SL_"] = 7, t[e[8] = "Proto_UnOpenedAreaPullback"] = 8, t[e[9] = "Proto_TemporaryTransfer"] = 9, t[e[10] = "Xvs"] = 10, t[e[11] = "Proto_Drown"] = 11, t[e[12] = "Proto_FlowStart"] = 12, t[e[13] = "Proto_CorniceTrans"] = 13, t[e[14] = "Proto_TeleportVehicle"] = 14, t[e[15] = "Proto_GetOff"] = 15, t[e[16] = "Proto_LeaveGravityRegion"] = 16, t[e[17] = "Proto_TeleportToBoat"] = 17, t[e[18] = "Proto_GravityFlip"] = 18, t[e[19] = "Proto_RogueRes"] = 19, t[e[20] = "Proto_AbyssTeleport"] = 20, t[e[21] = "Proto_GmForce"] = 21, t[e[22] = "Proto_CharacterMoveToPoint"] = 22, t[e[23] = "Proto_InstEntity"] = 23, t[e[24] = "Proto_InstRequestTeleportResetPoint"] = 24, t[e[25] = "Proto_StrongWindField"] = 25, t[e[26] = "Proto_FastReturn"] = 26, t[e[27] = "Proto_RoverRogueRoomInChaos"] = 27, t[e[28] = "Proto_RecallInstMark"] = 28, t); o.vCs = (Object.defineProperty(c.prototype, "E90",
+    }, Na); o.v4s = (r = {}, (e = Object.create(r))[r[0] = "Proto_Transfer"] = 0, e[r[1] = "Proto_ApiTeleport"] = 1, e[r[2] = "Proto_BtRollbackFailed"] = 2, e[r[3] = "Proto_ParkourTrans"] = 3, e[r[4] = "cVu"] = 4, e[r[5] = "Proto_Rouge"] = 5, e[r[6] = "Proto_Fall"] = 6, e[r[7] = "SL_"] = 7, e[r[8] = "Proto_UnOpenedAreaPullback"] = 8, e[r[9] = "Proto_TemporaryTransfer"] = 9, e[r[10] = "Xvs"] = 10, e[r[11] = "Proto_Drown"] = 11, e[r[12] = "Proto_FlowStart"] = 12, e[r[13] = "Proto_CorniceTrans"] = 13, e[r[14] = "Proto_TeleportVehicle"] = 14, e[r[15] = "Proto_GetOff"] = 15, e[r[16] = "Proto_LeaveGravityRegion"] = 16, e[r[17] = "Proto_TeleportToBoat"] = 17, e[r[18] = "Proto_GravityFlip"] = 18, e[r[19] = "Proto_RogueRes"] = 19, e[r[20] = "Proto_AbyssTeleport"] = 20, e[r[21] = "Proto_GmForce"] = 21, e[r[22] = "Proto_CharacterMoveToPoint"] = 22, e[r[23] = "Proto_InstEntity"] = 23, e[r[24] = "Proto_InstRequestTeleportResetPoint"] = 24, e[r[25] = "Proto_StrongWindField"] = 25, e[r[26] = "Proto_FastReturn"] = 26, e[r[27] = "Proto_RoverRogueRoomInChaos"] = 27, e[r[28] = "Proto_RecallInstMark"] = 28, e); o.vCs = (Object.defineProperty(c.prototype, "E90",
     {
-        get: $util.oneOfGetter(e = ["M90"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["M90"]),
+        set: $util.oneOfSetter(r)
     }); c.create = function r(t)
     {
         return new c(t)
@@ -52743,10 +52743,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, c); o.p5n = (t = {}, (e = Object.create(t))[t[0] = "Proto_Empty"] = 0, e[t[1] = "Proto_PlayEffect"] = 1, e[t[2] = "Proto_PlayMp4"] = 2, e[t[3] = "Proto_CenterText"] = 3, e[t[4] = "Proto_FadeInScreen"] = 4, e[t[5] = "Proto_Seamless"] = 5, e[t[6] = "Proto_WithCharacterDisplay"] = 6, e[t[7] = "Proto_WithCustomLoading"] = 7, e[t[8] = "Proto_WithSpine"] = 8, e[t[9] = "Proto_WithSpecialCustomLoading"] = 9, e[t[10] = "Proto_PlayFlow"] = 10, e); o.t4s = (Object.defineProperty(pa.prototype, "p4s",
+    }, c); o.p5n = (e = {}, (r = Object.create(e))[e[0] = "Proto_Empty"] = 0, r[e[1] = "Proto_PlayEffect"] = 1, r[e[2] = "Proto_PlayMp4"] = 2, r[e[3] = "Proto_CenterText"] = 3, r[e[4] = "Proto_FadeInScreen"] = 4, r[e[5] = "Proto_Seamless"] = 5, r[e[6] = "Proto_WithCharacterDisplay"] = 6, r[e[7] = "Proto_WithCustomLoading"] = 7, r[e[8] = "Proto_WithSpine"] = 8, r[e[9] = "Proto_WithSpecialCustomLoading"] = 9, r[e[10] = "Proto_PlayFlow"] = 10, r); o.t4s = (Object.defineProperty(pa.prototype, "p4s",
     {
-        get: $util.oneOfGetter(t = ["q$_", "E5n", "R$s", "EIl", "Th1", "zed", "Lxd", "Qum", "Lp0"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["q$_", "E5n", "R$s", "EIl", "Th1", "zed", "Lxd", "Qum", "Lp0"]),
+        set: $util.oneOfSetter(e)
     }); pa.create = function r(t)
     {
         return new pa(t)
@@ -52796,7 +52796,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, pa); o.QNc = (e = {}, (t = Object.create(e))[e[0] = "Proto_Mp4BackgroundColorBlack"] = 0, t[e[1] = "Proto_Mp4BackgroundColorWhite"] = 1, t); o.KNc = (e = {}, (t = Object.create(e))[e[0] = "Proto_AfterTeleportScreenColorBlack"] = 0, t[e[1] = "Proto_AfterTeleportScreenColorWhite"] = 1, t); o.XNc = (ya.create = function r(t)
+    }, pa); o.QNc = (r = {}, (e = Object.create(r))[r[0] = "Proto_Mp4BackgroundColorBlack"] = 0, e[r[1] = "Proto_Mp4BackgroundColorWhite"] = 1, e); o.KNc = (r = {}, (e = Object.create(r))[r[0] = "Proto_AfterTeleportScreenColorBlack"] = 0, e[r[1] = "Proto_AfterTeleportScreenColorWhite"] = 1, e); o.XNc = (ya.create = function r(t)
     {
         return new ya(t)
     }; ya.encode = function r(t, e)
@@ -52823,8 +52823,8 @@ $root.Aki = function ()
         return n
     }, ya), o.G$_ = (Object.defineProperty(Sa.prototype, "YNc",
     {
-        get: $util.oneOfGetter(e = ["KNc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["KNc"]),
+        set: $util.oneOfSetter(r)
     }); Sa.create = function r(t)
     {
         return new Sa(t)
@@ -52887,22 +52887,22 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Ta); o.xG1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_KeepMovementStateInvalid"] = 0, e[t[1] = "Proto_Kite"] = 1, e[t[2] = "Proto_Soar"] = 2, e), o.w$s = (Object.defineProperty(u.prototype, "na1",
+    }, Ta); o.xG1 = (e = {}, (r = Object.create(e))[e[0] = "Proto_KeepMovementStateInvalid"] = 0, r[e[1] = "Proto_Kite"] = 1, r[e[2] = "Proto_Soar"] = 2, r), o.w$s = (Object.defineProperty(u.prototype, "na1",
     {
-        get: $util.oneOfGetter(t = ["oa1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["oa1"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(u.prototype, "E0u",
     {
-        get: $util.oneOfGetter(t = ["v0u"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["v0u"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(u.prototype, "I0u",
     {
-        get: $util.oneOfGetter(t = ["y0u"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["y0u"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(u.prototype, "fRy",
     {
-        get: $util.oneOfGetter(t = ["dRy"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["dRy"]),
+        set: $util.oneOfSetter(e)
     }); u.create = function r(t)
     {
         return new u(t)
@@ -53106,12 +53106,12 @@ $root.Aki = function ()
         return e
     }, La); o.ECs = (Object.defineProperty(s.prototype, "hz_",
     {
-        get: $util.oneOfGetter(e = ["x9n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["x9n"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(s.prototype, "E90",
     {
-        get: $util.oneOfGetter(e = ["M90"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["M90"]),
+        set: $util.oneOfSetter(r)
     }); s.create = function r(t)
     {
         return new s(t)
@@ -53233,10 +53233,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Ua); o.Xw_ = (t = {}, (e = Object.create(t))[t[0] = "dpl"] = 0, e[t[1] = "Proto_NoRenderPortalComponent"] = 1, e[t[2] = "Proto_LongPressInteractAction"] = 2, e); o.Yw_ = (Object.defineProperty(Va.prototype, "zw_",
+    }, Ua); o.Xw_ = (e = {}, (r = Object.create(e))[e[0] = "dpl"] = 0, r[e[1] = "Proto_NoRenderPortalComponent"] = 1, r[e[2] = "Proto_LongPressInteractAction"] = 2, r); o.Yw_ = (Object.defineProperty(Va.prototype, "zw_",
     {
-        get: $util.oneOfGetter(t = ["Cpl", "MIl", "ycM"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Cpl", "MIl", "ycM"]),
+        set: $util.oneOfSetter(e)
     }); Va.create = function r(t)
     {
         return new Va(t)
@@ -53445,24 +53445,24 @@ $root.Aki = function ()
         return n
     }, Ya); o.Lxd = (Object.defineProperty($.prototype, "Kxd",
     {
-        get: $util.oneOfGetter(e = ["Axd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Axd"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty($.prototype, "Xxd",
     {
-        get: $util.oneOfGetter(e = ["Dxd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Dxd"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty($.prototype, "Yxd",
     {
-        get: $util.oneOfGetter(e = ["Zps"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Zps"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty($.prototype, "zxd",
     {
-        get: $util.oneOfGetter(e = ["Uxd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Uxd"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty($.prototype, "UWf",
     {
-        get: $util.oneOfGetter(e = ["DWf"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["DWf"]),
+        set: $util.oneOfSetter(r)
     }), $.create = function r(t)
     {
         return new $(t)
@@ -53561,8 +53561,8 @@ $root.Aki = function ()
         return n
     }, Za); o.Qum = (Object.defineProperty(r0.prototype, "Yum",
     {
-        get: $util.oneOfGetter(t = ["Kum"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Kum"]),
+        set: $util.oneOfSetter(e)
     }); r0.create = function r(t)
     {
         return new r0(t)
@@ -53595,8 +53595,8 @@ $root.Aki = function ()
         return n
     }, t0); o.Pxd = (Object.defineProperty(e0.prototype, "Jxd",
     {
-        get: $util.oneOfGetter(e = ["xxd", "Bxd", "zT0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["xxd", "Bxd", "zT0"]),
+        set: $util.oneOfSetter(r)
     }); e0.create = function r(t)
     {
         return new e0(t)
@@ -53657,8 +53657,8 @@ $root.Aki = function ()
         return n
     }, n0); o.zT0 = (Object.defineProperty(i0.prototype, "Yum",
     {
-        get: $util.oneOfGetter(t = ["JT0"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["JT0"]),
+        set: $util.oneOfSetter(e)
     }); i0.create = function r(t)
     {
         return new i0(t)
@@ -53691,12 +53691,12 @@ $root.Aki = function ()
         return e
     }, a0); o.Uxd = (Object.defineProperty(v.prototype, "Zxd",
     {
-        get: $util.oneOfGetter(e = ["qxd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["qxd"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(v.prototype, "eBd",
     {
-        get: $util.oneOfGetter(e = ["Gxd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Gxd"]),
+        set: $util.oneOfSetter(r)
     }); v.create = function r(t)
     {
         return new v(t)
@@ -53724,16 +53724,16 @@ $root.Aki = function ()
         return n
     }, v); o.qxd = (Object.defineProperty(h.prototype, "tBd",
     {
-        get: $util.oneOfGetter(t = ["Fxd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Fxd"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(h.prototype, "iBd",
     {
-        get: $util.oneOfGetter(t = ["Nxd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Nxd"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(h.prototype, "rBd",
     {
-        get: $util.oneOfGetter(t = ["Vxd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Vxd"]),
+        set: $util.oneOfSetter(e)
     }); h.create = function r(t)
     {
         return new h(t)
@@ -53764,8 +53764,8 @@ $root.Aki = function ()
         return n
     }, h); o.Axd = (Object.defineProperty(f0.prototype, "oBd",
     {
-        get: $util.oneOfGetter(e = ["jxd", "HT0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["jxd", "HT0"]),
+        set: $util.oneOfSetter(r)
     }); f0.create = function r(t)
     {
         return new f0(t)
@@ -53793,12 +53793,12 @@ $root.Aki = function ()
         return n
     }, f0); o.jxd = (Object.defineProperty(d.prototype, "nBd",
     {
-        get: $util.oneOfGetter(t = ["$xd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["$xd"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(d.prototype, "sBd",
     {
-        get: $util.oneOfGetter(t = ["Wxd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Wxd"]),
+        set: $util.oneOfSetter(e)
     }); d.create = function r(t)
     {
         return new d(t)
@@ -53844,8 +53844,8 @@ $root.Aki = function ()
         return n
     }, c0); o.Dxd = (Object.defineProperty(u0.prototype, "aBd",
     {
-        get: $util.oneOfGetter(e = ["Qxd", "$T0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Qxd", "$T0"]),
+        set: $util.oneOfSetter(r)
     }); u0.create = function r(t)
     {
         return new u0(t)
@@ -53873,12 +53873,12 @@ $root.Aki = function ()
         return n
     }, u0); o.Qxd = (Object.defineProperty(l.prototype, "nBd",
     {
-        get: $util.oneOfGetter(t = ["$xd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["$xd"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(l.prototype, "sBd",
     {
-        get: $util.oneOfGetter(t = ["Wxd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Wxd"]),
+        set: $util.oneOfSetter(e)
     }); l.create = function r(t)
     {
         return new l(t)
@@ -54014,7 +54014,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, h0); o.uks = (e = {}, (t = Object.create(e))[e[0] = "Proto_Parkour"] = 0, t[e[1] = "Proto_GatherActivity"] = 1, t[e[2] = "Proto_Sign"] = 2, t[e[3] = "Proto_TowerGuide"] = 3, t[e[4] = "Proto_NewBieCourse"] = 4, t[e[5] = "Proto_WorldNewJourney"] = 5, t[e[6] = "Proto_RougeActivity"] = 6, t[e[7] = "Proto_DoubleInstanceRewardActivity"] = 7, t[e[8] = "Proto_RoleTrialActivity"] = 8, t[e[9] = "Proto_Harvest"] = 9, t[e[10] = "Proto_NewRoleGuideActivity"] = 10, t[e[11] = "Proto_PhantomCollect"] = 11, t[e[12] = "Proto_DailyAdventureActivity"] = 12, t[e[13] = "Proto_LongShanMainActivity"] = 13, t[e[14] = "Proto_BossRushActivity"] = 14, t[e[15] = "Proto_TurnTableActivity"] = 15, t[e[16] = "Proto_PhotoMemoryActivity"] = 16, t[e[17] = "Proto_TrackMoonActivity"] = 17, t[e[18] = "Proto_CircumFluence"] = 18, t[e[19] = "Proto_TowerDefenceActivity"] = 19, t[e[20] = "Proto_TimePointRewardActivity"] = 20, t[e[21] = "Proto_TowerGuideNew"] = 21, t[e[22] = "Proto_TrackMoonPhase"] = 22, t[e[23] = "Proto_RiskHarvest"] = 23, t[e[24] = "Proto_CorniceMeeting"] = 24, t[e[25] = "Proto_BlackCoastTheme"] = 25, t[e[26] = "Proto_RogueWhiteCat"] = 26, t[e[27] = "Proto_ScratchCard"] = 27, t[e[28] = "Proto_PreheatSign"] = 28, t[e[29] = "Proto_MowTower"] = 29, t[e[30] = "Proto_ThroughTrain"] = 30, t[e[31] = "Proto_SprintSign"] = 31, t[e[32] = "Proto_MapTravelActivity"] = 32, t[e[33] = "Proto_FarmGold"] = 33, t[e[34] = "Proto_NewLordGym"] = 34, t[e[35] = "Proto_RoleSkinTrialActivity"] = 35, t[e[36] = "Proto_RogueWeekly"] = 36, t[e[37] = "Proto_FishingActivity"] = 37, t[e[38] = "Proto_TeamParkOurActivity"] = 38, t[e[39] = "Proto_SlashAndTowerLevelPlay"] = 39, t[e[40] = "Proto_BabelTower"] = 40, t[e[41] = "Proto_Avignon"] = 41, t[e[42] = "Proto_BetHorses"] = 42, t[e[43] = "Proto_Explore"] = 43, t[e[44] = "Proto_Abyss"] = 44, t[e[45] = "Proto_RogueRes"] = 45, t[e[46] = "Proto_H5CircumFluence"] = 46, t[e[47] = "Proto_DangoMonopoly"] = 47, t[e[48] = "Proto_CiacconaActivity"] = 48, t[e[49] = "Proto_ActivityLinkage"] = 49, t[e[50] = "Proto_RegressActivity"] = 50, t[e[51] = "Proto_ConsumptiveActivity"] = 51, t[e[52] = "Proto_PhantomBattle"] = 52, t[e[53] = "Proto_NewbieCarnival"] = 53, t[e[54] = "Proto_MoraleActivity"] = 54, t[e[55] = "Proto_FloroRanchActivity"] = 55, t[e[56] = "iAu"] = 56, t[e[57] = "Proto_TrapDefense"] = 57, t[e[58] = "Proto_JinzhouFlyActivity"] = 58, t[e[59] = "Proto_FunPlay"] = 59, t[e[60] = "Proto_MoonPhase"] = 60, t[e[61] = "Proto_LineCross"] = 61, t[e[62] = "Proto_HonamiStory"] = 62, t[e[63] = "Proto_Survivors"] = 63, t[e[64] = "Proto_PhotoFight"] = 64, t[e[65] = "Proto_WuWuKuji"] = 65, t[e[66] = "Proto_FirstPersonParkour"] = 66, t[e[67] = "Proto_PreHeatTaskActivity"] = 67, t[e[68] = "Proto_InfrTheme"] = 68, t[e[69] = "Proto_AdvanceNoticeActivity"] = 69, t[e[70] = "Proto_PhantomBattleRecord"] = 70, t[e[71] = "Proto_CoopActivity"] = 71, t[e[72] = "Proto_PhantomBattleRecordGuide"] = 72, t[e[73] = "Proto_ArtemisActivity"] = 73, t[e[74] = "Proto_MotorcycleIpLink"] = 74, t[e[75] = "Proto_SkinRewardActivity"] = 75, t[e[76] = "Proto_RoadBookActivity"] = 76, t[e[77] = "Proto_NewTowerClimbing"] = 77, t[e[78] = "Proto_MotorFight"] = 78, t[e[79] = "Proto_Encircle"] = 79, t[e[80] = "Proto_NewPlayerSupportActivity"] = 80, t[e[81] = "Proto_SpringFestivalActivity"] = 81, t[e[82] = "Proto_MotorParkourActivity"] = 82, t[e[83] = "Proto_TotalTopUp"] = 83, t[e[84] = "Proto_H5View"] = 84, t[e[85] = "Proto_MotorDevelop"] = 85, t[e[86] = "Proto_FlagChallenge"] = 86, t[e[87] = "Proto_Rhythm"] = 87, t[e[89] = "Proto_FeiXue"] = 89, t[e[90] = "Proto_DropCatchActivity"] = 90, t[e[91] = "Proto_TetrisActivity"] = 91, t[e[92] = "Proto_InfrThemeV2"] = 92, t[e[93] = "Proto_Kurotato"] = 93, t[e[94] = "Proto_PinballActivity"] = 94, t[e[96] = "Proto_WuWuWeekSign"] = 96, t[e[97] = "Proto_AnniversaryTheme"] = 97, t[e[98] = "Proto_BossPiling"] = 98, t[e[99] = "Proto_GolemCrackActivity"] = 99, t[e[100] = "Proto_EdgeRunnerActivity"] = 100, t[e[101] = "Proto_MotorDecalActivity"] = 101, t[e[102] = "Proto_MotorParkour"] = 102, t[e[103] = "Proto_LinkageCheckIn"] = 103, t[e[104] = "Proto_RoleGiftActivity"] = 104, t[e[105] = "Proto_RealmBetween"] = 105, t[e[106] = "Proto_SheriffActivity"] = 106, t[e[107] = "Proto_ThroughTrainSummary"] = 107, t[e[108] = "Proto_NewPlayerSupportActivityV2"] = 108, t[e[109] = "Proto_NewbieAdventureV2"] = 109, t[e[110] = "Proto_NewbieCourseV2"] = 110, t[e[111] = "Proto_NewbieMain"] = 111, t[e[112] = "Proto_RoverRogue"] = 112, t[e[113] = "Proto_DangoBrawl"] = 113, t[e[114] = "Proto_QingXiaoPlayThePiano"] = 114, t[e[115] = "Proto_PurePreviewActivity"] = 115, t[e[116] = "Proto_MatchThreeActivity"] = 116, t[e[118] = "Proto_GiantSystemActivity"] = 118, t[e[200] = "Proto_PureUIActivity"] = 200, t); o.cks = (d0.create = function r(t)
+    }, h0); o.uks = (r = {}, (e = Object.create(r))[r[0] = "Proto_Parkour"] = 0, e[r[1] = "Proto_GatherActivity"] = 1, e[r[2] = "Proto_Sign"] = 2, e[r[3] = "Proto_TowerGuide"] = 3, e[r[4] = "Proto_NewBieCourse"] = 4, e[r[5] = "Proto_WorldNewJourney"] = 5, e[r[6] = "Proto_RougeActivity"] = 6, e[r[7] = "Proto_DoubleInstanceRewardActivity"] = 7, e[r[8] = "Proto_RoleTrialActivity"] = 8, e[r[9] = "Proto_Harvest"] = 9, e[r[10] = "Proto_NewRoleGuideActivity"] = 10, e[r[11] = "Proto_PhantomCollect"] = 11, e[r[12] = "Proto_DailyAdventureActivity"] = 12, e[r[13] = "Proto_LongShanMainActivity"] = 13, e[r[14] = "Proto_BossRushActivity"] = 14, e[r[15] = "Proto_TurnTableActivity"] = 15, e[r[16] = "Proto_PhotoMemoryActivity"] = 16, e[r[17] = "Proto_TrackMoonActivity"] = 17, e[r[18] = "Proto_CircumFluence"] = 18, e[r[19] = "Proto_TowerDefenceActivity"] = 19, e[r[20] = "Proto_TimePointRewardActivity"] = 20, e[r[21] = "Proto_TowerGuideNew"] = 21, e[r[22] = "Proto_TrackMoonPhase"] = 22, e[r[23] = "Proto_RiskHarvest"] = 23, e[r[24] = "Proto_CorniceMeeting"] = 24, e[r[25] = "Proto_BlackCoastTheme"] = 25, e[r[26] = "Proto_RogueWhiteCat"] = 26, e[r[27] = "Proto_ScratchCard"] = 27, e[r[28] = "Proto_PreheatSign"] = 28, e[r[29] = "Proto_MowTower"] = 29, e[r[30] = "Proto_ThroughTrain"] = 30, e[r[31] = "Proto_SprintSign"] = 31, e[r[32] = "Proto_MapTravelActivity"] = 32, e[r[33] = "Proto_FarmGold"] = 33, e[r[34] = "Proto_NewLordGym"] = 34, e[r[35] = "Proto_RoleSkinTrialActivity"] = 35, e[r[36] = "Proto_RogueWeekly"] = 36, e[r[37] = "Proto_FishingActivity"] = 37, e[r[38] = "Proto_TeamParkOurActivity"] = 38, e[r[39] = "Proto_SlashAndTowerLevelPlay"] = 39, e[r[40] = "Proto_BabelTower"] = 40, e[r[41] = "Proto_Avignon"] = 41, e[r[42] = "Proto_BetHorses"] = 42, e[r[43] = "Proto_Explore"] = 43, e[r[44] = "Proto_Abyss"] = 44, e[r[45] = "Proto_RogueRes"] = 45, e[r[46] = "Proto_H5CircumFluence"] = 46, e[r[47] = "Proto_DangoMonopoly"] = 47, e[r[48] = "Proto_CiacconaActivity"] = 48, e[r[49] = "Proto_ActivityLinkage"] = 49, e[r[50] = "Proto_RegressActivity"] = 50, e[r[51] = "Proto_ConsumptiveActivity"] = 51, e[r[52] = "Proto_PhantomBattle"] = 52, e[r[53] = "Proto_NewbieCarnival"] = 53, e[r[54] = "Proto_MoraleActivity"] = 54, e[r[55] = "Proto_FloroRanchActivity"] = 55, e[r[56] = "iAu"] = 56, e[r[57] = "Proto_TrapDefense"] = 57, e[r[58] = "Proto_JinzhouFlyActivity"] = 58, e[r[59] = "Proto_FunPlay"] = 59, e[r[60] = "Proto_MoonPhase"] = 60, e[r[61] = "Proto_LineCross"] = 61, e[r[62] = "Proto_HonamiStory"] = 62, e[r[63] = "Proto_Survivors"] = 63, e[r[64] = "Proto_PhotoFight"] = 64, e[r[65] = "Proto_WuWuKuji"] = 65, e[r[66] = "Proto_FirstPersonParkour"] = 66, e[r[67] = "Proto_PreHeatTaskActivity"] = 67, e[r[68] = "Proto_InfrTheme"] = 68, e[r[69] = "Proto_AdvanceNoticeActivity"] = 69, e[r[70] = "Proto_PhantomBattleRecord"] = 70, e[r[71] = "Proto_CoopActivity"] = 71, e[r[72] = "Proto_PhantomBattleRecordGuide"] = 72, e[r[73] = "Proto_ArtemisActivity"] = 73, e[r[74] = "Proto_MotorcycleIpLink"] = 74, e[r[75] = "Proto_SkinRewardActivity"] = 75, e[r[76] = "Proto_RoadBookActivity"] = 76, e[r[77] = "Proto_NewTowerClimbing"] = 77, e[r[78] = "Proto_MotorFight"] = 78, e[r[79] = "Proto_Encircle"] = 79, e[r[80] = "Proto_NewPlayerSupportActivity"] = 80, e[r[81] = "Proto_SpringFestivalActivity"] = 81, e[r[82] = "Proto_MotorParkourActivity"] = 82, e[r[83] = "Proto_TotalTopUp"] = 83, e[r[84] = "Proto_H5View"] = 84, e[r[85] = "Proto_MotorDevelop"] = 85, e[r[86] = "Proto_FlagChallenge"] = 86, e[r[87] = "Proto_Rhythm"] = 87, e[r[89] = "Proto_FeiXue"] = 89, e[r[90] = "Proto_DropCatchActivity"] = 90, e[r[91] = "Proto_TetrisActivity"] = 91, e[r[92] = "Proto_InfrThemeV2"] = 92, e[r[93] = "Proto_Kurotato"] = 93, e[r[94] = "Proto_PinballActivity"] = 94, e[r[96] = "Proto_WuWuWeekSign"] = 96, e[r[97] = "Proto_AnniversaryTheme"] = 97, e[r[98] = "Proto_BossPiling"] = 98, e[r[99] = "Proto_GolemCrackActivity"] = 99, e[r[100] = "Proto_EdgeRunnerActivity"] = 100, e[r[101] = "Proto_MotorDecalActivity"] = 101, e[r[102] = "Proto_MotorParkour"] = 102, e[r[103] = "Proto_LinkageCheckIn"] = 103, e[r[104] = "Proto_RoleGiftActivity"] = 104, e[r[105] = "Proto_RealmBetween"] = 105, e[r[106] = "Proto_SheriffActivity"] = 106, e[r[107] = "Proto_ThroughTrainSummary"] = 107, e[r[108] = "Proto_NewPlayerSupportActivityV2"] = 108, e[r[109] = "Proto_NewbieAdventureV2"] = 109, e[r[110] = "Proto_NewbieCourseV2"] = 110, e[r[111] = "Proto_NewbieMain"] = 111, e[r[112] = "Proto_RoverRogue"] = 112, e[r[113] = "Proto_DangoBrawl"] = 113, e[r[114] = "Proto_QingXiaoPlayThePiano"] = 114, e[r[115] = "Proto_PurePreviewActivity"] = 115, e[r[116] = "Proto_MatchThreeActivity"] = 116, e[r[118] = "Proto_GiantSystemActivity"] = 118, e[r[200] = "Proto_PureUIActivity"] = 200, e); o.cks = (d0.create = function r(t)
     {
         return new d0(t)
     }; d0.encode = function r(t, e)
@@ -54075,7 +54075,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.Cps = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, b0); o.dks = (e = {}, (t = Object.create(e))[e[0] = "Proto_GatherLock"] = 0, t[e[1] = "Proto_GatherRunning"] = 1, t[e[2] = "Proto_GatherInComplete"] = 2, t[e[3] = "Proto_GatherDone"] = 3, t[e[4] = "Proto_GatherTakeReward"] = 4, t); o.vps = (w0.create = function r(t)
+    }, b0); o.dks = (r = {}, (e = Object.create(r))[r[0] = "Proto_GatherLock"] = 0, e[r[1] = "Proto_GatherRunning"] = 1, e[r[2] = "Proto_GatherInComplete"] = 2, e[r[3] = "Proto_GatherDone"] = 3, e[r[4] = "Proto_GatherTakeReward"] = 4, e); o.vps = (w0.create = function r(t)
     {
         return new w0(t)
     }; w0.encode = function r(t, e)
@@ -54118,7 +54118,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.vps && n.vps.length || (n.vps = []), n.vps.push($root.Aki.Protocol.vps.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, R0); o.zps = (e = {}, (t = Object.create(e))[e[0] = "Z6n"] = 0, t[e[1] = "CMs"] = 1, t[e[2] = "ovs"] = 2, t); o.Ops = (k0.create = function r(t)
+    }, R0); o.zps = (r = {}, (e = Object.create(r))[r[0] = "Z6n"] = 0, e[r[1] = "CMs"] = 1, e[r[2] = "ovs"] = 2, e); o.Ops = (k0.create = function r(t)
     {
         return new k0(t)
     }; k0.encode = function r(t, e)
@@ -54320,10 +54320,10 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.Rps && n.Rps.length || (n.Rps = []), n.Rps.push($root.Aki.Protocol.Rps.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, g0); o.Cks = (e = {}, (t = Object.create(e))[e[0] = "Proto_PhantomsCollect"] = 0, t[e[1] = "Proto_DataDock"] = 1, t[e[2] = "Proto_PhantomSideQuest"] = 2, t[e[3] = "Proto_Max"] = 3, t); o.oMs = (Object.defineProperty(E0.prototype, "R5n",
+    }, g0); o.Cks = (r = {}, (e = Object.create(r))[r[0] = "Proto_PhantomsCollect"] = 0, e[r[1] = "Proto_DataDock"] = 1, e[r[2] = "Proto_PhantomSideQuest"] = 2, e[r[3] = "Proto_Max"] = 3, e); o.oMs = (Object.defineProperty(E0.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["nvs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["nvs"]),
+        set: $util.oneOfSetter(r)
     }); E0.create = function r(t)
     {
         return new E0(t)
@@ -54612,8 +54612,8 @@ $root.Aki = function ()
         return n
     }, F0); o.fks = (Object.defineProperty(A0.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["Gps", "Ops", "kps", "Nps", "Fps", "Vps", "$ps", "Hps", "jps", "Wps", "Kps", "Qps", "Xps", "y$s", "xYs", "pzs", "Qca", "GS_", "FS_", "NS_", "VS_", "jS_", "HS_", "$S_", "WS_", "bwl", "QS_", "KS_", "XS_", "YS_", "TN_", "i3_", "OX_", "Wz_", "ltc", "uhc", "afc", "npc", "KRc", "fPc", "J3c", "En1", "Zh1", "Vm1", "cg1", "N41", "V91", "lru", "iAu", "_Hc", "X$c", "Qzc", "Med", "oid", "I$d", "ULd", "LDd", "LOd", "Kfm", "zEm", "MEm", "kLm", "xNm", "G3m", "Ljm", "zWm", "Vif", "hpf", "HIf", "tsf", "mRf", "sxf", "f4f", "Qag", "eyg", "Vkg", "x2g", "S8g", "OZg", "itC", "klC", "oPC", "bkC", "eqC", "tqC", "S$C", "jZC", "Hep", "CEp", "TRp", "c8p", "tjp", "NJp", "Q10", "eA0", "tA0", "iA0", "rA0", "Jov", "cmv", "Puv", "Vgy", "qby", "g$y"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Gps", "Ops", "kps", "Nps", "Fps", "Vps", "$ps", "Hps", "jps", "Wps", "Kps", "Qps", "Xps", "y$s", "xYs", "pzs", "Qca", "GS_", "FS_", "NS_", "VS_", "jS_", "HS_", "$S_", "WS_", "bwl", "QS_", "KS_", "XS_", "YS_", "TN_", "i3_", "OX_", "Wz_", "ltc", "uhc", "afc", "npc", "KRc", "fPc", "J3c", "En1", "Zh1", "Vm1", "cg1", "N41", "V91", "lru", "iAu", "_Hc", "X$c", "Qzc", "Med", "oid", "I$d", "ULd", "LDd", "LOd", "Kfm", "zEm", "MEm", "kLm", "xNm", "G3m", "Ljm", "zWm", "Vif", "hpf", "HIf", "tsf", "mRf", "sxf", "f4f", "Qag", "eyg", "Vkg", "x2g", "S8g", "OZg", "itC", "klC", "oPC", "bkC", "eqC", "tqC", "S$C", "jZC", "Hep", "CEp", "TRp", "c8p", "tjp", "NJp", "Q10", "eA0", "tA0", "iA0", "rA0", "Jov", "cmv", "Puv", "Vgy", "qby", "g$y"]),
+        set: $util.oneOfSetter(e)
     }); A0.create = function r(t)
     {
         return new A0(t)
@@ -57542,7 +57542,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Oc); o.Ew_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_CanNoReward"] = 0, t[e[1] = "m4c"] = 1, t[e[2] = "mLs"] = 2, t); o.Iw_ = (jc.create = function r(t)
+    }, Oc); o.Ew_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_CanNoReward"] = 0, e[r[1] = "m4c"] = 1, e[r[2] = "mLs"] = 2, e); o.Iw_ = (jc.create = function r(t)
     {
         return new jc(t)
     }; jc.encode = function r(t, e)
@@ -57971,10 +57971,10 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.HM_ && n.HM_.length || (n.HM_ = []), n.HM_.push($root.Aki.Protocol.HM_.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Lc); o.ON_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_Zero"] = 0, t[e[-1] = "Proto_ShopBindId"] = -1, t); o.TN_ = (Object.defineProperty(xc.prototype, "GN_",
+    }, Lc); o.ON_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_Zero"] = 0, e[r[-1] = "Proto_ShopBindId"] = -1, e); o.TN_ = (Object.defineProperty(xc.prototype, "GN_",
     {
-        get: $util.oneOfGetter(e = ["LN_"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["LN_"]),
+        set: $util.oneOfSetter(r)
     }); xc.create = function r(t)
     {
         return new xc(t)
@@ -58228,7 +58228,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Qc); o.NN_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_Normal"] = 0, e[t[1] = "Proto_Special"] = 1, e[t[2] = "Proto_Boss"] = 2, e); o.dN_ = (Jc.create = function r(t)
+    }, Qc); o.NN_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Normal"] = 0, r[e[1] = "Proto_Special"] = 1, r[e[2] = "Proto_Boss"] = 2, r); o.dN_ = (Jc.create = function r(t)
     {
         return new Jc(t)
     }; Jc.encode = function r(t, e)
@@ -58602,10 +58602,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, cu); o.HN_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_Unknow"] = 0, e[t[2] = "wmv"] = 2, e[t[9] = "Proto_CommonBuff"] = 9, e); o.jN_ = (Object.defineProperty(uu.prototype, "R5n",
+    }, cu); o.HN_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Unknow"] = 0, r[e[2] = "wmv"] = 2, r[e[9] = "Proto_CommonBuff"] = 9, r); o.jN_ = (Object.defineProperty(uu.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["DN_", "BN_"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["DN_", "BN_"]),
+        set: $util.oneOfSetter(e)
     }); uu.create = function r(t)
     {
         return new uu(t)
@@ -58928,8 +58928,8 @@ $root.Aki = function ()
         return n
     }, ku); o.ktc = (Object.defineProperty(Pu.prototype, "GN_",
     {
-        get: $util.oneOfGetter(e = ["LN_"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["LN_"]),
+        set: $util.oneOfSetter(r)
     }); Pu.create = function r(t)
     {
         return new Pu(t)
@@ -59278,8 +59278,8 @@ $root.Aki = function ()
         return n
     }, pu); o.xhc = (Object.defineProperty(yu.prototype, "NNc",
     {
-        get: $util.oneOfGetter(t = ["ONc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["ONc"]),
+        set: $util.oneOfSetter(e)
     }); yu.create = function r(t)
     {
         return new yu(t)
@@ -60909,7 +60909,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, As); o.IPc = (e = {}, (t = Object.create(e))[e[0] = "Proto_NotCompleted"] = 0, t[e[1] = "Proto_Completed"] = 1, t[e[2] = "Proto_HasGet"] = 2, t); o.EPc = (Bs.create = function r(t)
+    }, As); o.IPc = (r = {}, (e = Object.create(r))[r[0] = "Proto_NotCompleted"] = 0, e[r[1] = "Proto_Completed"] = 1, e[r[2] = "Proto_HasGet"] = 2, e); o.EPc = (Bs.create = function r(t)
     {
         return new Bs(t)
     }; Bs.encode = function r(t, e)
@@ -63469,7 +63469,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, jv); o.iWc = (e = {}, (t = Object.create(e))[e[0] = "Proto_FunPlayCanNoReward"] = 0, t[e[1] = "Proto_FunPlayCanReward"] = 1, t[e[2] = "Proto_FunPlayRewarded"] = 2, t); o.rWc = (Wv.create = function r(t)
+    }, jv); o.iWc = (r = {}, (e = Object.create(r))[r[0] = "Proto_FunPlayCanNoReward"] = 0, e[r[1] = "Proto_FunPlayCanReward"] = 1, e[r[2] = "Proto_FunPlayRewarded"] = 2, e); o.rWc = (Wv.create = function r(t)
     {
         return new Wv(t)
     }; Wv.encode = function r(t, e)
@@ -64122,7 +64122,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Qv); o.Lps = (e = {}, (t = Object.create(e))[e[0] = "Proto_Running"] = 0, t[e[1] = "Proto_WaitTakeReward"] = 1, t[e[2] = "a3_"] = 2, t); o.xus = (Jv.create = function r(t)
+    }, Qv); o.Lps = (r = {}, (e = Object.create(r))[r[0] = "Proto_Running"] = 0, e[r[1] = "Proto_WaitTakeReward"] = 1, e[r[2] = "a3_"] = 2, e); o.xus = (Jv.create = function r(t)
     {
         return new Jv(t)
     }; Jv.encode = function r(t, e)
@@ -64182,7 +64182,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, zv); o.pks = (e = {}, (t = Object.create(e))[e[0] = "Proto_DailyAdventureTaskRunning"] = 0, t[e[1] = "Proto_DailyAdventureTaskFinish"] = 1, t[e[2] = "Proto_DailyAdventureTaskTaken"] = 2, t); o.Mks = (Zv.create = function r(t)
+    }, zv); o.pks = (r = {}, (e = Object.create(r))[r[0] = "Proto_DailyAdventureTaskRunning"] = 0, e[r[1] = "Proto_DailyAdventureTaskFinish"] = 1, e[r[2] = "Proto_DailyAdventureTaskTaken"] = 2, e); o.Mks = (Zv.create = function r(t)
     {
         return new Zv(t)
     }; Zv.encode = function r(t, e)
@@ -64597,7 +64597,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, hh); o.yks = (e = {}, (t = Object.create(e))[e[0] = "Proto_Incomplete"] = 0, t[e[1] = "Proto_Claimable"] = 1, t[e[2] = "Proto_Claimed"] = 2, t); o.Iks = (e = {}, (t = Object.create(e))[e[0] = "Proto_BuffEmpty"] = 0, t[e[1] = "Proto_BuffSelected"] = 1, t[e[2] = "Proto_BuffLocked"] = 2, t[e[3] = "Proto_BuffInactive"] = 3, t); o.Tks = (e = {}, (t = Object.create(e))[e[0] = "F6n"] = 0, t[e[1] = "SMs"] = 1, t); o.Xps = (dh.create = function r(t)
+    }, hh); o.yks = (r = {}, (e = Object.create(r))[r[0] = "Proto_Incomplete"] = 0, e[r[1] = "Proto_Claimable"] = 1, e[r[2] = "Proto_Claimed"] = 2, e); o.Iks = (r = {}, (e = Object.create(r))[r[0] = "Proto_BuffEmpty"] = 0, e[r[1] = "Proto_BuffSelected"] = 1, e[r[2] = "Proto_BuffLocked"] = 2, e[r[3] = "Proto_BuffInactive"] = 3, e); o.Tks = (r = {}, (e = Object.create(r))[r[0] = "F6n"] = 0, e[r[1] = "SMs"] = 1, e); o.Xps = (dh.create = function r(t)
     {
         return new dh(t)
     }; dh.encode = function r(t, e)
@@ -65273,7 +65273,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.E$s && n.E$s.length || (n.E$s = []), n.E$s.push($root.Aki.Protocol.T$s.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Dh), o.I$s = (e = {}, (t = Object.create(e))[e[0] = "Proto_ActivityTaskRunning"] = 0, t[e[1] = "Proto_ActivityTaskFinish"] = 1, t[e[2] = "Proto_ActivityTaskTaken"] = 2, t); o.OS_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_TimeLimited"] = 0, t[e[1] = "Proto_Permanent"] = 1, t[e[2] = "Proto_LimitToPermanent"] = 2, t); o.u0a = (e = {}, (t = Object.create(e))[e[0] = "Proto_None"] = 0, t[e[1] = "Proto_WithActivity"] = 1, t[e[2] = "Proto_WithGuideQuest"] = 2, t); o.Dwu = (Mh.create = function r(t)
+    }, Dh), o.I$s = (r = {}, (e = Object.create(r))[r[0] = "Proto_ActivityTaskRunning"] = 0, e[r[1] = "Proto_ActivityTaskFinish"] = 1, e[r[2] = "Proto_ActivityTaskTaken"] = 2, e); o.OS_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_TimeLimited"] = 0, e[r[1] = "Proto_Permanent"] = 1, e[r[2] = "Proto_LimitToPermanent"] = 2, e); o.u0a = (r = {}, (e = Object.create(r))[r[0] = "Proto_None"] = 0, e[r[1] = "Proto_WithActivity"] = 1, e[r[2] = "Proto_WithGuideQuest"] = 2, e); o.Dwu = (Mh.create = function r(t)
     {
         return new Mh(t)
     }; Mh.encode = function r(t, e)
@@ -65304,7 +65304,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Mh); o.Bwu = (e = {}, (t = Object.create(e))[e[0] = "Proto_ConditionTaskRunning"] = 0, t[e[1] = "Proto_ConditionTaskFinish"] = 1, t[e[2] = "Proto_ConditionTaskTaken"] = 2, t); o.Ooy = (Lh.create = function r(t)
+    }, Mh); o.Bwu = (r = {}, (e = Object.create(r))[r[0] = "Proto_ConditionTaskRunning"] = 0, e[r[1] = "Proto_ConditionTaskFinish"] = 1, e[r[2] = "Proto_ConditionTaskTaken"] = 2, e); o.Ooy = (Lh.create = function r(t)
     {
         return new Lh(t)
     }; Lh.encode = function r(t, e)
@@ -66323,7 +66323,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, gd); o.gU_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_RiskHarvestCanNoReward"] = 0, t[e[1] = "Proto_RiskHarvestCanReward"] = 1, t[e[2] = "Proto_RiskHarvestRewarded"] = 2, t); o.nX_ = (Ed.create = function r(t)
+    }, gd); o.gU_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_RiskHarvestCanNoReward"] = 0, e[r[1] = "Proto_RiskHarvestCanReward"] = 1, e[r[2] = "Proto_RiskHarvestRewarded"] = 2, e); o.nX_ = (Ed.create = function r(t)
     {
         return new Ed(t)
     }; Ed.encode = function r(t, e)
@@ -67348,8 +67348,8 @@ $root.Aki = function ()
         return n
     }, v1); o.xp_ = (Object.defineProperty(h1.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["T$s", "SE_", "ME_", "EE_"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["T$s", "SE_", "ME_", "EE_"]),
+        set: $util.oneOfSetter(r)
     }); h1.create = function r(t)
     {
         return new h1(t)
@@ -68143,7 +68143,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, H1); o.R8c = (t = {}, (e = Object.create(t))[t[0] = "cJ_"] = 0, e[t[1] = "Proto_Top1"] = 1, e[t[2] = "Proto_Top50"] = 2, e[t[3] = "Proto_UnRank"] = 3, e); o.HJ_ = (U1.create = function r(t)
+    }, H1); o.R8c = (e = {}, (r = Object.create(e))[e[0] = "cJ_"] = 0, r[e[1] = "Proto_Top1"] = 1, r[e[2] = "Proto_Top50"] = 2, r[e[3] = "Proto_UnRank"] = 3, r); o.HJ_ = (U1.create = function r(t)
     {
         return new U1(t)
     }; U1.encode = function r(t, e)
@@ -68214,7 +68214,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, V1), o.$J_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_Undone"] = 0, e[t[1] = "Proto_TaskFinish"] = 1, e[t[2] = "Proto_Received"] = 2, e); o.WJ_ = (K1.create = function r(t)
+    }, V1), o.$J_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Undone"] = 0, r[e[1] = "Proto_TaskFinish"] = 1, r[e[2] = "Proto_Received"] = 2, r); o.WJ_ = (K1.create = function r(t)
     {
         return new K1(t)
     }; K1.encode = function r(t, e)
@@ -68937,7 +68937,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, kl); o.KJ_ = (t = {}, (e = Object.create(t))[t[0] = "TJ_"] = 0, e[t[1] = "LJ_"] = 1, e[t[2] = "bJ_"] = 2, e[t[3] = "wJ_"] = 3, e[t[4] = "Proto_DangoTransmit"] = 4, e[t[5] = "Proto_Organ"] = 5, e[t[6] = "Proto_DangoBlackHoleTransmit"] = 6, e); o.vDC = (t = {}, (e = Object.create(t))[t[0] = "Proto_DangoForward"] = 0, e[t[1] = "Proto_DangoReverse"] = 1, e); o.XJ_ = (Pl.create = function r(t)
+    }, kl); o.KJ_ = (e = {}, (r = Object.create(e))[e[0] = "TJ_"] = 0, r[e[1] = "LJ_"] = 1, r[e[2] = "bJ_"] = 2, r[e[3] = "wJ_"] = 3, r[e[4] = "Proto_DangoTransmit"] = 4, r[e[5] = "Proto_Organ"] = 5, r[e[6] = "Proto_DangoBlackHoleTransmit"] = 6, r); o.vDC = (e = {}, (r = Object.create(e))[e[0] = "Proto_DangoForward"] = 0, r[e[1] = "Proto_DangoReverse"] = 1, r); o.XJ_ = (Pl.create = function r(t)
     {
         return new Pl(t)
     }; Pl.encode = function r(t, e)
@@ -69217,8 +69217,8 @@ $root.Aki = function ()
         return n
     }, Nl); o.eZ_ = (Object.defineProperty(pl.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["TJ_", "bJ_", "LJ_", "wJ_", "TPC", "dqC", "ojC"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["TJ_", "bJ_", "LJ_", "wJ_", "TPC", "dqC", "ojC"]),
+        set: $util.oneOfSetter(e)
     }); pl.create = function r(t)
     {
         return new pl(t)
@@ -69690,7 +69690,7 @@ $root.Aki = function ()
             i >>> 3 == 2 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Hl); o.Ca1 = (e = {}, (t = Object.create(e))[e[0] = "Proto_MatchStart"] = 0, t[e[1] = "da1"] = 1, t[e[3] = "Proto_MatchRoundDice"] = 3, t[e[2] = "DangoRoundStart"] = 2, t[e[4] = "Proto_DangoMove"] = 4, t[e[5] = "Proto_DangoSkill"] = 5, t[e[6] = "Proto_DangoChangeHigh"] = 6, t[e[7] = "fa1"] = 7, t[e[8] = "Yy1"] = 8, t[e[9] = "fI1"] = 9, t[e[10] = "TPC"] = 10, t[e[11] = "dqC"] = 11, t[e[12] = "ojC"] = 12, t); o.pa1 = (Ul.create = function r(t)
+    }, Hl); o.Ca1 = (r = {}, (e = Object.create(r))[r[0] = "Proto_MatchStart"] = 0, e[r[1] = "da1"] = 1, e[r[3] = "Proto_MatchRoundDice"] = 3, e[r[2] = "DangoRoundStart"] = 2, e[r[4] = "Proto_DangoMove"] = 4, e[r[5] = "Proto_DangoSkill"] = 5, e[r[6] = "Proto_DangoChangeHigh"] = 6, e[r[7] = "fa1"] = 7, e[r[8] = "Yy1"] = 8, e[r[9] = "fI1"] = 9, e[r[10] = "TPC"] = 10, e[r[11] = "dqC"] = 11, e[r[12] = "ojC"] = 12, e); o.pa1 = (Ul.create = function r(t)
     {
         return new Ul(t)
     }; Ul.encode = function r(t, e)
@@ -69821,8 +69821,8 @@ $root.Aki = function ()
         return n
     }, Xl); o.Ea1 = (Object.defineProperty(Yl.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["ua1", "da1", "ma1", "ca1", "TJ_", "LJ_", "wJ_", "fa1", "Yy1", "fI1", "TPC", "dqC", "ojC"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["ua1", "da1", "ma1", "ca1", "TJ_", "LJ_", "wJ_", "fa1", "Yy1", "fI1", "TPC", "dqC", "ojC"]),
+        set: $util.oneOfSetter(r)
     }); Yl.create = function r(t)
     {
         return new Yl(t)
@@ -70186,8 +70186,8 @@ $root.Aki = function ()
         return n
     }, fb); o.sfc = (Object.defineProperty(cb.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["T$s", "hfc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["T$s", "hfc"]),
+        set: $util.oneOfSetter(e)
     }); cb.create = function r(t)
     {
         return new cb(t)
@@ -70343,7 +70343,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, hb); o.ol1 = (e = {}, (t = Object.create(e))[e[0] = "Proto_TaskReward"] = 0, t[e[1] = "rl1"] = 1, t[e[2] = "Proto_SignReward"] = 2, t); o.MI1 = (db.create = function r(t)
+    }, hb); o.ol1 = (r = {}, (e = Object.create(r))[r[0] = "Proto_TaskReward"] = 0, e[r[1] = "rl1"] = 1, e[r[2] = "Proto_SignReward"] = 2, e); o.MI1 = (db.create = function r(t)
     {
         return new db(t)
     }; db.encode = function r(t, e)
@@ -70579,7 +70579,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Rb); o.Rbf = (e = {}, (t = Object.create(e))[e[0] = "Proto_Free"] = 0, t[e[1] = "Proto_Pay"] = 1, t[e[2] = "Proto_Both"] = 2, t); o.zh1 = (kb.create = function r(t)
+    }, Rb); o.Rbf = (r = {}, (e = Object.create(r))[r[0] = "Proto_Free"] = 0, e[r[1] = "Proto_Pay"] = 1, e[r[2] = "Proto_Both"] = 2, e); o.zh1 = (kb.create = function r(t)
     {
         return new kb(t)
     }; kb.encode = function r(t, e)
@@ -71272,7 +71272,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, qb); o.Qm1 = (e = {}, (t = Object.create(e))[e[0] = "Proto_Unknown"] = 0, t[e[1] = "Proto_Single"] = 1, t[e[2] = "Proto_Cycle"] = 2, t); o.Km1 = (Qb.create = function r(t)
+    }, qb); o.Qm1 = (r = {}, (e = Object.create(r))[r[0] = "Proto_Unknown"] = 0, e[r[1] = "Proto_Single"] = 1, e[r[2] = "Proto_Cycle"] = 2, e); o.Km1 = (Qb.create = function r(t)
     {
         return new Qb(t)
     }; Qb.encode = function r(t, e)
@@ -71800,7 +71800,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, d2); o.vEu = (e = {}, (t = Object.create(e))[e[0] = "Proto_FloroCard"] = 0, t[e[1] = "Proto_FloroRace"] = 1, t[e[2] = "Proto_FloroTask"] = 2, t[e[3] = "Proto_FloroSkill"] = 3, t[e[4] = "Proto_FloroToy"] = 4, t[e[5] = "Proto_FloroIns"] = 5, t[e[6] = "Proto_FloroSubIns"] = 6, t[e[7] = "q9u"] = 7, t); o.lru = (l2.create = function r(t)
+    }, d2); o.vEu = (r = {}, (e = Object.create(r))[r[0] = "Proto_FloroCard"] = 0, e[r[1] = "Proto_FloroRace"] = 1, e[r[2] = "Proto_FloroTask"] = 2, e[r[3] = "Proto_FloroSkill"] = 3, e[r[4] = "Proto_FloroToy"] = 4, e[r[5] = "Proto_FloroIns"] = 5, e[r[6] = "Proto_FloroSubIns"] = 6, e[r[7] = "q9u"] = 7, e); o.lru = (l2.create = function r(t)
     {
         return new l2(t)
     }; l2.encode = function r(t, e)
@@ -72240,8 +72240,8 @@ $root.Aki = function ()
         return n
     }, N2); o.hru = (Object.defineProperty(p2.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["gEu", "CEu", "pEu", "vlu", "mEu", "oAu", "Dwu", "G9u", "Nld"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["gEu", "CEu", "pEu", "vlu", "mEu", "oAu", "Dwu", "G9u", "Nld"]),
+        set: $util.oneOfSetter(r)
     }); p2.create = function r(t)
     {
         return new p2(t)
@@ -72328,7 +72328,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, y2); o.dou = (t = {}, (e = Object.create(t))[t[0] = "Proto_Terrain"] = 0, e[t[1] = "hxs"] = 1, e[t[2] = "Edu"] = 2, e[t[3] = "sxu"] = 3, e[t[4] = "RUs"] = 4, e); o.nRu = (S2.create = function r(t)
+    }, y2); o.dou = (e = {}, (r = Object.create(e))[e[0] = "Proto_Terrain"] = 0, r[e[1] = "hxs"] = 1, r[e[2] = "Edu"] = 2, r[e[3] = "sxu"] = 3, r[e[4] = "RUs"] = 4, r); o.nRu = (S2.create = function r(t)
     {
         return new S2(t)
     }; S2.encode = function r(t, e)
@@ -72554,7 +72554,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, F2); o.kSu = (t = {}, (e = Object.create(t))[t[0] = "Proto_OpBuff"] = 0, e[t[1] = "Proto_OpUnit"] = 1, e[t[2] = "Proto_UnitSettle"] = 2, e[t[3] = "Proto_UnitResourcesChange"] = 3, e[t[4] = "Proto_Eating"] = 4, e[t[5] = "mLu"] = 5, e[t[6] = "Proto_Mix"] = 6, e[t[7] = "Proto_Sacrifice"] = 7, e[t[8] = "Proto_DebugActionInfo"] = 8, e[t[9] = "Proto_BeEat"] = 9, e[t[10] = "Proto_ChangePoint"] = 10, e[t[11] = "q_d"] = 11, e[t[12] = "OCp"] = 12, e[t[13] = "h9p"] = 13, e[t[14] = "Proto_StageTributeChange"] = 14, e[t[15] = "kc0"] = 15, e); o.OSu = (A2.create = function r(t)
+    }, F2); o.kSu = (e = {}, (r = Object.create(e))[e[0] = "Proto_OpBuff"] = 0, r[e[1] = "Proto_OpUnit"] = 1, r[e[2] = "Proto_UnitSettle"] = 2, r[e[3] = "Proto_UnitResourcesChange"] = 3, r[e[4] = "Proto_Eating"] = 4, r[e[5] = "mLu"] = 5, r[e[6] = "Proto_Mix"] = 6, r[e[7] = "Proto_Sacrifice"] = 7, r[e[8] = "Proto_DebugActionInfo"] = 8, r[e[9] = "Proto_BeEat"] = 9, r[e[10] = "Proto_ChangePoint"] = 10, r[e[11] = "q_d"] = 11, r[e[12] = "OCp"] = 12, r[e[13] = "h9p"] = 13, r[e[14] = "Proto_StageTributeChange"] = 14, r[e[15] = "kc0"] = 15, r); o.OSu = (A2.create = function r(t)
     {
         return new A2(t)
     }; A2.encode = function r(t, e)
@@ -72572,7 +72572,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.llu && n.llu.length || (n.llu = []), n.llu.push($root.Aki.Protocol.qSu.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, A2); o.GSu = (t = {}, (e = Object.create(t))[t[0] = "Proto_BuffOpAdd"] = 0, e[t[1] = "Proto_BuffOpRemove"] = 1, e[t[2] = "Proto_BuffOpUpdate"] = 2, e); o.qSu = (B2.create = function r(t)
+    }, A2); o.GSu = (e = {}, (r = Object.create(e))[e[0] = "Proto_BuffOpAdd"] = 0, r[e[1] = "Proto_BuffOpRemove"] = 1, r[e[2] = "Proto_BuffOpUpdate"] = 2, r); o.qSu = (B2.create = function r(t)
     {
         return new B2(t)
     }; B2.encode = function r(t, e)
@@ -72618,7 +72618,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.llu && n.llu.length || (n.llu = []), n.llu.push($root.Aki.Protocol.NSu.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, D2); o.VSu = (t = {}, (e = Object.create(t))[t[0] = "Proto_UnitOpAdd"] = 0, e[t[1] = "Proto_UnitOpRemove"] = 1, e[t[2] = "Proto_UnitOpUpdate"] = 2, e[t[3] = "Proto_UnitReplace"] = 3, e); o.NSu = (M2.create = function r(t)
+    }, D2); o.VSu = (e = {}, (r = Object.create(e))[e[0] = "Proto_UnitOpAdd"] = 0, r[e[1] = "Proto_UnitOpRemove"] = 1, r[e[2] = "Proto_UnitOpUpdate"] = 2, r[e[3] = "Proto_UnitReplace"] = 3, r); o.NSu = (M2.create = function r(t)
     {
         return new M2(t)
     }; M2.encode = function r(t, e)
@@ -72646,7 +72646,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, M2); o.jSu = (t = {}, (e = Object.create(t))[t[0] = "Proto_UnitBaseSalary"] = 0, e[t[1] = "Proto_UnitCoin"] = 1, e[t[2] = "Proto_UnitDiamond"] = 2, e); o.HSu = (L2.create = function r(t)
+    }, M2); o.jSu = (e = {}, (r = Object.create(e))[e[0] = "Proto_UnitBaseSalary"] = 0, r[e[1] = "Proto_UnitCoin"] = 1, r[e[2] = "Proto_UnitDiamond"] = 2, r); o.HSu = (L2.create = function r(t)
     {
         return new L2(t)
     }; L2.encode = function r(t, e)
@@ -72968,8 +72968,8 @@ $root.Aki = function ()
         return n
     }, z2); o.QSu = (Object.defineProperty(Z2.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["PSu", "xSu", "LSu", "USu", "mLu", "mDu", "LVu", "l7u", "L$u", "q_d", "OCp", "h9p", "wi0", "kc0"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["PSu", "xSu", "LSu", "USu", "mLu", "mDu", "LVu", "l7u", "L$u", "q_d", "OCp", "h9p", "wi0", "kc0"]),
+        set: $util.oneOfSetter(e)
     }); Z2.create = function r(t)
     {
         return new Z2(t)
@@ -73037,7 +73037,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Z2); o.Mlu = (e = {}, (t = Object.create(e))[e[0] = "dlu"] = 0, t[e[1] = "Proto_DaySettleActions"] = 1, t[e[2] = "mlu"] = 2, t[e[3] = "flu"] = 3, t[e[4] = "glu"] = 4, t[e[5] = "Clu"] = 5, t[e[6] = "plu"] = 6, t[e[7] = "ONu"] = 7, t); o.Elu = (rw.create = function r(t)
+    }, Z2); o.Mlu = (r = {}, (e = Object.create(r))[r[0] = "dlu"] = 0, e[r[1] = "Proto_DaySettleActions"] = 1, e[r[2] = "mlu"] = 2, e[r[3] = "flu"] = 3, e[r[4] = "glu"] = 4, e[r[5] = "Clu"] = 5, e[r[6] = "plu"] = 6, e[r[7] = "ONu"] = 7, e); o.Elu = (rw.create = function r(t)
     {
         return new rw(t)
     }; rw.encode = function r(t, e)
@@ -73107,7 +73107,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.DSu && n.DSu.length || (n.DSu = []), n.DSu.push($root.Aki.Protocol.QSu.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, tw); o.H1u = (e = {}, (t = Object.create(e))[e[0] = "az0"] = 0, t[e[1] = "Proto_Diamond"] = 1, t), o.$1u = (ew.create = function r(t)
+    }, tw); o.H1u = (r = {}, (e = Object.create(r))[r[0] = "az0"] = 0, e[r[1] = "Proto_Diamond"] = 1, e), o.$1u = (ew.create = function r(t)
     {
         return new ew(t)
     }; ew.encode = function r(t, e)
@@ -73178,7 +73178,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ow); o.bou = (e = {}, (t = Object.create(e))[e[0] = "Sdu"] = 0, t[e[1] = "Mdu"] = 1, t[e[2] = "Proto_ShopToy"] = 2, t); o.Rou = (nw.create = function r(t)
+    }, ow); o.bou = (r = {}, (e = Object.create(r))[r[0] = "Sdu"] = 0, e[r[1] = "Mdu"] = 1, e[r[2] = "Proto_ShopToy"] = 2, e); o.Rou = (nw.create = function r(t)
     {
         return new nw(t)
     }; nw.encode = function r(t, e)
@@ -73408,8 +73408,8 @@ $root.Aki = function ()
         return n
     }, sw); o.Rlu = (Object.defineProperty($w.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["dlu", "mlu", "flu", "glu", "Clu", "plu", "DSu", "ONu", "l9p"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["dlu", "mlu", "flu", "glu", "Clu", "plu", "DSu", "ONu", "l9p"]),
+        set: $util.oneOfSetter(r)
     }), $w.create = function r(t)
     {
         return new $w(t)
@@ -73459,7 +73459,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $w); o.Idu = (t = {}, (e = Object.create(t))[t[0] = "Proto_BuyCard"] = 0, e[t[1] = "Proto_BuyGardGroup"] = 1, e[t[2] = "Proto_BuyToy"] = 2, e); o.Tdu = (vw.create = function r(t)
+    }, $w); o.Idu = (e = {}, (r = Object.create(e))[e[0] = "Proto_BuyCard"] = 0, r[e[1] = "Proto_BuyGardGroup"] = 1, r[e[2] = "Proto_BuyToy"] = 2, r); o.Tdu = (vw.create = function r(t)
     {
         return new vw(t)
     }; vw.encode = function r(t, e)
@@ -73515,7 +73515,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.ydu = $root.Aki.Protocol.hou.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, dw), o.$4u = (t = {}, (e = Object.create(t))[t[0] = "Proto_FloroRanchSkill"] = 0, e[t[1] = "Proto_FloroRanchCard"] = 1, e[t[2] = "Proto_FloroRanchToy"] = 2, e); o.W4u = (lw.create = function r(t)
+    }, dw), o.$4u = (e = {}, (r = Object.create(e))[e[0] = "Proto_FloroRanchSkill"] = 0, r[e[1] = "Proto_FloroRanchCard"] = 1, r[e[2] = "Proto_FloroRanchToy"] = 2, r); o.W4u = (lw.create = function r(t)
     {
         return new lw(t)
     }; lw.encode = function r(t, e)
@@ -74039,8 +74039,8 @@ $root.Aki = function ()
         return n
     }, Nw); o.tru = (Object.defineProperty(pw.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["Sdu", "Mdu", "Edu"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Sdu", "Mdu", "Edu"]),
+        set: $util.oneOfSetter(e)
     }); pw.create = function r(t)
     {
         return new pw(t)
@@ -74936,8 +74936,8 @@ $root.Aki = function ()
         return n
     }, cR); o.xNu = (Object.defineProperty(uR.prototype, "RKu",
     {
-        get: $util.oneOfGetter(e = ["EKu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["EKu"]),
+        set: $util.oneOfSetter(r)
     }); uR.create = function r(t)
     {
         return new uR(t)
@@ -74987,8 +74987,8 @@ $root.Aki = function ()
         return n
     }, uR); o.rJu = (Object.defineProperty(sR.prototype, "aJu",
     {
-        get: $util.oneOfGetter(t = ["_Zc", "oJu", "nJu", "sJu"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["_Zc", "oJu", "nJu", "sJu"]),
+        set: $util.oneOfSetter(e)
     }); sR.create = function r(t)
     {
         return new sR(t)
@@ -75077,12 +75077,12 @@ $root.Aki = function ()
         return n
     }, hR); o.lJu = (Object.defineProperty(b.prototype, "RKu",
     {
-        get: $util.oneOfGetter(e = ["EKu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["EKu"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(b.prototype, "Bzc",
     {
-        get: $util.oneOfGetter(e = ["A8s"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["A8s"]),
+        set: $util.oneOfSetter(r)
     }); b.create = function r(t)
     {
         return new b(t)
@@ -75376,8 +75376,8 @@ $root.Aki = function ()
         return n
     }, WR); o.bHc = (Object.defineProperty(gR.prototype, "RHc",
     {
-        get: $util.oneOfGetter(t = ["uHc", "cHc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["uHc", "cHc"]),
+        set: $util.oneOfSetter(e)
     }); gR.create = function r(t)
     {
         return new gR(t)
@@ -75408,8 +75408,8 @@ $root.Aki = function ()
         return n
     }, gR); o.e9u = (Object.defineProperty(ER.prototype, "Asm",
     {
-        get: $util.oneOfGetter(e = ["Psm"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Psm"]),
+        set: $util.oneOfSetter(r)
     }); ER.create = function r(t)
     {
         return new ER(t)
@@ -75632,7 +75632,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, pR); o.xHc = (t = {}, (e = Object.create(t))[t[0] = "Proto_InitCoin"] = 0, e[t[1] = "Proto_SellAddPercent"] = 1, e[t[2] = "Proto_AuxiliaryCount"] = 2, e[t[3] = "Proto_SlotCount"] = 3, e[t[4] = "Proto_PutBuildingCount"] = 4, e); o.AHc = (yR.create = function r(t)
+    }, pR); o.xHc = (e = {}, (r = Object.create(e))[e[0] = "Proto_InitCoin"] = 0, r[e[1] = "Proto_SellAddPercent"] = 1, r[e[2] = "Proto_AuxiliaryCount"] = 2, r[e[3] = "Proto_SlotCount"] = 3, r[e[4] = "Proto_PutBuildingCount"] = 4, r); o.AHc = (yR.create = function r(t)
     {
         return new yR(t)
     }; yR.encode = function r(t, e)
@@ -76592,8 +76592,8 @@ $root.Aki = function ()
         return n
     }, b3); o.Ozc = (Object.defineProperty(w3.prototype, "qzc",
     {
-        get: $util.oneOfGetter(t = ["Izc", "Tzc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Izc", "Tzc"]),
+        set: $util.oneOfSetter(e)
     }); w3.create = function r(t)
     {
         return new w3(t)
@@ -76717,8 +76717,8 @@ $root.Aki = function ()
         return n
     }, _3); o.Czc = (Object.defineProperty(O3.prototype, "Nzc",
     {
-        get: $util.oneOfGetter(e = ["Pzc", "bzc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Pzc", "bzc"]),
+        set: $util.oneOfSetter(r)
     }); O3.create = function r(t)
     {
         return new O3(t)
@@ -76897,7 +76897,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, N3), o.$ud = (t = {}, (e = Object.create(t))[t[0] = "Proto_GMAddGroup"] = 0, e[t[1] = "Proto_ShopProduct"] = 1, e[t[2] = "Proto_RewardSelect"] = 2, e); o.Wud = (p3.create = function r(t)
+    }, N3), o.$ud = (e = {}, (r = Object.create(e))[e[0] = "Proto_GMAddGroup"] = 0, r[e[1] = "Proto_ShopProduct"] = 1, r[e[2] = "Proto_RewardSelect"] = 2, r); o.Wud = (p3.create = function r(t)
     {
         return new p3(t)
     }; p3.encode = function r(t, e)
@@ -77492,10 +77492,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Z3); o.tbd = (t = {}, (e = Object.create(t))[t[0] = "Proto_NormalSelect"] = 0, e[t[-1] = "Proto_Refresh"] = -1, e[t[-2] = "Proto_GiveUp"] = -2, e); o.VTd = (Object.defineProperty(rk.prototype, "R5n",
+    }, Z3); o.tbd = (e = {}, (r = Object.create(e))[e[0] = "Proto_NormalSelect"] = 0, r[e[-1] = "Proto_Refresh"] = -1, r[e[-2] = "Proto_GiveUp"] = -2, r); o.VTd = (Object.defineProperty(rk.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["DTd", "xTd", "UTd", "BTd", "kTd", "OTd", "qTd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["DTd", "xTd", "UTd", "BTd", "kTd", "OTd", "qTd"]),
+        set: $util.oneOfSetter(e)
     }); rk.create = function r(t)
     {
         return new rk(t)
@@ -77799,8 +77799,8 @@ $root.Aki = function ()
         return n
     }, ck); o.rbd = (Object.defineProperty(uk.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["jTd", "HTd", "$Td", "WTd", "QTd", "KTd", "RJd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["jTd", "HTd", "$Td", "WTd", "QTd", "KTd", "RJd"]),
+        set: $util.oneOfSetter(r)
     }); uk.create = function r(t)
     {
         return new uk(t)
@@ -78397,8 +78397,8 @@ $root.Aki = function ()
         return n
     }, mk); o.ATd = (Object.defineProperty(Nk.prototype, "aJu",
     {
-        get: $util.oneOfGetter(t = ["xAd", "_wd", "UAd", "sJu"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["xAd", "_wd", "UAd", "sJu"]),
+        set: $util.oneOfSetter(e)
     }); Nk.create = function r(t)
     {
         return new Nk(t)
@@ -78522,8 +78522,8 @@ $root.Aki = function ()
         return n
     }, Fk); o.AAd = (Object.defineProperty(Ak.prototype, "aJu",
     {
-        get: $util.oneOfGetter(e = ["xAd", "_wd", "UAd", "sJu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["xAd", "_wd", "UAd", "sJu"]),
+        set: $util.oneOfSetter(r)
     }); Ak.create = function r(t)
     {
         return new Ak(t)
@@ -78572,8 +78572,8 @@ $root.Aki = function ()
         return n
     }, Bk); o.hbd = (Object.defineProperty(Dk.prototype, "Jkd",
     {
-        get: $util.oneOfGetter(t = ["Kkd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Kkd"]),
+        set: $util.oneOfSetter(e)
     }); Dk.create = function r(t)
     {
         return new Dk(t)
@@ -78656,8 +78656,8 @@ $root.Aki = function ()
         return e
     }, Lk); o.Mbd = (Object.defineProperty(xk.prototype, "wDd",
     {
-        get: $util.oneOfGetter(e = ["KTd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["KTd"]),
+        set: $util.oneOfSetter(r)
     }); xk.create = function r(t)
     {
         return new xk(t)
@@ -79079,8 +79079,8 @@ $root.Aki = function ()
         return e
     }, t7); o.KBd = (Object.defineProperty(e7.prototype, "tkd",
     {
-        get: $util.oneOfGetter(t = ["ekd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["ekd"]),
+        set: $util.oneOfSetter(e)
     }); e7.create = function r(t)
     {
         return new e7(t)
@@ -79324,8 +79324,8 @@ $root.Aki = function ()
         return n
     }, c7), o.x$d = (Object.defineProperty(u7.prototype, "Z$d",
     {
-        get: $util.oneOfGetter(e = ["D$d", "U$d"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["D$d", "U$d"]),
+        set: $util.oneOfSetter(r)
     }); u7.create = function r(t)
     {
         return new u7(t)
@@ -81392,8 +81392,8 @@ $root.Aki = function ()
         return n
     }, TP); o.SEm = (Object.defineProperty(IP.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["wEm", "YvC", "zvC"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["wEm", "YvC", "zvC"]),
+        set: $util.oneOfSetter(e)
     }); IP.create = function r(t)
     {
         return new IP(t)
@@ -81425,7 +81425,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, IP); o.ZEm = (e = {}, (t = Object.create(e))[e[0] = "Proto_ArtemisLocked"] = 0, t[e[1] = "Proto_ArtemisUnlock"] = 1, t[e[2] = "Proto_ArtemisFixed"] = 2, t[e[3] = "Proto_ArtemisRewarded"] = 3, t); o.eIm = (FP.create = function r(t)
+    }, IP); o.ZEm = (r = {}, (e = Object.create(r))[r[0] = "Proto_ArtemisLocked"] = 0, e[r[1] = "Proto_ArtemisUnlock"] = 1, e[r[2] = "Proto_ArtemisFixed"] = 2, e[r[3] = "Proto_ArtemisRewarded"] = 3, e); o.eIm = (FP.create = function r(t)
     {
         return new FP(t)
     }; FP.encode = function r(t, e)
@@ -81631,10 +81631,10 @@ $root.Aki = function ()
             i >>> 3 == 9 ? n.vlu = $root.Aki.Protocol.Dwu.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, HP); o.qC1 = (e = {}, (t = Object.create(e))[e[0] = "Proto_PhantomBattleLife"] = 0, t[e[1] = "Proto_PhantomBattleMaxLife"] = 1, t[e[2] = "Proto_PhantomBattleCostPoint"] = 2, t); o.GC1 = (e = {}, (t = Object.create(e))[e[0] = "Proto_AttackAbility"] = 0, t[e[1] = "Proto_LifeAbility"] = 1, t[e[2] = "Proto_CostAbility"] = 2, t[e[3] = "Proto_Crit"] = 3, t[e[4] = "Proto_CritDamage"] = 4, t[e[5] = "Proto_Defence"] = 5, t[e[6] = "Proto_FightScore"] = 6, t[e[7] = "Proto_SettleInvincible"] = 7, t[e[8] = "Proto_CardInvincible"] = 8, t[e[9] = "Proto_CardSkillCD"] = 9, t[e[10] = "Proto_CardSkillCDMax"] = 10, t[e[11] = "Proto_Durable"] = 11, t[e[12] = "Proto_DurableMax"] = 12, t[e[13] = "Proto_CurEffectCount"] = 13, t[e[14] = "Proto_MaxEffectCount"] = 14, t); o.cC1 = (Object.defineProperty(UP.prototype, "FC1",
+    }, HP); o.qC1 = (r = {}, (e = Object.create(r))[r[0] = "Proto_PhantomBattleLife"] = 0, e[r[1] = "Proto_PhantomBattleMaxLife"] = 1, e[r[2] = "Proto_PhantomBattleCostPoint"] = 2, e); o.GC1 = (r = {}, (e = Object.create(r))[r[0] = "Proto_AttackAbility"] = 0, e[r[1] = "Proto_LifeAbility"] = 1, e[r[2] = "Proto_CostAbility"] = 2, e[r[3] = "Proto_Crit"] = 3, e[r[4] = "Proto_CritDamage"] = 4, e[r[5] = "Proto_Defence"] = 5, e[r[6] = "Proto_FightScore"] = 6, e[r[7] = "Proto_SettleInvincible"] = 7, e[r[8] = "Proto_CardInvincible"] = 8, e[r[9] = "Proto_CardSkillCD"] = 9, e[r[10] = "Proto_CardSkillCDMax"] = 10, e[r[11] = "Proto_Durable"] = 11, e[r[12] = "Proto_DurableMax"] = 12, e[r[13] = "Proto_CurEffectCount"] = 13, e[r[14] = "Proto_MaxEffectCount"] = 14, e); o.cC1 = (Object.defineProperty(UP.prototype, "FC1",
     {
-        get: $util.oneOfGetter(e = ["Og1", "qg1", "Gg1"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Og1", "qg1", "Gg1"]),
+        set: $util.oneOfSetter(r)
     }); UP.create = function r(t)
     {
         return new UP(t)
@@ -81913,7 +81913,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, JP); o.Dvm = (t = {}, (e = Object.create(t))[t[0] = "Proto_Retrieve"] = 0, e[t[1] = "Suc"] = 1, e); o.Uvm = (XP.create = function r(t)
+    }, JP); o.Dvm = (e = {}, (r = Object.create(e))[e[0] = "Proto_Retrieve"] = 0, r[e[1] = "Suc"] = 1, r); o.Uvm = (XP.create = function r(t)
     {
         return new XP(t)
     }; XP.encode = function r(t, e)
@@ -82026,8 +82026,8 @@ $root.Aki = function ()
         return n
     }, ZP); o.lC1 = (Object.defineProperty(r4.prototype, "NC1",
     {
-        get: $util.oneOfGetter(t = ["iC1", "JM1", "tD1", "EG1", "IG1", "Yxm", "zxm", "Jxm", "Zxm", "eBm", "tBm", "pzm", "Xof"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["iC1", "JM1", "tD1", "EG1", "IG1", "Yxm", "zxm", "Jxm", "Zxm", "eBm", "tBm", "pzm", "Xof"]),
+        set: $util.oneOfSetter(e)
     }); r4.create = function r(t)
     {
         return new r4(t)
@@ -82089,7 +82089,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, r4); o.pBm = (e = {}, (t = Object.create(e))[e[0] = "Proto_GamerFighterNpc"] = 0, t[e[1] = "Proto_GamerFighterPlayer"] = 1, t); o.pzm = (t4.create = function r(t)
+    }, r4); o.pBm = (r = {}, (e = Object.create(r))[r[0] = "Proto_GamerFighterNpc"] = 0, e[r[1] = "Proto_GamerFighterPlayer"] = 1, e); o.pzm = (t4.create = function r(t)
     {
         return new t4(t)
     }; t4.encode = function r(t, e)
@@ -82120,7 +82120,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, t4); o.Rog = (e = {}, (t = Object.create(e))[e[0] = "Proto_FromTypeHandCard"] = 0, t[e[1] = "Proto_FromTypeFighter"] = 1, t); o.Xof = (e4.create = function r(t)
+    }, t4); o.Rog = (r = {}, (e = Object.create(r))[r[0] = "Proto_FromTypeHandCard"] = 0, e[r[1] = "Proto_FromTypeFighter"] = 1, e); o.Xof = (e4.create = function r(t)
     {
         return new e4(t)
     }; e4.encode = function r(t, e)
@@ -82555,8 +82555,8 @@ $root.Aki = function ()
         return n
     }, l4); o.mE1 = (Object.defineProperty(b4.prototype, "fE1",
     {
-        get: $util.oneOfGetter(e = ["vC1", "yC1", "eE1", "pC1", "tE1", "iE1", "rE1", "oE1", "nE1", "sE1", "J21", "Z21", "N81", "$ou", "Xau", "xuu", "aBm", "B$m"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["vC1", "yC1", "eE1", "pC1", "tE1", "iE1", "rE1", "oE1", "nE1", "sE1", "J21", "Z21", "N81", "$ou", "Xau", "xuu", "aBm", "B$m"]),
+        set: $util.oneOfSetter(r)
     }); b4.create = function r(t)
     {
         return new b4(t)
@@ -83148,7 +83148,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, S4); o.vBm = (t = {}, (e = Object.create(t))[t[0] = "Proto_BackHeap"] = 0, e[t[1] = "Proto_Destroy"] = 1, e); o.Hx1 = (T4.create = function r(t)
+    }, S4); o.vBm = (e = {}, (r = Object.create(e))[e[0] = "Proto_BackHeap"] = 0, r[e[1] = "Proto_Destroy"] = 1, r); o.Hx1 = (T4.create = function r(t)
     {
         return new T4(t)
     }; T4.encode = function r(t, e)
@@ -84212,7 +84212,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, R_); o.Ezm = (t = {}, (e = Object.create(t))[t[0] = "Proto_CommonSettle"] = 0, e[t[1] = "Proto_RoundSettle"] = 1, e[t[2] = "Proto_LimitSettle"] = 2, e[t[3] = "Proto_Skip"] = 3, e); o.Zx1 = (k_.create = function r(t)
+    }, R_); o.Ezm = (e = {}, (r = Object.create(e))[e[0] = "Proto_CommonSettle"] = 0, r[e[1] = "Proto_RoundSettle"] = 1, r[e[2] = "Proto_LimitSettle"] = 2, r[e[3] = "Proto_Skip"] = 3, r); o.Zx1 = (k_.create = function r(t)
     {
         return new k_(t)
     }; k_.encode = function r(t, e)
@@ -85418,7 +85418,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, a6); o.yBm = (t = {}, (e = Object.create(t))[t[0] = "Proto_HandCard"] = 0, e[t[1] = "Proto_Heap"] = 1, e); o.Qxm = (f6.create = function r(t)
+    }, a6); o.yBm = (e = {}, (r = Object.create(e))[e[0] = "Proto_HandCard"] = 0, r[e[1] = "Proto_Heap"] = 1, r); o.Qxm = (f6.create = function r(t)
     {
         return new f6(t)
     }; f6.encode = function r(t, e)
@@ -85736,7 +85736,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.jIf && n.jIf.length || (n.jIf = []), n.jIf.push($root.Aki.Protocol.zIf.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, w6); o.JIf = (t = {}, (e = Object.create(t))[t[0] = "Proto_MotorParkourRewardLocked"] = 0, e[t[1] = "Proto_MotorParkourRewardAvailable"] = 1, e[t[2] = "Proto_MotorParkourRewardRewarded"] = 2, e); o.zIf = (R6.create = function r(t)
+    }, w6); o.JIf = (e = {}, (r = Object.create(e))[e[0] = "Proto_MotorParkourRewardLocked"] = 0, r[e[1] = "Proto_MotorParkourRewardAvailable"] = 1, r[e[2] = "Proto_MotorParkourRewardRewarded"] = 2, r); o.zIf = (R6.create = function r(t)
     {
         return new R6(t)
     }; R6.encode = function r(t, e)
@@ -86015,8 +86015,8 @@ $root.Aki = function ()
         return n
     }, g6); o.yjm = (Object.defineProperty(E6.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["T$s", "SE_", "ME_", "Ujm", "xjm"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["T$s", "SE_", "ME_", "Ujm", "xjm"]),
+        set: $util.oneOfSetter(e)
     }); E6.create = function r(t)
     {
         return new E6(t)
@@ -86800,7 +86800,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, e8); o.qQf = (e = {}, (t = Object.create(e))[e[0] = "j4n"] = 0, t[e[1] = "W4n"] = 1, t[e[2] = "Proto_Third"] = 2, t); o.PQf = (o8.create = function r(t)
+    }, e8); o.qQf = (r = {}, (e = Object.create(r))[r[0] = "j4n"] = 0, e[r[1] = "W4n"] = 1, e[r[2] = "Proto_Third"] = 2, e); o.PQf = (o8.create = function r(t)
     {
         return new o8(t)
     }; o8.encode = function r(t, e)
@@ -88089,8 +88089,8 @@ $root.Aki = function ()
         return e
     }, z8); o.BnC = (Object.defineProperty(Z8.prototype, "fmC",
     {
-        get: $util.oneOfGetter(e = ["cmC"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["cmC"]),
+        set: $util.oneOfSetter(r)
     }); Z8.create = function r(t)
     {
         return new Z8(t)
@@ -88872,8 +88872,8 @@ $root.Aki = function ()
         return e
     }, mO); o.FnC = (Object.defineProperty(NO.prototype, "znC",
     {
-        get: $util.oneOfGetter(t = ["QnC"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["QnC"]),
+        set: $util.oneOfSetter(e)
     }); NO.create = function r(t)
     {
         return new NO(t)
@@ -89751,7 +89751,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, e5); o.aug = (e = {}, (t = Object.create(e))[e[0] = "Proto_BookItemLock"] = 0, t[e[1] = "Proto_BookItemUnlock"] = 1, t[e[2] = "Proto_BookItemRewarded"] = 2, t); o._ug = (o5.create = function r(t)
+    }, e5); o.aug = (r = {}, (e = Object.create(r))[r[0] = "Proto_BookItemLock"] = 0, e[r[1] = "Proto_BookItemUnlock"] = 1, e[r[2] = "Proto_BookItemRewarded"] = 2, e); o._ug = (o5.create = function r(t)
     {
         return new o5(t)
     }; o5.encode = function r(t, e)
@@ -90036,8 +90036,8 @@ $root.Aki = function ()
         return n
     }, h5); o.dfg = (Object.defineProperty(d5.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["Mfg", "vlu", "bBg", "gfg"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Mfg", "vlu", "bBg", "gfg"]),
+        set: $util.oneOfSetter(r)
     }); d5.create = function r(t)
     {
         return new d5(t)
@@ -90464,7 +90464,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.W0c && n.W0c.length || (n.W0c = []), n.W0c.push($root.Aki.Protocol.Kag.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, S5); o.Xag = (t = {}, (e = Object.create(t))[t[0] = "Proto_InitState"] = 0, e[t[1] = "Proto_TaskComplete"] = 1, e[t[2] = "Proto_TaskRewarded"] = 2, e); o.Kag = (T5.create = function r(t)
+    }, S5); o.Xag = (e = {}, (r = Object.create(e))[e[0] = "Proto_InitState"] = 0, r[e[1] = "Proto_TaskComplete"] = 1, r[e[2] = "Proto_TaskRewarded"] = 2, r); o.Kag = (T5.create = function r(t)
     {
         return new T5(t)
     }; T5.encode = function r(t, e)
@@ -91453,7 +91453,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Oj); o.leC = (t = {}, (e = Object.create(t))[t[0] = "Proto_Undefined"] = 0, e[t[1] = "Proto_SSS"] = 1, e[t[2] = "Proto_SS"] = 2, e[t[3] = "Proto_S"] = 3, e[t[4] = "fqs"] = 4, e[t[5] = "Proto_B"] = 5, e); o.MuC = (t = {}, (e = Object.create(t))[t[0] = "Proto_Perfect"] = 0, e[t[1] = "Proto_Great"] = 1, e[t[2] = "qGs"] = 2, e[t[3] = "Proto_Bad"] = 3, e[t[4] = "Proto_Miss"] = 4, e); o._eC = (t = {}, (e = Object.create(t))[t[0] = "Proto_Resident"] = 0, e[t[1] = "UB0"] = 1, e); o.ueC = (t = {}, (e = Object.create(t))[t[0] = "Zbs"] = 0, e[t[1] = "eWc"] = 1, e); o.OZg = (jj.create = function r(t)
+    }, Oj); o.leC = (e = {}, (r = Object.create(e))[e[0] = "Proto_Undefined"] = 0, r[e[1] = "Proto_SSS"] = 1, r[e[2] = "Proto_SS"] = 2, r[e[3] = "Proto_S"] = 3, r[e[4] = "fqs"] = 4, r[e[5] = "Proto_B"] = 5, r); o.MuC = (e = {}, (r = Object.create(e))[e[0] = "Proto_Perfect"] = 0, r[e[1] = "Proto_Great"] = 1, r[e[2] = "qGs"] = 2, r[e[3] = "Proto_Bad"] = 3, r[e[4] = "Proto_Miss"] = 4, r); o._eC = (e = {}, (r = Object.create(e))[e[0] = "Proto_Resident"] = 0, r[e[1] = "UB0"] = 1, r); o.ueC = (e = {}, (r = Object.create(e))[e[0] = "Zbs"] = 0, r[e[1] = "eWc"] = 1, r); o.OZg = (jj.create = function r(t)
     {
         return new jj(t)
     }; jj.encode = function r(t, e)
@@ -92020,16 +92020,16 @@ $root.Aki = function ()
         return n
     }, xj); o.FlC = (Object.defineProperty(w.prototype, "PpC",
     {
-        get: $util.oneOfGetter(t = ["wpC"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["wpC"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(w.prototype, "NlC",
     {
-        get: $util.oneOfGetter(t = ["Y4n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Y4n"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(w.prototype, "VlC",
     {
-        get: $util.oneOfGetter(t = ["yzs"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["yzs"]),
+        set: $util.oneOfSetter(e)
     }); w.create = function r(t)
     {
         return new w(t)
@@ -92083,7 +92083,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, w); o.HlC = (e = {}, (t = Object.create(e))[e[0] = "Proto_TetrisLocked"] = 0, t[e[1] = "Proto_TetrisUnlocked"] = 1, t[e[2] = "Proto_TetrisFinished"] = 2, t); o.xlC = (Gj.create = function r(t)
+    }, w); o.HlC = (r = {}, (e = Object.create(r))[r[0] = "Proto_TetrisLocked"] = 0, e[r[1] = "Proto_TetrisUnlocked"] = 1, e[r[2] = "Proto_TetrisFinished"] = 2, e); o.xlC = (Gj.create = function r(t)
     {
         return new Gj(t)
     }; Gj.encode = function r(t, e)
@@ -92233,8 +92233,8 @@ $root.Aki = function ()
         return n
     }, Kj); o.vPC = (Object.defineProperty(qj.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["ZFC", "eNC", "cPC", "tNC"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["ZFC", "eNC", "cPC", "tNC"]),
+        set: $util.oneOfSetter(r)
     }); qj.create = function r(t)
     {
         return new qj(t)
@@ -92688,8 +92688,8 @@ $root.Aki = function ()
         return n
     }, vW); o.rPC = (Object.defineProperty(hW.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["Dwu", "oNC", "nNC", "sNC", "frp"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Dwu", "oNC", "nNC", "sNC", "frp"]),
+        set: $util.oneOfSetter(e)
     }); hW.create = function r(t)
     {
         return new hW(t)
@@ -92971,8 +92971,8 @@ $root.Aki = function ()
         return n
     }, mW); o.wAC = (Object.defineProperty(NW.prototype, "KAC",
     {
-        get: $util.oneOfGetter(e = ["UAC", "xAC"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["UAC", "xAC"]),
+        set: $util.oneOfSetter(r)
     }); NW.create = function r(t)
     {
         return new NW(t)
@@ -93401,7 +93401,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, LW); o.ZAC = (t = {}, (e = Object.create(t))[t[0] = "Proto_NotInitiated"] = 0, e[t[1] = "_2s"] = 1, e[t[2] = "Proto_SettlePreSubmit"] = 2, e[t[3] = "Proto_SettleFinish"] = 3, e); o.eDC = (t = {}, (e = Object.create(t))[t[0] = "Proto_SettlePreSubmit_AllTeamDeadNoRevive"] = 0, e[t[1] = "Proto_SettlePreSubmit_AllTeamDeadHaveRevive"] = 1, e[t[2] = "Proto_SettlePreSubmit_TimeZero"] = 2, e[t[3] = "Proto_SettlePreSubmit_WaveClear"] = 3, e[t[10] = "Proto_InProgress_FirstStart"] = 10, e[t[11] = "Proto_InProgress_AllTeamRevive"] = 11, e[t[21] = "Proto_SettleFinish_Quit"] = 21, e[t[22] = "Proto_SettleFinish_LeaveScene"] = 22, e[t[23] = "Proto_SettleFinish_BonusFullWin"] = 23, e[t[15] = "cVu"] = 15, e); o.DkC = (xW.create = function r(t)
+    }, LW); o.ZAC = (e = {}, (r = Object.create(e))[e[0] = "Proto_NotInitiated"] = 0, r[e[1] = "_2s"] = 1, r[e[2] = "Proto_SettlePreSubmit"] = 2, r[e[3] = "Proto_SettleFinish"] = 3, r); o.eDC = (e = {}, (r = Object.create(e))[e[0] = "Proto_SettlePreSubmit_AllTeamDeadNoRevive"] = 0, r[e[1] = "Proto_SettlePreSubmit_AllTeamDeadHaveRevive"] = 1, r[e[2] = "Proto_SettlePreSubmit_TimeZero"] = 2, r[e[3] = "Proto_SettlePreSubmit_WaveClear"] = 3, r[e[10] = "Proto_InProgress_FirstStart"] = 10, r[e[11] = "Proto_InProgress_AllTeamRevive"] = 11, r[e[21] = "Proto_SettleFinish_Quit"] = 21, r[e[22] = "Proto_SettleFinish_LeaveScene"] = 22, r[e[23] = "Proto_SettleFinish_BonusFullWin"] = 23, r[e[15] = "cVu"] = 15, r); o.DkC = (xW.create = function r(t)
     {
         return new xW(t)
     }; xW.encode = function r(t, e)
@@ -94147,7 +94147,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, bg); o.QZC = (t = {}, (e = Object.create(t))[t[0] = "Proto_NormalCheckIn"] = 0, e[t[1] = "Proto_KeepCheckIn"] = 1, e); o.VZC = (wg.create = function r(t)
+    }, bg); o.QZC = (e = {}, (r = Object.create(e))[e[0] = "Proto_NormalCheckIn"] = 0, r[e[1] = "Proto_KeepCheckIn"] = 1, r); o.VZC = (wg.create = function r(t)
     {
         return new wg(t)
     }; wg.encode = function r(t, e)
@@ -94216,12 +94216,12 @@ $root.Aki = function ()
         return n
     }, kg); o.LRp = (Object.defineProperty(R.prototype, "NlC",
     {
-        get: $util.oneOfGetter(t = ["Y4n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Y4n"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(R.prototype, "VlC",
     {
-        get: $util.oneOfGetter(t = ["yzs"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["yzs"]),
+        set: $util.oneOfSetter(e)
     }); R.create = function r(t)
     {
         return new R(t)
@@ -94250,7 +94250,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, R); o.bRp = (e = {}, (t = Object.create(e))[e[0] = "Proto_GolemCrackLocked"] = 0, t[e[1] = "Proto_GolemCrackUnlocked"] = 1, t[e[2] = "Proto_GolemCrackFinished"] = 2, t); o.ERp = (Pg.create = function r(t)
+    }, R); o.bRp = (r = {}, (e = Object.create(r))[r[0] = "Proto_GolemCrackLocked"] = 0, e[r[1] = "Proto_GolemCrackUnlocked"] = 1, e[r[2] = "Proto_GolemCrackFinished"] = 2, e); o.ERp = (Pg.create = function r(t)
     {
         return new Pg(t)
     }; Pg.encode = function r(t, e)
@@ -94436,8 +94436,8 @@ $root.Aki = function ()
         return n
     }, Cg); o.h8p = (Object.defineProperty(mg.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["Mfg", "vlu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Mfg", "vlu"]),
+        set: $util.oneOfSetter(r)
     }); mg.create = function r(t)
     {
         return new mg(t)
@@ -94987,8 +94987,8 @@ $root.Aki = function ()
         return n
     }, Jg); o.VYg = (Object.defineProperty(Xg.prototype, "aJu",
     {
-        get: $util.oneOfGetter(t = ["_wd", "fJg", "gJg", "CJg", "pJg", "xAd", "UAd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["_wd", "fJg", "gJg", "CJg", "pJg", "xAd", "UAd"]),
+        set: $util.oneOfSetter(e)
     }); Xg.create = function r(t)
     {
         return new Xg(t)
@@ -95034,8 +95034,8 @@ $root.Aki = function ()
         return n
     }, Xg); o.JRv = (Object.defineProperty(Yg.prototype, "aJu",
     {
-        get: $util.oneOfGetter(e = ["UAd"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["UAd"]),
+        set: $util.oneOfSetter(r)
     }); Yg.create = function r(t)
     {
         return new Yg(t)
@@ -95288,7 +95288,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, aE); o.hiv = (t = {}, (e = Object.create(t))[t[0] = "Proto_KurotatoNextWaveTypeDefault"] = 0, e[t[1] = "Proto_KurotatoNextWaveTypeSpecial"] = 1, e[t[2] = "Proto_KurotatoNextWaveTypeInfinite"] = 2, e); o.GJg = (fE.create = function r(t)
+    }, aE); o.hiv = (e = {}, (r = Object.create(e))[e[0] = "Proto_KurotatoNextWaveTypeDefault"] = 0, r[e[1] = "Proto_KurotatoNextWaveTypeSpecial"] = 1, r[e[2] = "Proto_KurotatoNextWaveTypeInfinite"] = 2, r); o.GJg = (fE.create = function r(t)
     {
         return new fE(t)
     }; fE.encode = function r(t, e)
@@ -95368,8 +95368,8 @@ $root.Aki = function ()
         return n
     }, uE); o.WJg = (Object.defineProperty(sE.prototype, "KJg",
     {
-        get: $util.oneOfGetter(t = ["E5s", "wJg"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["E5s", "wJg"]),
+        set: $util.oneOfSetter(e)
     }); sE.create = function r(t)
     {
         return new sE(t)
@@ -96356,12 +96356,12 @@ $root.Aki = function ()
         return n
     }, JE); o.AEp = (Object.defineProperty(k.prototype, "DEp",
     {
-        get: $util.oneOfGetter(e = ["IEp"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["IEp"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(k.prototype, "xEp",
     {
-        get: $util.oneOfGetter(e = ["TEp"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["TEp"]),
+        set: $util.oneOfSetter(r)
     }); k.create = function r(t)
     {
         return new k(t)
@@ -96438,8 +96438,8 @@ $root.Aki = function ()
         return n
     }, XE); o.UEp = (Object.defineProperty(YE.prototype, "xEp",
     {
-        get: $util.oneOfGetter(t = ["TEp"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["TEp"]),
+        set: $util.oneOfSetter(e)
     }); YE.create = function r(t)
     {
         return new YE(t)
@@ -96865,7 +96865,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, d9); o.sXp = (e = {}, (t = Object.create(e))[e[0] = "Proto_Undefine"] = 0, t[e[1] = "Proto_NotSaved"] = 1, t[e[2] = "Proto_ClientSaved"] = 2, t[e[3] = "Proto_ServerSaved"] = 3, t); o.gEp = (l9.create = function r(t)
+    }, d9); o.sXp = (r = {}, (e = Object.create(r))[r[0] = "Proto_Undefine"] = 0, e[r[1] = "Proto_NotSaved"] = 1, e[r[2] = "Proto_ClientSaved"] = 2, e[r[3] = "Proto_ServerSaved"] = 3, e); o.gEp = (l9.create = function r(t)
     {
         return new l9(t)
     }; l9.encode = function r(t, e)
@@ -97143,7 +97143,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, C9); o.djp = (e = {}, (t = Object.create(e))[e[0] = "Proto_LevelReward"] = 0, t[e[1] = "Proto_GlobalReward"] = 1, t); o.XHp = (m9.create = function r(t)
+    }, C9); o.djp = (r = {}, (e = Object.create(r))[r[0] = "Proto_LevelReward"] = 0, e[r[1] = "Proto_GlobalReward"] = 1, e); o.XHp = (m9.create = function r(t)
     {
         return new m9(t)
     }; m9.encode = function r(t, e)
@@ -97324,8 +97324,8 @@ $root.Aki = function ()
         return n
     }, T9); o.JHp = (Object.defineProperty(I9.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["aGs", "E$s"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["aGs", "E$s"]),
+        set: $util.oneOfSetter(r)
     }); I9.create = function r(t)
     {
         return new I9(t)
@@ -97494,8 +97494,8 @@ $root.Aki = function ()
         return n
     }, D9); o.UJp = (Object.defineProperty(M9.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["T$s", "SE_", "ME_", "Ujm", "xjm"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["T$s", "SE_", "ME_", "Ujm", "xjm"]),
+        set: $util.oneOfSetter(e)
     }); M9.create = function r(t)
     {
         return new M9(t)
@@ -98196,7 +98196,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $C); o.mgv = (e = {}, (t = Object.create(e))[e[0] = "Proto_RoverRogueGainUnknown"] = 0, t[e[1] = "Proto_RoverRogueGainBless"] = 1, t[e[2] = "Proto_RoverRogueGainRoleEnhance"] = 2, t[e[3] = "Proto_RoverRogueGainLootItem"] = 3, t[e[4] = "Proto_RoverRogueGainItem"] = 4, t); o.mvv = (e = {}, (t = Object.create(e))[e[0] = "Proto_RoverRogueRoleLight"] = 0, t[e[1] = "Proto_RoverRogueRoleDark"] = 1, t[e[2] = "Proto_RoverRogueRoleCommon"] = 2, t[e[3] = "Proto_RoverRogueRoleChaos"] = 3, t); o.fgv = (e = {}, (t = Object.create(e))[e[0] = "Proto_RoverRogueGradeB"] = 0, t[e[1] = "Proto_RoverRogueGradeA"] = 1, t[e[2] = "Proto_RoverRogueGradeS"] = 2, t[e[3] = "Proto_RoverRogueGradeSSS"] = 3, t); o.Cgv = (e = {}, (t = Object.create(e))[e[0] = "Proto_RoverRogueInstNotStart"] = 0, t[e[1] = "Proto_RoverRogueInstRunning"] = 1, t[e[2] = "Proto_RoverRogueInstFinished"] = 2, t[e[3] = "Proto_RoverRogueInstQuit"] = 3, t[e[4] = "Proto_RoverRogueInstDead"] = 4, t); o.pgv = (vC.create = function r(t)
+    }, $C); o.mgv = (r = {}, (e = Object.create(r))[r[0] = "Proto_RoverRogueGainUnknown"] = 0, e[r[1] = "Proto_RoverRogueGainBless"] = 1, e[r[2] = "Proto_RoverRogueGainRoleEnhance"] = 2, e[r[3] = "Proto_RoverRogueGainLootItem"] = 3, e[r[4] = "Proto_RoverRogueGainItem"] = 4, e); o.mvv = (r = {}, (e = Object.create(r))[r[0] = "Proto_RoverRogueRoleLight"] = 0, e[r[1] = "Proto_RoverRogueRoleDark"] = 1, e[r[2] = "Proto_RoverRogueRoleCommon"] = 2, e[r[3] = "Proto_RoverRogueRoleChaos"] = 3, e); o.fgv = (r = {}, (e = Object.create(r))[r[0] = "Proto_RoverRogueGradeB"] = 0, e[r[1] = "Proto_RoverRogueGradeA"] = 1, e[r[2] = "Proto_RoverRogueGradeS"] = 2, e[r[3] = "Proto_RoverRogueGradeSSS"] = 3, e); o.Cgv = (r = {}, (e = Object.create(r))[r[0] = "Proto_RoverRogueInstNotStart"] = 0, e[r[1] = "Proto_RoverRogueInstRunning"] = 1, e[r[2] = "Proto_RoverRogueInstFinished"] = 2, e[r[3] = "Proto_RoverRogueInstQuit"] = 3, e[r[4] = "Proto_RoverRogueInstDead"] = 4, e); o.pgv = (vC.create = function r(t)
     {
         return new vC(t)
     }; vC.encode = function r(t, e)
@@ -98267,7 +98267,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, hC); o.vgv = (e = {}, (t = Object.create(e))[e[0] = "Proto_RoverRogueBlessSelect"] = 0, t[e[1] = "Proto_RoverRogueRoleEnhanceSelect"] = 1, t[e[2] = "Proto_RoverRogueBlessEnhanceSelect"] = 2, t[e[3] = "Proto_RoverRogueBlessGroupSelect"] = 3, t); o.ygv = (dC.create = function r(t)
+    }, hC); o.vgv = (r = {}, (e = Object.create(r))[r[0] = "Proto_RoverRogueBlessSelect"] = 0, e[r[1] = "Proto_RoverRogueRoleEnhanceSelect"] = 1, e[r[2] = "Proto_RoverRogueBlessEnhanceSelect"] = 2, e[r[3] = "Proto_RoverRogueBlessGroupSelect"] = 3, e); o.ygv = (dC.create = function r(t)
     {
         return new dC(t)
     }; dC.encode = function r(t, e)
@@ -100308,7 +100308,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.G9n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, mm); o.Tnv = (e = {}, (t = Object.create(e))[e[0] = "Proto_EventSelect"] = 0, t[e[1] = "Proto_Prepare"] = 1, t[e[2] = "Proto_Fighting"] = 2, t[e[3] = "Proto_FightRestore"] = 3, t); o.Rnv = (e = {}, (t = Object.create(e))[e[0] = "Proto_Player"] = 0, t[e[1] = "Proto_Opponent"] = 1, t); o.wnv = (e = {}, (t = Object.create(e))[e[0] = "uUs"] = 0, t[e[1] = "Proto_Hp"] = 1, t[e[2] = "N2s"] = 2, t[e[3] = "Proto_WeaponDamageAddBp"] = 3, t[e[4] = "Proto_CritDamageAddBp"] = 4, t[e[5] = "Proto_EffectDamageAddBp"] = 5, t[e[6] = "Proto_CritRateBp"] = 6, t[e[7] = "Proto_Shield"] = 7, t[e[8] = "Proto_ShieldAddBp"] = 8, t[e[9] = "Proto_LifestealBp"] = 9, t[e[10] = "Proto_DamageReflectBp"] = 10, t[e[11] = "Proto_HealBonusBp"] = 11, t[e[12] = "Proto_HasteBp"] = 12, t[e[13] = "Proto_Lucky"] = 13, t[e[14] = "Proto_ConductStopAddBp"] = 14, t); o.Lnv = (e = {}, (t = Object.create(e))[e[0] = "Proto_DangoBrawlDamageWeapon"] = 0, t[e[1] = "Proto_DangoBrawlDamageEffect"] = 1, t); o.UY0 = (Nm.create = function r(t)
+    }, mm); o.Tnv = (r = {}, (e = Object.create(r))[r[0] = "Proto_EventSelect"] = 0, e[r[1] = "Proto_Prepare"] = 1, e[r[2] = "Proto_Fighting"] = 2, e[r[3] = "Proto_FightRestore"] = 3, e); o.Rnv = (r = {}, (e = Object.create(r))[r[0] = "Proto_Player"] = 0, e[r[1] = "Proto_Opponent"] = 1, e); o.wnv = (r = {}, (e = Object.create(r))[r[0] = "uUs"] = 0, e[r[1] = "Proto_Hp"] = 1, e[r[2] = "N2s"] = 2, e[r[3] = "Proto_WeaponDamageAddBp"] = 3, e[r[4] = "Proto_CritDamageAddBp"] = 4, e[r[5] = "Proto_EffectDamageAddBp"] = 5, e[r[6] = "Proto_CritRateBp"] = 6, e[r[7] = "Proto_Shield"] = 7, e[r[8] = "Proto_ShieldAddBp"] = 8, e[r[9] = "Proto_LifestealBp"] = 9, e[r[10] = "Proto_DamageReflectBp"] = 10, e[r[11] = "Proto_HealBonusBp"] = 11, e[r[12] = "Proto_HasteBp"] = 12, e[r[13] = "Proto_Lucky"] = 13, e[r[14] = "Proto_ConductStopAddBp"] = 14, e); o.Lnv = (r = {}, (e = Object.create(r))[r[0] = "Proto_DangoBrawlDamageWeapon"] = 0, e[r[1] = "Proto_DangoBrawlDamageEffect"] = 1, e); o.UY0 = (Nm.create = function r(t)
     {
         return new Nm(t)
     }; Nm.encode = function r(t, e)
@@ -100651,7 +100651,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Mm); o.Yz0 = (e = {}, (t = Object.create(e))[e[0] = "Proto_NormalChange"] = 0, t[e[1] = "vz0"] = 1, t[e[2] = "Proto_BenchToNormal"] = 2, t); o.Sev = (Lm.create = function r(t)
+    }, Mm); o.Yz0 = (r = {}, (e = Object.create(r))[r[0] = "Proto_NormalChange"] = 0, e[r[1] = "vz0"] = 1, e[r[2] = "Proto_BenchToNormal"] = 2, e); o.Sev = (Lm.create = function r(t)
     {
         return new Lm(t)
     }; Lm.encode = function r(t, e)
@@ -101832,8 +101832,8 @@ $root.Aki = function ()
         return n
     }, CN); o.Uev = (Object.defineProperty(mN.prototype, "aJ0",
     {
-        get: $util.oneOfGetter(e = ["Dz0", "eFv", "Hmy", "kz0", "Gz0", "qz0", "n4v", "xz0", "rVv", "hly", "ccy", "iVv", "q5y", "NMS"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Dz0", "eFv", "Hmy", "kz0", "Gz0", "qz0", "n4v", "xz0", "rVv", "hly", "ccy", "iVv", "q5y", "NMS"]),
+        set: $util.oneOfSetter(r)
     }); mN.create = function r(t)
     {
         return new mN(t)
@@ -102452,7 +102452,7 @@ $root.Aki = function ()
             i >>> 3 == 3 ? n.Uuv = $root.Aki.Protocol.Buv.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, JN); o.kuv = (t = {}, (e = Object.create(t))[t[0] = "pBs"] = 0, e[t[1] = "Cmv"] = 1, e[t[2] = "Ezs"] = 2, e); o.xuv = (XN.create = function r(t)
+    }, JN); o.kuv = (e = {}, (r = Object.create(e))[e[0] = "pBs"] = 0, r[e[1] = "Cmv"] = 1, r[e[2] = "Ezs"] = 2, r); o.xuv = (XN.create = function r(t)
     {
         return new XN(t)
     }; XN.encode = function r(t, e)
@@ -102518,8 +102518,8 @@ $root.Aki = function ()
         return n
     }, zN); o.Vby = (Object.defineProperty(ZN.prototype, "Hby",
     {
-        get: $util.oneOfGetter(t = ["SMs"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["SMs"]),
+        set: $util.oneOfSetter(e)
     }); ZN.create = function r(t)
     {
         return new ZN(t)
@@ -102673,7 +102673,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, op); o.r8n = (e = {}, (t = Object.create(e))[e[0] = "Proto_NormalMonster"] = 0, t[e[1] = "sxu"] = 1, t[e[2] = "Proto_SilentArea"] = 2, t[e[3] = "Proto_Material"] = 3, t); o.UMs = (np.create = function r(t)
+    }, op); o.r8n = (r = {}, (e = Object.create(r))[r[0] = "Proto_NormalMonster"] = 0, e[r[1] = "sxu"] = 1, e[r[2] = "Proto_SilentArea"] = 2, e[r[3] = "Proto_Material"] = 3, e); o.UMs = (np.create = function r(t)
     {
         return new np(t)
     }; np.encode = function r(t, e)
@@ -102701,7 +102701,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, np); o.Aks = (e = {}, (t = Object.create(e))[e[0] = "Proto_UnFinish"] = 0, t[e[1] = "a3_"] = 1, t[e[2] = "Proto_Received"] = 2, t); o.NMs = (ip.create = function r(t)
+    }, np); o.Aks = (r = {}, (e = Object.create(r))[r[0] = "Proto_UnFinish"] = 0, e[r[1] = "a3_"] = 1, e[r[2] = "Proto_Received"] = 2, e); o.NMs = (ip.create = function r(t)
     {
         return new ip(t)
     }; ip.encode = function r(t, e)
@@ -103213,7 +103213,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? n.W5n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Op); o.wks = (e = {}, (t = Object.create(e))[e[0] = "Proto_NotUnlock"] = 0, t[e[1] = "Proto_NotFinish"] = 1, t[e[2] = "CM_"] = 2, t[e[3] = "ovs"] = 3, t), o.z$n = (jp.create = function r(t)
+    }, Op); o.wks = (r = {}, (e = Object.create(r))[r[0] = "Proto_NotUnlock"] = 0, e[r[1] = "Proto_NotFinish"] = 1, e[r[2] = "CM_"] = 2, e[r[3] = "ovs"] = 3, e), o.z$n = (jp.create = function r(t)
     {
         return new jp(t)
     }; jp.encode = function r(t, e)
@@ -103867,7 +103867,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Kp); o.jzm = (e = {}, (t = Object.create(e))[e[0] = "mEs"] = 0, t[e[1] = "aWn"] = 1, t), o.$cm = (qp.create = function r(t)
+    }, Kp); o.jzm = (r = {}, (e = Object.create(r))[r[0] = "mEs"] = 0, e[r[1] = "aWn"] = 1, e), o.$cm = (qp.create = function r(t)
     {
         return new qp(t)
     }; qp.encode = function r(t, e)
@@ -104065,7 +104065,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ry); o.qks = (e = {}, (t = Object.create(e))[e[0] = "Proto_Sentence"] = 0, t[e[1] = "Proto_Conjunction"] = 1, t[e[2] = "Proto_Expression"] = 2, t[e[3] = "c8n"] = 3, t); o.Bks = (ty.create = function r(t)
+    }, ry); o.qks = (r = {}, (e = Object.create(r))[r[0] = "Proto_Sentence"] = 0, e[r[1] = "Proto_Conjunction"] = 1, e[r[2] = "Proto_Expression"] = 2, e[r[3] = "c8n"] = 3, e); o.Bks = (ty.create = function r(t)
     {
         return new ty(t)
     }; ty.encode = function r(t, e)
@@ -104303,7 +104303,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, sy); o.Oks = (e = {}, (t = Object.create(e))[e[0] = "Proto_Up"] = 0, t[e[1] = "Proto_Cancel"] = 1, t); o.WXn = ($y.create = function r(t)
+    }, sy); o.Oks = (r = {}, (e = Object.create(r))[r[0] = "Proto_Up"] = 0, e[r[1] = "Proto_Cancel"] = 1, e); o.WXn = ($y.create = function r(t)
     {
         return new $y(t)
     }, $y.encode = function r(t, e)
@@ -104343,7 +104343,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, vy); o.Ai = ((e = {}).eNs = (hy.create = function r(t)
+    }, vy); o.Ai = ((r = {}).eNs = (hy.create = function r(t)
     {
         return new hy(t)
     }; hy.encode = function r(t, e)
@@ -104368,7 +104368,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, hy); e.tNs = (dy.create = function r(t)
+    }, hy); r.tNs = (dy.create = function r(t)
     {
         return new dy(t)
     }; dy.encode = function r(t, e)
@@ -104393,7 +104393,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, dy); e.iNs = (ly.create = function r(t)
+    }, dy); r.iNs = (ly.create = function r(t)
     {
         return new ly(t)
     }; ly.encode = function r(t, e)
@@ -104418,7 +104418,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ly); e.rNs = (by.create = function r(t)
+    }, ly); r.rNs = (by.create = function r(t)
     {
         return new by(t)
     }; by.encode = function r(t, e)
@@ -104455,7 +104455,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, by); e.nNs = (wy.create = function r(t)
+    }, by); r.nNs = (wy.create = function r(t)
     {
         return new wy(t)
     }; wy.encode = function r(t, e)
@@ -104483,7 +104483,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, wy); e.J3n = (Ry.create = function r(t)
+    }, wy); r.J3n = (Ry.create = function r(t)
     {
         return new Ry(t)
     }; Ry.encode = function r(t, e)
@@ -104498,7 +104498,7 @@ $root.Aki = function ()
             i >>> 3 == 14 ? n.tVn = $root.Aki.Protocol.Ai.rNs.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, Ry); e.fe_ = (ky.create = function r(t)
+    }, Ry); r.fe_ = (ky.create = function r(t)
     {
         return new ky(t)
     }; ky.encode = function r(t, e)
@@ -104513,7 +104513,7 @@ $root.Aki = function ()
             i >>> 3 == 4 ? n.tVn = $root.Aki.Protocol.Ai.rNs.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, ky); e.QXn = (Py.create = function r(t)
+    }, ky); r.QXn = (Py.create = function r(t)
     {
         return new Py(t)
     }; Py.encode = function r(t, e)
@@ -104528,7 +104528,7 @@ $root.Aki = function ()
             i >>> 3 == 13 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Py); e.QFn = (_y.create = function r(t)
+    }, Py); r.QFn = (_y.create = function r(t)
     {
         return new _y(t)
     }; _y.encode = function r(t, e)
@@ -104546,7 +104546,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? (n.TSs && n.TSs.length || (n.TSs = []), n.TSs.push($root.Aki.Protocol.Ai.tNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, _y); e.i4n = (Oy.create = function r(t)
+    }, _y); r.i4n = (Oy.create = function r(t)
     {
         return new Oy(t)
     }; Oy.encode = function r(t, e)
@@ -104564,7 +104564,7 @@ $root.Aki = function ()
             i >>> 3 == 14 ? (n.eVn && n.eVn.length || (n.eVn = []), n.eVn.push($root.Aki.Protocol.oNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Oy); e.Ee_ = (jy.create = function r(t)
+    }, Oy); r.Ee_ = (jy.create = function r(t)
     {
         return new jy(t)
     }; jy.encode = function r(t, e)
@@ -104582,7 +104582,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? (n.eVn && n.eVn.length || (n.eVn = []), n.eVn.push($root.Aki.Protocol.oNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, jy); e.XXn = (Wy.create = function r(t)
+    }, jy); r.XXn = (Wy.create = function r(t)
     {
         return new Wy(t)
     }; Wy.encode = function r(t, e)
@@ -104597,7 +104597,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Wy); e.r4n = (gy.create = function r(t)
+    }, Wy); r.r4n = (gy.create = function r(t)
     {
         return new gy(t)
     }; gy.encode = function r(t, e)
@@ -104628,7 +104628,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, gy); e.Ie_ = (Ey.create = function r(t)
+    }, gy); r.Ie_ = (Ey.create = function r(t)
     {
         return new Ey(t)
     }; Ey.encode = function r(t, e)
@@ -104659,7 +104659,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Ey); e.YXn = (Cy.create = function r(t)
+    }, Ey); r.YXn = (Cy.create = function r(t)
     {
         return new Cy(t)
     }; Cy.encode = function r(t, e)
@@ -104674,7 +104674,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Cy); e.JFn = (my.create = function r(t)
+    }, Cy); r.JFn = (my.create = function r(t)
     {
         return new my(t)
     }; my.encode = function r(t, e)
@@ -104717,7 +104717,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, my); e.o4n = (Ny.create = function r(t)
+    }, my); r.o4n = (Ny.create = function r(t)
     {
         return new Ny(t)
     }; Ny.encode = function r(t, e)
@@ -104735,7 +104735,7 @@ $root.Aki = function ()
             i >>> 3 == 4 ? (n.ISs && n.ISs.length || (n.ISs = []), n.ISs.push($root.Aki.Protocol.Ai.eNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Ny); e.Te_ = (py.create = function r(t)
+    }, Ny); r.Te_ = (py.create = function r(t)
     {
         return new py(t)
     }; py.encode = function r(t, e)
@@ -104753,7 +104753,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? (n.ISs && n.ISs.length || (n.ISs = []), n.ISs.push($root.Aki.Protocol.Ai.eNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, py); e.JXn = (yy.create = function r(t)
+    }, py); r.JXn = (yy.create = function r(t)
     {
         return new yy(t)
     }; yy.encode = function r(t, e)
@@ -104768,7 +104768,7 @@ $root.Aki = function ()
             i >>> 3 == 9 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, yy); e.a3n = (Sy.create = function r(t)
+    }, yy); r.a3n = (Sy.create = function r(t)
     {
         return new Sy(t)
     }; Sy.encode = function r(t, e)
@@ -104786,7 +104786,7 @@ $root.Aki = function ()
             i >>> 3 == 6 ? (n.ISs && n.ISs.length || (n.ISs = []), n.ISs.push($root.Aki.Protocol.Ai.eNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Sy); e.zXn = (Ty.create = function r(t)
+    }, Sy); r.zXn = (Ty.create = function r(t)
     {
         return new Ty(t)
     }; Ty.encode = function r(t, e)
@@ -104801,7 +104801,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? n.F4n = t.int64() : t.skipType(7 & i)
         }
         return n
-    }, Ty); e.ZXn = (Iy.create = function r(t)
+    }, Ty); r.ZXn = (Iy.create = function r(t)
     {
         return new Iy(t)
     }; Iy.encode = function r(t, e)
@@ -104816,7 +104816,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Iy); e.eYn = (Fy.create = function r(t)
+    }, Iy); r.eYn = (Fy.create = function r(t)
     {
         return new Fy(t)
     }; Fy.encode = function r(t, e)
@@ -104834,7 +104834,7 @@ $root.Aki = function ()
             i >>> 3 == 12 ? (n.ASs && n.ASs.length || (n.ASs = []), n.ASs.push($root.Aki.Protocol.Ai.nNs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Fy); e.tYn = (Ay.create = function r(t)
+    }, Fy); r.tYn = (Ay.create = function r(t)
     {
         return new Ay(t)
     }; Ay.encode = function r(t, e)
@@ -104860,7 +104860,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, Ay), e); o.sNs = (t = {}, (e = Object.create(t))[t[0] = "Proto_BlackboardParamType_None"] = 0, e[t[1] = "Proto_BlackboardParamType_Int"] = 1, e[t[2] = "Proto_BlackboardParamType_IntArray"] = 2, e[t[3] = "Proto_BlackboardParamType_Long"] = 3, e[t[4] = "Proto_BlackboardParamType_LongArray"] = 4, e[t[5] = "Proto_BlackboardParamType_Boolean"] = 5, e[t[6] = "Proto_BlackboardParamType_String"] = 6, e[t[7] = "Proto_BlackboardParamType_StringArray"] = 7, e[t[8] = "Proto_BlackboardParamType_Float"] = 8, e[t[9] = "Proto_BlackboardParamType_FloatArray"] = 9, e[t[10] = "Proto_BlackboardParamType_Vector"] = 10, e[t[11] = "Proto_BlackboardParamType_VectorArray"] = 11, e[t[12] = "Proto_BlackboardParamType_Rotator"] = 12, e[t[13] = "Proto_BlackboardParamType_RotatorArray"] = 13, e[t[14] = "Proto_BlackboardParamType_Entity"] = 14, e[t[15] = "Proto_BlackboardParamType_EntityArray"] = 15, e); o.aNs = (By.create = function r(t)
+    }, Ay), r); o.sNs = (e = {}, (r = Object.create(e))[e[0] = "Proto_BlackboardParamType_None"] = 0, r[e[1] = "Proto_BlackboardParamType_Int"] = 1, r[e[2] = "Proto_BlackboardParamType_IntArray"] = 2, r[e[3] = "Proto_BlackboardParamType_Long"] = 3, r[e[4] = "Proto_BlackboardParamType_LongArray"] = 4, r[e[5] = "Proto_BlackboardParamType_Boolean"] = 5, r[e[6] = "Proto_BlackboardParamType_String"] = 6, r[e[7] = "Proto_BlackboardParamType_StringArray"] = 7, r[e[8] = "Proto_BlackboardParamType_Float"] = 8, r[e[9] = "Proto_BlackboardParamType_FloatArray"] = 9, r[e[10] = "Proto_BlackboardParamType_Vector"] = 10, r[e[11] = "Proto_BlackboardParamType_VectorArray"] = 11, r[e[12] = "Proto_BlackboardParamType_Rotator"] = 12, r[e[13] = "Proto_BlackboardParamType_RotatorArray"] = 13, r[e[14] = "Proto_BlackboardParamType_Entity"] = 14, r[e[15] = "Proto_BlackboardParamType_EntityArray"] = 15, r); o.aNs = (By.create = function r(t)
     {
         return new By(t)
     }; By.encode = function r(t, e)
@@ -104994,8 +104994,8 @@ $root.Aki = function ()
         return n
     }, Gy); o.oNs = (Object.defineProperty(Hy.prototype, "e5n",
     {
-        get: $util.oneOfGetter(t = ["V8n", "CKn", "fKn", "pKn", "vKn", "j8n", "EKn", "MKn", "SKn", "yKn", "IKn", "TKn", "LKn"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["V8n", "CKn", "fKn", "pKn", "vKn", "j8n", "EKn", "MKn", "SKn", "yKn", "IKn", "TKn", "LKn"]),
+        set: $util.oneOfSetter(e)
     }); Hy.create = function r(t)
     {
         return new Hy(t)
@@ -105583,7 +105583,7 @@ $root.Aki = function ()
             i >>> 3 == 6 ? n.cMm = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, sS); o.bSs = (e = {}, (t = Object.create(e))[e[0] = "Proto_None"] = 0, t[e[1] = "Proto_All"] = 1, t[e[2] = "Proto_Friend"] = 2, t[e[3] = "Proto_Foreign"] = 3, t[e[4] = "Proto_Team"] = 4, t); o.IJy = (e = {}, (t = Object.create(e))[e[0] = "Proto_BanItemUseNone"] = 0, t[e[1] = "Proto_BanItemUseAll"] = 1, t[e[2] = "Proto_BanItemUseZither"] = 2, t); o.EJy = ($S.create = function r(t)
+    }, sS); o.bSs = (r = {}, (e = Object.create(r))[r[0] = "Proto_None"] = 0, e[r[1] = "Proto_All"] = 1, e[r[2] = "Proto_Friend"] = 2, e[r[3] = "Proto_Foreign"] = 3, e[r[4] = "Proto_Team"] = 4, e); o.IJy = (r = {}, (e = Object.create(r))[r[0] = "Proto_BanItemUseNone"] = 0, e[r[1] = "Proto_BanItemUseAll"] = 1, e[r[2] = "Proto_BanItemUseZither"] = 2, e); o.EJy = ($S.create = function r(t)
     {
         return new $S(t)
     }, $S.encode = function r(t, e)
@@ -105700,12 +105700,12 @@ $root.Aki = function ()
         return n
     }, lS); o.nYn = (Object.defineProperty(P.prototype, "fNs",
     {
-        get: $util.oneOfGetter(e = ["IHn"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["IHn"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(P.prototype, "vNs",
     {
-        get: $util.oneOfGetter(e = ["LHn"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["LHn"]),
+        set: $util.oneOfSetter(r)
     }); P.create = function r(t)
     {
         return new P(t)
@@ -106040,7 +106040,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.mSs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, CS); o.yNs = (t = {}, (e = Object.create(t))[t[0] = "Proto_Wifi"] = 0, e[t[1] = "Proto_Stream"] = 1, e[t[2] = "Proto_Wired"] = 2, e[t[3] = "Proto_Other"] = 3, e); o.INs = (t = {}, (e = Object.create(t))[t[0] = "Proto_Low"] = 0, e[t[1] = "Proto_Medium"] = 1, e[t[2] = "vJ_"] = 2, e); o.Z9n = (mS.create = function r(t)
+    }, CS); o.yNs = (e = {}, (r = Object.create(e))[e[0] = "Proto_Wifi"] = 0, r[e[1] = "Proto_Stream"] = 1, r[e[2] = "Proto_Wired"] = 2, r[e[3] = "Proto_Other"] = 3, r); o.INs = (e = {}, (r = Object.create(e))[e[0] = "Proto_Low"] = 0, r[e[1] = "Proto_Medium"] = 1, r[e[2] = "vJ_"] = 2, r); o.Z9n = (mS.create = function r(t)
     {
         return new mS(t)
     }; mS.encode = function r(t, e)
@@ -106833,8 +106833,8 @@ $root.Aki = function ()
         return n
     }, hT); o.kjg = (Object.defineProperty(dT.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["bjg", "Ljg", "wjg", "Pjg", "Ajg", "Djg", "Ujg", "xjg", "Bjg"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["bjg", "Ljg", "wjg", "Pjg", "Ajg", "Djg", "Ujg", "xjg", "Bjg"]),
+        set: $util.oneOfSetter(e)
     }); dT.create = function r(t)
     {
         return new dT(t)
@@ -107110,7 +107110,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.R5n = t.string() : t.skipType(7 & i)
         }
         return n
-    }, jT); o.Wjg = (e = {}, (t = Object.create(e))[e[0] = "Proto_Default"] = 0, t[e[1] = "XU1"] = 1, t[e[2] = "Proto_VisionSkin"] = 2, t[e[3] = "Proto_LoopTowerIsClickSeason"] = 3, t[e[4] = "Proto_LoopTowerIsClickShop"] = 4, t[e[5] = "Proto_TowerOverLockArea"] = 5, t[e[6] = "Proto_WeaponSkinRedDot"] = 6, t[e[7] = "Proto_FlySkinRedDot"] = 7, t[e[8] = "Proto_CalabashSkinRedDot"] = 8, t[e[9] = "Proto_MailBindNextShowRedDotTime"] = 9, t[e[10] = "Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime"] = 10, t[e[11] = "Proto_SuitWeaponFirstWearRecord"] = 11, t[e[12] = "Proto_RoleSkinRedDot"] = 12, t[e[13] = "Proto_FirstOpenVisionGroup"] = 13, t[e[14] = "Proto_ShipTowerSeason"] = 14, t[e[15] = "Proto_AdventrueShipTowerSeason"] = 15, t[e[16] = "Proto_AdventrueWeeklyRogue"] = 16, t[e[17] = "Proto_AdventrueTower"] = 17, t[e[18] = "Proto_IntroductionVersion"] = 18, t[e[19] = "Proto_DetectionRedDotRecord"] = 19, t[e[20] = "Proto_ExploreActivityFirstUnlock"] = 20, t[e[21] = "Proto_FilterRedPoint"] = 21, t[e[22] = "Proto_VisionRecoveryBatchTip"] = 22, t[e[23] = "Proto_VisionRecoveryBatchAimTip"] = 23, t[e[24] = "Proto_MotorDiyNewUnlockId"] = 24, t[e[25] = "Proto_MotorDevelopNewUnlockTree"] = 25, t[e[26] = "Proto_PhantomBattleConfigApplyPlanWhenSaved"] = 26, t[e[27] = "Proto_FeiXuePreheatSubViewRedDot"] = 27, t[e[28] = "Proto_DropCatchRoleClickDetail"] = 28, t[e[29] = "Proto_FlagChallengeNewlyUnlockedLevelIds"] = 29, t[e[30] = "Proto_FlagChallengeNewlyUnlockedBuff"] = 30, t[e[31] = "Proto_PeriodicActivityRedLogReport"] = 31, t[e[32] = "Proto_CoopRolePhotoRedDot"] = 32, t[e[33] = "Proto_CoopRoleNewLevelRedDot"] = 33, t[e[34] = "Proto_FlagChallengeNewlyUnlockedBuffIds"] = 34, t[e[35] = "Proto_RoguelikeNewPhantomUnlock"] = 35, t[e[36] = "Proto_RoguelikeNewCharacterUnlock"] = 36, t[e[37] = "Proto_RoguelikeNewEntriesGroupUnlock"] = 37, t[e[38] = "Proto_AnniversaryActivityFirstClick"] = 38, t[e[39] = "Proto_VisionRefineTip"] = 39, t[e[40] = "Proto_Ornament"] = 40, t[e[41] = "Proto_GetOrnament"] = 41, t[e[42] = "Proto_ItemBackpackFirstCheck"] = 42, t[e[43] = "Proto_QuestBranchSystem"] = 43, t[e[44] = "Proto_GachaAccumulateFirstOpen"] = 44, t[e[45] = "Proto_Photography"] = 45, t[e[46] = "Proto_PhoneMsgChatShowRedDot"] = 46, t[e[47] = "Proto_GolemCrack"] = 47, t[e[48] = "Proto_FirstSheriffInference"] = 48, t[e[49] = "Proto_ThroughTrainFirstCheck"] = 49, t[e[50] = "Proto_FightPhotoTab"] = 50, t[e[51] = "Proto_VersionPayGiftRedDot"] = 51, t[e[52] = "Proto_NormalPayGiftRedDot"] = 52, t[e[53] = "Proto_FirstOpenDailyActivityTab"] = 53, t[e[54] = "Proto_RoleLangCustomRecord"] = 54, t[e[55] = "Proto_ActivityRecommend"] = 55, t[e[56] = "Proto_WheelTowerSeasonReview"] = 56, t[e[57] = "Proto_MotorSceneHadCheck"] = 57, t[e[58] = "Proto_RoleLangCustomFuncClicked"] = 58, t[e[59] = "Proto_ActivityRecommend2"] = 59, t[e[108] = "Proto_PhoneMsgLastOpenBigPanelTime"] = 108, t); o.KIC = (WT.create = function r(t)
+    }, jT); o.Wjg = (r = {}, (e = Object.create(r))[r[0] = "Proto_Default"] = 0, e[r[1] = "XU1"] = 1, e[r[2] = "Proto_VisionSkin"] = 2, e[r[3] = "Proto_LoopTowerIsClickSeason"] = 3, e[r[4] = "Proto_LoopTowerIsClickShop"] = 4, e[r[5] = "Proto_TowerOverLockArea"] = 5, e[r[6] = "Proto_WeaponSkinRedDot"] = 6, e[r[7] = "Proto_FlySkinRedDot"] = 7, e[r[8] = "Proto_CalabashSkinRedDot"] = 8, e[r[9] = "Proto_MailBindNextShowRedDotTime"] = 9, e[r[10] = "Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime"] = 10, e[r[11] = "Proto_SuitWeaponFirstWearRecord"] = 11, e[r[12] = "Proto_RoleSkinRedDot"] = 12, e[r[13] = "Proto_FirstOpenVisionGroup"] = 13, e[r[14] = "Proto_ShipTowerSeason"] = 14, e[r[15] = "Proto_AdventrueShipTowerSeason"] = 15, e[r[16] = "Proto_AdventrueWeeklyRogue"] = 16, e[r[17] = "Proto_AdventrueTower"] = 17, e[r[18] = "Proto_IntroductionVersion"] = 18, e[r[19] = "Proto_DetectionRedDotRecord"] = 19, e[r[20] = "Proto_ExploreActivityFirstUnlock"] = 20, e[r[21] = "Proto_FilterRedPoint"] = 21, e[r[22] = "Proto_VisionRecoveryBatchTip"] = 22, e[r[23] = "Proto_VisionRecoveryBatchAimTip"] = 23, e[r[24] = "Proto_MotorDiyNewUnlockId"] = 24, e[r[25] = "Proto_MotorDevelopNewUnlockTree"] = 25, e[r[26] = "Proto_PhantomBattleConfigApplyPlanWhenSaved"] = 26, e[r[27] = "Proto_FeiXuePreheatSubViewRedDot"] = 27, e[r[28] = "Proto_DropCatchRoleClickDetail"] = 28, e[r[29] = "Proto_FlagChallengeNewlyUnlockedLevelIds"] = 29, e[r[30] = "Proto_FlagChallengeNewlyUnlockedBuff"] = 30, e[r[31] = "Proto_PeriodicActivityRedLogReport"] = 31, e[r[32] = "Proto_CoopRolePhotoRedDot"] = 32, e[r[33] = "Proto_CoopRoleNewLevelRedDot"] = 33, e[r[34] = "Proto_FlagChallengeNewlyUnlockedBuffIds"] = 34, e[r[35] = "Proto_RoguelikeNewPhantomUnlock"] = 35, e[r[36] = "Proto_RoguelikeNewCharacterUnlock"] = 36, e[r[37] = "Proto_RoguelikeNewEntriesGroupUnlock"] = 37, e[r[38] = "Proto_AnniversaryActivityFirstClick"] = 38, e[r[39] = "Proto_VisionRefineTip"] = 39, e[r[40] = "Proto_Ornament"] = 40, e[r[41] = "Proto_GetOrnament"] = 41, e[r[42] = "Proto_ItemBackpackFirstCheck"] = 42, e[r[43] = "Proto_QuestBranchSystem"] = 43, e[r[44] = "Proto_GachaAccumulateFirstOpen"] = 44, e[r[45] = "Proto_Photography"] = 45, e[r[46] = "Proto_PhoneMsgChatShowRedDot"] = 46, e[r[47] = "Proto_GolemCrack"] = 47, e[r[48] = "Proto_FirstSheriffInference"] = 48, e[r[49] = "Proto_ThroughTrainFirstCheck"] = 49, e[r[50] = "Proto_FightPhotoTab"] = 50, e[r[51] = "Proto_VersionPayGiftRedDot"] = 51, e[r[52] = "Proto_NormalPayGiftRedDot"] = 52, e[r[53] = "Proto_FirstOpenDailyActivityTab"] = 53, e[r[54] = "Proto_RoleLangCustomRecord"] = 54, e[r[55] = "Proto_ActivityRecommend"] = 55, e[r[56] = "Proto_WheelTowerSeasonReview"] = 56, e[r[57] = "Proto_MotorSceneHadCheck"] = 57, e[r[58] = "Proto_RoleLangCustomFuncClicked"] = 58, e[r[59] = "Proto_ActivityRecommend2"] = 59, e[r[108] = "Proto_PhoneMsgLastOpenBigPanelTime"] = 108, e); o.KIC = (WT.create = function r(t)
     {
         return new WT(t)
     }; WT.encode = function r(t, e)
@@ -107364,10 +107364,10 @@ $root.Aki = function ()
             i >>> 3 == 2 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, AT); o.TNs = (e = {}, (t = Object.create(e))[e[0] = "Proto_Int32"] = 0, t[e[1] = "nTs"] = 1, t); o.LNs = (e = {}, (t = Object.create(e))[e[0] = "F6n"] = 0, t[e[1] = "U8n"] = 1, t[e[2] = "az0"] = 2, t[e[3] = "Proto_RareCoin"] = 3, t[e[4] = "Proto_HeadPhoto"] = 4, t[e[5] = "Proto_HeadFrame"] = 5, t[e[6] = "p6n"] = 6, t[e[7] = "H8n"] = 7, t[e[8] = "Proto_Sign"] = 8, t[e[9] = "v7n"] = 9, t[e[10] = "uSs"] = 10, t[e[11] = "cSs"] = 11, t[e[12] = "uOs"] = 12, t[e[13] = "Proto_CashCoin"] = 13, t[e[14] = "Proto_WorldPermission"] = 14, t[e[15] = "Proto_PlayerTitle"] = 15, t); o.ENs = (Object.defineProperty(BT.prototype, "e5n",
+    }, AT); o.TNs = (r = {}, (e = Object.create(r))[r[0] = "Proto_Int32"] = 0, e[r[1] = "nTs"] = 1, e); o.LNs = (r = {}, (e = Object.create(r))[r[0] = "F6n"] = 0, e[r[1] = "U8n"] = 1, e[r[2] = "az0"] = 2, e[r[3] = "Proto_RareCoin"] = 3, e[r[4] = "Proto_HeadPhoto"] = 4, e[r[5] = "Proto_HeadFrame"] = 5, e[r[6] = "p6n"] = 6, e[r[7] = "H8n"] = 7, e[r[8] = "Proto_Sign"] = 8, e[r[9] = "v7n"] = 9, e[r[10] = "uSs"] = 10, e[r[11] = "cSs"] = 11, e[r[12] = "uOs"] = 12, e[r[13] = "Proto_CashCoin"] = 13, e[r[14] = "Proto_WorldPermission"] = 14, e[r[15] = "Proto_PlayerTitle"] = 15, e); o.ENs = (Object.defineProperty(BT.prototype, "e5n",
     {
-        get: $util.oneOfGetter(e = ["jSs", "j8n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["jSs", "j8n"]),
+        set: $util.oneOfSetter(r)
     }); BT.create = function r(t)
     {
         return new BT(t)
@@ -107805,7 +107805,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ZT); o.BattleDefine = ((t = {}).ZG1 = (rI.create = function r(t)
+    }, ZT); o.BattleDefine = ((e = {}).ZG1 = (rI.create = function r(t)
     {
         return new rI(t)
     }; rI.encode = function r(t, e)
@@ -107820,7 +107820,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.JG1 = t.int64() : t.skipType(7 & i)
         }
         return n
-    }, rI), t); o.ANs = (e = {}, (t = Object.create(e))[e[0] = "Proto_Free"] = 0, t[e[1] = "Proto_Pay"] = 1, t); o.PNs = (e = {}, (t = Object.create(e))[e[0] = "Proto_NoPaid"] = 0, t[e[1] = "Proto_Paid"] = 1, t[e[2] = "Proto_Advanced"] = 2, t); o.UNs = (tI.create = function r(t)
+    }, rI), e); o.ANs = (r = {}, (e = Object.create(r))[r[0] = "Proto_Free"] = 0, e[r[1] = "Proto_Pay"] = 1, e); o.PNs = (r = {}, (e = Object.create(r))[r[0] = "Proto_NoPaid"] = 0, e[r[1] = "Proto_Paid"] = 1, e[r[2] = "Proto_Advanced"] = 2, e); o.UNs = (tI.create = function r(t)
     {
         return new tI(t)
     }; tI.encode = function r(t, e)
@@ -108361,10 +108361,10 @@ $root.Aki = function ()
             i >>> 3 == 12 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, OI); o.hps = (e = {}, (t = Object.create(e))[e[0] = "Proto_BtTypeInvalid"] = 0, t[e[1] = "Proto_BtTypeQuest"] = 1, t[e[2] = "Proto_BtTypeLevelPlay"] = 2, t[e[3] = "Proto_BtTypeInst"] = 3, t[e[4] = "Proto_BtTypeInstDecision"] = 4, t[e[5] = "Proto_BtTypeRecall"] = 5, t); o.BNs = (e = {}, (t = Object.create(e))[e[0] = "Proto_NotActive"] = 0, t[e[1] = "Proto_BeforeActivate"] = 1, t[e[2] = "_5n"] = 2, t[e[3] = "Proto_Completing"] = 3, t[e[4] = "Proto_CompletedSuccess"] = 4, t[e[5] = "Proto_CompletedFailed"] = 5, t[e[6] = "Proto_Suspend"] = 6, t[e[7] = "Proto_Destroy"] = 7, t); o.reu = (e = {}, (t = Object.create(e))[e[0] = "Proto_Null"] = 0, t[e[1] = "Proto_Before"] = 1, t[e[2] = "Proto_After"] = 2, t); o.NEs = (e = {}, (t = Object.create(e))[e[0] = "Proto_DefaultFail"] = 0, t[e[1] = "Proto_AutoFail"] = 1, t[e[2] = "Proto_EntityStateFail"] = 2, t[e[3] = "Proto_TimeoutFail"] = 3, t[e[4] = "Proto_LeaveInstFail"] = 4, t[e[5] = "Proto_InstFail"] = 5, t[e[6] = "Proto_CharacterDieFail"] = 6, t[e[7] = "Proto_EntityDieFail"] = 7, t[e[8] = "Proto_OutRangeFail"] = 8, t[e[9] = "Proto_GiveUpFail"] = 9, t[e[10] = "Proto_SneakTimeoutFail"] = 10, t[e[11] = "Proto_TransferFail"] = 11, t[e[12] = "Proto_PlayerMotionState"] = 12, t[e[13] = "Proto_NpcTraceOutRange"] = 13, t[e[14] = "Proto_NpcTraceAlertFull"] = 14, t[e[15] = "Proto_DataLayerFail"] = 15, t[e[16] = "Proto_PlayerLevelPlayMoveStateFail"] = 16, t[e[17] = "Proto_CompareVarFail"] = 17, t[e[18] = "Proto_TimeRange"] = 18, t[e[19] = "Proto_ClearCabinFail"] = 19, t[e[20] = "Proto_YuXueModeChange"] = 20, t); o.qNs = (Object.defineProperty(jI.prototype, "GNs",
+    }, OI); o.hps = (r = {}, (e = Object.create(r))[r[0] = "Proto_BtTypeInvalid"] = 0, e[r[1] = "Proto_BtTypeQuest"] = 1, e[r[2] = "Proto_BtTypeLevelPlay"] = 2, e[r[3] = "Proto_BtTypeInst"] = 3, e[r[4] = "Proto_BtTypeInstDecision"] = 4, e[r[5] = "Proto_BtTypeRecall"] = 5, e); o.BNs = (r = {}, (e = Object.create(r))[r[0] = "Proto_NotActive"] = 0, e[r[1] = "Proto_BeforeActivate"] = 1, e[r[2] = "_5n"] = 2, e[r[3] = "Proto_Completing"] = 3, e[r[4] = "Proto_CompletedSuccess"] = 4, e[r[5] = "Proto_CompletedFailed"] = 5, e[r[6] = "Proto_Suspend"] = 6, e[r[7] = "Proto_Destroy"] = 7, e); o.reu = (r = {}, (e = Object.create(r))[r[0] = "Proto_Null"] = 0, e[r[1] = "Proto_Before"] = 1, e[r[2] = "Proto_After"] = 2, e); o.NEs = (r = {}, (e = Object.create(r))[r[0] = "Proto_DefaultFail"] = 0, e[r[1] = "Proto_AutoFail"] = 1, e[r[2] = "Proto_EntityStateFail"] = 2, e[r[3] = "Proto_TimeoutFail"] = 3, e[r[4] = "Proto_LeaveInstFail"] = 4, e[r[5] = "Proto_InstFail"] = 5, e[r[6] = "Proto_CharacterDieFail"] = 6, e[r[7] = "Proto_EntityDieFail"] = 7, e[r[8] = "Proto_OutRangeFail"] = 8, e[r[9] = "Proto_GiveUpFail"] = 9, e[r[10] = "Proto_SneakTimeoutFail"] = 10, e[r[11] = "Proto_TransferFail"] = 11, e[r[12] = "Proto_PlayerMotionState"] = 12, e[r[13] = "Proto_NpcTraceOutRange"] = 13, e[r[14] = "Proto_NpcTraceAlertFull"] = 14, e[r[15] = "Proto_DataLayerFail"] = 15, e[r[16] = "Proto_PlayerLevelPlayMoveStateFail"] = 16, e[r[17] = "Proto_CompareVarFail"] = 17, e[r[18] = "Proto_TimeRange"] = 18, e[r[19] = "Proto_ClearCabinFail"] = 19, e[r[20] = "Proto_YuXueModeChange"] = 20, e); o.qNs = (Object.defineProperty(jI.prototype, "GNs",
     {
-        get: $util.oneOfGetter(e = ["nEs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["nEs"]),
+        set: $util.oneOfSetter(r)
     }); jI.create = function r(t)
     {
         return new jI(t)
@@ -108549,10 +108549,10 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, EI); o.FNs = (t = {}, (e = Object.create(t))[t[0] = "Proto_CQNS_NotActive"] = 0, e[t[1] = "Proto_CQNS_Enter"] = 1, e[t[2] = "Proto_CQNS_EnterAction"] = 2, e[t[3] = "Proto_CQNS_Progress"] = 3, e[t[4] = "Proto_CQNS_Finished"] = 4, e[t[5] = "Proto_CQNS_FinishAction"] = 5, e[t[6] = "Proto_CQNS_Fail"] = 6, e); o.VNs = (Object.defineProperty(CI.prototype, "nvs",
+    }, EI); o.FNs = (e = {}, (r = Object.create(e))[e[0] = "Proto_CQNS_NotActive"] = 0, r[e[1] = "Proto_CQNS_Enter"] = 1, r[e[2] = "Proto_CQNS_EnterAction"] = 2, r[e[3] = "Proto_CQNS_Progress"] = 3, r[e[4] = "Proto_CQNS_Finished"] = 4, r[e[5] = "Proto_CQNS_FinishAction"] = 5, r[e[6] = "Proto_CQNS_Fail"] = 6, r); o.VNs = (Object.defineProperty(CI.prototype, "nvs",
     {
-        get: $util.oneOfGetter(t = ["mEs", "CEs", "gEs", "bVn", "fEs", "vEs", "pEs", "MEs", "Sdv"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["mEs", "CEs", "gEs", "bVn", "fEs", "vEs", "pEs", "MEs", "Sdv"]),
+        set: $util.oneOfSetter(e)
     }); CI.create = function r(t)
     {
         return new CI(t)
@@ -108774,7 +108774,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, II); o.JNs = (e = {}, (t = Object.create(e))[e[0] = "Proto_Prepare"] = 0, t[e[1] = "Proto_Active"] = 1, t[e[2] = "Proto_Refreshed"] = 2, t[e[3] = "Proto_End"] = 3, t); o.zNs = (FI.create = function r(t)
+    }, II); o.JNs = (r = {}, (e = Object.create(r))[r[0] = "Proto_Prepare"] = 0, e[r[1] = "Proto_Active"] = 1, e[r[2] = "Proto_Refreshed"] = 2, e[r[3] = "Proto_End"] = 3, e); o.zNs = (FI.create = function r(t)
     {
         return new FI(t)
     }; FI.encode = function r(t, e)
@@ -108789,7 +108789,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }; FI.ENUMS = (e = {}, (t = Object.create(e))[e[0] = "Proto_NotCreate"] = 0, t[e[1] = "Proto_Alive"] = 1, t[e[2] = "qz0"] = 2, t), FI); o.ZNs = (AI.create = function r(t)
+    }; FI.ENUMS = (r = {}, (e = Object.create(r))[r[0] = "Proto_NotCreate"] = 0, e[r[1] = "Proto_Alive"] = 1, e[r[2] = "qz0"] = 2, e), FI); o.ZNs = (AI.create = function r(t)
     {
         return new AI(t)
     }; AI.encode = function r(t, e)
@@ -108947,7 +108947,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, LI); o.t3s = (e = {}, (t = Object.create(e))[e[0] = "Proto_SNS_NotActive"] = 0, t[e[1] = "Proto_SNS_Enter"] = 1, t[e[2] = "Proto_SNS_Action"] = 2, t); o.i3s = (e = {}, (t = Object.create(e))[e[0] = "Proto_FNS_NotActive"] = 0, t[e[1] = "Proto_FNS_Enter"] = 1, t[e[2] = "Proto_FNS_Action"] = 2, t); o.eJn = (xI.create = function r(t)
+    }, LI); o.t3s = (r = {}, (e = Object.create(r))[r[0] = "Proto_SNS_NotActive"] = 0, e[r[1] = "Proto_SNS_Enter"] = 1, e[r[2] = "Proto_SNS_Action"] = 2, e); o.i3s = (r = {}, (e = Object.create(r))[r[0] = "Proto_FNS_NotActive"] = 0, e[r[1] = "Proto_FNS_Enter"] = 1, e[r[2] = "Proto_FNS_Action"] = 2, e); o.eJn = (xI.create = function r(t)
     {
         return new xI(t)
     }; xI.encode = function r(t, e)
@@ -109154,7 +109154,7 @@ $root.Aki = function ()
             i >>> 3 == 3 ? n.BEs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, qI); o.V9n = (e = {}, (t = Object.create(e))[e[0] = "$fp"] = 0, t[e[1] = "H9n"] = 1, t); o.r3s = (QI.create = function r(t)
+    }, qI); o.V9n = (r = {}, (e = Object.create(r))[r[0] = "$fp"] = 0, e[r[1] = "H9n"] = 1, e); o.r3s = (QI.create = function r(t)
     {
         return new QI(t)
     }; QI.encode = function r(t, e)
@@ -109262,7 +109262,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.BEs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, YI); o.n3s = (e = {}, (t = Object.create(e))[e[0] = "CEs"] = 0, t[e[1] = "Proto_SendNpcMail"] = 1, t); o.s3s = (e = {}, (t = Object.create(e))[e[0] = "H3m"] = 0, t[e[1] = "Proto_Sub"] = 1, t[e[2] = "Proto_Set"] = 2, t); o.aJn = (zI.create = function r(t)
+    }, YI); o.n3s = (r = {}, (e = Object.create(r))[r[0] = "CEs"] = 0, e[r[1] = "Proto_SendNpcMail"] = 1, e); o.s3s = (r = {}, (e = Object.create(r))[r[0] = "H3m"] = 0, e[r[1] = "Proto_Sub"] = 1, e[r[2] = "Proto_Set"] = 2, e); o.aJn = (zI.create = function r(t)
     {
         return new zI(t)
     }; zI.encode = function r(t, e)
@@ -109342,7 +109342,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, rF); o._Es = (e = {}, (t = Object.create(e))[e[0] = "Proto_Occupation"] = 0, t[e[1] = "Proto_Online"] = 1, t[e[2] = "Proto_ScreenOccupation"] = 2, t); o.lJn = (tF.create = function r(t)
+    }, rF); o._Es = (r = {}, (e = Object.create(r))[r[0] = "Proto_Occupation"] = 0, e[r[1] = "Proto_Online"] = 1, e[r[2] = "Proto_ScreenOccupation"] = 2, e); o.lJn = (tF.create = function r(t)
     {
         return new tF(t)
     }; tF.encode = function r(t, e)
@@ -109436,7 +109436,7 @@ $root.Aki = function ()
             i >>> 3 == 13 ? (n.GEs && n.GEs.length || (n.GEs = []), n.GEs.push(t.string())) : t.skipType(7 & i)
         }
         return n
-    }, nF); o.a3s = (e = {}, (t = Object.create(e))[e[0] = "Z6n"] = 0, t[e[1] = "CMs"] = 1, t); o.mJn = (iF.create = function r(t)
+    }, nF); o.a3s = (r = {}, (e = Object.create(r))[r[0] = "Z6n"] = 0, e[r[1] = "CMs"] = 1, e); o.mJn = (iF.create = function r(t)
     {
         return new iF(t)
     }; iF.encode = function r(t, e)
@@ -109906,7 +109906,7 @@ $root.Aki = function ()
             i >>> 3 == 12 ? n.BEs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, gF); o.h3s = (e = {}, (t = Object.create(e))[e[0] = "Proto_Cipher"] = 0, t[e[1] = "Proto_SignalBreak"] = 1, t[e[2] = "Proto_SundialPuzzle"] = 2, t[e[3] = "Proto_MorseCode"] = 3, t[e[4] = "Proto_SignalDevice"] = 4, t[e[5] = "Proto_LifePoint"] = 5, t[e[6] = "Proto_Reigns"] = 6, t[e[7] = "Proto_TraceTracing"] = 7, t[e[8] = "Proto_GolemCrack"] = 8, t[e[9] = "Proto_SheriffInference"] = 9, t[e[10] = "Proto_WriteLetter"] = 10, t[e[11] = "Proto_InstrumentQte"] = 11, t); o.fi0 = (EF.create = function r(t)
+    }, gF); o.h3s = (r = {}, (e = Object.create(r))[r[0] = "Proto_Cipher"] = 0, e[r[1] = "Proto_SignalBreak"] = 1, e[r[2] = "Proto_SundialPuzzle"] = 2, e[r[3] = "Proto_MorseCode"] = 3, e[r[4] = "Proto_SignalDevice"] = 4, e[r[5] = "Proto_LifePoint"] = 5, e[r[6] = "Proto_Reigns"] = 6, e[r[7] = "Proto_TraceTracing"] = 7, e[r[8] = "Proto_GolemCrack"] = 8, e[r[9] = "Proto_SheriffInference"] = 9, e[r[10] = "Proto_WriteLetter"] = 10, e[r[11] = "Proto_InstrumentQte"] = 11, e); o.fi0 = (EF.create = function r(t)
     {
         return new EF(t)
     }; EF.encode = function r(t, e)
@@ -109933,8 +109933,8 @@ $root.Aki = function ()
         return n
     }, EF); o.Ci0 = (Object.defineProperty(CF.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["ni0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["ni0"]),
+        set: $util.oneOfSetter(r)
     }); CF.create = function r(t)
     {
         return new CF(t)
@@ -110153,7 +110153,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, AF); o.Uw_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_Invalid"] = 0, e[t[1] = "Proto_TeleportDungeon"] = 1, e[t[2] = "Proto_MotorRadioUi"] = 2, e[t[3] = "IInteractiveItems"] = 3, e); o.Dw_ = (BF.create = function r(t)
+    }, AF); o.Uw_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Invalid"] = 0, r[e[1] = "Proto_TeleportDungeon"] = 1, r[e[2] = "Proto_MotorRadioUi"] = 2, r[e[3] = "IInteractiveItems"] = 3, r); o.Dw_ = (BF.create = function r(t)
     {
         return new BF(t)
     }; BF.encode = function r(t, e)
@@ -110181,8 +110181,8 @@ $root.Aki = function ()
         return n
     }, BF); o.Bw_ = (Object.defineProperty(DF.prototype, "K4s",
     {
-        get: $util.oneOfGetter(t = ["XE_"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["XE_"]),
+        set: $util.oneOfSetter(e)
     }); DF.create = function r(t)
     {
         return new DF(t)
@@ -110375,12 +110375,12 @@ $root.Aki = function ()
         return n
     }, VF); o.kw_ = (Object.defineProperty(_.prototype, "qw_",
     {
-        get: $util.oneOfGetter(e = ["TVn"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["TVn"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(_.prototype, "Ow_",
     {
-        get: $util.oneOfGetter(e = ["CIl"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["CIl"]),
+        set: $util.oneOfSetter(r)
     }); _.create = function r(t)
     {
         return new _(t)
@@ -110606,8 +110606,8 @@ $root.Aki = function ()
         return n
     }, ZF); o.xkp = (Object.defineProperty(rA.prototype, "qkp",
     {
-        get: $util.oneOfGetter(t = ["kkp"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["kkp"]),
+        set: $util.oneOfSetter(e)
     }); rA.create = function r(t)
     {
         return new rA(t)
@@ -110810,7 +110810,7 @@ $root.Aki = function ()
             i >>> 3 == 3 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, cA); o.Vjn = (e = {}, (t = Object.create(e))[e[0] = "Proto_UnDefine"] = 0, t[e[3] = "Proto_SourceEntity"] = 3, t[e[4] = "Proto_SourceQuest"] = 4, t); o.rLs = (e = {}, (t = Object.create(e))[e[0] = "Proto_OldEntity"] = 0, t[e[1] = "F6n"] = 1, t[e[2] = "Proto_Global"] = 2, t[e[3] = "Proto_Character"] = 3, t[e[4] = "Proto_Template"] = 4, t[e[5] = "lTs"] = 5, t); o._3s = (uA.create = function r(t)
+    }, cA); o.Vjn = (r = {}, (e = Object.create(r))[r[0] = "Proto_UnDefine"] = 0, e[r[3] = "Proto_SourceEntity"] = 3, e[r[4] = "Proto_SourceQuest"] = 4, e); o.rLs = (r = {}, (e = Object.create(r))[r[0] = "Proto_OldEntity"] = 0, e[r[1] = "F6n"] = 1, e[r[2] = "Proto_Global"] = 2, e[r[3] = "Proto_Character"] = 3, e[r[4] = "Proto_Template"] = 4, e[r[5] = "lTs"] = 5, e); o._3s = (uA.create = function r(t)
     {
         return new uA(t)
     }; uA.encode = function r(t, e)
@@ -110876,8 +110876,8 @@ $root.Aki = function ()
         return n
     }, uA); o.c3s = (Object.defineProperty(sA.prototype, "d3s",
     {
-        get: $util.oneOfGetter(e = ["nys"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["nys"]),
+        set: $util.oneOfSetter(r)
     }); sA.create = function r(t)
     {
         return new sA(t)
@@ -110983,8 +110983,8 @@ $root.Aki = function ()
         return n
     }, sA); o.m3s = (Object.defineProperty($A.prototype, "C3s",
     {
-        get: $util.oneOfGetter(t = ["sys", "ays", "hys", "lys", "_ys", "uys", "cys", "dys", "mys", "Cys", "gys", "fys", "vys", "pys", "Mys", "Sys", "Eys", "yys", "Iys", "Tys", "Lys", "Rys", "Dys", "Ays", "Pys", "Uys", "wys", "xys", "bys", "Bys", "qys", "Gys", "Oys", "kys", "Nys", "Fys", "Vys", "$ys", "Hys", "tI_", "Wys", "Kys", "Qys", "Xys", "Yys", "Jys", "cla", "iI_", "rI_", "oI_", "nI_", "sI_", "aI_", "hI_", "lI_", "_I_", "cI_", "uI_", "dI_", "mI_", "Tx_", "N7_", "TY_", "pAc", "Fp1", "Av1", "qfu", "sEu", "WVu", "t7u", "BXc", "hwd", "uUd", "Q$d", "K$d", "Ojd", "kSm", "iom", "dom", "qSm", "OSm", "$wm", "o8m", "qpf", "SAf", "e_g", "mPg", "_DC", "_$C", "bpp", "N3p", "jH0", "RLv", "e1v", "epy", "VFy", "OiS", "AIS"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["sys", "ays", "hys", "lys", "_ys", "uys", "cys", "dys", "mys", "Cys", "gys", "fys", "vys", "pys", "Mys", "Sys", "Eys", "yys", "Iys", "Tys", "Lys", "Rys", "Dys", "Ays", "Pys", "Uys", "wys", "xys", "bys", "Bys", "qys", "Gys", "Oys", "kys", "Nys", "Fys", "Vys", "$ys", "Hys", "tI_", "Wys", "Kys", "Qys", "Xys", "Yys", "Jys", "cla", "iI_", "rI_", "oI_", "nI_", "sI_", "aI_", "hI_", "lI_", "_I_", "cI_", "uI_", "dI_", "mI_", "Tx_", "N7_", "TY_", "pAc", "Fp1", "Av1", "qfu", "sEu", "WVu", "t7u", "BXc", "hwd", "uUd", "Q$d", "K$d", "Ojd", "kSm", "iom", "dom", "qSm", "OSm", "$wm", "o8m", "qpf", "SAf", "e_g", "mPg", "_DC", "_$C", "bpp", "N3p", "jH0", "RLv", "e1v", "epy", "VFy", "OiS", "AIS"]),
+        set: $util.oneOfSetter(e)
     }), $A.create = function r(t)
     {
         return new $A(t)
@@ -111414,7 +111414,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n._Vn = t.int64() : t.skipType(7 & i)
         }
         return n
-    }, bA); o.U3s = (e = {}, (t = Object.create(e))[e[0] = "Proto_NotUnlock"] = 0, t[e[1] = "Proto_Unlockable"] = 1, t[e[2] = "Cmv"] = 2, t[e[3] = "Proto_Closed"] = 3, t); o.P3s = (wA.create = function r(t)
+    }, bA); o.U3s = (r = {}, (e = Object.create(r))[r[0] = "Proto_NotUnlock"] = 0, e[r[1] = "Proto_Unlockable"] = 1, e[r[2] = "Cmv"] = 2, e[r[3] = "Proto_Closed"] = 3, e); o.P3s = (wA.create = function r(t)
     {
         return new wA(t)
     }; wA.encode = function r(t, e)
@@ -112879,10 +112879,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, lB); o.Q3s = (e = {}, (t = Object.create(e))[e[0] = "Proto_NotDelay"] = 0, t[e[1] = "qKn"] = 1, t); o.ONs = (Object.defineProperty(bB.prototype, "e5n",
+    }, lB); o.Q3s = (r = {}, (e = Object.create(r))[r[0] = "Proto_NotDelay"] = 0, e[r[1] = "qKn"] = 1, e); o.ONs = (Object.defineProperty(bB.prototype, "e5n",
     {
-        get: $util.oneOfGetter(e = ["rTs", "oTs", "nTs", "sTs", "pvs", "aTs", "hTs", "wn1", "lTs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["rTs", "oTs", "nTs", "sTs", "pvs", "aTs", "hTs", "wn1", "lTs"]),
+        set: $util.oneOfSetter(r)
     }); bB.create = function r(t)
     {
         return new bB(t)
@@ -112979,8 +112979,8 @@ $root.Aki = function ()
         return n
     }, kB); o.z3s = (Object.defineProperty(PB.prototype, "Z3s",
     {
-        get: $util.oneOfGetter(t = ["_Ts", "uTs", "cTs"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["_Ts", "uTs", "cTs"]),
+        set: $util.oneOfSetter(e)
     }); PB.create = function r(t)
     {
         return new PB(t)
@@ -113099,7 +113099,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, jB); o.JEs = (e = {}, (t = Object.create(e))[e[0] = "Proto_Alive"] = 0, t[e[1] = "Proto_Dead"] = 1, t[e[2] = "Proto_Init"] = 2, t[e[3] = "Proto_Dying"] = 3, t); o.eys = (e = {}, (t = Object.create(e))[e[0] = "Proto_Default"] = 0, t[e[1] = "Proto_Sleep"] = 1, t[e[2] = "Proto_Born"] = 2, t[e[3] = "Proto_Other"] = 3, t); o.les = (WB.create = function r(t)
+    }, jB); o.JEs = (r = {}, (e = Object.create(r))[r[0] = "Proto_Alive"] = 0, e[r[1] = "Proto_Dead"] = 1, e[r[2] = "Proto_Init"] = 2, e[r[3] = "Proto_Dying"] = 3, e); o.eys = (r = {}, (e = Object.create(r))[r[0] = "Proto_Default"] = 0, e[r[1] = "Proto_Sleep"] = 1, e[r[2] = "Proto_Born"] = 2, e[r[3] = "Proto_Other"] = 3, e); o.les = (WB.create = function r(t)
     {
         return new WB(t)
     }; WB.encode = function r(t, e)
@@ -113154,7 +113154,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, EB); o.eFs = (e = {}, (t = Object.create(e))[e[0] = "jru"] = 0, t[e[1] = "Hru"] = 1, t[e[2] = "Proto_UndoBuff"] = 2, t); o.ces = (CB.create = function r(t)
+    }, EB); o.eFs = (r = {}, (e = Object.create(r))[r[0] = "jru"] = 0, e[r[1] = "Hru"] = 1, e[r[2] = "Proto_UndoBuff"] = 2, e); o.ces = (CB.create = function r(t)
     {
         return new CB(t)
     }; CB.encode = function r(t, e)
@@ -114174,7 +114174,7 @@ $root.Aki = function ()
             i >>> 3 == 15 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, lD); o.Vw_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_SceneAdsorb"] = 0, t[e[1] = "Proto_PlayerAdsorb"] = 1, t); o.CC_ = (bD.create = function r(t)
+    }, lD); o.Vw_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_SceneAdsorb"] = 0, e[r[1] = "Proto_PlayerAdsorb"] = 1, e); o.CC_ = (bD.create = function r(t)
     {
         return new bD(t)
     }; bD.encode = function r(t, e)
@@ -114461,10 +114461,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, mD); o.ZBg = (e = {}, (t = Object.create(e))[e[0] = "Proto_Hook"] = 0, t[e[1] = "Proto_Pull"] = 1, t); o.a4n = (Object.defineProperty(ND.prototype, "j6n",
+    }, mD); o.ZBg = (r = {}, (e = Object.create(r))[r[0] = "Proto_Hook"] = 0, e[r[1] = "Proto_Pull"] = 1, e); o.a4n = (Object.defineProperty(ND.prototype, "j6n",
     {
-        get: $util.oneOfGetter(e = ["TVn", "CIl"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["TVn", "CIl"]),
+        set: $util.oneOfSetter(r)
     }); ND.create = function r(t)
     {
         return new ND(t)
@@ -114498,8 +114498,8 @@ $root.Aki = function ()
         return n
     }, ND); o.Ae_ = (Object.defineProperty(pD.prototype, "j6n",
     {
-        get: $util.oneOfGetter(t = ["TVn", "CIl"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["TVn", "CIl"]),
+        set: $util.oneOfSetter(e)
     }); pD.create = function r(t)
     {
         return new pD(t)
@@ -114548,8 +114548,8 @@ $root.Aki = function ()
         return n
     }, yD); o.ZFn = (Object.defineProperty(SD.prototype, "j6n",
     {
-        get: $util.oneOfGetter(e = ["TVn", "CIl"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["TVn", "CIl"]),
+        set: $util.oneOfSetter(r)
     }); SD.create = function r(t)
     {
         return new SD(t)
@@ -114619,7 +114619,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, TD); o.tFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_CharPositionState"] = 0, e[t[1] = "Proto_CharMoveState"] = 1, e[t[2] = "Proto_CharDirectionState"] = 2, e[t[3] = "Proto_CharPositionSubState"] = 3, e); o.iFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_Ground"] = 0, e[t[1] = "Proto_Climb"] = 1, e[t[2] = "Proto_Air"] = 2, e[t[3] = "Proto_Water"] = 3, e[t[4] = "Proto_Ski"] = 4, e[t[5] = "Proto_Ride"] = 5, e[t[6] = "Proto_RailSlide"] = 6, e[t[7] = "Proto_Floating"] = 7, e); o.rFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_None"] = 0, e[t[1] = "Proto_WaterSurface"] = 1, e[t[2] = "Proto_WalkOnAir"] = 2, e[t[3] = "Proto_FloatingOnAir"] = 3, e[t[4] = "Proto_FloatingOnGround"] = 4, e); o.oFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_MoveStateOther"] = 0, e[t[1] = "Proto_MoveStateStand"] = 1, e[t[2] = "Proto_MoveStateWalk"] = 2, e[t[3] = "Proto_MoveStateWalkStop"] = 3, e[t[4] = "Proto_MoveStateRun"] = 4, e[t[5] = "Proto_MoveStateRunStop"] = 5, e[t[6] = "Proto_MoveStateSprint"] = 6, e[t[7] = "Proto_MoveStateSprintStop"] = 7, e[t[8] = "Proto_MoveStateDodge"] = 8, e[t[9] = "Proto_MoveStateLandRoll"] = 9, e[t[10] = "Proto_MoveStateKnockDown"] = 10, e[t[11] = "Proto_MoveStateParry"] = 11, e[t[12] = "Proto_MoveStateSoftKnock"] = 12, e[t[13] = "Proto_MoveStateHeavyKnock"] = 13, e[t[14] = "Proto_MoveStateNormalClimb"] = 14, e[t[15] = "Proto_MoveStateFastClimb"] = 15, e[t[16] = "Proto_MoveStateGlide"] = 16, e[t[17] = "Proto_MoveStateKnockUp"] = 17, e[t[18] = "Proto_MoveStateFastSwim"] = 18, e[t[19] = "Proto_MoveStateNormalSwim"] = 19, e[t[20] = "Proto_MoveStateSwing"] = 20, e[t[21] = "Proto_MoveStateCaptured"] = 21, e[t[22] = "Proto_MoveStateSlide"] = 22, e[t[23] = "Proto_MoveStateFlying"] = 23, e[t[24] = "Proto_MoveStateEnterClimb"] = 24, e[t[25] = "Proto_MoveStateExitClimb"] = 25, e[t[26] = "Proto_MoveStateNormalSki"] = 26, e[t[27] = "Proto_MoveStateStandUp"] = 27, e[t[28] = "Proto_MoveStateSoar"] = 28, e[t[29] = "Proto_MoveRoll"] = 29, e[t[30] = "Proto_MoveKite"] = 30, e[t[31] = "Proto_MoveGongduola"] = 31, e[t[32] = "Proto_MoveVehicle"] = 32, e); o.Kes = (ID.create = function r(t)
+    }, TD); o.tFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_CharPositionState"] = 0, r[e[1] = "Proto_CharMoveState"] = 1, r[e[2] = "Proto_CharDirectionState"] = 2, r[e[3] = "Proto_CharPositionSubState"] = 3, r); o.iFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_Ground"] = 0, r[e[1] = "Proto_Climb"] = 1, r[e[2] = "Proto_Air"] = 2, r[e[3] = "Proto_Water"] = 3, r[e[4] = "Proto_Ski"] = 4, r[e[5] = "Proto_Ride"] = 5, r[e[6] = "Proto_RailSlide"] = 6, r[e[7] = "Proto_Floating"] = 7, r); o.rFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_WaterSurface"] = 1, r[e[2] = "Proto_WalkOnAir"] = 2, r[e[3] = "Proto_FloatingOnAir"] = 3, r[e[4] = "Proto_FloatingOnGround"] = 4, r); o.oFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_MoveStateOther"] = 0, r[e[1] = "Proto_MoveStateStand"] = 1, r[e[2] = "Proto_MoveStateWalk"] = 2, r[e[3] = "Proto_MoveStateWalkStop"] = 3, r[e[4] = "Proto_MoveStateRun"] = 4, r[e[5] = "Proto_MoveStateRunStop"] = 5, r[e[6] = "Proto_MoveStateSprint"] = 6, r[e[7] = "Proto_MoveStateSprintStop"] = 7, r[e[8] = "Proto_MoveStateDodge"] = 8, r[e[9] = "Proto_MoveStateLandRoll"] = 9, r[e[10] = "Proto_MoveStateKnockDown"] = 10, r[e[11] = "Proto_MoveStateParry"] = 11, r[e[12] = "Proto_MoveStateSoftKnock"] = 12, r[e[13] = "Proto_MoveStateHeavyKnock"] = 13, r[e[14] = "Proto_MoveStateNormalClimb"] = 14, r[e[15] = "Proto_MoveStateFastClimb"] = 15, r[e[16] = "Proto_MoveStateGlide"] = 16, r[e[17] = "Proto_MoveStateKnockUp"] = 17, r[e[18] = "Proto_MoveStateFastSwim"] = 18, r[e[19] = "Proto_MoveStateNormalSwim"] = 19, r[e[20] = "Proto_MoveStateSwing"] = 20, r[e[21] = "Proto_MoveStateCaptured"] = 21, r[e[22] = "Proto_MoveStateSlide"] = 22, r[e[23] = "Proto_MoveStateFlying"] = 23, r[e[24] = "Proto_MoveStateEnterClimb"] = 24, r[e[25] = "Proto_MoveStateExitClimb"] = 25, r[e[26] = "Proto_MoveStateNormalSki"] = 26, r[e[27] = "Proto_MoveStateStandUp"] = 27, r[e[28] = "Proto_MoveStateSoar"] = 28, r[e[29] = "Proto_MoveRoll"] = 29, r[e[30] = "Proto_MoveKite"] = 30, r[e[31] = "Proto_MoveGongduola"] = 31, r[e[32] = "Proto_MoveVehicle"] = 32, r); o.Kes = (ID.create = function r(t)
     {
         return new ID(t)
     }; ID.encode = function r(t, e)
@@ -114744,7 +114744,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.V4n = t.bool() : t.skipType(7 & i)
         }
         return n
-    }, LD); o.bNm = (t = {}, (e = Object.create(t))[t[0] = "Proto_MotorSliderInteractType_Enter"] = 0, e[t[1] = "Proto_MotorSliderInteractType_NormalExit"] = 1, e); o.MNm = (xD.create = function r(t)
+    }, LD); o.bNm = (e = {}, (r = Object.create(e))[e[0] = "Proto_MotorSliderInteractType_Enter"] = 0, r[e[1] = "Proto_MotorSliderInteractType_NormalExit"] = 1, r); o.MNm = (xD.create = function r(t)
     {
         return new xD(t)
     }; xD.encode = function r(t, e)
@@ -115734,7 +115734,7 @@ $root.Aki = function ()
             i >>> 3 == 6 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, NM); o.nFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_AttachTargetNone"] = 0, e[t[1] = "Proto_AttachTargetEntity"] = 1, e[t[2] = "Proto_AttachTargetActorPath"] = 2, e); o.sFs = (pM.create = function r(t)
+    }, NM); o.nFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_AttachTargetNone"] = 0, r[e[1] = "Proto_AttachTargetEntity"] = 1, r[e[2] = "Proto_AttachTargetActorPath"] = 2, r); o.sFs = (pM.create = function r(t)
     {
         return new pM(t)
     }; pM.encode = function r(t, e)
@@ -115761,8 +115761,8 @@ $root.Aki = function ()
         return n
     }, pM); o.fgs = (Object.defineProperty(yM.prototype, "j6n",
     {
-        get: $util.oneOfGetter(t = ["h6n", "_6n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["h6n", "_6n"]),
+        set: $util.oneOfSetter(e)
     }); yM.create = function r(t)
     {
         return new yM(t)
@@ -115817,8 +115817,8 @@ $root.Aki = function ()
         return n
     }, SM); o.pgs = (Object.defineProperty(TM.prototype, "j6n",
     {
-        get: $util.oneOfGetter(e = ["h6n", "_6n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["h6n", "_6n"]),
+        set: $util.oneOfSetter(r)
     }); TM.create = function r(t)
     {
         return new TM(t)
@@ -116223,8 +116223,8 @@ $root.Aki = function ()
         return n
     }, qM); o.GC_ = (Object.defineProperty(QM.prototype, "tQ_",
     {
-        get: $util.oneOfGetter(t = ["bI_"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["bI_"]),
+        set: $util.oneOfSetter(e)
     }); QM.create = function r(t)
     {
         return new QM(t)
@@ -116312,8 +116312,8 @@ $root.Aki = function ()
         return n
     }, YM); o.Uzf = (Object.defineProperty(zM.prototype, "tQ_",
     {
-        get: $util.oneOfGetter(e = ["bI_"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["bI_"]),
+        set: $util.oneOfSetter(r)
     }); zM.create = function r(t)
     {
         return new zM(t)
@@ -116409,7 +116409,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, rL); o.jw_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_ExitVehicleTypeLaunch"] = 0, e[t[1] = "Proto_ExitVehicleTypeNormal"] = 1, e[t[2] = "Proto_ExitVehicleTypeDelayShow"] = 2, e[t[3] = "Proto_ExitVehicleTypeSeatStandUp"] = 3, e[t[4] = "Proto_ExitVehicleTypeAllRole"] = 4, e); o.JC_ = (tL.create = function r(t)
+    }, rL); o.jw_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_ExitVehicleTypeLaunch"] = 0, r[e[1] = "Proto_ExitVehicleTypeNormal"] = 1, r[e[2] = "Proto_ExitVehicleTypeDelayShow"] = 2, r[e[3] = "Proto_ExitVehicleTypeSeatStandUp"] = 3, r[e[4] = "Proto_ExitVehicleTypeAllRole"] = 4, r); o.JC_ = (tL.create = function r(t)
     {
         return new tL(t)
     }; tL.encode = function r(t, e)
@@ -116686,7 +116686,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, vL); o.kZ1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_Third"] = 0, e[t[1] = "j4n"] = 1, e); o.AZ1 = (hL.create = function r(t)
+    }, vL); o.kZ1 = (e = {}, (r = Object.create(e))[e[0] = "Proto_Third"] = 0, r[e[1] = "j4n"] = 1, r); o.AZ1 = (hL.create = function r(t)
     {
         return new hL(t)
     }; hL.encode = function r(t, e)
@@ -116817,7 +116817,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, kL); o.xof = (t = {}, (e = Object.create(t))[t[0] = "Proto_VehicleShareReason_ClientRequest"] = 0, e[t[1] = "Proto_VehicleShareReason_ChangeFormation"] = 1, e[t[2] = "Proto_VehicleShareReason_GetOff"] = 2, e[t[3] = "Proto_VehicleShareReason_RebackScene"] = 3, e[t[4] = "Proto_VehicleShareReason_CharacterDie"] = 4, e[t[5] = "Proto_VehicleShareReason_Command"] = 5, e); o.Bof = (t = {}, (e = Object.create(t))[t[0] = "Proto_ShareRideMode_MovieMotor"] = 0, e); o.cI_ = (PL.create = function r(t)
+    }, kL); o.xof = (e = {}, (r = Object.create(e))[e[0] = "Proto_VehicleShareReason_ClientRequest"] = 0, r[e[1] = "Proto_VehicleShareReason_ChangeFormation"] = 1, r[e[2] = "Proto_VehicleShareReason_GetOff"] = 2, r[e[3] = "Proto_VehicleShareReason_RebackScene"] = 3, r[e[4] = "Proto_VehicleShareReason_CharacterDie"] = 4, r[e[5] = "Proto_VehicleShareReason_Command"] = 5, r); o.Bof = (e = {}, (r = Object.create(e))[e[0] = "Proto_ShareRideMode_MovieMotor"] = 0, r); o.cI_ = (PL.create = function r(t)
     {
         return new PL(t)
     }; PL.encode = function r(t, e)
@@ -116844,8 +116844,8 @@ $root.Aki = function ()
         return n
     }, PL); o.Hw_ = (Object.defineProperty(_L.prototype, "OUs",
     {
-        get: $util.oneOfGetter(t = ["RI_"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["RI_"]),
+        set: $util.oneOfSetter(e)
     }); _L.create = function r(t)
     {
         return new _L(t)
@@ -116967,7 +116967,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, EL), o.$w_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_SlotCollected"] = 0, t[e[1] = "Proto_SlotRefreshed"] = 1, t); o.Ip_ = (CL.create = function r(t)
+    }, EL), o.$w_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_SlotCollected"] = 0, e[r[1] = "Proto_SlotRefreshed"] = 1, e); o.Ip_ = (CL.create = function r(t)
     {
         return new CL(t)
     }; CL.encode = function r(t, e)
@@ -117352,8 +117352,8 @@ $root.Aki = function ()
         return n
     }, GL); o.pAc = (Object.defineProperty(HL.prototype, "wAc",
     {
-        get: $util.oneOfGetter(e = ["yAc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["yAc"]),
+        set: $util.oneOfSetter(r)
     }); HL.create = function r(t)
     {
         return new HL(t)
@@ -117384,24 +117384,24 @@ $root.Aki = function ()
         return n
     }, HL); o.vAc = (Object.defineProperty(O.prototype, "xAc",
     {
-        get: $util.oneOfGetter(t = ["SAc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["SAc"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(O.prototype, "DAc",
     {
-        get: $util.oneOfGetter(t = ["MAc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["MAc"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(O.prototype, "UAc",
     {
-        get: $util.oneOfGetter(t = ["EAc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["EAc"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(O.prototype, "BAc",
     {
-        get: $util.oneOfGetter(t = ["IAc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["IAc"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(O.prototype, "kAc",
     {
-        get: $util.oneOfGetter(t = ["TAc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["TAc"]),
+        set: $util.oneOfSetter(e)
     }); O.create = function r(t)
     {
         return new O(t)
@@ -117436,10 +117436,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, O); o.bAc = (e = {}, (t = Object.create(e))[e[0] = "Proto_MoveStatusStop"] = 0, t[e[1] = "Proto_MoveStatusMoving"] = 1, t[e[2] = "Proto_MoveStatusInterrupt"] = 2, t[e[3] = "Proto_MoveStatusSwitch"] = 3, t); o.fAc = (Object.defineProperty(UL.prototype, "wAc",
+    }, O); o.bAc = (r = {}, (e = Object.create(r))[r[0] = "Proto_MoveStatusStop"] = 0, e[r[1] = "Proto_MoveStatusMoving"] = 1, e[r[2] = "Proto_MoveStatusInterrupt"] = 2, e[r[3] = "Proto_MoveStatusSwitch"] = 3, e); o.fAc = (Object.defineProperty(UL.prototype, "wAc",
     {
-        get: $util.oneOfGetter(e = ["yAc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["yAc"]),
+        set: $util.oneOfSetter(r)
     }); UL.create = function r(t)
     {
         return new UL(t)
@@ -117519,8 +117519,8 @@ $root.Aki = function ()
         return n
     }, KL); o.uAc = (Object.defineProperty(qL.prototype, "OAc",
     {
-        get: $util.oneOfGetter(t = ["vAc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["vAc"]),
+        set: $util.oneOfSetter(e)
     }); qL.create = function r(t)
     {
         return new qL(t)
@@ -117572,12 +117572,12 @@ $root.Aki = function ()
         return n
     }, QL); o.PAc = (Object.defineProperty(j.prototype, "W2d",
     {
-        get: $util.oneOfGetter(e = ["RAc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["RAc"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(j.prototype, "lXu",
     {
-        get: $util.oneOfGetter(e = ["hXu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["hXu"]),
+        set: $util.oneOfSetter(r)
     }); j.create = function r(t)
     {
         return new j(t)
@@ -117606,7 +117606,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, j); o.TS1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_TemplateDefault"] = 0, e[t[1] = "Proto_TemplateMatrix"] = 1, e); o.Av1 = (JL.create = function r(t)
+    }, j); o.TS1 = (e = {}, (r = Object.create(e))[e[0] = "Proto_TemplateDefault"] = 0, r[e[1] = "Proto_TemplateMatrix"] = 1, r); o.Av1 = (JL.create = function r(t)
     {
         return new JL(t)
     }; JL.encode = function r(t, e)
@@ -117693,12 +117693,12 @@ $root.Aki = function ()
         return n
     }, YL); o.bS1 = (Object.defineProperty(W.prototype, "LS1",
     {
-        get: $util.oneOfGetter(t = ["ES1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["ES1"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(W.prototype, "wS1",
     {
-        get: $util.oneOfGetter(t = ["IS1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["IS1"]),
+        set: $util.oneOfSetter(e)
     }); W.create = function r(t)
     {
         return new W(t)
@@ -117769,8 +117769,8 @@ $root.Aki = function ()
         return n
     }, ZL); o.jfu = (Object.defineProperty(rx.prototype, "Hfu",
     {
-        get: $util.oneOfGetter(e = ["Nfu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Nfu"]),
+        set: $util.oneOfSetter(r)
     }); rx.create = function r(t)
     {
         return new rx(t)
@@ -117802,14 +117802,14 @@ $root.Aki = function ()
             }
         }
         return n
-    }, rx), o.$fu = (t = {}, (e = Object.create(t))[t[0] = "Proto_GridForward"] = 0, e[t[1] = "Proto_GridBackward"] = 1, e[t[2] = "Proto_GridLeft"] = 2, e[t[3] = "Proto_GridRight"] = 3, e); o.sEu = (Object.defineProperty(g.prototype, "mFu",
+    }, rx), o.$fu = (e = {}, (r = Object.create(e))[e[0] = "Proto_GridForward"] = 0, r[e[1] = "Proto_GridBackward"] = 1, r[e[2] = "Proto_GridLeft"] = 2, r[e[3] = "Proto_GridRight"] = 3, r); o.sEu = (Object.defineProperty(g.prototype, "mFu",
     {
-        get: $util.oneOfGetter(t = ["eKn"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["eKn"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(g.prototype, "Pmu",
     {
-        get: $util.oneOfGetter(t = ["jBd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["jBd"]),
+        set: $util.oneOfSetter(e)
     }); g.create = function r(t)
     {
         return new g(t)
@@ -117937,8 +117937,8 @@ $root.Aki = function ()
         return n
     }, ex); o.WVu = (Object.defineProperty(ox.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["QVu", "KVu", "SKu", "bWc", "nld"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["QVu", "KVu", "SKu", "bWc", "nld"]),
+        set: $util.oneOfSetter(r)
     }); ox.create = function r(t)
     {
         return new ox(t)
@@ -118305,8 +118305,8 @@ $root.Aki = function ()
         return n
     }, wx); o.hwd = (Object.defineProperty(Rx.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["dwd", "WPd", "QPd", "zkd", "HAC", "icC", "rcC", "ocC", "ncC", "HvC"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["dwd", "WPd", "QPd", "zkd", "HAC", "icC", "rcC", "ocC", "ncC", "HvC"]),
+        set: $util.oneOfSetter(e)
     }); Rx.create = function r(t)
     {
         return new Rx(t)
@@ -118421,12 +118421,12 @@ $root.Aki = function ()
         return e
     }, Ox); o.ncC = (Object.defineProperty(E.prototype, "zl0",
     {
-        get: $util.oneOfGetter(e = ["Yl0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Yl0"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(E.prototype, "Uv0",
     {
-        get: $util.oneOfGetter(e = ["Av0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Av0"]),
+        set: $util.oneOfSetter(r)
     }); E.create = function r(t)
     {
         return new E(t)
@@ -118514,8 +118514,8 @@ $root.Aki = function ()
         return e
     }, Ex); o.jH0 = (Object.defineProperty(Cx.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["$H0", "WH0"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["$H0", "WH0"]),
+        set: $util.oneOfSetter(e)
     }); Cx.create = function r(t)
     {
         return new Cx(t)
@@ -118696,8 +118696,8 @@ $root.Aki = function ()
         return n
     }, Fx); o.kSm = (Object.defineProperty(Ax.prototype, "h5n",
     {
-        get: $util.oneOfGetter(e = ["NIm", "VIm"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["NIm", "VIm"]),
+        set: $util.oneOfSetter(r)
     }); Ax.create = function r(t)
     {
         return new Ax(t)
@@ -118816,8 +118816,8 @@ $root.Aki = function ()
         return n
     }, Mx); o.OSm = (Object.defineProperty(Lx.prototype, "h5n",
     {
-        get: $util.oneOfGetter(t = ["DPm", "rYf"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["DPm", "rYf"]),
+        set: $util.oneOfSetter(e)
     }); Lx.create = function r(t)
     {
         return new Lx(t)
@@ -118913,7 +118913,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.oYf && n.oYf.length || (n.oYf = []), n.oYf.push($root.Aki.Protocol.Gks.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Hx); o.lom = (e = {}, (t = Object.create(e))[e[0] = "Proto_Fly"] = 0, t[e[1] = "Proto_Back"] = 1, t); o._om = (Ux.create = function r(t)
+    }, Hx); o.lom = (r = {}, (e = Object.create(r))[r[0] = "Proto_Fly"] = 0, e[r[1] = "Proto_Back"] = 1, e); o._om = (Ux.create = function r(t)
     {
         return new Ux(t)
     }; Ux.encode = function r(t, e)
@@ -119103,7 +119103,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? (n.som && n.som.length || (n.som = []), n.som.push($root.Aki.Protocol.uom.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Yx); o.vom = (e = {}, (t = Object.create(e))[e[0] = "Proto_VehicleSourceNone"] = 0, t[e[1] = "Proto_VehicleSourceFishingShip"] = 1, t[e[2] = "Proto_VehicleSourceGongduolaSummon"] = 2, t); o.dom = (zx.create = function r(t)
+    }, Yx); o.vom = (r = {}, (e = Object.create(r))[r[0] = "Proto_VehicleSourceNone"] = 0, e[r[1] = "Proto_VehicleSourceFishingShip"] = 1, e[r[2] = "Proto_VehicleSourceGongduolaSummon"] = 2, e); o.dom = (zx.create = function r(t)
     {
         return new zx(t)
     }; zx.encode = function r(t, e)
@@ -119151,8 +119151,8 @@ $root.Aki = function ()
         return n
     }, Zx), o.$wm = (Object.defineProperty(rG.prototype, "kof",
     {
-        get: $util.oneOfGetter(e = ["lqm"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["lqm"]),
+        set: $util.oneOfSetter(r)
     }); rG.create = function r(t)
     {
         return new rG(t)
@@ -119279,7 +119279,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.Cvs = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, nG); o.mif = (t = {}, (e = Object.create(t))[t[0] = "Proto_PTOThrow"] = 0, e[t[1] = "Proto_PTOCancel"] = 1, e); o.cif = (iG.create = function r(t)
+    }, nG); o.mif = (e = {}, (r = Object.create(e))[e[0] = "Proto_PTOThrow"] = 0, r[e[1] = "Proto_PTOCancel"] = 1, r); o.cif = (iG.create = function r(t)
     {
         return new iG(t)
     }; iG.encode = function r(t, e)
@@ -119550,8 +119550,8 @@ $root.Aki = function ()
         return n
     }, RG); o.VFy = (Object.defineProperty(kG.prototype, "egM",
     {
-        get: $util.oneOfGetter(t = ["m2y"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["m2y"]),
+        set: $util.oneOfSetter(e)
     }); kG.create = function r(t)
     {
         return new kG(t)
@@ -120011,10 +120011,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, AG); o.uFs = (e = {}, (t = Object.create(e))[e[0] = "Proto_Common"] = 0, t[e[1] = "Proto_UseExtraTime"] = 1, t); o.R3n = (Object.defineProperty(BG.prototype, "cFs",
+    }, AG); o.uFs = (r = {}, (e = Object.create(r))[r[0] = "Proto_Common"] = 0, e[r[1] = "Proto_UseExtraTime"] = 1, e); o.R3n = (Object.defineProperty(BG.prototype, "cFs",
     {
-        get: $util.oneOfGetter(e = ["n5n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["n5n"]),
+        set: $util.oneOfSetter(r)
     }); BG.create = function r(t)
     {
         return new BG(t)
@@ -120063,8 +120063,8 @@ $root.Aki = function ()
         return n
     }, BG); o.ie_ = (Object.defineProperty(DG.prototype, "cFs",
     {
-        get: $util.oneOfGetter(t = ["n5n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["n5n"]),
+        set: $util.oneOfSetter(e)
     }); DG.create = function r(t)
     {
         return new DG(t)
@@ -120134,12 +120134,12 @@ $root.Aki = function ()
         return n
     }, MG); o.yFn = (Object.defineProperty(C.prototype, "cFs",
     {
-        get: $util.oneOfGetter(e = ["n5n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["n5n"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(C.prototype, "gFs",
     {
-        get: $util.oneOfGetter(e = ["QEs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["QEs"]),
+        set: $util.oneOfSetter(r)
     }); C.create = function r(t)
     {
         return new C(t)
@@ -120312,8 +120312,8 @@ $root.Aki = function ()
         return n
     }, HG); o.Q3n = (Object.defineProperty(UG.prototype, "cFs",
     {
-        get: $util.oneOfGetter(t = ["n5n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["n5n"]),
+        set: $util.oneOfSetter(e)
     }); UG.create = function r(t)
     {
         return new UG(t)
@@ -120426,8 +120426,8 @@ $root.Aki = function ()
         return n
     }, qG); o.HFn = (Object.defineProperty(QG.prototype, "cFs",
     {
-        get: $util.oneOfGetter(e = ["n5n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["n5n"]),
+        set: $util.oneOfSetter(r)
     }); QG.create = function r(t)
     {
         return new QG(t)
@@ -120498,8 +120498,8 @@ $root.Aki = function ()
         return n
     }, JG); o.d3n = (Object.defineProperty(XG.prototype, "cFs",
     {
-        get: $util.oneOfGetter(t = ["n5n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["n5n"]),
+        set: $util.oneOfSetter(e)
     }); XG.create = function r(t)
     {
         return new XG(t)
@@ -120898,12 +120898,12 @@ $root.Aki = function ()
         return n
     }, sH); o.u3s = (Object.defineProperty(m.prototype, "dFs",
     {
-        get: $util.oneOfGetter(e = ["BTs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["BTs"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(m.prototype, "mFs",
     {
-        get: $util.oneOfGetter(e = ["qTs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["qTs"]),
+        set: $util.oneOfSetter(r)
     }); m.create = function r(t)
     {
         return new m(t)
@@ -121060,12 +121060,12 @@ $root.Aki = function ()
         return n
     }, lH); o.i3n = (Object.defineProperty(N.prototype, "cFs",
     {
-        get: $util.oneOfGetter(t = ["n5n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["n5n"]),
+        set: $util.oneOfSetter(e)
     }), Object.defineProperty(N.prototype, "gFs",
     {
-        get: $util.oneOfGetter(t = ["QEs"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["QEs"]),
+        set: $util.oneOfSetter(e)
     }); N.create = function r(t)
     {
         return new N(t)
@@ -121207,12 +121207,12 @@ $root.Aki = function ()
         return n
     }, kH); o.W7l = (Object.defineProperty(p.prototype, "cFs",
     {
-        get: $util.oneOfGetter(e = ["n5n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["n5n"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(p.prototype, "gFs",
     {
-        get: $util.oneOfGetter(e = ["QEs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["QEs"]),
+        set: $util.oneOfSetter(r)
     }); p.create = function r(t)
     {
         return new p(t)
@@ -121581,7 +121581,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, yH); o.pFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_Changed"] = 0, e[t[1] = "Proto_Confirmed"] = 1, e); o._4n = (SH.create = function r(t)
+    }, yH); o.pFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_Changed"] = 0, r[e[1] = "Proto_Confirmed"] = 1, r); o._4n = (SH.create = function r(t)
     {
         return new SH(t)
     }; SH.encode = function r(t, e)
@@ -121923,7 +121923,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, VH); o.IFs = (t = {}, (e = Object.create(t))[t[0] = "Proto_BT_Enter"] = 0, e[t[1] = "Proto_BT_Exit"] = 1, e[t[2] = "Proto_BT_BindStart"] = 2, e[t[3] = "Proto_BT_BindEnd"] = 3, e[t[4] = "Proto_BT_Task"] = 4, e); o.x4n = (KH.create = function r(t)
+    }, VH); o.IFs = (e = {}, (r = Object.create(e))[e[0] = "Proto_BT_Enter"] = 0, r[e[1] = "Proto_BT_Exit"] = 1, r[e[2] = "Proto_BT_BindStart"] = 2, r[e[3] = "Proto_BT_BindEnd"] = 3, r[e[4] = "Proto_BT_Task"] = 4, r); o.x4n = (KH.create = function r(t)
     {
         return new KH(t)
     }; KH.encode = function r(t, e)
@@ -122309,8 +122309,8 @@ $root.Aki = function ()
         return n
     }, aU); o.ZJn = (Object.defineProperty(fU.prototype, "DFs",
     {
-        get: $util.oneOfGetter(t = ["sKn"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["sKn"]),
+        set: $util.oneOfSetter(e)
     }); fU.create = function r(t)
     {
         return new fU(t)
@@ -122448,8 +122448,8 @@ $root.Aki = function ()
         return n
     }, vU); o.nzn = (Object.defineProperty(hU.prototype, "DFs",
     {
-        get: $util.oneOfGetter(e = ["sKn"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["sKn"]),
+        set: $util.oneOfSetter(r)
     }); hU.create = function r(t)
     {
         return new hU(t)
@@ -122498,8 +122498,8 @@ $root.Aki = function ()
         return n
     }, dU); o.azn = (Object.defineProperty(lU.prototype, "DFs",
     {
-        get: $util.oneOfGetter(t = ["sKn"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["sKn"]),
+        set: $util.oneOfSetter(e)
     }); lU.create = function r(t)
     {
         return new lU(t)
@@ -122672,7 +122672,7 @@ $root.Aki = function ()
             i >>> 3 == 4 ? n.G9n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, OU); o.Summon = ((e = {}).x3s = (t = {}, (r = Object.create(t))[t[0] = "Proto_ESummonTypeDefault"] = 0, r[t[1] = "Proto_ESummonTypeConcomitantVision"] = 1, r[t[2] = "Proto_ESummonTypeConcomitantCustom"] = 2, r[t[3] = "Proto_ESummonTypeConcomitantPhantomRole"] = 3, r[t[4] = "Proto_ESummonTypeConcomitantWeakVision"] = 4, r[t[5] = "Proto_ESummonTypeConcomitantMotorcycle"] = 5, r); e.p3s = (jU.create = function r(t)
+    }, OU); o.Summon = ((r = {}).x3s = (e = {}, (t = Object.create(e))[e[0] = "Proto_ESummonTypeDefault"] = 0, t[e[1] = "Proto_ESummonTypeConcomitantVision"] = 1, t[e[2] = "Proto_ESummonTypeConcomitantCustom"] = 2, t[e[3] = "Proto_ESummonTypeConcomitantPhantomRole"] = 3, t[e[4] = "Proto_ESummonTypeConcomitantWeakVision"] = 4, t[e[5] = "Proto_ESummonTypeConcomitantMotorcycle"] = 5, t); r.p3s = (jU.create = function r(t)
     {
         return new jU(t)
     }; jU.encode = function r(t, e)
@@ -122706,7 +122706,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, jU); e.Pys = (WU.create = function r(t)
+    }, jU); r.Pys = (WU.create = function r(t)
     {
         return new WU(t)
     }; WU.encode = function r(t, e)
@@ -122721,7 +122721,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.K7n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, WU); e.tJs = (t = {}, (r = Object.create(t))[t[0] = "Proto_EPlayerFollowerDefault"] = 0, r[t[1] = "Proto_EPlayerFollowerExploreSkill"] = 1, r[t[2] = "Proto_EPlayerFollowerAuxiliary"] = 2, r[t[3] = "Proto_EPlayerFollowerSpecialItem"] = 3, r[t[4] = "Proto_EPlayerFollowerMotor"] = 4, r[t[5] = "Proto_EPlayerFollowerMax"] = 5, r); e.STs = (gU.create = function r(t)
+    }, WU); r.tJs = (e = {}, (t = Object.create(e))[e[0] = "Proto_EPlayerFollowerDefault"] = 0, t[e[1] = "Proto_EPlayerFollowerExploreSkill"] = 1, t[e[2] = "Proto_EPlayerFollowerAuxiliary"] = 2, t[e[3] = "Proto_EPlayerFollowerSpecialItem"] = 3, t[e[4] = "Proto_EPlayerFollowerMotor"] = 4, t[e[5] = "Proto_EPlayerFollowerMax"] = 5, t); r.STs = (gU.create = function r(t)
     {
         return new gU(t)
     }; gU.encode = function r(t, e)
@@ -122746,7 +122746,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, gU); e.nI_ = (EU.create = function r(t)
+    }, gU); r.nI_ = (EU.create = function r(t)
     {
         return new EU(t)
     }; EU.encode = function r(t, e)
@@ -122764,7 +122764,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? (n.OI_ && n.OI_.length || (n.OI_ = []), n.OI_.push($root.Aki.Protocol.Summon.STs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, EU); e.tI_ = (CU.create = function r(t)
+    }, EU); r.tI_ = (CU.create = function r(t)
     {
         return new CU(t)
     }; CU.encode = function r(t, e)
@@ -122789,7 +122789,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, CU); e.eJs = (mU.create = function r(t)
+    }, CU); r.eJs = (mU.create = function r(t)
     {
         return new mU(t)
     }; mU.encode = function r(t, e)
@@ -122817,7 +122817,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, mU), e); o.Dql = (NU.create = function r(t)
+    }, mU), r); o.Dql = (NU.create = function r(t)
     {
         return new NU(t)
     }; NU.encode = function r(t, e)
@@ -122922,10 +122922,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, SU); o.Ww_ = (t = {}, (r = Object.create(t))[t[0] = "Proto_SceneItemBBKey_ManipulatableState"] = 0, r); o.Qw_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_SceneItemParamAuth_Server"] = 0, t[e[1] = "Proto_SceneItemParamAuth_PosSender"] = 1, t); o.Fw_ = (Object.defineProperty(TU.prototype, "e5n",
+    }, SU); o.Ww_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_SceneItemBBKey_ManipulatableState"] = 0, t); o.Qw_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_SceneItemParamAuth_Server"] = 0, e[r[1] = "Proto_SceneItemParamAuth_PosSender"] = 1, e); o.Fw_ = (Object.defineProperty(TU.prototype, "e5n",
     {
-        get: $util.oneOfGetter(r = ["V8n", "CKn", "fKn", "pKn", "vKn", "j8n", "MKn", "SKn", "yKn", "TKn"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["V8n", "CKn", "fKn", "pKn", "vKn", "j8n", "MKn", "SKn", "yKn", "TKn"]),
+        set: $util.oneOfSetter(t)
     }); TU.create = function r(t)
     {
         return new TU(t)
@@ -122978,7 +122978,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, TU); o.Kw_ = (e = {}, (t = Object.create(e))[e[0] = "Proto_ManipulatableStateNone"] = 0, t[e[1] = "Proto_ManipulatableStateReset"] = 1, t[e[2] = "Proto_ManipulatableStateBeChanting"] = 2, t[e[3] = "Proto_ManipulatableStateBeDrawing"] = 3, t[e[4] = "Proto_ManipulatableStateBeHolding"] = 4, t[e[5] = "Proto_ManipulatableStateBePrecasting"] = 5, t[e[6] = "Proto_ManipulatableStateBeCastingToTarget"] = 6, t[e[7] = "Proto_ManipulatableStateBeCastingToOutlet"] = 7, t[e[8] = "Proto_ManipulatableStateBeCastingProjectile"] = 8, t[e[9] = "Proto_ManipulatableStateBeCastingFree"] = 9, t[e[10] = "Proto_ManipulatableStateMatchingOutlet"] = 10, t[e[11] = "Proto_ManipulatableStateBeDropping"] = 11, t[e[12] = "Proto_ManipulatableStateBeAdsorbed"] = 12, t); o.Tx_ = (IU.create = function r(t)
+    }, TU); o.Kw_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_ManipulatableStateNone"] = 0, e[r[1] = "Proto_ManipulatableStateReset"] = 1, e[r[2] = "Proto_ManipulatableStateBeChanting"] = 2, e[r[3] = "Proto_ManipulatableStateBeDrawing"] = 3, e[r[4] = "Proto_ManipulatableStateBeHolding"] = 4, e[r[5] = "Proto_ManipulatableStateBePrecasting"] = 5, e[r[6] = "Proto_ManipulatableStateBeCastingToTarget"] = 6, e[r[7] = "Proto_ManipulatableStateBeCastingToOutlet"] = 7, e[r[8] = "Proto_ManipulatableStateBeCastingProjectile"] = 8, e[r[9] = "Proto_ManipulatableStateBeCastingFree"] = 9, e[r[10] = "Proto_ManipulatableStateMatchingOutlet"] = 10, e[r[11] = "Proto_ManipulatableStateBeDropping"] = 11, e[r[12] = "Proto_ManipulatableStateBeAdsorbed"] = 12, e); o.Tx_ = (IU.create = function r(t)
     {
         return new IU(t)
     }; IU.encode = function r(t, e)
@@ -123162,7 +123162,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.RY_ = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, xU); o.AY_ = (r = {}, (e = Object.create(r))[r[0] = "Proto_GravityUp"] = 0, e[r[1] = "Proto_GravityDown"] = 1, e[r[2] = "Proto_GravityLeft"] = 2, e[r[3] = "Proto_GravityRight"] = 3, e); o.IY_ = (GU.create = function r(t)
+    }, xU); o.AY_ = (t = {}, (r = Object.create(t))[t[0] = "Proto_GravityUp"] = 0, r[t[1] = "Proto_GravityDown"] = 1, r[t[2] = "Proto_GravityLeft"] = 2, r[t[3] = "Proto_GravityRight"] = 3, r); o.IY_ = (GU.create = function r(t)
     {
         return new GU(t)
     }; GU.encode = function r(t, e)
@@ -123545,8 +123545,8 @@ $root.Aki = function ()
         return n
     }, nV); o.jSm = (Object.defineProperty(iV.prototype, "Y4n",
     {
-        get: $util.oneOfGetter(t = ["FSm", "NSm"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["FSm", "NSm"]),
+        set: $util.oneOfSetter(e)
     }); iV.create = function r(t)
     {
         return new iV(t)
@@ -123614,8 +123614,8 @@ $root.Aki = function ()
         return n
     }, fV); o.WSm = (Object.defineProperty(cV.prototype, "h5n",
     {
-        get: $util.oneOfGetter(r = ["XDs", "jIm"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["XDs", "jIm"]),
+        set: $util.oneOfSetter(t)
     }); cV.create = function r(t)
     {
         return new cV(t)
@@ -123641,7 +123641,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, cV); o.KIm = (e = {}, (t = Object.create(e))[e[0] = "Proto_RbForward"] = 0, t[e[1] = "Proto_RbBackward"] = 1, t[e[2] = "Proto_RbRight"] = 2, t[e[3] = "Proto_RbLeft"] = 3, t); o.ptm = (uV.create = function r(t)
+    }, cV); o.KIm = (r = {}, (e = Object.create(r))[r[0] = "Proto_RbForward"] = 0, e[r[1] = "Proto_RbBackward"] = 1, e[r[2] = "Proto_RbRight"] = 2, e[r[3] = "Proto_RbLeft"] = 3, e); o.ptm = (uV.create = function r(t)
     {
         return new uV(t)
     }; uV.encode = function r(t, e)
@@ -123781,8 +123781,8 @@ $root.Aki = function ()
         return n
     }, lV); o.WIm = (Object.defineProperty(bV.prototype, "BWn",
     {
-        get: $util.oneOfGetter(r = ["XDs"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["XDs"]),
+        set: $util.oneOfSetter(t)
     }); bV.create = function r(t)
     {
         return new bV(t)
@@ -124699,7 +124699,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, XV); o.efv = (e = {}, (t = Object.create(e))[e[0] = "Proto_DarkTideItemWeapon"] = 0, t[e[1] = "Proto_DarkTideItemPhantom"] = 1, t[e[2] = "Proto_DarkTideItemItem"] = 2, t); o.Ngv = (YV.create = function r(t)
+    }, XV); o.efv = (r = {}, (e = Object.create(r))[r[0] = "Proto_DarkTideItemWeapon"] = 0, e[r[1] = "Proto_DarkTideItemPhantom"] = 1, e[r[2] = "Proto_DarkTideItemItem"] = 2, e); o.Ngv = (YV.create = function r(t)
     {
         return new YV(t)
     }; YV.encode = function r(t, e)
@@ -124824,8 +124824,8 @@ $root.Aki = function ()
         return n
     }, eK); o.tfv = (Object.defineProperty(oK.prototype, "ifv",
     {
-        get: $util.oneOfGetter(r = ["zgv", "mOs"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["zgv", "mOs"]),
+        set: $util.oneOfSetter(t)
     }); oK.create = function r(t)
     {
         return new oK(t)
@@ -124856,8 +124856,8 @@ $root.Aki = function ()
         return n
     }, oK); o.ayv = (Object.defineProperty(nK.prototype, "uyv",
     {
-        get: $util.oneOfGetter(e = ["zgv", "mOs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["zgv", "mOs"]),
+        set: $util.oneOfSetter(r)
     }); nK.create = function r(t)
     {
         return new nK(t)
@@ -125215,7 +125215,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.xPv = $root.Aki.Protocol.BPv.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, wK); o.Yxv = (t = {}, (r = Object.create(t))[t[0] = "Proto_DarkTideMapMarkTypePlayer"] = 0, r[t[1] = "Proto_DarkTideMapMarkTypeConfig"] = 1, r); o.zxv = (e = {}, (t = Object.create(e))[e[0] = "Proto_DarkTideMapMarkAdd"] = 0, t[e[1] = "Proto_DarkTideMapMarkUpdate"] = 1, t[e[2] = "Proto_DarkTideMapMarkRemove"] = 2, t); o.Jxv = (r = {}, (e = Object.create(r))[r[0] = "Proto_DarkTideMapMarkNormal"] = 0, e[r[1] = "Proto_DarkTideMapMarkComplete"] = 1, e); o.Zxv = (RK.create = function r(t)
+    }, wK); o.Yxv = (e = {}, (t = Object.create(e))[e[0] = "Proto_DarkTideMapMarkTypePlayer"] = 0, t[e[1] = "Proto_DarkTideMapMarkTypeConfig"] = 1, t); o.zxv = (r = {}, (e = Object.create(r))[r[0] = "Proto_DarkTideMapMarkAdd"] = 0, e[r[1] = "Proto_DarkTideMapMarkUpdate"] = 1, e[r[2] = "Proto_DarkTideMapMarkRemove"] = 2, e); o.Jxv = (t = {}, (r = Object.create(t))[t[0] = "Proto_DarkTideMapMarkNormal"] = 0, r[t[1] = "Proto_DarkTideMapMarkComplete"] = 1, r); o.Zxv = (RK.create = function r(t)
     {
         return new RK(t)
     }; RK.encode = function r(t, e)
@@ -126201,7 +126201,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, iq); o.Srm = (t = {}, (r = Object.create(t))[t[0] = "Proto_Home"] = 0, r); o.Hom = (aq.create = function r(t)
+    }, iq); o.Srm = (e = {}, (t = Object.create(e))[e[0] = "Proto_Home"] = 0, t); o.Hom = (aq.create = function r(t)
     {
         return new aq(t)
     }; aq.encode = function r(t, e)
@@ -126965,7 +126965,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Iq); o.FaS = (e = {}, (t = Object.create(e))[e[0] = "Proto_SelfPortraitEnter"] = 0, t[e[1] = "Proto_SelfPortraitExit"] = 1, t); o.GaS = (Fq.create = function r(t)
+    }, Iq); o.FaS = (r = {}, (e = Object.create(r))[r[0] = "Proto_SelfPortraitEnter"] = 0, e[r[1] = "Proto_SelfPortraitExit"] = 1, e); o.GaS = (Fq.create = function r(t)
     {
         return new Fq(t)
     }; Fq.encode = function r(t, e)
@@ -127518,7 +127518,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, eQ); o.p8n = (r = {}, (e = Object.create(r))[r[0] = "DIs"] = 0, e[r[1] = "Proto_Emoji"] = 1, e), o.$zn = (oQ.create = function r(t)
+    }, eQ); o.p8n = (t = {}, (r = Object.create(t))[t[0] = "DIs"] = 0, r[t[1] = "Proto_Emoji"] = 1, r), o.$zn = (oQ.create = function r(t)
     {
         return new oQ(t)
     }; oQ.encode = function r(t, e)
@@ -127841,7 +127841,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, dQ); o.xFs = (t = {}, (r = Object.create(t))[t[0] = "Proto_CloseChat"] = 0, r[t[1] = "Proto_OpenChat"] = 1, r[t[2] = "Proto_ReadMsg"] = 2, r); o.Zzn = (lQ.create = function r(t)
+    }, dQ); o.xFs = (e = {}, (t = Object.create(e))[e[0] = "Proto_CloseChat"] = 0, t[e[1] = "Proto_OpenChat"] = 1, t[e[2] = "Proto_ReadMsg"] = 2, t); o.Zzn = (lQ.create = function r(t)
     {
         return new lQ(t)
     }; lQ.encode = function r(t, e)
@@ -127933,7 +127933,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, RQ); o.bFs = (e = {}, (t = Object.create(e))[e[0] = "Proto_Default"] = 0, t[e[1] = "Proto_Private"] = 1, t[e[2] = "Proto_Team"] = 2, t); o.BFs = (r = {}, (e = Object.create(r))[r[0] = "Proto_WorldTeam"] = 0, e[r[1] = "Proto_MatchTeam"] = 1, e); o.iZn = (kQ.create = function r(t)
+    }, RQ); o.bFs = (r = {}, (e = Object.create(r))[r[0] = "Proto_Default"] = 0, e[r[1] = "Proto_Private"] = 1, e[r[2] = "Proto_Team"] = 2, e); o.BFs = (t = {}, (r = Object.create(t))[t[0] = "Proto_WorldTeam"] = 0, r[t[1] = "Proto_MatchTeam"] = 1, r); o.iZn = (kQ.create = function r(t)
     {
         return new kQ(t)
     }; kQ.encode = function r(t, e)
@@ -128029,7 +128029,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, _Q); o.GFs = (t = {}, (r = Object.create(t))[t[0] = "Proto_None"] = 0, r[t[1] = "Proto_EnterTeam"] = 1, r[t[2] = "Proto_ExitTeam"] = 2, r[t[3] = "Proto_ClearMessages"] = 3, r); o.qFs = (OQ.create = function r(t)
+    }, _Q); o.GFs = (e = {}, (t = Object.create(e))[e[0] = "Proto_None"] = 0, t[e[1] = "Proto_EnterTeam"] = 1, t[e[2] = "Proto_ExitTeam"] = 2, t[e[3] = "Proto_ClearMessages"] = 3, t); o.qFs = (OQ.create = function r(t)
     {
         return new OQ(t)
     }; OQ.encode = function r(t, e)
@@ -128118,7 +128118,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, jQ); o.Xca = (e = {}, (t = Object.create(e))[e[0] = "Proto_TaskReward"] = 0, t[e[2] = "Proto_SignReward"] = 2, t[e[3] = "Proto_ScoreReward"] = 3, t); o.Fca = (WQ.create = function r(t)
+    }, jQ); o.Xca = (r = {}, (e = Object.create(r))[r[0] = "Proto_TaskReward"] = 0, e[r[2] = "Proto_SignReward"] = 2, e[r[3] = "Proto_ScoreReward"] = 3, e); o.Fca = (WQ.create = function r(t)
     {
         return new WQ(t)
     }; WQ.encode = function r(t, e)
@@ -128170,10 +128170,10 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, gQ); o.CombatMessage = ((r = {}).OFs = (Object.defineProperty(EQ.prototype, "kFs",
+    }, gQ); o.CombatMessage = ((t = {}).OFs = (Object.defineProperty(EQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["G4n", "O4n", "N4n", "ee_", "te_", "ie_", "re_", "oe_", "ne_", "se_", "ae_", "he_", "le_", "_e_", "ce_", "ue_", "de_", "me_", "Ce_", "ge_", "pe_", "fe_", "ve_", "ye_", "Se_", "Me_", "Ee_", "Ie_", "Te_", "be_", "Le_", "Ae_", "xe_", "Re_", "Pe_", "we_", "Ue_", "De_", "Be_", "qe_", "ke_", "Oe_", "Ge_", "Fe_", "Ne_", "Ve_", "je_", "He_", "We_", "Qe_", "Ke_", "$e_", "Xe_", "Su_", "Opc", "kn1", "GG1", "k3u", "Rpd", "Vzd", "Ddm", "Hag", "Pxg", "kqC", "aap", "Xvp", "Ai0", "Jiv", "Qcv"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["G4n", "O4n", "N4n", "ee_", "te_", "ie_", "re_", "oe_", "ne_", "se_", "ae_", "he_", "le_", "_e_", "ce_", "ue_", "de_", "me_", "Ce_", "ge_", "pe_", "fe_", "ve_", "ye_", "Se_", "Me_", "Ee_", "Ie_", "Te_", "be_", "Le_", "Ae_", "xe_", "Re_", "Pe_", "we_", "Ue_", "De_", "Be_", "qe_", "ke_", "Oe_", "Ge_", "Fe_", "Ne_", "Ve_", "je_", "He_", "We_", "Qe_", "Ke_", "$e_", "Xe_", "Su_", "Opc", "kn1", "GG1", "k3u", "Rpd", "Vzd", "Ddm", "Hag", "Pxg", "kqC", "aap", "Xvp", "Ai0", "Jiv", "Qcv"]),
+        set: $util.oneOfSetter(r)
     }); EQ.create = function r(t)
     {
         return new EQ(t)
@@ -128403,10 +128403,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, EQ); r.KLs = (Object.defineProperty(CQ.prototype, "kFs",
+    }, EQ); t.KLs = (Object.defineProperty(CQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["MFn", "SFn", "EFn", "yFn", "IFn", "TFn", "LFn", "DFn", "AFn", "UFn", "RFn", "xFn", "PFn", "EJs", "BFn", "wFn", "bFn", "qFn", "GFn", "OFn", "NFn", "kFn", "FFn", "VFn", "HFn", "jFn", "WFn", "KFn", "QFn", "XFn", "$Fn", "YFn", "JFn", "zFn", "ZFn", "e3n", "t3n", "i3n", "r3n", "o3n", "n3n", "s3n", "a3n", "h3n", "l3n", "d3n", "C3n", "p3n", "v3n", "M3n", "E3n", "y3n", "I3n", "T3n", "L3n", "Xsh", "Wul", "Jpl", "Zpl", "yvl", "W7l", "qus", "Bn1", "ev1", "B9d", "Adm", "rpm", "x9f", "wxg", "BqC", "YXC", "rvv", "aky", "hky", "qiS", "oMl"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["MFn", "SFn", "EFn", "yFn", "IFn", "TFn", "LFn", "DFn", "AFn", "UFn", "RFn", "xFn", "PFn", "EJs", "BFn", "wFn", "bFn", "qFn", "GFn", "OFn", "NFn", "kFn", "FFn", "VFn", "HFn", "jFn", "WFn", "KFn", "QFn", "XFn", "$Fn", "YFn", "JFn", "zFn", "ZFn", "e3n", "t3n", "i3n", "r3n", "o3n", "n3n", "s3n", "a3n", "h3n", "l3n", "d3n", "C3n", "p3n", "v3n", "M3n", "E3n", "y3n", "I3n", "T3n", "L3n", "Xsh", "Wul", "Jpl", "Zpl", "yvl", "W7l", "qus", "Bn1", "ev1", "B9d", "Adm", "rpm", "x9f", "wxg", "BqC", "YXC", "rvv", "aky", "hky", "qiS", "oMl"]),
+        set: $util.oneOfSetter(r)
     }); CQ.create = function r(t)
     {
         return new CQ(t)
@@ -128657,7 +128657,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, CQ); r.oMl = (mQ.create = function r(t)
+    }, CQ); t.oMl = (mQ.create = function r(t)
     {
         return new mQ(t)
     }; mQ.encode = function r(t, e)
@@ -128672,10 +128672,10 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, mQ); r.NFs = (Object.defineProperty(NQ.prototype, "kFs",
+    }, mQ); t.NFs = (Object.defineProperty(NQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["$Ls", "HLs", "hVn", "jLs", "WLs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["$Ls", "HLs", "hVn", "jLs", "WLs"]),
+        set: $util.oneOfSetter(r)
     }); NQ.create = function r(t)
     {
         return new NQ(t)
@@ -128710,10 +128710,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, NQ); r.FFs = (Object.defineProperty(pQ.prototype, "kFs",
+    }, NQ); t.FFs = (Object.defineProperty(pQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["D3n", "A3n", "U3n", "R3n", "x3n", "P3n", "B3n", "w3n", "b3n", "q3n", "G3n", "O3n", "yJs", "N3n", "k3n", "F3n", "V3n", "H3n", "j3n", "W3n", "K3n", "Q3n", "X3n", "$3n", "Y3n", "J3n", "z3n", "Z3n", "e4n", "t4n", "i4n", "r4n", "o4n", "n4n", "s4n", "a4n", "h4n", "l4n", "_4n", "u4n", "c4n", "m4n", "d4n", "C4n", "g4n", "f4n", "p4n", "y4n", "I4n", "T4n", "L4n", "D4n", "A4n", "U4n", "R4n", "x4n", "P4n", "B4n", "qis", "G5a", "T7a", "efl", "tfl", "Trs", "$wC", "IW0", "w4n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["D3n", "A3n", "U3n", "R3n", "x3n", "P3n", "B3n", "w3n", "b3n", "q3n", "G3n", "O3n", "yJs", "N3n", "k3n", "F3n", "V3n", "H3n", "j3n", "W3n", "K3n", "Q3n", "X3n", "$3n", "Y3n", "J3n", "z3n", "Z3n", "e4n", "t4n", "i4n", "r4n", "o4n", "n4n", "s4n", "a4n", "h4n", "l4n", "_4n", "u4n", "c4n", "m4n", "d4n", "C4n", "g4n", "f4n", "p4n", "y4n", "I4n", "T4n", "L4n", "D4n", "A4n", "U4n", "R4n", "x4n", "P4n", "B4n", "qis", "G5a", "T7a", "efl", "tfl", "Trs", "$wC", "IW0", "w4n"]),
+        set: $util.oneOfSetter(r)
     }); pQ.create = function r(t)
     {
         return new pQ(t)
@@ -128940,10 +128940,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, pQ); r.QLs = (Object.defineProperty(yQ.prototype, "kFs",
+    }, pQ); t.QLs = (Object.defineProperty(yQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["sis", "ais", "lis", "lzn", "_zn", "ris", "ois", "zts", "Zts", "eis", "$hs", "Sms", "IJs", "Tis", "Ris", "mes", "Ces", "ycs", "Ecs", "his", "Wds", "uzn", "czn", "dzn", "mzn", "QXn", "Ais", "Dis", "ves", "$es", "XXn", "YXn", "JXn", "Pis", "nis", "jes", "zZn", "ZZn", "ees", "fzn", "Bis", "iis", "cis", "dis", "_is", "tis", "mis", "Lis", "Ezn", "r1s", "OCs", "Kds", "Qds", "uis", "kCs", "Xfs", "Yfs", "Jfs", "Gis", "vf_", "yf_", "Tg_", "Ag_", "Lrs", "WwC", "TW0", "zI_"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["sis", "ais", "lis", "lzn", "_zn", "ris", "ois", "zts", "Zts", "eis", "$hs", "Sms", "IJs", "Tis", "Ris", "mes", "Ces", "ycs", "Ecs", "his", "Wds", "uzn", "czn", "dzn", "mzn", "QXn", "Ais", "Dis", "ves", "$es", "XXn", "YXn", "JXn", "Pis", "nis", "jes", "zZn", "ZZn", "ees", "fzn", "Bis", "iis", "cis", "dis", "_is", "tis", "mis", "Lis", "Ezn", "r1s", "OCs", "Kds", "Qds", "uis", "kCs", "Xfs", "Yfs", "Jfs", "Gis", "vf_", "yf_", "Tg_", "Ag_", "Lrs", "WwC", "TW0", "zI_"]),
+        set: $util.oneOfSetter(r)
     }); yQ.create = function r(t)
     {
         return new yQ(t)
@@ -129170,7 +129170,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, yQ); r.zI_ = (SQ.create = function r(t)
+    }, yQ); t.zI_ = (SQ.create = function r(t)
     {
         return new SQ(t)
     }; SQ.encode = function r(t, e)
@@ -129185,10 +129185,10 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, SQ); r.VFs = (Object.defineProperty(TQ.prototype, "kFs",
+    }, SQ); t.VFs = (Object.defineProperty(TQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["Q8n", "x5n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Q8n", "x5n"]),
+        set: $util.oneOfSetter(r)
     }); TQ.create = function r(t)
     {
         return new TQ(t)
@@ -129214,10 +129214,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, TQ), r.$Fs = (Object.defineProperty(IQ.prototype, "kFs",
+    }, TQ), t.$Fs = (Object.defineProperty(IQ.prototype, "kFs",
     {
-        get: $util.oneOfGetter(e = ["KLs", "QLs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["KLs", "QLs"]),
+        set: $util.oneOfSetter(r)
     }); IQ.create = function r(t)
     {
         return new IQ(t)
@@ -129243,7 +129243,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, IQ); r.sZn = (FQ.create = function r(t)
+    }, IQ); t.sZn = (FQ.create = function r(t)
     {
         return new FQ(t)
     }; FQ.encode = function r(t, e)
@@ -129271,7 +129271,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, FQ); r.aZn = (AQ.create = function r(t)
+    }, FQ); t.aZn = (AQ.create = function r(t)
     {
         return new AQ(t)
     }; AQ.encode = function r(t, e)
@@ -129296,7 +129296,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, AQ); r.hZn = (BQ.create = function r(t)
+    }, AQ); t.hZn = (BQ.create = function r(t)
     {
         return new BQ(t)
     }; BQ.encode = function r(t, e)
@@ -129314,7 +129314,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? (n.R5n && n.R5n.length || (n.R5n = []), n.R5n.push($root.Aki.Protocol.CombatMessage.$Fs.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, BQ); r.w4n = (DQ.create = function r(t)
+    }, BQ); t.w4n = (DQ.create = function r(t)
     {
         return new DQ(t)
     }; DQ.encode = function r(t, e)
@@ -129329,7 +129329,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, DQ); r.lZn = (MQ.create = function r(t)
+    }, DQ); t.lZn = (MQ.create = function r(t)
     {
         return new MQ(t)
     }; MQ.encode = function r(t, e)
@@ -129344,7 +129344,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, MQ); r.Vfs = (LQ.create = function r(t)
+    }, MQ); t.Vfs = (LQ.create = function r(t)
     {
         return new LQ(t)
     }; LQ.encode = function r(t, e)
@@ -129359,7 +129359,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.s5n = t.string() : t.skipType(7 & i)
         }
         return n
-    }, LQ), r.$fs = (xQ.create = function r(t)
+    }, LQ), t.$fs = (xQ.create = function r(t)
     {
         return new xQ(t)
     }; xQ.encode = function r(t, e)
@@ -129374,7 +129374,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.YLs = t.bytes() : t.skipType(7 & i)
         }
         return n
-    }, xQ); r.Hfs = (GQ.create = function r(t)
+    }, xQ); t.Hfs = (GQ.create = function r(t)
     {
         return new GQ(t)
     }; GQ.encode = function r(t, e)
@@ -129389,7 +129389,7 @@ $root.Aki = function ()
             i >>> 3 == 6 ? n.Ujn = t.bytes() : t.skipType(7 & i)
         }
         return n
-    }, GQ); r.jfs = (HQ.create = function r(t)
+    }, GQ); t.jfs = (HQ.create = function r(t)
     {
         return new HQ(t)
     }; HQ.encode = function r(t, e)
@@ -129404,7 +129404,7 @@ $root.Aki = function ()
             i >>> 3 == 6 ? n.JLs = t.string() : t.skipType(7 & i)
         }
         return n
-    }, HQ), r); o.fms = (UQ.create = function r(t)
+    }, HQ), t); o.fms = (UQ.create = function r(t)
     {
         return new UQ(t)
     }; UQ.encode = function r(t, e)
@@ -130363,7 +130363,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, kJ); o.Z7s = (t = {}, (e = Object.create(t))[t[0] = "Proto_GroupNone"] = 0, e[t[1] = "Proto_Battle"] = 1, e[t[2] = "hxs"] = 2, e[t[3] = "Proto_Plot"] = 3, e[t[4] = "Proto_Moto"] = 4, e[t[5] = "Proto_PianoPlaying"] = 5, e[t[6] = "Proto_SelfPortrait"] = 6, e[t[7] = "Proto_RoleGroupMax"] = 7, e); o.PWg = (PJ.create = function r(t)
+    }, kJ); o.Z7s = (e = {}, (r = Object.create(e))[e[0] = "Proto_GroupNone"] = 0, r[e[1] = "Proto_Battle"] = 1, r[e[2] = "hxs"] = 2, r[e[3] = "Proto_Plot"] = 3, r[e[4] = "Proto_Moto"] = 4, r[e[5] = "Proto_PianoPlaying"] = 5, r[e[6] = "Proto_SelfPortrait"] = 6, r[e[7] = "Proto_RoleGroupMax"] = 7, r); o.PWg = (PJ.create = function r(t)
     {
         return new PJ(t)
     }; PJ.encode = function r(t, e)
@@ -130762,7 +130762,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, pJ); o.e4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Single"] = 0, t[r[1] = "Proto_Multi"] = 1, t); o.jus = (yJ.create = function r(t)
+    }, pJ); o.e4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Single"] = 0, e[t[1] = "Proto_Multi"] = 1, e); o.jus = (yJ.create = function r(t)
     {
         return new yJ(t)
     }; yJ.encode = function r(t, e)
@@ -130973,7 +130973,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.jRs = $root.Aki.Protocol.WFs.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, xJ); o.i4s = (e = {}, (r = Object.create(e))[e[0] = "Proto_NoneInstance"] = 0, r[e[1] = "Proto_BigWorldInstance"] = 1, r[e[2] = "Proto_NormalInstance"] = 2, r[e[3] = "Proto_MirrorInstance"] = 3, r[e[4] = "Proto_TowerChallengeInstance"] = 4, r[e[5] = "Proto_CycleTowerChallenge"] = 5, r[e[6] = "Proto_QuestRecall"] = 6, r); o.Lbs = (t = {}, (e = Object.create(t))[t[0] = "Proto_Initiative"] = 0, e[t[1] = "Proto_BeKick"] = 1, e[t[2] = "Proto_Dissolve"] = 2, e); o.Xus = (GJ.create = function r(t)
+    }, xJ); o.i4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_NoneInstance"] = 0, t[r[1] = "Proto_BigWorldInstance"] = 1, t[r[2] = "Proto_NormalInstance"] = 2, t[r[3] = "Proto_MirrorInstance"] = 3, t[r[4] = "Proto_TowerChallengeInstance"] = 4, t[r[5] = "Proto_CycleTowerChallenge"] = 5, t[r[6] = "Proto_QuestRecall"] = 6, t); o.Lbs = (e = {}, (r = Object.create(e))[e[0] = "Proto_Initiative"] = 0, r[e[1] = "Proto_BeKick"] = 1, r[e[2] = "Proto_Dissolve"] = 2, r); o.Xus = (GJ.create = function r(t)
     {
         return new GJ(t)
     }; GJ.encode = function r(t, e)
@@ -133391,7 +133391,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, _Y); o.C4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_TimeFlowAuto"] = 0, t[r[1] = "Proto_LevelPlayAuto"] = 1, t[r[2] = "Proto_PlayerOperate"] = 2, t); o.Qcs = (OY.create = function r(t)
+    }, _Y); o.C4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_TimeFlowAuto"] = 0, e[t[1] = "Proto_LevelPlayAuto"] = 1, e[t[2] = "Proto_PlayerOperate"] = 2, e); o.Qcs = (OY.create = function r(t)
     {
         return new OY(t)
     }; OY.encode = function r(t, e)
@@ -134314,7 +134314,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, iz); o.Zw_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_EControlStateLetGo"] = 0, r[e[1] = "Proto_EControlStateFreeThrowing"] = 1, r[e[2] = "Proto_EControlStateLockBaseThrowing"] = 2, r[e[3] = "Proto_EControlStateLockEntityThrowing"] = 3, r); o.Uds = (az.create = function r(t)
+    }, iz); o.Zw_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_EControlStateLetGo"] = 0, t[r[1] = "Proto_EControlStateFreeThrowing"] = 1, t[r[2] = "Proto_EControlStateLockBaseThrowing"] = 2, t[r[3] = "Proto_EControlStateLockEntityThrowing"] = 3, t); o.Uds = (az.create = function r(t)
     {
         return new az(t)
     }; az.encode = function r(t, e)
@@ -134431,7 +134431,7 @@ $root.Aki = function ()
             i >>> 3 == 9 ? n.F4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, sz); o.ODs = (t = {}, (e = Object.create(t))[t[0] = "Proto_InActive"] = 0, e[t[1] = "Proto_Active"] = 1, e); o.Bds = ($z.create = function r(t)
+    }, sz); o.ODs = (e = {}, (r = Object.create(e))[e[0] = "Proto_InActive"] = 0, r[e[1] = "Proto_Active"] = 1, r); o.Bds = ($z.create = function r(t)
     {
         return new $z(t)
     }, $z.encode = function r(t, e)
@@ -134496,7 +134496,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, hz); o.liv = (r = {}, (t = Object.create(r))[r[0] = "Proto_ClientDefault"] = 0, t[r[1] = "Proto_ClientSkill"] = 1, t); o.Ods = (dz.create = function r(t)
+    }, hz); o.liv = (t = {}, (e = Object.create(t))[t[0] = "Proto_ClientDefault"] = 0, e[t[1] = "Proto_ClientSkill"] = 1, e); o.Ods = (dz.create = function r(t)
     {
         return new dz(t)
     }; dz.encode = function r(t, e)
@@ -134846,8 +134846,8 @@ $root.Aki = function ()
         return e
     }, Sz); o.Ne_ = (Object.defineProperty(Tz.prototype, "odu",
     {
-        get: $util.oneOfGetter(e = ["rdu"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["rdu"]),
+        set: $util.oneOfSetter(r)
     }); Tz.create = function r(t)
     {
         return new Tz(t)
@@ -136018,7 +136018,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, SZ); o.Zlh = (r = {}, (t = Object.create(r))[r[0] = "Proto_Midway"] = 0, t[r[1] = "Proto_Endpoint"] = 1, t); o.BC_ = (TZ.create = function r(t)
+    }, SZ); o.Zlh = (t = {}, (e = Object.create(t))[t[0] = "Proto_Midway"] = 0, e[t[1] = "Proto_Endpoint"] = 1, e); o.BC_ = (TZ.create = function r(t)
     {
         return new TZ(t)
     }; TZ.encode = function r(t, e)
@@ -136033,7 +136033,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, TZ); o.tR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_ItemRelateFoundationReason_Normal"] = 0, r[e[1] = "Proto_ItemRelateFoundationReason_Init"] = 1, r); o.NC_ = (IZ.create = function r(t)
+    }, TZ); o.tR_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_ItemRelateFoundationReason_Normal"] = 0, t[r[1] = "Proto_ItemRelateFoundationReason_Init"] = 1, t); o.NC_ = (IZ.create = function r(t)
     {
         return new IZ(t)
     }; IZ.encode = function r(t, e)
@@ -136412,7 +136412,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, QZ); o.cjg = (t = {}, (e = Object.create(t))[t[0] = "Proto_BehaviorTreeNode"] = 0, e[t[1] = "Proto_ClientAuto"] = 1, e); o._jg = (JZ.create = function r(t)
+    }, QZ); o.cjg = (e = {}, (r = Object.create(e))[e[0] = "Proto_BehaviorTreeNode"] = 0, r[e[1] = "Proto_ClientAuto"] = 1, r); o._jg = (JZ.create = function r(t)
     {
         return new JZ(t)
     }; JZ.encode = function r(t, e)
@@ -136489,7 +136489,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, YZ); o.S4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Enter"] = 0, t[r[1] = "Proto_Exit"] = 1, t[r[3] = "Proto_BindStart"] = 3, t[r[4] = "Proto_BindEnd"] = 4, t[r[5] = "vlu"] = 5, t); o.E4s = (e = {}, (r = Object.create(e))[e[0] = "Proto_NormalSource"] = 0, r[e[1] = "Proto_ReboundSource"] = 1, r[e[2] = "Proto_CollisionSpawnSource"] = 2, r); o.iR_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_LinkExitNormal"] = 0, e[t[1] = "Proto_LinkExitTimeout"] = 1, e); o.qn1 = (r = {}, (t = Object.create(r))[r[0] = "Proto_NewLinkStageNone"] = 0, t[r[1] = "Proto_NewLinkStageLock"] = 1, t[r[2] = "Proto_Accumulate"] = 2, t[r[3] = "CTs"] = 3, t[r[4] = "Proto_Burst"] = 4, t), o.$Ls = (zZ.create = function r(t)
+    }, YZ); o.S4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Enter"] = 0, e[t[1] = "Proto_Exit"] = 1, e[t[3] = "Proto_BindStart"] = 3, e[t[4] = "Proto_BindEnd"] = 4, e[t[5] = "vlu"] = 5, e); o.E4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_NormalSource"] = 0, t[r[1] = "Proto_ReboundSource"] = 1, t[r[2] = "Proto_CollisionSpawnSource"] = 2, t); o.iR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_LinkExitNormal"] = 0, r[e[1] = "Proto_LinkExitTimeout"] = 1, r); o.qn1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_NewLinkStageNone"] = 0, e[t[1] = "Proto_NewLinkStageLock"] = 1, e[t[2] = "Proto_Accumulate"] = 2, e[t[3] = "CTs"] = 3, e[t[4] = "Proto_Burst"] = 4, e), o.$Ls = (zZ.create = function r(t)
     {
         return new zZ(t)
     }; zZ.encode = function r(t, e)
@@ -136940,7 +136940,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $rr); o.rR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_EEndSkillReason_Default"] = 0, r[e[1] = "Proto_EEndSkillReason_BeginOtherSkill"] = 1, r[e[2] = "Proto_EEndSkillReason_BeHit"] = 2, r[e[3] = "Proto_EEndSkillReason_BeCounter"] = 3, r); o.WSl = (vrr.create = function r(t)
+    }, $rr); o.rR_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_EEndSkillReason_Default"] = 0, t[r[1] = "Proto_EEndSkillReason_BeginOtherSkill"] = 1, t[r[2] = "Proto_EEndSkillReason_BeHit"] = 2, t[r[3] = "Proto_EEndSkillReason_BeCounter"] = 3, t); o.WSl = (vrr.create = function r(t)
     {
         return new vrr(t)
     }; vrr.encode = function r(t, e)
@@ -137478,8 +137478,8 @@ $root.Aki = function ()
         return n
     }, Frr); o.D3n = (Object.defineProperty(Arr.prototype, "R4s",
     {
-        get: $util.oneOfGetter(t = ["Sjn"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Sjn"]),
+        set: $util.oneOfSetter(e)
     }); Arr.create = function r(t)
     {
         return new Arr(t)
@@ -137546,8 +137546,8 @@ $root.Aki = function ()
         return n
     }, Arr); o.ee_ = (Object.defineProperty(Brr.prototype, "R4s",
     {
-        get: $util.oneOfGetter(e = ["Sjn"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Sjn"]),
+        set: $util.oneOfSetter(r)
     }); Brr.create = function r(t)
     {
         return new Brr(t)
@@ -137629,12 +137629,12 @@ $root.Aki = function ()
         return n
     }, Drr); o.MFn = (Object.defineProperty(y.prototype, "R4s",
     {
-        get: $util.oneOfGetter(r = ["Sjn"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["Sjn"]),
+        set: $util.oneOfSetter(t)
     }), Object.defineProperty(y.prototype, "D4s",
     {
-        get: $util.oneOfGetter(r = ["rAs"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["rAs"]),
+        set: $util.oneOfSetter(t)
     }); y.create = function r(t)
     {
         return new y(t)
@@ -137889,22 +137889,22 @@ $root.Aki = function ()
             i >>> 3 == 6 ? n.Ajn = $root.Aki.Protocol.Ajn.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, qrr); o.XAs = (t = {}, (e = Object.create(t))[t[0] = "Proto_FromBullet"] = 0, e[t[1] = "Proto_FromEffect"] = 1, e); o.Njn = (Object.defineProperty(S.prototype, "A4s",
+    }, qrr); o.XAs = (e = {}, (r = Object.create(e))[e[0] = "Proto_FromBullet"] = 0, r[e[1] = "Proto_FromEffect"] = 1, r); o.Njn = (Object.defineProperty(S.prototype, "A4s",
     {
-        get: $util.oneOfGetter(r = ["Vjn"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["Vjn"]),
+        set: $util.oneOfSetter(t)
     }), Object.defineProperty(S.prototype, "P4s",
     {
-        get: $util.oneOfGetter(r = ["Mjn"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["Mjn"]),
+        set: $util.oneOfSetter(t)
     }), Object.defineProperty(S.prototype, "U4s",
     {
-        get: $util.oneOfGetter(r = ["r5n"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["r5n"]),
+        set: $util.oneOfSetter(t)
     }), Object.defineProperty(S.prototype, "vtc",
     {
-        get: $util.oneOfGetter(r = ["ptc"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["ptc"]),
+        set: $util.oneOfSetter(t)
     }); S.create = function r(t)
     {
         return new S(t)
@@ -138500,7 +138500,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, dtr); o.w4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_AllKill"] = 0, e[t[1] = "qz0"] = 1, e[t[2] = "Proto_Run"] = 2, e[t[3] = "mEs"] = 3, e); o.x4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_MonsterResultDeath"] = 0, t[r[1] = "Proto_MonsterResultRun"] = 1, t); o.Cis = (ltr.create = function r(t)
+    }, dtr); o.w4s = (e = {}, (r = Object.create(e))[e[0] = "Proto_AllKill"] = 0, r[e[1] = "qz0"] = 1, r[e[2] = "Proto_Run"] = 2, r[e[3] = "mEs"] = 3, r); o.x4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_MonsterResultDeath"] = 0, e[t[1] = "Proto_MonsterResultRun"] = 1, e); o.Cis = (ltr.create = function r(t)
     {
         return new ltr(t)
     }; ltr.encode = function r(t, e)
@@ -138660,7 +138660,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ktr); o.B4s = (e = {}, (r = Object.create(e))[e[0] = "nAs"] = 0, r[e[1] = "Proto_GameplayEffect"] = 1, r[e[2] = "PAs"] = 2, r); o.pis = (Ptr.create = function r(t)
+    }, ktr); o.B4s = (r = {}, (t = Object.create(r))[r[0] = "nAs"] = 0, t[r[1] = "Proto_GameplayEffect"] = 1, t[r[2] = "PAs"] = 2, t); o.pis = (Ptr.create = function r(t)
     {
         return new Ptr(t)
     }; Ptr.encode = function r(t, e)
@@ -139616,7 +139616,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ner); o.G4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_EDamageImmune_Default"] = 0, e[t[1] = "Proto_EDamageImmune_Invincible"] = 1, e[t[2] = "Proto_EDamageImmune_BuffEffectElement"] = 2, e[t[3] = "Proto_EDamageImmune_BulletCurNoCtrl"] = 3, e[t[4] = "Proto_EDamageImmune_VehiclePassenger"] = 4, e[t[5] = "Proto_EDamageImmune_FishBoat"] = 5, e[t[6] = "Proto_EDamageImmune_Revive"] = 6, e); o.GAs = (ier.create = function r(t)
+    }, ner); o.G4s = (e = {}, (r = Object.create(e))[e[0] = "Proto_EDamageImmune_Default"] = 0, r[e[1] = "Proto_EDamageImmune_Invincible"] = 1, r[e[2] = "Proto_EDamageImmune_BuffEffectElement"] = 2, r[e[3] = "Proto_EDamageImmune_BulletCurNoCtrl"] = 3, r[e[4] = "Proto_EDamageImmune_VehiclePassenger"] = 4, r[e[5] = "Proto_EDamageImmune_FishBoat"] = 5, r[e[6] = "Proto_EDamageImmune_Revive"] = 6, r); o.GAs = (ier.create = function r(t)
     {
         return new ier(t)
     }; ier.encode = function r(t, e)
@@ -139699,7 +139699,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, cer); o.O4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_EShieldUpdateTypeAdd"] = 0, t[r[1] = "Proto_EShieldUpdateTypeDel"] = 1, t[r[2] = "Proto_EShieldUpdateTypeModify"] = 2, t); o.k4s = (uer.create = function r(t)
+    }, cer); o.O4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_EShieldUpdateTypeAdd"] = 0, e[t[1] = "Proto_EShieldUpdateTypeDel"] = 1, e[t[2] = "Proto_EShieldUpdateTypeModify"] = 2, e); o.k4s = (uer.create = function r(t)
     {
         return new uer(t)
     }; uer.encode = function r(t, e)
@@ -140692,7 +140692,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, zer); o.Debug = ((e = {}).F4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_ECheatInputDefault"] = 0, t[r[1] = "Proto_ECheatInputDel"] = 1, t[r[2] = "Proto_ECheatInputEnd"] = 2, t); e.BZn = (Zer.create = function r(t)
+    }, zer); o.Debug = ((r = {}).F4s = (t = {}, (e = Object.create(t))[t[0] = "Proto_ECheatInputDefault"] = 0, e[t[1] = "Proto_ECheatInputDel"] = 1, e[t[2] = "Proto_ECheatInputEnd"] = 2, e); r.BZn = (Zer.create = function r(t)
     {
         return new Zer(t)
     }; Zer.encode = function r(t, e)
@@ -140729,7 +140729,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Zer); e.qZn = (ror.create = function r(t)
+    }, Zer); r.qZn = (ror.create = function r(t)
     {
         return new ror(t)
     }; ror.encode = function r(t, e)
@@ -140744,7 +140744,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, ror); e.V4s = (tor.create = function r(t)
+    }, ror); r.V4s = (tor.create = function r(t)
     {
         return new tor(t)
     }; tor.encode = function r(t, e)
@@ -140790,7 +140790,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, tor); e.QKd = (eor.create = function r(t)
+    }, tor); r.QKd = (eor.create = function r(t)
     {
         return new eor(t)
     }; eor.encode = function r(t, e)
@@ -140863,7 +140863,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, eor); e.s3n = (oor.create = function r(t)
+    }, eor); r.s3n = (oor.create = function r(t)
     {
         return new oor(t)
     }; oor.encode = function r(t, e)
@@ -140918,7 +140918,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, oor); e.oR_ = (nor.create = function r(t)
+    }, oor); r.oR_ = (nor.create = function r(t)
     {
         return new nor(t)
     }; nor.encode = function r(t, e)
@@ -140961,7 +140961,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, nor); e.yvl = (ior.create = function r(t)
+    }, nor); r.yvl = (ior.create = function r(t)
     {
         return new ior(t)
     }; ior.encode = function r(t, e)
@@ -140989,7 +140989,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, ior); e.GZn = (aor.create = function r(t)
+    }, ior); r.GZn = (aor.create = function r(t)
     {
         return new aor(t)
     }; aor.encode = function r(t, e)
@@ -141014,7 +141014,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, aor); e.OZn = (cor.create = function r(t)
+    }, aor); r.OZn = (cor.create = function r(t)
     {
         return new cor(t)
     }; cor.encode = function r(t, e)
@@ -141029,7 +141029,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, cor); e.kZn = (uor.create = function r(t)
+    }, cor); r.kZn = (uor.create = function r(t)
     {
         return new uor(t)
     }; uor.encode = function r(t, e)
@@ -141057,7 +141057,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, uor); e.NZn = (sor.create = function r(t)
+    }, uor); r.NZn = (sor.create = function r(t)
     {
         return new sor(t)
     }; sor.encode = function r(t, e)
@@ -141085,7 +141085,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, sor), e.$4s = ($or.create = function r(t)
+    }, sor), r.$4s = ($or.create = function r(t)
     {
         return new $or(t)
     }, $or.encode = function r(t, e)
@@ -141116,7 +141116,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $or); e.FZn = (vor.create = function r(t)
+    }, $or); r.FZn = (vor.create = function r(t)
     {
         return new vor(t)
     }; vor.encode = function r(t, e)
@@ -141131,7 +141131,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.GKn = t.string() : t.skipType(7 & i)
         }
         return n
-    }, vor); e.VZn = (hor.create = function r(t)
+    }, vor); r.VZn = (hor.create = function r(t)
     {
         return new hor(t)
     }; hor.encode = function r(t, e)
@@ -141146,7 +141146,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, hor); e.Lfs = (dor.create = function r(t)
+    }, hor); r.Lfs = (dor.create = function r(t)
     {
         return new dor(t)
     }; dor.encode = function r(t, e)
@@ -141161,7 +141161,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, dor); e.Jf_ = (lor.create = function r(t)
+    }, dor); r.Jf_ = (lor.create = function r(t)
     {
         return new lor(t)
     }; lor.encode = function r(t, e)
@@ -141176,7 +141176,7 @@ $root.Aki = function ()
             i >>> 3 == 10 ? n.HTa = t.string() : t.skipType(7 & i)
         }
         return n
-    }, lor); e.Yfc = (bor.create = function r(t)
+    }, lor); r.Yfc = (bor.create = function r(t)
     {
         return new bor(t)
     }; bor.encode = function r(t, e)
@@ -141201,7 +141201,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, bor); e.Vw1 = (wor.create = function r(t)
+    }, bor); r.Vw1 = (wor.create = function r(t)
     {
         return new wor(t)
     }; wor.encode = function r(t, e)
@@ -141235,7 +141235,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, wor), e); o.GCs = (Ror.create = function r(t)
+    }, wor), r); o.GCs = (Ror.create = function r(t)
     {
         return new Ror(t)
     }; Ror.encode = function r(t, e)
@@ -141600,7 +141600,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Sor); o.f6s = (r = {}, (t = Object.create(r))[r[0] = "Proto_SignleWorld"] = 0, t[r[1] = "Proto_MultiWorld"] = 1, t[r[2] = "Proto_FbInstance"] = 2, t); o.v6s = (Tor.create = function r(t)
+    }, Sor); o.f6s = (t = {}, (e = Object.create(t))[t[0] = "Proto_SignleWorld"] = 0, e[t[1] = "Proto_MultiWorld"] = 1, e[t[2] = "Proto_FbInstance"] = 2, e); o.v6s = (Tor.create = function r(t)
     {
         return new Tor(t)
     }; Tor.encode = function r(t, e)
@@ -141740,8 +141740,8 @@ $root.Aki = function ()
         return n
     }, For); o.qis = (Object.defineProperty(Aor.prototype, "JVu",
     {
-        get: $util.oneOfGetter(e = ["wn1"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["wn1"]),
+        set: $util.oneOfSetter(r)
     }); Aor.create = function r(t)
     {
         return new Aor(t)
@@ -141800,8 +141800,8 @@ $root.Aki = function ()
         return n
     }, Bor); o.Ois = (Object.defineProperty(Dor.prototype, "JVu",
     {
-        get: $util.oneOfGetter(r = ["wn1"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["wn1"]),
+        set: $util.oneOfSetter(t)
     }); Dor.create = function r(t)
     {
         return new Dor(t)
@@ -142349,7 +142349,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, anr); o.lky = (t = {}, (e = Object.create(t))[t[0] = "Proto_CVT_None"] = 0, e[t[1] = "Proto_CVT_VirtualHp"] = 1, e); o.aky = (fnr.create = function r(t)
+    }, anr); o.lky = (e = {}, (r = Object.create(e))[e[0] = "Proto_CVT_None"] = 0, r[e[1] = "Proto_CVT_VirtualHp"] = 1, r); o.aky = (fnr.create = function r(t)
     {
         return new fnr(t)
     }; fnr.encode = function r(t, e)
@@ -142402,7 +142402,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, cnr); o.FiS = (r = {}, (t = Object.create(r))[r[0] = "Proto_ESquadAttributeType_None"] = 0, t[r[1] = "Proto_EnsembleEnergyMax"] = 1, t[r[2] = "Proto_EnsembleEnergy"] = 2, t[r[3] = "Proto_ESquadAttributeType_Max"] = 3, t); o.qiS = (unr.create = function r(t)
+    }, cnr); o.FiS = (t = {}, (e = Object.create(t))[t[0] = "Proto_ESquadAttributeType_None"] = 0, e[t[1] = "Proto_EnsembleEnergyMax"] = 1, e[t[2] = "Proto_EnsembleEnergy"] = 2, e[t[3] = "Proto_ESquadAttributeType_Max"] = 3, e); o.qiS = (unr.create = function r(t)
     {
         return new unr(t)
     }; unr.encode = function r(t, e)
@@ -142422,12 +142422,12 @@ $root.Aki = function ()
         return n
     }, unr); o.H4s = (Object.defineProperty(T.prototype, "$ua",
     {
-        get: $util.oneOfGetter(e = ["Nua"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Nua"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(T.prototype, "Hua",
     {
-        get: $util.oneOfGetter(e = ["Fua"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Fua"]),
+        set: $util.oneOfSetter(r)
     }); T.create = function r(t)
     {
         return new T(t)
@@ -142518,7 +142518,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, $nr); o.hPs = (r = {}, (t = Object.create(r))[r[0] = "Proto_Unknown"] = 0, t[r[1] = "Proto_TemporaryTeleportCtrl"] = 1, t); o.j4s = (vnr.create = function r(t)
+    }, $nr); o.hPs = (t = {}, (e = Object.create(t))[t[0] = "Proto_Unknown"] = 0, e[t[1] = "Proto_TemporaryTeleportCtrl"] = 1, e); o.j4s = (vnr.create = function r(t)
     {
         return new vnr(t)
     }; vnr.encode = function r(t, e)
@@ -142546,8 +142546,8 @@ $root.Aki = function ()
         return n
     }, vnr); o.W4s = (Object.defineProperty(hnr.prototype, "K4s",
     {
-        get: $util.oneOfGetter(e = ["N7n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["N7n"]),
+        set: $util.oneOfSetter(r)
     }); hnr.create = function r(t)
     {
         return new hnr(t)
@@ -143397,8 +143397,8 @@ $root.Aki = function ()
         return e
     }, Vnr); o.WU1 = (Object.defineProperty(Knr.prototype, "z10",
     {
-        get: $util.oneOfGetter(r = ["Y10"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["Y10"]),
+        set: $util.oneOfSetter(t)
     }); Knr.create = function r(t)
     {
         return new Knr(t)
@@ -143462,8 +143462,8 @@ $root.Aki = function ()
         return n
     }, Qnr); o.KU1 = (Object.defineProperty(Jnr.prototype, "zU1",
     {
-        get: $util.oneOfGetter(t = ["XU1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["XU1"]),
+        set: $util.oneOfSetter(e)
     }); Jnr.create = function r(t)
     {
         return new Jnr(t)
@@ -143796,7 +143796,7 @@ $root.Aki = function ()
             i >>> 3 == 13 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, cir); o.Z4s = (e = {}, (r = Object.create(e))[e[0] = "Proto_End"] = 0, r[e[1] = "f6n"] = 1, r[e[2] = "Proto_Reverse"] = 2, r); o.WZn = (uir.create = function r(t)
+    }, cir); o.Z4s = (r = {}, (t = Object.create(r))[r[0] = "Proto_End"] = 0, t[r[1] = "f6n"] = 1, t[r[2] = "Proto_Reverse"] = 2, t); o.WZn = (uir.create = function r(t)
     {
         return new uir(t)
     }; uir.encode = function r(t, e)
@@ -143867,10 +143867,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $ir); o.Gmu = (t = {}, (e = Object.create(t))[t[0] = "Proto_Default"] = 0, e[t[1] = "dm1"] = 1, e[t[2] = "Krd"] = 2, e); o.qmu = (Object.defineProperty(vir.prototype, "p4s",
+    }, $ir); o.Gmu = (e = {}, (r = Object.create(e))[e[0] = "Proto_Default"] = 0, r[e[1] = "dm1"] = 1, r[e[2] = "Krd"] = 2, r); o.qmu = (Object.defineProperty(vir.prototype, "p4s",
     {
-        get: $util.oneOfGetter(r = ["xmu", "Umu", "Krd"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["xmu", "Umu", "Krd"]),
+        set: $util.oneOfSetter(t)
     }); vir.create = function r(t)
     {
         return new vir(t)
@@ -144618,7 +144618,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Lir); o.o6s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Explore"] = 0, e[t[1] = "n6s"] = 1, e[t[2] = "Proto_TrapDefense"] = 2, e[t[3] = "Proto_Motorcycle"] = 3, e); o.mts = (xir.create = function r(t)
+    }, Lir); o.o6s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Explore"] = 0, r[e[1] = "n6s"] = 1, r[e[2] = "Proto_TrapDefense"] = 2, r[e[3] = "Proto_Motorcycle"] = 3, r); o.mts = (xir.create = function r(t)
     {
         return new xir(t)
     }; xir.encode = function r(t, e)
@@ -145536,7 +145536,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, mar); o.a6s = (r = {}, (t = Object.create(r))[r[0] = "pBs"] = 0, t[r[1] = "Proto_CanAccept"] = 1, t[r[2] = "Proto_Accepted"] = 2, t[r[3] = "Proto_Completed"] = 3, t); o.h6s = (e = {}, (r = Object.create(e))[e[0] = "Proto_ItemLocked"] = 0, r[e[1] = "Proto_ItemCanUnLock"] = 1, r[e[2] = "Proto_ItemUnLocked"] = 2, r); o.l6s = (t = {}, (e = Object.create(t))[t[0] = "m8n"] = 0, e[t[1] = "Proto_Story"] = 1, e[t[2] = "wmv"] = 2, e); o._6s = (Nar.create = function r(t)
+    }, mar); o.a6s = (t = {}, (e = Object.create(t))[t[0] = "pBs"] = 0, e[t[1] = "Proto_CanAccept"] = 1, e[t[2] = "Proto_Accepted"] = 2, e[t[3] = "Proto_Completed"] = 3, e); o.h6s = (r = {}, (t = Object.create(r))[r[0] = "Proto_ItemLocked"] = 0, t[r[1] = "Proto_ItemCanUnLock"] = 1, t[r[2] = "Proto_ItemUnLocked"] = 2, t); o.l6s = (e = {}, (r = Object.create(e))[e[0] = "m8n"] = 0, r[e[1] = "Proto_Story"] = 1, r[e[2] = "wmv"] = 2, r); o._6s = (Nar.create = function r(t)
     {
         return new Nar(t)
     }; Nar.encode = function r(t, e)
@@ -146051,7 +146051,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Var); o.C6s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Talk"] = 0, t[r[1] = "lxs"] = 1, t); o.Vts = (Kar.create = function r(t)
+    }, Var); o.C6s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Talk"] = 0, e[t[1] = "lxs"] = 1, e); o.Vts = (Kar.create = function r(t)
     {
         return new Kar(t)
     }; Kar.encode = function r(t, e)
@@ -146544,7 +146544,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, a0r); o.cR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Created"] = 0, r[e[1] = "Proto_Acceptable"] = 1, r[e[2] = "Proto_Accepted"] = 2, r); o.sR_ = (f0r.create = function r(t)
+    }, a0r); o.cR_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_Created"] = 0, t[r[1] = "Proto_Acceptable"] = 1, t[r[2] = "Proto_Accepted"] = 2, t); o.sR_ = (f0r.create = function r(t)
     {
         return new f0r(t)
     }; f0r.encode = function r(t, e)
@@ -146686,7 +146686,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, s0r); o.mR_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_No"] = 0, e[t[1] = "Proto_DirectionDown"] = 1, e[t[2] = "Proto_DirectionLeft"] = 2, e[t[3] = "Proto_DirectionUp"] = 3, e); o.fR_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_SilverCup"] = 0, t[r[1] = "Proto_NormalCup"] = 1, t[r[2] = "Proto_GoldCup"] = 2, t); o.CR_ = ($0r.create = function r(t)
+    }, s0r); o.mR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_No"] = 0, r[e[1] = "Proto_DirectionDown"] = 1, r[e[2] = "Proto_DirectionLeft"] = 2, r[e[3] = "Proto_DirectionUp"] = 3, r); o.fR_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_SilverCup"] = 0, e[t[1] = "Proto_NormalCup"] = 1, e[t[2] = "Proto_GoldCup"] = 2, e); o.CR_ = ($0r.create = function r(t)
     {
         return new $0r(t)
     }, $0r.encode = function r(t, e)
@@ -146754,7 +146754,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, v0r); o.pR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_All"] = 0, r[e[1] = "Fru"] = 1, r[e[2] = "Proto_Night"] = 2, r); o.OT_ = (h0r.create = function r(t)
+    }, v0r); o.pR_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_All"] = 0, t[r[1] = "Fru"] = 1, t[r[2] = "Proto_Night"] = 2, t); o.OT_ = (h0r.create = function r(t)
     {
         return new h0r(t)
     }; h0r.encode = function r(t, e)
@@ -147314,7 +147314,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, T0r); o.IXl = (t = {}, (e = Object.create(t))[t[0] = "Proto_ShipCabin"] = 0, e[t[1] = "Proto_TempCabin"] = 1, e[t[2] = "Proto_NetCabin"] = 2, e[t[3] = "sb_"] = 3, e[t[4] = "Proto_HandIn"] = 4, e); o.Q0_ = (I0r.create = function r(t)
+    }, T0r); o.IXl = (e = {}, (r = Object.create(e))[e[0] = "Proto_ShipCabin"] = 0, r[e[1] = "Proto_TempCabin"] = 1, r[e[2] = "Proto_NetCabin"] = 2, r[e[3] = "sb_"] = 3, r[e[4] = "Proto_HandIn"] = 4, r); o.Q0_ = (I0r.create = function r(t)
     {
         return new I0r(t)
     }; I0r.encode = function r(t, e)
@@ -150293,7 +150293,7 @@ $root.Aki = function ()
             i >>> 3 == 12 ? n.s5n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Xcr); o.D6s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Search"] = 0, t[r[1] = "Proto_RecentlyTeam"] = 1, t); o.xrs = (Ycr.create = function r(t)
+    }, Xcr); o.D6s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Search"] = 0, e[t[1] = "Proto_RecentlyTeam"] = 1, e); o.xrs = (Ycr.create = function r(t)
     {
         return new Ycr(t)
     }; Ycr.encode = function r(t, e)
@@ -150333,7 +150333,7 @@ $root.Aki = function ()
             i >>> 3 == 9 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, zcr); o.A6s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Approve"] = 0, r[e[1] = "Proto_Reject"] = 1, r); o.Brs = (Zcr.create = function r(t)
+    }, zcr); o.A6s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Approve"] = 0, t[r[1] = "Proto_Reject"] = 1, t); o.Brs = (Zcr.create = function r(t)
     {
         return new Zcr(t)
     }; Zcr.encode = function r(t, e)
@@ -150995,8 +150995,8 @@ $root.Aki = function ()
         return n
     }, kur); o.b6s = (Object.defineProperty(Pur.prototype, "B6s",
     {
-        get: $util.oneOfGetter(t = ["l9n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["l9n"]),
+        set: $util.oneOfSetter(e)
     }); Pur.create = function r(t)
     {
         return new Pur(t)
@@ -151751,7 +151751,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, qur); o.k6s = (e = {}, (r = Object.create(e))[e[0] = "Z6n"] = 0, r[e[1] = "Proto_Running"] = 1, r[e[2] = "Proto_InComplete"] = 2, r[e[3] = "Proto_Done"] = 3, r[e[4] = "d4c"] = 4, r); o.rws = (Qur.create = function r(t)
+    }, qur); o.k6s = (r = {}, (t = Object.create(r))[r[0] = "Z6n"] = 0, t[r[1] = "Proto_Running"] = 1, t[r[2] = "Proto_InComplete"] = 2, t[r[3] = "Proto_Done"] = 3, t[r[4] = "d4c"] = 4, t); o.rws = (Qur.create = function r(t)
     {
         return new Qur(t)
     }; Qur.encode = function r(t, e)
@@ -151868,7 +151868,7 @@ $root.Aki = function ()
             i >>> 3 == 8 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Zur); o.VMy = (t = {}, (e = Object.create(t))[t[0] = "Proto_Fire"] = 0, e[t[1] = "Proto_Water"] = 1, e[t[2] = "Proto_Wood"] = 2, e); o.HMy = (r = {}, (t = Object.create(r))[r[0] = "Proto_Common"] = 0, t[r[1] = "Proto_Watch"] = 1, t[r[2] = "Proto_Akimbo"] = 2, t[r[3] = "Proto_Rest"] = 3, t); o.jMy = (e = {}, (r = Object.create(e))[e[0] = "Z6n"] = 0, r[e[1] = "Proto_Noraml"] = 1, r[e[2] = "wJs"] = 2, r[e[3] = "Proto_MaxStableValue"] = 3, r); o.IMy = (rsr.create = function r(t)
+    }, Zur); o.VMy = (e = {}, (r = Object.create(e))[e[0] = "Proto_Fire"] = 0, r[e[1] = "Proto_Water"] = 1, r[e[2] = "Proto_Wood"] = 2, r); o.HMy = (t = {}, (e = Object.create(t))[t[0] = "Proto_Common"] = 0, e[t[1] = "Proto_Watch"] = 1, e[t[2] = "Proto_Akimbo"] = 2, e[t[3] = "Proto_Rest"] = 3, e); o.jMy = (r = {}, (t = Object.create(r))[r[0] = "Z6n"] = 0, t[r[1] = "Proto_Noraml"] = 1, t[r[2] = "wJs"] = 2, t[r[3] = "Proto_MaxStableValue"] = 3, t); o.IMy = (rsr.create = function r(t)
     {
         return new rsr(t)
     }; rsr.encode = function r(t, e)
@@ -152049,7 +152049,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, nsr); o.NaS = (t = {}, (e = Object.create(t))[t[0] = "Proto_AccessLock"] = 0, e[t[1] = "Proto_AccessNoraml"] = 1, e[t[2] = "Proto_AccessFinish"] = 2, e), o.M$y = (isr.create = function r(t)
+    }, nsr); o.NaS = (e = {}, (r = Object.create(e))[e[0] = "Proto_AccessLock"] = 0, r[e[1] = "Proto_AccessNoraml"] = 1, r[e[2] = "Proto_AccessFinish"] = 2, r), o.M$y = (isr.create = function r(t)
     {
         return new isr(t)
     }; isr.encode = function r(t, e)
@@ -152148,7 +152148,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, asr); o.qMy = (r = {}, (t = Object.create(r))[r[0] = "Proto_PlayAnimation"] = 0, t[r[1] = "Proto_PlayFlow"] = 1, t); o.WMy = (fsr.create = function r(t)
+    }, asr); o.qMy = (t = {}, (e = Object.create(t))[t[0] = "Proto_PlayAnimation"] = 0, e[t[1] = "Proto_PlayFlow"] = 1, e); o.WMy = (fsr.create = function r(t)
     {
         return new fsr(t)
     }; fsr.encode = function r(t, e)
@@ -152193,8 +152193,8 @@ $root.Aki = function ()
         return n
     }, csr); o.QMy = (Object.defineProperty(usr.prototype, "XMy",
     {
-        get: $util.oneOfGetter(e = ["OMy", "FMy"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["OMy", "FMy"]),
+        set: $util.oneOfSetter(r)
     }); usr.create = function r(t)
     {
         return new usr(t)
@@ -152787,7 +152787,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, ysr); o.VXm = (r = {}, (t = Object.create(r))[r[0] = "Proto_Who"] = 0, t[r[1] = "Proto_AI"] = 1, t); o.HXm = (e = {}, (r = Object.create(e))[e[0] = "Proto_Use"] = 0, r[e[1] = "Proto_GiveUp"] = 1, r), o.$Xm = (Ssr.create = function r(t)
+    }, ysr); o.VXm = (t = {}, (e = Object.create(t))[t[0] = "Proto_Who"] = 0, e[t[1] = "Proto_AI"] = 1, e); o.HXm = (r = {}, (t = Object.create(r))[r[0] = "Proto_Use"] = 0, t[r[1] = "Proto_GiveUp"] = 1, t), o.$Xm = (Ssr.create = function r(t)
     {
         return new Ssr(t)
     }; Ssr.encode = function r(t, e)
@@ -152838,7 +152838,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Tsr); o.Rvf = (t = {}, (e = Object.create(t))[t[0] = "Proto_EnterNewRound"] = 0, e[t[1] = "Cvf"] = 1, e[t[2] = "OXm"] = 2, e[t[3] = "Proto_TriggerSkill"] = 3, e[t[4] = "Proto_ExecSkill"] = 4, e[t[5] = "Proto_SettleResult"] = 5, e[t[6] = "Proto_HealthHpRefresh"] = 6, e[t[7] = "Proto_DisPlayCard"] = 7, e); o.wvf = (Isr.create = function r(t)
+    }, Tsr); o.Rvf = (e = {}, (r = Object.create(e))[e[0] = "Proto_EnterNewRound"] = 0, r[e[1] = "Cvf"] = 1, r[e[2] = "OXm"] = 2, r[e[3] = "Proto_TriggerSkill"] = 3, r[e[4] = "Proto_ExecSkill"] = 4, r[e[5] = "Proto_SettleResult"] = 5, r[e[6] = "Proto_HealthHpRefresh"] = 6, r[e[7] = "Proto_DisPlayCard"] = 7, r); o.wvf = (Isr.create = function r(t)
     {
         return new Isr(t)
     }; Isr.encode = function r(t, e)
@@ -153036,8 +153036,8 @@ $root.Aki = function ()
         return n
     }, Lsr); o.xvf = (Object.defineProperty(xsr.prototype, "R5n",
     {
-        get: $util.oneOfGetter(r = ["yvf", "Svf", "Mvf", "Evf", "Ivf", "qI_", "Tvf", "Jrg"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["yvf", "Svf", "Mvf", "Evf", "Ivf", "qI_", "Tvf", "Jrg"]),
+        set: $util.oneOfSetter(t)
     }); xsr.create = function r(t)
     {
         return new xsr(t)
@@ -153543,10 +153543,10 @@ $root.Aki = function ()
             i >>> 3 == 8 ? n.P8n = t.string() : t.skipType(7 & i)
         }
         return n
-    }, u$r); o.N6s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Monster"] = 0, e[t[1] = "Proto_VocalCorpse"] = 1, e[t[2] = "Proto_ViewPoint"] = 2, e[t[3] = "zgv"] = 3, e[t[4] = "Proto_Animal"] = 4, e[t[5] = "mOs"] = 5, e[t[6] = "Proto_Chip"] = 6, e[t[7] = "Proto_Photograph"] = 7, e[t[8] = "Proto_Noun"] = 8, e); o.hws = (r = {}, (t = Object.create(r))[r[0] = "Proto_None"] = 0, t[r[7] = "Proto_PhotographSub"] = 7, t[r[8] = "RUs"] = 8, t[r[9] = "aTs"] = 9, t); o.F6s = (Object.defineProperty(s$r.prototype, "V6s",
+    }, u$r); o.N6s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Monster"] = 0, r[e[1] = "Proto_VocalCorpse"] = 1, r[e[2] = "Proto_ViewPoint"] = 2, r[e[3] = "zgv"] = 3, r[e[4] = "Proto_Animal"] = 4, r[e[5] = "mOs"] = 5, r[e[6] = "Proto_Chip"] = 6, r[e[7] = "Proto_Photograph"] = 7, r[e[8] = "Proto_Noun"] = 8, r); o.hws = (t = {}, (e = Object.create(t))[t[0] = "Proto_None"] = 0, e[t[7] = "Proto_PhotographSub"] = 7, e[t[8] = "RUs"] = 8, e[t[9] = "aTs"] = 9, e); o.F6s = (Object.defineProperty(s$r.prototype, "V6s",
     {
-        get: $util.oneOfGetter(e = ["hws"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["hws"]),
+        set: $util.oneOfSetter(r)
     }), s$r.create = function r(t)
     {
         return new s$r(t)
@@ -154643,7 +154643,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, nvr); o.f4m = (r = {}, (t = Object.create(r))[r[0] = "Proto_InfrTaskRunning"] = 0, t[r[1] = "Proto_InfrTaskFinish"] = 1, t[r[2] = "Proto_InfrTaskTaken"] = 2, t); o._4m = (ivr.create = function r(t)
+    }, nvr); o.f4m = (t = {}, (e = Object.create(t))[t[0] = "Proto_InfrTaskRunning"] = 0, e[t[1] = "Proto_InfrTaskFinish"] = 1, e[t[2] = "Proto_InfrTaskTaken"] = 2, e); o._4m = (ivr.create = function r(t)
     {
         return new ivr(t)
     }; ivr.encode = function r(t, e)
@@ -154745,7 +154745,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, fvr); o.g4m = (e = {}, (r = Object.create(e))[e[0] = "Proto_InfrStatusLock"] = 0, r[e[1] = "Proto_InfrStatusProgress"] = 1, r[e[2] = "Proto_InfrStatusComplete"] = 2, r); o.l4m = (cvr.create = function r(t)
+    }, fvr); o.g4m = (r = {}, (t = Object.create(r))[r[0] = "Proto_InfrStatusLock"] = 0, t[r[1] = "Proto_InfrStatusProgress"] = 1, t[r[2] = "Proto_InfrStatusComplete"] = 2, t); o.l4m = (cvr.create = function r(t)
     {
         return new cvr(t)
     }; cvr.encode = function r(t, e)
@@ -155110,7 +155110,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, jvr); o.d8C = (t = {}, (e = Object.create(t))[t[0] = "Proto_InfrV2StatusLock"] = 0, e[t[1] = "Proto_InfrV2StatusProgress"] = 1, e[t[2] = "Proto_InfrV2StatusComplete"] = 2, e); o.X5C = (Wvr.create = function r(t)
+    }, jvr); o.d8C = (e = {}, (r = Object.create(e))[e[0] = "Proto_InfrV2StatusLock"] = 0, r[e[1] = "Proto_InfrV2StatusProgress"] = 1, r[e[2] = "Proto_InfrV2StatusComplete"] = 2, r); o.X5C = (Wvr.create = function r(t)
     {
         return new Wvr(t)
     }; Wvr.encode = function r(t, e)
@@ -156205,8 +156205,8 @@ $root.Aki = function ()
         return n
     }, dhr), o.$ah = (Object.defineProperty(lhr.prototype, "LR_",
     {
-        get: $util.oneOfGetter(r = ["jah", "Hah", "Vah", "Qah", "Wah", "RLl", "y7l", "Yn_", "iY_", "m1c", "spc", "nBc", "AC1", "BVu", "tWc", "X$d", "jId", "NLd", "orf", "YIf", "cJf", "pxf", "Q2g", "oeC", "$AC", "qkC", "mJg", "p8p", "dS0", "xxv", "dgv", "u_v", "dwv", "b3y", "NXy"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["jah", "Hah", "Vah", "Qah", "Wah", "RLl", "y7l", "Yn_", "iY_", "m1c", "spc", "nBc", "AC1", "BVu", "tWc", "X$d", "jId", "NLd", "orf", "YIf", "cJf", "pxf", "Q2g", "oeC", "$AC", "qkC", "mJg", "p8p", "dS0", "xxv", "dgv", "u_v", "dwv", "b3y", "NXy"]),
+        set: $util.oneOfSetter(t)
     }); lhr.create = function r(t)
     {
         return new lhr(t)
@@ -156517,7 +156517,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Ohr); o.tUc = (t = {}, (e = Object.create(t))[t[0] = "Proto_NoneArchive"] = 0, e[t[1] = "Proto_NormalArchive"] = 1, e[t[2] = "Proto_OverdueVersion"] = 2, e[t[3] = "Proto_OverdueTime"] = 3, e[t[4] = "Proto_OverdueChangeSex"] = 4, e); o.zma = (r = {}, (t = Object.create(r))[r[0] = "Proto_Default"] = 0, t[r[1] = "Proto_Esc"] = 1, t); o.Hos = (jhr.create = function r(t)
+    }, Ohr); o.tUc = (e = {}, (r = Object.create(e))[e[0] = "Proto_NoneArchive"] = 0, r[e[1] = "Proto_NormalArchive"] = 1, r[e[2] = "Proto_OverdueVersion"] = 2, r[e[3] = "Proto_OverdueTime"] = 3, r[e[4] = "Proto_OverdueChangeSex"] = 4, r); o.zma = (t = {}, (e = Object.create(t))[t[0] = "Proto_Default"] = 0, e[t[1] = "Proto_Esc"] = 1, e); o.Hos = (jhr.create = function r(t)
     {
         return new jhr(t)
     }; jhr.encode = function r(t, e)
@@ -157013,8 +157013,8 @@ $root.Aki = function ()
         return n
     }, Ghr); o.Xpg = (Object.defineProperty(Hhr.prototype, "LR_",
     {
-        get: $util.oneOfGetter(e = ["Ypg"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["Ypg"]),
+        set: $util.oneOfSetter(r)
     }); Hhr.create = function r(t)
     {
         return new Hhr(t)
@@ -157205,8 +157205,8 @@ $root.Aki = function ()
         return n
     }, Xhr); o.RWc = (Object.defineProperty(Yhr.prototype, "XEs",
     {
-        get: $util.oneOfGetter(r = ["vWc", "yWc", "SWc", "MWc", "EWc", "nfd", "sfd", "Xkd", "Ykd", "KNd", "uJg", "cJg", "dJg", "lN0", "O3C", "t1p", "KH0", "QH0"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["vWc", "yWc", "SWc", "MWc", "EWc", "nfd", "sfd", "Xkd", "Ykd", "KNd", "uJg", "cJg", "dJg", "lN0", "O3C", "t1p", "KH0", "QH0"]),
+        set: $util.oneOfSetter(t)
     }); Yhr.create = function r(t)
     {
         return new Yhr(t)
@@ -157386,8 +157386,8 @@ $root.Aki = function ()
         return e
     }, edr); o.DWc = (Object.defineProperty(odr.prototype, "xWc",
     {
-        get: $util.oneOfGetter(t = ["IWc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["IWc"]),
+        set: $util.oneOfSetter(e)
     }); odr.create = function r(t)
     {
         return new odr(t)
@@ -157598,7 +157598,7 @@ $root.Aki = function ()
             i >>> 3 == 1 ? n.F4n = t.int64() : t.skipType(7 & i)
         }
         return n
-    }, bdr); o.ywu = (e = {}, (r = Object.create(e))[e[0] = "Proto_HpZero"] = 0, r[e[1] = "Proto_ReachInstEndpoint"] = 1, r); o.Zju = (wdr.create = function r(t)
+    }, bdr); o.ywu = (r = {}, (t = Object.create(r))[r[0] = "Proto_HpZero"] = 0, t[r[1] = "Proto_ReachInstEndpoint"] = 1, t); o.Zju = (wdr.create = function r(t)
     {
         return new wdr(t)
     }; wdr.encode = function r(t, e)
@@ -157679,7 +157679,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, kdr); o.SGd = (t = {}, (e = Object.create(t))[t[0] = "Proto_KscNone"] = 0, e[t[1] = "Proto_KscLv"] = 1, e[t[2] = "Proto_KscLifeMax"] = 2, e[t[3] = "Proto_KscLife"] = 3, e[t[4] = "Proto_KscShield"] = 4, e[t[7] = "Proto_KscAtk"] = 7, e[t[8] = "Proto_KscCrit"] = 8, e[t[9] = "Proto_KscCritDamage"] = 9, e[t[10] = "Proto_KscDef"] = 10, e[t[11] = "Proto_KscAtkChange"] = 11, e[t[12] = "Proto_KscMaxLifeShieldChange"] = 12, e[t[13] = "Proto_KscBaseLife"] = 13, e[t[14] = "Proto_KscCritChange"] = 14, e[t[15] = "Proto_KscDamageChange"] = 15, e[t[16] = "Proto_KscDamageReduce"] = 16, e[t[17] = "Proto_KscDamageLifeSteal"] = 17, e[t[18] = "Proto_KscHealBase"] = 18, e[t[19] = "Proto_KscDamageReduceCollision"] = 19, e[t[20] = "Proto_KscDamageAbsorptionCount"] = 20, e[t[21] = "Proto_KscDamageChangePhys"] = 21, e[t[22] = "Proto_KscDamageChangeElement1"] = 22, e[t[23] = "Proto_KscDamageChangeElement2"] = 23, e[t[24] = "Proto_KscDamageChangeElement3"] = 24, e[t[25] = "Proto_KscDamageChangeElement4"] = 25, e[t[26] = "Proto_KscDamageChangeElement5"] = 26, e[t[27] = "Proto_KscDamageChangeElement6"] = 27, e[t[28] = "Proto_KscDamageResistancePhys"] = 28, e[t[29] = "Proto_KscDamageResistanceElement1"] = 29, e[t[30] = "Proto_KscDamageResistanceElement2"] = 30, e[t[31] = "Proto_KscDamageResistanceElement3"] = 31, e[t[32] = "Proto_KscDamageResistanceElement4"] = 32, e[t[33] = "Proto_KscDamageResistanceElement5"] = 33, e[t[34] = "Proto_KscDamageResistanceElement6"] = 34, e[t[35] = "Proto_KscHealChange"] = 35, e[t[36] = "Proto_KscHealedChange"] = 36, e[t[37] = "Proto_KscDamageReducePhys"] = 37, e[t[38] = "Proto_KscDamageReduceElement1"] = 38, e[t[39] = "Proto_KscDamageReduceElement2"] = 39, e[t[40] = "Proto_KscDamageReduceElement3"] = 40, e[t[41] = "Proto_KscDamageReduceElement4"] = 41, e[t[42] = "Proto_KscDamageReduceElement5"] = 42, e[t[43] = "Proto_KscDamageReduceElement6"] = 43, e[t[44] = "Proto_KscDamageAmplify1"] = 44, e[t[45] = "Proto_KscDamageAmplify2"] = 45, e[t[99] = "Proto_KscIgnoreDefRate"] = 99, e[t[100] = "Proto_KscIgnoreDamageResistancePhys"] = 100, e[t[101] = "Proto_KscIgnoreDamageResistanceElement1"] = 101, e[t[102] = "Proto_KscIgnoreDamageResistanceElement2"] = 102, e[t[103] = "Proto_KscIgnoreDamageResistanceElement3"] = 103, e[t[104] = "Proto_KscIgnoreDamageResistanceElement4"] = 104, e[t[105] = "Proto_KscIgnoreDamageResistanceElement5"] = 105, e[t[106] = "Proto_KscIgnoreDamageResistanceElement6"] = 106, e[t[117] = "Proto_KscSkillCoolDown"] = 117, e[t[118] = "Proto_KscSkillCoolDownChange"] = 118, e[t[119] = "Proto_KscSkillCoolDownChangeMin"] = 119, e[t[120] = "Proto_KscCustomProperty1"] = 120, e[t[121] = "Proto_KscCustomProperty2"] = 121, e[t[122] = "Proto_KscCustomProperty3"] = 122, e[t[123] = "Proto_KscCustomProperty4"] = 123, e[t[124] = "Proto_KscCustomProperty5"] = 124, e[t[125] = "Proto_KscCustomProperty6"] = 125, e[t[126] = "Proto_KscCustomProperty7"] = 126, e[t[127] = "Proto_KscCustomProperty8"] = 127, e[t[128] = "Proto_KscCustomProperty9"] = 128, e[t[129] = "Proto_KscCustomProperty10"] = 129, e[t[130] = "Proto_KscCustomProperty11"] = 130, e[t[131] = "Proto_KscCustomProperty12"] = 131, e[t[132] = "Proto_KscCustomProperty13"] = 132, e[t[133] = "Proto_KscCustomProperty14"] = 133, e[t[134] = "Proto_KscCustomProperty15"] = 134, e[t[135] = "Proto_KscCustomProperty16"] = 135, e[t[136] = "Proto_KscCustomProperty17"] = 136, e[t[137] = "Proto_KscCustomProperty18"] = 137, e[t[138] = "Proto_KscCustomProperty19"] = 138, e[t[139] = "Proto_KscCustomProperty20"] = 139, e[t[140] = "Proto_KscCustomProperty21"] = 140, e[t[141] = "Proto_KscCustomProperty22"] = 141, e[t[142] = "Proto_KscCustomProperty23"] = 142, e[t[143] = "Proto_KscCustomProperty24"] = 143, e[t[144] = "Proto_KscCustomProperty25"] = 144, e[t[145] = "Proto_KscCustomProperty26"] = 145, e[t[146] = "Proto_KscCustomProperty27"] = 146, e[t[147] = "Proto_KscCustomProperty28"] = 147, e[t[148] = "Proto_KscCustomProperty29"] = 148, e[t[149] = "Proto_KscCustomProperty30"] = 149, e[t[150] = "Proto_KscCustomProperty31"] = 150, e[t[151] = "Proto_KscCustomProperty32"] = 151, e[t[152] = "Proto_KscCustomProperty33"] = 152, e[t[153] = "Proto_KscCustomProperty34"] = 153, e[t[154] = "Proto_KscCustomProperty35"] = 154, e[t[155] = "Proto_KscCustomProperty36"] = 155, e[t[156] = "Proto_KscCustomProperty37"] = 156, e[t[157] = "Proto_KscCustomProperty38"] = 157, e[t[158] = "Proto_KscCustomProperty39"] = 158, e[t[159] = "Proto_KscCustomProperty40"] = 159, e[t[160] = "Proto_KscCustomProperty41"] = 160, e[t[161] = "Proto_KscCustomProperty42"] = 161, e[t[162] = "Proto_KscCustomProperty43"] = 162, e[t[163] = "Proto_KscCustomProperty44"] = 163, e[t[164] = "Proto_KscCustomProperty45"] = 164, e[t[165] = "Proto_KscCustomProperty46"] = 165, e[t[166] = "Proto_KscCustomProperty47"] = 166, e[t[167] = "Proto_KscCustomProperty48"] = 167, e[t[168] = "Proto_KscCustomProperty49"] = 168, e[t[169] = "Proto_KscCustomProperty50"] = 169, e[t[170] = "Proto_KscCustomProperty51"] = 170, e[t[171] = "Proto_KscCustomProperty52"] = 171, e[t[172] = "Proto_KscCustomProperty53"] = 172, e[t[173] = "Proto_KscCustomProperty54"] = 173, e[t[174] = "Proto_KscCustomProperty55"] = 174, e[t[175] = "Proto_KscCustomProperty56"] = 175, e[t[176] = "Proto_KscCustomProperty57"] = 176, e[t[177] = "Proto_KscCustomProperty58"] = 177, e[t[178] = "Proto_KscCustomProperty59"] = 178, e[t[179] = "Proto_KscCustomProperty60"] = 179, e[t[180] = "Proto_KscCustomProperty61"] = 180, e[t[181] = "Proto_KscCustomProperty62"] = 181, e[t[182] = "Proto_KscCustomProperty63"] = 182, e[t[183] = "Proto_KscCustomProperty64"] = 183, e[t[184] = "Proto_KscCustomProperty65"] = 184, e[t[185] = "Proto_KscCustomProperty66"] = 185, e[t[186] = "Proto_KscCustomProperty67"] = 186, e[t[187] = "Proto_KscCustomProperty68"] = 187, e[t[188] = "Proto_KscCustomProperty69"] = 188, e[t[189] = "Proto_KscCustomProperty70"] = 189, e[t[190] = "Proto_KscMoveSpeed"] = 190, e[t[191] = "Proto_KscMoveSpeedAdd"] = 191, e[t[192] = "Proto_KscMoveSpeedReduce"] = 192, e[t[199] = "Proto_KscAddBuffDuration"] = 199, e[t[200] = "Proto_KscBuffDuration"] = 200, e[t[201] = "Proto_KscSpecialDamageChange1"] = 201, e[t[202] = "Proto_KscSpecialDamageChange2"] = 202, e[t[203] = "Proto_KscSpecialDamageChange3"] = 203, e[t[204] = "Proto_KscSpecialDamageChange4"] = 204, e[t[205] = "Proto_KscSpecialDamageChange5"] = 205, e[t[206] = "Proto_KscSpecialDamageChange6"] = 206, e[t[207] = "Proto_KscSpecialDamageChange7"] = 207, e[t[210] = "Proto_KscSpecialChange0"] = 210, e[t[211] = "Proto_KscSpecialChange1"] = 211, e[t[212] = "Proto_KscSpecialChange2"] = 212, e[t[213] = "Proto_KscSpecialChange3"] = 213, e[t[214] = "Proto_KscSpecialChange4"] = 214, e[t[215] = "Proto_KscSpecialChange5"] = 215, e[t[216] = "Proto_KscSpecialChange6"] = 216, e[t[217] = "Proto_KscSpecialChange7"] = 217, e[t[218] = "Proto_KscSpecialChange8"] = 218, e[t[219] = "Proto_KscSpecialChange9"] = 219, e[t[220] = "Proto_KscAttackSpeed"] = 220, e[t[221] = "Proto_KscAttackSpeedChange"] = 221, e[t[255] = "Proto_KscAttributeTypeMax"] = 255, e); o.pGd = (Pdr.create = function r(t)
+    }, kdr); o.SGd = (e = {}, (r = Object.create(e))[e[0] = "Proto_KscNone"] = 0, r[e[1] = "Proto_KscLv"] = 1, r[e[2] = "Proto_KscLifeMax"] = 2, r[e[3] = "Proto_KscLife"] = 3, r[e[4] = "Proto_KscShield"] = 4, r[e[7] = "Proto_KscAtk"] = 7, r[e[8] = "Proto_KscCrit"] = 8, r[e[9] = "Proto_KscCritDamage"] = 9, r[e[10] = "Proto_KscDef"] = 10, r[e[11] = "Proto_KscAtkChange"] = 11, r[e[12] = "Proto_KscMaxLifeShieldChange"] = 12, r[e[13] = "Proto_KscBaseLife"] = 13, r[e[14] = "Proto_KscCritChange"] = 14, r[e[15] = "Proto_KscDamageChange"] = 15, r[e[16] = "Proto_KscDamageReduce"] = 16, r[e[17] = "Proto_KscDamageLifeSteal"] = 17, r[e[18] = "Proto_KscHealBase"] = 18, r[e[19] = "Proto_KscDamageReduceCollision"] = 19, r[e[20] = "Proto_KscDamageAbsorptionCount"] = 20, r[e[21] = "Proto_KscDamageChangePhys"] = 21, r[e[22] = "Proto_KscDamageChangeElement1"] = 22, r[e[23] = "Proto_KscDamageChangeElement2"] = 23, r[e[24] = "Proto_KscDamageChangeElement3"] = 24, r[e[25] = "Proto_KscDamageChangeElement4"] = 25, r[e[26] = "Proto_KscDamageChangeElement5"] = 26, r[e[27] = "Proto_KscDamageChangeElement6"] = 27, r[e[28] = "Proto_KscDamageResistancePhys"] = 28, r[e[29] = "Proto_KscDamageResistanceElement1"] = 29, r[e[30] = "Proto_KscDamageResistanceElement2"] = 30, r[e[31] = "Proto_KscDamageResistanceElement3"] = 31, r[e[32] = "Proto_KscDamageResistanceElement4"] = 32, r[e[33] = "Proto_KscDamageResistanceElement5"] = 33, r[e[34] = "Proto_KscDamageResistanceElement6"] = 34, r[e[35] = "Proto_KscHealChange"] = 35, r[e[36] = "Proto_KscHealedChange"] = 36, r[e[37] = "Proto_KscDamageReducePhys"] = 37, r[e[38] = "Proto_KscDamageReduceElement1"] = 38, r[e[39] = "Proto_KscDamageReduceElement2"] = 39, r[e[40] = "Proto_KscDamageReduceElement3"] = 40, r[e[41] = "Proto_KscDamageReduceElement4"] = 41, r[e[42] = "Proto_KscDamageReduceElement5"] = 42, r[e[43] = "Proto_KscDamageReduceElement6"] = 43, r[e[44] = "Proto_KscDamageAmplify1"] = 44, r[e[45] = "Proto_KscDamageAmplify2"] = 45, r[e[99] = "Proto_KscIgnoreDefRate"] = 99, r[e[100] = "Proto_KscIgnoreDamageResistancePhys"] = 100, r[e[101] = "Proto_KscIgnoreDamageResistanceElement1"] = 101, r[e[102] = "Proto_KscIgnoreDamageResistanceElement2"] = 102, r[e[103] = "Proto_KscIgnoreDamageResistanceElement3"] = 103, r[e[104] = "Proto_KscIgnoreDamageResistanceElement4"] = 104, r[e[105] = "Proto_KscIgnoreDamageResistanceElement5"] = 105, r[e[106] = "Proto_KscIgnoreDamageResistanceElement6"] = 106, r[e[117] = "Proto_KscSkillCoolDown"] = 117, r[e[118] = "Proto_KscSkillCoolDownChange"] = 118, r[e[119] = "Proto_KscSkillCoolDownChangeMin"] = 119, r[e[120] = "Proto_KscCustomProperty1"] = 120, r[e[121] = "Proto_KscCustomProperty2"] = 121, r[e[122] = "Proto_KscCustomProperty3"] = 122, r[e[123] = "Proto_KscCustomProperty4"] = 123, r[e[124] = "Proto_KscCustomProperty5"] = 124, r[e[125] = "Proto_KscCustomProperty6"] = 125, r[e[126] = "Proto_KscCustomProperty7"] = 126, r[e[127] = "Proto_KscCustomProperty8"] = 127, r[e[128] = "Proto_KscCustomProperty9"] = 128, r[e[129] = "Proto_KscCustomProperty10"] = 129, r[e[130] = "Proto_KscCustomProperty11"] = 130, r[e[131] = "Proto_KscCustomProperty12"] = 131, r[e[132] = "Proto_KscCustomProperty13"] = 132, r[e[133] = "Proto_KscCustomProperty14"] = 133, r[e[134] = "Proto_KscCustomProperty15"] = 134, r[e[135] = "Proto_KscCustomProperty16"] = 135, r[e[136] = "Proto_KscCustomProperty17"] = 136, r[e[137] = "Proto_KscCustomProperty18"] = 137, r[e[138] = "Proto_KscCustomProperty19"] = 138, r[e[139] = "Proto_KscCustomProperty20"] = 139, r[e[140] = "Proto_KscCustomProperty21"] = 140, r[e[141] = "Proto_KscCustomProperty22"] = 141, r[e[142] = "Proto_KscCustomProperty23"] = 142, r[e[143] = "Proto_KscCustomProperty24"] = 143, r[e[144] = "Proto_KscCustomProperty25"] = 144, r[e[145] = "Proto_KscCustomProperty26"] = 145, r[e[146] = "Proto_KscCustomProperty27"] = 146, r[e[147] = "Proto_KscCustomProperty28"] = 147, r[e[148] = "Proto_KscCustomProperty29"] = 148, r[e[149] = "Proto_KscCustomProperty30"] = 149, r[e[150] = "Proto_KscCustomProperty31"] = 150, r[e[151] = "Proto_KscCustomProperty32"] = 151, r[e[152] = "Proto_KscCustomProperty33"] = 152, r[e[153] = "Proto_KscCustomProperty34"] = 153, r[e[154] = "Proto_KscCustomProperty35"] = 154, r[e[155] = "Proto_KscCustomProperty36"] = 155, r[e[156] = "Proto_KscCustomProperty37"] = 156, r[e[157] = "Proto_KscCustomProperty38"] = 157, r[e[158] = "Proto_KscCustomProperty39"] = 158, r[e[159] = "Proto_KscCustomProperty40"] = 159, r[e[160] = "Proto_KscCustomProperty41"] = 160, r[e[161] = "Proto_KscCustomProperty42"] = 161, r[e[162] = "Proto_KscCustomProperty43"] = 162, r[e[163] = "Proto_KscCustomProperty44"] = 163, r[e[164] = "Proto_KscCustomProperty45"] = 164, r[e[165] = "Proto_KscCustomProperty46"] = 165, r[e[166] = "Proto_KscCustomProperty47"] = 166, r[e[167] = "Proto_KscCustomProperty48"] = 167, r[e[168] = "Proto_KscCustomProperty49"] = 168, r[e[169] = "Proto_KscCustomProperty50"] = 169, r[e[170] = "Proto_KscCustomProperty51"] = 170, r[e[171] = "Proto_KscCustomProperty52"] = 171, r[e[172] = "Proto_KscCustomProperty53"] = 172, r[e[173] = "Proto_KscCustomProperty54"] = 173, r[e[174] = "Proto_KscCustomProperty55"] = 174, r[e[175] = "Proto_KscCustomProperty56"] = 175, r[e[176] = "Proto_KscCustomProperty57"] = 176, r[e[177] = "Proto_KscCustomProperty58"] = 177, r[e[178] = "Proto_KscCustomProperty59"] = 178, r[e[179] = "Proto_KscCustomProperty60"] = 179, r[e[180] = "Proto_KscCustomProperty61"] = 180, r[e[181] = "Proto_KscCustomProperty62"] = 181, r[e[182] = "Proto_KscCustomProperty63"] = 182, r[e[183] = "Proto_KscCustomProperty64"] = 183, r[e[184] = "Proto_KscCustomProperty65"] = 184, r[e[185] = "Proto_KscCustomProperty66"] = 185, r[e[186] = "Proto_KscCustomProperty67"] = 186, r[e[187] = "Proto_KscCustomProperty68"] = 187, r[e[188] = "Proto_KscCustomProperty69"] = 188, r[e[189] = "Proto_KscCustomProperty70"] = 189, r[e[190] = "Proto_KscMoveSpeed"] = 190, r[e[191] = "Proto_KscMoveSpeedAdd"] = 191, r[e[192] = "Proto_KscMoveSpeedReduce"] = 192, r[e[199] = "Proto_KscAddBuffDuration"] = 199, r[e[200] = "Proto_KscBuffDuration"] = 200, r[e[201] = "Proto_KscSpecialDamageChange1"] = 201, r[e[202] = "Proto_KscSpecialDamageChange2"] = 202, r[e[203] = "Proto_KscSpecialDamageChange3"] = 203, r[e[204] = "Proto_KscSpecialDamageChange4"] = 204, r[e[205] = "Proto_KscSpecialDamageChange5"] = 205, r[e[206] = "Proto_KscSpecialDamageChange6"] = 206, r[e[207] = "Proto_KscSpecialDamageChange7"] = 207, r[e[210] = "Proto_KscSpecialChange0"] = 210, r[e[211] = "Proto_KscSpecialChange1"] = 211, r[e[212] = "Proto_KscSpecialChange2"] = 212, r[e[213] = "Proto_KscSpecialChange3"] = 213, r[e[214] = "Proto_KscSpecialChange4"] = 214, r[e[215] = "Proto_KscSpecialChange5"] = 215, r[e[216] = "Proto_KscSpecialChange6"] = 216, r[e[217] = "Proto_KscSpecialChange7"] = 217, r[e[218] = "Proto_KscSpecialChange8"] = 218, r[e[219] = "Proto_KscSpecialChange9"] = 219, r[e[220] = "Proto_KscAttackSpeed"] = 220, r[e[221] = "Proto_KscAttackSpeedChange"] = 221, r[e[255] = "Proto_KscAttributeTypeMax"] = 255, r); o.pGd = (Pdr.create = function r(t)
     {
         return new Pdr(t)
     }; Pdr.encode = function r(t, e)
@@ -157976,8 +157976,8 @@ $root.Aki = function ()
         return n
     }, ydr); o.cEu = (Object.defineProperty(Sdr.prototype, "R5n",
     {
-        get: $util.oneOfGetter(r = ["_Eu", "uEu"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["_Eu", "uEu"]),
+        set: $util.oneOfSetter(t)
     }); Sdr.create = function r(t)
     {
         return new Sdr(t)
@@ -158308,7 +158308,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, Kdr); o.PR_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_None"] = 0, e[t[1] = "Proto_Ski"] = 1, e[t[2] = "Proto_WingSuitFly"] = 2, e[t[3] = "Proto_RailSlide"] = 3, e); o.Lm_ = (qdr.create = function r(t)
+    }, Kdr); o.PR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_Ski"] = 1, r[e[2] = "Proto_WingSuitFly"] = 2, r[e[3] = "Proto_RailSlide"] = 3, r); o.Lm_ = (qdr.create = function r(t)
     {
         return new qdr(t)
     }; qdr.encode = function r(t, e)
@@ -159374,7 +159374,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, E1r); o.qR_ = (r = {}, (t = Object.create(r))[r[0] = "zgv"] = 0, t[r[1] = "Proto_WeaponSkin"] = 1, t[r[2] = "Proto_End"] = 2, t); o._ss = (C1r.create = function r(t)
+    }, E1r); o.qR_ = (t = {}, (e = Object.create(t))[t[0] = "zgv"] = 0, e[t[1] = "Proto_WeaponSkin"] = 1, e[t[2] = "Proto_End"] = 2, e); o._ss = (C1r.create = function r(t)
     {
         return new C1r(t)
     }; C1r.encode = function r(t, e)
@@ -159824,8 +159824,8 @@ $root.Aki = function ()
         return n
     }, U1r); o.fss = (Object.defineProperty(V1r.prototype, "p5s",
     {
-        get: $util.oneOfGetter(e = ["e7n"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["e7n"]),
+        set: $util.oneOfSetter(r)
     }); V1r.create = function r(t)
     {
         return new V1r(t)
@@ -160125,8 +160125,8 @@ $root.Aki = function ()
         return n
     }, Y1r); o.Iss = (Object.defineProperty(z1r.prototype, "M5s",
     {
-        get: $util.oneOfGetter(r = ["$xs"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["$xs"]),
+        set: $util.oneOfSetter(t)
     }); z1r.create = function r(t)
     {
         return new z1r(t)
@@ -160410,7 +160410,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, slr); o.y5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_None"] = 0, e[t[1] = "Proto_General"] = 1, e[t[2] = "Proto_Important"] = 2, e[t[3] = "Proto_Administration"] = 3, e); o.I5s = (r = {}, (t = Object.create(r))[r[0] = "Proto_OverTime"] = 0, t[r[1] = "Proto_OverSize"] = 1, t[r[2] = "Proto_OfflineEvent"] = 2, t[r[3] = "Proto_PublicCancelled"] = 3, t[r[4] = "Proto_PlayerDelete"] = 4, t); o.T5s = ($lr.create = function r(t)
+    }, slr); o.y5s = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_General"] = 1, r[e[2] = "Proto_Important"] = 2, r[e[3] = "Proto_Administration"] = 3, r); o.I5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_OverTime"] = 0, e[t[1] = "Proto_OverSize"] = 1, e[t[2] = "Proto_OfflineEvent"] = 2, e[t[3] = "Proto_PublicCancelled"] = 3, e[t[4] = "Proto_PlayerDelete"] = 4, e); o.T5s = ($lr.create = function r(t)
     {
         return new $lr(t)
     }, $lr.encode = function r(t, e)
@@ -160542,7 +160542,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, dlr); o.R5s = (e = {}, (r = Object.create(e))[e[0] = "cVu"] = 0, r[e[1] = "Proto_BagFull"] = 1, r[e[2] = "Proto_Public"] = 2, r[e[3] = "Proto_OfflineEventAdd"] = 3, r[e[4] = "Proto_QuestNpcAction"] = 4, r[e[5] = "D5s"] = 5, r[e[6] = "Proto_ReportPlayer"] = 6, r[e[7] = "Proto_MonthCardRemind"] = 7, r[e[8] = "Proto_BattlePassSettle"] = 8, r[e[9] = "Proto_PayRebate"] = 9, r[e[10] = "Proto_RemoveTemporaryTeleportBySceneDataLayerChange"] = 10, r[e[11] = "R8n"] = 11, r[e[12] = "Proto_PayRefund"] = 12, r[e[13] = "Proto_Replenishment"] = 13, r[e[14] = "Proto_GatherActivitySettle"] = 14, r[e[15] = "Proto_HarvestActivitySettle"] = 15, r[e[16] = "Proto_RoleTrialActivitySettle"] = 16, r[e[17] = "Proto_KuroBbsFirstBind"] = 17, r[e[18] = "Proto_ParkourActivitySettle"] = 18, r[e[19] = "Proto_DailyAdventureActivitySettle"] = 19, r[e[20] = "Proto_LongShanActivitySettle"] = 20, r[e[21] = "Proto_SignActivitySettle"] = 21, r[e[22] = "Proto_BossRushActivitySettle"] = 22, r[e[23] = "Proto_PromotionActivity"] = 23, r[e[24] = "Proto_RogueActivitySettle"] = 24, r[e[25] = "Proto_TowerDefenceActivitySettle"] = 25, r[e[26] = "Proto_ExploreToolUnlock"] = 26, r[e[27] = "Proto_CalabashFixLevelExp"] = 27, r[e[28] = "Proto_ActivityNotice"] = 28, r[e[29] = "Proto_TrackMoonPhaseSettle"] = 29, r[e[30] = "Proto_TrackMoonSettle"] = 30, r[e[31] = "Proto_CircumFluenceSettle"] = 31, r[e[32] = "Proto_CorniceMeetingActivitySettle"] = 32, r[e[33] = "Proto_RiskHarvestSettle"] = 33, r[e[34] = "Proto_BlackCoastThemeSettle"] = 34, r[e[35] = "Proto_PreheatSignSettle"] = 35, r[e[36] = "Proto_MowTower"] = 36, r[e[37] = "Proto_RogueWhiteCatLimitRewardReissue"] = 37, r[e[38] = "Proto_SpecialItemUnlock"] = 38, r[e[39] = "Proto_SpringSignSettle"] = 39, r[e[40] = "Proto_RoleSkinTrialActivitySettle"] = 40, r[e[41] = "Proto_FishingActivityLimitSettleReward"] = 41, r[e[42] = "Proto_TeamParkOurSettleReward"] = 42, r[e[43] = "Proto_RogueWeeklyCycleAward"] = 43, r[e[44] = "Proto_BabelTowerDailyTaskResetReward"] = 44, r[e[45] = "Proto_BabelTowerCloseReward"] = 45, r[e[46] = "Proto_ExploreActivitySettle"] = 46, r[e[47] = "Proto_AvignonMailSettle"] = 47, r[e[48] = "Proto_CircumFluenceCloseNotice"] = 48, r[e[49] = "Proto_RogueResTaskAwardRecoup"] = 49, r[e[50] = "Proto_CiacconaActivitySettle"] = 50, r[e[51] = "Proto_DangoMonopolyGridReward"] = 51, r[e[52] = "Proto_DangoMonopolyBoardReward"] = 52, r[e[53] = "Proto_AbyssActivityRewardSettle"] = 53, r[e[54] = "Proto_RacingBetsActivitySettle"] = 54, r[e[55] = "Proto_ConsumptiveActivitySettle"] = 55, r[e[56] = "Proto_ConsumptiveShopSettle"] = 56, r[e[57] = "Proto_SlashAndTowerSettle"] = 57, r[e[58] = "Proto_TowerMailSettle"] = 58, r[e[59] = "Proto_BirthDaySettle"] = 59, r[e[60] = "Proto_RacingBetsActivityEnd"] = 60, r[e[61] = "Proto_NewbieCarnivalReissueAward"] = 61, r[e[62] = "Proto_PhantomBattleLimitSettleReward"] = 62, r[e[63] = "Proto_FloroMailSettle"] = 63, r[e[64] = "Proto_FixQuestTreasureBox"] = 64, r[e[65] = "Proto_TrapDefenseActivitySettle"] = 65, r[e[66] = "Proto_FunPlayActivityClose"] = 66, r[e[67] = "Proto_JinZhouFlySend"] = 67, r[e[68] = "Proto_PhotoFightActivityClose"] = 68, r[e[69] = "Proto_SurvivorsTaskReward"] = 69, r[e[70] = "Proto_SurvivorsScoreReward"] = 70, r[e[71] = "Proto_HonamiStoryLimitSettleReward"] = 71, r[e[72] = "Proto_RegressActivityDelayOpen"] = 72, r[e[73] = "Proto_ArtemisActivityReward"] = 73, r[e[74] = "Proto_MotorcycleIpLink"] = 74, r[e[75] = "Proto_InfrThemeActivityClose"] = 75, r[e[76] = "Proto_NewTowerScoreReward"] = 76, r[e[77] = "Proto_MotorLimitSettleReward"] = 77, r[e[78] = "Proto_NewPlayerSupportActTaskRewardReissue"] = 78, r[e[79] = "Proto_MotorParkourActivityReward"] = 79, r[e[80] = "Proto_TotalTopUpSettleReward"] = 80, r[e[81] = "Proto_MotorFightActivityClose"] = 81, r[e[82] = "Proto_WeekCardRewardSettle"] = 82, r[e[83] = "Proto_FarmGoldActivityRewardReissue"] = 83, r[e[84] = "Proto_SpringFestival31MailSettle"] = 84, r[e[85] = "Proto_MotorDevelopActivitySettle"] = 85, r[e[86] = "Proto_PhantomVicePolishNotice"] = 86, r[e[87] = "Proto_FlagChallengeTaskRewardSettle"] = 87, r[e[88] = "Proto_TotalTopUpReplenishment"] = 88, r[e[89] = "Proto_FeiXuePreheatRewardSettle"] = 89, r[e[90] = "Proto_RhythmLimitTaskReissue"] = 90, r[e[91] = "Proto_DropCatchActivityReward"] = 91, r[e[92] = "Proto_NewTowerSeasonAward"] = 92, r[e[93] = "Proto_NewTowerSeasonScoreAward"] = 93, r[e[94] = "Proto_BossPilingTaskRewardSettle"] = 94, r[e[95] = "eqC"] = 95, r[e[96] = "Proto_ThemeCelebrationWuWu"] = 96, r[e[97] = "Proto_TotalTopUpCloseReplenishment"] = 97, r[e[98] = "Proto_MotorDecalActivity"] = 98, r[e[99] = "Proto_PinballMailSettle"] = 99, r[e[100] = "Proto_LinkageCheckInSettle"] = 100, r[e[101] = "Proto_RoleGiftSettle"] = 101, r[e[102] = "Proto_KurotatoLimitRewardReissue"] = 102, r[e[103] = "Proto_KurotatoScoreRewardReissue"] = 103, r[e[104] = "Proto_KurotatoResRewardReissue"] = 104, r[e[105] = "Proto_GachaAccumulateRewardSettle"] = 105, r[e[106] = "Proto_OnlineMotorSettle"] = 106, r[e[107] = "Proto_EdgeRunnerActivityMailSettle"] = 107, r[e[108] = "Proto_WeeklyFrameScoreRewardReissue"] = 108, r[e[109] = "Proto_XboxGift"] = 109, r[e[110] = "Proto_DangoBrawlActivityMailSettle"] = 110, r[e[111] = "Proto_RoverRogueTaskRewardSettle"] = 111, r[e[112] = "Proto_QingXiaoActivityMailSettle"] = 112, r[e[113] = "Proto_TimePointRewardActivityMailSettle"] = 113, r); o.kss = (llr.create = function r(t)
+    }, dlr); o.R5s = (r = {}, (t = Object.create(r))[r[0] = "cVu"] = 0, t[r[1] = "Proto_BagFull"] = 1, t[r[2] = "Proto_Public"] = 2, t[r[3] = "Proto_OfflineEventAdd"] = 3, t[r[4] = "Proto_QuestNpcAction"] = 4, t[r[5] = "D5s"] = 5, t[r[6] = "Proto_ReportPlayer"] = 6, t[r[7] = "Proto_MonthCardRemind"] = 7, t[r[8] = "Proto_BattlePassSettle"] = 8, t[r[9] = "Proto_PayRebate"] = 9, t[r[10] = "Proto_RemoveTemporaryTeleportBySceneDataLayerChange"] = 10, t[r[11] = "R8n"] = 11, t[r[12] = "Proto_PayRefund"] = 12, t[r[13] = "Proto_Replenishment"] = 13, t[r[14] = "Proto_GatherActivitySettle"] = 14, t[r[15] = "Proto_HarvestActivitySettle"] = 15, t[r[16] = "Proto_RoleTrialActivitySettle"] = 16, t[r[17] = "Proto_KuroBbsFirstBind"] = 17, t[r[18] = "Proto_ParkourActivitySettle"] = 18, t[r[19] = "Proto_DailyAdventureActivitySettle"] = 19, t[r[20] = "Proto_LongShanActivitySettle"] = 20, t[r[21] = "Proto_SignActivitySettle"] = 21, t[r[22] = "Proto_BossRushActivitySettle"] = 22, t[r[23] = "Proto_PromotionActivity"] = 23, t[r[24] = "Proto_RogueActivitySettle"] = 24, t[r[25] = "Proto_TowerDefenceActivitySettle"] = 25, t[r[26] = "Proto_ExploreToolUnlock"] = 26, t[r[27] = "Proto_CalabashFixLevelExp"] = 27, t[r[28] = "Proto_ActivityNotice"] = 28, t[r[29] = "Proto_TrackMoonPhaseSettle"] = 29, t[r[30] = "Proto_TrackMoonSettle"] = 30, t[r[31] = "Proto_CircumFluenceSettle"] = 31, t[r[32] = "Proto_CorniceMeetingActivitySettle"] = 32, t[r[33] = "Proto_RiskHarvestSettle"] = 33, t[r[34] = "Proto_BlackCoastThemeSettle"] = 34, t[r[35] = "Proto_PreheatSignSettle"] = 35, t[r[36] = "Proto_MowTower"] = 36, t[r[37] = "Proto_RogueWhiteCatLimitRewardReissue"] = 37, t[r[38] = "Proto_SpecialItemUnlock"] = 38, t[r[39] = "Proto_SpringSignSettle"] = 39, t[r[40] = "Proto_RoleSkinTrialActivitySettle"] = 40, t[r[41] = "Proto_FishingActivityLimitSettleReward"] = 41, t[r[42] = "Proto_TeamParkOurSettleReward"] = 42, t[r[43] = "Proto_RogueWeeklyCycleAward"] = 43, t[r[44] = "Proto_BabelTowerDailyTaskResetReward"] = 44, t[r[45] = "Proto_BabelTowerCloseReward"] = 45, t[r[46] = "Proto_ExploreActivitySettle"] = 46, t[r[47] = "Proto_AvignonMailSettle"] = 47, t[r[48] = "Proto_CircumFluenceCloseNotice"] = 48, t[r[49] = "Proto_RogueResTaskAwardRecoup"] = 49, t[r[50] = "Proto_CiacconaActivitySettle"] = 50, t[r[51] = "Proto_DangoMonopolyGridReward"] = 51, t[r[52] = "Proto_DangoMonopolyBoardReward"] = 52, t[r[53] = "Proto_AbyssActivityRewardSettle"] = 53, t[r[54] = "Proto_RacingBetsActivitySettle"] = 54, t[r[55] = "Proto_ConsumptiveActivitySettle"] = 55, t[r[56] = "Proto_ConsumptiveShopSettle"] = 56, t[r[57] = "Proto_SlashAndTowerSettle"] = 57, t[r[58] = "Proto_TowerMailSettle"] = 58, t[r[59] = "Proto_BirthDaySettle"] = 59, t[r[60] = "Proto_RacingBetsActivityEnd"] = 60, t[r[61] = "Proto_NewbieCarnivalReissueAward"] = 61, t[r[62] = "Proto_PhantomBattleLimitSettleReward"] = 62, t[r[63] = "Proto_FloroMailSettle"] = 63, t[r[64] = "Proto_FixQuestTreasureBox"] = 64, t[r[65] = "Proto_TrapDefenseActivitySettle"] = 65, t[r[66] = "Proto_FunPlayActivityClose"] = 66, t[r[67] = "Proto_JinZhouFlySend"] = 67, t[r[68] = "Proto_PhotoFightActivityClose"] = 68, t[r[69] = "Proto_SurvivorsTaskReward"] = 69, t[r[70] = "Proto_SurvivorsScoreReward"] = 70, t[r[71] = "Proto_HonamiStoryLimitSettleReward"] = 71, t[r[72] = "Proto_RegressActivityDelayOpen"] = 72, t[r[73] = "Proto_ArtemisActivityReward"] = 73, t[r[74] = "Proto_MotorcycleIpLink"] = 74, t[r[75] = "Proto_InfrThemeActivityClose"] = 75, t[r[76] = "Proto_NewTowerScoreReward"] = 76, t[r[77] = "Proto_MotorLimitSettleReward"] = 77, t[r[78] = "Proto_NewPlayerSupportActTaskRewardReissue"] = 78, t[r[79] = "Proto_MotorParkourActivityReward"] = 79, t[r[80] = "Proto_TotalTopUpSettleReward"] = 80, t[r[81] = "Proto_MotorFightActivityClose"] = 81, t[r[82] = "Proto_WeekCardRewardSettle"] = 82, t[r[83] = "Proto_FarmGoldActivityRewardReissue"] = 83, t[r[84] = "Proto_SpringFestival31MailSettle"] = 84, t[r[85] = "Proto_MotorDevelopActivitySettle"] = 85, t[r[86] = "Proto_PhantomVicePolishNotice"] = 86, t[r[87] = "Proto_FlagChallengeTaskRewardSettle"] = 87, t[r[88] = "Proto_TotalTopUpReplenishment"] = 88, t[r[89] = "Proto_FeiXuePreheatRewardSettle"] = 89, t[r[90] = "Proto_RhythmLimitTaskReissue"] = 90, t[r[91] = "Proto_DropCatchActivityReward"] = 91, t[r[92] = "Proto_NewTowerSeasonAward"] = 92, t[r[93] = "Proto_NewTowerSeasonScoreAward"] = 93, t[r[94] = "Proto_BossPilingTaskRewardSettle"] = 94, t[r[95] = "eqC"] = 95, t[r[96] = "Proto_ThemeCelebrationWuWu"] = 96, t[r[97] = "Proto_TotalTopUpCloseReplenishment"] = 97, t[r[98] = "Proto_MotorDecalActivity"] = 98, t[r[99] = "Proto_PinballMailSettle"] = 99, t[r[100] = "Proto_LinkageCheckInSettle"] = 100, t[r[101] = "Proto_RoleGiftSettle"] = 101, t[r[102] = "Proto_KurotatoLimitRewardReissue"] = 102, t[r[103] = "Proto_KurotatoScoreRewardReissue"] = 103, t[r[104] = "Proto_KurotatoResRewardReissue"] = 104, t[r[105] = "Proto_GachaAccumulateRewardSettle"] = 105, t[r[106] = "Proto_OnlineMotorSettle"] = 106, t[r[107] = "Proto_EdgeRunnerActivityMailSettle"] = 107, t[r[108] = "Proto_WeeklyFrameScoreRewardReissue"] = 108, t[r[109] = "Proto_XboxGift"] = 109, t[r[110] = "Proto_DangoBrawlActivityMailSettle"] = 110, t[r[111] = "Proto_RoverRogueTaskRewardSettle"] = 111, t[r[112] = "Proto_QingXiaoActivityMailSettle"] = 112, t[r[113] = "Proto_TimePointRewardActivityMailSettle"] = 113, t); o.kss = (llr.create = function r(t)
     {
         return new llr(t)
     }; llr.encode = function r(t, e)
@@ -160913,7 +160913,7 @@ $root.Aki = function ()
             i >>> 3 == 4 ? n.Hb_ = $root.Aki.Protocol.Hb_.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, ylr); o.Tom = (t = {}, (e = Object.create(t))[t[0] = "Proto_MarkNormal"] = 0, e[t[1] = "Proto_MarkDisable"] = 1, e[t[2] = "Proto_MarkComplete"] = 2, e); o.ubs = (Slr.create = function r(t)
+    }, ylr); o.Tom = (e = {}, (r = Object.create(e))[e[0] = "Proto_MarkNormal"] = 0, r[e[1] = "Proto_MarkDisable"] = 1, r[e[2] = "Proto_MarkComplete"] = 2, r); o.ubs = (Slr.create = function r(t)
     {
         return new Slr(t)
     }; Slr.encode = function r(t, e)
@@ -161167,7 +161167,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Llr); o.U5s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Hide"] = 0, t[r[1] = "Proto_ShowNormal"] = 1, t[r[2] = "Proto_ShowDisable"] = 2, t); o.P5s = (xlr.create = function r(t)
+    }, Llr); o.U5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Hide"] = 0, e[t[1] = "Proto_ShowNormal"] = 1, e[t[2] = "Proto_ShowDisable"] = 2, e); o.P5s = (xlr.create = function r(t)
     {
         return new xlr(t)
     }; xlr.encode = function r(t, e)
@@ -161281,10 +161281,10 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }; Vlr.ENUMS = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_Custom"] = 1, r[e[2] = "aTs"] = 2, r[e[3] = "uHc"] = 3, r[e[4] = "Proto_TemporaryTeleport"] = 4, r[e[5] = "Proto_SoundBox"] = 5, r[e[6] = "O7n"] = 6, r[e[7] = "Proto_TreasureBoxPoint"] = 7, r[e[8] = "Proto_CalmingWindBell"] = 8, r[e[9] = "Proto_EnrichmentArea"] = 9, r[e[10] = "Proto_EnrichmentAreaChild"] = 10, r[e[11] = "Proto_HookLockSoundBox"] = 11, r[e[12] = "Proto_HonamiStory"] = 12, r[e[13] = "Proto_HonamiStoryChild"] = 13, r[e[14] = "Proto_LahairoHookLock"] = 14, r[e[15] = "Proto_LiangYuanSoundBox"] = 15, r), Vlr); o.Jss = (Object.defineProperty(Klr.prototype, "C6n",
+    }; Vlr.ENUMS = (r = {}, (t = Object.create(r))[r[0] = "Proto_None"] = 0, t[r[1] = "Proto_Custom"] = 1, t[r[2] = "aTs"] = 2, t[r[3] = "uHc"] = 3, t[r[4] = "Proto_TemporaryTeleport"] = 4, t[r[5] = "Proto_SoundBox"] = 5, t[r[6] = "O7n"] = 6, t[r[7] = "Proto_TreasureBoxPoint"] = 7, t[r[8] = "Proto_CalmingWindBell"] = 8, t[r[9] = "Proto_EnrichmentArea"] = 9, t[r[10] = "Proto_EnrichmentAreaChild"] = 10, t[r[11] = "Proto_HookLockSoundBox"] = 11, t[r[12] = "Proto_HonamiStory"] = 12, t[r[13] = "Proto_HonamiStoryChild"] = 13, t[r[14] = "Proto_LahairoHookLock"] = 14, t[r[15] = "Proto_LiangYuanSoundBox"] = 15, t), Vlr); o.Jss = (Object.defineProperty(Klr.prototype, "C6n",
     {
-        get: $util.oneOfGetter(t = ["N7n", "G7n"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["N7n", "G7n"]),
+        set: $util.oneOfSetter(e)
     }); Klr.create = function r(t)
     {
         return new Klr(t)
@@ -161782,7 +161782,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, $br); o.x5s = (e = {}, (r = Object.create(e))[e[0] = "Proto_HotKey"] = 0, r[e[1] = "Proto_Mouse"] = 1, r[e[2] = "Proto_Other"] = 2, r); o.fas = (vbr.create = function r(t)
+    }, $br); o.x5s = (r = {}, (t = Object.create(r))[r[0] = "Proto_HotKey"] = 0, t[r[1] = "Proto_Mouse"] = 1, t[r[2] = "Proto_Other"] = 2, t); o.fas = (vbr.create = function r(t)
     {
         return new vbr(t)
     }; vbr.encode = function r(t, e)
@@ -162090,7 +162090,7 @@ $root.Aki = function ()
             i >>> 3 == 6 ? (n.pm1 && n.pm1.length || (n.pm1 = []), n.pm1.push($root.Aki.Protocol.ym1.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, Wbr); o.b5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_TimeOut"] = 0, e[t[1] = "Proto_NotAccept"] = 1, e[t[2] = "Proto_ServerError"] = 2, e); o.B5s = (r = {}, (t = Object.create(r))[r[0] = "Proto_WaiteConfirm"] = 0, t[r[1] = "Proto_ReadyConfirm"] = 1, t[r[2] = "Proto_EnterInst"] = 2, t[r[3] = "Proto_EnterInstStart"] = 3, t); o.q5s = (e = {}, (r = Object.create(e))[e[0] = "Proto_NotConfirm"] = 0, r[e[1] = "Proto_Refuse"] = 1, r[e[2] = "Proto_Initiative"] = 2, r[e[3] = "Proto_BeKick"] = 3, r[e[4] = "Proto_HostLeave"] = 4, r[e[5] = "Proto_EnterInstance"] = 5, r[e[6] = "Proto_MatchServerDisable"] = 6, r[e[7] = "Proto_MatchGM"] = 7, r[e[8] = "Proto_EnterBigWorldInst"] = 8, r[e[9] = "Proto_EnableFunction"] = 9, r[e[10] = "Proto_DisabledOnlineNodeEvent"] = 10, r[e[11] = "Proto_DoCloseOnlineMatching"] = 11, r[e[12] = "Proto_PlayFlow"] = 12, r[e[13] = "Proto_MatchClientVersion"] = 13, r); o.G5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Wait"] = 0, e[t[2] = "C9u"] = 2, e[t[3] = "Proto_Matching"] = 3, e[t[4] = "CTs"] = 4, e[t[5] = "Proto_Selecting"] = 5, e[t[6] = "Proto_Teleporting"] = 6, e[t[7] = "Proto_Max"] = 7, e); o.GR_ = (r = {}, (t = Object.create(r))[r[0] = "jc_"] = 0, t[r[1] = "Proto_ActiveRefuse"] = 1, t[r[2] = "Proto_TimeOutRefuse"] = 2, t); o.Eas = (gbr.create = function r(t)
+    }, Wbr); o.b5s = (e = {}, (r = Object.create(e))[e[0] = "Proto_TimeOut"] = 0, r[e[1] = "Proto_NotAccept"] = 1, r[e[2] = "Proto_ServerError"] = 2, r); o.B5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_WaiteConfirm"] = 0, e[t[1] = "Proto_ReadyConfirm"] = 1, e[t[2] = "Proto_EnterInst"] = 2, e[t[3] = "Proto_EnterInstStart"] = 3, e); o.q5s = (r = {}, (t = Object.create(r))[r[0] = "Proto_NotConfirm"] = 0, t[r[1] = "Proto_Refuse"] = 1, t[r[2] = "Proto_Initiative"] = 2, t[r[3] = "Proto_BeKick"] = 3, t[r[4] = "Proto_HostLeave"] = 4, t[r[5] = "Proto_EnterInstance"] = 5, t[r[6] = "Proto_MatchServerDisable"] = 6, t[r[7] = "Proto_MatchGM"] = 7, t[r[8] = "Proto_EnterBigWorldInst"] = 8, t[r[9] = "Proto_EnableFunction"] = 9, t[r[10] = "Proto_DisabledOnlineNodeEvent"] = 10, t[r[11] = "Proto_DoCloseOnlineMatching"] = 11, t[r[12] = "Proto_PlayFlow"] = 12, t[r[13] = "Proto_MatchClientVersion"] = 13, t); o.G5s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Wait"] = 0, r[e[2] = "C9u"] = 2, r[e[3] = "Proto_Matching"] = 3, r[e[4] = "CTs"] = 4, r[e[5] = "Proto_Selecting"] = 5, r[e[6] = "Proto_Teleporting"] = 6, r[e[7] = "Proto_Max"] = 7, r); o.GR_ = (t = {}, (e = Object.create(t))[t[0] = "jc_"] = 0, e[t[1] = "Proto_ActiveRefuse"] = 1, e[t[2] = "Proto_TimeOutRefuse"] = 2, e); o.Eas = (gbr.create = function r(t)
     {
         return new gbr(t)
     }; gbr.encode = function r(t, e)
@@ -162210,8 +162210,8 @@ $root.Aki = function ()
         return n
     }, ybr); o.O5s = (Object.defineProperty(Sbr.prototype, "TPc",
     {
-        get: $util.oneOfGetter(e = ["vPc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["vPc"]),
+        set: $util.oneOfSetter(r)
     }); Sbr.create = function r(t)
     {
         return new Sbr(t)
@@ -162451,8 +162451,8 @@ $root.Aki = function ()
         return n
     }, Lbr); o.Bas = (Object.defineProperty(xbr.prototype, "TPc",
     {
-        get: $util.oneOfGetter(r = ["vPc"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["vPc"]),
+        set: $util.oneOfSetter(t)
     }); xbr.create = function r(t)
     {
         return new xbr(t)
@@ -163042,8 +163042,8 @@ $root.Aki = function ()
         return n
     }, l2r); o.bPc = (Object.defineProperty(b2r.prototype, "LPc",
     {
-        get: $util.oneOfGetter(t = ["SPc"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["SPc"]),
+        set: $util.oneOfSetter(e)
     }); b2r.create = function r(t)
     {
         return new b2r(t)
@@ -163114,8 +163114,8 @@ $root.Aki = function ()
         return n
     }, R2r); o.lqc = (Object.defineProperty(k2r.prototype, "LPc",
     {
-        get: $util.oneOfGetter(e = ["SPc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["SPc"]),
+        set: $util.oneOfSetter(r)
     }); k2r.create = function r(t)
     {
         return new k2r(t)
@@ -163285,7 +163285,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, g2r); o.Icf = (r = {}, (t = Object.create(r))[r[0] = "Proto_Unknown"] = 0, t[r[1] = "Proto_Single"] = 1, t[r[2] = "Proto_Limited"] = 2, t[r[3] = "Proto_Cycle"] = 3, t); o.Tcf = (E2r.create = function r(t)
+    }, g2r); o.Icf = (t = {}, (e = Object.create(t))[t[0] = "Proto_Unknown"] = 0, e[t[1] = "Proto_Single"] = 1, e[t[2] = "Proto_Limited"] = 2, e[t[3] = "Proto_Cycle"] = 3, e); o.Tcf = (E2r.create = function r(t)
     {
         return new E2r(t)
     }; E2r.encode = function r(t, e)
@@ -164833,7 +164833,7 @@ $root.Aki = function ()
             i >>> 3 == 15 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Twr); o.Clc = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_Daily"] = 1, r[e[2] = "Proto_Weekly"] = 2, r[e[3] = "Proto_Monthly"] = 3, r[e[4] = "Proto_Forever"] = 4, r); o.H5s = (Iwr.create = function r(t)
+    }, Twr); o.Clc = (r = {}, (t = Object.create(r))[r[0] = "Proto_None"] = 0, t[r[1] = "Proto_Daily"] = 1, t[r[2] = "Proto_Weekly"] = 2, t[r[3] = "Proto_Monthly"] = 3, t[r[4] = "Proto_Forever"] = 4, t); o.H5s = (Iwr.create = function r(t)
     {
         return new Iwr(t)
     }; Iwr.encode = function r(t, e)
@@ -165385,7 +165385,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Jwr); o.K5s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Normal"] = 0, e[t[1] = "Proto_Direct"] = 1, e); o.Q5s = (Xwr.create = function r(t)
+    }, Jwr); o.K5s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Normal"] = 0, r[e[1] = "Proto_Direct"] = 1, r); o.Q5s = (Xwr.create = function r(t)
     {
         return new Xwr(t)
     }; Xwr.encode = function r(t, e)
@@ -166164,7 +166164,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, bRr); o.Xzg = (r = {}, (t = Object.create(r))[r[0] = "Proto_PhBaDefault"] = 0, t[r[1] = "Proto_PhBaLock"] = 1, t[r[2] = "Proto_PhBaDiscard"] = 2, t); o.Yzg = (wRr.create = function r(t)
+    }, bRr); o.Xzg = (t = {}, (e = Object.create(t))[t[0] = "Proto_PhBaDefault"] = 0, e[t[1] = "Proto_PhBaLock"] = 1, e[t[2] = "Proto_PhBaDiscard"] = 2, e); o.Yzg = (wRr.create = function r(t)
     {
         return new wRr(t)
     }; wRr.encode = function r(t, e)
@@ -166189,7 +166189,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, wRr); o.Jzg = (e = {}, (r = Object.create(e))[e[0] = "Proto_PhBaCostDefault"] = 0, r[e[1] = "Proto_PhBaCost1"] = 1, r[e[3] = "Proto_PhBaCost3"] = 3, r[e[4] = "Proto_PhBaCost4"] = 4, r); o.zzg = (RRr.create = function r(t)
+    }, wRr); o.Jzg = (r = {}, (t = Object.create(r))[r[0] = "Proto_PhBaCostDefault"] = 0, t[r[1] = "Proto_PhBaCost1"] = 1, t[r[3] = "Proto_PhBaCost3"] = 3, t[r[4] = "Proto_PhBaCost4"] = 4, t); o.zzg = (RRr.create = function r(t)
     {
         return new RRr(t)
     }; RRr.encode = function r(t, e)
@@ -167595,7 +167595,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, b3r); o.Oxu = (t = {}, (e = Object.create(t))[t[0] = "Proto_AutoLock"] = 0, e[t[1] = "Proto_AutoDisuse"] = 1, e); o.Txu = (w3r.create = function r(t)
+    }, b3r); o.Oxu = (e = {}, (r = Object.create(e))[e[0] = "Proto_AutoLock"] = 0, r[e[1] = "Proto_AutoDisuse"] = 1, r); o.Txu = (w3r.create = function r(t)
     {
         return new w3r(t)
     }; w3r.encode = function r(t, e)
@@ -167830,7 +167830,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, g3r); o.Fxu = (r = {}, (t = Object.create(r))[r[0] = "Z6n"] = 0, t[r[1] = "Proto_Disuse"] = 1, t[r[2] = "UTs"] = 2, t); o.Rxu = (E3r.create = function r(t)
+    }, g3r); o.Fxu = (t = {}, (e = Object.create(t))[t[0] = "Z6n"] = 0, e[t[1] = "Proto_Disuse"] = 1, e[t[2] = "UTs"] = 2, e); o.Rxu = (E3r.create = function r(t)
     {
         return new E3r(t)
     }; E3r.encode = function r(t, e)
@@ -169585,7 +169585,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, Lkr); o.t8s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Spurt"] = 0, r[e[1] = "Proto_Pullback"] = 1, r[e[2] = "Proto_BeLand"] = 2, r[e[3] = "Proto_MotionJump"] = 3, r[e[4] = "Proto_AirSprint"] = 4, r[e[5] = "Proto_BackFlip"] = 5, r[e[6] = "Proto_StepAcross"] = 6, r[e[7] = "Proto_ClimbTop"] = 7, r[e[8] = "Proto_LimitDodge"] = 8, r[e[9] = "Proto_CounterAttack"] = 9, r); o.Hls = (xkr.create = function r(t)
+    }, Lkr); o.t8s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Spurt"] = 0, t[r[1] = "Proto_Pullback"] = 1, t[r[2] = "Proto_BeLand"] = 2, t[r[3] = "Proto_MotionJump"] = 3, t[r[4] = "Proto_AirSprint"] = 4, t[r[5] = "Proto_BackFlip"] = 5, t[r[6] = "Proto_StepAcross"] = 6, t[r[7] = "Proto_ClimbTop"] = 7, t[r[8] = "Proto_LimitDodge"] = 8, t[r[9] = "Proto_CounterAttack"] = 9, t); o.Hls = (xkr.create = function r(t)
     {
         return new xkr(t)
     }; xkr.encode = function r(t, e)
@@ -169816,7 +169816,7 @@ $root.Aki = function ()
             i >>> 3 == 14 ? n.P8n = t.string() : t.skipType(7 & i)
         }
         return n
-    }, Zkr); o.hTs = (t = {}, (e = Object.create(t))[t[0] = "Proto_InActive"] = 0, e[t[1] = "CTs"] = 1, e[t[2] = "nvs"] = 2, e[t[3] = "a3_"] = 3, e[t[4] = "Proto_Delete"] = 4, e); o.i8s = (r7r.create = function r(t)
+    }, Zkr); o.hTs = (e = {}, (r = Object.create(e))[e[0] = "Proto_InActive"] = 0, r[e[1] = "CTs"] = 1, r[e[2] = "nvs"] = 2, r[e[3] = "a3_"] = 3, r[e[4] = "Proto_Delete"] = 4, r); o.i8s = (r7r.create = function r(t)
     {
         return new r7r(t)
     }; r7r.encode = function r(t, e)
@@ -169943,7 +169943,7 @@ $root.Aki = function ()
             else t.skipType(7 & i)
         }
         return n
-    }, i7r); o.r8s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Enter"] = 0, t[r[1] = "Zbs"] = 1, t); o.u1s = (a7r.create = function r(t)
+    }, i7r); o.r8s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Enter"] = 0, e[t[1] = "Zbs"] = 1, e); o.u1s = (a7r.create = function r(t)
     {
         return new a7r(t)
     }; a7r.encode = function r(t, e)
@@ -171059,7 +171059,7 @@ $root.Aki = function ()
             i >>> 3 == 13 ? n.eH1 = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, Z7r); o.iH1 = (e = {}, (r = Object.create(e))[e[0] = "x5n"] = 0, r[e[1] = "Proto_Inherit"] = 1, r); o.epu = (rPr.create = function r(t)
+    }, Z7r); o.iH1 = (r = {}, (t = Object.create(r))[r[0] = "x5n"] = 0, t[r[1] = "Proto_Inherit"] = 1, t); o.epu = (rPr.create = function r(t)
     {
         return new rPr(t)
     }; rPr.encode = function r(t, e)
@@ -171105,7 +171105,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, tPr); o.npu = (t = {}, (e = Object.create(t))[t[0] = "Proto_QuestResource"] = 0, e[t[1] = "Proto_QuestResourceShow"] = 1, e[t[2] = "Proto_QuestFocus"] = 2, e); o.L2u = (ePr.create = function r(t)
+    }, tPr); o.npu = (e = {}, (r = Object.create(e))[e[0] = "Proto_QuestResource"] = 0, r[e[1] = "Proto_QuestResourceShow"] = 1, r[e[2] = "Proto_QuestFocus"] = 2, r); o.L2u = (ePr.create = function r(t)
     {
         return new ePr(t)
     }; ePr.encode = function r(t, e)
@@ -171120,7 +171120,7 @@ $root.Aki = function ()
             i >>> 3 == 13 ? n.x9n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, ePr); o.A2u = (r = {}, (t = Object.create(r))[r[0] = "Proto_EnterSealedArea"] = 0, t[r[1] = "Proto_ForceOccupyFail"] = 1, t[r[2] = "Proto_EnterMultiMode"] = 2, t[r[3] = "Proto_BtSuspend"] = 3, t[r[4] = "Proto_EnterSpecialScene"] = 4, t[r[5] = "Proto_ClientRequest"] = 5, t[r[6] = "Proto_QuestFinish"] = 6, t[r[7] = "Proto_LoginEventCheck"] = 7, t[r[8] = "Proto_GmRequest"] = 8, t); o.g6u = (oPr.create = function r(t)
+    }, ePr); o.A2u = (t = {}, (e = Object.create(t))[t[0] = "Proto_EnterSealedArea"] = 0, e[t[1] = "Proto_ForceOccupyFail"] = 1, e[t[2] = "Proto_EnterMultiMode"] = 2, e[t[3] = "Proto_BtSuspend"] = 3, e[t[4] = "Proto_EnterSpecialScene"] = 4, e[t[5] = "Proto_ClientRequest"] = 5, e[t[6] = "Proto_QuestFinish"] = 6, e[t[7] = "Proto_LoginEventCheck"] = 7, e[t[8] = "Proto_GmRequest"] = 8, e); o.g6u = (oPr.create = function r(t)
     {
         return new oPr(t)
     }; oPr.encode = function r(t, e)
@@ -171277,7 +171277,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.tY0 = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, uPr); o.xM0 = (e = {}, (r = Object.create(e))[e[0] = "Proto_RecallQuestStatusInActive"] = 0, r[e[1] = "Proto_RecallQuestStatusReady"] = 1, r[e[2] = "Proto_RecallQuestStatusProgress"] = 2, r[e[3] = "Proto_RecallQuestStatusFinish"] = 3, r[e[4] = "Proto_RecallQuestStatusDelete"] = 4, r); o.BM0 = (sPr.create = function r(t)
+    }, uPr); o.xM0 = (r = {}, (t = Object.create(r))[r[0] = "Proto_RecallQuestStatusInActive"] = 0, t[r[1] = "Proto_RecallQuestStatusReady"] = 1, t[r[2] = "Proto_RecallQuestStatusProgress"] = 2, t[r[3] = "Proto_RecallQuestStatusFinish"] = 3, t[r[4] = "Proto_RecallQuestStatusDelete"] = 4, t); o.BM0 = (sPr.create = function r(t)
     {
         return new sPr(t)
     }; sPr.encode = function r(t, e)
@@ -171766,7 +171766,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, pPr); o.AZy = (t = {}, (e = Object.create(t))[t[0] = "Proto_RecallStateNotStart"] = 0, e[t[1] = "Proto_RecallStateProgress"] = 1, e[t[2] = "Proto_RecallStateFinish"] = 2, e[t[3] = "Proto_RecallStateDelete"] = 3, e); o.Ihp = (yPr.create = function r(t)
+    }, pPr); o.AZy = (e = {}, (r = Object.create(e))[e[0] = "Proto_RecallStateNotStart"] = 0, r[e[1] = "Proto_RecallStateProgress"] = 1, r[e[2] = "Proto_RecallStateFinish"] = 2, r[e[3] = "Proto_RecallStateDelete"] = 3, r); o.Ihp = (yPr.create = function r(t)
     {
         return new yPr(t)
     }; yPr.encode = function r(t, e)
@@ -172719,7 +172719,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, l4r); o.i6n = (r = {}, (t = Object.create(r))[r[0] = "Proto_RangeEnter"] = 0, t[r[1] = "Proto_RangeLeave"] = 1, t[r[2] = "Proto_RangeInit"] = 2, t[r[3] = "Proto_RangeInitOut"] = 3, t); o.WR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Trigger"] = 0, r[e[1] = "Proto_Trample"] = 1, r[e[2] = "Proto_DynamicPortal"] = 2, r[e[3] = "Proto_EffectArea"] = 3, r[e[4] = "Proto_AirPassage"] = 4, r[e[5] = "lRs"] = 5, r[e[6] = "Proto_GravityFlip"] = 6, r[e[7] = "Proto_RollBlock"] = 7, r); o.QR_ = (b4r.create = function r(t)
+    }, l4r); o.i6n = (t = {}, (e = Object.create(t))[t[0] = "Proto_RangeEnter"] = 0, e[t[1] = "Proto_RangeLeave"] = 1, e[t[2] = "Proto_RangeInit"] = 2, e[t[3] = "Proto_RangeInitOut"] = 3, e); o.WR_ = (r = {}, (t = Object.create(r))[r[0] = "Proto_Trigger"] = 0, t[r[1] = "Proto_Trample"] = 1, t[r[2] = "Proto_DynamicPortal"] = 2, t[r[3] = "Proto_EffectArea"] = 3, t[r[4] = "Proto_AirPassage"] = 4, t[r[5] = "lRs"] = 5, t[r[6] = "Proto_GravityFlip"] = 6, t[r[7] = "Proto_RollBlock"] = 7, t); o.QR_ = (b4r.create = function r(t)
     {
         return new b4r(t)
     }; b4r.encode = function r(t, e)
@@ -172952,7 +172952,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, O4r); o.p2s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Up"] = 0, e[t[1] = "Proto_Down"] = 1, e); o.Bgs = (j4r.create = function r(t)
+    }, O4r); o.p2s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Up"] = 0, r[e[1] = "Proto_Down"] = 1, r); o.Bgs = (j4r.create = function r(t)
     {
         return new j4r(t)
     }; j4r.encode = function r(t, e)
@@ -173048,7 +173048,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, g4r); o.o8s = (r = {}, (t = Object.create(r))[r[0] = "eou"] = 0, t[r[1] = "Proto_Dead"] = 1, t); o.KR_ = (e = {}, (r = Object.create(e))[e[0] = "jc_"] = 0, r[e[1] = "Proto_ActiveRefuse"] = 1, r[e[2] = "Proto_TimeOutRefuse"] = 2, r); o.F1s = (E4r.create = function r(t)
+    }, g4r); o.o8s = (t = {}, (e = Object.create(t))[t[0] = "eou"] = 0, e[t[1] = "Proto_Dead"] = 1, e); o.KR_ = (r = {}, (t = Object.create(r))[r[0] = "jc_"] = 0, t[r[1] = "Proto_ActiveRefuse"] = 1, t[r[2] = "Proto_TimeOutRefuse"] = 2, t); o.F1s = (E4r.create = function r(t)
     {
         return new E4r(t)
     }; E4r.encode = function r(t, e)
@@ -173206,8 +173206,8 @@ $root.Aki = function ()
         return n
     }, I4r); o.P2d = (Object.defineProperty(F4r.prototype, "kFs",
     {
-        get: $util.oneOfGetter(t = ["iTd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["iTd"]),
+        set: $util.oneOfSetter(e)
     }); F4r.create = function r(t)
     {
         return new F4r(t)
@@ -174223,8 +174223,8 @@ $root.Aki = function ()
         return n
     }, O_r); o.GBc = (Object.defineProperty(j_r.prototype, "R5n",
     {
-        get: $util.oneOfGetter(e = ["hx1", "HB1"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["hx1", "HB1"]),
+        set: $util.oneOfSetter(r)
     }); j_r.create = function r(t)
     {
         return new j_r(t)
@@ -174275,7 +174275,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, j_r); o.ux1 = (r = {}, (t = Object.create(r))[r[0] = "Proto_GridUpdate"] = 0, t[r[1] = "Proto_ByMoveOp"] = 1, t[r[2] = "dm1"] = 2, t[r[4] = "HB1"] = 4, t); o.QB1 = (W_r.create = function r(t)
+    }, j_r); o.ux1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_GridUpdate"] = 0, e[t[1] = "Proto_ByMoveOp"] = 1, e[t[2] = "dm1"] = 2, e[t[4] = "HB1"] = 4, e); o.QB1 = (W_r.create = function r(t)
     {
         return new W_r(t)
     }; W_r.encode = function r(t, e)
@@ -174303,7 +174303,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, W_r); o.nZu = (e = {}, (r = Object.create(e))[e[0] = "Proto_LoadLevelPlayFail"] = 0, r[e[1] = "Proto_LoadLevelPlaySucc"] = 1, r[e[2] = "Proto_SkipBattle"] = 2, r); o.MEc = (g_r.create = function r(t)
+    }, W_r); o.nZu = (r = {}, (t = Object.create(r))[r[0] = "Proto_LoadLevelPlayFail"] = 0, t[r[1] = "Proto_LoadLevelPlaySucc"] = 1, t[r[2] = "Proto_SkipBattle"] = 2, t); o.MEc = (g_r.create = function r(t)
     {
         return new g_r(t)
     }; g_r.encode = function r(t, e)
@@ -174526,7 +174526,7 @@ $root.Aki = function ()
             i >>> 3 == 5 ? (n.ql1 && n.ql1.length || (n.ql1 = []), n.ql1.push($root.Aki.Protocol.Gl1.decode(t, t.uint32()))) : t.skipType(7 & i)
         }
         return n
-    }, p_r); o.pd1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_NormalSelect"] = 0, e[t[-1] = "Proto_Refresh"] = -1, e[t[-2] = "Proto_GiveUp"] = -2, e); o.EEc = (y_r.create = function r(t)
+    }, p_r); o.pd1 = (e = {}, (r = Object.create(e))[e[0] = "Proto_NormalSelect"] = 0, r[e[-1] = "Proto_Refresh"] = -1, r[e[-2] = "Proto_GiveUp"] = -2, r); o.EEc = (y_r.create = function r(t)
     {
         return new y_r(t)
     }; y_r.encode = function r(t, e)
@@ -174573,8 +174573,8 @@ $root.Aki = function ()
         return e
     }, T_r); o.PEc = (Object.defineProperty(I_r.prototype, "tT1",
     {
-        get: $util.oneOfGetter(r = ["ZEc"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["ZEc"]),
+        set: $util.oneOfSetter(t)
     }); I_r.create = function r(t)
     {
         return new I_r(t)
@@ -174786,10 +174786,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, x_r); o.OEc = (t = {}, (e = Object.create(t))[t[0] = "Proto_Unkonw"] = 0, e[t[1] = "TJ_"] = 1, e[t[2] = "Proto_GridEvent"] = 2, e[t[3] = "Proto_SelectView"] = 3, e[t[4] = "Proto_ShowView"] = 4, e[t[5] = "Proto_RogueGotoLevelPlay"] = 5, e[t[6] = "Proto_RollBuffBondLinkId"] = 6, e[t[9] = "oR1"] = 9, e[t[10] = "Proto_LightBlockByLocationEffect"] = 10, e[t[11] = "Proto_MapTeleportByLocationEffect"] = 11, e[t[12] = "Proto_ChangeEventByPos"] = 12, e); o.kEc = (Object.defineProperty(G_r.prototype, "R5n",
+    }, x_r); o.OEc = (e = {}, (r = Object.create(e))[e[0] = "Proto_Unkonw"] = 0, r[e[1] = "TJ_"] = 1, r[e[2] = "Proto_GridEvent"] = 2, r[e[3] = "Proto_SelectView"] = 3, r[e[4] = "Proto_ShowView"] = 4, r[e[5] = "Proto_RogueGotoLevelPlay"] = 5, r[e[6] = "Proto_RollBuffBondLinkId"] = 6, r[e[9] = "oR1"] = 9, r[e[10] = "Proto_LightBlockByLocationEffect"] = 10, r[e[11] = "Proto_MapTeleportByLocationEffect"] = 11, r[e[12] = "Proto_ChangeEventByPos"] = 12, r); o.kEc = (Object.defineProperty(G_r.prototype, "R5n",
     {
-        get: $util.oneOfGetter(r = ["DEc", "qEc", "GEc", "FEc", "Yr1", "LE1", "oR1", "i41", "r41", "Kxu"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["DEc", "qEc", "GEc", "FEc", "Yr1", "LE1", "oR1", "i41", "r41", "Kxu"]),
+        set: $util.oneOfSetter(t)
     }); G_r.create = function r(t)
     {
         return new G_r(t)
@@ -174910,8 +174910,8 @@ $root.Aki = function ()
         return n
     }, U_r); o.qEc = (Object.defineProperty(V_r.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["Rl1", "Ll1", "wl1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["Rl1", "Ll1", "wl1"]),
+        set: $util.oneOfSetter(e)
     }); V_r.create = function r(t)
     {
         return new V_r(t)
@@ -174989,7 +174989,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, K_r); o.bl1 = (e = {}, (r = Object.create(e))[e[0] = "Rl1"] = 0, r[e[1] = "Proto_SpecialEffect"] = 1, r[e[2] = "Proto_EventPloting"] = 2, r); o.Ll1 = (q_r.create = function r(t)
+    }, K_r); o.bl1 = (r = {}, (t = Object.create(r))[r[0] = "Rl1"] = 0, t[r[1] = "Proto_SpecialEffect"] = 1, t[r[2] = "Proto_EventPloting"] = 2, t); o.Ll1 = (q_r.create = function r(t)
     {
         return new q_r(t)
     }; q_r.encode = function r(t, e)
@@ -175044,10 +175044,10 @@ $root.Aki = function ()
             }
         }
         return n
-    }, Q_r); o.eo1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_NotInit"] = 0, e[t[1] = "Proto_WaitConfirm"] = 1, e[t[2] = "Proto_WaitEffect"] = 2, e[t[3] = "Proto_EffectInterrupt"] = 3, e); o.Mo1 = (r = {}, (t = Object.create(r))[r[0] = "Proto_UnTrigger"] = 0, t[r[1] = "Proto_PreBeginPloting"] = 1, t[r[2] = "Proto_BeginPloting"] = 2, t[r[3] = "Proto_PreBeginPlotEffecting"] = 3, t[r[4] = "Proto_BeginPlotEffecting"] = 4, t[r[5] = "Proto_PreEndPloting"] = 5, t[r[6] = "Proto_EndPloting"] = 6, t[r[7] = "Proto_PreEndPlotEffecting"] = 7, t[r[8] = "Proto_EndPlotEffecting"] = 8, t[r[9] = "Proto_PreTakeGrid"] = 9, t[r[10] = "Proto_TakeGrid"] = 10, t[r[11] = "Proto_PreFinishAward"] = 11, t[r[12] = "Proto_FinishAward"] = 12, t[r[13] = "Proto_End"] = 13, t); o.GEc = (Object.defineProperty(J_r.prototype, "Eo1",
+    }, Q_r); o.eo1 = (e = {}, (r = Object.create(e))[e[0] = "Proto_NotInit"] = 0, r[e[1] = "Proto_WaitConfirm"] = 1, r[e[2] = "Proto_WaitEffect"] = 2, r[e[3] = "Proto_EffectInterrupt"] = 3, r); o.Mo1 = (t = {}, (e = Object.create(t))[t[0] = "Proto_UnTrigger"] = 0, e[t[1] = "Proto_PreBeginPloting"] = 1, e[t[2] = "Proto_BeginPloting"] = 2, e[t[3] = "Proto_PreBeginPlotEffecting"] = 3, e[t[4] = "Proto_BeginPlotEffecting"] = 4, e[t[5] = "Proto_PreEndPloting"] = 5, e[t[6] = "Proto_EndPloting"] = 6, e[t[7] = "Proto_PreEndPlotEffecting"] = 7, e[t[8] = "Proto_EndPlotEffecting"] = 8, e[t[9] = "Proto_PreTakeGrid"] = 9, e[t[10] = "Proto_TakeGrid"] = 10, e[t[11] = "Proto_PreFinishAward"] = 11, e[t[12] = "Proto_FinishAward"] = 12, e[t[13] = "Proto_End"] = 13, e); o.GEc = (Object.defineProperty(J_r.prototype, "Eo1",
     {
-        get: $util.oneOfGetter(e = ["QEc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["QEc"]),
+        set: $util.oneOfSetter(r)
     }); J_r.create = function r(t)
     {
         return new J_r(t)
@@ -175065,8 +175065,8 @@ $root.Aki = function ()
         return n
     }, J_r); o.FEc = (Object.defineProperty(X_r.prototype, "R5n",
     {
-        get: $util.oneOfGetter(r = ["XEc", "YEc", "JEc", "ZEc", "Al1", "nR1"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["XEc", "YEc", "JEc", "ZEc", "Al1", "nR1"]),
+        set: $util.oneOfSetter(t)
     }); X_r.create = function r(t)
     {
         return new X_r(t)
@@ -175107,7 +175107,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, X_r); o.KEc = (t = {}, (e = Object.create(t))[t[0] = "Proto_None"] = 0, e[t[1] = "Proto_GridTake"] = 1, e[t[2] = "Proto_RogueResAddRole"] = 2, e[t[3] = "Proto_PhantomEntryUnlock"] = 3, e[t[4] = "Proto_RoleBuffUnlock"] = 4, e[t[5] = "Proto_InstResult"] = 5, e[t[6] = "Proto_RoleBond"] = 6, e[t[7] = "Proto_AddToken"] = 7, e); o.XEc = (Y_r.create = function r(t)
+    }, X_r); o.KEc = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_GridTake"] = 1, r[e[2] = "Proto_RogueResAddRole"] = 2, r[e[3] = "Proto_PhantomEntryUnlock"] = 3, r[e[4] = "Proto_RoleBuffUnlock"] = 4, r[e[5] = "Proto_InstResult"] = 5, r[e[6] = "Proto_RoleBond"] = 6, r[e[7] = "Proto_AddToken"] = 7, r); o.XEc = (Y_r.create = function r(t)
     {
         return new Y_r(t)
     }; Y_r.encode = function r(t, e)
@@ -175152,8 +175152,8 @@ $root.Aki = function ()
         return n
     }, Y_r); o.YEc = (Object.defineProperty(z_r.prototype, "gm1",
     {
-        get: $util.oneOfGetter(r = ["lm1"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["lm1"]),
+        set: $util.oneOfSetter(t)
     }); z_r.create = function r(t)
     {
         return new z_r(t)
@@ -175421,8 +175421,8 @@ $root.Aki = function ()
         return n
     }, n6r); o.Yr1 = (Object.defineProperty(i6r.prototype, "Rtd",
     {
-        get: $util.oneOfGetter(t = ["btd"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["btd"]),
+        set: $util.oneOfSetter(e)
     }); i6r.create = function r(t)
     {
         return new i6r(t)
@@ -175459,8 +175459,8 @@ $root.Aki = function ()
         return n
     }, i6r); o.LE1 = (Object.defineProperty(a6r.prototype, "Eo1",
     {
-        get: $util.oneOfGetter(e = ["QEc"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["QEc"]),
+        set: $util.oneOfSetter(r)
     }); a6r.create = function r(t)
     {
         return new a6r(t)
@@ -175648,8 +175648,8 @@ $root.Aki = function ()
         return n
     }, $6r); o.SIc = (Object.defineProperty(v6r.prototype, "eT1",
     {
-        get: $util.oneOfGetter(r = ["ZI1"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["ZI1"]),
+        set: $util.oneOfSetter(t)
     }); v6r.create = function r(t)
     {
         return new v6r(t)
@@ -175737,8 +175737,8 @@ $root.Aki = function ()
         return n
     }, v6r); o.MIc = (Object.defineProperty(h6r.prototype, "R5n",
     {
-        get: $util.oneOfGetter(t = ["lIc", "_Ic", "cIc", "uIc", "dIc", "mIc", "JVc", "kl1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["lIc", "_Ic", "cIc", "uIc", "dIc", "mIc", "JVc", "kl1"]),
+        set: $util.oneOfSetter(e)
     }); h6r.create = function r(t)
     {
         return new h6r(t)
@@ -175788,7 +175788,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, h6r); o.hIc = (e = {}, (r = Object.create(e))[e[0] = "Proto_NoGain"] = 0, r[e[1] = "$9n"] = 1, r[e[2] = "Proto_TokenShop"] = 2, r[e[3] = "hxs"] = 3, r[e[4] = "RUs"] = 4, r[e[5] = "Proto_RoleBuff"] = 5, r[e[6] = "mlu"] = 6, r[e[7] = "Proto_EventGrid"] = 7, r[e[8] = "Proto_MiracleCreation"] = 8, r[e[9] = "Proto_Effect"] = 9, r[e[10] = "Proto_Complex"] = 10, r); o.lIc = (d6r.create = function r(t)
+    }, h6r); o.hIc = (r = {}, (t = Object.create(r))[r[0] = "Proto_NoGain"] = 0, t[r[1] = "$9n"] = 1, t[r[2] = "Proto_TokenShop"] = 2, t[r[3] = "hxs"] = 3, t[r[4] = "RUs"] = 4, t[r[5] = "Proto_RoleBuff"] = 5, t[r[6] = "mlu"] = 6, t[r[7] = "Proto_EventGrid"] = 7, t[r[8] = "Proto_MiracleCreation"] = 8, t[r[9] = "Proto_Effect"] = 9, t[r[10] = "Proto_Complex"] = 10, t); o.lIc = (d6r.create = function r(t)
     {
         return new d6r(t)
     }; d6r.encode = function r(t, e)
@@ -176114,8 +176114,8 @@ $root.Aki = function ()
         return n
     }, O6r); o.a5c = (Object.defineProperty(j6r.prototype, "eT1",
     {
-        get: $util.oneOfGetter(t = ["ZI1"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["ZI1"]),
+        set: $util.oneOfSetter(e)
     }); j6r.create = function r(t)
     {
         return new j6r(t)
@@ -176298,7 +176298,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, C6r); o.uu0 = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_NormalInst"] = 1, r[e[2] = "Proto_TowerTrial"] = 2, r); o.ou0 = (t = {}, (e = Object.create(t))[t[0] = "Proto_CantSave"] = 0, e[t[1] = "Proto_CanSave"] = 1, e[t[2] = "Proto_Saved"] = 2, e); o.Ltp = (r = {}, (t = Object.create(r))[r[0] = "Proto_NormalSelect"] = 0, t[r[-1] = "Proto_Refresh"] = -1, t[r[-2] = "Proto_GiveUp"] = -2, t); o.s8s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Zero"] = 0, r[e[-1] = "Proto_ShopBindId"] = -1, r[e[-2] = "Proto_EventBindId"] = -2, r[e[-3] = "Proto_EventRoleBuffBindId"] = -3, r); o.a8s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Unkonw"] = 0, e[t[1] = "hxs"] = 1, e[t[2] = "flu"] = 2, e[t[3] = "RUs"] = 3, e[t[4] = "Proto_CommonBuff"] = 4, e[t[5] = "Proto_RoleBuff"] = 5, e[t[6] = "mlu"] = 6, e[t[7] = "Proto_BranchBuff"] = 7, e[t[8] = "Proto_Miraclecreation"] = 8, e); o.h8s = (m6r.create = function r(t)
+    }, C6r); o.uu0 = (r = {}, (t = Object.create(r))[r[0] = "Proto_None"] = 0, t[r[1] = "Proto_NormalInst"] = 1, t[r[2] = "Proto_TowerTrial"] = 2, t); o.ou0 = (e = {}, (r = Object.create(e))[e[0] = "Proto_CantSave"] = 0, r[e[1] = "Proto_CanSave"] = 1, r[e[2] = "Proto_Saved"] = 2, r); o.Ltp = (t = {}, (e = Object.create(t))[t[0] = "Proto_NormalSelect"] = 0, e[t[-1] = "Proto_Refresh"] = -1, e[t[-2] = "Proto_GiveUp"] = -2, e); o.s8s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Zero"] = 0, t[r[-1] = "Proto_ShopBindId"] = -1, t[r[-2] = "Proto_EventBindId"] = -2, t[r[-3] = "Proto_EventRoleBuffBindId"] = -3, t); o.a8s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Unkonw"] = 0, r[e[1] = "hxs"] = 1, r[e[2] = "flu"] = 2, r[e[3] = "RUs"] = 3, r[e[4] = "Proto_CommonBuff"] = 4, r[e[5] = "Proto_RoleBuff"] = 5, r[e[6] = "mlu"] = 6, r[e[7] = "Proto_BranchBuff"] = 7, r[e[8] = "Proto_Miraclecreation"] = 8, r); o.h8s = (m6r.create = function r(t)
     {
         return new m6r(t)
     }; m6r.encode = function r(t, e)
@@ -176391,12 +176391,12 @@ $root.Aki = function ()
         return n
     }, N6r); o.Lqs = (Object.defineProperty(I.prototype, "l8s",
     {
-        get: $util.oneOfGetter(r = ["G2s"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["G2s"]),
+        set: $util.oneOfSetter(t)
     }), Object.defineProperty(I.prototype, "_8s",
     {
-        get: $util.oneOfGetter(r = ["O2s"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["O2s"]),
+        set: $util.oneOfSetter(t)
     }); I.create = function r(t)
     {
         return new I(t)
@@ -176555,8 +176555,8 @@ $root.Aki = function ()
         return n
     }, y6r); o.s_s = (Object.defineProperty(S6r.prototype, "u8s",
     {
-        get: $util.oneOfGetter(t = ["j2s"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["j2s"]),
+        set: $util.oneOfSetter(e)
     }); S6r.create = function r(t)
     {
         return new S6r(t)
@@ -176624,8 +176624,8 @@ $root.Aki = function ()
         return n
     }, S6r); o.tu0 = (Object.defineProperty(T6r.prototype, "u8s",
     {
-        get: $util.oneOfGetter(e = ["j2s"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["j2s"]),
+        set: $util.oneOfSetter(r)
     }); T6r.create = function r(t)
     {
         return new T6r(t)
@@ -176992,8 +176992,8 @@ $root.Aki = function ()
         return n
     }, H6r); o.Qna = (Object.defineProperty(U6r.prototype, "R5n",
     {
-        get: $util.oneOfGetter(r = ["m_s", "Pns"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["m_s", "Pns"]),
+        set: $util.oneOfSetter(t)
     }); U6r.create = function r(t)
     {
         return new U6r(t)
@@ -177098,8 +177098,8 @@ $root.Aki = function ()
         return n
     }, q6r); o.g_s = (Object.defineProperty(Q6r.prototype, "cu0",
     {
-        get: $util.oneOfGetter(t = ["ru0"]),
-        set: $util.oneOfSetter(t)
+        get: $util.oneOfGetter(e = ["ru0"]),
+        set: $util.oneOfSetter(e)
     }); Q6r.create = function r(t)
     {
         return new Q6r(t)
@@ -177363,12 +177363,12 @@ $root.Aki = function ()
         return n
     }, o8r); o.dqs = (Object.defineProperty(F.prototype, "u8s",
     {
-        get: $util.oneOfGetter(e = ["j2s"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["j2s"]),
+        set: $util.oneOfSetter(r)
     }), Object.defineProperty(F.prototype, "du0",
     {
-        get: $util.oneOfGetter(e = ["nu0"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["nu0"]),
+        set: $util.oneOfSetter(r)
     }); F.create = function r(t)
     {
         return new F(t)
@@ -177589,7 +177589,7 @@ $root.Aki = function ()
             i >>> 3 == 13 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, u8r); o.d8s = (r = {}, (t = Object.create(r))[r[0] = "Proto_Normal"] = 0, t[r[1] = "Proto_Special"] = 1, t[r[2] = "Proto_Boss"] = 2, t); o.R_s = (s8r.create = function r(t)
+    }, u8r); o.d8s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Normal"] = 0, e[t[1] = "Proto_Special"] = 1, e[t[2] = "Proto_Boss"] = 2, e); o.R_s = (s8r.create = function r(t)
     {
         return new s8r(t)
     }; s8r.encode = function r(t, e)
@@ -177638,7 +177638,7 @@ $root.Aki = function ()
             i >>> 3 == 7 ? n.UHn = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, $8r); o.m8s = (e = {}, (r = Object.create(e))[e[0] = "CMs"] = 0, r[e[-1] = "Z6n"] = -1, r[e[1] = "Proto_Active"] = 1, r); o.A_s = (v8r.create = function r(t)
+    }, $8r); o.m8s = (r = {}, (t = Object.create(r))[r[0] = "CMs"] = 0, t[r[-1] = "Z6n"] = -1, t[r[1] = "Proto_Active"] = 1, t); o.A_s = (v8r.create = function r(t)
     {
         return new v8r(t)
     }; v8r.encode = function r(t, e)
@@ -178089,7 +178089,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, E8r); o.Tqs = (t = {}, (e = Object.create(t))[t[0] = "Proto_GainDataAdd"] = 0, e[t[1] = "Proto_GainDataDelete"] = 1, e[t[2] = "Proto_GainDataUpdate"] = 2, e); o.Tfs = (C8r.create = function r(t)
+    }, E8r); o.Tqs = (e = {}, (r = Object.create(e))[e[0] = "Proto_GainDataAdd"] = 0, r[e[1] = "Proto_GainDataDelete"] = 1, r[e[2] = "Proto_GainDataUpdate"] = 2, r); o.Tfs = (C8r.create = function r(t)
     {
         return new C8r(t)
     }; C8r.encode = function r(t, e)
@@ -178798,7 +178798,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, q8r); o.gu0 = (r = {}, (t = Object.create(r))[r[0] = "Y5n"] = 0, t[r[1] = "Proto_Selectable"] = 1, t[r[2] = "Proto_Completed"] = 2, t); o.H_0 = (Q8r.create = function r(t)
+    }, q8r); o.gu0 = (t = {}, (e = Object.create(t))[t[0] = "Y5n"] = 0, e[t[1] = "Proto_Selectable"] = 1, e[t[2] = "Proto_Completed"] = 2, e); o.H_0 = (Q8r.create = function r(t)
     {
         return new Q8r(t)
     }; Q8r.encode = function r(t, e)
@@ -179175,7 +179175,7 @@ $root.Aki = function ()
             i >>> 3 == 3 ? n.Gqs = $root.Aki.Protocol.Gqs.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, sOr); o.UDm = (e = {}, (r = Object.create(e))[e[0] = "Proto_Map"] = 0, r[e[1] = "pvs"] = 1, r); o.pDm = ($Or.create = function r(t)
+    }, sOr); o.UDm = (r = {}, (t = Object.create(r))[r[0] = "Proto_Map"] = 0, t[r[1] = "pvs"] = 1, t); o.pDm = ($Or.create = function r(t)
     {
         return new $Or(t)
     }, $Or.encode = function r(t, e)
@@ -179755,7 +179755,7 @@ $root.Aki = function ()
             i >>> 3 == 11 ? n.Q4n = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, SOr); o.p8s = (t = {}, (e = Object.create(t))[t[0] = "Proto_Accepted"] = 0, e[t[1] = "Proto_Finished"] = 1, e[t[2] = "Proto_Failed"] = 2, e); o.M8s = (TOr.create = function r(t)
+    }, SOr); o.p8s = (e = {}, (r = Object.create(e))[e[0] = "Proto_Accepted"] = 0, r[e[1] = "Proto_Finished"] = 1, r[e[2] = "Proto_Failed"] = 2, r); o.M8s = (TOr.create = function r(t)
     {
         return new TOr(t)
     }; TOr.encode = function r(t, e)
@@ -180064,7 +180064,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, UOr); o.XtS = (r = {}, (t = Object.create(r))[r[0] = "Proto_Instance"] = 0, t[r[1] = "Suc"] = 1, t); o.YtS = (e = {}, (r = Object.create(e))[e[0] = "Proto_OneTime"] = 0, r[e[1] = "Proto_HsinToken"] = 1, r); o.ztS = (VOr.create = function r(t)
+    }, UOr); o.XtS = (t = {}, (e = Object.create(t))[t[0] = "Proto_Instance"] = 0, e[t[1] = "Suc"] = 1, e); o.YtS = (r = {}, (t = Object.create(r))[r[0] = "Proto_OneTime"] = 0, t[r[1] = "Proto_HsinToken"] = 1, t); o.ztS = (VOr.create = function r(t)
     {
         return new VOr(t)
     }; VOr.encode = function r(t, e)
@@ -180561,7 +180561,7 @@ $root.Aki = function ()
             }
         }
         return n
-    }, $5r); o.ZR_ = (t = {}, (e = Object.create(t))[t[0] = "Proto_Mouse"] = 0, e[t[1] = "uVn"] = 1, e); o.F1f = (r = {}, (t = Object.create(r))[r[0] = "Proto_Normal"] = 0, t[r[1] = "Proto_Motorcycle"] = 1, t); o.Zih = (v5r.create = function r(t)
+    }, $5r); o.ZR_ = (e = {}, (r = Object.create(e))[e[0] = "Proto_Mouse"] = 0, r[e[1] = "uVn"] = 1, r); o.F1f = (t = {}, (e = Object.create(t))[t[0] = "Proto_Normal"] = 0, e[t[1] = "Proto_Motorcycle"] = 1, e); o.Zih = (v5r.create = function r(t)
     {
         return new v5r(t)
     }; v5r.encode = function r(t, e)
@@ -181456,7 +181456,7 @@ $root.Aki = function ()
             i >>> 3 == 12 ? n.A8s = $root.Aki.Protocol.A8s.decode(t, t.uint32()) : t.skipType(7 & i)
         }
         return n
-    }, q5r); o.Qaf = (e = {}, (r = Object.create(e))[e[0] = "Proto_None"] = 0, r[e[1] = "Proto_QuestFix"] = 1, r[e[2] = "Proto_QuestFinish"] = 2, r[e[3] = "Proto_ActionFinish"] = 3, r[e[4] = "Proto_ActionRevert"] = 4, r[e[5] = "Proto_ConditionFinish"] = 5, r[e[6] = "cVu"] = 6, r[e[7] = "Proto_SpeakerChange"] = 7, r); o.Kaf = (Q5r.create = function r(t)
+    }, q5r); o.Qaf = (r = {}, (t = Object.create(r))[r[0] = "Proto_None"] = 0, t[r[1] = "Proto_QuestFix"] = 1, t[r[2] = "Proto_QuestFinish"] = 2, t[r[3] = "Proto_ActionFinish"] = 3, t[r[4] = "Proto_ActionRevert"] = 4, t[r[5] = "Proto_ConditionFinish"] = 5, t[r[6] = "cVu"] = 6, t[r[7] = "Proto_SpeakerChange"] = 7, t); o.Kaf = (Q5r.create = function r(t)
     {
         return new Q5r(t)
     }; Q5r.encode = function r(t, e)
@@ -182623,7 +182623,7 @@ $root.Aki = function ()
             t.skipType(7 & n)
         }
         return e
-    }, Fjr); o.P8s = (t = {}, (e = Object.create(t))[t[0] = "V2_"] = 0, e[t[1] = "Proto_Close"] = 1, e); o.U8s = (r = {}, (t = Object.create(r))[r[0] = "Proto_SneakSuccess"] = 0, t[r[1] = "Proto_SneakFail"] = 1, t); o.Kms = (Ajr.create = function r(t)
+    }, Fjr); o.P8s = (e = {}, (r = Object.create(e))[e[0] = "V2_"] = 0, r[e[1] = "Proto_Close"] = 1, r); o.U8s = (t = {}, (e = Object.create(t))[t[0] = "Proto_SneakSuccess"] = 0, e[t[1] = "Proto_SneakFail"] = 1, e); o.Kms = (Ajr.create = function r(t)
     {
         return new Ajr(t)
     }; Ajr.encode = function r(t, e)
@@ -183206,8 +183206,8 @@ $root.Aki = function ()
         return n
     }, fWr); o.hCs = (Object.defineProperty(cWr.prototype, "B8s",
     {
-        get: $util.oneOfGetter(e = ["aGs"]),
-        set: $util.oneOfSetter(e)
+        get: $util.oneOfGetter(r = ["aGs"]),
+        set: $util.oneOfSetter(r)
     }); cWr.create = function r(t)
     {
         return new cWr(t)
@@ -183750,8 +183750,8 @@ $root.Aki = function ()
         return n
     }, yWr); o.uVu = (Object.defineProperty(SWr.prototype, "wra",
     {
-        get: $util.oneOfGetter(r = ["x5n", "cVu", "Zbs"]),
-        set: $util.oneOfSetter(r)
+        get: $util.oneOfGetter(t = ["x5n", "cVu", "Zbs"]),
+        set: $util.oneOfSetter(t)
     }); SWr.create = function r(t)
     {
         return new SWr(t)
@@ -183919,12 +183919,12 @@ $root.Aki = function ()
             i >>> 3 == 9 ? n.S0a = t.int32() : t.skipType(7 & i)
         }
         return n
-    }, MWr); o.DhC = (LWr.create = function r(t)
+    }, MWr); o.MRM = (e = {}, (r = Object.create(e))[e[0] = "Proto_PathSpline"] = 0, r[e[1] = "Proto_AiSpline"] = 1, r); o.DhC = (LWr.create = function r(t)
     {
         return new LWr(t)
     }; LWr.encode = function r(t, e)
     {
-        return e = e || $Writer.create(), t.GhC && e.uint32(8).int32(t.GhC), t.r6n && e.uint32(32).int32(t.r6n), t.V4n && e.uint32(40).bool(t.V4n), t.OhC && e.uint32(88).int32(t.OhC), t.F4n && e.uint32(96).int64(t.F4n), e
+        return e = e || $Writer.create(), t.GhC && e.uint32(8).int32(t.GhC), t.r6n && e.uint32(32).int32(t.r6n), t.V4n && e.uint32(40).bool(t.V4n), t.SRM && e.uint32(72).int32(t.SRM), t.OhC && e.uint32(88).int32(t.OhC), t.F4n && e.uint32(96).int64(t.F4n), e
     }; LWr.decode = function r(t, e)
     {
         t instanceof $Reader || (t = $Reader.create(t));
@@ -183947,6 +183947,9 @@ $root.Aki = function ()
                     break;
                 case 5:
                     n.V4n = t.bool();
+                    break;
+                case 9:
+                    n.SRM = t.int32();
                     break;
                 default:
                     t.skipType(7 & i)

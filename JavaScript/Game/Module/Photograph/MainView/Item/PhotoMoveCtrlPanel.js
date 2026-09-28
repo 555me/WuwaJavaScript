@@ -50,7 +50,6 @@ class PhotoMoveCtrlPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.NZS?.Reset();
         this.NZS = void 0;
         this.HZS(4);
         this.HZS(5);

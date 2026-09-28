@@ -18,6 +18,7 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 LocalStorage_1 = require("../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
+GlobalData_1 = require("../../GlobalData");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
@@ -61,6 +62,7 @@ WorldMapUtil_1 = require("./WorldMapUtil");
 MARKICON_HALFSIZE = 70;
 MAX_INT32_NUMBER = 2147483647;
 VIEW_PORT_BUFFER_REGION = 400;
+PSO_CVARS = ["r.PSO.IgnoreCreationHints", "r.PSO.CompilationMode"];
 class WorldMapView extends UiTickViewBase_1.UiTickViewBase
 {
     constructor()
@@ -98,6 +100,7 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase
         this.z3o = !1;
         this.tKl = !1;
         this.Gfc = void 0;
+        this.xwM = new Map;
         this.e4o = () =>
         {
             var t;
@@ -344,10 +347,15 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase
         this.u2l = () =>
         {
             this.$lh();
-            var t;
-            e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId();
-            i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e);
-            i && (t = i.GroupId; i = i.Floor; this.WorldMapUiEntity.MultiFloorComponent.SelectMultiMapFloor(e, t, i, !0));
+            var t = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId();
+            e = this.WorldMapUiEntity;
+            e && WorldMapModel_1.WorldMapModel.IsBoxMapId(e.MapId) && !ModelManager_1.ModelManager.WorldMapModel.IsAreaInDisplay(e.MapId, t) ? this.dwM(t) : this.mwM(t)
+        };
+        this.mwM = t =>
+        {
+            var e;
+            i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(t);
+            i && (e = i.GroupId; i = i.Floor; this.WorldMapUiEntity.MultiFloorComponent.SelectMultiMapFloor(t, e, i, !0));
             this.WorldMapUiEntity?.MoveComponent.FocusPlayer(this.WorldMapUiEntity.PlayerComponent.PlayerUiPosition, !0, 1)
         };
         this.m2l = () =>
@@ -363,7 +371,7 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "OnTrackMenuClickItem", ["MarkItemId", t.MarkItem?.MarkId], ["MarkItemName", t.MarkItem?.GetTitleText()], ["IsPlayerSelf", t.IsPlayerSelf], ["Title", t.Title]);
             this.u4o(() =>
             {
-                this.$lh(), t.IsPlayerSelf ? this.WorldMapUiEntity?.MoveComponent.FocusPlayer(this.WorldMapUiEntity.PlayerComponent.PlayerUiPosition, !0, 1) : t.MarkItem && this.WorldMapUiEntity.MoveComponent.SetMapPosition(t.MarkItem, !0, 1, void 0, void 0, !0, !0)
+                this.$lh(), t.IsPlayerSelf ? this.u2l() : t.MarkItem && this.WorldMapUiEntity.QuickNavigateComponent.NavigateTo(t.MarkItem.MarkId, t.MarkItem.MarkType, !1)
             })
         };
         this.eDd = () =>
@@ -632,6 +640,7 @@ this.UJm()]);
     OnBeforeShow()
     {
         this.e5o();
+        this.iRM();
         this.WorldMapUiEntity.Init();
         this.WorldMapUiEntity.MultiFloorComponent.MultiMapFloorContainer = this.GetItem(16);
         this.ZAd.SetMapNotesState(!0);
@@ -680,9 +689,19 @@ this.UJm()]);
     }
     OnBeforeHide()
     {
+        this.GwM();
         this.DJm.IsAvailableShow() && this.DJm.BeforeHide();
         this.v3o.UnBindMapTileDelegate();
         this.M3o = void 0, ModelManager_1.ModelManager.WorldMapModel.SetNavigateBoxArea(0, 0)
+    }
+    iRM()
+    {
+        for (const t of PSO_CVARS) this.xwM.set(t, UE.KismetSystemLibrary.GetConsoleVariableIntValue(t)), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " 1")
+    }
+    GwM()
+    {
+        for (var [t, e] of this.xwM) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e);
+        this.xwM.clear()
     }
     OnTick(t)
     {
@@ -1000,6 +1019,13 @@ this.UJm()]);
     {
         var t = ModelManager_1.ModelManager.WorldMapModel;
         t.HasOutBoxTier && !this.WorldMapUiEntity.SecondaryUiComponent.IsSecondaryUiOpening && this.WorldMapUiEntity.WorldMapExtraUiPanelComponent.IsEnableMapScale && (t = 0 === t.ScaleTier ? 1 : 0; this.WorldMapUiEntity.ScaleComponent.SetScaleTier(t, 7))
+    }
+    async dwM(t)
+    {
+        var e;
+        i = this.WorldMapUiEntity;
+        s = i?.Map;
+        i && (e = WorldMapModel_1.WorldMapModel.GetAreaScaleTier(t) ?? ModelManager_1.ModelManager.WorldMapModel.ScaleTier, await i.NavigateSwitchTierAsync(e, t, void 0); this.WorldMapUiEntity === i) && i.Map === s && this.mwM(t)
     }
     d2l()
     {

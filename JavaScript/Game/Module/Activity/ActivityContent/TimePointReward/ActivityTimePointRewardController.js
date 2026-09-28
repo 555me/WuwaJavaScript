@@ -30,7 +30,7 @@ class ActivityTimePointRewardController extends ActivityControllerBase_1.Activit
         this.iQS = e =>
         {
             var r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(exports.CHECK_IN_REWARD_ACTIVITY_ID);
-            r.OnTimePointRewardUpdate(e.R5n, exports.CHECK_IN_REWARD_ACTIVITY_ID), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, r.Id)
+            null != r && (r.OnTimePointRewardUpdate(e.R5n, exports.CHECK_IN_REWARD_ACTIVITY_ID), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, r.Id))
         }
     }
     OnOpenView(e)

@@ -2,12 +2,12 @@
 var __decorate = this && this.__decorate || function (t, e, o, i)
 {
     var h;
-    a = arguments.length;
-    r = a < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, o, i);
+    r = arguments.length;
+    a = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, o, i);
     else
-        for (var s = t.length - 1; 0 <= s; s--)(h = t[s]) && (r = (a < 3 ? h(r) : 3 < a ? h(e, o, r) : h(e, o)) || r);
-    return 3 < a && r && Object.defineProperty(e, o, r), r
+        for (var s = t.length - 1; 0 <= s; s--)(h = t[s]) && (a = (r < 3 ? h(a) : 3 < r ? h(e, o, a) : h(e, o)) || a);
+    return 3 < r && a && Object.defineProperty(e, o, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -18,7 +18,6 @@ const UE = require("ue");
 ActorSystem_1 = require("../../../../../../Core/Actor/ActorSystem");
 Log_1 = require("../../../../../../Core/Common/Log");
 ResourceSystem_1 = require("../../../../../../Core/Resource/ResourceSystem");
-MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 GlobalData_1 = require("../../../../../GlobalData");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
@@ -44,12 +43,6 @@ let PhotoCameraEffectComponent = class PhotoCameraEffectComponent extends PhotoC
         this.qSM = 0;
         this.FSM = !1;
         this.NSM = 0;
-        this.VSM = !1;
-        this.HSM = 0;
-        this.jSM = 0;
-        this.$SM = 0;
-        this.WSM = 0;
-        this.KSM = 0;
         this.QSM = -1;
         this.XSM = !1
     }
@@ -58,10 +51,6 @@ let PhotoCameraEffectComponent = class PhotoCameraEffectComponent extends PhotoC
         this.YSM();
         this.ege = ActorSystem_1.ActorSystem.Spawn(UE.BP_CameraEffect_C.StaticClass(), new UE.TransformDouble, void 0);
         this.ege ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:BP_CameraEffect 创建完成") : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:BP_CameraEffect 创建失败")
-    }
-    OnTick(t)
-    {
-        this.zSM(t)
     }
     OnDestroy()
     {
@@ -235,23 +224,23 @@ this.ZRS], ["direction", t]); this.awS(this.ewS, t)) : Log_1.Log.CheckError() &&
     {
         return this.JRS
     }
-    SelectWeather(e, t, o)
+    SelectWeather(e, t)
     {
-        if (this.qSM = t ? 0 : e, t) Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中默认天气,PPV权重降回0", ["changeTime", o]);
+        if (this.qSM = t ? 0 : e, t) Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中默认天气,清空PPV天气DA");
         this.eMM();
-        this.tMM(0, o);
+        this.iMM(void 0);
         else
         {
             t = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherConfig(e);
             if (t)
             {
-                const i = t.DAPath;
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中天气", ["weatherId", e], ["daPath", i], ["changeTime", o]);
+                const o = t.DAPath;
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:选中天气", ["weatherId", e], ["daPath", o]);
                 this.eMM();
-                this.NSM = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.KuroWeatherDataAsset; t =>
+                this.NSM = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.KuroWeatherDataAsset; t =>
                 {
                     this.NSM = 0, t?.IsValid() ? this.qSM !== e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气DA加载完成但已切走,丢弃", ["loadedWeatherId", e], ["currentWeatherId";
-this.qSM]) : this.iMM(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气DA加载失败", ["weatherId", e], ["daPath", i])
+this.qSM]) : this.iMM(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气DA加载失败", ["weatherId", e], ["daPath", o])
                 }, 100, "Ui.WeatherUi")
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气配表缺失", ["weatherId", e])
@@ -261,22 +250,10 @@ this.qSM]) : this.iMM(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCa
     {
         return this.qSM
     }
-    iMM(t, e)
+    iMM(t)
     {
-        this.ege?.IsValid() ? (this.ege.SetPPVWeatherDA(t); this.FSM || (this.ege.SetPPVPriority(PPV_WEATHER_PRIORITY); this.FSM = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:PPV优先级已设置", ["priority", PPV_WEATHER_PRIORITY])); this.tMM(1, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气写入失败,BP_CameraEffect 无效")
-    }
-    tMM(t, e)
-    {
-        e <= 0 ? (this.VSM = !1; this.rMM(t)) : (this.jSM = this.HSM; this.$SM = t; this.WSM = e; this.KSM = 0; this.VSM = !0)
-    }
-    zSM(t)
-    {
-        this.VSM && (this.KSM += t; t = MathUtils_1.MathUtils.Clamp(this.KSM / this.WSM, 0, 1); this.rMM(MathUtils_1.MathUtils.Lerp(this.jSM; this.$SM, t)), 1 <= t) && (this.VSM = !1)
-    }
-    rMM(t)
-    {
-        this.HSM = t;
-        this.ege?.IsValid() ? this.ege.SetPPVBlendWeight(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:PPV权重写入失败,BP_CameraEffect 无效")
+        t || ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().RestorePostProcessWeight();
+        this.ege?.IsValid() ? (this.ege.SetPPVWeatherDA(t), t && ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().SuppressPostProcessWeight(); this.FSM || (this.ege.SetPPVPriority(PPV_WEATHER_PRIORITY); this.FSM = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:PPV优先级已设置", ["priority", PPV_WEATHER_PRIORITY]))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "拍照效果组件:天气写入失败,BP_CameraEffect 无效")
     }
     eMM()
     {
@@ -285,10 +262,9 @@ this.qSM]) : this.iMM(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCa
     ZSM()
     {
         this.eMM();
-        this.VSM = !1;
         this.qSM = 0;
-        this.FSM = !1;
-        this.rMM(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气已复位,PPV权重归零")
+        this.iMM(void 0);
+        this.FSM = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhotoCamera", 72, "拍照效果组件:天气已复位,PPV天气DA已清空")
     }
     YSM()
     {

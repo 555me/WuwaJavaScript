@@ -53,6 +53,12 @@ class RecallQuestController extends UiControllerBase_1.UiControllerBase
         l.i_recall_id = e;
         l.i_result = t, LogReportController_1.LogReportController.LogReport(l)
     }
+    static ClearAcceptQuestTrack(e)
+    {
+        var t, l;
+        e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
+        15 === e?.Type && 0 !== (e = e.GetCanAcceptMapMarkId()) && (12 === (l = (t = ModelManager_1.ModelManager.MapModel).GetCurTrackMark())?.MarkType && l.MarkId === e && t.SetCurTrackMark(void 0), ControllerHolder_1.ControllerHolder.TrackController.EndTrack(5, e), ControllerHolder_1.ControllerHolder.TrackController.EndTrack(1, e))
+    }
     static DHy(e)
     {
         var t;
@@ -287,14 +293,14 @@ RecallQuestController.IF0 = e =>
 RecallQuestController.TF0 = e =>
 {
     ModelManager_1.ModelManager.RecallQuestModel.RecordCurrentRecallQuestIds(e.bM0);
-    for (const t of e.bM0) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "销毁回顾任务", ["RecallId", t]), ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === t && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(t, !1), ModelManager_1.ModelManager.QuestNewModel.RemoveQuest(t)
+    for (const t of e.bM0) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "销毁回顾任务", ["RecallId", t]), ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === t && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(t, !1), RecallQuestController.ClearAcceptQuestTrack(t), ModelManager_1.ModelManager.QuestNewModel.RemoveQuest(t)
 };
 RecallQuestController.glv = e =>
 {
     var t = new Set(ModelManager_1.ModelManager.RecallQuestModel.TakeCurrentRecallQuestIds());
     for (const l of e.Gav) t.add(l);
     for (const o of ModelManager_1.ModelManager.QuestNewModel.GetQuests()) 15 === o.Type && t.add(o.Id);
-    for (const r of t) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "离开回顾销毁任务", ["RecallId", r]), ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === r && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(r, !1), ModelManager_1.ModelManager.QuestNewModel.RemoveQuest(r), ModelManager_1.ModelManager.QuestNewModel.RemoveCanAcceptQuest(r), ModelManager_1.ModelManager.QuestNewModel.RemoveFinishedQuest(r);
+    for (const r of t) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "离开回顾销毁任务", ["RecallId", r]), ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === r && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(r, !1), RecallQuestController.ClearAcceptQuestTrack(r), ModelManager_1.ModelManager.QuestNewModel.RemoveQuest(r), ModelManager_1.ModelManager.QuestNewModel.RemoveCanAcceptQuest(r), ModelManager_1.ModelManager.QuestNewModel.RemoveFinishedQuest(r);
     e = ModelManager_1.ModelManager.RouletteModel?.RouletteListDataMap.get(0);
     e && (e.SetExtraItemIdProxy(void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "退出回顾：探索轮盘 ExtraItemIdProxy 已还原为 Normal"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUpdate; e.GetExtraItemId())), RecallQuestController.vlv && (ModelManager_1.ModelManager.QuestNewModel?.DetachTrackSlot(); RecallQuestController.vlv = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestRecall", 28, "回顾副本：QuestTrack Slot 已卸下")
 };

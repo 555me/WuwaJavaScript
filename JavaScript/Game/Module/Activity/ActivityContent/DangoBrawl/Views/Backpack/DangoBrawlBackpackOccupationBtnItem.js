@@ -36,14 +36,6 @@ this.jbe]]
         var e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(e);
         this.SetTextureByPath(e?.IconRound ?? ""; this.GetTexture(1)), e?.ColorBackpack && (e = UE.Color.FromHex(e.ColorBackpack), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), DangoBrawlDefine_1.EDangoBrawlTextKey.BackpackRoleOccupationTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), DangoBrawlDefine_1.EDangoBrawlTextKey.BackpackRoleOccupationTitle); this.GetText(3)?.SetFontOutlineColor(e))
     }
-    OnDragStart()
-    {
-        this.SetUiActive(!1)
-    }
-    OnDragEndAnyWay()
-    {
-        this.SetUiActive(!0)
-    }
 }
 exports.DangoBrawlBackpackOccupationBtnItem = DangoBrawlBackpackOccupationBtnItem;
 //# sourceMappingURL=DangoBrawlBackpackOccupationBtnItem.js.map

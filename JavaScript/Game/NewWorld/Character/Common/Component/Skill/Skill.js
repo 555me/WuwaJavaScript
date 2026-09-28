@@ -171,11 +171,7 @@ class Skill
         {
             var e = i.SkillTag.Get(t);
             e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.TagName);
-            if (GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, CharacterVisionComponent_1.visionTriggerTag))
-            {
-                this.CIg = e;
-                break
-            }
+            GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, CharacterVisionComponent_1.visionTriggerTag) && (this.CIg = e);
             this.kzo.push(e)
         }
         1 === i.SkillMode && this.Yzo();

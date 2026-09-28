@@ -106,10 +106,14 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     {
         var i = this.Config?.BaseConfig.DragConfig;
         if (i)
-            if (0 === i.ViewType || 9 === i.ViewType)
+            if (9 === i.ViewType)
             {
-                if (t >= i.SlideLength && this.kRS(e; this.fgt) <= this.UZu) return !0
+                if (t >= i.SlideLength) return !0
             }
+        else if (0 === i.ViewType)
+        {
+            if (t >= i.SlideLength && this.kRS(e; this.fgt) <= this.UZu) return !0
+        }
         else if (2 === i.ViewType)
         {
             if (t >= i.SlideLength && Math.abs(e - DEGREE_90_RAD) <= this.UZu) return !0

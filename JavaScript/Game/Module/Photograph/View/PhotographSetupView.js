@@ -306,47 +306,48 @@ this.Vgt]]
     }
     async oQi()
     {
-        var t = ConfigManager_1.ConfigManager.PhotographConfig.GetAllPhotoSetupConfig();
+        var t = ConfigManager_1.ConfigManager.PhotographConfig.GetOldPhotoSetupConfigList();
         i = this.GetItem(5);
         e = this.GetItem(6);
         s = this.GetItem(13);
         h = this.GetItem(14);
         o = (i.SetUIActive(!0); e.SetUIActive(!0); s.SetUIActive(!0); h.SetUIActive(!0), []);
         r = 8 === Info_1.Info.PlatformType;
-        for (const a of t) 2 === a.ValueType && 0 !== this.Tfm || r && !a.IsShowInPS5 || o.push(this.gQi(a.ValueType, a.Type));
+        a = 9 === Info_1.Info.PlatformType;
+        for (const n of t) 2 === n.ValueType && 0 !== this.Tfm || r && !n.IsShowInPS5 || a && !n.IsShowInXbox || o.push(this.gQi(n.Id, n.ValueType, n.Type));
         await Promise.all(o);
         i.SetUIActive(!1);
         e.SetUIActive(!1);
         s.SetUIActive(!1);
         h.SetUIActive(!1)
     }
-    async gQi(t, i)
+    async gQi(t, i, e)
     {
-        var e = this.GetItem(3);
-        let s = void 0;
-        switch (i)
+        var s = this.GetItem(3);
+        let h = void 0;
+        switch (e)
         {
             case 0:
-                var h = this.GetItem(5);
-                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
-                await (s = new PhotographOptionSetup_1.PhotographOptionSetup).CreateByActorAsync(h), s.Initialize(t), s.BindOnIndexChanged(this.zKi);
+                var o = this.GetItem(5);
+                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), s);
+                await (h = new PhotographOptionSetup_1.PhotographOptionSetup).CreateByActorAsync(o), h.InitializeById(t), h.BindOnIndexChanged(this.zKi);
                 break;
             case 1:
-                h = this.GetItem(6);
-                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
-                await (s = new PhotographValueSetup_1.PhotographValueSetup).CreateByActorAsync(h), s.Initialize(t);
+                o = this.GetItem(6);
+                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), s);
+                await (h = new PhotographValueSetup_1.PhotographValueSetup).CreateByActorAsync(o), h.InitializeById(t);
                 break;
             case 2:
-                h = this.GetItem(13);
-                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
-                await (s = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateByActorAsync(h), s.Initialize(t);
+                o = this.GetItem(13);
+                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), s);
+                await (h = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateByActorAsync(o), h.InitializeById(t);
                 break;
             case 3:
-                h = this.GetItem(14);
-                h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
-                await (s = new PhotographValueWithoutTitleSetup_1.PhotographValueWithoutTitleSetup).CreateByActorAsync(h), s.Initialize(t)
+                o = this.GetItem(14);
+                o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), s);
+                await (h = new PhotographValueWithoutTitleSetup_1.PhotographValueWithoutTitleSetup).CreateByActorAsync(o), h.InitializeById(t)
         }
-        this.kKi.set(t, s)
+        this.kKi.set(i, h)
     }
     fQi(t)
     {

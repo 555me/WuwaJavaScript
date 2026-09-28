@@ -19,41 +19,41 @@ class ItemMaterialControllerBase
 }
 class ItemMaterialSimpleController extends(exports.ItemMaterialControllerBase = ItemMaterialControllerBase)
 {
-    constructor(i)
+    constructor(t)
     {
         super();
         this.CachedMaterials = [];
         this.ScalarParameterValue = void 0;
         this.VectorParameterValue = void 0;
-        this.Actor = i;
-        this.ForEachComponent(this.Actor; i =>
+        this.Actor = t;
+        this.ForEachComponent(this.Actor; t =>
         {
-            this.CheckMaterial(i) && this.CachedComponentMaterials(i)
+            this.CheckMaterial(t) && this.CachedComponentMaterials(t)
         })
     }
     GetActor()
     {
         if (this.Actor?.IsValid()) return this.Actor
     }
-    ForEachComponent(i, t)
+    ForEachComponent(t, i)
     {
-        if (i?.IsValid())
+        if (t?.IsValid())
         {
             var e = this.Actor.K2_GetComponentsByClass(UE.PrimitiveComponent.StaticClass());
             s = e.Num();
-            for (let i = 0; i < s; i++) t(e.Get(i))
+            for (let t = 0; t < s; t++) i(e.Get(t))
         }
     }
-    CheckMaterial(t)
+    CheckMaterial(i)
     {
-        if (!t?.IsValid()) return !1;
-        var i = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(t);
-        if (2 === i || 4 === i)
+        if (!i?.IsValid()) return !1;
+        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(i);
+        if (2 === t || 4 === t)
         {
-            var e = t.GetNumMaterials();
-            for (let i = 0; i < e; i++)
+            var e = i.GetNumMaterials();
+            for (let t = 0; t < e; t++)
             {
-                var s = t.GetMaterial(i);
+                var s = i.GetMaterial(t);
                 if (s)
                     if (!UE.KuroRenderingRuntimeBPPluginBPLibrary.MaterialHasParameter_EditorOnly(s, RenderConfig_1.RenderConfig.E_Action_UseScanning.toString())) return !1
             }
@@ -62,26 +62,26 @@ class ItemMaterialSimpleController extends(exports.ItemMaterialControllerBase = 
     }
     CachedComponentMaterials(e)
     {
-        if (e?.IsValid() && this.CachedMaterials.findIndex(i => i[0] === e) < 0)
+        if (e?.IsValid() && this.CachedMaterials.findIndex(t => t[0] === e) < 0)
         {
             var s = this.CachedMaterials.push([e, [], []]) - 1;
-            i = e.GetNumMaterials();
-            for (let t = 0; t < i; t++)
+            t = e.GetNumMaterials();
+            for (let i = 0; i < t; i++)
             {
-                var h = e.GetMaterial(t);
-                let i = void 0;
-                this.CachedMaterials[s][1].push(h), h ? (i = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(t, h); this.CachedMaterials[s][2].push(i)) : this.CachedMaterials[s][2].push(void 0), i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
+                var h = e.GetMaterial(i);
+                let t = void 0;
+                this.CachedMaterials[s][1].push(h), h ? (t = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(i, h); this.CachedMaterials[s][2].push(t)) : this.CachedMaterials[s][2].push(void 0), t || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
 e.GetOwner().GetName()])
             }
         }
     }
     UpdateParameters()
     {
-        for (const i of this.CachedMaterials)
-            if (i[2])
-                for (const t of i[2])
-                    if (t?.IsValid() && this.ScalarParameterValue)
-                        for (const e of this.ScalarParameterValue.keys()) t.SetScalarParameterValue(e; this.ScalarParameterValue.get(e));
+        for (const t of this.CachedMaterials)
+            if (t[2])
+                for (const i of t[2])
+                    if (i?.IsValid() && this.ScalarParameterValue)
+                        for (const e of this.ScalarParameterValue.keys()) i.SetScalarParameterValue(e; this.ScalarParameterValue.get(e));
         for (const s of this.CachedMaterials)
             if (s[2])
                 for (const h of s[2])
@@ -92,27 +92,27 @@ e.GetOwner().GetName()])
 exports.ItemMaterialSimpleController = ItemMaterialSimpleController;
 class ItemMaterialActorController extends ItemMaterialControllerBase
 {
-    constructor(i, t)
+    constructor(t, i)
     {
         super();
         this.ModelParameters = void 0;
         this.CachedMaterials = [];
         this.CachedDecalMaterials = [];
         this.CachedOriginTexPar = [];
-        this.LifeTimeController = new EffectLifeTimeController_1.EffectLifeTimeController(t.StartTime, t.LoopTime, t.EndTime, 0, () =>
+        this.LifeTimeController = new EffectLifeTimeController_1.EffectLifeTimeController(i.StartTime, i.LoopTime, i.EndTime, 0, () =>
         {
             this.Destroy()
         });
-        this.Actor = i;
-        this.Data = t;
+        this.Actor = t;
+        this.Data = i;
         this.CachedMaterials = [];
-        this.ForEachComponent(this.Actor; i =>
+        this.ForEachComponent(this.Actor; t =>
         {
-            this.CheckMaterial(i) && this.CachedComponentMaterials(i)
+            this.CheckMaterial(t) && this.CachedComponentMaterials(t)
         });
-        this.ForEachDecalComponent(this.Actor; i =>
+        this.ForEachDecalComponent(this.Actor; t =>
         {
-            this.CheckDecalMaterial(i) && this.CachedDecalComponentMaterials(i)
+            this.CheckDecalMaterial(t) && this.CachedDecalComponentMaterials(t)
         });
         this.CollectParameter();
         this.Play()
@@ -165,22 +165,22 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
     {
         if (this.Data?.CustomScalarParMap)
         {
-            var t = this.Data?.CustomScalarParMap;
-            for (let i = t.Num() - 1; 0 <= i;
-                --i)
+            var i = this.Data?.CustomScalarParMap;
+            for (let t = i.Num() - 1; 0 <= t;
+                --t)
             {
-                var e = t.GetKey(i);
-                s = t.Get(e);
+                var e = i.GetKey(t);
+                s = i.Get(e);
                 this.ModelParameters?.CollectFloatCurve(e, s)
             }
         }
         if (this.Data?.CustomColorParMap)
         {
             var h = this.Data?.CustomColorParMap;
-            for (let i = h.Num() - 1; 0 <= i;
-                --i)
+            for (let t = h.Num() - 1; 0 <= t;
+                --t)
             {
-                var r = h.GetKey(i);
+                var r = h.GetKey(t);
                 o = h.Get(r);
                 this.ModelParameters?.CollectLinearColorCurve(r, o)
             }
@@ -190,40 +190,40 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
     {
         if (this.Data?.CustomTexParMap)
         {
-            var t = this.Data.RevertCustomTexParOnDestroy;
+            var i = this.Data.RevertCustomTexParOnDestroy;
             e = this.Data.CustomTexParMap;
-            for (let i = e.Num() - 1; 0 <= i;
-                --i)
+            for (let t = e.Num() - 1; 0 <= t;
+                --t)
             {
-                var s = e.GetKey(i);
+                var s = e.GetKey(t);
                 h = e.Get(s);
                 if (h?.IsValid())
                 {
                     for (const r of this.CachedMaterials)
-                        for (const o of r[2]) o?.IsValid() && (t && this.CachedOriginTexPar.push([o, s, o.K2_GetTextureParameterValue(s)]); o.SetTextureParameterValue(s, h));
-                    for (const n of this.CachedDecalMaterials) n[2]?.IsValid() && (t && this.CachedOriginTexPar.push([n[2], s, n[2].K2_GetTextureParameterValue(s)]), n[2].SetTextureParameterValue(s, h))
+                        for (const o of r[2]) o?.IsValid() && (i && this.CachedOriginTexPar.push([o, s, o.K2_GetTextureParameterValue(s)]); o.SetTextureParameterValue(s, h));
+                    for (const n of this.CachedDecalMaterials) n[2]?.IsValid() && (i && this.CachedOriginTexPar.push([n[2], s, n[2].K2_GetTextureParameterValue(s)]), n[2].SetTextureParameterValue(s, h))
                 }
             }
         }
     }
     RevertCustomTexPar()
     {
-        for (let i = this.CachedOriginTexPar.length - 1; 0 <= i;
-            --i)
+        for (let t = this.CachedOriginTexPar.length - 1; 0 <= t;
+            --t)
         {
-            var [t, e, s] = this.CachedOriginTexPar[i];
-            t?.IsValid() && s?.IsValid() && t.SetTextureParameterValue(e, s)
+            var [i, e, s] = this.CachedOriginTexPar[t];
+            i?.IsValid() && s?.IsValid() && i.SetTextureParameterValue(e, s)
         }
         this.CachedOriginTexPar.length = 0
     }
-    UpdateParameters(i)
+    UpdateParameters(t)
     {
         if (this.LifeTimeController)
         {
-            for (const t of this.CachedMaterials)
-                if (t[2])
-                    for (const e of t[2]) e?.IsValid() && this.LifeTimeController && this.ModelParameters.Apply(e; this.LifeTimeController.PassTime, i);
-            for (const s of this.CachedDecalMaterials) s[2] && this.LifeTimeController && this.ModelParameters.Apply(s[2]; this.LifeTimeController.PassTime, i)
+            for (const i of this.CachedMaterials)
+                if (i[2])
+                    for (const e of i[2]) e?.IsValid() && this.LifeTimeController && this.ModelParameters.Apply(e; this.LifeTimeController.PassTime, t);
+            for (const s of this.CachedDecalMaterials) s[2] && this.LifeTimeController && this.ModelParameters.Apply(s[2]; this.LifeTimeController.PassTime, t)
         }
     }
     Play()
@@ -232,129 +232,135 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
         this.ApplyCustomTexPar();
         this.UpdateParameters(!0)
     }
-    Update(i)
+    Update(t)
     {
-        this.IsValid() && (this.LifeTimeController.Update(i); this.UpdateParameters(!1))
+        this.IsValid() && (this.LifeTimeController.Update(t); this.UpdateParameters(!1))
     }
     Destroy()
     {
-        this.RevertCustomTexPar();
-        this.LifeTimeController = void 0
+        try
+        {
+            this.LifeTimeController?.IsFinish && this.IsValid() && UE.KismetSystemLibrary.GetPathName(this.Data) === ItemMaterialActorController.ALM && (this.LifeTimeController.JumpToEnd(); this.UpdateParameters(!1))
+        }
+        finally
+        {
+            this.RevertCustomTexPar();
+            this.LifeTimeController = void 0
+        }
     }
-    Stop(i = !1)
+    Stop(t = !1)
     {
-        this.LifeTimeController?.Stop(i)
+        this.LifeTimeController?.Stop(t)
     }
-    ForEachComponent(i, t)
+    ForEachComponent(t, i)
     {
-        if (i?.IsValid())
+        if (t?.IsValid())
         {
             var e = this.Actor.K2_GetComponentsByClass(UE.PrimitiveComponent.StaticClass());
             s = e.Num();
-            for (let i = 0; i < s; i++) t(e.Get(i))
+            for (let t = 0; t < s; t++) i(e.Get(t))
         }
     }
-    ForEachDecalComponent(i, t)
+    ForEachDecalComponent(t, i)
     {
-        if (i?.IsValid())
+        if (t?.IsValid())
         {
             var e = this.Actor.K2_GetComponentsByClass(UE.DecalComponent.StaticClass());
             s = e.Num();
-            for (let i = 0; i < s; i++) t(e.Get(i))
+            for (let t = 0; t < s; t++) i(e.Get(t))
         }
     }
-    CheckMaterial(t)
+    CheckMaterial(i)
     {
-        if (!t?.IsValid()) return !1;
-        var i = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(t);
-        if (2 === i || 4 === i)
+        if (!i?.IsValid()) return !1;
+        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(i);
+        if (2 === t || 4 === t)
         {
-            var e = t.GetNumMaterials();
-            for (let i = 0; i < e; i++)
+            var e = i.GetNumMaterials();
+            for (let t = 0; t < e; t++)
             {
-                var s = t.GetMaterial(i);
+                var s = i.GetMaterial(t);
                 if (s)
                     if (!UE.KuroRenderingRuntimeBPPluginBPLibrary.MaterialHasParameter_EditorOnly(s, RenderConfig_1.RenderConfig.E_Action_UseScanning.toString())) return !1
             }
         }
         return !0
     }
-    CheckDecalMaterial(i)
+    CheckDecalMaterial(t)
     {
-        if (!i?.IsValid()) return !1;
-        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(i);
-        if (2 === t || 4 === t)
+        if (!t?.IsValid()) return !1;
+        var i = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(t);
+        if (2 === i || 4 === i)
         {
-            t = i.GetDecalMaterial();
-            if (t)
-                if (!UE.KuroRenderingRuntimeBPPluginBPLibrary.MaterialHasParameter_EditorOnly(t, RenderConfig_1.RenderConfig.E_Action_UseScanning.toString())) return !1
+            i = t.GetDecalMaterial();
+            if (i)
+                if (!UE.KuroRenderingRuntimeBPPluginBPLibrary.MaterialHasParameter_EditorOnly(i, RenderConfig_1.RenderConfig.E_Action_UseScanning.toString())) return !1
         }
         return !0
     }
     CachedComponentMaterials(e)
     {
-        if (e?.IsValid() && this.CachedMaterials.findIndex(i => i[0] === e) < 0)
+        if (e?.IsValid() && this.CachedMaterials.findIndex(t => t[0] === e) < 0)
         {
             var s = this.CachedMaterials.push([e, [], []]) - 1;
-            i = e.GetNumMaterials();
-            for (let t = 0; t < i; t++)
+            t = e.GetNumMaterials();
+            for (let i = 0; i < t; i++)
             {
-                var h = e.GetMaterial(t);
-                let i = void 0;
-                this.CachedMaterials[s][1].push(h), h ? (i = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(t, h); this.CachedMaterials[s][2].push(i)) : this.CachedMaterials[s][2].push(void 0), i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
+                var h = e.GetMaterial(i);
+                let t = void 0;
+                this.CachedMaterials[s][1].push(h), h ? (t = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(i, h); this.CachedMaterials[s][2].push(t)) : this.CachedMaterials[s][2].push(void 0), t || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
 e.GetOwner().GetName()])
             }
         }
     }
-    CachedDecalComponentMaterials(t)
+    CachedDecalComponentMaterials(i)
     {
-        if (t?.IsValid() && this.CachedDecalMaterials.findIndex(i => i[0] === t) < 0)
+        if (i?.IsValid() && this.CachedDecalMaterials.findIndex(t => t[0] === i) < 0)
         {
-            var e = this.CachedDecalMaterials.push([t, void 0, void 0]) - 1;
-            s = t.GetDecalMaterial();
-            let i = void 0;
-            (this.CachedDecalMaterials[e][1] = s) ? (i = s instanceof UE.MaterialInstanceDynamic ? s : t.CreateDynamicMaterialInstance(); this.CachedDecalMaterials[e][2] = i) : this.CachedDecalMaterials[e][2] = void 0, i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
-t.GetOwner().GetName()])
+            var e = this.CachedDecalMaterials.push([i, void 0, void 0]) - 1;
+            s = i.GetDecalMaterial();
+            let t = void 0;
+            (this.CachedDecalMaterials[e][1] = s) ? (t = s instanceof UE.MaterialInstanceDynamic ? s : i.CreateDynamicMaterialInstance(); this.CachedDecalMaterials[e][2] = t) : this.CachedDecalMaterials[e][2] = void 0, t || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
+i.GetOwner().GetName()])
         }
     }
-    ResetComponentMaterials(t)
+    ResetComponentMaterials(i)
     {
-        var e = this.CachedMaterials.findIndex(i => i[0] === t);
+        var e = this.CachedMaterials.findIndex(t => t[0] === i);
         if (0 <= e)
         {
-            var s = t.GetNumMaterials();
-            for (let i = 0; i < s; i++) t.SetMaterial(i; this.CachedMaterials[e][1][i])
+            var s = i.GetNumMaterials();
+            for (let t = 0; t < s; t++) i.SetMaterial(t; this.CachedMaterials[e][1][t])
         }
     }
-}
-exports.ItemMaterialActorController = ItemMaterialActorController;
+}(exports.ItemMaterialActorController = ItemMaterialActorController).ALM = "/Game/Aki/Effect/MaterialController/ItemMaterial/3_7_MSTL/DA_Fx_3_7_MSTL_DengLong.DA_Fx_3_7_MSTL_DengLong";
 class ItemMaterialGlobalController extends ItemMaterialControllerBase
 {
-    constructor(i, t)
+    constructor(t, i)
     {
         super();
         this.ParameterCollection = void 0;
-        this.LifeTimeController = new EffectLifeTimeController_1.EffectLifeTimeController(t.StartTime, t.LoopTime, t.EndTime, 0, () =>
+        this.LifeTimeController = new EffectLifeTimeController_1.EffectLifeTimeController(i.StartTime, i.LoopTime, i.EndTime, 0, () =>
         {
             this.Destroy()
         });
-        this.WorldContentObject = i;
-        this.Data = t;
+        this.WorldContentObject = t;
+        this.Data = i;
         this.Play()
     }
     IsValid()
     {
         return (this.ParameterCollection?.IsValid() && this.WorldContentObject?.IsValid()) ?? !1
     }
-    UpdateParameters(i)
+    UpdateParameters(t)
     {
-        var t;
-        this.IsValid() && (this.Data.EnableBaseColorScale && (i || this.Data.BaseColorScale.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_Float(this.Data.BaseColorScale; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_GlobalBaseColorScale, t)); this.Data.EnableAddEmissionColor && (i || this.Data.AddEmissionColor.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.AddEmissionColor; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_GlobalAddEmissionColor, t)); this.Data.EnableScanningOutline && ((i || this.Data.ScanningOutlineColor.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.ScanningOutlineColor; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_ScanningOutline, t)), (i || this.Data.ScanningOutlineWidth.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_Float(this.Data.ScanningOutlineWidth; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.OutlineWidth, t)), (i || this.Data.ScanningBrokenTexScaleOffset.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.ScanningBrokenTexScaleOffset; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.BrokenTex_S_O, t)), i || this.Data.ScanningOutlineTexScaleOffset.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.ScanningOutlineTexScaleOffset; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.OutlineTex_S_O, t)); this.UpdateGlobalRim(i))
+        var i;
+        this.IsValid() && (this.Data.EnableBaseColorScale && (t || this.Data.BaseColorScale.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_Float(this.Data.BaseColorScale; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_GlobalBaseColorScale, i)); this.Data.EnableAddEmissionColor && (t || this.Data.AddEmissionColor.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.AddEmissionColor; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_GlobalAddEmissionColor, i)); this.Data.EnableScanningOutline && ((t || this.Data.ScanningOutlineColor.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.ScanningOutlineColor; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_ScanningOutline, i)), (t || this.Data.ScanningOutlineWidth.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_Float(this.Data.ScanningOutlineWidth; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.OutlineWidth, i)), (t || this.Data.ScanningBrokenTexScaleOffset.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.ScanningBrokenTexScaleOffset; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.BrokenTex_S_O, i)), t || this.Data.ScanningOutlineTexScaleOffset.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.ScanningOutlineTexScaleOffset; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.OutlineTex_S_O, i)); this.UpdateGlobalRim(t))
     }
-    UpdateGlobalRim(i)
+    UpdateGlobalRim(t)
     {
-        var t;
-        this.IsValid() && this.Data.EnableRimLight && ((i || this.Data.AddRimLightColor.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.AddRimLightColor; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_GlobalRimLight, t)), (i || this.Data.RimPower.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_Float(this.Data.RimPower; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_RimPower, t)), (i || this.Data.RimMix.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_Float(this.Data.RimMix; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_RimMix, t)), i || this.Data.RimWidth.bUseCurve) && (t = UE.KuroCurveLibrary.GetValue_Float(this.Data.RimWidth; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_RimWidth, t))
+        var i;
+        this.IsValid() && this.Data.EnableRimLight && ((t || this.Data.AddRimLightColor.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_LinearColor(this.Data.AddRimLightColor; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetVectorParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_GlobalRimLight, i)), (t || this.Data.RimPower.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_Float(this.Data.RimPower; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_RimPower, i)), (t || this.Data.RimMix.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_Float(this.Data.RimMix; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_RimMix, i)), t || this.Data.RimWidth.bUseCurve) && (i = UE.KuroCurveLibrary.GetValue_Float(this.Data.RimWidth; this.LifeTimeController.PassTime), UE.KismetMaterialLibrary.SetScalarParameterValue(this.WorldContentObject; this.ParameterCollection, RenderConfig_1.RenderConfig.E_Action_RimWidth, i))
     }
     ResetParameters()
     {
@@ -365,9 +371,9 @@ class ItemMaterialGlobalController extends ItemMaterialControllerBase
         this.LifeTimeController.Play();
         this.UpdateParameters(!0)
     }
-    Update(i)
+    Update(t)
     {
-        this?.IsValid() && (this.LifeTimeController.Update(i); this.UpdateParameters(!1))
+        this?.IsValid() && (this.LifeTimeController.Update(t); this.UpdateParameters(!1))
     }
     Destroy()
     {

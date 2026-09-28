@@ -870,8 +870,8 @@ this.lty.CreateThenShowByActorAsync(this.GetItem(37).GetOwner())])
     }
     HdM()
     {
-        var i = this.VdM?.UniqueId;
-        this.VdM = void 0, i && void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i)) && (this.B9i = i)
+        var i = this.VdM?.UniqueId ?? 0;
+        this.VdM = void 0, i <= 0 || void 0 !== (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i)) && (this.B9i = i)
     }
     N7i(i; t = !0)
     {

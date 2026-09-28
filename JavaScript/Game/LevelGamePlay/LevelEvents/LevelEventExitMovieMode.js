@@ -28,7 +28,7 @@ class LevelEventExitMovieMode extends LevelGeneralBase_1.LevelEventBase
         ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(e; e =>
         {
             o.SetResult()
-        }), i && ("BorderAnimFinished" === i.Type ? await o.Promise : "FixedTime" === i.Type && await TimerSystem_1.GameplayTimerSystem.Wait(i.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
+        }), i && ("BorderAnimFinished" === i.Type ? await o.Promise : "FixedTime" === i.Type && i.Duration * TimeUtil_1.TimeUtil.InverseMillisecond >= TimerSystem_1.MIN_TIME && await TimerSystem_1.GameplayTimerSystem.Wait(i.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
         this.FinishExecute(!0)
     }
     ExecuteInGm(e, i)
