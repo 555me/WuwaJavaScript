@@ -90,7 +90,7 @@ class AssetRecord
         for (const o of t.Meshes) this.AddMesh(o);
         for (const h of t.Materials) this.AddMaterial(h);
         for (const a of t.AnimationBlueprints) this.AddAnimationBlueprint(a);
-        for (const n of t.Others) this.AddOther(n);
+        for (const l of t.Others) this.AddOther(l);
         return !0
     }
 }
@@ -795,14 +795,14 @@ this.IsLoading()]); t = this.IsLoading(); this.ciS(), t && (this.lkp = !1; this.
             if (h)
             {
                 let t = !1;
-                const l = [];
-                var a, n;
+                const n = [];
+                var a, l;
                 i = i + `,${r},` + o;
                 const d = new PlotAssetExtra(i);
                 let s = void 0;
                 e = !0;
                 for (const c of h) e && "SetPlotMode" === c.Name && (a = c.Params; s = ModelManager_1.ModelManager.PlotModel.PlotConfig.GetPlotViewNameByMode(a); t = !0);
-                e = !1, "ShowTalk" === c.Name && ((n = (a = c.Params).SequenceDataAsset) && l.push(n), a.TalkItems.forEach(t =>
+                e = !1, "ShowTalk" === c.Name && ((l = (a = c.Params).SequenceDataAsset) && n.push(l), a.TalkItems.forEach(t =>
                 {
                     "QTE" === t.Type && d.QteIds.push(t.QteId)
                 }); t = !0);
@@ -814,13 +814,21 @@ this.IsLoading()]); t = this.IsLoading(); this.ciS(), t && (this.lkp = !1; this.
                         g = new Array;
                         if (ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OpenPlotView(s; t =>
                             {
-                                if (t && (this._iS = !0, !this.liS))
-                                    for (const s of l) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(s, UE.BP_SequenceData_C; t =>
+                                if (t)
+                                    if (this._iS = !0; this.liS) u.SetResult();
+                                    else
                                     {
-                                        if (t?.GeneratedData?.PreloadUiArray)
-                                            for (const s of (0, ObjectUtils_1.ueArrayToArray)(t.GeneratedData.PreloadUiArray)) g.push(s)
-                                    });
-                                u.SetResult()
+                                        let e = n.length;
+                                        if (0 === e) u.SetResult();
+                                        else
+                                            for (const s of n) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(s, UE.BP_SequenceData_C; t =>
+                                            {
+                                                if (t?.GeneratedData?.PreloadUiArray)
+                                                    for (const s of (0, ObjectUtils_1.ueArrayToArray)(t.GeneratedData.PreloadUiArray)) g.push(s);
+                                                0 == --e && u.SetResult()
+                                            })
+                                    }
+                                else u.SetResult()
                             },
                             {
                                 DisableAnim: !0

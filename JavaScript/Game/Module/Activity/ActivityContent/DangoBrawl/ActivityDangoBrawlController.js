@@ -43,6 +43,7 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
         };
         this.rLS = !1;
         this.oLS = !1;
+        this.fPM = !0;
         this.nLS = void 0;
         this.sLS = void 0;
         this.aLS = () =>
@@ -425,7 +426,7 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
     {
         var t = Protocol_1.Aki.Protocol.zY0.create();
         t = (t.Qg1 = e, await Net_1.Net.CallAsync(20144, t));
-        return void 0 !== t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22706), !1) : void 0 !== this.CNe?.InstBase && (this.CNe.InstBase.hz0.length = 0; this.CNe.InstBase.hz0.push(...t.hz0), ModelManager_1.ModelManager.DangoBrawlModel.GetDataController()?.SetLastEventSelectIndex(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlActiveEventsUpdated), !0))
+        return void 0 !== t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22706), !1) : void 0 !== this.CNe?.InstBase && (this.CNe.InstBase.hz0.length = 0; this.CNe.InstBase.hz0.push(...t.hz0); this.fPM = !0, ModelManager_1.ModelManager.DangoBrawlModel.GetDataController()?.SetLastEventSelectIndex(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlActiveEventsUpdated), !0))
     }
     async RequestStartFight()
     {
@@ -493,10 +494,15 @@ class ActivityDangoBrawlController extends ActivityControllerBase_1.ActivityCont
             void 0 !== e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27166) : (this.CNe.GetOutGameData().SetScoreRewardReceived(i), t?.()))
         }))
     }
+    IsThreeChooseBlocking()
+    {
+        return this.oLS && !this.fPM
+    }
     MLS()
     {
         this.nLS = 0;
-        this.sLS = 0
+        this.sLS = 0;
+        this.fPM = !this.oLS
     }
     hLS()
     {

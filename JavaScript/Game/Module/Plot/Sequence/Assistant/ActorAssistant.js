@@ -198,7 +198,7 @@ i.GetName()]))
             return ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(ModelManager_1.ModelManager.SequenceModel?.Config?.Path);
             this.nio(), !(this.Promise = void 0)
         }
-        t = !0, SequenceUtils_1.SequenceUtils.BeginSeqSwitchPose(s, s, r; this.Model.SequenceData.AnimationBlendOutTime), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "BeginSwitchPose 开始", ["Actor", Global_1.Global.BaseCharacter?.GetName()]), t && (this.Model.BeginSwitchFrame = 2);
+        t = !0, SequenceUtils_1.SequenceUtils.BeginSeqSwitchPose(s, s, r; this.Model.SequenceData.AnimationBlendOutTime), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "BeginSwitchPose 开始", ["Actor", Global_1.Global.BaseCharacter?.GetName()]), t && (s = ControllerHolder_1.ControllerHolder.FlowController.GetCurrentContext()?.FormatId; this.Model.BeginSwitchFrame = "剧情_3_7_主线火匣,15,1" === s || "剧情_3_7_主线火匣,2,1" === s ? 4 : 2);
         const n = await this.Promise.Promise;
         return n
     }

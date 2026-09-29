@@ -20,8 +20,8 @@ LauncherFileLib_1 = require("../../Util/LauncherFileLib");
 LauncherLog_1 = require("../../Util/LauncherLog");
 LauncherSerialize_1 = require("../../Util/LauncherSerialize");
 LauncherStorageLib_1 = require("../../Util/LauncherStorageLib");
-ProcedureUtil_1 = require("../../Util/ProcedureUtil");
 NearbyQuitGate_1 = require("../../Util/NearbyQuitGate");
+ProcedureUtil_1 = require("../../Util/ProcedureUtil");
 DiffUpdate_1 = require("../Update/DiffUpdate");
 class BaseDiffPatchProcedure
 {
@@ -102,14 +102,18 @@ class BaseDiffPatchProcedure
     {
         return await this.ViewMgr.ShowInfo(!1, "CheckAppUpdate"), !(this.WSr === RemoteConfig_1.RemoteInfo.NewConfig.PackageVersion)
     }
+    async IsPostUpdateAppVersionChange()
+    {
+        return await this.ViewMgr.ShowInfo(!1, "CheckAppUpdate"), "" !== RemoteConfig_1.RemoteInfo.NewConfig.LauncherPackageVersion && !(this.WSr === RemoteConfig_1.RemoteInfo.NewConfig.LauncherPackageVersion)
+    }
     async UpdateResource(e, t, i)
     {
         let r = !0;
         try
         {
             var o = await t.HasContentOnRemote();
-            a = (r = await t.DownloadManifests(o); r = await t.ResolveManifests(), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await this.OnAfterResolveManifests(t), await this.RegistryExtraPack(t; this.ViewMgr), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(); this.GetPatchUpdateMode()), [, n, c] = await t.AnalyzeRequireFiles(a; this.IsFirstTimeUpdateForPackage(), i), [_, u, L] = (0 < n.length && (t.HadDiskChange = !0), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.DownloadFiles(n, c, !1), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.ExecutePatch());
-            0 < u.length && (t.HadDiskChange = !0), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.DownloadMissFiles(u, L, _, !1), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.MoveSameFiles(), t.ProcessRecord()
+            a = (r = await t.DownloadManifests(o); r = await t.ResolveManifests(), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await this.OnAfterResolveManifests(t), await this.RegistryExtraPack(t; this.ViewMgr), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(); this.GetPatchUpdateMode()), [, n, c] = await t.AnalyzeRequireFiles(a; this.IsFirstTimeUpdateForPackage(), i), [_, u, h] = (0 < n.length && (t.HadDiskChange = !0), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.DownloadFiles(n, c, !1), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.ExecutePatch());
+            0 < u.length && (t.HadDiskChange = !0), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.DownloadMissFiles(u, h, _, !1), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), await t.MoveSameFiles(), t.ProcessRecord()
         }
         catch (e)
         {
@@ -169,16 +173,16 @@ class BaseDiffPatchProcedure
         n.s_step_id = "check_remote_config";
         let c = t;
         var _, u;
-        L = void 0 === c || e > c.UpdateTime ? e : c.UpdateTime;
-        let h = 0;
+        h = void 0 === c || e > c.UpdateTime ? e : c.UpdateTime;
+        let L = 0;
         s = 0;
-        for ([_, u] of i) void 0 === u.UpdateTime || "number" != typeof u.UpdateTime ? (LauncherLog_1.LauncherLog.Error("远程配置文件UpdateTime字段非法！"); n.s_url_prefix = _; n.s_step_result = "remote config field is illegal. field: UpdateTime", HotPatchLogReport_1.HotPatchLogReport.Report(n), s++) : u.UpdateTime < L && (LauncherLog_1.LauncherLog.Error("远程配置文件已过时！", ["prefix", _]); n.s_url_prefix = _; n.s_step_result = "out date"; n.i_latest_time = L; n.i_out_date_time = u.UpdateTime, HotPatchLogReport_1.HotPatchLogReport.Report(n), h++);
+        for ([_, u] of i) void 0 === u.UpdateTime || "number" != typeof u.UpdateTime ? (LauncherLog_1.LauncherLog.Error("远程配置文件UpdateTime字段非法！"); n.s_url_prefix = _; n.s_step_result = "remote config field is illegal. field: UpdateTime", HotPatchLogReport_1.HotPatchLogReport.Report(n), s++) : u.UpdateTime < h && (LauncherLog_1.LauncherLog.Error("远程配置文件已过时！", ["prefix", _]); n.s_url_prefix = _; n.s_step_result = "out date"; n.i_latest_time = h; n.i_out_date_time = u.UpdateTime, HotPatchLogReport_1.HotPatchLogReport.Report(n), L++);
         if (!c)
         {
-            if (h <= 0 && s <= 0) return a.success = !1;
+            if (L <= 0 && s <= 0) return a.success = !1;
             a.info = "failed, get all remote configs failed.";
             o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(o), 0;
-            if (!r) return h > s ? (a.success = !1; a.info = "failed, the most of remote configs is out of date."; o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(o), 2) : (a.success = !1; a.info = "failed, the most of remote config field is illegal."; o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(o), 3);
+            if (!r) return L > s ? (a.success = !1; a.info = "failed, the most of remote configs is out of date."; o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(o), 2) : (a.success = !1; a.info = "failed, the most of remote config field is illegal."; o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(o), 3);
             if (LauncherLog_1.LauncherLog.Info("所有远程配置更新时间戳字段都不可用，强行设置一个远程配置", ["configCount", i.size]), i.size <= 0) return LauncherLog_1.LauncherLog.Error("所有远程配置更新时间戳字段都不可用，并且没有获取到有效的配置个数。");
             a.success = !1;
             a.info = "failed, can not assign a valid remote config.";

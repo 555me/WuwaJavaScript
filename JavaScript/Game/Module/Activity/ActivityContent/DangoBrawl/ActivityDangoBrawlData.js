@@ -300,13 +300,13 @@ class ActivityDangoBrawlData extends ActivityData_1.ActivityBaseData
             this.RLS.MyInfoList = [...a.dz0];
             this.BagpackData = new DangoBrawlBackpackData_1.DangoBrawlBackpackData;
             this.BagpackData.Init(this.Id; this.TLS);
-            var e, i;
-            o = new Map;
+            var e, i, o;
+            r = new Map;
             if (void 0 !== this.BenchData)
-                for (const r of this.BenchData.GetItemList()) o.set(r.MyUid, r.MyDropLguiPos);
+                for (const n of this.BenchData.GetItemList()) r.set(n.MyUid, [n.MyDropLguiPos, n.MyRotation]);
             this.BenchData = new DangoBrawlBenchData_1.DangoBrawlBenchData;
             this.BenchData.Init(this.Id; this.RLS);
-            for ([e, i] of o) void 0 !== this.BenchData.GetItem(e) && this.BenchData.MoveItem(e, i)
+            for ([e, [i, o]] of r) void 0 !== this.BenchData.GetItem(e) && this.BenchData.MoveItem(e, i, o)
         }
         void 0 !== t.flu && this.ShopServerData.UpdateShopInfo(t.flu), void 0 !== this.BackpackViewData && (this.BackpackViewData.PendingBenchDropLguiPos = void 0)
     }
