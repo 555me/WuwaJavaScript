@@ -362,7 +362,7 @@ this.pKt]]
                 this.CKt = !0
             }); a = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnPause.Add(() =>
             {
-                this.aH0 ? this.pPM() : (this.aH0 = !0; this.SPe?.Play())
+                this.aH0 || (this.aH0 = !0; this.SPe?.Play())
             }); this.aH0 = !1; h = this.SPe.GetStartTime().Time; this.vPM(s); this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(h, 0, "A", 2, 0)));
             this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
             let i = 120;
@@ -530,7 +530,8 @@ this.CPM], ["targetValue", 0])
         this.uKt = void 0;
         this.zWt?.Clear();
         this.ZWt?.Clear(), UiSceneManager_1.UiSceneManager.DestroyGachaItemObserver(), UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.EKt);
-        this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0)
+        this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
+        this.pPM()
     }
     OnBeforeDestroy()
     {
