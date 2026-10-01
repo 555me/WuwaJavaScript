@@ -30,6 +30,7 @@ class GiantModel extends ModelBase_1.ModelBase
         this.zDy = !0;
         this.Ybc = !1;
         this.JDy = "";
+        this.yPM = void 0;
         this.oYy = void 0;
         this.ZDy = 0;
         this.eAy = !0;
@@ -56,6 +57,7 @@ class GiantModel extends ModelBase_1.ModelBase
         this.zDy = !0;
         this.Ybc = !1;
         this.JDy = ICommon_1.EGiantIdleType.Common;
+        this.yPM = void 0;
         this.ZDy = 0;
         this.eAy = !0
     }
@@ -74,6 +76,7 @@ class GiantModel extends ModelBase_1.ModelBase
         this.zDy = !0;
         this.Ybc = !1;
         this.JDy = "";
+        this.yPM = void 0;
         this.ZDy = 0;
         this.eAy = !0
     }
@@ -262,6 +265,14 @@ class GiantModel extends ModelBase_1.ModelBase
     SetCurrentIdleKey(t)
     {
         this.JDy = t
+    }
+    GetPendingRestoreIdleKey()
+    {
+        return this.yPM
+    }
+    SetPendingRestoreIdleKey(t)
+    {
+        this.yPM = t
     }
     GetCurrentMontageId()
     {

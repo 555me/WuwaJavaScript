@@ -103,39 +103,40 @@ class GiantController extends ControllerBase_1.ControllerBase
         e = ModelManager_1.ModelManager.GiantModel;
         void 0 !== e && (GiantBodyActor_1.GiantBodyActor.SetSightPlayingSpecial(0 !== e.GetCurrentMontageId()); e = GiantBodyActor_1.GiantBodyActor.GetSkeletalMesh(); t = Global_1.Global.BaseCharacter, void 0 !== e) && t?.IsValid() && ((o = GiantController.RiS).FromUeVector(t.D_K2_GetActorLocation()), GiantController.wiS.FromUeVector(e.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName(GiantDefine_1.GiantDefine.SightHeadBoneName))), o.SubtractionEqual(GiantController.wiS), o.IsNearlyZero() || (GiantController.LiS.FromUeQuat(e.K2_GetComponentQuaternion()), GiantController.LiS.Inverse(GiantController.LiS), GiantController.LiS.RotateVector(o, o), o.Normalize(), GiantBodyActor_1.GiantBodyActor.SetSightTargetDirect(o.X, o.Y, o.Z)))
     }
-    static async PlayMontage(o, e)
+    static async PlayMontage(t, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 入口", ["giantAnimationId", o]);
-        var n = ModelManager_1.ModelManager.GiantModel;
-        if (void 0 === n) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 中止：model 未初始化");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 入口", ["giantAnimationId", t]);
+        var e = ModelManager_1.ModelManager.GiantModel;
+        if (void 0 === e) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 中止：model 未初始化");
         else
         {
-            var r = n.GetCurrentMontageId();
-            if (0 !== r)
+            var n = e.GetCurrentMontageId();
+            if (0 !== n)
             {
-                if (!n.GetCurrentMontageCanBeInterrupt()) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 中止：当前 Montage 不可打断", ["currentId", r]));
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 打断当前 Montage", ["currentId", r]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage()
+                if (!e.GetCurrentMontageCanBeInterrupt()) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 中止：当前 Montage 不可打断", ["currentId", n]));
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 打断当前 Montage", ["currentId", n]), GiantBodyActor_1.GiantBodyActor.StopCurrentMontage()
             }
-            var r = GiantConfig_1.GiantConfig.GetSpecialBaseIdleKey(o);
-            a = r ?? ICommon_1.EGiantIdleType.Common;
-            i = n.GetCurrentIdleKey();
-            let t = void 0;
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 解析基础 Idle", ["currentIdleKey", i], ["baseIdleKey", a], ["configured", void 0 !== r]), i !== a)
+            e.SetCurrentMontage(t, o.IsCanBeInterrupt ?? !1);
+            var n = GiantConfig_1.GiantConfig.GetSpecialBaseIdleKey(t);
+            r = n ?? ICommon_1.EGiantIdleType.Common;
+            a = e.GetCurrentIdleKey();
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 解析基础 Idle", ["currentIdleKey", a], ["baseIdleKey", r], ["configured", void 0 !== n]), a !== r)
             {
-                var i = (t = i) === ICommon_1.EGiantIdleType.Common;
-                l = a === ICommon_1.EGiantIdleType.Common;
-                _ = (i ? 0 : GiantDefine_1.GiantDefine.IdleEndDurationMs) + (l ? 0 : GiantDefine_1.GiantDefine.IdleStartDurationMs);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 播前切基础 Idle 并等待收势/起势", ["currentIsCommon", i], ["baseIsCommon", l], ["waitMs", _]), GiantController.SwitchAnimation(a, 4);
-                const G = new CustomPromise_1.CustomPromise;
+                e.SetPendingRestoreIdleKey(a);
+                var e = a === ICommon_1.EGiantIdleType.Common;
+                a = r === ICommon_1.EGiantIdleType.Common;
+                i = (e ? 0 : GiantDefine_1.GiantDefine.IdleEndDurationMs) + (a ? 0 : GiantDefine_1.GiantDefine.IdleStartDurationMs);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 播前切基础 Idle 并等待收势/起势", ["currentIsCommon", e], ["baseIsCommon", a], ["waitMs", i]), GiantController.SwitchAnimation(r, 4);
+                const l = new CustomPromise_1.CustomPromise;
                 if (TimerSystem_1.TimerSystem.Delay(() =>
                     {
-                        G.SetResult(void 0)
-                    }, _), await G.Promise, !GiantBodyActor_1.GiantBodyActor.IsSpawned() || void 0 === ModelManager_1.ModelManager.GiantModel) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 等待后中止：actor 已销毁或 model 已清空", ["isSpawned", GiantBodyActor_1.GiantBodyActor.IsSpawned()], ["modelUndefined", void 0 === ModelManager_1.ModelManager.GiantModel]));
+                        l.SetResult(void 0)
+                    }, i), await l.Promise, !GiantBodyActor_1.GiantBodyActor.IsSpawned() || void 0 === ModelManager_1.ModelManager.GiantModel) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 等待后中止：actor 已销毁或 model 已清空", ["isSpawned", GiantBodyActor_1.GiantBodyActor.IsSpawned()], ["modelUndefined", void 0 === ModelManager_1.ModelManager.GiantModel]), ModelManager_1.ModelManager.GiantModel?.ClearCurrentMontage(), void ModelManager_1.ModelManager.GiantModel?.SetPendingRestoreIdleKey(void 0);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 等待完成，进入播放阶段")
             }
-            n.SetCurrentMontage(o, e.IsCanBeInterrupt ?? !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantPlayMontage, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 触发播放", ["giantAnimationId", o], ["montagePath", e.MontagePath], ["canBeInterrupt", e.IsCanBeInterrupt ?? !1]);
-            i = await GiantBodyActor_1.GiantBodyActor.PlayMontage(e.MontagePath);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] Montage 播放开始", ["giantAnimationId", o], ["isHoldAtEnd", i.IsHoldAtEnd]), i.IsHoldAtEnd || (await i.BlendOut; l = ModelManager_1.ModelManager.GiantModel?.GetCurrentIdleKey(); n = (_ = ModelManager_1.ModelManager.GiantModel?.GetCurrentMontageId() === o) && void 0 !== t && l === a && void 0 === r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] Montage 结束回调", ["giantAnimationId", o], ["idMatches", _], ["originIdleKey", t], ["currentIdleKeyAtBlendOut", l], ["restored", n]), _ && (ModelManager_1.ModelManager.GiantModel?.ClearCurrentMontage(), n) && GiantController.SwitchAnimation(t, 4))
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantPlayMontage, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] 触发播放", ["giantAnimationId", t], ["montagePath", o.MontagePath], ["canBeInterrupt", o.IsCanBeInterrupt ?? !1]);
+            e = await GiantBodyActor_1.GiantBodyActor.PlayMontage(o.MontagePath);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] Montage 播放开始", ["giantAnimationId", t], ["isHoldAtEnd", e.IsHoldAtEnd]), e.IsHoldAtEnd ? ModelManager_1.ModelManager.GiantModel?.SetPendingRestoreIdleKey(void 0) : (await e.BlendOut; a = ModelManager_1.ModelManager.GiantModel?.GetCurrentIdleKey(); i = ModelManager_1.ModelManager.GiantModel?.GetCurrentMontageId() === t; o = ModelManager_1.ModelManager.GiantModel?.GetPendingRestoreIdleKey(); e = i && void 0 !== o && a === r && void 0 === n, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Giant", 19, "[GiantController.PlayMontage] Montage 结束回调", ["giantAnimationId", t], ["idMatches", i], ["originIdleKey", o], ["currentIdleKeyAtBlendOut", a], ["restored", e]), i && (ModelManager_1.ModelManager.GiantModel?.ClearCurrentMontage(), e && GiantController.SwitchAnimation(o, 4), ModelManager_1.ModelManager.GiantModel?.SetPendingRestoreIdleKey(void 0)))
         }
     }
     static ReleaseHeldMontage()

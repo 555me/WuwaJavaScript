@@ -35,11 +35,11 @@ class BattleSkillExploreItem extends BattleSkillItem_1.BattleSkillItem
     OnRegisterComponent()
     {
         super.OnRegisterComponent();
-        this.ComponentRegisterInfos.push([13, UE.UIButtonComponent])
+        this.ComponentRegisterInfos.push([14, UE.UIButtonComponent])
     }
     Initialize(e)
     {
-        this.Jtt = this.GetButton(13), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideTouchIdInject; this.Ztt), super.Initialize(e)
+        this.Jtt = this.GetButton(14), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideTouchIdInject; this.Ztt), super.Initialize(e)
     }
     Reset()
     {
