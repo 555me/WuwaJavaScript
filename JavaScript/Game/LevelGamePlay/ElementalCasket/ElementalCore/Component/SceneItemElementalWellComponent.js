@@ -56,6 +56,7 @@ WELL_VIEW_DISTANCE_LOW = 3e3;
 WELL_CAPTURE_LOD_DISTANCE_FACTOR = 3;
 WELL_CAPTURE_DISABLED_SHOW_FLAGS = ["AntiAliasing", "BSP", "Decals", "Paper2DSprites", "TextRender", "Bloom", "EyeAdaptation", "AmbientOcclusion", "AmbientCubemap", "DistanceFieldAO", "SkeletalMeshes", "LightShafts", "InstancedFoliage"];
 WELL_ACTOR_REF_PATH_LENGTH = 3;
+WELL_SAFETY_LOCATION_Z_OFFSET = 100;
 let SceneItemElementalWellComponent = class SceneItemElementalWellComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -82,6 +83,8 @@ let SceneItemElementalWellComponent = class SceneItemElementalWellComponent exte
         this.Tel = void 0;
         this.VvM = new Set;
         this.K0M = new Map;
+        this.Rya = !1;
+        this.SPM = void 0;
         this.wAm = () =>
         {
             var t = this.Entity.GetComponent(94);
@@ -89,8 +92,14 @@ let SceneItemElementalWellComponent = class SceneItemElementalWellComponent exte
         };
         this.XZy = t =>
         {
+            this.Rya = t;
+            this.MPM();
             var e = this.Entity.GetComponent(392);
             e && (t ? (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M), void 0 !== e.GetConnectedTarget() && this.Bhi()) : (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M); this.cES()))
+        };
+        this.xie = () =>
+        {
+            this.MPM()
         };
         this.E1M = t =>
         {
@@ -127,7 +136,9 @@ let SceneItemElementalWellComponent = class SceneItemElementalWellComponent exte
         return this.dES();
         this.z0M();
         this.J0M();
-        this.K0M.clear(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS), ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()?.OnLeaveMatchWell(this.Entity.Id), !0
+        this.K0M.clear(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS);
+        this.Rya = !1;
+        this.MPM(), ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()?.OnLeaveMatchWell(this.Entity.Id), !0
     }
     GetCoreBindActor()
     {
@@ -140,6 +151,33 @@ let SceneItemElementalWellComponent = class SceneItemElementalWellComponent exte
                 if (e) return t.GetActorInSceneInteraction(e)
             }
         }
+    }
+    MPM()
+    {
+        this.EPM();
+        var t, e;
+        i = this.Rya ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : void 0;
+        this.SPM?.Id !== i?.Id && (this.SPM?.Entity?.GetComponent(109)?.RemoveSafetyLocationConfig(this.Entity); this.SPM = void 0, i) && (t = this.IPM()) && (e = i.Entity?.GetComponent(109)) && (e.AddSafetyLocationConfig(this.Entity, t); this.SPM = i)
+    }
+    EPM()
+    {
+        var t = EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie);
+        this.Rya ? t || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie) : t && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie)
+    }
+    IPM()
+    {
+        var t = this.Entity.GetComponent(222);
+        if (t?.Owner) return t = {
+            X: (t = t.ActorLocationProxy).X,
+            Y: t.Y,
+            Z: t.Z + WELL_SAFETY_LOCATION_Z_OFFSET
+        },
+        {
+            DetectionFrequency: IComponent_1.EDetectionFrequency.Low,
+            SafeLocation: t
+        };
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "心玥井Actor无效，无法注册安全位置", ["EntityId";
+this.Entity.Id])
     }
     cES()
     {

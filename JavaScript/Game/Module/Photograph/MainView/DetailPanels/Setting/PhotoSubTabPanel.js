@@ -38,7 +38,7 @@ class PhotoSubTabPanel extends UiPanelBase_1.UiPanelBase
     }
     DZS()
     {
-        var e = Info_1.Info.IsMobilePlatform();
+        var e = Info_1.Info.IsInTouch();
         this.GetSprite(0)?.SetUIActive(e);
         this.GetSprite(1)?.SetUIActive(!e)
     }

@@ -37,7 +37,6 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
             this.GetText(0)?.SetUIActive(!1);
             this.GetText(1)?.SetUIActive(!1);
             this.GetItem(3)?.SetUIActive(!1);
-            this.GetText(14)?.SetUIActive(!1);
             this.X1S?.StopPlayingSequence();
             this.X1S?.PlayLevelSequenceByName(startSeqByStyle[this.J1S()])
         }
@@ -79,7 +78,7 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
     }
     OnPlotContentUpdated(e)
     {
-        this.WpM() && (this.GetText(2)?.SetUIActive(!1); this.GetText(14)?.SetText(e); this.GetText(14)?.SetUIActive(!0))
+        (this.WpM() ? (this.GetText(2)?.SetUIActive(!1); this.GetText(14)?.SetText(e); this.GetText(14)) : (this.GetText(14)?.SetUIActive(!1); this.GetText(2)))?.SetUIActive(!0)
     }
     OnBeforeDestroy()
     {

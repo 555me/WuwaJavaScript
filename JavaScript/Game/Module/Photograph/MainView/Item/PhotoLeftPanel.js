@@ -104,7 +104,7 @@ this.zJS]]
     }
     hdM(t)
     {
-        this.GetItem(5)?.SetUIActive(t && Info_1.Info.IsMobilePlatform())
+        this.GetItem(5)?.SetUIActive(t && Info_1.Info.IsInTouch())
     }
     async bE1()
     {
