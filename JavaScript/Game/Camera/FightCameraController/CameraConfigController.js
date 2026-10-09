@@ -406,40 +406,35 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
         {
             var i, s, h;
             e = this.Gle.get(t);
-            if (e)
+            if (e && (--e.ReferenceCount; 0 === e.ReferenceCount))
             {
-                if (--e.ReferenceCount; 0 === e.ReferenceCount)
+                if (this.Ole?.Valid)
                 {
-                    if (this.Ole?.Valid)
-                    {
-                        var o = this.Ole.Entity.GetComponent(225);
-                        if (o?.Valid)
-                            for (const n of e.SubValidKeys) o.RemoveTagAddOrRemoveListener(n; this.OXa)
-                    }
-                    if (this.Hle?.Valid)
-                    {
-                        var a = this.Hle.GetComponent(225);
-                        if (a?.Valid)
-                            for (const g of e.FocusValidKeys) a.RemoveTagAddOrRemoveListener(g; this.Wle)
-                    }
-                    if (this.cDn?.Valid)
-                    {
-                        var r = this.cDn.Entity.GetComponent(225);
-                        if (r?.Valid)
-                            for (const C of e.AccompanyValidKeys) r.RemoveTagAddOrRemoveListener(C; this.Rtc)
-                    }
-                    if (this.SelfCharacterEntity)
-                        for (const f of e.SubValidKeys) this.wle.delete(f) && (i = this.Ple.get(f); this.qle.Remove(i); this.Vle(i));
-                    if (this.Hle)
-                        for (const _ of e.FocusValidKeys) this.Ble.delete(_) && (s = this.xle.get(_); this.qle.Remove(s); this.Vle(s));
-                    if (this.FloatCharacterEntity)
-                        for (const m of e.AccompanyValidKeys) this.wtc.delete(m) && (h = this.Ltc.get(m); this.qle.Remove(h); this.Vle(h));
-                    e.RemoveFromConfigs(this.Ple; this.xle; this.Ltc);
-                    this.Gle.delete(t)
+                    var o = this.Ole.Entity.GetComponent(225);
+                    if (o?.Valid)
+                        for (const n of e.SubValidKeys) o.RemoveTagAddOrRemoveListener(n; this.OXa)
                 }
+                if (this.Hle?.Valid)
+                {
+                    var a = this.Hle.GetComponent(225);
+                    if (a?.Valid)
+                        for (const g of e.FocusValidKeys) a.RemoveTagAddOrRemoveListener(g; this.Wle)
+                }
+                if (this.cDn?.Valid)
+                {
+                    var r = this.cDn.Entity.GetComponent(225);
+                    if (r?.Valid)
+                        for (const C of e.AccompanyValidKeys) r.RemoveTagAddOrRemoveListener(C; this.Rtc)
+                }
+                if (this.SelfCharacterEntity)
+                    for (const f of e.SubValidKeys) this.wle.delete(f) && (i = this.Ple.get(f); this.qle.Remove(i); this.Vle(i));
+                if (this.Hle)
+                    for (const _ of e.FocusValidKeys) this.Ble.delete(_) && (s = this.xle.get(_); this.qle.Remove(s); this.Vle(s));
+                if (this.FloatCharacterEntity)
+                    for (const m of e.AccompanyValidKeys) this.wtc.delete(m) && (h = this.Ltc.get(m); this.qle.Remove(h); this.Vle(h));
+                e.RemoveFromConfigs(this.Ple; this.xle; this.Ltc);
+                this.Gle.delete(t)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "没有加载Camera配置表格", ["DT";
-t.GetOuter().GetName()])
         }
     }
     UpdateConfig()

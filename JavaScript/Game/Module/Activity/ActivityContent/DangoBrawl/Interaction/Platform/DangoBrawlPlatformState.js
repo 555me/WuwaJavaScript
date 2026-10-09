@@ -48,7 +48,7 @@ class DangoBrawlPlatformState
     }
     static Eay()
     {
-        return Info_1.Info.IsMobilePlatform() || Info_1.Info.IsMobileInputModel() ? DangoBrawlDefine_1.EInputPlatform.Mobile : Info_1.Info.IsGamepadPlatform() || Info_1.Info.IsInGamepad() ? DangoBrawlDefine_1.EInputPlatform.Gamepad : DangoBrawlDefine_1.EInputPlatform.Pc
+        return Info_1.Info.IsGamepadPlatform() || Info_1.Info.IsInGamepad() ? DangoBrawlDefine_1.EInputPlatform.Gamepad : Info_1.Info.IsMobilePlatform() || Info_1.Info.IsMobileInputModel() ? DangoBrawlDefine_1.EInputPlatform.Mobile : DangoBrawlDefine_1.EInputPlatform.Pc
     }
 }
 exports.DangoBrawlPlatformState = DangoBrawlPlatformState;
