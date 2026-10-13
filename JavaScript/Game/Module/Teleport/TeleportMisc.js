@@ -25,16 +25,16 @@ class TeleportMisc
             })
         }) || this.t4_(e)
     }
-    static t4_(e, o)
+    static t4_(o, r)
     {
-        ModelManager_1.ModelManager.LoadingModel.TargetTeleportId = e;
-        e = Protocol_1.Aki.Protocol.mCs.create(
+        ModelManager_1.ModelManager.LoadingModel.TargetTeleportId = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送: 发送传送点传送请求", ["teleportId", o]);
+        var e = Protocol_1.Aki.Protocol.mCs.create(
         {
-            s5n: e
+            s5n: o
         });
         Net_1.Net.Call(29918, e; e =>
         {
-            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneBlockSplitNotBlock && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24923) : o?.())
+            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送: 传送点传送请求失败", ["teleportId", o], ["errorCode", e.Q4n]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneBlockSplitNotBlock && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24923)) : r?.())
         })
     }
     static ShowTeleportConfirmBox(e = () =>
@@ -46,17 +46,18 @@ class TeleportMisc
             e()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o), !0)
     }
-    static SendTeleportTransferRequestByEntityId(e)
+    static SendTeleportTransferRequestByEntityId(o)
     {
-        e = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e);
-        e = Protocol_1.Aki.Protocol.qwm.create(
+        const r = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(o);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送: 发送实体传送请求", ["instEntityTeleportId", o]);
+        var e = Protocol_1.Aki.Protocol.qwm.create(
         {
-            r6n: e.InstId,
-            A5n: e.EntityConfigId
+            r6n: r.InstId,
+            A5n: r.EntityConfigId
         });
         Net_1.Net.Call(16644, e; e =>
         {
-            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28666)
+            GlobalData_1.GlobalData.World && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送: 实体传送请求失败", ["instEntityTeleportId", o], ["instId", r.InstId], ["entityConfigId", r.EntityConfigId], ["errorCode", e.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28666))
         })
     }
     static BackToGameIfTargetPositionInvalid(e, o)

@@ -55,6 +55,7 @@ class SpecialSkillXinyuehu extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
         this.Nce = t.GetComponent(70);
         this.mBe = t.GetComponent(193);
         this.UMS = t.GetComponent(195);
+        t.GetComponent(17)?.SetFixGetAnimInstance(!0);
         this.BMS = this.TagComp?.ListenForTagAddOrRemove(903316220; this.kMS);
         this.RegisterCodeFunction(CodeFunctionAnimalFoxGetInputForwardAngle_1.CodeFunctionAnimalFoxGetInputForwardAngle.FunctionName, new CodeFunctionAnimalFoxGetInputForwardAngle_1.CodeFunctionAnimalFoxGetInputForwardAngle(this));
         this.TagComp?.HasTag(903316220) && this.GMS();

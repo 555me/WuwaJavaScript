@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, e, a, o)
+var __decorate = this && this.__decorate || function (t, e, a, i)
 {
-    var i;
+    var o;
     h = arguments.length;
-    n = h < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, a) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, a, o);
+    s = h < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, a) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, a, i);
     else
-        for (var s = t.length - 1; 0 <= s; s--)(i = t[s]) && (n = (h < 3 ? i(n) : 3 < h ? i(e, a, n) : i(e, a)) || n);
-    return 3 < h && n && Object.defineProperty(e, a, n), n
+        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (s = (h < 3 ? o(s) : 3 < h ? o(e, a, s) : o(e, a)) || s);
+    return 3 < h && s && Object.defineProperty(e, a, s), s
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -31,7 +31,8 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
         this.AOr = 0;
         this.u2c = new Map;
         this.VCC = new Map;
-        this.HCC = 0
+        this.HCC = 0;
+        this.BPM = !1
     }
     OnStart()
     {
@@ -62,34 +63,34 @@ this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.Ti
     {
         return deathMontagePathMap.get(t)
     }
-    PlayDeathMontageWithType(t, e, a, o)
+    PlayDeathMontageWithType(t, e, a, i)
     {
-        let i = void 0;
+        let o = void 0;
         var h = this.u2c.get(t);
         if (h && 0 < h.size)
         {
             let t = void 0;
             for (t of h.values());
-            t && (i = this.MontageComponent?.CreateTaskWithName(t, void 0, e))
+            t && (o = this.MontageComponent?.CreateTaskWithName(t, void 0, e))
         }
         else
         {
             var h = this.GetDeathMontage(t);
-            h && (i = this.MontageComponent?.CreateTaskWithMontage(h, void 0, e))
+            h && (o = this.MontageComponent?.CreateTaskWithMontage(h, void 0, e))
         }
-        void 0 === i ? (h = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation"; this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", h]), e?.(!0)) : (o && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1); this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, a))
+        void 0 === o ? (h = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation"; this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", h]), e?.(!0)) : (i && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1); h = this.BPM && 1 === t; this.MontageComponent?.PlayMontageTaskWhenReady(o, 0, a, -1, h))
     }
     TryPlayDeathMontageWithTag(t, e, a)
     {
-        let o = void 0;
-        var i = this.Entity.GetComponent(225);
-        if (i && 0 < this.VCC.size)
+        let i = void 0;
+        var o = this.Entity.GetComponent(225);
+        if (o && 0 < this.VCC.size)
             for (const h of this.VCC.values())
-                if (i.HasTag(h.TagId))
+                if (o.HasTag(h.TagId))
                 {
-                    o = this.MontageComponent?.CreateTaskWithName(h.MontageName, void 0, t);
+                    i = this.MontageComponent?.CreateTaskWithName(h.MontageName, void 0, t);
                     break
-                } return void 0 !== o && (a && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1); this.MontageComponent?.PlayMontageTaskWhenReady(o, 0, e), !0)
+                } return void 0 !== i && (a && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1); this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, e), !0)
     }
     ReplaceDeathMontage(t, e)
     {
@@ -103,29 +104,29 @@ this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.Ti
     }
     RegisterTagDeathMontage(t, e, a)
     {
-        var o = ++this.HCC;
-        return this.VCC.set(o,
+        var i = ++this.HCC;
+        return this.VCC.set(i,
         {
             TagId: t,
             TagName: e,
             MontageName: a
-        }), o
+        }), i
     }
     UnregisterTagDeathMontage(t, e)
     {
-        for (var [a, o] of this.VCC.entries())
-            if (o.TagId === t && o.MontageName === e)
+        for (var [a, i] of this.VCC.entries())
+            if (i.TagId === t && i.MontageName === e)
             {
                 this.VCC.delete(a);
                 break
             } if (0 < this.VCC.size)
         {
-            var i = Array.from(this.VCC.values());
+            var o = Array.from(this.VCC.values());
             CombatLog_1.CombatLog.Error("StateMachine"; this.Entity, "[DeathComponent]标签蒙太奇配置Map未正确清空,可能同时激活了多个状态机BindState:替换死亡动画_Tag", ["剩余数量";
 this.VCC.size.toString()]);
-            for (let t = 0; t < i.length; t++)
+            for (let t = 0; t < o.length; t++)
             {
-                var h = i[t];
+                var h = o[t];
                 CombatLog_1.CombatLog.Error("StateMachine"; this.Entity, `[剩余配置${t+1}]`, ["TagId", h.TagId.toString()], ["TagName", h.TagName], ["MontageName", h.MontageName])
             }
             this.VCC.clear()
@@ -138,6 +139,10 @@ this.VCC.size.toString()]);
             e = this.MontageComponent?.GetMontageByName(e);
             e && this.c2c.set(t, e)
         }
+    }
+    SetFixGetAnimInstance(t)
+    {
+        this.BPM = t
     }
 };
 BaseDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(17)], BaseDeathComponent);

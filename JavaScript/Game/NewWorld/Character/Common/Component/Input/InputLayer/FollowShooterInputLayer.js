@@ -37,11 +37,11 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
         });
         var e = t.GetComponent(225);
         if (e)
-            for (var [n, u] of blockInputTagToActionMap)
+            for (var [i, n] of blockInputTagToActionMap)
             {
-                e.HasTag(n) && this.zY_.add(u);
-                u = e.ListenForTagAddOrRemove(n; this.JY_);
-                u && this.YY_.push(u)
+                e.HasTag(i) && this.zY_.add(n);
+                n = e.ListenForTagAddOrRemove(i; this.JY_);
+                n && this.YY_.push(n)
             }
     }
     RegisterInputAction(t)
@@ -62,9 +62,9 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     {
         return 6
     }
-    GetBpInputComp()
+    GetBpInputComp(t, s)
     {
-        return this.Aia && this.orl?.Active ? this.Aia : void 0
+        return void 0 !== t && void 0 !== s ? this.srl(t, s) ? this.Aia : void 0 : this.Aia && this.orl?.Active ? this.Aia : void 0
     }
     HandlePress(s, e)
     {
@@ -147,8 +147,8 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     srl(t, s)
     {
         if (this.Aia && this.orl?.Active && !this.zY_.has(t))
-            for (var [e, n] of this.nrl)
-                if (e === t && n === s) return !0;
+            for (var [e, i] of this.nrl)
+                if (e === t && i === s) return !0;
         return !1
     }
 }

@@ -18,7 +18,7 @@ class InputLayer
     {
         return 0
     }
-    GetBpInputComp()
+    GetBpInputComp(e, t)
     {}
     static GetSwallowCommand()
     {

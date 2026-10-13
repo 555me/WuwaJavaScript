@@ -28,7 +28,7 @@ class InputLayerQueryHelper
         t = InputController_1.InputController.GetInputLayers(t);
         if (t) return this.FindLayerResult(t; t =>
         {
-            t = t.GetBpInputComp();
+            t = t.GetBpInputComp(e, 3);
             if (t) return this.oHv(this.nHv, t, e; t => t.GetUnrealHoldConfig(e))
         }; t => !!t)?.Result
     }
