@@ -105,6 +105,13 @@ class WeatherActor
         this.V5l = t;
         this.Rqe === TickSystem_1.TickSystem.InvalidId && (this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "WeatherActor").Id)
     }
+    SetWeatherForbiddenImmediately(t)
+    {
+        this.V5l = t;
+        this.j5l = t ? 0 : 1;
+        this.RLM(this.wko);
+        this.RLM(this.Bko)
+    }
     jm()
     {
         this.Rqe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Rqe); this.Rqe = TickSystem_1.TickSystem.InvalidId)

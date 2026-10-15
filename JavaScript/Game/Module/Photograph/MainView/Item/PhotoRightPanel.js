@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PhotoRightPanel = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../Core/Common/Info");
 Log_1 = require("../../../../../Core/Common/Log");
 Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 Net_1 = require("../../../../../Core/Net/Net");
@@ -39,12 +40,13 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
         this.KZS = !1;
         this.BwM = new Map([["r.PSO.IgnoreCreationHints", 1], ["r.PSO.CompilationMode", 1]]);
         this.xwM = new Map;
-        this.QZS = e =>
+        this.xPM = void 0;
+        this.QZS = t =>
         {
-            var e = this.XZS(e);
-            t = this.M_y();
-            t && (t.VirtualCamera.Fov = e);
-            this.YZS(e)
+            var t = this.XZS(t);
+            e = this.M_y();
+            e && (e.VirtualCamera.Fov = t);
+            this.YZS(t)
         };
         this.zZS = () =>
         {
@@ -53,12 +55,12 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
         };
         this.E_y = () =>
         {
-            var e = this.M_y()?.CurrentMode;
-            void 0 !== e && (this.T_y(e); this.yil.SetMode(e); this.I_y())
+            var t = this.M_y()?.CurrentMode;
+            void 0 !== t && (this.T_y(t); this.yil.SetMode(t); this.I_y())
         };
         this.lPe = () =>
         {
-            for (const e of this.yil.OnRequestClose) e()
+            for (const t of this.yil.OnRequestClose) t()
         };
         this.teM = () =>
         {
@@ -68,27 +70,27 @@ class PhotoRightPanel extends UiPanelBase_1.UiPanelBase
         {
             this.M_y()?.ResetToModeDefault(), ControllerHolder_1.ControllerHolder.PhotographController.ResetDepthOfFieldToDefault();
             this.I_y();
-            for (const e of this.yil.OnCameraReset) e()
+            for (const t of this.yil.OnCameraReset) t()
         };
         this.reM = () =>
         {
-            for (const e of this.yil.OnRequestHideUi) e()
+            for (const t of this.yil.OnRequestHideUi) t()
         };
-        this.oeM = e =>
+        this.oeM = t =>
         {
-            this.neM(e, 0)
+            this.neM(t, 0)
         };
-        this.seM = e =>
+        this.seM = t =>
         {
-            1 !== e || ModelManager_1.ModelManager.FunctionModel.IsOpen(10160) ? this.neM(e, 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConditionGroup_13000273_Description"); this.T_y(this.yil.CurrentMode))
+            1 !== t || ModelManager_1.ModelManager.FunctionModel.IsOpen(10160) ? this.neM(t, 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConditionGroup_13000273_Description"); this.T_y(this.yil.CurrentMode))
         };
-        this.aeM = e =>
+        this.aeM = t =>
         {
-            this.neM(e, 2)
+            this.neM(t, 2)
         };
-        this.heM = e =>
+        this.heM = t =>
         {
-            this.leM(1 === e ? 3 : 0)
+            this.leM(1 === t ? 3 : 0)
         }
     }
     OnRegisterComponent()
@@ -122,19 +124,19 @@ this.reM]]
     }
     I_y()
     {
-        var e;
-        t = this.M_y();
-        i = t?.CurrentConfig;
-        i && ((e = this.GetSlider(0)).SetMinValue(i.CommonConfig.FovRange.X, !1, !1); e.SetMaxValue(i.CommonConfig.FovRange.Y, !1, !1); e.SetValue(this.XZS(t.VirtualCamera.Fov), !1); this.YZS(t.VirtualCamera.Fov))
+        var t;
+        e = this.M_y();
+        i = e?.CurrentConfig;
+        i && ((t = this.GetSlider(0)).SetMinValue(i.CommonConfig.FovRange.X, !1, !1); t.SetMaxValue(i.CommonConfig.FovRange.Y, !1, !1); t.SetValue(this.XZS(e.VirtualCamera.Fov), !1); this.YZS(e.VirtualCamera.Fov))
     }
-    XZS(e)
+    XZS(t)
     {
-        var t = this.M_y()?.CurrentConfig?.CommonConfig.FovRange;
-        return t ? PhotoCameraUtil_1.PhotoCameraUtil.ReverseFovByRange(e, t.X, t.Y) : e
+        var e = this.M_y()?.CurrentConfig?.CommonConfig.FovRange;
+        return e ? PhotoCameraUtil_1.PhotoCameraUtil.ReverseFovByRange(t, e.X, e.Y) : t
     }
-    YZS(e)
+    YZS(t)
     {
-        this.GetText(1).SetText(Math.round(e).toString())
+        this.GetText(1).SetText(Math.round(t).toString())
     }
     OnBeforeDestroy()
     {
@@ -149,40 +151,40 @@ this.reM]]
         this.M_y()?.SetModeChangedCallback(void 0);
         this.yil.FovInputValue = 0
     }
-    SetStickerEditing(e)
+    SetStickerEditing(t)
     {
-        this.GetItem(13)?.SetUIActive(!e);
-        this.GetItem(14)?.SetUIActive(!e)
+        this.GetItem(13)?.SetUIActive(!t);
+        this.GetItem(14)?.SetUIActive(!t)
     }
-    ChangeFovByDelta(e)
+    ChangeFovByDelta(t)
     {
-        var t = this.GetSlider(0);
-        t.SetValue(t.GetValue() + e, !0)
+        var e = this.GetSlider(0);
+        e.SetValue(e.GetValue() + t, !0)
     }
     SyncFovFromCamera()
     {
-        var e, t;
+        var t, e;
         i = this.M_y();
-        i && (i = i.VirtualCamera.Fov; e = this.XZS(i); t = this.GetSlider(0), Math.abs(t.GetValue() - e) < FOV_SYNC_TOLERANCE || (t.SetValue(e, !1); this.YZS(i)))
+        i && (i = i.VirtualCamera.Fov; t = this.XZS(i); e = this.GetSlider(0), Math.abs(e.GetValue() - t) < FOV_SYNC_TOLERANCE || (e.SetValue(t, !1); this.YZS(i)))
     }
-    neM(e, t)
+    neM(t, e)
     {
-        if (1 !== e) return this.yil.IsSwitchingMode ? void 0 : void this.T_y(this.yil.CurrentMode);
-        this.leM(t)
+        if (1 !== t) return this.yil.IsSwitchingMode ? void 0 : void this.T_y(this.yil.CurrentMode);
+        this.leM(e)
     }
-    leM(e)
+    leM(t)
     {
-        this._eM(e)
+        this._eM(t)
     }
-    async _eM(e)
+    async _eM(t)
     {
         if (!this.yil.IsSwitchingMode)
         {
-            var t = this.M_y();
-            if (t)
+            var e = this.M_y();
+            if (e)
             {
                 var i = this.yil.CurrentMode;
-                r = PhotoModeCollisionHelper_1.PhotoModeCollisionHelper.IsModeCollisionBlocked(e);
+                r = PhotoModeCollisionHelper_1.PhotoModeCollisionHelper.IsModeCollisionBlocked(t);
                 if (r.Blocked) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(r.Tips ?? "");
                 this.T_y(i);
                 else
@@ -192,12 +194,12 @@ this.reM]]
                     try
                     {
                         UiLayer_1.UiLayer.SetShowMaskLayer(MODE_SWITCH_MASK_TAG, !0);
-                        this.T_y(e);
+                        this.T_y(t);
                         var o;
-                        a = this.yil.PlaySwitchModeAnimAsync(e);
-                        s = await (1 === e ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
+                        a = this.yil.PlaySwitchModeAnimAsync(t);
+                        s = await (1 === t ? PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.EnterSelfPortrait() : Promise.resolve(!0));
                         await a;
-                        this.M_y() && (s ? (o = this.ceM(t, i, e), await t.SwitchMode(e, o); 1 === i && 1 !== e && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.T_y(i), await this.yil.WaitSwitchModeAnimEndAsync(e))
+                        this.M_y() && (s ? (o = this.ceM(e, i, t), await e.SwitchMode(t, o); 1 === i && 1 !== t && await PhotoSelfieTeamHelper_1.PhotoSelfieTeamHelper.ExitSelfPortrait()) : this.T_y(i), await this.yil.WaitSwitchModeAnimEndAsync(t))
                     }
                     finally
                     {
@@ -209,58 +211,60 @@ this.reM]]
             }
         }
     }
-    _MM(e)
+    _MM(t)
     {
-        this.GetExtendToggle(10)?.SetSelfInteractive(e);
-        this.GetExtendToggle(11)?.SetSelfInteractive(e);
-        this.GetExtendToggle(12)?.SetSelfInteractive(e);
-        this.GetExtendToggle(4)?.SetSelfInteractive(e);
-        this.GetButton(9)?.SetSelfInteractive(e)
+        this.GetExtendToggle(10)?.SetSelfInteractive(t);
+        this.GetExtendToggle(11)?.SetSelfInteractive(t);
+        this.GetExtendToggle(12)?.SetSelfInteractive(t);
+        this.GetExtendToggle(4)?.SetSelfInteractive(t);
+        this.GetButton(9)?.SetSelfInteractive(t)
     }
-    ceM(e, t, i)
+    ceM(t, e, i)
     {
-        this.deM(e);
+        this.deM(t);
         var r = ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetSessionSnapshot(ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(i));
-        return e.SetPendingLens(this.meM(i) ? void 0 : r?.GetPendingLens());
-        this.T_y(i), ControllerHolder_1.ControllerHolder.PhotographController.ResetUnsupportedFunction(t, i), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(i, r?.Options), r?.Apply();
+        return t.SetPendingLens(this.meM(i) ? void 0 : r?.GetPendingLens());
+        this.T_y(i), ControllerHolder_1.ControllerHolder.PhotographController.ResetUnsupportedFunction(e, i), ControllerHolder_1.ControllerHolder.PhotographController.ApplyModeSetupOptions(i, r?.Options), r?.Apply();
         this.yil.SetMode(i), r?.Template?.TemplateDaPath
     }
-    meM(e)
+    meM(t)
     {
-        return 3 === e
+        return 3 === t
     }
-    deM(e)
+    deM(t)
     {
-        var t = e.CurrentMode;
-        void 0 === t || e.IsInheritMode || (e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(t), ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetOrCreateSessionSnapshot(e).Capture())
+        var e = t.CurrentMode;
+        void 0 === e || t.IsInheritMode || (t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(e), ControllerHolder_1.ControllerHolder.PhotoSnapshotController.GetOrCreateSessionSnapshot(t).Capture())
     }
-    T_y(e)
+    T_y(t)
     {
-        var t = 0 === e || 3 === e;
-        i = (this.GetExtendToggle(10)?.SetToggleState(this.eeM(t)); this.GetExtendToggle(11)?.SetToggleState(this.eeM(1 === e)); this.GetExtendToggle(12)?.SetToggleState(this.eeM(2 === e)); this.GetExtendToggle(4));
-        i?.SetToggleState(this.eeM(3 === e)), i?.RootUIComp.SetUIActive(t);
+        var e = 0 === t || 3 === t;
+        i = (this.GetExtendToggle(10)?.SetToggleState(this.eeM(e)); this.GetExtendToggle(11)?.SetToggleState(this.eeM(1 === t)); this.GetExtendToggle(12)?.SetToggleState(this.eeM(2 === t)); this.GetExtendToggle(4));
+        i?.SetToggleState(this.eeM(3 === t)), i?.RootUIComp.SetUIActive(e);
         this.GetExtendToggle(5)?.RootUIComp.SetUIActive(!1)
     }
-    eeM(e)
+    eeM(t)
     {
-        return e ? 1 : 0
+        return t ? 1 : 0
     }
     async ieM()
     {
-        let e = void 0;
-        this.kwM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
+        let t = void 0;
+        this.kwM();
+        this.kPM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
         try
         {
             await GameUtils_1.GameUtils.WaitFrame();
-            e = await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync()
+            t = await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync()
         }
-        catch (e)
+        catch (t)
         {
-            Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Photo", 72, "拍照预览截图异常", e, ["error", e.message])
+            Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Photo", 72, "拍照预览截图异常", t, ["error", t.message])
         }
         finally
         {
-            this.GwM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
+            this.GwM();
+            this.GPM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
             this.KZS = !1
         }
         Net_1.Net.Send(26905, Protocol_1.Aki.Protocol._Zn.create());
@@ -274,7 +278,7 @@ this.reM]]
             FragmentMemory: void 0,
             RoleSkinData: void 0,
             CaptureFullScene: !0,
-            ExternalTexture: e,
+            ExternalTexture: t,
             ShareId: 1
         }, () =>
         {
@@ -284,49 +288,59 @@ this.reM]]
     kwM()
     {
         if (GlobalData_1.GlobalData.World && !(0 < this.xwM.size))
-            for (var [e, t] of this.BwM)
+            for (var [t, e] of this.BwM)
             {
-                var i = UE.KismetSystemLibrary.GetConsoleVariableIntValue(e);
-                this.xwM.set(e, i), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e + " " + t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 72, "[拍照]截图前修改PSO CVar", ["cvar", e], ["origin", i], ["target", t])
+                var i = UE.KismetSystemLibrary.GetConsoleVariableIntValue(t);
+                this.xwM.set(t, i), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 72, "[拍照]截图前修改PSO CVar", ["cvar", t], ["origin", i], ["target", e])
             }
+    }
+    kPM()
+    {
+        var t;
+        GlobalData_1.GlobalData.World && void 0 === this.xPM && Info_1.Info.IsIosPlatform() && (t = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.MetalFxUpscale"); this.xPM = t, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MetalFxUpscale 0"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Photo", 72, "[拍照]截图前关闭超分", ["origin", t])
     }
     GwM()
     {
         if (!(this.xwM.size <= 0))
         {
             if (GlobalData_1.GlobalData.World)
-                for (var [e, t] of this.xwM) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e + " " + t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 72, "[拍照]截图后恢复PSO CVar", ["cvar", e], ["origin", t]);
+                for (var [t, e] of this.xwM) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 72, "[拍照]截图后恢复PSO CVar", ["cvar", t], ["origin", e]);
             this.xwM.clear()
         }
     }
+    GPM()
+    {
+        void 0 !== this.xPM && (GlobalData_1.GlobalData.World && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MetalFxUpscale " + this.xPM), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Photo", 72, "[拍照]截图后恢复超分", ["origin";
+this.xPM]); this.xPM = void 0)
+    }
     q1M()
     {
-        var e, t, i;
+        var t, e, i;
         r = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(0);
-        r && (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = ModelManager_1.ModelManager.AreaModel?.AreaInfo, (i = new LogReportDefine_1.PhotographTakePhotoLogData).i_area_id = t?.AreaId ?? 0; i.i_father_area_id = t?.Father ?? 0; i.f_pos_x = e.X; i.f_pos_y = e.Y; i.f_pos_z = e.Z; i.i_role_id = r.GetRoleId(); i.i_mode = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.yil.CurrentMode); i.i_rotate = this.F1M(7); i.i_zoom = this.F1M(3); i.f_radius = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(5) ?? 0; i.f_focus_distance = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(4) ?? 0; i.i_line = this.F1M(10); i.i_hide = 0 < this.F1M(0) ? 0 : 1; i.i_face = this.F1M(2); i.i_camera = this.yil.CurrentTemplateId; i.i_action = this.N1M(); i.i_expression = this.yil.CurrentExpressionId; i.i_filter = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; i.i_filter_intensity = this.V1M(i.i_filter); i.i_light = this.yil.CurrentLightId; i.i_light_direction = this.yil.CurrentLightDirection; i.s_time = this.H1M(); i.i_weather = this.yil.CurrentWeatherId; i.i_wind = this.yil.CurrentWindId; i.i_wind_intensity = this.yil.CurrentWindStrength; i.i_vibe = this.yil.CurrentAtmosphereId; i.i_frame = this.yil.CurrentFrameId; i.i_watermark = this.yil.CurrentStickerId, LogReportController_1.LogReportController.LogReport(i))
+        r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (e = ModelManager_1.ModelManager.AreaModel?.AreaInfo, (i = new LogReportDefine_1.PhotographTakePhotoLogData).i_area_id = e?.AreaId ?? 0; i.i_father_area_id = e?.Father ?? 0; i.f_pos_x = t.X; i.f_pos_y = t.Y; i.f_pos_z = t.Z; i.i_role_id = r.GetRoleId(); i.i_mode = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeIdByType(this.yil.CurrentMode); i.i_rotate = this.F1M(7); i.i_zoom = this.F1M(3); i.f_radius = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(5) ?? 0; i.f_focus_distance = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(4) ?? 0; i.i_line = this.F1M(10); i.i_hide = 0 < this.F1M(0) ? 0 : 1; i.i_face = this.F1M(2); i.i_camera = this.yil.CurrentTemplateId; i.i_action = this.N1M(); i.i_expression = this.yil.CurrentExpressionId; i.i_filter = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache; i.i_filter_intensity = this.V1M(i.i_filter); i.i_light = this.yil.CurrentLightId; i.i_light_direction = this.yil.CurrentLightDirection; i.s_time = this.H1M(); i.i_weather = this.yil.CurrentWeatherId; i.i_wind = this.yil.CurrentWindId; i.i_wind_intensity = this.yil.CurrentWindStrength; i.i_vibe = this.yil.CurrentAtmosphereId; i.i_frame = this.yil.CurrentFrameId; i.i_watermark = this.yil.CurrentStickerId, LogReportController_1.LogReportController.LogReport(i))
     }
     N1M()
     {
-        var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode);
-        return e ? 2 === e.MotionSelectMode ? this.yil.CurrentSelfieMotionId : ModelManager_1.ModelManager.PhotographModel.MontageId : 0
+        var t = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoModeConfigByType(this.yil.CurrentMode);
+        return t ? 2 === t.MotionSelectMode ? this.yil.CurrentSelfieMotionId : ModelManager_1.ModelManager.PhotographModel.MontageId : 0
     }
-    F1M(e)
+    F1M(t)
     {
-        return Math.trunc(ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(e) ?? 0)
+        return Math.trunc(ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(t) ?? 0)
     }
-    V1M(e)
+    V1M(t)
     {
-        e = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(e);
-        return !e || e.length <= 2 ? 0 : Math.round(100 * e[2])
+        t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
+        return !t || t.length <= 2 ? 0 : Math.round(100 * t[2])
     }
     H1M()
     {
-        var e = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second;
-        return Math.floor(TimeOfDayModel_1.TodDayTime.ConvertToHour(e)).toString().padStart(2, "0") + ":00"
+        var t = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second;
+        return Math.floor(TimeOfDayModel_1.TodDayTime.ConvertToHour(t)).toString().padStart(2, "0") + ":00"
     }
-    SetViewModel(e)
+    SetViewModel(t)
     {
-        this.yil = e
+        this.yil = t
     }
     M_y()
     {

@@ -79,6 +79,12 @@ class RenderDataManager
         return this.Instance || (this.Instance = new RenderDataManager; this.Instance.Init());
         this.Instance
     }
+    SyncForbidWeather()
+    {
+        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetGlobalGIActor(GlobalData_1.GlobalData.World);
+        t && (this.ForbidWeather = t.bForbidWeather, ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().SetWeatherForbiddenImmediately(this.ForbidWeather), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 91, "切图同步随机天气状态", ["状态";
+this.ForbidWeather ? "禁用" : "启用"])
+    }
     Init()
     {
         this.Valid = !1;
@@ -251,9 +257,9 @@ class RenderDataManager
                     i = i.Get(0);
                     if (i && i.IsValid()) try
                     {
-                        var h = new UE.FName("WeaponProp05");
-                        a = i.GetSocketLocation(h);
-                        this.CurrentCharacterWeaponPositionWithOffset.FromUeVector(a)
+                        var a = new UE.FName("WeaponProp05");
+                        h = i.GetSocketLocation(a);
+                        this.CurrentCharacterWeaponPositionWithOffset.FromUeVector(h)
                     }
                     catch (t)
                     {
@@ -267,8 +273,8 @@ class RenderDataManager
                 this.CurrentCharacterPositionWithOffset.FromUeVector(s);
                 this.CurrentCharacterForward.FromUeVector(o);
                 i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(193);
-                h = (this.CurrentPlayerMoveState = i?.MoveState; this.CurrentPlayerMoveState && this.CurrentPlayerMoveState < CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb);
-                r = (UE.KismetMaterialLibrary.SetScalarParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterOnGround, h ? 1 : 0); this.Jlr(this.PreviousCharacterPositionWithOffset), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterPreviousWP; this.TempColor); this.Jlr(this.CurrentCharacterForward), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterWorldForwardDirection; this.TempColor); this.Jlr(this.CurrentCharacterWeaponPositionWithOffset), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterWeaponPosition; this.TempColor); ModelManager_1.ModelManager.GameModeModel.InstanceType === Protocol_1.Aki.Protocol.i4s.Proto_BigWorldInstance && (this.SceneTime = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Minute); this.WriteTimeToCollection && (a = Math.floor(this.SceneTime / this.Xlr), UE.KismetMaterialLibrary.SetScalarParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalTimeHour, a), UE.KismetMaterialLibrary.SetScalarParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalTimeMinutes; this.SceneTime - a * this.Xlr)), Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(50));
+                a = (this.CurrentPlayerMoveState = i?.MoveState; this.CurrentPlayerMoveState && this.CurrentPlayerMoveState < CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb);
+                r = (UE.KismetMaterialLibrary.SetScalarParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterOnGround, a ? 1 : 0); this.Jlr(this.PreviousCharacterPositionWithOffset), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterPreviousWP; this.TempColor); this.Jlr(this.CurrentCharacterForward), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterWorldForwardDirection; this.TempColor); this.Jlr(this.CurrentCharacterWeaponPositionWithOffset), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalCharacterWeaponPosition; this.TempColor); ModelManager_1.ModelManager.GameModeModel.InstanceType === Protocol_1.Aki.Protocol.i4s.Proto_BigWorldInstance && (this.SceneTime = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Minute); this.WriteTimeToCollection && (h = Math.floor(this.SceneTime / this.Xlr), UE.KismetMaterialLibrary.SetScalarParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalTimeHour, h), UE.KismetMaterialLibrary.SetScalarParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GlobalTimeMinutes; this.SceneTime - h * this.Xlr)), Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(50));
                 r && !(s = r.GravityDirect).Equals(this.CachedGravityDirect) && (this.Jlr(s), UE.KismetMaterialLibrary.SetVectorParameterValue(e; this.GlobalShaderParameters, RenderConfig_1.RenderConfig.GravityDirection; this.TempColor); this.CachedGravityDirect.DeepCopy(s));
                 this.SetAudioParameters(t)
             }
