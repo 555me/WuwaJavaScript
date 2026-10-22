@@ -11,10 +11,10 @@ class FixCheckResultItemTool
 {
     constructor(e, t, s, r)
     {
-        this.znS = e;
-        this.asS = t;
-        this.JnS = s;
-        this.usS = r;
+        this.KgS = e;
+        this.rfS = t;
+        this.QgS = s;
+        this.afS = r;
         this.Definition = {
             Name: "fix_check_result_item",
             Description: "执行当前 Scheme 检查项提供的精确 OnFix；CheckResultId 必须来自 get_object_check_result_by_uid",
@@ -53,7 +53,7 @@ class FixCheckResultItemTool
     {
         var s = String(t.Uid ?? "");
         const r = String(t.CheckResultId ?? "");
-        var i = this.usS(s);
+        var i = this.afS(s);
         if (!i) return {
             Success: !1,
             Error:
@@ -84,8 +84,8 @@ class FixCheckResultItemTool
             }
         };
         const o = c.EditorReference?.DataPath;
-        i = this.znS.GetObjectData(s);
-        if (!i || !this.znS.GetSchemeType(s)) return {
+        i = this.KgS.GetObjectData(s);
+        if (!i || !this.KgS.GetSchemeType(s)) return {
             Success: !1,
             Error:
             {
@@ -131,12 +131,12 @@ class FixCheckResultItemTool
                 AffectedObjects: [s]
             }
         };
-        t = this.asS.CreateSnapshot(s, "fix_check_result_item:" + r);
+        t = this.rfS.CreateSnapshot(s, "fix_check_result_item:" + r);
         e.SnapshotStack.push(t);
         try
         {
-            this.asS.SaveObject(i, s);
-            var a = (0, AiToolUtils_1.validateObjectAfterChange)(s; this.znS; this.JnS);
+            this.rfS.SaveObject(i, s);
+            var a = (0, AiToolUtils_1.validateObjectAfterChange)(s; this.KgS; this.QgS);
             return {
                 Success: !0,
                 Data:
@@ -156,7 +156,7 @@ class FixCheckResultItemTool
         }
         catch (e)
         {
-            return this.asS.RestoreSnapshot(t),
+            return this.rfS.RestoreSnapshot(t),
             {
                 Success: !1,
                 Error:

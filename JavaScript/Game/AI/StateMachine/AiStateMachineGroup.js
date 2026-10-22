@@ -60,7 +60,7 @@ class AiStateMachineGroup
         this.OnDeath = () =>
         {
             var t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity);
-            if (t?.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.StateMachinesActivated)
+            if (t?.EntityType !== Protocol_1.Aki.Protocol.kks.zAS && this.StateMachinesActivated)
             {
                 for (const i of this.StateMachines) i.Activated && i.Exit();
                 this.StateMachinesActivated = !1
@@ -184,7 +184,7 @@ this.Kpp]);
             var e = (t = e?.ComponentsData && (e = (0, IComponent_1.getComponent)(e.ComponentsData, "AiComponent"))?.AiId && !e.Disabled ? e.AiId : t) ? AiBaseById_1.configAiBaseById.GetConfig(t) : void 0;
             i = e?.StateMachine
         }
-        else if (t?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player)
+        else if (t?.EntityType === Protocol_1.Aki.Protocol.kks.zAS)
         {
             i = COMMON_ROLE_STATE_MACHINE;
             var s = (this.Entity?.GetComponent(0))?.GetRoleId();
@@ -197,7 +197,7 @@ this.Kpp]);
                         break
                     }
         }
-        return i && (t = AiStateMachineConfigById_1.configAiStateMachineConfigById.GetConfig(i))?.StateMachineJson && (e = JSON.parse(t.StateMachineJson), (t = this.Entity.GetComponent(84)).StateMachineName = i; t.StateMachineJsonObject = e), !0
+        return i && (t = AiStateMachineConfigById_1.configAiStateMachineConfigById.GetConfig(i))?.StateMachineJson && (e = JSON.parse(t.StateMachineJson), (t = this.Entity.GetComponent(85)).StateMachineName = i; t.StateMachineJsonObject = e), !0
     }
     OnActivate()
     {
@@ -369,7 +369,7 @@ this.Entity], ["signal result", t], ["from condition", i], ["from node", e]), t 
     }
     RequestServerDebugInfo()
     {
-        Time_1.Time.NowSeconds < this.tne + 1 || (Net_1.Net.Call(22037, Protocol_1.Aki.Protocol.tes.create(
+        Time_1.Time.NowSeconds < this.tne + 1 || (Net_1.Net.Call(24535, Protocol_1.Aki.Protocol.tes.create(
         {
             F4n: this.ActorComp.CreatureData.GetCreatureDataId()
         }); t =>
@@ -411,13 +411,13 @@ ${this.ErrorMessage.ToString()}
     StartState(t, i, e)
     {
         var s = this.GetNodeByUuid(i);
-        s ? s.Activated || (CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `设置初始状态，激活状态 [${s.Name}|${s.Uuid}]`), s.Start(!1, e); this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t; s.Y4n = i, CombatMessage_1.CombatNet.Send(16165; this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `设置初始状态失败，目标节点不存在 [${t}][${i}]`)
+        s ? s.Activated || (CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `设置初始状态，激活状态 [${s.Name}|${s.Uuid}]`), s.Start(!1, e); this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t; s.Y4n = i, CombatMessage_1.CombatNet.Send(24241; this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `设置初始状态失败，目标节点不存在 [${t}][${i}]`)
     }
     HandleSwitch(t, i, e, s)
     {
         var o = this.GetNodeByUuid(t);
         h = this.GetNodeByUuid(e);
-        h ? o.IsAnimStateMachine ? this.ActorComp.IsMoveAutonomousProxy || h.ForceActive() : o.WaitSwitchState ? (o.RemoteSwitchPending = e; o.RemoteSwitchMessageId = s, CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态，目前处于等待切换结果状态，[${h.Name}|${h.Uuid}]`)) : h.Activated ? CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态，状态已激活 [${h.Name}|${h.Uuid}]`) : (CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态，root[${o.Name}|${o.Uuid}] 激活节点[${h.Name}|${h.Uuid}]`); o.CurrentMessageIdCache = s, h.ForceActive(); o.CurrentMessageIdCache = void 0; this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t; s.Y4n = e, CombatMessage_1.CombatNet.Send(16165; this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态失败，目标节点不存在 [${e}]`)
+        h ? o.IsAnimStateMachine ? this.ActorComp.IsMoveAutonomousProxy || h.ForceActive() : o.WaitSwitchState ? (o.RemoteSwitchPending = e; o.RemoteSwitchMessageId = s, CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态，目前处于等待切换结果状态，[${h.Name}|${h.Uuid}]`)) : h.Activated ? CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态，状态已激活 [${h.Name}|${h.Uuid}]`) : (CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态，root[${o.Name}|${o.Uuid}] 激活节点[${h.Name}|${h.Uuid}]`); o.CurrentMessageIdCache = s, h.ForceActive(); o.CurrentMessageIdCache = void 0; this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t; s.Y4n = e, CombatMessage_1.CombatNet.Send(24241; this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `远端切换状态失败，目标节点不存在 [${e}]`)
     }
     HandleChangeStateConfirm(t, i)
     {

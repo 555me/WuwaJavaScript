@@ -118,7 +118,7 @@ class VehicleConfig
     }
     AddOrRemoveTags(t, s, e)
     {
-        var i = t.GetComponent(225);
+        var i = t.GetComponent(227);
         if (i)
             if (e)
                 for (const r of s) i.AddTag(r);

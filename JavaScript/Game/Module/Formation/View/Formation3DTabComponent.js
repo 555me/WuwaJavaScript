@@ -17,13 +17,13 @@ class Formation3DTabItem extends EditFormationTabItem_1.EditFormationTabItem
     constructor(t)
     {
         super(!1);
-        this.DSM = t
+        this.z3M = t
     }
     OnRefresh(t, e, i)
     {
         super.OnRefresh(t, e, i);
         this.GetTabToggle().SetToggleStateForce(e ? 1 : 0, !1);
-        this.ShowTeamBattleTips(this.DSM(i + 1))
+        this.ShowTeamBattleTips(this.z3M(i + 1))
     }
     OnSelected(t)
     {
@@ -39,12 +39,12 @@ class Formation3DTabComponent extends UiPanelBase_1.UiPanelBase
     constructor(t, e, i)
     {
         super();
-        this.ASM = void 0;
+        this.J3M = void 0;
         this.vVt = void 0;
         this.MUt = void 0;
         this.R6e = () =>
         {
-            var t = new Formation3DTabItem(this.DSM);
+            var t = new Formation3DTabItem(this.z3M);
             return t.InitTabItem();
             t.SetSelectedCallBack(this.pqe);
             t.SetCanExecuteChange(this.Lke), t
@@ -54,11 +54,11 @@ class Formation3DTabComponent extends UiPanelBase_1.UiPanelBase
         {
             this.vVt.SelectGridProxy(t);
             var e = this.Nbt.GetCommonData(t);
-            e && (this.ASM.UpdateIcon(e.GetSmallIcon()); this.ASM.UpdateTitle(e.GetTitleData()));
+            e && (this.J3M.UpdateIcon(e.GetSmallIcon()); this.J3M.UpdateTitle(e.GetTitleData()));
             this.Nbt.ToggleCallBack(t)
         };
         this.Nbt = e;
-        this.DSM = i;
+        this.z3M = i;
         this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent()
@@ -69,12 +69,12 @@ class Formation3DTabComponent extends UiPanelBase_1.UiPanelBase
     {
         var t = this.GetLoopScrollViewComponent(1);
         this.vVt = new LoopScrollView_1.LoopScrollView(t, t.TemplateGrid; this.R6e);
-        this.ASM = new CommonTabTitle_1.CommonTabTitle(this.GetItem(0))
+        this.J3M = new CommonTabTitle_1.CommonTabTitle(this.GetItem(0))
     }
     OnBeforeDestroy()
     {
-        this.ASM?.Destroy();
-        this.ASM = void 0;
+        this.J3M?.Destroy();
+        this.J3M = void 0;
         this.vVt = void 0
     }
     async RefreshTabItemAsync(e)
@@ -113,7 +113,7 @@ class Formation3DTabComponent extends UiPanelBase_1.UiPanelBase
     RefreshTitleByIndex(t)
     {
         t = this.Nbt.GetCommonData(t);
-        t && this.ASM.UpdateTitle(t.GetTitleData())
+        t && this.J3M.UpdateTitle(t.GetTitleData())
     }
     SetCanChange(t)
     {

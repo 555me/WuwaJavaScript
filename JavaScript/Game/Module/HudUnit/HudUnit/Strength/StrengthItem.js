@@ -453,7 +453,7 @@ class StrengthItem extends StrengthItemBase_1.StrengthItemBase
     Buc()
     {
         var t;
-        this.wuc && (t = this.RoleData?.EntityHandle?.Entity?.GetComponent(70)) && (this.$Sc ? this.kuc(2, 1) : (t = t.GetAutoMovingConfig(), (t = Math.max(0; t.GetDuration() - t.GetCurrentTime())) > this.HSc ? this.kuc(0, 0) : (t = 1 - t / this.HSc; this.kuc(1, t))))
+        this.wuc && (t = this.RoleData?.EntityHandle?.Entity?.GetComponent(71)) && (this.$Sc ? this.kuc(2, 1) : (t = t.GetAutoMovingConfig(), (t = Math.max(0; t.GetDuration() - t.GetCurrentTime())) > this.HSc ? this.kuc(0, 0) : (t = 1 - t / this.HSc; this.kuc(1, t))))
     }
     kuc(t; i = 0)
     {

@@ -100,7 +100,7 @@ this.EntityHandle.Entity?.Id], ["index", e]);
     OnStartTask()
     {
         var e;
-        1 <= this.aYu || (this.aYu = 1, (e = this.EntityHandle.Entity?.GetComponent(145))?.Valid ? this.Oih() && this.pi1() && this.vi1() ? (this.IsEnableSplineMoveSync && e.ActorComp?.IsMoveAutonomousProxy && (this.ZF0 ? (e = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigToProtoConfig(this.ci1), ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch(this.EntityHandle.CreatureDataId; this.SplineId, e; this.ui1.CurPos; this.ui1.CurRot)) : ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)); this.yi1()) : this.EndTask(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", ["EntityId";
+        1 <= this.aYu || (this.aYu = 1, (e = this.EntityHandle.Entity?.GetComponent(146))?.Valid ? this.Oih() && this.pi1() && this.vi1() ? (this.IsEnableSplineMoveSync && e.ActorComp?.IsMoveAutonomousProxy && (this.ZF0 ? (e = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigToProtoConfig(this.ci1), ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch(this.EntityHandle.CreatureDataId; this.SplineId, e; this.ui1.CurPos; this.ui1.CurRot)) : ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)); this.yi1()) : this.EndTask(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", ["EntityId";
 this.EntityHandle.Id]); this.EndTask(!1)))
     }
     OnEndTask(e)
@@ -110,10 +110,10 @@ this.EntityHandle.Id]); this.EndTask(!1)))
             if (this.aYu = 6; this.enh)
                 for (var [, t] of this.enh) t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
             this.enh?.clear(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
-            const i = this.EntityHandle.Entity?.GetComponent(145);
+            const i = this.EntityHandle.Entity?.GetComponent(146);
             if (i?.StopMove(); this.IsEnableSplineMoveSync && !this.JF0)
             {
-                const i = this.EntityHandle.Entity?.GetComponent(145);
+                const i = this.EntityHandle.Entity?.GetComponent(146);
                 i?.ActorComp?.IsMoveAutonomousProxy && this.lYu()
             }
             i?.RemoveOnArrivePointCallback(this.$d_);
@@ -132,13 +132,13 @@ this.EntityHandle.Id]); this.EndTask(!1)))
     }
     _Yu()
     {
-        var e = this.EntityHandle.Entity?.GetComponent(145);
+        var e = this.EntityHandle.Entity?.GetComponent(146);
         (this.EntityHandle.Entity?.GetComponent(1))?.IsMoveAutonomousProxy && e?.IsSplineMoving() && this.tN0() && ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)
     }
     tN0()
     {
         var e;
-        t = this.EntityHandle.Entity?.GetComponent(145);
+        t = this.EntityHandle.Entity?.GetComponent(146);
         i = this.EntityHandle.Entity?.GetComponent(1);
         return !(!i || !t?.IsSplineMoving() || !this.ui1 || (t = t.GetDistanceAloneSpline(); e = i.ActorLocationProxy; i = i.ActorRotationProxy, void 0 !== this.ui1.DistanceAloneSpline && this.ui1.CurPos && this.ui1.CurRot && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveDistanceNearlyEqual(this.ui1.DistanceAloneSpline, t) && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveLocationNearlyEqual(this.ui1.CurPos, e) && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveRotatorNearlyEqual(this.ui1.CurRot, i)) || (this.ui1.DistanceAloneSpline = t; this.ui1.CurPos || (this.ui1.CurPos = Vector_1.Vector.Create()); this.ui1.CurPos.DeepCopy(e); this.ui1.CurRot || (this.ui1.CurRot = Rotator_1.Rotator.Create()); this.ui1.CurRot.DeepCopy(i), 0))
     }
@@ -177,7 +177,7 @@ this.SplineId]), !1)
         if (!(2 <= this.aYu))
             if (this.aYu = 2; this.EntityHandle?.Valid)
             {
-                const n = this.EntityHandle.Entity.GetComponent(145);
+                const n = this.EntityHandle.Entity.GetComponent(146);
                 if (n?.Valid)
                 {
                     if (this.ICl)
@@ -233,7 +233,7 @@ this.EntityHandle.Id]);
     Mi1()
     {
         var e, t;
-        4 <= this.aYu || (this.aYu = 4, (e = this.EntityHandle.Entity.GetComponent(145))?.Valid ? (t = this.Ei1(this.SplineComp; this.ci1; this.ui1)) ? (e.IsMoving && e.StopMove(), e.ClearOnArrivePointCallbacks(), e.AddOnArrivePointCallback(this.$d_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始", ["EntityId";
+        4 <= this.aYu || (this.aYu = 4, (e = this.EntityHandle.Entity.GetComponent(146))?.Valid ? (t = this.Ei1(this.SplineComp; this.ci1; this.ui1)) ? (e.IsMoving && e.StopMove(), e.ClearOnArrivePointCallbacks(), e.AddOnArrivePointCallback(this.$d_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始", ["EntityId";
 this.EntityHandle.Id], ["PbDataId]";
 this.EntityHandle.PbDataId], ["MoveParam", t]), e.StartSplineMoveAtConstantTimeImplement(t, void 0; this.JHr) ? this.Si1() : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始失败", ["EntityId";
 this.EntityHandle.Id], ["PbDataId]";

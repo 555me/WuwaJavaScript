@@ -45,7 +45,6 @@ let NpcTimetableComponent = class NpcTimetableComponent extends EntityComponent_
         this.CurrentSelectedBTPath = "";
         this.LastSavedData = void 0;
         this.LastSavedPatrolData = void 0;
-        this.LastSavedPatrolIsAiSpline = !1;
         this.DelaySwitchHandle = void 0;
         this.OnRunBehaviorTree = () =>
         {
@@ -70,18 +69,18 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["LoadSavedDataResult", t]);
         {
             this.IsBehaviorTreeRunning || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 清除样条存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["PatrolData";
-this.LastSavedPatrolData]); this.LastSavedPatrolData = void 0; this.LastSavedPatrolIsAiSpline = !1)
+this.LastSavedPatrolData]); this.LastSavedPatrolData = void 0)
         };
         this.OnPatrolPauseOrStop = t =>
         {
-            this.IsBehaviorTreeRunning || this.CurTimetableData?.SplineId === t && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(); this.LastSavedPatrolIsAiSpline = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 保存样条存档", ["PbDataId";
+            this.IsBehaviorTreeRunning || this.CurTimetableData?.SplineId === t && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 保存样条存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["PatrolData";
 this.LastSavedPatrolData])
         }
     }
     static get Dependencies()
     {
-        return [3, 53]
+        return [3, 54]
     }
     OnInitData(t)
     {
@@ -91,9 +90,9 @@ this.LastSavedPatrolData])
     OnStart()
     {
         return this.ActorComp = this.Entity.CheckGetComponent(3);
-        this.AiComp = this.Entity.CheckGetComponent(53);
-        this.PatrolComp = this.Entity.GetComponent(54);
-        this.PerformComp = this.Entity.GetComponent(52);
+        this.AiComp = this.Entity.CheckGetComponent(54);
+        this.PatrolComp = this.Entity.GetComponent(55);
+        this.PerformComp = this.Entity.GetComponent(53);
         this.AddEvents(), !0
     }
     OnActivate()
@@ -119,7 +118,7 @@ this.LastSavedPatrolData])
     TrySaveTimetableSavedData()
     {
         var t, e;
-        return !!this.CurTimetableData && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(); this.LastSavedPatrolIsAiSpline = this.IsBehaviorTreeRunning, !!this.AiComp?.TsAiController.BrainComponent?.IsValid()) && this.CurrentSelectedBTPath === this.AiComp.CurrentAiBehaviorTree && !(!(e = this.AiComp.TsAiController.BrainComponent) || !e.IsA(UE.BehaviorTreeComponent.StaticClass()) || (t = (0, puerts_1.$ref)(new UE.BtSaveLoadRecord); e = UE.KuroAILibrary.SaveBehaviorTreeNodeInfoWithSubtree(e, t); t = (0, puerts_1.$unref)(t), e && ((e = new NpcTimetableController_1.TimetableSavedData(this.CurTimetableData)).BehaviorTreeData.Path = this.AiComp.CurrentAiBehaviorTree; e.BehaviorTreeData.BtRecord = t; e.PatrolData = this.LastSavedPatrolData?.DeepCopy(); e.SavedSelectedBTPath = this.CurrentSelectedBTPath, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 暂存日程存档", ["PbDataId";
+        return !!this.CurTimetableData && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(), !!this.AiComp?.TsAiController.BrainComponent?.IsValid()) && this.CurrentSelectedBTPath === this.AiComp.CurrentAiBehaviorTree && !(!(e = this.AiComp.TsAiController.BrainComponent) || !e.IsA(UE.BehaviorTreeComponent.StaticClass()) || (t = (0, puerts_1.$ref)(new UE.BtSaveLoadRecord); e = UE.KuroAILibrary.SaveBehaviorTreeNodeInfoWithSubtree(e, t); t = (0, puerts_1.$unref)(t), e && ((e = new NpcTimetableController_1.TimetableSavedData(this.CurTimetableData)).BehaviorTreeData.Path = this.AiComp.CurrentAiBehaviorTree; e.BehaviorTreeData.BtRecord = t; e.PatrolData = this.LastSavedPatrolData?.DeepCopy(); e.SavedSelectedBTPath = this.CurrentSelectedBTPath, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 暂存日程存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["BTPath", e.BehaviorTreeData.Path], ["NodeInfo", e.BehaviorTreeData.BtRecord.Items], ["PatrolInfo", e.PatrolData]); this.LastSavedData = e), 0))
     }
     CanLoadTimetableSavedData()
@@ -142,10 +141,8 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["BTPath", t.Path], ["ParentNodeId"
     {
         var t, e;
         this.CurTimetableData && (this.LastSavedData && this.LastSavedData.TimetableConfig === this.CurTimetableData && ControllerHolder_1.ControllerHolder.NpcTimetableController.SaveTimetableSavedData(this.CreatureId; this.LastSavedData); this.LastSavedPatrolData?.SplineId) && 1 === this.LastSavedPatrolData.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 请求样条模拟", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["InstanceId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id], ["SplineId";
-this.LastSavedPatrolData.SplineId], ["IsAiSpline";
-this.LastSavedPatrolIsAiSpline], ["PatrolData";
-this.LastSavedPatrolData]); t = this.ActorComp.CreatureData.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.DhC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id; e.OhC = this.LastSavedPatrolData.SplineId; e.GhC = this.LastSavedPatrolData.PointId; e.V4n = this.LastSavedPatrolData.Direction; e.F4n = MathUtils_1.MathUtils.NumberToLong(t); e.SRM = this.LastSavedPatrolIsAiSpline ? Protocol_1.Aki.Protocol.MRM.Proto_AiSpline : Protocol_1.Aki.Protocol.MRM.Proto_PathSpline, Net_1.Net.Call(28181, e, () =>
+this.ActorComp?.CreatureData.GetPbDataId()], ["InstanceId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id], ["PatrolData";
+this.LastSavedPatrolData]); t = this.ActorComp.CreatureData.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.DhC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id; e.OhC = this.LastSavedPatrolData.SplineId; e.GhC = this.LastSavedPatrolData.PointId; e.V4n = this.LastSavedPatrolData.Direction; e.F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(24134, e, () =>
         {}))
     }
     SwitchTimetable(t; e = ""; i = !1)
@@ -211,6 +208,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["EntityID";
 this.Entity.Id])
     }
 };
-NpcTimetableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], NpcTimetableComponent);
+NpcTimetableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(207)], NpcTimetableComponent);
 exports.NpcTimetableComponent = NpcTimetableComponent;
 //# sourceMappingURL=NpcTimetableComponent.js.map

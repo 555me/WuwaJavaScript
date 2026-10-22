@@ -101,7 +101,7 @@ class SceneCharacterFoliageEffect
     fbf()
     {
         var t;
-        this.IsReady && this.Owner && this.NDCAssetDefault && this.NDCAssetSeqFrame && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225))?.HasTag(1566606455) || t?.HasTag(40422668) || (0 < this.DefaultSpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(); this.NDCAssetDefault, SceneCharacterFoliageEffect.NDCSearchParam; this.DefaultSpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC Default"), 0 < this.SeqFrameSpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(); this.NDCAssetSeqFrame, SceneCharacterFoliageEffect.NDCSearchParam; this.SeqFrameSpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC SeqFrame")))
+        this.IsReady && this.Owner && this.NDCAssetDefault && this.NDCAssetSeqFrame && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227))?.HasTag(1566606455) || t?.HasTag(40422668) || (0 < this.DefaultSpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(); this.NDCAssetDefault, SceneCharacterFoliageEffect.NDCSearchParam; this.DefaultSpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC Default"), 0 < this.SeqFrameSpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(); this.NDCAssetSeqFrame, SceneCharacterFoliageEffect.NDCSearchParam; this.SeqFrameSpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC SeqFrame")))
     }
     sOp()
     {
@@ -218,7 +218,7 @@ class SceneCharacterFoliageEffect
     MDf()
     {
         var t, e;
-        this.IsReady && (t = this.Owner.CharacterActorComponent?.ActorForward, (e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225))?.HasTag(346080557) ? (this.PlayerMoveTypeParam = 1; this.OnMotorcycle = !0, e?.HasTag(232903598) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.5 * this.PlayerSpeed).op_ToVector() : e?.HasTag(-1260861532) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(-100).op_ToVector() : this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.2 * this.PlayerSpeed).op_ToVector()) : (e?.HasTag(498191540) || e?.HasTag(-1625986130) || e?.HasTag(248240472) ? this.PlayerMoveTypeParam = 0 : this.PlayerMoveTypeParam = .1; this.OnMotorcycle = !1))
+        this.IsReady && (t = this.Owner.CharacterActorComponent?.ActorForward, (e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227))?.HasTag(346080557) ? (this.PlayerMoveTypeParam = 1; this.OnMotorcycle = !0, e?.HasTag(232903598) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.5 * this.PlayerSpeed).op_ToVector() : e?.HasTag(-1260861532) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(-100).op_ToVector() : this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.2 * this.PlayerSpeed).op_ToVector()) : (e?.HasTag(498191540) || e?.HasTag(-1625986130) || e?.HasTag(248240472) ? this.PlayerMoveTypeParam = 0 : this.PlayerMoveTypeParam = .1; this.OnMotorcycle = !1))
     }
     Jlr(t, e, i, h)
     {

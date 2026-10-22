@@ -95,7 +95,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
         };
         this.zZd = t =>
         {
-            t !== GrapplingHookPointDefine_1.HOOK_VISION_ID || this.DisableInBornState && this.Entity.GetComponent(150)?.IsInState(0) || (this.Lie.AddTag(1888174838); this.ac = 0)
+            t !== GrapplingHookPointDefine_1.HOOK_VISION_ID || this.DisableInBornState && this.Entity.GetComponent(151)?.IsInState(0) || (this.Lie.AddTag(1888174838); this.ac = 0)
         };
         this.g_n = (t, e) =>
         {
@@ -282,7 +282,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
         i = e.GetPbEntityInitData();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "GrapplingHookPointComponent.OnInitData Failed, GetPbEntityInitData is undefined."), !1;
         var i = (0, IComponent_1.getComponent)(i.ComponentsData, "HookLockPoint");
-        if (this.Lo = i; this.Lz = Vector_1.Vector.Create(0, 0, 0); this.ActorComp = this.Entity.GetComponent(222); this.Lie = this.Entity.GetComponent(216); this.EIe = this.Entity.GetComponent(0); this.i4o = this.Entity.GetComponent(217); this.Lo?.NonInteractiveInnerRadius && (this.NormalHookMinRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo.NonInteractiveInnerRadius)); this.MotorcycleHookMinRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.MotorHookConfig?.NonInteractiveInnerRadius ?? 0); this.NormalHookMaxRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.Range.Radius ?? 0); this.MotorcycleHookMaxRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.MotorHookConfig?.Radius ?? 0), "MotorPullInteract" === this.Lo?.HookInteractConfig?.Type && (this.vgf = this.Lo.HookInteractConfig.PullMoveSpeed ?? PULL_COLLECTION_MOVE_SPEED; this.yDg = this.vgf); this.pgf = e.GetPbModelConfig()?.EntityType; this.mjl = e.PbHookLockPointDisabled; this.Hfn = e.GetBaseInfo()?.OnlineInteractType; this.N1_.length = 0; this.Lo.PlayerStateRestritionId && (i = {
+        if (this.Lo = i; this.Lz = Vector_1.Vector.Create(0, 0, 0); this.ActorComp = this.Entity.GetComponent(224); this.Lie = this.Entity.GetComponent(218); this.EIe = this.Entity.GetComponent(0); this.i4o = this.Entity.GetComponent(219); this.Lo?.NonInteractiveInnerRadius && (this.NormalHookMinRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo.NonInteractiveInnerRadius)); this.MotorcycleHookMinRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.MotorHookConfig?.NonInteractiveInnerRadius ?? 0); this.NormalHookMaxRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.Range.Radius ?? 0); this.MotorcycleHookMaxRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.MotorHookConfig?.Radius ?? 0), "MotorPullInteract" === this.Lo?.HookInteractConfig?.Type && (this.vgf = this.Lo.HookInteractConfig.PullMoveSpeed ?? PULL_COLLECTION_MOVE_SPEED; this.yDg = this.vgf); this.pgf = e.GetPbModelConfig()?.EntityType; this.mjl = e.PbHookLockPointDisabled; this.Hfn = e.GetBaseInfo()?.OnlineInteractType; this.N1_.length = 0; this.Lo.PlayerStateRestritionId && (i = {
                 Type: "CheckPlayerStateRestriction",
                 RestrictionId: this.Lo.PlayerStateRestritionId
             }; this.N1_.push(
@@ -339,11 +339,11 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     }
     IsMovable()
     {
-        return !!this.Entity.GetComponent(75) || "SuiGuangHook" === this.GetHookInteractType() || "FlyingFeather" === this.GetHookInteractType() || "PilotThrow" === this.GetHookInteractType()
+        return !!this.Entity.GetComponent(76) || "SuiGuangHook" === this.GetHookInteractType() || "FlyingFeather" === this.GetHookInteractType() || "PilotThrow" === this.GetHookInteractType()
     }
     ChangeHookPointState(t)
     {
-        this.ac !== t && (this.Lie.RemoveTag(GrapplingHookPointDefine_1.hookPointStateToTagMap.get(this.ac)); 1 === this.ac && this.Entity.GetComponent(222).PlaySceneInteractionEndEffect(0); this.ac = t; this.Lie.AddTag(GrapplingHookPointDefine_1.hookPointStateToTagMap.get(this.ac)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnHookPointStateChanged; this.ac))
+        this.ac !== t && (this.Lie.RemoveTag(GrapplingHookPointDefine_1.hookPointStateToTagMap.get(this.ac)); 1 === this.ac && this.Entity.GetComponent(224).PlaySceneInteractionEndEffect(0); this.ac = t; this.Lie.AddTag(GrapplingHookPointDefine_1.hookPointStateToTagMap.get(this.ac)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnHookPointStateChanged; this.ac))
     }
     GetCurrentHookPointState()
     {
@@ -351,7 +351,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     }
     SetHookPointLogicEnable(t)
     {
-        t ? 4 === this.ac && ModelManager_1.ModelManager.RouletteModel.GetExploreDataBySkillId(GrapplingHookPointDefine_1.HOOK_VISION_ID) && this.zZd(GrapplingHookPointDefine_1.HOOK_VISION_ID) : 4 !== this.ac && (void 0 !== (t = GrapplingHookPointDefine_1.hookPointStateToTagMap.get(this.ac)) && this.Lie.RemoveTag(t); 1 === this.ac && this.Entity.GetComponent(222).PlaySceneInteractionEndEffect(0); this.ac = 4, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnHookPointStateChanged; this.ac))
+        t ? 4 === this.ac && ModelManager_1.ModelManager.RouletteModel.GetExploreDataBySkillId(GrapplingHookPointDefine_1.HOOK_VISION_ID) && this.zZd(GrapplingHookPointDefine_1.HOOK_VISION_ID) : 4 !== this.ac && (void 0 !== (t = GrapplingHookPointDefine_1.hookPointStateToTagMap.get(this.ac)) && this.Lie.RemoveTag(t); 1 === this.ac && this.Entity.GetComponent(224).PlaySceneInteractionEndEffect(0); this.ac = 4, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnHookPointStateChanged; this.ac))
     }
     CheckCondition()
     {
@@ -378,7 +378,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
         var e = this.Lo?.HookInteractConfig;
         i = e.SlashAngleType;
         e = e.DefaultSlashDir;
-        o = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(225);
+        o = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(227);
         if (o)
         {
             switch (i)
@@ -589,6 +589,6 @@ GrapplingHookPointComponent.MotorcycleDetectableHookPoints = [];
 GrapplingHookPointComponent.umC = 1628786673;
 GrapplingHookPointComponent._mC = new Map([["SpaceStationEnergyCore", 0]]);
 GrapplingHookPointComponent.dth = new Map([["FixedPointHook", 0], ["SuiGuangHook", 1], ["KiteHook", 2], ["RagDollJumpingPoint", 3], ["RagDollClimbingPoint", 4], ["MovementPointHook", 5], ["SlashHook", 6], ["ChargeSlashHook", 8], ["CableWay", 9], ["FollowerShoot", 10], ["MotorPullInteract", 11], ["SpaceStationEnergyCore", 12], ["MotorEject", 13]]);
-GrapplingHookPointComponent = GrapplingHookPointComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(93)], GrapplingHookPointComponent);
+GrapplingHookPointComponent = GrapplingHookPointComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(94)], GrapplingHookPointComponent);
 exports.GrapplingHookPointComponent = GrapplingHookPointComponent;
 //# sourceMappingURL=GrapplingHookPointComponent.js.map

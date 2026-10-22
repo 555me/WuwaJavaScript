@@ -28,9 +28,9 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.geo = void 0;
         this.xOi = void 0;
-        this.mvM = void 0;
+        this.yOM = void 0;
         this.h9v = !1;
-        this.lvM = !1;
+        this.gOM = !1;
         this._9_ = !1;
         this.wxm = !1;
         this.vto = !1;
@@ -45,13 +45,13 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         {
             this.l10() || this.$eo()
         };
-        this.cvM = t =>
+        this.pOM = t =>
         {
-            this.l10() || (this.uvM(), t <= TimerSystem_1.MIN_TIME ? (this.lvM = !0; this.gvM()) : this.mvM = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+            this.l10() || (this.COM(), t <= TimerSystem_1.MIN_TIME ? (this.gOM = !0; this.SOM()) : this.yOM = TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-                this.mvM = void 0;
-                this.lvM = !0;
-                this.gvM()
+                this.yOM = void 0;
+                this.gOM = !0;
+                this.SOM()
             }, t))
         };
         this.lqt = () =>
@@ -68,7 +68,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         };
         this.Mto = t =>
         {
-            this.vto || (this.Feo(); this.uvM(); this.h9v = !1; this.lvM = !1; this._9_ = !0; this.ito(); this.geo.UpdatePlotSubtitle(t))
+            this.vto || (this.Feo(); this.COM(); this.h9v = !1; this.gOM = !1; this._9_ = !0; this.ito(); this.geo.UpdatePlotSubtitle(t))
         };
         this._10 = t =>
         {
@@ -84,9 +84,9 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
             this.geo.ClearPlotContent();
             this.ito();
             this.Feo();
-            this.uvM();
+            this.COM();
             this.h9v = !1;
-            this.lvM = !1;
+            this.gOM = !1;
             this.c10();
             this.s10 = -1
         };
@@ -141,7 +141,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         t?.SetCanScroll(!1), t?.SetRayCastTargetForScrollView(!1);
         this.geo = new PlotTextLogic_1.PlotTextCommonLogic(this.GetItem(4); this.GetText(0); this.GetText(1); this.GetText(2); this.GetItem(3), t, this; this.GetLayoutBase(10); this.GetItem(11); this.GetSlider(12); this.UiViewSequence, void 0, void 0);
         this.geo.SetPlotContentAnimFinishCallback(this.CZi);
-        this.geo.SetPlotAudioEndCallback(this.cvM);
+        this.geo.SetPlotAudioEndCallback(this.pOM);
         this.geo.SetPlotContentUpdateCallback(t => this.OnPlotContentUpdated(t));
         this.Tto();
         this.Ito();
@@ -171,19 +171,19 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         {
             this.xOi = void 0;
             this.h9v = !0;
-            this.gvM()
+            this.SOM()
         }, Math.max(this.geo.PlayDelayTime ?? 0, t)))
     }
-    gvM()
+    SOM()
     {
-        this.h9v && this.lvM && !this.l10() && this.Jeo()
+        this.h9v && this.gOM && !this.l10() && this.Jeo()
     }
     Jeo()
     {
         this.Feo();
-        this.uvM();
+        this.COM();
         this.h9v = !1;
-        this.lvM = !1;
+        this.gOM = !1;
         this._9_ = !1;
         this.l10() || ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
     }
@@ -192,10 +192,10 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         TimerSystem_1.GameplayTimerSystem.Has(this.xOi) && TimerSystem_1.GameplayTimerSystem.Remove(this.xOi);
         this.xOi = void 0
     }
-    uvM()
+    COM()
     {
-        TimerSystem_1.GameplayTimerSystem.Has(this.mvM) && TimerSystem_1.GameplayTimerSystem.Remove(this.mvM);
-        this.mvM = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.yOM) && TimerSystem_1.GameplayTimerSystem.Remove(this.yOM);
+        this.yOM = void 0
     }
     async OnPlayingCloseSequenceAsync()
     {
@@ -227,9 +227,9 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         this._9_ = !1;
         this.geo.ClearPlotContent(!0);
         this.Feo();
-        this.uvM();
+        this.COM();
         this.h9v = !1;
-        this.lvM = !1;
+        this.gOM = !1;
         this.s10 = -1
     }
     OnAfterPlayStartSequence()
@@ -254,7 +254,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
         this.krv++;
         this.geo.Clear();
         this.Feo();
-        this.uvM(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1);
+        this.COM(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1);
         this.c10();
         this.a10 = !1;
         this.h10 && (this.h10.CloseAsync(); this.h10 = void 0)
@@ -298,11 +298,11 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase
     }
     Abn()
     {
-        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this.geo.PauseSubtitle(); this.xOi && this.xOi.Pause(); this.mvM?.Pause())
+        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this.geo.PauseSubtitle(); this.xOi && this.xOi.Pause(); this.yOM?.Pause())
     }
     J2n()
     {
-        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this._9_ ? (this.geo.ResumeSubtitle(ModelManager_1.ModelManager.PlotModel.CurTalkItem); this.xOi && this.xOi.Resume(), TimerSystem_1.GameplayTimerSystem.Has(this.mvM) && this.mvM.IsPause() && this.mvM.Resume()) : this.Mto(ModelManager_1.ModelManager.PlotModel.CurTalkItem))
+        ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this._9_ ? (this.geo.ResumeSubtitle(ModelManager_1.ModelManager.PlotModel.CurTalkItem); this.xOi && this.xOi.Resume(), TimerSystem_1.GameplayTimerSystem.Has(this.yOM) && this.yOM.IsPause() && this.yOM.Resume()) : this.Mto(ModelManager_1.ModelManager.PlotModel.CurTalkItem))
     }
     Pxm()
     {

@@ -29,75 +29,75 @@ let NpcPawnPassThroughComponent = class NpcPawnPassThroughComponent extends Enti
     {
         super(...arguments);
         this.Hte = void 0;
-        this.gpS = void 0;
-        this.fpS = 0;
-        this.CpS = new Set;
-        this.ppS = [];
+        this.ebS = void 0;
+        this.tbS = 0;
+        this.ibS = new Set;
+        this.rbS = [];
         this.Rne = void 0;
-        this.vpS = Vector_1.Vector.Create();
-        this.ypS = Vector_1.Vector.Create();
-        this.SpS = Vector_1.Vector.Create();
-        this.MpS = Vector_1.Vector.Create();
-        this.EpS = Vector_1.Vector.Create();
-        this.vSy = (t, i, e, s, h, r) =>
+        this.obS = Vector_1.Vector.Create();
+        this.nbS = Vector_1.Vector.Create();
+        this.sbS = Vector_1.Vector.Create();
+        this.abS = Vector_1.Vector.Create();
+        this.hbS = Vector_1.Vector.Create();
+        this.VRy = (t, i, e, s, h, r) =>
         {
-            i = this.IpS(i);
-            i && i !== this.Hte && (this.CpS.add(i), void 0 !== this.Rne) && (this.Enable(this.Rne, "PawnPassThrough存在重叠"); this.Rne = void 0)
+            i = this.lbS(i);
+            i && i !== this.Hte && (this.ibS.add(i), void 0 !== this.Rne) && (this.Enable(this.Rne, "PawnPassThrough存在重叠"); this.Rne = void 0)
         };
-        this.SSy = (t, i, e, s) =>
+        this.jRy = (t, i, e, s) =>
         {
-            i = this.IpS(i);
-            i && this.CpS.delete(i) && 0 === this.CpS.size && (this.TpS(); this.RpS())
+            i = this.lbS(i);
+            i && this.ibS.delete(i) && 0 === this.ibS.size && (this._bS(); this.ubS())
         }
     }
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(2);
         var t = this.Hte?.Actor?.CapsuleComponent;
-        return this.Hte && t ? (this.gpS = t; this.LpS(); this.wpS(); t.SetGenerateOverlapEvents(!0), t.OnComponentBeginOverlap.Add(this.vSy), t.OnComponentEndOverlap.Add(this.SSy); this.Rne = this.Disable("PawnPassThrough初始禁用"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "NpcPawnPassThroughComponent.OnStart", ["Actor";
+        return this.Hte && t ? (this.ebS = t; this.cbS(); this.dbS(); t.SetGenerateOverlapEvents(!0), t.OnComponentBeginOverlap.Add(this.VRy), t.OnComponentEndOverlap.Add(this.jRy); this.Rne = this.Disable("PawnPassThrough初始禁用"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "NpcPawnPassThroughComponent.OnStart", ["Actor";
 this.Hte?.Actor?.GetName() ?? "Unknown"], ["ReferenceRadius";
-this.fpS])) : this.Rne = this.Disable("PawnPassThrough缺少依赖"), !0
+this.tbS])) : this.Rne = this.Disable("PawnPassThrough缺少依赖"), !0
     }
     OnEnd()
     {
-        return this.gpS?.IsValid() && (this.gpS.OnComponentBeginOverlap.Remove(this.vSy); this.gpS.OnComponentEndOverlap.Remove(this.SSy); this.bpS());
-        this.TpS();
-        this.CpS.clear();
-        this.ppS.length = 0;
-        this.gpS = void 0;
+        return this.ebS?.IsValid() && (this.ebS.OnComponentBeginOverlap.Remove(this.VRy); this.ebS.OnComponentEndOverlap.Remove(this.jRy); this.mbS());
+        this._bS();
+        this.ibS.clear();
+        this.rbS.length = 0;
+        this.ebS = void 0;
         this.Hte = void 0, !(this.Rne = void 0)
     }
     OnTick()
     {
-        if (0 === this.CpS.size) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "NpcPawnPassThroughComponent.OnTick时OverlapActorComps为空，可能逻辑有误");
+        if (0 === this.ibS.size) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "NpcPawnPassThroughComponent.OnTick时OverlapActorComps为空，可能逻辑有误");
         else
         {
             let t = 1;
-            this.PpS();
-            for (const e of this.CpS)
+            this.gbS();
+            for (const e of this.ibS)
             {
                 var i;
-                e.Active ? (i = this.ApS(e)) < t && (t = i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 6, "NpcPawnPassThroughComponent.OnTick Actor非激活状态", ["Actor", e.Actor?.GetName() ?? "Unknown"])
+                e.Active ? (i = this.fbS(e)) < t && (t = i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 6, "NpcPawnPassThroughComponent.OnTick Actor非激活状态", ["Actor", e.Actor?.GetName() ?? "Unknown"])
             }
-            this.DpS(t)
+            this.CbS(t)
         }
     }
-    LpS()
+    cbS()
     {
         var t = this.Hte.ScaledRadius;
         i = this.Hte.CreatureData.GetModelComponent()?.CollisionChannelConfig?.OverrideCollisionChannel?.BlurResponseRadius;
         i = i && 0 < i ? Math.min(t, i) : t;
-        this.fpS = 0 < i ? i : t
+        this.tbS = 0 < i ? i : t
     }
-    wpS()
+    dbS()
     {
-        for (const t of PASS_THROUGH_CHANNELS) 2 === this.gpS.GetCollisionResponseToChannel(t) && (this.gpS.SetCollisionResponseToChannel(t, 1); this.ppS.push(t))
+        for (const t of PASS_THROUGH_CHANNELS) 2 === this.ebS.GetCollisionResponseToChannel(t) && (this.ebS.SetCollisionResponseToChannel(t, 1); this.rbS.push(t))
     }
-    bpS()
+    mbS()
     {
-        for (const t of this.ppS) this.gpS.SetCollisionResponseToChannel(t, 2)
+        for (const t of this.rbS) this.ebS.SetCollisionResponseToChannel(t, 2)
     }
-    IpS(t)
+    lbS(t)
     {
         t = ActorUtils_1.ActorUtils.GetEntityByActor(t, !1);
         if (t?.Valid)
@@ -106,38 +106,38 @@ this.fpS])) : this.Rne = this.Disable("PawnPassThrough缺少依赖"), !0
             if (t?.Valid) return t
         }
     }
-    RpS()
+    ubS()
     {
         void 0 === this.Rne && (this.Rne = this.Disable("PawnPassThrough无重叠"))
     }
-    ApS(t)
+    fbS(t)
     {
-        t = this.UpS(t) - t.ScaledRadius;
-        return MathUtils_1.MathUtils.RangeClamp(Math.max(0, t) / this.fpS, 0, 1, MIN_DITHER_ALPHA, 1)
+        t = this.pbS(t) - t.ScaledRadius;
+        return MathUtils_1.MathUtils.RangeClamp(Math.max(0, t) / this.tbS, 0, 1, MIN_DITHER_ALPHA, 1)
     }
-    PpS()
+    gbS()
     {
         var t = this.Hte.ActorLocationProxy;
         i = this.Hte.ActorUpProxy;
         e = Math.max(0; this.Hte.ScaledHalfHeight - this.Hte.ScaledRadius);
-        i.Multiply(e; this.SpS), t.Addition(this.SpS; this.vpS), t.Subtraction(this.SpS; this.ypS)
+        i.Multiply(e; this.sbS), t.Addition(this.sbS; this.obS), t.Subtraction(this.sbS; this.nbS)
     }
-    UpS(t)
+    pbS(t)
     {
         var i = t.ActorLocationProxy;
         e = t.ActorUpProxy;
         t = Math.max(0, t.ScaledHalfHeight - t.ScaledRadius);
-        return e.Multiply(t; this.SpS), i.Addition(this.SpS; this.MpS), i.Subtraction(this.SpS; this.EpS), MathUtils_1.MathUtils.SegmentToSegmentDistance(this.vpS; this.ypS; this.MpS; this.EpS)
+        return e.Multiply(t; this.sbS), i.Addition(this.sbS; this.abS), i.Subtraction(this.sbS; this.hbS), MathUtils_1.MathUtils.SegmentToSegmentDistance(this.obS; this.nbS; this.abS; this.hbS)
     }
-    DpS(t)
+    CbS(t)
     {
         this.Hte?.Actor?.SetDitherEffect(t, 4)
     }
-    TpS()
+    _bS()
     {
         this.Hte?.Valid && this.Hte.Actor?.IsValid() && this.Hte.Actor.SetDitherEffect(1, 4)
     }
 };
-NpcPawnPassThroughComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(102)], NpcPawnPassThroughComponent);
+NpcPawnPassThroughComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(103)], NpcPawnPassThroughComponent);
 exports.NpcPawnPassThroughComponent = NpcPawnPassThroughComponent;
 //# sourceMappingURL=NpcPawnPassThroughComponent.js.map

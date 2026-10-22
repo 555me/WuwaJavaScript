@@ -25,49 +25,49 @@ class MatchThreeLevelDetailView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.WXl = void 0;
-        this.FWS = void 0;
-        this.NWS = void 0;
+        this.u_M = void 0;
+        this.c_M = void 0;
         this.yil = void 0;
         this.CNe = void 0;
-        this.VWS = 0;
-        this.HWS = 0;
-        this.tgM = !1;
-        this.jWS = () =>
+        this.d_M = 0;
+        this.m_M = 0;
+        this.XUM = !1;
+        this.g_M = () =>
         {
             var t = void 0 !== this.CNe && (this.CNe.HasSelectRoleBtnRedDot() || this.CNe.HasAnyNewRoleRedDot());
             this.GetItem(16)?.SetUIActive(t)
         };
-        this.$WS = () =>
+        this.f_M = () =>
         {
             var t;
-            this.yil && !this.tgM && (this.CNe?.MarkSelectRoleBtnRedDotClicked(); this.jWS(), (t = new MatchThreeViewModel_1.MatchThreeRoleSelectViewParams).Mode = 0; t.ViewModel = this.yil; t.OnRoleSelected = this.WWS, ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.OpenRoleSelect(t))
+            this.yil && !this.XUM && (this.CNe?.MarkSelectRoleBtnRedDotClicked(); this.g_M(), (t = new MatchThreeViewModel_1.MatchThreeRoleSelectViewParams).Mode = 0; t.ViewModel = this.yil; t.OnRoleSelected = this.C_M, ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.OpenRoleSelect(t))
         };
-        this.WWS = () =>
+        this.C_M = () =>
         {
             this.sFe();
             this.U5t();
-            this.jWS()
+            this.g_M()
         };
-        this.KWS = () =>
+        this.p_M = () =>
         {
-            this.yil && !this.tgM && ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.OpenPopupInfoByLevel(this.yil.CurrentLevelId; this.yil.SelectedRoleId, !1)
+            this.yil && !this.XUM && ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.OpenPopupInfoByLevel(this.yil.CurrentLevelId; this.yil.SelectedRoleId, !1)
         };
         this.PiC = () =>
         {
-            this.yil && this.CNe && !this.tgM && (this.yil.SelectedRoleId <= 0 ? this.$WS() : 0 < this.yil.DifficultyIndex && !this.CNe.CheckChallengeComplete(this.yil.ChapterData.NormalLevelId) || (this.igM(!0), ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.TryEnterLevel(this.yil.CurrentLevelId; this.yil.SelectedRoleId; t =>
+            this.yil && this.CNe && !this.XUM && (this.yil.SelectedRoleId <= 0 ? this.f_M() : 0 < this.yil.DifficultyIndex && !this.CNe.CheckChallengeComplete(this.yil.ChapterData.NormalLevelId) || (this.YUM(!0), ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.TryEnterLevel(this.yil.CurrentLevelId; this.yil.SelectedRoleId; t =>
             {
-                t || this.IsDestroyOrDestroying || this.igM(!1)
+                t || this.IsDestroyOrDestroying || this.YUM(!1)
             })))
         };
         this.I5t = () =>
         {
-            this.tgM || UiManager_1.UiManager.CloseView("MatchThreeLevelDetailView")
+            this.XUM || UiManager_1.UiManager.CloseView("MatchThreeLevelDetailView")
         };
         this.fFo = () =>
         {
-            !this.tgM && this.CNe?.LocalConfig && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.CNe.LocalConfig.HelpId)
+            !this.XUM && this.CNe?.LocalConfig && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.CNe.LocalConfig.HelpId)
         };
-        this.n5S = t =>
+        this.DiM = t =>
         {
             this.pO()
         }
@@ -76,7 +76,7 @@ class MatchThreeLevelDetailView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIExtendToggle], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UISprite], [8, UE.UISprite], [9, UE.SpineSkeletonAnimationComponent], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIExtendToggle], [15, UE.SpineSkeletonAnimationComponent], [16, UE.UIItem], [17, UE.UIItem]];
         this.BtnBindInfo = [[6;
-this.$WS]]
+this.f_M]]
     }
     async OnBeforeStartAsync()
     {
@@ -89,60 +89,60 @@ this.$WS]]
         this.CNe && this.lqe.SetTitle(this.CNe.GetTitle() ?? "");
         this.WXl = new MatchThreeLevelDetailTipsPanel_1.MatchThreeLevelDetailTipsPanel;
         this.WXl.SetConfirmCallback(this.PiC);
-        this.WXl.SetLevelDetailCallback(this.KWS), await this.WXl.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), await this.QWS();
-        this.XWS();
+        this.WXl.SetLevelDetailCallback(this.p_M), await this.WXl.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), await this.v_M();
+        this.y_M();
         this.GetItem(17)?.SetUIActive(!1)
     }
-    async QWS()
+    async v_M()
     {
         var t = this.yil?.ChapterData.NormalLevelId ?? 0;
         i = this.GetExtendToggle(2)?.GetOwner();
-        i = (i && (this.FWS = new MatchThreeDifficultyTabItem_1.MatchThreeDifficultyTabItem; this.FWS.GridIndex = 0; this.FWS.SetNormalLevelId(t), await this.FWS.CreateThenShowByActorAsync(i)); this.GetExtendToggle(14)?.GetOwner());
-        i && (this.NWS = new MatchThreeDifficultyTabItem_1.MatchThreeDifficultyTabItem; this.NWS.GridIndex = 1; this.NWS.SetNormalLevelId(t), await this.NWS.CreateThenShowByActorAsync(i))
+        i = (i && (this.u_M = new MatchThreeDifficultyTabItem_1.MatchThreeDifficultyTabItem; this.u_M.GridIndex = 0; this.u_M.SetNormalLevelId(t), await this.u_M.CreateThenShowByActorAsync(i)); this.GetExtendToggle(14)?.GetOwner());
+        i && (this.c_M = new MatchThreeDifficultyTabItem_1.MatchThreeDifficultyTabItem; this.c_M.GridIndex = 1; this.c_M.SetNormalLevelId(t), await this.c_M.CreateThenShowByActorAsync(i))
     }
     OnBeforeShow()
     {
-        this.igM(!1);
-        this.pO(), ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.TryShowPendingRoleUnlockTips(this.jWS)
+        this.YUM(!1);
+        this.pO(), ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.TryShowPendingRoleUnlockTips(this.g_M)
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.n5S), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeRoleNewRedDotUpdate; this.jWS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.DiM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchThreeRoleNewRedDotUpdate; this.g_M)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.n5S), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeRoleNewRedDotUpdate; this.jWS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate; this.DiM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchThreeRoleNewRedDotUpdate; this.g_M)
     }
-    XWS()
+    y_M()
     {
         this.yil && this.CNe && (0 < this.yil.SelectedRoleId && this.CNe.IsRoleUnlocked(this.yil.SelectedRoleId) || (this.yil.SelectedRoleId = this.CNe.ResolvePreferredRoleId(this.yil.CurrentLevelId)))
     }
     pO()
     {
-        this.yil && this.CNe && (this.YWS(); this.zWS(); this.l3e(); this.JWS(); this.WXl?.Refresh(this.yil; this.CNe); this.XWS(); this.U5t(); this.jWS())
+        this.yil && this.CNe && (this.S_M(); this.M_M(); this.l3e(); this.E_M(); this.WXl?.Refresh(this.yil; this.CNe); this.y_M(); this.U5t(); this.g_M())
     }
-    YWS()
+    S_M()
     {
         this.yil && this.CNe && (this.yil.DifficultyIndex = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController.ResolveDefaultDifficultyIndex(this.yil.ChapterData; this.CNe))
     }
-    JWS()
+    E_M()
     {
         var t;
         this.yil && (t = this.yil.ChapterData.IsEndless; this.GetItem(11)?.SetUIActive(!t); this.GetItem(13)?.SetUIActive(t))
     }
-    zWS()
+    M_M()
     {
         var t, i;
-        this.yil && this.CNe && (t = this.yil.ChapterData.IsEndless; this.GetItem(1)?.SetUIActive(!t), t || (t = 1 < this.yil.ChapterData.LevelIds.length; this.NWS?.GetRootItem()?.SetUIActive(t); this.GetExtendToggle(14)?.RootUIComp.SetUIActive(t), !t && 0 < this.yil.DifficultyIndex && (this.yil.DifficultyIndex = 0); i = this.yil.ChapterData.NormalLevelId; this.FWS?.SetNormalLevelId(i); this.NWS?.SetNormalLevelId(i), (i = this.CNe.GetLevelConfig(i)) && this.FWS && this.FWS.Refresh(i; 0 === this.yil.DifficultyIndex, 0), (i = t ? this.CNe.GetLevelConfig(this.yil.ChapterData.HardLevelId) : void 0) && this.NWS && this.NWS.Refresh(i, 0 < this.yil.DifficultyIndex, 1); this.ZWS()))
+        this.yil && this.CNe && (t = this.yil.ChapterData.IsEndless; this.GetItem(1)?.SetUIActive(!t), t || (t = 1 < this.yil.ChapterData.LevelIds.length; this.c_M?.GetRootItem()?.SetUIActive(t); this.GetExtendToggle(14)?.RootUIComp.SetUIActive(t), !t && 0 < this.yil.DifficultyIndex && (this.yil.DifficultyIndex = 0); i = this.yil.ChapterData.NormalLevelId; this.u_M?.SetNormalLevelId(i); this.c_M?.SetNormalLevelId(i), (i = this.CNe.GetLevelConfig(i)) && this.u_M && this.u_M.Refresh(i; 0 === this.yil.DifficultyIndex, 0), (i = t ? this.CNe.GetLevelConfig(this.yil.ChapterData.HardLevelId) : void 0) && this.c_M && this.c_M.Refresh(i, 0 < this.yil.DifficultyIndex, 1); this.I_M()))
     }
-    ZWS()
+    I_M()
     {
         var t;
-        this.yil && (t = 0 < this.yil.DifficultyIndex; this.FWS?.SetToggleActive(!t); this.NWS?.SetToggleActive(t))
+        this.yil && (t = 0 < this.yil.DifficultyIndex; this.u_M?.SetToggleActive(!t); this.c_M?.SetToggleActive(t))
     }
     ChangeDifficultyIndex(t)
     {
-        this.tgM || !this.yil || !this.CNe || t < 0 || t >= this.yil.ChapterData.LevelIds.length || (t === this.yil.DifficultyIndex ? this.ZWS() : (this.yil.DifficultyIndex = t; this.sFe(); this.ZWS(); this.WXl?.Refresh(this.yil; this.CNe); this.XWS(); this.U5t()))
+        this.XUM || !this.yil || !this.CNe || t < 0 || t >= this.yil.ChapterData.LevelIds.length || (t === this.yil.DifficultyIndex ? this.I_M() : (this.yil.DifficultyIndex = t; this.sFe(); this.I_M(); this.WXl?.Refresh(this.yil; this.CNe); this.y_M(); this.U5t()))
     }
     sFe()
     {
@@ -157,7 +157,7 @@ this.$WS]]
     U5t()
     {
         var t;
-        this.yil && (t = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetRoleConfig(this.yil.SelectedRoleId)) && (this.tje(t); this.P3l(t); this.eKS(t); this.tKS(t))
+        this.yil && (t = ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetRoleConfig(this.yil.SelectedRoleId)) && (this.tje(t); this.P3l(t); this.T_M(t); this.R_M(t))
     }
     tje(t)
     {
@@ -166,30 +166,30 @@ this.$WS]]
     }
     async P3l(t)
     {
-        return this.iKS(this.GetSpine(9), t, !0)
+        return this.w_M(this.GetSpine(9), t, !0)
     }
-    async eKS(t)
+    async T_M(t)
     {
-        return this.iKS(this.GetSpine(15), t, !1)
+        return this.w_M(this.GetSpine(15), t, !1)
     }
-    async iKS(t, i, e)
+    async w_M(t, i, e)
     {
         var h;
-        t && i.SpineAtlasPath && i.SpineSkeletonDataPath && (h = e ? ++this.VWS : ++this.HWS, await this.SetSpineAssetByPath(i.SpineAtlasPath, i.SpineSkeletonDataPath, t); h === (e ? this.VWS : this.HWS)) && t.IsValid() && (t.SetTimeScale(1); t.SetAnimation(0, MatchThreeDefine_1.ROLE_SPINE_IDLE_ANIM, !0))
+        t && i.SpineAtlasPath && i.SpineSkeletonDataPath && (h = e ? ++this.d_M : ++this.m_M, await this.SetSpineAssetByPath(i.SpineAtlasPath, i.SpineSkeletonDataPath, t); h === (e ? this.d_M : this.m_M)) && t.IsValid() && (t.SetTimeScale(1); t.SetAnimation(0, MatchThreeDefine_1.ROLE_SPINE_IDLE_ANIM, !0))
     }
-    tKS(t)
+    R_M(t)
     {
-        this.rKS(7, t.Skills[0] ?? 0);
-        this.rKS(8, t.Skills[1] ?? 0)
+        this.L_M(7, t.Skills[0] ?? 0);
+        this.L_M(8, t.Skills[1] ?? 0)
     }
-    rKS(t, i)
+    L_M(t, i)
     {
         t = this.GetSprite(t);
         t && ((i = 0 < i ? ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetSkillConfig(i) : void 0)?.Icon ? (t.SetUIActive(!0); this.SetSpriteByPath(i.Icon, t, !1)) : t.SetUIActive(!1))
     }
-    igM(t)
+    YUM(t)
     {
-        this.tgM = t;
+        this.XUM = t;
         this.GetItem(17)?.SetUIActive(t)
     }
 }

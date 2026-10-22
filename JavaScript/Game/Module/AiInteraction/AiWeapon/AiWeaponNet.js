@@ -16,31 +16,31 @@ class AiWeaponNet
 {
     RegisterNet()
     {
-        Net_1.Net.Register(29731; e =>
+        Net_1.Net.Register(15700; e =>
         {
             this.yje(e)
         })
     }
     UnRegisterNet()
     {
-        Net_1.Net.UnRegister(29731)
+        Net_1.Net.UnRegister(15700)
     }
     yje(e)
     {
         var t = MathUtils_1.MathUtils.LongToNumber(e.F4n);
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-        t && (t = t.Entity.GetComponent(89)) && (0 !== e.nRs ? (t.RegisterCharacterDropWeaponEvent(e.nRs), t.ChangeWeaponByWeaponByConfigId(e.nRs)) : t.ClearWeaponForAi())
+        t && (t = t.Entity.GetComponent(90)) && (0 !== e.nRs ? (t.RegisterCharacterDropWeaponEvent(e.nRs), t.ChangeWeaponByWeaponByConfigId(e.nRs)) : t.ClearWeaponForAi())
     }
     SendHoldWeaponPushOnSafe(e, t)
     {
         var r = EntitySystem_1.EntitySystem.Get(t);
-        return !!r && !!r.GetComponent(161).CanBeUsed() && this.SendHoldWeaponPush(e, t)
+        return !!r && !!r.GetComponent(162).CanBeUsed() && this.SendHoldWeaponPush(e, t)
     }
     SendHoldWeaponPush(e, t)
     {
         var r = new Protocol_1.Aki.Protocol.Jcs;
         return r.F4n = this.Ije(e);
-        r.d8n = this.Ije(t), Net_1.Net.Send(26659, r), !0
+        r.d8n = this.Ije(t), Net_1.Net.Send(24879, r), !0
     }
     SendDiscardWeaponPush(e)
     {
@@ -50,7 +50,7 @@ class AiWeaponNet
         var r = new Protocol_1.Aki.Protocol.Zcs;
         o = new Protocol_1.Aki.Protocol.C8n;
         a = (r.F4n = this.Ije(e.Entity.Id), e.Entity.GetComponent(3));
-        e = e.Entity.GetComponent(69);
+        e = e.Entity.GetComponent(70);
         let i = void 0;
         e.GetHitData() ? i = Vector_1.Vector.Create(e.GetHitData().HitPosition) : (i = Vector_1.Vector.Create(a.ActorLocation)).Z -= 50;
         e = Vector_1.Vector.Create(a.ActorLocation), e.SubtractionEqual(i), e.X *= 100, e.Y *= 100, e.Z *= 5;
@@ -69,7 +69,7 @@ class AiWeaponNet
         o.f8n.X = e.X;
         o.f8n.Y = e.Y;
         o.f8n.Z = e.Z;
-        r.C8n = o, Net_1.Net.Call(15239, r; e =>
+        r.C8n = o, Net_1.Net.Call(18527, r; e =>
         {}), !0
     }
     Ije(e)

@@ -8,12 +8,12 @@ class ChainComponent
 {
     constructor(t)
     {
-        this.C5S = t;
+        this.HiM = t;
         this.Caps = 3072
     }
     OnAttach(t)
     {
-        t.Val1 = this.C5S
+        t.Val1 = this.HiM
     }
 }
 exports.ChainComponent = ChainComponent;

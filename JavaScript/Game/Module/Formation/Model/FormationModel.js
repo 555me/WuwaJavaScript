@@ -22,8 +22,8 @@ class FormationModel extends ModelBase_1.ModelBase
         this.s5t = new Map;
         this.zqv = void 0;
         this.h5t = new Map;
-        this.uwy = void 0;
-        this.UhS = !1
+        this.vxy = void 0;
+        this.j0S = !1
     }
     UpdatePlayerFormations(t)
     {
@@ -47,25 +47,25 @@ class FormationModel extends ModelBase_1.ModelBase
                     t || (t = [], a.set(h, t));
                     for (const c of _.dUs)
                     {
-                        var f = l && c.Q6n === _.NVn;
-                        t.push([c, s, f])
+                        var d = l && c.Q6n === _.NVn;
+                        t.push([c, s, d])
                     }
                 }
             }
         }
         for ([o, i] of a)
         {
-            var d, g, m;
+            var f, g, m;
             u = new FormationData_1.FormationData(o);
             u.Name = n.get(o) ?? "";
             this.s5t.set(o, u);
-            for ([d, g, m] of i) u.AddRoleData(d.Q6n, d.eI_, d.F6n, g, m, d.ajC,
+            for ([f, g, m] of i) u.AddRoleData(f.Q6n, f.eI_, f.F6n, g, m, f.ajC,
             {
-                WeaponId: d.zys,
-                WeaponBreachLevel: d.fTs,
-                WeaponSkinId: d.yI_,
-                DressList: [...d.dr0]
-            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 110, "[Formation] 编队角色更新 Notify", ["formationId", o], ["roleId", d.Q6n], ["playerId", g], ["localPlayerId", e], ["multiSkillBranchIndex", d.ajC]);
+                WeaponId: f.zys,
+                WeaponBreachLevel: f.fTs,
+                WeaponSkinId: f.yI_,
+                DressList: [...f.dr0]
+            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 110, "[Formation] 编队角色更新 Notify", ["formationId", o], ["roleId", f.Q6n], ["playerId", g], ["localPlayerId", e], ["multiSkillBranchIndex", f.ajC]);
             o === r && (this.zqv = u)
         }
     }
@@ -140,7 +140,10 @@ class FormationModel extends ModelBase_1.ModelBase
         for (const e of this.s5t.values())
         {
             var t = e.FormationId;
-            for (const r of e.GetRoleDataMap().values()) this.SetEditingRoleId(t, r.Position, r.ConfigId)
+            for (const r of e.GetRoleDataMap().values()) r.PlayerName = void 0;
+            r.ThirdPartyOnlineId = void 0;
+            r.OnlineIndex = void 0;
+            this.SetEditingRoleId(t, r.Position, r.ConfigId)
         }
     }
     SetEditingRoleId(t, e; r = 0; o = !0)
@@ -215,7 +218,7 @@ class FormationModel extends ModelBase_1.ModelBase
     }
     SetViewSwitchCache(t, e)
     {
-        this.uwy = {
+        this.vxy = {
             EditFormationId: t,
             GoBattleFormationId: e,
             EditingSnapshot: this.CreateEditingFormationSnapshot(),
@@ -224,20 +227,20 @@ class FormationModel extends ModelBase_1.ModelBase
     }
     TakeViewSwitchCache()
     {
-        var t = this.uwy;
-        return this.uwy = void 0, t
+        var t = this.vxy;
+        return this.vxy = void 0, t
     }
     ClearViewSwitchCache()
     {
-        this.uwy = void 0
+        this.vxy = void 0
     }
     IsViewSwitching()
     {
-        return this.UhS
+        return this.j0S
     }
     SetViewSwitching(t)
     {
-        this.UhS = t
+        this.j0S = t
     }
     IsInEditingFormation(t, e)
     {
@@ -263,7 +266,7 @@ class FormationModel extends ModelBase_1.ModelBase
         e = 0;
         for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities())
         {
-            var r = o.Entity?.GetComponent(190);
+            var r = o.Entity?.GetComponent(191);
             r && (t += r.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv), e++)
         }
         return 0 < e ? t / e : 0

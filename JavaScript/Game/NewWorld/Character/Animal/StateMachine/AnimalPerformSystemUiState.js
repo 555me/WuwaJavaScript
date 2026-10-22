@@ -40,11 +40,11 @@ class AnimalPerformSystemUiState extends AnimalPerformStateBase_1.AnimalPerformS
     }
     OnEnter(t)
     {
-        this.EcologicalInterface?.IsValid() && this.uKo && (UiManager_1.UiManager.IsViewShow(this.uKo) ? this.FQe(this.uKo) : (this._Ko = !1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe)); 0 === t && this.AnimalEcologicalInterface.StateMachineInitializationComplete(), (t = this.Owner.GetComponent(225)) && this.mKo(t); this.EcologicalInterface.SystemUiStart())
+        this.EcologicalInterface?.IsValid() && this.uKo && (UiManager_1.UiManager.IsViewShow(this.uKo) ? this.FQe(this.uKo) : (this._Ko = !1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe)); 0 === t && this.AnimalEcologicalInterface.StateMachineInitializationComplete(), (t = this.Owner.GetComponent(227)) && this.mKo(t); this.EcologicalInterface.SystemUiStart())
     }
     OnExit(t)
     {
-        this.EcologicalInterface?.IsValid() && (this.Owner.GetComponent(217)?.SetInteractionState(!0, "AnimalPerformSystemUiState OnExit"); this.EcologicalInterface.SystemUiEnd(); this.Owner.GetComponent(225)?.RemoveTag(1819982634); this._Ko = !1; this.uKo = void 0)
+        this.EcologicalInterface?.IsValid() && (this.Owner.GetComponent(219)?.SetInteractionState(!0, "AnimalPerformSystemUiState OnExit"); this.EcologicalInterface.SystemUiEnd(); this.Owner.GetComponent(227)?.RemoveTag(1819982634); this._Ko = !1; this.uKo = void 0)
     }
     InitFeedingAnimalConfig(e, i)
     {

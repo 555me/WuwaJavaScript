@@ -64,7 +64,7 @@ class SceneItemMoveController extends ControllerBase_1.ControllerBase
         var t = this._In.get(e);
         if (t)
         {
-            var n = e.GetComponent(145);
+            var n = e.GetComponent(146);
             if (n)
             {
                 e = t.Points.slice();
@@ -89,7 +89,7 @@ class SceneItemMoveController extends ControllerBase_1.ControllerBase
         var n = this._In.get(e);
         if (n)
         {
-            var r = e.GetComponent(145);
+            var r = e.GetComponent(146);
             if (r)
             {
                 e = n.Points.slice();
@@ -117,17 +117,17 @@ class SceneItemMoveController extends ControllerBase_1.ControllerBase
 exports.SceneItemMoveController = SceneItemMoveController, (_a = SceneItemMoveController)._In = new Map;
 SceneItemMoveController.CIn = e =>
 {
-    var o = e.GetComponent(145);
+    var o = e.GetComponent(146);
     o && (o?.RemoveStopMoveCallbackWithEntity(_a.CIn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 32, "[LevelEventSceneItemMove] MoveToStartCallback"), SceneItemMoveController.mIn(e))
 };
 SceneItemMoveController.dIn = e =>
 {
-    var o = e.GetComponent(145);
+    var o = e.GetComponent(146);
     o && (o?.RemoveStopMoveCallbackWithEntity(_a.dIn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 32, "[LevelEventSceneItemMove] MoveToEndCallback"), SceneItemMoveController.cIn(e))
 };
 SceneItemMoveController.OnStopCallback = e =>
 {
-    var o = e.GetComponent(145);
+    var o = e.GetComponent(146);
     o && (o?.RemoveStopMoveCallbackWithEntity(_a.OnStopCallback), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.OnSceneItemMoveBroken, _a.OnStopCallback) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemMoveBroken, _a.OnStopCallback), SceneItemMoveController._In.delete(e))
 };
 //# sourceMappingURL=SecenItemMoveController.js.map

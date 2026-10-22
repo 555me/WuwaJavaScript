@@ -95,54 +95,54 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22579; e =>
-        {}), Net_1.Net.Register(22031; e =>
+        Net_1.Net.Register(19875; e =>
+        {}), Net_1.Net.Register(16082; e =>
         {
             e = e.RT_;
             e && (ModelManager_1.ModelManager.DockyardModel.UpdateDockyardData(e.OT_), ModelManager_1.ModelManager.FishingModel.GetShipData().RefreshData(e); 0 === MathUtils_1.MathUtils.LongToNumber(e.F4n)) && ModelManager_1.ModelManager.MapModel.RemoveFishingShipMarkAndCache()
-        }), Net_1.Net.Register(29286; e =>
+        }), Net_1.Net.Register(20945; e =>
         {
             ModelManager_1.ModelManager.DockyardModel.SetTrawlDataListFromServer(e.QT_)
-        }), Net_1.Net.Register(17814; e =>
+        }), Net_1.Net.Register(29078; e =>
         {
             ModelManager_1.ModelManager.FishingModel.UpdateFishingTechData(e.rb_)
-        }), Net_1.Net.Register(18459; e =>
+        }), Net_1.Net.Register(28244; e =>
         {
             ModelManager_1.ModelManager.FishingModel.RefreshHandBookData(e.AT_), ModelManager_1.ModelManager.FishingModel.FishingItemHandBookUnlockTraceList.push(...e.WA_)
-        }), Net_1.Net.Register(27592; e =>
+        }), Net_1.Net.Register(26235; e =>
         {
             ModelManager_1.ModelManager.FishingModel.RefreshHandBookDataReward(e.ob_)
-        }), Net_1.Net.Register(18416; e =>
+        }), Net_1.Net.Register(25515; e =>
         {
             ModelManager_1.ModelManager.FishingModel.AddCageDataFromServer(e.nb_, e.sb_)
-        }), Net_1.Net.Register(26043; e =>
+        }), Net_1.Net.Register(17940; e =>
         {
             e.ab_ && (e.eTs ? ModelManager_1.ModelManager.FishingModel.RemoveOneFishingPointData(e.nb_, e.ab_) : ModelManager_1.ModelManager.FishingModel.RefreshFishingPointData(e.nb_, e.ab_))
-        }), Net_1.Net.Register(16713; e =>
+        }), Net_1.Net.Register(16073; e =>
         {
             e.ab_ && (e.eTs ? ModelManager_1.ModelManager.FishingModel.RemoveTempFishingPointData(e.ab_) : ModelManager_1.ModelManager.FishingModel.SetTempFishingPointData(e.nb_, e.ab_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshTempFishingPointNum))
-        }), Net_1.Net.Register(28191; e =>
-        {}), Net_1.Net.Register(27090; e =>
+        }), Net_1.Net.Register(28002; e =>
+        {}), Net_1.Net.Register(22817; e =>
         {
             for (const o of e.lb_) ModelManager_1.ModelManager.DockyardModel.SetTrawlData(o);
             for (const r of e._b_) ModelManager_1.ModelManager.DockyardModel.SetWareHouseData(r)
-        }), Net_1.Net.Register(25001; e =>
+        }), Net_1.Net.Register(15366; e =>
         {
             ModelManager_1.ModelManager.FishingModel.RoleTalkIds = e.UT_
-        }), Net_1.Net.Register(18524; e =>
+        }), Net_1.Net.Register(25098; e =>
         {
             ModelManager_1.ModelManager.FishingModel.UpdateInteractData(e.DT_)
-        }), Net_1.Net.Register(23340; e =>
+        }), Net_1.Net.Register(28710; e =>
         {
             ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust !== e.LT_ && (ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust = e.LT_, ModelManager_1.ModelManager.FishingQuestModel.TraceEntrust());
             ModelManager_1.ModelManager.FishingQuestModel.EntrustRefreshCostRatio = e.y$_, ModelManager_1.ModelManager.FishingQuestModel.UpdateEntrusts(e.bT_)
-        }), Net_1.Net.Register(26943; this.Hx_), Net_1.Net.Register(29311; e =>
+        }), Net_1.Net.Register(19589; this.Hx_), Net_1.Net.Register(23503; e =>
         {
             ModelManager_1.ModelManager.FishingModel.UnlockPort.push(...e.BT_)
-        }), Net_1.Net.Register(27726; this.w4_), Net_1.Net.Register(17605; e =>
+        }), Net_1.Net.Register(15355; this.w4_), Net_1.Net.Register(18702; e =>
         {
             ModelManager_1.ModelManager.FishingModel.UnlockShipSkin.push(...e.Nws)
-        }), Net_1.Net.Register(27457; e =>
+        }), Net_1.Net.Register(17589; e =>
         {
             var o = ModelManager_1.ModelManager.FishingModel.GetShipData();
             o.SetLastPortId(e.XP_);
@@ -151,7 +151,7 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22579), Net_1.Net.UnRegister(22031), Net_1.Net.UnRegister(29286), Net_1.Net.UnRegister(17814), Net_1.Net.UnRegister(18459), Net_1.Net.UnRegister(27592), Net_1.Net.UnRegister(18416), Net_1.Net.UnRegister(26043), Net_1.Net.UnRegister(28191), Net_1.Net.UnRegister(27090), Net_1.Net.UnRegister(25001), Net_1.Net.UnRegister(18524), Net_1.Net.UnRegister(23340), Net_1.Net.UnRegister(26943), Net_1.Net.UnRegister(29311), Net_1.Net.UnRegister(27726), Net_1.Net.UnRegister(17605)
+        Net_1.Net.UnRegister(19875), Net_1.Net.UnRegister(16082), Net_1.Net.UnRegister(20945), Net_1.Net.UnRegister(29078), Net_1.Net.UnRegister(28244), Net_1.Net.UnRegister(26235), Net_1.Net.UnRegister(25515), Net_1.Net.UnRegister(17940), Net_1.Net.UnRegister(28002), Net_1.Net.UnRegister(22817), Net_1.Net.UnRegister(15366), Net_1.Net.UnRegister(25098), Net_1.Net.UnRegister(28710), Net_1.Net.UnRegister(19589), Net_1.Net.UnRegister(23503), Net_1.Net.UnRegister(15355), Net_1.Net.UnRegister(18702)
     }
     static dQ_()
     {
@@ -161,9 +161,9 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     static RequestMultiFishingIllustratedRewardRequest(e)
     {
         var o = Protocol_1.Aki.Protocol.S8u.create();
-        o.N6n = e, Net_1.Net.Call(23031, o; e =>
+        o.N6n = e, Net_1.Net.Call(25002, o; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29037)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28177)
         })
     }
     static e8_(e, o)
@@ -183,19 +183,19 @@ class FishingController extends UiControllerBase_1.UiControllerBase
         e.ZYl = r.LeftDataList;
         e.ezl = r.RightDataList;
         e.tzl = r.RemoveIncId ?? 0;
-        this.e8_(r.RightDataList, r.Type), Net_1.Net.Call(25860, e; e =>
+        this.e8_(r.RightDataList, r.Type), Net_1.Net.Call(27290, e; e =>
         {
             var o;
-            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27625), r.Callback?.(o))
+            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27309), r.Callback?.(o))
         })
     }
     static RequestFishingQuickSell(r)
     {
         var e = Protocol_1.Aki.Protocol.z0_.create();
-        Net_1.Net.Call(23963, e; e =>
+        Net_1.Net.Call(19986, e; e =>
         {
             var o;
-            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26816), r(o))
+            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24478), r(o))
         })
     }
     static TryRequestFishingSell(e, o, r, i)
@@ -208,70 +208,70 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     static RequestFishingSell(e, r)
     {
         var o = Protocol_1.Aki.Protocol.tv_.create();
-        o.izl = e, Net_1.Net.Call(27511, o; e =>
+        o.izl = e, Net_1.Net.Call(18289, o; e =>
         {
             var o;
-            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29274), r(o))
+            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23025), r(o))
         })
     }
     static RequestFishingSailingRequest(o, e, r)
     {
         var i = Protocol_1.Aki.Protocol.rv_.create();
         i.nZl = o;
-        i.sZl = e, Net_1.Net.Call(23442, i; e =>
+        i.sZl = e, Net_1.Net.Call(21616, i; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16408) : (UiManager_1.UiManager.CloseView("SailingView"), UiManager_1.UiManager.CloseView("FishingDockView"), ModelManager_1.ModelManager.FishingModel.SaveLocalSailingIsFix(o); 1 === r ? ControllerHolder_1.ControllerHolder.TimeOfDayController.AdjustTime(FishingDefine_1.SAILING_DAY_TIME, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto) : 2 === r && ControllerHolder_1.ControllerHolder.TimeOfDayController.AdjustTime(FishingDefine_1.SAILING_NIGHT_TIME, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingSailing, ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20883) : (UiManager_1.UiManager.CloseView("SailingView"), UiManager_1.UiManager.CloseView("FishingDockView"), ModelManager_1.ModelManager.FishingModel.SaveLocalSailingIsFix(o); 1 === r ? ControllerHolder_1.ControllerHolder.TimeOfDayController.AdjustTime(FishingDefine_1.SAILING_DAY_TIME, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto) : 2 === r && ControllerHolder_1.ControllerHolder.TimeOfDayController.AdjustTime(FishingDefine_1.SAILING_NIGHT_TIME, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingSailing, ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust)))
         })
     }
     static RequestFishingShipFixRequest()
     {
         var e = Protocol_1.Aki.Protocol.uv_.create();
-        Net_1.Net.Call(19300, e; e =>
+        Net_1.Net.Call(15255, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20583)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21934)
         })
     }
     static RequestFishingEntrustHandInRequest(e, o)
     {
         var r = Protocol_1.Aki.Protocol.nv_.create();
         r.X6n = e;
-        r.k9n = o, Net_1.Net.Call(22195, r; e =>
+        r.k9n = o, Net_1.Net.Call(19706, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25865) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !1), ModelManager_1.ModelManager.FishingQuestModel.AutoTraceEntrust()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28305) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !1), ModelManager_1.ModelManager.FishingQuestModel.AutoTraceEntrust()))
         })
     }
     static RequestFishingEntrustTrace(e)
     {
         var o = Protocol_1.Aki.Protocol.av_.create();
-        o.X6n = e, Net_1.Net.Call(26469, o; e =>
+        o.X6n = e, Net_1.Net.Call(21717, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16672); ModelManager_1.ModelManager.FishingQuestModel.TraceFormClick = !1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !0))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29628); ModelManager_1.ModelManager.FishingQuestModel.TraceFormClick = !1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !0))
         })
     }
     static RequestFishingEntrustRefresh(e)
     {
         var o = Protocol_1.Aki.Protocol.lv_.create();
-        o.X6n = e, Net_1.Net.Call(25644, o; e =>
+        o.X6n = e, Net_1.Net.Call(22223, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28664) : (e = e.X6n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !1, e)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16187) : (e = e.X6n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !1, e)))
         })
     }
     static RequestFishingEntrustAccept(e, o, r)
     {
         var i = Protocol_1.Aki.Protocol.zv_.create();
         i.X6n = e;
-        i.jc_ = o, Net_1.Net.Call(21980, i; e =>
+        i.jc_ = o, Net_1.Net.Call(28651, i; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28877) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !0), r?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18952) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshQuestView, !0), r?.()))
         })
     }
     static RequestFishingTechLevelUp(r)
     {
         var e = Protocol_1.Aki.Protocol.mv_.create();
-        e.b5n = r, Net_1.Net.Call(16447, e; e =>
+        e.b5n = r, Net_1.Net.Call(18947, e; e =>
         {
             var o;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25533) : (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(r), (o = ModelManager_1.ModelManager.FishingModel.GetTechNodeCurrentLevel(r)) && e && (o = {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24459) : (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(r), (o = ModelManager_1.ModelManager.FishingModel.GetTechNodeCurrentLevel(r)) && e && (o = {
                 Title: "FishingTechLevelUpSuccessTitle",
                 TextList: [
                 {
@@ -284,16 +284,16 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     static async RequestFishingPointInfo(e, o)
     {
         var r = Protocol_1.Aki.Protocol.oy_.create();
-        o = (r.s5n = o, await Net_1.Net.CallAsync(24764, r));
-        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 18952) : o.ub_ && ModelManager_1.ModelManager.FishingModel.RefreshFishingPointData(e, o.ub_))
+        o = (r.s5n = o, await Net_1.Net.CallAsync(22194, r));
+        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 19378) : o.ub_ && ModelManager_1.ModelManager.FishingModel.RefreshFishingPointData(e, o.ub_))
     }
     static RequestFishingShipSkinChange(o)
     {
         var e = Protocol_1.Aki.Protocol.iy_.create();
         e.Z7n = o;
-        e.sZl = ModelManager_1.ModelManager.FishingModel.DockId, Net_1.Net.Call(16229, e; e =>
+        e.sZl = ModelManager_1.ModelManager.FishingModel.DockId, Net_1.Net.Call(17127, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15401) : (ModelManager_1.ModelManager.FishingModel.CurrentShipSkin = o, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingShipSkinChangeSuccess)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21884) : (ModelManager_1.ModelManager.FishingModel.CurrentShipSkin = o, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingShipSkinChangeSuccess)))
         })
     }
     static ShowExitFishingViewConfirm(e)
@@ -318,7 +318,7 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     static RequestFishingExit(o)
     {
         var e = Protocol_1.Aki.Protocol.Zv_.create();
-        Net_1.Net.Call(27861, e; e =>
+        Net_1.Net.Call(16269, e; e =>
         {
             o?.(!!e)
         })
@@ -336,7 +336,7 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     {
         var o;
         e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(e);
-        e && (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortPosition(e.AshorePoint)) && ((ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity?.GetComponent(254))?.TryLeaveAtOnce(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, 1, "FishingController.TeleportToPortPosition"); o = e.Position; o = Vector_1.Vector.Create(o[0], o[1], o[2]); e = e.Rotation; e = Rotator_1.Rotator.Create(e[1], e[2], e[0]), ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(o.ToUeVector(), e.ToUeRotator(), "FishingController"))
+        e && (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortPosition(e.AshorePoint)) && ((ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity?.GetComponent(256))?.TryLeaveAtOnce(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, 1, "FishingController.TeleportToPortPosition"); o = e.Position; o = Vector_1.Vector.Create(o[0], o[1], o[2]); e = e.Rotation; e = Rotator_1.Rotator.Create(e[1], e[2], e[0]), ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(o.ToUeVector(), e.ToUeRotator(), "FishingController"))
     }
     static RequestFishingHandIn(r)
     {
@@ -345,10 +345,10 @@ class FishingController extends UiControllerBase_1.UiControllerBase
         e.ZYl = r.LeftDataList;
         e.ezl = r.RightDataList;
         e.tzl = r.RemoveIncId ?? 0;
-        e.kr_ = r.ActionIncId, Net_1.Net.Call(26983, e; e =>
+        e.kr_ = r.ActionIncId, Net_1.Net.Call(17299, e; e =>
         {
             var o;
-            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15662), r.Callback?.(o, e.mb_))
+            e && ((o = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18677), r.Callback?.(o, e.mb_))
         })
     }
     static CheckFishingSkillCanBegin(e)
@@ -394,14 +394,14 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     static E2_()
     {
         var e = new Protocol_1.Aki.Protocol.my_;
-        Net_1.Net.Call(26598, e, () =>
+        Net_1.Net.Call(18398, e, () =>
         {})
     }
     static I2_()
     {
         var e;
         o = this.GetFishingSkillCostId();
-        o <= 0 || ((e = new Protocol_1.Aki.Protocol._y_).L8n = o, Net_1.Net.Call(15602, e; e =>
+        o <= 0 || ((e = new Protocol_1.Aki.Protocol._y_).L8n = o, Net_1.Net.Call(23767, e; e =>
         {
             if (e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
             {
@@ -420,7 +420,7 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     {
         var e;
         o = this.GetFishingSkillCostId();
-        o <= 0 || ((e = new Protocol_1.Aki.Protocol.uy_).L8n = o, Net_1.Net.Call(19403, e; e =>
+        o <= 0 || ((e = new Protocol_1.Aki.Protocol.uy_).L8n = o, Net_1.Net.Call(28647, e; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(FishingDefine_1.FISHING_SKILL_BAIT_SUCCESS)
         }))
@@ -447,9 +447,9 @@ class FishingController extends UiControllerBase_1.UiControllerBase
     {
         ModelManager_1.ModelManager.GameModeModel.IsTeleport = !0;
         var e = new Protocol_1.Aki.Protocol.l6_;
-        Net_1.Net.Call(28699, e; e =>
+        Net_1.Net.Call(23911, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16996);
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21519);
             ModelManager_1.ModelManager.GameModeModel.IsTeleport = !1
         })
     }
@@ -521,7 +521,7 @@ FishingController.Hx_ = n =>
     a ? TimerSystem_1.GameplayTimerSystem.Delay(() =>
     {
         var e = ModelManager_1.ModelManager.FishingModel.GetShipData();
-        e = ((e.GetEntityHandle()?.Entity?.GetComponent(318))?.ExecuteRevive(), e.IsShipDriving());
+        e = ((e.GetEntityHandle()?.Entity?.GetComponent(320))?.ExecuteRevive(), e.IsShipDriving());
         o = new UE.VectorDouble(a.X, a.Y, a.Z);
         r = Rotator_1.Rotator.Create(n._8n?.Pitch ?? 0, n._8n?.Yaw ?? 0, n._8n?.Roll ?? 0);
         i = new Protocol_1.Aki.Protocol.t4s;
@@ -548,7 +548,7 @@ FishingController.Hx_ = n =>
 };
 FishingController.JYl = (e, o) =>
 {
-    10073 === e && o && (e = Protocol_1.Aki.Protocol.k0_.create(), Net_1.Net.Call(17766, e; e =>
+    10073 === e && o && (e = Protocol_1.Aki.Protocol.k0_.create(), Net_1.Net.Call(18438, e; e =>
     {
         e && (ModelManager_1.ModelManager.DockyardModel.SetFishingShipData(e.TT_.RT_); ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust = e.TT_.LT_, ModelManager_1.ModelManager.FishingQuestModel.TraceEntrust(); ModelManager_1.ModelManager.FishingModel.RoleTalkIds = e.TT_.UT_; ModelManager_1.ModelManager.FishingModel.UnlockPort = e.TT_.BT_; ModelManager_1.ModelManager.FishingModel.CurrentShipSkin = e.TT_.RT_.Z7n; ModelManager_1.ModelManager.FishingModel.UnlockShipSkin = e.TT_.Nws, ModelManager_1.ModelManager.FishingQuestModel.UpdateEntrusts(e.TT_.bT_), ModelManager_1.ModelManager.FishingModel.GetShipData().RefreshData(e.TT_.RT_), ModelManager_1.ModelManager.FishingModel.SetFishingTechData(e.TT_.wT_), ModelManager_1.ModelManager.FishingModel.SetCageDataMapFromServer(e.TT_.PT_), ModelManager_1.ModelManager.FishingModel.SetInteractData(e.TT_.DT_), ModelManager_1.ModelManager.FishingModel.SetAllFishingPointData(e.TT_.xT_), ModelManager_1.ModelManager.FishingModel.SetHandBookData(e.TT_.AT_); ModelManager_1.ModelManager.FishingQuestModel.EntrustRefreshCostRatio = e.TT_.y$_, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshTempFishingPointNum))
     }))

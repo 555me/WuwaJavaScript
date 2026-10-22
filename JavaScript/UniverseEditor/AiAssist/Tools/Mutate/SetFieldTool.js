@@ -21,9 +21,9 @@ class SetFieldTool
 {
     constructor(e, t, i)
     {
-        this.znS = e;
-        this.asS = t;
-        this.JnS = i;
+        this.KgS = e;
+        this.rfS = t;
+        this.QgS = i;
         this.Definition = {
             Name: "set_field",
             Description: "设置对象字段值",
@@ -62,8 +62,8 @@ class SetFieldTool
     {
         var i = String(e.Uid ?? "");
         r = String(e.FieldPath ?? "");
-        s = this.znS.GetObjectData(i);
-        o = this.znS.GetSchemeType(i);
+        s = this.KgS.GetObjectData(i);
+        o = this.KgS.GetSchemeType(i);
         if (!s || !o) return {
             Success: !1,
             Error:
@@ -73,8 +73,8 @@ class SetFieldTool
             }
         };
         var c = (0, AiToolUtils_1.resolveSchemeLevelId)(i, o);
-        a = (0, AiToolUtils_1.checkObjectByUid)(i, o, s; this.JnS);
-        l = this.JnS.GetFieldValue(
+        a = (0, AiToolUtils_1.checkObjectByUid)(i, o, s; this.QgS);
+        l = this.QgS.GetFieldValue(
         {
             ObjectUid: i,
             SchemeType: o,
@@ -82,11 +82,11 @@ class SetFieldTool
             FieldPath: r,
             LevelId: c
         });
-        n = this.asS.CreateSnapshot(i, "set_field:" + r);
+        n = this.rfS.CreateSnapshot(i, "set_field:" + r);
         t.SnapshotStack.push(n);
         try
         {
-            var u = this.JnS.SetFieldValue(
+            var u = this.QgS.SetFieldValue(
             {
                 ObjectUid: i,
                 SchemeType: o,
@@ -95,8 +95,8 @@ class SetFieldTool
                 NewValue: e.NewValue,
                 LevelId: c
             });
-            d = (this.asS.SaveObject(u, i), (0, AiToolUtils_1.validateObjectAfterChange)(i; this.znS; this.JnS));
-            return (0, AiToolUtils_1.hasNewValidationErrors)(a, d) ? (this.asS.RestoreSnapshot(n),
+            d = (this.rfS.SaveObject(u, i), (0, AiToolUtils_1.validateObjectAfterChange)(i; this.KgS; this.QgS));
+            return (0, AiToolUtils_1.hasNewValidationErrors)(a, d) ? (this.rfS.RestoreSnapshot(n),
             {
                 Success: !1,
                 Error:
@@ -124,7 +124,7 @@ class SetFieldTool
         }
         catch (e)
         {
-            return this.asS.RestoreSnapshot(n), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
+            return this.rfS.RestoreSnapshot(n), e instanceof IAiSchemeService_1.AiFieldPathNotFoundError ?
             {
                 Success: !1,
                 Error:

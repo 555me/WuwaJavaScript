@@ -43,7 +43,7 @@ r.GetClass().GetName()]), !1;
         if (this.InitTsVariables(); this.TsBlackboardKey)
         {
             e = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(r.Entity.Id; this.TsBlackboardKey);
-            if (o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug BlackboardHasEntity2", ["value", e]), e) && (o = EntitySystem_1.EntitySystem.GetComponent(e, 3)?.CreatureData.GetEntityType(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 6, "AnimalDebug BlackboardHasEntity3", ["entityType", o], ["Player", Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()], ["MainAnims", r.Entity.GetComponent(195)?.MainAnimInstance?.GetMainAnimsDebugText()]), e && EntitySystem_1.EntitySystem.Get(e)) return this.TsCompareValue
+            if (o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug BlackboardHasEntity2", ["value", e]), e) && (o = EntitySystem_1.EntitySystem.GetComponent(e, 3)?.CreatureData.GetEntityType(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 6, "AnimalDebug BlackboardHasEntity3", ["entityType", o], ["Player", Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()], ["MainAnims", r.Entity.GetComponent(196)?.MainAnimInstance?.GetMainAnimsDebugText()]), e && EntitySystem_1.EntitySystem.Get(e)) return this.TsCompareValue
         }
         return !this.TsCompareValue
     }

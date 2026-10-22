@@ -25,7 +25,7 @@ class RoverlikeSubViewSelectBlessing extends RoverlikeActionSubViewBase_1.Roverl
         this.cUv = void 0;
         this.dUv = void 0;
         this.mUv = -1;
-        this.Swy = !1;
+        this.kUy = !1;
         this.Qho = () =>
         {
             this.TryInteractAction(() =>
@@ -51,7 +51,7 @@ class RoverlikeSubViewSelectBlessing extends RoverlikeActionSubViewBase_1.Roverl
             var e = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem;
             return e.BindOnItemSelect(this.CUv), e
         };
-        this._Xy = () =>
+        this.qnS = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeSelectBlessing"), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         };
@@ -107,15 +107,15 @@ this.Qho]]
     }
     SUv(e)
     {
-        this.uUv.RefreshByData(e; this._Xy, !0)
+        this.uUv.RefreshByData(e; this.qnS, !0)
     }
     pUv()
     {
         this.uUv.SelectGridProxy(this.mUv);
         this.ZGe();
-        this.Euy()
+        this.ymy()
     }
-    Euy()
+    ymy()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.ActionSubViewManager?.GetActionTopPanel();
         if (e)
@@ -131,7 +131,7 @@ this.Qho]]
     U5t()
     {
         var e, i;
-        this.cUv && 0 !== this.cUv.Entries.length && (e = this.cUv.Entries[0]; e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.ConfigId)) && (i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessRoleConfig(e.BlessRoleId)) && (this.SetTextureShowUntilLoaded(i.Stand; this.GetTexture(5)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.BlessSelectDesc); this.Swy || (this.Swy = !0, ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.PlayBlessRoleVoice(e.BlessRoleId)))
+        this.cUv && 0 !== this.cUv.Entries.length && (e = this.cUv.Entries[0]; e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.ConfigId)) && (i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessRoleConfig(e.BlessRoleId)) && (this.SetTextureShowUntilLoaded(i.Stand; this.GetTexture(5)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.BlessSelectDesc); this.kUy || (this.kUy = !0, ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.PlayBlessRoleVoice(e.BlessRoleId)))
     }
     ZGe()
     {
@@ -163,7 +163,7 @@ this.Qho]]
             this.SUv(i);
             this.U5t();
             this.ZGe();
-            this.Euy()
+            this.ymy()
         }
     }
     GetGuideUiItemAndUiItemForShowEx(e)

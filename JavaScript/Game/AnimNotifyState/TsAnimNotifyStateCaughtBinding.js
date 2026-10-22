@@ -29,17 +29,17 @@ class TsAnimNotifyStateCaughtBinding extends TsAnimNotifyStateBase_1.default
     {
         var r;
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(230)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); r = e.GetComponent(45), !!(e = e.GetComponent(58))) && (0 < this.DetectionRadius && this.CheckPosition(e); e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, r?.CurrentSkill?.SkillId ?? 0), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(232)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); r = e.GetComponent(46), !!(e = e.GetComponent(59))) && (0 < this.DetectionRadius && this.CheckPosition(e); e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, r?.CurrentSkill?.SkillId ?? 0), !0)
     }
     CheckPosition(i)
     {
-        TsAnimNotifyStateCaughtBinding.InitTrace();
         for (let e = 0; e < this.CaughtIds.Num(); e++)
         {
             var r = this.CaughtIds.Get(e);
             o = i.Entity.GetComponent(3);
             r = i.PendingCaughtList.get(r);
             if (!r) return;
+            TsAnimNotifyStateCaughtBinding.InitTrace();
             var a = o?.ActorLocationProxy;
             s = TsAnimNotifyStateCaughtBinding.SphereTrace;
             n = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, a), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s, a); s.Radius = this.DetectionRadius, TraceElementCommon_1.TraceElementCommon.SphereTrace(s, PROFILE_KEY));
@@ -66,7 +66,7 @@ class TsAnimNotifyStateCaughtBinding extends TsAnimNotifyStateBase_1.default
         this.SphereTrace = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.SphereTrace.bIsSingle = !1;
         this.SphereTrace.bIgnoreSelf = !0;
-        this.SphereTrace.bTraceComplex = !1;
+        this.SphereTrace.bTraceComplex = !0;
         this.SphereTrace.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic);
         this.SphereTrace.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet);
         this.SphereTrace.WorldContextObject = GlobalData_1.GlobalData.World
@@ -74,7 +74,7 @@ class TsAnimNotifyStateCaughtBinding extends TsAnimNotifyStateBase_1.default
     K2_NotifyEnd(e, t)
     {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !(!e.CharacterActorComponent || !(e = e.CharacterActorComponent.Entity) || !(e = e.GetComponent(58)) || (e.EndCaught(), 0))
+        return e instanceof TsBaseCharacter_1.default && !(!e.CharacterActorComponent || !(e = e.CharacterActorComponent.Entity) || !(e = e.GetComponent(59)) || (e.EndCaught(), 0))
     }
     GetNotifyName()
     {

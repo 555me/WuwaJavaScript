@@ -18,8 +18,8 @@ class TotalTopUpPageViewModel
     {
         this.ActData = void 0;
         this.RewardViewModels = [];
-        this.nQS = [];
-        this.sQS = new Map;
+        this.buM = [];
+        this.DuM = new Map;
         this.$Xg = void 0
     }
     get CurrentScore()
@@ -28,15 +28,15 @@ class TotalTopUpPageViewModel
     }
     get RotationList()
     {
-        return this.nQS
+        return this.buM
     }
     HasRotation(t)
     {
-        return this.sQS.has(t)
+        return this.DuM.has(t)
     }
     GetRotation(t)
     {
-        return this.sQS.get(t)
+        return this.DuM.get(t)
     }
     GetRewardViewModel(e)
     {
@@ -72,19 +72,19 @@ class TotalTopUpPageViewModel
                 o.InitData();
                 this.RewardViewModels.push(o), t++
             }
-            this.aQS(i)
+            this.AuM(i)
         }
     }
-    aQS(t)
+    AuM(t)
     {
-        this.nQS.length = 0;
-        this.sQS.clear();
+        this.buM.length = 0;
+        this.DuM.clear();
         var e = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRotationListByActivityId(t);
         if (TotalTopUpDefine_1.TotalTopUpUtil.Debug("加载轮播配置", ["ActivityId", t], ["HasTotalTopUpConfig", void 0 !== ConfigManager_1.ConfigManager.TotalTopUpConfig], ["RotationListIsUndefined", void 0 === e], ["RotationListLength", e?.length ?? -1]), e && 0 !== e.length)
         {
-            for (const i of e) this.nQS.push(i);
-            this.sQS.set(i.Id, i);
-            this.nQS.sort((t, e) => e.Sort - t.Sort)
+            for (const i of e) this.buM.push(i);
+            this.DuM.set(i.Id, i);
+            this.buM.sort((t, e) => e.Sort - t.Sort)
         }
     }
     Claim(t)
@@ -213,7 +213,7 @@ class TotalTopUpPickRoleViewModel
         this.CurrentSelectItemConfigData = void 0;
         this.FirstCanClaimIndex = -1;
         this.Dqg = void 0;
-        this.adM = !1;
+        this.eAM = !1;
         this.Uqg = (t, e) =>
         {
             ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.RequestClaim(t, e)
@@ -245,11 +245,11 @@ class TotalTopUpPickRoleViewModel
     }
     get IsFromActivity()
     {
-        return this.adM
+        return this.eAM
     }
     LoadFromActivityData(t, e)
     {
-        this.adM = !0;
+        this.eAM = !0;
         this.$Tt = t.RewardDataList[e];
         var i;
         t = t.RewardDataList[e];
@@ -257,7 +257,7 @@ class TotalTopUpPickRoleViewModel
     }
     LoadFromGiftPackageInBag(t)
     {
-        this.adM = !1;
+        this.eAM = !1;
         this.Bqg(t);
         this.Dqg = this.xqg
     }

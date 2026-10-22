@@ -76,8 +76,8 @@ function traceWater(e, r, t, o)
 
 function traceGroundWithGravity(e, r, t; o = DELTA_HEIGHT)
 {
-    var n = e.Entity.GetComponent(196);
-    a = e.Entity.GetComponent(85);
+    var n = e.Entity.GetComponent(197);
+    a = e.Entity.GetComponent(86);
     i = Vector_1.Vector.Create();
     c = i;
     o = (n.GravityUp.Multiply(o, c), r.Subtraction(c, i), getLineTrace(e.Actor, t, 0));

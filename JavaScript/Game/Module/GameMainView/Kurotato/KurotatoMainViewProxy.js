@@ -72,7 +72,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
             t = void 0 !== t && e > MathUtils_1.MathUtils.LongToNumber(t.oTs);
             this.MainPanel.RefreshChestCount(e, t)
         };
-        this.vby = (t, e) =>
+        this.Tky = (t, e) =>
         {
             e = MathUtils_1.MathUtils.LongToNumber(e.oTs);
             t = void 0 !== t && e > MathUtils_1.MathUtils.LongToNumber(t.oTs);
@@ -128,7 +128,7 @@ this.dUp();
 this.JJp();
 this.mRd();
 this.uhv();
-this.Epy()])
+this.aEy()])
     }
     OnBeforeDestroy()
     {
@@ -171,7 +171,7 @@ this.Epy()])
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.Ry0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoBossTrackedMarkerUpdate; this.OnKurotatoBossTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoTreasureBoxTrackedMarkerUpdate; this.OnKurotatoTreasureBoxTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPlayerDie; this.Uav);
         var t = ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate;
-        t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.SpareGold; this.Wdp), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount; this.gcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.UpgradeCount; this.vby), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TotalRoleExp; this.pcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount; this.fcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.RoleLevel; this.Ly0)
+        t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.SpareGold; this.Wdp), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount; this.gcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.UpgradeCount; this.Tky), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TotalRoleExp; this.pcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount; this.fcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.RoleLevel; this.Ly0)
     }
     OnRemoveEventListener()
     {
@@ -234,7 +234,7 @@ this.Epy()])
         this.BossSpawnTipsPanel = t;
         this.PanelResIdMap.set("UiItem_KurotatoEnemy", t)
     }
-    async Epy()
+    async aEy()
     {
         var t = new KurotatoEliteWaveTipsPanel_1.KurotatoEliteWaveTipsPanel;
         await t.CreateByResourceIdAsync("UiItem_KurotatoEnemy1"; this.View.GetContentPanel());

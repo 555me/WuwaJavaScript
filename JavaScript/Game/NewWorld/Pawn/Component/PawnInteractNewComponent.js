@@ -132,7 +132,7 @@ this.Entity.Id]); 688751696 === this.fan?.GetPbDataId() && Log_1.Log.CheckError(
             i = MathUtils_1.MathUtils.CommonTempVector;
             this.Can.ActorLocationProxy.Subtraction(this.H4r.ActorLocationProxy, i), i.Normalize();
             this.H4r.SetInputFacing(i, !0);
-            t.GetComponent(70).SetActive(!1);
+            t.GetComponent(71).SetActive(!1);
             i = MathUtils_1.MathUtils.CommonTempVector;
             this.Can.ActorLocationProxy.Subtraction(this.H4r.ActorLocationProxy, i);
             t = i.HeadingAngle() * MathCommon_1.MathCommon.RadToDeg;
@@ -141,12 +141,12 @@ this.Entity.Id]); 688751696 === this.fan?.GetPbDataId() && Log_1.Log.CheckError(
         };
         this.Fan = () =>
         {
-            if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc)
+            if (this.fie === Protocol_1.Aki.Protocol.kks.sDS)
             {
                 this.Nan = !0;
                 var t;
                 i = this.vzi.IsTurnAround;
-                i ? this.Tan?.HasTag(1325052483) ? this.Wan() : (t = this.Entity.GetComponent(207); this.vzi.IsWaitTurnComplete || this.jan ? t.OnPlayerInteractStart(i, !0; this.Wan) ? this.Oan = TimerSystem_1.TimerSystem.Delay(this.Wan, MAX_WAIT_NPC_TURN_TIME) : this.Wan() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract]立即触发交互", ["EntityId";
+                i ? this.Tan?.HasTag(1325052483) ? this.Wan() : (t = this.Entity.GetComponent(209); this.vzi.IsWaitTurnComplete || this.jan ? t.OnPlayerInteractStart(i, !0; this.Wan) ? this.Oan = TimerSystem_1.TimerSystem.Delay(this.Wan, MAX_WAIT_NPC_TURN_TIME) : this.Wan() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract]立即触发交互", ["EntityId";
 this.Entity.Id]), t.OnPlayerInteractStart(i, !1, void 0); this.Wan())) : this.Wan()
             }
         };
@@ -251,9 +251,9 @@ this.Entity.Id])
     }
     OnStart()
     {
-        this.gan = this.Entity.GetComponent(136);
+        this.gan = this.Entity.GetComponent(137);
         this.fan = this.Entity.GetComponent(0);
-        this.rzr = this.Entity.GetComponent(138);
+        this.rzr = this.Entity.GetComponent(139);
         var t;
         i = this.fan?.GetPbEntityInitData();
         e = (i && GravityUtils_1.GravityUtils.IsEntityGravityLimitGravity(i) && (this.Oc1 = GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(i)); this.Can = this.Entity.GetComponent(1); this.Can.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && (this.Lan = this.Can.Owner); this.Can.CreatureData);
@@ -269,7 +269,7 @@ this.InteractRange]), !1;
         return i && ("Panorama" === (i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent"))?.InteractStyleType?.Type && (t = i.InteractStyleType; s = t.TriggerRange ?? this.vzi.InteractRange; n = t.TriggerRange ?? this.vzi.InteractExitRange), i) && void 0 !== i.NotInterruptPlotModeLevelD && (this.N$p = i.NotInterruptPlotModeLevelD);
         this.vzi.OnInteractActionEnd = this.Zan;
         this.vzi.OnInteractionUpdate = this.xan;
-        this.gan.SetInteractRange(s, n; this.vzi.LocationOffset);
+        this.gan.SetInteractRange(s, n; this.vzi.LocationOffset), 0 < this.vzi.ForbiddenRange && this.gan.SetInteractForbiddenRange(this.vzi.ForbiddenRange, 0; this.vzi.LocationOffset);
         this.vir.FromUeVector(this.Can.ActorForwardProxy);
         this.rhn(e);
         this.Uan();
@@ -333,11 +333,11 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
     }
     Uan()
     {
-        Global_1.Global.BaseCharacter && (this.H4r = Global_1.Global.BaseCharacter.CharacterActorComponent; this.van = this.H4r.Entity.GetComponent(31); this.B6a && (this.Gan = !1; this.Han()); this.Tan = this.van.Entity.GetComponent(225); this.Dan = this.H4r.CreatureData.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
+        Global_1.Global.BaseCharacter && (this.H4r = Global_1.Global.BaseCharacter.CharacterActorComponent; this.van = this.H4r.Entity.GetComponent(31); this.B6a && (this.Gan = !1; this.Han()); this.Tan = this.van.Entity.GetComponent(227); this.Dan = this.H4r.CreatureData.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
     }
     nhn()
     {
-        return this.IsMatchRoleOption() ? this.ahn() ? this.hhn() ? this.lhn() ? (this.shn("[默认前置交互条件]自身被锁定"), !1) : this.IsInPlayerInteractiveRange() ? this.IsMatchRoleGravityDirect() ? this.HasLimitSitTag() ? this.IsOtherPlayerSummoned() ? (this.shn("[默认前置交互条件]其他玩家召唤物"), !1) : !((!this.Can || this.Can.HasMesh()) && (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc || !this.San) && this._hn && (this.shn("[默认前置交互条件]NPC处于被控状态 " + this.ban), 1)) : (this.shn("[默认前置交互条件]含有不允许坐下Tag"), !1) : (this.shn("[默认前置交互条件]重力方向不匹配"), !1) : (this.shn("[默认前置交互条件]不在交互范围中"), !1) : (this.shn("[默认前置交互条件]自身状态异常"), !1) : (this.shn("[默认前置交互条件]角色状态异常"), !1) : (this.shn("[默认前置交互条件]角色类型判断"), !1)
+        return this.IsMatchRoleOption() ? this.ahn() ? this.hhn() ? this.lhn() ? (this.shn("[默认前置交互条件]自身被锁定"), !1) : this.IsInPlayerInteractiveRange() ? this.IsInScreenDetectRange() ? this.gan?.IsInInteractForbiddenRange ? (this.shn("[默认前置交互条件]在禁止触发范围内"), !1) : this.IsMatchRoleGravityDirect() ? this.HasLimitSitTag() ? this.IsOtherPlayerSummoned() ? (this.shn("[默认前置交互条件]其他玩家召唤物"), !1) : !((!this.Can || this.Can.HasMesh()) && (this.fie === Protocol_1.Aki.Protocol.kks.sDS || !this.San) && this._hn && (this.shn("[默认前置交互条件]NPC处于被控状态 " + this.ban), 1)) : (this.shn("[默认前置交互条件]含有不允许坐下Tag"), !1) : (this.shn("[默认前置交互条件]重力方向不匹配"), !1) : (this.shn("[默认前置交互条件]不在屏幕检测限制范围中"), !1) : (this.shn("[默认前置交互条件]不在交互范围中"), !1) : (this.shn("[默认前置交互条件]自身状态异常"), !1) : (this.shn("[默认前置交互条件]角色状态异常"), !1) : (this.shn("[默认前置交互条件]角色类型判断"), !1)
     }
     ahn()
     {
@@ -345,28 +345,28 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
     }
     hhn()
     {
-        var t = this.Entity.GetComponent(150);
+        var t = this.Entity.GetComponent(151);
         if (t?.Valid) return t.IsInteractState;
         if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Animal || this.fie === Protocol_1.Aki.Protocol.kks.Proto_Monster)
         {
-            t = this.Entity.GetComponent(225);
+            t = this.Entity.GetComponent(227);
             if (t?.Valid && t.HasTag(1008164187)) return !1
         }
-        else if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc)
+        else if (this.fie === Protocol_1.Aki.Protocol.kks.sDS)
         {
-            t = this.Entity.GetComponent(207)?.GetCurrentState();
+            t = this.Entity.GetComponent(209)?.GetCurrentState();
             if (0 === t || 9 === t) return !1
         }
         else if (this.fie === Protocol_1.Aki.Protocol.kks.HI_)
         {
-            t = this.Entity.GetComponent(225);
+            t = this.Entity.GetComponent(227);
             if (t?.Valid && t.HasTag(786205849)) return !1
         }
         return !0
     }
     lhn()
     {
-        var t = this.Entity.GetComponent(147);
+        var t = this.Entity.GetComponent(148);
         return !!t?.Valid && t.IsLocked
     }
     chn()
@@ -405,7 +405,7 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
         var e;
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[执行交互]调用执行交互", ["EntityId";
 this.Entity.Id]), ModelManager_1.ModelManager.InteractionModel ? this.Ean ? ControllerHolder_1.ControllerHolder.PlotController.IsEnableInteract() ? ModelManager_1.ModelManager.InteractionModel.IsHideInteractHint ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[执行交互]全局隐藏交互开启", ["EntityId";
-this.Entity.Id]), !1) : !(!this.Can || (ModelManager_1.ModelManager.InteractionModel?.CanAutoPickUp(this.Entity) || (e = this.H4r?.Entity.GetComponent(70)) && e.InterruptAutoMoving("交互打断"), TsInteractionUtils_1.TsInteractionUtils.CheckOptionLockType(t; this.vzi; this.Tan)) || TsInteractionUtils_1.TsInteractionUtils.CheckTeleportInterceptByOption(t; this.vzi) || (this.dhn(t, i), 0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[执行交互]剧情状态不允许交互", ["EntityId";
+this.Entity.Id]), !1) : !(!this.Can || (ModelManager_1.ModelManager.InteractionModel?.CanAutoPickUp(this.Entity) || (e = this.H4r?.Entity.GetComponent(71)) && e.InterruptAutoMoving("交互打断"), TsInteractionUtils_1.TsInteractionUtils.CheckOptionLockType(t; this.vzi; this.Tan)) || TsInteractionUtils_1.TsInteractionUtils.CheckTeleportInterceptByOption(t; this.vzi) || (this.dhn(t, i), 0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[执行交互]剧情状态不允许交互", ["EntityId";
 this.Entity.Id]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[执行交互]当前不可交互", ["EntityId";
 this.Entity.Id]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[执行交互]InteractionModel不存在", ["EntityId";
 this.Entity.Id]), !1)
@@ -434,7 +434,7 @@ this.Entity.Id]);
     }
     b6a()
     {
-        this.B6a && (this.B6a.Entity && (this.B6a.Entity.GetComponent(70)?.SetActive(!0); this.B6a.ForceExitStateStop = !1; this.B6a.CanMoveFromInput = !0); this.B6a = void 0)
+        this.B6a && (this.B6a.Entity && (this.B6a.Entity.GetComponent(71)?.SetActive(!0); this.B6a.ForceExitStateStop = !1; this.B6a.CanMoveFromInput = !0); this.B6a = void 0)
     }
     dhn(t = -1, i)
     {
@@ -461,9 +461,9 @@ this.Entity.Id]); this.ban = !0; this.frC(t)))
     {
         var i;
         e = this.vzi.IsWaitMontageFinish;
-        s = this.Entity.GetComponent(207);
+        s = this.Entity.GetComponent(209);
         return "InterruptAtLoopEnd" === e && this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract] 等待播完当前Loop片段后执行交互行为", ["EntityId";
-this.Entity.Id]); i = this.Entity.GetComponent(49)?.MainAnimInstance; this.crC = i?.GetCurrentActiveMontage(), !(s.StopPerformMontage(2,
+this.Entity.Id]); i = this.Entity.GetComponent(50)?.MainAnimInstance; this.crC = i?.GetCurrentActiveMontage(), !(s.StopPerformMontage(2,
         {
             Method: 4
         }, void 0, void 0) < 0 || (this._rC = !0; this.urC = t, 0))) : !("InterruptAtEnd" !== e || !this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 43, "[ExecuteInteract] 等待播完当前End片段后执行交互行为", ["EntityId";
@@ -482,14 +482,14 @@ this.Entity.Id]), s.StopPerformMontage(2,
     }
     grC(t)
     {
-        var i = this.Entity.GetComponent(49)?.MainAnimInstance;
+        var i = this.Entity.GetComponent(50)?.MainAnimInstance;
         e = i?.GetCurrentActiveMontage();
         return (i?.Montage_GetCurrentSection(e))?.op_Equality(t) ?? !1
     }
     CrC()
     {
         var t, i;
-        this._rC && (this.ban ? (i = this.Entity.GetComponent(49)?.MainAnimInstance) ? (t = this.crC ?? i.GetCurrentActiveMontage()) && i.Montage_IsPlaying(t) ? i.Montage_GetCurrentSection(t).op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (i = this.urC; this.drC(); this.frC(i)) : (t = this.urC; this.drC(); this.frC(t)) : (i = this.urC; this.drC(); this.frC(i)) : this.drC())
+        this._rC && (this.ban ? (i = this.Entity.GetComponent(50)?.MainAnimInstance) ? (t = this.crC ?? i.GetCurrentActiveMontage()) && i.Montage_IsPlaying(t) ? i.Montage_GetCurrentSection(t).op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (i = this.urC; this.drC(); this.frC(i)) : (t = this.urC; this.drC(); this.frC(t)) : (i = this.urC; this.drC(); this.frC(i)) : this.drC())
     }
     frC(t = -1)
     {
@@ -503,19 +503,19 @@ this.Entity.Id]);
         i.SetInterctCreatureDataId(e);
         ModelManager_1.ModelManager.ShopModel.InteractTarget = this.Entity.Id;
         const s = this.H4r.Entity;
-        e = s.GetComponent(225);
+        e = s.GetComponent(227);
         if (this.vzi.IsPlayerTurnAround && e?.HasTag(-1898186757))
         {
             this.H4r.ClearInput();
             i.IsInteractionTurning = !0, InputDistributeController_1.InputDistributeController.RefreshInputTag();
             this.Gan = !0;
             const s = this.H4r.Entity;
-            e = s.GetComponent(195);
+            e = s.GetComponent(196);
             i = (e && (e.MontageManager.StopMontage(
             {
                 Method: 0,
                 BlendOutTime: 0
-            }), e.MainAnimInstance.Montage_Stop(0), e.ConsumeRootMotion()), EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 1); this.b6a(); s.GetComponent(50));
+            }), e.MainAnimInstance.Montage_Stop(0), e.ConsumeRootMotion()), EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 1); this.b6a(); s.GetComponent(51));
             i && ((this.B6a = i).ForceExitStateStop = !0; i.CanMoveFromInput = !1);
             this.H4r.SetActorVelocity(Vector_1.Vector.ZeroVectorProxy), TimerSystem_1.TimerSystem.Delay(this.kan, MAX_WAIT_PLAYER_STAND_TIME)
         }
@@ -523,7 +523,7 @@ this.Entity.Id]);
         this.Fan();
         this.Han();
         this.CanRestartAi = !1;
-        this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc && this.Chn(t);
+        this.fie === Protocol_1.Aki.Protocol.kks.sDS && this.Chn(t);
         e = this.Yan(t);
         return this.XUa(), e
     }
@@ -613,8 +613,8 @@ this.Entity.Id]), TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptio
     }
     ehn()
     {
-        this.CanInteraction && (this.fie !== Protocol_1.Aki.Protocol.kks.Proto_Npc || !this.GetInteractController()?.IsTurnRecoveryImmediately && this.yan || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "交互结束立即转回", ["EntityId";
-this.Entity.Id]); this.Entity.GetComponent(207)?.OnPlayerInteractEnd()); ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id) && (ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0)
+        this.CanInteraction && (this.fie !== Protocol_1.Aki.Protocol.kks.sDS || !this.GetInteractController()?.IsTurnRecoveryImmediately && this.yan || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "交互结束立即转回", ["EntityId";
+this.Entity.Id]); this.Entity.GetComponent(209)?.OnPlayerInteractEnd()); ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id) && (ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0)
     }
     fhn()
     {
@@ -683,8 +683,8 @@ this.InteractRange]); this.fhn());
                 this.Ean && (this.ohn = !0)
             }
             else this.ohn = !0;
-            this.yan && (this.yan = !1; this.wan("离开交互范围"); this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc) && this.CanInteraction && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "退出交互范围转身", ["EntityId";
-this.Entity.Id]); this.Entity.GetComponent(207)?.OnPlayerInteractEnd());
+            this.yan && (this.yan = !1; this.wan("离开交互范围"); this.fie === Protocol_1.Aki.Protocol.kks.sDS) && this.CanInteraction && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "退出交互范围转身", ["EntityId";
+this.Entity.Id]); this.Entity.GetComponent(209)?.OnPlayerInteractEnd());
             this.Zan();
             this.Pan && !this.H3f() && (this.Pan = !1)
         }
@@ -720,6 +720,10 @@ this.Entity.Id]); this.Entity.GetComponent(207)?.OnPlayerInteractEnd());
     IsInPlayerInteractiveRange()
     {
         return this.vzi.IsInPlayerInteractiveRange()
+    }
+    IsInScreenDetectRange()
+    {
+        return this.vzi.IsInScreenDetectRange()
     }
     IsMatchRoleGravityDirect()
     {
@@ -826,6 +830,6 @@ this.Entity.Id]))
         this.vzi?.InitInteractPerceptionWithOffset(this.N3f)
     }
 };
-PawnInteractNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(217)], PawnInteractNewComponent);
+PawnInteractNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], PawnInteractNewComponent);
 exports.PawnInteractNewComponent = PawnInteractNewComponent;
 //# sourceMappingURL=PawnInteractNewComponent.js.map

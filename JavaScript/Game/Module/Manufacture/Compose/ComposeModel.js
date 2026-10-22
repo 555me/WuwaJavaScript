@@ -169,7 +169,7 @@ class ComposeModel extends ModelBase_1.ModelBase
         }
         for (const s of t) 1 === ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(s.s5n).FormulaType && o.has(s.s5n) && ((e = o.get(s.s5n)).ConfigId = s.s5n; e.ComposeCount = s.m9n ?? 0; e.IsNew = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, s.s5n); e.LastRoleId = s.cPs ?? 0; e.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(s.CPs) * TimeUtil_1.TimeUtil.Millisecond; e.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(s.gPs) * TimeUtil_1.TimeUtil.Millisecond; e.MadeCountInLimitTime = s.lGs; e.TotalMakeCountInLimitTime = s.dPs; e.IsUnlock = 1)
     }
-    zXS(t, e)
+    MdM(t, e)
     {
         t.ExchangeParamId = e;
         var i;
@@ -278,7 +278,7 @@ class ComposeModel extends ModelBase_1.ModelBase
                 ExchangeTypeId: 0,
                 ExchangeTypeDesc: ""
             };
-            this.zXS(i, o.ExchangeParam);
+            this.MdM(i, o.ExchangeParam);
             this.Tjl.push(i), e.set(o.ItemId, i)
         }
     }

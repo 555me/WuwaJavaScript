@@ -261,8 +261,8 @@ this.nQd()]);
         var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e);
         if (e?.Entity)
         {
-            let t = e.Entity.GetComponent(192)?.GetBuffByHandle(i);
-            return t || (e = e.Entity.GetComponent(210); t = e?.GetFormationBuffComp()?.GetBuffByHandle(i)), t
+            let t = e.Entity.GetComponent(193)?.GetBuffByHandle(i);
+            return t || (e = e.Entity.GetComponent(212); t = e?.GetFormationBuffComp()?.GetBuffByHandle(i)), t
         }
     }
     cQ0(t, e)

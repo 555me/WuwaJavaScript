@@ -43,7 +43,7 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.LevelSequencePlayer = void 0;
         this.OnItemClickDelegate = void 0;
         this.LinkButton = void 0;
-        this.rAy = void 0;
+        this.wqy = void 0;
         this.zMv = void 0;
         this.O7v = void 0;
         this.F7v = void 0;
@@ -205,11 +205,11 @@ this.IFc]]
         this.HideAllItemsExceptInputtingItem();
         this.LevelSequencePlayer.PlaySequencePurely("Send_Text_1");
         this.O7v = new CustomPromise_1.CustomPromise;
-        this.rAy = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.wqy = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.O7v.SetResult(!0);
             this.O7v = void 0;
-            this.rAy = void 0
+            this.wqy = void 0
         }, t), await this.O7v.Promise
     }
     async PlayVoicePlayingAnimationAsync()
@@ -244,7 +244,7 @@ this.IFc]]
     {
         this.O7v && (this.O7v.SetResult(!1); this.O7v = void 0);
         this.StopInputtingAnimation();
-        this.rAy && (TimerSystem_1.GameplayTimerSystem.Remove(this.rAy); this.rAy = void 0)
+        this.wqy && (TimerSystem_1.GameplayTimerSystem.Remove(this.wqy); this.wqy = void 0)
     }
     SkipVoicePlayingAnimation()
     {

@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, i, s, e)
+var __decorate = this && this.__decorate || function (t, i, e, s)
 {
     var o;
     h = arguments.length;
-    r = h < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, e);
+    r = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (r = (h < 3 ? o(r) : 3 < h ? o(i, s, r) : o(i, s)) || r);
-    return 3 < h && r && Object.defineProperty(i, s, r), r
+        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (r = (h < 3 ? o(r) : 3 < h ? o(i, e, r) : o(i, e)) || r);
+    return 3 < h && r && Object.defineProperty(i, e, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -26,25 +26,21 @@ TickProcessSystem_1 = require("../../../../Core/Tick/TickProcessSystem");
 TickSystem_1 = require("../../../../Core/Tick/TickSystem");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 Global_1 = require("../../../Global");
+UeTickManageDefine_1 = require("./UeTickManageDefine");
 MAX_TIME_DELAY_ANIM = 2;
 MAX_COLLECT_PERIOD_DELAY_ANIM = .125;
 class UeSkeletalTickController
 {
-    static NotifyMovementPredictModeChanged(t)
-    {
-        this.MovementPredictModeInternal = t;
-        this.RefreshSkeletalMeshConfig()
-    }
-    static iM1(t, i, s, e)
+    static iM1(t, i, e, s)
     {
         for (const o of t.SkeletalComps) o.SetUseProxyDataBuffer(i);
         o.bUseDelayComplete = i;
-        o.bUseKuroParallel = s;
-        o.bUseParallelSkelCtrlNodeEval = e
+        o.bUseKuroParallel = e;
+        o.bUseParallelSkelCtrlNodeEval = s
     }
     static AddManager(t)
     {
-        1 === t.TickMode ? (this.Managers.add(t); this.iM1(t; this.EnabledNewSkelTickTiming; this.EnabledKuroParallel; this.EnabledKawaiiParallel)) : this.NotParallelManagers.add(t)
+        1 === t.TickMode ? (this.Managers.add(t); this.iM1(t, UeTickManageDefine_1.UeTickManageDefine.EnabledNewSkelTickTiming, UeTickManageDefine_1.UeTickManageDefine.EnabledKuroParallel, UeTickManageDefine_1.UeTickManageDefine.EnabledKawaiiParallel)) : this.NotParallelManagers.add(t)
     }
     static DeleteManager(t)
     {
@@ -55,23 +51,23 @@ class UeSkeletalTickController
         i.bUseKuroParallel = !1;
         i.bUseParallelSkelCtrlNodeEval = !1
     }
-    static TickManagers(t)
+    static TickManagersStep1(t)
     {
-        if (this.EnabledNewSkelTickTiming)
+        if (UeTickManageDefine_1.UeTickManageDefine.EnabledNewSkelTickTiming)
         {
             this.TickedManagers.length = 0;
-            for (const i of this.Managers) i.Active && (this.TickedManagers.push(i), i.ProxyTick(t, !0));
-            for (const s of this.NotParallelManagers) s.Active && (this.TickedManagers.push(s), s.ProxyTick(t, !0))
+            for (const i of this.Managers) i.Active && (this.TickedManagers.push(i), i.TickStep1(t, !0));
+            for (const e of this.NotParallelManagers) e.Active && (this.TickedManagers.push(e), e.TickStep1(t, !0))
         }
         else
         {
-            for (const e of this.Managers) e.Active && e.ProxyTick(t);
-            for (const o of this.NotParallelManagers) o.Active && o.ProxyTick(t)
+            for (const s of this.Managers) s.Active && s.TickStep1(t);
+            for (const o of this.NotParallelManagers) o.Active && o.TickStep1(t)
         }
     }
     static TickManagersStep2()
     {
-        for (const t of this.TickedManagers) t.UnlockEvaluation()
+        for (const t of this.TickedManagers) 1 !== t.TickMode && 2 !== t.TickMode || t.UnlockEvaluation()
     }
     static DealCompleteSkeletalComp()
     {
@@ -81,55 +77,18 @@ class UeSkeletalTickController
     static AfterTickManagers(t)
     {
         for (const i of this.Managers) i.Active && i.AfterProxyTick(t);
-        for (const s of this.NotParallelManagers) s.Active && s.AfterProxyTick(t)
+        for (const e of this.NotParallelManagers) e.Active && e.AfterProxyTick(t)
     }
     static RefreshSkeletalMeshConfig()
     {
-        for (const t of this.Managers) this.iM1(t; this.EnabledNewSkelTickTiming; this.EnabledKuroParallel; this.EnabledKawaiiParallel)
+        for (const t of this.Managers) this.iM1(t, UeTickManageDefine_1.UeTickManageDefine.EnabledNewSkelTickTiming, UeTickManageDefine_1.UeTickManageDefine.EnabledKuroParallel, UeTickManageDefine_1.UeTickManageDefine.EnabledKawaiiParallel)
     }
-    static get EnabledNewSkelTickTiming()
-    {
-        return this.ftc
-    }
-    static set EnabledNewSkelTickTiming(t)
-    {
-        this.ftc !== t && (this.ftc = t; this.RefreshSkeletalMeshConfig())
-    }
-    static get EnabledKuroParallel()
-    {
-        return this.rM1 && !this.MovementPredictModeInternal
-    }
-    static set EnabledKuroParallel(t)
-    {
-        this.rM1 !== t && (this.rM1 = t; this.RefreshSkeletalMeshConfig())
-    }
-    static get EnabledKawaiiParallel()
-    {
-        return this.yU1
-    }
-    static set EnabledKawaiiParallel(t)
-    {
-        this.yU1 !== t && (this.yU1 = t; this.RefreshSkeletalMeshConfig())
-    }
-    static get MainRoleParallel()
-    {
-        return this.gU || (this.MainRoleParallel = !0);
-        this.dGl
-    }
-    static set MainRoleParallel(t)
-    {
-        this.dGl = t;
-        this.gU = !0
-    }
-}(exports.UeSkeletalTickController = UeSkeletalTickController).MovementPredictModeInternal = !1;
-UeSkeletalTickController.Managers = new Set;
+}(exports.UeSkeletalTickController = UeSkeletalTickController).Managers = new Set;
 UeSkeletalTickController.NotParallelManagers = new Set;
-UeSkeletalTickController.TickedManagers = new Array;
-UeSkeletalTickController.ftc = !0;
-UeSkeletalTickController.rM1 = !0;
-UeSkeletalTickController.yU1 = !1;
-UeSkeletalTickController.gU = !1;
-UeSkeletalTickController.dGl = !1;
+UeSkeletalTickController.TickedManagers = new Array, UeTickManageDefine_1.UeTickManageDefine.RegisterConfigChanged(() =>
+{
+    UeSkeletalTickController.RefreshSkeletalMeshConfig()
+});
 let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
@@ -160,15 +119,15 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         if (this.Dsn !== t)
         {
             var i = this.Dsn;
-            if (1 === (this.Dsn = t))
+            if (1 === (this.Dsn = t) || 5 === t)
                 if (2 === i) 0 < this.SkeletalComps.length && TickSystem_1.TickSystem.SetSkeletalMeshProxyTickFunction(0; this.SkeletalComps[0], 0);
                 else
                 {
-                    for (const s of this.SkeletalComps) TickSystem_1.TickSystem.SetSkeletalMeshProxyTickFunction(0, s, 0);
-                    for (const e of this.Asn) TickSystem_1.TickSystem.SetSkeletalMeshProxyTickFunction(4, e, 0)
+                    for (const e of this.SkeletalComps) TickSystem_1.TickSystem.SetSkeletalMeshProxyTickFunction(0, e, 0);
+                    for (const s of this.Asn) TickSystem_1.TickSystem.SetSkeletalMeshProxyTickFunction(4, s, 0)
                 }
             else if (2 === t)
-                if (1 === i) 0 < this.SkeletalComps.length && TickSystem_1.TickSystem.CleanSkeletalMeshProxyTickFunction(this.SkeletalComps[0]);
+                if (1 === i || 5 === i) 0 < this.SkeletalComps.length && TickSystem_1.TickSystem.CleanSkeletalMeshProxyTickFunction(this.SkeletalComps[0]);
                 else
                 {
                     let t = 0;
@@ -180,27 +139,27 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
                 for (const r of this.SkeletalComps) r || Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "NoSkeletalMesh", ["EntityId";
 this.Entity.Id], ["Actor";
 this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTickFunction(r);
-                for (const a of this.Asn) a || Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "NoSkeletalMesh", ["EntityId";
+                for (const n of this.Asn) n || Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "NoSkeletalMesh", ["EntityId";
 this.Entity.Id], ["Actor";
-this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTickFunction(a)
+this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTickFunction(n)
             }
-            if (UeSkeletalTickController.DeleteManager(this), 1 !== t && 2 !== t || UeSkeletalTickController.AddManager(this); 4 === t)
+            if (UeSkeletalTickController.DeleteManager(this), 1 !== t && 2 !== t && 5 !== t || UeSkeletalTickController.AddManager(this); 4 === t)
             {
-                for (const n of this.SkeletalComps) n.SetTickGroup(1);
-                n.SetComponentTickEnabled(this.Active && !this.yIC.has(n));
-                n.SetKuroOnlyTickOutside(!1);
-                for (const l of this.Asn) l.SetTickGroup(1);
-                l.SetComponentTickEnabled(this.Active && !this.yIC.has(l));
-                l.SetKuroOnlyTickOutside(!1)
+                for (const a of this.SkeletalComps) a.SetTickGroup(1);
+                a.SetComponentTickEnabled(this.Active && !this.yIC.has(a));
+                a.SetKuroOnlyTickOutside(!1);
+                for (const c of this.Asn) c.SetTickGroup(1);
+                c.SetComponentTickEnabled(this.Active && !this.yIC.has(c));
+                c.SetKuroOnlyTickOutside(!1)
             }
             else
             {
-                for (const c of this.SkeletalComps) c.SetTickGroup(0);
-                c.SetComponentTickEnabled(!1);
-                c.SetKuroOnlyTickOutside(!0);
-                for (const f of this.Asn) f.SetTickGroup(4);
+                for (const f of this.SkeletalComps) f.SetTickGroup(0);
                 f.SetComponentTickEnabled(!1);
-                f.SetKuroOnlyTickOutside(!0)
+                f.SetKuroOnlyTickOutside(!0);
+                for (const l of this.Asn) l.SetTickGroup(4);
+                l.SetComponentTickEnabled(!1);
+                l.SetKuroOnlyTickOutside(!0)
             }
         }
     }
@@ -215,17 +174,17 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
     OnActivate()
     {
         this.Hte = this.Entity.GetComponent(1);
-        this.I5r = this.Entity.GetComponent(117);
+        this.I5r = this.Entity.GetComponent(118);
         var i = this.Hte.Owner.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-        s = i.Num();
-        for (let t = 0; t < s;
+        e = i.Num();
+        for (let t = 0; t < e;
             ++t)
         {
-            var e = i.Get(t);
-            e instanceof UE.SkeletalMeshComponent && (e.bConsumeAllRootMotion = !0, e.MasterPoseComponent ? this.Asn.push(e) : (this.SkeletalComps.push(e); this.MainSkelComp ? e.PrerequisiteComp = this.MainSkelComp : this.MainSkelComp = e); this.mYs || (this.mYs = e.GetAnimInstance()))
+            var s = i.Get(t);
+            s instanceof UE.SkeletalMeshComponent && (s.bConsumeAllRootMotion = !0, s.MasterPoseComponent ? this.Asn.push(s) : (this.SkeletalComps.push(s); this.MainSkelComp ? s.PrerequisiteComp = this.MainSkelComp : this.MainSkelComp = s); this.mYs || (this.mYs = s.GetAnimInstance()))
         }
         this.mYs && this.mYs.SetDelayAnimTime(0, 0), PerformanceController_1.PerformanceController.IsEntityTickPerformanceTest ? this.TickMode = 1 : this.Psn();
-        var t = this.Entity.GetComponent(195);
+        var t = this.Entity.GetComponent(196);
         !this.Active && t && TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, t.EndAnimNotifyStates);
         this.TickType = 1;
         this.Rsn = Stats_1.Stat.CreateNoFlameGraph("ProxyTick " + this.Hte?.Owner?.GetName())
@@ -239,8 +198,9 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
     }
     OnTick(t)
     {
-        t = t * MathUtils_1.MathUtils.MillisecondToSecond * (this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1);
+        t = t * MathUtils_1.MathUtils.MillisecondToSecond * (this.Entity.GetComponent(140)?.CurrentTimeScale ?? 1);
         1 < this.Entity.GetTickInterval() && 0 === this.ForceDisableAnimDelaySet.size ? this.mYs?.SetDelayAnimTime(Math.min(MAX_TIME_DELAY_ANIM, t), Math.min(MAX_COLLECT_PERIOD_DELAY_ANIM, t / 2)) : this.I5r?.IsInFighting ? this.mYs?.SetDelayAnimTime(0, MAX_TIME_DELAY_ANIM) : this.mYs?.SetDelayAnimTime(0, Math.min(MAX_COLLECT_PERIOD_DELAY_ANIM, t));
+        5 === this.TickMode && this.UnlockEvaluation();
         3 === this.TickMode && this.TakeOverModeTick(t);
         this.Psn()
     }
@@ -250,27 +210,27 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
         {
             this.d3r = Time_1.Time.Frame;
             this.mYs?.AddDeltaForDelayAnim(t);
-            this.v8y();
+            this.wYy();
             for (const i of this.SkeletalComps) this.yIC.has(i) || 2 === this.TickType && !this.CheckMainMesh(i) || i.KuroTickComponentOutside(t);
             if (2 !== this.TickType)
-                for (const s of this.Asn) this.yIC.has(s) || s.KuroTickComponentOutside(t)
+                for (const e of this.Asn) this.yIC.has(e) || e.KuroTickComponentOutside(t)
         }
     }
-    ProxyTick(t; i = !1)
+    TickStep1(t; i = !1)
     {
         if (1 === this.TickType || 2 === this.TickType)
         {
             this.Rsn?.Start();
             this.d3r = Time_1.Time.Frame;
-            var s = this.Entity.GetComponent(139)?.CurrentTimeScale;
-            e = t * this.TimeDilation * (void 0 === s || this.Tsn && 0 === s ? 1 : s);
-            this.mYs?.AddDeltaForDelayAnim(e);
-            this.v8y();
+            var e = this.Entity.GetComponent(140)?.CurrentTimeScale;
+            s = t * this.TimeDilation * (void 0 === e || this.Tsn && 0 === e ? 1 : e);
+            this.mYs?.AddDeltaForDelayAnim(s);
+            this.wYy();
             this.gtc.length = 0;
             for (const h of this.SkeletalComps)
             {
                 var o = this.CheckMainMesh(h);
-                2 === this.TickType && !o || this.yIC.has(h) || (!i || o && 2 === this.TickMode || this.gtc.push(h), h.KuroTickComponentOutside(e))
+                2 === this.TickType && !o || this.yIC.has(h) || (!i || o && 2 === this.TickMode || this.gtc.push(h), h.KuroTickComponentOutside(s))
             }
             this.Rsn?.Stop()
         }
@@ -288,13 +248,13 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
         if (1 === this.TickType)
         {
             this.Rsn?.Start();
-            this.v8y();
-            var i = this.Entity.GetComponent(139)?.CurrentTimeScale;
-            s = t * this.TimeDilation * (void 0 === i || this.Tsn && 0 === i ? 1 : i);
+            this.wYy();
+            var i = this.Entity.GetComponent(140)?.CurrentTimeScale;
+            e = t * this.TimeDilation * (void 0 === i || this.Tsn && 0 === i ? 1 : i);
             if (this.Tsn && (this.Tsn = !1; this.d3r !== Time_1.Time.Frame))
-                for (const e of this.SkeletalComps) e.KuroTickComponentOutside(t);
+                for (const s of this.SkeletalComps) s.KuroTickComponentOutside(t);
             if (this.MainSkelComp?.RenderedAndNotSkipUpdate())
-                for (const o of this.Asn) this.yIC.has(o) || o.KuroTickComponentOutside(s);
+                for (const o of this.Asn) this.yIC.has(o) || o.KuroTickComponentOutside(e);
             this.Rsn?.Stop()
         }
     }
@@ -329,7 +289,7 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
     }
     Psn()
     {
-        this.Lsn ? this.TickMode = 3 : !UeSkeletalTickController.MainRoleParallel && this.IsMainRole() ? this.TickMode = 2 : this.TickMode = 1
+        this.Lsn ? this.TickMode = 3 : !UeTickManageDefine_1.UeTickManageDefine.MainRoleParallel && this.IsMainRole() ? this.TickMode = 2 : this.TickMode = 1
     }
     IsMainRole()
     {
@@ -358,7 +318,7 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
         i ? this.yIC.delete(t) : this.yIC.add(t);
         4 === this.TickMode && t.SetComponentTickEnabled(this.Active && !this.yIC.has(t))
     }
-    v8y()
+    wYy()
     {
         for (let t = this.SkeletalComps.length - 1; 0 <= t;
             --t)
@@ -369,11 +329,11 @@ this.Hte?.Owner?.GetName()]), TickSystem_1.TickSystem.CleanSkeletalMeshProxyTick
         for (let t = this.Asn.length - 1; 0 <= t;
             --t)
         {
-            var s = this.Asn[t];
-            s && s.IsValid() || (this.Asn[t] = this.Asn[this.Asn.length - 1], --this.Asn.length; this.yIC.delete(s))
+            var e = this.Asn[t];
+            e && e.IsValid() || (this.Asn[t] = this.Asn[this.Asn.length - 1], --this.Asn.length; this.yIC.delete(e))
         }
     }
 };
-UeSkeletalTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], UeSkeletalTickManageComponent);
+UeSkeletalTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(132)], UeSkeletalTickManageComponent);
 exports.UeSkeletalTickManageComponent = UeSkeletalTickManageComponent;
 //# sourceMappingURL=UeSkeletalTickManageComponent.js.map

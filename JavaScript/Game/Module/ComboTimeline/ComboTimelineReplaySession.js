@@ -18,62 +18,62 @@ class ComboTimelineReplaySession
 {
     constructor(i, e)
     {
-        this.EAy = i;
-        this.wAy = e;
-        this.LAy = 0;
-        this.bAy = 0;
-        this.PAy = 0;
-        this.AAy = -1;
-        this.DAy = [];
-        this.UAy = !1;
-        this.xAy = 0
+        this.Xqy = i;
+        this.Zqy = e;
+        this.eOy = 0;
+        this.tOy = 0;
+        this.iOy = 0;
+        this.rOy = -1;
+        this.oOy = [];
+        this.nOy = !1;
+        this.sOy = 0
     }
     get Phase()
     {
-        return this.LAy
+        return this.eOy
     }
     get IsFinished()
     {
-        return 2 === this.LAy
+        return 2 === this.eOy
     }
     TickCountdown(i)
     {
         var e = ComboTimelineDefine_1.REPLAY_COUNTDOWN_SECONDS * ComboTimelineDefine_1.MILLISECONDS_PER_SECOND;
-        i = i - this.wAy;
-        if (!(e <= i)) return (i = Math.ceil((e - i) / ComboTimelineDefine_1.MILLISECONDS_PER_SECOND)) !== this.bAy ? this.bAy = i : void 0;
-        this.LAy = 1;
-        this.PAy = this.wAy + e;
-        this.AAy = -1
+        i = i - this.Zqy;
+        if (!(e <= i)) return (i = Math.ceil((e - i) / ComboTimelineDefine_1.MILLISECONDS_PER_SECOND)) !== this.tOy ? this.tOy = i : void 0;
+        this.eOy = 1;
+        this.iOy = this.Zqy + e;
+        this.rOy = -1
     }
     get PendingCount()
     {
-        return this.DAy.length
+        return this.oOy.length
     }
     CurrentFrame(i)
     {
-        return Math.round((i - this.PAy) / ComboTimelineDefine_1.MS_PER_FRAME)
+        return Math.round((i - this.iOy) / ComboTimelineDefine_1.MS_PER_FRAME)
     }
     AddPending(i)
     {
-        this.DAy.push(i)
+        this.oOy.push(i)
     }
     DrainPending()
     {
-        var i = this.DAy.slice();
-        return this.DAy.length = 0, i
+        var i = this.oOy.slice();
+        return this.oOy.length = 0, i
     }
     CollectDueEntries(i)
     {
         var e = this.CurrentFrame(i);
         t = [];
-        for (let i = this.AAy + 1; i <= e; i++)
-            for (const s of this.EAy.GetEntriesAt(i)) t.push(new ComboTimelineReplayEntry(s, i));
-        return (this.AAy = e) >= this.EAy.MaxFrame && !this.UAy && (this.UAy = !0; this.xAy = i), t
+        for (let i = this.rOy + 1; i <= e; i++)
+            for (const s of this.Xqy.GetEntriesAt(i)) t.push(new ComboTimelineReplayEntry(s, i));
+        return (this.rOy = e) >= this.Xqy.MaxFrame && !this.nOy && (this.nOy = !0; this.sOy = i), t
     }
     CheckFinished(i)
     {
         var e;
-        return !!this.UAy && (e = 0 === this.DAy.length; i = i - this.xAy >= ComboTimelineDefine_1.REPLAY_DRAIN_TIMEOUT_MS, e || i) && (this.LAy = 2, !0)
+        return !!this.nOy && (e = 0 === this.oOy.length; i = i - this.sOy >= ComboTimelineDefine_1.REPLAY_DRAIN_TIMEOUT_MS, e || i) && (this.eOy = 2, !0)
     }
 }
 exports.ComboTimelineReplaySession = ComboTimelineReplaySession;

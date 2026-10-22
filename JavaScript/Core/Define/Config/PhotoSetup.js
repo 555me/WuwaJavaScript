@@ -89,10 +89,6 @@ class PhotoSetup
     {
         return this.isshowinps5()
     }
-    get IsShowInXbox()
-    {
-        return this.isshowinxbox()
-    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -220,11 +216,6 @@ class PhotoSetup
     isshowinps5()
     {
         var t = this.J7.__offset(this.z7, 36);
-        return !t || !!this.J7.readInt8(this.z7 + t)
-    }
-    isshowinxbox()
-    {
-        var t = this.J7.__offset(this.z7, 38);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
 }

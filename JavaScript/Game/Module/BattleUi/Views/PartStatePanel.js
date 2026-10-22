@@ -24,7 +24,7 @@ class PartStatePanel
             else if (i)
             {
                 var r;
-                s = i.GetComponent(77).Parts;
+                s = i.GetComponent(78).Parts;
                 if (!(s.length <= 0))
                     for (const o of s) o.BoneName.op_Equality(e) && (a ? this.ActivatePartState(i, o) : (r = o.Index; this.DestroyPartState(t, r)))
             }
@@ -58,7 +58,7 @@ class PartStatePanel
     {
         if (t)
         {
-            var e = t.GetComponent(77);
+            var e = t.GetComponent(78);
             if (e)
             {
                 e = e.Parts;
@@ -75,7 +75,7 @@ class PartStatePanel
     {
         if (t)
         {
-            var e = t.GetComponent(77).Parts;
+            var e = t.GetComponent(78).Parts;
             if (0 !== e.length)
                 for (const a of e) this.ActivatePartState(t, a)
         }

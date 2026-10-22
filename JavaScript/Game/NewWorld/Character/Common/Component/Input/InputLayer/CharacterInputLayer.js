@@ -187,7 +187,8 @@ t.GetName()]))
     }
     DispatchPressEvent(s, t)
     {
-        if (this.Aia) switch (s)
+        if (!this.Aia) return !1;
+        switch (s)
         {
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃按下事件(t);
@@ -234,10 +235,12 @@ t.GetName()]))
             case InputEnums_1.EInputAction.下降:
                 this.Aia.下降按下事件(t)
         }
+        return !0
     }
     DispatchReleaseEvent(s, t)
     {
-        if (this.Aia) switch (s)
+        if (!this.Aia) return !1;
+        switch (s)
         {
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃抬起事件(t);
@@ -284,6 +287,7 @@ t.GetName()]))
             case InputEnums_1.EInputAction.下降:
                 this.Aia.下降抬起事件(t)
         }
+        return !0
     }
     HandlePressEx(s, t; e = 0)
     {
@@ -299,11 +303,11 @@ t.GetName()]))
     }
     DispatchPressEventEx(s, t; e = 0)
     {
-        this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入按下事件(t, e) : this.DispatchPressEvent(s, t))
+        return !!this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? (this.Aia.移动输入按下事件(t, e), !0) : this.DispatchPressEvent(s, t))
     }
     DispatchReleaseEventEx(s, t; e = 0)
     {
-        this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入抬起事件(t, e) : this.DispatchReleaseEvent(s, t))
+        return !!this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? (this.Aia.移动输入抬起事件(t, e), !0) : this.DispatchReleaseEvent(s, t))
     }
     GetBpInputComp()
     {

@@ -49,7 +49,7 @@ class BehaviorButtonData
         this.EntityHandle = t;
         this.Config = i;
         t = t.Entity;
-        if (this.InputAction = i.ActionType; this.ButtonType = i.ButtonType; this.ActionName = InputEnums_1.EInputAction[this.InputAction]; this.DefaultSkillId = i.SkillId; this.Kst = t.GetComponent(225); this.u1t = t.GetComponent(0); this.TSo = t.GetComponent(44); this.State = 0; this.SkillIconPathList = [], i.SkillIcons)
+        if (this.InputAction = i.ActionType; this.ButtonType = i.ButtonType; this.ActionName = InputEnums_1.EInputAction[this.InputAction]; this.DefaultSkillId = i.SkillId; this.Kst = t.GetComponent(227); this.u1t = t.GetComponent(0); this.TSo = t.GetComponent(45); this.State = 0; this.SkillIconPathList = [], i.SkillIcons)
             for (const s of i.SkillIcons) this.SkillIconPathList.push(s);
         this.RoleConfig = this.u1t?.GetRoleConfig();
         this.qSo();

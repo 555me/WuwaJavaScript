@@ -16,17 +16,17 @@ class MatchThreePopupInfoView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.OPt = new MatchThreeViewModel_1.MatchThreePopupInfoViewParams;
-        this.gKS = void 0;
-        this.fKS = void 0;
+        this.F_M = void 0;
+        this.N_M = void 0;
         this.sx0 = 0;
-        this.CKS = !1;
-        this.pKS = t =>
+        this.V_M = !1;
+        this.H_M = t =>
         {
-            1 === t && (this.w0u(this.OPt.HasTile ? 0 : 1, !1); this.vKS())
+            1 === t && (this.w0u(this.OPt.HasTile ? 0 : 1, !1); this.j_M())
         };
-        this.yKS = t =>
+        this.$_M = t =>
         {
-            1 === t && (this.w0u(this.OPt.HasEnv ? 1 : 0, !1); this.vKS())
+            1 === t && (this.w0u(this.OPt.HasEnv ? 1 : 0, !1); this.j_M())
         };
         this.I5t = () =>
         {
@@ -39,38 +39,38 @@ class MatchThreePopupInfoView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[7;
 this.I5t], [8;
 this.I5t], [1;
-this.pKS], [2;
-this.yKS]]
+this.H_M], [2;
+this.$_M]]
     }
     async OnBeforeStartAsync()
     {
         this.OPt = this.OpenParam instanceof MatchThreeViewModel_1.MatchThreePopupInfoViewParams ? this.OpenParam : new MatchThreeViewModel_1.MatchThreePopupInfoViewParams;
-        this.gKS = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), () => new MatchThreePopupInfoItem_1.MatchThreePopupTileInfoItem; this.GetItem(4).GetOwner());
-        this.fKS = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new MatchThreePopupInfoItem_1.MatchThreePopupEnvInfoItem; this.GetItem(6).GetOwner()), await Promise.all([this.gKS.RefreshByDataAsync(this.OPt.TileList);
-this.fKS.RefreshByDataAsync(this.OPt.EnvList)])
+        this.F_M = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), () => new MatchThreePopupInfoItem_1.MatchThreePopupTileInfoItem; this.GetItem(4).GetOwner());
+        this.N_M = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new MatchThreePopupInfoItem_1.MatchThreePopupEnvInfoItem; this.GetItem(6).GetOwner()), await Promise.all([this.F_M.RefreshByDataAsync(this.OPt.TileList);
+this.N_M.RefreshByDataAsync(this.OPt.EnvList)])
     }
     OnBeforeShow()
     {
         this.Og();
-        this.OPt.HasFocus && this.SKS(!0);
-        this.CKS = !0
+        this.OPt.HasFocus && this.W_M(!0);
+        this.V_M = !0
     }
     async OnPlayingStartSequenceAsync()
     {
-        return this.vKS();
-        this.CKS = !1, Promise.resolve()
+        return this.j_M();
+        this.V_M = !1, Promise.resolve()
     }
     OnAfterPlayStartSequence()
     {
-        !this.IsDestroyOrDestroying && this.OPt.HasFocus && (this.SKS(!1); this.MKS(); this.LCM())
+        !this.IsDestroyOrDestroying && this.OPt.HasFocus && (this.W_M(!1); this.K_M(); this.G2M())
     }
     OnAfterShow()
     {
-        this.CKS && !this.IsDestroyOrDestroying && (this.CKS = !1; this.vKS())
+        this.V_M && !this.IsDestroyOrDestroying && (this.V_M = !1; this.j_M())
     }
-    vKS()
+    j_M()
     {
-        ((0 === this.sx0 ? this.gKS : this.fKS)?.GetScrollItemList())?.forEach(t =>
+        ((0 === this.sx0 ? this.F_M : this.N_M)?.GetScrollItemList())?.forEach(t =>
         {
             t.PlayStartSequence()
         })
@@ -79,26 +79,26 @@ this.fKS.RefreshByDataAsync(this.OPt.EnvList)])
     {
         this.GetExtendToggle(1)?.RootUIComp.SetUIActive(this.OPt.HasTile);
         this.GetExtendToggle(2)?.RootUIComp.SetUIActive(this.OPt.HasEnv);
-        this.w0u(this.EKS(), !1)
+        this.w0u(this.Q_M(), !1)
     }
-    EKS()
+    Q_M()
     {
         return !(0 <= this.OPt.FocusEnvIndex && this.OPt.HasEnv) && (0 <= this.OPt.FocusTileIndex && this.OPt.HasTile || this.OPt.HasTile) ? 0 : 1
     }
-    SKS(t)
+    W_M(t)
     {
         var i = 0 === this.sx0 ? this.OPt.FocusTileIndex : this.OPt.FocusEnvIndex;
-        e = 0 === this.sx0 ? this.gKS : this.fKS;
+        e = 0 === this.sx0 ? this.F_M : this.N_M;
         s = (0 === this.sx0 ? this.OPt.TileList : this.OPt.EnvList).length;
         !e || i < 0 || s <= i || (s = e.GetScrollItemByIndex(i)?.GetRootItem()) && (t ? e.LateScrollTo(s) : e.ScrollTo(s))
     }
-    MKS()
+    K_M()
     {
-        (0 === this.sx0 ? this.gKS?.GetScrollItemByIndex(this.OPt.FocusTileIndex) : this.fKS?.GetScrollItemByIndex(this.OPt.FocusEnvIndex))?.PlayHighlight()
+        (0 === this.sx0 ? this.F_M?.GetScrollItemByIndex(this.OPt.FocusTileIndex) : this.N_M?.GetScrollItemByIndex(this.OPt.FocusEnvIndex))?.PlayHighlight()
     }
-    LCM()
+    G2M()
     {
-        var t = (0 === this.sx0 ? this.gKS?.GetScrollItemByIndex(this.OPt.FocusTileIndex) : this.fKS?.GetScrollItemByIndex(this.OPt.FocusEnvIndex))?.GetNavigationItem();
+        var t = (0 === this.sx0 ? this.F_M?.GetScrollItemByIndex(this.OPt.FocusTileIndex) : this.N_M?.GetScrollItemByIndex(this.OPt.FocusEnvIndex))?.GetNavigationItem();
         t?.IsValid() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0)
     }
     w0u(t, i)

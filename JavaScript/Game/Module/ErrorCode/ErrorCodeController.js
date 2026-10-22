@@ -52,11 +52,11 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19803; this.$5t), Net_1.Net.Register(22193; this.Y5t)
+        Net_1.Net.Register(25607; this.$5t), Net_1.Net.Register(23221; this.Y5t)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19803), Net_1.Net.UnRegister(22193)
+        Net_1.Net.UnRegister(25607), Net_1.Net.UnRegister(23221)
     }
     static OpenErrorCodeScrollingTipsView(r, o)
     {

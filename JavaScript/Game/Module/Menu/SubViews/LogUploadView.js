@@ -31,8 +31,8 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         this.cBi = !1;
         this.mBi = 0;
         this.dBi = 0;
-        this.m8y = !1;
-        this.qJy = void 0;
+        this.MYy = !1;
+        this._lS = void 0;
         this.CBi = void 0;
         this.gBi = void 0;
         this.fBi = void 0;
@@ -47,7 +47,7 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         };
         this.MBi = t =>
         {
-            this.m8y || (this.cBi = 1 === t)
+            this.MYy || (this.cBi = 1 === t)
         };
         this.EBi = () =>
         {
@@ -101,7 +101,7 @@ this.MBi]]
     OnStart()
     {
         var t;
-        this.OpenParam && (t = this.OpenParam; this.vBi = t.OpenSourceType; this.m8y = t.AutoStartUpload; this.qJy = t.ErrorCode);
+        this.OpenParam && (t = this.OpenParam; this.vBi = t.OpenSourceType; this.MYy = t.AutoStartUpload; this._lS = t.ErrorCode);
         this.CBi = this.GetText(0);
         this.gBi = this.GetSprite(2);
         this.fBi = new ButtonItem_1.ButtonItem(this.GetItem(3));
@@ -115,7 +115,7 @@ this.MBi]]
         {
             this.m2e()
         });
-        this.m8y && (this.cBi = !0; this.yBi()) ? (this.SBi = 1; this.IBi()) : this.SBi = 0
+        this.MYy && (this.cBi = !0; this.yBi()) ? (this.SBi = 1; this.IBi()) : this.SBi = 0
     }
     OnBeforeDestroy()
     {
@@ -147,7 +147,7 @@ this.MBi]]
                 this.CBi.ShowTextNew("Text_LogUploadConfirm_Text");
                 this.CBi.SetUIActive(!0);
                 var s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_UploadState1");
-                this.SetSpriteByPath(s, o, !1), e.RootUIComp.SetUIActive(!this.m8y);
+                this.SetSpriteByPath(s, o, !1), e.RootUIComp.SetUIActive(!this.MYy);
                 i.SetUIActive(!1);
                 break;
             case 1:
@@ -193,11 +193,11 @@ this.MBi]]
         this.gBi.SetFillAmount(0);
         this.DBi();
         this.UploadDelegate || (this.UploadDelegate = (0, puerts_1.toManualReleaseDelegate)(this.UploadEventCallBack));
-        2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), void 0 !== this.qJy ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+        2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), void 0 !== this._lS ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
         {
             Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopupWithCode,
-            Info: this.qJy.toString()
-        }) : this.m8y ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
+            Info: this._lS.toString()
+        }) : this.MYy ? LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,
         {
             Reason: LauncherUploadDefine_1.ELauncherLogUploadReason.ErrorPopup
         }) : LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate,

@@ -64,7 +64,7 @@ class PositionStateDisableHandler extends DisableHandler
 {
     ShouldStop(e)
     {
-        var i = e.Entity.GetComponent(117)?.PositionState;
+        var i = e.Entity.GetComponent(118)?.PositionState;
         switch (e.SkillId)
         {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
@@ -81,7 +81,7 @@ class TagDisableHandler extends DisableHandler
 {
     ShouldStop(e)
     {
-        var i = e.Entity.GetComponent(225);
+        var i = e.Entity.GetComponent(227);
         if (i) switch (e.SkillId)
         {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
@@ -101,7 +101,7 @@ class EntityDisableHandler extends DisableHandler
     ShouldStop(e)
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        n = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(i, "Motorcycle")?.Entity?.GetComponent(274);
+        n = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(i, "Motorcycle")?.Entity?.GetComponent(276);
         switch (e.SkillId)
         {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
@@ -161,7 +161,7 @@ function tryExploreDerive(e, i, n, r, l)
             Derived: !0,
             SkillId: InputDefine_1.SKILL_ID_ROLE_EJECT_START
         };
-        if (i.GetComponent(112)?.CanActivateFixHook()) return n.HasTag(-1958756056) ?
+        if (i.GetComponent(113)?.CanActivateFixHook()) return n.HasTag(-1958756056) ?
         {
             Derived: !0,
             SkillId: InputDefine_1.SKILL_ID_FIX_HOOK_2
@@ -245,7 +245,7 @@ function tryExploreDerive(e, i, n, r, l)
                 })
             }
         };
-        const o = i.GetComponent(67)?.CheckSoarAllowed();
+        const o = i.GetComponent(68)?.CheckSoarAllowed();
         if (!o?.[0]) return {
             Derived: !1,
             SkillId: 0,
@@ -262,7 +262,7 @@ function tryExploreDerive(e, i, n, r, l)
                 ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002")
             }
         };
-        t = i.GetComponent(117)?.PositionState;
+        t = i.GetComponent(118)?.PositionState;
         if (t !== CharacterUnifiedStateTypes_1.ECharPositionState.Air) return t === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ?
         {
             Derived: !1,
@@ -276,7 +276,7 @@ function tryExploreDerive(e, i, n, r, l)
                 ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002")
             }
         };
-        t = i.GetComponent(50)?.GetHeightAboveGround(SOAR_HEIGHT_LIMIT);
+        t = i.GetComponent(51)?.GetHeightAboveGround(SOAR_HEIGHT_LIMIT);
         if ((!t || t < SOAR_HEIGHT_LIMIT) && visionSkill1TraceDetectHasGround(i)) return {
             Derived: !1,
             SkillId: 0,
@@ -315,15 +315,15 @@ function visionSkill1Function(e)
         var n = i.CharacterActorComponent?.Entity;
         if (n)
         {
-            var r = n.GetComponent(225);
-            if (r && r.Valid && n.GetComponent(50)?.CanResponseInput() && !r.HasTag(-2100129479))
+            var r = n.GetComponent(227);
+            if (r && r.Valid && n.GetComponent(51)?.CanResponseInput() && !r.HasTag(-2100129479))
             {
                 var l = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(n.Id, 7, 1);
                 if (l && !l.TransformData.PriorityBelowExploreDerive) return l.Command;
                 l = l?.TransformData.PriorityBelowExploreDerive ? l.Command : void 0;
                 if (r.HasTag(-376090703))
                 {
-                    if (n.GetComponent(196)?.IsOnGroundOrOnWater()) return (0, InputFunctionCommon_1.createSkillCommand)(n, InputDefine_1.SKILL_ID_YUANNIAOZE_TORNADO)
+                    if (n.GetComponent(197)?.IsOnGroundOrOnWater()) return (0, InputFunctionCommon_1.createSkillCommand)(n, InputDefine_1.SKILL_ID_YUANNIAOZE_TORNADO)
                 }
                 else
                 {
@@ -342,7 +342,7 @@ function visionSkill1Function(e)
                 }
                 if (0 !== e)
                 {
-                    if (ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(e)) return r = n?.GetComponent(61), ModelManager_1.ModelManager.RouletteModel.TrySendExploreToolGeneralUseLogData(t, e, r?.FocusTarget?.EntityConfigId), (0, InputFunctionCommon_1.createSkillCommand)(n, e);
+                    if (ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(e)) return r = n?.GetComponent(62), ModelManager_1.ModelManager.RouletteModel.TrySendExploreToolGeneralUseLogData(t, e, r?.FocusTarget?.EntityConfigId), (0, InputFunctionCommon_1.createSkillCommand)(n, e);
                     ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ExploreTeleporterBan")
                 }
             }

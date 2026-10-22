@@ -74,8 +74,8 @@ class KscSubControllerBase
         this.PAd = 1;
         this.SubModel = void 0;
         this.EnableSyncEntityTimeScaleToPlayer = !1;
-        this.VoS = void 0;
-        this.HoS = 1;
+        this.OmS = void 0;
+        this.qmS = 1;
         this.RedirectFilter = void 0;
         this.HeadInfos = (0, puerts_1.$ref)(UE.NewArray(UE.KSC_HeadHpContext));
         this.HeadStateScaleCurve = void 0;
@@ -137,10 +137,10 @@ class KscSubControllerBase
     WorldReset()
     {
         this.wcv();
-        this.RemoveInputLayer(), void 0 !== this.VoS && (this.GetPossessedPlayerEntity()?.Entity?.GetComponent(139))?.RemoveForeverTimeScale(this.VoS);
+        this.RemoveInputLayer(), void 0 !== this.OmS && (this.GetPossessedPlayerEntity()?.Entity?.GetComponent(140))?.RemoveForeverTimeScale(this.OmS);
         this.EnableSyncEntityTimeScaleToPlayer = !1;
-        this.VoS = void 0;
-        this.HoS = 1;
+        this.OmS = void 0;
+        this.qmS = 1;
         this.OnWorldReset();
         this.yYc()
     }
@@ -353,11 +353,11 @@ this.Model.GameplayType])
     {
         var e;
         t = this.Model?.KscPlayerEntity?.DaEntity_;
-        t && (t = t.TurnRateScale, !isFinite(t) || t <= 0 ? KscLog_1.KscLog.Error("Common", 21, void 0, "ApplyPlayerTurnRate: TurnRateScale非法", ["turnRate", t]) : MathUtils_1.MathUtils.IsNearlyEqual(1, t) || ((e = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(50)) ? e.SetTurnRate(t) : KscLog_1.KscLog.Error("Common", 21, void 0, "ApplyPlayerTurnRate: 获取MoveComp失败")))
+        t && (t = t.TurnRateScale, !isFinite(t) || t <= 0 ? KscLog_1.KscLog.Error("Common", 21, void 0, "ApplyPlayerTurnRate: TurnRateScale非法", ["turnRate", t]) : MathUtils_1.MathUtils.IsNearlyEqual(1, t) || ((e = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(51)) ? e.SetTurnRate(t) : KscLog_1.KscLog.Error("Common", 21, void 0, "ApplyPlayerTurnRate: 获取MoveComp失败")))
     }
     wcv()
     {
-        ((ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(50))?.ResetTurnRate()
+        ((ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(51))?.ResetTurnRate()
     }
     AddInputLayer()
     {}
@@ -370,11 +370,11 @@ this.Model.GameplayType])
     SyncPlayerTimeScale()
     {
         var e, t;
-        this.EnableSyncEntityTimeScaleToPlayer && (e = this.Model?.KscPlayerEntity)?.IsValid() && (e = e.GetTimeScale(), MathUtils_1.MathUtils.IsNearlyEqual(e; this.HoS) || (t = this.GetPossessedPlayerEntity())?.Entity && (t = t.Entity.GetComponent(139)) && (this.joS(t, e); this.HoS = e))
+        this.EnableSyncEntityTimeScaleToPlayer && (e = this.Model?.KscPlayerEntity)?.IsValid() && (e = e.GetTimeScale(), MathUtils_1.MathUtils.IsNearlyEqual(e; this.qmS) || (t = this.GetPossessedPlayerEntity())?.Entity && (t = t.Entity.GetComponent(140)) && (this.FmS(t, e); this.qmS = e))
     }
-    joS(e, t)
+    FmS(e, t)
     {
-        t < 1 ? (void 0 !== this.VoS && e.RemoveForeverTimeScale(this.VoS); this.VoS = e.SetForeverTimeScale(19, t, 100)) : void 0 !== this.VoS && (e.RemoveForeverTimeScale(this.VoS); this.VoS = void 0)
+        t < 1 ? (void 0 !== this.OmS && e.RemoveForeverTimeScale(this.OmS); this.OmS = e.SetForeverTimeScale(19, t, 100)) : void 0 !== this.OmS && (e.RemoveForeverTimeScale(this.OmS); this.OmS = void 0)
     }
     lId()
     {

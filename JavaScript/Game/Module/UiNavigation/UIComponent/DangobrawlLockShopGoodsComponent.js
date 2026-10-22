@@ -4,8 +4,7 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DangobrawlLockShopGoodsComponent = void 0;
-const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
-EventDefine_1 = require("../../../Common/Event/EventDefine");
+const EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 DangoBrawlDefine_1 = require("../../Activity/ActivityContent/DangoBrawl/DangoBrawlDefine");
@@ -15,7 +14,7 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     constructor()
     {
         super(...arguments);
-        this.nhM = (e, t) =>
+        this.RIM = (e, t) =>
         {
             this.RequestRefresh()
         }
@@ -27,18 +26,18 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     }
     OnAddEventListener()
     {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.nhM)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.RIM)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.nhM), super.OnRemoveEventListener()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlShopLockChangedNotify; this.RIM), super.OnRemoveEventListener()
     }
     OnRefreshHotKeyTextId(e)
     {
-        this.SetHotKeyTextId(this.shM() ? "UnlockTips" : "LockTips2");
+        this.SetHotKeyTextId(this.wIM() ? "UnlockTips" : "LockTips2");
         this.RefreshHotKeyNameText()
     }
-    shM()
+    wIM()
     {
         var e = this.CurrentHovered;
         return !(e?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || e.Id <= 0) && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData?.ShopServerData.GetSlotInfo(e.Id)?.pBs ?? !1)
@@ -46,7 +45,7 @@ class DangobrawlLockShopGoodsComponent extends DangobrawlHotKeyComponentBase_1.D
     OnRelease(e)
     {
         var t = this.CurrentHovered;
-        t?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || t.Id <= 0 || (AudioSystem_1.AudioSystem.PostEvent(DangoBrawlDefine_1.DangoBrawlAudioEvent.BackpackShopItemUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopToggleLock, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangobrawlLockShopGoodsHotKeyNotify))
+        t?.Source !== DangoBrawlDefine_1.EDragSourceKind.Shop || t.Id <= 0 || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlShopToggleLock, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangobrawlLockShopGoodsHotKeyNotify))
     }
 }
 exports.DangobrawlLockShopGoodsComponent = DangobrawlLockShopGoodsComponent;

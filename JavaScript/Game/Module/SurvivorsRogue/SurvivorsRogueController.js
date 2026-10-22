@@ -26,11 +26,11 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25324; this.Jwd), Net_1.Net.Register(19888; this.Zwd), Net_1.Net.Register(15846; this.eLd), Net_1.Net.Register(24578; this.tLd), Net_1.Net.Register(27029; this.iLd), Net_1.Net.Register(25152; this.vxd), Net_1.Net.Register(27463; this.tim)
+        Net_1.Net.Register(28285; this.Jwd), Net_1.Net.Register(28759; this.Zwd), Net_1.Net.Register(20390; this.eLd), Net_1.Net.Register(20232; this.tLd), Net_1.Net.Register(24499; this.iLd), Net_1.Net.Register(20648; this.vxd), Net_1.Net.Register(20928; this.tim)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25324), Net_1.Net.UnRegister(19888), Net_1.Net.UnRegister(15846), Net_1.Net.UnRegister(24578), Net_1.Net.UnRegister(27029), Net_1.Net.UnRegister(25152), Net_1.Net.UnRegister(27463)
+        Net_1.Net.UnRegister(28285), Net_1.Net.UnRegister(28759), Net_1.Net.UnRegister(20390), Net_1.Net.UnRegister(20232), Net_1.Net.UnRegister(24499), Net_1.Net.UnRegister(20648), Net_1.Net.UnRegister(20928)
     }
     static OnAddEvents()
     {
@@ -60,18 +60,18 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "RequestEnterStep", ["StepType", e]);
         var r = new Protocol_1.Aki.Protocol.AAd;
-        "Prepare" === e ? r.xAd = new Protocol_1.Aki.Protocol.kAd : "End" === e && (r.UAd = new Protocol_1.Aki.Protocol.BAd), Net_1.Net.Call(17496, r; e =>
+        "Prepare" === e ? r.xAd = new Protocol_1.Aki.Protocol.kAd : "End" === e && (r.UAd = new Protocol_1.Aki.Protocol.BAd), Net_1.Net.Call(28159, r; e =>
         {
-            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18453)
+            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23962)
         })
     }
     static RequestCommandOperation(e, r, o)
     {
         var t = new Protocol_1.Aki.Protocol.bTd;
         t.w5n = e;
-        t.iZu = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 38, "[SurvivorsRogue] RequestCommandOperation", ["CommandId", e], ["IncId", r]), Net_1.Net.Call(26819, t; e =>
+        t.iZu = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 38, "[SurvivorsRogue] RequestCommandOperation", ["CommandId", e], ["IncId", r]), Net_1.Net.Call(27513, t; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 22698), o?.(!1)) : o?.(!0) : o?.(!1)
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18127), o?.(!1)) : o?.(!0) : o?.(!1)
         })
     }
     static RequestDataLock(e, r, o, t)
@@ -79,9 +79,9 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
         var n = new Protocol_1.Aki.Protocol.wTd;
         n.w5n = e;
         n.Y5n = o;
-        n.VB1 = r, Net_1.Net.Call(18939, n; e =>
+        n.VB1 = r, Net_1.Net.Call(19978, n; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25907), t?.(!1)) : t?.(!0) : t?.(!1)
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24428), t?.(!1)) : t?.(!0) : t?.(!1)
         })
     }
     static RequestEnterInst(e, r, o, t, n)
@@ -99,15 +99,15 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     static RequestInstSettle(r)
     {
         var e = new Protocol_1.Aki.Protocol._bd;
-        Net_1.Net.Call(17194, e; e =>
+        Net_1.Net.Call(17323, e; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15576), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)) : (r && e.KTd && (UiManager_1.UiManager.OpenView("SurvivorsRogueSettleExternalView", e.KTd); ModelManager_1.ModelManager.SurvivorsRogueModel.SelectLevelInfo = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !0)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24240), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)) : (r && e.KTd && (UiManager_1.UiManager.OpenView("SurvivorsRogueSettleExternalView", e.KTd); ModelManager_1.ModelManager.SurvivorsRogueModel.SelectLevelInfo = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !0)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)
         })
     }
     static async RequestWeaponInfoUpdate()
     {
         var e = new Protocol_1.Aki.Protocol.hDd;
-        r = await Net_1.Net.CallAsync(19675, e);
+        r = await Net_1.Net.CallAsync(19901, e);
         if (r)
         {
             e = r.IDd;
@@ -123,7 +123,7 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     {
         var e = new SurvivorsActivityDefine_1.SurvivorsLevelInfo;
         r = new Protocol_1.Aki.Protocol.QBd;
-        r = await Net_1.Net.CallAsync(27662, r);
+        r = await Net_1.Net.CallAsync(23667, r);
         return r && (r = r.ekd) && (e.LevelId = r.gG_; e.RoleId = r.Q6n; e.IsEndless = r.VId; e.IsSaveFile = 0 !== r.gG_; e.Batch = r.AEs; e.MaxBatch = r.QNd), e
     }
     static RequestEnterInstByLevelInfo()

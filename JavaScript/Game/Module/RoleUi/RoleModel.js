@@ -87,7 +87,7 @@ class RoleModel extends ModelBase_1.ModelBase
         this.zyn = !1;
         this.xie = (e, t) =>
         {
-            t && (t.Entity?.GetComponent(213)).RemoveTagAddOrRemoveListener(1733479717; this.Zyn), e && ((t = e.Entity?.GetComponent(213)).AddTagAddOrRemoveListener(1733479717; this.Zyn); this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill; this.zyn))
+            t && (t.Entity?.GetComponent(215)).RemoveTagAddOrRemoveListener(1733479717; this.Zyn), e && ((t = e.Entity?.GetComponent(215)).AddTagAddOrRemoveListener(1733479717; this.Zyn); this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill; this.zyn))
         };
         this.Zyn = (e, t) =>
         {

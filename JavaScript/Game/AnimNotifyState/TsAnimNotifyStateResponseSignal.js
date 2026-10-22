@@ -22,14 +22,14 @@ class TsAnimNotifyStateResponseSignal extends TsAnimNotifyStateBase_1.default
     {
         var a, s;
         e = e?.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (a = (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Entity?.GetComponent(339); s = e?.Entity?.GetComponent(337), !(!a || !s || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 51, "[InteractivePerform] 尝试响应交互表现", ["Source", e.PbDataId], ["Signal";
+        return e instanceof TsBaseCharacter_1.default && (a = (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Entity?.GetComponent(341); s = e?.Entity?.GetComponent(339), !(!a || !s || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 51, "[InteractivePerform] 尝试响应交互表现", ["Source", e.PbDataId], ["Signal";
 this.Signal], ["Context", t?.GetName()]), a.AddResponseSignal(this.Signal), 0)))
     }
     K2_NotifyEnd(e, t)
     {
         var r;
         e = e?.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (r = (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Entity?.GetComponent(339); e = e?.Entity?.GetComponent(337), !(!r || !e || (r.RemoveResponseSignal(this.Signal), 0)))
+        return e instanceof TsBaseCharacter_1.default && (r = (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Entity?.GetComponent(341); e = e?.Entity?.GetComponent(339), !(!r || !e || (r.RemoveResponseSignal(this.Signal), 0)))
     }
     GetNotifyName()
     {

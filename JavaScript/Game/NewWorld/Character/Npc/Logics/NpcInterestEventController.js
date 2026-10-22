@@ -41,12 +41,12 @@ class InterestActionLookAt extends InterestActionBase
     }
     OnEnter(t, e)
     {
-        t = t.GetComponent(207);
+        t = t.GetComponent(209);
         t && (e = this.kwm(e)) && t.SightTarget(e, 1)
     }
     OnLeave(t, e)
     {
-        t = t.GetComponent(207);
+        t = t.GetComponent(209);
         t && t.SightTarget(void 0, 1)
     }
     GetPriority(t, e)
@@ -174,7 +174,7 @@ class InterestEvent
         this.IsEntered = !1;
         this.Id = ++InterestEvent.Yla;
         this.OwnerEntity = t;
-        t = this.OwnerEntity.GetComponent(207);
+        t = this.OwnerEntity.GetComponent(209);
         this.OwnerController = t.InterestEventController
     }
     GetPriority()

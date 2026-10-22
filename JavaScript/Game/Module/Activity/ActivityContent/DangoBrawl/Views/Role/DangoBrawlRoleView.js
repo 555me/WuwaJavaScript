@@ -35,13 +35,13 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
         this.HXl = void 0;
         this.X8u = void 0;
         this.k3v = void 0;
-        this.L4S = void 0;
-        this.P4S = 0;
+        this.etM = void 0;
+        this.ttM = 0;
         this.$3v = 0;
         this.G3v = 0;
         this.q3v = -1;
-        this.q4S = !1;
-        this.tNS = i =>
+        this.utM = !1;
+        this.LJS = i =>
         {
             this.tFe?.GetUiAnimController()?.Play()
         };
@@ -53,9 +53,9 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
         this.Ath = i =>
         {
             var e = i.RoleData;
-            void 0 !== e && e.IsUnlocked && (this.q3v = i.GridIndex; this.G3v = e.RoleId; this.tFe?.SelectGridProxy(i.GridIndex); this.O3v(e); this.b4S(i))
+            void 0 !== e && e.IsUnlocked && (this.q3v = i.GridIndex; this.G3v = e.RoleId; this.tFe?.SelectGridProxy(i.GridIndex); this.O3v(e); this.itM(i))
         };
-        this.hNS = i =>
+        this.xJS = i =>
         {
             void 0 !== this.X8u && void 0 !== i.MyItemData && this.X8u.RefreshAndShow(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
             {
@@ -66,7 +66,7 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
                 OperationMode: DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Selected
             }))
         };
-        this.PxS = i =>
+        this.iWS = i =>
         {
             UiManager_1.UiManager.OpenView("DangoBrawlCombineView", Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewOpenData,
             {
@@ -77,7 +77,7 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
                 ShowSelfIntoOther: !0
             }))
         };
-        this.D4S = () =>
+        this.rtM = () =>
         {
             this.X8u?.SetTipsVisible(!1)
         };
@@ -92,7 +92,7 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
         this.AMo = () =>
         {
             var i;
-            this.q4S ? (i = this.nQv.GetLevelData(this.$3v); i = Object.assign(new DangoBrawlInterface_1.DangoBrawlLevelViewOpenData,
+            this.utM ? (i = this.oQv.GetLevelData(this.$3v); i = Object.assign(new DangoBrawlInterface_1.DangoBrawlLevelViewOpenData,
             {
                 LevelId: this.$3v,
                 IsNormalMode: i?.IsNormalMode ?? !0,
@@ -102,7 +102,7 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
                 this.CloseMe()
             })) : this.CloseMe()
         };
-        this.F4S = () =>
+        this.ctM = () =>
         {
             UiManager_1.UiManager.OpenView("DangoBrawlLevelDetailView", Object.assign(new DangoBrawlLevelDetailView_1.DangoBrawlLevelDetailViewOpenData,
             {
@@ -110,14 +110,14 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
                 RetryCount: 0
             }))
         };
-        this.N4S = () =>
+        this.dtM = () =>
         {
             var i = this.$3v;
             e = this.G3v;
-            t = this.nQv.GetIsEnterSave();
+            t = this.oQv.GetIsEnterSave();
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RequestEnterInstanceDungeon(i, t, e)
         };
-        this.V4S = () =>
+        this.mtM = () =>
         {
             this.X8u?.SetTipsVisible(!1);
             this.HXl?.ClearSelection()
@@ -127,7 +127,7 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData
     }
-    get nQv()
+    get oQv()
     {
         return this.CNe.GetOutGameData()
     }
@@ -135,14 +135,14 @@ class DangoBrawlRoleView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIHorizontalLayout], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIText], [9, UE.UITexture], [10, UE.UITexture], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIButtonComponent], [17, UE.UIItem], [18, UE.UISprite]];
         this.BtnBindInfo = [[4;
-this.F4S], [14;
-this.N4S], [16;
-this.V4S]]
+this.ctM], [14;
+this.dtM], [16;
+this.mtM]]
     }
     async OnBeforeStartAsync()
     {
         var i = this.OpenParam;
-        i = (void 0 !== i && (this.$3v = i.LevelId ?? 0; this.G3v = i.RoleId ?? 0; this.q4S = i.IfReturnToLevelView); this.GetButton(14).RootUIComp.SetUIActive(!0); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(this.AMo); this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.uyi); this.HXl = new DangoBrawlOutBackpackPanel_1.DangoBrawlOutBackpackPanel; this.HXl.OnItemClick = this.hNS; this.HXl.OnItemDeselect = this.D4S; this.F3v());
+        i = (void 0 !== i && (this.$3v = i.LevelId ?? 0; this.G3v = i.RoleId ?? 0; this.utM = i.IfReturnToLevelView); this.GetButton(14).RootUIComp.SetUIActive(!0); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(this.AMo); this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.uyi); this.HXl = new DangoBrawlOutBackpackPanel_1.DangoBrawlOutBackpackPanel; this.HXl.OnItemClick = this.xJS; this.HXl.OnItemDeselect = this.rtM; this.F3v());
         await Promise.all([this.lqe.CreateCaptionStateItem(this.Ryp);
 this.HXl.CreateThenShowByActorAsync(this.GetItem(13).GetOwner());
 this.tFe.RefreshByDataAsync(i);
@@ -155,23 +155,23 @@ this.DDl()]);
     OnStart()
     {
         ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RegisterTermHyperlink(this.GetText(11));
-        this.UiViewSequence?.AddSequenceStartEvent("Start"; this.tNS)
+        this.UiViewSequence?.AddSequenceStartEvent("Start"; this.LJS)
     }
     OnBeforeShow()
     {
         this.tFe?.SelectGridProxy(this.q3v);
         var i = this.F3v();
         i = (0 <= this.q3v && this.q3v < i.length && this.O3v(i[this.q3v]); this.tFe?.GetLayoutItemByIndex(this.q3v));
-        void 0 !== i && this.b4S(i), 0 < this.$3v && this.CNe.HasNewLevelRedDot(this.$3v) && this.CNe.MarkNewLevelRead(this.$3v), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryPlayRoleUnlockQueue();
-        this.A4S(!0)
+        void 0 !== i && this.itM(i), 0 < this.$3v && this.CNe.HasNewLevelRedDot(this.$3v) && this.CNe.MarkNewLevelRead(this.$3v), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryPlayRoleUnlockQueue();
+        this.otM(!0)
     }
     OnBeforeDestroy()
     {
         ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.UnRegisterTermHyperlink(this.GetText(11));
-        this.P4S++;
-        this.U4S();
+        this.ttM++;
+        this.ntM();
         this.N3v();
-        this.A4S(!1)
+        this.otM(!1)
     }
     F3v()
     {
@@ -182,7 +182,7 @@ this.DDl()]);
         for (const r of e)
         {
             var s = r.Gender;
-            s !== a && 2 !== s || this.nQv.IsRoleUnlocked(r.Id) && (s = Object.assign(new DangoBrawlInterface_1.DangoBrawlRoleData,
+            s !== a && 2 !== s || this.oQv.IsRoleUnlocked(r.Id) && (s = Object.assign(new DangoBrawlInterface_1.DangoBrawlRoleData,
             {
                 RoleId: r.Id,
                 SortIndex: r.SortIndex,
@@ -194,7 +194,7 @@ this.DDl()]);
         }
         return t.sort((i, e) => i.IsRecommend !== e.IsRecommend ? !0 === i.IsRecommend ? -1 : 1 : i.SortIndex - e.SortIndex), t
     }
-    b4S(i)
+    itM(i)
     {
         var e = i.RoleData;
         void 0 !== e && !0 === e.IsNew && (this.CNe.MarkNewRoleRead(e.RoleId); e.IsNew = !1; i.SetNewVisible(!1))
@@ -205,16 +205,16 @@ this.DDl()]);
         this.HXl?.ClearSelection();
         var e, t, a, s, r;
         i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(i.RoleId);
-        void 0 !== i && (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(i.OccupationId), 0 < this.$3v && void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(this.$3v)) && (r = (s = t.Mode === DangoBrawlDefine_1.EDangoBrawlLevelMode.Normal) ? "T_DangoBrawlLevelSmallBg_Normal" : "T_DangoBrawlLevelSmallBg_Adventure"; r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r); a = s ? "6BCFDB" : "f5c7ff"; s = s ? DangoBrawlDefine_1.EDangoBrawlTextKey.LevelModeNormal : DangoBrawlDefine_1.EDangoBrawlTextKey.LevelModeAdventure; this.SetTextureByPath(r; this.GetTexture(1)); this.GetText(2).SetColor(UE.Color.FromHex(a)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Name)), void 0 !== e && (this.SetTextureByPath(e.Icon; this.GetTexture(9)); r = UE.Color.FromHex(e.Color); this.GetSprite(18)?.SetColor(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.Name)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), i.Desc); this.V3v(i); this.Niy(i.WobblePlateId))
+        void 0 !== i && (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(i.OccupationId), 0 < this.$3v && void 0 !== (t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetChallengeConfigById(this.$3v)) && (r = (s = t.Mode === DangoBrawlDefine_1.EDangoBrawlLevelMode.Normal) ? "T_DangoBrawlLevelSmallBg_Normal" : "T_DangoBrawlLevelSmallBg_Adventure"; r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r); a = s ? "6BCFDB" : "f5c7ff"; s = s ? DangoBrawlDefine_1.EDangoBrawlTextKey.LevelModeNormal : DangoBrawlDefine_1.EDangoBrawlTextKey.LevelModeAdventure; this.SetTextureByPath(r; this.GetTexture(1)); this.GetText(2).SetColor(UE.Color.FromHex(a)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Name)), void 0 !== e && (this.SetTextureByPath(e.Icon; this.GetTexture(9)); r = UE.Color.FromHex(e.Color); this.GetSprite(18)?.SetColor(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.Name)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), i.Desc); this.V3v(i); this.toy(i.WobblePlateId))
     }
     async V3v(i)
     {
-        var e = ++this.P4S;
-        t = (this.N3v(); this.U4S(), UiSceneManager_1.UiSceneManager.InitDangoActor(27));
-        a = (this.L4S = t).Model.CheckGetComponent(1);
+        var e = ++this.ttM;
+        t = (this.N3v(); this.ntM(), UiSceneManager_1.UiSceneManager.InitDangoActor(27));
+        a = (this.etM = t).Model.CheckGetComponent(1);
         s = t.Model.CheckGetComponent(2);
         r = t.Model.CheckGetComponent(29);
-        if (void 0 === s || void 0 === r) this.L4S === t && this.U4S();
+        if (void 0 === s || void 0 === r) this.etM === t && this.ntM();
         else
         {
             r.DangoId = i.Id, a?.SetTransformByTag(DANGO_BRAWL_ROLE_SPAWN_POINT_CASE), t.Model.CheckGetComponent(0)?.SetLoadingIconFollowState(!0), t.Model.CheckGetComponent(3)?.SetLoadingOpen(!0);
@@ -222,7 +222,7 @@ this.DDl()]);
             s.LoadModelByModelId(i.ModelId, !0, () =>
             {
                 o.SetResult(void 0)
-            }), await o.Promise, e !== this.P4S ? this.L4S === t && (UiSceneManager_1.UiSceneManager.DestroyDangoActor(t); this.L4S = void 0) : (this.L4S = void 0; this.k3v = t; this.H3v(i))
+            }), await o.Promise, e !== this.ttM ? this.etM === t && (UiSceneManager_1.UiSceneManager.DestroyDangoActor(t); this.etM = void 0) : (this.etM = void 0; this.k3v = t; this.H3v(i))
         }
     }
     H3v(i)
@@ -237,19 +237,19 @@ this.DDl()]);
     {
         void 0 !== this.k3v && (UiSceneManager_1.UiSceneManager.DestroyDangoActor(this.k3v); this.k3v = void 0)
     }
-    U4S()
+    ntM()
     {
-        void 0 !== this.L4S && (UiSceneManager_1.UiSceneManager.DestroyDangoActor(this.L4S); this.L4S = void 0)
+        void 0 !== this.etM && (UiSceneManager_1.UiSceneManager.DestroyDangoActor(this.etM); this.etM = void 0)
     }
-    A4S(i)
+    otM(i)
     {
         UiSceneManager_1.UiSceneManager.GetActorByTag(DANGO_BRAWL_ROLE_LIGHT_CASE)?.SetActorHiddenInGame(!i)
     }
-    Niy(i)
+    toy(i)
     {
-        this.uNS(i)
+        this.OJS(i)
     }
-    async uNS(i)
+    async OJS(i)
     {
         void 0 !== this.HXl && (this.HXl.SetGridSize(DangoBrawlDefine_1.DangoBrawlConst.GridSize); this.HXl.SetIconScale(DangoBrawlDefine_1.EDangoBrawlOutIconScale.Role), await this.HXl.RefreshByWobblePlateId(i); i = this.HXl.GetTotalCost(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), DangoBrawlDefine_1.EDangoBrawlTextKey.RoleBagCost, i.toString()))
     }
@@ -258,7 +258,7 @@ this.DDl()]);
         var i = new DangoBrawlItemTipsBase_1.DangoBrawlItemTipsBase;
         this.X8u = i;
         this.X8u.SetMaskAttach(this.GetButton(16));
-        this.X8u.OnCombineInfoClick = this.PxS, await i.CreateThenShowByActorAsync(this.GetItem(17).GetOwner());
+        this.X8u.OnCombineInfoClick = this.iWS, await i.CreateThenShowByActorAsync(this.GetItem(17).GetOwner());
         this.X8u.SetTipsVisible(!1)
     }
 }

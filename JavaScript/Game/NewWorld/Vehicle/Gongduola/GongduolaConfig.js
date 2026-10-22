@@ -74,11 +74,11 @@ class GongduolaConfig extends VehicleConfig_1.VehicleConfig
     Init()
     {
         var t;
-        return !!super.Init() && !!(t = this.VehicleEntity?.GetComponent(255)) && (this.InitGongduolaMovement(t.Actor.VehicleMovementComponent); this.InitGongduolaBaseInfo(), !0)
+        return !!super.Init() && !!(t = this.VehicleEntity?.GetComponent(257)) && (this.InitGongduolaMovement(t.Actor.VehicleMovementComponent); this.InitGongduolaBaseInfo(), !0)
     }
     InitGongduolaBaseInfo()
     {
-        var t = this.VehicleEntity?.GetComponent(269);
+        var t = this.VehicleEntity?.GetComponent(271);
         t && (t.SprintStopSpeedSquared = this.SprintStopSpeed * this.SprintStopSpeed; t.SprintCd = this.SprintCoolDown; t.SprintUsableCount = this.SprintMaxUsableCount)
     }
     InitGongduolaMovement(t)
@@ -89,12 +89,12 @@ class GongduolaConfig extends VehicleConfig_1.VehicleConfig
         t.ExtraFrictionWhenExceedMaxSpeed = this.SprintExtraFriction;
         this.SetBaseStateMoveConfig(t);
         this.SetBuoyancyRelatedConfig(t);
-        t = this.VehicleEntity?.GetComponent(270);
+        t = this.VehicleEntity?.GetComponent(272);
         t && (t.TurnForwardInputMinX = this.TurnForwardInputMinX; t.TurnBackwardInputMaxX = this.TurnBackwardInputMaxX)
     }
     SetBaseStateMoveConfig(t)
     {
-        var i = this.VehicleEntity?.GetComponent(270);
+        var i = this.VehicleEntity?.GetComponent(272);
         i && (i.TurningForceInputFactor = this.BaseTurningForceForwardFactor; i.MaxForwardThreshold = this.BaseMaxForwardThreshold; i.MaxRightThreshold = this.BaseMaxRightThreshold);
         t.MaxSpeed = this.BaseMaxSpeed;
         t.MaxAcceleration = this.BaseMaxAcceleration;
@@ -115,7 +115,7 @@ class GongduolaConfig extends VehicleConfig_1.VehicleConfig
     }
     SetSprintStateMoveConfig(t)
     {
-        var i = this.VehicleEntity?.GetComponent(270);
+        var i = this.VehicleEntity?.GetComponent(272);
         i && (i.TurningForceInputFactor = this.SprintTurningForceForwardFactor; i.MaxForwardThreshold = this.SprintMaxForwardThreshold; i.MaxRightThreshold = this.SprintMaxRightThreshold);
         t.MaxSpeed = this.SprintMaxSpeed;
         t.MaxAcceleration = this.SprintMaxAcceleration;

@@ -50,7 +50,7 @@ let CharacterRoleTransitionComponent = class CharacterRoleTransitionComponent ex
             if (o?.IsInit)
             {
                 var e = o.Entity.GetComponent(0);
-                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player)
+                if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS)
                 {
                     e = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(o.Id);
                     if (e && e.Actor !== Global_1.Global.BaseCharacter && e !== this.Hte)
@@ -67,6 +67,6 @@ let CharacterRoleTransitionComponent = class CharacterRoleTransitionComponent ex
         ControllerHolder_1.ControllerHolder.CreatureController.ChangeEntityRoleRequest(e, t)
     }
 };
-CharacterRoleTransitionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(82)], CharacterRoleTransitionComponent);
+CharacterRoleTransitionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(83)], CharacterRoleTransitionComponent);
 exports.CharacterRoleTransitionComponent = CharacterRoleTransitionComponent;
 //# sourceMappingURL=CharacterRoleTransitionComponent.js.map

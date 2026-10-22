@@ -63,7 +63,7 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
         this.zcn = (t, e) =>
         {
             e = e.Entity;
-            if (this.M_n && e && (e.GetComponent(69) || e.GetComponent(172)))
+            if (this.M_n && e && (e.GetComponent(70) || e.GetComponent(173)))
                 if (this.Qcn = t) this.JQf(this.G2e);
                 else
                     for (const i of this.Ycn.keys()) this.ZQf(i)
@@ -92,12 +92,12 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
         var i = this.Entity.GetComponent(0)?.ComponentDataMap.get("Kys");
         return this.JUn = MathUtils_1.MathUtils.LongToBigInt(i?.Kys?._Vn);
         this.V4l = t.DisableGenerateByRange ?? !1;
-        this.zQf = this.Entity.GetComponent(359), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n), !0
+        this.zQf = this.Entity.GetComponent(361), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n), !0
     }
     OnStart()
     {
-        var t = this.Entity.GetComponent(94);
-        e = (!this.V4l && t ? (this.vtn = t; this.vtn.AddOnEntityOverlapCallback(this.zcn)) : this.Jcn = !0; this.Entity.GetComponent(216));
+        var t = this.Entity.GetComponent(95);
+        e = (!this.V4l && t ? (this.vtn = t; this.vtn.AddOnEntityOverlapCallback(this.zcn)) : this.Jcn = !0; this.Entity.GetComponent(218));
         for (const i of this.Ycn.keys())
             if (e.HasTag(i))
             {
@@ -163,7 +163,7 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
             Size: this.$cn
         });
         var n = BulletController_1.BulletController.GetSceneBulletOwner();
-        return n?.IsInit ? (((n = BulletController_1.BulletController.CreateBulletCustomTarget(n.Entity, e.BulletId.toString(), i.ToUeTransform(), s; this.JUn))?.GetComponent(187)?.Owner)?.IsValid() && ((i = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !0; i.Actor = this.Hte.Owner; i.LocationRule = 1; i.RotationRule = 1; i.ScaleRule = 1; i.WeldSimulatedBodies = !1, BulletController_1.BulletController.GetActionRunner().AddAction(n.GetBulletInfo(), i)); t.BulletEntityId = n?.Id, n || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "Bullet生成错误", ["BulletID", e.BulletId], ["当前Bullet的EntityState", e.EntityState], ["EntityID";
+        return n?.IsInit ? (((n = BulletController_1.BulletController.CreateBulletCustomTarget(n.Entity, e.BulletId.toString(), i.ToUeTransform(), s; this.JUn))?.GetComponent(188)?.Owner)?.IsValid() && ((i = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !0; i.Actor = this.Hte.Owner; i.LocationRule = 1; i.RotationRule = 1; i.ScaleRule = 1; i.WeldSimulatedBodies = !1, BulletController_1.BulletController.GetActionRunner().AddAction(n.GetBulletInfo(), i)); t.BulletEntityId = n?.Id, n || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "Bullet生成错误", ["BulletID", e.BulletId], ["当前Bullet的EntityState", e.EntityState], ["EntityID";
 this.Entity.Id]), n?.Valid) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 17, "Bullet生成错误, 找不到场景子弹owner", ["EntityID";
 this.Entity.Id]), !1)
     }
@@ -175,7 +175,7 @@ this.Entity.Id]), !1)
     HVo(t)
     {
         var e;
-        return !(!t.BulletEntityId || ((e = EntitySystem_1.EntitySystem.Get(t.BulletEntityId))?.Valid && e.GetComponent(187).Owner?.K2_DetachFromActor(1, 1, 1), BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1); t.BulletEntityId = void 0))
+        return !(!t.BulletEntityId || ((e = EntitySystem_1.EntitySystem.Get(t.BulletEntityId))?.Valid && e.GetComponent(188).Owner?.K2_DetachFromActor(1, 1, 1), BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1); t.BulletEntityId = void 0))
     }
     Zcn(t)
     {
@@ -194,6 +194,6 @@ this.Entity.Id]), !1)
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n), !0
     }
 };
-SceneBulletComponent = SceneBulletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(159)], SceneBulletComponent);
+SceneBulletComponent = SceneBulletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(160)], SceneBulletComponent);
 exports.SceneBulletComponent = SceneBulletComponent;
 //# sourceMappingURL=SceneBulletComponent.js.map

@@ -616,7 +616,10 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
                 this.MotorcycleData.IsShowBulletJumpLeftClick = !e;
                 break;
             case 6:
-                e ? (this.OnlyAllowFightInputHandle || (this.OnlyAllowFightInputHandle = new BattleUiOnlyAllowFightInputHandle_1.BattleUiOnlyAllowFightInputHandle); this.OnlyAllowFightInputHandle?.SetEnable(!0)) : this.OnlyAllowFightInputHandle?.SetEnable(!1)
+                e ? (this.OnlyAllowFightInputHandle || (this.OnlyAllowFightInputHandle = new BattleUiOnlyAllowFightInputHandle_1.BattleUiOnlyAllowFightInputHandle); this.OnlyAllowFightInputHandle?.SetEnable(!0)) : this.OnlyAllowFightInputHandle?.SetEnable(!1);
+                break;
+            case 7:
+                e ? (UiManager_1.UiManager.OpenView("PetalMechanicView"); this.ChildViewData.SetChildrenVisible(15, [7, 8, 9, 10], !1); this.JoystickData.SetForceWalkRunRate(0)) : (UiManager_1.UiManager.CloseView("PetalMechanicView"); this.ChildViewData.SetChildrenVisible(15, [7, 8, 9, 10], !0); this.JoystickData.SetForceWalkRunRate())
         }
     }
     RefreshAllRoleSpecialState()

@@ -95,7 +95,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Refresh(t)
     {
-        t ? (this.Wst = t; this.E0 = t?.EntityHandle?.Id; this.$te = t.AttributeComponent; this.l1t = t?.EntityHandle?.Entity?.GetComponent(83); this.RefreshRoleState()) : (this.Wst = void 0; this.E0 = void 0; this.$te = void 0; this.l1t = void 0; this.Mmt())
+        t ? (this.Wst = t; this.E0 = t?.EntityHandle?.Id; this.$te = t.AttributeComponent; this.l1t = t?.EntityHandle?.Entity?.GetComponent(84); this.RefreshRoleState()) : (this.Wst = void 0; this.E0 = void 0; this.$te = void 0; this.l1t = void 0; this.Mmt())
     }
     IsValid()
     {

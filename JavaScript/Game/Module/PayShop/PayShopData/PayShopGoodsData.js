@@ -117,7 +117,7 @@ this.Id], ["activityId", i]));
         this.ShowRecommendTag = t.S9u;
         this.IsShowHaveNum = t.kBp;
         this.IsBuyMaxButton = t.qBp;
-        this.ConfirmLimitCount = t.Ssy;
+        this.ConfirmLimitCount = t.vly;
         this.MFi();
         this.bw0()
     }

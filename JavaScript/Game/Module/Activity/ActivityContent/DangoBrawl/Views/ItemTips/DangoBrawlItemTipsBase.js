@@ -48,42 +48,42 @@ class DangoBrawlItemTipsBase extends UiPanelBase_1.UiPanelBase
         this.Gxt = void 0;
         this.fGt = void 0;
         this.iU_ = void 0;
-        this.LNS = !1;
-        this.AuM = 0;
-        this.BNS = !1;
-        this.LcM = 0;
+        this.tZS = !1;
+        this.ubM = 0;
+        this.sZS = !1;
+        this.hDM = 0;
         this.OnCombineInfoClick = void 0;
-        this.s0y = Vector2D_1.Vector2D.Create();
-        this.m1y = Vector_1.Vector.Create();
+        this.qSy = Vector2D_1.Vector2D.Create();
+        this.muy = Vector_1.Vector.Create();
         this.zLg = () => new DangoBrawlItemTipsAttrItem_1.DangoBrawlItemTipsAttrItem;
         this._su = () => new DangoBrawlItemTipsDescItem_1.DangoBrawlItemTipsDescItem;
         this.Etl = () =>
         {
-            this.y0M()
+            this.J2M()
         };
-        this.PcM = () =>
+        this.lDM = () =>
         {
             var i;
-            void 0 !== this.fGt && !0 === this.RootItem?.IsValid() && (i = this.RootItem.GetHeight()) !== this.LcM && (this.LcM = i; this.c0y())
+            void 0 !== this.fGt && !0 === this.RootItem?.IsValid() && (i = this.RootItem.GetHeight()) !== this.hDM && (this.hDM = i; this.jSy())
         };
-        this.xNS = i =>
+        this.aZS = i =>
         {
             var t;
-            this.LNS && this.fGt?.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover && void 0 !== (t = this.GetScrollViewWithScrollbar(21)) && t.IsValid() && t.TriggerScrollEventManually(i)
+            this.tZS && this.fGt?.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover && void 0 !== (t = this.GetScrollViewWithScrollbar(21)) && t.IsValid() && t.TriggerScrollEventManually(i)
         };
-        this.bNS = () =>
+        this.rZS = () =>
         {
             this.SetUiActive(!0)
         };
-        this.DNS = () =>
+        this.oZS = () =>
         {
-            this.LNS || this.SetUiActive(!1)
+            this.tZS || this.SetUiActive(!1)
         };
-        this.a0y = () =>
+        this.OSy = () =>
         {
             void 0 === this.fGt || this.fGt.ItemId <= 0 || !DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(this.fGt.ItemId) || (void 0 === this.OnCombineInfoClick ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 78, "ItemTips 未设置 OnCombineInfoClick，无法打开合成界面") : this.OnCombineInfoClick(this.fGt))
         };
-        this.h0y = () =>
+        this.FSy = () =>
         {
             if (void 0 !== this.fGt)
             {
@@ -100,7 +100,7 @@ class DangoBrawlItemTipsBase extends UiPanelBase_1.UiPanelBase
             }
         }
     }
-    l0y(i, t, e)
+    NSy(i, t, e)
     {
         var r = [];
         return 0 < i && r.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsAttrData,
@@ -120,7 +120,7 @@ class DangoBrawlItemTipsBase extends UiPanelBase_1.UiPanelBase
             AttrValue: e.toString()
         })), r
     }
-    _0y(t)
+    VSy(t)
     {
         var e = [];
         for (let i = 0; i < t.SpeEffectDesc.length; i++)
@@ -129,16 +129,16 @@ class DangoBrawlItemTipsBase extends UiPanelBase_1.UiPanelBase
             e.push(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsDescData,
             {
                 Desc: t.SpeEffectDesc[i] ?? "",
-                DescParams: this.TFS(r)
+                DescParams: this.JzS(r)
             }))
         }
         return e
     }
-    TFS(i)
+    JzS(i)
     {
         return void 0 === i ? [] : [...i.ArrayString]
     }
-    RFS(i)
+    ZzS(i)
     {
         return [...i.StarDescParam]
     }
@@ -146,33 +146,33 @@ class DangoBrawlItemTipsBase extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [5, UE.UIItem], [6, UE.UITexture], [7, UE.UIText], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIText], [8, UE.UIVerticalLayout], [9, UE.UIItem], [10, UE.UIVerticalLayout], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIButtonComponent], [16, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UIItem], [21, UE.UIScrollViewWithScrollbarComponent]];
         this.BtnBindInfo = [[15;
-this.a0y], [16;
-this.h0y]]
+this.OSy], [16;
+this.FSy]]
     }
     OnBeforeCreateImplement()
     {
         this.iU_ = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.iU_);
-        this.iU_.AddSequenceStartEvent("Start"; this.bNS);
-        this.iU_.AddSequenceFinishEvent("Close"; this.DNS)
+        this.iU_.AddSequenceStartEvent("Start"; this.rZS);
+        this.iU_.AddSequenceFinishEvent("Close"; this.oZS)
     }
     OnStart()
     {
         this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8); this.zLg; this.GetItem(9).GetOwner());
         this.Gxt = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(10); this._su; this.GetItem(11).GetOwner()), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RegisterTermHyperlink(this.GetText(14));
-        this.GetScrollViewWithScrollbar(21).OnLateUpdate.Bind(this.PcM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
+        this.GetScrollViewWithScrollbar(21).OnLateUpdate.Bind(this.lDM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
     OnBeforeDestroy()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl);
         this.GetScrollViewWithScrollbar(21)?.OnLateUpdate.Unbind();
-        this.kNS(!1), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.UnRegisterTermHyperlink(this.GetText(14))
+        this.hZS(!1), ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.UnRegisterTermHyperlink(this.GetText(14))
     }
     async RefreshAndShow(i)
     {
-        var t = ++this.AuM;
+        var t = ++this.ubM;
         await this.Refresh(i);
-        t === this.AuM && this.SetTipsVisible(!0)
+        t === this.ubM && this.SetTipsVisible(!0)
     }
     async Refresh(t)
     {
@@ -188,30 +188,30 @@ this.h0y]]
             var n = t.Damage ?? e.Damage;
             a = t.Cd ?? e.Cd / 1e3;
             o = t.Cost ?? e.Cost;
-            n = this.l0y(n, a, o);
-            a = this._0y(e);
+            n = this.NSy(n, a, o);
+            a = this.VSy(e);
             o = [this.SetTextureAsync(r.TipsBgIcon; this.GetTexture(0));
 this.SetTextureAsync(s.Icon; this.GetTexture(6));
 this.SetTextureAsync(i; this.GetTexture(3))];
             r = (void 0 !== this.R0m && o.push(this.R0m.RefreshByDataAsync(n)), void 0 !== this.Gxt && o.push(this.Gxt.RefreshByDataAsync(a)), await Promise.all(o), !StringUtils_1.StringUtils.IsBlank(e.StarDesc));
-            s = (this.GetItem(12).SetUIActive(r); this.GetItem(13).SetUIActive(r), r && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), e.StarDesc, ...this.RFS(e)); t.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover);
+            s = (this.GetItem(12).SetUIActive(r); this.GetItem(13).SetUIActive(r), r && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), e.StarDesc, ...this.ZzS(e)); t.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover);
             n = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.HasCombineInfo(t.ItemId);
             a = !0 === t.ShowCombine && n && !s;
             this.GetButton(15).RootUIComp.SetUIActive(a);
             this.GetButton(16).RootUIComp.SetUIActive(!0 === t.ShowSell);
-            this.y0M();
-            this.LcM = 0;
-            this.c0y();
+            this.J2M();
+            this.hDM = 0;
+            this.jSy();
             this.GetScrollViewWithScrollbar(21)?.SetScrollProgress(0);
-            this.ONS()
+            this._ZS()
         }
     }
-    y0M()
+    J2M()
     {
         var i = this.fGt?.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Selected && !Info_1.Info.IsInGamepad();
         this.GetItem(18)?.SetUIActive(i)
     }
-    c0y()
+    jSy()
     {
         if (void 0 !== this.fGt && !0 === this.RootItem?.IsValid())
         {
@@ -224,29 +224,29 @@ this.SetTextureAsync(i; this.GetTexture(3))];
                     let i = this.fGt.GridSize ?? 0;
                     0 === i && (i = e.Width);
                     var r;
-                    s = this.qNS() * i;
+                    s = this.uZS() * i;
                     n = this.RootItem.GetWidth();
                     a = e.GetUIWorldPosition();
                     o = n / 2;
                     h = e.Width / 2;
                     _ = this.fGt.ChangeY ?? a.Z;
-                    t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Shop ? (this.s0y.Set(.5, 1); this.RootItem.SetPivot(this.s0y.ToUeVector2D()); r = a.X - h - o; this.m1y.X = r - s; this.m1y.Z = _; this.RootItem.SetUIWorldLocation(this.m1y.ToUeVectorOld())) : t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Bag ? (this.s0y.Set(.5, 1); this.RootItem.SetPivot(this.s0y.ToUeVector2D()); r = a.X + h + o; this.m1y.X = r + s; this.m1y.Z = _; this.RootItem.SetUIWorldLocation(this.m1y.ToUeVectorOld())) : t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Bench ? (this.s0y.Set(.5, 0); this.RootItem.SetPivot(this.s0y.ToUeVector2D()); a = this.qNS() * ADAPTIVE_GAP_RATE * i + n, (h = LguiUtil_1.LguiUtil.GetAdaptiveTipsPositionByParam(e; this.RootItem,
+                    t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Shop ? (this.qSy.Set(.5, 1); this.RootItem.SetPivot(this.qSy.ToUeVector2D()); r = a.X - h - o; this.muy.X = r - s; this.muy.Z = _; this.RootItem.SetUIWorldLocation(this.muy.ToUeVectorOld())) : t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Bag ? (this.qSy.Set(.5, 1); this.RootItem.SetPivot(this.qSy.ToUeVector2D()); r = a.X + h + o; this.muy.X = r + s; this.muy.Z = _; this.RootItem.SetUIWorldLocation(this.muy.ToUeVectorOld())) : t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Bench ? (this.qSy.Set(.5, 0); this.RootItem.SetPivot(this.qSy.ToUeVector2D()); a = this.uZS() * ADAPTIVE_GAP_RATE * i + n, (h = LguiUtil_1.LguiUtil.GetAdaptiveTipsPositionByParam(e; this.RootItem,
                     {
                         RealWidth: a
                     })).Z = _; this.RootItem.SetUIWorldLocation(h.ToUeVectorOld())) : t === DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Battle && (o = {
                         RealWidth: GAP_WITHOUT_STAR * ADAPTIVE_GAP_RATE * i + n,
                         BottomOffset: ADAPTIVE_BOTTOM_OFFSET
-                    }; this.bcM() && (o.TopOffset = ADAPTIVE_TOP_OFFSET); r = LguiUtil_1.LguiUtil.GetAdaptiveTipsPositionByParam(e; this.RootItem, o); this.RootItem.SetUIWorldLocation(r.ToUeVectorOld()))
+                    }; this._DM() && (o.TopOffset = ADAPTIVE_TOP_OFFSET); r = LguiUtil_1.LguiUtil.GetAdaptiveTipsPositionByParam(e; this.RootItem, o); this.RootItem.SetUIWorldLocation(r.ToUeVectorOld()))
                 }
             }
         }
     }
-    bcM()
+    _DM()
     {
         var i = this.fGt?.ItemLeftTopPos;
         return void 0 !== i && i.RowIndex >= DangoBrawlDefine_1.DangoBrawlConst.DefaultGridWeight - 1
     }
-    qNS()
+    uZS()
     {
         var i;
         return !(void 0 === this.fGt || this.fGt.ItemId <= 0) && (i = DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateId(this.fGt.ItemId), 0 < DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateStarPanelPosList(i).length) ? GAP_WITH_STAR : GAP_WITHOUT_STAR
@@ -257,17 +257,17 @@ this.SetTextureAsync(i; this.GetTexture(3))];
     }
     SetTipsVisible(i)
     {
-        i ? (i = this.fGt?.OperationMode !== DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover; this.lLt?.RootUIComp?.SetUIActive(i); this.LNS || (this.LNS = !0; this.iU_?.StopSequenceByKey("Close"); this.iU_?.PlaySequence("Start")); this.ONS()) : (++this.AuM; this.lLt?.RootUIComp?.SetUIActive(!1); this.LNS ? (this.LNS = !1; this.iU_?.PlaySequence("Close"); this.fGt = void 0) : this.SetUiActive(!1); this.kNS(!1))
+        i ? (i = this.fGt?.OperationMode !== DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover; this.lLt?.RootUIComp?.SetUIActive(i); this.tZS || (this.tZS = !0; this.iU_?.StopSequenceByKey("Close"); this.iU_?.PlaySequence("Start")); this._ZS()) : (++this.ubM; this.lLt?.RootUIComp?.SetUIActive(!1); this.tZS ? (this.tZS = !1; this.iU_?.PlaySequence("Close"); this.fGt = void 0) : this.SetUiActive(!1); this.hZS(!1))
     }
-    ONS()
+    _ZS()
     {
-        var i = this.LNS && this.fGt?.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover;
-        this.kNS(i)
+        var i = this.tZS && this.fGt?.OperationMode === DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Hover;
+        this.hZS(i)
     }
-    kNS(i)
+    hZS(i)
     {
         var t;
-        Info_1.Info.IsPcPlatform() && this.BNS !== i && void 0 !== (t = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem) && ((this.BNS = i) ? t.OnScrollTriggeredDelegate.Bind(this.xNS) : t.OnScrollTriggeredDelegate.Unbind())
+        Info_1.Info.IsPcPlatform() && this.sZS !== i && void 0 !== (t = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem) && ((this.sZS = i) ? t.OnScrollTriggeredDelegate.Bind(this.aZS) : t.OnScrollTriggeredDelegate.Unbind())
     }
     GetCombineInfoBtnItem()
     {

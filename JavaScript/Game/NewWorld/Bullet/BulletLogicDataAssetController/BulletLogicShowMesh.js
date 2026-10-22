@@ -69,7 +69,7 @@ class BulletLogicShowMesh extends BulletLogicController_1.BulletLogicController
         var t = this.Bullet.GetBulletInfo().Target;
         if (t)
         {
-            var e = t.GetComponent(89);
+            var e = t.GetComponent(90);
             if (e)
             {
                 e = e.GetWeaponMesh();

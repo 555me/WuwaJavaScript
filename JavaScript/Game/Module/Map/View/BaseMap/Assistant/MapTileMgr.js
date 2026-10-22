@@ -110,7 +110,7 @@ class MapTileMgr
         this.TotalTileSize = Vector2D_1.Vector2D.Create();
         this.x1g = !0;
         this.ipC = new Map;
-        this.mYS = new Map;
+        this.qdM = new Map;
         this.tAi = () =>
         {
             this.o1g.forEach(i =>
@@ -291,7 +291,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
         this.qUi = void 0;
         this.J__ = void 0;
         this.GUi = void 0;
-        this.mYS.clear();
+        this.qdM.clear();
         this.vKs = void 0;
         this.Yfe = !0
     }
@@ -413,13 +413,13 @@ this.Cfc], ["gravity", e]), new Promise(i =>
         }
         return [t, i]
     }
-    static S1M(i, t)
+    static JRM(i, t)
     {
         return [Math.max(i, -1), 1 - Math.min(t, 1)]
     }
     Tfc(i)
     {
-        var [t, e] = MapTileMgr.S1M(i.MaxX, i.MinX), [s, a] = MapTileMgr.S1M(i.MaxY, i.MinY);
+        var [t, e] = MapTileMgr.JRM(i.MaxX, i.MinX), [s, a] = MapTileMgr.JRM(i.MaxY, i.MinY);
         h = Math.max(t, e);
         _ = Math.max(s, a);
         this.kUi.SetWidth(2 * h * MapDefine_1.DETAIL_TILE_REALSIZE);
@@ -587,7 +587,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     }
     ozs(e, s, a, i, t)
     {
-        this.mYS.delete(e);
+        this.qdM.delete(e);
         var h = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(s.toString() + "_" + a.toString(); this._Ui; this.Cfc);
         if (!h || StringUtils_1.StringUtils.IsEmpty(h.MapTilePath)) e.SetColor(this.ish);
         else
@@ -599,7 +599,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                     _ = _.MiniMapTilePath.find(i => i.includes(s + "_" + a));
                     if (_)
                     {
-                        this.mYS.set(e, _);
+                        this.qdM.set(e, _);
                         _ = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(_);
                         if (StringUtils_1.StringUtils.IsEmpty(_)) Log_1.Log.CheckError() && Log_1.Log.Error("Map", 35, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", ["x", s], ["y", a], ["MultiMapId", i], ["AreaId", t]);
                         e.SetColor(this.ish);
@@ -807,7 +807,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                     _ = Number(h[2]);
                     r = Number(h[3]);
                     const M = this.GUi[t - 1];
-                    this.mYS.set(M, o), a && M.SetColor(this.ish);
+                    this.qdM.set(M, o), a && M.SetColor(this.ish);
                     M.SetAnchorOffsetX((_ - .5) * MapDefine_1.DETAIL_TILE_SPACE);
                     M.SetAnchorOffsetY((r - .5) * MapDefine_1.DETAIL_TILE_SPACE);
                     M.SetHierarchyIndex(t);
@@ -982,7 +982,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     nsh(i, t; e = 0)
     {
         var s, a;
-        i && i.texture && ((s = i.texture.GetName()) === MAP_TILE_COMMON ? i.SetColor(this.ish) : (s = this.hsh(s); 2 === this.Ata ? (a = this.mYS.get(i)) && this.ipC.has(a) && this.ipC.get(a).some(i =>
+        i && i.texture && ((s = i.texture.GetName()) === MAP_TILE_COMMON ? i.SetColor(this.ish) : (s = this.hsh(s); 2 === this.Ata ? (a = this.qdM.get(i)) && this.ipC.has(a) && this.ipC.get(a).some(i =>
         {
             return (ConfigManager_1.ConfigManager.MapConfig.GetMapFogByAreaId(i) ?? []).some(i => this.OpenFogSet?.has(i.Fog))
         }) && i.SetColor(ColorUtils_1.ColorUtils.ColorWhile) : s ? (t?.IsValid() && i.SetCustomMaterialTextureParameter(FOG_TEXTURE_NAME, t); a = this.lsh(s); i.SetColor(a)) : i.SetColor(this.ish)))
@@ -1115,7 +1115,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
             this.xUi.MaxY = Math.max(i; this.xUi.MaxY);
             this.xUi.MinY = Math.min(i; this.xUi.MinY)
         }
-        var [e, s] = MapTileMgr.S1M(this.xUi.MaxX; this.xUi.MinX), [a, h] = MapTileMgr.S1M(this.xUi.MaxY; this.xUi.MinY);
+        var [e, s] = MapTileMgr.JRM(this.xUi.MaxX; this.xUi.MinX), [a, h] = MapTileMgr.JRM(this.xUi.MaxY; this.xUi.MinY);
         e = Math.max(e, s);
         s = Math.max(a, h);
         this.TotalTileSize.Set(2 * e * MapDefine_1.DETAIL_TILE_REALSIZE, 2 * s * MapDefine_1.DETAIL_TILE_REALSIZE)

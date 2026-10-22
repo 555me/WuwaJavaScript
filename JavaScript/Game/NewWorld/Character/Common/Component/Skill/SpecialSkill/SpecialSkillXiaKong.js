@@ -51,7 +51,7 @@ class SpecialSkillXiaKongSummoned
     }
     Init(t)
     {
-        t?.Valid && void 0 !== t.Entity && (this.EntityHandle = t; this.AnimComp = t.Entity.GetComponent(195), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe))
+        t?.Valid && void 0 !== t.Entity && (this.EntityHandle = t; this.AnimComp = t.Entity.GetComponent(196), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe))
     }
     Destroy()
     {
@@ -110,7 +110,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
                 var t;
                 i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
                 if (i)
-                    for (const e of this.ok1) e?.Valid && (t = e.Entity?.GetComponent(1))?.DisableActorHandle.Empty && Vector_1.Vector.DistSquared(t.ActorLocationProxy, i) > MAX_DISTANCE_SQUARED && e.Entity.GetComponent(45)?.StopAllSkills("幻影距离主体过远")
+                    for (const e of this.ok1) e?.Valid && (t = e.Entity?.GetComponent(1))?.DisableActorHandle.Empty && Vector_1.Vector.DistSquared(t.ActorLocationProxy, i) > MAX_DISTANCE_SQUARED && e.Entity.GetComponent(46)?.StopAllSkills("幻影距离主体过远")
             }
         };
         this.BJe = (t, i, e) =>
@@ -144,7 +144,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
                     ControllerHolder_1.ControllerHolder.CreatureController.SetActorMovable(_.Entity, !0, "同步幻影技能动作");
                     break
                 } var h;
-            i !== LOOP_SKILL_ID || s < LOOP_END_TIME || (i = LOOP_END_TIME - LOOP_START_TIME; i = s - Math.floor((s - LOOP_START_TIME) / i) * i, (h = EntitySystem_1.EntitySystem.GetComponent(t, 195))?.Valid && h.MontageSetPosition(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空模拟端蒙太奇开始时间超过总长度，重设开始时间", ["修正前", s], ["修正后", i]))
+            i !== LOOP_SKILL_ID || s < LOOP_END_TIME || (i = LOOP_END_TIME - LOOP_START_TIME; i = s - Math.floor((s - LOOP_START_TIME) / i) * i, (h = EntitySystem_1.EntitySystem.GetComponent(t, 196))?.Valid && h.MontageSetPosition(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空模拟端蒙太奇开始时间超过总长度，重设开始时间", ["修正前", s], ["修正后", i]))
         };
         this.lF1 = (t, i) =>
         {
@@ -166,11 +166,11 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
         this.E0 = this.Jh.Id;
         var t = this.Jh.GetComponent(0);
         this.Wpo = t.GetCreatureDataId();
-        this.TSo = this.Jh.GetComponent(45);
-        this.a1c = this.Jh.GetComponent(197);
-        this.Xte = this.Jh.GetComponent(213);
-        this.Wwc = this.Jh.GetComponent(190);
-        this.m1t = this.Jh.GetComponent(210);
+        this.TSo = this.Jh.GetComponent(46);
+        this.a1c = this.Jh.GetComponent(198);
+        this.Xte = this.Jh.GetComponent(215);
+        this.Wwc = this.Jh.GetComponent(191);
+        this.m1t = this.Jh.GetComponent(212);
         this.bx1 = [void 0, void 0, void 0, void 0];
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId();
         this.aO1 && (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam; this.uF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie));
@@ -232,7 +232,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
                 {
                     var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i);
                     if (!e?.Valid) return;
-                    (t = e.Entity?.GetComponent(197)) && (this.bx1[i] = t)
+                    (t = e.Entity?.GetComponent(198)) && (this.bx1[i] = t)
                 }
                 return t ? (t.AddForceTimeScale(this.a1c.CurrentTimeScale, FORCE_TIME_SCALE_LOCK_KEY), t) : void 0
             }
@@ -262,7 +262,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     _F1(t)
     {
-        this.l1c && t?.Entity === this.Jh && ((t = this.GetNextEndCircleAttrValue()) >= SUCC_MIN_ATTR_VALUE && t < SUCC_MAX_ATTR_VALUE && this.rRc(!0); this.Jh?.GetComponent(105)?.DisableRoleWithoutEffect())
+        this.l1c && t?.Entity === this.Jh && ((t = this.GetNextEndCircleAttrValue()) >= SUCC_MIN_ATTR_VALUE && t < SUCC_MAX_ATTR_VALUE && this.rRc(!0); this.Jh?.GetComponent(106)?.DisableRoleWithoutEffect())
     }
     u1c()
     {

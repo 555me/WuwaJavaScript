@@ -55,7 +55,9 @@ let PasserbyGeneratorComponent = class PasserbyGeneratorComponent extends Entity
         var e = (0, IComponent_1.getComponent)(this.EIe.GetPbEntityInitData().ComponentsData, "PasserbyNpcSpawnComponent");
         if (!e?.SpawnConfig.MinDistance) return !(this.Din = !1);
         this.Lin = e.SpawnConfig.MinDistance * e.SpawnConfig.MinDistance;
-        for (const r of e.MoveConfig.Routes)
+        e = e.MoveConfig;
+        if ("Spline" !== e?.Type || !e.Routes) return !(this.Din = !1);
+        for (const r of e.Routes)
         {
             var t = r.SplineEntityId;
             o = new GameSplineComponent_1.GameSplineComponent(t);
@@ -82,7 +84,7 @@ this.EIe?.GetPbDataId()])
         var o = Protocol_1.Aki.Protocol.rts.create();
         o.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId());
         o.eKn = t;
-        o.tKn = e, Net_1.Net.Call(29764, o; e =>
+        o.tKn = e, Net_1.Net.Call(21857, o; e =>
         {
             e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "请求行人生成器生成NPC失败", ["CreatureId";
 this.Hte?.CreatureData.GetCreatureDataId()], ["SplineId", t], ["ErrorCode", e.Q4n])
@@ -110,6 +112,6 @@ this.Hte?.CreatureData.GetCreatureDataId()], ["SplineId", t], ["ErrorCode", e.Q4
         }
     }
 };
-PasserbyGeneratorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(232)], PasserbyGeneratorComponent);
+PasserbyGeneratorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(234)], PasserbyGeneratorComponent);
 exports.PasserbyGeneratorComponent = PasserbyGeneratorComponent;
 //# sourceMappingURL=PasserbyGeneratorComponent.js.map

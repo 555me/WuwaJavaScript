@@ -92,7 +92,7 @@ this.Mxl]]
     {
         var i = this.$_v(e);
         this.GetButton(13)?.RootUIComp.SetUIActive(i);
-        this.GetButton(14)?.RootUIComp.SetUIActive(this.R$y(e) && !e.IsMaxLevel)
+        this.GetButton(14)?.RootUIComp.SetUIActive(this.QtS(e) && !e.IsMaxLevel)
     }
     async j_v(e)
     {
@@ -104,13 +104,13 @@ this.Mxl]]
         var i = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId();
         return e.SeasonId === i
     }
-    w$y(e)
+    XtS(e)
     {
         return e.CycleId === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CycleId
     }
-    R$y(e)
+    QtS(e)
     {
-        return 0 === e.CycleId ? this.$_v(e) : this.$_v(e) && this.w$y(e)
+        return 0 === e.CycleId ? this.$_v(e) : this.$_v(e) && this.XtS(e)
     }
     zOv(e)
     {

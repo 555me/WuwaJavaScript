@@ -65,8 +65,8 @@ class CharacterPart
         this.HitBoneName = "";
         this.BaseEntity = t;
         this.ActorComp = t.GetComponent(3);
-        this.TagComponent = t.GetComponent(225);
-        this.AttributeComp = t.GetComponent(190);
+        this.TagComponent = t.GetComponent(227);
+        this.AttributeComp = t.GetComponent(191);
         this.Index = i;
         this.PartTag = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.部位标签.TagName);
         this.ActiveTag = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.部位激活标签.TagName);
@@ -172,7 +172,7 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
     }
     OnInit()
     {
-        return this.TagComponent = this.Entity.GetComponent(225);
+        return this.TagComponent = this.Entity.GetComponent(227);
         this.Entity.GetComponent(3).Actor?.DtCharacterPart && (this.ajr = !0), !0
     }
     OnActivate()
@@ -255,7 +255,7 @@ this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.�
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
         if (e)
         {
-            var s = e.Entity.GetComponent(77);
+            var s = e.Entity.GetComponent(78);
             for (const h of i.xTs) s.GetPartByIndex(h.jjn)?.UpdatePartInfo(h)
         }
     }
@@ -266,7 +266,7 @@ this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.�
         if (e)
         {
             CombatLog_1.CombatLog.Info("Part", t, "PartComponentInitNotify");
-            var s = e.Entity.GetComponent(77);
+            var s = e.Entity.GetComponent(78);
             for (const h of i._ys.PTs) s.GetPartByIndex(h.jjn)?.UpdatePartInfo(h)
         }
     }
@@ -278,6 +278,6 @@ this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.�
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("RFn", !1)], CharacterPartComponent, "PartUpdateNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("xFn", !1)], CharacterPartComponent, "PartComponentInitNotify", null);
-CharacterPartComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(77)], CharacterPartComponent);
+CharacterPartComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(78)], CharacterPartComponent);
 exports.CharacterPartComponent = CharacterPartComponent;
 //# sourceMappingURL=CharacterPartComponent.js.map

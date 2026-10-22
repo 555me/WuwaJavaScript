@@ -117,7 +117,7 @@ class BulletInfo
         this.SummonServerEntityId = 0;
         this.BornFrameCount = void 0;
         this.PreContextId = void 0;
-        this.$oS = void 0;
+        this.NmS = void 0;
         this.ContextIdSubmitted = !1;
         this.jHo = () =>
         {
@@ -292,27 +292,27 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerSkillComp()
     {
-        return this.BHo || (this.BHo = this.Attacker?.GetComponent(44));
+        return this.BHo || (this.BHo = this.Attacker?.GetComponent(45));
         this.BHo
     }
     get AttackerBuffComp()
     {
-        return this.bHo || (this.bHo = this.Attacker?.GetComponent(230));
+        return this.bHo || (this.bHo = this.Attacker?.GetComponent(232));
         this.bHo
     }
     get AttackerMoveComp()
     {
-        return this.qHo || (this.qHo = this.Attacker?.GetComponent(196));
+        return this.qHo || (this.qHo = this.Attacker?.GetComponent(197));
         this.qHo
     }
     get AttackerAudioComponent()
     {
-        return this.GHo || (this.GHo = this.Attacker?.GetComponent(57));
+        return this.GHo || (this.GHo = this.Attacker?.GetComponent(58));
         this.GHo
     }
     get AttackerTagComponent()
     {
-        return this.f90 || (this.f90 = this.Attacker?.GetComponent(225));
+        return this.f90 || (this.f90 = this.Attacker?.GetComponent(227));
         this.f90
     }
     get Target()
@@ -346,18 +346,18 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get ContextId()
     {
-        return this.ContextIdSubmitted || this.WoS();
-        this.$oS
+        return this.ContextIdSubmitted || this.VmS();
+        this.NmS
     }
     set ContextId(t)
     {
-        this.$oS = t
+        this.NmS = t
     }
     get ContextIdRaw()
     {
-        return this.$oS
+        return this.NmS
     }
-    WoS()
+    VmS()
     {
         Info_1.Info.IsBuildDevelopmentOrDebug && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "[子弹协议时序错误] 引用 ContextId 早于 CreateBulletPush，应在 OnAfterInit 之后执行", ["子弹表ID";
 this.BulletRowName], ["子弹实体ID";

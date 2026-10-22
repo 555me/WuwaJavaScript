@@ -69,7 +69,7 @@ class NpcFacialExpressionController
         };
         this.E0 = t;
         this.wDe = EntitySystem_1.EntitySystem.GetComponent(t, 0)?.GetPbDataId();
-        this.oRe = EntitySystem_1.EntitySystem.GetComponent(t, 49);
+        this.oRe = EntitySystem_1.EntitySystem.GetComponent(t, 50);
         this.Hte = EntitySystem_1.EntitySystem.GetComponent(t, 2)
     }
     Init()
@@ -126,7 +126,7 @@ this.wDe]))
             case "AnimSequence":
                 this.nZc(t)
         }
-        var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(49);
+        var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(50);
         return e?.Valid && (e.DisableBlink = t.DisableBlink), !0
     }
     Rer(t)
@@ -285,7 +285,7 @@ this.wDe], ["FaceId", t]), 0) : (i = this.Iif(); this.$7a.add(i); this.Z0a(t); t
                 case "AnimSequence":
                     this.uJc?.IsValid() && this.nZc(this.uJc)
             }
-            var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(49);
+            var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(50);
             e?.Valid && (e.DisableBlink = !1);
             this._Jc = void 0;
             this.HOc = void 0;

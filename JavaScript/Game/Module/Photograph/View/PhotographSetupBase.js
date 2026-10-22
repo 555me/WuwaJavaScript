@@ -36,7 +36,7 @@ class PhotographSetupBase extends UiPanelBase_1.UiPanelBase
     }
     SetEnable(e)
     {
-        this.SetActive(e)
+        this.SetUiActive(e)
     }
     SetLock(e)
     {}

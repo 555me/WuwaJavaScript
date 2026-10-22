@@ -20,7 +20,7 @@ class TsAnimNotifyLeaveVehicle extends TsAnimNotifyBase_1.default
     {
         var i;
         e = e.GetOwner();
-        return e instanceof TsBaseVehicle_1.default && (e = e.GetEntityNoBlueprint()?.GetComponent(254))?.Driver && (i = e.Driver.GetComponent(1)?.IsMoveAutonomousProxy ?? !1, e.TryLeaveAtOnce(e.Driver; this.ExitType ? 1 : 0, "TsAnimNotifyLeaveVehicle", !i)), !0
+        return e instanceof TsBaseVehicle_1.default && (e = e.GetEntityNoBlueprint()?.GetComponent(256))?.Driver && (i = e.Driver.GetComponent(1)?.IsMoveAutonomousProxy ?? !1, e.TryLeaveAtOnce(e.Driver; this.ExitType ? 1 : 0, "TsAnimNotifyLeaveVehicle", !i)), !0
     }
     GetNotifyName()
     {

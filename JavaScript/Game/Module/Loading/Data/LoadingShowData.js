@@ -20,7 +20,7 @@ class LoadingShowData
         this.PGc = 0;
         this._Ui = 0;
         this.L9e = 0;
-        this.XXS = [];
+        this.ydM = [];
         this.Zed = 0
     }
     Initialize()
@@ -64,12 +64,12 @@ class LoadingShowData
         this.PGc = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerLevel();
         this._Ui = ModelManager_1.ModelManager.GameModeModel.MapId;
         this.L9e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(), 0 !== ModelManager_1.ModelManager.LoadingModel.TargetTeleportId && void 0 !== ModelManager_1.ModelManager.LoadingModel.TargetTeleportId && (t = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(ModelManager_1.ModelManager.LoadingModel.TargetTeleportId); ModelManager_1.ModelManager.LoadingModel.TargetTeleportId = 0, t) && void 0 !== (t = ModelManager_1.ModelManager.CreatureModel?.GetEntityData(t.TeleportEntityConfigId, t.MapId)) && (this.L9e = t.AreaId);
-        this.XXS = ModelManager_1.ModelManager.AreaModel.GetAllAreaIdInheritableById(this.L9e)
+        this.ydM = ModelManager_1.ModelManager.AreaModel.GetAllAreaIdInheritableById(this.L9e)
     }
-    YXS(t)
+    SdM(t)
     {
         for (const e of t.AreaId)
-            if (this.XXS.includes(e)) return !0;
+            if (this.ydM.includes(e)) return !0;
         return !1
     }
     UGc()
@@ -78,7 +78,7 @@ class LoadingShowData
         a = ConfigManager_1.ConfigManager.LoadingConfig.GetLevelArea();
         o = [];
         n = [];
-        for (const M of a) 1 !== M.Id && 0 === M.Type && (t = this.PGc >= M.LevelRange[0] && this.PGc <= M.LevelRange[1]; e = M.MapId.includes(this._Ui); r = this.YXS(M); i = 0 === M.ConditionGroup || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(M.ConditionGroup.toString(), void 0), t && e && i && o.push(M), t && r && i) && n.push(M);
+        for (const M of a) 1 !== M.Id && 0 === M.Type && (t = this.PGc >= M.LevelRange[0] && this.PGc <= M.LevelRange[1]; e = M.MapId.includes(this._Ui); r = this.SdM(M); i = 0 === M.ConditionGroup || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(M.ConditionGroup.toString(), void 0), t && e && i && o.push(M), t && r && i) && n.push(M);
         var s = 0 < o.length ? o : n;
         h = s.filter(t => t.IsLimitShow);
         s = s.filter(t => !t.IsLimitShow);

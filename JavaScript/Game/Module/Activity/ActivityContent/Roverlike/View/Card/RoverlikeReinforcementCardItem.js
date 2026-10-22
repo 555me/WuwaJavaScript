@@ -18,10 +18,10 @@ class RoverlikeReinforcementCardItem extends RoverlikeMultiUseGridProxyAbstract_
         super(...arguments);
         this.$8i = void 0;
         this.aWt = void 0;
-        this.tuS = !1;
-        this.iuS = () =>
+        this.DSS = !1;
+        this.USS = () =>
         {
-            this.tuS || (this.sNv(); this.tuS = !0)
+            this.DSS || (this.sNv(); this.DSS = !0)
         };
         this.sNv = () =>
         {
@@ -52,7 +52,7 @@ this.jCv]]
     OnStart()
     {
         this.GetScrollViewWithScrollbar(6)?.OnScrollValueChange.Bind(this.sNv);
-        this.GetScrollViewWithScrollbar(6)?.OnLateUpdate.Bind(this.iuS);
+        this.GetScrollViewWithScrollbar(6)?.OnLateUpdate.Bind(this.USS);
         var t = {
             UiText: this.GetText(2),
             ViewType: 0,
@@ -67,7 +67,7 @@ this.jCv]]
     Refresh(t, i, e)
     {
         this.$8i = t;
-        this.tuS = !1;
+        this.DSS = !1;
         var r;
         s = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRoleEnhanceConfig(t.ConfigId);
         s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name); this.SetSpriteByPath(s.Icon; this.GetSprite(3), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Desc, ...s.DescParams), (r = !StringUtils_1.StringUtils.IsEmpty(s.AdditionText)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.AdditionText, ...s.AdditionParams); this.GetText(4).SetUIActive(r); this.GetItem(5).SetUIActive(s.IsRecommend); this.GetExtendToggle(0).SetToggleState(i ? 1 : 0, !1); this.GetExtendToggle(0).SetSelfInteractive(t.AllowToggleInteract ?? !0); this.sNv())

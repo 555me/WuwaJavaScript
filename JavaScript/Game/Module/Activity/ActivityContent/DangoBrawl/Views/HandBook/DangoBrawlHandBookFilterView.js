@@ -21,20 +21,20 @@ class DangoBrawlHandBookFilterView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.XqS = [];
-        this.YqS = t =>
+        this.MzS = [];
+        this.EzS = t =>
         {
-            this.XqS.length = 0;
-            this.XqS.push(...t)
+            this.MzS.length = 0;
+            this.MzS.push(...t)
         };
         this.Zs_ = () =>
         {
-            this.zqS?.ResetSelection();
-            this.XqS.length = 0
+            this.IzS?.ResetSelection();
+            this.MzS.length = 0
         };
         this.Qho = () =>
         {
-            this.yUc?.OnConfirm?.(this.XqS);
+            this.yUc?.OnConfirm?.(this.MzS);
             this.CloseMe()
         }
     }
@@ -47,15 +47,15 @@ this.Qho]]
     }
     async OnBeforeStartAsync()
     {
-        this.zqS = new DangoBrawlHandBookFilterSortItem_1.DangoBrawlHandBookFilterSortItem;
-        this.zqS.OnClickSortList = this.YqS, await this.zqS.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.IzS = new DangoBrawlHandBookFilterSortItem_1.DangoBrawlHandBookFilterSortItem;
+        this.IzS.OnClickSortList = this.EzS, await this.IzS.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     OnBeforeShow()
     {
         this.yUc = this.OpenParam;
-        this.XqS.length = 0;
-        this.XqS.push(...this.yUc?.SelectedOccupationIds ?? []);
-        this.zqS?.SetSelectedIds(this.XqS)
+        this.MzS.length = 0;
+        this.MzS.push(...this.yUc?.SelectedOccupationIds ?? []);
+        this.IzS?.SetSelectedIds(this.MzS)
     }
 }
 exports.DangoBrawlHandBookFilterView = DangoBrawlHandBookFilterView;

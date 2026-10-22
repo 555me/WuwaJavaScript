@@ -39,7 +39,7 @@ let BaseCharacterComponent = class BaseCharacterComponent extends BaseActorCompo
     {
         super(...arguments);
         this.SubEntityType = 0;
-        this.EntityType = Protocol_1.Aki.Protocol.kks.Proto_Npc;
+        this.EntityType = Protocol_1.Aki.Protocol.kks.sDS;
         this.ModelResPath = "";
         this.ClassDefaultObject = void 0;
         this.wBn = !1;
@@ -56,7 +56,7 @@ let BaseCharacterComponent = class BaseCharacterComponent extends BaseActorCompo
     SetCamp(t)
     {
         var e = this.Entity.GetComponent(0);
-        e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Npc && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Animal || ((e = e?.GetEntityCamp()) || 0 === e) && t instanceof TsBaseCharacter_1.default && (t.Camp = e)
+        e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.sDS && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Animal || ((e = e?.GetEntityCamp()) || 0 === e) && t instanceof TsBaseCharacter_1.default && (t.Camp = e)
     }
     FixActorLocation(t; e = !0; o = void 0; r = "unknown.FixActorLocation"; i = !0; a = !1)
     {
@@ -110,7 +110,7 @@ this.CreatureDataInternal.GetPbDataId()], ["isHit", h], ["hitResult.bBlockingHit
             }
             return this.ActorUpProxy.Multiply(this.ScaledHalfHeight - this.ScaledRadius + FIX_LOCATION_TOLERANCE, MathUtils_1.MathUtils.CommonTempVector), l.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixBornLocation] 实体地面修正:射线碰到地面", ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId";
-this.CreatureDataInternal.GetPbDataId()], ["Actors", e], ["HitLocationIndex", o], ["HitLocationName", r], ["经过修正的位置", l], ["Context", n]), !this.wBn && this.CreatureDataInternal.IsNpc() && (this.wBn = !0; a = this.Entity.GetComponent(195)) && a.Actor?.Mesh && (t = a.GetMeshTransform().GetLocation(), MathUtils_1.MathUtils.CommonTempVector.Set(0, 0, -FIX_LOCATION_TOLERANCE), a.AddModelLocation(MathUtils_1.MathUtils.CommonTempVector), s) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 51, "[CharacterActorComponent.FixBornLocation] 实体地面修正:模型位置修正", ["CreatureDataId";
+this.CreatureDataInternal.GetPbDataId()], ["Actors", e], ["HitLocationIndex", o], ["HitLocationName", r], ["经过修正的位置", l], ["Context", n]), !this.wBn && this.CreatureDataInternal.IsNpc() && (this.wBn = !0; a = this.Entity.GetComponent(196)) && a.Actor?.Mesh && (t = a.GetMeshTransform().GetLocation(), MathUtils_1.MathUtils.CommonTempVector.Set(0, 0, -FIX_LOCATION_TOLERANCE), a.AddModelLocation(MathUtils_1.MathUtils.CommonTempVector), s) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 51, "[CharacterActorComponent.FixBornLocation] 实体地面修正:模型位置修正", ["CreatureDataId";
 this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()], ["OrigMeshLocation", t], ["FixMeshLocation";
 a.GetMeshTransform().GetLocation()], ["Context", n]), ModelManager_1.ModelManager.TraceElementModel.ClearActorTrace(), [!0, l]
@@ -141,7 +141,7 @@ o.GetCreatureDataId()], ["ModelId", t])
     }
     UpdateModelResPath()
     {
-        if (this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc)
+        if (this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS)
         {
             var e = this.CreatureDataInternal.GetModelConfig();
             if (e)
@@ -161,7 +161,7 @@ o.GetCreatureDataId()], ["ModelId", t])
     SwitchFace(t, e)
     {
         var o;
-        this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc && (o = this.CreatureDataInternal.GetModelConfig(), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(o.DA)) && (t ? e?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e) : (t = o.DA.AssetPathName?.toString())?.length && "None" !== t && (e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(o.DA.AssetPathName?.toString(), UE.PD_NpcSetupData_C))?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && e.Skel_Face?.IsValid() && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e.Skel_Face))
+        this.CreatureDataInternal.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS && (o = this.CreatureDataInternal.GetModelConfig(), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(o.DA)) && (t ? e?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e) : (t = o.DA.AssetPathName?.toString())?.length && "None" !== t && (e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(o.DA.AssetPathName?.toString(), UE.PD_NpcSetupData_C))?.IsValid() && this.ActorInternal instanceof TsBaseCharacter_1.default && e.Skel_Face?.IsValid() && CombineMeshTool_1.CombineMeshTool.SetFace(this.ActorInternal, e.Skel_Face))
     }
     GetWatchedPoint()
     {

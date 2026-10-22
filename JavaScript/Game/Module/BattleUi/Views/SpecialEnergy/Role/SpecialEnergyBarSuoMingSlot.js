@@ -13,16 +13,16 @@ class SpecialEnergyBarSuoMingSlotItem extends SpecialEnergyBarSlotItem_1.Special
     constructor()
     {
         super(...arguments);
-        this.saS = void 0
+        this.iCS = void 0
     }
     OnRegisterComponent()
     {
         super.OnRegisterComponent();
         this.ComponentRegisterInfos.push([9, UE.UINiagara])
     }
-    SwitchFullEffect(t, e)
+    SwitchFullEffect(t)
     {
-        this.saS !== t && (this.saS = t; this.GetUiNiagara(3).SetUIActive(!t && e); this.GetUiNiagara(9).SetUIActive(t))
+        this.iCS !== t && (this.iCS = t; this.GetUiNiagara(3).SetUIActive(!t); this.GetUiNiagara(9).SetUIActive(t))
     }
     UpdateFinalEffectPercent(t)
     {
@@ -34,9 +34,8 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     constructor()
     {
         super(...arguments);
-        this.aaS = void 0;
-        this.ryM = void 0;
-        this.haS = []
+        this.rCS = void 0;
+        this.oCS = []
     }
     async InitSlotItem(t)
     {
@@ -48,9 +47,9 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     {
         this.OverrideColor = !0, super.OnStart();
         for (let t = 0; t < this.SlotItemList.length;
-            ++t) this._Ty(t; this.Config.EffectColor; this.Config.PointColor)
+            ++t) this.HPy(t; this.Config.EffectColor; this.Config.PointColor)
     }
-    _Ty(t, e, i)
+    HPy(t, e, i)
     {
         e && 0 < e.length && this.SlotItemList[t].SetBarColor(UE.Color.FromHex(e)), i && 0 < i.length && this.SlotItemList[t].SetPointColor(UE.Color.FromHex(i))
     }
@@ -58,10 +57,9 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     {
         super.OnInitData();
         var t = new BattleUiSpecialEnergyBarData_1.SpecialEnergyBarKeyInfo;
-        t = (t.Action = 1; t.ActionType = 4; this.haS.push(t), new BattleUiSpecialEnergyBarData_1.SpecialEnergyBarKeyInfo);
         t.Action = 1;
-        t.ActionType = 6;
-        this.haS.push(t)
+        t.ActionType = 4;
+        this.oCS.push(t)
     }
     RefreshBarPercent(t = !1)
     {
@@ -69,31 +67,24 @@ class SpecialEnergyBarSuoMingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         i = this.GetKeyEnable();
         for (let t = 0; t < this.SlotItemList.length; t++)
         {
-            var s = this.SlotItemList[t];
-            s.SetFullEffectPercent(e * this.SlotNum - t), s.UpdatePercent(e * this.SlotNum - t, 1 <= e)
+            var r = this.SlotItemList[t];
+            r.SetFullEffectPercent(e * this.SlotNum - t), r.UpdatePercent(e * this.SlotNum - t, 1 <= e)
         }
         this.KeyItem?.RefreshKeyEnable(i, t)
     }
     GetKeyEnable()
     {
-        return !!this.ryM || !this.aaS && 1 <= this.PercentMachine.GetCurPercent()
+        return !!this.rCS || 1 <= this.PercentMachine.GetCurPercent()
     }
     SetIsInFinalState(t)
     {
-        this.aaS !== t && (this.aaS = t; this.SwitchFullEffect(); this.SwitchKeyConfig(); this.RefreshBarPercent())
-    }
-    SetIsInPrepareState(t)
-    {
-        this.ryM !== t && (this.ryM = t; this.SwitchFullEffect(); this.SwitchKeyConfig(); this.RefreshBarPercent())
-    }
-    SwitchFullEffect()
-    {
-        var t = this.PercentMachine.GetCurPercent();
-        for (const e of this.SlotItemList) e.SwitchFullEffect(!0 === this.ryM || !0 === this.aaS, 1 <= t)
-    }
-    SwitchKeyConfig()
-    {
-        !0 === this.ryM || !0 === this.aaS ? (this.KeyItem?.SetKeyType(2); this.KeyItem?.SwitchToKeyInfoList(this.haS)) : this.KeyItem?.SwitchToDefault()
+        if (this.rCS !== t)
+        {
+            this.rCS = t;
+            for (const e of this.SlotItemList) e?.SwitchFullEffect(t);
+            t ? this.KeyItem?.SwitchToKeyInfoList(this.oCS) : this.KeyItem?.SwitchToDefault();
+            this.RefreshBarPercent()
+        }
     }
     UpdateFinalStateRemainingPercent(t)
     {

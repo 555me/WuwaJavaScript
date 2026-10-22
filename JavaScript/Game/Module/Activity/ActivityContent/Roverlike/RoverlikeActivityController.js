@@ -18,7 +18,7 @@ class RoverlikeActivityController extends ActivityControllerBase_1.ActivityContr
     constructor()
     {
         super(...arguments);
-        this.pny = e =>
+        this.gay = e =>
         {
             var t = this.GetCurrentActivityData();
             t && (t.QuestData.UpdateTasks(e.cMs ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeQuestTaskUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id))
@@ -65,11 +65,11 @@ class RoverlikeActivityController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24544; this.pny)
+        Net_1.Net.Register(23286; this.gay)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24544)
+        Net_1.Net.UnRegister(23286)
     }
     OnShowActivityFirstUnlockView(e)
     {

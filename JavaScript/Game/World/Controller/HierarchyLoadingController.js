@@ -21,27 +21,20 @@ WXSG_MAPID = (! function (e)
     e[e.Highest = 3] = "Highest"
 }(EQualityHierarchyLevel = EQualityHierarchyLevel ||
 {}), 912);
-MAIN_WORLD_MAPID = 8;
 class HierarchyLoadingController extends ControllerBase_1.ControllerBase
 {
-    static fwM()
-    {
-        var e = ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId;
-        r = Info_1.Info.IsMobilePlatform() ? this.zRM : this.CwM;
-        return !!r.has(e) && (void 0 === (r = r.get(e)) || (e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2), r.has(e)))
-    }
-    static JRM()
+    static H7M()
     {
         var e;
-        return ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === MAIN_WORLD_MAPID && (e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2); this.ZRM.includes(e))
+        r = ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId;
+        return !!this.j7M.has(r) && (void 0 === (r = this.j7M.get(r)) || (e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2), r.has(e)))
     }
     static XRp(e)
     {
         var r = Info_1.Info.IsPcOrGamepadPlatform();
-        a = this.fwM();
-        let i = r ? this.YRp : this.zRp;
-        a = (i = a ? Info_1.Info.IsMobilePlatform() && this.JRM() ? this.eLM : r ? this.pwM : this.vwM : i).get(e);
-        return null != a && this.JRp.get(a) || []
+        let a = r ? this.YRp : this.zRp;
+        r = (a = this.H7M() ? r ? this.$7M : this.W7M : a).get(e);
+        return null != r && this.JRp.get(r) || []
     }
     static ZRp()
     {
@@ -72,16 +65,12 @@ class HierarchyLoadingController extends ControllerBase_1.ControllerBase
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQualityWithValue; this.SKo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap; this.qMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea; this.Hje)
     }
 }
-exports.HierarchyLoadingController = HierarchyLoadingController, (_a = HierarchyLoadingController).ZRM = [44001, 44002, 44003, 44004];
-HierarchyLoadingController.eLp = ["DataLayerRuntime_HideInLow", "DataLayerRuntime_HideInMedium", "DataLayerRuntime_HideInHigh"];
+exports.HierarchyLoadingController = HierarchyLoadingController, (_a = HierarchyLoadingController).eLp = ["DataLayerRuntime_HideInLow", "DataLayerRuntime_HideInMedium", "DataLayerRuntime_HideInHigh"];
 HierarchyLoadingController.JRp = new Map([[EQualityHierarchyLevel.Low, [_a.eLp[0], _a.eLp[1], _a.eLp[2]]], [EQualityHierarchyLevel.Medium, [_a.eLp[1], _a.eLp[2]]], [EQualityHierarchyLevel.High, [_a.eLp[2]]]]);
 HierarchyLoadingController.YRp = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Medium], [3, EQualityHierarchyLevel.High], [4, EQualityHierarchyLevel.Highest], [5, EQualityHierarchyLevel.Highest]]);
-HierarchyLoadingController.zRp = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Medium], [3, EQualityHierarchyLevel.High], [4, EQualityHierarchyLevel.Highest]]);
-HierarchyLoadingController.pwM = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Low], [3, EQualityHierarchyLevel.Medium], [4, EQualityHierarchyLevel.High], [5, EQualityHierarchyLevel.Highest]]);
-HierarchyLoadingController.vwM = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Low], [3, EQualityHierarchyLevel.Medium], [4, EQualityHierarchyLevel.High]]);
-HierarchyLoadingController.eLM = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Low], [3, EQualityHierarchyLevel.High], [4, EQualityHierarchyLevel.Highest]]);
-HierarchyLoadingController.CwM = new Map([[WXSG_MAPID, void 0]]);
-HierarchyLoadingController.zRM = new Map([[WXSG_MAPID, void 0], [MAIN_WORLD_MAPID, new Set([44001, 44002, 44003, 44004])]]);
+HierarchyLoadingController.zRp = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Medium], [3, EQualityHierarchyLevel.High], [4, EQualityHierarchyLevel.Highest]]), HierarchyLoadingController.$7M = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Low], [3, EQualityHierarchyLevel.Medium], [4, EQualityHierarchyLevel.High], [5, EQualityHierarchyLevel.Highest]]);
+HierarchyLoadingController.W7M = new Map([[0, EQualityHierarchyLevel.Low], [1, EQualityHierarchyLevel.Low], [2, EQualityHierarchyLevel.Low], [3, EQualityHierarchyLevel.Medium], [4, EQualityHierarchyLevel.High]]);
+HierarchyLoadingController.j7M = new Map([[WXSG_MAPID, void 0]]);
 HierarchyLoadingController.SKo = e =>
 {
     _a.ZRp()

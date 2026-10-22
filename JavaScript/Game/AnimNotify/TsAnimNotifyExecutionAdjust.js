@@ -30,7 +30,7 @@ class TsAnimNotifyExecutionAdjust extends TsAnimNotifyBase_1.default
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default)
         {
-            var i = e.CharacterActorComponent.Entity.GetComponent(58);
+            var i = e.CharacterActorComponent.Entity.GetComponent(59);
             if (i)
             {
                 i = i.PendingCaughtList.get(this.CaughtId);
@@ -66,7 +66,7 @@ class TsAnimNotifyExecutionAdjust extends TsAnimNotifyBase_1.default
         this.SphereTrace = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.SphereTrace.bIsSingle = !1;
         this.SphereTrace.bIgnoreSelf = !0;
-        this.SphereTrace.bTraceComplex = !1;
+        this.SphereTrace.bTraceComplex = !0;
         this.SphereTrace.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic);
         this.SphereTrace.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet);
         this.SphereTrace.WorldContextObject = GlobalData_1.GlobalData.World

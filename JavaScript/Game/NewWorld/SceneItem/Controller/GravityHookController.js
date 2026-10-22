@@ -18,14 +18,14 @@ class GravityHookController
     static ChangeGravity(r, e, t, a, o, i)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
-        r?.Valid && ((r = r.Entity).GetComponent(259)?.Valid ? this.CY0(r, e, t, a, o, i) : this.pY0(r, e, t, a, o, i))
+        r?.Valid && ((r = r.Entity).GetComponent(261)?.Valid ? this.CY0(r, e, t, a, o, i) : this.pY0(r, e, t, a, o, i))
     }
     static pY0(r, e, t, a, o, i)
     {
-        var l = r.GetComponent(196);
+        var l = r.GetComponent(197);
         if (l?.Valid)
         {
-            var _ = r.GetComponent(60);
+            var _ = r.GetComponent(61);
             if (_?.Valid)
             {
                 _ = _.InteractingTarget;
@@ -37,7 +37,7 @@ class GravityHookController
                         l = l.GravityDirect;
                         l = MathUtils_1.MathUtils.GetAngleByVectorDot(l, v);
                         e = MathUtils_1.MathUtils.RangeClamp(l, e, t, a, o);
-                        t = r.GetComponent(51);
+                        t = r.GetComponent(52);
                         if (t?.Valid)
                         {
                             if (i)
@@ -50,7 +50,7 @@ class GravityHookController
                             t.SetGravityByPriority(0, v, !0, e * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "重力钩锁 更新重力方向", ["GravityDirect", v], ["SmoothSecond", e]);
                             r = _.Entity.GetComponent(1);
                             i = new Protocol_1.Aki.Protocol.DIf;
-                            i.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18495, i; r =>
+                            i.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(27548, i; r =>
                             {
                                 r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "重力钩锁 请求更新重力方向失败")
                             })
@@ -62,10 +62,10 @@ class GravityHookController
     }
     static CY0(t, a, o, i, l, _)
     {
-        var v = t.GetComponent(259);
+        var v = t.GetComponent(261);
         if (v?.Valid)
         {
-            var C = t.GetComponent(62);
+            var C = t.GetComponent(63);
             if (C?.Valid)
             {
                 C = C.InteractingTarget;
@@ -74,11 +74,11 @@ class GravityHookController
                     var n = Vector_1.Vector.Create();
                     if (C.GetGravityDirect(n, !1))
                     {
-                        var C = t.GetComponent(257)?.GravityDirect;
+                        var C = t.GetComponent(259)?.GravityDirect;
                         let r = -1;
                         e = -1;
                         C && (C = MathUtils_1.MathUtils.GetAngleByVectorDot(C, n); a = MathUtils_1.MathUtils.RangeClamp(C, a, o, i, l); r = a * MathUtils_1.MathUtils.SecondToMillisecond; e = 0 < a ? a : C * MathUtils_1.MathUtils.DegToRad / Math.PI * .5);
-                        o = t.GetComponent(258);
+                        o = t.GetComponent(260);
                         i = v.Driver;
                         if (i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && _)
                         {
@@ -90,7 +90,7 @@ class GravityHookController
                             if (!l?.Valid) return;
                             l.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
                         }
-                        o?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]), i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && (a = i.GetComponent(1), (C = new Protocol_1.Aki.Protocol.DIf).F4n = MathUtils_1.MathUtils.NumberToLong(a.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18495, C; r =>
+                        o?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]), i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && (a = i.GetComponent(1), (C = new Protocol_1.Aki.Protocol.DIf).F4n = MathUtils_1.MathUtils.NumberToLong(a.CreatureData.GetCreatureDataId()), Net_1.Net.Call(27548, C; r =>
                         {
                             r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "重力钩锁 载具请求更新驾驶员重力方向失败")
                         }))
@@ -110,7 +110,7 @@ class GravityHookController
         r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
         if (r?.Valid)
         {
-            r = r.Entity.GetComponent(112);
+            r = r.Entity.GetComponent(113);
             if (r?.Valid)
             {
                 r = r.GetCurrentTarget();

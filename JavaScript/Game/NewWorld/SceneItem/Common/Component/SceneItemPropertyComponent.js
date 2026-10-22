@@ -79,8 +79,8 @@ let SceneItemPropertyComponent = class SceneItemPropertyComponent extends Entity
     OnStart()
     {
         var t = this.Entity?.GetComponent(0);
-        return this.Xte = this.Entity?.GetComponent(216);
-        this.cen = this.Entity?.GetComponent(150), t && (t = t.GetPbEntityInitData()) && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityStateComponent"); this.A1n = t?.LockConfig; this.A1n) && (this.Xrh || (this.Xrh = this.Xte?.ListenForTagAddOrRemove(-662723379; this.zrh)); this.sb1 || (this.sb1 = this.Xte?.ListenForTagAddOrRemove(-1584109024; this.ab1)); this.B1n(); this.Jrh()), !0
+        return this.Xte = this.Entity?.GetComponent(218);
+        this.cen = this.Entity?.GetComponent(151), t && (t = t.GetPbEntityInitData()) && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityStateComponent"); this.A1n = t?.LockConfig; this.A1n) && (this.Xrh || (this.Xrh = this.Xte?.ListenForTagAddOrRemove(-662723379; this.zrh)); this.sb1 || (this.sb1 = this.Xte?.ListenForTagAddOrRemove(-1584109024; this.ab1)); this.B1n(); this.Jrh()), !0
     }
     OnEnd()
     {
@@ -128,6 +128,6 @@ let SceneItemPropertyComponent = class SceneItemPropertyComponent extends Entity
         this.Yrh && (e ? this.Xte?.AddTag(t) : this.Xte?.RemoveTag(t))
     }
 };
-SceneItemPropertyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(147)], SceneItemPropertyComponent);
+SceneItemPropertyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(148)], SceneItemPropertyComponent);
 exports.SceneItemPropertyComponent = SceneItemPropertyComponent;
 //# sourceMappingURL=SceneItemPropertyComponent.js.map

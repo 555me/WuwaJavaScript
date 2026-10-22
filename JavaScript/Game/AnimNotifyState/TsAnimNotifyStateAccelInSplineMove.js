@@ -27,27 +27,27 @@ class TsAnimNotifyStateAccelInSplineMove extends TsAnimNotifyStateBase_1.default
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var n = t.GetEntityNoBlueprint();
         if (!n?.Valid) return !1;
-        n = n.GetComponent(124);
+        n = n.GetComponent(125);
         if (!n?.Active) return !1;
         if ("PathLine" !== n.CurrentSplineMoveType) return !1;
         n = t.CharacterActorComponent;
         if (!n) return !1;
-        if (TsAnimNotifyStateAccelInSplineMove.Initialize(); this.InitializeSelf(), n.Entity.GetComponent(195)?.HasKuroRootMotion)
+        if (TsAnimNotifyStateAccelInSplineMove.Initialize(); this.InitializeSelf(), n.Entity.GetComponent(196)?.HasKuroRootMotion)
         {
-            var o = n.Entity.GetComponent(196);
+            var o = n.Entity.GetComponent(197);
             if (!o) return !1;
             let e = this.AddSpeedMap.get(t);
             if (e || (e = Vector_1.Vector.Create(0, 0, 0); this.AddSpeedMap.set(t, e)), TsAnimNotifyStateAccelInSplineMove.CurrentSpeed.DeepCopy(e), !this.CalculateNewSpeed(e, n, i, t)) return !1;
             TsAnimNotifyStateAccelInSplineMove.CurrentSpeed.Addition(e, TsAnimNotifyStateAccelInSplineMove.TmpVector), TsAnimNotifyStateAccelInSplineMove.TmpVector.MultiplyEqual(i / 2), o.MoveCharacter(TsAnimNotifyStateAccelInSplineMove.TmpVector, i, "ANSAccelInSplineMove"), n.ActorVelocityProxy.Addition(e, TsAnimNotifyStateAccelInSplineMove.TmpVector);
             t.CharacterMovement.Velocity = TsAnimNotifyStateAccelInSplineMove.TmpVector.ToUeVectorOld();
-            const r = n.Entity.GetComponent(130);
+            const r = n.Entity.GetComponent(131);
             r?.CacheVelocityInfo("SetActorVelocity")
         }
         else
         {
             if (this.AddSpeedMap.delete(t), TsAnimNotifyStateAccelInSplineMove.CurrentSpeed.FromUeVector(t.CharacterMovement.Velocity), !this.CalculateNewSpeed(TsAnimNotifyStateAccelInSplineMove.CurrentSpeed, n, i, t)) return !1;
             t.CharacterMovement.Velocity = TsAnimNotifyStateAccelInSplineMove.CurrentSpeed.ToUeVectorOld();
-            const r = n.Entity.GetComponent(130);
+            const r = n.Entity.GetComponent(131);
             r?.CacheVelocityInfo("SetActorVelocity")
         }
         return !0

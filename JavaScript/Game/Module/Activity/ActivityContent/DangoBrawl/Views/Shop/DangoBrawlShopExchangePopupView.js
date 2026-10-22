@@ -14,10 +14,10 @@ class DangoBrawlShopExchangePopupView extends GameplayExchangePopView_1.Gameplay
     constructor()
     {
         super(...arguments);
-        this.wVS = 10;
-        this.i_M = 15;
-        this.RVS = 16;
-        this.LVS = "FED12E"
+        this.ZtM = 10;
+        this.xLM = 15;
+        this.JtM = 16;
+        this.eiM = "FED12E"
     }
     CreateNumberSelectComponent(e)
     {
@@ -26,12 +26,12 @@ class DangoBrawlShopExchangePopupView extends GameplayExchangePopView_1.Gameplay
     OnBeforeShow()
     {
         this.ChildPopView?.SetTitleByTextIdAndArg(DangoBrawlDefine_1.EDangoBrawlTextKey.ShopTitle), super.OnBeforeShow();
-        this.TVS()
+        this.ztM()
     }
-    TVS()
+    ztM()
     {
         var e;
-        this.ViewProxy && (this.GetItem(this.i_M)?.SetUIActive(!1); this.GetText(this.RVS)?.SetUIActive(this.ViewProxy.LeftTimeItemVisible && this.ViewProxy.LeftTimeTextVisible), (e = this.GetText(this.wVS)).SetUIActive(this.ViewProxy.LimitTextItemVisible); this.ViewProxy.LimitTextItemVisible) && (GameplayShopUtil_1.GameplayShopUtil.SetText(e; this.ViewProxy.LimitTextData); e.SetColor(UE.Color.FromHex(this.LVS)))
+        this.ViewProxy && (this.GetItem(this.xLM)?.SetUIActive(!1); this.GetText(this.JtM)?.SetUIActive(this.ViewProxy.LeftTimeItemVisible && this.ViewProxy.LeftTimeTextVisible), (e = this.GetText(this.ZtM)).SetUIActive(this.ViewProxy.LimitTextItemVisible); this.ViewProxy.LimitTextItemVisible) && (GameplayShopUtil_1.GameplayShopUtil.SetText(e; this.ViewProxy.LimitTextData); e.SetColor(UE.Color.FromHex(this.eiM)))
     }
 }
 exports.DangoBrawlShopExchangePopupView = DangoBrawlShopExchangePopupView;

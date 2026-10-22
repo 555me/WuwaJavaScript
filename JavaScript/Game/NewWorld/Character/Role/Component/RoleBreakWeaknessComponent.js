@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-    var n;
-    r = arguments.length;
-    a = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    var r;
+    n = arguments.length;
+    a = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, s);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(n = t[h]) && (a = (r < 3 ? n(a) : 3 < r ? n(e, i, a) : n(e, i)) || a);
-    return 3 < r && a && Object.defineProperty(e, i, a), a
+        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (a = (n < 3 ? r(a) : 3 < n ? r(e, i, a) : r(e, i)) || a);
+    return 3 < n && a && Object.defineProperty(e, i, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -46,7 +46,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
         this.Xte = void 0;
         this.I3d = !1;
         this.Gin = void 0;
-        this.QiS = void 0;
+        this.vcS = void 0;
         this.b3d = void 0;
         this._se = 0;
         this.cdg = "";
@@ -73,7 +73,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
         this.xie = (t, e) =>
         {
             var i;
-            e?.Entity === this.Entity && this._se && (e = this._se; i = this.cdg; this.L3d(!1), (t.Entity?.GetComponent(98))?.qG0(e, i) || (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(97))?.HideWeaknessButton())
+            e?.Entity === this.Entity && this._se && (e = this._se; i = this.cdg; this.L3d(!1), (t.Entity?.GetComponent(99))?.qG0(e, i) || (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(98))?.HideWeaknessButton())
         };
         this._Yf = (t, e) =>
         {
@@ -90,7 +90,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
         this.P3d = t =>
         {
             var e, i, s;
-            t === this._se && this.I3d && (0, InputFunctionCommon_1.canResponseInput)(this.Entity) && !this.Dri() && ((t = EntitySystem_1.EntitySystem.Get(this._se)) && (void 0 !== (e = this.nly()) ? (i = t.GetComponent(1)?.Owner, (s = new UE.GameplayEventData).Target = i; this.bkr.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), s)) : SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.TriggerBreakWeakness; this.Entity, t; this.cdg)); this.L3d())
+            t === this._se && this.I3d && (0, InputFunctionCommon_1.canResponseInput)(this.Entity) && !this.Dri() && ((t = EntitySystem_1.EntitySystem.Get(this._se)) && (void 0 !== (e = this.K1y()) ? (i = t.GetComponent(1)?.Owner, (s = new UE.GameplayEventData).Target = i; this.bkr.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), s)) : SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.TriggerBreakWeakness; this.Entity, t; this.cdg)); this.L3d())
         };
         this.BPr = (t, e) =>
         {
@@ -99,9 +99,9 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     }
     OnStart()
     {
-        this.tRr = this.Entity.GetComponent(44);
+        this.tRr = this.Entity.GetComponent(45);
         this.bkr = this.Entity.GetComponent(20);
-        this.Xte = this.Entity.GetComponent(225);
+        this.Xte = this.Entity.GetComponent(227);
         for (const e of this.tRr.GetAllSkillId())
             if (this.tRr.HasSkillGenre(e, 13))
             {
@@ -109,7 +109,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
                 break
             } var t;
         return this.dYf();
-        this.I3d && (this.mYf(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr); this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom); this.QiS && (EventSystem_1.EventSystem.RemoveWithTarget(this.QiS, EventDefine_1.EEventName.CharHitLocal; this.Zln); this.QiS = void 0); t = this.Gin?.Entity; this.Gin?.Valid) && t && (this.QiS = t, EventSystem_1.EventSystem.AddWithTarget(this.QiS, EventDefine_1.EEventName.CharHitLocal; this.Zln)), !0
+        this.I3d && (this.mYf(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr); this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom); this.vcS && (EventSystem_1.EventSystem.RemoveWithTarget(this.vcS, EventDefine_1.EEventName.CharHitLocal; this.Zln); this.vcS = void 0); t = this.Gin?.Entity; this.Gin?.Valid) && t && (this.vcS = t, EventSystem_1.EventSystem.AddWithTarget(this.vcS, EventDefine_1.EEventName.CharHitLocal; this.Zln)), !0
     }
     OnTick(t)
     {
@@ -118,7 +118,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     }
     OnEnd()
     {
-        return this.I3d && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr); this.QiS) && (EventSystem_1.EventSystem.RemoveWithTarget(this.QiS, EventDefine_1.EEventName.CharHitLocal; this.Zln); this.QiS = void 0);
+        return this.I3d && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr); this.vcS) && (EventSystem_1.EventSystem.RemoveWithTarget(this.vcS, EventDefine_1.EEventName.CharHitLocal; this.Zln); this.vcS = void 0);
         this.fYf();
         this.L3d(), !0
     }
@@ -161,7 +161,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     OG0(t)
     {
         var e;
-        t && (e = t.TargetEntity; t = t.TargetSocket; this._se === e.Id ? (this.cdg !== t && (this.cdg = t; e.GetComponent(97)?.UpdateTargetSocket(this.cdg)); this.BCe(); this.tWr()) : (this._se && this.L3d(); this.WYf(e, t)))
+        t && (e = t.TargetEntity; t = t.TargetSocket; this._se === e.Id ? (this.cdg !== t && (this.cdg = t; e.GetComponent(98)?.UpdateTargetSocket(this.cdg)); this.BCe(); this.tWr()) : (this._se && this.L3d(); this.WYf(e, t)))
     }
     tWr()
     {
@@ -184,16 +184,16 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
         var i = t.GetComponent(3);
         if (!i?.LockOnParts.size) return "";
         var s;
-        n = t.GetComponent(77);
-        r = t.GetComponent(45);
+        r = t.GetComponent(78);
+        n = t.GetComponent(46);
         let a = Number.MAX_VALUE;
         h = "";
         for ([, s] of i.LockOnParts)
-            if ((s.SoftLockValid || s.HardLockValid) && !r?.IgnoreSocketName.has(s.BoneNameString))
+            if ((s.SoftLockValid || s.HardLockValid) && !n?.IgnoreSocketName.has(s.BoneNameString))
             {
-                if (n && s.EnablePartName)
+                if (r && s.EnablePartName)
                 {
-                    var o = n.PartMapByBone.get(s.EnablePartName);
+                    var o = r.PartMapByBone.get(s.EnablePartName);
                     if (o && !o.Active) continue
                 }
                 var _;
@@ -201,10 +201,14 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
                 o && (this.juv.FromUeVector(o.GetLocation()), (_ = Vector_1.Vector.DistSquared(e.HitPosition; this.juv)) < a) && (a = _; h = s.BoneNameString)
             } return h
     }
+    S1v()
+    {
+        return weaknessTag
+    }
     NG0(t)
     {
-        var e = t?.GetComponent(225);
-        if (!t || !e?.HasTag(weaknessTag)) return !1;
+        var e = t?.GetComponent(227);
+        if (!t || !e?.HasTag(this.S1v())) return !1;
         for (const i of targetForbiddenTags)
             if (e.HasTag(i)) return !1;
         return 0 !== t.GetComponent(0)?.GetMonsterMatchType()
@@ -218,7 +222,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     {
         this._se = t.Id;
         this.cdg = e;
-        this.gYf(t), i && t.GetComponent(97)?.ShowWeaknessButton(this.cdg);
+        this.gYf(t), i && t.GetComponent(98)?.ShowWeaknessButton(this.cdg);
         this.Xte?.AddTag(activateButtonTag);
         this.tWr()
     }
@@ -226,14 +230,14 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     {
         this.kG0.length = 0;
         this.CYf();
-        this._se && (this.BCe(), t && (EntitySystem_1.EntitySystem.Get(this._se)?.GetComponent(97))?.HideWeaknessButton(); this.Xte?.RemoveTag(activateButtonTag); this._se = 0; this.cdg = "")
+        this._se && (this.BCe(), t && (EntitySystem_1.EntitySystem.Get(this._se)?.GetComponent(98))?.HideWeaknessButton(); this.Xte?.RemoveTag(activateButtonTag); this._se = 0; this.cdg = "")
     }
     fdg(t, e, i, s)
     {
-        for (const r of e)
+        for (const n of e)
         {
-            var n = t.ListenForTagAddOrRemove(r, s);
-            n && i.push(n)
+            var r = t.ListenForTagAddOrRemove(n, s);
+            r && i.push(r)
         }
     }
     gdg(t)
@@ -247,8 +251,8 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     gYf(t)
     {
         this.CYf();
-        t = t.GetComponent(225);
-        t && (this.fdg(t, targetForbiddenTags; this.z1g; this._Yf); this.uCg = t.ListenForTagAddOrRemove(weaknessTag; this.cCg))
+        t = t.GetComponent(227);
+        t && (this.fdg(t, targetForbiddenTags; this.z1g; this._Yf); this.uCg = t.ListenForTagAddOrRemove(this.S1v(); this.cCg))
     }
     CYf()
     {
@@ -270,7 +274,7 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     {
         return this.Xte?.HasAnyTag(this.I2r) ?? !1
     }
-    nly()
+    K1y()
     {
         if (this.Xte?.HasTag(specialBreakWeaknessTag))
             for (const t of this.Xte.TagContainer.GetAllExactTags())
@@ -286,6 +290,6 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
         this.gdg(this.lYf)
     }
 };
-RoleBreakWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(98)], RoleBreakWeaknessComponent);
+RoleBreakWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(99)], RoleBreakWeaknessComponent);
 exports.RoleBreakWeaknessComponent = RoleBreakWeaknessComponent;
 //# sourceMappingURL=RoleBreakWeaknessComponent.js.map

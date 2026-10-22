@@ -236,10 +236,10 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                     RewardState: o,
                     RewardButtonText: this.Vea(o),
                     RewardButtonRedDot: 1 === o,
-                    ProgressText: this.Hfy(w.Score),
+                    ProgressText: this.Syy(w.Score),
                     ClickFunction: () =>
                     {
-                        TowerDefenceController_1.TowerDefenseController.RequestScoreReward(this.MDy())
+                        TowerDefenceController_1.TowerDefenseController.RequestScoreReward(this.QGy())
                     }
                 };
                 e.push(o)
@@ -272,10 +272,10 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                 RewardState: l,
                 RewardButtonText: this.Vea(l),
                 RewardButtonRedDot: 1 === l,
-                ProgressText: I.IsDifficult ? void 0 : this.Hfy(I.RewardScore, T.Record),
+                ProgressText: I.IsDifficult ? void 0 : this.Syy(I.RewardScore, T.Record),
                 ClickFunction: () =>
                 {
-                    TowerDefenceController_1.TowerDefenseController.RequestInstanceReward(this.EDy(I.IsDifficult))
+                    TowerDefenceController_1.TowerDefenseController.RequestInstanceReward(this.XGy(I.IsDifficult))
                 }
             };
             (I.IsDifficult ? a : i).push(D)
@@ -306,13 +306,13 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         });
         return d
     }
-    MDy()
+    QGy()
     {
         var e = [];
         for (const t of TowerDefenceRewardAll_1.configTowerDefenceRewardAll.GetConfigList()) t.ActivityId === this.PhantomMessageCache.Id && 1 === this.PhantomMessageCache.GetScoreRewardStateById(t.Id) && e.push(t.Id);
         return e
     }
-    EDy(e)
+    XGy(e)
     {
         var t = [];
         for (const n of this.PhantomMessageCache.StageListCache)
@@ -322,7 +322,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         }
         return t
     }
-    Hfy(e; t = this.PhantomMessageCache.TotalScore)
+    Syy(e; t = this.PhantomMessageCache.TotalScore)
     {
         return Math.min(t, e) + "/" + e
     }

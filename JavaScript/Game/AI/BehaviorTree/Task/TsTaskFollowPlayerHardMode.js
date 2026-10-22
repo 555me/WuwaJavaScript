@@ -77,7 +77,7 @@ class TsTaskFollowPlayerHardMode extends TsTaskAbortImmediatelyBase_1.default
             var h = s.CharActorComp;
             if (h?.Valid)
             {
-                if (this.InitTsVariables(); this.MoveComp = h.Entity?.GetComponent(50), s.CharActorComp?.Actor.KuroSetMovementMode(
+                if (this.InitTsVariables(); this.MoveComp = h.Entity?.GetComponent(51), s.CharActorComp?.Actor.KuroSetMovementMode(
                     {
                         Mode: 5,
                         Context: "[TsTaskFollowPlayerHardMode.ReceiveExecuteAI]"

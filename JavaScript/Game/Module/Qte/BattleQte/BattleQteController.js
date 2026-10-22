@@ -15,7 +15,7 @@ class BattleQteController extends ControllerBase_1.ControllerBase
     {
         let l = void 0;
         var a, n, _;
-        if (ControllerHolder_1.ControllerHolder.CommonQteController.IsInQte() ? l = "当前存在执行中的Qte, 无法开始新的Qte" : ControllerHolder_1.ControllerHolder.CommonQteController.IsPreloading() ? l = "Qte预加载中, 无法开始新的Qte" : ModelManager_1.ModelManager.GameModeModel?.IsMulti ? l = "联机状态下不能触发战斗Qte" : 0 === Time_1.Time.FlowTimeDilation ? l = "副本时停中, 不能触发战斗Qte" : (n = (_ = (a = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentTeamItem)?.EntityHandle)?.Entity, _ && _.Valid && n ? a?.IsDead() ? l = "当前角色已死亡, 不能触发战斗Qte" : n.GetComponent(139)?.HasPauseLock() && (l = "当前角色大招时停中, 不能触发战斗Qte") : l = "当前角色实体无效, 不能触发战斗Qte"), l) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, l, ["BattleQteId", e], ["Source", r]);
+        if (ControllerHolder_1.ControllerHolder.CommonQteController.IsInQte() ? l = "当前存在执行中的Qte, 无法开始新的Qte" : ControllerHolder_1.ControllerHolder.CommonQteController.IsPreloading() ? l = "Qte预加载中, 无法开始新的Qte" : ModelManager_1.ModelManager.GameModeModel?.IsMulti ? l = "联机状态下不能触发战斗Qte" : 0 === Time_1.Time.FlowTimeDilation ? l = "副本时停中, 不能触发战斗Qte" : (n = (_ = (a = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentTeamItem)?.EntityHandle)?.Entity, _ && _.Valid && n ? a?.IsDead() ? l = "当前角色已死亡, 不能触发战斗Qte" : n.GetComponent(140)?.HasPauseLock() && (l = "当前角色大招时停中, 不能触发战斗Qte") : l = "当前角色实体无效, 不能触发战斗Qte"), l) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, l, ["BattleQteId", e], ["Source", r]);
         else
         {
             const d = ModelManager_1.ModelManager.BattleQteModel?.CreateBattleQteContext(e, o, t, r);

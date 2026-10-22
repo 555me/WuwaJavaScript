@@ -34,19 +34,19 @@ class DangoBrawlItemViewBase extends UiPanelBase_1.UiPanelBase
         this.GridSize = 0;
         this.Location = new UE.Vector(0, 0, 0);
         this.SequencePlayer = void 0;
-        this.kqS = e =>
+        this.lzS = e =>
         {
             this.OnStartSequenceEvent(e)
         };
-        this.GqS = e =>
+        this._zS = e =>
         {
             this.OnEndSequenceEvent(e)
         };
-        this.OqS = e =>
+        this.uzS = e =>
         {
             this.OnPointerEnter(e)
         };
-        this.qqS = e =>
+        this.czS = e =>
         {
             this.OnPointerExit(e)
         }
@@ -73,7 +73,7 @@ class DangoBrawlItemViewBase extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.FqS();
+        this.dzS();
         this.kyr()
     }
     OnBeforeDestroy()
@@ -85,17 +85,17 @@ class DangoBrawlItemViewBase extends UiPanelBase_1.UiPanelBase
     {
         this.jyr();
         var e = this.GetRootItem();
-        void 0 !== e && (this.SequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(e); this.SequencePlayer.BindOnStartSequenceEvent(this.kqS); this.SequencePlayer.BindOnEndSequenceEvent(this.GqS))
+        void 0 !== e && (this.SequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(e); this.SequencePlayer.BindOnStartSequenceEvent(this.lzS); this.SequencePlayer.BindOnEndSequenceEvent(this._zS))
     }
     jyr()
     {
         this.SequencePlayer?.Clear();
         this.SequencePlayer = void 0
     }
-    FqS()
+    dzS()
     {
         var e = this.GetExtendToggle(EBaseComponents.Toggle);
-        void 0 !== e && (e.OnPointEnterCallBack.Bind(this.OqS), e.OnPointExitCallBack.Bind(this.qqS))
+        void 0 !== e && (e.OnPointEnterCallBack.Bind(this.uzS), e.OnPointExitCallBack.Bind(this.czS))
     }
     SWe()
     {

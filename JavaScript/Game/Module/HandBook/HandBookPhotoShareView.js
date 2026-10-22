@@ -18,9 +18,9 @@ class HandBookPhotoShareView extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Wei = void 0;
-        this.Cfy = () =>
+        this.Jpy = () =>
         {
-            this.pfy()
+            this.Zpy()
         }
     }
     OnRegisterComponent()
@@ -29,13 +29,13 @@ class HandBookPhotoShareView extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShowImplement()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotoSaveViewPersonalInfoShowRefresh; this.Cfy)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotoSaveViewPersonalInfoShowRefresh; this.Jpy)
     }
     OnAfterHideImplement()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotoSaveViewPersonalInfoShowRefresh; this.Cfy)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotoSaveViewPersonalInfoShowRefresh; this.Jpy)
     }
-    pfy()
+    Zpy()
     {
         var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0);
         this.GetItem(1).SetUIActive(e);
@@ -45,7 +45,7 @@ class HandBookPhotoShareView extends UiPanelBase_1.UiPanelBase
     {
         var e, t, i;
         this.Wei = this.OpenParam;
-        this.Wei && (e = this.Wei.Index; this.GetText(2).SetText(this.Wei.TypeText[e]); this.GetText(3).SetText(this.Wei.NameText[e]); i = this.Wei.HandBookType; t = this.Wei.ConfigId[e]; i = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(i, t); t = TimeUtil_1.TimeUtil.DateFormat9String(i.CreateTimeStampSecond); this.GetArtText(5)?.SetText(t); i = this.GetTexture(0); this.SetTextureByPath(this.Wei.TextureList[e], i); this.pfy())
+        this.Wei && (e = this.Wei.Index; this.GetText(2).SetText(this.Wei.TypeText[e]); this.GetText(3).SetText(this.Wei.NameText[e]); i = this.Wei.HandBookType; t = this.Wei.ConfigId[e]; i = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(i, t); t = TimeUtil_1.TimeUtil.DateFormat9String(i.CreateTimeStampSecond); this.GetArtText(5)?.SetText(t); i = this.GetTexture(0); this.SetTextureByPath(this.Wei.TextureList[e], i); this.Zpy())
     }
 }
 exports.HandBookPhotoShareView = HandBookPhotoShareView;

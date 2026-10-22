@@ -101,7 +101,7 @@ class SundialControlController extends UiControllerBase_1.UiControllerBase
     {
         var t = Protocol_1.Aki.Protocol.wJn.create();
         t.a5n = e;
-        t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SundialPuzzle, Net_1.Net.Call(20564, t; e =>
+        t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SundialPuzzle, Net_1.Net.Call(24744, t; e =>
         {
             e.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && UiManager_1.UiManager.CloseView("SundialControlView")
         })

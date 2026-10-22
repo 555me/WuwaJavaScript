@@ -24,8 +24,8 @@ class LevelFlowFloaterUseSkillAction extends LevelFlowActionBase_1.LevelFlowActi
     {
         var e, o;
         l = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
-        t = l.GetComponent(250);
-        t && t.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())) && e.Entity ? (o = e.Entity.GetComponent(44)) ? (o.BeginSkillAsync(this.wmo,
+        t = l.GetComponent(252);
+        t && t.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())) && e.Entity ? (o = e.Entity.GetComponent(45)) ? (o.BeginSkillAsync(this.wmo,
         {
             Reason: "LevelFlowUseSkillAction"
         }); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${e.Id} not found BaseSkillComponent`); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${t.VehicleEntity.Id} not found FollowerEntity`); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${l.Id} not found CharacterDriveVehicleComponent`); this.FinishExecute(!1))

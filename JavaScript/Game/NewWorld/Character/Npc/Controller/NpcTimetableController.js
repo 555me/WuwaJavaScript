@@ -49,25 +49,25 @@ class BehaviorTreeSavedData
     {
         this.Path = "";
         this.BtRecord = void 0;
-        this.sry = 0
+        this.Ioy = 0
     }
     GetNextRecord()
     {
-        if (this.IsValid()) return this.BtRecord.Items.Get(this.sry)
+        if (this.IsValid()) return this.BtRecord.Items.Get(this.Ioy)
     }
     ConsumeRecord()
     {
-        if (this.IsValid()) return this.BtRecord.Items.Get(this.sry++)
+        if (this.IsValid()) return this.BtRecord.Items.Get(this.Ioy++)
     }
     IsValid()
     {
         var e = this.BtRecord?.Items.Num() ?? 0;
-        return "" !== this.Path && 0 !== e && this.sry < e
+        return "" !== this.Path && 0 !== e && this.Ioy < e
     }
     DeepCopy()
     {
         var t = new BehaviorTreeSavedData;
-        if (t.Path = this.Path; t.sry = this.sry; this.BtRecord)
+        if (t.Path = this.Path; t.Ioy = this.Ioy; this.BtRecord)
         {
             t.BtRecord = new UE.BtSaveLoadRecord;
             var a = this.BtRecord.Items.Num();
@@ -128,11 +128,11 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         var e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("Schedule.MaxDelayTime")?.Value;
-        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(20242; this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(25662; this.OnTimeScheduleEndNotify), !0
+        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(26967; this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(18933; this.OnTimeScheduleEndNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(20242), Net_1.Net.UnRegister(25662), !0
+        return Net_1.Net.UnRegister(26967), Net_1.Net.UnRegister(18933), !0
     }
     static GetTimeScheduleByCreatureId(e)
     {
@@ -198,7 +198,7 @@ NpcTimetableController.OnTimeScheduleTriggerNotify = e =>
         {
             var a = MathUtils_1.MathUtils.LongToNumber(r);
             a = (_a.TimeScheduleCache.set(a, t), _a.ClearTimetableSavedData(a, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(a));
-            a?.Entity?.IsInit && a.Entity.GetComponent(205)?.SwitchTimetable(t, "Notify", !0)
+            a?.Entity?.IsInit && a.Entity.GetComponent(207)?.SwitchTimetable(t, "Notify", !0)
         }
 };
 NpcTimetableController.OnTimeScheduleEndNotify = e =>
@@ -207,7 +207,7 @@ NpcTimetableController.OnTimeScheduleEndNotify = e =>
     {
         var t = MathUtils_1.MathUtils.LongToNumber(a);
         t = (_a.TimeScheduleCache.delete(t), _a.ClearTimetableSavedData(t, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(t));
-        t?.Entity?.IsInit && t.Entity.GetComponent(205)?.StopTimetable("Notify", !0)
+        t?.Entity?.IsInit && t.Entity.GetComponent(207)?.StopTimetable("Notify", !0)
     }
 };
 //# sourceMappingURL=NpcTimetableController.js.map

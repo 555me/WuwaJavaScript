@@ -177,7 +177,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
         this.Zff = (e, t) =>
         {
             var i, r, l, a;
-            e && e.IsValid() && (this.Zvn.get(e.GetName()) ? (r = e.GetName(), t && t.IsValid() && t instanceof TsBaseCharacter_1.default && void 0 !== (a = this.zvn.get(r)) && (a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : (l = t.CharacterActorComponent) && l.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && l.IsWorldOwner() && (l = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (i = this.eMn.get(r)) && l < i || (this.eMn.set(r, l + a); this.gme || (this.gme = Vector_1.Vector.Create(0, 0, 0)); this.tMn || (this.tMn = Quat_1.Quat.Create(0, 0, 0, 1)); i = e.D_K2_GetActorLocation(); r = t.D_K2_GetActorLocation(), (l = Vector_1.Vector.Create(r.X - i.X, r.Y - i.Y, 0)).Normalize(), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l); this.gme); this.gme.Normalize(); a = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, a; this.tMn); this.gMn(e; this.tMn.ToUeQuat(), r))))) : (RefCompAirWallController.U_d(e); this.egf(e)))
+            e && e.IsValid() && (this.Zvn.get(e.GetName()) ? (r = e.GetName(), t && t.IsValid() && t instanceof TsBaseCharacter_1.default && void 0 !== (a = this.zvn.get(r)) && (a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : (l = t.CharacterActorComponent) && l.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && l.IsWorldOwner() && (l = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (i = this.eMn.get(r)) && l < i || (this.eMn.set(r, l + a); this.gme || (this.gme = Vector_1.Vector.Create(0, 0, 0)); this.tMn || (this.tMn = Quat_1.Quat.Create(0, 0, 0, 1)); i = e.D_K2_GetActorLocation(); r = t.D_K2_GetActorLocation(), (l = Vector_1.Vector.Create(r.X - i.X, r.Y - i.Y, 0)).Normalize(), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l); this.gme); this.gme.Normalize(); a = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, a; this.tMn); this.gMn(e; this.tMn.ToUeQuat(), r))))) : (RefCompAirWallController.U_d(e); this.egf(e)))
         }
     }
     get AirWallEffectViewHandles()
@@ -263,7 +263,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
                                 var r = a.EntityHandle?.Entity;
                                 if (r)
                                 {
-                                    var l = r.GetComponent(105);
+                                    var l = r.GetComponent(106);
                                     if (l && 1 === l.GetTeamState())
                                     {
                                         l = r.GetComponent(1).ActorLocationProxy;
@@ -329,7 +329,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
     ExecuteHitWall(e, t, i, r)
     {
         var l, a;
-        t?.IsValid() && t instanceof TsBaseCharacter_1.default && void 0 !== (l = this.zvn.get(e.GetName())) && (l <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : r.bBlockingHit && (t = t.CharacterActorComponent) && t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && t.IsWorldOwner() && (t = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (a = this.eMn.get(e.GetName())) && t < a || (this.eMn.set(e.GetName(), t + l); this.gme || (this.gme = Vector_1.Vector.Create()); this.tMn || (this.tMn = Quat_1.Quat.Create()), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(r.Normal); this.gme); this.gme.Normalize(); a = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(r.Normal))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, a; this.tMn); t = UE.KismetMathLibrary.WD_LocalToWorld(GlobalData_1.GlobalData.World, r.ImpactPoint); this.gMn(e; this.tMn.ToUeQuat(), t))))
+        t?.IsValid() && t instanceof TsBaseCharacter_1.default && void 0 !== (l = this.zvn.get(e.GetName())) && (l <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : r.bBlockingHit && (t = t.CharacterActorComponent) && t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && t.IsWorldOwner() && (t = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (a = this.eMn.get(e.GetName())) && t < a || (this.eMn.set(e.GetName(), t + l); this.gme || (this.gme = Vector_1.Vector.Create()); this.tMn || (this.tMn = Quat_1.Quat.Create()), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(r.Normal); this.gme); this.gme.Normalize(); a = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(r.Normal))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, a; this.tMn); t = UE.KismetMathLibrary.WD_LocalToWorld(GlobalData_1.GlobalData.World, r.ImpactPoint); this.gMn(e; this.tMn.ToUeQuat(), t))))
     }
     gMn(e, t, i)
     {

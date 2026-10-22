@@ -23,9 +23,9 @@ class TsAnimNotifySkillBehavior extends TsAnimNotifyBase_1.default
         i = i.GetOwner();
         if (!(i instanceof TsBaseCharacter_1.default)) return !1;
         var i = i.CharacterActorComponent.Entity;
-        r = i.GetComponent(45);
-        o = i.GetComponent(230);
-        t = i.GetComponent(45)?.CurrentSkill;
+        r = i.GetComponent(46);
+        o = i.GetComponent(232);
+        t = i.GetComponent(46)?.CurrentSkill;
         if (!r || !t || r.IsSkillMontageInvalid(e.GetName())) return !1;
         var o = o?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
         a = (t.SkillBehaviorAnimNotifyMessageId = o,

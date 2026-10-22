@@ -11,7 +11,7 @@ class DeleteFlowListTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
+        this.tfS = e;
         this.Definition = {
             Name: "delete_flow_list",
             Description: "删除整个 FlowList 文件（含多语言文本文件）；优先使用 FlowListId，亦可从 Flow/FlowState Uid 推断。",
@@ -39,7 +39,7 @@ class DeleteFlowListTool
                 Description: "删除结果 { Uid, FlowListId }"
             }
         };
-        this.CnS = t ?? FlowListManager_1.FlowListManager.Instance
+        this.dgS = t ?? FlowListManager_1.FlowListManager.Instance
     }
     Execute(e, t)
     {
@@ -60,7 +60,7 @@ class DeleteFlowListTool
                 Message: "需要提供 FlowListId 或可解析的 Uid"
             }
         };
-        if (!this.CnS.GetById(i)) return {
+        if (!this.dgS.GetById(i)) return {
             Success: !1,
             Error:
             {
@@ -70,7 +70,7 @@ class DeleteFlowListTool
         };
         try
         {
-            this.nsS.DeleteFlowList(i)
+            this.tfS.DeleteFlowList(i)
         }
         catch (e)
         {

@@ -19,7 +19,7 @@ class SceneInteractLockWeightUtils
             case IComponent_1.EExploreSkillSearchTargetCfg.EnterScreenWeight:
                 return t.Weight;
             case IComponent_1.EExploreSkillSearchTargetCfg.AngleWeight:
-                return this.zZy(t, e, r);
+                return this.T1S(t, e, r);
             default:
                 return 0
         }
@@ -32,38 +32,38 @@ class SceneInteractLockWeightUtils
             case IComponent_1.EExploreSkillSearchTargetCfg.EnterScreenWeight:
                 return "固定权重 -> W=" + t.Weight;
             case IComponent_1.EExploreSkillSearchTargetCfg.AngleWeight:
-                return this.HuS(t, e, r);
+                return this._MS(t, e, r);
             default:
                 return "未知打分类型 -> W=0"
         }
     }
-    static zZy(t, e, r)
+    static T1S(t, e, r)
     {
         var a;
-        return !e || (a = this.juS(e, r), (a = this.$uS(t, a)) < 0) ? -MathUtils_1.MathUtils.MaxFloat : (e = Vector_1.Vector.Dist(e, r) / 100, t.AngleWeight[a].Weight * this.WuS(e))
+        return !e || (a = this.uMS(e, r), (a = this.cMS(t, a)) < 0) ? -MathUtils_1.MathUtils.MaxFloat : (e = Vector_1.Vector.Dist(e, r) / 100, t.AngleWeight[a].Weight * this.dMS(e))
     }
-    static HuS(t, e, r)
+    static _MS(t, e, r)
     {
         var a, i, s;
-        return e ? (s = this.juS(e, r); a = Math.acos(Math.min(1, Math.max(-1, s))) * MathUtils_1.MathUtils.RadToDeg; i = t.AngleWeight.map(t => t.Angle + "°:" + t.Weight).join(","), (s = this.$uS(t, s)) < 0 ? `夹角=${a.toFixed(1)}° 超出区间[${i}] -> W=-Max` : (s = (t = t.AngleWeight[s]).Weight; e = Vector_1.Vector.Dist(e, r) / 100; r = this.WuS(e), `夹角=${a.toFixed(1)}° 命中区间${t.Angle}° 角度权重=${s} [${i}]
+        return e ? (s = this.uMS(e, r); a = Math.acos(Math.min(1, Math.max(-1, s))) * MathUtils_1.MathUtils.RadToDeg; i = t.AngleWeight.map(t => t.Angle + "°:" + t.Weight).join(","), (s = this.cMS(t, s)) < 0 ? `夹角=${a.toFixed(1)}° 超出区间[${i}] -> W=-Max` : (s = (t = t.AngleWeight[s]).Weight; e = Vector_1.Vector.Dist(e, r) / 100; r = this.dMS(e), `夹角=${a.toFixed(1)}° 命中区间${t.Angle}° 角度权重=${s} [${i}]
 ` + `距离=${e.toFixed(1)}m 距离权重=max(${DEFAULT_MAX_DISTANCE}-${e.toFixed(1)},1)=${r.toFixed(1)} -> W=${s}x${r.toFixed(1)}=` + (s * r).toFixed(1))) : "无位置 -> W=-Max"
     }
-    static juS(t, e)
+    static uMS(t, e)
     {
-        var r = this.QZy;
-        t = (r.DeepCopy(t), r.SubtractionEqual(e), r.Normalize(); this.uQy);
+        var r = this.M1S;
+        t = (r.DeepCopy(t), r.SubtractionEqual(e), r.Normalize(); this.OoS);
         return CameraController_1.CameraController.MainModel.CameraRotator.Vector(t), t.Normalize(), Vector_1.Vector.DotProduct(r, t)
     }
-    static $uS(e, r)
+    static cMS(e, r)
     {
         let a = -1;
         for (let t = 0; t < e.AngleWeight.length; t++) r > Math.cos(e.AngleWeight[t].Angle * MathUtils_1.MathUtils.DegToRad) && (a = t);
         return a
     }
-    static WuS(t)
+    static dMS(t)
     {
         return DEFAULT_MAX_DISTANCE - t < 1 ? 1 : DEFAULT_MAX_DISTANCE - t
     }
-}(exports.SceneInteractLockWeightUtils = SceneInteractLockWeightUtils).QZy = Vector_1.Vector.Create();
-SceneInteractLockWeightUtils.uQy = Vector_1.Vector.Create();
+}(exports.SceneInteractLockWeightUtils = SceneInteractLockWeightUtils).M1S = Vector_1.Vector.Create();
+SceneInteractLockWeightUtils.OoS = Vector_1.Vector.Create();
 //# sourceMappingURL=SceneInteractLockWeightUtils.js.map

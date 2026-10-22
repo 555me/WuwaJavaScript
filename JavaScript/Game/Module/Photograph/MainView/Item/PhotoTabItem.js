@@ -14,7 +14,7 @@ class PhotoTabItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Pe = void 0;
         this.OnTabClick = t =>
         {};
-        this.CeM = t =>
+        this.VCM = t =>
         {
             1 === t && this.OnTabClick(this.Pe)
         }
@@ -23,7 +23,7 @@ class PhotoTabItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.CeM]]
+this.VCM]]
     }
     OnStart()
     {

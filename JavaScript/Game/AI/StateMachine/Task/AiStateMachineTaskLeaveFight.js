@@ -64,7 +64,7 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
             {
                 i = e.AiPatrol.GetConfig();
                 let t = void 0;
-                (t = void 0 !== i?.SplineEntityId && (s = a.Entity.GetComponent(54)) ? s.GetLastPatrolLocation(i.SplineEntityId) : t) ? this.qne.DeepCopy(t): this.qne.DeepCopy(this.Node.AiComponent.HatredInitLocation)
+                (t = void 0 !== i?.SplineEntityId && (s = a.Entity.GetComponent(55)) ? s.GetLastPatrolLocation(i.SplineEntityId) : t) ? this.qne.DeepCopy(t): this.qne.DeepCopy(this.Node.AiComponent.HatredInitLocation)
             }
             if (t && this.Hne !== BLINK_TYPE)
             {
@@ -89,7 +89,7 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
                         },
                         ReturnFalseWhenNavigationFailed: !0
                     };
-                    h = (this.Node.MoveComponent.MoveAlongPath(s, "AiStateMachineTaskLeaveFight.OnEnter"), a.Entity.CheckGetComponent(117));
+                    h = (this.Node.MoveComponent.MoveAlongPath(s, "AiStateMachineTaskLeaveFight.OnEnter"), a.Entity.CheckGetComponent(118));
                     if (h.Valid) switch (this.Hne)
                     {
                         case 1:

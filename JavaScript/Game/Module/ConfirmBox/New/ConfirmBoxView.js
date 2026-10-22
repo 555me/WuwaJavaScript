@@ -69,7 +69,7 @@ this.Bke]]
         var t = this.ConfirmBoxData?.CanExecuteCloseFunc;
         t && !t(this.SelectedIndex) ? (t = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && t() : this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
     }
-    d8y()
+    SYy()
     {
         var t = {
             OpenSourceType: 2,
@@ -192,7 +192,7 @@ this.Bke]]
         this.PropScrollView?.ClearChildren();
         this.vqt();
         var t = 1 === this.GetExtendToggle(6)?.GetToggleState();
-        t = (2 === this.Config?.ToggleType && t && this.d8y(); this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex));
+        t = (2 === this.Config?.ToggleType && t && this.SYy(); this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex));
         t && t();
         this.ConfirmBoxData?.DestroyFunction?.();
         this.NXs?.Destroy();

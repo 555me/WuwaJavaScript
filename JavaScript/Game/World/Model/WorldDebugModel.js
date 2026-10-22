@@ -69,13 +69,13 @@ class WorldDebugModel extends ModelBase_1.ModelBase
     {
         if (e) switch (t)
         {
-            case Protocol_1.Aki.Protocol.kks.Proto_Player:
+            case Protocol_1.Aki.Protocol.kks.zAS:
                 this.AddRoleEntity(e);
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 this.AddMonsterEntity(e);
                 break;
-            case Protocol_1.Aki.Protocol.kks.Proto_Npc:
+            case Protocol_1.Aki.Protocol.kks.sDS:
                 this.AddNpcEntity(e);
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
@@ -86,7 +86,7 @@ class WorldDebugModel extends ModelBase_1.ModelBase
     {
         if (e) switch (t)
         {
-            case Protocol_1.Aki.Protocol.kks.Proto_Player:
+            case Protocol_1.Aki.Protocol.kks.zAS:
                 this.AoiRoleSet.delete(e);
                 this.AoiTotalSet.delete(e);
                 break;
@@ -94,7 +94,7 @@ class WorldDebugModel extends ModelBase_1.ModelBase
                 this.AoiMonsterSet.delete(e);
                 this.AoiTotalSet.delete(e);
                 break;
-            case Protocol_1.Aki.Protocol.kks.Proto_Npc:
+            case Protocol_1.Aki.Protocol.kks.sDS:
                 this.AoiNpcSet.delete(e);
                 this.AoiTotalSet.delete(e);
                 break;

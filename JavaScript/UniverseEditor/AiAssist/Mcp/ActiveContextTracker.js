@@ -13,13 +13,13 @@ class ActiveContextTracker
 {
     constructor()
     {
-        this.rnS = !1;
-        this.onS = e =>
+        this.ZmS = !1;
+        this.egS = e =>
         {
             var t = TabManager_1.TabManager.Instance.GetTabType(e);
             e = TabManager_1.TabManager.Instance.GetTabArgs(e);
-            t = this.nnS(t, e);
-            t && (this.snS = t)
+            t = this.tgS(t, e);
+            t && (this.igS = t)
         }
     }
     static get Instance()
@@ -29,30 +29,30 @@ class ActiveContextTracker
     }
     Start()
     {
-        this.rnS || (this.rnS = !0, TabManager_1.TabManager.Instance.Reg("OnTabActivated"; this.onS))
+        this.ZmS || (this.ZmS = !0, TabManager_1.TabManager.Instance.Reg("OnTabActivated"; this.egS))
     }
     GetLastActive()
     {
-        var e = this.anS(this.snS?.SourceTabType);
-        if (e) return this.snS = e;
-        this.snS;
-        for (const r of ActiveContextTracker.hnS)
+        var e = this.rgS(this.igS?.SourceTabType);
+        if (e) return this.igS = e;
+        this.igS;
+        for (const r of ActiveContextTracker.ogS)
         {
-            var t = this.anS(r);
-            if (t) return this.snS = t;
-            this.snS
+            var t = this.rgS(r);
+            if (t) return this.igS = t;
+            this.igS
         }
     }
-    anS(e)
+    rgS(e)
     {
         if (void 0 !== e)
         {
-            var t = this.lnS(e);
+            var t = this.ngS(e);
             if (void 0 !== t) return t = TabManager_1.TabManager.Instance.GetTabArgs(t);
-            this.nnS(e, t)
+            this.tgS(e, t)
         }
     }
-    lnS(e)
+    ngS(e)
     {
         try
         {
@@ -61,7 +61,7 @@ class ActiveContextTracker
         catch
         {}
     }
-    nnS(e, t)
+    tgS(e, t)
     {
         var r = Date.now();
         switch (e)
@@ -139,5 +139,5 @@ class ActiveContextTracker
                 return
         }
     }
-}(exports.ActiveContextTracker = ActiveContextTracker).hnS = [Interface_1.ETab.EntityEditor, Interface_1.ETab.EntityTemplateEditor, Interface_1.ETab.EntityBundleEditor, Interface_1.ETab.QuestEditor, Interface_1.ETab.LevelPlayEditor, Interface_1.ETab.FlowEditor, Interface_1.ETab.BehaviorTreeFragmentEditor];
+}(exports.ActiveContextTracker = ActiveContextTracker).ogS = [Interface_1.ETab.EntityEditor, Interface_1.ETab.EntityTemplateEditor, Interface_1.ETab.EntityBundleEditor, Interface_1.ETab.QuestEditor, Interface_1.ETab.LevelPlayEditor, Interface_1.ETab.FlowEditor, Interface_1.ETab.BehaviorTreeFragmentEditor];
 //# sourceMappingURL=ActiveContextTracker.js.map

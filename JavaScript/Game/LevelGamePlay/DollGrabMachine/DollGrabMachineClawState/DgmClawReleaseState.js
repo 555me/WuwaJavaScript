@@ -24,7 +24,7 @@ class DgmClawReleaseState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
         this.whp = 0;
         this.Php = 0;
         this.sPv = !1;
-        this.Tmy = -1;
+        this.TCy = -1;
         this.jio = void 0;
         this.uwa = () =>
         {
@@ -51,15 +51,15 @@ class DgmClawReleaseState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
     {
         var s, i;
         0 < this.jio.ClawReleaseStateCanMoveTimeLeave && (this.jio.ClawReleaseStateCanMoveTimeLeave -= t; this.jio.ClawReleaseStateCanMoveTimeLeave <= 0) && (this.sPv = !0);
-        this.Igp && this.sPv && (s = (i = this.Owner.ClawMoveDirection).X * this.jnr * t / 10; i = i.Y * this.jnr * t / 10, MathUtils_1.MathUtils.IsNearlyZero(s) && MathUtils_1.MathUtils.IsNearlyZero(i) ? 0 < this.Tmy && (AudioSystem_1.AudioSystem.ExecuteAction(this.Tmy, 0); this.Tmy = -1) : (MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.ClawRootActor.D_K2_GetActorLocation()); t = MathUtils_1.MathUtils.CommonTempVector2, MathUtils_1.MathUtils.InverseTransformPosition(this.OwnerLocation; this.OwnerRotation; this.OwnerScale, MathUtils_1.MathUtils.CommonTempVector, t), t.X += s, t.Y += i; this.Tmy < 0 && (this.Tmy = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_HORIZONTAL_EVENT_NAME; this.ClawRootActor)); t.X = MathUtils_1.MathUtils.Clamp(t.X; this.bhp; this.Lhp); t.Y = MathUtils_1.MathUtils.Clamp(t.Y; this.Php; this.whp); this.ClawRootActor.D_K2_SetActorRelativeLocation(t.ToUeVector(), !1, void 0, !1)))
+        this.Igp && this.sPv && (s = (i = this.Owner.ClawMoveDirection).X * this.jnr * t / 10; i = i.Y * this.jnr * t / 10, MathUtils_1.MathUtils.IsNearlyZero(s) && MathUtils_1.MathUtils.IsNearlyZero(i) ? 0 < this.TCy && (AudioSystem_1.AudioSystem.ExecuteAction(this.TCy, 0); this.TCy = -1) : (MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.ClawRootActor.D_K2_GetActorLocation()); t = MathUtils_1.MathUtils.CommonTempVector2, MathUtils_1.MathUtils.InverseTransformPosition(this.OwnerLocation; this.OwnerRotation; this.OwnerScale, MathUtils_1.MathUtils.CommonTempVector, t), t.X += s, t.Y += i; this.TCy < 0 && (this.TCy = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_HORIZONTAL_EVENT_NAME; this.ClawRootActor)); t.X = MathUtils_1.MathUtils.Clamp(t.X; this.bhp; this.Lhp); t.Y = MathUtils_1.MathUtils.Clamp(t.Y; this.Php; this.whp); this.ClawRootActor.D_K2_SetActorRelativeLocation(t.ToUeVector(), !1, void 0, !1)))
     }
     Exit()
     {
-        this.Rhp && this.Rhp.SequencePlayer && this.Rhp.SequencePlayer.OnFinished.Remove(this.uwa), 0 < this.Tmy && (AudioSystem_1.AudioSystem.ExecuteAction(this.Tmy, 0); this.Tmy = -1)
+        this.Rhp && this.Rhp.SequencePlayer && this.Rhp.SequencePlayer.OnFinished.Remove(this.uwa), 0 < this.TCy && (AudioSystem_1.AudioSystem.ExecuteAction(this.TCy, 0); this.TCy = -1)
     }
     Pause()
     {
-        0 < this.Tmy && (AudioSystem_1.AudioSystem.ExecuteAction(this.Tmy, 0); this.Tmy = -1)
+        0 < this.TCy && (AudioSystem_1.AudioSystem.ExecuteAction(this.TCy, 0); this.TCy = -1)
     }
 }
 exports.DgmClawReleaseState = DgmClawReleaseState;

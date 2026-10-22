@@ -15,19 +15,19 @@ class PlayerElementalReactionAbility extends LevelEntityAbilityBase_1.LevelEntit
     }
     OnAddAbility(e)
     {
-        return void 0 !== e.GetComponent(381)
+        return void 0 !== e.GetComponent(383)
     }
     ShouldActivate(e)
     {
-        return e.GetComponent(381).FieldOpened
+        return e.GetComponent(383).FieldOpened
     }
     ShouldDeactivate(e)
     {
-        return !e.GetComponent(381).FieldOpened
+        return !e.GetComponent(383).FieldOpened
     }
     OnActivated(e)
     {
-        var t = e.GetComponent(381);
+        var t = e.GetComponent(383);
         this.Iat = t.FieldElementType, ControllerHolder_1.ControllerHolder.ElementalCasketController.SetFieldReactions(e.Id; t.GetCurrentFieldReactions())
     }
     OnDeactivated(e)
@@ -36,7 +36,7 @@ class PlayerElementalReactionAbility extends LevelEntityAbilityBase_1.LevelEntit
     }
     OnTick(e, t)
     {
-        var l = e.GetComponent(381);
+        var l = e.GetComponent(383);
         r = l.FieldElementType;
         this.Iat !== r && (this.Iat = l.FieldElementType; r = e.Id, ControllerHolder_1.ControllerHolder.ElementalCasketController.ClearFieldReactions(r), ControllerHolder_1.ControllerHolder.ElementalCasketController.SetFieldReactions(e.Id; l.GetCurrentFieldReactions()))
     }

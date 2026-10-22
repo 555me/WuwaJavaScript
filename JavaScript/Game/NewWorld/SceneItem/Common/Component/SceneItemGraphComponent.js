@@ -32,13 +32,13 @@ let SceneItemGraphComponent = SceneItemGraphComponent_1 = class SceneItemGraphCo
     constructor()
     {
         super(...arguments);
-        this.fNy = void 0
+        this.nHy = void 0
     }
     OnInitData(e)
     {
         var t;
         r = (this.Entity?.GetComponent(0))?.GetPbEntityInitData();
-        return !!r && ((t = (0, IComponent_1.getComponent)(r.ComponentsData, "Graph3dComponent"))?.GraphConfig ? (this.fNy = SceneItemGraphComponent_1.CNy(t.GraphConfig, r.Transform); this.fNy.IsFullyConnected() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphComponent]图不连通，请检查配置", ["EntityId";
+        return !!r && ((t = (0, IComponent_1.getComponent)(r.ComponentsData, "Graph3dComponent"))?.GraphConfig ? (this.nHy = SceneItemGraphComponent_1.sHy(t.GraphConfig, r.Transform); this.nHy.IsFullyConnected() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphComponent]图不连通，请检查配置", ["EntityId";
 this.Entity.Id]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[SceneItemGraphComponent]未配置GraphConfig", ["EntityId";
 this.Entity.Id]), !1))
     }
@@ -52,22 +52,22 @@ this.Entity.Id]), !1))
     }
     OnClear()
     {
-        return !(this.fNy = void 0)
+        return !(this.nHy = void 0)
     }
     DebugDraw(e)
     {
-        if (this.fNy)
+        if (this.nHy)
         {
             var t = GlobalData_1.GlobalData.World;
             if (t)
             {
                 var r;
                 n = 6 <= e;
-                for (const a of this.fNy.GetAllNodes()) UE.KismetSystemLibrary.D_DrawDebugSphere(t, a.Location.ToUeVector(), SceneItemGraphDefine_1.DEBUG_DRAW_NODE_RADIUS, SceneItemGraphDefine_1.DEBUG_DRAW_NODE_SEGMENTS, SceneItemGraphDefine_1.nodeColor, SceneItemGraphDefine_1.DEBUG_DRAW_PERSISTENT_DURATION, SceneItemGraphDefine_1.DEBUG_DRAW_LINE_THICKNESS), n && (r = new UE.VectorDouble(a.Location.X, a.Location.Y, a.Location.Z + SceneItemGraphDefine_1.DEBUG_DRAW_TEXT_Z_OFFSET), UE.KismetSystemLibrary.D_DrawDebugString(t, r, "Node " + a.Id, void 0, SceneItemGraphDefine_1.textColor, SceneItemGraphDefine_1.DEBUG_DRAW_PERSISTENT_DURATION));
-                for (const p of this.fNy.GetAllEdges())
+                for (const a of this.nHy.GetAllNodes()) UE.KismetSystemLibrary.D_DrawDebugSphere(t, a.Location.ToUeVector(), SceneItemGraphDefine_1.DEBUG_DRAW_NODE_RADIUS, SceneItemGraphDefine_1.DEBUG_DRAW_NODE_SEGMENTS, SceneItemGraphDefine_1.nodeColor, SceneItemGraphDefine_1.DEBUG_DRAW_PERSISTENT_DURATION, SceneItemGraphDefine_1.DEBUG_DRAW_LINE_THICKNESS), n && (r = new UE.VectorDouble(a.Location.X, a.Location.Y, a.Location.Z + SceneItemGraphDefine_1.DEBUG_DRAW_TEXT_Z_OFFSET), UE.KismetSystemLibrary.D_DrawDebugString(t, r, "Node " + a.Id, void 0, SceneItemGraphDefine_1.textColor, SceneItemGraphDefine_1.DEBUG_DRAW_PERSISTENT_DURATION));
+                for (const p of this.nHy.GetAllEdges())
                 {
-                    var o = this.fNy.GetNodeLocation(p.From);
-                    i = this.fNy.GetNodeLocation(p.To);
+                    var o = this.nHy.GetNodeLocation(p.From);
+                    i = this.nHy.GetNodeLocation(p.To);
                     o && i && UE.KismetSystemLibrary.D_DrawDebugLine(t, o.ToUeVector(), i.ToUeVector(), SceneItemGraphDefine_1.edgeColor, SceneItemGraphDefine_1.DEBUG_DRAW_PERSISTENT_DURATION, SceneItemGraphDefine_1.DEBUG_DRAW_LINE_THICKNESS)
                 }
             }
@@ -75,32 +75,32 @@ this.Entity.Id]), !1))
     }
     GetNodeIdAtLocation(e, t)
     {
-        return this.fNy?.GetNodeIdAtLocation(e, t)
+        return this.nHy?.GetNodeIdAtLocation(e, t)
     }
     GetCurrentEdge(e)
     {
-        return this.fNy?.GetCurrentEdge(e)
+        return this.nHy?.GetCurrentEdge(e)
     }
     GetNeighborNodeIds(e)
     {
-        return this.fNy?.GetNeighborNodeIds(e) ?? []
+        return this.nHy?.GetNeighborNodeIds(e) ?? []
     }
     GetNodeLocation(e)
     {
-        return this.fNy?.GetNodeLocation(e)
+        return this.nHy?.GetNodeLocation(e)
     }
     GetNearestNodeDistSquared(e)
     {
-        return this.fNy?.GetNearestNodeDistSquared(e)
+        return this.nHy?.GetNearestNodeDistSquared(e)
     }
     GetGraph()
     {
-        return this.fNy
+        return this.nHy
     }
-    static CNy(e, t; r = !1)
+    static sHy(e, t; r = !1)
     {
         const n = new Graph_1.Graph(Graph_1.vector3Space, r);
-        o = SceneItemGraphComponent_1.pNy(t);
+        o = SceneItemGraphComponent_1.aHy(t);
         i = Vector_1.Vector.Create();
         return e.Nodes.forEach(e =>
         {
@@ -112,13 +112,13 @@ this.Entity.Id]), !1))
             n.AddEdge(e.Id, e.From, e.To)
         }), n
     }
-    static pNy(e)
+    static aHy(e)
     {
         var t;
         r = Transform_1.Transform.Create();
         return e && (t = Rotator_1.Rotator.Create(e.Rot?.Y ?? 0, e.Rot?.Z ?? 0, e.Rot?.X ?? 0).Quaternion(); r.Set(Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0), t, Vector_1.Vector.Create(e.Scale?.X ?? 1, e.Scale?.Y ?? 1, e.Scale?.Z ?? 1))), r
     }
 };
-SceneItemGraphComponent = SceneItemGraphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(386)], SceneItemGraphComponent);
+SceneItemGraphComponent = SceneItemGraphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(388)], SceneItemGraphComponent);
 exports.SceneItemGraphComponent = SceneItemGraphComponent;
 //# sourceMappingURL=SceneItemGraphComponent.js.map

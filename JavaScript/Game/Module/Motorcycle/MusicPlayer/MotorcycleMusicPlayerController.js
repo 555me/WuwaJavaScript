@@ -30,8 +30,8 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     static async GetMusicInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.up_;
-        e = await Net_1.Net.CallAsync(19247, e);
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19247);
+        e = await Net_1.Net.CallAsync(16180, e);
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16180);
         else
         {
             this.GetLimitMusicInfoRequest(e.$Ev);
@@ -83,9 +83,9 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     {
         var e, t;
         i = ModelManager_1.ModelManager.PhonographModel.GetUnlockItemIds();
-        0 === i.length ? (await this.GetMusicInfoRequest(); this.FCy()) : (i = await this.UnlockMusicRequest(i), await this.GetMusicInfoRequest(); this.FCy(), i && 0 < i.length && (t = (e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel).GetUnlockMusicByAlbum(e.GetCurPlayAlbum()).map(e => e.Id); e.SetPlayList(t), e.AddMusicListToNew(i), UiManager_1.UiManager.OpenView("MotorMusicNewMusicTips", i)))
+        0 === i.length ? (await this.GetMusicInfoRequest(); this.SSy()) : (i = await this.UnlockMusicRequest(i), await this.GetMusicInfoRequest(); this.SSy(), i && 0 < i.length && (t = (e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel).GetUnlockMusicByAlbum(e.GetCurPlayAlbum()).map(e => e.Id); e.SetPlayList(t), e.AddMusicListToNew(i), UiManager_1.UiManager.OpenView("MotorMusicNewMusicTips", i)))
     }
-    static FCy()
+    static SSy()
     {
         var e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
         t = e.GetCurPlayAlbum();
@@ -98,8 +98,8 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     static async UnlockMusicRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol._p_;
-        e = (t.bMs = e, await Net_1.Net.CallAsync(15391, t));
-        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19978), []) : (ModelManager_1.ModelManager.PhonographModel.NewMusicIds = e.eL_, e.eL_) : []
+        e = (t.bMs = e, await Net_1.Net.CallAsync(25144, t));
+        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23502), []) : (ModelManager_1.ModelManager.PhonographModel.NewMusicIds = e.eL_, e.eL_) : []
     }
     static CheckIsEnable(e = !1)
     {
@@ -125,7 +125,7 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
         {
             const o = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
             var i = (ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicById(t)?.Album ?? []).find(e => o.IsTimeLimitAlbum(e));
-            if (o.ShouldFallbackForExpired(e) || void 0 !== i && o.ShouldFallbackForExpired(i)) this.NCy();
+            if (o.ShouldFallbackForExpired(e) || void 0 !== i && o.ShouldFallbackForExpired(i)) this.MSy();
             else
             {
                 o.IsMusicNew(t) && o.ClearMusicNew(t);
@@ -181,7 +181,7 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     static ResumeMusic()
     {
         var e, t, i, o;
-        this.CheckIsEnable(!0) && ((e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel).ShouldFallbackForExpired(e.GetCurPlayAlbum()) ? this.NCy() : -1 === this.xDm ? (t = (e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel).GetCurPlayAlbum(); i = e.GetCurPlayMusicId(), -1 === t || -1 === i ? this.PlayDefaultMusic() : (0 === e.GetCurrentPlayList().length && (o = e.GetUnlockMusicByAlbum(t).map(e => e.Id); e.SetPlayList(o)); this.PlayAlbumMusic(t, i))) : this.PCf(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFadeInTime()))
+        this.CheckIsEnable(!0) && ((e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel).ShouldFallbackForExpired(e.GetCurPlayAlbum()) ? this.MSy() : -1 === this.xDm ? (t = (e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel).GetCurPlayAlbum(); i = e.GetCurPlayMusicId(), -1 === t || -1 === i ? this.PlayDefaultMusic() : (0 === e.GetCurrentPlayList().length && (o = e.GetUnlockMusicByAlbum(t).map(e => e.Id); e.SetPlayList(o)); this.PlayAlbumMusic(t, i))) : this.PCf(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFadeInTime()))
     }
     static PCf(e)
     {
@@ -226,9 +226,9 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
     static Ivg()
     {
         var e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
-        e.ShouldFallbackForExpired(e.GetCurPlayAlbum()) ? this.NCy() : this.sye ? 2 !== e.GetPlayMode() ? this.QuickPlayMusic() : this.PlayAlbumMusic(e.GetCurPlayAlbum(); e.GetCurPlayMusicId()) : this.StopMusic()
+        e.ShouldFallbackForExpired(e.GetCurPlayAlbum()) ? this.MSy() : this.sye ? 2 !== e.GetPlayMode() ? this.QuickPlayMusic() : this.PlayAlbumMusic(e.GetCurPlayAlbum(); e.GetCurPlayMusicId()) : this.StopMusic()
     }
-    static NCy()
+    static MSy()
     {
         var e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
         t = (this.StopMusic(), e.SwitchToDefaultAlbumWithoutPlay(); e.GetUnlockMusicByAlbum(e.GetCurPlayAlbum()).map(e => e.Id));
@@ -239,9 +239,9 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
         const i = this.JJm;
         var e;
         t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList();
-        t.length === i.length && t.every((e, t) => e === i[t]) || ((e = Protocol_1.Aki.Protocol.bzm.create()).Lzm = Array.from(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "上报收藏专辑id为", ["curList", t]); this.JJm = e.Lzm, Net_1.Net.Call(24815, e; e =>
+        t.length === i.length && t.every((e, t) => e === i[t]) || ((e = Protocol_1.Aki.Protocol.bzm.create()).Lzm = Array.from(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "上报收藏专辑id为", ["curList", t]); this.JJm = e.Lzm, Net_1.Net.Call(18730, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29261)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18049)
         }))
     }
     static GSg(e, t)
@@ -275,7 +275,7 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase
         var e = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel;
         t = e.IsEnable;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorMusicEnableStateChanged, t);
-        this.uSf && (!t && this.sye ? this.caf(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetInterruptFadeOutTime()) : t && (e.ShouldFallbackForExpired(e.GetCurPlayAlbum()) ? this.NCy() : e.GetIsPause() || this.PCf(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetRestartFadeInTime())))
+        this.uSf && (!t && this.sye ? this.caf(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetInterruptFadeOutTime()) : t && (e.ShouldFallbackForExpired(e.GetCurPlayAlbum()) ? this.MSy() : e.GetIsPause() || this.PCf(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetRestartFadeInTime())))
     }
     static RequestToggleMusicFavorite(e)
     {

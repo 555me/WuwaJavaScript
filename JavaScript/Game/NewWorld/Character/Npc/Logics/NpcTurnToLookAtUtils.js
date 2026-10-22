@@ -21,14 +21,14 @@ class NpcTurnToLookAtUtils
     {
         if (s)
         {
-            s = o.GetComponent(207);
+            s = o.GetComponent(209);
             if (s) return s.SightTarget(n ?? r, NpcTurnToLookAtUtils.SMALL_ANGLE_TURN_TO_LOOK_AT_CONTEXT), 1
         }
         return AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(t, r, e, l, i), 0
     }
     static ClearSmallAngleTurnToLookAt(o)
     {
-        (o?.GetComponent(207))?.SightTarget(void 0, NpcTurnToLookAtUtils.SMALL_ANGLE_TURN_TO_LOOK_AT_CONTEXT)
+        (o?.GetComponent(209))?.SightTarget(void 0, NpcTurnToLookAtUtils.SMALL_ANGLE_TURN_TO_LOOK_AT_CONTEXT)
     }
 }(exports.NpcTurnToLookAtUtils = NpcTurnToLookAtUtils).SMALL_ANGLE_TURN_TO_LOOK_AT_THRESHOLD = 30;
 NpcTurnToLookAtUtils.SMALL_ANGLE_TURN_TO_LOOK_AT_CONTEXT = 0;

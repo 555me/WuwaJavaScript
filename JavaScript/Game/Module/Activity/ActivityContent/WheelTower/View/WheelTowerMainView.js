@@ -36,7 +36,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase
         this.uXg = void 0;
         this.cXg = void 0;
         this.dXg = void 0;
-        this.JQv = void 0;
+        this.BQv = void 0;
         this._uv = () =>
         {
             var e = ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.GetCurrentSeasonId() ?? 0;
@@ -101,7 +101,7 @@ this.uuv]]
         r = i.IsLevelUnlocked(!0);
         (t || r) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestRoleEnergyUpdate()), e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestMedalInfo()), await Promise.all(e);
         this._rm(), i.ReadRedDot();
-        this.JQv = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(15))
+        this.BQv = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(15))
     }
     OnAddEventListener()
     {
@@ -113,7 +113,7 @@ this.uuv]]
     }
     OnStart()
     {
-        this.JQv?.PlayOrReplaySequenceByName("SpineStart")
+        this.BQv?.PlayOrReplaySequenceByName("SpineStart")
     }
     OnBeforeShow()
     {

@@ -64,7 +64,7 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
             this.OdC();
             this.kdC();
             this.Ubv();
-            this.Vmy()
+            this.QCy()
         };
         this.J80 = e =>
         {
@@ -76,7 +76,7 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
             this.b$p();
             for (const e of this.UdC?.GetLayoutItemList() ?? []) e.RefreshHoldNum()
         };
-        this.P0y = () =>
+        this._My = () =>
         {
             this.b$p()
         };
@@ -182,11 +182,11 @@ this.BH1])
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this.P0y), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this._My), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this.P0y), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnShopDataChanged; this.HcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J80), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.tNo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate; this._My), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf)
     }
     OnStart()
     {
@@ -334,7 +334,7 @@ this.BH1])
         var e = this.OHv.UpgradeSelectionIds;
         for (const t of this.UdC?.GetLayoutItemList() ?? []) t.SetComposeUpgradeVisible(e.has(t.GetSelectionId()))
     }
-    Vmy()
+    QCy()
     {
         for (const e of this.UdC?.GetLayoutItemList() ?? []) e.RefreshBuildTagLevel()
     }

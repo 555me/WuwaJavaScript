@@ -53,7 +53,7 @@ class UiInteractRouletteData
     }
     vam()
     {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(44);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(45);
         return t && t.CurrentSkill ? t.CurrentSkill.SkillId : 0
     }
 }

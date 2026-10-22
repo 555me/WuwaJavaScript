@@ -16,22 +16,22 @@ class DangoBrawlEventTips extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.wNS = [];
+        this.eZS = [];
         this.iU_ = void 0;
-        this.LNS = !1;
-        this.PNS = void 0;
+        this.tZS = !1;
+        this.iZS = void 0;
         this.OnTipsClosed = void 0;
-        this.bNS = e =>
+        this.rZS = e =>
         {
             this.SetUiActive(!0)
         };
-        this.DNS = e =>
+        this.oZS = e =>
         {
-            this.LNS || this.SetUiActive(!1)
+            this.tZS || this.SetUiActive(!1)
         };
-        this.lBS = (e, t, i) =>
+        this.kjS = (e, t, i) =>
         {
-            0 !== t || (t = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent(); this.UNS(t)) || this.Hide()
+            0 !== t || (t = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent(); this.nZS(t)) || this.Hide()
         }
     }
     OnRegisterComponent()
@@ -42,33 +42,33 @@ class DangoBrawlEventTips extends UiPanelBase_1.UiPanelBase
     {
         this.iU_ = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.iU_);
-        this.iU_.AddSequenceStartEvent("Start"; this.bNS);
-        this.iU_.AddSequenceFinishEvent("Close"; this.DNS)
+        this.iU_.AddSequenceStartEvent("Start"; this.rZS);
+        this.iU_.AddSequenceFinishEvent("Close"; this.oZS)
     }
     async OnBeforeStartAsync()
     {
         var e = new DangoBrawlEventTipsItem_1.DangoBrawlEventTipsItem;
         t = new DangoBrawlEventTipsItem_1.DangoBrawlEventTipsItem;
         await Promise.all([e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
-        this.wNS.push(e);
-        this.wNS.push(t)
+        this.eZS.push(e);
+        this.eZS.push(t)
     }
     OnBeforeDestroy()
     {
-        this.fBS();
+        this.HjS();
         this.OnTipsClosed = void 0
     }
     SetKeepOpenItem(e)
     {
-        this.PNS = e
+        this.iZS = e
     }
     ShowTips(e)
     {
-        this.LNS || (this.LNS = !0; this.iU_?.StopSequenceByKey("Close"); this.iU_?.PlaySequence("Start")), e ? this.pBS() : this.fBS()
+        this.tZS || (this.tZS = !0; this.iU_?.StopSequenceByKey("Close"); this.iU_?.PlaySequence("Start")), e ? this.$jS() : this.HjS()
     }
     Hide()
     {
-        this.LNS ? (this.LNS = !1; this.fBS(); this.iU_?.PlaySequence("Close"); this.OnTipsClosed?.()) : (this.fBS(); this.SetUiActive(!1))
+        this.tZS ? (this.tZS = !1; this.HjS(); this.iU_?.PlaySequence("Close"); this.OnTipsClosed?.()) : (this.HjS(); this.SetUiActive(!1))
     }
     Refresh(t)
     {
@@ -77,25 +77,25 @@ class DangoBrawlEventTips extends UiPanelBase_1.UiPanelBase
         {
             this.GetItem(1)?.SetUIActive(i > DangoBrawlDefine_1.DangoBrawlConst.MinEventCount);
             this.GetItem(2)?.SetUIActive(i > DangoBrawlDefine_1.DangoBrawlConst.MinEventCount);
-            for (let e = 0; e < i; e++) this.wNS[e].Refresh(t[e])
+            for (let e = 0; e < i; e++) this.eZS[e].Refresh(t[e])
         }
     }
-    pBS()
+    $jS()
     {
-        InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit("UI左键点击"; this.lBS)
+        InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit("UI左键点击"; this.kjS)
     }
-    fBS()
+    HjS()
     {
-        InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit("UI左键点击"; this.lBS)
+        InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit("UI左键点击"; this.kjS)
     }
-    UNS(e)
+    nZS(e)
     {
         if (void 0 !== e)
         {
             let t = e;
             for (let e = 0; void 0 !== t && e < 32; e++)
             {
-                if (t === this.RootItem || t === this.PNS) return !0;
+                if (t === this.RootItem || t === this.iZS) return !0;
                 t = t.GetParentAsUIItem() ?? void 0
             }
         }

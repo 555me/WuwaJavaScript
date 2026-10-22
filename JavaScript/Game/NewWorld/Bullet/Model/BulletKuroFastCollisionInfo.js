@@ -15,7 +15,7 @@ class BulletKuroFastCollisionInfo
     {
         this.D10 = void 0;
         this.WorldBulletComponent = void 0;
-        this.jmS = !1
+        this.PTS = !1
     }
     RegisterCollision(t, o)
     {
@@ -29,7 +29,7 @@ class BulletKuroFastCollisionInfo
                 this.D10 = i;
                 o = t.Actor;
                 let e = o.GetComponentByClass(UE.WorldBulletComponent.StaticClass());
-                (e = e || o.AddComponentByClass(UE.WorldBulletComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) ? (this.jmS = !1; e.bEnable = !1; e.WorldBulletType = t.BulletDataMain.Logic.Type; this.WorldBulletComponent = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo创建WorldBulletComponent失败", ["BulletEntityId", t.BulletEntityId], ["BulletRowName", t.BulletRowName])
+                (e = e || o.AddComponentByClass(UE.WorldBulletComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) ? (this.PTS = !1; e.bEnable = !1; e.WorldBulletType = t.BulletDataMain.Logic.Type; this.WorldBulletComponent = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo创建WorldBulletComponent失败", ["BulletEntityId", t.BulletEntityId], ["BulletRowName", t.BulletRowName])
             }
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletKuroFastCollisionInfo只支持CollisionComponent", ["BulletEntityId", t.BulletEntityId], ["BulletRowName", t.BulletRowName])
@@ -41,7 +41,7 @@ class BulletKuroFastCollisionInfo
     }
     SetWorldBulletComponentEnable(e)
     {
-        this.WorldBulletComponent && this.jmS !== e && (this.jmS = e; this.WorldBulletComponent.bEnable = e)
+        this.WorldBulletComponent && this.PTS !== e && (this.PTS = e; this.WorldBulletComponent.bEnable = e)
     }
     Clear()
     {

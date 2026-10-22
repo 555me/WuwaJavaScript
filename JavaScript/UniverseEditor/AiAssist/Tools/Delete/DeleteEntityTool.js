@@ -11,8 +11,8 @@ class DeleteEntityTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
-        this.znS = t;
+        this.tfS = e;
+        this.KgS = t;
         this.Definition = {
             Name: "delete_entity",
             Description: "从指定关卡中删除一个实体（删数据层并销毁视口已 spawn 的 Actor，不留大纲残壳）；不会清理引用此实体的其他对象。优先使用 Uid，亦可显式传 LevelId + EntityId。",
@@ -75,7 +75,7 @@ class DeleteEntityTool
             }
         };
         e = i ?? (0, EditorObject_1.genEntityUid)(r, o);
-        if (!this.znS.GetObjectData(e)) return {
+        if (!this.KgS.GetObjectData(e)) return {
             Success: !1,
             Error:
             {
@@ -85,7 +85,7 @@ class DeleteEntityTool
         };
         try
         {
-            this.nsS.DeleteEntity(r, o)
+            this.tfS.DeleteEntity(r, o)
         }
         catch (e)
         {

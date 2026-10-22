@@ -20,7 +20,7 @@ class LevelConditionCheckInRangeProperly extends LevelGeneralBase_1.LevelConditi
             var a = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o);
             if (a?.Valid)
             {
-                a = a.Entity?.GetComponent(94);
+                a = a.Entity?.GetComponent(95);
                 if (a?.GetIsSetupComplete() && a.IsOverlappingPlayer()) return n.InRange
             }
         }

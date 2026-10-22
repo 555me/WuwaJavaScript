@@ -42,7 +42,7 @@ class WriteLetterView extends UiViewBase_1.UiViewBase
         this.Y8d = () =>
         {
             this.dp0?.SkipToFinish();
-            this.xry()
+            this.iny()
         };
         this.Y8v = () =>
         {
@@ -54,7 +54,7 @@ this.X8v]);
         {};
         this.gp0 = () =>
         {
-            this.$wv && this.xry()
+            this.$wv && this.iny()
         };
         this.Wwv = () =>
         {
@@ -83,7 +83,7 @@ this.Wwv]]
         var t, e;
         this.fWv.Restore(), !this.wB0 && (void 0 !== (e = (t = this.OpenParam)?.LetterId) && WriteLetterController_1.WriteLetterController.RequestWriteLetterSaveContent(e); e = t?.GameplayId) && (this.wB0 = !0, WriteLetterController_1.WriteLetterController.RequestWriteLetterComplete(e))
     }
-    async xry()
+    async iny()
     {
         await this.fWv.Restore();
         this.CloseMe()

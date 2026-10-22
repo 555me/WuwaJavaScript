@@ -20,17 +20,17 @@ function visionSkill1Function(e; i = !1)
     var o = Global_1.Global.BaseCharacter;
     if (o)
     {
-        o = ((o.CharacterActorComponent?.Entity)?.GetComponent(250))?.VehicleEntity;
+        o = ((o.CharacterActorComponent?.Entity)?.GetComponent(252))?.VehicleEntity;
         if (o)
         {
-            var r = o.GetComponent(225);
+            var r = o.GetComponent(227);
             if (r)
             {
                 var l = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(o.Id, 7, 1);
                 if (l) return l.Command;
                 let e = 0;
                 n = 0;
-                var l = o?.GetComponent(62);
+                var l = o?.GetComponent(63);
                 t = l?.GetSkillIdByCurrentTarget();
                 if (t && (e = t; n = 6004); 0 === e)
                 {

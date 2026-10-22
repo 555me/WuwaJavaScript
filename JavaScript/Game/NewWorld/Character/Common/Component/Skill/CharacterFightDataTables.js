@@ -3,53 +3,62 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.FightDataTableCollection = exports.HitEffectDataTableRepository = exports.BulletDataTableRepository = exports.SkillDataTableRepository = exports.getCommonHitEffectDataTable = exports.getCommonBulletDataTable = void 0;
-const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
+exports.FightDataTableCollection = exports.HitEffectDataTableRepository = exports.BulletDataTableRepository = exports.SkillDataTableRepository = exports.findCommonBulletDataMain = exports.getCommonBulletDataTable = void 0;
+const UE = require("ue");
+Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 DataTableUtil_1 = require("../../../../../../Core/Utils/DataTableUtil");
+FNameUtil_1 = require("../../../../../../Core/Utils/FNameUtil");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 BulletConfig_1 = require("../../../../Bullet/BulletConfig");
 FightDebugUtil_1 = require("../../../FightDebugUtil");
+GameplayCommonFightDataTables_1 = require("./GameplayCommonFightDataTables");
 
-function buildCommonTables(...t)
+function resolveEffectiveSkillRowSource(e, t)
 {
-    var e = [];
-    for (const a of t) a && e.push(a);
-    return 0 < e.length ? e : void 0
+    var a = FNameUtil_1.FNameUtil.GetDynamicFName(t);
+    let i = e;
+    for (; i.IsA(UE.KuroDerivedDataTable.StaticClass());)
+    {
+        var o = i;
+        if (o.IsChildOnlyRow(a) || o.HasAnyOverrideInRow(a) || !o.ParentDataTable) return i;
+        i = o.ParentDataTable
+    }
+    return i
 }
 
-function* enumerateIdsFromTable(t, e, a)
+function* enumerateIdsFromTable(e, t, a)
 {
-    if (t)
+    if (e)
     {
         var i = new Array;
-        DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(t, i);
-        for (const o of i)
+        DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, i);
+        for (const l of i)
         {
-            var s = a(o);
-            e.has(s) || (e.add(s), yield s)
+            var o = a(l);
+            t.has(o) || (t.add(o), yield o)
         }
     }
 }
 
-function* enumerateRowsFromTable(t, e)
+function* enumerateRowsFromTable(e, t)
 {
-    if (t)
+    if (e)
     {
         var a = new Array;
-        DataTableUtil_1.DataTableUtil.GetDataTableAllRowWithKeysFromTable(t, a);
-        for (const s of a)
+        DataTableUtil_1.DataTableUtil.GetDataTableAllRowWithKeysFromTable(e, a);
+        for (const o of a)
         {
-            var i = s[0];
-            void 0 === i || e.has(i) || (e.add(i), yield s)
+            var i = o[0];
+            void 0 === i || t.has(i) || (t.add(i), yield o)
         }
     }
 }
 
-function getCommonSkillInfoTable(t)
+function getCommonSkillInfoTable(e)
 {
-    switch (t)
+    switch (e)
     {
-        case Protocol_1.Aki.Protocol.kks.Proto_Player:
+        case Protocol_1.Aki.Protocol.kks.zAS:
             return ConfigManager_1.ConfigManager.WorldConfig.GetRoleCommonSkillInfo();
         case Protocol_1.Aki.Protocol.kks.Proto_Monster:
             return ConfigManager_1.ConfigManager.WorldConfig.GetMonsterCommonSkillInfo();
@@ -60,11 +69,11 @@ function getCommonSkillInfoTable(t)
     }
 }
 
-function getCommonSkillRowNames(t)
+function getCommonSkillRowNames(e)
 {
-    switch (t)
+    switch (e)
     {
-        case Protocol_1.Aki.Protocol.kks.Proto_Player:
+        case Protocol_1.Aki.Protocol.kks.zAS:
             return ConfigManager_1.ConfigManager.WorldConfig.GetRoleCommonSkillRowNames();
         case Protocol_1.Aki.Protocol.kks.Proto_Monster:
             return ConfigManager_1.ConfigManager.WorldConfig.GetMonsterCommonSkillRowNames();
@@ -80,55 +89,72 @@ function getCommonBulletDataTable()
     return ConfigManager_1.ConfigManager.WorldConfig.GetCommonBulletData()
 }
 
+function findCommonBulletDataMain(e)
+{
+    var t = (0, GameplayCommonFightDataTables_1.getGameplayCommonBulletDataTable)();
+    a = DataTableUtil_1.DataTableUtil.GetDataTableRow(t, e);
+    return a && t ?
+    {
+        Info: a,
+        SourceTable: t,
+        SourceType: 2
+    } : (a = getCommonBulletDataTable(), (t = DataTableUtil_1.DataTableUtil.GetDataTableRow(a, e)) && a ?
+    {
+        Info: t,
+        SourceTable: a,
+        SourceType: 3
+    } : void 0)
+}
+
 function getCommonHitEffectDataTable()
 {
     return ConfigManager_1.ConfigManager.WorldConfig.GetCommonHitEffectData()
 }
 exports.getCommonBulletDataTable = getCommonBulletDataTable;
-exports.getCommonHitEffectDataTable = getCommonHitEffectDataTable;
+exports.findCommonBulletDataMain = findCommonBulletDataMain;
 class BaseFightDataTableRepository
 {
-    constructor(t)
+    constructor(e)
     {
         this.SelfTable = void 0;
-        this.CommonOverrideTable = void 0;
         this.ExtraTables = void 0;
-        this.RT0 = void 0;
-        this.Collection = t
+        this.Collection = e
     }
-    OnExtraTablesRemoved(t)
+    OnExtraTableAdded(e)
     {}
-    OnExtraTableAdded(t)
+    OnExtraTablesRemoved(e)
     {}
-    GetTable(t)
+    OnExtraTableReplaced(e, t)
     {
-        return 4 & t && this.ExtraTables?.length ? this.ExtraTables[0] : 1 & t && this.SelfTable ? this.SelfTable : 2 & t && this.CommonOverrideTable ? this.CommonOverrideTable : void 0
+        e && this.OnExtraTablesRemoved([e]), t && this.OnExtraTableAdded(t)
     }
-    SetCommonOverrideTable(t)
+    GetTable(e)
     {
-        this.CommonOverrideTable !== t && (this.CommonOverrideTable = t)
+        return 4 & e && this.ExtraTables?.length ? this.ExtraTables[0] : 1 & e && this.SelfTable ? this.SelfTable : void 0
     }
     ClearExtraTables()
     {
-        var t;
-        (this.ExtraTables || this.RT0) && (t = this.ExtraTables ? [...this.ExtraTables] : []; this.ExtraTables = void 0; this.RT0 = void 0; this.OnExtraTablesRemoved(t))
-    }
-    AddExtraTable(t)
-    {
         var e;
-        t && (this.RT0 || (this.RT0 = new Map), (e = this.RT0.get(t) ?? 0) <= 0 ? (this.ExtraTables || (this.ExtraTables = []); this.ExtraTables.push(t); this.RT0.set(t, e + 1); this.OnExtraTableAdded(t)) : this.RT0.set(t, e + 1))
+        this.ExtraTables && (e = this.ExtraTables; this.ExtraTables = void 0; this.OnExtraTablesRemoved(e))
     }
-    RemoveExtraTable(t)
+    AddExtraTable(e)
     {
-        var e, a;
-        t && this.RT0 && (!(e = this.RT0.get(t)) || e <= 0 || (1 === e ? (this.RT0.delete(t); this.ExtraTables?.length && (0 <= (a = this.ExtraTables.indexOf(t)) && this.ExtraTables.splice(a, 1); this.ExtraTables.length <= 0) && (this.ExtraTables = void 0); this.RT0.size <= 0 && (this.RT0 = void 0); this.OnExtraTablesRemoved([t])) : this.RT0.set(t, e - 1)))
+        !e || this.ExtraTables?.includes(e) || (this.ExtraTables || (this.ExtraTables = []); this.ExtraTables.push(e); this.OnExtraTableAdded(e))
     }
-    CreateSnapshot(t)
+    RemoveExtraTable(e)
     {
-        return {
-            SelfTable: this.SelfTable,
-            CommonTables: buildCommonTables(this.CommonOverrideTable),
-            ExtraTables: this.ExtraTables ? [...this.ExtraTables] : void 0
+        var t;
+        e && this.ExtraTables && ((t = this.ExtraTables.indexOf(e)) < 0 || (this.ExtraTables.splice(t, 1); this.ExtraTables.length <= 0 && (this.ExtraTables = void 0); this.OnExtraTablesRemoved([e])))
+    }
+    ReplaceExtraTable(t, a)
+    {
+        if (t !== a)
+        {
+            var i = t && this.ExtraTables ? this.ExtraTables.indexOf(t) : -1;
+            t = 0 <= i ? t : void 0;
+            0 <= i && (this.ExtraTables.splice(i, 1); this.ExtraTables.length <= 0) && (this.ExtraTables = void 0);
+            let e = void 0;
+            a && !this.ExtraTables?.includes(a) && (this.ExtraTables || (this.ExtraTables = []), 0 <= i && i <= this.ExtraTables.length ? this.ExtraTables.splice(i, 0, a) : this.ExtraTables.push(a); e = a), (t || e) && this.OnExtraTableReplaced(t, e)
         }
     }
 }
@@ -139,211 +165,264 @@ class SkillDataTableRepository extends BaseFightDataTableRepository
         super(...arguments);
         this.DebugTables = new Map
     }
-    SetDebugTable(t, e)
+    OnExtraTableAdded(e)
     {
-        e ? this.DebugTables.set(t, e) : this.DebugTables.delete(t)
+        this.Lhy(e)
     }
-    FindSkillInfo(t, e)
+    OnExtraTablesRemoved(e)
     {
+        this.Lhy(...e)
+    }
+    OnExtraTableReplaced(e, t)
+    {
+        this.Lhy(e, t)
+    }
+    SetDebugTable(e, t)
+    {
+        var a = this.DebugTables.get(e);
+        a !== t && (t ? (this.DebugTables.set(e, t); this.Lhy(a, t)) : (this.DebugTables.delete(e); this.Lhy(a)))
+    }
+    NotifyDebugSkillIdsChanged()
+    {
+        this.Lhy(...this.DebugTables.values())
+    }
+    Lhy(...e)
+    {
+        var t = new Set;
+        for (const a of e) Array.from(enumerateIdsFromTable(a, t, Number));
+        this.Collection.NotifySkillIdsChanged([...t])
+    }
+    FindSkillInfo(e, t)
+    {
+        var a = e.toString();
+        e = this.DebugTables.get(FightDebugUtil_1.FightDebugUtil.DtSkillTypeForDebug);
+        if (e)
+        {
+            var i = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, a);
+            if (i) return {
+                Info: i,
+                SourceTable: resolveEffectiveSkillRowSource(e, a)
+            }
+        }
+        if (this.ExtraTables)
+            for (const l of this.ExtraTables)
+            {
+                var o = DataTableUtil_1.DataTableUtil.GetDataTableRow(l, a);
+                if (o) return {
+                    Info: o,
+                    SourceTable: resolveEffectiveSkillRowSource(l, a)
+                }
+            }
         if (this.SelfTable)
         {
-            var a = t.toString();
-            t = this.DebugTables.get(FightDebugUtil_1.FightDebugUtil.DtSkillTypeForDebug);
-            t = DataTableUtil_1.DataTableUtil.GetDataTableRow(t, a);
-            if (t) return t;
-            if (this.ExtraTables)
-                for (const s of this.ExtraTables)
-                {
-                    var i = DataTableUtil_1.DataTableUtil.GetDataTableRow(s, a);
-                    if (i) return i
-                }
-            t = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.SelfTable, a);
-            return t || DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CommonOverrideTable, a) || DataTableUtil_1.DataTableUtil.GetDataTableRow(getCommonSkillInfoTable(e), a)
+            i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.SelfTable, a);
+            if (i) return {
+                Info: i,
+                SourceTable: resolveEffectiveSkillRowSource(this.SelfTable, a)
+            }
+        }
+        e = (0, GameplayCommonFightDataTables_1.getGameplayCommonSkillInfoTable)(t);
+        if (e)
+        {
+            i = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, a);
+            if (i) return {
+                Info: i,
+                SourceTable: resolveEffectiveSkillRowSource(e, a)
+            }
+        }
+        i = getCommonSkillInfoTable(t);
+        if (i)
+        {
+            e = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, a);
+            if (e) return {
+                Info: e,
+                SourceTable: resolveEffectiveSkillRowSource(i, a)
+            }
         }
     }
-    GetTable(t, e)
+    GetTable(e, t)
     {
-        var a = super.GetTable(t);
-        return a || (2 & t ? getCommonSkillInfoTable(e) : void 0)
-    }* EnumerateSkillIds(t, e)
+        var a = super.GetTable(e);
+        return a || (2 & e && t ? (0, GameplayCommonFightDataTables_1.getGameplayCommonSkillInfoTable)(t) ?? getCommonSkillInfoTable(t) : void 0)
+    }* EnumerateSkillIds(e, t)
     {
         var a = new Set;
-        if (this.ExtraTables && 4 & t)
-            for (const s of this.ExtraTables) yield* enumerateIdsFromTable(s, a, Number);
-        if (this.SelfTable && 1 & t && (yield* enumerateIdsFromTable(this.SelfTable, a, Number)), 2 & t)
+        if (this.ExtraTables && 4 & e)
+            for (const o of this.ExtraTables) yield* enumerateIdsFromTable(o, a, Number);
+        if (this.SelfTable && 1 & e && (yield* enumerateIdsFromTable(this.SelfTable, a, Number)), 2 & e)
         {
-            yield* enumerateIdsFromTable(this.CommonOverrideTable, a, Number);
-            for (const o of getCommonSkillRowNames(e))
+            yield* enumerateIdsFromTable((0, GameplayCommonFightDataTables_1.getGameplayCommonSkillInfoTable)(t), a, Number);
+            for (const l of getCommonSkillRowNames(t))
             {
-                var i = Number(o);
+                var i = Number(l);
                 a.has(i) || (a.add(i), yield i)
             }
         }
-    }* EnumerateSkillInfoRows(t, e)
+    }* EnumerateSkillInfoRows(e, t)
     {
         var a = new Set;
-        if (this.ExtraTables && 4 & t)
+        if (this.ExtraTables && 4 & e)
             for (const i of this.ExtraTables) yield* enumerateRowsFromTable(i, a);
-        this.SelfTable && 1 & t && (yield* enumerateRowsFromTable(this.SelfTable, a)), 2 & t && (yield* enumerateRowsFromTable(this.CommonOverrideTable, a), yield* enumerateRowsFromTable(getCommonSkillInfoTable(e), a))
-    }
-    CreateSnapshot(t)
-    {
-        return {
-            SelfTable: this.SelfTable,
-            CommonTables: buildCommonTables(this.CommonOverrideTable, getCommonSkillInfoTable(t)),
-            ExtraTables: this.ExtraTables ? [...this.ExtraTables] : void 0
-        }
+        this.SelfTable && 1 & e && (yield* enumerateRowsFromTable(this.SelfTable, a)), 2 & e && (yield* enumerateRowsFromTable((0, GameplayCommonFightDataTables_1.getGameplayCommonSkillInfoTable)(t), a), yield* enumerateRowsFromTable(getCommonSkillInfoTable(t), a))
     }
 }
 exports.SkillDataTableRepository = SkillDataTableRepository;
 class BulletDataTableRepository extends BaseFightDataTableRepository
 {
-    OnExtraTablesRemoved(t)
+    OnExtraTableAdded(e)
     {
-        for (const e of t) BulletConfig_1.BulletConfig.RemoveEntityExtraBulletCacheByTable(this.Collection.EntityId, e), ConfigManager_1.ConfigManager.BulletConfig.CancelExtraPreload(this.Collection.EntityId, e)
+        ConfigManager_1.ConfigManager.BulletConfig.EnqueueExtraPreload(this.Collection.EntityId, e)
     }
-    OnExtraTableAdded(t)
+    OnExtraTablesRemoved(e)
     {
-        ConfigManager_1.ConfigManager.BulletConfig.EnqueueExtraPreload(this.Collection.EntityId, t)
-    }* EnumerateBulletIds(t)
-    {
-        var e = new Set;
-        if (this.ExtraTables && 4 & t)
-            for (const a of this.ExtraTables) yield* enumerateIdsFromTable(a, e, BigInt);
-        this.SelfTable && 1 & t && (yield* enumerateIdsFromTable(this.SelfTable, e, BigInt)), 2 & t && (yield* enumerateIdsFromTable(this.CommonOverrideTable, e, BigInt), yield* enumerateIdsFromTable(getCommonBulletDataTable(), e, BigInt))
+        for (const t of e) BulletConfig_1.BulletConfig.RemoveEntityExtraBulletCacheByTable(this.Collection.EntityId, t), ConfigManager_1.ConfigManager.BulletConfig.CancelExtraPreload(this.Collection.EntityId, t)
     }
-    FindBulletDataMain(t)
+    OnExtraTableReplaced(e, t)
+    {
+        e && (BulletConfig_1.BulletConfig.RemoveEntityExtraBulletCacheByTable(this.Collection.EntityId, e), ConfigManager_1.ConfigManager.BulletConfig.CancelExtraPreload(this.Collection.EntityId, e)), t && ConfigManager_1.ConfigManager.BulletConfig.EnqueueExtraPreload(this.Collection.EntityId, t)
+    }* EnumerateBulletIds(e)
+    {
+        var t = new Set;
+        if (this.ExtraTables && 4 & e)
+            for (const a of this.ExtraTables) yield* enumerateIdsFromTable(a, t, BigInt);
+        this.SelfTable && 1 & e && (yield* enumerateIdsFromTable(this.SelfTable, t, BigInt)), 2 & e && (yield* enumerateIdsFromTable((0, GameplayCommonFightDataTables_1.getGameplayCommonBulletDataTable)(), t, BigInt), yield* enumerateIdsFromTable(getCommonBulletDataTable(), t, BigInt))
+    }
+    FindBulletDataMain(e)
     {
         if (this.ExtraTables)
             for (const i of this.ExtraTables)
             {
-                var e = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, t);
-                if (e) return e
+                var t = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, e);
+                if (t) return {
+                    Info: t,
+                    SourceTable: i,
+                    SourceType: 0
+                }
             }
-        var a = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.SelfTable, t);
-        return a || DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CommonOverrideTable, t) || DataTableUtil_1.DataTableUtil.GetDataTableRow(getCommonBulletDataTable(), t)
+        var a = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.SelfTable, e);
+        return a && this.SelfTable ?
+        {
+            Info: a,
+            SourceTable: this.SelfTable,
+            SourceType: 1
+        } : findCommonBulletDataMain(e)
     }
-    CreateSnapshot(t)
+    GetTable(e)
     {
-        return {
-            SelfTable: this.SelfTable,
-            CommonTables: buildCommonTables(this.CommonOverrideTable, getCommonBulletDataTable()),
-            ExtraTables: this.ExtraTables ? [...this.ExtraTables] : void 0
-        }
+        return super.GetTable(e) ?? (2 & e ? (0, GameplayCommonFightDataTables_1.getGameplayCommonBulletDataTable)() ?? getCommonBulletDataTable() : void 0)
     }
 }
 exports.BulletDataTableRepository = BulletDataTableRepository;
 class HitEffectDataTableRepository extends BaseFightDataTableRepository
 {
-    FindHitEffect(t)
+    FindHitEffect(e)
     {
         if (this.ExtraTables)
             for (const i of this.ExtraTables)
             {
-                var e = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, t);
-                if (e) return e
+                var t = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, e);
+                if (t) return t
             }
-        var a = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.SelfTable, t);
-        return a || DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CommonOverrideTable, t) || DataTableUtil_1.DataTableUtil.GetDataTableRow(getCommonHitEffectDataTable(), t)
+        var a = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.SelfTable, e);
+        return a || DataTableUtil_1.DataTableUtil.GetDataTableRow((0, GameplayCommonFightDataTables_1.getGameplayCommonHitEffectDataTable)(), e) || DataTableUtil_1.DataTableUtil.GetDataTableRow(getCommonHitEffectDataTable(), e)
     }
-    CreateSnapshot(t)
+    GetTable(e)
     {
-        return {
-            SelfTable: this.SelfTable,
-            CommonTables: buildCommonTables(this.CommonOverrideTable, getCommonHitEffectDataTable()),
-            ExtraTables: this.ExtraTables ? [...this.ExtraTables] : void 0
-        }
+        return super.GetTable(e) ?? (2 & e ? (0, GameplayCommonFightDataTables_1.getGameplayCommonHitEffectDataTable)() ?? getCommonHitEffectDataTable() : void 0)
     }
 }
 exports.HitEffectDataTableRepository = HitEffectDataTableRepository;
 class FightDataTableCollection
 {
-    constructor(t)
+    constructor(e)
     {
-        this.EntityId = t;
+        this.EntityId = e;
+        this.bhy = void 0;
         this.LT0 = new SkillDataTableRepository(this);
         this.wT0 = new BulletDataTableRepository(this);
         this.bT0 = new HitEffectDataTableRepository(this)
     }
-    SetTable(t, e, a)
+    SetSkillTableChangeListener(e)
     {
-        1 === a ? (this.PT0(t).SelfTable = e; 1 === t && ConfigManager_1.ConfigManager.BulletConfig.EnqueueSelfPreload(this.EntityId, e)) : 2 === a && this.PT0(t).SetCommonOverrideTable(e)
+        this.bhy = e
     }
-    ClearTables(t, e)
+    NotifySkillIdsChanged(e)
     {
-        4 === e ? this.PT0(t).ClearExtraTables() : 2 === e && this.PT0(t).SetCommonOverrideTable(void 0)
+        this.bhy?.OnSkillIdsChanged(e)
     }
-    AddTable(t, e; a = 4)
+    NotifyDebugSkillIdsChanged()
     {
-        4 === a && this.PT0(t).AddExtraTable(e)
+        this.LT0.NotifyDebugSkillIdsChanged()
     }
-    RemoveTable(t, e, a)
+    SetTable(e, t, a)
     {
-        4 === a && this.PT0(t).RemoveExtraTable(e)
+        1 === a && (this.PT0(e).SelfTable = t; 1 === e) && ConfigManager_1.ConfigManager.BulletConfig.EnqueueSelfPreload(this.EntityId, t)
     }
-    GetTable(t, e, a)
+    ClearTables(e, t)
     {
-        switch (t)
+        4 === t && this.PT0(e).ClearExtraTables()
+    }
+    AddTable(e, t; a = 4)
+    {
+        4 === a && this.PT0(e).AddExtraTable(t)
+    }
+    RemoveTable(e, t, a)
+    {
+        4 === a && this.PT0(e).RemoveExtraTable(t)
+    }
+    ReplaceTable(e, t, a, i)
+    {
+        4 === i && this.PT0(e).ReplaceExtraTable(t, a)
+    }
+    GetTable(e, t, a)
+    {
+        switch (e)
         {
             case 0:
-                return this.LT0.GetTable(e, a);
+                return this.LT0.GetTable(t, a);
             case 1:
-                return this.wT0.GetTable(e);
+                return this.wT0.GetTable(t);
             case 2:
-                return this.bT0.GetTable(e);
+                return this.bT0.GetTable(t);
             default:
                 return
         }
     }
-    SetDebugTable(t, e, a)
+    SetDebugTable(e, t, a)
     {
-        0 === t && this.LT0.SetDebugTable(e, a)
+        0 === e && this.LT0.SetDebugTable(t, a)
     }
-    GetDebugTables(t)
+    GetDebugTables(e)
     {
-        return 0 === t ? this.LT0.DebugTables : FightDataTableCollection.AT0
+        return 0 === e ? this.LT0.DebugTables : FightDataTableCollection.AT0
     }
-    EnumerateSkillInfoRows(t, e)
+    EnumerateSkillInfoRows(e, t)
     {
-        return this.LT0.EnumerateSkillInfoRows(t, e)
+        return this.LT0.EnumerateSkillInfoRows(e, t)
     }
-    EnumerateSkillIds(t, e)
+    EnumerateSkillIds(e, t)
     {
-        return this.LT0.EnumerateSkillIds(t, e)
+        return this.LT0.EnumerateSkillIds(e, t)
     }
-    FindSkillInfo(t, e)
+    FindSkillInfo(e, t)
     {
-        return this.LT0.FindSkillInfo(t, e)
+        return this.LT0.FindSkillInfo(e, t)
     }
-    FindBulletDataMain(t)
+    FindBulletDataMain(e)
     {
-        return this.wT0.FindBulletDataMain(t)
+        return this.wT0.FindBulletDataMain(e)
     }
-    EnumerateBulletIds(t)
+    EnumerateBulletIds(e)
     {
-        return this.wT0.EnumerateBulletIds(t)
+        return this.wT0.EnumerateBulletIds(e)
     }
-    FindHitEffect(t)
+    FindHitEffect(e)
     {
-        return this.bT0.FindHitEffect(t)
+        return this.bT0.FindHitEffect(e)
     }
-    CreateSnapshot(t, e)
+    PT0(e)
     {
-        switch (t)
-        {
-            case 0:
-                return this.LT0.CreateSnapshot(e);
-            case 1:
-                return this.wT0.CreateSnapshot(e);
-            case 2:
-                return this.bT0.CreateSnapshot(e);
-            default:
-                return {}
-        }
-    }
-    PT0(t)
-    {
-        switch (t)
+        switch (e)
         {
             case 0:
                 return this.LT0;

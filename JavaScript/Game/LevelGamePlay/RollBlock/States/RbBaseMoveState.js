@@ -33,7 +33,7 @@ class RbBaseMoveState
     {
         var t = Protocol_1.Aki.Protocol.Hem.create();
         t.w5n = this.Owner.IncId;
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Owner.CreatureDataId), Net_1.Net.Call(25423, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Owner.CreatureDataId), Net_1.Net.Call(25774, t; t =>
         {})
     }
 }

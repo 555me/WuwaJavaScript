@@ -18,7 +18,7 @@ class KurotatoModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.RcC = -1;
-        this.vMy = -1;
+        this.Vwy = -1;
         this.ol0 = !1;
         this.yxd = 0;
         this.gUp = 0;
@@ -37,11 +37,11 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.xcC = new Map;
         this.BcC = [];
         this.qD0 = new Map;
-        this.fMy = new Map;
+        this.qwy = new Map;
         this.kcC = 0;
         this.dFe = 10001;
-        this.b0y = Protocol_1.Aki.Protocol.hiv.Proto_KurotatoNextWaveTypeDefault;
-        this.CMy = 0;
+        this.lMy = Protocol_1.Aki.Protocol.hiv.Proto_KurotatoNextWaveTypeDefault;
+        this.Owy = 0;
         this.HideShopNotBuyConfirmBox = !1;
         this.HideSellWeaponConfirmBox = !1;
         this.R$p = void 0;
@@ -59,12 +59,12 @@ class KurotatoModel extends ModelBase_1.ModelBase
     ClearInGameData()
     {
         this.RcC = -1;
-        this.vMy = -1;
+        this.Vwy = -1;
         this.ol0 = !1;
         this.yxd = 0;
         this.gUp = 0;
         this.qD0.clear();
-        this.fMy.clear();
+        this.qwy.clear();
         this.BattleData.Clear();
         this.bcC = 0;
         this.LcC = !1;
@@ -80,15 +80,15 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.BcC = [];
         this.kcC = 0;
         this.dFe = 10001;
-        this.b0y = Protocol_1.Aki.Protocol.hiv.Proto_KurotatoNextWaveTypeDefault;
-        this.CMy = 0;
+        this.lMy = Protocol_1.Aki.Protocol.hiv.Proto_KurotatoNextWaveTypeDefault;
+        this.Owy = 0;
         this.R$p = void 0
     }
     SetStepData(t)
     {
         this.ol0 = t.g9n;
         let e = this.RcC;
-        switch (t._wd && (e = 0), t.fJg && (e = 1), t.gJg && (e = 2), t.CJg && (e = 3), t.pJg && (e = 4), t.xAd && (e = 5), (e = t.UAd ? 6 : e) !== this.RcC && (this.vMy = this.RcC; this.RcC = e); this.RcC)
+        switch (t._wd && (e = 0), t.fJg && (e = 1), t.gJg && (e = 2), t.CJg && (e = 3), t.pJg && (e = 4), t.xAd && (e = 5), (e = t.UAd ? 6 : e) !== this.RcC && (this.Vwy = this.RcC; this.RcC = e); this.RcC)
         {
             case 0:
                 this.bcC = t._wd.SJg;
@@ -110,7 +110,7 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     GetPrevStep()
     {
-        return this.vMy
+        return this.Vwy
     }
     GetIsStepStart()
     {
@@ -164,16 +164,16 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     SetNextWaveType(t, e)
     {
-        this.b0y = t;
-        this.CMy = e
+        this.lMy = t;
+        this.Owy = e
     }
     GetNextWaveNum()
     {
-        return this.CMy
+        return this.Owy
     }
     GetIsNextWaveSpecial()
     {
-        return this.b0y === Protocol_1.Aki.Protocol.hiv.Proto_KurotatoNextWaveTypeSpecial
+        return this.lMy === Protocol_1.Aki.Protocol.hiv.Proto_KurotatoNextWaveTypeSpecial
     }
     get CurWaveNum()
     {
@@ -364,8 +364,8 @@ class KurotatoModel extends ModelBase_1.ModelBase
     UpdateSystemPropertyValues(t, e)
     {
         for (var [s, r] of Object.entries(t)) this.qD0.set(Number(s), r);
-        this.fMy.clear();
-        for (var [i, a] of Object.entries(e)) this.fMy.set(Number(i), a)
+        this.qwy.clear();
+        for (var [i, a] of Object.entries(e)) this.qwy.set(Number(i), a)
     }
     GetSystemPropertyValue(t)
     {
@@ -373,11 +373,11 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     IsSystemPropertyLocked(t)
     {
-        return this.fMy.has(t)
+        return this.qwy.has(t)
     }
     GetSystemPropertyLockedValue(t)
     {
-        return this.fMy.get(t) ?? 0
+        return this.qwy.get(t) ?? 0
     }
     GetPropertyValue(t)
     {

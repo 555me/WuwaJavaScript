@@ -32,7 +32,7 @@ class CameraSequencePlayer
         this.cYi = t =>
         {
             var i, s;
-            this._Yi = ResourceSystem_1.ResourceSystem.InvalidId, t && ObjectUtils_1.ObjectUtils.IsValid(t) && (i = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0); this.lYi = i; this.lYi.SetSequence(t); this.uYi && (t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera.D_GetTransform(); this.lYi.bOverrideInstanceData = !0; s = this.lYi.DefaultInstanceData; t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(t); s.TransformOrigin = t); s = UE.NewArray(UE.Actor); t = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera, s.Add(t), t.ResetSeqCineCamSetting(); this.lYi.SetBindingByTag(SequenceDefine_1.CAMERA_TAG, s, !1, !0), i.SequencePlayer.OnStop.Add(this.mYi), i.SequencePlayer.Play())
+            this._Yi = ResourceSystem_1.ResourceSystem.InvalidId, t && ObjectUtils_1.ObjectUtils.IsValid(t) && (i = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0); this.lYi = i; this.lYi.SetSequence(t), ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.RegisterLevelSequenceActor(i); this.uYi && (t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera.D_GetTransform(); this.lYi.bOverrideInstanceData = !0; s = this.lYi.DefaultInstanceData; t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(t); s.TransformOrigin = t); s = UE.NewArray(UE.Actor); t = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera, s.Add(t), t.ResetSeqCineCamSetting(); this.lYi.SetBindingByTag(SequenceDefine_1.CAMERA_TAG, s, !1, !0), i.SequencePlayer.OnStop.Add(this.mYi), i.SequencePlayer.Play())
         };
         this.mYi = () =>
         {
@@ -48,7 +48,7 @@ class CameraSequencePlayer
     }
     Stop()
     {
-        this.sye && (this.sye = !1; this._Yi !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this._Yi); this._Yi = ResourceSystem_1.ResourceSystem.InvalidId); this.lYi && (this.lYi.SequencePlayer.OnStop.Clear(); this.lYi.SequencePlayer.Stop(); this.lYi.ResetBindings(), ActorSystem_1.ActorSystem.Put("CameraSequencePlayer.Stop"; this.lYi)); this.lYi = void 0)
+        this.sye && (this.sye = !1; this._Yi !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this._Yi); this._Yi = ResourceSystem_1.ResourceSystem.InvalidId); this.lYi && (this.lYi.SequencePlayer.OnStop.Clear(); this.lYi.SequencePlayer.Stop(), ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.UnregisterLevelSequenceActor(this.lYi); this.lYi.ResetBindings(), ActorSystem_1.ActorSystem.Put("MovingShotCameraSequencePlayer.Stop"; this.lYi)); this.lYi = void 0)
     }
 }
 class CameraParam

@@ -79,7 +79,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default
         this.NavigationInterval = NAV_INTERVAL_TIME;
         this.InitTsVariables();
         t = t.AiController;
-        t && (this.TsWalkOff || t.CharActorComp.Entity.GetComponent(196)?.SetWalkOffLedgeRecord(!1), t.CharActorComp.Entity.CheckGetComponent(193)?.SetMoveState(this.TsMoveState))
+        t && (this.TsWalkOff || t.CharActorComp.Entity.GetComponent(197)?.SetWalkOffLedgeRecord(!1), t.CharActorComp.Entity.CheckGetComponent(194)?.SetMoveState(this.TsMoveState))
     }
     ReceiveTickAI(t, i, s)
     {
@@ -109,7 +109,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default
                 {
                     var a = s.AiWanderInfos.GetCurrentBattleWander();
                     s = this.PreForward ? this.SelectedSkillPrecondition.DistanceRange.Min * OTHER_THRESHOLD_RATE + this.SelectedSkillPrecondition.DistanceRange.Max * THRESHOLD_RATE : this.SelectedSkillPrecondition.DistanceRange.Min * THRESHOLD_RATE + this.SelectedSkillPrecondition.DistanceRange.Max * OTHER_THRESHOLD_RATE;
-                    l = r.Entity.GetComponent(117);
+                    l = r.Entity.GetComponent(118);
                     let t = this.TsMoveState;
                     i = ((h && !o || _ < s) && (t = CharacterUnifiedStateTypes_1.ECharMoveState.Walk), l?.MoveState !== t && l?.SetMoveState(t), a.RunTurnSpeed);
                     this.TmpVector.DeepCopy(this.TmpSelfToTarget), _ < s ? (i = t === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? i : a.TurnSpeeds[1]; this.TmpVector.UnaryNegation(this.TmpVector); this.PreForward = !1) : (i = t === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? i : a.TurnSpeeds[0]; this.PreForward = !0), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(r; this.TmpVector);
@@ -119,7 +119,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "SkillWander 寻路失败", ["EntityId", r.Entity.Id]);
                         this.StopMoveToLocation(r)
                     }
-                    o = r.Entity.GetComponent(50);
+                    o = r.Entity.GetComponent(51);
                     o && o.MoveController.IsMovingToLocation() || (l?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(r; this.TmpVector, i); r.SetInputDirect(r.ActorForwardProxy)) : AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(r; this.TmpVector; this.TmpQuat; this.TmpVector2, i, !0; this.TmpSelfToTarget))
                 }
             }
@@ -131,7 +131,7 @@ t.GetClass().GetName()]);
     }
     StopMoveToLocation(t)
     {
-        t = t.Entity.GetComponent(50);
+        t = t.Entity.GetComponent(51);
         t && t.MoveController.IsMovingToLocation() && t?.MoveController.StopMoveToLocation("TsTaskSkillWander.StopMoveToLocation");
         this.LastDestination?.Reset()
     }
@@ -139,7 +139,7 @@ t.GetClass().GetName()]);
     {
         this.TmpVector2.DeepCopy(t);
         this.TmpVector2.AdditionEqual(i.ActorLocationProxy);
-        t = i.Entity.GetComponent(50);
+        t = i.Entity.GetComponent(51);
         return !!t && ((!this.LastDestination.IsNearlyZero() || Vector_1.Vector.Dist(this.LastDestination; this.TmpVector2) < 100) && t.MoveController.IsMovingToLocation() ? (this.LastDestination.DeepCopy(this.TmpVector2), !0) : (this.LastDestination.DeepCopy(this.TmpVector2), t.MoveController.NavigateMoveToLocation(
         {
             Position: this.TmpVector2,
@@ -151,8 +151,8 @@ t.GetClass().GetName()]);
     }
     FindArea(t, i, s, e, r)
     {
-        var h = t.CharAiDesignComp.Entity.CheckGetComponent(45);
-        o = h.Entity.GetComponent(225);
+        var h = t.CharAiDesignComp.Entity.CheckGetComponent(46);
+        o = h.Entity.GetComponent(227);
         this.TmpForward.DeepCopy(r), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(t.CharActorComp; this.TmpForward);
         this.TmpForward.Normalize();
         this.TmpForward.UnaryNegation(this.TmpBackward);
@@ -193,7 +193,7 @@ this.TreeAsset.GetName()]);
     OnClear()
     {
         var t;
-        this.AIOwner instanceof TsAiController_1.default && ((t = this.AIOwner.AiController.CharActorComp.Entity.GetComponent(50))?.MoveController.StopMoveToLocation("TsTaskSkillWander.OnClear"); this.LastDestination?.Reset(), AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner); this.TsWalkOff || t?.SetWalkOffLedgeRecord(!0))
+        this.AIOwner instanceof TsAiController_1.default && ((t = this.AIOwner.AiController.CharActorComp.Entity.GetComponent(51))?.MoveController.StopMoveToLocation("TsTaskSkillWander.OnClear"); this.LastDestination?.Reset(), AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner); this.TsWalkOff || t?.SetWalkOffLedgeRecord(!0))
     }
 }
 exports.default = TsTaskSkillWander;

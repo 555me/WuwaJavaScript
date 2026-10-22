@@ -8,45 +8,45 @@ class ItemViewRegistry
 {
     constructor()
     {
-        this.kQv = new Map;
-        this.GQv = new Map
+        this.cXv = new Map;
+        this.dXv = new Map
     }
     Start()
     {}
     Stop()
     {
-        this.kQv.clear();
-        for (const t of this.GQv.values()) t.Destroy();
-        this.GQv.clear()
+        this.cXv.clear();
+        for (const t of this.dXv.values()) t.Destroy();
+        this.dXv.clear()
     }
     Register(t, e)
     {
-        t <= 0 || this.kQv.set(t, e)
+        t <= 0 || this.cXv.set(t, e)
     }
     Unregister(t)
     {
-        this.kQv.delete(t)
+        this.cXv.delete(t)
     }
     GetView(t)
     {
-        return this.kQv.get(t)
+        return this.cXv.get(t)
     }
     GetItemData(t)
     {
-        return this.kQv.get(t)?.MyItemData
+        return this.cXv.get(t)?.MyItemData
     }
     RegisterPendingProxy(t, e)
     {
-        t <= 0 || (this.GQv.get(t)?.Destroy(); this.GQv.set(t, e))
+        t <= 0 || (this.dXv.get(t)?.Destroy(); this.dXv.set(t, e))
     }
     ConsumePendingProxy(t)
     {
-        var e = this.GQv.get(t);
-        return e && this.GQv.delete(t), e
+        var e = this.dXv.get(t);
+        return e && this.dXv.delete(t), e
     }
     HasPendingProxy(t)
     {
-        return this.GQv.has(t)
+        return this.dXv.has(t)
     }
 }
 exports.ItemViewRegistry = ItemViewRegistry;

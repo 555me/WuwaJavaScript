@@ -43,9 +43,9 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
         this.Gr_ = !0;
         this.Oj_ = !1;
         this.Th_ = !1;
-        this.xfy = !1;
-        this.Bfy = void 0;
-        this.kfy = "";
+        this.Cvy = !1;
+        this.pvy = void 0;
+        this.vvy = "";
         this.g1_ = 0;
         this.yct = t =>
         {
@@ -53,19 +53,19 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
             {
                 case "Success":
                     this.DescribeTextComp?.SetColor(this.Vct);
-                    this.xfy && !this.Bfy && this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
+                    this.Cvy && !this.pvy && this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
                     break;
                 case "Fail":
                     this.DescribeTextComp?.SetColor(this.Hct);
-                    this.xfy && !this.Bfy && this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
+                    this.Cvy && !this.pvy && this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
                     break;
                 case "Start":
                     this.KF_?.IsPending() && this.KF_.SetResult(!0);
                     break;
                 case "Close":
                     this.XF_?.IsPending() && this.XF_.SetResult(!0);
-                    this.xfy = !1;
-                    this.Bfy && (TimerSystem_1.TimerSystem.Remove(this.Bfy); this.Bfy = void 0);
+                    this.Cvy = !1;
+                    this.pvy && (TimerSystem_1.TimerSystem.Remove(this.pvy); this.pvy = void 0);
                     break;
                 case UNLOCK_ANIM:
                     this.kj_?.IsPending() && this.kj_.SetResult(!0)
@@ -109,7 +109,7 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     OnBeforeDestroy()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.nJa);
-        this.Bfy && (TimerSystem_1.TimerSystem.Remove(this.Bfy); this.Bfy = void 0)
+        this.pvy && (TimerSystem_1.TimerSystem.Remove(this.pvy); this.pvy = void 0)
     }
     OnAfterShow()
     {
@@ -122,7 +122,7 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     }
     get IsDescribeTextVisible()
     {
-        return !!this.xfy || super.IsDescribeTextVisible
+        return !!this.Cvy || super.IsDescribeTextVisible
     }
     async StartShow(t)
     {
@@ -144,18 +144,18 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     }
     async OnReset()
     {
-        this.xfy = !1;
-        this.kfy = "";
+        this.Cvy = !1;
+        this.vvy = "";
         this.LevelSequencePlayer?.StopCurrentSequence(!0, !0);
-        this.Bfy && (TimerSystem_1.TimerSystem.Remove(this.Bfy); this.Bfy = void 0), await this.HideAsync();
+        this.pvy && (TimerSystem_1.TimerSystem.Remove(this.pvy); this.pvy = void 0), await this.HideAsync();
         this.GetItem(5)?.SetUIActive(!1), await super.OnReset()
     }
     UpdateStepInfo()
     {
         this.Wct();
         this.bh_(), super.UpdateStepInfo();
-        this.DescribeTextVisible && (this.kfy = this.DescribeTextComp.GetText());
-        this.xfy && (this.DescribeTextComp.SetText(this.kfy); this.DescribeTextVisible = !0);
+        this.DescribeTextVisible && (this.vvy = this.DescribeTextComp.GetText());
+        this.Cvy && (this.DescribeTextComp.SetText(this.vvy); this.DescribeTextVisible = !0);
         this.YQ_();
         this.Lku()
     }
@@ -249,23 +249,23 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
             case 2:
                 e = "Fail"
         }
-        e ? (this.LevelSequencePlayer.StopCurrentSequence(!0, !0); this.LevelSequencePlayer.PlayLevelSequenceByName(e), 3 !== i ? (this.LevelSequencePlayer.EndSequenceLastFrame(e); this.xfy = !this.Gfy(); this.xfy && (this.Bfy = TimerSystem_1.TimerSystem.Delay(() =>
+        e ? (this.LevelSequencePlayer.StopCurrentSequence(!0, !0); this.LevelSequencePlayer.PlayLevelSequenceByName(e), 3 !== i ? (this.LevelSequencePlayer.EndSequenceLastFrame(e); this.Cvy = !this.yvy(); this.Cvy && (this.pvy = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
-            this.Bfy = void 0
-        }, 1e3))) : this.xfy = !this.Gfy()) : this.xfy = !1
+            this.pvy = void 0
+        }, 1e3))) : this.Cvy = !this.yvy()) : this.Cvy = !1
     }
     async OnConfigRefresh(t, i)
     {
         await super.OnConfigRefresh(t, i);
         this.Gr_ = !0;
         this.Th_ = !1;
-        this.xfy = !1;
-        this.kfy = "";
+        this.Cvy = !1;
+        this.vvy = "";
         this.LevelSequencePlayer?.StopCurrentSequence(!0, !0);
-        this.Bfy && (TimerSystem_1.TimerSystem.Remove(this.Bfy); this.Bfy = void 0)
+        this.pvy && (TimerSystem_1.TimerSystem.Remove(this.pvy); this.pvy = void 0)
     }
-    Gfy()
+    yvy()
     {
         var t;
         return !this.StepControllers.get(0)?.Enable && !(!this.ShowData || !this.Config || (t = MissionViewStepTextUtil_1.MissionViewStepTextUtil.GetStepTextByConfig(this.ShowData.Id; this.Config), StringUtils_1.StringUtils.IsBlank(t)))

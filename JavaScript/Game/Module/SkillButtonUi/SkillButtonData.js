@@ -46,6 +46,8 @@ class SkillButtonData
         this.ZMe = "";
         this.FormationData = void 0;
         this.gSo = [];
+        this.$py = [];
+        this.Wpy = [];
         this.pri = [];
         this.fSo = new Map;
         this.Tdm = [];
@@ -94,10 +96,10 @@ class SkillButtonData
         this.PSo = "";
         this.SkillIconName = "";
         this.xSo = void 0;
-        this.Apy = void 0;
+        this.gEy = void 0;
         this.wSo = "";
         this.Aot = void 0;
-        this.Dpy = void 0;
+        this.fEy = void 0;
         this.npo = !1;
         this.BSo = !0;
         this.CustomHandleList = [];
@@ -140,7 +142,7 @@ class SkillButtonData
         t = (this.sDe = t).Entity;
         if (this.qxa = s, (this.Config = i) instanceof SkillButton_1.SkillButton ? (this.ConfigRole = i; this.ConfigCommon = void 0) : i instanceof SkillCommonButton_1.SkillCommonButton ? (this.ConfigRole = void 0; this.ConfigCommon = i) : i instanceof SkillFollowerButton_1.SkillFollowerButton ? this.ConfigFollower = i : i instanceof SkillVehicleButton_1.SkillVehicleButton && (this.ConfigVehicle = i); this.DefaultSkillId = i.SkillId; this.PriorityConfig = h; this.SkillIdTagMap.clear(); this.DynamicEffectTagIdMap.clear(); this.SkillIconTagIds = [], h)
         {
-            for (var [l, a] of h.SkillIdTagMap) this.SkillIdTagMap.set(l, a);
+            for (var [a, l] of h.SkillIdTagMap) this.SkillIdTagMap.set(a, l);
             for (var [f, u] of h.DynamicEffectTagMap) this.DynamicEffectTagIdMap.set(f, u);
             for (const d of h.SkillIconTags) this.SkillIconTagIds.push(d)
         }
@@ -156,16 +158,16 @@ class SkillButtonData
         this.ConfigFollower && (this.kY_(this.ConfigFollower); this.DefaultHidden = !this.ConfigFollower.IsVisible);
         this.ConfigVehicle && (this.AttributeUsageMode = this.ConfigVehicle.AttributeUsageMode; this.AttributeUsageParams = this.ConfigVehicle.AttributeUsageParams; this.kY_(this.ConfigVehicle));
         this.vSo = i.IsLongPressControlCamera;
-        this.TSo = t.GetComponent(44);
-        this.LSo = t.GetComponent(228);
-        this.GameplayTagComponent = t.GetComponent(225);
-        this.BuffComponent = t.GetComponent(230);
+        this.TSo = t.GetComponent(45);
+        this.LSo = t.GetComponent(230);
+        this.GameplayTagComponent = t.GetComponent(227);
+        this.BuffComponent = t.GetComponent(232);
         this.u1t = t.GetComponent(0);
-        this.RSo = t.GetComponent(70);
-        this.$te = t.GetComponent(190);
-        this.USo = t.GetComponent(48);
-        this.Cvl = t.GetComponent(250);
-        this.pWu = t.GetComponent(337);
+        this.RSo = t.GetComponent(71);
+        this.$te = t.GetComponent(191);
+        this.USo = t.GetComponent(49);
+        this.Cvl = t.GetComponent(252);
+        this.pWu = t.GetComponent(339);
         this.InitCustomHandle();
         this.InitVehicleHandle();
         this.qSo();
@@ -229,8 +231,8 @@ class SkillButtonData
         this.TotalCoolDownCustom = 0;
         this.HideCoolDownTextCustom = !1;
         this.IsEnableDotIndicator = !1;
-        this.Apy = void 0;
-        this.Dpy = void 0;
+        this.gEy = void 0;
+        this.fEy = void 0;
         this.gvl = !0;
         this.pvl = !1;
         this.fvl = 0;
@@ -264,15 +266,15 @@ this.MaxAttributeId]);
         t = this.Config;
         h = this.ConfigRole ?? this.ConfigCommon;
         e = this.PriorityConfig;
-        if (this.gSo.length = 0; this.pri.length = 0; this.fSo.clear(); this.Tdm.length = 0; this.pSo.length = 0; this.DY_.length = 0; this.ConfigShowLongPressTagIds.length = 0; this.ConfigHideLongPressTagIds.length = 0, e)
+        if (this.gSo.length = 0; this.$py.length = 0; this.Wpy.length = 0; this.fSo.clear(); this.Tdm.length = 0; this.pSo.length = 0; this.DY_.length = 0; this.ConfigShowLongPressTagIds.length = 0; this.ConfigHideLongPressTagIds.length = 0, e)
         {
             for (var [r, o] of e.DisableSkillIdTags)
                 if (o)
                 {
                     var n = new Set;
-                    for (const l of o.ArrayInt) n.add(l);
+                    for (const a of o.ArrayInt) n.add(a);
                     this.fSo.set(r, n)
-                } for (const a of e.DisableTags) this.pri.push(a)
+                } for (const l of e.DisableTags) this.$py.push(l)
         }
         if (h)
         {
@@ -283,21 +285,22 @@ this.MaxAttributeId]);
         }
         else if (this.ConfigVehicle)
         {
-            for (const _ of this.ConfigVehicle.EnableTags) this.gSo.push(_);
-            for (const g of this.ConfigVehicle.ShowLongPressTags) this.ConfigShowLongPressTagIds.push(g);
+            for (const g of this.ConfigVehicle.EnableTags) this.gSo.push(g);
+            for (const _ of this.ConfigVehicle.ShowLongPressTags) this.ConfigShowLongPressTagIds.push(_);
             for (const I of this.ConfigVehicle.HideLongPressTags) this.ConfigHideLongPressTagIds.push(I)
         }
         else if (this.ConfigFollower)
             for (const m of this.ConfigFollower.NotOccupyTags) this.DY_.push(m);
-        for (const C of t.DisableTags) this.pri.push(C);
+        for (const C of t.DisableTags) this.$py.push(C);
         for ([i, s] of t.DisableSkillIdTags)
             if (s)
             {
                 let t = this.fSo.get(i);
                 t || (t = new Set; this.fSo.set(i, t));
-                for (const S of s.ArrayInt) t.add(S)
-            } e = SkillButtonData.GetCommonDisableTagIdByButtonType(this.CSo), e && this.pri.push(e);
-        this.pri.push(1008164187);
+                for (const c of s.ArrayInt) t.add(c)
+            } e = SkillButtonData.GetCommonDisableTagIdByButtonType(this.CSo), e && this.Wpy.push(e);
+        this.Wpy.push(1008164187);
+        this.Kpy();
         h = SkillButtonData.GetCommonHiddenTagIdByButtonType(this.CSo);
         h ? (this.mEa = h; this.pSo.push(h)) : this.mEa = 0;
         7 === this.CSo && this.ExploreAsFightTagIds.push(362533963)
@@ -317,6 +320,46 @@ this.MaxAttributeId]);
     GetDisableTagIds()
     {
         return this.pri
+    }
+    GetConfigDisableTagIds()
+    {
+        return this.$py
+    }
+    Kpy()
+    {
+        this.pri.length = 0;
+        for (const t of this.$py) this.pri.push(t);
+        for (const i of this.Wpy) this.pri.push(i)
+    }
+    ReplaceDefaultSkillId(t)
+    {
+        this.DefaultSkillId = t
+    }
+    ReplaceSkillIdTagMap(t)
+    {
+        this.SkillIdTagMap ? this.SkillIdTagMap.clear() : this.SkillIdTagMap = new Map;
+        for (var [i, s] of t) this.SkillIdTagMap.set(i, s)
+    }
+    ReplaceDisableTagIds(t)
+    {
+        this.$py.length = 0;
+        for (const i of t) this.$py.push(i);
+        this.Kpy()
+    }
+    ReplaceDisableSkillIdTagIds(t)
+    {
+        this.fSo.clear();
+        for (var [i, s] of t)
+        {
+            var h = new Set;
+            for (const e of s) h.add(e);
+            this.fSo.set(i, h)
+        }
+    }
+    ReplaceDynamicEffectTagIdMap(t)
+    {
+        this.DynamicEffectTagIdMap.clear();
+        for (var [i, s] of t) this.DynamicEffectTagIdMap.set(i, s)
     }
     GetDisableSkillIdTagIds()
     {
@@ -457,15 +500,15 @@ this.MaxAttributeId]);
     }
     GetMaxAttributeColor()
     {
-        return this.Apy || this.xSo
+        return this.gEy || this.xSo
     }
     SetCustomOverrideMaxAttributeColor(t)
     {
-        this.Apy = t
+        this.gEy = t
     }
     GetCustomOverrideMaxAttributeColor()
     {
-        return this.Apy
+        return this.gEy
     }
     GetMaxAttributeEffectPath()
     {
@@ -473,15 +516,15 @@ this.MaxAttributeId]);
     }
     GetFrameSpriteColor()
     {
-        return this.Dpy || this.Aot
+        return this.fEy || this.Aot
     }
     SetCustomOverrideFrameSpriteColor(t)
     {
-        this.Dpy = t
+        this.fEy = t
     }
     GetCustomOverrideFrameSpriteColor()
     {
-        return this.Dpy
+        return this.fEy
     }
     GetIsLongPressControlCamera()
     {
@@ -833,14 +876,14 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     }
     IsVehicleSkillInCd()
     {
-        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(269))?.IsSprintSkillInCd())) return !0;
+        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(271))?.IsSprintSkillInCd())) return !0;
         return !1
     }
     GetVehicleSkillCd()
     {
         if (this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola"))
         {
-            var t = this.Cvl.VehicleEntity?.GetComponent(269)?.GetSprintSkillRemainingCd();
+            var t = this.Cvl.VehicleEntity?.GetComponent(271)?.GetSprintSkillRemainingCd();
             if (t) return t
         }
         return [0, 0]
@@ -854,10 +897,10 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
         if (this.Config)
         {
             this.CustomHandleList.length = 0;
-            for (const t of this.Config.CustomHandleIds) this.poS(t)
+            for (const t of this.Config.CustomHandleIds) this.smS(t)
         }
     }
-    poS(t)
+    smS(t)
     {
         t = SkillButtonCustomHandleFactory_1.SkillButtonCustomHandleFactory.GetSkillButtonCustomHandleById(t);
         t && (t.Init(this), t.Refresh(); this.CustomHandleList.push(t))
@@ -876,7 +919,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
         var t;
         this.IsLimitCountVehicleSkill = !1;
         this.RemainingCountVehicleSkill = 0;
-        5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0; t = this.Cvl.VehicleEntity?.GetComponent(269)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
+        5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0; t = this.Cvl.VehicleEntity?.GetComponent(271)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
     }
     IsEnableLongPress()
     {
@@ -908,7 +951,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     {
         let t = void 0;
         var i;
-        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(262)?.GetHoldConfig(this.RO); this.fvl = i ? i[1] : 0);
+        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(264)?.GetHoldConfig(this.RO); this.fvl = i ? i[1] : 0);
         this.pWu && 0 < (i = this.pWu.GetLongPressDuration(this.RO)) && (this.fvl = i)
     }
     GetLongPressDuration()
@@ -935,7 +978,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     {
         let t = void 0;
         this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && (t = this.Cvl?.VehicleEntity);
-        var i = !!t?.GetComponent(262)?.IsHoldingAction(this.RO);
+        var i = !!t?.GetComponent(264)?.IsHoldingAction(this.RO);
         s = !!this.pWu?.IsHoldingAction(this.RO);
         return i || s
     }

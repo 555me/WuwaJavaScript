@@ -10,7 +10,7 @@ class LevelConditionCheckFanIsNotRotating extends LevelGeneralBase_1.LevelCondit
 {
     CheckNew(e, t)
     {
-        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 169))) && !e.IsRotating
+        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 170))) && !e.IsRotating
     }
 }
 exports.LevelConditionCheckFanIsNotRotating = LevelConditionCheckFanIsNotRotating;

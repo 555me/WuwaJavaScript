@@ -31,12 +31,12 @@ class GameplayCueHitEffect extends GameplayCueBase_1.GameplayCueBase
     Uoa(e)
     {
         var t;
-        return !!e && !!this.EntityHandle.Valid && !!(t = this.EntityHandle.Entity.GetComponent(69)) && t.ReplaceHitEffect(e)
+        return !!e && !!this.EntityHandle.Valid && !!(t = this.EntityHandle.Entity.GetComponent(70)) && t.ReplaceHitEffect(e)
     }
     Kgl()
     {
         var e;
-        this.EntityHandle.Valid && (e = this.EntityHandle.Entity.GetComponent(69)) && e.RemoveHitEffectReplaced()
+        this.EntityHandle.Valid && (e = this.EntityHandle.Entity.GetComponent(70)) && e.RemoveHitEffectReplaced()
     }
 }
 exports.GameplayCueHitEffect = GameplayCueHitEffect;

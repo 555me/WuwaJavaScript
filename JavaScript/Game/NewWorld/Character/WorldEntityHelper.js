@@ -94,7 +94,6 @@ SceneItemProgressControlComponent_1 = require("../SceneItem/Common/Component/Sce
 SceneItemPropertyComponent_1 = require("../SceneItem/Common/Component/SceneItemPropertyComponent");
 SceneItemStateAudioComponent_1 = require("../SceneItem/Common/Component/SceneItemStateAudioComponent");
 SceneItemStateComponent_1 = require("../SceneItem/Common/Component/SceneItemStateComponent");
-SceneItemStreamingTriggerComponent_1 = require("../SceneItem/StreamingTrigger/SceneItemStreamingTriggerComponent");
 SceneItemTimeTrackControlComponent_1 = require("../SceneItem/Common/Component/SceneItemTimeTrackControlComponent");
 SceneItemTurntableControllerComponent_1 = require("../SceneItem/Common/Component/SceneItemTurntableControllerComponent");
 SmartObjectComponent_1 = require("../SceneItem/Common/Component/SmartObjectComponent");
@@ -153,12 +152,14 @@ SceneItemResetSelfPositionComponent_1 = require("../SceneItem/SceneItemResetSelf
 SceneItemRotatorComponent_1 = require("../SceneItem/SceneItemRotatorComponent");
 SceneItemSunSpiritGearComponent_1 = require("../SceneItem/SceneItemSunSpiritGearComponent");
 SceneItemSunSpiritLauncherComponent_1 = require("../SceneItem/SceneItemSunSpiritLauncherComponent");
+SceneItemTextComponent_1 = require("../SceneItem/SceneItemTextComponent");
 SceneItemTimeScaleComponent_1 = require("../SceneItem/SceneItemTimeScaleComponent");
 SceneItemTimeStopMachineComponent_1 = require("../SceneItem/SceneItemTimeStopMachineComponent");
 SceneItemTrackGuideComponent_1 = require("../SceneItem/SceneItemTrackGuideComponent");
 SceneItemVehicleComponent_1 = require("../SceneItem/SceneItemVehicleComponent");
 SceneItemWindPipelineComponent_1 = require("../SceneItem/SceneItemWindPipelineComponent");
 DragActorPlayComponent_1 = require("../SceneItem/SplineConstrainedDrag/DragActorPlayComponent");
+SceneItemStreamingTriggerComponent_1 = require("../SceneItem/StreamingTrigger/SceneItemStreamingTriggerComponent");
 UeSceneItemMoveTickManagerComponent_1 = require("../SceneItem/UeSceneItemMoveTickManagerComponent");
 SceneItemGenericOutletComponent_1 = require("../SceneItemGenericOutletComponent");
 MotorAnimationSyncComponent_1 = require("../Vehicle/Common/MotorAnimationSyncComponent");
@@ -246,6 +247,7 @@ CharacterAudioComponent_1 = require("./Common/Component/CharacterAudioComponent"
 CharacterBirthTagComponent_1 = require("./Common/Component/CharacterBirthTagComponent");
 CharacterCaughtNewComponent_1 = require("./Common/Component/CharacterCaughtNewComponent");
 CharacterCombatMessageComponent_1 = require("./Common/Component/CharacterCombatMessageComponent");
+CharacterConfigComponent_1 = require("./Common/Component/CharacterConfigComponent");
 CharacterCrowdAiComponent_1 = require("./Common/Component/CharacterCrowdAiComponent");
 CharacterCustomValueComponent_1 = require("./Common/Component/CharacterCustomValueComponent");
 CharacterFightStateComponent_1 = require("./Common/Component/CharacterFightStateComponent");
@@ -298,6 +300,7 @@ CharacterMorphComponent_1 = require("./Common/Component/Morph/CharacterMorphComp
 CharacterCatapultComponent_1 = require("./Common/Component/Move/CharacterCatapultComponent");
 CharacterClimbComponent_1 = require("./Common/Component/Move/CharacterClimbComponent");
 CharacterFloatingComponent_1 = require("./Common/Component/Move/CharacterFloatingComponent");
+CharacterFlowerFlyingComponent_1 = require("./Common/Component/Move/CharacterFlowerFlyingComponent");
 CharacterKiteComponent_1 = require("./Common/Component/Move/CharacterKiteComponent");
 CharacterPatrolComponent_1 = require("./Common/Component/Move/CharacterPatrolComponent");
 CharacterRailSlideComponent_1 = require("./Common/Component/Move/CharacterRailSlideComponent");
@@ -379,19 +382,24 @@ class WorldEntityHelper
 {
     static Initialize()
     {
-        return this.Nor();
+        return this.InitRoleSubTypeBuildFuncMap();
+        this.Nor();
         this.Oor();
-        this.n0S();
+        this.jbS();
         this.xIc();
         this.kor();
         this.u11();
         this.yna(), !0
     }
+    static InitRoleSubTypeBuildFuncMap()
+    {
+        return this.ZGM.set(8, (e, n) => this.GetFlowerExtendComponentRecord(e, n)), !0
+    }
     static Clear()
     {
         return this.ComponentPriority.clear();
         this.For.clear();
-        this.s0S.clear();
+        this.$bS.clear();
         this.DIc.clear();
         this.d11.clear(), !0
     }
@@ -405,13 +413,17 @@ class WorldEntityHelper
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 if (e.Priority = MONSTER_PRIORITY; this.GetMonsterComponentRecord(e)) break;
                 return;
-            case Protocol_1.Aki.Protocol.kks.Proto_Player:
-                if (e.Priority = ROLE_PRIORITY, e.ComponentDataMap.get("oI_")?.oI_?.fI_)
+            case Protocol_1.Aki.Protocol.kks.zAS:
+                e.Priority = ROLE_PRIORITY;
+                var r = n.oys || 0;
+                m = e.ComponentDataMap.get("oI_")?.oI_?.fI_ ?? !1;
+                if (e.ComponentDataMap.get("oI_")?.oI_?.fI_)
                 {
                     if (this.GetAutoRoleComponentRecord(e)) break;
                     return
                 }
-                if (this.GetRoleComponentRecord(e)) break;
+                if (!this.GetRoleComponentRecord(e)) return;
+                if (this.GetExtendRoleComponentRecord(e, r, m)) break;
                 return;
             case Protocol_1.Aki.Protocol.kks.Proto_Vision:
                 if (e.Priority = VISION_PRIORITY; this.GetVisionComponentRecord(e)) break;
@@ -428,10 +440,10 @@ class WorldEntityHelper
             case Protocol_1.Aki.Protocol.kks.Proto_SceneEntity:
                 if (e.Priority = GLOBAL_PRIORITY; this.GetSceneEntityComponentRecord(e)) break;
                 return;
-            case Protocol_1.Aki.Protocol.kks.Proto_Npc:
+            case Protocol_1.Aki.Protocol.kks.sDS:
                 e.Priority = NPC_PRIORITY;
-                var r = n.oys || 0;
-                if (this.a0S(e))
+                r = n.oys || 0;
+                if (this.WbS(e))
                 {
                     if (!this.GetNpcComponentRecord(e)) return;
                     o = e.ComponentsKey
@@ -483,7 +495,7 @@ class WorldEntityHelper
         if (exports.USE_ENTITY_POOL)
         {
             var n = e.Entity.GetComponent(0);
-            if (n.IsNpc() && !this.h0S(e)) switch (n.GetSubEntityType())
+            if (n.IsNpc() && !this.KbS(e)) switch (n.GetSubEntityType())
             {
                 case 1:
                     this.Hor = n.GetComponentKey();
@@ -721,6 +733,16 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterFootEffectComponent_1.CharacterFootEffectComponent)) return !1;
         if (e.AddComponent(CharacterSkinDamageComponent_1.CharacterSkinDamageComponent)) return !!e.AddComponent(RolePartyComponent_1.RolePartyComponent) && !!e.AddComponent(CharacterCrowdAiComponent_1.CharacterCrowdAiComponent) && !!(e.AddComponent(CharacterMorphComponent_1.CharacterMorphComponent) && e.AddComponent(CharacterMeshDitherDetectComponent_1.CharacterMeshDitherDetectComponent) && e.AddComponent(CharacterOverShoulderComponent_1.CharacterOverShoulderComponent) && e.AddComponent(CharacterCombatMessageComponent_1.CharacterCombatMessageComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(SubMeshComponent_1.SubMeshComponent) && e.AddComponent(RoleInhalationComponent_1.RoleInhalationComponent)) && (e.RegisterToGameBudgetController = !0);
         return !1
+    }
+    static GetExtendRoleComponentRecord(e, n, o)
+    {
+        for (var [t, r] of this.ZGM)
+            if (0 != (n & 1 << t) && !r(e, o)) return !1;
+        return !0
+    }
+    static GetFlowerExtendComponentRecord(e, n)
+    {
+        return !!e.AddComponent(CharacterConfigComponent_1.CharacterConfigComponent) && !!e.AddComponent(CharacterFlowerFlyingComponent_1.CharacterFlowerFlyingComponent)
     }
     static GetAutoRoleComponentRecord(e)
     {
@@ -982,7 +1004,7 @@ class WorldEntityHelper
                             if (!e.HasComponent(r) && !e.AddComponent(r)) return !1;
                         o = (0, IComponent_1.getComponent)(n, "ModelComponent");
                         if (o?.CollisionChannelConfig?.OverrideCollisionChannel?.CollisionChannelPreset === IComponent_1.ECollisionChannelPreset.CanBePassedThrough && !e.AddComponent(NpcPawnPassThroughComponent_1.NpcPawnPassThroughComponent)) return !1;
-                        if (!this.UIc(e; this.s0S)) return !1;
+                        if (!this.UIc(e; this.$bS)) return !1;
                         if (GlobalData_1.GlobalData.IsPlayInEditor)
                         {
                             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
@@ -1144,21 +1166,21 @@ class WorldEntityHelper
         }
         return !0
     }
-    static a0S(e)
+    static WbS(e)
     {
         var n = e.PbEntityInitData?.ComponentsData;
         if (n)
-            for (const t of this.s0S.keys())
+            for (const t of this.$bS.keys())
             {
                 var o = n[t];
                 if (o && !o.Disabled) return !0
             }
         return !1
     }
-    static h0S(e)
+    static KbS(e)
     {
         var n = e.Entity;
-        for (const o of this.s0S.values())
+        for (const o of this.$bS.values())
             for (const t of o)
                 if (void 0 !== n.GetComponent(t.Id)) return !0;
         return !1
@@ -1193,9 +1215,9 @@ class WorldEntityHelper
         this.For.set(2, [CharacterActorComponent_1.CharacterActorComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, BaseGravityComponent_1.BaseGravityComponent, NpcPerformComponent_1.NpcPerformComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, NpcPasserbyComponent_1.NpcPasserbyComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent]);
         this.For.set(4, [CharacterActorComponent_1.CharacterActorComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, DangoPerformComponent_1.DangoPerformComponent]), Info_1.Info.IsBuildDevelopmentOrDebug && (this.For.get(0)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent); this.For.get(3)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent); this.For.get(2)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent))
     }
-    static n0S()
+    static jbS()
     {
-        this.s0S.set("ElementalEffectComponent", [NpcElementalDetectableComponent_1.NpcElementalDetectableComponent])
+        this.$bS.set("ElementalEffectComponent", [NpcElementalDetectableComponent_1.NpcElementalDetectableComponent])
     }
     static xIc()
     {
@@ -1319,7 +1341,8 @@ e =>
         this.DIc.set("Graph3dEffectComponent", [SceneItemGraphEffectComponent_1.SceneItemGraphEffectComponent]);
         this.DIc.set("ElementalBoxFoundationComponent", [SceneItemElementalCoreFoundationComponent_1.SceneItemElementalCoreFoundationComponent]);
         this.DIc.set("ElementalWellComponent", [SceneItemElementalWellComponent_1.SceneItemElementalWellComponent]);
-        this.DIc.set("StreamingSourceTriggerPointComponent", [SceneItemStreamingTriggerComponent_1.SceneItemStreamingTriggerComponent])
+        this.DIc.set("StreamingSourceTriggerPointComponent", [SceneItemStreamingTriggerComponent_1.SceneItemStreamingTriggerComponent]);
+        this.DIc.set("SceneTextComponent", [SceneItemTextComponent_1.SceneItemTextComponent])
     }
     static yna()
     {
@@ -1331,9 +1354,9 @@ WorldEntityHelper.Wor = 0n;
 WorldEntityHelper.jor = 0n;
 WorldEntityHelper.w4l = 0n;
 WorldEntityHelper.Cn1 = 0n;
+WorldEntityHelper.ZGM = new Map;
 WorldEntityHelper.For = new Map;
-WorldEntityHelper.ComponentPriority = new Map;
-WorldEntityHelper.s0S = new Map;
+WorldEntityHelper.ComponentPriority = new Map, WorldEntityHelper.$bS = new Map;
 WorldEntityHelper.BIc = new Map;
 WorldEntityHelper.DIc = new Map;
 WorldEntityHelper.d11 = new Map;

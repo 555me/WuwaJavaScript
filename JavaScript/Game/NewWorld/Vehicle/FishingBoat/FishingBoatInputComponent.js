@@ -29,7 +29,7 @@ let FishingBoatInputComponent = class FishingBoatInputComponent extends Gongduol
     }
     WZo(e)
     {
-        210012 === e ? PhotographController_1.PhotographController.PhotographFastScreenShot() : this.Entity.GetComponent(44).BeginSkill(e,
+        210012 === e ? PhotographController_1.PhotographController.PhotographFastScreenShot() : this.Entity.GetComponent(45).BeginSkill(e,
         {
             Reason: "FishingBoatInputComponent.ExecuteSkill"
         })
@@ -43,6 +43,6 @@ let FishingBoatInputComponent = class FishingBoatInputComponent extends Gongduol
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
     }
 };
-FishingBoatInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], FishingBoatInputComponent);
+FishingBoatInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], FishingBoatInputComponent);
 exports.FishingBoatInputComponent = FishingBoatInputComponent;
 //# sourceMappingURL=FishingBoatInputComponent.js.map

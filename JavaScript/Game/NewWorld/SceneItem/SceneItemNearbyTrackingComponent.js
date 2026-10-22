@@ -128,7 +128,7 @@ t.GetPbDataId()]), !1)
     }
     OnStart()
     {
-        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(216), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n));
+        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(218), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n));
         this.Lo?.IsEnbaleWhileHoming && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset; this.Avn), !0
     }
     OnEnd()
@@ -138,7 +138,7 @@ t.GetPbDataId()]), !1)
     }
     Pvn(e)
     {
-        return "Icon" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), e.UiOffset && this.Rvn.FromConfigVector(e.UiOffset), 0) : "AudioPoint" === e?.Type ? 1 : "Compass" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), e.IconTrackingConfig?.UiOffset && this.Rvn.FromConfigVector(e.IconTrackingConfig.UiOffset), 0) : void 0
+        return "Icon" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), e.UiOffset && this.Rvn.FromConfigVector(e.UiOffset), 0) : "AudioPoint" === e?.Type ? 1 : "Compass" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), e.IconTrackingConfig?.UiOffset && this.Rvn.FromConfigVector(e.IconTrackingConfig.UiOffset), 0) : "DarkTide" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), 0) : void 0
     }
     wYi(e)
     {
@@ -150,6 +150,6 @@ t.GetPbDataId()]), !1)
         this.EnableTracking = !e
     }
 };
-SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], SceneItemNearbyTrackingComponent);
+SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(179)], SceneItemNearbyTrackingComponent);
 exports.SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent;
 //# sourceMappingURL=SceneItemNearbyTrackingComponent.js.map

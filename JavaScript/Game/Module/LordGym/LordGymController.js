@@ -44,11 +44,11 @@ class LordGymController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19541; this.PSi), Net_1.Net.Register(29109; this.xSi), Net_1.Net.Register(23018; this.qQ0)
+        Net_1.Net.Register(25755; this.PSi), Net_1.Net.Register(17494; this.xSi), Net_1.Net.Register(22195; this.qQ0)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19541), Net_1.Net.UnRegister(29109), Net_1.Net.UnRegister(23018)
+        Net_1.Net.UnRegister(25755), Net_1.Net.UnRegister(17494), Net_1.Net.UnRegister(22195)
     }
     static OnAddEvents()
     {
@@ -62,7 +62,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
     {
         var r = Protocol_1.Aki.Protocol.Ass.create(
         {});
-        r = await Net_1.Net.CallAsync(24619, r, e);
+        r = await Net_1.Net.CallAsync(24178, r, e);
         if (!r) return !1;
         if (0 < r.jxs?.length && (ModelManager_1.ModelManager.LordGymModel.UnLockLordGym = r.jxs, ModelManager_1.ModelManager.LordGymModel.UnLockLordGym.sort((e, r) => e - r)), r.Wxs?.length && (ModelManager_1.ModelManager.LordGymModel.ReadLoadGymIds = r.Wxs), 0 < r.Kxs?.length)
             for (const t of r.Kxs) ModelManager_1.ModelManager.LordGymModel.LordGymRecord.set(t.y7n, t);
@@ -71,8 +71,8 @@ class LordGymController extends ControllerBase_1.ControllerBase
     static async LordGymBeginRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.wss.create();
-        r = (r.y7n = e, await Net_1.Net.CallAsync(24586, r));
-        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 24586), !1) : ((r = ModelManager_1.ModelManager.LordGymModel).CurrentChallengeLordGymId = e; r.IsCurrentChallengeFromGuide = r.LastChallengeEntryFromGuide, ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(e) || LordGymController.ReadLordGym(e), !0))
+        r = (r.y7n = e, await Net_1.Net.CallAsync(16902, r));
+        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 16902), !1) : ((r = ModelManager_1.ModelManager.LordGymModel).CurrentChallengeLordGymId = e; r.IsCurrentChallengeFromGuide = r.LastChallengeEntryFromGuide, ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(e) || LordGymController.ReadLordGym(e), !0))
     }
     static async OpenLordGymEntrance(e; r = 0)
     {
@@ -100,7 +100,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
     {
         ModelManager_1.ModelManager.LordGymModel.ReadLordGym(e);
         var r = Protocol_1.Aki.Protocol.bss.create();
-        r.y7n = e, await Net_1.Net.CallAsync(29647, r)
+        r.y7n = e, await Net_1.Net.CallAsync(22064, r)
     }
     static GetLordGymGuideEntranceId(e)
     {
@@ -343,7 +343,7 @@ class LordGymController extends ControllerBase_1.ControllerBase
     static IsInEntranceEntity()
     {
         var e = ModelManager_1.ModelManager.LordGymModel.EntranceEntityId;
-        return !e || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit || (e.Entity?.GetComponent(136)?.IsInInteractRange ?? !1)
+        return !e || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit || (e.Entity?.GetComponent(137)?.IsInInteractRange ?? !1)
     }
     static CreateLordModelByEntranceId()
     {

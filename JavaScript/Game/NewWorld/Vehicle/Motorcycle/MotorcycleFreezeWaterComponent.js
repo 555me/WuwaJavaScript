@@ -125,7 +125,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         };
         this.ntg = e =>
         {
-            e.IsDriver && (e = e.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.CheckGetComponent(220)) && (this.auC = e.ListenForTagAddOrRemove(freezeRunningWaterTag; this._1C))
+            e.IsDriver && (e = e.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.CheckGetComponent(222)) && (this.auC = e.ListenForTagAddOrRemove(freezeRunningWaterTag; this._1C))
         };
         this._1C = (e, t) =>
         {
@@ -151,11 +151,11 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     set l1C(e)
     {
         var t;
-        this.WlC !== e && (this.WlC = e; this.IW_()) && ((t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantMotorcycle))?.Valid && t.Entity?.Valid && t.Entity.GetComponent(243)?.SetEnable(e, 0), e ? (this.Lie?.HasTag(freezeWaterEffectTag) || this.Lie?.AddTag(freezeWaterEffectTag), ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), freezeRunningWaterTag) ? this.JlC?.TryEnter(0, "DetectedWater") : this.JlC?.TryEnter(1, "DetectedWater"); this.huC?.(e)) : (this.Lie?.RemoveTag(freezeWaterEffectTag); this.JlC?.TryExitAll("Not DetectedWater")))
+        this.WlC !== e && (this.WlC = e; this.IW_()) && ((t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantMotorcycle))?.Valid && t.Entity?.Valid && t.Entity.GetComponent(245)?.SetEnable(e, 0), e ? (this.Lie?.HasTag(freezeWaterEffectTag) || this.Lie?.AddTag(freezeWaterEffectTag), ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), freezeRunningWaterTag) ? this.JlC?.TryEnter(0, "DetectedWater") : this.JlC?.TryEnter(1, "DetectedWater"); this.huC?.(e)) : (this.Lie?.RemoveTag(freezeWaterEffectTag); this.JlC?.TryExitAll("Not DetectedWater")))
     }
     static get Dependencies()
     {
-        return [0, 255, 225, 274, 275]
+        return [0, 257, 227, 276, 277]
     }
     OnInitData()
     {
@@ -180,9 +180,9 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     OnStart()
     {
         var e = this.Entity.CheckGetComponent(0);
-        e = (this.Hte = this.Entity.CheckGetComponent(272); this.Lie = this.Entity.CheckGetComponent(225); this.Gce = this.Entity.CheckGetComponent(274), e?.GetPlayerId() ?? 0);
+        e = (this.Hte = this.Entity.CheckGetComponent(274); this.Lie = this.Entity.CheckGetComponent(227); this.Gce = this.Entity.CheckGetComponent(276), e?.GetPlayerId() ?? 0);
         this.bHa = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        this.AuC = this.Entity.CheckGetComponent(275)?.TraceWaterCapability;
+        this.AuC = this.Entity.CheckGetComponent(277)?.TraceWaterCapability;
         this.KlC = new UE.HitResult;
         this.QlC = new Map([[0, void 0], [1, void 0]]);
         for (const i of this.YlC.keys())
@@ -384,6 +384,6 @@ MotorcycleFreezeWaterComponent.edg = async () =>
         e.SetResult()
     }), await e.Promise
 };
-MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(276)], MotorcycleFreezeWaterComponent);
+MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(278)], MotorcycleFreezeWaterComponent);
 exports.MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent;
 //# sourceMappingURL=MotorcycleFreezeWaterComponent.js.map

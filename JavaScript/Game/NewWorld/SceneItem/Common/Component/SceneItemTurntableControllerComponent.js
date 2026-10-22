@@ -102,7 +102,7 @@ let SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponen
     }
     OnStart()
     {
-        return this.Xte = this.Entity.GetComponent(216);
+        return this.Xte = this.Entity.GetComponent(218);
         this.Xte ? (this.p_n && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "稷廷开门机关组件初始化错误，找不到LevelTagComponent"), !1)
     }
     OnActivate()
@@ -120,7 +120,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
     }
     E_n()
     {
-        var t = this.Entity?.GetComponent(222);
+        var t = this.Entity?.GetComponent(224);
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "稷廷开门机关组件初始化错误，SceneItemActorComponent组件获取失败"), !1;
         for (const s of this.v_n)
         {
@@ -381,7 +381,7 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
     y_n()
     {
         var t;
-        this.u1t && ((t = Protocol_1.Aki.Protocol.f0s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), Net_1.Net.Call(17646, t; t =>
+        this.u1t && ((t = Protocol_1.Aki.Protocol.f0s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), Net_1.Net.Call(20102, t; t =>
         {
             t?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && t?.G9n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateEntityStateNoChange && (this.M_n && this.GetRotateAllowed() && this.IsBusyRotating() && this.TriggerStopAllRingsRotate(); this.TriggerResetAllRingsToInitAngle(!0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnTurntableControllerBusyStateChange, !1, !1))
         }))
@@ -398,6 +398,6 @@ this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWith
         return s
     }
 };
-SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(152)], SceneItemTurntableControllerComponent);
+SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(153)], SceneItemTurntableControllerComponent);
 exports.SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponent;
 //# sourceMappingURL=SceneItemTurntableControllerComponent.js.map

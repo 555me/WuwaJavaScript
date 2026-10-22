@@ -12,8 +12,8 @@ class ReadObjectTool
 {
     constructor(e, t)
     {
-        this.znS = e;
-        this.JnS = t;
+        this.KgS = e;
+        this.QgS = t;
         this.Definition = {
             Name: "read_object",
             Description: "读取对象完整数据或指定字段（按字段名黑名单剔除噪声字段，超出 64KB 时按顶层字段贪心截断）。使用 FieldPaths 时返回会附带 RequestedFieldPaths / ResolvedFieldPaths / MissingFieldPaths，方便诊断深路径未命中。",
@@ -66,8 +66,8 @@ class ReadObjectTool
     Execute(e)
     {
         var t = String(e.Uid ?? "");
-        s = this.znS.GetObjectData(t);
-        i = this.znS.GetSchemeType(t);
+        s = this.KgS.GetObjectData(t);
+        i = this.KgS.GetSchemeType(t);
         if (!s || !i) return {
             Success: !1,
             Error:
@@ -98,9 +98,9 @@ class ReadObjectTool
                 Data:
                 {
                     Uid: t,
-                    ObjectType: this.znS.GetObjectType(t),
-                    DisplayName: this.znS.GetDisplayName(t),
-                    FilePath: this.znS.GetFilePath(t),
+                    ObjectType: this.KgS.GetObjectType(t),
+                    DisplayName: this.KgS.GetDisplayName(t),
+                    FilePath: this.KgS.GetFilePath(t),
                     ExcludedFields: a,
                     ExcludedCount: e.ExcludedCount,
                     Truncated: D.Truncated,
@@ -129,7 +129,7 @@ class ReadObjectTool
         for (const m of n)
         {
             var E;
-            y = this.JnS.TryGetFieldValue(
+            y = this.QgS.TryGetFieldValue(
             {
                 ObjectUid: t,
                 SchemeType: i,

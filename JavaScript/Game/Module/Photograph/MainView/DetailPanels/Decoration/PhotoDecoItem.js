@@ -19,8 +19,8 @@ class PhotoDecoItem extends GridProxyAbstract_1.GridProxyAbstract
         this.gQl = !0;
         this.OnDecoClick = t =>
         {};
-        this.JzS = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.zzS = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
+        this.EgM = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.MgM = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
         this.N8e = t =>
         {
             1 === t && (this.gQl ? this.OnDecoClick(this.GridIndex) : (this.EUt(!1, !1), 0 !== this.Pe.RelativeItem && ItemController_1.ItemController.OpenItemTipsByItemId(this.Pe.RelativeItem)))
@@ -39,7 +39,7 @@ this.N8e]]
     Refresh(t, e, s)
     {
         this.Pe = t;
-        this.ZzS();
+        this.IgM();
         var i = t.IsDefault;
         this.GetItem(1)?.SetUIActive(i);
         this.GetItem(2)?.SetUIActive(!i), i || this.Kbe(t);
@@ -47,26 +47,26 @@ this.N8e]]
         this.gQl = PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer.IsUnlockByItem(t.RelativeItem);
         this.GetItem(6)?.SetUIActive(!this.gQl);
         this.EUt(e, !1);
-        this.zzS.TryPlay(this.RootItem, t.RelativeItem)
+        this.MgM.TryPlay(this.RootItem, t.RelativeItem)
     }
     Kbe(t)
     {
         var e = this.GetTexture(4);
         const s = this.GetLangTexture(7);
         this.GetSprite(3)?.SetUIActive(!1), e?.SetUIActive(!0);
-        1 === t.DecoType ? (s?.SetLangTextureData(void 0), t.FrameConfig && this.SetTextureByPath(t.FrameConfig.Icon, e)) : (t = t.StickerConfig).IsMultilingual ? this.JzS = ResourceSystem_1.ResourceSystem.LoadAsync(t.LangIcon, UE.LGUILangTextureData, (t, e) =>
+        1 === t.DecoType ? (s?.SetLangTextureData(void 0), t.FrameConfig && this.SetTextureByPath(t.FrameConfig.Icon, e)) : (t = t.StickerConfig).IsMultilingual ? this.EgM = ResourceSystem_1.ResourceSystem.LoadAsync(t.LangIcon, UE.LGUILangTextureData, (t, e) =>
         {
-            this.JzS = ResourceSystem_1.ResourceSystem.InvalidId, s?.IsValid() && (t?.IsValid() ? s.SetLangTextureData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "贴纸多语言图标数据加载失败", ["路径", e]))
+            this.EgM = ResourceSystem_1.ResourceSystem.InvalidId, s?.IsValid() && (t?.IsValid() ? s.SetLangTextureData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhotoCamera", 72, "贴纸多语言图标数据加载失败", ["路径", e]))
         }, 102) : (s?.SetLangTextureData(void 0); this.SetTextureByPath(t.Icon, e))
     }
-    ZzS()
+    IgM()
     {
-        this.JzS !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.JzS); this.JzS = ResourceSystem_1.ResourceSystem.InvalidId)
+        this.EgM !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.EgM); this.EgM = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     OnBeforeDestroy()
     {
-        this.ZzS();
-        this.zzS.Clear()
+        this.IgM();
+        this.MgM.Clear()
     }
     EUt(t, e)
     {

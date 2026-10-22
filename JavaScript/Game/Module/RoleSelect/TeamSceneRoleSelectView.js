@@ -40,14 +40,14 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
         this.Vlo = void 0;
         this.N5t = void 0;
         this.UOf = void 0;
-        this.IEy = void 0;
-        this.bEy = void 0;
-        this.PEy = void 0;
+        this.yLy = void 0;
+        this.TLy = void 0;
+        this.RLy = void 0;
         this.CurSelectRole = void 0;
-        this.DEy = !1;
-        this.AEy = !1;
-        this.eVy = !1;
-        this.tVy = !1;
+        this.wLy = !1;
+        this.LLy = !1;
+        this.RWy = !1;
+        this.wWy = !1;
         this.I5t = () =>
         {
             this.Pe?.BackCallBack?.(), UiManager_1.UiManager.CloseView(this.Info.Name)
@@ -71,7 +71,7 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
             var t;
             1 === i.State && ((t = this.CurSelectRole?.GetDataId()) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(t); this.CurSelectRole = i.Data; this.zlo(); this.Pe?.OnRoleSelect?.(this.CurSelectRole.GetDataId()))
         };
-        this.UEy = () => new RolePropertyDetailItem;
+        this.bLy = () => new RolePropertyDetailItem;
         this.tBC = i =>
         {
             var t = this.CurSelectRole?.GetDataId();
@@ -80,22 +80,22 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
         this.f9f = t =>
         {
             var i = this.Vlo?.findIndex(i => i.GetDataId() === t) ?? -1;
-            i < 0 || (this.Flo?.RefreshGridProxy(i); this.CurSelectRole?.GetDataId() === t && this.LEy(t))
+            i < 0 || (this.Flo?.RefreshGridProxy(i); this.CurSelectRole?.GetDataId() === t && this.ILy(t))
         };
         this.Hlo = (i, t, e) =>
         {
             this.Vlo = i;
             var i = 0 < this.Vlo.length;
-            this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), i && ((i = this.CurSelectRole?.GetDataId()) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(i); this.Flo.DeselectCurrentGridProxy(); this.Flo.RefreshByData(this.Vlo); this.CurSelectRole) ? ((1 !== e || t) && this.Vlo.some(i => i.GetDataId() === this.CurSelectRole?.GetDataId()) || (this.CurSelectRole = this.Vlo[0]); this.zlo(!0)) : this.xEy(!1)
+            this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), i && ((i = this.CurSelectRole?.GetDataId()) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(i); this.Flo.DeselectCurrentGridProxy(); this.Flo.RefreshByData(this.Vlo); this.CurSelectRole) ? ((1 !== e || t) && this.Vlo.some(i => i.GetDataId() === this.CurSelectRole?.GetDataId()) || (this.CurSelectRole = this.Vlo[0]); this.zlo(!0)) : this.PLy(!1)
         };
         this.UOe = () =>
         {
             var i;
             t = this.CurSelectRole?.GetDataId();
-            void 0 !== t && (this.Pe?.DetailCallback ? this.Pe.DetailCallback(t) : (i = t >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [t] : []; this.eVy = !0, RoleController_1.RoleController.OpenRoleMainView(0, t, i, void 0; i =>
+            void 0 !== t && (this.Pe?.DetailCallback ? this.Pe.DetailCallback(t) : (i = t >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [t] : []; this.RWy = !0, RoleController_1.RoleController.OpenRoleMainView(0, t, i, void 0; i =>
             {
-                i || (this.eVy = !1)
-            }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.BEy), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest()))
+                i || (this.RWy = !1)
+            }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.DLy), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest()))
         };
         this.p5t = () =>
         {
@@ -103,24 +103,24 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
             t = this.Pe?.CanConfirmFunc;
             t && !t(i) || (this.Pe?.ConfirmCallBack?.(i), UiManager_1.UiManager.CloseView(this.Info.Name))
         };
-        this.AHy = i =>
+        this.wiS = i =>
         {
             this.GetItem(9)?.SetUIActive(1 === i)
         };
-        this.i6y = () =>
+        this.$Qy = () =>
         {
-            this.UHy()
+            this.biS()
         };
         this.Ylo = () =>
         {
-            this.DEy = !0
+            this.wLy = !0
         };
-        this.BEy = i =>
+        this.DLy = i =>
         {
             if ("RoleRootView" === i)
             {
-                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.BEy);
-                this.tVy = !0;
+                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.DLy);
+                this.wWy = !0;
                 for (const t of ModelManager_1.ModelManager.RoleModel.StopRecordRoleSkillBranchChangeRequest()) this.f9f(t)
             }
         };
@@ -144,65 +144,65 @@ class TeamSceneRoleSelectView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[4;
 this.UOe], [5;
 this.p5t], [6;
-this.AHy], [20;
-this.i6y]]
+this.wiS], [20;
+this.$Qy]]
     }
     async OnBeforeStartAsync()
     {
         this.Pe = this.OpenParam;
-        var i = [this.GEy();
+        var i = [this.ULy();
 this.zDn()];
         this.UOf = new RoleTrialLabelItem_1.RoleTrialLabelItem, i.push(this.UOf.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()));
-        this.IEy = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem;
-        this.IEy.SwitchBranchHandler = this.tBC, i.push(this.IEy.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(i);
-        this.UHy();
+        this.yLy = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem;
+        this.yLy.SwitchBranchHandler = this.tBC, i.push(this.yLy.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(i);
+        this.biS();
         this.UOf?.SetUiActive(!1);
-        this.IEy?.SetUiActive(!1);
-        this.IEy?.SetToggleInteractive(!1)
+        this.yLy?.SetUiActive(!1);
+        this.yLy?.SetToggleInteractive(!1)
     }
     OnStart()
     {
         this.Vlo = this.Pe?.RoleList;
         this.CurSelectRole = this.Vlo.find(i => i.GetDataId() === this.Pe?.CurrentRoleId);
         this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.cHe);
-        this.bEy = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(7));
-        this.PEy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10); this.UEy; this.GetItem(11).GetOwner());
-        this.qEy();
+        this.TLy = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(7));
+        this.RLy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10); this.bLy; this.GetItem(11).GetOwner());
+        this.xLy();
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(3); this.Hlo);
         this.Vlo.sort((i, t) => t.GetRoleConfig().Priority - i.GetRoleConfig().Priority);
         this.adi?.UpdateData(this.Pe.UseWay; this.Vlo)
     }
     OnBeforeShow()
     {
-        this.AEy = !1;
+        this.LLy = !1;
         this.Pe?.OnModelLoadingAnchorChanged?.(this.GetItem(17));
-        this.tVy && (this.tVy = !1; this.Pe?.OnDetailClose?.());
-        this.DEy && (this.GT1(); this.DEy = !1), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(1)
+        this.wWy && (this.wWy = !1; this.Pe?.OnDetailClose?.());
+        this.wLy && (this.GT1(); this.wLy = !1), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(1)
     }
     OnAfterShow()
     {
-        this.AEy = !0;
-        this.OEy()
+        this.LLy = !0;
+        this.BLy()
     }
     OnBeforeHide()
     {
-        this.AEy = !1;
+        this.LLy = !1;
         this.Pe?.OnModelLoadingAnchorChanged?.(void 0);
-        this.eVy && (this.eVy = !1; this.Pe?.OnDetailOpen?.())
+        this.RWy && (this.RWy = !1; this.Pe?.OnDetailOpen?.())
     }
-    UHy()
+    biS()
     {
         this.GetItem(9)?.SetUIActive(!1);
         this.GetExtendToggle(6)?.SetToggleState(0, !1)
     }
-    OEy()
+    BLy()
     {
         var i = this.CurSelectRole?.GetDataId();
-        void 0 !== i && this.FEy(i)
+        void 0 !== i && this.kLy(i)
     }
-    FEy(i)
+    kLy(i)
     {
-        this.AEy && this.GetActive() && this.Pe?.OnRoleSelect?.(i)
+        this.LLy && this.GetActive() && this.Pe?.OnRoleSelect?.(i)
     }
     OnAddEventListener()
     {
@@ -221,9 +221,9 @@ this.zDn()];
         this.N5t?.Destroy();
         this.N5t = void 0;
         this.UOf = void 0;
-        this.IEy = void 0;
-        this.bEy = void 0;
-        this.PEy = void 0;
+        this.yLy = void 0;
+        this.TLy = void 0;
+        this.RLy = void 0;
         this.Flo?.ClearGridProxies();
         this.Flo = void 0;
         this.Vlo?.splice(0; this.Vlo.length);
@@ -241,9 +241,9 @@ this.zDn()];
         var t = this.Vlo.indexOf(this.CurSelectRole);
         t = (this.Flo.SelectGridProxy(t); this.CurSelectRole.GetDataId());
         ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t);
-        this.UHy();
+        this.biS();
         this.e1o(t);
-        this.U5t(), i && this.FEy(t)
+        this.U5t(), i && this.kLy(t)
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
@@ -266,16 +266,16 @@ this.zDn()];
     U5t()
     {
         var i;
-        this.CurSelectRole ? (this.xEy(!0); i = this.CurSelectRole.GetRoleConfig(); this.Hxt(i.ElementId); this.Nkm(); this.GetArtText(14)?.SetText(this.CurSelectRole.GetLevelData().GetLevel().toString()); this.GetText(15)?.SetText(this.CurSelectRole.GetName()); i = this.CurSelectRole.GetDataId(); this.NEy(i); this.LEy(i)) : this.xEy(!1)
+        this.CurSelectRole ? (this.PLy(!0); i = this.CurSelectRole.GetRoleConfig(); this.Hxt(i.ElementId); this.Nkm(); this.GetArtText(14)?.SetText(this.CurSelectRole.GetLevelData().GetLevel().toString()); this.GetText(15)?.SetText(this.CurSelectRole.GetName()); i = this.CurSelectRole.GetDataId(); this.GLy(i); this.ILy(i)) : this.PLy(!1)
     }
-    xEy(i)
+    PLy(i)
     {
         this.GetItem(17)?.SetUIActive(!i);
         this.GetItem(18)?.SetUIActive(i);
         this.GetItem(13)?.SetUIActive(i);
-        this.bEy?.SetActive(i);
+        this.TLy?.SetActive(i);
         this.GetArtText(14)?.SetUIActive(i);
-        this.GetText(15)?.SetUIActive(i), i || (this.Pe?.OnRoleSelect?.(0); this.UHy(); this.bEy?.RebuildLayout(0); this.UOf?.SetUiActive(!1); this.IEy?.SetUiActive(!1))
+        this.GetText(15)?.SetUIActive(i), i || (this.Pe?.OnRoleSelect?.(0); this.biS(); this.TLy?.RebuildLayout(0); this.UOf?.SetUiActive(!1); this.yLy?.SetUiActive(!1))
     }
     e1o(i)
     {
@@ -289,10 +289,10 @@ this.zDn()];
     }
     Nkm()
     {
-        if (this.CurSelectRole && this.bEy)
+        if (this.CurSelectRole && this.TLy)
         {
             var t = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(this.CurSelectRole.GetRoleConfig());
-            e = (this.bEy.RebuildLayout(t.length); this.PEy?.RefreshByData(t); this.bEy.GetItemList());
+            e = (this.TLy.RebuildLayout(t.length); this.RLy?.RefreshByData(t); this.TLy.GetItemList());
             for (let i = 0; i < t.length; i++)
             {
                 var s = e?.[i];
@@ -306,21 +306,21 @@ this.zDn()];
             }
         }
     }
-    LEy(t)
+    ILy(t)
     {
         var i, e;
-        this.IEy && (i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(t); this.IEy.SetUiActive(e = -1 < i), e) && (this.IEy.SetActiveBranchIndex(i); this.IEy.SetToggleInteractive(!0); this.IEy.RefreshIcon(i => ConfigManager_1.ConfigManager.FormationConfig.GetSkillBranchIcon(t, i)))
+        this.yLy && (i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(t); this.yLy.SetUiActive(e = -1 < i), e) && (this.yLy.SetActiveBranchIndex(i); this.yLy.SetToggleInteractive(!0); this.yLy.RefreshIcon(i => ConfigManager_1.ConfigManager.FormationConfig.GetSkillBranchIcon(t, i)))
     }
-    NEy(i)
+    GLy(i)
     {
         this.UOf && (RoleUtils_1.RoleUtils.IsTrialRole(i) && 0 !== RoleUtils_1.RoleUtils.GetTrialRoleType(i) ? (this.UOf.SetUiActive(!0); this.UOf.Refresh(i)) : this.UOf.SetUiActive(!1))
     }
-    async GEy()
+    async ULy()
     {
         var i = this.Pe.RoleList.filter(i => i.GetDataId() > RoleDefine_1.ROBOT_DATA_MIN_ID).map(i => i.GetDataId());
         0 < i.length && await RoleController_1.RoleController.RobotRolePropRequest(i)
     }
-    qEy()
+    xLy()
     {
         ModelManager_1.ModelManager.RoleSelectModel.ClearData();
         const e = this.Pe?.FormationRoleList;

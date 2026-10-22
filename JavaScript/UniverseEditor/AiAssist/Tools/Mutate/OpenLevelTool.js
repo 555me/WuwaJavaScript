@@ -8,7 +8,7 @@ class OpenLevelTool
 {
     constructor(e)
     {
-        this.ZnS = e;
+        this.XgS = e;
         this.Definition = {
             Name: "open_level",
             Description: "打开/切换编辑器到指定 LevelId 对应的关卡地图。【副作用】整图切换：会卸载当前世界、可能触发保存提示，且为延迟异步执行（不会立即生效）。调用后需再调用 read_active_context 确认 Inferred.Level.LevelId 已变为目标值，再做后续创建。若目标已是当前关卡则不做任何操作（AlreadyOpen=true）。PIE 运行态下不可切换。",
@@ -37,7 +37,7 @@ class OpenLevelTool
     {
         var t;
         e = Number(e.LevelId);
-        return Number.isFinite(e) ? void 0 !== (t = this.ZnS.OpenLevel(e)).ErrorCode ?
+        return Number.isFinite(e) ? void 0 !== (t = this.XgS.OpenLevel(e)).ErrorCode ?
         {
             Success: !1,
             Error:

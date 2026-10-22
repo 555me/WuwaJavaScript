@@ -50,8 +50,8 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
         this.Config = void 0;
         this.ConfigInternal = void 0;
         this.VehicleFeatures = new Set;
-        this.OTy = new Map;
-        this.FTy = new Map;
+        this.WDy = new Map;
+        this.KDy = new Map;
         this.Wpg = void 0;
         this.DriverInternal = void 0;
         this.PassengerInfoMap = new Map;
@@ -79,13 +79,13 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
     }
     GetEnterVehicleHorseMontage(e, t)
     {
-        return this.NTy(this.OTy, e, t)
+        return this.QDy(this.WDy, e, t)
     }
     GetLeaveVehicleHorseMontage(e, t)
     {
-        return this.NTy(this.FTy, e, t)
+        return this.QDy(this.KDy, e, t)
     }
-    NTy(e, t, i)
+    QDy(e, t, i)
     {
         const r = i ? 2 : 1;
         o = 1 === t ? 2 : 1;
@@ -214,11 +214,11 @@ this.CreatureData?.GetCreatureDataId()], ["Path", e])
         var t = ResourceSystem_1.ResourceSystem.Load(e.PerformConfig, UE.DataTable);
         if (t?.IsValid())
         {
-            this.OTy.clear();
-            this.FTy.clear();
+            this.WDy.clear();
+            this.KDy.clear();
             for (const r of DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(t))
             {
-                var i = r.IsEnter ? this.OTy : this.FTy;
+                var i = r.IsEnter ? this.WDy : this.KDy;
                 let e = i.get(r.Gender);
                 e || (e = new Map, i.set(r.Gender, e)), e.set(r.Direction,
                 {
@@ -252,11 +252,11 @@ this.DriverSeat === t], ["Reason", i]); this.Enter(e, t), o) : 0
         o = this.DriverSeat === t;
         s = new VehicleInfoDefines_1.VehiclePassengerInfo;
         n = (s.VehicleEntity = this.Entity; s.PassengerEntity = e; s.VehicleType = this.VehicleType; s.IsDriver = o; s.Seat = t; e.GetComponent(0));
-        h = e.GetComponent(250);
+        h = e.GetComponent(252);
         a = this.Entity.GetComponent(1);
         _ = this.CreatureData.GetPbDataId();
         h = (o && (r = n.GetPlayerId(), a?.SetAutonomous(r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 51, "[BaseVehicleComp] 进入载具设置移动主控", ["v";
-r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()]), h?.VehicleEntity && h.VehicleEntity !== this.Entity && (a = h.VehicleEntity.GetComponent(254); r = h.VehicleEntity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[BaseVehicleComp] 进入载具时乘客已在其他载具上", ["Passenger";
+r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()]), h?.VehicleEntity && h.VehicleEntity !== this.Entity && (a = h.VehicleEntity.GetComponent(256); r = h.VehicleEntity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[BaseVehicleComp] 进入载具时乘客已在其他载具上", ["Passenger";
 n.GetPbDataId()], ["OldVehicle", r?.GetPbDataId()], ["NewVehicle", _]), a?.Leave(e, 1)); this.SeatInfoMap.get(t));
         if (h)
         {
@@ -274,7 +274,7 @@ e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId";
 e.GetComponent(0)?.GetPlayerId()], ["Seat", t], ["isDriver", o]);
         this.AddTrialAttributeModifier(s);
         this.EnterVehiclePerform(s), EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenEntered, s, i);
-        this.Entity.GetComponent(256)?.StartForceDisableAnimOptimization2(7)
+        this.Entity.GetComponent(258)?.StartForceDisableAnimOptimization2(7)
     }
     TryLeave(e; t = 0)
     {
@@ -306,7 +306,7 @@ this.CreatureData?.GetPbDataId()], ["V_CreatureId";
 this.CreatureData?.GetCreatureDataId()], ["P_PbDataId";
 e.GetComponent(0)?.GetPbDataId()], ["P_CreatureId";
 e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId";
-e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], ["ExitType", r.ExitType], ["byChangeRole", i]); this.LeaveVehiclePerform(r); this.RemoveTrialAttributeModifier(r); r.IsLeaving = !0, EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i); this.PassengerInfoMap.delete(e.Id); this.SeatInfoMap.delete(r.Seat); e === this.Driver && (this.Driver = void 0); 0 === this.PassengerInfoMap.size) && this.Entity.GetComponent(256)?.CancelForceDisableAnimOptimization(7)
+e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], ["ExitType", r.ExitType], ["byChangeRole", i]); this.LeaveVehiclePerform(r); this.RemoveTrialAttributeModifier(r); r.IsLeaving = !0, EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i); this.PassengerInfoMap.delete(e.Id); this.SeatInfoMap.delete(r.Seat); e === this.Driver && (this.Driver = void 0); 0 === this.PassengerInfoMap.size) && this.Entity.GetComponent(258)?.CancelForceDisableAnimOptimization(7)
     }
     ResetVehicleConfig(e = !1)
     {
@@ -327,7 +327,7 @@ e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], [
         s.phl = !0;
         s.fhl = t;
         s.Lxf = !!i;
-        s.zpg = r, Net_1.Net.Call(29971, s; e =>
+        s.zpg = r, Net_1.Net.Call(21983, s; e =>
         {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicleAtOnceResponse, i, e))
         })
@@ -346,7 +346,7 @@ e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], [
         n.fhl = e.Seat;
         n.bI_ = t;
         n.Lxf = !!i;
-        n.zpg = r, Net_1.Net.Call(29971, n; e =>
+        n.zpg = r, Net_1.Net.Call(21983, n; e =>
         {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicleAtOnceResponse, i, e))
         })
@@ -363,7 +363,7 @@ e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], [
         n.phl = !0;
         n.fhl = t;
         n.Lxf = !!i;
-        n.zpg = r, Net_1.Net.Call(23956, n; e =>
+        n.zpg = r, Net_1.Net.Call(27542, n; e =>
         {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicleAtOnceResponse, i, e))
         })
@@ -383,7 +383,7 @@ e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], [
         h.fhl = e.Seat;
         h.bI_ = t;
         h.Lxf = !!i;
-        h.zpg = r, Net_1.Net.Call(23956, h; e =>
+        h.zpg = r, Net_1.Net.Call(27542, h; e =>
         {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicleAtOnceResponse, i, e))
         })
@@ -397,7 +397,7 @@ e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], [
         var r = e.GetComponent(0);
         return t < 0 || t >= this.MaxSeatCount ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[EnterConditionCheck] 座位不合法", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.SeatInfoMap.has(t) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[EnterConditionCheck] 目标座位已被占用", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
-this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(250)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
+this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(252)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["HasDriverComp", !!e], ["Seat", t]), !1) : (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[EnterConditionCheck] 自动驾驶的载具不能乘坐驾驶位", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["Seat", t]), !1)
     }
@@ -434,7 +434,7 @@ this.CreatureData?.GetPbDataId()]), !1)
     CheckIsDriverAndHasAuthority(e)
     {
         var t;
-        return !(!this.TrialAttributeId || !e.IsDriver || !((t = e.PassengerEntity?.GetComponent(0)) && t.IsRole() && (t = e.PassengerEntity?.GetComponent(230)) && t.HasBuffAuthority()))
+        return !(!this.TrialAttributeId || !e.IsDriver || !((t = e.PassengerEntity?.GetComponent(0)) && t.IsRole() && (t = e.PassengerEntity?.GetComponent(232)) && t.HasBuffAuthority()))
     }
     AddTrialAttributeModifier(e)
     {
@@ -450,6 +450,6 @@ this.CreatureData?.GetPbDataId()]), !1)
     {}
 };
 BaseVehiclePerformComponent.PrePerformHandleGenerator = exports.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE;
-BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(254)], BaseVehiclePerformComponent);
+BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(256)], BaseVehiclePerformComponent);
 exports.BaseVehiclePerformComponent = BaseVehiclePerformComponent;
 //# sourceMappingURL=BaseVehiclePerformComponent.js.map

@@ -29,7 +29,7 @@ let BaseSkillCdComponent = class BaseSkillCdComponent extends EntityComponent_1.
     }
     OnInit()
     {
-        return this.BuffComp = this.Entity.CheckGetComponent(230);
+        return this.BuffComp = this.Entity.CheckGetComponent(232);
         this.Gzr = new Map;
         this.bzr = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldPassiveSkillCdData(), !0
     }
@@ -71,6 +71,6 @@ let BaseSkillCdComponent = class BaseSkillCdComponent extends EntityComponent_1.
         return this.Gzr.get(t)
     }
 };
-BaseSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(227)], BaseSkillCdComponent);
+BaseSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(229)], BaseSkillCdComponent);
 exports.BaseSkillCdComponent = BaseSkillCdComponent;
 //# sourceMappingURL=BaseSkillCdComponent.js.map

@@ -68,70 +68,70 @@ class RefCompLevelSequenceController extends RefCompControllerBase_1.RefCompCont
         super(...arguments);
         this.Type = 0;
         this.aRl = void 0;
-        this.KTM = new FloatingSubtitle2dCloseGuard_1.FloatingSubtitle2dCloseGuard;
+        this.c7M = new FloatingSubtitle2dCloseGuard_1.FloatingSubtitle2dCloseGuard;
         this.SimpleSequenceActor = void 0;
         this.NextSequenceJumpToEnd = !0;
         this.O2_ = void 0;
-        this.hSS = void 0;
-        this.lSS = 0;
-        this._SS = void 0;
-        this.uSS = !1;
-        this.cSS = void 0;
-        this.dSS = e =>
+        this.$BS = void 0;
+        this.WBS = 0;
+        this.KBS = void 0;
+        this.QBS = !1;
+        this.XBS = void 0;
+        this.YBS = e =>
         {
-            this.hSS?.Tick(e)
+            this.$BS?.Tick(e)
         }
     }
     OnStart()
     {
-        this.aRl = this.Entity.GetComponent(182);
-        this._SS = this.Entity.GetComponent(181)
+        this.aRl = this.Entity.GetComponent(183);
+        this.KBS = this.Entity.GetComponent(182)
     }
     OnEnd()
     {
-        for (this.KTM.Stop(); this.O2_ && !this.O2_.Empty;)
+        for (this.c7M.Stop(); this.O2_ && !this.O2_.Empty;)
         {
             var e = this.O2_.Pop();
             e && !e.LoadAsyncFinished && e.ResourceSystemId !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] OnEnd时清理仍在等待的资源加载", ["PbDataId";
 this.PbDataId], ["ResourceId", e.ResourceSystemId], ["ResourcePath", e.Path]), ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.ResourceSystemId))
         }
         this.SimpleSequenceActor && this.SimpleSequenceActor.Clear();
-        this.mSS()
+        this.zBS()
     }
     OnActorRemove()
     {
-        this.KTM.Stop();
+        this.c7M.Stop();
         this.NextSequenceJumpToEnd = !0;
         this.SimpleSequenceActor?.Clear();
         this.SimpleSequenceActor = void 0;
-        this.mSS()
+        this.zBS()
     }
-    mSS()
+    zBS()
     {
-        this.lSS += 1;
-        this.gSS();
-        this.hSS && (this.hSS.Release(); this.hSS = void 0)
+        this.WBS += 1;
+        this.JBS();
+        this.$BS && (this.$BS.Release(); this.$BS = void 0)
     }
-    fSS()
+    ZBS()
     {
-        this.uSS || (this._SS ? (ComponentForceTickController_1.ComponentForceTickController.RegisterPreMoveTick(this._SS; this.dSS); this.uSS = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[RefCompLevelSequenceController] 逐帧驱动注册 PreMoveTick 失败,宿主组件为空", ["PbDataId";
+        this.QBS || (this.KBS ? (ComponentForceTickController_1.ComponentForceTickController.RegisterPreMoveTick(this.KBS; this.YBS); this.QBS = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[RefCompLevelSequenceController] 逐帧驱动注册 PreMoveTick 失败,宿主组件为空", ["PbDataId";
 this.PbDataId]))
     }
-    gSS()
+    JBS()
     {
-        this.uSS && this._SS && (ComponentForceTickController_1.ComponentForceTickController.UnregisterPreMoveTick(this._SS); this.uSS = !1)
+        this.QBS && this.KBS && (ComponentForceTickController_1.ComponentForceTickController.UnregisterPreMoveTick(this.KBS); this.QBS = !1)
     }
     OnHostEnable()
     {
-        !0 === this.hSS?.IsPlaying() && this.fSS()
+        !0 === this.$BS?.IsPlaying() && this.ZBS()
     }
     OnHostDisable()
     {
-        this.gSS()
+        this.JBS()
     }
     HandleSequence(r)
     {
-        if (this.KTM.Stop(), r.LevelSequencePath && "None" !== r.LevelSequencePath || Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 7, "LevelSequence"); this.pSS(r))
+        if (this.c7M.Stop(), r.LevelSequencePath && "None" !== r.LevelSequencePath || Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 7, "LevelSequence"); this.ekS(r))
         {
             const o = this.NextSequenceJumpToEnd;
             let e = void 0;
@@ -165,7 +165,7 @@ this.PbDataId]))
             {
                 if (e?.IsValid())
                 {
-                    switch (LevelSequencePreprocessHelper_1.LevelSequencePreprocessHelper.Apply(e, r.PreprocessOperation); this.SimpleSequenceActor ? this.SimpleSequenceActor.GetSequenceActor()?.GetSequence() !== e && this.SimpleSequenceActor.SetSequenceData(e) : this.SimpleSequenceActor = new SimpleLevelSequenceActor_1.default(e); this.KTM.Start(this.SimpleSequenceActor, e, r); this.SimpleSequenceActor.UpdateSettings(r.KeepUI); this.SimpleSequenceActor.SetCanPlayInLoading(!0 === r.IsPlayOnTeleport), r.IsEnableCenterOffset && this.SimpleSequenceActor.SetOriginTransform(), r.Mark && 0 < r.Mark.length ? (this.aRl?.OnSequencePlayToMark(r.Mark; this.SimpleSequenceActor.GetCurrentFrame(), o, r.LevelSequencePath); this.SimpleSequenceActor.AddOnPauseCallback(this.aRl?.OnSequencePaused)) : r.LoopRange?.LeftMark && this.SimpleSequenceActor.PlayToMark(r.LoopRange.LeftMark, t, i, s, o), RefCompLevelSequenceController.MJ.Start(), RefCompDefine_1.PrePhysicsSequenceConfig.Check(r.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), r.PlayMode)
+                    switch (LevelSequencePreprocessHelper_1.LevelSequencePreprocessHelper.Apply(e, r.PreprocessOperation); this.SimpleSequenceActor ? this.SimpleSequenceActor.GetSequenceActor()?.GetSequence() !== e && this.SimpleSequenceActor.SetSequenceData(e) : this.SimpleSequenceActor = new SimpleLevelSequenceActor_1.default(e); this.c7M.Start(this.SimpleSequenceActor, e, r); this.SimpleSequenceActor.UpdateSettings(r.KeepUI); this.SimpleSequenceActor.SetCanPlayInLoading(!0 === r.IsPlayOnTeleport), r.IsEnableCenterOffset && this.SimpleSequenceActor.SetOriginTransform(), r.Mark && 0 < r.Mark.length ? (this.aRl?.OnSequencePlayToMark(r.Mark; this.SimpleSequenceActor.GetCurrentFrame(), o, r.LevelSequencePath); this.SimpleSequenceActor.AddOnPauseCallback(this.aRl?.OnSequencePaused)) : r.LoopRange?.LeftMark && this.SimpleSequenceActor.PlayToMark(r.LoopRange.LeftMark, t, i, s, o), RefCompLevelSequenceController.MJ.Start(), RefCompDefine_1.PrePhysicsSequenceConfig.Check(r.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), r.PlayMode)
                     {
                         case "shortestPath":
                             this.SimpleSequenceActor.PlayToMarkByCheckWay(r.Mark, t, i, s, o);
@@ -185,41 +185,41 @@ this.PbDataId]))
             })
         }
     }
-    pSS(e)
+    ekS(e)
     {
         var t;
         i = e.LevelSequencePath;
-        return !(!i || "None" === i || (t = !0 === e.IsCarryCharacter ? 1 : 0, void 0 !== this.cSS && this.cSS !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[RefCompLevelSequenceController] Sequence 驱动方式冲突,同一组件不可混用驱动方式,跳过本次播放", ["Path", i], ["LockedMode";
-this.cSS], ["DesiredMode", t]), 1) : 1 == (this.cSS = t) && (this.vSS(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[RefCompLevelSequenceController] 分流至逐帧驱动分支(ManualTick)", ["Path", i]); this.ySS(e), 1)))
+        return !(!i || "None" === i || (t = !0 === e.IsCarryCharacter ? 1 : 0, void 0 !== this.XBS && this.XBS !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[RefCompLevelSequenceController] Sequence 驱动方式冲突,同一组件不可混用驱动方式,跳过本次播放", ["Path", i], ["LockedMode";
+this.XBS], ["DesiredMode", t]), 1) : 1 == (this.XBS = t) && (this.tkS(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[RefCompLevelSequenceController] 分流至逐帧驱动分支(ManualTick)", ["Path", i]); this.ikS(e), 1)))
     }
-    vSS(e)
+    tkS(e)
     {
         var t = [];
         e.Intro && t.push("Intro"), e.Outro && t.push("Outro"), !0 === e.KeepUI && t.push("KeepUI"), !0 === e.IsPlayOnTeleport && t.push("IsPlayOnTeleport"), e.RateEase && t.push("RateEase"), 0 !== t.length && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "[RefCompLevelSequenceController] ManualTick(IsCarryCharacter)分支暂不支持以下配置,将被忽略,请勿与角色承载混用或改用引擎驱动", ["Path", e.LevelSequencePath], ["UnsupportedFields", t.join(",")])
     }
-    ySS(r)
+    ikS(r)
     {
         const o = r.LevelSequencePath;
         s = this.NextSequenceJumpToEnd;
-        e = (this.hSS || (this.hSS = new ManualTickSequenceDriver_1.ManualTickSequenceDriver); this.lSS += 1; this.lSS);
+        e = (this.$BS || (this.$BS = new ManualTickSequenceDriver_1.ManualTickSequenceDriver); this.WBS += 1; this.WBS);
         this.G2_(o, UE.LevelSequence; t =>
         {
-            if (e === this.lSS)
+            if (e === this.WBS)
                 if (t?.IsValid())
                 {
-                    if (this.hSS)
+                    if (this.$BS)
                     {
                         let e;
                         var i;
-                        r.Mark && 0 < r.Mark.length && (i = this.hSS.GetSequenceActor()?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value ?? 0; this.aRl?.OnSequencePlayToMark(r.Mark, i, s, o); this.aRl) && (e = this.aRl.OnSequencePaused);
-                        this.hSS.Play(t, r, s, () =>
+                        r.Mark && 0 < r.Mark.length && (i = this.$BS.GetSequenceActor()?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value ?? 0; this.aRl?.OnSequencePlayToMark(r.Mark, i, s, o); this.aRl) && (e = this.aRl.OnSequencePaused);
+                        this.$BS.Play(t, r, s, () =>
                         {
                             e?.(), TimerSystem_1.TimerSystem.Next(() =>
                             {
-                                !0 !== this.hSS?.IsPlaying() && this.gSS()
+                                !0 !== this.$BS?.IsPlaying() && this.JBS()
                             })
                         });
-                        this.hSS.IsPlaying() ? (this.fSS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 开始播放", ["Path", o])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 瞬时归位, 无需注册 PreMoveTick", ["Path", o])
+                        this.$BS.IsPlaying() ? (this.ZBS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 开始播放", ["Path", o])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 瞬时归位, 无需注册 PreMoveTick", ["Path", o])
                     }
                 }
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 加载失败", ["Path", o])
@@ -258,25 +258,25 @@ this.PbDataId], ["Path", e.Path]);
     OnChangeTimeDilation(e)
     {
         this.SimpleSequenceActor?.SetTimeDilation(e);
-        this.hSS?.SetTimeDilation(e)
+        this.$BS?.SetTimeDilation(e)
     }
     IsPlaying()
     {
-        return 1 === this.cSS ? this.hSS?.IsPlaying() ?? !1 : this.SimpleSequenceActor?.IsPlaying() ?? !1
+        return 1 === this.XBS ? this.$BS?.IsPlaying() ?? !1 : this.SimpleSequenceActor?.IsPlaying() ?? !1
     }
     GetPlayingSequenceActor()
     {
-        return this.hSS?.GetSequenceActor() ?? this.SimpleSequenceActor?.GetSequenceActor()
+        return this.$BS?.GetSequenceActor() ?? this.SimpleSequenceActor?.GetSequenceActor()
     }
     IsPlayToMarkFinished(e)
     {
         var t;
-        return 1 === this.cSS ? !(!this.hSS || this.hSS.IsPlaying()) && void 0 !== (t = this.hSS.GetMarkTimeInSeconds(e)) && Math.abs(this.hSS.GetCurrentSeconds() - t) <= SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON : !!this.SimpleSequenceActor && void 0 !== (t = this.SimpleSequenceActor.GetMarkValue(e)) && !this.IsPlaying() && this.SimpleSequenceActor.GetCurrentFrame() === t
+        return 1 === this.XBS ? !(!this.$BS || this.$BS.IsPlaying()) && void 0 !== (t = this.$BS.GetMarkTimeInSeconds(e)) && Math.abs(this.$BS.GetCurrentSeconds() - t) <= SequenceDriveHelper_1.SEQUENCE_TIME_EPSILON : !!this.SimpleSequenceActor && void 0 !== (t = this.SimpleSequenceActor.GetMarkValue(e)) && !this.IsPlaying() && this.SimpleSequenceActor.GetCurrentFrame() === t
     }
     IsPlayBetweenMarks(e, t)
     {
         var i, r, o;
-        return 1 === this.cSS ? !!this.hSS && (o = this.hSS.GetMarkTimeInSeconds(e); r = this.hSS.GetMarkTimeInSeconds(t), void 0 !== o) && void 0 !== r && (i = Math.min(o, r); o = Math.max(o, r), i <= (r = this.hSS.GetCurrentSeconds())) && r <= o : !!this.SimpleSequenceActor && (i = this.SimpleSequenceActor.GetMarkValue(e); r = this.SimpleSequenceActor.GetMarkValue(t), void 0 !== i) && void 0 !== r && (o = Math.min(i, r); e = Math.max(i, r), o <= (t = this.SimpleSequenceActor.GetCurrentFrame())) && t <= e
+        return 1 === this.XBS ? !!this.$BS && (o = this.$BS.GetMarkTimeInSeconds(e); r = this.$BS.GetMarkTimeInSeconds(t), void 0 !== o) && void 0 !== r && (i = Math.min(o, r); o = Math.max(o, r), i <= (r = this.$BS.GetCurrentSeconds())) && r <= o : !!this.SimpleSequenceActor && (i = this.SimpleSequenceActor.GetMarkValue(e); r = this.SimpleSequenceActor.GetMarkValue(t), void 0 !== i) && void 0 !== r && (o = Math.min(i, r); e = Math.max(i, r), o <= (t = this.SimpleSequenceActor.GetCurrentFrame())) && t <= e
     }
     CreateSequenceProgressController(e)
     {

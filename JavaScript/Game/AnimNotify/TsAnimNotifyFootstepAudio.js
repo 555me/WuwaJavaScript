@@ -20,7 +20,7 @@ class TsAnimNotifyFootstepAudio extends TsAnimNotifyBase_1.default
     {
         var t;
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !((e.GetEntityNoBlueprint()?.GetComponent(225))?.HasTag(1654452863) || (t = e.GetEntityNoBlueprint()?.GetComponent(209); e = e.GetEntityNoBlueprint()?.GetComponent(65), !t) || !e || (t.ChangeFootstepVariant(this.Variant), e.PostFootstepVoice(), 0))
+        return e instanceof TsBaseCharacter_1.default && !((e.GetEntityNoBlueprint()?.GetComponent(227))?.HasTag(1654452863) || (t = e.GetEntityNoBlueprint()?.GetComponent(211); e = e.GetEntityNoBlueprint()?.GetComponent(66), !t) || !e || (t.ChangeFootstepVariant(this.Variant), e.PostFootstepVoice(), 0))
     }
     GetNotifyName()
     {

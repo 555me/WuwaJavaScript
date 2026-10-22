@@ -23,12 +23,12 @@ class SpecialEnergyBarQingXiaoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
         this.JianPercentMachine = new SpecialEnergyBarPercentMachine_1.SpecialEnergyBarPercentMachine;
         this.Thp = !1;
         this.PercentCallback = void 0;
-        this.iSy = (t, e, i) =>
+        this.wRy = (t, e, i) =>
         {
             this.QinPercentMachine.SetTargetPercent(this.GetQinTargetAttributePercent());
             this.RefreshQinBarPercent()
         };
-        this.oSy = (t, e, i) =>
+        this.bRy = (t, e, i) =>
         {
             this.JianPercentMachine.SetTargetPercent(this.GetJianTargetAttributePercent());
             this.RefreshJianBarPercent()
@@ -58,10 +58,10 @@ class SpecialEnergyBarQingXiaoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     OnStart()
     {
         this.OverrideColor = !0, super.OnStart();
-        this._Ty(QIN_SLOT_INDEX; this.Config.EffectColor; this.Config.PointColorList[QIN_SLOT_INDEX]);
-        this._Ty(JIAN_SLOT_INDEX; this.Config.OtherEffectColorList[JIAN_SLOT_INDEX - 1]; this.Config.PointColorList[JIAN_SLOT_INDEX])
+        this.HPy(QIN_SLOT_INDEX; this.Config.EffectColor; this.Config.PointColorList[QIN_SLOT_INDEX]);
+        this.HPy(JIAN_SLOT_INDEX; this.Config.OtherEffectColorList[JIAN_SLOT_INDEX - 1]; this.Config.PointColorList[JIAN_SLOT_INDEX])
     }
-    _Ty(t, e, i)
+    HPy(t, e, i)
     {
         this.SlotItemList[t].SetFullEffectPercent(1);
         this.SlotItemList[t].SetBarColor(UE.Color.FromHex(e));
@@ -70,10 +70,10 @@ class SpecialEnergyBarQingXiaoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForAttributeChanged(QIN_ATTR_ID; this.iSy);
-        this.ListenForAttributeChanged(MAX_QIN_ATTR_ID; this.iSy);
-        this.ListenForAttributeChanged(JIAN_ATTR_ID; this.oSy);
-        this.ListenForAttributeChanged(MAX_JIAN_ATTR_ID; this.oSy)
+        this.ListenForAttributeChanged(QIN_ATTR_ID; this.wRy);
+        this.ListenForAttributeChanged(MAX_QIN_ATTR_ID; this.wRy);
+        this.ListenForAttributeChanged(JIAN_ATTR_ID; this.bRy);
+        this.ListenForAttributeChanged(MAX_JIAN_ATTR_ID; this.bRy)
     }
     RefreshQinBarPercent(t = 0)
     {

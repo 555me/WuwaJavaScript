@@ -28,6 +28,10 @@ class AbilityEventInstance
         e = this.Nx_.get(e);
         e && e.Remove(t, s, i)
     }
+    HasListener(t)
+    {
+        return this.Nx_.has(t)
+    }
 }
 class TargetEmitter
 {

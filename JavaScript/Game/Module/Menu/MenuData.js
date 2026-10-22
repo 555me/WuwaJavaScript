@@ -21,6 +21,30 @@ class MenuData
         this.aHa = !1;
         this.gac = new Map
     }
+    w9M()
+    {
+        if (this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY && GameSettingsManager_1.GameSettingsManager.IsEditorImageQualityUnlocked())
+        {
+            if (void 0 === this.L9M)
+            {
+                var e = ConfigManager_1.ConfigManager.MenuBaseConfig?.GetMenuConfigListByFunctionId(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
+                if (void 0 === e) return;
+                const n = new Map;
+                for (const r of e)
+                {
+                    var t = r.OptionsName;
+                    i = r.OptionsValue;
+                    for (let e = 0; e < i.length; e++) n.set(i[e], t[e])
+                }
+                e = [...n.keys()].sort((e, t) => e - t);
+                this.L9M = {
+                    Names: e.map(e => n.get(e)),
+                    Values: e
+                }
+            }
+            return this.L9M
+        }
+    }
     get ConfigId()
     {
         return this.rSl.Id
@@ -87,13 +111,13 @@ class MenuData
     }
     get OptionsNameListInternal()
     {
-        return this.QTS(this.rSl.OptionsName)
+        return this.w9M()?.Names ?? this.y4S(this.rSl.OptionsName)
     }
     get OptionsValueListInternal()
     {
-        return this.QTS(this.rSl.OptionsValue)
+        return this.w9M()?.Values ?? this.y4S(this.rSl.OptionsValue)
     }
-    QTS(e)
+    y4S(e)
     {
         let i;
         if (this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY) i = GameSettingsManager_1.GameSettingsManager.GetMaxQualityLevelByResourceTier();

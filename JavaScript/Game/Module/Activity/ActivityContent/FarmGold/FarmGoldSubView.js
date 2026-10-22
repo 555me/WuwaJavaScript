@@ -84,11 +84,11 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRefreshView()
     {
-        this.wMM();
+        this.I3M();
         this.PBg();
         this.BNe()
     }
-    wMM()
+    I3M()
     {
         0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("Activity_103300004_GoGuideQuest") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text")
     }

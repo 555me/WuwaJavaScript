@@ -21,12 +21,12 @@ class SphereTraceBlockChecker extends(exports.SceneInteractBlockChecker = SceneI
     constructor(e)
     {
         super();
-        this.JuS = e;
+        this.vMS = e;
         this.bsr = void 0;
         this.uae = Vector_1.Vector.Create();
-        this.ZuS = Vector_1.Vector.Create();
-        this.ecS = Vector_1.Vector.Create();
-        this.tcS = Vector_1.Vector.Create()
+        this.yMS = Vector_1.Vector.Create();
+        this.SMS = Vector_1.Vector.Create();
+        this.MMS = Vector_1.Vector.Create()
     }
     Dispose()
     {
@@ -34,22 +34,22 @@ class SphereTraceBlockChecker extends(exports.SceneInteractBlockChecker = SceneI
     }
     IsBlocked(e, t, r, i, s, o)
     {
-        var c = this.ZZy(t);
+        var c = this.L1S(t);
         if (!c) return !1;
         var h = t.CurrentRoleLocation;
-        if (this.ZuS.DeepCopy(h), r && (this.icS(h, e, t; this.ZuS), !this.ZuS.Equals(h)))
+        if (this.yMS.DeepCopy(h), r && (this.EMS(h, e, t; this.yMS), !this.yMS.Equals(h)))
         {
             TraceElementCommon_1.TraceElementCommon.SetStartLocation(c, h);
-            this.uae.DeepCopy(this.ZuS), TraceElementCommon_1.TraceElementCommon.SetEndLocation(c; this.uae);
-            r = i(TraceElementCommon_1.TraceElementCommon.SphereTrace(c; this.JuS), c);
-            if (s && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawTraceSegment(h; this.ZuS, r, "[阻挡]上升段 " + this.rcS(c, o)), r) return !0
+            this.uae.DeepCopy(this.yMS), TraceElementCommon_1.TraceElementCommon.SetEndLocation(c; this.uae);
+            r = i(TraceElementCommon_1.TraceElementCommon.SphereTrace(c; this.vMS), c);
+            if (s && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawTraceSegment(h; this.yMS, r, "[阻挡]上升段 " + this.IMS(c, o)), r) return !0
         }
-        TraceElementCommon_1.TraceElementCommon.SetStartLocation(c; this.ZuS);
+        TraceElementCommon_1.TraceElementCommon.SetStartLocation(c; this.yMS);
         this.uae.DeepCopy(e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(c; this.uae);
-        t = i(TraceElementCommon_1.TraceElementCommon.SphereTrace(c; this.JuS), c);
-        return s && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawTraceSegment(this.ZuS, e, t, "[阻挡]位移段 " + this.rcS(c, o)), t
+        t = i(TraceElementCommon_1.TraceElementCommon.SphereTrace(c; this.vMS), c);
+        return s && SceneInteractDebugDraw_1.SceneInteractDebugDraw.DrawTraceSegment(this.yMS, e, t, "[阻挡]位移段 " + this.IMS(c, o)), t
     }
-    rcS(e, t)
+    IMS(e, t)
     {
         var r = e.HitResult?.Actors;
         if (r)
@@ -60,13 +60,13 @@ class SphereTraceBlockChecker extends(exports.SceneInteractBlockChecker = SceneI
             }
         return ""
     }
-    icS(e, t, r, i)
+    EMS(e, t, r, i)
     {
         i.DeepCopy(e);
         var r = r.CurrentRoleEntityHandle?.Entity?.GetComponent(1);
-        r && (this.ecS.DeepCopy(r.ActorGravityDirectProxy); this.ecS.MultiplyEqual(-1); this.ecS.Normalize(); this.tcS.DeepCopy(t); this.tcS.SubtractionEqual(e), (r = Vector_1.Vector.DotProduct(this.tcS; this.ecS)) <= 0 || (this.ecS.MultiplyEqual(r), i.AdditionEqual(this.ecS)))
+        r && (this.SMS.DeepCopy(r.ActorGravityDirectProxy); this.SMS.MultiplyEqual(-1); this.SMS.Normalize(); this.MMS.DeepCopy(t); this.MMS.SubtractionEqual(e), (r = Vector_1.Vector.DotProduct(this.MMS; this.SMS)) <= 0 || (this.SMS.MultiplyEqual(r), i.AdditionEqual(this.SMS)))
     }
-    ZZy(e)
+    L1S(e)
     {
         this.bsr || (this.bsr = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.bsr.bIsSingle = !1; this.bsr.bIgnoreSelf = !0; this.bsr.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible); this.bsr.Radius = SPHERE_TRACE_RADIUS);
         e = e.CurrentRoleEntityHandle?.Entity?.GetComponent(1)?.Owner;

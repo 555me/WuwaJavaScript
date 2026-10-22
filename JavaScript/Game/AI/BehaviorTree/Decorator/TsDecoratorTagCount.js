@@ -47,7 +47,7 @@ t.GetClass().GetName()]), !1;
             if (!i) return !1;
             o = i
         }
-        t = o.Entity.CheckGetComponent(225).GetTagCount(this.TsTag.TagId);
+        t = o.Entity.CheckGetComponent(227).GetTagCount(this.TsTag.TagId);
         return MathUtils_1.MathUtils.InFastUeRange(t; this.TsRange)
     }
 }

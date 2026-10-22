@@ -98,7 +98,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
             {
                 e = EntitySystem_1.EntitySystem.Get(e);
                 if (e)
-                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player) return;
+                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) return;
                 ModelManager_1.ModelManager.ComboTeachingModel.IsEmit = !1;
                 ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId = t;
                 ModelManager_1.ModelManager.ComboTeachingModel.PreNextAttr = !1;
@@ -109,7 +109,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
         this.OnCharEndSkill = (e, t) =>
         {
             e = EntitySystem_1.EntitySystem.Get(e);
-            if (e && e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player) return;
+            if (e && e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) return;
             ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId = 0;
             ModelManager_1.ModelManager.ComboTeachingModel.UseSkillTime = 0
         };
@@ -119,7 +119,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
             {
                 e = EntitySystem_1.EntitySystem.Get(e);
                 if (e)
-                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player) return;
+                    if (e.GetComponent(0)?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS) return;
                 ModelManager_1.ModelManager.ComboTeachingModel.NextAttr = i;
                 ModelManager_1.ModelManager.ComboTeachingModel.NextAttrSkillId = t
             }
@@ -212,7 +212,7 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(e)
     {
-        0 !== ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId && (ModelManager_1.ModelManager.ComboTeachingModel.UseSkillTime += e), ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime -= e, ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime < 0 && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = 0), Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(196)).IsJump) && 0 === ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = BEFORE_JUMP_TIME);
+        0 !== ModelManager_1.ModelManager.ComboTeachingModel.UseSkillId && (ModelManager_1.ModelManager.ComboTeachingModel.UseSkillTime += e), ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime -= e, ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime < 0 && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = 0), Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(197)).IsJump) && 0 === ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime && (ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime = BEFORE_JUMP_TIME);
         var t = this.ELo.GetItemByShowIndex(ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex);
         t && t.OnTick(e)
     }

@@ -28,7 +28,7 @@ class TsTaskUseSkill extends TsTaskAbortImmediatelyBase_1.default
         if (s)
         {
             const t = s.CharAiDesignComp.Entity.Id;
-            var l = s.CharAiDesignComp.Entity.GetComponent(45);
+            var l = s.CharAiDesignComp.Entity.GetComponent(46);
             if (l.Valid)
             {
                 let e = ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(t, "SkillId");

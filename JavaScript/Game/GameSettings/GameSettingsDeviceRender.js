@@ -11,7 +11,6 @@ Log_1 = require("../../Core/Common/Log");
 MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 Platform_1 = require("../../Launcher/Platform/Platform");
-RemoteConfig_1 = require("../../Launcher/RemoteConfig");
 EventDefine_1 = require("../Common/Event/EventDefine");
 EventSystem_1 = require("../Common/Event/EventSystem");
 GlobalData_1 = require("../GlobalData");
@@ -97,10 +96,8 @@ this.DeviceType]));
         this.CPUCoresIncludingHyperthreads = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUCoresIncludingHyperthreads();
         this.CPUBrand = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUBrand();
         this.IsSupportedAFME = UE.KismetRenderingLibrary.IsSupportedAFME();
-        this.LowMemoryDeviceMark = UE.KismetSystemLibrary.GetConsoleVariableIntValue("memory.LowMemoryDeviceMark"), UE.KuroFFXFSR3BlueprintLibrary.IsSupported() && (UE.KuroFFXFSR3BlueprintLibrary.DumpAMDGPUInfos(), UE.KuroFFXFSR3BlueprintLibrary.SupportFI()) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, GameSettingsDeviceRender.TempDisableFFXFIWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFinishLoadingState, GameSettingsDeviceRender.RecoverFFXFITempStateWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, GameSettingsDeviceRender.TempDisableFFXFIWhenSeqC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, GameSettingsDeviceRender.RecoverFFXFITempStateFromSeqC)), Info_1.Info.IsMobilePlatform() && !this.IsVulkanRHI() && this.Qud.includes("Xiaomi") && (this.Kud = !0), Platform_1.Platform.IsMobilePlatform() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading -1"); this.IsVulkanRHI() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptTrans true")) : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading 2"), Platform_1.Platform.IsIOSPlatform() ? (this.DeviceType = 32; this.DeviceScore < 150 ? this.DeviceType = 31 : 250 < this.DeviceScore && this.DeviceScore < 360 ? this.DeviceType = 33 : 360 <= this.DeviceScore ? this.DeviceType = 34 : 650 <= this.DeviceScore && (this.DeviceType = 35), UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.DeviceType = 31)) : Platform_1.Platform.IsAndroidPlatform() || 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World) ? ("Android_Lowest" === this.UNa ? this.DeviceType = 21 : "Android_Low" === this.UNa ? this.DeviceType = 22 : "Android_Mid" === this.UNa ? this.DeviceType = 23 : "Android_High" === this.UNa ? this.DeviceType = 24 : "Android_VeryHigh" === this.UNa ? this.DeviceType = 25 : this.DeviceType = 22; this.IsHuaweiAndroid() || this.IsMaliNewSocOrXclipseOrPowerVR() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HZBOcclusion 2")) : Platform_1.Platform.IsPs5Platform() ? this.DeviceType = 41 : Platform_1.Platform.IsMacPlatform() ? "Mac_Low" === this.UNa ? this.DeviceType = 11 : "Mac_Mid" === this.UNa || "Mac_High" === this.UNa ? this.DeviceType = 12 : "Mac_VeryHigh" === this.UNa ? (this.DeviceType = 13; this.DeviceScore = 550) : this.DeviceType = 13 : Platform_1.Platform.IsCloudGame() ? this.DeviceType = 51 : "Windows_Lowest" === this.UNa ? this.DeviceType = 11 : "Windows_Low" === this.UNa ? this.DeviceType = 12 : "Windows_Mid" === this.UNa ? this.DeviceType = 13 : "Windows_High" === this.UNa ? this.DeviceType = 14 : "Windows_VeryHigh" === this.UNa ? this.DeviceType = 15 : "Windows_Highest" === this.UNa ? this.DeviceType = 16 : "Windows" === this.UNa ? this.DeviceType = 14 : this.DeviceType = 13;
-        this.iml();
-        var e = RemoteConfig_1.RemoteInfo.ActiveTier;
-        PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(839, e.toString()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "初始化当前设备基本信息", ["VendorName";
+        this.LowMemoryDeviceMark = UE.KismetSystemLibrary.GetConsoleVariableIntValue("memory.LowMemoryDeviceMark"), UE.KuroFFXFSR3BlueprintLibrary.IsSupported() && (UE.KuroFFXFSR3BlueprintLibrary.DumpAMDGPUInfos(), UE.KuroFFXFSR3BlueprintLibrary.SupportFI()) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, GameSettingsDeviceRender.TempDisableFFXFIWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFinishLoadingState, GameSettingsDeviceRender.RecoverFFXFITempStateWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, GameSettingsDeviceRender.TempDisableFFXFIWhenSeqC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, GameSettingsDeviceRender.RecoverFFXFITempStateFromSeqC)), Info_1.Info.IsMobilePlatform() && !this.IsVulkanRHI() && this.Qud.includes("Xiaomi") && (this.Kud = !0), Platform_1.Platform.IsMobilePlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading 2"), Platform_1.Platform.IsIOSPlatform() ? (this.DeviceType = 32; this.DeviceScore < 150 ? this.DeviceType = 31 : 250 < this.DeviceScore && this.DeviceScore < 360 ? this.DeviceType = 33 : 360 <= this.DeviceScore ? this.DeviceType = 34 : 650 <= this.DeviceScore && (this.DeviceType = 35), UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.DeviceType = 31)) : Platform_1.Platform.IsAndroidPlatform() || 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World) ? ("Android_Lowest" === this.UNa ? this.DeviceType = 21 : "Android_Low" === this.UNa ? this.DeviceType = 22 : "Android_Mid" === this.UNa ? this.DeviceType = 23 : "Android_High" === this.UNa ? this.DeviceType = 24 : "Android_VeryHigh" === this.UNa ? this.DeviceType = 25 : this.DeviceType = 22; this.IsHuaweiAndroid() || this.IsMaliNewSocOrXclipseOrPowerVR() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HZBOcclusion 2")) : Platform_1.Platform.IsPs5Platform() ? this.DeviceType = 41 : Platform_1.Platform.IsMacPlatform() ? "Mac_Low" === this.UNa ? this.DeviceType = 11 : "Mac_Mid" === this.UNa || "Mac_High" === this.UNa ? this.DeviceType = 12 : "Mac_VeryHigh" === this.UNa ? (this.DeviceType = 13; this.DeviceScore = 550) : this.DeviceType = 13 : Platform_1.Platform.IsCloudGame() ? this.DeviceType = 51 : "Windows_Lowest" === this.UNa ? this.DeviceType = 11 : "Windows_Low" === this.UNa ? this.DeviceType = 12 : "Windows_Mid" === this.UNa ? this.DeviceType = 13 : "Windows_High" === this.UNa ? this.DeviceType = 14 : "Windows_VeryHigh" === this.UNa ? this.DeviceType = 15 : "Windows_Highest" === this.UNa ? this.DeviceType = 16 : "Windows" === this.UNa ? this.DeviceType = 14 : this.DeviceType = 13;
+        this.iml(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "初始化当前设备基本信息", ["VendorName";
 this.DNa], ["CPUBrand";
 this.CPUBrand], ["DeviceName";
 this.RNa], ["BaseProfileName";
@@ -115,7 +112,7 @@ this.xNa], ["WindowsVersion";
 this.WindowsVersion], ["IsSSDDevice";
 this.IsSSDDevice], ["HardwareLevel";
 this.PNa], ["DeviceType";
-this.DeviceType], ["ResourceQualityTier", e], ["QualityRange";
+this.DeviceType], ["QualityRange";
 this.rml], ["platform", Platform_1.Platform.Type], ["MobileDeviceModel";
 this.HU1], ["LowMemoryDeviceMark";
 this.LowMemoryDeviceMark])
@@ -189,13 +186,14 @@ this.LowMemoryDeviceMark])
                 this.rml = 0
         }
     }
-    static GetDeviceRenderFeature(e)
+    static GetDeviceRenderFeature(t)
     {
-        return this.ksc?.get(e)
+        var e = this.ksc?.get(t);
+        return void 0 !== e ? e : GameSettingsManager_1.GameSettingsManager.IsEditorImageQualityUnlocked() ? ConfigManager_1.ConfigManager.GameSettingsConfig.GetDeviceRenderFeatureConfigListByDeviceId(13)?.find(e => e.QualityType === t) : void 0
     }
     static GetCurrentDeviceRenderFeature()
     {
-        return this.ksc?.get(this.GameQualitySettingLevel)
+        return this.GetDeviceRenderFeature(this.GameQualitySettingLevel)
     }
     static GetDefaultDeviceRenderFeature()
     {
@@ -301,30 +299,31 @@ this.LowMemoryDeviceMark])
     {
         return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
-    static bLM()
+    static pDM()
     {
         var e;
-        return this.RNa && (e = /Maleoon\s*(\d+[A-Z]?)(?![A-Z0-9])/i.exec(this.RNa)) ? e[1].toUpperCase() : ""
+        return this.RNa && (e = /Maleoon\s*(\d+)/i.exec(this.RNa)) ? parseInt(e[1], 10) : 0
     }
-    static uMM()
+    static ONM()
     {
         var e = UE.KuroStaticLibrary.GetOSVersion();
         return (e = e && /(\d+)\.\d+\.\d+/.exec(e)) ? parseInt(e[1], 10) : 0
     }
+    static D5M()
+    {
+        return !!this.RNa && /Maleoon\s*935F/i.test(this.RNa)
+    }
     static IsMaleoonSuperResolutionSupported()
     {
-        var e;
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.bLM()) || "935A" === e || "955" === e || "955A" === e) && 7 <= this.uMM()
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.D5M() && 935 <= this.pDM() && 7 <= this.ONM()
     }
     static IsMaleoonRayTracingNormalSupported()
     {
-        var e;
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("935" === (e = this.bLM()) || "935A" === e)
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && !this.D5M() && 935 === this.pDM()
     }
     static IsMaleoonRayTracingSuperSupported()
     {
-        var e;
-        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && ("955" === (e = this.bLM()) || "955A" === e)
+        return !!Platform_1.Platform.IsOpenHarmonyPlatform() && 955 <= this.pDM()
     }
     static IsNvidiaGPU()
     {
@@ -726,10 +725,10 @@ this.VQ1.size], ["ApplyAFME", t])
         this.IsSupportedAFME && 0 < this.VQ1.size && (this.VQ1.delete(e), (t = 0 === this.VQ1.size) && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 41, "recover AFME", ["key", e], ["num";
 this.VQ1.size], ["ApplyAFME", t])
     }
-    static VpM()
+    static IkM()
     {
         let e = void 0;
-        for (const t of this.HpM.values())(void 0 === e || t < e) && (e = t);
+        for (const t of this.TkM.values())(void 0 === e || t < e) && (e = t);
         return e
     }
     static ToggleFFXFIStateTemporarily(e, t; i = GameSettingsUtils_1.EFFXFIApplyMode[e])
@@ -737,16 +736,16 @@ this.VQ1.size], ["ApplyAFME", t])
         if (this.IsFFXFISupported())
         {
             var s = e + ":" + i;
-            a = this.VpM();
+            a = this.IkM();
             if (t)
             {
-                if (!this.HpM.delete(s)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ignore recover FFXFI without disable key", ["key", i]))
+                if (!this.TkM.delete(s)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ignore recover FFXFI without disable key", ["key", i]))
             }
-            else this.HpM.set(s, e);
-            var s = this.VpM();
+            else this.TkM.set(s, e);
+            var s = this.IkM();
             r = GameSettingsUtils_1.GameSettingsUtils.GetFsr3FgSwitchState(GameSettingsUtils_1.EFFXFIApplyMode.Default);
             void 0 === s ? (GameSettingsUtils_1.GameSettingsUtils.LeaveTemporaryFFXFIApplyState(), GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0 !== r ? 1 : 0, GameSettingsUtils_1.EFFXFIApplyMode.Default)) : (GameSettingsUtils_1.GameSettingsUtils.EnterTemporaryFFXFIApplyState(), a !== s && GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0, s)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ToggleFFXFIStateTemporarily", ["key", i], ["applyMode", GameSettingsUtils_1.EFFXFIApplyMode[e]], ["activeMode", void 0 === s ? "None" : GameSettingsUtils_1.EFFXFIApplyMode[s]], ["bRecover", t], ["num";
-this.HpM.size], ["defaultState", r])
+this.TkM.size], ["defaultState", r])
         }
     }
     static TempDisableFFXFIWhenLoading()
@@ -1053,7 +1052,7 @@ GameSettingsDeviceRender.Lwm = void 0;
 GameSettingsDeviceRender.Gsc = new Map;
 GameSettingsDeviceRender.cZ_ = new Map;
 GameSettingsDeviceRender.VQ1 = new Map;
-GameSettingsDeviceRender.HpM = new Map;
+GameSettingsDeviceRender.TkM = new Map;
 GameSettingsDeviceRender.bWd = 0;
 GameSettingsDeviceRender.iLv = 0;
 GameSettingsDeviceRender.rLv = new Map;

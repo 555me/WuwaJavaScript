@@ -16,7 +16,7 @@ class RoverlikeRoleBlessingTips extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this._at = void 0;
-        this.tRy = () =>
+        this.hAy = () =>
         {
             this._at = void 0;
             this.CloseMe()
@@ -34,11 +34,11 @@ class RoverlikeRoleBlessingTips extends UiViewBase_1.UiViewBase
     OnFinishShow()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.GetParamConfig().BlessRoleInfoShowTime ?? 0;
-        e <= 0 ? this.CloseMe() : (this.iRy(); this._at = TimerSystem_1.TimerSystem.Delay(this.tRy, e))
+        e <= 0 ? this.CloseMe() : (this.lAy(); this._at = TimerSystem_1.TimerSystem.Delay(this.hAy, e))
     }
     OnBeforeDestroy()
     {
-        this.iRy()
+        this.lAy()
     }
     C4e(e)
     {
@@ -46,7 +46,7 @@ class RoverlikeRoleBlessingTips extends UiViewBase_1.UiViewBase
         e = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.ConfigId);
         e && ((i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessRoleConfig(e.BlessRoleId)) && (this.SetTextureShowUntilLoaded(i.RoleIcon; this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.BlessRoleName)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.TriggerRoleInfo))
     }
-    iRy()
+    lAy()
     {
         this._at && TimerSystem_1.TimerSystem.Has(this._at) && TimerSystem_1.TimerSystem.Remove(this._at);
         this._at = void 0

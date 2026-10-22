@@ -39,7 +39,7 @@ let BulletPatternComponent = BulletPatternComponent_1 = class BulletPatternCompo
     }
     OnStart()
     {
-        var e = this.Entity.GetComponent(44);
+        var e = this.Entity.GetComponent(45);
         return this.Q4g = !!e?.DtKuroBulletInfo;
         this.Q4g && this.hUC(), !0
     }

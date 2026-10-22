@@ -17,21 +17,21 @@ class RoverlikeLevelSelectData
         this.SelectedLootId = 0;
         this.SelectedLootLv = 0;
         this.uRv = new Map;
-        this.xvy = new Map
+        this.KIy = new Map
     }
     GetSelectedRoleTypeId(e)
     {
-        return this.xvy.get(e) ?? 0
+        return this.KIy.get(e) ?? 0
     }
     SetSelectedRoleTypeId(e, t)
     {
-        0 < e && this.xvy.set(e, t)
+        0 < e && this.KIy.set(e, t)
     }
     Reset()
     {
         this.LastSelectedInstId = 0;
         this.uRv.clear();
-        this.xvy.clear()
+        this.KIy.clear()
     }
     PhraseEx(e, t)
     {

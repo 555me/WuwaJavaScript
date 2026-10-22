@@ -59,7 +59,7 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
         this.fWv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
         this.I5t = () =>
         {
-            this.xry()
+            this.iny()
         }
     }
     OnRegisterComponent()
@@ -90,7 +90,7 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterBackupDisplayView] OpenParam非法或缺失", ["OpenParam", String(this.OpenParam)]);
         this.CloseMe()
     }
-    async xry()
+    async iny()
     {
         await this.fWv.Restore();
         this.CloseMe()

@@ -118,7 +118,7 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
     {
         const t = ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup;
         var e = ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryGroups(ModelManager_1.ModelManager.AchievementModel.CurrentSelectCategory.GetId()).findIndex(e => e === t);
-        e = (this.Mly(e), ModelManager_1.ModelManager.AchievementModel.CurrentSelectCategory);
+        e = (this.L_y(e), ModelManager_1.ModelManager.AchievementModel.CurrentSelectCategory);
         void 0 === e || (e = ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryIndex(e)) < 0 || this.lqe?.SelectToggleByIndex(e, !0)
     }
     OnStart()
@@ -127,7 +127,7 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
         this.cqe.Initialize(this.GetItem(3));
         this.dqe = new CommonSearchComponent_1.CommonSearchComponent(this.GetItem(7); this.Mbe; this.Tqe)
     }
-    Mly(e)
+    L_y(e)
     {
         e < 0 || this.gqe.LateScrollTo(e)
     }

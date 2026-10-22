@@ -116,7 +116,7 @@ class KurotatoHandBookRolePanel extends UiPanelBase_1.UiPanelBase
         };
         this.LTp = () =>
         {
-            this.Eny()
+            this.yay()
         }
     }
     OnRegisterComponent()
@@ -188,7 +188,7 @@ class KurotatoHandBookRolePanel extends UiPanelBase_1.UiPanelBase
     {
         this.B61?.RefreshAllGridProxies()
     }
-    async Eny()
+    async yay()
     {
         var e = this.ETp.GetKurotatoRoleData(this.dFe).ConditionId;
         i = ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(e);

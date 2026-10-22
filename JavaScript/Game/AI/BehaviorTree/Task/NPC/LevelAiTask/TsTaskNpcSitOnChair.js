@@ -94,7 +94,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default
     {
         this.InitTsVariables();
         var s = i.AiController;
-        s ? (this.Entity = s.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.AnimComp = this.Entity.GetComponent(195); this.MoveComp?.CharacterMovement?.IsValid() ? (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = s?.Entity?.GetComponent(217)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskSitOnChair]无效的Montage路径", ["Type";
+        s ? (this.Entity = s.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(51); this.AnimComp = this.Entity.GetComponent(196); this.MoveComp?.CharacterMovement?.IsValid() ? (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = s?.Entity?.GetComponent(219)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskSitOnChair]无效的Montage路径", ["Type";
 i.GetClass().GetName()], ["PbDataId";
 this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0)) : this.Phase = 1 : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskSitOnChair]MoveComp不合法", ["Type";
 i.GetClass().GetName()], ["PbDataId";
@@ -134,7 +134,7 @@ this.Phase])
     OnAbort()
     {
         var i;
-        2 === this.Phase || 3 === this.Phase || 6 === this.Phase ? this.MoveComp?.StopMoveNew() : 4 === this.Phase ? this.Character?.ClearInput() : 5 === this.Phase && (this.NeedSetSeatMorph && (this.NeedSetSeatMorph = !1; this.AnimComp) && this.ChairController?.Entity && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, 0); i = this.Entity?.GetComponent(52), -1 !== this.PlayingMontage) && (i?.VolatileMontageStopByLoad(3; this.PlayingMontage, 0); this.PlayingMontage = -1)
+        2 === this.Phase || 3 === this.Phase || 6 === this.Phase ? this.MoveComp?.StopMoveNew() : 4 === this.Phase ? this.Character?.ClearInput() : 5 === this.Phase && (this.NeedSetSeatMorph && (this.NeedSetSeatMorph = !1; this.AnimComp) && this.ChairController?.Entity && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, 0); i = this.Entity?.GetComponent(53), -1 !== this.PlayingMontage) && (i?.VolatileMontageStopByLoad(3; this.PlayingMontage, 0); this.PlayingMontage = -1)
     }
     OnClear()
     {
@@ -206,7 +206,7 @@ this.Phase])
     ExecutePlayMontage()
     {
         var i;
-        this.IsExecutePlayMontage ? this.NeedSetSeatMorph && this.AnimComp && this.ChairController?.Entity && (i = this.AnimComp.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, i)) : (this.IsExecutePlayMontage = !0; this.NeedSetSeatMorph = (this.ChairController?.Entity?.GetComponent(369)?.HasCustomType("Chair") ?? !1) && void 0 !== this.AnimComp; this.AnimComp?.SetLocationAndRotatorWithModelBuffer(this.ChairSitPos.ToUeVector(); this.Character.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_SMOOTH_TIME, "TsTaskNpcSitOnChair.ExecuteTurnToFinish"); i = this.Entity.GetComponent(52); this.PlayingMontage = i.VolatileMontagePlayByLoad(3; this.TsMontagePath, void 0, void 0; i =>
+        this.IsExecutePlayMontage ? this.NeedSetSeatMorph && this.AnimComp && this.ChairController?.Entity && (i = this.AnimComp.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, i)) : (this.IsExecutePlayMontage = !0; this.NeedSetSeatMorph = (this.ChairController?.Entity?.GetComponent(371)?.HasCustomType("Chair") ?? !1) && void 0 !== this.AnimComp; this.AnimComp?.SetLocationAndRotatorWithModelBuffer(this.ChairSitPos.ToUeVector(); this.Character.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_SMOOTH_TIME, "TsTaskNpcSitOnChair.ExecuteTurnToFinish"); i = this.Entity.GetComponent(53); this.PlayingMontage = i.VolatileMontagePlayByLoad(3; this.TsMontagePath, void 0, void 0; i =>
         {
             i ? this.Phase = 6 : this.FinishExecute(!0)
         }; this.TsLoopDuration; this.TsRepeatTimes))

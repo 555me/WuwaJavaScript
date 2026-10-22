@@ -142,10 +142,10 @@ class KeySettingRowData
     }
     GetBothActionKeyName(t, i, s)
     {
-        if (t && i) return t = this.D$y(t, s; this.BindingType);
-        i = this.D$y(i, s; this.BindingType), [t[0], i[0]]
+        if (t && i) return t = this.viS(t, s; this.BindingType);
+        i = this.viS(i, s; this.BindingType), [t[0], i[0]]
     }
-    D$y(t, i, s)
+    viS(t, i, s)
     {
         var e = [];
         switch (i)
@@ -158,7 +158,7 @@ class KeySettingRowData
         }
         return e
     }
-    A$y(t, i, s, e)
+    yiS(t, i, s, e)
     {
         switch (i)
         {
@@ -318,19 +318,19 @@ class KeySettingRowData
     {
         if (this.OneActionBinding && this.TwoActionBinding)
         {
-            var i = this.D$y(this.OneActionBinding, t; this.BindingType);
-            s = this.D$y(this.TwoActionBinding, t; this.BindingType);
+            var i = this.viS(this.OneActionBinding, t; this.BindingType);
+            s = this.viS(this.TwoActionBinding, t; this.BindingType);
             if (!(i.length <= 0 || s.length <= 0))
             {
                 var e = i[0];
                 if (i[0] = s[0], s[0] = e; this.BothActionSyncAllExclusive)
                 {
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
-                    for (const h of InputBindingDefine_1.inputBindingTypesArray) this.A$y(this.OneActionBinding, t, i, h);
-                    this.A$y(this.TwoActionBinding, t, s, h)
+                    for (const h of InputBindingDefine_1.inputBindingTypesArray) this.yiS(this.OneActionBinding, t, i, h);
+                    this.yiS(this.TwoActionBinding, t, s, h)
                 }
-                else this.A$y(this.OneActionBinding, t, i; this.BindingType);
-                this.A$y(this.TwoActionBinding, t, s; this.BindingType)
+                else this.yiS(this.OneActionBinding, t, i; this.BindingType);
+                this.yiS(this.TwoActionBinding, t, s; this.BindingType)
             }
         }
     }

@@ -20,14 +20,14 @@ class QuickHackSceneItemHighlightManager extends QuickHackHighlightManager_1.Qui
     }
     RemoveAllHighlight()
     {
-        for (const e of this.LLp) e?.Entity?.GetComponent(376)?.StopGuideLine();
+        for (const e of this.LLp) e?.Entity?.GetComponent(378)?.StopGuideLine();
         this.LLp.clear();
         this.RLp.clear()
     }
     bLp(e)
     {
         var t = e.Id;
-        this.RLp.has(t) || (this.RLp.add(t), (t = e?.Entity?.GetComponent(376)) && t.ShowGuideLine() && this.LLp.add(e))
+        this.RLp.has(t) || (this.RLp.add(t), (t = e?.Entity?.GetComponent(378)) && t.ShowGuideLine() && this.LLp.add(e))
     }
 }
 exports.QuickHackSceneItemHighlightManager = QuickHackSceneItemHighlightManager;

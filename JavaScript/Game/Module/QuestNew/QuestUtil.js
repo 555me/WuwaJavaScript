@@ -59,7 +59,7 @@ class QuestUtil
             NeedForceReadAllMsg: !1,
             OpenWay: 3,
             ViewType: 1
-        }, UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig", i)), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 75, "短信未解锁，无法追踪", ["短信ID", r]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 75, "找不到对应的短信配置", ["短信ID", r]), !1)) : (i = e.TrackQuestBranchBoard) ? (UiManager_1.UiManager.IsViewOpen("QuestMultiLineView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestMultiLine", 108, "分线界面已打开，无需重复打开") : (r = i.Id ?? 0; i = i.EnableAnimation ?? !1, ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineView(r, i)), !0) : e.SheriffAnomalyProgressBoard ? QuestUtil.cov(e) : e.SheriffReasoningBoard ? QuestUtil.dov(e) : !!e.SheriffClueDetailBoard && QuestUtil.tKv(e))
+        }, UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig", i)), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 75, "短信未解锁，无法追踪", ["短信ID", r]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 75, "找不到对应的短信配置", ["短信ID", r]), !1)) : (i = e.TrackQuestBranchBoard) ? (UiManager_1.UiManager.IsViewOpen("QuestMultiLineView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestMultiLine", 108, "分线界面已打开，无需重复打开") : (r = i.Id ?? 0; i = i.EnableAnimation ?? !1, ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineView(r, i)), !0) : e.SheriffAnomalyProgressBoard ? QuestUtil.cov(e) : e.SheriffReasoningBoard ? QuestUtil.dov(e) : !!e.SheriffClueDetailBoard && QuestUtil._Kv(e))
     }
     static cov(e)
     {
@@ -84,7 +84,7 @@ class QuestUtil
         var e = e.SheriffReasoningBoard;
         return !!e && (UiManager_1.UiManager.IsViewOpen("SheriffMainView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Sheriff", 78, "推理进展界面已打开，无需重复打开") : (e = e.Id, ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenAnalysisClueView(e)), !0)
     }
-    static tKv(e)
+    static _Kv(e)
     {
         return !!e.SheriffClueDetailBoard && (UiManager_1.UiManager.IsViewOpen("SheriffShowClueViewPop") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Sheriff", 78, "推理线索界面已打开，无需重复打开") : ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenDetailClueFromQuestPanel(), !0)
     }

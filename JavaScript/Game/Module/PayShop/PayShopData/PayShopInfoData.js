@@ -31,7 +31,7 @@ class PayShopInfoData
         this.Money = t.Bkd;
         this.SortRule = t.kkd;
         this.TabContentPath = t.VBp;
-        this.EnableServerRedDot = t.V4y
+        this.EnableServerRedDot = t.BWy
     }
 }
 exports.PayShopInfoData = PayShopInfoData;

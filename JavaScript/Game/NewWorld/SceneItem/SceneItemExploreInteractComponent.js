@@ -258,25 +258,25 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         t = (this.Lo = t; this.Lo.PlayerStateRestritionId && (t = {
             Type: "CheckPlayerStateRestriction",
             RestrictionId: this.Lo.PlayerStateRestritionId
-        }; this.Mby(
+        }; this.Lky(
         {
             Type: 0,
             Conditions: [t]
         })); this.Lo.Condition);
-        t = (t && this.Mby(t); this.Lo.Option);
+        t = (t && this.Lky(t); this.Lo.Option);
         return t.Type === IComponent_1.EExploreSkillInteractType.QuantumDiffusion && t.NeedFollowShooter && (this.Ybm = (0, CustomConditionDefine_1.createConditionListener)(0; this.Jbm)), !0
     }
-    Mby(t)
+    Lky(t)
     {
         this.N1_ || (this.N1_ = []);
         this.N1_.push(t)
     }
     OnStart()
     {
-        this.Hte = this.Entity.GetComponent(222);
+        this.Hte = this.Entity.GetComponent(224);
         this.EIe = this.Entity.GetComponent(0);
-        this.Oln = this.Entity.GetComponent(147);
-        this.Lie = this.Entity.GetComponent(216), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
+        this.Oln = this.Entity.GetComponent(148);
+        this.Lie = this.Entity.GetComponent(218), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
         this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick");
         this.Lrl();
         var t = this.EIe?.GetBaseInfo();
@@ -291,11 +291,11 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
             case IComponent_1.EExploreSkillInteractType.MechascoutDrag:
             case IComponent_1.EExploreSkillInteractType.ArrowInteractPoint:
             case IComponent_1.EExploreSkillInteractType.Custom:
-                this.vtn = this.Entity.GetComponent(94);
+                this.vtn = this.Entity.GetComponent(95);
                 this.vtn?.Valid && this.vtn.AddOnPlayerOverlapCallback(this.eln);
                 break;
             case IComponent_1.EExploreSkillInteractType.PullStatue:
-                this.Gce = this.Entity.GetComponent(145)
+                this.Gce = this.Entity.GetComponent(146)
         }
         return this.p4l(), !0
     }
@@ -386,7 +386,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
     Val()
     {
         var t;
-        this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Option.StatueInteractPointId)) && t.Entity ? (this.Oal = t.Entity.GetComponent(167), (this.Oal.AttachParent = this).eJl()) : (this.Gal = this.Lo.Option.StatueInteractPointId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe)))
+        this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Option.StatueInteractPointId)) && t.Entity ? (this.Oal = t.Entity.GetComponent(168), (this.Oal.AttachParent = this).eJl()) : (this.Gal = this.Lo.Option.StatueInteractPointId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe)))
     }
     eJl()
     {
@@ -556,7 +556,7 @@ this.EIe?.GetPbDataId()]);
                 if (void 0 !== o)
                 {
                     let t = void 0;
-                    o = (t = (UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(o))?.Entity?.GetComponent(305);
+                    o = (t = (UE.KuroStaticLibrary.IsImplementInterface(o.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(o))?.Entity?.GetComponent(307);
                     if (!t || !o) return !0
                 }
             }
@@ -585,11 +585,11 @@ this.EIe?.GetPbDataId()]);
         if (void 0 === this.AttachParent || this.AttachParent.IsMoving) return !1;
         if (this.Oln?.IsLocked) return !1;
         if (this.Lie?.HasTag(-709838471)) return !1;
-        var t = this.AttachParent.Entity.GetComponent(147);
+        var t = this.AttachParent.Entity.GetComponent(148);
         if (void 0 === t || t.IsLocked) return !1;
-        t = this.AttachParent.Entity.GetComponent(216);
+        t = this.AttachParent.Entity.GetComponent(218);
         if (void 0 === t || t.HasTag(-709838471)) return !1;
-        t = this.AttachParent.Entity.GetComponent(222);
+        t = this.AttachParent.Entity.GetComponent(224);
         if (void 0 === t) return !1;
         var e = this.AttachParent.MatchRoleOption;
         if (e && 0 < e?.length && !SceneTeamController_1.SceneTeamController.IsMatchRoleOption(e)) return !1;
@@ -605,10 +605,10 @@ this.EIe?.GetPbDataId()]);
         let n = MathUtils_1.MathUtils.MaxFloat;
         for (const _ of this.DKo)
         {
-            var r = _.Entity?.GetComponent(305);
+            var r = _.Entity?.GetComponent(307);
             if (void 0 !== r && (!r.EntityInSocket && r.TryMatch(this.AttachParent.Entity)))
             {
-                var s = _.Entity?.GetComponent(222);
+                var s = _.Entity?.GetComponent(224);
                 if (void 0 !== s)
                 {
                     var h = Vector_1.Vector.Create(s.ActorLocationProxy);
@@ -656,6 +656,6 @@ this.EIe?.GetPbDataId()]);
     }
 };
 SceneItemExploreInteractComponent.StatueTraceDebug = !1;
-SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(167)], SceneItemExploreInteractComponent);
+SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(168)], SceneItemExploreInteractComponent);
 exports.SceneItemExploreInteractComponent = SceneItemExploreInteractComponent;
 //# sourceMappingURL=SceneItemExploreInteractComponent.js.map

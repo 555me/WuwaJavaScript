@@ -45,11 +45,11 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27743; this.hBg), Net_1.Net.Register(26650; this.lBg)
+        Net_1.Net.Register(24740; this.hBg), Net_1.Net.Register(17958; this.lBg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27743), Net_1.Net.UnRegister(26650)
+        Net_1.Net.UnRegister(24740), Net_1.Net.UnRegister(17958)
     }
     OnAddEvents()
     {
@@ -75,13 +75,13 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     {}
     OnGetActivityResource(e)
     {
-        return this.rQS(e) ? TotalTopUpDefine_1.TOTAL_TOP_UP_37_RESOURCE_ID : TotalTopUpDefine_1.TOTAL_TOP_UP_RESOURCE_ID
+        return this.LuM(e) ? TotalTopUpDefine_1.TOTAL_TOP_UP_37_RESOURCE_ID : TotalTopUpDefine_1.TOTAL_TOP_UP_RESOURCE_ID
     }
     OnCreateSubPageComponent(e)
     {
-        return new(this.rQS(e) ? TotalTopUp37View_1.TotalTopUp37View : TotalTopUpView_1.TotalTopUpView)
+        return new(this.LuM(e) ? TotalTopUp37View_1.TotalTopUp37View : TotalTopUpView_1.TotalTopUpView)
     }
-    rQS(e)
+    LuM(e)
     {
         return 1 === (ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetViewConfigByActivityId(e.Id))?.ViewType
     }
@@ -99,9 +99,9 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     {
         TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求领取奖励");
         var o = new Protocol_1.Aki.Protocol.cRf;
-        o.CRf = t, void 0 !== e && (o.N9n = [e]), Net_1.Net.Call(23916, o; e =>
+        o.CRf = t, void 0 !== e && (o.N9n = [e]), Net_1.Net.Call(27942, o; e =>
         {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (TotalTopUpDefine_1.TotalTopUpUtil.Error("领取奖励失败", ["RewardId", t], ["ErrorCode", e?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 23916, []))
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (TotalTopUpDefine_1.TotalTopUpUtil.Error("领取奖励失败", ["RewardId", t], ["ErrorCode", e?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 27942, []))
         })
     }
     async RequestScoreInfoAsync(e = 0)
@@ -111,8 +111,8 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
         {
             var o = t.Id;
             r = (TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求更新积分信息"), new Protocol_1.Aki.Protocol.hRf);
-            r = (r.w6n = o, await Net_1.Net.CallAsync(22350, r, e));
-            if (!r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return TotalTopUpDefine_1.TotalTopUpUtil.Error("请求积分信息失败", ["ActivityId", o], ["ErrorCode", r?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 22350, []), !1;
+            r = (r.w6n = o, await Net_1.Net.CallAsync(18368, r, e));
+            if (!r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return TotalTopUpDefine_1.TotalTopUpUtil.Error("请求积分信息失败", ["ActivityId", o], ["ErrorCode", r?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 18368, []), !1;
             t.UpdateGoodsScore(r.OUs ?? [])
         }
         return !0

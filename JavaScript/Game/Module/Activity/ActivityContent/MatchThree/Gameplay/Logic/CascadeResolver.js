@@ -48,8 +48,8 @@ class CascadeResolver
     constructor(e, t, i, h, s, a)
     {
         this.Board = e;
-        this.w5S = t;
-        this.f6S = i;
+        this.ZiM = t;
+        this.VrM = i;
         this.Rng = s;
         this.pR1 = a;
         this.DirtyCols = new Set;
@@ -76,48 +76,48 @@ class CascadeResolver
         this.CurrentClearDelayMs = 0;
         this.CurrentLandAnchor = void 0;
         this.CurrentSolved = void 0;
-        this.C6S = [new Jobs_1.SegmentJobs, new Jobs_1.SegmentJobs];
-        this.p6S = 0;
+        this.HrM = [new Jobs_1.SegmentJobs, new Jobs_1.SegmentJobs];
+        this.jrM = 0;
         this.ClearQueue = [];
-        this.TvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.RvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.wvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.LvM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(0);
-        this.v6S = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.y6S = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.S6S = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.jdM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.$dM = [];
-        this.WdM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
-        this.M6S = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
-        this.E6S = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(void 0);
-        this.I6S = void 0;
-        this.T6S = [-1, 1, 0, 0];
-        this.R6S = [0, 0, -1, 1];
-        this.w6S = new Map;
-        this.L6S = void 0;
-        this.P6S = void 0;
-        this.b6S = !1;
-        this.KdM = void 0;
-        this.QdM = void 0;
-        this.XdM = !1;
-        this.A6S = [];
+        this.dqM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.mqM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.gqM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.fqM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(0);
+        this.$rM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.WrM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.KrM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.GAM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.OAM = [];
+        this.qAM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(!1);
+        this.QrM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(-1);
+        this.XrM = new Array(MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS).fill(void 0);
+        this.YrM = void 0;
+        this.zrM = [-1, 1, 0, 0];
+        this.JrM = [0, 0, -1, 1];
+        this.ZrM = new Map;
+        this.eoM = void 0;
+        this.toM = void 0;
+        this.ioM = !1;
+        this.FAM = void 0;
+        this.NAM = void 0;
+        this.VAM = !1;
+        this.ooM = [];
         this.nx = new CascadeResolverContext(this);
-        this.U6S = new MechanicContext(this)
+        this.noM = new MechanicContext(this)
     }
-    B6S(e; t = void 0; i = void 0; h = !1)
+    soM(e; t = void 0; i = void 0; h = !1)
     {
         this.ClearQueue.length = 0;
-        this.TvM.fill(!1);
-        this.RvM.fill(!1);
-        this.wvM.fill(!1);
-        this.LvM.fill(0);
-        this.v6S.fill(!1);
-        this.y6S.fill(!1);
-        this.S6S.fill(!1);
-        this.jdM.fill(!1);
-        this.M6S.fill(-1);
-        this.E6S.fill(void 0);
+        this.dqM.fill(!1);
+        this.mqM.fill(!1);
+        this.gqM.fill(!1);
+        this.fqM.fill(0);
+        this.$rM.fill(!1);
+        this.WrM.fill(!1);
+        this.KrM.fill(!1);
+        this.GAM.fill(!1);
+        this.QrM.fill(-1);
+        this.XrM.fill(void 0);
         this.PieceClears.length = 0;
         this.PieceHits.length = 0;
         this.PieceTransforms.length = 0;
@@ -132,16 +132,16 @@ class CascadeResolver
         this.RecycleTrailSettles.length = 0;
         this.DirtyCols.clear();
         this.LandedCols.length = 0;
-        this.L6S = void 0;
-        this.P6S = void 0;
-        this.b6S = !1;
-        this.$dM.length = 0;
-        this.KdM = t;
-        this.QdM = i;
-        this.XdM = h;
+        this.eoM = void 0;
+        this.toM = void 0;
+        this.ioM = !1;
+        this.OAM.length = 0;
+        this.FAM = t;
+        this.NAM = i;
+        this.VAM = h;
         this.CurrentRequestIsChainFollowUp = !1;
         e.SpecialItemSlots.length = 0;
-        this.A6S.length = 0, e.BeginSegment();
+        this.ooM.length = 0, e.BeginSegment();
         this.CurrentSolved = e;
         this.LastSegmentScore = 0;
         this.LastSegmentCharge = 0;
@@ -149,24 +149,24 @@ class CascadeResolver
     }
     ResolveOneSegment(e; t = void 0; i = void 0)
     {
-        if (0 !== e.Sequences.length) return this.B6S(e, t, i);
-        this.x6S(e), (t = this.k6S(e)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveOneSegment] 序列均未命中消除规则，丢弃", ["InputSeq", e.Sequences.length]); e.Sequences.length = 0), t
+        if (0 !== e.Sequences.length) return this.soM(e, t, i);
+        this.aoM(e), (t = this.hoM(e)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveOneSegment] 序列均未命中消除规则，丢弃", ["InputSeq", e.Sequences.length]); e.Sequences.length = 0), t
     }
-    x6S(e)
+    aoM(e)
     {
         for (const s of e.Sequences)
         {
             var t, i;
-            h = this.G6S(s);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[EnqueueSequences] 处理序列", ["Center", `(${s.CenterRow},${s.CenterCol})`], ["Type", s.Type], ["Shape", s.Shape], ["Cells", s.CellCount], ["命中规则", !!h], ["SpawnType", h?.SpawnType ?? -1]), h && (-1 !== h.SpawnType && (i = (t = new MatchThreeGameplayDefine_1.GridPosition(s.CenterRow, s.CenterCol)).Row * MatchThreeGameplayDefine_1.COLS + t.Col; this.y6S[i] ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[EnqueueSequences] 产物中心已被占用，本序列不产物", ["Center", `(${t.Row},${t.Col})`], ["Shape", s.Shape]) : (this.y6S[i] = !0, e.SpecialItemSlots.push(0 === h.SpawnType ? new Jobs_1.SpawnSlot(t, s.Type, h.SpawnExtraComponents) : new Jobs_1.SpawnSlot(t, h.SpawnType, void 0)); this.A6S.push(s))); this.I6S = h, s.ForEachCell((e, t) =>
+            h = this.loM(s);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[EnqueueSequences] 处理序列", ["Center", `(${s.CenterRow},${s.CenterCol})`], ["Type", s.Type], ["Shape", s.Shape], ["Cells", s.CellCount], ["命中规则", !!h], ["SpawnType", h?.SpawnType ?? -1]), h && (-1 !== h.SpawnType && (i = (t = new MatchThreeGameplayDefine_1.GridPosition(s.CenterRow, s.CenterCol)).Row * MatchThreeGameplayDefine_1.COLS + t.Col; this.WrM[i] ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[EnqueueSequences] 产物中心已被占用，本序列不产物", ["Center", `(${t.Row},${t.Col})`], ["Shape", s.Shape]) : (this.WrM[i] = !0, e.SpecialItemSlots.push(0 === h.SpawnType ? new Jobs_1.SpawnSlot(t, s.Type, h.SpawnExtraComponents) : new Jobs_1.SpawnSlot(t, h.SpawnType, void 0)); this.ooM.push(s))); this.YrM = h, s.ForEachCell((e, t) =>
             {
                 this.EnqueueClearRequest(new ClearRequest(new MatchThreeGameplayDefine_1.GridPosition(e, t), 0, 0));
                 e = e * MatchThreeGameplayDefine_1.COLS + t;
-                this.E6S[e] ??= this.I6S
+                this.XrM[e] ??= this.YrM
             }))
         }
     }
-    OcM(e, t)
+    SDM(e, t)
     {
         if (1 === e && this.pR1.AddGeneratedUltimate(), t)
             for (const i of t) switch (i)
@@ -178,12 +178,12 @@ class CascadeResolver
                     this.pR1.AddGeneratedCross()
             }
     }
-    G6S(t)
+    loM(t)
     {
         var e = this.Board.GetPiece(t.CenterRow, t.CenterCol);
         if (e)
         {
-            e = this.O6S(e);
+            e = this._oM(e);
             if (e && 0 !== e.length)
             {
                 const i = 0 < t.HLen && 0 < t.VLen ? 0 : 0 < t.HLen ? 1 : 2;
@@ -191,12 +191,12 @@ class CascadeResolver
             }
         }
     }
-    O6S(e)
+    _oM(e)
     {
         var t;
-        if (e.Has(128)) return this.w6S.get(e.Type) || ((t = CascadeResolver.q6S(e.Type)) ? (this.w6S.set(e.Type, t), t) : void 0)
+        if (e.Has(128)) return this.ZrM.get(e.Type) || ((t = CascadeResolver.uoM(e.Type)) ? (this.ZrM.set(e.Type, t), t) : void 0)
     }
-    static q6S(e)
+    static uoM(e)
     {
         e = MatchThreeConfig_1.MatchThreeConfig.GetPieceConfig(e);
         if (e?.Eliminates?.length)
@@ -217,20 +217,20 @@ class CascadeResolver
         if (0 !== i.length)
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveMechanics] 关卡机制回合驱动", ["Round", t], ["机制数", i.length]);
-            this.B6S(e);
-            for (const h of i) h.OnRound(t; this.U6S);
-            if (0 !== this.PieceTransforms.length || 0 !== this.MechanicTips.length) return i = this.F6S();
+            this.soM(e);
+            for (const h of i) h.OnRound(t; this.noM);
+            if (0 !== this.PieceTransforms.length || 0 !== this.MechanicTips.length) return i = this.coM();
             e.Sequences.length = 0;
-            this.w5S.DetectAll(this.Board, e.Sequences), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveMechanics] 机制段打包完成", ["Transforms";
+            this.ZiM.DetectAll(this.Board, e.Sequences), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveMechanics] 机制段打包完成", ["Transforms";
 this.PieceTransforms.length], ["NextSeq", e.Sequences.length]), i
         }
     }
     ResolveSkill(e, t, i)
     {
-        this.B6S(e);
-        this.SkillTips.push(new Jobs_1.SkillTipEvent(t.Icon, t.Name, i, t.CastEffect)), t.Release(this.U6S);
-        i = this.k6S(e) ?? this.F6S();
-        return (0 < this.PieceTransforms.length || 0 < this.PieceRecolors.length) && (e.Sequences.length = 0; this.w5S.DetectAll(this.Board, e.Sequences)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveSkill] 技能段打包完成", ["SkillId", t.Id], ["Cleared";
+        this.soM(e);
+        this.SkillTips.push(new Jobs_1.SkillTipEvent(t.Icon, t.Name, i, t.CastEffect)), t.Release(this.noM);
+        i = this.hoM(e) ?? this.coM();
+        return (0 < this.PieceTransforms.length || 0 < this.PieceRecolors.length) && (e.Sequences.length = 0; this.ZiM.DetectAll(this.Board, e.Sequences)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveSkill] 技能段打包完成", ["SkillId", t.Id], ["Cleared";
 this.PieceClears.length], ["Transforms";
 this.PieceTransforms.length], ["Recolors";
 this.PieceRecolors.length], ["NextSeq", e.Sequences.length]), i
@@ -240,7 +240,7 @@ this.PieceRecolors.length], ["NextSeq", e.Sequences.length]), i
         if (0 !== t.length)
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveLandedBottom] 落底行为派发", ["LandedCols", t.length]);
-            this.B6S(e);
+            this.soM(e);
             var i = MatchThreeGameplayDefine_1.ROWS - 1;
             for (const a of t)
             {
@@ -251,7 +251,7 @@ this.PieceRecolors.length], ["NextSeq", e.Sequences.length]), i
                     for (const r of [...h.Components])(0, PieceComponent_1.IsLandBehavior)(r) && r.OnLandedBottom(this.nx, h, s)
                 }
             }
-            return this.k6S(e)
+            return this.hoM(e)
         }
     }
     FindSwapEffectPair(e, t)
@@ -276,30 +276,30 @@ this.PieceRecolors.length], ["NextSeq", e.Sequences.length]), i
             if (c) return [c, o] = c;
             n = c === a ? t : i;
             l = o === a ? t : i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[ResolveSwap] 特殊子交换派发", ["A", `(${t.Row},${t.Col})`], ["AType", a.Type], ["ASwapEffect", a.Has(256)], ["B", `(${i.Row},${i.Col})`], ["BType", r.Type], ["BSwapEffect", r.Has(256)]);
-            this.YdM(e, c, n, o, l, h, s);
+            this.HAM(e, c, n, o, l, h, s);
             (a.Has(256) || r.Has(256)) && (i = (t = a.Has(256) ? a : r) === a ? r : a, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MatchThree", 88, "[ResolveSwap] 交换对象不被特效行为认可，不派发（回落普通路径）", ["Self", t.Type], ["Other", i.Type])
         }
     }
     ResolveMatchedSwapEffect(e, t, i, h, s, a, r)
     {
         var o = 1 === t.Type && 1 === h.Type;
-        return this.B6S(e, a, r, o);
-        this.x6S(e);
-        this.zdM(t, i, h, s);
-        this.k6S(e)
+        return this.soM(e, a, r, o);
+        this.aoM(e);
+        this.jAM(t, i, h, s);
+        this.hoM(e)
     }
-    YdM(e, t, i, h, s, a, r)
+    HAM(e, t, i, h, s, a, r)
     {
         var o = 1 === t.Type && 1 === h.Type;
-        return this.B6S(e, a, r, o);
-        this.zdM(t, i, h, s);
-        this.k6S(e)
+        return this.soM(e, a, r, o);
+        this.jAM(t, i, h, s);
+        this.hoM(e)
     }
-    zdM(e, t, i, h)
+    jAM(e, t, i, h)
     {
         for (const s of [...e.Components])(0, PieceComponent_1.IsSwapEffectBehavior)(s) && s.CanSwapWith(i) && s.OnSwapped(this.nx, e, t, i, h)
     }
-    k6S(e)
+    hoM(e)
     {
         let t = 0;
         for (var i = MatchThreeGameplayDefine_1.ROWS * MatchThreeGameplayDefine_1.COLS * 4;;)
@@ -316,28 +316,28 @@ this.PieceClears.length]);
                 }
                 var h = this.ClearQueue.shift();
                 s = h.Pos.Row * MatchThreeGameplayDefine_1.COLS + h.Pos.Col;
-                h.IsRejudgeOnly ? this.V6S(s, h.Reason, h.DelayMs, h.DetonationSource) : (0 < this.LvM[s] && this.LvM[s]--; s = this.CurrentRequestIsChainFollowUp; this.CurrentRequestIsChainFollowUp = h.IsChainFollowUp; this.ClearCell(e, h.Pos, !1, h.DelayMs, h.Reason, h.Source, h.TrailOrigin, h.LandAnchor, h.DirectedTrail, h.OpensDirectedTrails, h.DetonationSource); this.CurrentRequestIsChainFollowUp = s)
+                h.IsRejudgeOnly ? this.moM(s, h.Reason, h.DelayMs, h.DetonationSource) : (0 < this.fqM[s] && this.fqM[s]--; s = this.CurrentRequestIsChainFollowUp; this.CurrentRequestIsChainFollowUp = h.IsChainFollowUp; this.ClearCell(e, h.Pos, !1, h.DelayMs, h.Reason, h.Source, h.TrailOrigin, h.LandAnchor, h.DirectedTrail, h.OpensDirectedTrails, h.DetonationSource); this.CurrentRequestIsChainFollowUp = s)
             }
-            if (this.b6S || 0 === this.$dM.length) break;
-            this.b6S = !0;
-            this.j6S(e)
+            if (this.ioM || 0 === this.OAM.length) break;
+            this.ioM = !0;
+            this.foM(e)
         }
         if (0 !== this.PieceClears.length || 0 !== this.PieceHits.length)
         {
             if (0 === this.PieceClears.length) return e.SegmentScore = this.LastSegmentScore;
             e.SegmentCharge = this.LastSegmentCharge;
             e.SegmentTrailCharge = this.LastSegmentTrailCharge;
-            a = this.F6S();
+            a = this.coM();
             e.Sequences.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[DrainAndPack] 锁瞑联动仅产生受击表现", ["HitCount";
 this.PieceHits.length]), a;
             e.SegmentScore = this.LastSegmentScore;
             e.SegmentCharge = this.LastSegmentCharge;
             e.SegmentTrailCharge = this.LastSegmentTrailCharge, 0 < this.LastSegmentScore && this.ScorePops.push(new Jobs_1.ScorePopEvent(this.LastSegmentScore));
-            this.N6S(e);
-            var a = this.f6S.RefillDirtyColumns(this.Board; this.DirtyCols; this.PieceMoves; this.LandedCols);
-            r = ((0 < e.SegmentRecycleChargerClearCount || 0 < e.SegmentRecycleHourglassClearCount) && this.RecycleTrailSettles.push(new Jobs_1.RecycleTrailSettleEvent(e.SegmentRecycleChargerClearCount, e.SegmentRecycleHourglassClearCount, e.SegmentTurnGain)); this.F6S());
+            this.doM(e);
+            var a = this.VrM.RefillDirtyColumns(this.Board; this.DirtyCols; this.PieceMoves; this.LandedCols);
+            r = ((0 < e.SegmentRecycleChargerClearCount || 0 < e.SegmentRecycleHourglassClearCount) && this.RecycleTrailSettles.push(new Jobs_1.RecycleTrailSettleEvent(e.SegmentRecycleChargerClearCount, e.SegmentRecycleHourglassClearCount, e.SegmentTurnGain)); this.coM());
             return e.Sequences.length = 0;
-            this.w5S.DetectInto(this.Board, 0, a; this.DirtyCols, e.Sequences), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[DrainAndPack] 消除段打包完成", ["Cleared";
+            this.ZiM.DetectInto(this.Board, 0, a; this.DirtyCols, e.Sequences), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[DrainAndPack] 消除段打包完成", ["Cleared";
 this.PieceClears.length], ["Moves";
 this.PieceMoves.length], ["Score";
 this.LastSegmentScore], ["Charge";
@@ -345,184 +345,184 @@ this.LastSegmentCharge], ["LandedCols";
 this.LandedCols.length], ["NextSeq", e.Sequences.length]), r
         }
     }
-    F6S()
+    coM()
     {
-        var e = this.C6S[this.p6S];
-        return this.p6S ^= 1;
+        var e = this.HrM[this.jrM];
+        return this.jrM ^= 1;
         e.Jobs.length = 0, Jobs_1.SegmentJobs.Pack(this.MechanicTips, e.MechanicTips, e.Jobs), Jobs_1.SegmentJobs.Pack(this.SkillTips, e.SkillTips, e.Jobs), Jobs_1.SegmentJobs.Pack(this.SkillTrails, e.SkillTrails, e.Jobs), Jobs_1.SegmentJobs.Pack(this.MechanicTrails, e.MechanicTrails, e.Jobs), Jobs_1.SegmentJobs.Pack(this.RecycleTrailSettles, e.RecycleTrailSettles, e.Jobs), Jobs_1.SegmentJobs.Pack(this.ScorePops, e.ScorePops, e.Jobs), Jobs_1.SegmentJobs.Pack(this.PieceTransforms, e.Transforms, e.Jobs), Jobs_1.SegmentJobs.Pack(this.PieceAttaches, e.Attaches, e.Jobs), Jobs_1.SegmentJobs.Pack(this.PieceRecolors, e.Recolors, e.Jobs), e.PackBoard(this.PieceClears; this.PieceHits; this.PieceMoves), e.Jobs
     }
     ClearCell(e, t, i; h = 0; s = 0; a = void 0; r = void 0; o = void 0; n = 0; l = !1; c = void 0)
     {
         var _ = t.Row * MatchThreeGameplayDefine_1.COLS + t.Col;
-        if (this.v6S[_]) this.V6S(_, s, h, c);
+        if (this.$rM[_]) this.moM(_, s, h, c);
         else
         {
             var p = this.Board.GetPiece(t.Row, t.Col);
             if (p)
                 if (i || p.Has(4096))
-                    if (p.Has(2048) && 0 < CascadeResolver.H6S(p)) this.CurrentRequestIsChainFollowUp || this.JdM(t, h, s, r, r ? t : o, n, c);
+                    if (p.Has(2048) && 0 < CascadeResolver.goM(p)) this.CurrentRequestIsChainFollowUp || this.$AM(t, h, s, r, r ? t : o, n, c);
                     else
                     {
                         if (!i && p.Has(8192))
                         {
-                            var [f, v] = CascadeResolver.$6S(p);
+                            var [f, v] = CascadeResolver.CoM(p);
                             if (!f) return (f = new Jobs_1.PieceHitEvent(t, h)).WaitLandAt = o;
                             f.WaitDetonationAt = c;
                             f.Lives = v, void this.PieceHits.push(f)
                         }
-                        this.v6S[_] = !0, CascadeResolver.W6S(p, BombComponent_1.BombComponent) && this.pR1.AddClearedBomb(), CascadeResolver.W6S(p, CrossClearComponent_1.CrossClearComponent) && this.pR1.AddClearedCross(), !i && (CascadeResolver.W6S(p, BombComponent_1.BombComponent) || p.Has(2048) && this.L6S) && (s = 1);
+                        this.$rM[_] = !0, CascadeResolver.poM(p, BombComponent_1.BombComponent) && this.pR1.AddClearedBomb(), CascadeResolver.poM(p, CrossClearComponent_1.CrossClearComponent) && this.pR1.AddClearedCross(), !i && (CascadeResolver.poM(p, BombComponent_1.BombComponent) || p.Has(2048) && this.eoM) && (s = 1);
                         var v = this.PieceClears.length;
-                        f = (this.M6S[_] = v, new Jobs_1.PieceClearEvent(t, p.Type, s, h));
-                        v = (f.TrailFrom = r; f.DirectedTrail = n; f.OpensDirectedTrails = l; f.WaitLandAt = r ? void 0 : o; f.WaitDetonationAt = c; f.RecycleTrail = this.$rM(p.Type); this.PieceClears.push(f), e.ClearedThisSegment.push(p.Type); 3 === p.Type ? (e.SegmentRecycleChargerClearCount++, e.TrackRecycleCharger && e.RecycleChargerClearCount++) : 2 === p.Type && (e.SegmentRecycleHourglassClearCount++, e.TrackRecycleHourglass) && e.RecycleHourglassClearCount++; this.DirtyCols.add(t.Col); this.CurrentClearRule);
-                        n = (this.CurrentClearRule = this.E6S[_]; this.CurrentDetonator);
+                        f = (this.QrM[_] = v, new Jobs_1.PieceClearEvent(t, p.Type, s, h));
+                        v = (f.TrailFrom = r; f.DirectedTrail = n; f.OpensDirectedTrails = l; f.WaitLandAt = r ? void 0 : o; f.WaitDetonationAt = c; f.RecycleTrail = this.dyM(p.Type); this.PieceClears.push(f), e.ClearedThisSegment.push(p.Type); 3 === p.Type ? (e.SegmentRecycleChargerClearCount++, e.TrackRecycleCharger && e.RecycleChargerClearCount++) : 2 === p.Type && (e.SegmentRecycleHourglassClearCount++, e.TrackRecycleHourglass) && e.RecycleHourglassClearCount++; this.DirtyCols.add(t.Col); this.CurrentClearRule);
+                        n = (this.CurrentClearRule = this.XrM[_]; this.CurrentDetonator);
                         l = (this.CurrentDetonator = !i && MatchThreeGameplayDefine_1.NormalPieceTypes.has(p.Type) ? p.Type : void 0; this.EnergyTrailCharged);
                         e = (this.EnergyTrailCharged = 0; this.CurrentClearDelayMs);
                         C = (this.CurrentClearDelayMs = h; this.CurrentLandAnchor);
                         this.CurrentLandAnchor = r ? t : o;
                         for (const d of [...p.Components])(0, PieceComponent_1.IsClearBehavior)(d) && d.OnCleared(this.nx, p, t, a);
-                        !i && p.Has(2048) && (this.L6S && !CascadeResolver.W6S(p, BombComponent_1.BombComponent) && this.L6S.OnCleared(this.nx, p, t, a); this.P6S) && !CascadeResolver.W6S(p, CrossClearComponent_1.CrossClearComponent) && this.P6S.OnCleared(this.nx, p, t, a);
+                        !i && p.Has(2048) && (this.eoM && !CascadeResolver.poM(p, BombComponent_1.BombComponent) && this.eoM.OnCleared(this.nx, p, t, a); this.toM) && !CascadeResolver.poM(p, CrossClearComponent_1.CrossClearComponent) && this.toM.OnCleared(this.nx, p, t, a);
                         this.CurrentDetonator = n;
                         this.CurrentClearRule = v;
                         this.CurrentClearDelayMs = e;
                         this.CurrentLandAnchor = C, 0 < this.EnergyTrailCharged && (f.EnergyTrail = this.EnergyTrailCharged);
                         this.EnergyTrailCharged = l;
-                        this.E6S[_] && this.K6S(t, h, o);
+                        this.XrM[_] && this.voM(t, h, o);
                         this.Board.ClearPiece(t.Row, t.Col)
                     }
-            else(0, MatchThreeGameplayDefine_1.IsSplashed)(s) && !this.S6S[_] && (this.S6S[_] = !0, (r = new Jobs_1.PieceHitEvent(t, h)).WaitLandAt = o; r.WaitDetonationAt = c; this.PieceHits.push(r))
+            else(0, MatchThreeGameplayDefine_1.IsSplashed)(s) && !this.KrM[_] && (this.KrM[_] = !0, (r = new Jobs_1.PieceHitEvent(t, h)).WaitLandAt = o; r.WaitDetonationAt = c; this.PieceHits.push(r))
         }
     }
-    $rM(e)
+    dyM(e)
     {
         return 3 === e ? 1 : 2 === e ? 2 : 0
     }
-    V6S(e, t, i, h)
+    moM(e, t, i, h)
     {
-        !(0, MatchThreeGameplayDefine_1.IsSplashed)(t) || (e = this.M6S[e]) < 0 || 0 === (e = this.PieceClears[e]).Reason && (e.Reason = t, h) && !CascadeResolver.ZdM(h, e.Pos) && (this.emM(e.Pos, h) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[RejudgeSplashed] 跳过会形成反向等待的引爆依赖", ["Target", `(${e.Pos.Row},${e.Pos.Col})`], ["Source", `(${h.Row},${h.Col})`], ["Reason", t]) : (e.DelayMs = i; e.WaitDetonationAt = h))
+        !(0, MatchThreeGameplayDefine_1.IsSplashed)(t) || (e = this.QrM[e]) < 0 || 0 === (e = this.PieceClears[e]).Reason && (e.Reason = t, h) && !CascadeResolver.WAM(h, e.Pos) && (this.KAM(e.Pos, h) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[RejudgeSplashed] 跳过会形成反向等待的引爆依赖", ["Target", `(${e.Pos.Row},${e.Pos.Col})`], ["Source", `(${h.Row},${h.Col})`], ["Reason", t]) : (e.DelayMs = i; e.WaitDetonationAt = h))
     }
-    emM(e, t)
+    KAM(e, t)
     {
-        return this.WdM.fill(!1);
-        this.tmM(t, e)
+        return this.qAM.fill(!1);
+        this.QAM(t, e)
     }
-    tmM(e, t)
+    QAM(e, t)
     {
-        if (CascadeResolver.ZdM(e, t)) return !0;
+        if (CascadeResolver.WAM(e, t)) return !0;
         var i = e.Row * MatchThreeGameplayDefine_1.COLS + e.Col;
-        if (!this.WdM[i])
+        if (!this.qAM[i])
         {
-            this.WdM[i] = !0;
-            i = this.M6S[i];
+            this.qAM[i] = !0;
+            i = this.QrM[i];
             if (0 <= i)
             {
                 i = this.PieceClears[i];
-                if (this.imM(i.TrailFrom, t) || this.imM(i.WaitLandAt, t) || this.imM(i.WaitDetonationAt, t)) return !0
+                if (this.XAM(i.TrailFrom, t) || this.XAM(i.WaitLandAt, t) || this.XAM(i.WaitDetonationAt, t)) return !0
             }
             for (const h of this.PieceHits)
-                if (CascadeResolver.ZdM(h.Pos, e) && (this.imM(h.TrailFrom, t) || this.imM(h.WaitLandAt, t) || this.imM(h.WaitDetonationAt, t))) return !0
+                if (CascadeResolver.WAM(h.Pos, e) && (this.XAM(h.TrailFrom, t) || this.XAM(h.WaitLandAt, t) || this.XAM(h.WaitDetonationAt, t))) return !0
         }
         return !1
     }
-    imM(e, t)
+    XAM(e, t)
     {
-        return void 0 !== e && this.tmM(e, t)
+        return void 0 !== e && this.QAM(e, t)
     }
-    static ZdM(e, t)
+    static WAM(e, t)
     {
         return e?.Row === t.Row && e.Col === t.Col
     }
-    static $6S(e)
+    static CoM(e)
     {
-        var t = CascadeResolver.Q6S(e, HealthComponent_1.HealthComponent);
+        var t = CascadeResolver.yoM(e, HealthComponent_1.HealthComponent);
         return t ? ((e = e.StateOf(t)).Val1--, [e.Val1 <= 0, e.Val1]) : [!0, 0]
     }
-    K6S(t, i, h)
+    voM(t, i, h)
     {
         for (let e = 0; e < 4; e++)
         {
             var s;
-            a = t.Row + this.T6S[e];
-            r = t.Col + this.R6S[e];
-            this.Board.InBounds(a, r) && !this.v6S[a * MatchThreeGameplayDefine_1.COLS + r] && (s = this.Board.GetPiece(a, r))?.Has(16) && (a = new MatchThreeGameplayDefine_1.GridPosition(a, r), [r, s] = CascadeResolver.$6S(s), r ? this.nx.RemovePiece(a) : ((r = new Jobs_1.PieceHitEvent(a, i)).WaitLandAt = h; r.Lives = s; r.PlayAnim = !1; this.PieceHits.push(r)))
+            a = t.Row + this.zrM[e];
+            r = t.Col + this.JrM[e];
+            this.Board.InBounds(a, r) && !this.$rM[a * MatchThreeGameplayDefine_1.COLS + r] && (s = this.Board.GetPiece(a, r))?.Has(16) && (a = new MatchThreeGameplayDefine_1.GridPosition(a, r), [r, s] = CascadeResolver.CoM(s), r ? this.nx.RemovePiece(a) : ((r = new Jobs_1.PieceHitEvent(a, i)).WaitLandAt = h; r.Lives = s; r.PlayAnim = !1; this.PieceHits.push(r)))
         }
     }
-    JdM(e, t, i, h, s, a, r)
+    $AM(e, t, i, h, s, a, r)
     {
         var o = e.Row * MatchThreeGameplayDefine_1.COLS + e.Col;
-        this.jdM[o] || (this.jdM[o] = !0; this.$dM.push(new ChainDirectHitData(e, t, i, h, s, a, r)))
+        this.GAM[o] || (this.GAM[o] = !0; this.OAM.push(new ChainDirectHitData(e, t, i, h, s, a, r)))
     }
-    j6S(e)
+    foM(e)
     {
-        this.L6S = void 0;
-        this.P6S = void 0;
-        var t = this.rmM();
-        i = this.omM();
-        h = !this.XdM && t > this.$dM.length;
-        e = this.nmM(e, i, h);
+        this.eoM = void 0;
+        this.toM = void 0;
+        var t = this.YAM();
+        i = this.zAM();
+        h = !this.VAM && t > this.OAM.length;
+        e = this.JAM(e, i, h);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[TickChainGroup] 锁瞑组联动扣耐久并生成拖尾", ["GroupSize", t], ["DirectHitCount";
-this.$dM.length], ["BrokenCount", e], ["Source", `(${i.Row},${i.Col})`], ["SuppressTrail";
-this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
+this.OAM.length], ["BrokenCount", e], ["Source", `(${i.Row},${i.Col})`], ["SuppressTrail";
+this.VAM], ["SharedBomb", !!this.eoM], ["SharedCross", !!this.toM])
     }
-    rmM()
+    YAM()
     {
         let i = 0;
         for (let t = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 var h = this.Board.GetPiece(t, e);
-                h?.Has(2048) && CascadeResolver.Q6S(h, ChainComponent_1.ChainComponent) && (i++; this.L6S ??= CascadeResolver.Q6S(h, BombComponent_1.BombComponent); this.P6S ??= CascadeResolver.Q6S(h, CrossClearComponent_1.CrossClearComponent))
+                h?.Has(2048) && CascadeResolver.yoM(h, ChainComponent_1.ChainComponent) && (i++; this.eoM ??= CascadeResolver.yoM(h, BombComponent_1.BombComponent); this.toM ??= CascadeResolver.yoM(h, CrossClearComponent_1.CrossClearComponent))
             }
         return i
     }
-    nmM(i, h, s)
+    JAM(i, h, s)
     {
-        let a = this.smM(h);
-        for (const n of this.$dM)
+        let a = this.ZAM(h);
+        for (const n of this.OAM)
         {
             var e = n.Pos;
-            e.Row === h.Row && e.Col === h.Col || (a += this.smM(e))
+            e.Row === h.Row && e.Col === h.Col || (a += this.ZAM(e))
         }
         for (let t = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 var r = t * MatchThreeGameplayDefine_1.COLS + e;
-                this.jdM[r] || (a += this.smM(new MatchThreeGameplayDefine_1.GridPosition(t, e)))
+                this.GAM[r] || (a += this.ZAM(new MatchThreeGameplayDefine_1.GridPosition(t, e)))
             }
-        this.amM(i, h, h, s);
-        for (const l of this.$dM)
+        this.eUM(i, h, h, s);
+        for (const l of this.OAM)
         {
             var t = l.Pos;
-            t.Row === h.Row && t.Col === h.Col || this.amM(i, t, h, s)
+            t.Row === h.Row && t.Col === h.Col || this.eUM(i, t, h, s)
         }
         for (let t = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 var o = t * MatchThreeGameplayDefine_1.COLS + e;
-                this.jdM[o] || this.amM(i, new MatchThreeGameplayDefine_1.GridPosition(t, e), h, s)
+                this.GAM[o] || this.eUM(i, new MatchThreeGameplayDefine_1.GridPosition(t, e), h, s)
             }
         return a
     }
-    smM(e)
+    ZAM(e)
     {
         var t;
         e = this.Board.GetPiece(e.Row, e.Col);
-        return e?.Has(2048) && (t = CascadeResolver.Q6S(e, ChainComponent_1.ChainComponent)) && ((e = e.StateOf(t)).Val1--, e.Val1 <= 0) ? 1 : 0
+        return e?.Has(2048) && (t = CascadeResolver.yoM(e, ChainComponent_1.ChainComponent)) && ((e = e.StateOf(t)).Val1--, e.Val1 <= 0) ? 1 : 0
     }
-    amM(e, t, i, h)
+    eUM(e, t, i, h)
     {
         var s;
         a = this.Board.GetPiece(t.Row, t.Col);
-        a?.Has(2048) && (s = CascadeResolver.Q6S(a, ChainComponent_1.ChainComponent)) && this.hmM(e, t, a, s, i, h)
+        a?.Has(2048) && (s = CascadeResolver.yoM(a, ChainComponent_1.ChainComponent)) && this.tUM(e, t, a, s, i, h)
     }
-    hmM(e, t, i, h, s, a)
+    tUM(e, t, i, h, s, a)
     {
-        var r = this.lmM(t);
+        var r = this.iUM(t);
         let o = r?.TrailOrigin;
         n = r?.LandAnchor;
         l = r?.DirectedTrail ?? 0;
         var c = r?.DetonationSource;
         _ = r?.DelayMs ?? 0;
-        h = (r || this.XdM || (o = s; n = void 0; l = 2), i.StateOf(h));
+        h = (r || this.VAM || (o = s; n = void 0; l = 2), i.StateOf(h));
         a = a && t.Row === s.Row && t.Col === s.Col;
         if (h.Val1 <= 0)
         {
@@ -536,50 +536,50 @@ this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
             h = (s.TrailFrom = o; s.DirectedTrail = l; s.OpensDirectedTrails = a; s.WaitLandAt = o ? void 0 : n; s.WaitDetonationAt = c; s.StatePiece = i; this.PieceHits.push(s), o ? t : n);
             const p = this.CurrentRequestIsChainFollowUp;
             this.CurrentRequestIsChainFollowUp = !0;
-            this._mM(t, i, _, h);
+            this.rUM(t, i, _, h);
             this.CurrentRequestIsChainFollowUp = p
         }
     }
-    omM()
+    zAM()
     {
-        return this.KdM && this.umM(this.KdM) ? this.KdM : this.QdM && this.umM(this.QdM) ? this.QdM : this.$dM[this.Rng.Next(this.$dM.length)].Pos
+        return this.FAM && this.oUM(this.FAM) ? this.FAM : this.NAM && this.oUM(this.NAM) ? this.NAM : this.OAM[this.Rng.Next(this.OAM.length)].Pos
     }
-    umM(e)
+    oUM(e)
     {
-        return this.jdM[e.Row * MatchThreeGameplayDefine_1.COLS + e.Col]
+        return this.GAM[e.Row * MatchThreeGameplayDefine_1.COLS + e.Col]
     }
-    lmM(e)
+    iUM(e)
     {
-        for (const t of this.$dM)
+        for (const t of this.OAM)
             if (t.Pos.Row === e.Row && t.Pos.Col === e.Col) return t
     }
-    _mM(e, t, i, h)
+    rUM(e, t, i, h)
     {
         var s = this.CurrentClearDelayMs;
         a = this.CurrentLandAnchor;
         this.CurrentClearDelayMs = i;
-        this.CurrentLandAnchor = h, (CascadeResolver.Q6S(t, BombComponent_1.BombComponent) ?? this.L6S)?.OnCleared(this.nx, t, e, void 0), (CascadeResolver.Q6S(t, CrossClearComponent_1.CrossClearComponent) ?? this.P6S)?.OnCleared(this.nx, t, e, void 0);
+        this.CurrentLandAnchor = h, (CascadeResolver.yoM(t, BombComponent_1.BombComponent) ?? this.eoM)?.OnCleared(this.nx, t, e, void 0), (CascadeResolver.yoM(t, CrossClearComponent_1.CrossClearComponent) ?? this.toM)?.OnCleared(this.nx, t, e, void 0);
         this.CurrentClearDelayMs = s;
         this.CurrentLandAnchor = a
     }
-    static Q6S(e, t)
+    static yoM(e, t)
     {
         return e.Components.find(e => e instanceof t)
     }
-    static H6S(e)
+    static goM(e)
     {
-        var t = CascadeResolver.Q6S(e, ChainComponent_1.ChainComponent);
+        var t = CascadeResolver.yoM(e, ChainComponent_1.ChainComponent);
         return t ? e.StateOf(t).Val1 : 0
     }
-    static W6S(e, t)
+    static poM(e, t)
     {
         return e.Components.some(e => e instanceof t)
     }
     static HasBuff(e)
     {
-        return CascadeResolver.W6S(e, BombComponent_1.BombComponent) || CascadeResolver.W6S(e, CrossClearComponent_1.CrossClearComponent) || e.Has(2048)
+        return CascadeResolver.poM(e, BombComponent_1.BombComponent) || CascadeResolver.poM(e, CrossClearComponent_1.CrossClearComponent) || e.Has(2048)
     }
-    N6S(i)
+    doM(i)
     {
         for (let t = 0; t < i.SpecialItemSlots.length; t++)
         {
@@ -588,7 +588,7 @@ this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
             if (e)
                 if (e.Has(2048))
                 {
-                    var s = t < this.A6S.length ? this.Y6S(this.A6S[t], h.Pos) : void 0;
+                    var s = t < this.ooM.length ? this.MoM(this.ooM[t], h.Pos) : void 0;
                     if (!s)
                     {
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[SpawnSpecials] 产物位被幸存连环子占用且无可顺延格，放弃产物", ["Pos", `(${h.Pos.Row},${h.Pos.Col})`], ["Type", h.Type]);
@@ -602,13 +602,13 @@ this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
             else e = this.Board.RentPiece(h.Type, h.Extra);
             this.Board.SetPiece(h.Pos.Row, h.Pos.Col, e);
             var s = h.Pos.Row * MatchThreeGameplayDefine_1.COLS + h.Pos.Col;
-            a = this.M6S[s];
-            a < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[SpawnSpecials] 产物位本段没有消除事件，产物无处挂载", ["Pos", `(${h.Pos.Row},${h.Pos.Col})`], ["Type", h.Type]) : ((a = this.PieceClears[a]).SpawnType = h.Type; a.SpawnPiece = e; this.DirtyCols.add(h.Pos.Col); this.OcM(h.Type, h.Extra))
+            a = this.QrM[s];
+            a < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "[SpawnSpecials] 产物位本段没有消除事件，产物无处挂载", ["Pos", `(${h.Pos.Row},${h.Pos.Col})`], ["Type", h.Type]) : ((a = this.PieceClears[a]).SpawnType = h.Type; a.SpawnPiece = e; this.DirtyCols.add(h.Pos.Col); this.SDM(h.Type, h.Extra))
         }
         i.SpecialItemSlots.length = 0;
-        this.A6S.length = 0
+        this.ooM.length = 0
     }
-    Y6S(t, i)
+    MoM(t, i)
     {
         for (let e = 0; e < t.HLen; e++)
         {
@@ -626,7 +626,7 @@ this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
     MarkDetonationPresentation(t)
     {
         var e = t.Row * MatchThreeGameplayDefine_1.COLS + t.Col;
-        e = this.M6S[e];
+        e = this.QrM[e];
         if (0 <= e) this.PieceClears[e].OpensDetonation = !0;
         else
         {
@@ -641,7 +641,7 @@ this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
     MarkCrossClearPresentation(t)
     {
         var e = t.Row * MatchThreeGameplayDefine_1.COLS + t.Col;
-        e = this.M6S[e];
+        e = this.QrM[e];
         if (0 <= e) this.PieceClears[e].PlayCrossClearAudio = !0;
         else
         {
@@ -658,13 +658,13 @@ this.XdM], ["SharedBomb", !!this.L6S], ["SharedCross", !!this.P6S])
         var t;
         i = e.Pos.Row * MatchThreeGameplayDefine_1.COLS + e.Pos.Col;
         h = this.Board.GetPiece(e.Pos.Row, e.Pos.Col);
-        if (!this.v6S[i] && h?.Has(8192)) return t = (t = CascadeResolver.Q6S(h, HealthComponent_1.HealthComponent)) ? h.StateOf(t).Val1 : 1;
-        this.LvM[i] < t ? (this.LvM[i]++; this.TvM[i] = !0, h.Has(2048) && 0 < CascadeResolver.H6S(h) && !e.IsChainFollowUp && (this.wvM[i] = !0), void this.ClearQueue.push(e)) : h.Has(2048) && 0 < CascadeResolver.H6S(h) && !e.IsChainFollowUp && !this.wvM[i] ? (this.wvM[i] = !0, void this.ClearQueue.push(e)) : void this.PvM(e, i);
-        this.v6S[i] || this.TvM[i] ? !this.v6S[i] && h?.Has(2048) && 0 < CascadeResolver.H6S(h) && !e.IsChainFollowUp && !this.wvM[i] ? (this.wvM[i] = !0; this.ClearQueue.push(e)) : this.PvM(e, i) : (this.TvM[i] = !0, h?.Has(2048) && 0 < CascadeResolver.H6S(h) && !e.IsChainFollowUp && (this.wvM[i] = !0); this.ClearQueue.push(e))
+        if (!this.$rM[i] && h?.Has(8192)) return t = (t = CascadeResolver.yoM(h, HealthComponent_1.HealthComponent)) ? h.StateOf(t).Val1 : 1;
+        this.fqM[i] < t ? (this.fqM[i]++; this.dqM[i] = !0, h.Has(2048) && 0 < CascadeResolver.goM(h) && !e.IsChainFollowUp && (this.gqM[i] = !0), void this.ClearQueue.push(e)) : h.Has(2048) && 0 < CascadeResolver.goM(h) && !e.IsChainFollowUp && !this.gqM[i] ? (this.gqM[i] = !0, void this.ClearQueue.push(e)) : void this.CqM(e, i);
+        this.$rM[i] || this.dqM[i] ? !this.$rM[i] && h?.Has(2048) && 0 < CascadeResolver.goM(h) && !e.IsChainFollowUp && !this.gqM[i] ? (this.gqM[i] = !0; this.ClearQueue.push(e)) : this.CqM(e, i) : (this.dqM[i] = !0, h?.Has(2048) && 0 < CascadeResolver.goM(h) && !e.IsChainFollowUp && (this.gqM[i] = !0); this.ClearQueue.push(e))
     }
-    PvM(e, t)
+    CqM(e, t)
     {
-        (0, MatchThreeGameplayDefine_1.IsSplashed)(e.Reason) && !this.RvM[t] && (this.RvM[t] = !0; this.ClearQueue.push(new ClearRequest(e.Pos, e.DelayMs, e.Reason, void 0, void 0, void 0, 0, !1, !1, e.DetonationSource, !0)))
+        (0, MatchThreeGameplayDefine_1.IsSplashed)(e.Reason) && !this.mqM[t] && (this.mqM[t] = !0; this.ClearQueue.push(new ClearRequest(e.Pos, e.DelayMs, e.Reason, void 0, void 0, void 0, 0, !1, !1, e.DetonationSource, !0)))
     }
 }
 exports.CascadeResolver = CascadeResolver;
@@ -729,51 +729,51 @@ class MechanicContext
     constructor(e)
     {
         this.OQt = e;
-        this.nvS = [];
-        this.z6S = [];
-        this.J6S = [];
-        this.Z6S = [];
-        this.e8S = [];
-        this.WrM = !1;
-        this.cmM = 0;
-        this.dmM = 0;
-        this.t8S = [];
-        this.i8S = [];
-        this.r8S = [];
-        this.o8S = [3]
+        this.iAS = [];
+        this.EoM = [];
+        this.IoM = [];
+        this.ToM = [];
+        this.RoM = [];
+        this.myM = !1;
+        this.nUM = 0;
+        this.sUM = 0;
+        this.woM = [];
+        this.LoM = [];
+        this.PoM = [];
+        this.boM = [3]
     }
     PickGenerateCells(e, t)
     {
         var i;
-        return e <= (this.z6S.length = 0) || (this.n8S(e, t, !1); i = this.z6S.length; this.n8S(e, t, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[MechanicContext.PickGenerateCells] 生成位置选定", ["需求数量", e], ["选中";
-this.z6S.length], ["其中干净子", i], ["区域数", t.length]));
-        this.z6S
+        return e <= (this.EoM.length = 0) || (this.DoM(e, t, !1); i = this.EoM.length; this.DoM(e, t, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[MechanicContext.PickGenerateCells] 生成位置选定", ["需求数量", e], ["选中";
+this.EoM.length], ["其中干净子", i], ["区域数", t.length]));
+        this.EoM
     }
-    n8S(e, h, s)
+    DoM(e, h, s)
     {
-        for (let i = 0; i < h.length && this.z6S.length < e; i++)
+        for (let i = 0; i < h.length && this.EoM.length < e; i++)
         {
             var a;
             r = h[i];
-            o = (this.nvS.length = 0, Math.min(r.RowEnd, MatchThreeGameplayDefine_1.ROWS - 1));
+            o = (this.iAS.length = 0, Math.min(r.RowEnd, MatchThreeGameplayDefine_1.ROWS - 1));
             n = Math.min(r.ColEnd, MatchThreeGameplayDefine_1.COLS - 1);
             for (let t = Math.max(r.RowStart, 0); t <= o; t++)
-                for (let e = Math.max(r.ColStart, 0); e <= n; e++) MechanicContext.s8S(h, i, t, e) || (a = this.OQt.Board.GetPiece(t, e)) && MatchThreeGameplayDefine_1.NormalPieceTypes.has(a.Type) && CascadeResolver.HasBuff(a) === s && this.nvS.push(new MatchThreeGameplayDefine_1.GridPosition(t, e));
-            this.a8S(this.nvS, e)
+                for (let e = Math.max(r.ColStart, 0); e <= n; e++) MechanicContext.AoM(h, i, t, e) || (a = this.OQt.Board.GetPiece(t, e)) && MatchThreeGameplayDefine_1.NormalPieceTypes.has(a.Type) && CascadeResolver.HasBuff(a) === s && this.iAS.push(new MatchThreeGameplayDefine_1.GridPosition(t, e));
+            this.UoM(this.iAS, e)
         }
     }
-    static s8S(t, i, h, s)
+    static AoM(t, i, h, s)
     {
         for (let e = 0; e < i; e++)
             if (t[e].Contains(h, s)) return !0;
         return !1
     }
-    a8S(e, t)
+    UoM(e, t)
     {
-        for (; this.z6S.length < t && 0 < e.length;)
+        for (; this.EoM.length < t && 0 < e.length;)
         {
             var i = this.OQt.Rng.Next(e.length);
-            this.z6S.push(e[i]), e[i] = e[e.length - 1], e.pop()
+            this.EoM.push(e[i]), e[i] = e[e.length - 1], e.pop()
         }
     }
     GetRecycleClearCount(e)
@@ -796,32 +796,32 @@ this.z6S.length], ["其中干净子", i], ["区域数", t.length]));
     ApplyAllureSmallRecolor(t)
     {
         for (let e = 5; 3 <= e; e--)
-            if (this.h8S(t, e)) return;
-        this.l8S(t)
+            if (this.BoM(t, e)) return;
+        this.xoM(t)
     }
-    h8S(e, t)
+    BoM(e, t)
     {
-        return this._8S(e, t, !0) || this._8S(e, t, !1)
+        return this.koM(e, t, !0) || this.koM(e, t, !1)
     }
-    _8S(e, t, i)
+    koM(e, t, i)
     {
         var h = i ? 1 : 0;
         s = i ? 5 : MatchThreeGameplayDefine_1.ROWS - 1;
         a = i ? 1 : 0;
         r = i ? 6 : MatchThreeGameplayDefine_1.COLS - 1;
         o = 0 === this.OQt.Rng.Next(2);
-        return this.u8S(e, t, h, s, a, r, o, i) || this.u8S(e, t, h, s, a, r, !o, i)
+        return this.GoM(e, t, h, s, a, r, o, i) || this.GoM(e, t, h, s, a, r, !o, i)
     }
-    u8S(e, t, i, h, s, a, r, o)
+    GoM(e, t, i, h, s, a, r, o)
     {
-        return this.t8S.length = 0;
-        this.c8S(t, i, h, s, a, r), 0 !== this.t8S.length && (i = this.t8S[this.OQt.Rng.Next(this.t8S.length)]; h = this.d8S(i, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[MechanicContext.ApplyAllureSmallRecolor] 心月狐小技能选中连续窗口", ["SkillId", e], ["Length", t], ["CenterArea", o], ["Horizontal", r], ["Start", `(${i.Row},${i.Col})`], ["Recolors", h]), !0)
+        return this.woM.length = 0;
+        this.OoM(t, i, h, s, a, r), 0 !== this.woM.length && (i = this.woM[this.OQt.Rng.Next(this.woM.length)]; h = this.qoM(i, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[MechanicContext.ApplyAllureSmallRecolor] 心月狐小技能选中连续窗口", ["SkillId", e], ["Length", t], ["CenterArea", o], ["Horizontal", r], ["Start", `(${i.Row},${i.Col})`], ["Recolors", h]), !0)
     }
-    c8S(i, e, h, s, a, t)
+    OoM(i, e, h, s, a, t)
     {
         if (t)
             for (let t = e; t <= h; t++)
-                for (let e = s; e + i - 1 <= a; e++) this.m8S(t, e, i, !0) && this.t8S.push(
+                for (let e = s; e + i - 1 <= a; e++) this.FoM(t, e, i, !0) && this.woM.push(
                 {
                     Row: t,
                     Col: e,
@@ -830,7 +830,7 @@ this.z6S.length], ["其中干净子", i], ["区域数", t.length]));
                 });
         else
             for (let t = e; t + i - 1 <= h; t++)
-                for (let e = s; e <= a; e++) this.m8S(t, e, i, !1) && this.t8S.push(
+                for (let e = s; e <= a; e++) this.FoM(t, e, i, !1) && this.woM.push(
                 {
                     Row: t,
                     Col: e,
@@ -838,7 +838,7 @@ this.z6S.length], ["其中干净子", i], ["区域数", t.length]));
                     Horizontal: !1
                 })
     }
-    m8S(t, i, h, s)
+    FoM(t, i, h, s)
     {
         for (let e = 0; e < h; e++)
         {
@@ -849,39 +849,39 @@ this.z6S.length], ["其中干净子", i], ["区域数", t.length]));
         }
         return !0
     }
-    d8S(t, e)
+    qoM(t, e)
     {
-        for (let e = this.z6S.length = 0; e < t.Length; e++) this.z6S.push(new MatchThreeGameplayDefine_1.GridPosition(t.Horizontal ? t.Row : t.Row + e, t.Horizontal ? t.Col + e : t.Col));
-        return this.g8S(this.z6S, e)
+        for (let e = this.EoM.length = 0; e < t.Length; e++) this.EoM.push(new MatchThreeGameplayDefine_1.GridPosition(t.Horizontal ? t.Row : t.Row + e, t.Horizontal ? t.Col + e : t.Col));
+        return this.NoM(this.EoM, e)
     }
-    l8S(e)
+    xoM(e)
     {
-        for (let t = this.i8S.length = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
+        for (let t = this.LoM.length = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 var i = this.OQt.Board.GetPiece(t, e);
-                i && MatchThreeGameplayDefine_1.NormalPieceTypes.has(i.Type) && this.i8S.push(new MatchThreeGameplayDefine_1.GridPosition(t, e))
+                i && MatchThreeGameplayDefine_1.NormalPieceTypes.has(i.Type) && this.LoM.push(new MatchThreeGameplayDefine_1.GridPosition(t, e))
             }
-        var t = this.i8S.length;
-        h = (this.z6S.length = 0; this.a8S(this.i8S, 3), 3 <= this.z6S.length ? this.g8S(this.z6S, 1) : 0);
+        var t = this.LoM.length;
+        h = (this.EoM.length = 0; this.UoM(this.LoM, 3), 3 <= this.EoM.length ? this.NoM(this.EoM, 1) : 0);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[MechanicContext.ApplyAllureRandomFallback] 心月狐小技能连续窗口无解，使用随机普通子兜底", ["SkillId", e], ["Candidates", t], ["Picked";
-this.z6S.length], ["Recolors", h])
+this.EoM.length], ["Recolors", h])
     }
-    g8S(e, t)
+    NoM(e, t)
     {
-        this.r8S.length = 0;
+        this.PoM.length = 0;
         for (const r of e)
         {
             var i = this.OQt.Board.GetPiece(r.Row, r.Col);
-            i && !this.r8S.includes(i.Type) && this.r8S.push(i.Type)
+            i && !this.PoM.includes(i.Type) && this.PoM.push(i.Type)
         }
-        if (0 === this.r8S.length) return 0;
-        var h = this.r8S[this.OQt.Rng.Next(this.r8S.length)];
+        if (0 === this.PoM.length) return 0;
+        var h = this.PoM[this.OQt.Rng.Next(this.PoM.length)];
         let s = 0;
         for (const o of e)
         {
             var a = this.OQt.Board.GetPiece(o.Row, o.Col);
-            a && a.Type !== h && this.f8S(o, h, t) && s++
+            a && a.Type !== h && this.VoM(o, h, t) && s++
         }
         return s
     }
@@ -889,17 +889,17 @@ this.z6S.length], ["Recolors", h])
     {
         const o = [5, 6, 7, 8, 9];
         var i = new Array(o.length).fill(0);
-        this.C8S(o);
+        this.HoM(o);
         for (let t = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 var h = this.OQt.Board.GetPiece(t, e)?.Type;
                 void 0 !== h && 0 <= (h = o.indexOf(h)) && i[h]++
             }
-        MechanicContext.p8S(o, i);
+        MechanicContext.joM(o, i);
         var n = i.filter(e => 0 < e).length;
         if (n <= 1) Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[MechanicContext.ApplyAllureUltimateRecolor] 心月狐大招普通颜色不足，无需改色", ["SkillId", s], ["ColorCount", n]);
-        else if (this.KrM(s, a, r, o.length))
+        else if (this.gyM(s, a, r, o.length))
         {
             let t = n < r;
             for (let e = 0; e < a.length && !t; e++) t = a[e] > n;
@@ -912,12 +912,12 @@ this.z6S.length], ["Recolors", h])
                 for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
                 {
                     const c = this.OQt.Board.GetPiece(t, e)?.Type;
-                    void 0 !== c && i.some(e => o[e - 1] === c) && this.f8S(new MatchThreeGameplayDefine_1.GridPosition(t, e), l, 2) && h++
+                    void 0 !== c && i.some(e => o[e - 1] === c) && this.VoM(new MatchThreeGameplayDefine_1.GridPosition(t, e), l, 2) && h++
                 }
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[MechanicContext.ApplyAllureUltimateRecolor] 心月狐大招颜色排名改色", ["SkillId", s], ["SourceRanks", i.join(",")], ["TargetRank", e], ["Target", l], ["Recolors", h])
         }
     }
-    KrM(e, t, i, h)
+    gyM(e, t, i, h)
     {
         if (0 === t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招来源颜色排名配置为空", ["SkillId", e]), !1;
         if (i <= 0 || h < i) return Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招目标颜色排名配置无效", ["SkillId", e], ["TargetRank", i], ["ColorCount", h]), !1;
@@ -925,7 +925,7 @@ this.z6S.length], ["Recolors", h])
             if (s <= 0 || s > h || s === i) return Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 97, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招来源颜色排名配置无效", ["SkillId", e], ["SourceRank", s], ["TargetRank", i], ["ColorCount", h]), !1;
         return !0
     }
-    C8S(t)
+    HoM(t)
     {
         for (let e = 0; e < t.length - 1; e++)
         {
@@ -933,7 +933,7 @@ this.z6S.length], ["Recolors", h])
 [t[e], t[i]] = [t[i], t[e]]
         }
     }
-    static p8S(h, s)
+    static joM(h, s)
     {
         for (let i = 0; i < h.length - 1; i++)
         {
@@ -942,7 +942,7 @@ this.z6S.length], ["Recolors", h])
             t !== i && ([s[i], s[t]] = [s[t], s[i]], [h[i], h[t]] = [h[t], h[i]])
         }
     }
-    f8S(e, t, i)
+    VoM(e, t, i)
     {
         var h;
         s = this.OQt.Board.GetPiece(e.Row, e.Col);
@@ -950,98 +950,98 @@ this.z6S.length], ["Recolors", h])
     }
     AttachChain(e, t, i, h)
     {
-        i && this.OQt.Board.AppendComponents(e.Row, e.Col; this.o8S);
+        i && this.OQt.Board.AppendComponents(e.Row, e.Col; this.boM);
         var s = this.OQt.Board.AppendComponents(e.Row, e.Col, t);
         s && (h ? this.OQt.SkillTrails.push(new Jobs_1.SkillTrailEvent(e, 1, s)) : this.OQt.PieceAttaches.push(new Jobs_1.PieceAttachEvent(e, s)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MatchThree", 88, "[MechanicContext.AttachChain] 挂锁链", ["Pos", `(${e.Row},${e.Col})`], ["组件Id", t[0]], ["补挂爆炸", i])
     }
     PickChainCells(e)
     {
-        this.z6S.length = 0;
-        this.e8S.length = 0;
-        this.WrM = !1;
-        this.cmM = 0;
-        this.dmM = 0;
-        this.J6S.length = 0;
-        this.Z6S.length = 0;
-        for (let t = this.nvS.length = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
+        this.EoM.length = 0;
+        this.RoM.length = 0;
+        this.myM = !1;
+        this.nUM = 0;
+        this.sUM = 0;
+        this.IoM.length = 0;
+        this.ToM.length = 0;
+        for (let t = this.iAS.length = 0; t < MatchThreeGameplayDefine_1.ROWS; t++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++)
             {
                 var i = this.OQt.Board.GetPiece(t, e);
-                i && (i.Has(1024) && this.e8S.push(new MatchThreeGameplayDefine_1.GridPosition(t, e)), MatchThreeGameplayDefine_1.NormalPieceTypes.has(i.Type)) && !i.Has(2048) && (i.Components.some(e => e instanceof BombComponent_1.BombComponent) ? this.J6S : i.Components.some(e => e instanceof CrossClearComponent_1.CrossClearComponent) ? this.Z6S : this.nvS).push(new MatchThreeGameplayDefine_1.GridPosition(t, e))
+                i && (i.Has(1024) && this.RoM.push(new MatchThreeGameplayDefine_1.GridPosition(t, e)), MatchThreeGameplayDefine_1.NormalPieceTypes.has(i.Type)) && !i.Has(2048) && (i.Components.some(e => e instanceof BombComponent_1.BombComponent) ? this.IoM : i.Components.some(e => e instanceof CrossClearComponent_1.CrossClearComponent) ? this.ToM : this.iAS).push(new MatchThreeGameplayDefine_1.GridPosition(t, e))
             }
-        this.tFa(this.J6S);
-        this.tFa(this.Z6S);
-        this.tFa(this.nvS);
+        this.tFa(this.IoM);
+        this.tFa(this.ToM);
+        this.tFa(this.iAS);
         let t = MatchThreeGameplayDefine_1.CHAIN_SPREAD_DISTANCE;
-        var h = this.mmM(e);
+        var h = this.aUM(e);
         for (void 0 !== h && (t = h);;)
         {
-            if (this.gmM(e, t); this.z6S.length >= e || 0 === this.J6S.length && 0 === this.Z6S.length || t <= 1) break;
+            if (this.hUM(e, t); this.EoM.length >= e || 0 === this.IoM.length && 0 === this.ToM.length || t <= 1) break;
             t--
         }
         for (t = MatchThreeGameplayDefine_1.CHAIN_SPREAD_DISTANCE;;)
         {
-            if (this.fmM(e, t); this.z6S.length >= e || t <= 1) break;
+            if (this.lUM(e, t); this.EoM.length >= e || t <= 1) break;
             t--
         }
-        h = this.WrM;
+        h = this.myM;
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[MechanicContext.PickChainCells] 锁链目标选定", ["需求数量", e], ["选中";
-this.z6S.length], ["实际间距", t], ["选中爆炸";
-this.cmM], ["选中十字";
-this.dmM], ["本批有特效携带者", h]), [this.z6S, h]
+this.EoM.length], ["实际间距", t], ["选中爆炸";
+this.nUM], ["选中十字";
+this.sUM], ["本批有特效携带者", h]), [this.EoM, h]
     }
-    mmM(e)
+    aUM(e)
     {
-        if (!(e < 2 || 0 === this.J6S.length || 0 === this.Z6S.length))
+        if (!(e < 2 || 0 === this.IoM.length || 0 === this.ToM.length))
             for (let i = MatchThreeGameplayDefine_1.CHAIN_SPREAD_DISTANCE; 1 <= i; i--)
-                for (let t = 0; t < this.J6S.length; t++)
+                for (let t = 0; t < this.IoM.length; t++)
                 {
-                    var h = this.J6S[t];
-                    if (MechanicContext.M8S(this.e8S, h, i))
-                        for (let e = 0; e < this.Z6S.length; e++)
+                    var h = this.IoM[t];
+                    if (MechanicContext.QoM(this.RoM, h, i))
+                        for (let e = 0; e < this.ToM.length; e++)
                         {
-                            var s = this.Z6S[e];
-                            if (MechanicContext.M8S(this.e8S, s, i) && !(Math.abs(h.Row - s.Row) + Math.abs(h.Col - s.Col) < i)) return this.J6S.splice(t, 1);
-                            this.Z6S.splice(e, 1);
-                            0 === this.OQt.Rng.Next(2) ? this.z6S.push(h, s) : this.z6S.push(s, h);
-                            this.WrM = !0;
-                            this.cmM++;
-                            this.dmM++, i
+                            var s = this.ToM[e];
+                            if (MechanicContext.QoM(this.RoM, s, i) && !(Math.abs(h.Row - s.Row) + Math.abs(h.Col - s.Col) < i)) return this.IoM.splice(t, 1);
+                            this.ToM.splice(e, 1);
+                            0 === this.OQt.Rng.Next(2) ? this.EoM.push(h, s) : this.EoM.push(s, h);
+                            this.myM = !0;
+                            this.nUM++;
+                            this.sUM++, i
                         }
                 }
     }
-    gmM(e, t)
+    hUM(e, t)
     {
-        let i = this.CmM(e, t);
-        for (; i;) i = this.CmM(e, t)
+        let i = this._UM(e, t);
+        for (; i;) i = this._UM(e, t)
     }
-    fmM(e, t)
+    lUM(e, t)
     {
-        let i = this.y8S(this.nvS, e, t);
-        for (; i;) i = this.y8S(this.nvS, e, t)
+        let i = this.WoM(this.iAS, e, t);
+        for (; i;) i = this.WoM(this.iAS, e, t)
     }
-    CmM(e, t)
+    _UM(e, t)
     {
-        if (this.z6S.length >= e) return !1;
+        if (this.EoM.length >= e) return !1;
         let i = !1;
-        return (i = 0 !== this.J6S.length && (0 === this.Z6S.length || 0 === this.OQt.Rng.Next(2))) ? !!this.pmM(this.J6S, !0, e, t) || this.pmM(this.Z6S, !1, e, t) : !!this.pmM(this.Z6S, !1, e, t) || this.pmM(this.J6S, !0, e, t)
+        return (i = 0 !== this.IoM.length && (0 === this.ToM.length || 0 === this.OQt.Rng.Next(2))) ? !!this.uUM(this.IoM, !0, e, t) || this.uUM(this.ToM, !1, e, t) : !!this.uUM(this.ToM, !1, e, t) || this.uUM(this.IoM, !0, e, t)
     }
-    pmM(e, t, i, h)
+    uUM(e, t, i, h)
     {
-        return !!this.y8S(e, i, h) && (this.WrM = !0, t ? this.cmM++ : this.dmM++, !0)
+        return !!this.WoM(e, i, h) && (this.myM = !0, t ? this.nUM++ : this.sUM++, !0)
     }
-    y8S(t, e, i)
+    WoM(t, e, i)
     {
-        if (!(this.z6S.length >= e))
+        if (!(this.EoM.length >= e))
             for (let e = 0; e < t.length; e++)
-                if (this.S8S(t[e], i)) return this.z6S.push(t[e]), t.splice(e, 1), !0;
+                if (this.KoM(t[e], i)) return this.EoM.push(t[e]), t.splice(e, 1), !0;
         return !1
     }
-    S8S(e, t)
+    KoM(e, t)
     {
-        return MechanicContext.M8S(this.z6S, e, t) && MechanicContext.M8S(this.e8S, e, t)
+        return MechanicContext.QoM(this.EoM, e, t) && MechanicContext.QoM(this.RoM, e, t)
     }
-    static M8S(e, t, i)
+    static QoM(e, t, i)
     {
         return e.every(e => Math.abs(e.Row - t.Row) + Math.abs(e.Col - t.Col) >= i)
     }

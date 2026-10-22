@@ -19,7 +19,7 @@ class GiantActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     {
         super(...arguments);
         this.LSc = void 0;
-        this.V3y = () =>
+        this.Zjy = () =>
         {
             ActivityController_1.ActivityController.JumpAndLogByCallback(this.ActivityBaseData, () =>
             {
@@ -29,7 +29,7 @@ class GiantActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
                 }, UiManager_1.UiManager.OpenView("GiantSystemMainView", i)) : UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
             })
         };
-        this.rfS = i =>
+        this.VRS = i =>
         {
             i === this.ActivityBaseData?.Id && this.LSc?.RefreshFunctionArea()
         }
@@ -40,7 +40,7 @@ class GiantActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.LSc = new GiantActivityInfoPanel_1.GiantActivityInfoPanel(this.ActivityBaseData; this.V3y), await this.LSc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.LSc = new GiantActivityInfoPanel_1.GiantActivityInfoPanel(this.ActivityBaseData; this.Zjy), await this.LSc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnRefreshView()
     {
@@ -56,11 +56,11 @@ class GiantActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.rfS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.VRS)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.rfS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.VRS)
     }
     OnTimer(i)
     {

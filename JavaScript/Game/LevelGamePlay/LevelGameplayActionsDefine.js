@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.ActionSpawnDestructibleActorWithTrackCapability = exports.ActionInteractGravityFlip = exports.ActionInteractFan = exports.ActionSpawnBlueprintActor = exports.ActionTimeTrackControl = exports.ActionBtGm = exports.ActionOpenAdvice = exports.ActionPlotChangeRole = exports.ActionPickupDropItem = exports.ActionBubbleData = exports.ActionPlayBubble = exports.ActionEnterSequenceCamera = exports.ActionPlotInterludeAction = exports.ActionSetSeqCameraTransform = exports.ActionSetNpcPosition = exports.EntityPositionData = exports.ActionMoveToLocation = exports.ActionDeliverQuestBehavior = exports.ActionSubmitQuestBehavior = exports.ActionSendGameplayEvent = exports.ActionCaptureRequest = exports.BreakWeakness = exports.ActionExecution = exports.CommonInteractOption = exports.optionTypeLogString = exports.CommonInteractActions = exports.CommonActionInfo = void 0;
+exports.ActionSpawnDestructibleActorWithTrackCapability = exports.ActionInteractGravityFlip = exports.ActionInteractFan = exports.ActionSpawnBlueprintActor = exports.ActionTimeTrackControl = exports.ActionBtGm = exports.ActionOpenAdvice = exports.ActionPlotChangeRole = exports.ActionPickupDropItem = exports.ActionBubbleData = exports.ActionPlayBubble = exports.ActionEnterSequenceCamera = exports.ActionPlotInterludeAction = exports.ActionSetSeqCameraTransform = exports.ActionSetNpcPosition = exports.EntityPositionData = exports.ActionMoveToLocation = exports.ActionDeliverQuestBehavior = exports.ActionSubmitQuestBehavior = exports.ActionSendGameplayEvent = exports.UltraSkillInteract = exports.ActionCaptureRequest = exports.BreakWeakness = exports.ActionExecution = exports.CommonInteractOption = exports.optionTypeLogString = exports.CommonInteractActions = exports.CommonActionInfo = void 0;
 const Protocol_1 = require("../../Core/Define/Net/Protocol");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 IAction_1 = require("../../UniverseEditor/Interface/IAction");
@@ -65,7 +65,7 @@ class CommonInteractOption
         let t = 0;
         return 6 === this.Context?.Type && this.Context.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? t = this.Context.TreeConfigId : 2 === this.Context?.Type && (t = this.Context.QuestId), t ? ModelManager_1.ModelManager.QuestNewModel.CheckNeedBanQuestPushByFocusMode(t) : this.k_h
     }
-    Init(t, o, s, i, e, r; c = 0; n = 0; h = !1, a)
+    Init(t, o, s, i, e, r; c = 0; n = 0; a = !1, h)
     {
         this.InstanceId = t;
         this.Guid = o.Guid;
@@ -79,8 +79,8 @@ class CommonInteractOption
         this.OptionType = r;
         this.CustomOptionType = c;
         this.ContentType = n;
-        this.DelayRemove = h;
-        this.LockTips = a;
+        this.DelayRemove = a;
+        this.LockTips = h;
         this.ConfirmBox = o.ConfirmBox;
         this.Offset = Vector_1.Vector.Create(o.InteractPointOffset?.X ?? 0, o.InteractPointOffset?.Y ?? 0, o.InteractPointOffset?.Z ?? 0);
         this.ConditionCheck = !1;
@@ -124,6 +124,9 @@ class ActionCaptureRequest
     }
 }
 exports.ActionCaptureRequest = ActionCaptureRequest;
+class UltraSkillInteract
+{}
+exports.UltraSkillInteract = UltraSkillInteract;
 class ActionSendGameplayEvent
 {
     constructor()

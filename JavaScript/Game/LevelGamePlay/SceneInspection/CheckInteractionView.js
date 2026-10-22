@@ -89,7 +89,7 @@ class CheckInteractionView extends UiViewBase_1.UiViewBase
             e.jEs = this.Lo.SaveVarName;
             e.ONs = Protocol_1.Aki.Protocol.ONs.create();
             e.ONs.iTs = 1;
-            e.ONs.oTs = this.G2e, Net_1.Net.Call(28443, e; e =>
+            e.ONs.oTs = this.G2e, Net_1.Net.Call(22272, e; e =>
             {
                 e?.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 上报变量成功")
             });

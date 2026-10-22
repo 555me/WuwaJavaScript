@@ -31,7 +31,7 @@ class TsAnimNotifySummonBeginSkill extends TsAnimNotifyBase_1.default
     {
         var i, e, r, n, l;
         o = o.GetOwner();
-        return !!(o && o instanceof TsBaseCharacter_1.default) && !(!this.ActionSetLocation || !this.ActionSetRotation || !(o = o?.CharacterActorComponent?.Entity)?.Valid || !(i = o.GetComponent(45)) || !i.CurrentSkill || !(e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(o, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom; this.SummonIndex))?.Valid || !(r = e.Entity.GetComponent(45)) || (o = {
+        return !!(o && o instanceof TsBaseCharacter_1.default) && !(!this.ActionSetLocation || !this.ActionSetRotation || !(o = o?.CharacterActorComponent?.Entity)?.Valid || !(i = o.GetComponent(46)) || !i.CurrentSkill || !(e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(o, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom; this.SummonIndex))?.Valid || !(r = e.Entity.GetComponent(46)) || (o = {
             Entity: o,
             SkillComponent: i,
             Skill: i.CurrentSkill

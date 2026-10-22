@@ -33,7 +33,7 @@ class GameplayEventOnceTask
         this.Qor = 0;
         this.B7 = void 0;
         this.bkr = void 0;
-        this.xXv = !1
+        this.szv = !1
     }
     StartTask(t, i, e)
     {
@@ -46,7 +46,7 @@ class GameplayEventOnceTask
     }
     EndTask()
     {
-        this.xXv || (this.xXv = !0; this.B7 && this.bkr?.RemoveGameplayEventListener(this.Qor; this.B7); this.bkr = void 0; this.B7 = void 0)
+        this.szv || (this.szv = !0; this.B7 && this.bkr?.RemoveGameplayEventListener(this.Qor; this.B7); this.bkr = void 0; this.B7 = void 0)
     }
 }
 exports.DEFAULT_SOURCE_SKILL_LEVEL = 1;
@@ -92,7 +92,7 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
     {
         return this.n$t = this.Entity.GetComponent(1);
         this.Pbr = this.GetAbilitySystemComponent();
-        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(225); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
+        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(227); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
     }
     OnEnd()
     {

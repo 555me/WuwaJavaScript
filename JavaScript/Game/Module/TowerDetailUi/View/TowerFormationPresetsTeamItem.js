@@ -46,7 +46,7 @@ this.bZc]]
     }
     Refresh()
     {
-        this.Ia_ = this.$$y();
+        this.Ia_ = this.kiS();
         this.Ea_?.SelectGridProxy(-1);
         this.Ea_?.RefreshByData(this.Ia_)
     }
@@ -57,7 +57,7 @@ this.bZc]]
             e.RefreshRoleState()
         })
     }
-    $$y()
+    kiS()
     {
         var r = [];
         t = ConfigManager_1.ConfigManager.FormationConfig.GetMaxFormationId();

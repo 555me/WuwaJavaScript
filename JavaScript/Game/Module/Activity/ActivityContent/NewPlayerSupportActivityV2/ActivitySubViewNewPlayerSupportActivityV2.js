@@ -41,18 +41,18 @@ class ActivitySubViewNewPlayerSupportActivityV2 extends ActivitySubViewBase_1.Ac
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(2);
             this.h70() ? (this.CNe?.MarkLivenessEntranceClicked(), (e = new GuideView_1.AdventureGuideViewOpenData).OpenTabViewName = "DailyActivityTabView"; e.SkipAdventureManualRequest = !0, UiManager_1.UiManager.OpenView("AdventureGuideView", e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NewPlayer_Experience_002")
         };
-        this.JXv = () =>
+        this.mYv = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(3);
             this.CNe?.MarkGiftPackEntranceClicked();
             this.UU_()?.OpenAdventureV2View()
         };
-        this.ZXv = () =>
+        this.gYv = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(4);
             this.CNe?.MarkWeekCardEntranceClicked(), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTabResolver(ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ResolveWeekCardShopJumpParam)
         };
-        this.eYv = () =>
+        this.fYv = () =>
         {
             ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller.ReportEntranceClick(5);
             this.CNe?.MarkGachaEntranceClicked();
@@ -73,9 +73,9 @@ class ActivitySubViewNewPlayerSupportActivityV2 extends ActivitySubViewBase_1.Ac
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UITexture], [10, UE.UITexture], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.Ath], [3;
-this.JXv], [4;
-this.ZXv], [5;
-this.eYv], [6;
+this.mYv], [4;
+this.gYv], [5;
+this.fYv], [6;
 this.sm1]]
     }
     OnStart()

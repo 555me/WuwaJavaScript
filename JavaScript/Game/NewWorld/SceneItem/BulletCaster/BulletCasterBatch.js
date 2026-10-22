@@ -50,7 +50,7 @@ class BulletCasterBatch
     }
     SetTimeDilationRespectOwnerEntity()
     {
-        var t = this.OwnerEntity.GetComponent(139);
+        var t = this.OwnerEntity.GetComponent(140);
         t = this.OwnerEntity.TimeDilation * (t?.CurrentTimeScale ?? 1);
         this.SetTimeDilation(t)
     }

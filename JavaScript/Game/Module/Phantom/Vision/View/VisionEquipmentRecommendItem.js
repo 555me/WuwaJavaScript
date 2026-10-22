@@ -27,8 +27,8 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Icc = void 0;
-        this.wey = void 0;
-        this.Ley = void 0;
+        this.Kty = void 0;
+        this.Qty = void 0;
         this.Oo_ = new Array;
         this.Go_ = new Array;
         this.Iam = void 0;
@@ -36,41 +36,41 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
         this.No_ = new Array;
         this.Tam = [];
         this.bam = void 0;
-        this.bey = void 0;
-        this.Pey = void 0;
-        this.Aey = void 0;
-        this.sdS = 0;
+        this.Xty = void 0;
+        this.Yty = void 0;
+        this.zty = void 0;
+        this.kES = 0;
         this.O5t = 0;
         this.ko_ = 0;
         this.CurrentPlanInfo = void 0;
-        this.Dey = !1;
+        this.Jty = !1;
         this.Ho_ = void 0;
         this.OnDeselectMainPhantomCallback = void 0;
         this.OnMainPhantomFilterChanged = void 0;
         this.OnPlanChangedCallback = void 0;
         this.OnSelectAllCallback = void 0;
         this.$pt = void 0;
-        this.Uey = () =>
+        this.Zty = () =>
         {
             var t = new VisionRecommendBranchFetterItem_1.VisionRecommendBranchFetterItem;
-            return t.OnSelectedCallback = this.xey;
+            return t.OnSelectedCallback = this.eiy;
             t.SetRoldId(this.ko_), t
         };
-        this.Bey = () =>
+        this.tiy = () =>
         {
             var t = new VisionRecommendBranchFetterItem_1.VisionRecommendBranchFetterItem;
-            return t.OnSelectedCallback = this.Gey;
+            return t.OnSelectedCallback = this.iiy;
             t.SetRoldId(this.ko_), t
         };
-        this.xey = t =>
+        this.eiy = t =>
         {
             var i = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleSystemFetterRecommendList(this.ko_)?.[t];
-            i && (this.Ley?.DeselectCurrentGridProxy(); this.wey?.SelectGridProxy(t); this.qey(i); this.$pt?.StopPlayingSequence(); this.$pt?.PlayOrReplaySequenceByName("Switch"))
+            i && (this.Qty?.DeselectCurrentGridProxy(); this.Kty?.SelectGridProxy(t); this.riy(i); this.$pt?.StopPlayingSequence(); this.$pt?.PlayOrReplaySequenceByName("Switch"))
         };
-        this.Gey = t =>
+        this.iiy = t =>
         {
             var i = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleUsageFetterRecommendList(this.ko_)?.[t];
-            i && (this.wey?.DeselectCurrentGridProxy(); this.Ley?.SelectGridProxy(t); this.qey(i); this.$pt?.StopPlayingSequence(); this.$pt?.PlayOrReplaySequenceByName("Switch"))
+            i && (this.Kty?.DeselectCurrentGridProxy(); this.Qty?.SelectGridProxy(t); this.riy(i); this.$pt?.StopPlayingSequence(); this.$pt?.PlayOrReplaySequenceByName("Switch"))
         };
         this.OnSelectAllBtnClick = t =>
         {
@@ -103,11 +103,11 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
                 }
             this.Wo_()
         };
-        this.Oey = () => new CostDistributionItem;
+        this.oiy = () => new CostDistributionItem;
         this.Ram = t =>
         {
             var i;
-            this.Iam && t.Info.GetMonsterId() === this.Iam.MonsterId && t.Info.GetFetterGroupId() === this.Iam.FetterGroupId ? (this.Fey(t, !0); this.ClearSelectMainPhantom()) : ((i = new VisionRecommendModel_1.VisionMainSelectPhantomData).MonsterId = t.Info.GetMonsterId(); i.FetterGroupId = t.Info.GetFetterGroupId(); this.Iam = i; this.g_m(this.ko_); this.Wo_(); this.Fey(t, !1))
+            this.Iam && t.Info.GetMonsterId() === this.Iam.MonsterId && t.Info.GetFetterGroupId() === this.Iam.FetterGroupId ? (this.niy(t, !0); this.ClearSelectMainPhantom()) : ((i = new VisionRecommendModel_1.VisionMainSelectPhantomData).MonsterId = t.Info.GetMonsterId(); i.FetterGroupId = t.Info.GetFetterGroupId(); this.Iam = i; this.g_m(this.ko_); this.Wo_(); this.niy(t, !1))
         };
         this.Qo_ = s =>
         {
@@ -146,25 +146,25 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
     async OnBeforeStartAsync()
     {
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem().GetAttachUIChild(0));
-        this.Ney();
-        this.Aey = new GenericLayout_1.GenericLayout(this.GetLayoutBase(9); this.Oey; this.GetItem(10)?.GetOwner());
+        this.siy();
+        this.zty = new GenericLayout_1.GenericLayout(this.GetLayoutBase(9); this.oiy; this.GetItem(10)?.GetOwner());
         this.Icc = new VisionEquipmentRecommendItemTop;
         this.bam = new MainRecommendPhantom;
-        this.bey = new MainRecommendAttr;
-        this.Pey = new SubRecommendAttr;
+        this.Xty = new MainRecommendAttr;
+        this.Yty = new SubRecommendAttr;
         this.Icc.OnToggleClickCallback = this.OnSelectAllBtnClick;
-        this.bey.OnToggleAllCallback = this.OnMainAttrSelectAllBtnClick;
-        this.Pey.OnToggleAllCallback = this.OnSubAttrSelectAllBtnClick, await Promise.all([this.Icc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.Xty.OnToggleAllCallback = this.OnMainAttrSelectAllBtnClick;
+        this.Yty.OnToggleAllCallback = this.OnSubAttrSelectAllBtnClick, await Promise.all([this.Icc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
 this.bam.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-this.bey.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
-this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
+this.Xty.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
+this.Yty.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
-    Ney()
+    siy()
     {
-        this.wey = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0); this.Uey; this.GetItem(1)?.GetOwner());
-        this.Ley = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2); this.Bey; this.GetItem(3)?.GetOwner())
+        this.Kty = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0); this.Zty; this.GetItem(1)?.GetOwner());
+        this.Qty = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2); this.tiy; this.GetItem(3)?.GetOwner())
     }
-    qey(t)
+    riy(t)
     {
         var i = 0 === t.GetUsage();
         this.SetCurrentPlan(t, i)
@@ -182,34 +182,34 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     ChangeCost(t, i)
     {
         this.ko_ = i;
-        this.sdS = t;
+        this.kES = t;
         this.g_m(i);
         t = this.CurrentPlanInfo ?? this.MatchDefaultPlan(i);
-        t && (t === this.CurrentPlanInfo ? this.Wo_() : this.Vey(t))
+        t && (t === this.CurrentPlanInfo ? this.Wo_() : this.aiy(t))
     }
-    Vey(t)
+    aiy(t)
     {
         var i = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleSystemFetterRecommendList(this.ko_);
-        i = (this.GetItem(11)?.SetUIActive(!0); this.wey?.RefreshByData(i, () =>
+        i = (this.GetItem(11)?.SetUIActive(!0); this.Kty?.RefreshByData(i, () =>
         {
-            this.wey?.SelectGridProxyByKey(t, !0)
+            this.Kty?.SelectGridProxyByKey(t, !0)
         }), ModelManager_1.ModelManager.VisionRecommendModel.GetRoleUsageFetterRecommendList(this.ko_));
-        i && 0 < i.length ? (this.GetItem(12)?.SetUIActive(!0); this.Ley?.RefreshByData(i, () =>
+        i && 0 < i.length ? (this.GetItem(12)?.SetUIActive(!0); this.Qty?.RefreshByData(i, () =>
         {
-            this.Ley?.SelectGridProxyByKey(t, !0)
+            this.Qty?.SelectGridProxyByKey(t, !0)
         })) : this.GetItem(12)?.SetUIActive(!1)
     }
     SetCurrentPlan(t, i)
     {
         var e = this.CurrentPlanInfo === t;
         this.CurrentPlanInfo = t;
-        this.Dey = i, e || (this.Oo_.length = 0; this.Go_.length = 0; this.Iam = void 0);
-        this.Hey();
+        this.Jty = i, e || (this.Oo_.length = 0; this.Go_.length = 0; this.Iam = void 0);
+        this.hiy();
         this.g_m(this.ko_);
         this.Wo_();
         this.OnPlanChangedCallback?.(this.CurrentPlanInfo)
     }
-    Hey()
+    hiy()
     {
         this.Icc?.Refresh(this.CurrentPlanInfo.BuildFetterItemDataList())
     }
@@ -219,7 +219,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         if (e)
         {
             var s = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleSystemFetterRecommendList(i);
-            const r = this.jey(i);
+            const r = this.liy(i);
             let t = void 0;
             if (0 === r) t = s[0];
             else
@@ -228,7 +228,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
                 if (0 === e.length) t = s[0];
                 else
                 {
-                    const h = this.$ey(i);
+                    const h = this._iy(i);
                     t = (t = (t = e.find(t =>
                     {
                         var i = t.GetRecommendFetterGroupId();
@@ -241,13 +241,13 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 88, "recommendList is null")
     }
-    jey(t)
+    liy(t)
     {
         var i;
-        e = this.$ey(t);
-        return 0 === e.length ? 0 : 1 === e.length ? e[0] : 2 === e.length && (i = this.Wey(t, e[0])) !== (t = this.Wey(t, e[1])) ? t < i ? e[0] : e[1] : 0
+        e = this._iy(t);
+        return 0 === e.length ? 0 : 1 === e.length ? e[0] : 2 === e.length && (i = this.uiy(t, e[0])) !== (t = this.uiy(t, e[1])) ? t < i ? e[0] : e[1] : 0
     }
-    $ey(t)
+    _iy(t)
     {
         t = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t);
         if (!t) return [];
@@ -270,7 +270,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         }
         return h
     }
-    Wey(t, i)
+    uiy(t, i)
     {
         var e;
         t = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t);
@@ -299,11 +299,11 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         }
         else this.Icc?.SetToggleState(0)
     }
-    yTy()
+    ZPy()
     {
         return 0 < this.Fo_.length && this.Oo_.length === this.Fo_.length
     }
-    P9y()
+    qJy()
     {
         return 0 < this.No_.length && this.Go_.length === this.No_.length
     }
@@ -319,7 +319,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
     g_m(t)
     {
-        let i = this.sdS;
+        let i = this.kES;
         this.Iam && (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(this.Iam.MonsterId)[0].Rarity; i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(e).Cost);
         this.O5t = i;
         var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(t, i);
@@ -337,7 +337,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
                     } t || this.Oo_.splice(i, 1)
             }
         }
-        var r = this.Qey();
+        var r = this.ciy();
         if (r)
             for (let i = this.Go_.length - 1; 0 <= i; i--)
             {
@@ -352,11 +352,11 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
     Wo_()
     {
-        this.Xey();
-        this.Yey();
-        this.zey(), void 0 !== this.Ho_ && this.Ho_()
+        this.diy();
+        this.miy();
+        this.giy(), void 0 !== this.Ho_ && this.Ho_()
     }
-    Xey()
+    diy()
     {
         this.bam?.SetUiActive(!0);
         ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom = this.Iam;
@@ -373,29 +373,29 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         }
         this.bam?.Refresh(this.Tam)
     }
-    Yey()
+    miy()
     {
         ModelManager_1.ModelManager.VisionRecommendModel.CurrentSelectMainAttrArray = this.Oo_;
         ModelManager_1.ModelManager.VisionRecommendModel.CurrentSelectSubAttrArray = this.Go_;
-        0 === this.O5t ? this.Jey() : this.Zey(this.O5t);
-        this.bey?.SetToggleAllState(this.yTy());
-        this.ety();
-        this.Pey?.SetToggleAllState(this.P9y())
+        0 === this.O5t ? this.fiy() : this.Ciy(this.O5t);
+        this.Xty?.SetToggleAllState(this.ZPy());
+        this.piy();
+        this.Yty?.SetToggleAllState(this.qJy())
     }
-    Jey()
+    fiy()
     {
         this.Fo_.length = 0;
-        var t = [4, 3, 1].map(t => this.STy(t, !0, 1));
-        this.bey?.Refresh(t)
+        var t = [4, 3, 1].map(t => this.eDy(t, !0, 1));
+        this.Xty?.Refresh(t)
     }
-    Zey(t)
+    Ciy(t)
     {
         this.Fo_.length = 0;
-        this.bey?.Refresh([this.STy(t, !0)])
+        this.Xty?.Refresh([this.eDy(t, !0)])
     }
-    STy(t, i, e)
+    eDy(t, i, e)
     {
-        var s = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleMainAttrRecommendListByPlan(this.ko_, t; this.Dey);
+        var s = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleMainAttrRecommendListByPlan(this.ko_, t; this.Jty);
         r = [];
         if (0 < s.length)
         {
@@ -417,21 +417,21 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
             Items: r
         }
     }
-    Qey()
+    ciy()
     {
         if (0 !== this.O5t) return t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(this.ko_; this.O5t);
-        this.Dey ? t?.GetOfficialSubAttrRecommendInfo() : t?.GetUsageSubAttrRecommendInfo();
+        this.Jty ? t?.GetOfficialSubAttrRecommendInfo() : t?.GetUsageSubAttrRecommendInfo();
         var t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleAllAttrRecommendInfo(this.ko_);
         if (t)
             for (var [, i] of t)
             {
-                i = this.Dey ? i.GetOfficialSubAttrRecommendInfo() : i.GetUsageSubAttrRecommendInfo();
+                i = this.Jty ? i.GetOfficialSubAttrRecommendInfo() : i.GetUsageSubAttrRecommendInfo();
                 if (0 < i.length) return i
             }
     }
-    ety()
+    piy()
     {
-        var t = this.Qey();
+        var t = this.ciy();
         if (t && 0 !== t.length)
         {
             this.No_.length = 0;
@@ -448,17 +448,17 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
             }
         }
         else this.No_.length = 0;
-        this.Pey?.Refresh(this.No_)
+        this.Yty?.Refresh(this.No_)
     }
-    zey()
+    giy()
     {
-        var t = this.tty();
-        t = (this.GetText(8)?.SetText(t.toString()); this.ity(t));
-        this.Aey?.RefreshByData(t)
+        var t = this.viy();
+        t = (this.GetText(8)?.SetText(t.toString()); this.yiy(t));
+        this.zty?.RefreshByData(t)
     }
-    tty()
+    viy()
     {
-        if (this.Iam) return this.rty(this.Iam.MonsterId);
+        if (this.Iam) return this.Siy(this.Iam.MonsterId);
         var t = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.ko_);
         if (t)
         {
@@ -480,17 +480,17 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         {
             let i = r[0];
             for (let t = 1; t < r.length; t++) r[t].GetUsage() > i.GetUsage() && (i = r[t]);
-            return this.rty(i.GetMonsterId())
+            return this.Siy(i.GetMonsterId())
         }
         return 0
     }
-    ity(t)
+    yiy(t)
     {
         var i = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel();
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionRecommendRuleLevel();
-        return i < CALABASH_LOW_LEVEL ? 1 !== t ? [1, 1, 1, 1] : [...PhantomBattleDefine_1.costListRecommendLowLevel.slice(0, 1), 1, 1, 1] : i < e ? (e = (i = [...PhantomBattleDefine_1.costListRecommendLowLevel]).indexOf(t), i.splice(0 <= e ? e : i.length - 1, 1), i.sort((t, i) => i - t), i) : this.oty(t)
+        return i < CALABASH_LOW_LEVEL ? 1 !== t ? [1, 1, 1, 1] : [...PhantomBattleDefine_1.costListRecommendLowLevel.slice(0, 1), 1, 1, 1] : i < e ? (e = (i = [...PhantomBattleDefine_1.costListRecommendLowLevel]).indexOf(t), i.splice(0 <= e ? e : i.length - 1, 1), i.sort((t, i) => i - t), i) : this.Miy(t)
     }
-    oty(t)
+    Miy(t)
     {
         if (!this.CurrentPlanInfo) return [];
         var i = this.CurrentPlanInfo.GetCostCombinations();
@@ -505,7 +505,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         }
         return s
     }
-    rty(t)
+    Siy(t)
     {
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t);
         if (t && 0 < t.length)
@@ -515,7 +515,7 @@ this.Pey.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         }
         return 0
     }
-    Fey(i, e)
+    niy(i, e)
     {
         if (this.OnMainPhantomFilterChanged)
         {
@@ -572,7 +572,7 @@ class SubRecommendAttr extends UiPanelBase_1.UiPanelBase
         {
             return new AttrContent
         };
-        this.MTy = t =>
+        this.tDy = t =>
         {
             this.OnToggleAllCallback?.(t)
         }
@@ -581,7 +581,7 @@ class SubRecommendAttr extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem], [2, UE.UIExtendToggle]];
         this.BtnBindInfo = [[2;
-this.MTy]]
+this.tDy]]
     }
     OnStart()
     {
@@ -631,7 +631,7 @@ class MainRecommendAttr extends UiPanelBase_1.UiPanelBase
         {
             return new MainRecommendAttrItem
         };
-        this.MTy = t =>
+        this.tDy = t =>
         {
             this.OnToggleAllCallback?.(t)
         }
@@ -640,7 +640,7 @@ class MainRecommendAttr extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem], [2, UE.UIExtendToggle]];
         this.BtnBindInfo = [[2;
-this.MTy]]
+this.tDy]]
     }
     OnStart()
     {
@@ -845,7 +845,7 @@ class VisionRecommendFetterItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.nty = void 0;
+        this.Eiy = void 0;
         this.OnSelectedCallback = void 0;
         this.N8e = t =>
         {
@@ -860,7 +860,7 @@ this.N8e]]
     }
     async OnBeforeStartAsync()
     {
-        this.nty = new VisionEquipmentRecommendFetterGroupView_1.VisionEquipmentRecommendFetterGroupView, await this.nty.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.Eiy = new VisionEquipmentRecommendFetterGroupView_1.VisionEquipmentRecommendFetterGroupView, await this.Eiy.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
     OnStart()
     {
@@ -870,10 +870,10 @@ this.N8e]]
     }
     Refresh(t, i, e)
     {
-        this.nty?.Refresh(t.BuildFetterList());
-        this.sty(t.GetUsageText())
+        this.Eiy?.Refresh(t.BuildFetterList());
+        this.Iiy(t.GetUsageText())
     }
-    sty(t)
+    Iiy(t)
     {
         this.GetText(2)?.SetText(t)
     }

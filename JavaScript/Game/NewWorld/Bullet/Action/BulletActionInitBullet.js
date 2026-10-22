@@ -30,7 +30,7 @@ class BulletActionInitBullet extends BulletActionBase_1.BulletActionBase
         o = (e.SetTargetById(o), e.AttackerCreatureDataComp);
         if (o)
         {
-            o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? e.AttackerCamp = o.GetEntityCamp() : e.AttackerCamp = 0;
+            o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS ? e.AttackerCamp = o.GetEntityCamp() : e.AttackerCamp = 0;
             e.IsAutonomousProxy = e.AttackerActorComp.IsAutonomousProxy;
             e.AttackerPlayerId = o.GetPlayerId();
             e.SkillLevel = e.AttackerSkillComp?.GetSkillLevelBySkillInfoId(l.SkillId) ?? 0;

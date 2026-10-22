@@ -48,7 +48,7 @@ class RoverlikeSubViewSelectReinforcement extends RoverlikeActionSubViewBase_1.R
             var e = new RoverlikeReinforcementCardItem_1.RoverlikeReinforcementCardItem;
             return e.BindOnItemSelect(this.HUv), e
         };
-        this.uXy = () =>
+        this.OnS = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeSelectReinforcement"), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         };
@@ -102,7 +102,7 @@ this.Htu]]
                 };
                 e.push(t)
             }
-            this.FUv.RefreshByData(e; this.uXy, !0)
+            this.FUv.RefreshByData(e; this.OnS, !0)
         }
     }
     jUv()

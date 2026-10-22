@@ -65,14 +65,14 @@ class TsTaskPatrol extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var s;
         e = t.AiController;
-        e ? (this.PatrolLogic = e.AiPatrol; this.PatrolConfig = this.PatrolLogic.GetConfig(); this.PatrolConfig && (this.Entity = e.CharAiDesignComp.Entity; this.MoveComp = this.Entity.GetComponent(50); this.StateComp = this.Entity.GetComponent(117); this.ActorComp = e.CharActorComp; this.PatrolConfig.ContainZ && e.CharActorComp?.Actor.KuroSetMovementMode(
+        e ? (this.PatrolLogic = e.AiPatrol; this.PatrolConfig = this.PatrolLogic.GetConfig(); this.PatrolConfig && (this.Entity = e.CharAiDesignComp.Entity; this.MoveComp = this.Entity.GetComponent(51); this.StateComp = this.Entity.GetComponent(118); this.ActorComp = e.CharActorComp; this.PatrolConfig.ContainZ && e.CharActorComp?.Actor.KuroSetMovementMode(
         {
             Mode: 5,
             Context: "[TsTaskPatrol.ReceiveExecuteAI]"
         }); this.HandleMoveEnd || (this.HandleMoveEnd = t =>
         {
             this.ExecuteMoveEnd(t)
-        }); this.InitPatrolInfo(); this.PatrolLogic?.PatrolPoint) ? ((s = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.CharActorComp.CreatureData.GetCreatureDataId()); s.V4n = !this.PatrolLogic.StartWithInversePath, Net_1.Net.Call(29907, s, () =>
+        }); this.InitPatrolInfo(); this.PatrolLogic?.PatrolPoint) ? ((s = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.CharActorComp.CreatureData.GetCreatureDataId()); s.V4n = !this.PatrolLogic.StartWithInversePath, Net_1.Net.Call(26715, s, () =>
         {}); this.MoveToPatrolPoint(), void 0 !== e.AiPatrol.StartWithInversePath && (e.AiPatrol.StartWithInversePath = void 0)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!1))
     }
@@ -159,7 +159,7 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
     OnClear()
     {
         var t;
-        this.AIOwner instanceof TsAiController_1.default && (EntitySystem_1.EntitySystem.Get(this.Entity.Id) && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(27475, t, () =>
+        this.AIOwner instanceof TsAiController_1.default && (EntitySystem_1.EntitySystem.Get(this.Entity.Id) && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(24266, t, () =>
         {})); this.MoveComp && (this.TsMoveOnePath && this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy); this.MoveComp.IsSpecialMove = !1); this.Entity = void 0; this.ActorComp = void 0; this.MoveComp = void 0; this.StateComp = void 0; this.PatrolLogic = void 0; this.PatrolConfig = void 0)
     }
 }

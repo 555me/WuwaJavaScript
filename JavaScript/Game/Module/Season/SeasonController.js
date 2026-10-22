@@ -103,7 +103,7 @@ class SeasonController extends ControllerBase_1.ControllerBase
         r = SeasonController.EB1(e.CurrentValue, n);
         e.PushSwitchJob(o, n, r, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "推入切换任务", ["targetSeason", (0, SeasonDefine_1.formatSeason)(o.Season)], ["targetValue", n], ["distance", r], ["speed", o.TransitionSpeed]), 2 !== e.DriverPhase && SeasonController.Afv(e, 2)
     }
-    static QYv(e, o)
+    static bYv(e, o)
     {
         var a = e.OnComplete;
         if (a)
@@ -137,7 +137,7 @@ class SeasonController extends ControllerBase_1.ControllerBase
     static xfv(e, o)
     {
         var a = e.PeekSwitchHead();
-        a ? (o = a.Speed * o) < a.RemainDistance ? (e.CurrentValue = SeasonController.kfv(e.CurrentValue + o), a.RemainDistance -= o) : (e.CurrentValue = a.TargetValue, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "切换任务完成", ["season", (0, SeasonDefine_1.formatSeason)(a.TargetSeason)], ["value", a.TargetValue]), (o = e.PopSwitchHead()) && SeasonController.QYv(o, !0), e.PeekSwitchHead() || SeasonController.Gfv(e)) : SeasonController.Gfv(e)
+        a ? (o = a.Speed * o) < a.RemainDistance ? (e.CurrentValue = SeasonController.kfv(e.CurrentValue + o), a.RemainDistance -= o) : (e.CurrentValue = a.TargetValue, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Season", 19, "切换任务完成", ["season", (0, SeasonDefine_1.formatSeason)(a.TargetSeason)], ["value", a.TargetValue]), (o = e.PopSwitchHead()) && SeasonController.bYv(o, !0), e.PeekSwitchHead() || SeasonController.Gfv(e)) : SeasonController.Gfv(e)
     }
     static Gfv(e)
     {

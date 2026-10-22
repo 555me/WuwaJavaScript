@@ -153,7 +153,7 @@ class MoraleAreaData
     }
     IsAreaBuffActive()
     {
-        return !!(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(230))?.HasBuff(this.Config.BuffId) || !!(ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(219))?.HasBuff(this.Config.BuffId)
+        return !!(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(232))?.HasBuff(this.Config.BuffId) || !!(ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(221))?.HasBuff(this.Config.BuffId)
     }
     SetNewActiveAreaBuff(t)
     {

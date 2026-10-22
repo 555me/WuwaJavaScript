@@ -19,7 +19,7 @@ class DgmClawMovingUpState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
         this.ZS0 = 0;
         this.tM0 = 0;
         this.iM0 = 0;
-        this.Tmy = -1;
+        this.TCy = -1;
         this.StateInternal = 2;
         this.eM0 = e;
         this.NextStateMap.set(0, () => this.Owner.IsMachineActive);
@@ -33,7 +33,7 @@ class DgmClawMovingUpState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
     }
     Update(t)
     {
-        this.Tmy < 0 && (this.Tmy = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor));
+        this.TCy < 0 && (this.TCy = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor));
         let i = this.jnr * t / 10;
         this.iM0 += i;
         var t = this.iM0 >= this.tM0;
@@ -45,15 +45,15 @@ class DgmClawMovingUpState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
     }
     Pause()
     {
-        0 < this.Tmy && (AudioSystem_1.AudioSystem.ExecuteAction(this.Tmy, 0); this.Tmy = -1)
+        0 < this.TCy && (AudioSystem_1.AudioSystem.ExecuteAction(this.TCy, 0); this.TCy = -1)
     }
     Resume()
     {
-        this.Tmy < 0 && (this.Tmy = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor))
+        this.TCy < 0 && (this.TCy = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor))
     }
     Exit()
     {
-        0 < this.Tmy && (AudioSystem_1.AudioSystem.ExecuteAction(this.Tmy, 0); this.Tmy = -1)
+        0 < this.TCy && (AudioSystem_1.AudioSystem.ExecuteAction(this.TCy, 0); this.TCy = -1)
     }
 }
 exports.DgmClawMovingUpState = DgmClawMovingUpState;

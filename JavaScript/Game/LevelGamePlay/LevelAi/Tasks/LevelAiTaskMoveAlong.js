@@ -18,7 +18,7 @@ class LevelAiTaskMoveAlong extends LevelAiTask_1.LevelAiTask
     ExecuteTask()
     {
         var e;
-        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50);
+        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(51);
         this.Gce ? (e = {
             Points: this.PathPoint,
             Navigation: this.Navigation,

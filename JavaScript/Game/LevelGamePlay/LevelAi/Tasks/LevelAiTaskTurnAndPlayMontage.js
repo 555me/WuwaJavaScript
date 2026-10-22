@@ -38,7 +38,7 @@ class LevelAiTaskTurnAndPlayMontage extends LevelAiTask_1.LevelAiTask
                 this.KTe = 2;
                 break;
             case 2:
-                GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Tae) < TOLERANCE && (this.Tae.Entity.GetComponent(50).CharacterMovement.MovementMode = this.WTe; this.KTe = 3);
+                GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Tae) < TOLERANCE && (this.Tae.Entity.GetComponent(51).CharacterMovement.MovementMode = this.WTe; this.KTe = 3);
                 break;
             case 3:
                 this.XTe();
@@ -53,7 +53,7 @@ this.KTe])
     }
     AbortTask()
     {
-        return this.KTe < 3 ? this.Tae?.ClearInput() : this.CreatureDataComponent.Entity.GetComponent(52).VolatileMontageStopByLoad(3; this.bTe, 0), 2
+        return this.KTe < 3 ? this.Tae?.ClearInput() : this.CreatureDataComponent.Entity.GetComponent(53).VolatileMontageStopByLoad(3; this.bTe, 0), 2
     }
     OnTaskFinished(t)
     {
@@ -64,13 +64,13 @@ this.KTe])
     {
         var t;
         e = this.Params;
-        e ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId)) ? (this.Tae = t.Entity.GetComponent(3), (t = t.Entity.GetComponent(50)?.CharacterMovement)?.IsValid() ? (this.WTe = t.MovementMode; t.MovementMode = 1; t = Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Tae, t, TURN_SPEED)) : this.FinishLatentTask(1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]); this.FinishLatentTask(1)) : this.FinishLatentTask(1)
+        e ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId)) ? (this.Tae = t.Entity.GetComponent(3), (t = t.Entity.GetComponent(51)?.CharacterMovement)?.IsValid() ? (this.WTe = t.MovementMode; t.MovementMode = 1; t = Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Tae, t, TURN_SPEED)) : this.FinishLatentTask(1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]); this.FinishLatentTask(1)) : this.FinishLatentTask(1)
     }
     XTe()
     {
         var t, e;
         i = this.Params;
-        i ? (this.NTe = i.LoopDuration ?? 0; this.OTe = i.RepeatTimes ?? 0; t = this.CreatureDataComponent.Entity.GetComponent(52); i = {
+        i ? (this.NTe = i.LoopDuration ?? 0; this.OTe = i.RepeatTimes ?? 0; t = this.CreatureDataComponent.Entity.GetComponent(53); i = {
             IsAbp: i.IsAbpMontage,
             MontageId: i.MontageId
         }; e = t.GetMontageStateParam(i), (i = t.GetMontagePath(i)) ? this.bTe = t.VolatileMontagePlayByLoad(3, i, e, void 0; t =>

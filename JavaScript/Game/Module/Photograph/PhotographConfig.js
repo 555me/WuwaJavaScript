@@ -154,11 +154,6 @@ class PhotographConfig extends ConfigBase_1.ConfigBase
     {
         return !(o <= 0) && (this.GetPhotoModeConfigByType(e)?.BanSubTabList.includes(o) ?? !1)
     }
-    GetModeCollisionRadius(e, o)
-    {
-        e = this.GetPhotoModeConfigByType(e);
-        return e ? 0 < e.CollisionRadius ? e.CollisionRadius : o + e.CollisionRadiusOffset : o
-    }
     GetPhotoTemplateListByGroupId(e)
     {
         return PhotoTemplateByGroupId_1.configPhotoTemplateByGroupId.GetConfigList(e)

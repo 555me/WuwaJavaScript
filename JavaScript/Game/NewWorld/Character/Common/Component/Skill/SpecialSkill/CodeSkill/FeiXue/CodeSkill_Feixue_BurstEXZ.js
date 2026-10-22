@@ -21,31 +21,31 @@ class CodeSkill_Feixue_BurstEXZ extends CodeSkillBase_1.CodeSkillBase
     {
         super(...arguments);
         this.KTe = 0;
-        this.tzv = !1;
-        this.izv = 0;
-        this.rzv = !1;
-        this.ozv = Vector_1.Vector.Create()
+        this.lzv = !1;
+        this._zv = 0;
+        this.uzv = !1;
+        this.czv = Vector_1.Vector.Create()
     }
     OnBegin(t)
     {
         this.KTe = 0;
-        this.tzv = !1;
-        this.izv = 0;
-        this.rzv = !1;
+        this.lzv = !1;
+        this._zv = 0;
+        this.uzv = !1;
         this.SkillComp.SetSkillPriority(t.SkillId, INTERRUPT_PRIORITY);
-        this.Entity.GetComponent(225)?.HasTag(-1898186757) ? this.wzv(t, 1) : this.Lzv(t)
+        this.Entity.GetComponent(227)?.HasTag(-1898186757) ? this.Bzv(t, 1) : this.kzv(t)
     }
     OnTick(t, i)
     {
         var s;
-        3 === this.KTe && (s = this.Entity.GetComponent(225)) && (s.HasAllTag([40422668, -1867662364]) ? this.azv(i) : this.rzv || (this.rzv = !0, s.HasAnyTag([-1898186757]) ? (this.tzv = !0; this.hzv(i)) : this.EndSelf(i)))
+        3 === this.KTe && (s = this.Entity.GetComponent(227)) && (s.HasAllTag([40422668, -1867662364]) ? this.gzv(i) : this.uzv || (this.uzv = !0, s.HasAnyTag([-1898186757]) ? (this.lzv = !0; this.fzv(i)) : this.EndSelf(i)))
     }
     OnEnd(t)
     {
         this.Entity.GetComponent(3)?.Actor.CapsuleComponent?.SetCollisionResponseToChannel(2, 2);
-        this.Entity.GetComponent(196)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)
+        this.Entity.GetComponent(197)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)
     }
-    wzv(t, i)
+    Bzv(t, i)
     {
         this.KTe = i;
         this.SkillComp.PlaySkillMontage(GROUND_ATTACK_MONTAGE_INDEX, "", 0, () =>
@@ -56,71 +56,71 @@ class CodeSkill_Feixue_BurstEXZ extends CodeSkillBase_1.CodeSkillBase
             this.EndSelf(t)
         }) || this.EndSelf(t)
     }
-    Lzv(i)
+    kzv(i)
     {
         this.KTe = 2;
         this.SkillComp.PlaySkillMontage(AIR_RISE_MONTAGE_INDEX, "", 0; t =>
         {
-            this.bzv(i, t)
+            this.Gzv(i, t)
         }; t =>
         {
-            this.Pzv(i, t)
+            this.qzv(i, t)
         }) || this.EndSelf(i)
     }
-    Pzv(t, i)
+    qzv(t, i)
     {
-        2 === this.KTe && (i ? this.EndSelf(t) : this.lzv(t))
+        2 === this.KTe && (i ? this.EndSelf(t) : this.Czv(t))
     }
-    bzv(t, i)
+    Gzv(t, i)
     {
-        2 === this.KTe && (i ? this.EndSelf(t) : this.lzv(t))
+        2 === this.KTe && (i ? this.EndSelf(t) : this.Czv(t))
     }
-    lzv(i)
+    Czv(i)
     {
         this.KTe = 3;
         this.SkillComp.PlaySkillMontage(AIR_ATTACK_MONTAGE_INDEX, "", 0; t =>
         {
-            this.Dzv(i, t)
+            this.Ozv(i, t)
         }; t =>
         {
-            this.Azv(i, t)
-        }) ? this.uzv() : this.EndSelf(i)
+            this.Fzv(i, t)
+        }) ? this.vzv() : this.EndSelf(i)
     }
-    Dzv(t, i)
+    Ozv(t, i)
     {
-        i && this.tzv || this.EndSelf(t)
+        i && this.lzv || this.EndSelf(t)
     }
-    Azv(t, i)
+    Fzv(t, i)
     {
-        this.tzv || this.EndSelf(t)
+        this.lzv || this.EndSelf(t)
     }
-    hzv(i)
+    fzv(i)
     {
         this.KTe = 4;
         this.SkillComp.PlaySkillMontage(LAND_ATTACK_MONTAGE_INDEX, "", 0; t =>
         {
-            this.Uzv(i, t)
+            this.Nzv(i, t)
         }; t =>
         {
-            this.xzv(i, t)
+            this.Vzv(i, t)
         }) || this.EndSelf(i)
     }
-    xzv(t, i)
+    Vzv(t, i)
     {
-        4 === this.KTe && (i ? this.EndSelf(t) : this.wzv(t, 5))
+        4 === this.KTe && (i ? this.EndSelf(t) : this.Bzv(t, 5))
     }
-    Uzv(t, i)
+    Nzv(t, i)
     {
-        4 === this.KTe && (i ? this.EndSelf(t) : this.wzv(t, 5))
+        4 === this.KTe && (i ? this.EndSelf(t) : this.Bzv(t, 5))
     }
-    azv(t)
+    gzv(t)
     {
-        this.Entity.GetComponent(196)?.CharacterMovement?.Kuro_GetBlockActorWhenMove() instanceof UE.StaticMeshActor ? (this.izv += UE.GameplayStatics.GetWorldDeltaSeconds(GlobalData_1.GlobalData.World); this.izv > MAX_BLOCK_TIME && this.EndSelf(t)) : this.izv = 0
+        this.Entity.GetComponent(197)?.CharacterMovement?.Kuro_GetBlockActorWhenMove() instanceof UE.StaticMeshActor ? (this._zv += UE.GameplayStatics.GetWorldDeltaSeconds(GlobalData_1.GlobalData.World); this._zv > MAX_BLOCK_TIME && this.EndSelf(t)) : this._zv = 0
     }
-    uzv()
+    vzv()
     {
-        var t = this.Entity.GetComponent(196);
-        t && (this.ozv.DeepCopy(t.GravityUp); this.ozv.MultiplyEqual(SLAM_DOWN_SPEED); t.SetForceSpeed(this.ozv))
+        var t = this.Entity.GetComponent(197);
+        t && (this.czv.DeepCopy(t.GravityUp); this.czv.MultiplyEqual(SLAM_DOWN_SPEED); t.SetForceSpeed(this.czv))
     }
 }
 exports.CodeSkill_Feixue_BurstEXZ = CodeSkill_Feixue_BurstEXZ;

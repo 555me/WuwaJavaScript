@@ -64,6 +64,38 @@ class TetrisGem
     {
         return this.twosealpath()
     }
+    get BombBgPath()
+    {
+        return this.bombbgpath()
+    }
+    get BombLargeIconPath()
+    {
+        return this.bomblargeiconpath()
+    }
+    get BombSmallIconPath()
+    {
+        return this.bombsmalliconpath()
+    }
+    get SuperBombBgPath()
+    {
+        return this.superbombbgpath()
+    }
+    get SuperBombLargeIconPath()
+    {
+        return this.superbomblargeiconpath()
+    }
+    get SuperBombSmallIconPath()
+    {
+        return this.superbombsmalliconpath()
+    }
+    get BombDecorationColorValue()
+    {
+        return this.bombdecorationcolorvalue()
+    }
+    get BombDecorationChargeColorValue()
+    {
+        return this.bombdecorationchargecolorvalue()
+    }
     __init(t, e)
     {
         return this.z7 = t;
@@ -147,6 +179,54 @@ class TetrisGem
     twosealpath(t)
     {
         var e = this.J7.__offset(this.z7, 28);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    bombbgpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 30);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    bomblargeiconpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 32);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    bombsmalliconpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 34);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    superbombbgpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 36);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    superbomblargeiconpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 38);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    superbombsmalliconpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 40);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    bombdecorationcolorvalue(t)
+    {
+        var e = this.J7.__offset(this.z7, 42);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    bombdecorationchargecolorvalue(t)
+    {
+        var e = this.J7.__offset(this.z7, 44);
         e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

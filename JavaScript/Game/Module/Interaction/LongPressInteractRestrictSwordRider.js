@@ -13,33 +13,29 @@ swordRiderHiddenSkillButtons = [9, 10, 39];
 swordRiderDisabledInputActions = [InputEnums_1.EInputAction.跳跃, InputEnums_1.EInputAction.攀爬, InputEnums_1.EInputAction.攻击, InputEnums_1.EInputAction.闪避, InputEnums_1.EInputAction.技能1, InputEnums_1.EInputAction.幻象1, InputEnums_1.EInputAction.大招, InputEnums_1.EInputAction.幻象2, InputEnums_1.EInputAction.锁定目标, InputEnums_1.EInputAction.瞄准];
 class SwordRiderLongPressRestriction
 {
-    constructor()
-    {
-        this.ePM = !1
-    }
     Enter(t)
     {
-        this.bSS(t, !0)
+        this.mkS(t, !0)
     }
     Press(t)
     {
-        this.ePM || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-锁定玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(this.PSS(t)); this.ePM = !0)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-锁定玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(this.gkS(t))
     }
     Release(t)
     {
-        this.ePM && (this.ePM = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-解锁玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll())
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 102, "[LongPress] 御剑长按交互-解锁玩家操作", ["触发键", t]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll()
     }
     Exit(t)
     {
-        this.ePM && (this.ePM = !1, OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll());
-        this.bSS(t, !1)
+        OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll();
+        this.mkS(t, !1)
     }
-    bSS(t, e)
+    mkS(t, e)
     {
         ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(20, swordRiderHiddenSkillButtons, !e);
-        for (const i of swordRiderDisabledInputActions) e && i === t || ModelManager_1.ModelManager.BattleInputModel?.SetInputEnable(i, !e, 4)
+        for (const n of swordRiderDisabledInputActions) e && n === t || ModelManager_1.ModelManager.BattleInputModel?.SetInputEnable(n, !e, 4)
     }
-    PSS(t)
+    gkS(t)
     {
         return {
             Type: IAction_1.EPlayerOperationType.DisableModule,

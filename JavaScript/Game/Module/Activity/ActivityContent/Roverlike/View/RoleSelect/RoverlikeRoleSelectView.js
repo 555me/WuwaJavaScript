@@ -35,8 +35,8 @@ class RoverlikeRoleSelectView extends UiViewBase_1.UiViewBase
         this.H$v = void 0;
         this.j$v = 0;
         this.$$v = [];
-        this.RBy = 0;
-        this.wBy = new Set;
+        this.b3y = 0;
+        this.P3y = new Set;
         this.W$v = e =>
         {
             1 === e && (this.K$v(this.Q$v(ROLE_TYPE_INDEX_LIGHT)); this.PlayOrReplaySequence("Switch"))
@@ -47,7 +47,7 @@ class RoverlikeRoleSelectView extends UiViewBase_1.UiViewBase
         };
         this.p5t = e =>
         {
-            this.LBy(this.j$v) ? (this.OpenParam?.OnConfirm?.(this.j$v); this.CloseMe()) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RoleSelect_LockedTip")
+            this.D3y(this.j$v) ? (this.OpenParam?.OnConfirm?.(this.j$v); this.CloseMe()) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RoleSelect_LockedTip")
         };
         this.I5t = () =>
         {
@@ -79,8 +79,8 @@ this.N$v.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
     {
         this.$$v = (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfigList() ?? []).map(e => e.Id);
         var e = this.OpenParam;
-        this.RBy = e?.InstId ?? 0;
-        this.bBy();
+        this.b3y = e?.InstId ?? 0;
+        this.A3y();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.I5t);
         this.ZAt = new ButtonItem_1.ButtonItem(this.GetButton(15).RootUIComp);
@@ -139,8 +139,8 @@ this.N$v.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
         var e = this.Q$v(ROLE_TYPE_INDEX_LIGHT);
         t = this.Q$v(ROLE_TYPE_INDEX_DARK);
         i = this.j$v === e;
-        this.GetItem(5)?.SetUIActive(i && this.LBy(e));
-        this.GetItem(6)?.SetUIActive(!i && this.LBy(t))
+        this.GetItem(5)?.SetUIActive(i && this.D3y(e));
+        this.GetItem(6)?.SetUIActive(!i && this.D3y(t))
     }
     J$v()
     {
@@ -181,26 +181,26 @@ this.N$v.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
     }
     FBg(e, t)
     {
-        var i = this.LBy(e);
+        var i = this.D3y(e);
         this.u1d?.SetActive(!i), i || (e = this.CNe?.IsRoleTypeUnlocked(e) ?? !1; this.u1d?.RefreshUnlockDesc(e ? "RoverRogue_ElementLocked" : t?.UnlockDesc ?? ""));
-        this.F$v?.SetLocked(!this.LBy(this.Q$v(ROLE_TYPE_INDEX_LIGHT)));
-        this.N$v?.SetLocked(!this.LBy(this.Q$v(ROLE_TYPE_INDEX_DARK)));
+        this.F$v?.SetLocked(!this.D3y(this.Q$v(ROLE_TYPE_INDEX_LIGHT)));
+        this.N$v?.SetLocked(!this.D3y(this.Q$v(ROLE_TYPE_INDEX_DARK)));
         this.ZAt?.SetActive(i)
     }
     eWv(e)
     {
         return ConfigManager_1.ConfigManager.RoverlikeConfig?.GetRoleTypeConfig(e)
     }
-    bBy()
+    A3y()
     {
-        this.wBy.clear();
-        var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.RBy)?.RoverList ?? [];
+        this.P3y.clear();
+        var e = ConfigManager_1.ConfigManager.RoverlikeConfig?.GetInsConfig(this.b3y)?.RoverList ?? [];
         if (!(e.length <= 0))
-            for (const t of e) this.wBy.add(t)
+            for (const t of e) this.P3y.add(t)
     }
-    LBy(e)
+    D3y(e)
     {
-        return this.wBy.has(e)
+        return this.P3y.has(e)
     }
 }
 exports.RoverlikeRoleSelectView = RoverlikeRoleSelectView;

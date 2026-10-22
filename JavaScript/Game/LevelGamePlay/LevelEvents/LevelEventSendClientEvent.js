@@ -13,20 +13,38 @@ class LevelEventSendClientEvent extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, t, n)
     {
-        var a = e.Target.Type;
+        var a = e;
         let r = 0;
-        if ("Self" === a) switch (t.Type)
+        switch (a.Target.Type)
         {
-            case 1:
-                if (!t || !t.EntityId) return;
-                r = t.EntityId;
+            case "Self":
+                switch (t.Type)
+                {
+                    case 1:
+                        if (!t || !t.EntityId) return;
+                        r = t.EntityId;
+                        break;
+                    case 5:
+                        if (!t || !t.TriggerEntityId) return;
+                        r = t.TriggerEntityId
+                }
                 break;
-            case 5:
-                if (!t || !t.TriggerEntityId) return;
-                r = t.TriggerEntityId
+            case "Ui":
+                var s = a.Target;
+                switch (s.Ui.Type)
+                {
+                    case "PlayPiano":
+                        var l = s.Ui;
+                        l && (l = l.EventType, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPianoGameplayUpdateSubtitle, l));
+                        break;
+                    case "FlyingFlower":
+                        var l = s.Ui;
+                        l && (l = l.EventType, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlyingFlowerUpdateSubtitle, l))
+                }
+                return
         }
-        a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
-        a?.Valid && a.Entity && EventSystem_1.EventSystem.EmitWithTarget(a.Entity, EventDefine_1.EEventName.CheckClientEvent, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.EventName))
+        e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
+        e?.Valid && e.Entity && EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.CheckClientEvent, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(a.EventName))
     }
 }
 exports.LevelEventSendClientEvent = LevelEventSendClientEvent;

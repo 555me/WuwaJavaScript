@@ -24,7 +24,7 @@ class LevelConditionCheckDollGrabMachineGameplay extends LevelGeneralBase_1.Leve
         {
             n = EntitySystem_1.EntitySystem.Get(r.EntityId);
             if (!n) return !1;
-            i = n.GetComponent(378)?.IsMachineActive ?? !1
+            i = n.GetComponent(380)?.IsMachineActive ?? !1
         }
         return i === e.IsIn
     }

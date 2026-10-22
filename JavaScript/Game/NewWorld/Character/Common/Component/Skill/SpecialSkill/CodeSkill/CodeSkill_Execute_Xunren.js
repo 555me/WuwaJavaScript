@@ -12,25 +12,25 @@ class CodeSkill_Execute_Xunren extends CodeSkillBase_1.CodeSkillBase
 {
     OnBegin(e)
     {
-        this.czv();
-        this.dzv();
-        this.mzv(e)
+        this.yzv();
+        this.Szv();
+        this.Mzv(e)
     }
-    czv()
+    yzv()
     {
-        this.Entity.GetComponent(196)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)
+        this.Entity.GetComponent(197)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)
     }
-    dzv()
+    Szv()
     {
         var e;
-        this.Entity.GetComponent(225)?.HasTag(989377465) && (e = (this.SkillComp.SkillTarget?.Entity)?.GetComponent(230)) && e.AddBuff(MULTIPLAYER_TIME_STOP_BUFF_ID,
+        this.Entity.GetComponent(227)?.HasTag(989377465) && (e = (this.SkillComp.SkillTarget?.Entity)?.GetComponent(232)) && e.AddBuff(MULTIPLAYER_TIME_STOP_BUFF_ID,
         {
             InstigatorId: e.CreatureDataId,
             OuterStackCount: 1,
             Reason: "CodeSkill_Execute_Xunren.AddMultiplayerTimeStopBuff"
         })
     }
-    mzv(e)
+    Mzv(e)
     {
         this.SkillComp.PlaySkillMontage(EXECUTE_MONTAGE_INDEX, "", 0, () =>
         {

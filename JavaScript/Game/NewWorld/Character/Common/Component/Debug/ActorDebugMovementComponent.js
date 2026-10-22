@@ -32,7 +32,7 @@ let ActorDebugMovementComponent = class ActorDebugMovementComponent extends Enti
         this.IsDebug = !1;
         this.LastRecordLocation = Vector_1.Vector.Create();
         this.WLa = !1;
-        this.QLa = [Protocol_1.Aki.Protocol.kks.Proto_Monster, Protocol_1.Aki.Protocol.kks.Proto_Player, Protocol_1.Aki.Protocol.kks.Proto_Npc, Protocol_1.Aki.Protocol.kks.HI_]
+        this.QLa = [Protocol_1.Aki.Protocol.kks.Proto_Monster, Protocol_1.Aki.Protocol.kks.zAS, Protocol_1.Aki.Protocol.kks.sDS, Protocol_1.Aki.Protocol.kks.HI_]
     }
     OnStart()
     {

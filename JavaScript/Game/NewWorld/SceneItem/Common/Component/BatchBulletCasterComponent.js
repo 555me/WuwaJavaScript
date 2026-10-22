@@ -71,7 +71,7 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
     }
     OnStart()
     {
-        return this.mBe = this.Entity.GetComponent(150), !0
+        return this.mBe = this.Entity.GetComponent(151), !0
     }
     OnActivate()
     {
@@ -85,7 +85,7 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
     }
     OnChangeTimeDilation(t)
     {
-        var e = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(140)?.CurrentTimeScale ?? 1;
         for (const o of this.gCl) o.SetTimeDilation(t * e)
     }
     fCl()
@@ -107,6 +107,6 @@ this.EIe?.GetPbDataId()]);
         }
     }
 };
-BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(298)], BatchBulletCasterComponent);
+BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], BatchBulletCasterComponent);
 exports.BatchBulletCasterComponent = BatchBulletCasterComponent;
 //# sourceMappingURL=BatchBulletCasterComponent.js.map

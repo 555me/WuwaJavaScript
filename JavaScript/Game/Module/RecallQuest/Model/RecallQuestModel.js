@@ -17,33 +17,33 @@ class RecallQuestModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.kRy = new Map;
-        this.cyM = new Map;
+        this.hUy = new Map;
+        this.OqM = new Map;
         this.clv = new RecallInventoryData_1.RecallInventoryData;
         this.HasQueriedItemBag = !1;
         this.dlv = 0;
         this.vLv = new Map;
-        this.MvM = new Set;
+        this.oqM = new Set;
         this.CurrentRecallTrackQuestId = 0;
         this.CacheRecallExploreSkillRouletteData = void 0
     }
     OnInit()
     {
-        return this.kRy.clear();
-        this.cyM.clear();
+        return this.hUy.clear();
+        this.OqM.clear();
         this.clv.Clear();
         this.HasQueriedItemBag = !1;
         this.dlv = 0;
-        this.MvM.clear(), !0
+        this.oqM.clear(), !0
     }
     OnClear()
     {
-        return this.kRy.clear();
-        this.cyM.clear();
+        return this.hUy.clear();
+        this.OqM.clear();
         this.clv.Clear();
         this.HasQueriedItemBag = !1;
         this.dlv = 0;
-        this.MvM.clear(), !0
+        this.oqM.clear(), !0
     }
     OnLeaveLevel()
     {
@@ -59,27 +59,27 @@ this.CurrentRecallTrackQuestId]); this.CurrentRecallTrackQuestId = 0)
     }
     SetPastRecallIds(e)
     {
-        this.kRy.clear();
+        this.hUy.clear();
         for (const a of e)
         {
             var t = a.ghp;
             r = a.Y4n;
-            this.kRy.set(t, new RecallQuestDefine_1.RecallData(t, r))
+            this.hUy.set(t, new RecallQuestDefine_1.RecallData(t, r))
         }
     }
     IsRecallCanContinue(e)
     {
-        e = this.kRy.get(e);
+        e = this.hUy.get(e);
         return !(!e || 1 !== e.Status)
     }
     IsRecallHasData(e)
     {
-        e = this.kRy.get(e);
+        e = this.hUy.get(e);
         return !(!e || 2 !== e.Status && 1 !== e.Status)
     }
     GetRecallStatus(e)
     {
-        return this.kRy.get(e)?.Status ?? 0
+        return this.hUy.get(e)?.Status ?? 0
     }
     GetInventoryData()
     {
@@ -102,24 +102,24 @@ this.CurrentRecallTrackQuestId]); this.CurrentRecallTrackQuestId = 0)
     }
     SetInstanceIdsWithSaveData(e, t)
     {
-        this.cyM.set(e, new Set(t))
+        this.OqM.set(e, new Set(t))
     }
     GetIfInstanceHasSaveData(e)
     {
-        return this.cyM.get(this.dlv)?.has(e) ?? !1
+        return this.OqM.get(this.dlv)?.has(e) ?? !1
     }
     RecordCurrentRecallQuestId(e)
     {
-        this.MvM.add(e)
+        this.oqM.add(e)
     }
     RecordCurrentRecallQuestIds(e)
     {
-        for (const t of e) this.MvM.add(t)
+        for (const t of e) this.oqM.add(t)
     }
     TakeCurrentRecallQuestIds()
     {
-        var e = Array.from(this.MvM);
-        return this.MvM.clear(), e
+        var e = Array.from(this.oqM);
+        return this.oqM.clear(), e
     }
     TryGetRecallQuestIdByQuestId(e)
     {

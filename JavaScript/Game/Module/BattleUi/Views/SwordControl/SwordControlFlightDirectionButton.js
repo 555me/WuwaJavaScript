@@ -12,22 +12,22 @@ class SwordControlFlightDirectionButton extends UiPanelBase_1.UiPanelBase
     {
         super();
         this.e0t = void 0;
-        this.hfy = !1;
+        this.Fpy = !1;
         this.OnPressCallback = void 0;
         this.OnReleaseCallback = void 0;
         this.v6v = () =>
         {
-            this.hfy || (this.hfy = !0; this.OnPressCallback?.())
+            this.Fpy || (this.Fpy = !0; this.OnPressCallback?.())
         };
         this.y6v = () =>
         {
-            this.hfy && (this.hfy = !1; this.OnReleaseCallback?.())
+            this.Fpy && (this.Fpy = !1; this.OnReleaseCallback?.())
         };
         this.SkipDestroyActor = !0
     }
     get IsPressed()
     {
-        return this.hfy
+        return this.Fpy
     }
     OnRegisterComponent()
     {
@@ -40,7 +40,7 @@ class SwordControlFlightDirectionButton extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.hfy && (this.hfy = !1; this.OnReleaseCallback?.());
+        this.Fpy && (this.Fpy = !1; this.OnReleaseCallback?.());
         this.I6v();
         this.e0t = void 0
     }

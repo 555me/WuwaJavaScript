@@ -40,7 +40,7 @@ class GameplayCueCharacterAudioEvent extends GameplayCueBase_1.GameplayCueBase
     {
         var t;
         e = this.CueConfig.Parameters[e];
-        return !!e && !!(t = this.EntityHandle.Entity?.GetComponent(57)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 17, "GameplayCueCharacterAudioEvent PlayAudio", ["", e]); this.b$g ? AudioSystem_1.AudioSystem.PostEvent(e) : AudioSystem_1.AudioSystem.PostEvent(e; t.GetAkComponent()), !0)
+        return !!e && !!(t = this.EntityHandle.Entity?.GetComponent(58)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 17, "GameplayCueCharacterAudioEvent PlayAudio", ["", e]); this.b$g ? AudioSystem_1.AudioSystem.PostEvent(e) : AudioSystem_1.AudioSystem.PostEvent(e; t.GetAkComponent()), !0)
     }
 }
 exports.GameplayCueCharacterAudioEvent = GameplayCueCharacterAudioEvent;

@@ -25,8 +25,8 @@ class BulletLogicBulletCollisionController extends BulletLogicController_1.Bulle
         super(t, e);
         this.n$t = void 0;
         this.a7o = void 0;
-        this.mJy = new Set;
-        this.n$t = e.GetComponent(187);
+        this.VhS = new Set;
+        this.n$t = e.GetComponent(188);
         this.a7o = this.Bullet.GetBulletInfo()
     }
     BulletLogicAction(t)
@@ -46,7 +46,7 @@ class BulletLogicBulletCollisionController extends BulletLogicController_1.Bulle
                     } if (!e) return
             }
             var e = t.BulletEntityId;
-            if (!this.mJy.has(e))
+            if (!this.VhS.has(e))
             {
                 var r = this.n$t.ActorLocationProxy;
                 i = BulletPool_1.BulletPool.CreateVector();
@@ -56,13 +56,13 @@ class BulletLogicBulletCollisionController extends BulletLogicController_1.Bulle
                         i.FromUeVector(r);
                         break;
                     case 2:
-                        if (this.gJy(t, i)) break;
+                        if (this.HhS(t, i)) break;
                         return void BulletPool_1.BulletPool.RecycleVector(i);
                     default:
-                        var s = t.Entity.GetComponent(187);
+                        var s = t.Entity.GetComponent(188);
                         r.Addition(s.ActorLocationProxy, i), i.MultiplyEqual(.5)
                 }
-                this.mJy.add(e);
+                this.VhS.add(e);
                 var u;
                 e = this.LogicController.DestroyType;
                 h = (1 !== e && 3 !== e || BulletController_1.BulletController.DestroyBullet(this.a7o.BulletEntityId, !1), 2 !== e && 3 !== e || BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1); this.LogicController.EffectCollision && UE.KismetSystemLibrary.IsValidSoftObjectReference(this.LogicController.EffectCollision) && (e = BulletPool_1.BulletPool.CreateVector(), (u = this.LogicController.PositionOffset) ? e.Set(i.X + u.X, i.Y + u.Y, i.Z + u.Z) : e.Set(i.X, i.Y, i.Z); u = this.LogicController.RotationOffset ?? new UE.Rotator(0, 0, 0); u = new UE.TransformDouble(u, e.ToUeVector(), Vector_1.Vector.OneVectorDouble), BulletStaticFunction_1.BulletStaticFunction.PlayBulletEffect(this.a7o.Actor; this.LogicController.EffectCollision.ToAssetPathName(), u; this.a7o, "BulletCollision"), BulletPool_1.BulletPool.RecycleVector(e)); this.LogicController.ScreenShake && UE.KismetSystemLibrary.IsValidSoftClassReference(this.LogicController.ScreenShake) && CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(this.a7o.AttackerHandle) && ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController.ScreenShake.ToAssetPathName(), UE.Class; t =>
@@ -93,9 +93,9 @@ class BulletLogicBulletCollisionController extends BulletLogicController_1.Bulle
     }
     OnBulletDestroy()
     {
-        this.mJy.clear()
+        this.VhS.clear()
     }
-    gJy(t, e)
+    HhS(t, e)
     {
         var l = this.a7o.BulletDataMain.Base.Shape;
         if (1 !== l && 3 !== l) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "子弹互撞：生成位置配置为“GB外径上朝向引信方向的点”时，子弹形状必须为球形或圆柱", ["BulletId";

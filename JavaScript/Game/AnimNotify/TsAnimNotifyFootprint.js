@@ -19,7 +19,7 @@ class TsAnimNotifyFootprint extends TsAnimNotifyBase_1.default
     K2_Notify(t, e)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.GetEntityNoBlueprint()?.GetComponent(65)) && (t.TriggerFootprint(this.IsLeftFoot), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.GetEntityNoBlueprint()?.GetComponent(66)) && (t.TriggerFootprint(this.IsLeftFoot), !0)
     }
     GetNotifyName()
     {

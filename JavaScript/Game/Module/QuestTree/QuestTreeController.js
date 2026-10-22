@@ -33,11 +33,11 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), Net_1.Net.Register(15465; this.OsS), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), Net_1.Net.Register(24869; this.xfS), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), Net_1.Net.UnRegister(15465), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsTrackQuest; this.eTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest; this.tTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode; this.iTm), Net_1.Net.UnRegister(24869), !0
     }
     static OpenMainView()
     {
@@ -289,10 +289,10 @@ class QuestTreeController extends ControllerBase_1.ControllerBase
         t.i_motion = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
     }
 }
-exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).OsS = e =>
+exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).xfS = e =>
 {
-    ModelManager_1.ModelManager.QuestTreeModel.UpdateServerUnlockInfo(e.gId ?? [], e.wvy ?? []);
-    for (const t of e.wvy ?? [])
+    ModelManager_1.ModelManager.QuestTreeModel.UpdateServerUnlockInfo(e.gId ?? [], e.mIy ?? []);
+    for (const t of e.mIy ?? [])
     {
         var r = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(t);
         r && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, r)

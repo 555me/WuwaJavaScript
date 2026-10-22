@@ -4,8 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.DeadReviveModel = void 0;
-const Time_1 = require("../../../Core/Common/Time");
-Log_1 = require("../../../Core/Common/Log");
+const Log_1 = require("../../../Core/Common/Log");
+Time_1 = require("../../../Core/Common/Time");
 ReviveById_1 = require("../../../Core/Define/ConfigQuery/ReviveById");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
@@ -43,6 +43,7 @@ class DeadReviveModel extends ModelBase_1.ModelBase
         this.ChangeRoleIdAfterRevive = 0;
         this.OpenedViewName = void 0;
         this.BlockAllInput = !1;
+        this.BlockInputInDarkTideDying = !1;
         this.q7v = new Map;
         this.SkipDeathAnim = !1;
         this.ReviveFlowIncId = 0;
@@ -87,6 +88,7 @@ this.SkipFallInjure])
         this.ReviveGravity = void 0;
         this.ReviveFlowIncId = 0;
         this.BlockAllInput = !1;
+        this.BlockInputInDarkTideDying = !1;
         this.ChangeRoleIdAfterRevive = 0;
         this.q7v.clear();
         for (var [e, t] of this.ReviveCooldownCreatureMap) this.WLc(e, t);

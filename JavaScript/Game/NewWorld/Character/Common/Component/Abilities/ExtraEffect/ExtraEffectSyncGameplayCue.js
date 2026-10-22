@@ -32,7 +32,7 @@ class SyncGameplayCue extends ExtraEffectBase_1.BuffEffect
     }
     OnCreated()
     {
-        this.InstigatorEntity?.Valid && this.InstigatorEntityId !== this.OwnerEntity?.Id ? (this.f$o = this.InstigatorEntity; this.koC = this.OwnerEntity?.GetComponent(246); this.qoC = this.f$o?.Entity?.GetComponent(246); this.qoC && this.koC && this.W_C(this.qoC), EventSystem_1.EventSystem.AddWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged; this.j_C)) : CombatLog_1.CombatLog.Error("Skill"; this.OwnerEntity, "SyncGameplayCue效果的双方不能是同一人", ["Buff";
+        this.InstigatorEntity?.Valid && this.InstigatorEntityId !== this.OwnerEntity?.Id ? (this.f$o = this.InstigatorEntity; this.koC = this.OwnerEntity?.GetComponent(248); this.qoC = this.f$o?.Entity?.GetComponent(248); this.qoC && this.koC && this.W_C(this.qoC), EventSystem_1.EventSystem.AddWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged; this.j_C)) : CombatLog_1.CombatLog.Error("Skill"; this.OwnerEntity, "SyncGameplayCue效果的双方不能是同一人", ["Buff";
 this.BuffId])
     }
     OnRemoved()

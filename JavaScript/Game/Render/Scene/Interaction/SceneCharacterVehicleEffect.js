@@ -68,11 +68,11 @@ this.Owner.GetName()])
     }
     SetStateInWaterEnviData(t)
     {
-        this.IsEnabled && t && (this.EnviData = t; this.IsMotorState && ((this.Owner.CharacterActorComponent?.Entity?.GetComponent(225))?.HasTag(232903598) ? this.FindNoWaterPhysicalMaterial || this.SpawnMotorAttachEffect(MOTOR_DANQI) : this.CacheMaxSpeed > MOTOR_EFFECT_SPEED_CLAMP ? this.FindNoWaterPhysicalMaterial || this.SpawnMotorAttachEffect(MOTOR_PUTONG) : this.StopMotorAttachEffect()); t = this.GetScreenEffectPath(t); this.UpdateMotorScreenEffect(t))
+        this.IsEnabled && t && (this.EnviData = t; this.IsMotorState && ((this.Owner.CharacterActorComponent?.Entity?.GetComponent(227))?.HasTag(232903598) ? this.FindNoWaterPhysicalMaterial || this.SpawnMotorAttachEffect(MOTOR_DANQI) : this.CacheMaxSpeed > MOTOR_EFFECT_SPEED_CLAMP ? this.FindNoWaterPhysicalMaterial || this.SpawnMotorAttachEffect(MOTOR_PUTONG) : this.StopMotorAttachEffect()); t = this.GetScreenEffectPath(t); this.UpdateMotorScreenEffect(t))
     }
     UpdateVehicleEffectData(t, e, _, i)
     {
-        this.IsEnabled && t && this.Owner && (this.IsMotorState = e; this.CacheMaxSpeed = _; this.IsBlackWave = i; e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225); _ = this.GetAttachEffectPath(t); this.IsMotorState && !e?.HasTag(1566606455) && "" !== _ && this.CacheMaxSpeed > MOTOR_EFFECT_SPEED_CLAMP && !t.bInWater ? this.SpawnMotorAttachEffect(_) : this.IsPlayingAttachEffectButNotWater() && this.StopMotorAttachEffect(); this.FindNoWaterPhysicalMaterial = t.HitPhysicMaterialArray.Contains("DynamicWater"); i = this.GetScreenEffectPath(t); this.UpdateMotorScreenEffect(i))
+        this.IsEnabled && t && this.Owner && (this.IsMotorState = e; this.CacheMaxSpeed = _; this.IsBlackWave = i; e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227); _ = this.GetAttachEffectPath(t); this.IsMotorState && !e?.HasTag(1566606455) && "" !== _ && this.CacheMaxSpeed > MOTOR_EFFECT_SPEED_CLAMP && !t.bInWater ? this.SpawnMotorAttachEffect(_) : this.IsPlayingAttachEffectButNotWater() && this.StopMotorAttachEffect(); this.FindNoWaterPhysicalMaterial = t.HitPhysicMaterialArray.Contains("DynamicWater"); i = this.GetScreenEffectPath(t); this.UpdateMotorScreenEffect(i))
     }
     OnFallInWater(t, e)
     {
@@ -105,7 +105,7 @@ this.CacheMaxSpeed]); this.SpawnFallEffect(t, e))
     GetScreenEffectPath(t)
     {
         var e;
-        return this.Owner && this.IsMotorState && (e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225))?.HasTag(232903598) && t.bInWater && !this.FindNoWaterPhysicalMaterial && !e?.HasTag(-1921814084) ? MOTOR_SCREEN : ""
+        return this.Owner && this.IsMotorState && (e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227))?.HasTag(232903598) && t.bInWater && !this.FindNoWaterPhysicalMaterial && !e?.HasTag(-1921814084) ? MOTOR_SCREEN : ""
     }
     UpdateMotorScreenEffect(t)
     {
@@ -120,7 +120,7 @@ this.CacheMaxSpeed]); this.SpawnFallEffect(t, e))
         let e = "";
         var _;
         return !t.HitPhysicMaterialArray.Contains("DirtLand") && !t.HitPhysicMaterialArray.Contains("SoilLand") || t.HitPhysicMaterialArray.Contains("Highway") || (e = MOTOR_SHACHEN);
-        this.Owner && (t.HitPhysicMaterialArray.Contains("SnowLand") || t.HitPhysicMaterialArray.Contains("PM_LandThickSnow") ? (_ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225); e = _?.HasTag(232903598) ? SNOW_DQ : SNOW_PT, _?.HasTag(2003525802) && (e = this.DriftingLift() ? SNOW_SP_L : SNOW_SP_R), _?.HasTag(-1260861532) && (e = SNOW_ST)) : t.HitTagArray.Contains("ObjTrail") && (_ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(225); e = _?.HasTag(232903598) ? ICE_DQ : ICE_PT, _?.HasTag(2003525802) && (e = this.DriftingLift() ? ICE_SP_L : ICE_SP_R), _?.HasTag(-1260861532)) && (e = ICE_ST), t.HitPhysicMaterialArray.Contains("LightRail") ? e = MOTOR_LIGHT_RAIL : t.HitPhysicMaterialArray.Contains("XuZhiCube") && (e = MOTOR_XU_ZHI_CUBE)), e
+        this.Owner && (t.HitPhysicMaterialArray.Contains("SnowLand") || t.HitPhysicMaterialArray.Contains("PM_LandThickSnow") ? (_ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227); e = _?.HasTag(232903598) ? SNOW_DQ : SNOW_PT, _?.HasTag(2003525802) && (e = this.DriftingLift() ? SNOW_SP_L : SNOW_SP_R), _?.HasTag(-1260861532) && (e = SNOW_ST)) : t.HitTagArray.Contains("ObjTrail") && (_ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(227); e = _?.HasTag(232903598) ? ICE_DQ : ICE_PT, _?.HasTag(2003525802) && (e = this.DriftingLift() ? ICE_SP_L : ICE_SP_R), _?.HasTag(-1260861532)) && (e = ICE_ST), t.HitPhysicMaterialArray.Contains("LightRail") ? e = MOTOR_LIGHT_RAIL : t.HitPhysicMaterialArray.Contains("XuZhiCube") && (e = MOTOR_XU_ZHI_CUBE)), e
     }
     IsPlayingAttachEffectButNotWater()
     {

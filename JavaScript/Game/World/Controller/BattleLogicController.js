@@ -45,7 +45,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
                     let e = !1;
                     t.aRs.forEach(t =>
                     {
-                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(198)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
+                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(199)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
                     }), e || (this.c0r.Start(); o.GetComponent(17)?.ExecuteDeath(r); this.c0r.Stop());
                     break
                 }
@@ -53,6 +53,11 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
                     this.m0r.Start();
                     this.d0r(a);
                     this.m0r.Stop();
+                    break;
+                case Protocol_1.Aki.Protocol.JEs.Proto_Dying:
+                    this.fyy.Start();
+                    o.GetComponent(17)?.ExecuteDying(r);
+                    this.fyy.Stop();
                     break;
                 case Protocol_1.Aki.Protocol.JEs.Proto_Init:
             }
@@ -66,7 +71,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
     }
     static d0r(t)
     {
-        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(211)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
+        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(213)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
     }
     static _0r(t)
     {
@@ -77,6 +82,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
 BattleLogicController.l0r = Stats_1.Stat.Create("BattleLogicController.BroadcastDeadStat", "", StatDefine_1.BATTLESTAT_GROUP);
 BattleLogicController.u0r = Stats_1.Stat.Create("BattleLogicController.DisableEntityStat", "", StatDefine_1.BATTLESTAT_GROUP);
 BattleLogicController.c0r = Stats_1.Stat.Create("BattleLogicController.ExecuteDeadLogicStat", "", StatDefine_1.BATTLESTAT_GROUP);
-BattleLogicController.m0r = Stats_1.Stat.Create("BattleLogicController.ExecuteReviveLogicStat", "", StatDefine_1.BATTLESTAT_GROUP), __decorate([CombatMessage_1.CombatNet.Listen("qus", !0)], BattleLogicController, "ExecuteEntityLivingStatus", null);
+BattleLogicController.m0r = Stats_1.Stat.Create("BattleLogicController.ExecuteReviveLogicStat", "", StatDefine_1.BATTLESTAT_GROUP);
+BattleLogicController.fyy = Stats_1.Stat.Create("BattleLogicController.ExecuteDyingStat", "", StatDefine_1.BATTLESTAT_GROUP), __decorate([CombatMessage_1.CombatNet.Listen("qus", !0)], BattleLogicController, "ExecuteEntityLivingStatus", null);
 exports.BattleLogicController = BattleLogicController;
 //# sourceMappingURL=BattleLogicController.js.map

@@ -22,7 +22,7 @@ class SkillButtonFollowerEntityData extends SkillButtonEntityDataBase_1.SkillBut
         this.NotOccupyTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping;
         this.wXe = void 0;
         this.oyo = !1;
-        this.ryo = 6;
+        this.ryo = 5;
         this.GXe = () =>
         {
             this.wXe = void 0;
@@ -146,9 +146,9 @@ class SkillButtonFollowerEntityData extends SkillButtonEntityDataBase_1.SkillBut
         this.IsEnable = i;
         i = t.GetComponent(0);
         this.PbDataId = i.GetPbDataId();
-        this.AttributeComponent = t.GetComponent(190);
-        this.GameplayTagComponent = t.GetComponent(225);
-        this.SkillComponent = t.GetComponent(45);
+        this.AttributeComponent = t.GetComponent(191);
+        this.GameplayTagComponent = t.GetComponent(227);
+        this.SkillComponent = t.GetComponent(46);
         i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillFollowerButtonConfig(this.PbDataId);
         this.vyo();

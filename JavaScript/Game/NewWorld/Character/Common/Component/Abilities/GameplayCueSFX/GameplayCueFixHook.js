@@ -66,8 +66,8 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase
     }
     kV0()
     {
-        var t = this.EntityHandle.Entity.GetComponent(111);
-        return t || this.EntityHandle.Entity.GetComponent(259)?.Driver?.GetComponent(111)
+        var t = this.EntityHandle.Entity.GetComponent(112);
+        return t || this.EntityHandle.Entity.GetComponent(261)?.Driver?.GetComponent(112)
     }
 }
 exports.GameplayCueFixHook = GameplayCueFixHook;

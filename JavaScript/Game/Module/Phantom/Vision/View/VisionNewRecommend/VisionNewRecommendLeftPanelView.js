@@ -16,29 +16,29 @@ class VisionNewRecommendLeftPanelView extends UiPanelBase_1.UiPanelBase
     {
         super();
         this.MSr = e;
-        this.wey = void 0;
-        this.Ley = void 0;
-        this.Uey = () =>
+        this.Kty = void 0;
+        this.Qty = void 0;
+        this.Zty = () =>
         {
             var e = new VisionNewRecommendBranchFetterItem_1.VisionNewRecommendBranchFetterItem;
-            return e.OnSelectedCallback = this.xey;
+            return e.OnSelectedCallback = this.eiy;
             e.SetRoldId(this.MSr.CurrentSelectRoleId), e
         };
-        this.Bey = () =>
+        this.tiy = () =>
         {
             var e = new VisionNewRecommendBranchFetterItem_1.VisionNewRecommendBranchFetterItem;
-            return e.OnSelectedCallback = this.Gey;
+            return e.OnSelectedCallback = this.iiy;
             e.SetRoldId(this.MSr.CurrentSelectRoleId), e
         };
-        this.xey = e =>
+        this.eiy = e =>
         {
             var t;
-            e !== this.wey?.GetSelectedGridIndex() && (t = this.MSr.GetSystemRecommendInfoList()?.[e]) && (this.Ley?.DeselectCurrentGridProxy(); this.wey?.SelectGridProxy(e); this.MSr.CurrentSelectFetterRecommendInfo = t; this.MSr.RefreshSelectedRecommendDetail?.(); this.MSr.MainViewSequence?.PlayOrReplaySequenceByName("Switch"))
+            e !== this.Kty?.GetSelectedGridIndex() && (t = this.MSr.GetSystemRecommendInfoList()?.[e]) && (this.Qty?.DeselectCurrentGridProxy(); this.Kty?.SelectGridProxy(e); this.MSr.CurrentSelectFetterRecommendInfo = t; this.MSr.RefreshSelectedRecommendDetail?.(); this.MSr.MainViewSequence?.PlayOrReplaySequenceByName("Switch"))
         };
-        this.Gey = e =>
+        this.iiy = e =>
         {
             var t;
-            e !== this.Ley?.GetSelectedGridIndex() && (t = this.MSr.GetUsageRecommendInfoList()?.[e]) && (this.wey?.DeselectCurrentGridProxy(); this.Ley?.SelectGridProxy(e); this.MSr.CurrentSelectFetterRecommendInfo = t; this.MSr.RefreshSelectedRecommendDetail?.(); this.MSr.MainViewSequence?.PlayOrReplaySequenceByName("Switch"))
+            e !== this.Qty?.GetSelectedGridIndex() && (t = this.MSr.GetUsageRecommendInfoList()?.[e]) && (this.Kty?.DeselectCurrentGridProxy(); this.Qty?.SelectGridProxy(e); this.MSr.CurrentSelectFetterRecommendInfo = t; this.MSr.RefreshSelectedRecommendDetail?.(); this.MSr.MainViewSequence?.PlayOrReplaySequenceByName("Switch"))
         }
     }
     OnRegisterComponent()
@@ -47,32 +47,32 @@ class VisionNewRecommendLeftPanelView extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        await this.Ney()
+        await this.siy()
     }
     OnStart()
     {
         this.RefreshRoleInfo();
         this.SelectDefaultFetterItem()
     }
-    async Ney()
+    async siy()
     {
-        this.wey = new GenericLayout_1.GenericLayout(this.GetLayoutBase(4); this.Uey; this.GetItem(5)?.GetOwner());
-        this.Ley = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2); this.Bey; this.GetItem(3)?.GetOwner());
+        this.Kty = new GenericLayout_1.GenericLayout(this.GetLayoutBase(4); this.Zty; this.GetItem(5)?.GetOwner());
+        this.Qty = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2); this.tiy; this.GetItem(3)?.GetOwner());
         var e = this.MSr.GetSystemRecommendInfoList();
-        e = (e && 0 < e.length ? (this.GetItem(7)?.SetUIActive(!0), await this.wey.RefreshByDataAsync(e)) : this.GetItem(7)?.SetUIActive(!1); this.MSr.GetUsageRecommendInfoList());
-        e && 0 < e.length ? (this.GetItem(6)?.SetUIActive(!0), await this.Ley.RefreshByDataAsync(e)) : this.GetItem(6)?.SetUIActive(!1)
+        e = (e && 0 < e.length ? (this.GetItem(7)?.SetUIActive(!0), await this.Kty.RefreshByDataAsync(e)) : this.GetItem(7)?.SetUIActive(!1); this.MSr.GetUsageRecommendInfoList());
+        e && 0 < e.length ? (this.GetItem(6)?.SetUIActive(!0), await this.Qty.RefreshByDataAsync(e)) : this.GetItem(6)?.SetUIActive(!1)
     }
     SelectDefaultFetterItem()
     {
         var e;
-        this.MSr.IsFromRoleDev ? (this.MSr.IsFromRoleDevFirstSelect = !0; e = this.MSr.GetSelectedPlanIdCallBack(this.MSr.CurrentSelectRoleId); this.Ley?.GetLayoutItemByKey(e) ? this.Ley?.SelectGridProxyByKey(e, !0) : this.wey?.GetLayoutItemByKey(e) && this.wey?.SelectGridProxyByKey(e, !0)) : ((e = this.MSr.GetUsageRecommendInfoList()) && 0 < e.length ? this.Ley : this.wey)?.SelectGridProxy(0, !0)
+        this.MSr.IsFromRoleDev ? (this.MSr.IsFromRoleDevFirstSelect = !0; e = this.MSr.GetSelectedPlanIdCallBack(this.MSr.CurrentSelectRoleId); this.Kty?.GetLayoutItemByKey(e) ? this.Kty?.SelectGridProxyByKey(e, !0) : this.Qty?.GetLayoutItemByKey(e) && this.Qty?.SelectGridProxyByKey(e, !0)) : ((e = this.MSr.GetUsageRecommendInfoList()) && 0 < e.length ? this.Qty : this.Kty)?.SelectGridProxy(0, !0)
     }
     RefreshRoleInfo()
     {
         this.lyl();
         this.tje()
     }
-    D9y()
+    OJy()
     {
         var e = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(this.MSr.CurrentSelectRoleId);
         return e ? e.GetRoleSkinConfig() : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.MSr.CurrentSelectRoleId)) ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.SkinId) : void 0
@@ -80,12 +80,12 @@ class VisionNewRecommendLeftPanelView extends UiPanelBase_1.UiPanelBase
     lyl()
     {
         var e;
-        t = this.D9y();
+        t = this.OJy();
         t && (e = ConfigManager_1.ConfigManager.ComponentConfig.GetRoleSkinConfigParam("RoleIcon1")) && this.SetTextureByPath(t[e]; this.GetTexture(0))
     }
     tje()
     {
-        var e = this.D9y();
+        var e = this.OJy();
         e && this.GetText(1)?.SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name))
     }
 }

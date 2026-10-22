@@ -10,19 +10,19 @@ class PhonePetInteractComponent extends HotKeyComponent_1.HotKeyComponent
     constructor()
     {
         super(...arguments);
-        this.hSM = void 0
+        this.NFM = void 0
     }
     SetDataCallback(t)
     {
-        this.hSM = t
+        this.NFM = t
     }
     OnPress(t)
     {
-        this.hSM?.()
+        this.NFM?.()
     }
     OnRefreshSelfHotKeyState(t)
     {
-        this.SetVisibleMode(2, void 0 !== this.hSM)
+        this.SetVisibleMode(2, void 0 !== this.NFM)
     }
     OnIsOccupancyFightInput()
     {
@@ -31,7 +31,7 @@ class PhonePetInteractComponent extends HotKeyComponent_1.HotKeyComponent
     OnClear()
     {
         super.OnClear();
-        this.hSM = void 0
+        this.NFM = void 0
     }
 }
 exports.PhonePetInteractComponent = PhonePetInteractComponent;

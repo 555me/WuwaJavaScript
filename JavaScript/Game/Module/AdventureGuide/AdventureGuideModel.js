@@ -503,7 +503,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
     }
     UpdateByAdventureManualResponse(e)
     {
-        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23292);
+        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 19686);
         else
         {
             this.P4l = !0;

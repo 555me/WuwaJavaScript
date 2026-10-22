@@ -32,7 +32,7 @@ class DeliverBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
                 if (t)
                 {
                     let e = "";
-                    t && (e = t.Entity.GetComponent(134)?.PawnName ?? "");
+                    t && (e = t.Entity.GetComponent(135)?.PawnName ?? "");
                     this.HXt ? ItemDeliverController_1.ItemDeliverController.OpenItemDeliverViewByHandInItem(this.HXt, e; this.HGe; this.ts; this.Context) : this.jXt && ItemDeliverController_1.ItemDeliverController.OpenItemDeliverViewByHandInGroup(this.jXt, e; this.HGe; this.ts; this.Context)
                 }
                 else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 59, "交付道具的NPC不存在", ["实体Id";

@@ -11,7 +11,7 @@ class LevelConditionEntityState extends LevelGeneralBase_1.LevelConditionBase
     CheckNew(e, a)
     {
         var t;
-        return !!e && (e = e, !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId))?.Valid) && !!(t = t.Entity.GetComponent(216)) && (t = t.ContainsTagByName(e.State), "Eq" === e.Compare ? t : !t)
+        return !!e && (e = e, !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId))?.Valid) && !!(t = t.Entity.GetComponent(218)) && (t = t.ContainsTagByName(e.State), "Eq" === e.Compare ? t : !t)
     }
 }
 exports.LevelConditionEntityState = LevelConditionEntityState;

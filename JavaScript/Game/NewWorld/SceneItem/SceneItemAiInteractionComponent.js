@@ -36,7 +36,7 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
     }
     static get Dependencies()
     {
-        return [222]
+        return [224]
     }
     OnStart()
     {
@@ -49,7 +49,7 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
         };
         var e = this.Entity.GetComponent(0).GetVisible();
         return this.EnableHandler = e ? -1 : this.Entity.Disable("[SceneItemAiInteractionComponent.OnStart] visible为false");
-        this.MoveComp = this.Entity.GetComponent(140), AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().RegisterItem(this.Entity), !0
+        this.MoveComp = this.Entity.GetComponent(141), AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().RegisterItem(this.Entity), !0
     }
     OnEnd()
     {
@@ -93,6 +93,6 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
         return !!this.IsSearchByAi && this.SearchEntity.Id !== e
     }
 };
-SceneItemAiInteractionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(161)], SceneItemAiInteractionComponent);
+SceneItemAiInteractionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(162)], SceneItemAiInteractionComponent);
 exports.SceneItemAiInteractionComponent = SceneItemAiInteractionComponent;
 //# sourceMappingURL=SceneItemAiInteractionComponent.js.map

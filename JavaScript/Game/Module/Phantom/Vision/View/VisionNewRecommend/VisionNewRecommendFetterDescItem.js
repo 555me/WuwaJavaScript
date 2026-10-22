@@ -15,7 +15,7 @@ class VisionNewRecommendFetterDescItem extends GridProxyAbstract_1.GridProxyAbst
     constructor()
     {
         super(...arguments);
-        this.kty = !1;
+        this.ery = !1;
         this.Pe = void 0
     }
     OnRegisterComponent()
@@ -32,7 +32,7 @@ class VisionNewRecommendFetterDescItem extends GridProxyAbstract_1.GridProxyAbst
     }
     SetSimpleMode(i)
     {
-        this.kty !== i && (this.kty = i; this.Pqe())
+        this.ery !== i && (this.ery = i; this.Pqe())
     }
     Kbe()
     {
@@ -48,7 +48,7 @@ class VisionNewRecommendFetterDescItem extends GridProxyAbstract_1.GridProxyAbst
     Pqe()
     {
         var i;
-        this.Pe && (i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(this.Pe.FetterData.FetterId); this.kty ? StringUtils_1.StringUtils.IsEmpty(i.SimplyEffectDesc) ? this.GetText(2)?.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.SimplyEffectDesc) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.EffectDescription, ...i.EffectDescriptionParam))
+        this.Pe && (i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(this.Pe.FetterData.FetterId); this.ery ? StringUtils_1.StringUtils.IsEmpty(i.SimplyEffectDesc) ? this.GetText(2)?.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.SimplyEffectDesc) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.EffectDescription, ...i.EffectDescriptionParam))
     }
 }
 exports.VisionNewRecommendFetterDescItem = VisionNewRecommendFetterDescItem;

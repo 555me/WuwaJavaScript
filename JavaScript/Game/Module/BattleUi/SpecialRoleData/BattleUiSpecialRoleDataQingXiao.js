@@ -14,41 +14,41 @@ class BattleUiSpecialRoleDataQingXiao extends BattleUiSpecialRoleDataBase_1.Batt
     {
         super(...arguments);
         this.bHa = !1;
-        this.kwy = !1;
-        this.Gwy = !1;
-        this.Owy = () =>
+        this.ixy = !1;
+        this.rxy = !1;
+        this.nxy = () =>
         {
-            this.Fwy()
+            this.sxy()
         };
-        this.Nwy = (e, t) =>
+        this.axy = (e, t) =>
         {
-            this.bHa && (this.Gwy = t; this.Fwy())
+            this.bHa && (this.rxy = t; this.sxy())
         }
     }
     OnInit()
     {
         this.bHa = this.RoleData?.ActorComp?.IsAutonomousProxy ?? !1;
-        this.bHa && (this.RoleData?.ListenForTagSignificantChanged(1240500183; this.Nwy, !0), HudUnitManager_1.HudUnitManager.GetIsInitHud() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HudInited; this.Owy))
+        this.bHa && (this.RoleData?.ListenForTagSignificantChanged(1240500183; this.axy, !0), HudUnitManager_1.HudUnitManager.GetIsInitHud() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HudInited; this.nxy))
     }
     OnClear()
     {
-        this.bHa && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.HudInited; this.Owy) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HudInited; this.Owy); this.Gwy = !1; this.Fwy(); this.bHa = !1)
+        this.bHa && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.HudInited; this.nxy) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HudInited; this.nxy); this.rxy = !1; this.sxy(); this.bHa = !1)
     }
     OnChangeRole(e)
     {
-        this.bHa && this.Fwy()
+        this.bHa && this.sxy()
     }
-    Fwy()
+    sxy()
     {
-        HudUnitManager_1.HudUnitManager.GetIsInitHud() && (this.RoleData?.IsCurEntity && this.Gwy ? this.Vwy() : this.Hwy())
+        HudUnitManager_1.HudUnitManager.GetIsInitHud() && (this.RoleData?.IsCurEntity && this.rxy ? this.hxy() : this.lxy())
     }
-    Vwy()
+    hxy()
     {
-        this.kwy || (this.kwy = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddStrengthItem, 6))
+        this.ixy || (this.ixy = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddStrengthItem, 6))
     }
-    Hwy()
+    lxy()
     {
-        this.kwy && (this.kwy = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveStrengthItem, 6))
+        this.ixy && (this.ixy = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveStrengthItem, 6))
     }
 }
 exports.BattleUiSpecialRoleDataQingXiao = BattleUiSpecialRoleDataQingXiao;

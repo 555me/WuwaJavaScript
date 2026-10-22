@@ -51,26 +51,26 @@ class Graph
 {
     constructor(t; e = !1)
     {
-        this.zFy = t;
-        this.JFy = e;
-        this.FYv = new Map;
-        this.ZFy = []
+        this.F9y = t;
+        this.N9y = e;
+        this.YYv = new Map;
+        this.V9y = []
     }
     get IsDirected()
     {
-        return this.JFy
+        return this.N9y
     }
     get NodeCount()
     {
-        return this.FYv.size
+        return this.YYv.size
     }
     get EdgeCount()
     {
-        return this.ZFy.length
+        return this.V9y.length
     }
     AddNode(t, e)
     {
-        this.FYv.has(t) || this.FYv.set(t,
+        this.YYv.has(t) || this.YYv.set(t,
         {
             Id: t,
             Location: e,
@@ -80,40 +80,40 @@ class Graph
     }
     AddEdge(t, e, r)
     {
-        var s = this.FYv.get(e);
-        i = this.FYv.get(r);
-        s && i && e !== r && (this.ZFy.push(
+        var s = this.YYv.get(e);
+        i = this.YYv.get(r);
+        s && i && e !== r && (this.V9y.push(
         {
             Id: t,
             From: e,
             To: r
-        }), s.OutNeighbors.add(r), s.Neighbors.add(r), i.Neighbors.add(e); this.JFy || i.OutNeighbors.add(e))
+        }), s.OutNeighbors.add(r), s.Neighbors.add(r), i.Neighbors.add(e); this.N9y || i.OutNeighbors.add(e))
     }
     GetNode(t)
     {
-        return this.FYv.get(t)
+        return this.YYv.get(t)
     }
     GetNodeLocation(t)
     {
-        return this.FYv.get(t)?.Location
+        return this.YYv.get(t)?.Location
     }
     GetNeighborNodeIds(t)
     {
-        t = this.FYv.get(t);
-        return t ? [...this.JFy ? t.OutNeighbors : t.Neighbors] : []
+        t = this.YYv.get(t);
+        return t ? [...this.N9y ? t.OutNeighbors : t.Neighbors] : []
     }
     HasEdge(t, e)
     {
-        t = this.FYv.get(t);
-        return !!t && (this.JFy ? t.OutNeighbors : t.Neighbors).has(e)
+        t = this.YYv.get(t);
+        return !!t && (this.N9y ? t.OutNeighbors : t.Neighbors).has(e)
     }
     GetNodeIdAtLocation(t, e)
     {
         let r = void 0;
         s = e * e;
-        for (const o of this.FYv.values())
+        for (const o of this.YYv.values())
         {
-            var i = this.zFy.DistSquared(t, o.Location);
+            var i = this.F9y.DistSquared(t, o.Location);
             i <= s && (s = i; r = o.Id)
         }
         return r
@@ -122,9 +122,9 @@ class Graph
     {
         let e = void 0;
         r = Number.MAX_VALUE;
-        for (const i of this.FYv.values())
+        for (const i of this.YYv.values())
         {
-            var s = this.zFy.DistSquared(t, i.Location);
+            var s = this.F9y.DistSquared(t, i.Location);
             s < r && (r = s; e = i.Id)
         }
         return e
@@ -132,32 +132,32 @@ class Graph
     GetNearestNodeDistSquared(t)
     {
         var e = this.GetNearestNodeId(t);
-        if (void 0 !== e) return this.zFy.DistSquared(t; this.FYv.get(e).Location)
+        if (void 0 !== e) return this.F9y.DistSquared(t; this.YYv.get(e).Location)
     }
     GetCurrentEdge(t)
     {
         let e = void 0;
         r = Number.MAX_VALUE;
-        for (const o of this.ZFy)
+        for (const o of this.V9y)
         {
-            var s = this.FYv.get(o.From)?.Location;
-            i = this.FYv.get(o.To)?.Location;
-            s && i && (s = this.zFy.DistSquaredPointToSegment(t, s, i)) < r && (r = s; e = [o.From, o.To])
+            var s = this.YYv.get(o.From)?.Location;
+            i = this.YYv.get(o.To)?.Location;
+            s && i && (s = this.F9y.DistSquaredPointToSegment(t, s, i)) < r && (r = s; e = [o.From, o.To])
         }
         return e
     }
     CollectConnectedNodeIds(t)
     {
         var e = new Set;
-        if (this.FYv.has(t))
+        if (this.YYv.has(t))
         {
             var r = [t];
             for (e.add(t); 0 < r.length;)
             {
                 var s = r.shift();
-                s = this.FYv.get(s);
+                s = this.YYv.get(s);
                 if (s)
-                    for (const i of this.JFy ? s.OutNeighbors : s.Neighbors) e.has(i) || (e.add(i), r.push(i))
+                    for (const i of this.N9y ? s.OutNeighbors : s.Neighbors) e.has(i) || (e.add(i), r.push(i))
             }
         }
         return e
@@ -165,14 +165,14 @@ class Graph
     IsFullyConnected()
     {
         var t;
-        return 0 === this.FYv.size || (t = this.FYv.keys().next().value; this.CollectConnectedNodeIds(t).size === this.FYv.size)
+        return 0 === this.YYv.size || (t = this.YYv.keys().next().value; this.CollectConnectedNodeIds(t).size === this.YYv.size)
     }* GetAllNodes()
     {
-        yield* this.FYv.values()
+        yield* this.YYv.values()
     }
     GetAllEdges()
     {
-        return this.ZFy
+        return this.V9y
     }
 }
 exports.Graph = Graph;

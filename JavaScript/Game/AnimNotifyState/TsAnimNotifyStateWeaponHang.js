@@ -24,14 +24,14 @@ class TsAnimNotifyStateWeaponHang extends TsAnimNotifyStateBase_1.default
     K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity?.GetComponent(89))?.ChangeWeaponHangState(this.Id; this.新的挂载点名; this.挂载相对位置; this.缓冲时间, "TsAnimNotifyStateWeaponHang.NotifyBegin"), !0)
+        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity?.GetComponent(90))?.ChangeWeaponHangState(this.Id; this.新的挂载点名; this.挂载相对位置; this.缓冲时间, "TsAnimNotifyStateWeaponHang.NotifyBegin"), !0)
     }
     K2_NotifyEnd(t, e)
     {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-            t = t?.CharacterActorComponent?.Entity?.GetComponent(89);
+            t = t?.CharacterActorComponent?.Entity?.GetComponent(90);
             if (!t?.Valid) return !1;
             if (t._Pr === this.Id) return (0 === this.结束后状态 || 1 === this.结束后状态) && (t.ChangeWeaponHangState(this.结束后状态, UE.NewArray(UE.BuiltinName), UE.NewArray(UE.Transform); this.缓冲时间, "TsAnimNotifyStateWeaponHang.NotifyEnd"), !0)
         }

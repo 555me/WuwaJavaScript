@@ -34,7 +34,7 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase
         this.B7 = void 0;
         this.xsa = (e, t) =>
         {
-            this.EntityHandle?.Entity?.Valid && t !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t = this.EntityHandle.Entity.GetComponent(50)) && t.IsMovingToLocation() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "MoveWithSpline打断墙上移动"), t.StopMoveWithCallback(2, "CharacterSplineMoveTask.MoveAlongPath"))
+            this.EntityHandle?.Entity?.Valid && t !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t = this.EntityHandle.Entity.GetComponent(51)) && t.IsMovingToLocation() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "MoveWithSpline打断墙上移动"), t.StopMoveWithCallback(2, "CharacterSplineMoveTask.MoveAlongPath"))
         }
     }
     static Create(e, t)
@@ -70,13 +70,13 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase
     r1p()
     {
         var e;
-        t = this.EntityHandle.Entity.GetComponent(53);
+        t = this.EntityHandle.Entity.GetComponent(54);
         t?.IsAiDriver && (e = this.EntityHandle.Entity.GetComponent(1), Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "当前实体正在由AI行为树驱动，请检查需求设计是否合理（沿着样条移动）", ["PbDataId";
 this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEventMoveWithSpline"));
-        this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow ? (this.EntityHandle.Entity.GetComponent(207)?.PauseAi("StartMoveWithSpline"), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.StartMoveWithSpline; this.gLe; this.RCl; e =>
+        this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow ? (this.EntityHandle.Entity.GetComponent(209)?.PauseAi("StartMoveWithSpline"), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.StartMoveWithSpline; this.gLe; this.RCl; e =>
         {
             this.EndTask(e)
-        })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(342)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t; e =>
+        })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(344)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t; e =>
         {
             this.EndTask(e)
         })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 83, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent"); this.EndTask(!1)) : (this.LCl(); this.ODe())
@@ -86,10 +86,10 @@ this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEve
         var e, t;
         i = this.EntityHandle.Entity.GetComponent(3);
         i?.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 2);
-        this.gLe?.CheckClimb && this.EntityHandle?.Entity?.Valid && EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa) && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa), i?.ClearInput(), "Player" === this.gLe?.MoveTarget.Type && (i = this.EntityHandle.Entity.GetComponent(50); e = this.EntityHandle.Entity.GetComponent(117), i && (i.StopMove(!1, "CharacterSplineMoveTask.EndPatrolSplineMoveTask"); t = e?.MoveState, i.ResetMaxSpeed(t)); this.gLe?.CheckClimb && (i = this.EntityHandle.Entity.GetComponent(38)) && e && e.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && i.KickWallExit(), (t = this.EntityHandle.Entity.GetComponent(70))?.ClearMoveVectorCache(), t?.SetActive(!0));
-        this.EntityHandle.Entity.GetComponent(50).IsSpecialMove = !1;
-        this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow && this.EntityHandle.Entity.GetComponent(207)?.ResumeAi("StartMoveWithSpline");
-        this.EntityHandle.Entity.GetComponent(53)?.EnableAi("LevelEventMoveWithSpline")
+        this.gLe?.CheckClimb && this.EntityHandle?.Entity?.Valid && EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa) && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa), i?.ClearInput(), "Player" === this.gLe?.MoveTarget.Type && (i = this.EntityHandle.Entity.GetComponent(51); e = this.EntityHandle.Entity.GetComponent(118), i && (i.StopMove(!1, "CharacterSplineMoveTask.EndPatrolSplineMoveTask"); t = e?.MoveState, i.ResetMaxSpeed(t)); this.gLe?.CheckClimb && (i = this.EntityHandle.Entity.GetComponent(38)) && e && e.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && i.KickWallExit(), (t = this.EntityHandle.Entity.GetComponent(71))?.ClearMoveVectorCache(), t?.SetActive(!0));
+        this.EntityHandle.Entity.GetComponent(51).IsSpecialMove = !1;
+        this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow && this.EntityHandle.Entity.GetComponent(209)?.ResumeAi("StartMoveWithSpline");
+        this.EntityHandle.Entity.GetComponent(54)?.EnableAi("LevelEventMoveWithSpline")
     }
     nKl(e, t)
     {
@@ -108,7 +108,7 @@ this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEve
         var t, i, r;
         s = this.EntityHandle.Entity.GetComponent(1);
         a = this.nKl(e, s.Owner);
-        return a[0] ? (a = a[1]; t = CharacterSplineMoveTask.jye, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(a, 0, t), t.MultiplyEqual(CHARACTER_TRACE_DISTANCE); i = CharacterSplineMoveTask.RTe, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(a, 0, i), i.AdditionEqual(t); r = (a = this.EntityHandle.Entity.GetComponent(195)).GetMeshTransform(); s.SetActorLocation(i.ToUeVector(), "MoveWithSplineDetectClimb", !0); a.SetModelBuffer(r, 10), (s = t).UnaryNegation(s); this.EntityHandle.Entity.GetComponent(117)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb || (this.EntityHandle.Entity.GetComponent(38)?.DetectClimbWithDirect(!1, s.ToUeVector(), !0) ?? !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "MoveWithSpline上墙失败,射线检测不到墙面", ["loc", e]), !1)
+        return a[0] ? (a = a[1]; t = CharacterSplineMoveTask.jye, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(a, 0, t), t.MultiplyEqual(CHARACTER_TRACE_DISTANCE); i = CharacterSplineMoveTask.RTe, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(a, 0, i), i.AdditionEqual(t); r = (a = this.EntityHandle.Entity.GetComponent(196)).GetMeshTransform(); s.SetActorLocation(i.ToUeVector(), "MoveWithSplineDetectClimb", !0); a.SetModelBuffer(r, 10), (s = t).UnaryNegation(s); this.EntityHandle.Entity.GetComponent(118)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb || (this.EntityHandle.Entity.GetComponent(38)?.DetectClimbWithDirect(!1, s.ToUeVector(), !0) ?? !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "MoveWithSpline上墙失败,射线检测不到墙面", ["loc", e]), !1)
     }
     ODe()
     {
@@ -156,7 +156,7 @@ this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEve
                 NoAsyncPoint: this.RCl,
                 StartIndex: this.gLe?.CheckClimb && 1 < s.length ? 1 : 0
             };
-            n = (this.SplineData?.CycleOption && this.SplineData.CycleOption.Type === IComponent_1.EPatrolCycleMode.Loop && (t.Loop = !0; t.CircleMove = this.SplineData.CycleOption.IsCircle); this.SplineData?.TurnSpeed && (t.TurnSpeed = this.SplineData.TurnSpeed); this.EntityHandle.Entity.GetComponent(50));
+            n = (this.SplineData?.CycleOption && this.SplineData.CycleOption.Type === IComponent_1.EPatrolCycleMode.Loop && (t.Loop = !0; t.CircleMove = this.SplineData.CycleOption.IsCircle); this.SplineData?.TurnSpeed && (t.TurnSpeed = this.SplineData.TurnSpeed); this.EntityHandle.Entity.GetComponent(51));
             n.IsMovingToLocation() && n.StopMoveWithCallback(1, "CharacterSplineMoveTask.MoveAlongPath");
             this.EntityHandle.Entity.GetComponent(3)?.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 0), n.MoveAlongPath(t, "CharacterSplineMoveTask.MoveAlongPath");
             this.gLe?.CheckClimb && this.EntityHandle.Entity?.Valid && !EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa) && EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa)

@@ -211,9 +211,9 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     }
     ShouldFallbackForExpired(e)
     {
-        return -1 !== e && 3 === this.VCy(e).State
+        return -1 !== e && 3 === this.ESy(e).State
     }
-    VCy(e)
+    ESy(e)
     {
         let t = 0;
         var i;
@@ -247,7 +247,7 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     }
     IsAlbumInTimeRange(e)
     {
-        var t = this.VCy(e).State;
+        var t = this.ESy(e).State;
         return 3 === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "专辑已过期(服务器未下发)，不显示", ["albumId", e]);
         0 === t || 2 === t
     }
@@ -267,7 +267,7 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
             State: e,
             Info: i,
             NowSec: r
-        } = this.VCy(e);
+        } = this.ESy(e);
         return 2 === e && i ? (t = i.EndTime - r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "专辑信息：", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["endTime", i.EndTime], ["nowSec", r], ["remainSec", t]), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(t)) : (1 === e && i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 113, "限时专辑还未开始，不显示", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["nowSec", r]), "")
     }
 }

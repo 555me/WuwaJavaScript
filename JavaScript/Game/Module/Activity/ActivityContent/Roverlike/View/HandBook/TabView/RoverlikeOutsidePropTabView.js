@@ -16,11 +16,11 @@ class RoverlikeOutsidePropTabView extends RoverlikeOutsideTabViewBase_1.Roverlik
     {
         super(...arguments);
         this.Layout = RoverlikeOutsideTabViewBase_1.OUTSIDE_LAYOUT_COMPACT;
-        this.YQv = void 0
+        this.UQv = void 0
     }
     async CreateDetailCardAsync()
     {
-        this.YQv = new RoverlikePropCardItem_1.RoverlikePropCardItem, await this.YQv.CreateThenShowByActorAsync(this.GetSlotItem(11).GetOwner())
+        this.UQv = new RoverlikePropCardItem_1.RoverlikePropCardItem, await this.UQv.CreateThenShowByActorAsync(this.GetSlotItem(11).GetOwner())
     }
     GetDetailItemComponent()
     {
@@ -32,7 +32,7 @@ class RoverlikeOutsidePropTabView extends RoverlikeOutsideTabViewBase_1.Roverlik
             ConfigId: e.ConfigId,
             IsInGame: !1
         };
-        this.YQv?.Refresh(e, !1, 0)
+        this.UQv?.Refresh(e, !1, 0)
     }
     ShouldShowCollectProgress()
     {

@@ -36,7 +36,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         this.Gce = void 0;
         this.mBe = void 0;
         this.oRe = void 0;
-        this.PXy = !1;
+        this.osS = !1;
         this.fZr = () =>
         {
             this.TagComp.HasTag(-1371021686) || (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "疑难杂症debug日志，RollingGroundedDelay"); this.IsMainSkillReadyEnd = !0);
@@ -52,7 +52,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     }
     OnInit()
     {
-        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(196); this.mBe = this.Entity.CheckGetComponent(193); this.oRe = this.Entity.GetComponent(195), !0)
+        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(197); this.mBe = this.Entity.CheckGetComponent(194); this.oRe = this.Entity.GetComponent(196), !0)
     }
     OnEnd()
     {
@@ -82,11 +82,11 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     }
     SetDisableTurnToInputDir(t)
     {
-        this.PXy = t, CombatLog_1.CombatLog.Info("Skill"; this.Entity, "SetDisableTurnToInputDir: " + t)
+        this.osS = t, CombatLog_1.CombatLog.Info("Skill"; this.Entity, "SetDisableTurnToInputDir: " + t)
     }
     een()
     {
-        this.PXy || this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(70)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.ActorComp.ActorLocationProxy; this.TmpRotator.Quaternion(); this.ActorComp.ActorScaleProxy); this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
+        this.osS || this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(71)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.ActorComp.ActorLocationProxy; this.TmpRotator.Quaternion(); this.ActorComp.ActorScaleProxy); this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
     }
     IsHasInputDir()
     {
@@ -112,7 +112,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     {
         if (i.WalkOffLedge && this.Gce.SetWalkOffLedgeRecord(!1), i.SkillStepUp && this.Gce.SetStepUpParamsRecord(!1); BaseSkillComponent_1.SKILL_GROUP_MAIN === i.GroupId)
         {
-            this.Gce && 6 === this.Gce.CharacterMovement.MovementMode && ((i = this.Gce.CharacterMovement.CustomMovementMode) === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE ? (e = this.Entity.GetComponent(67)).Valid && e.ExitGlideState("Skill") : i === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SOAR && (e = this.Entity.GetComponent(67)).Valid && e.ExitSoarState(3, "Skill"));
+            this.Gce && 6 === this.Gce.CharacterMovement.MovementMode && ((i = this.Gce.CharacterMovement.CustomMovementMode) === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE ? (e = this.Entity.GetComponent(68)).Valid && e.ExitGlideState("Skill") : i === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SOAR && (e = this.Entity.GetComponent(68)).Valid && e.ExitSoarState(3, "Skill"));
             var e, r;
             i = this.mBe.MoveState;
             switch (i)
@@ -198,6 +198,6 @@ CharacterSkillComponent.zzr = Stats_1.Stat.Create("DoSkillBegin7 SetMoveState");
 CharacterSkillComponent.AZr = !1;
 CharacterSkillComponent.PZr = 0;
 CharacterSkillComponent.xZr = 0;
-CharacterSkillComponent = CharacterSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(45)], CharacterSkillComponent);
+CharacterSkillComponent = CharacterSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(46)], CharacterSkillComponent);
 exports.CharacterSkillComponent = CharacterSkillComponent;
 //# sourceMappingURL=CharacterSkillComponent.js.map

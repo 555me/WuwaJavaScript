@@ -71,7 +71,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         this.LMt = () =>
         {
             if (this.gMt)
-                if (this.EfM(), PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt) < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoLack_Text");
+                if (this.PxM(), PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt) < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoLack_Text");
                 else switch (this.BO_)
                 {
                     case 0:
@@ -117,7 +117,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         this.E3a = () =>
         {
             if (this.gMt)
-                if (this.EfM(), PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt) < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_BatchEchoLack");
+                if (this.PxM(), PhantomStackUtil_1.PhantomStackUtil.GetSelectedUnitCount(this.cMt) < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_BatchEchoLack");
                 else switch (this.BO_)
                 {
                     case 0:
@@ -262,7 +262,7 @@ this.E3a]]
     }
     OnBeforeShow()
     {
-        this.gMt && (this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList(); this.EfM(); this.SMt(this.mMt; this.cMt))
+        this.gMt && (this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList(); this.PxM(); this.SMt(this.mMt; this.cMt))
     }
     MMt(e)
     {
@@ -381,7 +381,7 @@ this.E3a]]
         {
             if (e >= this.f3a) break;
             var i, t;
-            s = this.ucM(r.GetUniqueId());
+            s = this.jbM(r.GetUniqueId());
             void 0 === s || (i = this.f3a - e; t = r.GetStackCount() - s.SelectedCount, (t = Math.min(t, i)) <= 0) || (s.SelectedCount += t, e += t)
         }
         for (const n of this.dMt)
@@ -389,12 +389,12 @@ this.E3a]]
             if (e >= this.f3a) break;
             var h, o;
             a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n.GetUniqueId());
-            void 0 !== a && a.GetVisionIfCanRecovery(1 === this.BO_) && void 0 === this.ucM(a.GetIncrId()) && (a = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(n); h = this.f3a - e; o = n.GetStackCount(); a.SelectedCount = o < h ? o : h, e += a.SelectedCount; this.cMt.push(a))
+            void 0 !== a && a.GetVisionIfCanRecovery(1 === this.BO_) && void 0 === this.jbM(a.GetIncrId()) && (a = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(n); h = this.f3a - e; o = n.GetStackCount(); a.SelectedCount = o < h ? o : h, e += a.SelectedCount; this.cMt.push(a))
         }
         this.S3a(this.cMt);
         this.SMt(this.mMt; this.cMt)
     }
-    ucM(e)
+    jbM(e)
     {
         for (const i of this.cMt)
             if (i.IncId === e) return i
@@ -476,7 +476,7 @@ this.E3a]]
         for (const e of this.H3e?.GetLayoutItemList() ?? []) e.SetDirectionalFusionComponent(1 === this.BO_ ? -1 : 0);
         for (const i of this.C3a?.GetLayoutItemList() ?? []) i.SetDirectionalFusionComponent(1 === this.BO_ ? ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup : 0)
     }
-    EfM()
+    PxM()
     {
         let i = 0;
         for (let e = this.cMt.length - 1; 0 <= e; e--)

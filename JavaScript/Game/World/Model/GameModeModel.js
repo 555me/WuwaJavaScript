@@ -43,7 +43,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.jMr = "";
         this.ghh = "";
         this.WMr = new Array;
-        this.o1M = FNameUtil_1.FNameUtil.GetDynamicFName("Player");
+        this.xRM = FNameUtil_1.FNameUtil.GetDynamicFName("Player");
         this.Aoa = void 0;
         this.KMr = void 0;
         this.QMr = void 0;
@@ -61,7 +61,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.Wdl = !1;
         this.M0l = IAction_1.EFadeInScreenShowType.Black;
         this.ShowCenterTextFlow = void 0;
-        this.jGy = new DataLayerSwitchContext_1.DataLayerSwitchContext;
+        this.t6y = new DataLayerSwitchContext_1.DataLayerSwitchContext;
         this.L3c = void 0;
         this.w3c = void 0;
         this.R3c = !1;
@@ -325,11 +325,11 @@ this.OMr?.size]), !1)
     }
     get SwitchDataLayerContext()
     {
-        return this.jGy
+        return this.t6y
     }
     get DataLayerSwitching()
     {
-        return this.jGy.DataLayerSwitching
+        return this.t6y.DataLayerSwitching
     }
     set Mp4FadeInScreenColor(e)
     {
@@ -542,7 +542,7 @@ this.OMr?.size]), !1)
         var e = new UE.TransformDouble(this.BornRotator; this.BornLocation, new UE.VectorDouble(1, 1, 1));
         let t = [WorldDefine_1.voxelGridName];
         this.Aoa?.IsValid() ? this.Aoa?.D_K2_SetActorLocation(e.GetLocation(), !1, void 0, !1) : this.Aoa = GameModeModel.nQs(e, 64, 0, t), UE.KuroStaticLibrary.IsLowMemoryDevice() && (t = t.concat(WorldDefine_1.lowMemoryDeviceExcludeGridNames));
-        this.KMr?.IsValid() ? this.KMr?.D_K2_SetActorLocation(e.GetLocation(), !1, void 0, !1) : (this.KMr = GameModeModel.nQs(e, 128, 1, t); this.KMr.Tags.Add(this.o1M); this.M5u(); this.x5u()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "StreamingSource出生信息", ["Location";
+        this.KMr?.IsValid() ? this.KMr?.D_K2_SetActorLocation(e.GetLocation(), !1, void 0, !1) : (this.KMr = GameModeModel.nQs(e, 128, 1, t); this.KMr.Tags.Add(this.xRM); this.M5u(); this.x5u()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "StreamingSource出生信息", ["Location";
 this.BornLocation], ["Rotation";
 this.BornRotator], ["TargetGrids", t.join(", ")])
     }

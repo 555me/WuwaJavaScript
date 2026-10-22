@@ -38,7 +38,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
         }
         static OnClear()
         {
-            return this.jio && (this.jio.State = 5; this.$IM(void 0); this.jio.State = 0);
+            return this.jio && (this.jio.State = 5; this.o5M(void 0); this.jio.State = 0);
             this.jio = void 0, super.OnClear()
         }
         static OnTick(t)
@@ -130,7 +130,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
                     {
                         t ? this.$io.Load(t =>
                         {
-                            t ? this.jio.IsWaitRenderData ? (this.Xio = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：开始检查完成"); this.CheckSeqStreamingData(); this.WIM(s)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：不检查完成"); this.CheckSeqStreamingData(); s.SetResult(!0)) : s.SetResult(!1)
+                            t ? this.jio.IsWaitRenderData ? (this.Xio = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：开始检查完成"); this.CheckSeqStreamingData(); this.n5M(s)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送：不检查完成"); this.CheckSeqStreamingData(); s.SetResult(!0)) : s.SetResult(!1)
                         }) : s.SetResult(!1)
                     })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("Sequence加载失败"); s.SetResult(!1); r.SetResult(!1); o.SetResult(!1))
                 }), Promise.all([t, e, s.Promise, r.Promise, o.Promise]).then(t =>
@@ -272,7 +272,7 @@ s.GetRequestedCount()]); e.SetResult(!0))
             if (!this.jio.IsEnding)
             {
                 this.jio.State = 5;
-                this.$IM(void 0);
+                this.o5M(void 0);
                 this.RW0 && (this.RW0.SetResult(!1); this.RW0 = void 0);
                 this.jio.ForceStreamHandle && (this.jio.ForceStreamHandle.Cancel(); this.jio.ForceStreamHandle = void 0);
                 this.Wio.End();
@@ -337,34 +337,34 @@ s.GetRequestedCount()]); e.SetResult(!0))
         }
         static CheckSeqStreamingData()
         {
-            this.Wio.CheckSeqStreamingData() && this.$IM(!0)
+            this.Wio.CheckSeqStreamingData() && this.o5M(!0)
         }
-        static WIM(t)
+        static n5M(t)
         {
-            if (this.Xio === t && t.IsPending() && !(this.KIM <= 0))
+            if (this.Xio === t && t.IsPending() && !(this.s5M <= 0))
             {
                 const i = this.jio.Config?.Path;
                 var e = ControllerHolder_1.ControllerHolder.FlowController.GetCurrentContext();
                 const s = e?.FormatId;
                 r = e?.FlowIncId;
                 o = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel;
-                this.QIM = TimerSystem_1.TimerSystem.Delay(() =>
+                this.a5M = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-                    this.Xio === t && t.IsPending() && (this.QIM = void 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[剧情加载等待] 手动流送等待超时，放行Sequence加载", ["daPath", i], ["flowId", s], ["flowIncId", r], ["plotLevel", o], ["timeoutMs";
-this.KIM]); this.$IM(!0))
-                }; this.KIM)
+                    this.Xio === t && t.IsPending() && (this.a5M = void 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[剧情加载等待] 手动流送等待超时，放行Sequence加载", ["daPath", i], ["flowId", s], ["flowIncId", r], ["plotLevel", o], ["timeoutMs";
+this.s5M]); this.o5M(!0))
+                }; this.s5M)
             }
         }
-        static XIM()
+        static h5M()
         {
-            this.QIM && TimerSystem_1.TimerSystem.Has(this.QIM) && TimerSystem_1.TimerSystem.Remove(this.QIM);
-            this.QIM = void 0
+            this.a5M && TimerSystem_1.TimerSystem.Has(this.a5M) && TimerSystem_1.TimerSystem.Remove(this.a5M);
+            this.a5M = void 0
         }
-        static $IM(t)
+        static o5M(t)
         {
             var e = this.Xio;
             this.Xio = void 0;
-            this.XIM(), e?.SetResult(t)
+            this.h5M(), e?.SetResult(t)
         }
         static FlushDialogueState()
         {
@@ -441,10 +441,10 @@ this.KIM]); this.$IM(!0))
             }
         }(exports.SequenceController = SequenceController).IsTickEvenPausedInternal = !0;
         SequenceController.Xio = void 0;
-        SequenceController.QIM = void 0;
+        SequenceController.a5M = void 0;
         SequenceController.RW0 = void 0;
         SequenceController.jio = void 0;
         SequenceController.wW0 = DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND;
-        SequenceController.KIM = WAIT_RENDER_DATA_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND;
+        SequenceController.s5M = WAIT_RENDER_DATA_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND;
         SequenceController.GmForceCollectExtraTexture = !1;
         //# sourceMappingURL=SequenceController.js.map

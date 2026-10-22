@@ -131,7 +131,7 @@ this.SceneItem.ActivatedOutlet?.Valid]);
     }
     cpv(t)
     {
-        var e = this.SceneItem.Entity.GetComponent(155);
+        var e = this.SceneItem.Entity.GetComponent(156);
         return e?.Valid ? (e = new UE.Rotator(0, -e.Rotation, 0), UE.KismetMathLibrary.ComposeRotators(e, t)) : t
     }
     Bga(t, e)

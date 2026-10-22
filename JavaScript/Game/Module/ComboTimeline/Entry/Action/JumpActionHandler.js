@@ -14,7 +14,7 @@ class JumpActionHandler extends ActionEntryHandlerBase_1.ActionEntryHandlerBase
     {
         super(...arguments);
         this.ActionType = "Jump";
-        this.BAy = e =>
+        this.aOy = e =>
         {
             var t = this.Context;
             t && this.IsMainControl(e) && (e = t.Emit(
@@ -27,15 +27,15 @@ class JumpActionHandler extends ActionEntryHandlerBase_1.ActionEntryHandlerBase
     }
     OnStartCapture()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCharJump; this.BAy)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCharJump; this.aOy)
     }
     OnStopCapture()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCharJump; this.BAy)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCharJump; this.aOy)
     }
     Apply(e, t)
     {
-        var n = t.GetMainControlEntity()?.CheckGetComponent(196);
+        var n = t.GetMainControlEntity()?.CheckGetComponent(197);
         if (!n) return !1;
         const o = t.GetMainControlEntityId();
         let r = !1;

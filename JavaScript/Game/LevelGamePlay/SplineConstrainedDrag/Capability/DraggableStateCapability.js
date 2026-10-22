@@ -20,7 +20,7 @@ class DraggableStateCapability extends Capability_1.Capability
     {}
     PreTick(e)
     {
-        this.Agy()
+        this.B0y()
     }
     ShouldActivate()
     {
@@ -32,11 +32,11 @@ class DraggableStateCapability extends Capability_1.Capability
     }
     OnActivated()
     {
-        this.Dgy()
+        this.k0y()
     }
     OnDeactivated()
     {
-        this.Ugy(), (this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData))?.ResetSpeedSample()
+        this.G0y(), (this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData))?.ResetSpeedSample()
     }
     TickActive(e)
     {
@@ -54,11 +54,11 @@ class DraggableStateCapability extends Capability_1.Capability
                 v = s?.HoveredActorKey;
                 for ([r, i] of t.GetAllKuroSplineConstrainedDrags()) i === n ? this.Qrv(a, i, 3) : l ? this.Qrv(a, i, 0) : _ && r === v && this.CW0(i) ? this.Qrv(a, i, 2) : (o = this.CW0(i) ? 1 : 0; this.Qrv(a, i, o));
                 this.U8v(a);
-                this.xgy(a)
+                this.q0y(a)
             }
         }
     }
-    Agy()
+    B0y()
     {
         var e = this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData);
         if (e)
@@ -67,29 +67,29 @@ class DraggableStateCapability extends Capability_1.Capability
             {
                 var a = [...e.PendingUnregister.values()];
                 e.PendingUnregister.clear();
-                for (const t of a) this.Bgy(t)
+                for (const t of a) this.O0y(t)
             }
             if (0 < e.PendingRegister.size)
             {
                 a = [...e.PendingRegister.values()];
                 e.PendingRegister.clear();
-                for (const r of a) this.kgy(r)
+                for (const r of a) this.F0y(r)
             }
         }
     }
-    kgy(e)
+    F0y(e)
     {
         var a;
         t = this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData);
         t && (a = e.GetActor())?.IsValid() && (this.zrv(t, e).Initialize(a); this.IsActive()) && (a = this.CW0(e) ? 1 : 0; this.Qrv(t, e, a))
     }
-    Bgy(e)
+    O0y(e)
     {
         var a, t, r;
         i = this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData);
         i && (a = e.GetActorKey(), (t = i.Appliers.get(a)) && ((r = e.GetActor())?.IsValid() && (t.ApplyState(r, 0), t.Dispose(r)), i.Appliers.delete(a)), i.States.delete(a); i.SpeedSampleDrag === e) && i.ResetSpeedSample()
     }
-    Dgy()
+    k0y()
     {
         var e = this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData);
         if (e)
@@ -103,7 +103,7 @@ class DraggableStateCapability extends Capability_1.Capability
                 }
         }
     }
-    Ugy()
+    G0y()
     {
         var e = this.OwnerGameObject?.GetCapabilityData(DraggableStateData_1.DraggableStateData);
         if (e)
@@ -156,13 +156,13 @@ class DraggableStateCapability extends Capability_1.Capability
 ` + `State: ${this.x8v(n)}
 ` + `ConditionOk: ${l}
 ` + `Active: ${s}
-` + "HintType: " + this.Ggy(_), UE.KismetSystemLibrary.D_DrawDebugString(a, g, v, void 0; this.B8v(n)))
+` + "HintType: " + this.N0y(_), UE.KismetSystemLibrary.D_DrawDebugString(a, g, v, void 0; this.B8v(n)))
                     }
                 }
             }
         }
     }
-    Ggy(e)
+    N0y(e)
     {
         switch (e)
         {
@@ -204,7 +204,7 @@ class DraggableStateCapability extends Capability_1.Capability
                 return new UE.LinearColor(.5, .5, .5, 1)
         }
     }
-    xgy(a)
+    q0y(a)
     {
         if (!((ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) ?? 0) < 4))
         {

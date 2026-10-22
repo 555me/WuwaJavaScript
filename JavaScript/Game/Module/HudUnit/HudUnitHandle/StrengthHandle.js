@@ -24,16 +24,16 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.X9e = void 0;
         this.Xte = void 0;
         this.ldt = [];
-        this.jwy = [];
-        this.$wy = t =>
+        this.Rxy = [];
+        this.wxy = t =>
         {
-            this.jwy.includes(t) || this.jwy.push(t);
+            this.Rxy.includes(t) || this.Rxy.push(t);
             this.vni && (this.vni.AddStrengthItem(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 17, "增加额外体力条", ["strengthItemType", t])
         };
-        this.Wwy = t =>
+        this.Lxy = t =>
         {
-            var e = this.jwy.indexOf(t);
-            0 <= e && this.jwy.splice(e, 1);
+            var e = this.Rxy.indexOf(t);
+            0 <= e && this.Rxy.splice(e, 1);
             this.vni && (this.vni.RemoveStrengthItem(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 17, "移除额外体力条", ["strengthItemType", t])
         };
         this.xie = () =>
@@ -62,19 +62,19 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         };
         this.CRl = (t, e) =>
         {
-            this.vni && this.aZy()
+            this.vni && this.BlS()
         };
-        this.Nwy = (t, e) =>
+        this.axy = (t, e) =>
         {
-            this.vni && this.aZy()
+            this.vni && this.BlS()
         };
         this.Wef = t =>
         {
-            this.vni && this.hZy()
+            this.vni && this.klS()
         };
-        this.lZy = (t, e) =>
+        this.GlS = (t, e) =>
         {
-            this.vni && this._Zy()
+            this.vni && this.qlS()
         }
     }
     OnInitialize()
@@ -83,7 +83,7 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.NewHudUnit(StrengthUnit_1.StrengthUnit, "UiItem_PhysicalBar").then(t =>
         {
             this.vni = t;
-            this.vni && ((t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()) ? (this.uZy(); this.c$e(t); this.vni.RefreshRoleData(t); this.zAl(t)) : this.vni.SetVisible(!1))
+            this.vni && ((t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()) ? (this.OlS(); this.c$e(t); this.vni.RefreshRoleData(t); this.zAl(t)) : this.vni.SetVisible(!1))
         }, () =>
         {})
     }
@@ -96,11 +96,11 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     {}
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddStrengthItem; this.$wy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveStrengthItem; this.Wwy)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddStrengthItem; this.wxy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveStrengthItem; this.Lxy)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddStrengthItem; this.$wy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveStrengthItem; this.Wwy), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddStrengthItem; this.wxy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveStrengthItem; this.Lxy), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this)
     }
     HDr(t)
     {
@@ -112,7 +112,7 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     c$e(t)
     {
         var e;
-        t && (e = t.EntityHandle.Id; this.Rni !== e) && (this.Rni = e; this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe); e = t.GameplayTagComponent; this.Xte = e) && (this.mdt(e, flyTag; this.CRl); this.mdt(e, flyStrengthTag; this.Nwy); this.mdt(e, motorcycleFlyTag; this.lZy); this.mdt(e, -689911122; this.VQ_, !0); this.mdt(e, 591434694; this.jHg, !0); this.mdt(e, -967083046; this.YTp, !0))
+        t && (e = t.EntityHandle.Id; this.Rni !== e) && (this.Rni = e; this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe); e = t.GameplayTagComponent; this.Xte = e) && (this.mdt(e, flyTag; this.CRl); this.mdt(e, flyStrengthTag; this.axy); this.mdt(e, motorcycleFlyTag; this.GlS); this.mdt(e, -689911122; this.VQ_, !0); this.mdt(e, 591434694; this.jHg, !0); this.mdt(e, -967083046; this.YTp, !0))
     }
     m$e(t)
     {
@@ -129,26 +129,26 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         s = t.ListenForTagAddOrRemove(e, i, StrengthHandle.SYe);
         s && this.ldt.push(s)
     }
-    aZy()
+    BlS()
     {
         this.Xte?.HasTag(flyTag) || this.Xte?.HasTag(flyStrengthTag) ? (this.vni.AddStrengthItem(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加飞行体力条")) : (this.vni.RemoveStrengthItem(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "移除飞行体力条"))
     }
-    hZy()
+    klS()
     {
         ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.LastDriving ? (this.vni.AddStrengthItem(4), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加摩托车体力条")) : (this.vni.RemoveStrengthItem(4), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "移除摩托车体力条"))
     }
-    _Zy()
+    qlS()
     {
         this.Xte?.HasTag(motorcycleFlyTag) ? (this.vni.AddStrengthItem(3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加摩托车飞行体力条")) : (this.vni.RemoveStrengthItem(3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "移除摩托车飞行体力条"))
     }
-    uZy()
+    OlS()
     {
         if (this.Xte)
-            for (const t of this.jwy) this.vni.AddStrengthItem(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加额外体力条", ["strengthItemType", t])
+            for (const t of this.Rxy) this.vni.AddStrengthItem(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加额外体力条", ["strengthItemType", t])
     }
     zAl(t)
     {
-        this.vni && (this.aZy(); this.hZy(); this._Zy())
+        this.vni && (this.BlS(); this.klS(); this.qlS())
     }
 }(exports.StrengthHandle = StrengthHandle).kQe = Stats_1.Stat.Create("[ChangeRole]StrengthHandle");
 StrengthHandle.SYe = Stats_1.Stat.Create("[StrengthHandle]ListenTag");

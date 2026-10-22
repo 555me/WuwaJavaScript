@@ -27,7 +27,7 @@ class TsAnimNotifySummonRandom extends TsAnimNotifyBase_1.default
     {
         var t, i;
         e = e.GetOwner();
-        return !!(e && e instanceof TsBaseCharacter_1.default) && !(!e?.CharacterActorComponent?.IsAutonomousProxy || !(e = e?.CharacterActorComponent?.Entity)?.Valid || !((i = e.GetComponent(45)) && i.CurrentSkill && this.Action) || (i = {
+        return !!(e && e instanceof TsBaseCharacter_1.default) && !(!e?.CharacterActorComponent?.IsAutonomousProxy || !(e = e?.CharacterActorComponent?.Entity)?.Valid || !((i = e.GetComponent(46)) && i.CurrentSkill && this.Action) || (i = {
             Entity: e,
             SkillComponent: i,
             Skill: i.CurrentSkill

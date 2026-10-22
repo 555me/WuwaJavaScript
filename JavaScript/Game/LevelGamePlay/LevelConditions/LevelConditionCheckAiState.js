@@ -16,7 +16,7 @@ class LevelConditionCheckAiState extends LevelGeneralBase_1.LevelConditionBase
         if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 30, "上下文不合法"), !1;
         n = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n.EntityId);
         if (!n?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 30, "对象Entity不合法"), !1;
-        var i = n.Entity.GetComponent(225);
+        var i = n.Entity.GetComponent(227);
         let r = !1;
         switch (e.StateType)
         {

@@ -19,18 +19,18 @@ class AiEditorContextProvider
 {
     constructor(e)
     {
-        this._nS = e?.GetCurrentLevelId ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentLevelId());
-        this.unS = e?.GetCurrentWorldName ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentWorldName());
-        this.cnS = e?.GetCameraHitPosition ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCameraHitPosInfoOrNull());
-        this.dnS = e?.ListEntityFolders ?? (e => this.mnS(e))
+        this.sgS = e?.GetCurrentLevelId ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentLevelId());
+        this.agS = e?.GetCurrentWorldName ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCurrentWorldName());
+        this.hgS = e?.GetCameraHitPosition ?? (() => LevelEditorUtil_1.LevelEditorUtil.GetCameraHitPosInfoOrNull());
+        this.lgS = e?.ListEntityFolders ?? (e => this._gS(e))
     }
     GetCurrentLevelId()
     {
-        return this._nS()
+        return this.sgS()
     }
     GetCurrentWorldName()
     {
-        return this.unS()
+        return this.agS()
     }
     IsLevelLoaded(e)
     {
@@ -38,16 +38,16 @@ class AiEditorContextProvider
     }
     ListEntityFolders(e)
     {
-        return this.dnS(e)
+        return this.lgS(e)
     }
-    mnS(e)
+    _gS(e)
     {
         e = LevelDataManager_1.LevelDataManagerHub.Instance.GetLevelDataManagerById(e);
         return e ? EntityOutlinerManager_1.EntityOutlinerManager.Instance.ListFolderPaths(e) : []
     }
     GetCameraHitPosition()
     {
-        return this.cnS()
+        return this.hgS()
     }
     IsInPie()
     {

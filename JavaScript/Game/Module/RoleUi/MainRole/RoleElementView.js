@@ -64,7 +64,7 @@ class RoleElementView extends UiViewBase_1.UiViewBase
         this.OnClickSwitch = () =>
         {
             var e;
-            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(225)?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")) : this.nVi && (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.nVi)) && MainRoleController_1.MainRoleController.SendRoleElementChangeRequest(e.ElementId)
+            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(227)?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")) : this.nVi && (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.nVi)) && MainRoleController_1.MainRoleController.SendRoleElementChangeRequest(e.ElementId)
         };
         this.Y2e = e =>
         {

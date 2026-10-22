@@ -22,16 +22,16 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
     constructor()
     {
         super(...arguments);
-        this.J9y = new Map;
+        this.nZy = new Map;
         this.MultiList = void 0;
-        this.y2y = void 0;
+        this.p5y = void 0;
         this.ScrollDataList = [];
         this.SelectedGridIndex = -1;
         this.Vlo = void 0;
         this.m0o = [];
         this.HI1 = 0;
-        this.sby = !1;
-        this.N0y = () =>
+        this.cky = !1;
+        this.SMy = () =>
         {
             var t = new RoverlikeOutsideRoleItem_1.RoverlikeOutsideRoleItem;
             return t.OnClickCb = this.sa_;
@@ -47,25 +47,25 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
         this.lft = t => t.RoleId === this.HI1;
         this.sui = t =>
         {
-            this.sby = 1 === t;
+            this.cky = 1 === t;
             this.RefreshList()
         };
         this.xlh = (t, i) =>
         {
-            i !== this.SelectedGridIndex && (this.PlaySequence("Switch"); this.Rsy(i))
+            i !== this.SelectedGridIndex && (this.PlaySequence("Switch"); this.Bhy(i))
         };
-        this.wsy = (t, i) => i === this.SelectedGridIndex;
-        this.Pdy = (t, i) => this.IsEntryLocked(t)
+        this.khy = (t, i) => i === this.SelectedGridIndex;
+        this.wfy = (t, i) => this.IsEntryLocked(t)
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = this.Layout.map((t, i) => [i, t[1]]);
-        this.J9y.clear();
-        this.Layout.forEach((t, i) => this.J9y.set(t[0], i))
+        this.nZy.clear();
+        this.Layout.forEach((t, i) => this.nZy.set(t[0], i))
     }
     SlotIndex(t)
     {
-        return this.J9y.get(t) ?? -1
+        return this.nZy.get(t) ?? -1
     }
     GetSlotItem(t)
     {
@@ -79,49 +79,49 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
     {
         var t = this.GetMultiTemplateScrollViewComponent(this.SlotIndex(5));
         t = (this.MultiList = new MultiTemplateScrollView_1.MultiTemplateScrollView(t); t.GetContent());
-        this.y2y = t?.GetComponentByClass(UE.UIInturnAnimController.StaticClass()), await this.CreateDetailCardAsync()
+        this.p5y = t?.GetComponentByClass(UE.UIInturnAnimController.StaticClass()), await this.CreateDetailCardAsync()
     }
     OnStart()
     {
-        this.V0y();
-        this.H0y();
-        this.ShouldShowToggle() && this.aby();
-        this.ShouldShowRoleList() && this.j0y();
+        this.MMy();
+        this.EMy();
+        this.ShouldShowToggle() && this.dky();
+        this.ShouldShowRoleList() && this.IMy();
         this.RefreshList()
     }
     OnShowUiTabViewFromToggle()
     {
-        this.MultiList && (this.PlaySequence("Start"); this.ShouldShowRoleList() && this.$0y(); this.RefreshList())
+        this.MultiList && (this.PlaySequence("Start"); this.ShouldShowRoleList() && this.TMy(); this.RefreshList())
     }
     OnBeforeDestroy()
     {
         this.ShouldShowToggle() && this.GetExtendToggle(this.SlotIndex(16))?.OnStateChange.Remove(this.sui);
         this.MultiList = void 0;
-        this.y2y = void 0;
+        this.p5y = void 0;
         this.Vlo = void 0;
         this.ScrollDataList.length = 0;
         this.m0o = []
     }
-    V0y()
+    MMy()
     {
         this.GetSlotItem(0)?.SetUIActive(this.ShouldShowRoleList());
         this.GetSlotItem(15)?.SetUIActive(this.ShouldShowToggle());
         this.GetSlotItem(8)?.SetUIActive(this.ShouldShowCollectProgress());
-        this.DTy(!1);
+        this.uDy(!1);
         this.GetSlotItem(13)?.SetUIActive(!1)
     }
-    DTy(t)
+    uDy(t)
     {
         this.GetSlotItem(3)?.SetUIActive(t);
         this.GetSlotItem(14)?.SetUIActive(!t)
     }
-    j0y()
+    IMy()
     {
         var t = this.GetLoopScrollViewComponent(this.SlotIndex(1));
         i = this.GetExtendToggle(this.SlotIndex(2))?.GetOwner();
-        t && i && (this.Vlo = new LoopScrollView_1.LoopScrollView(t, i; this.N0y); this.$0y())
+        t && i && (this.Vlo = new LoopScrollView_1.LoopScrollView(t, i; this.SMy); this.TMy())
     }
-    $0y()
+    TMy()
     {
         this.m0o = this.BuildRoleDataList(), 0 !== this.m0o.length && (this.m0o.some(t => t.RoleId === this.HI1) || (this.HI1 = this.m0o[0].RoleId); this.Vlo?.RefreshByData(this.m0o))
     }
@@ -145,16 +145,16 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
     {
         return this.HI1
     }
-    aby()
+    dky()
     {
         var t = this.GetExtendToggle(this.SlotIndex(16));
-        t && (this.sby = !1; t.SetToggleState(0, !1), t.OnStateChange.Add(this.sui))
+        t && (this.cky = !1; t.SetToggleState(0, !1), t.OnStateChange.Add(this.sui))
     }
     IsShowAllChecked()
     {
-        return this.sby
+        return this.cky
     }
-    W0y()
+    RMy()
     {
         var t;
         this.ShouldShowCollectProgress() && (t = this.ActivityData?.GetItemUnlockProgress() ??
@@ -168,13 +168,13 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
         var t, i;
         this.ScrollDataList.length = 0;
         this.SelectedGridIndex = -1;
-        this.ShouldShowRoleList() && !this.IsSelectedRoleUnlocked() ? this.K0y() : (this.DTy(!1); this.GetSlotItem(4)?.SetUIActive(!0); t = this.BuildScrollDataList(), (i = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ScrollDataList)).ScrollToGridIndex = 0; this.MultiList.RefreshByData(i); this.S2y(); this.W0y(), 0 <= t ? this.Rsy(t) : this.Dsy())
+        this.ShouldShowRoleList() && !this.IsSelectedRoleUnlocked() ? this.wMy() : (this.uDy(!1); this.GetSlotItem(4)?.SetUIActive(!0); t = this.BuildScrollDataList(), (i = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ScrollDataList)).ScrollToGridIndex = 0; this.MultiList.RefreshByData(i); this.v5y(); this.RMy(), 0 <= t ? this.Bhy(t) : this.Nhy())
     }
-    K0y()
+    wMy()
     {
         var t = this.m0o.find(t => t.RoleId === this.HI1);
-        i = (this.GetSlotItem(4)?.SetUIActive(!1); this.DTy(!0), new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ScrollDataList));
-        i = (this.MultiList.RefreshByData(i); this.Dsy(), t?.UnlockDesc ? t.UnlockDesc : RoverlikeOutsideDefine_1.ROVERLIKE_OUTSIDE_ROLE_LOCKED);
+        i = (this.GetSlotItem(4)?.SetUIActive(!1); this.uDy(!0), new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ScrollDataList));
+        i = (this.MultiList.RefreshByData(i); this.Nhy(), t?.UnlockDesc ? t.UnlockDesc : RoverlikeOutsideDefine_1.ROVERLIKE_OUTSIDE_ROLE_LOCKED);
         this.OnRefreshRoleLockedDesc(i)
     }
     OnRefreshRoleLockedDesc(t)
@@ -209,12 +209,12 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
         var i = new RoverlikeOutsideEntryGridItem_1.RoverlikeOutsideEntryGridItemTemplateData;
         return i.Data = t;
         i.OnClickCb = this.xlh;
-        i.IsSelected = this.wsy;
-        i.GetLockState = this.Pdy;
+        i.IsSelected = this.khy;
+        i.GetLockState = this.wfy;
         this.ScrollDataList.push(i);
         this.ScrollDataList.length - 1
     }
-    Rsy(t)
+    Bhy(t)
     {
         var i = this.SelectedGridIndex;
         i = (this.SelectedGridIndex = t, 0 <= i && i !== t && this.MultiList.RefreshProxyDirectly(i); this.MultiList.RefreshProxyDirectly(t); this.ScrollDataList[t].Data);
@@ -222,13 +222,13 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
     }
     Wjt(t)
     {
-        !t || t.ConfigId <= 0 ? this.Dsy() : (this.GetDetailItemComponent()?.SetUIActive(!0); this.RefreshDetailCard(t))
+        !t || t.ConfigId <= 0 ? this.Nhy() : (this.GetDetailItemComponent()?.SetUIActive(!0); this.RefreshDetailCard(t))
     }
-    Dsy()
+    Nhy()
     {
         this.GetDetailItemComponent()?.SetUIActive(!1)
     }
-    H0y()
+    EMy()
     {
         var t = this.GetDetailItemComponent();
         for (const e of [10, 11, 12])
@@ -241,9 +241,9 @@ class RoverlikeOutsideTabViewBase extends UiTabViewBase_1.UiTabViewBase
     {
         this.UiViewSequence?.PlayOrReplaySequenceByName(t)
     }
-    S2y()
+    v5y()
     {
-        this.y2y?.Play("", -1, !0)
+        this.p5y?.Play("", -1, !0)
     }
     ShouldShowRoleList()
     {

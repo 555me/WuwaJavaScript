@@ -49,7 +49,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         this.KeyIncludeSubPackageList = [];
         this.HaveTipsOutOfSpaceList = [];
         this.FB0 = void 0;
-        this.E2y = new Map;
+        this.S5y = new Map;
         this.QFm = !1;
         this.OnDownloadFinish = (e, o) =>
         {
@@ -81,7 +81,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         return this.KeyPackageState = 4;
         this.DownLoadingSubPackageId = 0;
         this.SubPackageDownLoadList = [];
-        this.E2y.clear(), !(this.QFm = !1)
+        this.S5y.clear(), !(this.QFm = !1)
     }
     async InitSubPackageDownLoadItemUpdater()
     {
@@ -383,7 +383,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     {
         var o, a;
         r = this.GetRecallResourceSize(e);
-        return r <= BigInt(0) ? this.PrM(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备但地块需重登，弹重启确认框", ["recallId", e]); this.OpenBlockNeedReLoginConfirm(), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备", ["recallId", e]), !0) : (o = (Number(r) / GB_BYTES).toFixed(2), (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(558)).FunctionMap.set(1, () =>
+        return r <= BigInt(0) ? this.zvM(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备但地块需重登，弹重启确认框", ["recallId", e]); this.OpenBlockNeedReLoginConfirm(), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "回顾资源完备", ["recallId", e]), !0) : (o = (Number(r) / GB_BYTES).toFixed(2), (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(558)).FunctionMap.set(1, () =>
         {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
         }), a.FunctionMap.set(2, () =>
@@ -391,7 +391,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
             this.DownLoadRecallResource(e)
         }); a.SetTextArgs(o), ControllerHolder_1.ControllerHolder.SubPackageController.ReportRecallDownLoadDialogLogEvent(e, r), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a), !1)
     }
-    PrM(e)
+    zvM(e)
     {
         if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
         {
@@ -431,12 +431,12 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
                     s && t.add(s)
                 }
             r.push(...t);
-            a = (await this.brM(e, !0, !1))["dynamicId"];
+            a = (await this.JvM(e, !0, !1))["dynamicId"];
             a && !this.GetSubPackageDownLoadItemUpdater(a)[0]?.IsCompleteDownloaded() && r.push(a), 0 < r.length && (await ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "找不到回顾配置", ["recallId", e])
     }
-    DrM(e)
+    ZvM(e)
     {
         var o = new Set;
         for (const r of e.RecallQuests.values() ?? [])
@@ -446,14 +446,14 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         }
         return o
     }
-    async brM(e, o, a)
+    async JvM(e, o, a)
     {
         var r = RecallConfigByRecallId_1.configRecallConfigByRecallId.GetConfig(e);
         if (!r) return {
             dynamicId: void 0,
             cleared: !1
         };
-        var t = this.DrM(r);
+        var t = this.ZvM(r);
         if (!VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() || t.size <= 0) return {
             dynamicId: void 0,
             cleared: !1
@@ -470,7 +470,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         }) : (i.AddOnDownloadFinish(e =>
         {
             this.OnDownloadFinish(e, i)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, o ? "新建回顾视频动态下载条目" : "重建回顾视频动态下载条目", ["recallId", e], ["dynamicId", n], ["VideoDownLoadVersion", r], ["cgCount", t.size], ["isComplete", s]); this.jFm.set(n, [i]); this.E2y.has(r) || this.E2y.set(r, new Set); this.E2y.get(r).add(n); this.SetSubPackageDownLoadItemStateMap(n, s ? 5 : 4),
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, o ? "新建回顾视频动态下载条目" : "重建回顾视频动态下载条目", ["recallId", e], ["dynamicId", n], ["VideoDownLoadVersion", r], ["cgCount", t.size], ["isComplete", s]); this.jFm.set(n, [i]); this.S5y.has(r) || this.S5y.set(r, new Set); this.S5y.get(r).add(n); this.SetSubPackageDownLoadItemStateMap(n, s ? 5 : 4),
         {
             dynamicId: n,
             cleared: !1
@@ -478,19 +478,19 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     }
     GetDynamicRecallItemsByVersion(e)
     {
-        e = this.E2y.get(e);
+        e = this.S5y.get(e);
         return e ? [...e] : []
     }
     HasDynamicRecallItem()
     {
-        for (const e of this.E2y.values())
+        for (const e of this.S5y.values())
             if (0 < e.size) return !0;
         return !1
     }
     GetDynamicRecallTotalSize()
     {
         let e = BigInt(0);
-        for (const o of this.E2y.values())
+        for (const o of this.S5y.values())
             for (const a of o) e += this.GetSubPackageSpace(a);
         return e
     }
@@ -535,9 +535,9 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         var o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds);
         o && o.has(e) && (o.delete(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds, o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SubPackageDownLoad", 5, "移除受保护回顾资源recallId", ["recallId", e], ["protectedIds", [...o]])
     }
-    ArM(e)
+    eyM(e)
     {
-        for (const o of this.E2y.values()) o.delete(e);
+        for (const o of this.S5y.values()) o.delete(e);
         this.jFm.delete(e);
         this.VFm.delete(e)
     }
@@ -569,8 +569,8 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
                         {
                             dynamicId: n,
                             cleared: i
-                        } = await this.brM(s, !1, n);
-                    n ? (a.push(s); this.GetSubPackageDownLoadItemUpdater(n)[0]?.IsCompleteDownloaded() || t.push(n)) : i && (this.ArM((0, SubPackageDefine_1.getDynamicRecallId)(s)); this.RemoveRecallProtectedId(s), r.push(s))
+                        } = await this.JvM(s, !1, n);
+                    n ? (a.push(s); this.GetSubPackageDownLoadItemUpdater(n)[0]?.IsCompleteDownloaded() || t.push(n)) : i && (this.eyM((0, SubPackageDefine_1.getDynamicRecallId)(s)); this.RemoveRecallProtectedId(s), r.push(s))
                 }
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "按本地持久集合刷新回顾视频动态条目", ["rebuilt", a], ["removed", r], ["toDownLoad", t]), 0 < t.length && await ControllerHolder_1.ControllerHolder.SubPackageController.PushSubPackageDownLoading(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority)
             }

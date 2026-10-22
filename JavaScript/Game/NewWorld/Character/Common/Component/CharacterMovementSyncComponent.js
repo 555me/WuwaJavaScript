@@ -129,7 +129,7 @@ let CharacterMovementSyncComponent = class CharacterMovementSyncComponent extend
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.Nce = this.Entity.GetComponent(70); this.MHr = this.Entity.GetComponent(39); this.rJo = this.Entity.GetComponent(117); this.uwl = this.Entity.GetComponent(250); this.ez1 = this.Entity.GetComponent(53), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene), !0)
+        return !!super.OnStart() && (this.Nce = this.Entity.GetComponent(71); this.MHr = this.Entity.GetComponent(39); this.rJo = this.Entity.GetComponent(118); this.uwl = this.Entity.GetComponent(252); this.ez1 = this.Entity.GetComponent(54), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene), !0)
     }
     OnEnd()
     {
@@ -265,6 +265,6 @@ let CharacterMovementSyncComponent = class CharacterMovementSyncComponent extend
         this.LastBasePlatform = void 0
     }
 };
-CharacterMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(76)], CharacterMovementSyncComponent);
+CharacterMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(77)], CharacterMovementSyncComponent);
 exports.CharacterMovementSyncComponent = CharacterMovementSyncComponent;
 //# sourceMappingURL=CharacterMovementSyncComponent.js.map

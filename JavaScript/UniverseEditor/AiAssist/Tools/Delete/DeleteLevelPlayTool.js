@@ -10,8 +10,8 @@ class DeleteLevelPlayTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
-        this.znS = t;
+        this.tfS = e;
+        this.KgS = t;
         this.Definition = {
             Name: "delete_level_play",
             Description: "删除一个玩法（LevelPlay）；不会清理引用此玩法的其他对象。优先使用 Uid，亦可显式传 LevelId + LevelPlayId。",
@@ -75,7 +75,7 @@ class DeleteLevelPlayTool
             }
         };
         e = r ?? (0, EditorObject_1.genLevelPlayUid)(i, l);
-        if (!this.znS.GetObjectData(e)) return {
+        if (!this.KgS.GetObjectData(e)) return {
             Success: !1,
             Error:
             {
@@ -85,7 +85,7 @@ class DeleteLevelPlayTool
         };
         try
         {
-            this.nsS.DeleteLevelPlay(l)
+            this.tfS.DeleteLevelPlay(l)
         }
         catch (e)
         {

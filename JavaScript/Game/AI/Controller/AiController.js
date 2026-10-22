@@ -104,12 +104,12 @@ class AiController
     }
     SetAiDesignComp(t)
     {
-        this.CharAiDesignComp !== t && (this.CharAiDesignComp?.Valid && (ModelManager_1.ModelManager.AiModel.RemoveActiveAiController(this); this.AiHateList.UnBindEvents(); this.AiTaunt.Clear(); this.AiPerception?.Clear(!1)); this.CharAiDesignComp = t; this.CharActorComp = void 0; this.pie(), !this.NpcDecision) && this.cY && this.CharActorComp && this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc && (this.NpcDecision = new NpcDecisionController_1.NpcDecisionController; this.NpcDecision.Init(this))
+        this.CharAiDesignComp !== t && (this.CharAiDesignComp?.Valid && (ModelManager_1.ModelManager.AiModel.RemoveActiveAiController(this); this.AiHateList.UnBindEvents(); this.AiTaunt.Clear(); this.AiPerception?.Clear(!1)); this.CharAiDesignComp = t; this.CharActorComp = void 0; this.pie(), !this.NpcDecision) && this.cY && this.CharActorComp && this.fie === Protocol_1.Aki.Protocol.kks.sDS && (this.NpcDecision = new NpcDecisionController_1.NpcDecisionController; this.NpcDecision.Init(this))
     }
     pie()
     {
         var t, i, o;
-        this.CharAiDesignComp?.Valid && (t = this.CharAiDesignComp.Entity; this.CharActorComp = t.GetComponent(3); i = this.CharActorComp.CreatureData; this.fie = this.CharActorComp.CreatureData.GetEntityType(); this.YZa = this.CharActorComp.CreatureData.IsAutoRole(); this.CharSkillComp = t.GetComponent(45), (o = i.ComponentDataMap.get("oI_"))?.oI_?.fI_ && (this.AiCombatMessageId = MathUtils_1.MathUtils.LongToBigInt(o?.oI_?._Vn)), (o = i.ComponentDataMap.get("fys"))?.fys?.Zys && (this.Cie = MathUtils_1.MathUtils.LongToBigInt(o?.fys?.Zys)), o?.fys?.tIs && (this.AiCombatMessageId = MathUtils_1.MathUtils.LongToBigInt(o?.fys?.tIs)); i = o?.fys?.eIs ?? 0; this.gie = i, ModelManager_1.ModelManager.AiModel.AddActiveAiController(this); this.AiHateList.RefreshAbilityComp(); this.AiTaunt.Init(this.AiHateList); this.AiPatrol.Init(this.CharActorComp); this.AiAlert.Init(this.CharActorComp); this.AiPerception) && (o = t.GetComponent(138)) && o.SetLogicRange(this.AiPerception.MaxSenseRange);
+        this.CharAiDesignComp?.Valid && (t = this.CharAiDesignComp.Entity; this.CharActorComp = t.GetComponent(3); i = this.CharActorComp.CreatureData; this.fie = this.CharActorComp.CreatureData.GetEntityType(); this.YZa = this.CharActorComp.CreatureData.IsAutoRole(); this.CharSkillComp = t.GetComponent(46), (o = i.ComponentDataMap.get("oI_"))?.oI_?.fI_ && (this.AiCombatMessageId = MathUtils_1.MathUtils.LongToBigInt(o?.oI_?._Vn)), (o = i.ComponentDataMap.get("fys"))?.fys?.Zys && (this.Cie = MathUtils_1.MathUtils.LongToBigInt(o?.fys?.Zys)), o?.fys?.tIs && (this.AiCombatMessageId = MathUtils_1.MathUtils.LongToBigInt(o?.fys?.tIs)); i = o?.fys?.eIs ?? 0; this.gie = i, ModelManager_1.ModelManager.AiModel.AddActiveAiController(this); this.AiHateList.RefreshAbilityComp(); this.AiTaunt.Init(this.AiHateList); this.AiPatrol.Init(this.CharActorComp); this.AiAlert.Init(this.CharActorComp); this.AiPerception) && (o = t.GetComponent(139)) && o.SetLogicRange(this.AiPerception.MaxSenseRange);
         this.cY = !!this.CharAiDesignComp && this.CharAiDesignComp.Active;
         this.CharActorComp && CombatLog_1.CombatLog.Info("Ai"; this.CharActorComp?.Entity, "AiController.InitBaseInfo", ["enabled";
 this.cY])
@@ -218,7 +218,7 @@ this.cY])
         {
             j4n: t,
             W4n: !0
-        })], CombatMessage_1.CombatNet.Send(25416; this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
+        })], CombatMessage_1.CombatNet.Send(18641; this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
     }
     GetCoolDownReady(t)
     {
@@ -242,7 +242,7 @@ this.cY])
         {
             j4n: t,
             W4n: !1
-        })], CombatMessage_1.CombatNet.Send(25416; this.CharAiDesignComp.Entity, e)))
+        })], CombatMessage_1.CombatNet.Send(18641; this.CharAiDesignComp.Entity, e)))
     }
     InitCooldownTimer(t, i)
     {
@@ -252,12 +252,12 @@ this.CharActorComp?.Actor?.GetName()], ["id", t]) : (this.AiCoolDownEvents.set(t
     }
     static AiInformationNotify(t, i)
     {
-        var o = t.GetComponent(53)?.AiController;
+        var o = t.GetComponent(54)?.AiController;
         for (const e of i.TSs) o.SetCoolDownTime(e.j4n, MathUtils_1.MathUtils.LongToNumber(e.W4n), !1, "远程同步")
     }
     static AiInformationS(t, i)
     {
-        var o = t.GetComponent(53)?.AiController;
+        var o = t.GetComponent(54)?.AiController;
         if (o)
         {
             for (var
@@ -287,7 +287,7 @@ this.CharActorComp?.Actor?.GetName()], ["id", t]) : (this.AiCoolDownEvents.set(t
     {
         var o = Protocol_1.Aki.Protocol.Ai.zXn.create();
         const e = t.GetComponent(0).GetCreatureDataId();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18300, o; t =>
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(27014, o; t =>
         {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 14, "AiControlSwitchRequest返回错误", ["EntityId", e], ["ErrorCode", t.Q4n]), i.ResetSwitchControlState())
         })

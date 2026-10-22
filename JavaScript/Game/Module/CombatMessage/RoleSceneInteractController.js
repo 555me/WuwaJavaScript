@@ -24,7 +24,7 @@ class RoleSceneInteractController extends ControllerBase_1.ControllerBase
 {
     static OnHookMoveNotify(e, t)
     {
-        var o = e?.GetComponent(112);
+        var o = e?.GetComponent(113);
         if (o?.Valid)
         {
             if ("CIl" === t.j6n) o.SimulateHookTargetEntity = void 0, o.SimulateHookTargetLocation || (o.SimulateHookTargetLocation = Vector_1.Vector.Create());
@@ -40,7 +40,7 @@ class RoleSceneInteractController extends ControllerBase_1.ControllerBase
         }
         else
         {
-            o = e?.GetComponent(60);
+            o = e?.GetComponent(61);
             if (o?.Valid)
                 if ("CIl" === t.j6n) o.SimulateInteractingTarget = void 0, o.SimulateInteractingTargetLocation || (o.SimulateInteractingTargetLocation = Vector_1.Vector.Create());
             o.SimulateInteractingTargetLocation.X = t.CIl.X;
@@ -51,25 +51,25 @@ class RoleSceneInteractController extends ControllerBase_1.ControllerBase
                 {
                     var r = o;
                     const e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t.TVn));
-                    r.SimulatePullingTarget = e?.Entity?.GetComponent(93)
+                    r.SimulatePullingTarget = e?.Entity?.GetComponent(94)
                 }
             else
             {
                 o.SimulateInteractingTargetLocation = void 0;
                 const e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t.TVn));
-                o.SimulateInteractingTarget = e?.Entity?.GetComponent(93)
+                o.SimulateInteractingTarget = e?.Entity?.GetComponent(94)
             }
         }
     }
     static SendHookMovePush(e, t)
     {
         var o;
-        e?.GetComponent(1)?.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Ae_.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.GetComponent(0).GetCreatureDataId()), t.IsMovable() ? (o.j6n = "TVn"; o.TVn = MathUtils_1.MathUtils.NumberToLong(t.Entity.GetComponent(0).GetCreatureDataId())) : (o.j6n = "CIl"; o.CIl = Protocol_1.Aki.Protocol.Gks.create(); o.CIl.X = t.HookLocation.X; o.CIl.Y = t.HookLocation.Y; o.CIl.Z = t.HookLocation.Z), CombatMessage_1.CombatNet.Send(27494, e, o))
+        e?.GetComponent(1)?.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Ae_.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.GetComponent(0).GetCreatureDataId()), t.IsMovable() ? (o.j6n = "TVn"; o.TVn = MathUtils_1.MathUtils.NumberToLong(t.Entity.GetComponent(0).GetCreatureDataId())) : (o.j6n = "CIl"; o.CIl = Protocol_1.Aki.Protocol.Gks.create(); o.CIl.X = t.HookLocation.X; o.CIl.Y = t.HookLocation.Y; o.CIl.Z = t.HookLocation.Z), CombatMessage_1.CombatNet.Send(20537, e, o))
     }
     static SendPullCollectionPush(e, t)
     {
         var o;
-        e?.GetComponent(1)?.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Ae_.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.GetComponent(0).GetCreatureDataId()); o.zBg = Protocol_1.Aki.Protocol.ZBg.Proto_Pull; o.j6n = "TVn"; o.TVn = MathUtils_1.MathUtils.NumberToLong(t.Entity.GetComponent(0).GetCreatureDataId()), CombatMessage_1.CombatNet.Send(27494, e, o))
+        e?.GetComponent(1)?.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Ae_.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.GetComponent(0).GetCreatureDataId()); o.zBg = Protocol_1.Aki.Protocol.ZBg.Proto_Pull; o.j6n = "TVn"; o.TVn = MathUtils_1.MathUtils.NumberToLong(t.Entity.GetComponent(0).GetCreatureDataId()), CombatMessage_1.CombatNet.Send(20537, e, o))
     }
 }
 __decorate([CombatMessage_1.CombatNet.Listen("ZFn", !1)], RoleSceneInteractController, "OnHookMoveNotify", null);

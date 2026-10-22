@@ -59,8 +59,8 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
     OnInit()
     {
         return this.xOr = this.Entity.CheckGetComponent(30);
-        this.wOr = this.Entity.CheckGetComponent(192);
-        this.BOr = this.Entity.GetComponent(227);
+        this.wOr = this.Entity.CheckGetComponent(193);
+        this.BOr = this.Entity.GetComponent(229);
         this.H1m = this.Entity.GetComponent(3);
         this.nx = {
             SkillId: 0,
@@ -110,7 +110,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         if ((r = e ? i?.[e] ?? s?.[e] : r) && r instanceof Entity_1.Entity) return r;
         CombatLog_1.CombatLog.Error("PassiveSkill"; this.Entity, "被动技能Entity非法", ["targetKey", e], ["skillId", t])
     }
-    efy(t, e)
+    Mpy(t, e)
     {
         return t.IsShareAllCdSkill && t.CDType === OwnerType ? ShareAllCdSkillEntityId : e.Id
     }
@@ -145,12 +145,12 @@ this.Entity.Id], ["skillId", s]);
             }, (t, e) =>
             {
                 var i = this.jxm(s, r.InstigatorType, t, e);
-                i && (t = this.jxm(s, r.CDType, t, e)) && (t = this.efy(r, t); this.CheckSkillHasAuthority(r)) && !this.BOr?.IsPassiveSkillInCd(s, t) && this.ExecuteAction(s, i, t, e)
+                i && (t = this.jxm(s, r.CDType, t, e)) && (t = this.Mpy(r, t); this.CheckSkillHasAuthority(r)) && !this.BOr?.IsPassiveSkillInCd(s, t) && this.ExecuteAction(s, i, t, e)
             }, () =>
             {
                 if ("Owner" === r.CDType)
                 {
-                    var t = this.efy(r; this.Entity);
+                    var t = this.Mpy(r; this.Entity);
                     if (this.BOr?.IsPassiveSkillInCd(s, t)) return !1
                 }
                 return this.CheckSkillHasAuthority(r)
@@ -299,7 +299,7 @@ this.Entity.Id], ["skillId", t]);
                         }
                         break;
                     case ESkillAction.AddBuff:
-                        var d = e.GetComponent(192);
+                        var d = e.GetComponent(193);
                         S = `被动技能${t}添加`;
                         for (const E of A.BuffId) d?.AddBuff(E,
                         {
@@ -309,7 +309,7 @@ this.Entity.Id], ["skillId", t]);
                         });
                         break;
                     case ESkillAction.RemoveBuff:
-                        var f = e.GetComponent(192);
+                        var f = e.GetComponent(193);
                         C = `被动技能${t}移除`;
                         for (let t = 0; t < A.BuffId.length; t++)
                         {
@@ -318,7 +318,7 @@ this.Entity.Id], ["skillId", t]);
                         }
                         break;
                     case ESkillAction.StartSkill:
-                        o = e.CheckGetComponent(45);
+                        o = e.CheckGetComponent(46);
                         o && o.BeginSkillAsync(A.SkillId,
                         {
                             ContextId: r.CombatMessageId,
@@ -327,7 +327,7 @@ this.Entity.Id], ["skillId", t]);
                         break;
                     case ESkillAction.LockOn:
                         var g = e.CheckGetComponent(36);
-                        m = e.CheckGetComponent(45);
+                        m = e.CheckGetComponent(46);
                         A.IsHardLock ? g?.EnterLockDirection() : m?.LockOnTargetAndSetShow(
                         {
                             LockOnConfigId: A.LockOnConfigId,
@@ -340,7 +340,7 @@ this.Entity.Id], ["skillId", t]);
                         this.nx.SkillId = t, A.Formula?.Evaluate(s; this.nx);
                         break;
                     case ESkillAction.ReduceSkillCd:
-                        var y = e.CheckGetComponent(228);
+                        var y = e.CheckGetComponent(230);
                         if (y)
                             for (let t = 0; t < A.SkillId.length; t++) switch (A.CdResetType[t])
                             {

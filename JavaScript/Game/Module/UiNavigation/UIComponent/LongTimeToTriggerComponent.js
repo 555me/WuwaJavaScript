@@ -3,8 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.LongTimeToTriggerComponent = void 0;
+exports.LongTimeToTriggerInScrollComponent = exports.LongTimeToTriggerComponent = void 0;
 const TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 ModelManager_1 = require("../../../Manager/ModelManager");
 HotKeyViewDefine_1 = require("../HotKeyViewDefine");
 UiNavigationNewController_1 = require("../New/UiNavigationNewController");
@@ -84,5 +85,13 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent
     OnHandleLongPressRefresh(e)
     {}
 }
-exports.LongTimeToTriggerComponent = LongTimeToTriggerComponent;
+class LongTimeToTriggerInScrollComponent extends(exports.LongTimeToTriggerComponent = LongTimeToTriggerComponent)
+{
+    OnRefreshSelfHotKeyState(e)
+    {
+        var t = this.GetBindButtonTag();
+        StringUtils_1.StringUtils.IsEmpty(t) || ((e = e.GetActiveListenerByTag(t)) && e.IsInNormalScrollDisplayByGridActor() ? this.SetVisibleMode(2, e.IsListenerActive()) : this.SetVisibleMode(2, !1))
+    }
+}
+exports.LongTimeToTriggerInScrollComponent = LongTimeToTriggerInScrollComponent;
 //# sourceMappingURL=LongTimeToTriggerComponent.js.map

@@ -27,14 +27,14 @@ class LevelFlowSetMotorSpeed extends LevelFlowActionBase_1.LevelFlowActionBase
             var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
             if (t)
             {
-                t = t.Entity.CheckGetComponent(250);
+                t = t.Entity.CheckGetComponent(252);
                 if (t && t.VehicleEntity?.Valid)
                 {
                     var r = this.OPt;
                     if ("Motorcycle" !== t.VehicleType) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[SetMotorSpeed] EVehicleType${t.VehicleType}不是Motorcycle`, ["param", r]);
                     else
                     {
-                        t = t.VehicleEntity.CheckGetComponent(255);
+                        t = t.VehicleEntity.CheckGetComponent(257);
                         if (t)
                         {
                             if ("TargetSpeed" === r.SpeedConfig.Type)

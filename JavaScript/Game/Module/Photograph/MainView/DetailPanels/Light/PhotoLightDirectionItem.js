@@ -12,7 +12,7 @@ class PhotoLightDirectionItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.gJS = 0;
+        this.FgM = 0;
         this.OnDirectionChanged = t =>
         {};
         this.pQi = t =>
@@ -22,7 +22,7 @@ class PhotoLightDirectionItem extends UiPanelBase_1.UiPanelBase
         };
         this.jtu = () =>
         {
-            this.GetSlider(1)?.SetValue(this.gJS, !0)
+            this.GetSlider(1)?.SetValue(this.FgM, !0)
         }
     }
     OnRegisterComponent()
@@ -42,7 +42,7 @@ this.jtu]]
     }
     SetDirection(t, e)
     {
-        this.gJS = e;
+        this.FgM = e;
         this.GetSlider(1)?.SetValue(t, !1);
         this.Jkl(t)
     }

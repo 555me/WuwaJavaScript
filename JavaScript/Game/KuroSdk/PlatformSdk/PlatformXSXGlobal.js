@@ -145,7 +145,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.JB0 = void 0;
         this.JA0 = void 0;
         this.sTv = new Map;
-        this.oAy = new Map;
+        this.Pqy = new Map;
         this.ZB0 = "";
         this.OnAnnounceInitCallBack = e =>
         {};
@@ -219,7 +219,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.JB0 = (0, puerts_1.toManualReleaseDelegate)(this.ek0);
         this.ok0();
         this.QueryExternalAchievement();
-        this.nAy()
+        this.Dqy()
     }
     OpenWebView(e, t, r, o, i, s)
     {
@@ -389,7 +389,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         var t = this.rU0();
         UE.KuroStaticXSXLibrary.ShowXboxPlayerProfileCard(t, BigInt(e))
     }
-    nAy()
+    Dqy()
     {
         const e = t =>
         {
@@ -398,7 +398,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
             for (let e = 0; e < r; e++)
             {
                 var o = t.Xuids.Get(e);
-                this.oAy.set(o.toString(), !0)
+                this.Pqy.set(o.toString(), !0)
             }
         };
         var t = (0, puerts_1.toManualReleaseDelegate)(e);
@@ -407,7 +407,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     async GetSdkBlockingUser()
     {
-        return Promise.resolve(this.oAy)
+        return Promise.resolve(this.Pqy)
     }
     NeedCheckPlayOnly()
     {

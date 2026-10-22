@@ -31,7 +31,7 @@ let CharacterPartScanComponent = class CharacterPartScanComponent extends Entity
     }
     OnInit()
     {
-        return this.ljr = this.Entity.GetComponent(77);
+        return this.ljr = this.Entity.GetComponent(78);
         this.n$t = this.Entity.GetComponent(3);
         this._jr = this.n$t.Actor.CharRenderingComponent, !0
     }
@@ -45,6 +45,6 @@ let CharacterPartScanComponent = class CharacterPartScanComponent extends Entity
             }
     }
 };
-CharacterPartScanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(78)], CharacterPartScanComponent);
+CharacterPartScanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(79)], CharacterPartScanComponent);
 exports.CharacterPartScanComponent = CharacterPartScanComponent;
 //# sourceMappingURL=CharacterPartScanComponent.js.map

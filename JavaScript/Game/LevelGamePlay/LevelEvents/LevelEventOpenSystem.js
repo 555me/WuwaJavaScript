@@ -268,7 +268,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             this.WDe = s;
             let e = !1;
             var r = n;
-            if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 217)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
+            if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 219)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
             {
                 e || ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem")
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem]行为打开界面,异步", ["SystemType", t.SystemType]);
@@ -303,7 +303,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             {
                 let e = void 0;
                 i = i?.EntityId;
-                (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(207) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))
+                (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(209) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))
             }
     }
 }

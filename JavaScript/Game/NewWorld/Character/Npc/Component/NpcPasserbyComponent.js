@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, o)
 {
-    var s;
-    r = arguments.length;
-    n = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    var r;
+    s = arguments.length;
+    n = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, o);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(s = t[h]) && (n = (r < 3 ? s(n) : 3 < r ? s(e, i, n) : s(e, i)) || n);
-    return 3 < r && n && Object.defineProperty(e, i, n), n
+        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (n = (s < 3 ? r(n) : 3 < s ? r(e, i, n) : r(e, i)) || n);
+    return 3 < s && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -49,17 +49,17 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         this.jnr = void 0;
         this.JLe = void 0;
         this.SBu = void 0;
-        this.lf1 = !1;
+        this.t3M = !1;
         this.Ktn = Vector_1.Vector.Create();
         this._f1 = DEFAULT_EXCEPTION_COUNTER_TIME;
         this.cf1 = !1
     }
     OnCreate(t)
     {
-        return this.lf1 = !1;
+        return this.t3M = !1;
         this.Hte = this.Entity.CheckGetComponent(2);
-        this.oRe = this.Entity.GetComponent(195);
-        this.Gce = this.Entity.GetComponent(50), !(!this.Hte || !this.Gce)
+        this.oRe = this.Entity.GetComponent(196);
+        this.Gce = this.Entity.GetComponent(51), !(!this.Hte || !this.Gce)
     }
     OnStart()
     {
@@ -75,12 +75,14 @@ this.jtn]), !1;
         var i = (0, IComponent_1.getComponent)(e.ComponentsData, "PasserbyNpcSpawnComponent");
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "获取行人NPC生成器配置失败", ["PbDataId";
 t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
-        for (const s of i.MoveConfig.Routes)
-            if (this.Htn === s.SplineEntityId)
+        t = i.MoveConfig;
+        if ("Spline" !== t?.Type || !t.Routes) return !1;
+        for (const r of t.Routes)
+            if (this.Htn === r.SplineEntityId)
             {
-                if (this.szo = !!s.IsLoop, s.MoveState)
+                if (this.szo = !!r.IsLoop, r.MoveState)
                 {
-                    if (this.tu = s.MoveState.MoveState, s.MoveState?.UseAbpMappingSpeed)
+                    if (this.tu = r.MoveState.MoveState, r.MoveState?.UseAbpMappingSpeed)
                     {
                         var o = this.bDC(this.tu);
                         if (o)
@@ -89,13 +91,13 @@ t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
                             break
                         }
                     }
-                    this.jnr = s.MoveState.MoveSpeed
+                    this.jnr = r.MoveState.MoveSpeed
                 }
                 break
             } this.SBu = i.NpcMaterialDa;
-        t = this.Hte.Actor.CharacterMovement;
-        return t.KuroSetPredictionDataMaxMoveDeltaTime(1);
-        t.MaxSimulationTimeStep = 1, !0
+        e = this.Hte.Actor.CharacterMovement;
+        return e.KuroSetPredictionDataMaxMoveDeltaTime(1);
+        e.MaxSimulationTimeStep = 1, !0
     }
     OnActivate()
     {
@@ -105,7 +107,7 @@ t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
     OnTick(t)
     {
         var e;
-        !this.szo && this.lf1 && ((e = Vector_1.Vector.Dist(this.Ktn; this.Hte.ActorLocationProxy)) < this.Gce.Speed * ENTITY_REMOVE_DELAY || e <= END_DISTANCE) && this.SendMessage();
+        !this.szo && this.t3M && ((e = Vector_1.Vector.Dist(this.Ktn; this.Hte.ActorLocationProxy)) < this.Gce.Speed * ENTITY_REMOVE_DELAY || e <= END_DISTANCE) && this.SendMessage();
         this.CheckMoveException(t) && this._f1 <= 0 && this.SendMessage();
         this.TryEnableIK()
     }
@@ -118,20 +120,20 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         if (i.length < 2) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC样条点数量小于2", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         var o = [];
-        s = e.GetNumberOfSplinePoints();
-        let r = 0;
+        r = e.GetNumberOfSplinePoints();
+        let s = 0;
         for (const h of i)
         {
             var n = {
-                Index: h.IsMain ? r : -1,
+                Index: h.IsMain ? s : -1,
                 Position: h.Point,
                 MoveState: this.tu ?? IComponent_1.EPatrolMoveState.Walk,
                 MoveSpeed: this.jnr ?? this.Gce?.CurrentMovementSettings?.WalkSpeed ?? DEFAULT_MOVE_SPEED
             };
-            h.IsMain && (this.szo || r !== s - 2 || (n.Callback = () =>
+            h.IsMain && (this.szo || s !== r - 2 || (n.Callback = () =>
             {
-                this.lf1 = !0
-            }), r++), o.push(n)
+                this.t3M = !0
+            }), s++), o.push(n)
         }
         t = o[o.length - 1].Position;
         return this.Ktn.Set(t.X, t.Y, t.Z);
@@ -148,7 +150,7 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         };
         this.szo || (this.JLe.Callback = t =>
         {
-            this.lf1 && this.SendMessage()
+            this.t3M && this.SendMessage()
         }), !0
     }
     CheckMoveException(t)
@@ -158,19 +160,19 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
     SendMessage()
     {
         var t;
-        this.lf1 = !1;
-        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(17617, t; t =>
+        this.t3M = !1;
+        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(26210, t; t =>
         {
-            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19912)
+            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 16241)
         }))
     }
     TryMoveAlongPath()
     {
-        this.HC(this.Htn) && this.JLe && this.Gce.MoveAlongPath(this.JLe)
+        this.HC(this.Htn) && this.JLe && this.Gce.MoveAlongPath(this.JLe, "NpcPasserbyComponent.TryMoveAlongPath")
     }
     InitMatFromGenerator()
     {
-        this.SBu && this.Entity.GetComponent(206)?.MaterialController?.ApplyMaterialEffect(this.SBu)
+        this.SBu && this.Entity.GetComponent(208)?.MaterialController?.ApplyMaterialEffect(this.SBu)
     }
     TryEnableIK()
     {
@@ -188,6 +190,6 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         return 0
     }
 };
-NpcPasserbyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(100)], NpcPasserbyComponent);
+NpcPasserbyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(101)], NpcPasserbyComponent);
 exports.NpcPasserbyComponent = NpcPasserbyComponent;
 //# sourceMappingURL=NpcPasserbyComponent.js.map

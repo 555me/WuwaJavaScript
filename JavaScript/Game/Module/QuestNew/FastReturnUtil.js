@@ -20,7 +20,7 @@ class FastReturnUtil
     static Resolve(e)
     {
         var r, o, t, n, l;
-        if (e) return r = this.qfy(e);
+        if (e) return r = this.fvy(e);
         o = e.BtType;
         t = e.GetBlackBoard();
         o === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay ? t.IsTrackBoundToParent ? (l = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.TreeConfigId)?.IsInTrackRange() ?? !1; t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.BoundParentTreeId), l && t ? (l = FastReturnUtil.l7v(e, "LevelPlay")) && (n = FastReturnUtil.u7v(t)).Node ? (l.NodeId = n.Node.NodeId; l.TreeIncId = t.TreeIncId, l) : void 0 : ((n = FastReturnUtil.l7v(t, "LevelPlay")) && (n.LevelPlayId = e.TreeConfigId), n)) : void 0 : o === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? r ? ((l = FastReturnUtil.l7v(e, "LevelPlay")) && (l.LevelPlayId = r.LevelPlayId), l) : FastReturnUtil.l7v(e, "Quest") : void 0
@@ -143,10 +143,10 @@ class FastReturnUtil
             TreeIncId: o.TreeIncId,
             NodeId: o.NodeId,
             IsContinue: n
-        }, ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(e, !1, !1)) : void 0 !== (t = FastReturnUtil.egy(e)) && ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFastReturnDungeon(o.TreeIncId, o.NodeId, n, t, () =>
+        }, ControllerHolder_1.ControllerHolder.FormationController.OpenBattleTeamView(e, !1, !1)) : void 0 !== (t = FastReturnUtil.o0y(e)) && ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFastReturnDungeon(o.TreeIncId, o.NodeId, n, t, () =>
         {})
     }
-    static egy(r)
+    static o0y(r)
     {
         var o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(r);
         if (o)
@@ -175,7 +175,7 @@ class FastReturnUtil
     {
         return e.GetBlackBoard().ContainTag(13)
     }
-    static qfy(e)
+    static fvy(e)
     {
         if (e.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest)
         {

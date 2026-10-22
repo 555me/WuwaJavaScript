@@ -50,7 +50,7 @@ class RoverlikeSubViewBlessingReinforcement extends RoverlikeActionSubViewBase_1
             var e = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem;
             return e.BindOnItemSelect(this.CUv), e
         };
-        this._Xy = () =>
+        this.qnS = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeBlessingReinforcement"), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         };
@@ -107,15 +107,15 @@ this.Qho]]
     }
     SUv(e)
     {
-        this.uUv.RefreshByData(e; this._Xy, !0)
+        this.uUv.RefreshByData(e; this.qnS, !0)
     }
     pUv()
     {
         this.uUv.SelectGridProxy(this.mUv);
         this.ZGe();
-        this.Euy()
+        this.ymy()
     }
-    Euy()
+    ymy()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel.ActionSubViewManager?.GetActionTopPanel();
         if (e)
@@ -155,7 +155,7 @@ this.Qho]]
             }
             this.SUv(i);
             this.ZGe();
-            this.Euy()
+            this.ymy()
         }
     }
 }

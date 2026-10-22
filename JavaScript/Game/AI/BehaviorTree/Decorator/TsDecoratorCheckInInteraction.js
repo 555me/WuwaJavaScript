@@ -13,9 +13,9 @@ class TsDecoratorCheckInInteraction extends UE.BTDecorator_BlueprintBase
     {}
     PerformConditionCheckAI(e, r)
     {
-        var t;
-        o = ModelManager_1.ModelManager.InteractionModel?.CurrentInteractEntityId;
-        return !!o && (t = EntitySystem_1.EntitySystem.Get(o)?.GetComponent(0)?.GetEntityType(), !!(e = e.AiController)) && (e = e.CharAiDesignComp.Entity.Id; t === Protocol_1.Aki.Protocol.kks.Proto_Npc) && o !== e
+        var t, o;
+        n = ModelManager_1.ModelManager.InteractionModel?.CurrentInteractEntityId;
+        return !!n && (t = (o = EntitySystem_1.EntitySystem.Get(n)?.GetComponent(0))?.GetEntityType(); o = o?.GetBaseInfo()?.Category?.MainType, !!(e = e.AiController)) && (e = e.CharAiDesignComp.Entity.Id; t === Protocol_1.Aki.Protocol.kks.sDS || "Npc" === o) && n !== e
     }
 }
 exports.default = TsDecoratorCheckInInteraction;

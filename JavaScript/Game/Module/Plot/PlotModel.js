@@ -148,7 +148,7 @@ class PlotConfig
         else this.SubtitleLevel = this.PlotLevel;
         this.PlayerSkinId = skinMap[t.MainCharacterSkin ?? "Default"];
         this.OverrideAudioLevel = t.OverrideAudioLevel;
-        this.PlotModeUiStyle = t.UiStyle, !t.Mode && "ControlEntity" === this.PlotLevel && t.EntityControlConfig && this.fRS(t)
+        this.PlotModeUiStyle = t.UiStyle, !t.Mode && "ControlEntity" === this.PlotLevel && t.EntityControlConfig && this.q4S(t)
     }
     ResetForPlotLifecycle()
     {
@@ -266,7 +266,7 @@ class PlotConfig
     }
     r10(t)
     {
-        this.fRS(t);
+        this.q4S(t);
         this.CanInteractive = !1;
         this.CanSkip = !1;
         this.CanPause = !1;
@@ -276,7 +276,7 @@ class PlotConfig
         this.PauseTime = !1;
         this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
-    fRS(t)
+    q4S(t)
     {
         t = new EntityControlRuntimeOptions(!0, t.EntityControlConfig?.CameraMode, t.EntityControlConfig?.IsControlPlayer ?? !1, t.EntityControlConfig?.HideSkipButton ?? !1);
         this.EntityControlOptions = t;
@@ -716,7 +716,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     HYi()
     {
         var t, e;
-        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(337)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
+        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(46), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(339)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi()
     {
@@ -817,7 +817,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     SaveCharacterLockOn()
     {
         var t;
-        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(225))?.HasTag(-1150819426)) && (this.GYi = !0)
+        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(227))?.HasTag(-1150819426)) && (this.GYi = !0)
     }
     RevertCharacterLockOn()
     {

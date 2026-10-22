@@ -79,13 +79,13 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase
     }
     AddStrengthItem(t)
     {
-        this.Data.EnableStrengthItem(t) && this.rZy()
+        this.Data.EnableStrengthItem(t) && this.AlS()
     }
     RemoveStrengthItem(t)
     {
-        this.Data.DisableStrengthItem(t) && this.rZy()
+        this.Data.DisableStrengthItem(t) && this.AlS()
     }
-    rZy()
+    AlS()
     {
         let t = void 0;
         for (const r of this.Data.InfoMap.values()) r.Enable && (!t || r.Config.Priority > t.Config.Priority) && (t = r);

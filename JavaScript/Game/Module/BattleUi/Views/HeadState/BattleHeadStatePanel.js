@@ -332,7 +332,7 @@ this.IO1(2, 4)])
     }
     Flh(t)
     {
-        return !!this.vlt(t) && !!(t = t.GetComponent(146))?.Valid && !!(t = t.GetProgressData()) && "ChargingDevice" === t.ProgressCtrlType
+        return !!this.vlt(t) && !!(t = t.GetComponent(147))?.Valid && !!(t = t.GetProgressData()) && "ChargingDevice" === t.ProgressCtrlType
     }
     plt(t)
     {

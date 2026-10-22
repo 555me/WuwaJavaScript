@@ -31,7 +31,7 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     {
         super(t);
         this.Nvv = new Map;
-        this.HFy = new Set;
+        this.m9y = new Set;
         this.Hvv = new Set;
         this.jvv = new Set;
         this.bsr = void 0;
@@ -72,7 +72,7 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
             for (const r of t) r.Valid ? this.hDn(r) : e.add(r);
             for (const i of e) t.delete(i);
             for (const s of Array.from(this.Nvv.keys())) t.has(s) || this.Qvv(s, 4);
-            this.HFy.has(s) && (this.Nvv.delete(s), s.TryChangeManipulateInteractPointState(2));
+            this.m9y.has(s) && (this.Nvv.delete(s), s.TryChangeManipulateInteractPointState(2));
             this.M7v();
             this.E7v();
             this.I7v();
@@ -85,12 +85,12 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     }
     Clear()
     {
-        if (!(this.Nvv.size <= 0 && this.HFy.size <= 0))
+        if (!(this.Nvv.size <= 0 && this.m9y.size <= 0))
         {
             for (const t of this.Nvv.keys()) t.TryChangeManipulateInteractPointState(4);
-            for (const e of this.HFy) e.TryChangeManipulateInteractPointState(4);
+            for (const e of this.m9y) e.TryChangeManipulateInteractPointState(4);
             this.Nvv.clear();
-            this.HFy.clear();
+            this.m9y.clear();
             this.Hvv.clear();
             this.jvv.clear();
             this.p7v = !1;
@@ -113,7 +113,7 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     hDn(t)
     {
         var e;
-        t.ShootSwordOption ? this.zvv(t) ? (this.HFy.delete(t); e = this.Nvv.get(t); this.Nvv.has(t) && !ShootSwordInteractHandler.Jvv(e, t.ShootSwordInteractEnterTime) || this.Nvv.set(t, t.ShootSwordInteractEnterTime)) : this.HFy.add(t) : this.Qvv(t)
+        t.ShootSwordOption ? this.zvv(t) ? (this.m9y.delete(t); e = this.Nvv.get(t); this.Nvv.has(t) && !ShootSwordInteractHandler.Jvv(e, t.ShootSwordInteractEnterTime) || this.Nvv.set(t, t.ShootSwordInteractEnterTime)) : this.m9y.add(t) : this.Qvv(t)
     }
     Rwv()
     {
@@ -187,7 +187,7 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     Qvv(t; e = 0)
     {
         this.Nvv.delete(t);
-        this.HFy.delete(t);
+        this.m9y.delete(t);
         this.Hvv.delete(t);
         this.jvv.delete(t), t.TryChangeManipulateInteractPointState(e)
     }

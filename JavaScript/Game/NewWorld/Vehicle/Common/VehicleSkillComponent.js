@@ -32,11 +32,11 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
     }
     static get Dependencies()
     {
-        return [255]
+        return [257]
     }
     OnInit()
     {
-        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(256); this.Gce = this.Entity.GetComponent(257); this.fBf = this.ActorComp, !0)
+        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(258); this.Gce = this.Entity.GetComponent(259); this.fBf = this.ActorComp, !0)
     }
     GetMainAnimInstance()
     {
@@ -92,6 +92,6 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
         this.oRe?.CancelForceDisableAnimOptimization(4)
     }
 };
-VehicleSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(46)], VehicleSkillComponent);
+VehicleSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(47)], VehicleSkillComponent);
 exports.VehicleSkillComponent = VehicleSkillComponent;
 //# sourceMappingURL=VehicleSkillComponent.js.map

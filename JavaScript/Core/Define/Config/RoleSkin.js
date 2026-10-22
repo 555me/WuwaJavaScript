@@ -254,6 +254,10 @@ class RoleSkin
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.uimodelequiptagsLength(); this.uimodelequiptags, this)
     }
+    get SpinePreviewBoundary()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.spinepreviewboundaryLength(); this.spinepreviewboundary, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -653,6 +657,25 @@ class RoleSkin
     {
         var t = this.J7.__offset(this.z7, 118);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetSpinepreviewboundaryAt(t)
+    {
+        return this.spinepreviewboundary(t)
+    }
+    spinepreviewboundary(t)
+    {
+        var i = this.J7.__offset(this.z7, 120);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    spinepreviewboundaryLength()
+    {
+        var t = this.J7.__offset(this.z7, 120);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    spinepreviewboundaryArray()
+    {
+        var t = this.J7.__offset(this.z7, 120);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RoleSkin = RoleSkin;

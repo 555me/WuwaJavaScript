@@ -28,7 +28,7 @@ class SceneItemManipulableCastToOutletState extends SceneItemManipulableCastStat
     }
     OnEnter()
     {
-        this.NHo?.Valid ? (super.OnEnter(); this.SceneItem.IsCanBeHeld = !1; this.SceneItem.TargetActorComponent = this.NHo.GetComponent(1); this.SceneItem.TargetOutletComponent = this.NHo.GetComponent(179); this.NeedNotifyServer && LevelGamePlayController_1.LevelGamePlayController.ManipulatableBeCastOrDrop2Server(this.SceneItem.Entity.Id, Protocol_1.Aki.Protocol.Zw_.Proto_EControlStateLockBaseThrowing); this.StartCast(); this.CalcDirection()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "被控物进入CastToTarget时,没有设置目标")
+        this.NHo?.Valid ? (super.OnEnter(); this.SceneItem.IsCanBeHeld = !1; this.SceneItem.TargetActorComponent = this.NHo.GetComponent(1); this.SceneItem.TargetOutletComponent = this.NHo.GetComponent(180); this.NeedNotifyServer && LevelGamePlayController_1.LevelGamePlayController.ManipulatableBeCastOrDrop2Server(this.SceneItem.Entity.Id, Protocol_1.Aki.Protocol.Zw_.Proto_EControlStateLockBaseThrowing); this.StartCast(); this.CalcDirection()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "被控物进入CastToTarget时,没有设置目标")
     }
     OnTick(t)
     {

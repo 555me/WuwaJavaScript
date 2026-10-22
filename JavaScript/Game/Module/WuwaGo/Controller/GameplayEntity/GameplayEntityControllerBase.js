@@ -35,7 +35,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
     }
     OnCreate()
     {
-        var t = this.Entity.EntityHandle?.Entity?.GetComponent(216);
+        var t = this.Entity.EntityHandle?.Entity?.GetComponent(218);
         e = this.Entity.OpenAddClientTags;
         if (t && e)
             for (const i of e) t.AddTag(i);
@@ -43,7 +43,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
     }
     OnDestroy()
     {
-        var t = this.Entity.EntityHandle?.Entity?.GetComponent(216);
+        var t = this.Entity.EntityHandle?.Entity?.GetComponent(218);
         e = this.Entity.OpenAddClientTags;
         if (t && e)
             for (const i of e) t.RemoveTag(i)

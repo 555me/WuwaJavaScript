@@ -10,9 +10,9 @@ class CreateFlowTool
 {
     constructor(e, t, o)
     {
-        this.YnS = e;
-        this.znS = t;
-        this.JnS = o;
+        this.WgS = e;
+        this.KgS = t;
+        this.QgS = o;
         this.Definition = {
             Name: "create_flow",
             Description: "在指定 FlowList 下创建一个新的 Flow。FlowListId 缺省时尝试从当前工具上下文 primary 推断。",
@@ -50,8 +50,8 @@ class CreateFlowTool
         };
         try
         {
-            var i = this.YnS.CreateFlow(o);
-            r = (0, AiToolUtils_1.validateObjectAfterChange)(i.Uid; this.znS; this.JnS);
+            var i = this.WgS.CreateFlow(o);
+            r = (0, AiToolUtils_1.validateObjectAfterChange)(i.Uid; this.KgS; this.QgS);
             return {
                 Success: !0,
                 Data:
@@ -59,8 +59,8 @@ class CreateFlowTool
                     Uid: i.Uid,
                     FlowId: i.Flow.Id,
                     FlowListId: o,
-                    DisplayName: this.znS.GetDisplayName(i.Uid),
-                    FilePath: this.znS.GetFilePath(i.Uid),
+                    DisplayName: this.KgS.GetDisplayName(i.Uid),
+                    FilePath: this.KgS.GetFilePath(i.Uid),
                     Validation: r
                 },
                 Metadata:

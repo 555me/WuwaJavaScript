@@ -129,12 +129,12 @@ class BattleUiRoleData
     {
         this.EntityHandle = t;
         this.IsCurEntity = i;
-        this.AttributeComponent = t.Entity.GetComponent(190);
-        this.GameplayTagComponent = t.Entity.GetComponent(225);
-        this.RoleElementComponent = t.Entity.GetComponent(103);
-        this.BuffComponent = t.Entity.GetComponent(192);
-        this.ShieldComponent = t.Entity.GetComponent(83);
-        this.RoleQteComponent = t.Entity.GetComponent(110);
+        this.AttributeComponent = t.Entity.GetComponent(191);
+        this.GameplayTagComponent = t.Entity.GetComponent(227);
+        this.RoleElementComponent = t.Entity.GetComponent(104);
+        this.BuffComponent = t.Entity.GetComponent(193);
+        this.ShieldComponent = t.Entity.GetComponent(84);
+        this.RoleQteComponent = t.Entity.GetComponent(111);
         this.CreatureDataComponent = t.Entity.GetComponent(0);
         this.BaseDeathComponent = t.Entity.GetComponent(17);
         this.ActorComp = t.Entity.GetComponent(3);
@@ -197,7 +197,7 @@ class BattleUiRoleData
         EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this._$e), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharShieldChange; this.u$e);
         this.Goa(), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged; this.qoa);
         var t = this.AttributeComponent;
-        t.AddListener(EAttributeId.Proto_Life; this.hXe), t.AddListener(EAttributeId.l5n; this.hXe), t.AddListener(EAttributeId.Proto_Lv; this.m2), t.AddListener(EAttributeId.Proto_ElementEnergy; this.o$e), t.AddListener(EAttributeId.Proto_ElementEnergyMax; this.o$e), t.AddListener(EAttributeId.Proto_Energy; this.Trc), t.AddListener(EAttributeId.Proto_EnergyMax; this.Trc)
+        t.AddListener(EAttributeId.Proto_Life; this.hXe), t.AddListener(EAttributeId.l5n; this.hXe), t.AddListener(EAttributeId.Proto_Lv; this.m2), t.AddListener(EAttributeId.Proto_ElementEnergy; this.o$e), t.AddListener(EAttributeId.Proto_ElementEnergyMax; this.o$e), t.AddListener(EAttributeId.EFS; this.Trc), t.AddListener(EAttributeId.Proto_EnergyMax; this.Trc)
     }
     m$e()
     {
@@ -234,7 +234,7 @@ class BattleUiRoleData
     CanUseUltraSkill()
     {
         var t, i;
-        return this.CheckEnergyTag ? this.HasEnergyTag : !!(t = this.AttributeComponent) && (i = t.GetCurrentValue(EAttributeId.Proto_Energy); t.GetCurrentValue(EAttributeId.Proto_EnergyMax) <= i)
+        return this.CheckEnergyTag ? this.HasEnergyTag : !!(t = this.AttributeComponent) && (i = t.GetCurrentValue(EAttributeId.EFS); t.GetCurrentValue(EAttributeId.Proto_EnergyMax) <= i)
     }
     SetHasEnergyTag(t)
     {
@@ -245,5 +245,5 @@ class BattleUiRoleData
         this.OverrideRoleHeadIcon = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiRoleHeadChanged; this.EntityHandle.Id)
     }
 }(exports.BattleUiRoleData = BattleUiRoleData).HideElementTagList = [-1623647531, 666997186, -1987078323, -1751370752, 1522720219, 33752370];
-BattleUiRoleData.SpecialStateTagMap = new Map([[-1254507003, 0], [342806233, 2], [-1602588323, 1], [-1785184580, 3], [-1976301727, 4], [-106828648, 5], [-1046853507, 6]]);
+BattleUiRoleData.SpecialStateTagMap = new Map([[-1254507003, 0], [342806233, 2], [-1602588323, 1], [-1785184580, 3], [-1976301727, 4], [-106828648, 5], [-1046853507, 6], [-1382663732, 7]]);
 //# sourceMappingURL=BattleUiRoleData.js.map

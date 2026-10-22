@@ -82,7 +82,7 @@ class TsTaskAirTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
     {
         this.InitTsVariables();
         var s = t.AiController;
-        s ? (this.ActorComp = s.CharActorComp; this.ActorComp?.Valid && (s = this.ActorComp.Entity; this.MoveComp = s.GetComponent(196); this.InitRangeEntity(s); this.RangeInfo) ? (this.CacheVector || (this.CacheVector = Vector_1.Vector.Create()); this.FindWanderLocation(); this.NavigationEndTime = Time_1.Time.WorldTime + NAVIGATION_END_TIME; this.ActorComp.Actor.CharacterMovement && (this.OldMovementMode = this.ActorComp.Actor.CharacterMovement.MovementMode)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        s ? (this.ActorComp = s.CharActorComp; this.ActorComp?.Valid && (s = this.ActorComp.Entity; this.MoveComp = s.GetComponent(197); this.InitRangeEntity(s); this.RangeInfo) ? (this.CacheVector || (this.CacheVector = Vector_1.Vector.Create()); this.FindWanderLocation(); this.NavigationEndTime = Time_1.Time.WorldTime + NAVIGATION_END_TIME; this.ActorComp.Actor.CharacterMovement && (this.OldMovementMode = this.ActorComp.Actor.CharacterMovement.MovementMode)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     ReceiveTickAI(t, i, s)

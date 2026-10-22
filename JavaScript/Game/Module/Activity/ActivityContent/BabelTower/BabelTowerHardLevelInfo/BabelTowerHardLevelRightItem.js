@@ -84,7 +84,7 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
                 Source: 2
             })
         };
-        this.OCy = () =>
+        this.ySy = () =>
         {
             var e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams;
             e.Load([this.PGd?.RoleList ?? []]), UiManager_1.UiManager.OpenView("RoleSkillBranchPopView", e)
@@ -96,7 +96,7 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
         this.BtnBindInfo = [[12;
 this.tPu], [11;
 this.knv], [10;
-this.OCy]]
+this.ySy]]
     }
     async OnBeforeStartAsync()
     {

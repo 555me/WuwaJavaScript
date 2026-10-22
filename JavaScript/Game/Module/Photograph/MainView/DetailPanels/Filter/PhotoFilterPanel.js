@@ -24,60 +24,60 @@ class PhotoFilterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     constructor()
     {
         super(...arguments);
-        this.jJS = void 0;
-        this.$JS = void 0;
+        this.gfM = void 0;
+        this.ffM = void 0;
         this.edt = void 0;
-        this.WJS = void 0;
-        this.KJS = void 0;
-        this.xdy = void 0;
-        this.QJS = !0;
-        this.XJS = () =>
+        this.CfM = void 0;
+        this.pfM = void 0;
+        this.Dfy = void 0;
+        this.vfM = !0;
+        this.yfM = () =>
         {
-            this.$JS.OnResetAllSeniorParamClick?.();
-            this.WJS.RefreshByData([...this.WJS.GetGenericLayout().GetDatas()], void 0, !0);
-            this.YJS()
+            this.ffM.OnResetAllSeniorParamClick?.();
+            this.CfM.RefreshByData([...this.CfM.GetGenericLayout().GetDatas()], void 0, !0);
+            this.SfM()
         };
-        this.zJS = () =>
+        this.MfM = () =>
         {
-            this.SlM()
+            this.$TM()
         };
-        this.ZJS = e =>
+        this.IfM = e =>
         {
-            var t = this.$JS.FilterList.findIndex(t => t.Id === e.Id);
-            t = (this.jJS.SelectGridProxy(t); this.$JS.OnIndexChanged?.(e.Id); e.Id === MenuDefine_1.FILTER_SETTING_DEFAULT_FILTER_ID);
+            var t = this.ffM.FilterList.findIndex(t => t.Id === e.Id);
+            t = (this.gfM.SelectGridProxy(t); this.ffM.OnIndexChanged?.(e.Id); e.Id === MenuDefine_1.FILTER_SETTING_DEFAULT_FILTER_ID);
             this.GetItem(13)?.SetUIActive(!t);
-            this.GetItem(15)?.SetUIActive(t), t || this.KJS?.RefreshByViewModel();
+            this.GetItem(15)?.SetUIActive(t), t || this.pfM?.RefreshByViewModel();
             this.edt?.RefreshTitle();
             this.edt?.RefreshResetBtn();
-            this.eZS();
-            this.YJS()
+            this.TfM();
+            this.SfM()
         };
         this.RV1 = () =>
         {
             var t = new PhotoFilterSetItem_1.PhotoFilterSetItem;
-            return t.OnFilterClick = this.ZJS;
-            t.OnEditClick = this.tZS, t
+            return t.OnFilterClick = this.IfM;
+            t.OnEditClick = this.RfM, t
         };
-        this.tZS = t =>
+        this.RfM = t =>
         {
             this.PlaySequence("Switch2");
-            this.JJS(!1)
+            this.EfM(!1)
         };
         this.qI0 = () =>
         {
             var t = new PhotoFilterSubTabItem_1.PhotoFilterSubTabItem;
             return t.OnSubTabClick = t =>
             {
-                this.NzS(t)
+                this.cgM(t)
             }, t
         };
-        this.iZS = () =>
+        this.wfM = () =>
         {
             var t = new PhotoFilterSeniorSliderItem_1.PhotoFilterSeniorSliderItem;
-            return t.ParentViewModel = this.$JS;
-            t.OnParamValueChanged = this.YJS, t
+            return t.ParentViewModel = this.ffM;
+            t.OnParamValueChanged = this.SfM, t
         };
-        this.YJS = () =>
+        this.SfM = () =>
         {
             this.GetButton(10)?.SetSelfInteractive(FilterSettingController_1.FilterSettingController.IsAnySeniorParamChanged())
         }
@@ -86,8 +86,8 @@ class PhotoFilterPanel extends PhotoDetailPanelBase_1.PhotoDetailPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIText], [18, UE.UIItem], [19, UE.UIText], [20, UE.UIText]];
         this.BtnBindInfo = [[10;
-this.XJS], [5;
-this.zJS]]
+this.yfM], [5;
+this.MfM]]
     }
     get TabLockPanelIndex()
     {
@@ -103,18 +103,18 @@ this.zJS]]
     }
     async OnBeforeStartAsync()
     {
-        this.$JS = FilterSettingController_1.FilterSettingController.CreatePhotoFilterViewModel();
-        this.jJS = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.RV1);
-        this.xdy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.qI0);
-        this.WJS = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11); this.iZS);
+        this.ffM = FilterSettingController_1.FilterSettingController.CreatePhotoFilterViewModel();
+        this.gfM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.RV1);
+        this.Dfy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.qI0);
+        this.CfM = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11); this.wfM);
         this.edt = new PhotoFilterPointItem_1.PhotoFilterPointItem;
-        this.edt.SetViewModel(this.$JS);
+        this.edt.SetViewModel(this.ffM);
         var t = this.edt.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
-        e = (this.KJS = new PhotoFilterStrengthSliderItem_1.PhotoFilterStrengthSliderItem; this.KJS.OpenParam = this.$JS; this.KJS.CreateThenShowByActorAsync(this.GetItem(14).GetOwner()));
+        e = (this.pfM = new PhotoFilterStrengthSliderItem_1.PhotoFilterStrengthSliderItem; this.pfM.OpenParam = this.ffM; this.pfM.CreateThenShowByActorAsync(this.GetItem(14).GetOwner()));
         await Promise.all([t, e;
 this.K7i();
-this.VzS();
-this.rZS()])
+this.dgM();
+this.LfM()])
     }
     OnTick(t)
     {
@@ -126,22 +126,22 @@ this.rZS()])
     }
     PKt()
     {
-        this.GetItem(0)?.SetUIActive(this.QJS);
-        this.GetItem(3)?.SetUIActive(!this.QJS)
+        this.GetItem(0)?.SetUIActive(this.vfM);
+        this.GetItem(3)?.SetUIActive(!this.vfM)
     }
-    JJS(t)
+    EfM(t)
     {
-        this.QJS = t;
+        this.vfM = t;
         this.PKt();
         for (const e of this.ViewModel.OnFilterDetailModeChanged) e(!t)
     }
     async K7i()
     {
-        var t = [...this.$JS.FilterList];
-        await this.jJS.RefreshByDataAsync(t, !1, !0);
-        this.ZJS(t.find(t => t.Id === ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache))
+        var t = [...this.ffM.FilterList];
+        await this.gfM.RefreshByDataAsync(t, !1, !0);
+        this.IfM(t.find(t => t.Id === ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache))
     }
-    async VzS()
+    async dgM()
     {
         var t = [];
         e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoTabConfigByType(2);
@@ -151,45 +151,45 @@ this.rZS()])
                 var i = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSubTabConfigById(r);
                 i && t.push(i)
             }
-        await this.xdy.RefreshByDataAsync(t, !0);
-        this.NzS(t[0], !1)
+        await this.Dfy.RefreshByDataAsync(t, !0);
+        this.cgM(t[0], !1)
     }
-    BJS(t)
+    nfM(t)
     {
         t = 1 === t;
         this.GetItem(8)?.SetUIActive(t);
         this.GetItem(9)?.SetUIActive(!t);
-        this.edt?.SetPointSubTabActive(t), t ? (this.edt?.RefreshTitle(); this.edt?.RefreshResetBtn()) : (this.WJS.RefreshByData([...this.WJS.GetGenericLayout().GetDatas()], void 0, !0); this.YJS())
+        this.edt?.SetPointSubTabActive(t), t ? (this.edt?.RefreshTitle(); this.edt?.RefreshResetBtn()) : (this.CfM.RefreshByData([...this.CfM.GetGenericLayout().GetDatas()], void 0, !0); this.SfM())
     }
-    async rZS()
+    async LfM()
     {
         var t = [...FilterSeniorSettingAll_1.configFilterSeniorSettingAll.GetConfigList() ?? []];
-        t.sort((t, e) => t.SortId - e.SortId), await this.WJS.RefreshByDataAsync(t, !0);
-        this.YJS()
+        t.sort((t, e) => t.SortId - e.SortId), await this.CfM.RefreshByDataAsync(t, !0);
+        this.SfM()
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.$JS.OnViewDestroy()
+        this.ffM.OnViewDestroy()
     }
     HideDetail()
     {
-        this.QJS || this.SlM(), super.HideDetail()
+        this.vfM || this.$TM(), super.HideDetail()
     }
-    SlM()
+    $TM()
     {
-        this.JJS(!0);
-        this.jJS?.RefreshAllGridProxies()
+        this.EfM(!0);
+        this.gfM?.RefreshAllGridProxies()
     }
-    eZS()
+    TfM()
     {
-        this.$JS.FilterNameTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20); this.$JS.FilterNameTextId)
+        this.ffM.FilterNameTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20); this.ffM.FilterNameTextId)
     }
-    NzS(t; e = !0)
+    cgM(t; e = !0)
     {
-        this.xdy?.GetGenericLayout()?.SelectGridProxyByKey(t.Id);
+        this.Dfy?.GetGenericLayout()?.SelectGridProxyByKey(t.Id);
         this.SetSubTabId(t.Id, e);
-        this.BJS(t.Type)
+        this.nfM(t.Type)
     }
 }
 exports.PhotoFilterPanel = PhotoFilterPanel;

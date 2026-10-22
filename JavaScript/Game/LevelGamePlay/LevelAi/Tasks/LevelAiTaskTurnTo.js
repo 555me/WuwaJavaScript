@@ -26,7 +26,7 @@ class LevelAiTaskTurnTo extends LevelAiTask_1.LevelAiTask
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId);
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]), 1;
         this.Tae = r.Entity.GetComponent(3);
-        r = r.Entity.GetComponent(50)?.CharacterMovement;
+        r = r.Entity.GetComponent(51)?.CharacterMovement;
         if (!r?.IsValid()) return 1;
         this.WTe = r.MovementMode;
         r.MovementMode = 1;
@@ -36,7 +36,7 @@ class LevelAiTaskTurnTo extends LevelAiTask_1.LevelAiTask
     }
     TickTask(e)
     {
-        this.Tae.InputRotatorProxy.Equals(this.Tae.ActorRotationProxy, TOLERANCE) && (this.Tae.Entity.GetComponent(50).CharacterMovement.MovementMode = this.WTe; this.FinishLatentTask(0))
+        this.Tae.InputRotatorProxy.Equals(this.Tae.ActorRotationProxy, TOLERANCE) && (this.Tae.Entity.GetComponent(51).CharacterMovement.MovementMode = this.WTe; this.FinishLatentTask(0))
     }
     AbortTask()
     {

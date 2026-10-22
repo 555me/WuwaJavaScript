@@ -53,7 +53,7 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3);
-        this.Lie = this.SpecialSkillComponent.Entity.GetComponent(225);
+        this.Lie = this.SpecialSkillComponent.Entity.GetComponent(227);
         this.Hte?.IsAutonomousProxy && (this.Opu = new AimingLockOnInfo; this.rqo = this.Lie.ListenForTagAddOrRemove(this.AimingTagId, (i, t) =>
         {
             this.o_v(t)
@@ -116,7 +116,7 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
         var o = new Set;
         for (const m of e)
             if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(m))
-                if (m.Entity.GetComponent(192))
+                if (m.Entity.GetComponent(193))
                 {
                     var n = m.Entity.GetComponent(2);
                     if (n)

@@ -82,12 +82,12 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
     {
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(17893, KuroSimpleCombatController.GKu), Net_1.Net.Register(22102, KuroSimpleCombatController.qSd), Net_1.Net.Register(26830, KuroSimpleCombatController.wId), Net_1.Net.Register(16764, KuroSimpleCombatController.Atp), Net_1.Net.Register(27378, KuroSimpleCombatController.SimpleCombatBeginNotify), Net_1.Net.Register(27894, KuroSimpleCombatController.SimpleCombatEndNotify), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(18273, KuroSimpleCombatController.GKu), Net_1.Net.Register(29187, KuroSimpleCombatController.qSd), Net_1.Net.Register(25732, KuroSimpleCombatController.wId), Net_1.Net.Register(16636, KuroSimpleCombatController.Atp), Net_1.Net.Register(26690, KuroSimpleCombatController.SimpleCombatBeginNotify), Net_1.Net.Register(26778, KuroSimpleCombatController.SimpleCombatEndNotify), !0
     }
     static OnClear()
     {
         for (const t of this.DSd.values()) t.Clear();
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(17893), Net_1.Net.UnRegister(22102), Net_1.Net.UnRegister(16764), Net_1.Net.UnRegister(27378), Net_1.Net.UnRegister(27894);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(18273), Net_1.Net.UnRegister(29187), Net_1.Net.UnRegister(16636), Net_1.Net.UnRegister(26690), Net_1.Net.UnRegister(26778);
         this.StopKscHeadStateManager();
         this.arv(), !0
     }
@@ -278,7 +278,7 @@ t.GetName()])
     static _Wu(e)
     {
         var t = Protocol_1.Aki.Protocol.Cwu.create();
-        t.pWc = e, Net_1.Net.Call(25559, t; t =>
+        t.pWc = e, Net_1.Net.Call(24565, t; t =>
         {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
@@ -338,7 +338,7 @@ t.GetName()])
         n = {};
         n[3] = e, n[2] = o;
         s.vGd = n, i[t] = s;
-        r.yGd = i, Net_1.Net.Send(29113, r)
+        r.yGd = i, Net_1.Net.Send(24434, r)
     }
     static SetDebugOn(t)
     {

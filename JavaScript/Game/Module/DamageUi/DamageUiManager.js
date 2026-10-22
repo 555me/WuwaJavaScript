@@ -169,7 +169,7 @@ class DamageUiManager
             var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
             if (i?.Valid)
             {
-                var t = i.Entity?.GetComponent(197)?.CurrentTimeScale ?? 1;
+                var t = i.Entity?.GetComponent(198)?.CurrentTimeScale ?? 1;
                 for (const n of DamageUiManager.$2t) n.SetTimeScale(t)
             }
         }
@@ -285,7 +285,7 @@ class DamageUiManager
     }
     static InitUeDamageUiManager(a)
     {
-        this.Bem && a.InitDamageConfig(this.Bem), a.InitAllRes(this.flM(); this.aXd; this.hXd; this.HideDamageCritEffect ? 1 : 20, Info_1.Info.IsMobilePlatform());
+        this.Bem && a.InitDamageConfig(this.Bem), a.InitAllRes(this.FTM(); this.aXd; this.hXd; this.HideDamageCritEffect ? 1 : 20, Info_1.Info.IsMobilePlatform());
         for (const t of this.k2t)
         {
             var e, i;
@@ -328,7 +328,7 @@ class DamageUiManager
         var a = this.OYC();
         return a ? DamageUiDefine_1.inst2DamageView.get(a) ?? DamageUiDefine_1.DEFAULT_DAMAGE_VIEW : DamageUiDefine_1.DEFAULT_DAMAGE_VIEW
     }
-    static flM()
+    static FTM()
     {
         let a = DamageUiDefine_1.DefaultDamageParent;
         var e = this.OYC();

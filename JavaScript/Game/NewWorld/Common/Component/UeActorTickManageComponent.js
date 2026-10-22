@@ -46,7 +46,7 @@ let UeActorTickManageComponent = class UeActorTickManageComponent extends Entity
         if (PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity)
         {
             let e = `DeltaSeconds: ${this.Entity.GetDeltaSeconds().toFixed(2)}, TickInterval: ${this.Entity.GetTickInterval()}, Distance: ` + this.Entity.DistanceWithCamera.toFixed(2);
-            var o = this.Entity.GetComponent(193);
+            var o = this.Entity.GetComponent(194);
             o && (o = o.IsInFighting, e += " IsInFight: " + o);
             t = Stats_1.Stat.CreateNoFlameGraph(e)
         }
@@ -72,6 +72,6 @@ this.Hte.CreatureData?.GetPbDataId()], ["Handle", e], ["Reason", t]);
         return this.DumpDisableInfo()
     }
 };
-UeActorTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], UeActorTickManageComponent);
+UeActorTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(129)], UeActorTickManageComponent);
 exports.UeActorTickManageComponent = UeActorTickManageComponent;
 //# sourceMappingURL=UeActorTickManageComponent.js.map

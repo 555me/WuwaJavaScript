@@ -267,7 +267,7 @@ this.CurButtonTypeList]);
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid)
         {
-            var e = t.Entity.CheckGetComponent(225);
+            var e = t.Entity.CheckGetComponent(227);
             t = (this.ShootEnable = e.HasTag(-1785184580); this.CurStateTagId = 0; this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData);
             if (t)
                 for (const n of t.ButtonIndexConfigList)
@@ -320,7 +320,7 @@ this.CurButtonTypeList]);
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "移除手柄改键原因", ["EGamepadChangeKeyReason", t]);
         this._oh.delete(t);
-        0 === this._oh.size && (this.Qyo && (this.Qyo = !1; this.RefreshBaseConfigByUserSetting()); this.RefreshButtonData(), Info_1.Info.IsInGamepad()) && ModelManager_1.ModelManager.SkillButtonUiModel?.GetCurSkillButtonEntityData()?.RefreshSkillButtonData(4)
+        0 === this._oh.size && (this.Qyo && (this.Qyo = !1; this.RefreshBaseConfigByUserSetting()); this.RefreshButtonData(), Info_1.Info.IsInGamepad()) && ModelManager_1.ModelManager.SkillButtonUiModel?.GetCurSkillButtonEntityData()?.RefreshSkillButtonData(3)
     }
     AddAllowChangeKeyReason(t)
     {

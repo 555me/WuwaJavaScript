@@ -20,18 +20,18 @@ class SwordControlFlightView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.lfy = void 0;
-        this._fy = void 0;
-        this.ufy = void 0;
+        this.Npy = void 0;
+        this.Vpy = void 0;
+        this.Hpy = void 0;
         this.Wst = void 0;
-        this.YoS = void 0;
+        this.WmS = void 0;
         this.lgu = () =>
         {
             this.Hwc()
         };
-        this.zoS = (t, i) =>
+        this.KmS = (t, i) =>
         {
-            this.JoS(!i)
+            this.QmS(!i)
         }
     }
     OnRegisterComponent()
@@ -40,28 +40,28 @@ class SwordControlFlightView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.lfy = new SwordControlFlightDirectionButton_1.SwordControlFlightDirectionButton, await this.lfy.CreateThenShowByActorAsync(this.GetButton(0).GetOwner());
-        this._fy = new SwordControlFlightDirectionButton_1.SwordControlFlightDirectionButton, await this._fy.CreateThenShowByActorAsync(this.GetButton(1).GetOwner());
-        this.ufy = new SwordControlGroundAttackButton_1.SwordControlGroundAttackButton, await this.ufy.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.Npy = new SwordControlFlightDirectionButton_1.SwordControlFlightDirectionButton, await this.Npy.CreateThenShowByActorAsync(this.GetButton(0).GetOwner());
+        this.Vpy = new SwordControlFlightDirectionButton_1.SwordControlFlightDirectionButton, await this.Vpy.CreateThenShowByActorAsync(this.GetButton(1).GetOwner());
+        this.Hpy = new SwordControlGroundAttackButton_1.SwordControlGroundAttackButton, await this.Hpy.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     OnStart()
     {
-        this.lfy.OnPressCallback = () => this.cfy();
-        this.lfy.OnReleaseCallback = () => this.cfy();
-        this._fy.OnPressCallback = () => this.cfy();
-        this._fy.OnReleaseCallback = () => this.cfy();
-        this.ufy?.SetInteractive(!0);
+        this.Npy.OnPressCallback = () => this.jpy();
+        this.Npy.OnReleaseCallback = () => this.jpy();
+        this.Vpy.OnPressCallback = () => this.jpy();
+        this.Vpy.OnReleaseCallback = () => this.jpy();
+        this.Hpy?.SetInteractive(!0);
         this.Hwc(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu)
     }
     OnBeforeDestroy()
     {
-        this.lfy?.Destroy();
-        this.lfy = void 0;
-        this._fy?.Destroy();
-        this._fy = void 0;
-        this.ufy?.Destroy();
-        this.ufy = void 0;
-        this.ZoS(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu);
+        this.Npy?.Destroy();
+        this.Npy = void 0;
+        this.Vpy?.Destroy();
+        this.Vpy = void 0;
+        this.Hpy?.Destroy();
+        this.Hpy = void 0;
+        this.XmS(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu);
         this.Wst = void 0
     }
     OnBeforeShow()
@@ -75,32 +75,32 @@ class SwordControlFlightView extends UiViewBase_1.UiViewBase
     Hwc()
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
-        this.Wst !== t && (this.ZoS(); this.Wst = t; this.enS());
-        this.tnS()
+        this.Wst !== t && (this.XmS(); this.Wst = t; this.YmS());
+        this.zmS()
     }
-    enS()
+    YmS()
     {
         var t = this.Wst?.GameplayTagComponent;
-        t && (this.YoS = t.ListenForTagAddOrRemove(HIDE_ATTACK_BTN_TAG_ID; this.zoS))
+        t && (this.WmS = t.ListenForTagAddOrRemove(HIDE_ATTACK_BTN_TAG_ID; this.KmS))
     }
-    ZoS()
+    XmS()
     {
-        this.YoS?.EndTask();
-        this.YoS = void 0
+        this.WmS?.EndTask();
+        this.WmS = void 0
     }
-    tnS()
+    zmS()
     {
         var t = this.Wst?.GameplayTagComponent?.HasTag(HIDE_ATTACK_BTN_TAG_ID) ?? !1;
-        this.JoS(!t)
+        this.QmS(!t)
     }
-    JoS(t)
+    QmS(t)
     {
         this.GetItem(2)?.SetUIActive(t)
     }
-    cfy()
+    jpy()
     {
-        var t = this.lfy?.IsPressed ?? !1;
-        i = this._fy?.IsPressed ?? !1;
+        var t = this.Npy?.IsPressed ?? !1;
+        i = this.Vpy?.IsPressed ?? !1;
         let e = 0;
         t && !i ? e = -1 : i && !t && (e = 1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, e, !1)
     }

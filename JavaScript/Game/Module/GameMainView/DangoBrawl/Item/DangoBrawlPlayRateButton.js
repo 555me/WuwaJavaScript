@@ -12,7 +12,7 @@ class DangoBrawlPlayRateButton extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.baM = () =>
+        this.zEM = () =>
         {
             ModelManager_1.ModelManager.DangoBrawlModel.SetPlayRate();
             this.RefreshPlayRateShow()
@@ -22,7 +22,7 @@ class DangoBrawlPlayRateButton extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]];
         this.BtnBindInfo = [[0;
-this.baM]]
+this.zEM]]
     }
     OnStart()
     {

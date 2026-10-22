@@ -16,59 +16,59 @@ class LevelConditionCheckCharacterTagsRestrict extends LevelGeneralBase_1.LevelC
     constructor()
     {
         super(...arguments);
-        this.upy = new Map
+        this.QMy = new Map
     }
-    static cpy(e)
+    static XMy(e)
     {
         return e ? e.replace(/^\[/, "").replace(/\]$/, "").split(",") : []
     }
     static GetTagNames(e)
     {
-        return [...LevelConditionCheckCharacterTagsRestrict.cpy(e.LimitParams?.get("RequireTags")), ...LevelConditionCheckCharacterTagsRestrict.cpy(e.LimitParams?.get("BanTags"))]
+        return [...LevelConditionCheckCharacterTagsRestrict.XMy(e.LimitParams?.get("RequireTags")), ...LevelConditionCheckCharacterTagsRestrict.XMy(e.LimitParams?.get("BanTags"))]
     }
     static RegisterEvents(e, t)
     {
-        0 === this.apy.size && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.hpy = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity);
+        0 === this.jMy.size && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.$My = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity);
         e = LevelConditionCheckCharacterTagsRestrict.GetTagNames(e).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e));
-        this.apy.set(t, e);
-        this.lpy(t, e)
+        this.jMy.set(t, e);
+        this.WMy(t, e)
     }
     static UnRegisterEvents(e, t)
     {
-        this.apy.delete(t) && (e = LevelConditionCheckCharacterTagsRestrict.GetTagNames(e).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)); this._py(t, e); 0 === this.apy.size) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.hpy = void 0)
+        this.jMy.delete(t) && (e = LevelConditionCheckCharacterTagsRestrict.GetTagNames(e).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)); this.KMy(t, e); 0 === this.jMy.size) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.$My = void 0)
     }
-    static lpy(e, t)
+    static WMy(e, t)
     {
-        var a = this.hpy?.GetComponent(225);
+        var a = this.$My?.GetComponent(227);
         if (a)
             for (const r of t) a.AddTagAddOrRemoveListener(r, e)
     }
-    static _py(e, t)
+    static KMy(e, t)
     {
-        var a = this.hpy?.GetComponent(225);
+        var a = this.$My?.GetComponent(227);
         if (a)
             for (const r of t) a.RemoveTagAddOrRemoveListener(r, e)
     }
-    dpy(e)
+    YMy(e)
     {
-        return LevelConditionCheckCharacterTagsRestrict.cpy(e).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+        return LevelConditionCheckCharacterTagsRestrict.XMy(e).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
     }
-    mpy(e)
+    zMy(e)
     {
-        let t = this.upy.get(e.Id);
+        let t = this.QMy.get(e.Id);
         return t || (t = {
-            RequireTags: this.dpy(e.LimitParams?.get("RequireTags")),
-            BanTags: this.dpy(e.LimitParams?.get("BanTags")),
+            RequireTags: this.YMy(e.LimitParams?.get("RequireTags")),
+            BanTags: this.YMy(e.LimitParams?.get("BanTags")),
             LastReached: !1
-        }; this.upy.set(e.Id, t)), t
+        }; this.QMy.set(e.Id, t)), t
     }
     Check(e, t)
     {
-        var a = this.mpy(e);
+        var a = this.zMy(e);
         if (0 === a.RequireTags.length && 0 === a.BanTags.length) return !1;
         var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (!r) return !1;
-        const i = r.Entity?.GetComponent(225);
+        const i = r.Entity?.GetComponent(227);
         if (!i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 88, "[CheckRoleStateTag]无法获取当前角色BaseTagComponent组件"), !1;
         let s = !0;
         n = !1;
@@ -76,12 +76,11 @@ class LevelConditionCheckCharacterTagsRestrict extends LevelGeneralBase_1.LevelC
         a.LastReached = n || !s, a.LastReached && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelCondition", 88, "[CheckRoleStateTag]条件满足: 角色状态tag受限", ["条件Id", e.Id], ["白名单未全持有", !s], ["命中黑名单", n]), a.LastReached
     }
 }
-exports.LevelConditionCheckCharacterTagsRestrict = LevelConditionCheckCharacterTagsRestrict, (_a = LevelConditionCheckCharacterTagsRestrict).apy = new Map;
-LevelConditionCheckCharacterTagsRestrict.hpy = void 0;
+exports.LevelConditionCheckCharacterTagsRestrict = LevelConditionCheckCharacterTagsRestrict, (_a = LevelConditionCheckCharacterTagsRestrict).jMy = new Map, LevelConditionCheckCharacterTagsRestrict.$My = void 0;
 LevelConditionCheckCharacterTagsRestrict.xie = e =>
 {
-    for (var [t, a] of _a.apy) _a._py(t, a);
-    _a.hpy = e?.Entity;
-    for (var [r, i] of _a.apy) _a.lpy(r, i)
+    for (var [t, a] of _a.jMy) _a.KMy(t, a);
+    _a.$My = e?.Entity;
+    for (var [r, i] of _a.jMy) _a.WMy(r, i)
 };
 //# sourceMappingURL=LevelConditionCheckCharacterTagsRestrict.js.map

@@ -36,11 +36,11 @@ class CoopActivityController extends ActivityControllerBase_1.ActivityController
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28969; this.d2m)
+        Net_1.Net.Register(27573; this.d2m)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28969)
+        Net_1.Net.UnRegister(27573)
     }
     OnOpenView(e)
     {
@@ -73,9 +73,9 @@ class CoopActivityController extends ActivityControllerBase_1.ActivityController
     RequestCoopRoleReward(t, o)
     {
         var e = Protocol_1.Aki.Protocol.CEm.create();
-        e.REm = o, Net_1.Net.Call(15123, e; e =>
+        e.REm = o, Net_1.Net.Call(25686, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17866) : (t.UpdateCoopRoleReward(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopLevelUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25354) : (t.UpdateCoopRoleReward(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopLevelUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         })
     }
     RequestCoopSpReward(t)
@@ -83,9 +83,9 @@ class CoopActivityController extends ActivityControllerBase_1.ActivityController
         var e = Protocol_1.Aki.Protocol.vEm.create();
         const o = [];
         for (const r of t.CoopSpRewardDataList) 1 === r.State && o.push(r.Id);
-        e.cOl = o, Net_1.Net.Call(23809, e; e =>
+        e.cOl = o, Net_1.Net.Call(22261, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16957) : (t.UpdateCoopSpRewardClaimed(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopSpUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19720) : (t.UpdateCoopSpRewardClaimed(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopSpUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         })
     }
 }(exports.CoopActivityController = CoopActivityController).szC = void 0;

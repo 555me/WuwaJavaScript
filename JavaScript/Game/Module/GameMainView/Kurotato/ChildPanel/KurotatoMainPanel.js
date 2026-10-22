@@ -225,9 +225,9 @@ this.oXc()])
         e = ModelManager_1.ModelManager.KurotatoModel;
         s = ConfigManager_1.ConfigManager.KurotatoConfig;
         h = e.GetCurLevelId();
-        0 === h ? this.yny(0) : (t = e.BattleData.GetRoleLevel(); e = e.BattleData.GetRoleExp(); h = s.GetLevelConfig(h); i = s.GetMaxLevel(h.ActivityId), t <= 0 ? this.yny(0) : i <= t ? this.yny(1) : (i = s.GetExpByLevel(t, h.ActivityId); s = s.GetExpByLevel(t + 1, h.ActivityId); this.yny((e - i) / (s - i))); this.GetText(14).SetText(t.toString()))
+        0 === h ? this.Cay(0) : (t = e.BattleData.GetRoleLevel(); e = e.BattleData.GetRoleExp(); h = s.GetLevelConfig(h); i = s.GetMaxLevel(h.ActivityId), t <= 0 ? this.Cay(0) : i <= t ? this.Cay(1) : (i = s.GetExpByLevel(t, h.ActivityId); s = s.GetExpByLevel(t + 1, h.ActivityId); this.Cay((e - i) / (s - i))); this.GetText(14).SetText(t.toString()))
     }
-    yny(t)
+    Cay(t)
     {
         t = MathUtils_1.MathUtils.Lerp(EXP_BAR_FILL_MIN, EXP_BAR_FILL_MAX, t);
         this.tUp.SetFillAmount(t);

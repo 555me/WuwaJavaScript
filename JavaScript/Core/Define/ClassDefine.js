@@ -309,7 +309,9 @@ classDefined = {
     BPI_CarPaintChange_C: ["/Game/Aki/Render/RuntimeBP/PCG/CarPaint/BluePrints/BPI_CarPaintChange.BPI_CarPaintChange_C", 0],
     BP_PlayerElementalCasketConfig_C: ["/Game/Aki/GamePlay/ElementalCasket/BP_PlayerElementalCasketConfig.BP_PlayerElementalCasketConfig_C", 1],
     BP_GiantSystem_C: ["/Game/Aki/Data/Gameplay/Giant/BP_GiantSystem.BP_GiantSystem_C", 1],
-    BP_SplineScatter_C: ["/Game/Aki/Render/RuntimeBP/PCG/RoadSpline/BP_SplineScatter.BP_SplineScatter_C", 1]
+    BP_PianoGameplaySetting_C: ["/Game/Aki/Data/Gameplay/PianoGameplay/BP_PianoGameplaySetting.BP_PianoGameplaySetting_C", 1],
+    BP_SplineScatter_C: ["/Game/Aki/Render/RuntimeBP/PCG/RoadSpline/BP_SplineScatter.BP_SplineScatter_C", 1],
+    BP_SceneUiAnchor_C: ["/Game/Aki/Sequence/Seq_BP/BP_SceneUiAnchor.BP_SceneUiAnchor_C", 0]
 };
 structDefined = {
     SModelConfig: ["/Game/Aki/Data/Entity/Struct/SModelConfig.SModelConfig", 0],

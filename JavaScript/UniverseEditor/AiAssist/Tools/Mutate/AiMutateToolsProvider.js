@@ -39,15 +39,15 @@ let AiMutateToolsProvider = class AiMutateToolsProvider
 {
     constructor(e, o, t, i, r)
     {
-        this.znS = e;
-        this.asS = o;
-        this.JnS = t;
-        this.hsS = i;
-        this.ZnS = r
+        this.KgS = e;
+        this.rfS = o;
+        this.QgS = t;
+        this.ofS = i;
+        this.XgS = r
     }
     GetTools()
     {
-        return [new SetFieldTool_1.SetFieldTool(this.znS; this.asS; this.JnS), new RemoveFieldTool_1.RemoveFieldTool(this.znS; this.asS; this.JnS), new BtAddNodeTool_1.BtAddNodeTool(this.znS; this.asS; this.hsS; this.JnS), new BtRemoveNodeTool_1.BtRemoveNodeTool(this.znS; this.asS; this.hsS; this.JnS), new BtMoveNodeTool_1.BtMoveNodeTool(this.znS; this.asS; this.hsS; this.JnS), new BtUpdateNodeTool_1.BtUpdateNodeTool(this.znS; this.asS; this.hsS; this.JnS), new UndoTool_1.UndoTool(this.asS), new OpenLevelTool_1.OpenLevelTool(this.ZnS), new FocusEntityTool_1.FocusEntityTool(this.ZnS)]
+        return [new SetFieldTool_1.SetFieldTool(this.KgS; this.rfS; this.QgS), new RemoveFieldTool_1.RemoveFieldTool(this.KgS; this.rfS; this.QgS), new BtAddNodeTool_1.BtAddNodeTool(this.KgS; this.rfS; this.ofS; this.QgS), new BtRemoveNodeTool_1.BtRemoveNodeTool(this.KgS; this.rfS; this.ofS; this.QgS), new BtMoveNodeTool_1.BtMoveNodeTool(this.KgS; this.rfS; this.ofS; this.QgS), new BtUpdateNodeTool_1.BtUpdateNodeTool(this.KgS; this.rfS; this.ofS; this.QgS), new UndoTool_1.UndoTool(this.rfS), new OpenLevelTool_1.OpenLevelTool(this.XgS), new FocusEntityTool_1.FocusEntityTool(this.XgS)]
     }
 };
 AiMutateToolsProvider = __decorate([__param(0, IAiObjectReaderService_1.IAiObjectReaderService), __param(1, IAiObjectWriterService_1.IAiObjectWriterService), __param(2, IAiSchemeService_1.IAiSchemeService), __param(3, IAiBtService_1.IAiBtService), __param(4, IAiEditorContextService_1.IAiEditorContextService)], AiMutateToolsProvider);

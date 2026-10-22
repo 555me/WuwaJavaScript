@@ -9,8 +9,8 @@ class DeleteEntityTemplateTool
 {
     constructor(e, t)
     {
-        this.nsS = e;
-        this.znS = t;
+        this.tfS = e;
+        this.KgS = t;
         this.Definition = {
             Name: "delete_entity_template",
             Description: "删除一个实体模板（EntityTemplate）；不会清理已经派生出来的实体。优先使用 Uid，亦可显式传 BlueprintType。",
@@ -52,7 +52,7 @@ class DeleteEntityTemplateTool
             }
         };
         r = r ?? (0, EditorObject_1.genEntityTemplateUid)(e);
-        if (!this.znS.GetEntityTemplateByBpType(e)) return {
+        if (!this.KgS.GetEntityTemplateByBpType(e)) return {
             Success: !1,
             Error:
             {
@@ -62,7 +62,7 @@ class DeleteEntityTemplateTool
         };
         try
         {
-            this.nsS.DeleteEntityTemplate(e)
+            this.tfS.DeleteEntityTemplate(e)
         }
         catch (e)
         {

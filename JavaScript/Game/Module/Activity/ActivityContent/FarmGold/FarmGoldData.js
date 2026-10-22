@@ -98,11 +98,11 @@ class FarmGoldLevelData
     }
     r$g()
     {
-        var t = this.jrM();
+        var t = this.cyM();
         t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, t; this.kwl, DIFFICULTYLOCALKEY, 0);
         0 !== t && (this.Fwl = t)
     }
-    jrM()
+    cyM()
     {
         return ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldConfigByActivityIdAndInstId(this.LOe; this.kwl).DifficultyOptions[0]
     }

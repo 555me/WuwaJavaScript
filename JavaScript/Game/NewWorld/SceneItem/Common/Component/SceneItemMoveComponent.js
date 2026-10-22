@@ -116,7 +116,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
         this.Lie = void 0;
         this.U4u = void 0;
         this.CZu = 0;
-        this.qLy = 0;
+        this.NBy = 0;
         this.kln = !1;
         this.ZPl = !1;
         this.Anr = Vector_1.Vector.Create();
@@ -137,7 +137,7 @@ this.EIe?.GetPbDataId()]); this.StopMove(!0))
         };
         this.xie = e =>
         {
-            1 === this.qLy && (e = e.Entity.GetComponent(3)?.Actor) && this.OLy(e)
+            1 === this.NBy && (e = e.Entity.GetComponent(3)?.Actor) && this.VBy(e)
         };
         this.pZu = e =>
         {
@@ -149,7 +149,7 @@ this.EIe?.GetPbDataId()]); this.StopMove(!0))
             var e = this.CZu;
             this.CZu = 0;
             this.Lie?.RemoveTag(-1837945403);
-            1 === e ? this.SZu() : 2 === e ? this.MZu() : 3 === e && this.FLy()
+            1 === e ? this.SZu() : 2 === e ? this.MZu() : 3 === e && this.HBy()
         };
         this.SZu = () =>
         {
@@ -166,10 +166,10 @@ this.Entity.Id]);
             this.EZu();
             this.IZu(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveStopped; this.Entity), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStopped; this.Entity)
         };
-        this.FLy = () =>
+        this.HBy = () =>
         {
             this.ActorComp?.ResetAllCachedTime();
-            this.NLy();
+            this.jBy();
             this.EZu();
             this.IZu(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveStopped; this.Entity)
         };
@@ -178,7 +178,7 @@ this.Entity.Id]);
     }
     static get Dependencies()
     {
-        return [222, 0]
+        return [224, 0]
     }
     get IsMovingPrepareCompleted()
     {
@@ -212,18 +212,18 @@ this.Entity.Id]);
     OnStart()
     {
         var e;
-        return this.ActorComp = this.Entity.GetComponent(222);
-        this.Nln = this.Entity.GetComponent(176);
-        this.Oln = this.Entity.GetComponent(147);
-        this.Lie = this.Entity.GetComponent(225);
-        this.U4u = this.Entity.GetComponent(338);
+        return this.ActorComp = this.Entity.GetComponent(224);
+        this.Nln = this.Entity.GetComponent(177);
+        this.Oln = this.Entity.GetComponent(148);
+        this.Lie = this.Entity.GetComponent(227);
+        this.U4u = this.Entity.GetComponent(340);
         this.Nln?.SetEnableMovementSync(!1, "SceneItemMoveComponent OnStart");
         this.EIe && this.EIe.GetPbEntityInitData() && (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), Info_1.Info.EnableForceTick || (this.o4o = this.ActorComp.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()); this.o4o?.IsValid() || (this.o4o = this.ActorComp.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1)); this.o4o.Kuro_SetGravityDirect(this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld()); this.o4o.SetTickingMoveEnable(!1); this.TZu(this.pZu); this.Qbu(this.yZu); this.H7u && this.o4o.SetKuroOnlyTickOutside(!0), (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id)) && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.ued) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.ued), ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (this.o4o.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceGroupMask); this.o4o.SetGroupsToAvoidMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemGroupsToAvoidMask); this.o4o.AvoidanceRadius = ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceRadius; this.o4o.SetAvoidanceEnabled(!0)))), !0
     }
     OnEnd()
     {
         return this.o4o?.IsValid() && (this.bZu(this.pZu); this.jbu(this.yZu)), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
-        this.NLy(), !0
+        this.jBy(), !0
     }
     OnActivate()
     {
@@ -306,7 +306,7 @@ this.Entity.IsInit]),
         t.M0a.g0a = e.MoveTime;
         t.M0a.f0a = e.StayTime;
         t.M0a.v0a = e.MaxSpeed;
-        t.M0a.p0a = e.Acceleration, Net_1.Net.Call(20302, t; e =>
+        t.M0a.p0a = e.Acceleration, Net_1.Net.Call(24132, t; e =>
         {})
     }
     HandleMoveToTarget(e)
@@ -322,15 +322,15 @@ this.Entity.IsInit]),
     StartTrackPlayer(e, t, i)
     {
         var n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !(!n?.Valid || ((n = n.Entity.GetComponent(3)?.Actor) ? !this.VLy(n, e, t, i) || (this.qLy = 1, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "SceneItemMoveComponent 追踪当前角色失败，当前角色Actor无效", ["EntityId";
+        return !(!n?.Valid || ((n = n.Entity.GetComponent(3)?.Actor) ? !this.$By(n, e, t, i) || (this.NBy = 1, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "SceneItemMoveComponent 追踪当前角色失败，当前角色Actor无效", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()]), 1)))
     }
-    NLy()
+    jBy()
     {
-        1 === this.qLy && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.qLy = 0)
+        1 === this.NBy && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie); this.NBy = 0)
     }
-    VLy(e, t, i, n)
+    $By(e, t, i, n)
     {
         return this.o4o?.IsValid() ? e.IsValid() ? !!this.o4o.StartTrackMove(e, t, i, n) && (this.CZu = 3; this.Oln.IsMoving = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "SceneItemMoveComponent 追踪移动开始", ["EntityId";
 this.Entity.Id], ["PbDataId";
@@ -340,7 +340,7 @@ this.EIe?.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Sce
 this.Entity.Id], ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
-    OLy(e)
+    VBy(e)
     {
         return !!this.o4o?.IsValid() && (e?.IsValid() ? this.o4o.SwitchTrackTarget(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 49, "SceneItemMoveComponent 切换追踪目标失败，目标Actor无效", ["EntityId";
 this.Entity.Id], ["PbDataId";
@@ -669,6 +669,6 @@ this.EIe?.GetPbDataId()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity,
 `), e
     }
 };
-SceneItemMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], SceneItemMoveComponent);
+SceneItemMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(146)], SceneItemMoveComponent);
 exports.SceneItemMoveComponent = SceneItemMoveComponent;
 //# sourceMappingURL=SceneItemMoveComponent.js.map

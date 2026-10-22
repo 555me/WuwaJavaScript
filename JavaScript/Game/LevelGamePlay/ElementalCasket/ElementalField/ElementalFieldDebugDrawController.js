@@ -22,11 +22,11 @@ class ElementalFieldDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.fky), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.C4y), !0
     }
     static OnClear()
     {
-        return this.ClearShapes(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.fky), !0
+        return this.ClearShapes(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.C4y), !0
     }
     static OnTick(e)
     {
@@ -34,19 +34,19 @@ class ElementalFieldDebugDrawController extends ControllerBase_1.ControllerBase
         {
             if (4 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(ElementalCasketDefine_1.ELEMENTAL_FIELD_VOLUME_KEY) ?? 0))
                 for (const l of ControllerHolder_1.ControllerHolder.ElementalFieldVolumeController.ActiveVolumes) l.Volume.DebugDraw();
-            if (0 !== this.Cky.size && this.Enabled)
-                for (var [t, a] of this.Cky)
-                    for (const n of a.values()) this.pky(t, n)
+            if (0 !== this.p4y.size && this.Enabled)
+                for (var [t, a] of this.p4y)
+                    for (const n of a.values()) this.v4y(t, n)
         }
     }
     static RegisterShape(t, a)
     {
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-            ElementalFieldDebugDrawController.vky("[ElementalField] Register Entity=" + t, a.Role);
-            let e = this.Cky.get(t);
-            e || (e = new Map; this.Cky.set(t, e)), e.set(a.Shape, a);
-            this.yky(a; this.Enabled)
+            ElementalFieldDebugDrawController.y4y("[ElementalField] Register Entity=" + t, a.Role);
+            let e = this.p4y.get(t);
+            e || (e = new Map; this.p4y.set(t, e)), e.set(a.Shape, a);
+            this.S4y(a; this.Enabled)
         }
     }
     static UnregisterShape(e, t)
@@ -54,13 +54,13 @@ class ElementalFieldDebugDrawController extends ControllerBase_1.ControllerBase
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
             var a;
-            l = this.Cky.get(e);
+            l = this.p4y.get(e);
             if (l)
             {
-                if (t) return (a = l.get(t)) ? (ElementalFieldDebugDrawController.vky("[ElementalField] Unregister Entity=" + e, a.Role), l.delete(t); 0 === l.size && this.Cky.delete(e), void this.Sky(a)) : void 0;
-                for (const n of l.values()) ElementalFieldDebugDrawController.vky("[ElementalField] Unregister Entity=" + e, n.Role);
-                this.Sky(n);
-                this.Cky.delete(e)
+                if (t) return (a = l.get(t)) ? (ElementalFieldDebugDrawController.y4y("[ElementalField] Unregister Entity=" + e, a.Role), l.delete(t); 0 === l.size && this.p4y.delete(e), void this.M4y(a)) : void 0;
+                for (const n of l.values()) ElementalFieldDebugDrawController.y4y("[ElementalField] Unregister Entity=" + e, n.Role);
+                this.M4y(n);
+                this.p4y.delete(e)
             }
         }
     }
@@ -68,21 +68,21 @@ class ElementalFieldDebugDrawController extends ControllerBase_1.ControllerBase
     {
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-            for (const e of this.Cky.values())
-                for (const t of e.values()) this.Sky(t);
-            this.Cky.clear()
+            for (const e of this.p4y.values())
+                for (const t of e.values()) this.M4y(t);
+            this.p4y.clear()
         }
     }
-    static vky(e, t)
+    static y4y(e, t)
     {
         this.Enabled && (t = 0 === t ? ElementalCasketDefine_1.elementalFieldDetectorDebugTextColor : ElementalCasketDefine_1.elementalFieldDetectableDebugTextColor, UE.KismetSystemLibrary.PrintString(GlobalData_1.GlobalData.World, e, !0, !0, t, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_TEXT_DURATION))
     }
-    static pky(e, t)
+    static v4y(e, t)
     {
         var a, l, n;
-        t.Shape.IsValid() && t.Shape.IsA(UE.KuroFastCollisionShapeComponent.StaticClass()) && (a = t.Shape; l = ElementalCasketHelper_1.ElementalCasketHelper.ComputeShapeCenterLocation(a); n = 0 === t.Role ? "Detector" : "Detectable"; t = 0 === t.Role ? ElementalCasketDefine_1.elementalFieldDetectorDebugTextColor : ElementalCasketDefine_1.elementalFieldDetectableDebugTextColor, UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, l, `[${n}] ` + this.Eky(e, a), void 0, t))
+        t.Shape.IsValid() && t.Shape.IsA(UE.KuroFastCollisionShapeComponent.StaticClass()) && (a = t.Shape; l = ElementalCasketHelper_1.ElementalCasketHelper.ComputeShapeCenterLocation(a); n = 0 === t.Role ? "Detector" : "Detectable"; t = 0 === t.Role ? ElementalCasketDefine_1.elementalFieldDetectorDebugTextColor : ElementalCasketDefine_1.elementalFieldDetectableDebugTextColor, UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, l, `[${n}] ` + this.I4y(e, a), void 0, t))
     }
-    static Eky(e, t)
+    static I4y(e, t)
     {
         switch (t.Kind)
         {
@@ -103,11 +103,11 @@ class ElementalFieldDebugDrawController extends ControllerBase_1.ControllerBase
                 return "UnknownKind=" + t.Kind
         }
     }
-    static Sky(e)
+    static M4y(e)
     {
         e.Shape.IsValid() && e.Shape.IsA(UE.KuroFastCollisionShapeComponent.StaticClass()) && e.Shape.SetDebugDraw(!1)
     }
-    static yky(e, t)
+    static S4y(e, t)
     {
         var a;
         e.Shape.IsValid() && e.Shape.IsA(UE.KuroFastCollisionShapeComponent.StaticClass()) && ((a = e.Shape).DebugColor = 0 === e.Role ? ElementalCasketDefine_1.elementalFieldDetectorDebugColor : ElementalCasketDefine_1.elementalFieldDetectableDebugColor; a.SetDebugDraw(t))
@@ -128,14 +128,14 @@ class ElementalFieldDebugDrawController extends ControllerBase_1.ControllerBase
     {
         ElementalFieldDebugDrawController.IsSnapshotDebugDrawEnabled(e) && UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, e.Center, e.BoxSize, ElementalCasketDefine_1.snapshotDebugDrawColor, e.BoxRotation, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_DURATION, ElementalCasketDefine_1.ELEMENTAL_FIELD_DEBUG_DRAW_THICKNESS)
     }
-}(exports.ElementalFieldDebugDrawController = ElementalFieldDebugDrawController).Cky = new Map;
-ElementalFieldDebugDrawController.fky = (e, t) =>
+}(exports.ElementalFieldDebugDrawController = ElementalFieldDebugDrawController).p4y = new Map;
+ElementalFieldDebugDrawController.C4y = (e, t) =>
 {
     if (e === ElementalCasketDefine_1.ELEMENTAL_CASKET_DEBUG_KEY)
     {
         var a = 4 <= t;
-        for (const l of ElementalFieldDebugDrawController.Cky.values())
-            for (const n of l.values()) ElementalFieldDebugDrawController.yky(n, a)
+        for (const l of ElementalFieldDebugDrawController.p4y.values())
+            for (const n of l.values()) ElementalFieldDebugDrawController.S4y(n, a)
     }
 };
 //# sourceMappingURL=ElementalFieldDebugDrawController.js.map

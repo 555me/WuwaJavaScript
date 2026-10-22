@@ -21,7 +21,7 @@ class TsBaseItem extends UE.Actor
     ReceiveBeginPlay()
     {
         this.EntityHandle = ActorUtils_1.ActorUtils.GetEntityByActor(this);
-        this.DebugComp = this.EntityHandle.Entity.GetComponent(143)
+        this.DebugComp = this.EntityHandle.Entity.GetComponent(144)
     }
     GetTagDebugStrings()
     {

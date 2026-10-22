@@ -16,7 +16,7 @@ class CommonBtRuntimeHelper
 {
     static GetCommonActionNodeId(e; o = !0)
     {
-        e = this.$iy.get(e);
+        e = this.noy.get(e);
         if (void 0 !== e) return o ? e : -e
     }
     static TryInitCommonBehaviorTree(e, o)
@@ -26,47 +26,47 @@ class CommonBtRuntimeHelper
             if ("Action" === n.Value.Type)
                 for (const a of n.RefTaskIds) t.add(a);
         var i = ConfigManager_1.ConfigManager.CommonBtConfig?.GetCommonBtData(o.CommonBtId);
-        i && this.ucS(e, o.CommonBtId, i.Tree.Root, t);
+        i && this.BMS(e, o.CommonBtId, i.Tree.Root, t);
         for (const s of o.OverridePlaceholders)
             if ("Action" === s.Value.Type)
                 if ("PerformerAiSplineMove" === s.Value.Action.Name)
                 {
                     var r = s.Value.Action.Params.SplineEntityId ?? 0;
-                    for (const l of s.RefTaskIds) this.ccS(e, o.CommonBtId, l, r, "Override");
+                    for (const l of s.RefTaskIds) this.kMS(e, o.CommonBtId, l, r, "Override");
                     this.InitSplineCommonTree(e, l, r)
                 }
         else
-            for (const d of s.RefTaskIds) this.Wiy(e, d, s.Value.Action);
+            for (const d of s.RefTaskIds) this.soy(e, d, s.Value.Action);
         else if ("Condition" === s.Value.Type)
-            for (const m of s.RefTaskIds) this.Kiy(e, m, s.Value.Condition)
+            for (const m of s.RefTaskIds) this.aoy(e, m, s.Value.Condition)
     }
-    static ucS(e, o, t, i)
+    static BMS(e, o, t, i)
     {
         var r, n;
         if ("Task" === t.Type) r = t.ActionInfo.TaskId;
-        n = t.ActionInfo.Action, i.has(r) || "PerformerAiSplineMove" !== n.Name || (n = n.Params.SplineEntityId ?? 0; this.ccS(e, o, r, n, "Default"); this.InitSplineCommonTree(e, r, n));
-        else if ("Start" === t.Type) this.ucS(e, o, t.Child, i);
+        n = t.ActionInfo.Action, i.has(r) || "PerformerAiSplineMove" !== n.Name || (n = n.Params.SplineEntityId ?? 0; this.kMS(e, o, r, n, "Default"); this.InitSplineCommonTree(e, r, n));
+        else if ("Start" === t.Type) this.BMS(e, o, t.Child, i);
         else
-            for (const a of t.Children) this.ucS(e, o, a, i)
+            for (const a of t.Children) this.BMS(e, o, a, i)
     }
-    static ccS(e, o, t, i, r)
+    static kMS(e, o, t, i, r)
     {
         var n = e.GetComponent(3)?.Actor?.GetName() ?? "Unknown";
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 118, "[CommonBtRuntimeHelper] 初始化PerformerAiSplineMove", ["EntityName", n], ["EntityId", e.Id], ["CommonBtId", o], ["TaskId", t], ["SplineId", i], ["Source", r])
     }
-    static Wiy(e, o, t)
+    static soy(e, o, t)
     {
         var i;
-        r = e.GetComponent(53)?.TsAiController.BrainComponent;
-        return !(!r || !r.IsA(UE.BehaviorTreeComponent.StaticClass()) || (r = r, (r = UE.KuroAILibrary.GetNodeFromBehaviorTree(r, o))?.IsValid() ? (i = this.Qiy(e, t)) ? !this.Xiy(r, i) && (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonActionNode] 无法为节点设置属性", ["EntityId", e.Id], ["NodeId", o], ["Action", t.Name]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonActionNode] 无法解析对应行为参数", ["EntityId", e.Id], ["NodeId", o], ["Action", t.Name]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonActionNode] 无法获取对应行为树节点实例", ["EntityId", e.Id], ["NodeId", o], ["Action", t.Name]), 1)))
+        r = e.GetComponent(54)?.TsAiController.BrainComponent;
+        return !(!r || !r.IsA(UE.BehaviorTreeComponent.StaticClass()) || (r = r, (r = UE.KuroAILibrary.GetNodeFromBehaviorTree(r, o))?.IsValid() ? (i = this.hoy(e, t)) ? !this.loy(r, i) && (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonActionNode] 无法为节点设置属性", ["EntityId", e.Id], ["NodeId", o], ["Action", t.Name]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonActionNode] 无法解析对应行为参数", ["EntityId", e.Id], ["NodeId", o], ["Action", t.Name]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonActionNode] 无法获取对应行为树节点实例", ["EntityId", e.Id], ["NodeId", o], ["Action", t.Name]), 1)))
     }
-    static Kiy(e, o, t)
+    static aoy(e, o, t)
     {
         var i;
-        r = e.GetComponent(53)?.TsAiController.BrainComponent;
-        return !(!r || !r.IsA(UE.BehaviorTreeComponent.StaticClass()) || (r = r, (r = UE.KuroAILibrary.GetNodeFromBehaviorTree(r, o))?.IsValid() ? (i = this.Yiy(e, t)) ? !this.Xiy(r, i) && (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonConditionNode] 无法为节点设置属性", ["EntityId", e.Id], ["NodeId", o], ["Condition", t.Type]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonConditionNode] 无法解析对应行为参数", ["EntityId", e.Id], ["NodeId", o], ["Condition", t.Type]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonConditionNode] 无法获取对应行为树节点实例", ["EntityId", e.Id], ["NodeId", o], ["Condition", t.Type]), 1)))
+        r = e.GetComponent(54)?.TsAiController.BrainComponent;
+        return !(!r || !r.IsA(UE.BehaviorTreeComponent.StaticClass()) || (r = r, (r = UE.KuroAILibrary.GetNodeFromBehaviorTree(r, o))?.IsValid() ? (i = this._oy(e, t)) ? !this.loy(r, i) && (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonConditionNode] 无法为节点设置属性", ["EntityId", e.Id], ["NodeId", o], ["Condition", t.Type]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonConditionNode] 无法解析对应行为参数", ["EntityId", e.Id], ["NodeId", o], ["Condition", t.Type]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[InitCommonConditionNode] 无法获取对应行为树节点实例", ["EntityId", e.Id], ["NodeId", o], ["Condition", t.Type]), 1)))
     }
-    static Xiy(e, o)
+    static loy(e, o)
     {
         if (!o) return !1;
         for (const i of Object.keys(o))
@@ -76,35 +76,35 @@ class CommonBtRuntimeHelper
         }
         return !0
     }
-    static Qiy(e, o)
+    static hoy(e, o)
     {
-        var e = this.ziy(e, 0, 0);
+        var e = this.uoy(e, 0, 0);
         t = BehaviorTreeParamsParser_1.BehaviorTreeParseRegistry.Instance();
-        i = this.xYv();
+        i = this.jYv();
         return t.ParseAction(o.Name, o.Params, e, i)
     }
-    static Yiy(e, o)
+    static _oy(e, o)
     {
-        e = this.ziy(e, 0, 0);
+        e = this.uoy(e, 0, 0);
         return BehaviorTreeParamsParser_1.BehaviorTreeParseRegistry.Instance().ParseCondition(o.Type, o, e)
     }
     static InitSplineCommonTree(t, e, i)
     {
-        var o = t.GetComponent(53)?.TsAiController.BrainComponent;
+        var o = t.GetComponent(54)?.TsAiController.BrainComponent;
         return !(!o || !o.IsA(UE.BehaviorTreeComponent.StaticClass()) || (o = o, !(o = UE.KuroAILibrary.GetNodeFromBehaviorTree(o, e))) || !o.IsA(UE.BTTask_RunBehaviorWithDelegate.StaticClass()) || ((e = o).OnAfterExecuteDelegate.Bind((e, o) =>
         {
             this.TryLoadSubtreeSaveLoadRecord(t, e, o);
-            this.Jiy(t, e, o, i)
+            this.coy(t, e, o, i)
         }), e.OnSubtreeDeactivatedDelegate.Bind((e, o) =>
         {
             this.TryClearSaveLoadRecord(t, e, o)
         }), 0))
     }
-    static Jiy(t, e, o, i)
+    static coy(t, e, o, i)
     {
         var r, n;
-        a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.Ziy);
-        a && (UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("SplineId"), i.toString()); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.ery)) && (UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("SplineId"), i.toString()); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.try)) && (r = BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolStateName(i), UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("CompareValue"), r); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.iry)) && (n = BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolActionStateName(i, 0, !0), UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("CompareValue"), n); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.rry)) && (UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("StringValue"), r); n = UE.KuroAILibrary.GetNodeFromBehaviorTree(e; this.ory)) && n.IsA(UE.BTTask_RunBehaviorWithDelegate.StaticClass()) && ((o = n).OnAfterExecuteDelegate.Bind((e, o) =>
+        a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.doy);
+        a && (UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("SplineId"), i.toString()); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.moy)) && (UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("SplineId"), i.toString()); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.goy)) && (r = BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolStateName(i), UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("CompareValue"), r); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.foy)) && (n = BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolActionStateName(i, 0, !0), UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("CompareValue"), n); a = UE.KuroAILibrary.GetNodeFromSubtree(e, o; this.Coy)) && (UE.KuroAILibrary.SetBtNodePropertyFromString(a, new UE.FName("StringValue"), r); n = UE.KuroAILibrary.GetNodeFromBehaviorTree(e; this.poy)) && n.IsA(UE.BTTask_RunBehaviorWithDelegate.StaticClass()) && ((o = n).OnAfterExecuteDelegate.Bind((e, o) =>
         {
             this.TryLoadSubtreeSaveLoadRecord(t, e, o);
             this.InitSplineActionCommonTreeParams(t, e, o, i)
@@ -120,8 +120,8 @@ class CommonBtRuntimeHelper
         if (!(void 0 === n || void 0 === a || a <= 0))
         {
             let e = void 0;
-            var s = o.GetComponent(54);
-            if ((e = s?.HasPatrolRecord() ? s?.GetPointActions(n) : this.nry(r, n))?.length && !(a > e.length))
+            var s = o.GetComponent(55);
+            if ((e = s?.HasPatrolRecord() ? s?.GetPointActions(n) : this.voy(r, n))?.length && !(a > e.length))
             {
                 var l = e[a - 1];
                 s = this.GetCommonActionNodeId(l.Name);
@@ -130,7 +130,7 @@ class CommonBtRuntimeHelper
                     var d = UE.KuroAILibrary.GetNodeFromSubtree(t, i, s);
                     if (d)
                     {
-                        var m = this.Qiy(o, l);
+                        var m = this.hoy(o, l);
                         if (m)
                             for (const _ of Object.keys(m))
                             {
@@ -143,7 +143,7 @@ class CommonBtRuntimeHelper
             }
         }
     }
-    static ziy(e, o, t)
+    static uoy(e, o, t)
     {
         return {
             CurEntityInfo: e.GetComponent(0)?.GetPbEntityInitData(),
@@ -153,7 +153,7 @@ class CommonBtRuntimeHelper
             SplinePointIndex: t
         }
     }
-    static xYv()
+    static jYv()
     {
         return {
             GetMontageConfig: (e, o, t) =>
@@ -163,7 +163,7 @@ class CommonBtRuntimeHelper
             }
         }
     }
-    static nry(e, o)
+    static voy(e, o)
     {
         var t = new GameSplineComponent_1.GameSplineComponent(e);
         if (t.Initialize())
@@ -176,17 +176,18 @@ class CommonBtRuntimeHelper
     static TryLoadSubtreeSaveLoadRecord(e, o, t)
     {
         var i, r, n;
-        e.GetComponent(205)?.CanLoadTimetableSavedData() && (i = (e = e.GetComponent(0)).GetCreatureDataId(), (n = (r = ControllerHolder_1.ControllerHolder.NpcTimetableController.GetTimetableSavedData(i)).BehaviorTreeData.ConsumeRecord()).RunBehaviorNodeId !== t ? ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(i, "InvalidSubtreeRecord") : (UE.KuroAILibrary.LoadBehaviorTreeNodeInfoFromRecordItem(o, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 读取日程存档 (Subtree)", ["PbDataId";
+        e.GetComponent(207)?.CanLoadTimetableSavedData() && (i = (e = e.GetComponent(0)).GetCreatureDataId(), (n = (r = ControllerHolder_1.ControllerHolder.NpcTimetableController.GetTimetableSavedData(i)).BehaviorTreeData.ConsumeRecord()).RunBehaviorNodeId !== t ? ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(i, "InvalidSubtreeRecord") : (UE.KuroAILibrary.LoadBehaviorTreeNodeInfoFromRecordItem(o, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 读取日程存档 (Subtree)", ["PbDataId";
 e.GetPbDataId()], ["BTPath", r.BehaviorTreeData.Path], ["ParentNodeId", n.RunBehaviorNodeId], ["NodeInfo", n.SavedNodeMap]), r.BehaviorTreeData.IsValid() || ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(i, "NoNextRecord")))
     }
     static TryClearSaveLoadRecord(e, o, t)
     {
-        e.GetComponent(205)?.CanLoadTimetableSavedData() && (e = e.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(e, "AnySubtreeDeactivate"))
+        e.GetComponent(207)?.CanLoadTimetableSavedData() && (e = e.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(e, "AnySubtreeDeactivate"))
     }
-}(exports.CommonBtRuntimeHelper = CommonBtRuntimeHelper).Ziy = 1;
-CommonBtRuntimeHelper.iry = 6;
-CommonBtRuntimeHelper.ory = 8;
-CommonBtRuntimeHelper.rry = 9;
-CommonBtRuntimeHelper.try = 10;
-CommonBtRuntimeHelper.ery = 11, CommonBtRuntimeHelper.$iy = new Map([["Log", 2], ["SetVar", 3], ["PlayRegisteredMontage", 4], ["PlayWalkingOverlayMontage", 5], ["PlayBubble", 6], ["AddPlayBubble", 7], ["ClearPlayBubble", 8], ["EntityLookAt", 9], ["EntityTurnTo", 10], ["NpcLeisureInteract", 11], ["PerformerAiMoveTo", 12], ["Wait", 13], ["ChangeNpcAbpState", 14], ["EnableEntityLookAt", 15], ["DisableEntityLookAt", 16], ["EnterPatrolState", 17]]);
+}(exports.CommonBtRuntimeHelper = CommonBtRuntimeHelper).doy = 1;
+CommonBtRuntimeHelper.foy = 6;
+CommonBtRuntimeHelper.poy = 8;
+CommonBtRuntimeHelper.Coy = 9;
+CommonBtRuntimeHelper.goy = 10;
+CommonBtRuntimeHelper.moy = 11;
+CommonBtRuntimeHelper.noy = new Map([["Log", 2], ["SetVar", 3], ["PlayRegisteredMontage", 4], ["PlayWalkingOverlayMontage", 5], ["PlayBubble", 6], ["AddPlayBubble", 7], ["ClearPlayBubble", 8], ["EntityLookAt", 9], ["EntityTurnTo", 10], ["NpcLeisureInteract", 11], ["PerformerAiMoveTo", 12], ["Wait", 13], ["ChangeNpcAbpState", 14], ["EnableEntityLookAt", 15], ["DisableEntityLookAt", 16], ["EnterPatrolState", 17]]);
 //# sourceMappingURL=CommonBtRuntimeHelper.js.map

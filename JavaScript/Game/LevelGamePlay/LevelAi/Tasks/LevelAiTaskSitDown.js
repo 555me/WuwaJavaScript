@@ -27,7 +27,7 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
         this.Cost = 0;
         this.gU = !1;
         this.jTe = void 0;
-        this.mDy = !1
+        this.FGy = !1
     }
     MakePlanExpansions(e, i)
     {
@@ -44,8 +44,8 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
             {
                 case IAction_1.ENpcLeisureInteract.SitDown:
                     this.I0m(e.Option);
-                    this.NotifyTick = this.mDy;
-                    this.NotifyTaskFinished = this.mDy;
+                    this.NotifyTick = this.FGy;
+                    this.NotifyTaskFinished = this.FGy;
                     break;
                 case IAction_1.ENpcLeisureInteract.Swing:
                     this.T0m(e.Option);
@@ -57,18 +57,18 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
     }
     T0m(e)
     {
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(341)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(343)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
     }
     b0m(e)
     {
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(341)?.ExitLoopSwing()
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(343)?.ExitLoopSwing()
     }
     I0m(e)
     {
         var i = e.PosEntityId;
         if (this.jTe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i); this.jTe)
         {
-            var t = this.jTe.Entity.GetComponent(217);
+            var t = this.jTe.Entity.GetComponent(219);
             if (t)
             {
                 var t = t.GetSubEntityInteractLogicController();
@@ -104,7 +104,7 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
                 }
                 this.NextNodes.push(r);
                 this.gU = !0;
-                this.mDy = this.jTe.Entity?.GetComponent(369)?.HasCustomType("Chair") ?? !1
+                this.FGy = this.jTe.Entity?.GetComponent(371)?.HasCustomType("Chair") ?? !1
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, `[LevelAiTaskSitDown] Item Entity ${i} has no PawnInteractNewComponent`)
         }
@@ -113,12 +113,12 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
     TickTask(e)
     {
         super.TickTask(e);
-        this.mDy && (e = this.CreatureDataComponent.Entity.GetComponent(195)?.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.jTe.Entity; this.CreatureDataComponent.Entity.Id, e))
+        this.FGy && (e = this.CreatureDataComponent.Entity.GetComponent(196)?.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.jTe.Entity; this.CreatureDataComponent.Entity.Id, e))
     }
     OnTaskFinished(e)
     {
         super.OnTaskFinished(e);
-        this.mDy && (this.mDy = !1; this.jTe?.Entity) && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.jTe.Entity; this.CreatureDataComponent.Entity.Id, 0)
+        this.FGy && (this.FGy = !1; this.jTe?.Entity) && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.jTe.Entity; this.CreatureDataComponent.Entity.Id, 0)
     }
 }
 exports.LevelAiTaskSitDown = LevelAiTaskSitDown;

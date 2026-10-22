@@ -44,7 +44,7 @@ class TimeTrackController extends UiControllerBase_1.UiControllerBase
     static HandleTimeTrackControlViewClose()
     {
         this.TimelineTraceExitRequest();
-        var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(ModelManager_1.ModelManager.TimeTrackControlModel.RefEntityId)?.Entity?.GetComponent(181);
+        var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(ModelManager_1.ModelManager.TimeTrackControlModel.RefEntityId)?.Entity?.GetComponent(182);
         e && e.ForceExitSeqCamera();
         ModelManager_1.ModelManager.StaticSceneModel.IsNotAutoExitSceneCamera = !1;
         ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi = !1
@@ -54,7 +54,7 @@ class TimeTrackController extends UiControllerBase_1.UiControllerBase
         var a = ModelManager_1.ModelManager.TimeTrackControlModel.CreatureDataId;
         r = (void 0 === a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 7, "时间控制装置启动请求:当前没有有效的控制实体"), Protocol_1.Aki.Protocol.NCs.create());
         r.F4n = MathUtils_1.MathUtils.NumberToLong(a);
-        r.c5n = e, Net_1.Net.Call(17394, r; e =>
+        r.c5n = e, Net_1.Net.Call(29145, r; e =>
         {
             e ? (ModelManager_1.ModelManager.TimeTrackControlModel.InitControlInfo(e); ModelManager_1.ModelManager.StaticSceneModel.IsNotAutoExitSceneCamera = !0; ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi = !0; this.Gwe(e.PSs, t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:HandleStaticSceneSeq成功", ["entityid", t]) : (TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.HandleTimeTrackControlViewClose(); this.FinishCallback(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:HandleStaticSceneSeq失败", ["entityid", t]))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:response请求失败", ["entityid", t]); this.FinishCallback(!1))
         })
@@ -64,7 +64,7 @@ class TimeTrackController extends UiControllerBase_1.UiControllerBase
         var t = ModelManager_1.ModelManager.TimeTrackControlModel.CreatureDataId;
         a = (void 0 === t && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 7, "时间控制装置变更请求:当前没有有效的控制实体"); ModelManager_1.ModelManager.TimeTrackControlModel.CanUpdated = !1, Protocol_1.Aki.Protocol.VCs.create());
         a.f6n = e;
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(17862, a; e =>
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(26029, a; e =>
         {
             var t;
             ModelManager_1.ModelManager.TimeTrackControlModel.CanUpdated = !0, e && (e.Cvs === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTimelineMove ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeTrackControlUpdate, e.nps, e.Cvs) : e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs && (t = ModelManager_1.ModelManager.TimeTrackControlModel.ControlPoint, ModelManager_1.ModelManager.TimeTrackControlModel.UpdateControlInfo(e.nps); this.Nwe(t, e.nps), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeTrackControlUpdate, e.nps, e.Cvs)))
@@ -74,7 +74,7 @@ class TimeTrackController extends UiControllerBase_1.UiControllerBase
     {
         var e = ModelManager_1.ModelManager.TimeTrackControlModel.CreatureDataId;
         t = (void 0 === e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 7, "时间控制装置退出请求:当前没有有效的控制实体"), Protocol_1.Aki.Protocol.HCs.create());
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(24811, t; e =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(28107, t; e =>
         {})
     }
     static Gwe(t, a)
@@ -87,7 +87,7 @@ class TimeTrackController extends UiControllerBase_1.UiControllerBase
                 i = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
                 if (i?.Valid)
                 {
-                    i = i.Entity?.GetComponent(181);
+                    i = i.Entity?.GetComponent(182);
                     if (i && i.ForceEnterSeqCamera()) return ModelManager_1.ModelManager.TimeTrackControlModel.RefEntityId = r;
                     ModelManager_1.ModelManager.TimeTrackControlModel.RefTrueEntityId = a, !0
                 }
@@ -100,7 +100,7 @@ class TimeTrackController extends UiControllerBase_1.UiControllerBase
     static Nwe(e, t)
     {
         var a = ModelManager_1.ModelManager.TimeTrackControlModel.ControllerEntity;
-        a?.Valid ? (a = a.Entity.GetComponent(151), ModelManager_1.ModelManager.TimeTrackControlModel.GetConfigStatesCounts() < 2 || t !== e && a?.PlayActiveSeqForDuration(t < e, -1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 40, "时间控制装置自身表现变化:当前没有有效的控制实体")
+        a?.Valid ? (a = a.Entity.GetComponent(152), ModelManager_1.ModelManager.TimeTrackControlModel.GetConfigStatesCounts() < 2 || t !== e && a?.PlayActiveSeqForDuration(t < e, -1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 40, "时间控制装置自身表现变化:当前没有有效的控制实体")
     }
     static FinishCallback(e)
     {

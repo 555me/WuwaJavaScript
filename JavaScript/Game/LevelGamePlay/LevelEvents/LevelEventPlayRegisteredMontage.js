@@ -24,7 +24,7 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase
         };
         this.ej_ = () =>
         {
-            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe), (this.sDe?.Entity?.GetComponent(207))?.ResumeAi(KEY);
+            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe), (this.sDe?.Entity?.GetComponent(209))?.ResumeAi(KEY);
             this.FinishExecute(!0)
         }
     }
@@ -42,20 +42,20 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.gLe.EntityId);
         if (t)
         {
-            (this.sDe = t).Entity.GetComponent(53)?.IsAiDriver && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 27, "NpcAi与行为并行，将停止Ai，注意表现", ["PbDataId", t.PbDataId]);
+            (this.sDe = t).Entity.GetComponent(54)?.IsAiDriver && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 27, "NpcAi与行为并行，将停止Ai，注意表现", ["PbDataId", t.PbDataId]);
             let e = void 0;
             var i = (e = this.gLe.IsOverlayMontage ? ModelManager_1.ModelManager.PlotModel.GetOverlayAbpMontageConfig(this.gLe.MontageId) : this.gLe.IsAbpMontage ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(this.gLe.MontageId) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(this.gLe.MontageId))?.ActionMontage;
             if (StringUtils_1.StringUtils.IsEmpty(i)) this.FinishExecute(!0);
             else
             {
-                var s = t.Entity?.GetComponent(52);
+                var s = t.Entity?.GetComponent(53);
                 if (s)
                 {
                     var n = {
                         InitStateName: e?.InitState,
                         EndStateName: e?.EndState
                     };
-                    const h = t.Entity?.GetComponent(207);
+                    const h = t.Entity?.GetComponent(209);
                     h?.PauseAi(KEY);
                     this.IsAsync ? (s.VolatileMontagePlayByLoad(2, i, n, void 0, () =>
                     {

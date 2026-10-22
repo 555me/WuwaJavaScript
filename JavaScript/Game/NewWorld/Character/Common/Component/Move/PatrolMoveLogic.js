@@ -45,8 +45,8 @@ class PatrolMoveLogic
     {
         this.Entity = t;
         this.Hte = t.CheckGetComponent(3);
-        this.oRe = t.CheckGetComponent(195);
-        this.mBe = t.GetComponent(117)
+        this.oRe = t.CheckGetComponent(196);
+        this.mBe = t.GetComponent(118)
     }
     GetMovePoint(t)
     {
@@ -81,7 +81,7 @@ class PatrolMoveLogic
         }
         var s;
         return this.WJo.Normalize();
-        this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.jJo.DeepCopy(this.Hte.ActorQuatProxy); this.jJo.Inverse(this.jJo); this.jJo.RotateVector(this.WJo; this.WJo); s = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = s; this.Hte.SetInputDirect(this.WJo)) : (this.Hte.SetOverrideTurnSpeed(this.lJo); this.sJo ? this.Hte.SetInputDirect(this.Hte.ActorForwardProxy) : this.Hte.SetInputDirect(this.WJo), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.WJo; this.lJo; this.sJo)), !0
+        this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.jJo.DeepCopy(this.Hte.ActorQuatProxy); this.jJo.Inverse(this.jJo); this.jJo.RotateVector(this.WJo; this.WJo); s = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = s; this.Hte.SetInputDirect(this.WJo, !1, 1)) : (this.Hte.SetOverrideTurnSpeed(this.lJo); this.sJo ? this.Hte.SetInputDirect(this.Hte.ActorForwardProxy) : this.Hte.SetInputDirect(this.WJo), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.WJo; this.lJo; this.sJo)), !0
     }
     ZJo(t)
     {

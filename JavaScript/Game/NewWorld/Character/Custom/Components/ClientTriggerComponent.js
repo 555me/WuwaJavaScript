@@ -71,14 +71,14 @@ let ClientTriggerComponent = ClientTriggerComponent_1 = class ClientTriggerCompo
         this.WKC = 0;
         this.KKC = !1;
         this.QKC = new Map;
-        this.gvy = new Map;
+        this.PIy = new Map;
         this.XKC = void 0;
         this.YKC = void 0;
         this.GAa = void 0;
-        this.fvy = void 0;
+        this.DIy = void 0;
         this.OAa = void 0;
-        this.c_S = [];
-        this.d_S = !1;
+        this.RyS = [];
+        this.LyS = !1;
         this.dwl = !1;
         this.Cwl = void 0;
         this.s11 = 0;
@@ -97,9 +97,9 @@ let ClientTriggerComponent = ClientTriggerComponent_1 = class ClientTriggerCompo
             this.eQC(t);
             this.ZKC()
         };
-        this.Cvy = (t, e) =>
+        this.AIy = (t, e) =>
         {
-            this.pvy(t, e);
+            this.UIy(t, e);
             this.ZKC()
         };
         this.VAa = () =>
@@ -112,10 +112,10 @@ this.EIe.GetPbDataId()]); this._un?.IsLocked) this.HAa();
                 var t = new Set;
                 for (const s of this.QKC.values()) s.IsEnterMatched || t.add(s.Entity);
                 var e = new Set;
-                for (const r of this.gvy.values()) r.IsEnterMatched || e.add(r.Actor);
+                for (const r of this.PIy.values()) r.IsEnterMatched || e.add(r.Actor);
                 var i = this.XKC && !this.XKC.IsEnterMatched;
                 for (const n of t) this.JKC(!0, n);
-                for (const h of e) this.pvy(!0, h);
+                for (const h of e) this.UIy(!0, h);
                 i && this.eQC(!0);
                 this.ZKC()
             }
@@ -129,7 +129,7 @@ this.EIe.GetPbDataId()]); this._un?.IsLocked) this.HAa();
         {
             t.IsEnterMatched && e++
         });
-        this.gvy.forEach(t =>
+        this.PIy.forEach(t =>
         {
             t.IsEnterMatched && e++
         }), e
@@ -148,17 +148,17 @@ this.EIe.GetPbDataId()]); this._un?.IsLocked) this.HAa();
         var e, i;
         s = this.EIe.GetPbEntityInitData()?.ComponentsData;
         return !(!s || (e = (0, IComponent_1.getComponent)(s, "ClientTriggerComponent"); s = (0, IComponent_1.getComponent)(s, "TriggerComponent"), e || s ? e && s?.ClientPrePerformance ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", ["ConfigId";
-this.HYo]), 1) : ((i = this.Entity.GetComponent(138)) && !i.LogicRange && i.SetLogicRange(300); this.Lo = e; this.HYo = this.EIe.GetPbDataId(); this.WKC = this.Lo?.TriggerMatch?.EntityMatchCount || 0, 0 < this.WKC && (this.$KC = !0; this.KKC = !1); this.h11 = this.Lo?.OnTriggerEnter.MaxTriggerTimes; this.l11 = this.Lo?.OnTriggerExit.MaxTriggerTimes, s?.ClientPrePerformance && (this.Cwl = s; this.dwl = !0; this.h11 = s?.MaxTriggerTimes, (i = this.EIe.ComponentDataMap.get("hys")) ? this.ClientPrePerformancePreMessageId = MathUtils_1.MathUtils.LongToBigInt(i.hys._Vn) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId")), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", ["ConfigId";
+this.HYo]), 1) : ((i = this.Entity.GetComponent(139)) && !i.LogicRange && i.SetLogicRange(300); this.Lo = e; this.HYo = this.EIe.GetPbDataId(); this.WKC = this.Lo?.TriggerMatch?.EntityMatchCount || 0, 0 < this.WKC && (this.$KC = !0; this.KKC = !1); this.h11 = this.Lo?.OnTriggerEnter.MaxTriggerTimes; this.l11 = this.Lo?.OnTriggerExit.MaxTriggerTimes, s?.ClientPrePerformance && (this.Cwl = s; this.dwl = !0; this.h11 = s?.MaxTriggerTimes, (i = this.EIe.ComponentDataMap.get("hys")) ? this.ClientPrePerformancePreMessageId = MathUtils_1.MathUtils.LongToBigInt(i.hys._Vn) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId")), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", ["ConfigId";
 this.HYo]), 1)))
     }
     OnStart()
     {
-        if (this.vtn = this.Entity.GetComponent(94), !this.vtn) return !1;
+        if (this.vtn = this.Entity.GetComponent(95), !this.vtn) return !1;
         if (this.dwl) EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n);
         else if (this.Lo)
         {
             var t = this.Lo.TriggerMatch.EntityMatch;
-            switch (this._un = this.Entity.GetComponent(147), t.Type)
+            switch (this._un = this.Entity.GetComponent(148), t.Type)
             {
                 case "AllCharacter":
                     this.wAa = !0;
@@ -169,9 +169,9 @@ this.HYo]), 1)))
                     this.GAa = t.MatchEntity, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC);
                     break;
                 case "SpecificBp":
-                    this.fvy = [];
-                    for (const e of t.SpecificBpList) e.endsWith("_C") ? this.fvy.push(e) : this.fvy.push(e + "_C");
-                    EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Cvy);
+                    this.DIy = [];
+                    for (const e of t.SpecificBpList) e.endsWith("_C") ? this.DIy.push(e) : this.DIy.push(e + "_C");
+                    EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.AIy);
                     break;
                 case "Player":
                     this.PAa = t.ChangeRoleTrigger || !1;
@@ -183,10 +183,10 @@ this.HYo]), 1)))
     }
     OnEnd()
     {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Cvy) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Cvy);
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.AIy) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.AIy);
         this.Lo = void 0;
-        this.c_S.length = 0;
-        this.d_S = !1;
+        this.RyS.length = 0;
+        this.LyS = !1;
         this.HAa(), !0
     }
     CreateTriggerContext(t, e)
@@ -220,46 +220,46 @@ this.HYo]), 1)))
             this.XKC = void 0, t?.IsEnterMatched && this.iLe(e) && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && this.c11(t)
         }
     }
-    pvy(e, i)
+    UIy(e, i)
     {
         if (i?.IsValid())
             if (e)
             {
-                let t = this.gvy.get(i);
-                t || (t = new InRangeActorInfo(i); this.gvy.set(i, t)), t.IsEnterMatched || (t.IsEnterMatched = this.vvy(e, i), t.IsEnterMatched && this.yvy(!0))
+                let t = this.PIy.get(i);
+                t || (t = new InRangeActorInfo(i); this.PIy.set(i, t)), t.IsEnterMatched || (t.IsEnterMatched = this.xIy(e, i), t.IsEnterMatched && this.BIy(!0))
             }
         else
         {
-            var t = this.gvy.get(i);
-            this.gvy.delete(i), t?.IsEnterMatched && this.vvy(e, i) && this.yvy(!1)
+            var t = this.PIy.get(i);
+            this.PIy.delete(i), t?.IsEnterMatched && this.xIy(e, i) && this.BIy(!1)
         }
     }
-    vvy(t, e)
+    xIy(t, e)
     {
-        return !!e?.IsValid() && !this._un?.IsLocked && !!this.Svy(e) && (!(e = (t ? this.Lo?.OnTriggerEnter : this.Lo?.OnTriggerExit)?.Condition) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e, void 0; this.CreateTriggerContext(0, t ? 1 : 2)))
+        return !!e?.IsValid() && !this._un?.IsLocked && !!this.kIy(e) && (!(e = (t ? this.Lo?.OnTriggerEnter : this.Lo?.OnTriggerExit)?.Condition) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e, void 0; this.CreateTriggerContext(0, t ? 1 : 2)))
     }
-    Svy(t)
+    kIy(t)
     {
-        if (this.fvy && !(this.fvy.length <= 0))
+        if (this.DIy && !(this.DIy.length <= 0))
         {
             t = t.GetClass();
             if (t?.IsValid())
             {
                 var e = UE.KismetSystemLibrary.GetPathName(t);
-                for (const i of this.fvy)
+                for (const i of this.DIy)
                     if (!StringUtils_1.StringUtils.IsBlank(i) && i === e) return !0
             }
         }
         return !1
     }
-    yvy(t)
+    BIy(t)
     {
-        this.nQC(t) && (t ? (this.s11++; this.$KC && (this.KKC = !0); this.Mvy(!0)) : (this.a11++; this.$KC && (this.KKC = !1); this.Mvy(!1)))
+        this.nQC(t) && (t ? (this.s11++; this.$KC && (this.KKC = !0); this.GIy(!0)) : (this.a11++; this.$KC && (this.KKC = !1); this.GIy(!1)))
     }
-    Mvy(t)
+    GIy(t)
     {
         var e = t ? this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1 : this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1;
-        this.Utc(e) && ((e = t ? this.Actions : this.ExitActions) ? this.m_S(e; this.CreateTriggerContext(0, t ? 1 : 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为"))
+        this.Utc(e) && ((e = t ? this.Actions : this.ExitActions) ? this.wyS(e; this.CreateTriggerContext(0, t ? 1 : 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为"))
     }
     ZKC()
     {
@@ -269,7 +269,7 @@ this.HYo]), 1)))
         {
             for (const t of this.QKC.values())
                 if (!t.IsEnterMatched) return void this.QAa();
-            for (const e of this.gvy.values())
+            for (const e of this.PIy.values())
                 if (!e.IsEnterMatched) return void this.QAa();
             this.HAa()
         }
@@ -321,29 +321,29 @@ this.HYo]), 1)))
     }
     NAa(t)
     {
-        t?.Valid && this.Utc(this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.Actions ? this.m_S(this.Actions; this.CreateTriggerContext(t.Id, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
+        t?.Valid && this.Utc(this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.Actions ? this.wyS(this.Actions; this.CreateTriggerContext(t.Id, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
     }
     FAa(t)
     {
-        t?.Valid && this.Utc(this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.ExitActions ? this.m_S(this.ExitActions; this.CreateTriggerContext(t.Id, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
+        t?.Valid && this.Utc(this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1) && (t.Entity.GetComponent(0)?.GetCreatureDataId() ? this.ExitActions ? this.wyS(this.ExitActions; this.CreateTriggerContext(t.Id, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "[ClientTriggerComponent] 没有配置触发行为") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ClientTriggerComponent] 找不到target对应的CreatureId"))
     }
-    m_S(t, e)
+    wyS(t, e)
     {
-        this.c_S.length >= ClientTriggerComponent_1.g_S ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 行为组队列已满，丢弃本次待执行行为组", ["EntityConfigId";
+        this.RyS.length >= ClientTriggerComponent_1.byS ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[ClientTriggerComponent] 行为组队列已满，丢弃本次待执行行为组", ["EntityConfigId";
 this.HYo], ["QueueSize";
-this.c_S.length]) : (this.c_S.push(
+this.RyS.length]) : (this.RyS.push(
         {
             Actions: t,
             Context: e
-        }); this.f_S())
+        }); this.PyS())
     }
-    f_S()
+    PyS()
     {
         var t;
-        this.d_S || (t = this.c_S.shift()) && (this.d_S = !0, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(t.Actions, t.Context, () =>
+        this.LyS || (t = this.RyS.shift()) && (this.LyS = !0, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(t.Actions, t.Context, () =>
         {
-            this.d_S = !1;
-            this.f_S()
+            this.LyS = !1;
+            this.PyS()
         }))
     }
     QAa()
@@ -367,7 +367,7 @@ this.c_S.length]) : (this.c_S.push(
         return LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.EIe.GetEntityOnlineInteractType(), t)
     }
 };
-ClientTriggerComponent.g_S = 64;
-ClientTriggerComponent = ClientTriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(289)], ClientTriggerComponent);
+ClientTriggerComponent.byS = 64;
+ClientTriggerComponent = ClientTriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(291)], ClientTriggerComponent);
 exports.ClientTriggerComponent = ClientTriggerComponent;
 //# sourceMappingURL=ClientTriggerComponent.js.map

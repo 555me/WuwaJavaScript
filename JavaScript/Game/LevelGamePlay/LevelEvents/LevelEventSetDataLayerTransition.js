@@ -26,7 +26,7 @@ class LevelEventSetDataLayerTransition extends LevelGeneralBase_1.LevelEventBase
                 a = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, a);
                 if (a?.Valid)
                 {
-                    a = a.Entity?.GetComponent(181);
+                    a = a.Entity?.GetComponent(182);
                     if (a && !a.IsValidPlatFormPath(r)) return
                 }
                 var a = FNameUtil_1.FNameUtil.GetDynamicFName(r);

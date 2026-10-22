@@ -18,6 +18,6 @@ const RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponen
 BaseElementalDetectableComponent_1 = require("./BaseElementalDetectableComponent");
 let NpcElementalDetectableComponent = class NpcElementalDetectableComponent extends BaseElementalDetectableComponent_1.BaseElementalDetectableComponent
 {};
-NpcElementalDetectableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(384)], NpcElementalDetectableComponent);
+NpcElementalDetectableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(386)], NpcElementalDetectableComponent);
 exports.NpcElementalDetectableComponent = NpcElementalDetectableComponent;
 //# sourceMappingURL=NpcElementalDetectableComponent.js.map

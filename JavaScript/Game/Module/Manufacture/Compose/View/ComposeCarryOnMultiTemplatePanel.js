@@ -21,7 +21,7 @@ class ComposeCarryOnMultiTemplatePanel
         this.Delegate = {
             GetDatas: () => this.GetAllItemDataList()
         };
-        this.wsy = t => 0 <= t && t === this.RNo;
+        this.khy = t => 0 <= t && t === this.RNo;
         this.x1c = t =>
         {
             this.OnItemClick?.(t)
@@ -35,27 +35,27 @@ class ComposeCarryOnMultiTemplatePanel
     RefreshByData(t; e = !0)
     {
         this.RNo = -1;
-        this.ypt = this.JXS(t);
-        this.ZXS(e)
+        this.ypt = this.EdM(t);
+        this.IdM(e)
     }
     RefreshByExchangeData(t; e = !0; r = !1)
     {
         this.RNo = -1;
-        this.ypt = this.eYS(t, r);
-        this.ZXS(e)
+        this.ypt = this.TdM(t, r);
+        this.IdM(e)
     }
-    ZXS(t)
+    IdM(t)
     {
         var e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ypt);
         t && (e.ScrollToGridIndex = 0);
         e.PlayGridAnim = !0;
         this.xqe.RefreshByData(e)
     }
-    JXS(t)
+    EdM(t)
     {
-        return t.map(t => this.tYS(t))
+        return t.map(t => this.RdM(t))
     }
-    eYS(t, e)
+    TdM(t, e)
     {
         var r = [];
         t = t.filter(t => !t.IsSingleDirection || t.ConfigId === t.ExchangeTarget);
@@ -85,27 +85,27 @@ class ComposeCarryOnMultiTemplatePanel
                     TitleParam: u.items.length.toString(),
                     IsEmpty: !1
                 }, r.push(a);
-                for (const d of u.items) r.push(this.tYS(d))
+                for (const d of u.items) r.push(this.RdM(d))
             } return r
     }
-    tYS(t)
+    RdM(t)
     {
         var e = new ComposeItemGridTemplateData;
         return e.Data = {
             ItemData: t,
             OnToggleStateChanged: this.x1c,
-            IsSelectedProvider: this.wsy
+            IsSelectedProvider: this.khy
         }, e
     }
     UMc(t)
     {
         return t.sort((t, e) =>
         {
-            var r = this.iYS(t);
-            return r !== this.iYS(e) ? r ? -1 : 1 : t.Quality !== e.Quality ? t.Quality - e.Quality : this.rYS(e) - this.rYS(t)
+            var r = this.wdM(t);
+            return r !== this.wdM(e) ? r ? -1 : 1 : t.Quality !== e.Quality ? t.Quality - e.Quality : this.LdM(e) - this.LdM(t)
         }), t
     }
-    iYS(t)
+    wdM(t)
     {
         if (t.IsUnlock <= 0) return !1;
         switch (t.MainType)
@@ -118,7 +118,7 @@ class ComposeCarryOnMultiTemplatePanel
                 return !1
         }
     }
-    rYS(t)
+    LdM(t)
     {
         return 4 === t.MainType ? t.ConfigId : ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t.ConfigId)?.SortId ?? 0
     }
@@ -221,7 +221,7 @@ class ComposeItemGridProxy extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.oYS = new ComposeMediumItemGrid_1.ComposeMediumItemGrid;
+        this.PdM = new ComposeMediumItemGrid_1.ComposeMediumItemGrid;
         this.$8i = void 0;
         this.sui = t =>
         {
@@ -230,23 +230,23 @@ class ComposeItemGridProxy extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     }
     OnStart()
     {
-        this.oYS.SetUseFixedAsync(!0);
-        this.oYS.Initialize(this.RootActor);
-        this.oYS.SetToggleInteractive(!0);
-        this.oYS.BindOnExtendToggleStateChanged(this.sui)
+        this.PdM.SetUseFixedAsync(!0);
+        this.PdM.Initialize(this.RootActor);
+        this.PdM.SetToggleInteractive(!0);
+        this.PdM.BindOnExtendToggleStateChanged(this.sui)
     }
     Refresh(t)
     {
         this.$8i = t;
-        this.oYS.Refresh(t.ItemData, t.IsSelectedProvider?.(this.GridIndex) ?? !1; this.GridIndex)
+        this.PdM.Refresh(t.ItemData, t.IsSelectedProvider?.(this.GridIndex) ?? !1; this.GridIndex)
     }
     SetSelected(t)
     {
-        this.oYS.SetSelected(t)
+        this.PdM.SetSelected(t)
     }
     GetInnerGrid()
     {
-        return this.oYS
+        return this.PdM
     }
 }
 exports.ComposeItemGridProxy = ComposeItemGridProxy;

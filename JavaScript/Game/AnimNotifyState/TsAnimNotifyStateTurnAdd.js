@@ -27,7 +27,7 @@ class TurningParams
     CalcTurningRate(t, e; i = 0)
     {
         var r;
-        s = t.Entity.GetComponent(195);
+        s = t.Entity.GetComponent(196);
         s = (this.EndAngle = s.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK; this.TotalTime - e); this.StartAngle = s.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd 1058338", ["EntityId", t.Entity.Id], ["endAngle";
 this.EndAngle], ["startTime", e], ["startAngle";
 this.StartAngle]); this.EndAngle - this.StartAngle);
@@ -56,14 +56,14 @@ class TsAnimNotifyStateTurnAdd extends TsAnimNotifyStateBase_1.default
         TsAnimNotifyStateTurnAdd.Initialize();
         i = new TurningParams(i);
         i.IsRootMotionValid = r.NeedFixBornLocation, TsAnimNotifyStateTurnAdd.CachedMap.set(t, i);
-        t = r.Entity.GetComponent(199);
+        t = r.Entity.GetComponent(201);
         return t && (t.IsTurning = !0), !0
     }
     K2_NotifyTick(t, e, i)
     {
         var r, s, n, a, o;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || r.GetSequenceBinding() || !r.IsMoveAutonomousProxy || !(s = TsAnimNotifyStateTurnAdd.CachedMap.get(t))) && (s.IsInit ? !!s.NeedTurn && !!(t = r.Entity.GetComponent(195))?.Valid && (n = s.AddRate; t = t.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0); a = s.PreFrameAngle, (o = !!r.Entity.GetComponent(250)?.IsOnVehicle) && r.SetForbidSettingLocAndRot(!1, 0); TsAnimNotifyStateTurnAdd.TmpRotator.Yaw = n * (t - a), r.AddActorLocalRotation(TsAnimNotifyStateTurnAdd.TmpRotator, "TsAnimNotifyStateTurnAdd", !1); s.PreFrameAngle = t, o && r.SetForbidSettingLocAndRot(!0, 0), !0) : (s.CalcTurningRate(r; this.CurrentTimeLength; this.AffectType), s.NeedTurn))
+        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || r.GetSequenceBinding() || !r.IsMoveAutonomousProxy || !(s = TsAnimNotifyStateTurnAdd.CachedMap.get(t))) && (s.IsInit ? !!s.NeedTurn && !!(t = r.Entity.GetComponent(196))?.Valid && (n = s.AddRate; t = t.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0); a = s.PreFrameAngle, (o = !!r.Entity.GetComponent(252)?.IsOnVehicle) && r.SetForbidSettingLocAndRot(!1, 0); TsAnimNotifyStateTurnAdd.TmpRotator.Yaw = n * (t - a), r.AddActorLocalRotation(TsAnimNotifyStateTurnAdd.TmpRotator, "TsAnimNotifyStateTurnAdd", !1); s.PreFrameAngle = t, o && r.SetForbidSettingLocAndRot(!0, 0), !0) : (s.CalcTurningRate(r; this.CurrentTimeLength; this.AffectType), s.NeedTurn))
     }
     K2_NotifyEnd(t, e)
     {
@@ -74,7 +74,7 @@ class TsAnimNotifyStateTurnAdd extends TsAnimNotifyStateBase_1.default
         if (i.GetSequenceBinding()) return !1;
         if (!i.IsMoveAutonomousProxy) return !1;
         TsAnimNotifyStateTurnAdd.CachedMap?.delete(t);
-        t = i.Entity.GetComponent(199);
+        t = i.Entity.GetComponent(201);
         return t && (t.IsTurning = !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd End", ["EntityId", i.Entity.Id], ["Current", i.ActorRotationProxy], ["Input", i.InputRotatorProxy]), !0
     }
     GetNotifyName()

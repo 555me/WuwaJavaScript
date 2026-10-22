@@ -72,7 +72,7 @@ class TsTaskPlayGazePerform extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var s, h, e;
         o = this.GetAiController(t);
-        o ? (s = (o = o.CharActorComp)?.Entity, o?.Valid && s && (h = s.GetComponent(32); this.CheckCustomActionComp(s.Id, h)) && (e = s.GetComponent(195); this.CheckAnimationComp(s.Id, e?.Valid ?? !1)) ? (this.AiActorComp = o; this.CustomActionComp = h; this.IsTaskRunning = !0; this.HasMontage(this.TsPerceptionMontage) ? h.AddCustomPlayMontage(this.TsPerceptionMontage, void 0, void 0, void 0; this.OnPerceptionFinished) : this.EnqueueTurnPerform()) : this.Finish(!1)) : (this.LogInvalidController(t); this.Finish(!1))
+        o ? (s = (o = o.CharActorComp)?.Entity, o?.Valid && s && (h = s.GetComponent(32); this.CheckCustomActionComp(s.Id, h)) && (e = s.GetComponent(196); this.CheckAnimationComp(s.Id, e?.Valid ?? !1)) ? (this.AiActorComp = o; this.CustomActionComp = h; this.IsTaskRunning = !0; this.HasMontage(this.TsPerceptionMontage) ? h.AddCustomPlayMontage(this.TsPerceptionMontage, void 0, void 0, void 0; this.OnPerceptionFinished) : this.EnqueueTurnPerform()) : this.Finish(!1)) : (this.LogInvalidController(t); this.Finish(!1))
     }
     OnAbort()
     {

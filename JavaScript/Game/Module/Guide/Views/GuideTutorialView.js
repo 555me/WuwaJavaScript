@@ -23,9 +23,9 @@ class GuideTutorialView extends UiViewBase_1.UiViewBase
         this.TutorialInfo = void 0;
         this.IsPopView = !0;
         this.ZAe = void 0;
-        this.hry = !1;
+        this.Poy = !1;
         this.ePe = 0;
-        this.lry = !1;
+        this.Doy = !1;
         this.tPe = void 0;
         this.SPe = void 0;
         this.iPe = void 0;
@@ -126,7 +126,7 @@ this.aPe]]
         this.ZAe = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorialPageIds(this.TutorialInfo.GuideId);
         this.DZt();
         this.ZAe.length <= 1 ? (this.GetButton(7).RootUIComp.SetUIActive(!1); this.GetButton(8).RootUIComp.SetUIActive(!1); this.GetItem(4).SetUIActive(!1)) : (this.GetButton(7).RootUIComp.SetUIActive(!0); this.GetButton(8).RootUIComp.SetUIActive(!0); this.GetItem(4).SetUIActive(!0); this.tPe.RebuildLayoutByDataNew(this.ZAe));
-        this.hry = !0;
+        this.Poy = !0;
         this.GetButton(2).RootUIComp.SetUIActive(!1);
         this.GetButton(13).RootUIComp.SetUIActive(!1);
         this.GetItem(14).SetUIActive(!0);
@@ -140,8 +140,8 @@ this.aPe]]
     {
         1 < this.ZAe.length && (this.tPe.GetLayoutItemByIndex(this.ePe).UpdateShow(!1); this.tPe.GetLayoutItemByIndex(i).UpdateShow(!0); this.GetButton(7).SetSelfInteractive(0 < i); this.GetButton(8).SetSelfInteractive(i < this.ZAe.length - 1); this.oPe) && (t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorialPage(this.ZAe[this.ePe]); this.oPe.RefreshPage(t));
         this.ePe = i;
-        this.ePe === this.ZAe.length - 1 && (this.GetButton(2).RootUIComp.SetUIActive(!0); this.GetButton(13).RootUIComp.SetUIActive(!0); this.lry = !0);
-        this.GetItem(14).SetUIActive(!this.lry && this.hry);
+        this.ePe === this.ZAe.length - 1 && (this.GetButton(2).RootUIComp.SetUIActive(!0); this.GetButton(13).RootUIComp.SetUIActive(!0); this.Doy = !0);
+        this.GetItem(14).SetUIActive(!this.Doy && this.Poy);
         var t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorialPage(this.ZAe[this.ePe]);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Title);
         this.iPe.RefreshPage(t)

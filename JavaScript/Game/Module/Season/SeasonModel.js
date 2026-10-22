@@ -159,12 +159,12 @@ class SeasonModel extends ModelBase_1.ModelBase
     }
     ClearSwitchQueue()
     {
-        this.XYv(!1);
+        this.PYv(!1);
         this.zfv.length = 0
     }
     ResetRuntime()
     {
-        this.XYv(!1);
+        this.PYv(!1);
         this.Kfv = 0;
         this.Qfv = void 0;
         this.Xfv = void 0;
@@ -174,7 +174,7 @@ class SeasonModel extends ModelBase_1.ModelBase
         this.Zfv.clear();
         this.eCv.clear()
     }
-    XYv(e)
+    PYv(e)
     {
         for (const s of this.zfv)
         {

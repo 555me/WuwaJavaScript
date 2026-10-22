@@ -14,17 +14,17 @@ class WuWaGoTimeStopWait
         this.PausedByTimeStop = !1;
         this.mCa = new CustomPromise_1.CustomPromise;
         this.TDe = void 0;
-        this.tgy = void 0;
+        this.n0y = void 0;
         this.ud0 = !1;
-        this.sgy = () =>
+        this._0y = () =>
         {
             this.$ne(0)
         }
     }
     async Run()
     {
-        return this.TDe = TimerSystem_1.TimerSystem.Delay(this.sgy; this.gJs);
-        this.TDe ? (this.tgy = WuWaGoTimeStop.Register(this); this.mCa.Promise) : 1
+        return this.TDe = TimerSystem_1.TimerSystem.Delay(this._0y; this.gJs);
+        this.TDe ? (this.n0y = WuWaGoTimeStop.Register(this); this.mCa.Promise) : 1
     }
     PauseByTimeStop()
     {
@@ -40,35 +40,35 @@ class WuWaGoTimeStopWait
     }
     $ne(t)
     {
-        this.ud0 || (this.ud0 = !0; this.tgy?.(); this.tgy = void 0; this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult(t))
+        this.ud0 || (this.ud0 = !0; this.n0y?.(); this.n0y = void 0; this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult(t))
     }
 }
 class WuWaGoTimeStop
 {
     static get IsPaused()
     {
-        return 0 < this.agy.size
+        return 0 < this.u0y.size
     }
     static Begin(t)
     {
-        var i = ++this.hgy;
-        return this.agy.set(i, t);
-        1 === this.agy.size && this.lgy(), i
+        var i = ++this.c0y;
+        return this.u0y.set(i, t);
+        1 === this.u0y.size && this.d0y(), i
     }
     static End(t)
     {
-        !this.agy.delete(t) || this.IsPaused || this._gy()
+        !this.u0y.delete(t) || this.IsPaused || this.m0y()
     }
     static Register(t; i = 0)
     {
         if (1 === i) return () =>
         {};
-        this.ugy.add(t);
-        this.IsPaused && this.cgy(t);
+        this.g0y.add(t);
+        this.IsPaused && this.f0y(t);
         let s = !0;
         return () =>
         {
-            s && (s = !1; this.ugy.delete(t))
+            s && (s = !1; this.g0y.delete(t))
         }
     }
     static async Wait(t)
@@ -77,14 +77,14 @@ class WuWaGoTimeStop
     }
     static CancelAll(t)
     {
-        for (const i of [...this.ugy]) i.CancelByTimeStop?.(t);
-        this.ugy.clear();
-        this.agy.clear()
+        for (const i of [...this.g0y]) i.CancelByTimeStop?.(t);
+        this.g0y.clear();
+        this.u0y.clear()
     }
     static Clear()
     {
         this.CancelAll("WuWaGoTimeStop.Clear");
-        this.hgy = 0
+        this.c0y = 0
     }
     static PauseTimerHandle(t)
     {
@@ -94,23 +94,23 @@ class WuWaGoTimeStop
     {
         t?.Valid() && t.IsPause() && t.Resume()
     }
-    static lgy()
+    static d0y()
     {
-        for (const t of this.ugy) this.cgy(t)
+        for (const t of this.g0y) this.f0y(t)
     }
-    static _gy()
+    static m0y()
     {
-        for (const t of this.ugy) this.dgy(t)
+        for (const t of this.g0y) this.C0y(t)
     }
-    static cgy(t)
+    static f0y(t)
     {
         t.PausedByTimeStop || (t.PausedByTimeStop = !0, t.PauseByTimeStop())
     }
-    static dgy(t)
+    static C0y(t)
     {
         t.PausedByTimeStop && (t.PausedByTimeStop = !1, t.ResumeByTimeStop())
     }
-}(exports.WuWaGoTimeStop = WuWaGoTimeStop).hgy = 0;
-WuWaGoTimeStop.agy = new Map;
-WuWaGoTimeStop.ugy = new Set;
+}(exports.WuWaGoTimeStop = WuWaGoTimeStop).c0y = 0;
+WuWaGoTimeStop.u0y = new Map;
+WuWaGoTimeStop.g0y = new Set;
 //# sourceMappingURL=WuWaGoTimeStop.js.map

@@ -69,13 +69,13 @@ class NpcSightController
         this.LockedStareActionTypeSet = new Set;
         this.LockActionType = -1;
         this.DisableSightTarget = !1;
-        this.N9y = 2;
-        this.V9y = void 0;
+        this.QJy = 2;
+        this.XJy = void 0;
         this.Entity = t;
         this.ActorComp = this.Entity.GetComponent(2);
-        this.AnimComp = this.Entity.GetComponent(49);
-        this.CharacterAnimComp = this.Entity.GetComponent(195);
-        this.PerformComp = this.Entity.GetComponent(207)
+        this.AnimComp = this.Entity.GetComponent(50);
+        this.CharacterAnimComp = this.Entity.GetComponent(196);
+        this.PerformComp = this.Entity.GetComponent(209)
     }
     Init()
     {
@@ -123,12 +123,12 @@ t.GetName()], ["Context", getActionTypeName(i)])
     }
     DelaySetBlendSpaceLookAt(t)
     {
-        this.CharacterAnimComp && this.CharacterAnimComp.EnableBlendSpaceLookAt !== t ? (this.N9y = t ? 0 : 1; this.V9y = this.H9y()) : this.j9y()
+        this.CharacterAnimComp && this.CharacterAnimComp.EnableBlendSpaceLookAt !== t ? (this.QJy = t ? 0 : 1; this.XJy = this.YJy()) : this.zJy()
     }
     EnableSightChange(t, i)
     {
         t === this.DisableSightTarget && (this.DisableSightTarget = !t, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcSightController] 设置启用视线目标", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["Enable", t], ["Reason", i]), t ? (this.RefreshTargetType(); this.RefreshSight(!0)) : (this.$9y(void 0); this.AnimComp?.SetSightTargetItem(void 0)))
+this.ActorComp?.CreatureData.GetPbDataId()], ["Enable", t], ["Reason", i]), t ? (this.RefreshTargetType(); this.RefreshSight(!0)) : (this.JJy(void 0); this.AnimComp?.SetSightTargetItem(void 0)))
     }
     LockSightChange(t, i)
     {
@@ -152,25 +152,25 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["LockType", getActionTypeName(t)],
     {
         var i;
         this.AnimComp && !this.DisableSightTarget && (i = this.StareActionStackMap.get(this.CurActionType), t || this.CurActionType !== this.TarActionType || i?.IsDirty) && (this.CurActionType = this.TarActionType, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcSightController] 改变注视目标", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["ActionType", getActionTypeName(this.CurActionType)], ["LockType", getActionTypeName(this.LockActionType)]), -1 === this.TarActionType || this.TarActionType < this.LockActionType ? (this.$9y(void 0); this.AnimComp.SetSightTargetItem(void 0)) : (t = this.StareActionStackMap.get(this.TarActionType)).TargetItem ? (this.$9y(t.TargetItem); this.AnimComp.SetSightTargetItem(t.TargetItem)) : t.TargetActor ? (this.$9y(t.TargetActor); this.AnimComp.SetSightTargetActor(t.TargetActor)) : (this.$9y(t.TargetLocation); this.AnimComp.SetSightTargetPoint(t.TargetLocation)))
+this.ActorComp?.CreatureData.GetPbDataId()], ["ActionType", getActionTypeName(this.CurActionType)], ["LockType", getActionTypeName(this.LockActionType)]), -1 === this.TarActionType || this.TarActionType < this.LockActionType ? (this.JJy(void 0); this.AnimComp.SetSightTargetItem(void 0)) : (t = this.StareActionStackMap.get(this.TarActionType)).TargetItem ? (this.JJy(t.TargetItem); this.AnimComp.SetSightTargetItem(t.TargetItem)) : t.TargetActor ? (this.JJy(t.TargetActor); this.AnimComp.SetSightTargetActor(t.TargetActor)) : (this.JJy(t.TargetLocation); this.AnimComp.SetSightTargetPoint(t.TargetLocation)))
     }
-    H9y()
+    YJy()
     {
         var t = this.AnimComp?.GetSightTargetItem() ?? this.AnimComp?.GetSightTargetPoint() ?? this.AnimComp?.GetSightTargetActor();
         return t instanceof Vector_1.Vector ? Vector_1.Vector.Create(t) : t
     }
-    W9y(t, i)
+    ZJy(t, i)
     {
         return void 0 === t || void 0 === i ? t === i : (0, RegisterComponent_1.isComponentInstance)(t, 1) && (0, RegisterComponent_1.isComponentInstance)(i, 1) ? t.Entity.Id === i.Entity.Id : t instanceof Vector_1.Vector && i instanceof Vector_1.Vector ? t.Equals(i) : t === i
     }
-    $9y(t)
+    JJy(t)
     {
-        2 !== this.N9y && this.CharacterAnimComp && !this.W9y(this.V9y, t) && (t = 0 === this.N9y; this.j9y(); this.CharacterAnimComp.EnableBlendSpaceLookAt !== t) && this.CharacterAnimComp.SetBlendSpaceLookAt(t)
+        2 !== this.QJy && this.CharacterAnimComp && !this.ZJy(this.XJy, t) && (t = 0 === this.QJy; this.zJy(); this.CharacterAnimComp.EnableBlendSpaceLookAt !== t) && this.CharacterAnimComp.SetBlendSpaceLookAt(t)
     }
-    j9y()
+    zJy()
     {
-        this.N9y = 2;
-        this.V9y = void 0
+        this.QJy = 2;
+        this.XJy = void 0
     }
     RefreshTargetType()
     {

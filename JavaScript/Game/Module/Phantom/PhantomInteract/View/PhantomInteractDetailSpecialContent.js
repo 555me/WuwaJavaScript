@@ -14,8 +14,8 @@ class PhantomInteractDetailSpecialContent extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.FoS = !1;
-        this.NoS = e =>
+        this.kmS = !1;
+        this.GmS = e =>
         {
             var t = this.GetScrollViewWithScrollbar(4);
             t?.IsValid() && t.TriggerScrollEventManually(e)
@@ -38,7 +38,7 @@ class PhantomInteractDetailSpecialContent extends UiPanelBase_1.UiPanelBase
     SetScrollListenerActive(e)
     {
         var t;
-        Info_1.Info.IsPcPlatform() && this.FoS !== e && (t = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem) && ((this.FoS = e) ? t.OnScrollTriggeredDelegate.Bind(this.NoS) : t.OnScrollTriggeredDelegate.Unbind())
+        Info_1.Info.IsPcPlatform() && this.kmS !== e && (t = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem) && ((this.kmS = e) ? t.OnScrollTriggeredDelegate.Bind(this.GmS) : t.OnScrollTriggeredDelegate.Unbind())
     }
 }
 exports.PhantomInteractDetailSpecialContent = PhantomInteractDetailSpecialContent;

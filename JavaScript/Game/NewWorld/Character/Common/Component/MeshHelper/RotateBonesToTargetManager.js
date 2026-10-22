@@ -85,8 +85,8 @@ class RotateBonesToTargetManager
         this.aXa = 100;
         this.hXa = 100;
         this.lle = Vector_1.Vector.Create();
-        this.cBe = this.ActorComp.Entity.GetComponent(45);
-        this.bre = this.ActorComp.Entity.GetComponent(53)
+        this.cBe = this.ActorComp.Entity.GetComponent(46);
+        this.bre = this.ActorComp.Entity.GetComponent(54)
     }
     ClearObject()
     {

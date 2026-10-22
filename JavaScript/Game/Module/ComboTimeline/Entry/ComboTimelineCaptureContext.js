@@ -11,15 +11,15 @@ class ComboTimelineCaptureContext
 {
     constructor(e)
     {
-        this.EAy = e;
-        this.kAy = 0;
-        this.GAy = !1
+        this.Xqy = e;
+        this.hOy = 0;
+        this.lOy = !1
     }
     Emit(e)
     {
-        this.GAy || (this.kAy = Time_1.Time.Now; this.GAy = !0);
-        var t = Math.round((Time_1.Time.Now - this.kAy) / ComboTimelineDefine_1.MS_PER_FRAME);
-        return this.EAy.AddEntry(t, e), t
+        this.lOy || (this.hOy = Time_1.Time.Now; this.lOy = !0);
+        var t = Math.round((Time_1.Time.Now - this.hOy) / ComboTimelineDefine_1.MS_PER_FRAME);
+        return this.Xqy.AddEntry(t, e), t
     }
     GetMainControlEntityId()
     {

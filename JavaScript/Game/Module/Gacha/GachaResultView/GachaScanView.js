@@ -44,8 +44,6 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 GachaDefine_1 = require("../GachaDefine");
 GachaSceneView_1 = require("../GachaUiSceneManager/GachaSceneView");
 RenderUtil_1 = require("../../../Render/Utils/RenderUtil");
-XINYUEHU_WEAPON_ID = 21050116;
-DLSS_ENABLE_CVAR = "r.NGX.DLSS.Enable";
 exports.SCENE_CAMERA_TAG = new UE.FName("SequenceCamera");
 exports.SCENE_ROLE_TAG = new UE.FName("Role");
 class GachaScanView extends GachaSceneView_1.GachaSceneView
@@ -85,7 +83,6 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         this.gKt = void 0;
         this.C4_ = !1;
         this.NHu = 0;
-        this.CPM = void 0;
         this.OWt = () =>
         {
             var e;
@@ -363,7 +360,7 @@ this.pKt]]
             }); a = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnPause.Add(() =>
             {
                 this.aH0 || (this.aH0 = !0; this.SPe?.Play())
-            }); this.aH0 = !1; h = this.SPe.GetStartTime().Time; this.vPM(s); this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(h, 0, "A", 2, 0)));
+            }); this.aH0 = !1; h = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(h, 0, "A", 2, 0)));
             this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
             let i = 120;
             switch (r)
@@ -405,25 +402,8 @@ this.pKt]]
     }
     DKt()
     {
-        try
-        {
-            this.SPe && (this.SPe.OnStop.Clear(); this.SPe.OnPause.Clear(); this.SPe.Stop(); this.SPe = void 0);
-            this.b2t?.IsValid() && (this.b2t.ResetBindings(); this.b2t.SetSequence(void 0); this.b2t.K2_DestroyActor(); this.b2t = void 0)
-        }
-        finally
-        {
-            this.pPM()
-        }
-    }
-    vPM(e)
-    {
-        e === XINYUEHU_WEAPON_ID && void 0 === this.CPM && (this.CPM = UE.KismetSystemLibrary.GetConsoleVariableIntValue(DLSS_ENABLE_CVAR), 0 !== this.CPM && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, DLSS_ENABLE_CVAR + " 0"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Gacha", 44, "[GachaScanView][DLSS][Begin] 心月狐武器Seq关闭DLSS", ["itemId", e], ["originValue";
-this.CPM], ["targetValue", 0])
-    }
-    pPM()
-    {
-        var e;
-        void 0 !== this.CPM && (e = this.CPM, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, DLSS_ENABLE_CVAR + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 44, "[GachaScanView][DLSS][End] 心月狐武器Seq恢复DLSS", ["itemId", XINYUEHU_WEAPON_ID], ["restoreValue", e]); this.CPM = void 0)
+        this.SPe && (this.SPe.OnStop.Clear(); this.SPe.Stop(); this.SPe = void 0);
+        this.b2t?.IsValid() && (this.b2t.ResetBindings(); this.b2t.SetSequence(void 0); this.b2t.K2_DestroyActor(); this.b2t = void 0)
     }
     UKt(e)
     {
@@ -530,8 +510,7 @@ this.CPM], ["targetValue", 0])
         this.uKt = void 0;
         this.zWt?.Clear();
         this.ZWt?.Clear(), UiSceneManager_1.UiSceneManager.DestroyGachaItemObserver(), UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.EKt);
-        this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
-        this.pPM()
+        this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0)
     }
     OnBeforeDestroy()
     {

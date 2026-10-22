@@ -17,7 +17,7 @@ class LevelConditionCheckGamePlayTag extends LevelGeneralBase_1.LevelConditionBa
         return !!(s = (s = 1 === l?.Type && l.EntityId ? ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(l.EntityId,
         {
             ParamType: 1
-        })?.EntityHandle?.Entity : s) || ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && !!(l = s.GetComponent(225)) && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.GameplayTag), !("Eq" !== e.Compare || !l.HasTag(r)) || "Ne" === e.Compare && !l.HasTag(r))
+        })?.EntityHandle?.Entity : s) || ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && !!(l = s.GetComponent(227)) && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.GameplayTag), !("Eq" !== e.Compare || !l.HasTag(r)) || "Ne" === e.Compare && !l.HasTag(r))
     }
 }
 exports.LevelConditionCheckGamePlayTag = LevelConditionCheckGamePlayTag;

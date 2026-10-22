@@ -95,7 +95,7 @@ class FlowTriggerRange
         this.InnerRange && (this.InnerRange.HalfHeight = r / 2; this.InnerRange.Radius = t.MinRadius);
         this.OuterRange && (this.OuterRange.HalfHeight = e / 2; this.OuterRange.Radius = t.MaxRadius)
     }
-    UpdateLocation(t)
+    UpdatePosition(t)
     {
         this.InnerRange?.Transform.SetLocation(t);
         this.OuterRange?.Transform.SetLocation(t)
@@ -110,11 +110,11 @@ class DynamicFlowController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return this.jYo(), Net_1.Net.Register(21249, DynamicFlowController.WYo), Net_1.Net.Register(20077, DynamicFlowController.KYo), !0
+        return this.jYo(), Net_1.Net.Register(22334, DynamicFlowController.WYo), Net_1.Net.Register(21182, DynamicFlowController.KYo), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(21249), Net_1.Net.UnRegister(20077), !0
+        return Net_1.Net.UnRegister(22334), Net_1.Net.UnRegister(21182), !0
     }
     static jYo()
     {

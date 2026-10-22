@@ -43,7 +43,7 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
     OnStart()
     {
         this.ActorComp = this.Entity.GetComponent(1);
-        this.HeadInfoComp = this.Entity.GetComponent(90);
+        this.HeadInfoComp = this.Entity.GetComponent(91);
         var t = this.ActorComp?.CreatureData.GetPbEntityInitData();
         return t && (this.FlowData = (0, IComponent_1.getComponent)(t.ComponentsData, "BubbleComponent"); this.InitFlowLogic(this.FlowData); this.IsRangeFollowEntity = this.FlowData?.IsRangeFollowEntity ?? !1; this.InitCachedDynamicFlow(); this.HeadInfoComp?.UpdateDialogScale(this.FlowData?.Scale ?? .5)), !0
     }
@@ -89,7 +89,7 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
     OnTick(t)
     {
         var i;
-        this.CheckCondition() && (this.IsRangeFollowEntity && this.FlowRange.UpdateLocation(this.ActorComp.ActorLocationProxy); i = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy; this.FlowRange.UpdateLocation(this.ActorComp.ActorLocationProxy); this.FlowRange.IsInRangeInner(i) ? (this.IsEnter || this.FlowLogic.IsPlaying || (this.FlowLogic.EnableUpdate = !0); this.IsEnter = !0; this.FlowLogic.IsPause = !1) : this.FlowRange.IsInRangeOuter(i) ? (this.IsEnter = !1; this.FlowLogic.IsPause = !0) : this.ForceStopFlow(); this.FlowLogic.Tick(t * MathUtils_1.MathUtils.MillisecondToSecond))
+        this.CheckCondition() && (this.IsRangeFollowEntity && this.FlowRange.UpdatePosition(this.ActorComp.ActorLocationProxy); i = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy; this.FlowRange.IsInRangeInner(i) ? (this.IsEnter || this.FlowLogic.IsPlaying || (this.FlowLogic.EnableUpdate = !0); this.IsEnter = !0; this.FlowLogic.IsPause = !1) : this.FlowRange.IsInRangeOuter(i) ? (this.IsEnter = !1; this.FlowLogic.IsPause = !0) : this.ForceStopFlow(); this.FlowLogic.Tick(t * MathUtils_1.MathUtils.MillisecondToSecond))
     }
     RemoveFlowActions()
     {
@@ -113,13 +113,13 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
         this.ForceStopFlow();
         this.IsPlayDynamicFlow = !0;
         this.IsRangeFollowEntity = t.BubbleData?.IsRangeFollowEntity ?? !1;
-        this.FlowRange.UpdateLocation(this.ActorComp.ActorLocationProxy);
+        this.FlowRange.UpdatePosition(this.ActorComp.ActorLocationProxy);
         this.InitFlowLogicRange(t.BubbleData?.EnterRadius, t.BubbleData?.LeaveRadius, t.BubbleData?.TriggerCylinderConfig);
         this.ResetFlowPlayCoolDownTime()
     }
     PlayDynamicFlowEnd()
     {
-        this.IsPlayDynamicFlow && (this.ForceStopFlow(); this.IsPlayDynamicFlow = !1; this.IsRangeFollowEntity = this.FlowData?.IsRangeFollowEntity ?? !1; this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig); this.FlowRange.UpdateLocation(this.IsRangeFollowEntity ? this.ActorComp.ActorLocationProxy : this.StaticFlowRangePosition))
+        this.IsPlayDynamicFlow && (this.ForceStopFlow(); this.IsPlayDynamicFlow = !1; this.IsRangeFollowEntity = this.FlowData?.IsRangeFollowEntity ?? !1; this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig); this.FlowRange.UpdatePosition(this.IsRangeFollowEntity ? this.ActorComp.ActorLocationProxy : this.StaticFlowRangePosition))
     }
 };
 CharacterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(34)], CharacterFlowComponent);

@@ -147,7 +147,7 @@ class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase
     }
     ListenForTagSignificantChanged(i, t, e)
     {
-        var i = i.Entity.GetComponent(225);
+        var i = i.Entity.GetComponent(227);
         i && (i = i.ListenForTagAddOrRemove(t, e); this.i$e.push(i))
     }
     ClearAllTagSignificantChangedCallback()
@@ -160,7 +160,7 @@ class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase
     }
     ContainsTag(i, t)
     {
-        i = i.Entity.GetComponent(225);
+        i = i.Entity.GetComponent(227);
         return !!i && i.HasTag(t)
     }
     GetItem(i)

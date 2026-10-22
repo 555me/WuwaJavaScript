@@ -75,15 +75,15 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
             }
         };
         this.AirInertiaHandler = 0;
-        this.UIS = 0;
-        this.xIS = Rotator_1.Rotator.Create();
-        this.BIS = Rotator_1.Rotator.Create();
-        this.kIS = Vector_1.Vector.Create();
-        this.GIS = 0;
-        this.OIS = 0;
-        this.qIS = Vector_1.Vector.Create();
-        this.FIS = Vector_1.Vector.Create();
-        this.NIS = Rotator_1.Rotator.Create()
+        this.EOS = 0;
+        this.IOS = Rotator_1.Rotator.Create();
+        this.TOS = Rotator_1.Rotator.Create();
+        this.ROS = Vector_1.Vector.Create();
+        this.LOS = 0;
+        this.wOS = 0;
+        this.bOS = Vector_1.Vector.Create();
+        this.POS = Vector_1.Vector.Create();
+        this.AOS = Rotator_1.Rotator.Create()
     }
     static get Dependencies()
     {
@@ -107,7 +107,7 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
     }
     OnClear()
     {
-        return this.VIS(), super.OnClear();
+        return this.DOS(), super.OnClear();
         this.JumpDelayTimer && TimerSystem_1.TimerSystem.Remove(this.JumpDelayTimer);
         this.MoveController?.Dispose(), !0
     }
@@ -121,7 +121,7 @@ this.ActorComp.Actor.GetName()], ["oldPositionState->", t], ["newPositionState",
         this.AccelerationLerpCurve?.IsValid() || ModelManager_1.ModelManager.PreloadModel.CommonAssetElement.PrintDebugInfo();
         this.AccelerationChangeMoveState = CharacterUnifiedStateTypes_1.ECharMoveState.Other;
         var t = this.Entity.GetComponent(3);
-        return !!t.Valid && (this.IsHidden = !1; this.ActorComp = t; this.CharacterMovement = t.Actor.CharacterMovement; this.CharacterMovement.GravityScale = 2; this.CharacterMovement.bRotationFollowBaseMovement = !0; this.AnimComp = this.Entity.GetComponent(195); this.UnifiedStateComponent = this.Entity.GetComponent(117); this.CapsuleOffset = Vector_1.Vector.Create(0, 0; this.ActorComp.Radius - this.ActorComp.HalfHeight); this.InitCreatureProperty(); this.MovementData = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.ActorComp.Actor.DtBaseMovementSetting, CharacterNameDefines_1.CharacterNameDefines.NORMAL.toString()); this.CharacterMovement?.SetWalkableFloorAngle(this.MovementData.WalkableFloorAngle); this.ActorComp.Actor.DtBaseMovementSetting && this.MovementData || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
+        return !!t.Valid && (this.IsHidden = !1; this.ActorComp = t; this.CharacterMovement = t.Actor.CharacterMovement; this.CharacterMovement.GravityScale = 2; this.CharacterMovement.bRotationFollowBaseMovement = !0; this.AnimComp = this.Entity.GetComponent(196); this.UnifiedStateComponent = this.Entity.GetComponent(118); this.CapsuleOffset = Vector_1.Vector.Create(0, 0; this.ActorComp.Radius - this.ActorComp.HalfHeight); this.InitCreatureProperty(); this.MovementData = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.ActorComp.Actor.DtBaseMovementSetting, CharacterNameDefines_1.CharacterNameDefines.NORMAL.toString()); this.CharacterMovement?.SetWalkableFloorAngle(this.MovementData.WalkableFloorAngle); this.ActorComp.Actor.DtBaseMovementSetting && this.MovementData || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
 this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged); this.IsStopInternal = !1; this.InitBaseState(); this.InitTraceInfo(), !0)
     }
     static get BaseMoveInheritCurve()
@@ -131,7 +131,7 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
     }
     OnEnd()
     {
-        this.VIS(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged);
+        this.DOS(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged);
         for (const t of this.CanResponseInputTasks) t.EndTask();
         return this.CanResponseInputTasks.length = 0, !(this.IsHidden = !1)
     }
@@ -198,27 +198,27 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
     UpdateFacing()
     {
         var t;
-        this.CanUpdateMovingRotation() && ((t = this.Entity.GetComponent(253))?.Valid && "WoodenOxenAndFlowingHorses" === t.VehicleType ? this.HIS() : (this.VIS(); this.ActorComp.OverrideTurnSpeed ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy; this.ActorComp.OverrideTurnSpeed; this.DeltaTimeSeconds, !1, "Movement.UpdateFacing"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation()))
+        this.CanUpdateMovingRotation() && ((t = this.Entity.GetComponent(255))?.Valid && "WoodenOxenAndFlowingHorses" === t.VehicleType ? this.UOS() : (this.DOS(); this.ActorComp.OverrideTurnSpeed ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy; this.ActorComp.OverrideTurnSpeed; this.DeltaTimeSeconds, !1, "Movement.UpdateFacing"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation()))
     }
     get EnableAdditiveTurn()
     {
-        var t = this.Entity.GetComponent(253);
+        var t = this.Entity.GetComponent(255);
         return !0 === t?.Valid && "WoodenOxenAndFlowingHorses" === t.VehicleType
     }
     get TurnYawRate()
     {
         var t = this.CurrentMovementRotationSetting.GetMaxOffset();
-        return t <= VEHICLE_TURN_EPSILON ? 0 : MathUtils_1.MathUtils.Clamp(this.UIS / t, -1, 1)
+        return t <= VEHICLE_TURN_EPSILON ? 0 : MathUtils_1.MathUtils.Clamp(this.EOS / t, -1, 1)
     }
-    HIS()
+    UOS()
     {
         var i = this.CurrentMovementRotationSetting.GetMaxOffset();
         s = this.ActorComp.OverrideTurnSpeed;
-        if (i <= VEHICLE_TURN_EPSILON || this.DeltaTimeSeconds <= 0) this.VIS(), s ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, s; this.DeltaTimeSeconds, !1, "Movement.UpdateVehicleFacing.OverrideTurnSpeed"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation();
+        if (i <= VEHICLE_TURN_EPSILON || this.DeltaTimeSeconds <= 0) this.DOS(), s ? (this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, s; this.DeltaTimeSeconds, !1, "Movement.UpdateVehicleFacing.OverrideTurnSpeed"); this.ActorComp.SetOverrideTurnSpeed(void 0)) : this.UpdateGroundedRotation();
         else
         {
             var h = GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInput(this.ActorComp);
-            r = MathUtils_1.MathUtils.Clamp(this.UIS, -i, i);
+            r = MathUtils_1.MathUtils.Clamp(this.EOS, -i, i);
             r = Math.abs(r) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : r;
             a = this.HasMoveInput ? MathUtils_1.MathUtils.WrapAngle(h - r) : 0;
             a = Math.abs(a) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : a;
@@ -229,13 +229,13 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
             s && (t = s; e = s);
             var _ = Math.max(0; this.SpeedScaled(t) * this.DeltaTimeSeconds * this.TurnRate);
             n = Math.max(0; this.SpeedScaled(e) * this.DeltaTimeSeconds * this.TurnRate);
-            r = (this.jIS(r, h, a, _, n, i, !this.HasMoveInput || 0 === a); this.GIS);
-            h = this.OIS;
-            Math.abs(r) > VEHICLE_TURN_EPSILON && (this.kIS.DeepCopy(this.ActorComp.ActorForwardProxy); this.BIS.Set(0, r, 0), GravityUtils_1.GravityUtils.RotateDirectInGravityForActor(this.ActorComp; this.BIS; this.kIS), MathUtils_1.MathUtils.LookRotationUpFirst(this.kIS; this.GravityUp; this.xIS); _ = Math.abs(r) / this.DeltaTimeSeconds / this.TurnRate; this.SmoothCharacterRotation(this.xIS, _; this.DeltaTimeSeconds, !1, "Movement.UpdateVehicleFacing", !1));
-            this.UIS = Math.abs(h) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : h, s && this.ActorComp.SetOverrideTurnSpeed(void 0), NpcMoveComponent_1.DebugRotation && this.$IS(this.UIS)
+            r = (this.xOS(r, h, a, _, n, i, !this.HasMoveInput || 0 === a); this.LOS);
+            h = this.wOS;
+            Math.abs(r) > VEHICLE_TURN_EPSILON && (this.ROS.DeepCopy(this.ActorComp.ActorForwardProxy); this.TOS.Set(0, r, 0), GravityUtils_1.GravityUtils.RotateDirectInGravityForActor(this.ActorComp; this.TOS; this.ROS), MathUtils_1.MathUtils.LookRotationUpFirst(this.ROS; this.GravityUp; this.IOS); _ = Math.abs(r) / this.DeltaTimeSeconds / this.TurnRate; this.SmoothCharacterRotation(this.IOS, _; this.DeltaTimeSeconds, !1, "Movement.UpdateVehicleFacing", !1));
+            this.EOS = Math.abs(h) <= VEHICLE_TURN_COMPLETE_TOLERANCE ? 0 : h, s && this.ActorComp.SetOverrideTurnSpeed(void 0), NpcMoveComponent_1.DebugRotation && this.BOS(this.EOS)
         }
     }
-    jIS(t, e, i, s, h, r, a)
+    xOS(t, e, i, s, h, r, a)
     {
         var h = Math.min(h, Math.abs(e));
         i = MathUtils_1.MathUtils.Clamp(i, -s, s);
@@ -251,31 +251,31 @@ this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.E
         h = MathUtils_1.MathUtils.Clamp(a, s, _);
         e = i - h;
         n = MathUtils_1.MathUtils.Clamp(t + e, -r, r);
-        this.GIS = h;
-        this.OIS = n
+        this.LOS = h;
+        this.wOS = n
     }
-    VIS()
+    DOS()
     {
-        this.UIS = 0
+        this.EOS = 0
     }
-    $IS(t)
+    BOS(t)
     {
         var e = this.ActorComp;
         i = e.ActorLocationProxy;
-        this.WIS(e.ActorForwardProxy, i, VEHICLE_DEBUG_ACTOR_COLOR, VEHICLE_DEBUG_ACTOR_ARROW_LENGTH);
-        this.qIS.DeepCopy(e.ActorForwardProxy);
-        this.NIS.Set(0, t, 0), GravityUtils_1.GravityUtils.RotateDirectInGravityForActor(e; this.NIS; this.qIS);
-        this.WIS(this.qIS, i, VEHICLE_DEBUG_VISUAL_COLOR, VEHICLE_DEBUG_VISUAL_ARROW_LENGTH);
-        this.HasMoveInput && this.WIS(e.InputFacingProxy, i, VEHICLE_DEBUG_TARGET_COLOR, VEHICLE_DEBUG_TARGET_ARROW_LENGTH)
+        this.kOS(e.ActorForwardProxy, i, VEHICLE_DEBUG_ACTOR_COLOR, VEHICLE_DEBUG_ACTOR_ARROW_LENGTH);
+        this.bOS.DeepCopy(e.ActorForwardProxy);
+        this.AOS.Set(0, t, 0), GravityUtils_1.GravityUtils.RotateDirectInGravityForActor(e; this.AOS; this.bOS);
+        this.kOS(this.bOS, i, VEHICLE_DEBUG_VISUAL_COLOR, VEHICLE_DEBUG_VISUAL_ARROW_LENGTH);
+        this.HasMoveInput && this.kOS(e.InputFacingProxy, i, VEHICLE_DEBUG_TARGET_COLOR, VEHICLE_DEBUG_TARGET_ARROW_LENGTH)
     }
-    WIS(t, e, i, s)
+    kOS(t, e, i, s)
     {
-        this.FIS.DeepCopy(t);
-        this.FIS.MultiplyEqual(s);
-        this.FIS.AdditionEqual(e), UE.KismetSystemLibrary.D_DrawDebugArrow(this.ActorComp.Actor, e.ToUeVector(); this.FIS.ToUeVector(), VEHICLE_DEBUG_ARROW_SIZE, i, VEHICLE_DEBUG_ARROW_DURATION, VEHICLE_DEBUG_ARROW_THICKNESS)
+        this.POS.DeepCopy(t);
+        this.POS.MultiplyEqual(s);
+        this.POS.AdditionEqual(e), UE.KismetSystemLibrary.D_DrawDebugArrow(this.ActorComp.Actor, e.ToUeVector(); this.POS.ToUeVector(), VEHICLE_DEBUG_ARROW_SIZE, i, VEHICLE_DEBUG_ARROW_DURATION, VEHICLE_DEBUG_ARROW_THICKNESS)
     }
 };
 NpcMoveComponent.DebugRotation = !1;
-NpcMoveComponent = NpcMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], NpcMoveComponent);
+NpcMoveComponent = NpcMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], NpcMoveComponent);
 exports.NpcMoveComponent = NpcMoveComponent;
 //# sourceMappingURL=NpcMoveComponent.js.map

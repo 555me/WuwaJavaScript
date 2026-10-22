@@ -120,8 +120,8 @@ this.VoiceModule]) await e.PrepareManifests()
         o = (this.StartTime = o.getTime(), [this.BlockModule;
 this.VideoModule;
 this.VoiceModule]);
-        this.hMS = e;
-        this.IsGrayBoxHit() && void 0 !== HotFixManager_1.HotFixManager.LaunchSubPackageHttpData ? (RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && RemoteConfig_1.RemoteInfo.ActiveTier === LauncherDeviceTierLib_1.ETier.None && 1 === (a = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetDeviceSupportTiers()).length && ((t = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetActiveTier()) === LauncherDeviceTierLib_1.ETier.None || a.includes(t) ? (RemoteConfig_1.RemoteInfo.ActiveTier = a[0], LauncherLog_1.LauncherLog.Info("Optional package 可用画质仅一级, 直接采用: " + (0, LauncherDeviceTierLib_1.TierToLabel)(a[0]))) : (HotFixManager_1.HotFixManager.SelectResourceQualityTier = a[0], LauncherLog_1.LauncherLog.Info("Optional package 本地档位不受支持, 打开界面重新选择", ["localTier", (0, LauncherDeviceTierLib_1.TierToLabel)(t)]))); this.UpdateDecision(), await this.Ggv(e, i)) : (RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && RemoteConfig_1.RemoteInfo.ActiveTier === LauncherDeviceTierLib_1.ETier.None && (RemoteConfig_1.RemoteInfo.ActiveTier = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetHighestSupportTier()); this.wwM(), LauncherLog_1.LauncherLog.Info("Optional package 不满足下载条件, 直接全量下载.", ["GrayBoxHit", "" + this.IsGrayBoxHit()], ["HttpDataUndefined", "" + (void 0 === HotFixManager_1.HotFixManager.LaunchSubPackageHttpData)], ["档位", (0, LauncherDeviceTierLib_1.TierToLabel)(RemoteConfig_1.RemoteInfo.ActiveTier)]), [, , , , a] = e.CalcNeedSizeInfo(RemoteConfig_1.RemoteInfo.ActiveTier); this.juy = a; t = OptionalPackSelector_1.OptionalPackSelector.SelectMax(o; this.Context, RemoteConfig_1.RemoteInfo.ActiveTier); this.$uy = t; this.ResUpdateState = 1; this.dIS(1, t.maxSize + a), e.AppendResPackageInfo(t.maxPacks); this.ETM())
+        this.KkS = e;
+        this.IsGrayBoxHit() && void 0 !== HotFixManager_1.HotFixManager.LaunchSubPackageHttpData ? (RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && RemoteConfig_1.RemoteInfo.ActiveTier === LauncherDeviceTierLib_1.ETier.None && 1 === (a = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetDeviceSupportTiers()).length && ((t = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetActiveTier()) === LauncherDeviceTierLib_1.ETier.None || a.includes(t) ? (RemoteConfig_1.RemoteInfo.ActiveTier = a[0], LauncherLog_1.LauncherLog.Info("Optional package 可用画质仅一级, 直接采用: " + (0, LauncherDeviceTierLib_1.TierToLabel)(a[0]))) : (HotFixManager_1.HotFixManager.SelectResourceQualityTier = a[0], LauncherLog_1.LauncherLog.Info("Optional package 本地档位不受支持, 打开界面重新选择", ["localTier", (0, LauncherDeviceTierLib_1.TierToLabel)(t)]))); this.UpdateDecision(), await this.Ggv(e, i)) : (RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && RemoteConfig_1.RemoteInfo.ActiveTier === LauncherDeviceTierLib_1.ETier.None && (RemoteConfig_1.RemoteInfo.ActiveTier = LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetHighestSupportTier()); this.t9M(), LauncherLog_1.LauncherLog.Info("Optional package 不满足下载条件, 直接全量下载.", ["GrayBoxHit", "" + this.IsGrayBoxHit()], ["HttpDataUndefined", "" + (void 0 === HotFixManager_1.HotFixManager.LaunchSubPackageHttpData)], ["档位", (0, LauncherDeviceTierLib_1.TierToLabel)(RemoteConfig_1.RemoteInfo.ActiveTier)]), [, , , , a] = e.CalcNeedSizeInfo(RemoteConfig_1.RemoteInfo.ActiveTier); this.Nmy = a; t = OptionalPackSelector_1.OptionalPackSelector.SelectMax(o; this.Context, RemoteConfig_1.RemoteInfo.ActiveTier); this.Vmy = t; this.ResUpdateState = 1; this.JGS(1, t.maxSize + a), e.AppendResPackageInfo(t.maxPacks); this.h6M())
     }
     static async Ggv(e, i)
     {
@@ -131,34 +131,34 @@ this.VoiceModule]);
         switch (RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && (RemoteConfig_1.RemoteInfo.ActiveTier === LauncherDeviceTierLib_1.ETier.None || void 0 !== o && o !== RemoteConfig_1.RemoteInfo.ActiveTier) || 0 === t ? (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e =>
             {
                 HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack = e
-            }); i.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise; this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType; this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState); this.RecordUserSelection()) : (this.ResUpdateState = 1 === t ? 1 : 2, LauncherLog_1.LauncherLog.Info("Optional package 使用玩家上次选择的包体类型: " + this.ResUpdateState); a = !0); this.wwM(); this.RMM(); this.ReportInitialResDownloadState(!1, !0), a && (o = Number(this.GetResSize(this.ResUpdateState)); HotFixManager_1.HotFixManager.NeedDownLoadByte = o, (t = VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) < o) && (LauncherLog_1.LauncherLog.Info(`Optional package 剩余空间不足, 需要: ${o} bytes, 剩余: ${t} bytes`); HotFixManager_1.HotFixManager.FreeSpaceCheckPromise = new Promise(e =>
+            }); i.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise; this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType; this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState); this.RecordUserSelection()) : (this.ResUpdateState = 1 === t ? 1 : 2, LauncherLog_1.LauncherLog.Info("Optional package 使用玩家上次选择的包体类型: " + this.ResUpdateState); a = !0); this.t9M(); this.i3M(); this.ReportInitialResDownloadState(!1, !0), a && (o = Number(this.GetResSize(this.ResUpdateState)); HotFixManager_1.HotFixManager.NeedDownLoadByte = o, (t = VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) < o) && (LauncherLog_1.LauncherLog.Info(`Optional package 剩余空间不足, 需要: ${o} bytes, 剩余: ${t} bytes`); HotFixManager_1.HotFixManager.FreeSpaceCheckPromise = new Promise(e =>
             {
                 HotFixManager_1.HotFixManager.FreeSpaceCheckDoneCallBack = e
             }); i.SetFreeSpaceTipsPopActive(!0), await HotFixManager_1.HotFixManager.FreeSpaceCheckPromise, LauncherLog_1.LauncherLog.Info("Optional package 剩余空间已满足，继续进入热更下载")); this.ResUpdateState)
         {
             case 1:
-                e.AppendResPackageInfo(this.$uy.maxPacks);
-                this.ETM();
+                e.AppendResPackageInfo(this.Vmy.maxPacks);
+                this.h6M();
                 break;
             case 2:
-                e.AppendResPackageInfo(this.$uy.minPacks);
-                this.ETM();
+                e.AppendResPackageInfo(this.Vmy.minPacks);
+                this.h6M();
                 break;
             default:
                 LauncherLog_1.LauncherLog.Error("Optional package 未知下载选项: " + this.ResUpdateState)
         }
     }
-    static ETM()
+    static h6M()
     {
         var e = RemoteConfig_1.RemoteInfo.ActiveTier === LauncherDeviceTierLib_1.ETier.None ? "未分级" : (0, LauncherDeviceTierLib_1.TierToLabel)(RemoteConfig_1.RemoteInfo.ActiveTier);
         i = 1 === this.ResUpdateState ? "全量包" : 2 === this.ResUpdateState ? "精简包" : "未设置";
         LauncherLog_1.LauncherLog.Info("Optional package 本次流程生效的资源配置", ["资源等级", e], ["包体类型", i])
     }
-    static wwM()
+    static t9M()
     {
         RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && RemoteConfig_1.RemoteInfo.ActiveTier !== LauncherDeviceTierLib_1.ETier.None && VideoResUpdate_1.VideoResUpdate.DeleteLegacyVideoDir()
     }
-    static RMM()
+    static i3M()
     {
         var e = RemoteConfig_1.RemoteInfo.ActiveTier;
         if (Platform_1.Platform.IsMobilePlatform() && RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && e !== LauncherDeviceTierLib_1.ETier.None)
@@ -179,10 +179,10 @@ this.VideoModule;
 this.VoiceModule];
         i = RemoteConfig_1.RemoteInfo.ActiveTier;
         e = OptionalPackSelector_1.OptionalPackSelector.Select(e; this.Context, i);
-        a = (this.$uy = e; this.hMS && ([, , , , a] = this.hMS.CalcNeedSizeInfo(i); this.juy = a), e.minSize + this.juy);
-        e = e.maxSize + this.juy;
-        this.dIS(1, e, i);
-        this.dIS(2, a, i), LauncherLog_1.LauncherLog.Info(`Optional package 分包计算完成: 档位: ${(0,LauncherDeviceTierLib_1.TierToLabel)(i)||"(默认)"}, 全量包大小: ${Number(e/PackSelectionTypes_1.MB_SIZE).toFixed(2)} MB, 精简包大小: ${Number(a/PackSelectionTypes_1.MB_SIZE).toFixed(2)} MB`)
+        a = (this.Vmy = e; this.KkS && ([, , , , a] = this.KkS.CalcNeedSizeInfo(i); this.Nmy = a), e.minSize + this.Nmy);
+        e = e.maxSize + this.Nmy;
+        this.JGS(1, e, i);
+        this.JGS(2, a, i), LauncherLog_1.LauncherLog.Info(`Optional package 分包计算完成: 档位: ${(0,LauncherDeviceTierLib_1.TierToLabel)(i)||"(默认)"}, 全量包大小: ${Number(e/PackSelectionTypes_1.MB_SIZE).toFixed(2)} MB, 精简包大小: ${Number(a/PackSelectionTypes_1.MB_SIZE).toFixed(2)} MB`)
     }
     static SwitchResTier(e)
     {
@@ -212,19 +212,19 @@ this.VoiceModule];
         var e;
         LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType; this.ResUpdateState), LauncherLog_1.LauncherLog.Info("Optional package 记录玩家选择的包体类型: " + this.ResUpdateState), RemoteConfig_1.RemoteInfo.IsResourceQualityTierEnabled() && (e = RemoteConfig_1.RemoteInfo.ActiveTier !== LauncherDeviceTierLib_1.ETier.None ? RemoteConfig_1.RemoteInfo.ActiveTier : LauncherDeviceTierLib_1.LauncherDeviceTierLib.GetRecommendedTier(), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier, e), LauncherLog_1.LauncherLog.Info("Optional package 记录玩家选择的画质档位: " + (0, LauncherDeviceTierLib_1.TierToLabel)(e)))
     }
-    static tMS(e)
+    static FkS(e)
     {
         return e ?? RemoteConfig_1.RemoteInfo.ActiveTier
     }
-    static dIS(e, i, a)
+    static JGS(e, i, a)
     {
-        a = this.tMS(a);
+        a = this.FkS(a);
         let t = this.k2f.get(a);
         t || (t = new Map; this.k2f.set(a, t)), t.set(e, i)
     }
     static GetResSize(e, i)
     {
-        i = this.tMS(i);
+        i = this.FkS(i);
         return this.k2f.get(i)?.get(e) ?? 0n
     }
     static GetTierPacksSavedSize(e)
@@ -257,9 +257,10 @@ this.VoiceModule];
 }(exports.ResourceDiffUpdaterManager = ResourceDiffUpdaterManager).BlockModule = new BlockResourceModule_1.BlockResourceModule;
 ResourceDiffUpdaterManager.VideoModule = new VideoResourceModule_1.VideoResourceModule;
 ResourceDiffUpdaterManager.VoiceModule = new VoiceResourceModule_1.VoiceResourceModule;
-ResourceDiffUpdaterManager.k2f = new Map, ResourceDiffUpdaterManager.$uy = void 0;
-ResourceDiffUpdaterManager.juy = 0n;
-ResourceDiffUpdaterManager.hMS = void 0;
+ResourceDiffUpdaterManager.k2f = new Map;
+ResourceDiffUpdaterManager.Vmy = void 0;
+ResourceDiffUpdaterManager.Nmy = 0n;
+ResourceDiffUpdaterManager.KkS = void 0;
 ResourceDiffUpdaterManager.ResUpdateState = 0;
 ResourceDiffUpdaterManager.TraceId = -1;
 ResourceDiffUpdaterManager.StartTime = -1;

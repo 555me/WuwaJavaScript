@@ -40,7 +40,7 @@ class UiNavigationViewHandle
         this.Mbo = !1;
         this.Ebo = !1;
         this.XCd = 0;
-        this.nKv = !1;
+        this.cKv = !1;
         this.Gfa = void 0;
         this.bIa = void 0;
         this.jud = void 0;
@@ -390,15 +390,15 @@ this.ViewName]);
     }
     wbo()
     {
-        this.Ebo && (this.Ebo = !1, UiNavigationViewManager_1.UiNavigationViewManager.NeedSkipFindNavigationByCache() || void 0 !== this.Gfa ? this.nKv = !0 : (this.Sbo(); this.FindSuitableNavigation(!1)))
+        this.Ebo && (this.Ebo = !1, UiNavigationViewManager_1.UiNavigationViewManager.NeedSkipFindNavigationByCache() || void 0 !== this.Gfa ? this.cKv = !0 : (this.Sbo(); this.FindSuitableNavigation(!1)))
     }
     RestoreSwallowedRefreshNavigation()
     {
-        this.nKv && (this.nKv = !1; this.Ebo = !0)
+        this.cKv && (this.cKv = !1; this.Ebo = !0)
     }
     DiscardSwallowedRefreshNavigation()
     {
-        this.nKv = !1
+        this.cKv = !1
     }
     MarkRefreshNavigationDirty(i = 0)
     {

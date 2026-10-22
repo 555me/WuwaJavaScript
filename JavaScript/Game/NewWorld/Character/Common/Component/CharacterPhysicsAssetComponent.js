@@ -98,7 +98,7 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
         this.Ype = !1;
         this.I3r = t =>
         {
-            t = t.GetComponent(80);
+            t = t.GetComponent(81);
             t.Tjr.ClearAnimState()
         };
         this.Rjr = (t, e) =>
@@ -109,7 +109,7 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     static get Dependencies()
     {
-        return [3, 225, 195]
+        return [3, 227, 196]
     }
     OnInitData()
     {
@@ -118,9 +118,9 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(3); this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
-        this.Lie = this.Entity.GetComponent(225);
-        this.oRe = this.Entity.GetComponent(195);
+        if (this.Hte = this.Entity.GetComponent(3); this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
+        this.Lie = this.Entity.GetComponent(227);
+        this.oRe = this.Entity.GetComponent(196);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         t = ConfigManager_1.ConfigManager.EntityPhysicsAssetConfig.GetPhysicsAssetConfigByRoleBody(t);
         for (const e of CharacterPhysicsAssetComponent_1.Ajr) this.Lie.HasTag(e) && this.Djr++;
@@ -190,6 +190,6 @@ this.Entity.Id]);
     }
 };
 CharacterPhysicsAssetComponent.Ajr = [-648310348];
-CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(80)], CharacterPhysicsAssetComponent);
+CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(81)], CharacterPhysicsAssetComponent);
 exports.CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent;
 //# sourceMappingURL=CharacterPhysicsAssetComponent.js.map

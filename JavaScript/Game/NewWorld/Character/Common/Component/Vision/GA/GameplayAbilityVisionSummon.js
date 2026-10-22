@@ -59,7 +59,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
             Reason: "幻象召唤时触发子弹、镜头和特效"
         });
         let t = void 0;
-        var i = this.Entity.GetComponent(45);
+        var i = this.Entity.GetComponent(46);
         if (i?.Valid)
             for (const s of i.GetAllActivatedSkill())
                 if (s.SkillGenres.includes(9))
@@ -82,7 +82,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
     }
     HZo()
     {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()); this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(45); this.aer = this.MZo.Entity.GetComponent(225); this.KZo = this.MZo.Entity.GetComponent(192); this.fAr = this.MZo.Entity.GetComponent(23), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()); this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(46); this.aer = this.MZo.Entity.GetComponent(227); this.KZo = this.MZo.Entity.GetComponent(193); this.fAr = this.MZo.Entity.GetComponent(23), !0)
     }
     her()
     {

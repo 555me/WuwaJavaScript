@@ -36,21 +36,21 @@ class SpecialSkillFeiXue extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         this.Jh = this.SpecialSkillComponent.Entity;
-        this.$te = this.Jh.GetComponent(190);
-        this.Xte = this.Jh.GetComponent(213);
+        this.$te = this.Jh.GetComponent(191);
+        this.Xte = this.Jh.GetComponent(215);
         this.n$t = this.Jh.CheckGetComponent(3);
-        this.Jh.GetComponent(104)?.SetEnableRefreshStarScarByEnergy(!1);
+        this.Jh.GetComponent(105)?.SetEnableRefreshStarScarByEnergy(!1);
         this.AXp = this.Xte?.HasTag(2062253766) ?? !1;
         this.DXp = this.Xte?.HasTag(1308453898) ?? !1;
         this.RefreshStarScarMaterial();
-        this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Energy; this.Qin);
+        this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.EFS; this.Qin);
         this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax; this.Qin);
         this.ListenForTagAddOrRemove(2062253766; this.Ss1);
         this.ListenForTagAddOrRemove(1308453898; this.xXp)
     }
     OnEnd()
     {
-        this.$te?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_Energy; this.Qin);
+        this.$te?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.EFS; this.Qin);
         this.$te?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax; this.Qin);
         this.ClearAllTagTask()
     }
@@ -73,7 +73,7 @@ class SpecialSkillFeiXue extends SpecialSkillBase_1.SpecialSkillBase
     }
     BXp()
     {
-        return this.AXp ? this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Energy) / this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax) : this.DXp ? 1 : 0
+        return this.AXp ? this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.EFS) / this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax) : this.DXp ? 1 : 0
     }
 }
 exports.SpecialSkillFeiXue = SpecialSkillFeiXue;

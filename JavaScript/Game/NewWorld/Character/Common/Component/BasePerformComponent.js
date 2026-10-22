@@ -41,7 +41,7 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
     }
     OnStart()
     {
-        return this.AnimComp = this.Entity.GetComponent(49);
+        return this.AnimComp = this.Entity.GetComponent(50);
         this.GIv(0), !0
     }
     OnClear()
@@ -298,6 +298,6 @@ this.AnimComp?.Actor?.EntityId]);
         })
     }
 };
-BasePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(52)], BasePerformComponent);
+BasePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(53)], BasePerformComponent);
 exports.BasePerformComponent = BasePerformComponent;
 //# sourceMappingURL=BasePerformComponent.js.map

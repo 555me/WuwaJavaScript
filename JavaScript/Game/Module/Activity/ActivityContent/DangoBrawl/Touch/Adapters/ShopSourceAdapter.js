@@ -18,10 +18,10 @@ class ShopSourceAdapter
     {
         this.Pe = void 0;
         this.nx = void 0;
-        this.ZbS = void 0;
+        this.T7S = void 0;
         this.Pe = e;
         this.nx = r;
-        this.ZbS = o
+        this.T7S = o
     }
     get Kind()
     {
@@ -39,7 +39,7 @@ class ShopSourceAdapter
             if (void 0 !== a && a.IsValid() && void 0 !== i)
             {
                 i = await ProxyVisual_1.ProxyVisual.CreateProxyVisualAsync(this.Pe, i, a, r, e, o);
-                if (void 0 !== i) return i.DragAnchorOffset = this.ZbS.DragAnchorOffset(o), new DangoBrawlInterface_1.BuildResult(i)
+                if (void 0 !== i) return i.DragAnchorOffset = this.T7S.DragAnchorOffset(o), new DangoBrawlInterface_1.BuildResult(i)
             }
         }
     }

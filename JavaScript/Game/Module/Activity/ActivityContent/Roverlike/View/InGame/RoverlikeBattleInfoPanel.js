@@ -22,20 +22,20 @@ class RoverlikeBattleInfoPanel extends BattleViewDynamicUiBase_1.BattleViewDynam
     constructor()
     {
         super(...arguments);
-        this.YBy = new Set;
-        this.gry = void 0;
-        this.zBy = void 0;
-        this.JBy = void 0;
-        this.eOy = void 0;
-        this.fry = (e, t) =>
+        this.e4y = new Set;
+        this.koy = void 0;
+        this.t4y = void 0;
+        this.i4y = void 0;
+        this.y8y = void 0;
+        this.Goy = (e, t) =>
         {
-            this.Cry(e, t)
+            this.qoy(e, t)
         };
-        this.pry = (e, t, i, s) =>
+        this.Ooy = (e, t, i, s) =>
         {
-            ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle?.Id === e && (i ? (this.YBy.add(s), 2 !== t.Parameters.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 18, "[RoverlikeBattleInfoPanel] buff特效表参数配置不对，Parameters长度应为2", ["cueId", t.Id], ["length", t.Parameters.length]) : (t.Parameters[0] && (e = this.GetTexture(4)) && this.SetTextureByPath(t.Parameters[0], e), t.Parameters[1] && (i = this.GetText(5)) && LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Parameters[1]); this.ZBy())) : (this.YBy.delete(s); 0 === this.YBy.size && this.eky()))
+            ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle?.Id === e && (i ? (this.e4y.add(s), 2 !== t.Parameters.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 18, "[RoverlikeBattleInfoPanel] buff特效表参数配置不对，Parameters长度应为2", ["cueId", t.Id], ["length", t.Parameters.length]) : (t.Parameters[0] && (e = this.GetTexture(4)) && this.SetTextureByPath(t.Parameters[0], e), t.Parameters[1] && (i = this.GetText(5)) && LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Parameters[1]); this.r4y())) : (this.e4y.delete(s); 0 === this.e4y.size && this.o4y()))
         };
-        this.vry = () => new RoverlikeReviveLifeItem_1.RoverlikeReviveLifeItem
+        this.Foy = () => new RoverlikeReviveLifeItem_1.RoverlikeReviveLifeItem
     }
     OnRegisterComponent()
     {
@@ -43,28 +43,28 @@ class RoverlikeBattleInfoPanel extends BattleViewDynamicUiBase_1.BattleViewDynam
     }
     OnStart()
     {
-        this.gry = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.vry; this.GetItem(3).GetOwner()), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeReviveTimesUpdate; this.fry), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoverlikeQSkillBuff; this.pry);
-        this.yry();
+        this.koy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Foy; this.GetItem(3).GetOwner()), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeReviveTimesUpdate; this.Goy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoverlikeQSkillBuff; this.Ooy);
+        this.Noy();
         var e = this.GetItem(1);
-        e && (this.zBy = new LevelSequencePlayer_1.LevelSequencePlayer(e)), e?.SetUIActive(!1);
-        this.Sry()
+        e && (this.t4y = new LevelSequencePlayer_1.LevelSequencePlayer(e)), e?.SetUIActive(!1);
+        this.Voy()
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeReviveTimesUpdate; this.fry), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoverlikeQSkillBuff; this.pry);
-        this.gry = void 0;
-        this.eOy = void 0;
-        this.YBy.clear();
-        this.zBy?.Clear();
-        this.zBy = void 0;
-        this.JBy = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeReviveTimesUpdate; this.Goy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoverlikeQSkillBuff; this.Ooy);
+        this.koy = void 0;
+        this.y8y = void 0;
+        this.e4y.clear();
+        this.t4y?.Clear();
+        this.t4y = void 0;
+        this.i4y = void 0
     }
-    yry()
+    Noy()
     {
         var e = ModelManager_1.ModelManager.RoverlikeModel;
-        this.Cry(e.GetReviveTimes(); e.GetReviveTimesMax())
+        this.qoy(e.GetReviveTimes(); e.GetReviveTimesMax())
     }
-    Sry()
+    Voy()
     {
         var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.EntityHandle;
         t = e?.Id;
@@ -72,45 +72,45 @@ class RoverlikeBattleInfoPanel extends BattleViewDynamicUiBase_1.BattleViewDynam
         {
             e = e?.Entity?.GetComponent(23);
             if (e)
-                for (const i of e.GetAllCurrentCueRef()) 39 === i.CueConfig.CueType && this.pry(t, i.CueConfig, !0, i.BuffHandleId)
+                for (const i of e.GetAllCurrentCueRef()) 39 === i.CueConfig.CueType && this.Ooy(t, i.CueConfig, !0, i.BuffHandleId)
         }
     }
-    ZBy()
+    r4y()
     {
         var e = this.GetItem(1);
-        this.zBy ? (this.JBy && !this.JBy.IsFulfilled() && (this.zBy.StopSequenceByKey(ROLE_SHOW_SEQ_CLOSE); this.JBy = void 0), e?.SetUIActive(!0); this.zBy.PlayLevelSequenceByName(ROLE_SHOW_SEQ_START)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 18, "[RoverlikeBattleInfoPanel.ShowQSkillRolePanel] RoleShowSequencePlayer 未初始化，无法播放 Start 动效"), e?.SetUIActive(!0))
+        this.t4y ? (this.i4y && !this.i4y.IsFulfilled() && (this.t4y.StopSequenceByKey(ROLE_SHOW_SEQ_CLOSE); this.i4y = void 0), e?.SetUIActive(!0); this.t4y.PlayLevelSequenceByName(ROLE_SHOW_SEQ_START)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 18, "[RoverlikeBattleInfoPanel.ShowQSkillRolePanel] RoleShowSequencePlayer 未初始化，无法播放 Start 动效"), e?.SetUIActive(!0))
     }
-    eky()
+    o4y()
     {
         const e = this.GetItem(1);
-        if (this.zBy)
+        if (this.t4y)
         {
-            this.zBy.StopSequenceByKey(ROLE_SHOW_SEQ_START);
-            this.JBy && !this.JBy.IsFulfilled() && this.JBy.SetResult(!1);
+            this.t4y.StopSequenceByKey(ROLE_SHOW_SEQ_START);
+            this.i4y && !this.i4y.IsFulfilled() && this.i4y.SetResult(!1);
             const t = new CustomPromise_1.CustomPromise;
-            this.JBy = t;
-            this.zBy.PlaySequenceAsync(ROLE_SHOW_SEQ_CLOSE, t).then(() =>
+            this.i4y = t;
+            this.t4y.PlaySequenceAsync(ROLE_SHOW_SEQ_CLOSE, t).then(() =>
             {
-                this.IsDestroyOrDestroying || this.JBy === t && (0 === this.YBy.size && e?.SetUIActive(!1); this.JBy = void 0)
+                this.IsDestroyOrDestroying || this.i4y === t && (0 === this.e4y.size && e?.SetUIActive(!1); this.i4y = void 0)
             })
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 18, "[RoverlikeBattleInfoPanel.HideQSkillRolePanel] RoleShowSequencePlayer 未初始化，无法播放 Close 动效"), e?.SetUIActive(!1)
     }
-    Cry(e, t)
+    qoy(e, t)
     {
-        this.tOy(t);
-        this.iOy(e, t)
+        this.S8y(t);
+        this.M8y(e, t)
     }
-    tOy(e)
+    S8y(e)
     {
         e = 0 < e;
-        this.eOy !== e && (this.eOy = e; this.GetItem(6)?.SetUIActive(e))
+        this.y8y !== e && (this.y8y = e; this.GetItem(6)?.SetUIActive(e))
     }
-    iOy(t, i)
+    M8y(t, i)
     {
         var s = [];
         for (let e = 0; e < i; e++) s.push(e < t);
-        this.gry?.RefreshByData(s)
+        this.koy?.RefreshByData(s)
     }
 }
 exports.RoverlikeBattleInfoPanel = RoverlikeBattleInfoPanel;

@@ -13,7 +13,7 @@ class PhotoDetailPanelBase extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.bD = 0;
-        this.Bdy = 0;
+        this.Afy = 0;
         this.ViewModel = void 0;
         this.$pt = void 0
     }
@@ -35,7 +35,7 @@ class PhotoDetailPanelBase extends UiPanelBase_1.UiPanelBase
     }
     get IsCurrentSubTabBanned()
     {
-        return !this.IsCurrentTabBanned && ConfigManager_1.ConfigManager.PhotographConfig.IsSubTabBanned(this.ViewModel.CurrentMode; this.Bdy)
+        return !this.IsCurrentTabBanned && ConfigManager_1.ConfigManager.PhotographConfig.IsSubTabBanned(this.ViewModel.CurrentMode; this.Afy)
     }
     SetViewModel(e)
     {
@@ -56,19 +56,19 @@ class PhotoDetailPanelBase extends UiPanelBase_1.UiPanelBase
     {
         var e = this.ViewModel.CurrentMode;
         t = ConfigManager_1.ConfigManager.PhotographConfig.IsTabBanned(e; this.bD);
-        e = !t && ConfigManager_1.ConfigManager.PhotographConfig.IsSubTabBanned(e; this.Bdy);
-        this.mZS(this.TabLockPanelIndex, t);
-        this.mZS(this.SubTabLockPanelIndex, e);
+        e = !t && ConfigManager_1.ConfigManager.PhotographConfig.IsSubTabBanned(e; this.Afy);
+        this.qfM(this.TabLockPanelIndex, t);
+        this.qfM(this.SubTabLockPanelIndex, e);
         this.RefreshContentVisible()
     }
     RefreshContentVisible()
     {}
     SetSubTabId(e; t = !1)
     {
-        this.Bdy = e, t && this.PlaySequence(this.SubTabSwitchSequenceName);
+        this.Afy = e, t && this.PlaySequence(this.SubTabSwitchSequenceName);
         this.RefreshLockState()
     }
-    mZS(e, t)
+    qfM(e, t)
     {
         e < 0 || this.GetItem(e)?.SetUIActive(t)
     }

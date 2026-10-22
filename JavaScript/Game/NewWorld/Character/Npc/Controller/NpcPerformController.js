@@ -18,15 +18,15 @@ class NpcPerformController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(20027; this.SetPerformStateNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.Register(21076; this.OnShopBuyNotify), !0
+        return Net_1.Net.Register(16291; this.SetPerformStateNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.Register(16134; this.OnShopBuyNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(20027), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.UnRegister(21076), !0
+        return Net_1.Net.UnRegister(16291), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.UnRegister(16134), !0
     }
     static ForceSetNpcDitherVisible(e, r, t)
     {
-        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] 强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]); this.ForceNpcDitherVisibleMap.has(r) ? this.ForceNpcDitherVisibleMap.get(r).add(t) : (this.ForceNpcDitherVisibleMap.set(r, new Set([t])), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && e.Entity.GetComponent(206)?.SetForceInShowRange(!0))) : this.ForceNpcDitherVisibleMap.has(r) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] 取消强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]), (e = this.ForceNpcDitherVisibleMap.get(r)).delete(t), 0 < e.size || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] NPC恢复显示范围处理", ["PbDataId", r]); this.ForceNpcDitherVisibleMap.delete(r), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && t.Entity.GetComponent(206)?.SetForceInShowRange(!1)))
+        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] 强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]); this.ForceNpcDitherVisibleMap.has(r) ? this.ForceNpcDitherVisibleMap.get(r).add(t) : (this.ForceNpcDitherVisibleMap.set(r, new Set([t])), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && e.Entity.GetComponent(208)?.SetForceInShowRange(!0))) : this.ForceNpcDitherVisibleMap.has(r) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] 取消强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]), (e = this.ForceNpcDitherVisibleMap.get(r)).delete(t), 0 < e.size || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] NPC恢复显示范围处理", ["PbDataId", r]); this.ForceNpcDitherVisibleMap.delete(r), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && t.Entity.GetComponent(208)?.SetForceInShowRange(!1)))
     }
     static AddNpcLookAtParams(r)
     {
@@ -38,7 +38,7 @@ class NpcPerformController extends ControllerBase_1.ControllerBase
                 let e = this.EntityLookAtCacheForId.get(n);
                 e || (e = new Set; this.EntityLookAtCacheForId.set(n, e)), e.add(r.Key);
                 var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n)?.Entity;
-                o = t?.GetComponent(207);
+                o = t?.GetComponent(209);
                 t?.IsInit && o && o.InterestEventController.AddExternalLookAtInterestEvents(r)
             }
         }
@@ -52,7 +52,7 @@ class NpcPerformController extends ControllerBase_1.ControllerBase
             {
                 var t = this.EntityLookAtCacheForId.get(n);
                 t = (t.delete(e); 0 === t.size && this.EntityLookAtCacheForId.delete(n), ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n)?.Entity);
-                o = t?.GetComponent(207);
+                o = t?.GetComponent(209);
                 t?.IsInit && o && o.InterestEventController.RemoveExternalInterestEvent(e)
             }
             this.EntityLookAtCacheForKey.delete(r.Key)
@@ -65,7 +65,7 @@ NpcPerformController.EntityLookAtCacheForKey = new Map;
 NpcPerformController.SetPerformStateNotify = e =>
 {
     var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));
-    r?.Entity?.IsInit && r.Entity.GetComponent(207).PerformGroupController.SwitchPerformState(e.Y4n)
+    r?.Entity?.IsInit && r.Entity.GetComponent(209).PerformGroupController.SwitchPerformState(e.Y4n)
 };
 NpcPerformController.OnTrackMark = e =>
 {

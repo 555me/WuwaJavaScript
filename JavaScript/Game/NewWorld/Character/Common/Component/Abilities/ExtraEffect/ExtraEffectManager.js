@@ -14,7 +14,7 @@ class ExtraEffectManager
     {
         this.BuffComponent = t;
         this.EffectHolder = new Map;
-        this.srM = new Map;
+        this.DvM = new Map;
         this.ActivatedHandles = new Set
     }
     OnBuffAdded(t)
@@ -91,37 +91,37 @@ class ExtraEffectManager
 this.BuffComponent?.Entity?.Id]);
         this.ActivatedHandles.delete(t);
         for (const e of this.GetEffectsByHandle(t)) e.OnRemoved(f);
-        this.zIS(e);
+        this.HOS(e);
         this.EffectHolder.delete(t)
     }
     qp(f)
     {
         var t;
         e = f.ActiveHandleId;
-        e < 0 ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "invalid handleId when trying to add effect in holder.", ["handle", e]) : (this.EffectHolder.has(e) || this.EffectHolder.set(e, []), (t = this.EffectHolder.get(e)).some(t => t === f) ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "duplicated handle when trying to add ExtraEffect.", ["handle", e]) : (t.push(f); this.YIS(f)))
+        e < 0 ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "invalid handleId when trying to add effect in holder.", ["handle", e]) : (this.EffectHolder.has(e) || this.EffectHolder.set(e, []), (t = this.EffectHolder.get(e)).some(t => t === f) ? CombatLog_1.CombatLog.Warn("Buff"; this.BuffComponent?.Entity, "duplicated handle when trying to add ExtraEffect.", ["handle", e]) : (t.push(f); this.VOS(f)))
     }
-    YIS(t)
+    VOS(t)
     {
         var f = t.constructor;
-        let e = this.srM.get(f);
-        e || (e = []; this.srM.set(f, e)), e.push(t)
+        let e = this.DvM.get(f);
+        e || (e = []; this.DvM.set(f, e)), e.push(t)
     }
-    zIS(t)
+    HOS(t)
     {
-        var f = this.srM.get(t.constructor);
+        var f = this.DvM.get(t.constructor);
         f && 0 <= (t = f.indexOf(t)) && f.splice(t, 1)
     }
     Clear()
     {
         this.EffectHolder.clear();
-        this.srM.clear();
+        this.DvM.clear();
         this.ActivatedHandles.clear()
     }* FilterById(t, f)
     {
         var e, r;
         i = t instanceof Array ? t : [t];
-        for ([e, r] of this.srM)
-            if (0 !== r.length && ExtraEffectManager.arM(e, i))
+        for ([e, r] of this.DvM)
+            if (0 !== r.length && ExtraEffectManager.AvM(e, i))
                 for (const s of r)
                 {
                     var a = s;
@@ -130,18 +130,18 @@ this.BuffComponent?.Entity?.Id]);
     }
     HasAnyById(t)
     {
-        if (0 !== this.srM.size)
-            for (var [f, e] of this.srM)
-                if (0 < e.length && ExtraEffectManager.arM(f, t)) return !0;
+        if (0 !== this.DvM.size)
+            for (var [f, e] of this.DvM)
+                if (0 < e.length && ExtraEffectManager.AvM(f, t)) return !0;
         return !1
     }
     CollectById(t, f)
     {
-        for (var [e, r] of this.srM)
-            if (0 !== r.length && ExtraEffectManager.arM(e, t))
+        for (var [e, r] of this.DvM)
+            if (0 !== r.length && ExtraEffectManager.AvM(e, t))
                 for (const i of r) f.push(i)
     }
-    static arM(t, f)
+    static AvM(t, f)
     {
         for (const r of f)
         {
@@ -154,8 +154,8 @@ this.BuffComponent?.Entity?.Id]);
     {
         var e, r;
         i = t instanceof Array ? t : [t];
-        for ([e, r] of this.srM)
-            if (0 !== r.length && ExtraEffectManager.arM(e, i))
+        for ([e, r] of this.DvM)
+            if (0 !== r.length && ExtraEffectManager.AvM(e, i))
                 for (const s of r)
                 {
                     var a = s;

@@ -24,7 +24,7 @@ class RoverlikeEquipmentPanel extends UiPanelBase_1.UiPanelBase
         this.$be = void 0;
         this.tw1 = () =>
         {
-            this.Q0y() ? !0 === this.CNe?.HasSaveProgress() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootViewRequest() : ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectView(this.q$v(); this.D$v) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint")
+            this.LMy() ? !0 === this.CNe?.HasSaveProgress() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootViewRequest() : ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectView(this.q$v(); this.D$v) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint")
         };
         this.D$v = (t, e) =>
         {
@@ -65,7 +65,7 @@ this.$be.CreateThenShowByResourceIdAsync(ROVERLIKE_LOOT_STAR_LAYOUT_RESOURCE_ID;
     {
         this.GPv(this.q$v())
     }
-    Q0y()
+    LMy()
     {
         return !0 === this.CNe?.IsLootFeatureUnlocked()
     }
@@ -75,7 +75,7 @@ this.$be.CreateThenShowByResourceIdAsync(ROVERLIKE_LOOT_STAR_LAYOUT_RESOURCE_ID;
     }
     GPv(t)
     {
-        var e = this.Q0y();
+        var e = this.LMy();
         i = e && 0 < t ? ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(t) : void 0;
         r = !!i;
         e = (this.GetItem(3)?.SetUIActive(r); this.GetSprite(4)?.SetUIActive(r); this.GetItem(5)?.SetUIActive(!e), i && (r = {
@@ -102,7 +102,7 @@ class RoverlikeLootStarLayout extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.MBy = void 0;
+        this.T3y = void 0;
         this.zbe = () => new RoverlikeLootStarItem_1.RoverlikeLootStarItem
     }
     OnRegisterComponent()
@@ -111,11 +111,11 @@ class RoverlikeLootStarLayout extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.MBy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.zbe; this.GetItem(1).GetOwner())
+        this.T3y = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.zbe; this.GetItem(1).GetOwner())
     }
     OnBeforeDestroy()
     {
-        this.MBy = void 0
+        this.T3y = void 0
     }
     SetVisible(t)
     {
@@ -125,7 +125,7 @@ class RoverlikeLootStarLayout extends UiPanelBase_1.UiPanelBase
     {
         var r = [];
         for (let t = 0; t < i; t++) r.push(t < e);
-        this.MBy?.RefreshByData(r)
+        this.T3y?.RefreshByData(r)
     }
 }
 //# sourceMappingURL=RoverlikeEquipmentPanel.js.map

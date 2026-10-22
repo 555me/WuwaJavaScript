@@ -47,49 +47,49 @@ class SpecialSkillAnimalFox extends SpecialSkillBase_1.SpecialSkillBase
     constructor()
     {
         super(...arguments);
-        this.NiS = !1;
+        this.ccS = !1;
         this.Lie = void 0;
         this.Hte = void 0;
         this.Nce = void 0;
-        this.TwM = !0;
+        this.J7M = !0;
         this.mBe = void 0;
         this.oRe = void 0;
-        this.E1S = void 0;
-        this.z_M = void 0;
-        this.JTS = EDGE_TRACE_FORWARD_DEFAULT;
-        this.ZTS = EDGE_TRACE_DOWN_DEFAULT;
-        this.eRS = EDGE_CLIFF_CHECK_DEPTH_DEFAULT;
-        this.ooS = Vector_1.Vector.Create();
-        this.noS = Vector_1.Vector.Create();
-        this.soS = Vector_1.Vector.Create();
+        this.xvS = void 0;
+        this.bPM = void 0;
+        this.I4S = EDGE_TRACE_FORWARD_DEFAULT;
+        this.T4S = EDGE_TRACE_DOWN_DEFAULT;
+        this.R4S = EDGE_CLIFF_CHECK_DEPTH_DEFAULT;
+        this.WdS = Vector_1.Vector.Create();
+        this.KdS = Vector_1.Vector.Create();
+        this.QdS = Vector_1.Vector.Create();
         this.EdgeLandingPoint = Vector_1.Vector.Create();
-        this.aoS = 0;
+        this.XdS = 0;
         this.HasEdgeJumpTarget = !1;
-        this.I1S = 0;
-        this.T1S = !1;
-        this.R1S = [];
-        this.StS = 1;
-        this.MtS = 0;
-        this.koS = () =>
+        this.BvS = 0;
+        this.kvS = !1;
+        this.GvS = [];
+        this.X_S = 1;
+        this.Y_S = 0;
+        this.DmS = () =>
         {
-            this.GoS()
+            this.UmS()
         };
-        this.EtS = () =>
+        this.z_S = () =>
         {
-            this.GoS()
+            this.UmS()
         };
-        this.tRS = () =>
+        this.L4S = () =>
         {
-            this.iRS()
+            this.w4S()
         };
-        this.loS = (i, t) =>
+        this.zdS = (i, t) =>
         {
             i = 1479596374 === i;
-            t ? (this.L1S(), i ? this.OoS = !0 : this.qoS = !0; this.w1S = i) : (i ? this.OoS = !1 : this.qoS = !1; this.w1S === i && (this.OoS ? this.w1S = !0 : this.qoS ? this.w1S = !1 : this.w1S = void 0));
-            this.b1S()
+            t ? (this.OvS(), i ? this.BmS = !0 : this.xmS = !0; this.qvS = i) : (i ? this.BmS = !1 : this.xmS = !1; this.qvS === i && (this.BmS ? this.qvS = !0 : this.xmS ? this.qvS = !1 : this.qvS = void 0));
+            this.FvS()
         };
-        this.OXy = Vector_1.Vector.Create();
-        this.FXy = DEFAULT_GRAVITY_SCALE;
+        this.dsS = Vector_1.Vector.Create();
+        this.msS = DEFAULT_GRAVITY_SCALE;
         this.PickUpItemId = 0;
         this.PushBoxEntityId = 0;
         this.PushBoxSplineEntityId = 0;
@@ -103,85 +103,85 @@ class SpecialSkillAnimalFox extends SpecialSkillBase_1.SpecialSkillBase
         this.ReversePushRequestVersion = 0;
         this.HasJumpTarget = !1;
         this.JumpTarget = Vector_1.Vector.Create();
-        this.aTS = Vector_1.Vector.Create();
-        this.hTS = !1;
-        this.lTS = 0;
-        this.VJy = void 0;
-        this.HiS = void 0;
-        this.jiS = void 0;
-        this.$iS = void 0;
-        this.qZy = void 0;
-        this.uoS = void 0;
-        this.coS = void 0;
-        this.rRS = void 0;
-        this.qoS = !1;
-        this.OoS = !1;
-        this.w1S = void 0;
-        this.P1S = !1;
-        this.D1S = !1
+        this.mqS = Vector_1.Vector.Create();
+        this.gqS = !1;
+        this.fqS = 0;
+        this.mlS = void 0;
+        this.mcS = void 0;
+        this.gcS = void 0;
+        this.fcS = void 0;
+        this.u1S = void 0;
+        this.ZdS = void 0;
+        this.emS = void 0;
+        this.b4S = void 0;
+        this.xmS = !1;
+        this.BmS = !1;
+        this.qvS = void 0;
+        this.NvS = !1;
+        this.VvS = !1
     }
     OnStart()
     {
-        this.JTS = CommonParamById_1.configCommonParamById.GetIntConfig("HULI_EDGE_TRACE_FORWARD") ?? EDGE_TRACE_FORWARD_DEFAULT;
-        this.ZTS = CommonParamById_1.configCommonParamById.GetIntConfig("HULI_EDGE_TRACE_DOWN") ?? EDGE_TRACE_DOWN_DEFAULT;
-        this.eRS = CommonParamById_1.configCommonParamById.GetIntConfig("HULI_EDGE_CLIFF_CHECK_DEPYH") ?? EDGE_CLIFF_CHECK_DEPTH_DEFAULT;
+        this.I4S = CommonParamById_1.configCommonParamById.GetIntConfig("HULI_EDGE_TRACE_FORWARD") ?? EDGE_TRACE_FORWARD_DEFAULT;
+        this.T4S = CommonParamById_1.configCommonParamById.GetIntConfig("HULI_EDGE_TRACE_DOWN") ?? EDGE_TRACE_DOWN_DEFAULT;
+        this.R4S = CommonParamById_1.configCommonParamById.GetIntConfig("HULI_EDGE_CLIFF_CHECK_DEPYH") ?? EDGE_CLIFF_CHECK_DEPTH_DEFAULT;
         var i = this.GetOwnerEntity();
-        this.Lie = i.GetComponent(225);
+        this.Lie = i.GetComponent(227);
         this.Hte = i.GetComponent(3);
-        this.Nce = i.GetComponent(70);
-        this.mBe = i.GetComponent(193);
-        this.oRe = i.GetComponent(195);
-        i.GetComponent(45)?.SetDisableTurnToInputDir(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "SpecialSkillAnimalFox");
+        this.Nce = i.GetComponent(71);
+        this.mBe = i.GetComponent(194);
+        this.oRe = i.GetComponent(196);
+        i.GetComponent(46)?.SetDisableTurnToInputDir(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "SpecialSkillAnimalFox");
         this.RegisterCodeAnimNotify(CodeAnimNotifyFoxJumpHeight_1.CodeAnimNotifyFoxJumpHeight.EventName, new CodeAnimNotifyFoxJumpHeight_1.CodeAnimNotifyFoxJumpHeight(this));
         this.RegisterCodeAnimNotify(CodeAnimNotifyFoxTurnToTarget_1.CodeAnimNotifyFoxTurnToTarget.EventName, new CodeAnimNotifyFoxTurnToTarget_1.CodeAnimNotifyFoxTurnToTarget(this));
         this.RegisterCodeAnimNotify(CodeAnimNotifyFoxJumpHorizontal_1.CodeAnimNotifyFoxJumpHorizontal.EventName, new CodeAnimNotifyFoxJumpHorizontal_1.CodeAnimNotifyFoxJumpHorizontal(this));
-        this.E1S = new CodeAnimNotifyFoxPickUp_1.CodeAnimNotifyFoxPickUp(this);
-        this.RegisterCodeAnimNotify(CodeAnimNotifyFoxPickUp_1.CodeAnimNotifyFoxPickUp.EventName; this.E1S);
+        this.xvS = new CodeAnimNotifyFoxPickUp_1.CodeAnimNotifyFoxPickUp(this);
+        this.RegisterCodeAnimNotify(CodeAnimNotifyFoxPickUp_1.CodeAnimNotifyFoxPickUp.EventName; this.xvS);
         this.RegisterCodeAnimNotify(CodeAnimNotifyFoxJumpCurve_1.CodeAnimNotifyFoxJumpCurve.EventName, new CodeAnimNotifyFoxJumpCurve_1.CodeAnimNotifyFoxJumpCurve(this));
         this.RegisterCodeFunction(CodeFunctionAnimalFoxGetInputForwardAngle_1.CodeFunctionAnimalFoxGetInputForwardAngle.FunctionName, new CodeFunctionAnimalFoxGetInputForwardAngle_1.CodeFunctionAnimalFoxGetInputForwardAngle(this));
-        this.z_M = new CodeFunctionAnimalFoxPushBox_1.CodeFunctionAnimalFoxPushBox(this);
-        this.RegisterCodeFunction(CodeFunctionAnimalFoxPushBox_1.CodeFunctionAnimalFoxPushBox.FunctionName; this.z_M);
+        this.bPM = new CodeFunctionAnimalFoxPushBox_1.CodeFunctionAnimalFoxPushBox(this);
+        this.RegisterCodeFunction(CodeFunctionAnimalFoxPushBox_1.CodeFunctionAnimalFoxPushBox.FunctionName; this.bPM);
         this.RegisterCodeFunction(CodeFunctionAnimalFoxSetJumpTarget_1.CodeFunctionAnimalFoxSetJumpTarget.FunctionName, new CodeFunctionAnimalFoxSetJumpTarget_1.CodeFunctionAnimalFoxSetJumpTarget(this));
         this.RegisterCodeFunction(CodeFunctionAnimalFoxGetJumpTarget_1.CodeFunctionAnimalFoxGetJumpTarget.FunctionName, new CodeFunctionAnimalFoxGetJumpTarget_1.CodeFunctionAnimalFoxGetJumpTarget(this));
         this.RegisterCodeFunction(CodeFunctionAnimalFoxTrySwitchWalkRun_1.CodeFunctionAnimalFoxTrySwitchWalkRun.FunctionName, new CodeFunctionAnimalFoxTrySwitchWalkRun_1.CodeFunctionAnimalFoxTrySwitchWalkRun(this));
-        this.WiS(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeWalkOrRun; this.EtS);
+        this.CcS(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeWalkOrRun; this.z_S);
         this.Nce?.SetMoveInputOuterRingEnabled(!0)
     }
     OnActivate()
     {
-        this.iRS();
-        this.GoS()
+        this.w4S();
+        this.UmS()
     }
     OnEnable()
     {
         super.OnEnable();
-        this.TwM = !0;
-        this.GoS()
+        this.J7M = !0;
+        this.UmS()
     }
     OnDisable()
     {
-        this.TwM = !1;
+        this.J7M = !1;
         this.Nce?.SetInputAngleRanges(void 0), super.OnDisable()
     }
     OnEnd()
     {
-        this.TwM = !1;
+        this.J7M = !1;
         this.Nce?.SetInputAngleRanges(void 0);
         this.Nce?.SetMoveInputOuterRingEnabled(!1);
         var i = this.GetOwnerEntity();
-        this.z_M?.ForceStop();
-        this.E1S?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun; this.EtS);
-        this.KiS();
+        this.bPM?.ForceStop();
+        this.xvS?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun; this.z_S);
+        this.pcS();
         this.Lie?.RemoveTag(-1940792318);
         this.Lie?.RemoveTag(1204758503);
-        i.GetComponent(45)?.SetDisableTurnToInputDir(!1);
-        this.oRS(!1);
+        i.GetComponent(46)?.SetDisableTurnToInputDir(!1);
+        this.P4S(!1);
         this.Hte?.MoveComp?.ResetOverrideMaxSpeed();
-        this.StS = 1;
-        this.MtS = 0;
-        this.A1S();
-        this.I1S = 0;
-        this.aoS = 0;
+        this.X_S = 1;
+        this.Y_S = 0;
+        this.HvS();
+        this.BvS = 0;
+        this.XdS = 0;
         this.ClearTemporaryJumpTarget();
         this.HasEdgeJumpTarget = !1;
         this.Lie?.RemoveTag(1702243879)
@@ -189,27 +189,27 @@ class SpecialSkillAnimalFox extends SpecialSkillBase_1.SpecialSkillBase
     OnTick(i)
     {
         super.OnTick(i);
-        this.ItS();
-        this.doS();
-        this.U1S()
+        this.J_S();
+        this.tmS();
+        this.jvS()
     }
-    moS()
+    imS()
     {
         var i = this.Hte?.MoveComp?.CharacterMovement;
         return i ? (i = i.Velocity; i = Math.sqrt(i.X * i.X + i.Y * i.Y + i.Z * i.Z); i = MathUtils_1.MathUtils.Clamp(i / EDGE_SPEED_THRESHOLD, 0, 1), EDGE_CHECK_INTERVAL_MAX + (EDGE_CHECK_INTERVAL_MIN - EDGE_CHECK_INTERVAL_MAX) * i) : EDGE_CHECK_INTERVAL_MAX
     }
-    goS()
+    rmS()
     {
         var i = this.Hte?.MoveComp?.CharacterMovement;
-        return !i || 1 !== i.MovementMode || !!this.HasJumpTarget || !!this.z_M?.IsInPushInteraction
+        return !i || 1 !== i.MovementMode || !!this.HasJumpTarget || !!this.bPM?.IsInPushInteraction
     }
-    doS()
+    tmS()
     {
-        if (this.goS()) this.foS();
-        this.aoS = 0;
-        else if (this.aoS += Time_1.Time.DeltaTimeSeconds, !(this.aoS < this.moS()))
+        if (this.rmS()) this.omS();
+        this.XdS = 0;
+        else if (this.XdS += Time_1.Time.DeltaTimeSeconds, !(this.XdS < this.imS()))
         {
-            this.aoS = 0;
+            this.XdS = 0;
             var i = this.Hte;
             if (i)
             {
@@ -218,102 +218,102 @@ class SpecialSkillAnimalFox extends SpecialSkillBase_1.SpecialSkillBase
                 h = 2 * i.ScaledRadius;
                 e = i.ScaledRadius;
                 o = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
-                s = (o.WorldContextObject = i.Actor; o.Radius = .5 * e, o.ActorsToIgnore.Empty(); this.ooS.Set(s.X + t.X * h, s.Y + t.Y * h, s.Z + t.Z * h); this.noS.DeepCopy(this.ooS), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i; this.noS, e - this.eRS), TraceElementCommon_1.TraceElementCommon.SetStartLocation(o; this.ooS), TraceElementCommon_1.TraceElementCommon.SetEndLocation(o; this.noS), TraceElementCommon_1.TraceElementCommon.SphereTrace(o, EDGE_TRACE_PROFILE));
+                s = (o.WorldContextObject = i.Actor; o.Radius = .5 * e, o.ActorsToIgnore.Empty(); this.WdS.Set(s.X + t.X * h, s.Y + t.Y * h, s.Z + t.Z * h); this.KdS.DeepCopy(this.WdS), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i; this.KdS, e - this.R4S), TraceElementCommon_1.TraceElementCommon.SetStartLocation(o; this.WdS), TraceElementCommon_1.TraceElementCommon.SetEndLocation(o; this.KdS), TraceElementCommon_1.TraceElementCommon.SphereTrace(o, EDGE_TRACE_PROFILE));
                 if (!s || !o.HitResult.bBlockingHit)
                 {
-                    this.noS.Set(this.ooS.X + t.X * this.JTS; this.ooS.Y + t.Y * this.JTS; this.ooS.Z + t.Z * this.JTS), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i; this.noS, -this.ZTS), TraceElementCommon_1.TraceElementCommon.SetStartLocation(o; this.ooS), TraceElementCommon_1.TraceElementCommon.SetEndLocation(o; this.noS);
+                    this.KdS.Set(this.WdS.X + t.X * this.I4S; this.WdS.Y + t.Y * this.I4S; this.WdS.Z + t.Z * this.I4S), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i; this.KdS, -this.T4S), TraceElementCommon_1.TraceElementCommon.SetStartLocation(o; this.WdS), TraceElementCommon_1.TraceElementCommon.SetEndLocation(o; this.KdS);
                     h = TraceElementCommon_1.TraceElementCommon.SphereTrace(o, EDGE_TRACE_PROFILE);
                     e = o.HitResult;
                     if (h && e.bBlockingHit && !e.bStartPenetrating)
                     {
-                        TraceElementCommon_1.TraceElementCommon.GetImpactNormal(e, 0; this.soS);
+                        TraceElementCommon_1.TraceElementCommon.GetImpactNormal(e, 0; this.QdS);
                         s = i.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy;
-                        if (this.soS.DotProduct(s) >= EDGE_NORMAL_COS_THRESHOLD) return TraceElementCommon_1.TraceElementCommon.GetHitLocation(e, 0; this.EdgeLandingPoint), void this.CoS()
+                        if (this.QdS.DotProduct(s) >= EDGE_NORMAL_COS_THRESHOLD) return TraceElementCommon_1.TraceElementCommon.GetHitLocation(e, 0; this.EdgeLandingPoint), void this.nmS()
                     }
                 }
-                this.foS()
+                this.omS()
             }
         }
     }
-    CoS()
+    nmS()
     {
         this.HasEdgeJumpTarget = !0;
         this.Lie?.HasTag(1702243879) || this.Lie?.AddTag(1702243879)
     }
-    foS()
+    omS()
     {
         this.HasEdgeJumpTarget = !1;
         this.Lie?.HasTag(1702243879) && this.Lie.RemoveTag(1702243879)
     }
-    x1S()
+    $vS()
     {
         var i = this.Hte?.MoveComp?.CharacterMovement;
         return i ? (i = i.Velocity; i = Math.sqrt(i.X * i.X + i.Y * i.Y + i.Z * i.Z); i = MathUtils_1.MathUtils.Clamp(i / MECHANISM_SPEED_THRESHOLD, 0, 1), MECHANISM_CHECK_INTERVAL_MAX + (MECHANISM_CHECK_INTERVAL_MIN - MECHANISM_CHECK_INTERVAL_MAX) * i) : MECHANISM_CHECK_INTERVAL_MAX
     }
-    U1S()
+    jvS()
     {
         var t = this.Hte?.MoveComp?.CharacterMovement;
-        if (!t || 1 !== t.MovementMode && !this.T1S) this.I1S = 0;
-        else if (this.I1S += Time_1.Time.DeltaTimeSeconds, !(this.I1S < this.x1S()))
+        if (!t || 1 !== t.MovementMode && !this.kvS) this.BvS = 0;
+        else if (this.BvS += Time_1.Time.DeltaTimeSeconds, !(this.BvS < this.$vS()))
         {
-            this.I1S = 0;
+            this.BvS = 0;
             t = this.Hte;
             if (t)
             {
                 t = t.ActorLocationProxy;
-                ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(t, MECHANISM_DETECT_DISTANCE, 15; this.R1S);
+                ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(t, MECHANISM_DETECT_DISTANCE, 15; this.GvS);
                 let i = !1;
-                for (const s of this.R1S)
+                for (const s of this.GvS)
                     if (s.Entity?.Valid && s.Entity.Active)
                         if ("CanBeInteractedByFox" === s.Entity.GetComponent(0)?.GetBaseInfo()?.Category?.MechanismType)
                         {
                             i = !0;
                             break
-                        } i && !this.T1S ? this.B1S() : !i && this.T1S && this.k1S()
+                        } i && !this.kvS ? this.WvS() : !i && this.kvS && this.KvS()
             }
         }
     }
-    B1S()
+    WvS()
     {
-        this.L1S();
-        this.T1S = !0;
-        this.b1S()
+        this.OvS();
+        this.kvS = !0;
+        this.FvS()
     }
-    k1S()
+    KvS()
     {
-        this.T1S = !1;
-        this.b1S()
+        this.kvS = !1;
+        this.FvS()
     }
-    ItS()
+    J_S()
     {
         if (this.Hte?.MoveComp)
         {
             var t = this.Nce ? this.Nce.GetWorldMoveDirectionCache() : this.Hte.InputDirectProxy;
-            if (t.IsNearlyZero() || this.oRe?.MainAnimInstance?.HasKuroRootMotionAnim()) 1 !== this.StS && (this.StS = 1; this.Hte.MoveComp.SetOverrideMaxSpeed(this.MtS));
+            if (t.IsNearlyZero() || this.oRe?.MainAnimInstance?.HasKuroRootMotionAnim()) 1 !== this.X_S && (this.X_S = 1; this.Hte.MoveComp.SetOverrideMaxSpeed(this.Y_S));
             else
             {
                 var s = this.Hte.ActorForwardProxy;
                 h = this.Hte.MoveComp.GravityUp ?? Vector_1.Vector.UpVectorProxy;
                 s = Math.abs(MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(s, t, h));
                 let i = 0;
-                (i = s <= SPEED_REDUCE_ANGLE_THRESHOLD ? 1 : (t = (s - SPEED_REDUCE_ANGLE_THRESHOLD) / (180 - SPEED_REDUCE_ANGLE_THRESHOLD), 1 - (1 - SPEED_REDUCE_MIN_RATIO) * MathUtils_1.MathUtils.Clamp(t, 0, 1))) < this.StS ? this.StS = i : this.StS = MathUtils_1.MathUtils.InterpTo(this.StS, i, Time_1.Time.DeltaTimeSeconds, SPEED_REDUCE_INTERP_SPEED), 1 <= this.StS ? (this.StS = 1; this.Hte.MoveComp.SetOverrideMaxSpeed(this.MtS)) : (this.Hte.MoveComp.SetOverrideMaxSpeed(this.MtS * this.StS), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxSetMaxSpeed]", ["BaseMaxSpeed";
-this.MtS], ["SpeedRatioByAngle";
-this.StS], ["angleDeg", s]))
+                (i = s <= SPEED_REDUCE_ANGLE_THRESHOLD ? 1 : (t = (s - SPEED_REDUCE_ANGLE_THRESHOLD) / (180 - SPEED_REDUCE_ANGLE_THRESHOLD), 1 - (1 - SPEED_REDUCE_MIN_RATIO) * MathUtils_1.MathUtils.Clamp(t, 0, 1))) < this.X_S ? this.X_S = i : this.X_S = MathUtils_1.MathUtils.InterpTo(this.X_S, i, Time_1.Time.DeltaTimeSeconds, SPEED_REDUCE_INTERP_SPEED), 1 <= this.X_S ? (this.X_S = 1; this.Hte.MoveComp.SetOverrideMaxSpeed(this.Y_S)) : (this.Hte.MoveComp.SetOverrideMaxSpeed(this.Y_S * this.X_S), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxSetMaxSpeed]", ["BaseMaxSpeed";
+this.Y_S], ["SpeedRatioByAngle";
+this.X_S], ["angleDeg", s]))
             }
         }
     }
-    TtS()
+    Z_S()
     {
         var i = this.Hte?.MoveComp;
-        return i?.MovementData && i.CurrentMovementSettings && this.mBe ? !this.mBe.IsWalkMode && this.Lie?.HasTag(2021021028) ? i.MovementData.CustomSetting00.Standing.SprintSpeed : !this.mBe.IsWalkMode && this.Lie?.HasTag(1417168912) ? i.MovementData.CustomSetting00.Standing.RunSpeed : this.mBe.IsWalkMode && this.Lie?.HasTag(-125771603) ? i.MovementData.CustomSetting00.Standing.WalkSpeed : this.mBe.IsWalkMode ? i.CurrentMovementSettings.WalkSpeed : i.CurrentMovementSettings.RunSpeed : this.MtS
+        return i?.MovementData && i.CurrentMovementSettings && this.mBe ? !this.mBe.IsWalkMode && this.Lie?.HasTag(2021021028) ? i.MovementData.CustomSetting00.Standing.SprintSpeed : !this.mBe.IsWalkMode && this.Lie?.HasTag(1417168912) ? i.MovementData.CustomSetting00.Standing.RunSpeed : this.mBe.IsWalkMode && this.Lie?.HasTag(-125771603) ? i.MovementData.CustomSetting00.Standing.WalkSpeed : this.mBe.IsWalkMode ? i.CurrentMovementSettings.WalkSpeed : i.CurrentMovementSettings.RunSpeed : this.Y_S
     }
-    GoS()
+    UmS()
     {
         var i, t;
         s = !!this.mBe?.IsWalkMode;
         s ? (this.Lie?.RemoveTag(1204758503); this.Lie?.HasTag(-1940792318) || this.Lie?.AddTag(-1940792318)) : (this.Lie?.RemoveTag(-1940792318); this.Lie?.HasTag(1204758503) || this.Lie?.AddTag(1204758503));
-        this.MtS = this.TtS();
-        this.TwM && this.Nce && this.Hte?.MoveComp && (i = !!this.Lie?.HasTag(500869503); t = !!this.z_M?.IsInPushInteraction, i || t ? this.Nce.SetInputAngleRanges(void 0) : s ? this.Nce.SetInputAngleRanges([
+        this.Y_S = this.Z_S();
+        this.J7M && this.Nce && this.Hte?.MoveComp && (i = !!this.Lie?.HasTag(500869503); t = !!this.bPM?.IsInPushInteraction, i || t ? this.Nce.SetInputAngleRanges(void 0) : s ? this.Nce.SetInputAngleRanges([
         {
             PassRange: [0, 360],
             ClampRange: [285, 75]
@@ -329,44 +329,44 @@ this.StS], ["angleDeg", s]))
     }
     OnPushBoxInteractionStateChanged()
     {
-        this.GoS()
+        this.UmS()
     }
-    oRS(i)
+    P4S(i)
     {
         var t;
-        this.NiS !== i && (t = this.Hte?.MoveComp) && (t.SetPerchWalkOffLedgeRecord(!i); this.NiS = i)
+        this.ccS !== i && (t = this.Hte?.MoveComp) && (t.SetPerchWalkOffLedgeRecord(!i); this.ccS = i)
     }
-    iRS()
+    w4S()
     {
-        this.oRS(!this.Lie?.HasTag(735157270))
+        this.P4S(!this.Lie?.HasTag(735157270))
     }
-    G1S()
+    QvS()
     {
-        return this.T1S || this.qoS || this.OoS
+        return this.kvS || this.xmS || this.BmS
     }
-    L1S()
+    OvS()
     {
-        this.G1S() || (this.P1S = !!this.mBe?.IsWalkMode)
+        this.QvS() || (this.NvS = !!this.mBe?.IsWalkMode)
     }
-    O1S()
+    XvS()
     {
-        return !!this.T1S || !(!0 !== this.w1S || !this.OoS) || (!1 !== this.w1S || !this.qoS) && (!!this.OoS || !this.qoS && void 0)
+        return !!this.kvS || !(!0 !== this.qvS || !this.BmS) || (!1 !== this.qvS || !this.xmS) && (!!this.BmS || !this.xmS && void 0)
     }
-    b1S()
+    FvS()
     {
         var i;
         t = this.mBe;
-        t && (void 0 === (i = this.O1S()) ? (t.MarkWalkOrRun(this.P1S, !1, !1); this.D1S = !1) : (this.D1S && t.MarkWalkOrRun(t.IsWalkMode, !1, !1), t.MarkWalkOrRun(i, !1, !0); this.D1S = !0))
+        t && (void 0 === (i = this.XvS()) ? (t.MarkWalkOrRun(this.NvS, !1, !1); this.VvS = !1) : (this.VvS && t.MarkWalkOrRun(t.IsWalkMode, !1, !1), t.MarkWalkOrRun(i, !1, !0); this.VvS = !0))
     }
-    A1S()
+    HvS()
     {
-        var i = this.G1S() || this.D1S;
-        this.T1S = !1;
-        this.qoS = !1;
-        this.OoS = !1;
-        this.w1S = void 0, i && this.mBe?.MarkWalkOrRun(this.P1S, !1, !1);
-        this.D1S = !1;
-        this.P1S = !1
+        var i = this.QvS() || this.VvS;
+        this.kvS = !1;
+        this.xmS = !1;
+        this.BmS = !1;
+        this.qvS = void 0, i && this.mBe?.MarkWalkOrRun(this.NvS, !1, !1);
+        this.VvS = !1;
+        this.NvS = !1
     }
     TraceJumpGroundZ(i)
     {
@@ -375,9 +375,9 @@ this.StS], ["angleDeg", s]))
         {
             var s = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
             h = (s.WorldContextObject = t.Actor; s.Radius = t.ScaledRadius, s.ActorsToIgnore.Empty(), 2 * t.ScaledHalfHeight);
-            h = (this.OXy.Set(i.X, i.Y, i.Z), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t; this.OXy, h), TraceElementCommon_1.TraceElementCommon.SetStartLocation(s; this.OXy); this.OXy.Set(i.X, i.Y, i.Z), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t; this.OXy, -h), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s; this.OXy), TraceElementCommon_1.TraceElementCommon.ShapeTrace(t.Actor.CapsuleComponent, s, GROUND_TRACE_PROFILE, GROUND_TRACE_PROFILE));
-            if (h && s.HitResult.bBlockingHit && !s.HitResult.bStartPenetrating) return TraceElementCommon_1.TraceElementCommon.GetImpactPoint(s.HitResult, 0; this.OXy);
-            this.OXy.Z;
+            h = (this.dsS.Set(i.X, i.Y, i.Z), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t; this.dsS, h), TraceElementCommon_1.TraceElementCommon.SetStartLocation(s; this.dsS); this.dsS.Set(i.X, i.Y, i.Z), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t; this.dsS, -h), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s; this.dsS), TraceElementCommon_1.TraceElementCommon.ShapeTrace(t.Actor.CapsuleComponent, s, GROUND_TRACE_PROFILE, GROUND_TRACE_PROFILE));
+            if (h && s.HitResult.bBlockingHit && !s.HitResult.bStartPenetrating) return TraceElementCommon_1.TraceElementCommon.GetImpactPoint(s.HitResult, 0; this.dsS);
+            this.dsS.Z;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[FoxJump] TraceGroundZ failed, no ground detected", ["endPos", `${Math.round(i.X)},${Math.round(i.Y)},` + Math.round(i.Z)])
         }
         return i.Z
@@ -387,13 +387,13 @@ this.StS], ["angleDeg", s]))
         var i = this.Hte;
         t = i?.MoveComp;
         s = t?.CharacterMovement;
-        i && t && 0 !== s?.GravityScale && (i.Actor.SetAnimRootMotionTranslationScale(0), s) && (this.FXy = s.GravityScale; s.GravityScale = 0, 1 !== s.MovementMode && 2 !== s.MovementMode || s.SetMovementMode(3))
+        i && t && 0 !== s?.GravityScale && (i.Actor.SetAnimRootMotionTranslationScale(0), s) && (this.msS = s.GravityScale; s.GravityScale = 0, 1 !== s.MovementMode && 2 !== s.MovementMode || s.SetMovementMode(3))
     }
     RestoreJumpMovement()
     {
         var i = this.Hte;
         t = i?.MoveComp;
-        i && t && (i.Actor.SetAnimRootMotionTranslationScale(1); i = t.CharacterMovement) && (i.GravityScale = this.FXy)
+        i && t && (i.Actor.SetAnimRootMotionTranslationScale(1); i = t.CharacterMovement) && (i.GravityScale = this.msS)
     }
     DoJumpLand()
     {
@@ -404,14 +404,14 @@ this.StS], ["angleDeg", s]))
     }
     SetPushBoxData(i, t, s, h)
     {
-        this.z_M?.IsInPushInteraction ? this.PushBoxEntityId === i && this.PushBoxSplineEntityId === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPushBox] 忽略交互中的重复请求", ["entityId", i], ["splineEntityId", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[FoxPushBox] 交互进行中，拒绝覆盖当前请求", ["currentEntityId";
+        this.bPM?.IsInPushInteraction ? this.PushBoxEntityId === i && this.PushBoxSplineEntityId === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxPushBox] 忽略交互中的重复请求", ["entityId", i], ["splineEntityId", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[FoxPushBox] 交互进行中，拒绝覆盖当前请求", ["currentEntityId";
 this.PushBoxEntityId], ["currentSplineEntityId";
 this.PushBoxSplineEntityId], ["newEntityId", i], ["newSplineEntityId", t]) : (this.PushBoxEntityId = i; this.PushBoxSplineEntityId = t; this.PushBoxCollisionRadius = s; this.SendEntityEventOnSplineFinish = h; this.PushBoxRequestVersion++; this.Lie?.HasTag(724505170) || this.Lie?.AddTag(724505170))
     }
     SetPickUpData(i; t = !0)
     {
         this.PickUpItemId = i;
-        this.PickUpItemId && this.E1S?.RequestPickUp(this.PickUpItemId, t)
+        this.PickUpItemId && this.xvS?.RequestPickUp(this.PickUpItemId, t)
     }
     SetJumpTarget(i)
     {
@@ -425,12 +425,12 @@ this.PushBoxSplineEntityId], ["newEntityId", i], ["newSplineEntityId", t]) : (th
     }
     SetTemporaryJumpTarget(i, t, s)
     {
-        return this.aTS.Set(i, t, s);
-        this.hTS = !0, ++this.lTS
+        return this.mqS.Set(i, t, s);
+        this.gqS = !0, ++this.fqS
     }
     TryGetJumpTarget(i)
     {
-        if (this.hTS) i.Set(this.aTS.X; this.aTS.Y; this.aTS.Z);
+        if (this.gqS) i.Set(this.mqS.X; this.mqS.Y; this.mqS.Z);
         this.ClearTemporaryJumpTarget();
         else
         {
@@ -441,7 +441,7 @@ this.PushBoxSplineEntityId], ["newEntityId", i], ["newSplineEntityId", t]) : (th
     }
     ClearTemporaryJumpTarget(i)
     {
-        void 0 !== i && i !== this.lTS || (this.aTS.Reset(); this.hTS = !1)
+        void 0 !== i && i !== this.fqS || (this.mqS.Reset(); this.gqS = !1)
     }
     ClearPushBoxData()
     {
@@ -471,45 +471,45 @@ this.PushBoxSplineEntityId], ["newEntityId", i], ["newSplineEntityId", t]) : (th
     ClearPickUpData()
     {
         this.PickUpItemId = 0;
-        this.E1S?.RequestPutDown()
+        this.xvS?.RequestPutDown()
     }
-    WiS()
+    CcS()
     {
-        this.VJy = this.Lie?.ListenForTagAddOrRemove(500869503; this.koS);
-        this.qZy = this.Lie?.ListenForTagAddOrRemove(724505170; this.koS);
-        this.HiS = this.Lie?.ListenForTagAddOrRemove(-125771603; this.koS);
-        this.jiS = this.Lie?.ListenForTagAddOrRemove(1417168912; this.koS);
-        this.$iS = this.Lie?.ListenForTagAddOrRemove(2021021028; this.koS);
-        this.uoS = this.Lie?.ListenForTagAddOrRemove(49136775; this.loS);
-        this.coS = this.Lie?.ListenForTagAddOrRemove(1479596374; this.loS);
-        this.rRS = this.Lie?.ListenForTagAddOrRemove(735157270; this.tRS)
+        this.mlS = this.Lie?.ListenForTagAddOrRemove(500869503; this.DmS);
+        this.u1S = this.Lie?.ListenForTagAddOrRemove(724505170; this.DmS);
+        this.mcS = this.Lie?.ListenForTagAddOrRemove(-125771603; this.DmS);
+        this.gcS = this.Lie?.ListenForTagAddOrRemove(1417168912; this.DmS);
+        this.fcS = this.Lie?.ListenForTagAddOrRemove(2021021028; this.DmS);
+        this.ZdS = this.Lie?.ListenForTagAddOrRemove(49136775; this.zdS);
+        this.emS = this.Lie?.ListenForTagAddOrRemove(1479596374; this.zdS);
+        this.b4S = this.Lie?.ListenForTagAddOrRemove(735157270; this.L4S)
     }
-    KiS()
+    pcS()
     {
-        this.Lie?.RemoveTagAddOrRemoveListener(500869503; this.koS);
-        this.VJy?.EndTask();
-        this.VJy = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(724505170; this.koS);
-        this.qZy?.EndTask();
-        this.qZy = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(-125771603; this.koS);
-        this.HiS?.EndTask();
-        this.HiS = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(1417168912; this.koS);
-        this.jiS?.EndTask();
-        this.jiS = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(2021021028; this.koS);
-        this.$iS?.EndTask();
-        this.$iS = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(49136775; this.loS);
-        this.uoS?.EndTask();
-        this.uoS = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(1479596374; this.loS);
-        this.coS?.EndTask();
-        this.coS = void 0;
-        this.Lie?.RemoveTagAddOrRemoveListener(735157270; this.tRS);
-        this.rRS?.EndTask();
-        this.rRS = void 0
+        this.Lie?.RemoveTagAddOrRemoveListener(500869503; this.DmS);
+        this.mlS?.EndTask();
+        this.mlS = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(724505170; this.DmS);
+        this.u1S?.EndTask();
+        this.u1S = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(-125771603; this.DmS);
+        this.mcS?.EndTask();
+        this.mcS = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(1417168912; this.DmS);
+        this.gcS?.EndTask();
+        this.gcS = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(2021021028; this.DmS);
+        this.fcS?.EndTask();
+        this.fcS = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(49136775; this.zdS);
+        this.ZdS?.EndTask();
+        this.ZdS = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(1479596374; this.zdS);
+        this.emS?.EndTask();
+        this.emS = void 0;
+        this.Lie?.RemoveTagAddOrRemoveListener(735157270; this.L4S);
+        this.b4S?.EndTask();
+        this.b4S = void 0
     }
 }
 exports.SpecialSkillAnimalFox = SpecialSkillAnimalFox;

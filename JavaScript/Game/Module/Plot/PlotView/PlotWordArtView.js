@@ -21,8 +21,8 @@ class PlotWordArtView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Uti = void 0;
-        this.tTy = void 0;
-        this.Ppy = !1
+        this.bPy = void 0;
+        this.mEy = !1
     }
     OnRegisterComponent()
     {
@@ -35,14 +35,14 @@ class PlotWordArtView extends UiViewBase_1.UiViewBase
         r = UiLayer_1.UiLayer.UiRootItem;
         t = (i.Position?.X ?? 0) / MAX_WIDTH * r.GetWidth();
         r = (i.Position?.Y ?? 0) / MAX_HEIGHT * r.GetHeight();
-        if (this.GetItem(0)?.SetLGUISpaceAbsolutePosition(new UE.Vector(t, r, 0)); this.TrySetTextureByPath(i.Texture; this.GetTexture(1)), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, [12, 28, 9, 37, 36, 10, 24], WORD_ART_SUB_VISIBLE_REASON); this.Ppy = !0, i.SubtitleText)
+        if (this.GetItem(0)?.SetLGUISpaceAbsolutePosition(new UE.Vector(t, r, 0)); this.TrySetTextureByPath(i.Texture; this.GetTexture(1)), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, [12, 28, 9, 37, 36, 10, 24], WORD_ART_SUB_VISIBLE_REASON); this.mEy = !0, i.SubtitleText)
         {
             const e = {
                 TidSubtitleText: i.SubtitleText
             };
             UiManager_1.UiManager.OpenViewByPlot("PlotWordArtCaptionView", e, (e, i) =>
             {
-                e && (this.tTy = i)
+                e && (this.bPy = i)
             })
         }
         void 0 !== e.Duration && 0 < e.Duration ? this.Uti = TimerSystem_1.TimerSystem.Delay(() =>
@@ -53,8 +53,8 @@ class PlotWordArtView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-        void 0 !== this.Uti && (TimerSystem_1.TimerSystem.Remove(this.Uti); this.Uti = void 0), void 0 !== this.tTy && (UiManager_1.UiManager.CloseViewById(this.tTy); this.tTy = void 0);
-        this.Ppy && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(16, WORD_ART_SUB_VISIBLE_REASON); this.Ppy = !1)
+        void 0 !== this.Uti && (TimerSystem_1.TimerSystem.Remove(this.Uti); this.Uti = void 0), void 0 !== this.bPy && (UiManager_1.UiManager.CloseViewById(this.bPy); this.bPy = void 0);
+        this.mEy && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(16, WORD_ART_SUB_VISIBLE_REASON); this.mEy = !1)
     }
 }
 exports.PlotWordArtView = PlotWordArtView;

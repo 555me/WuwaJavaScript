@@ -24,7 +24,7 @@ class TsAnimNotifyStateBonesShowControl extends TsAnimNotifyStateBase_1.default
         {
             r = r.CharacterActorComponent.Entity;
             if (!r?.Valid) return !1;
-            t.IsBoneHiddenByName(this.BoneName) || (t.HideBoneByName(this.BoneName, 0); r.GetComponent(89)?.HideWeaponsWhenHideBones(!0; this.BoneName))
+            t.IsBoneHiddenByName(this.BoneName) || (t.HideBoneByName(this.BoneName, 0); r.GetComponent(90)?.HideWeaponsWhenHideBones(!0; this.BoneName))
         }
         return !1
     }
@@ -35,7 +35,7 @@ class TsAnimNotifyStateBonesShowControl extends TsAnimNotifyStateBase_1.default
         {
             s = s.CharacterActorComponent?.Entity;
             if (!s?.Valid) return !1;
-            t.IsBoneHiddenByName(this.BoneName) && (t.UnHideBoneByName(this.BoneName); s.GetComponent(89)?.HideWeaponsWhenHideBones(!1; this.BoneName))
+            t.IsBoneHiddenByName(this.BoneName) && (t.UnHideBoneByName(this.BoneName); s.GetComponent(90)?.HideWeaponsWhenHideBones(!1; this.BoneName))
         }
         return !1
     }

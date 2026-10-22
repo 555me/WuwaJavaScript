@@ -52,8 +52,8 @@ class TsAnimNotifyStateAddMoveByInputDirect extends TsAnimNotifyStateBase_1.defa
         this.TmpVector || (this.TmpVector = Vector_1.Vector.Create());
         var e = new AddMoveParams;
         h = t.CharacterActorComponent.Entity;
-        return e.CharSkillComp = h.GetComponent(45);
-        e.MoveComp = h.GetComponent(50);
+        return e.CharSkillComp = h.GetComponent(46);
+        e.MoveComp = h.GetComponent(51);
         e.CharActorComp = t.CharacterActorComponent, paramMap.set(t.EntityId, e);
         this.TotalTime = s;
         this.AccelerationTime + this.DecelerationTime > s ? (CombatLog_1.CombatLog.Error("Skill", t.CharacterActorComponent.Entity, "加速时间+减速时间大于帧事件总时长", ["加速时间";

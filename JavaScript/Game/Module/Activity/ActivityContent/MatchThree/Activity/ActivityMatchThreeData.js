@@ -20,22 +20,22 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     {
         super(...arguments);
         this.qTg = new Map;
-        this.KVS = !1;
-        this.QVS = void 0
+        this.viM = !1;
+        this.yiM = void 0
     }
     PhraseEx(e)
     {
-        e = e.qby?.Oby;
+        e = e.jky?.$ky;
         if (e)
         {
             this.qTg.clear();
             for (const t of e) this.qTg.set(t.s5n, t);
-            this.XVS()
+            this.SiM()
         }
     }
-    XVS()
+    SiM()
     {
-        this.QVS = void 0
+        this.yiM = void 0
     }
     CheckChallengeComplete(e)
     {
@@ -53,16 +53,16 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     GetCompleteChallengeCount()
     {
         let e = 0;
-        for (var [t, i] of this.qTg) i.Ylg && this.YVS(t) && e++;
+        for (var [t, i] of this.qTg) i.Ylg && this.MiM(t) && e++;
         return e
     }
     GetDisplayChallengeCount()
     {
         let e = 0;
-        for (const t of this.qTg.keys()) this.YVS(t) && e++;
+        for (const t of this.qTg.keys()) this.MiM(t) && e++;
         return e
     }
-    YVS(e)
+    MiM(e)
     {
         e = this.GetLevelConfig(e);
         return !!e && (!e.EndLess || this.IsEndlessLevelVisible(e))
@@ -86,15 +86,15 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     }
     GetChapterSelectDataList()
     {
-        if (this.KVS) return [];
-        this.KVS = !0;
+        if (this.viM) return [];
+        this.viM = !0;
         try
         {
             return ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetChapterSelectDataList(this.GetAllLevelIds()).filter(e => !e.IsEndless || this.IsEndlessChapterVisible(e))
         }
         finally
         {
-            this.KVS = !1
+            this.viM = !1
         }
     }
     IsRoleUnlocked(e)
@@ -124,9 +124,9 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     }
     GetPendingUnlockTipRoleIds()
     {
-        return ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetAllRoleConfigs().filter(e => 0 < e.PreLevel && this.IsRoleUnlocked(e.Id) && !this.zVS(e.Id)).map(e => e.Id)
+        return ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetAllRoleConfigs().filter(e => 0 < e.PreLevel && this.IsRoleUnlocked(e.Id) && !this.EiM(e.Id)).map(e => e.Id)
     }
-    zVS(e)
+    EiM(e)
     {
         return 0 < ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, MatchThreeDefine_1.MATCH_THREE_ROLE_UNLOCK_TIP_KEY, e, 0)
     }
@@ -136,7 +136,7 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     }
     HasNewRoleRedDot(e)
     {
-        return 0 < e && this.IsRoleUnlocked(e) && this.zVS(e) && ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, MatchThreeDefine_1.MATCH_THREE_ROLE_NEW_RED_DOT_KEY, e, 0) <= 0
+        return 0 < e && this.IsRoleUnlocked(e) && this.EiM(e) && ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, MatchThreeDefine_1.MATCH_THREE_ROLE_NEW_RED_DOT_KEY, e, 0) <= 0
     }
     HasAnyNewRoleRedDot()
     {
@@ -168,7 +168,7 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     }
     AreAllRegularChaptersComplete()
     {
-        if (void 0 === this.QVS)
+        if (void 0 === this.yiM)
         {
             var e = new Set;
             for (const i of this.qTg.keys())
@@ -176,9 +176,9 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
                 var t = this.GetLevelConfig(i);
                 t && !t.EndLess && 0 < t.Chapter && e.add(t.Chapter)
             }
-            this.QVS = 0 < e.size && [...e].every(e => this.CheckChapterNormalComplete(e))
+            this.yiM = 0 < e.size && [...e].every(e => this.CheckChapterNormalComplete(e))
         }
-        return this.QVS
+        return this.yiM
     }
     CheckChapterNormalComplete(t)
     {
@@ -252,21 +252,21 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     GetAutoFocusChapterIndex(e)
     {
         var t, i;
-        return 0 === e.length ? 0 : 0 <= (i = this.JVS(e)) ? i : (i = this.ZVS(e); t = this.e5S(e); this.AreAllRegularChaptersComplete() ? 0 <= i && !this.CheckChallengeComplete(e[i].PrimaryLevelId) ? i : 0 <= t ? t : 0 <= i ? i : e.length - 1 : 0 <= t ? t : 0 <= (i = this.t5S(e)) ? i : e.length - 1)
+        return 0 === e.length ? 0 : 0 <= (i = this.IiM(e)) ? i : (i = this.TiM(e); t = this.RiM(e); this.AreAllRegularChaptersComplete() ? 0 <= i && !this.CheckChallengeComplete(e[i].PrimaryLevelId) ? i : 0 <= t ? t : 0 <= i ? i : e.length - 1 : 0 <= t ? t : 0 <= (i = this.wiM(e)) ? i : e.length - 1)
     }
-    JVS(e)
+    IiM(e)
     {
         return e.findIndex(e => !e.IsEndless && 0 === this.GetChapterLockReason(e) && 0 < e.NormalLevelId && !this.CheckChallengeComplete(e.NormalLevelId))
     }
-    e5S(e)
+    RiM(e)
     {
         return e.findIndex(e => !e.IsEndless && 0 === this.GetChapterLockReason(e) && (e.NormalLevelId <= 0 || this.CheckChallengeComplete(e.NormalLevelId)) && 0 < e.HardLevelId && !this.CheckChallengeComplete(e.HardLevelId))
     }
-    ZVS(e)
+    TiM(e)
     {
         return e.findIndex(e => e.IsEndless && 0 === this.GetChapterLockReason(e))
     }
-    t5S(t)
+    wiM(t)
     {
         for (let e = t.length - 1; 0 <= e; e--)
             if (0 === this.GetChapterLockReason(t[e])) return e;
@@ -275,7 +275,7 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     UpdateChallengeFirstPass(e, t)
     {
         var i = this.qTg.get(e);
-        i && (i.Ylg = t; this.XVS(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate, e))
+        i && (i.Ylg = t; this.SiM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate, e))
     }
     UpdateEndlessScore(e, t)
     {
@@ -286,7 +286,7 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
     {
         for (const e of this.qTg.values()) e.yzs = 0;
         e.Ylg = !0;
-        return this.XVS(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id);
+        return this.SiM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id);
         this.qTg.size
     }
     GmUnlockLevel(e)
@@ -298,17 +298,17 @@ class ActivityMatchThreeData extends ActivityData_1.ActivityBaseData
         else
         {
             if (!this.GetLevelConfig(e)) return !1;
-            t = Protocol_1.Aki.Protocol.Vby.create(
+            t = Protocol_1.Aki.Protocol.Qky.create(
             {
                 s5n: e,
                 yzs: 0,
                 Ylg: !0,
                 SMs: 0,
-                Hby: void 0
+                Xky: void 0
             });
             this.qTg.set(e, t)
         }
-        return this.XVS(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id), !0
+        return this.SiM(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchThreeChallengeStateUpdate, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id), !0
     }
 }
 exports.ActivityMatchThreeData = ActivityMatchThreeData;

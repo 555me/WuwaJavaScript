@@ -56,19 +56,19 @@ let CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = class 
         this.Y3r = (t, i) =>
         {
             var a;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp.IsMoveAutonomousProxy && ((a = Protocol_1.Aki.Protocol.Se_.create()).hWn = t; a.lWn = i, CombatMessage_1.CombatNet.Send(20216; this.Entity, a))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp.IsMoveAutonomousProxy && ((a = Protocol_1.Aki.Protocol.Se_.create()).hWn = t; a.lWn = i, CombatMessage_1.CombatNet.Send(15510; this.Entity, a))
         }
     }
     get MainAnimInstance()
     {
         var t;
-        return this.qwr || (t = this.Entity.GetComponent(49); this.qwr = t?.MainAnimInstance; this.qwr) || (t = this.Entity.GetComponent(256); this.qwr = t?.MainAnimInstance);
+        return this.qwr || (t = this.Entity.GetComponent(50); this.qwr = t?.MainAnimInstance; this.qwr) || (t = this.Entity.GetComponent(258); this.qwr = t?.MainAnimInstance);
         this.qwr
     }
     get _wl()
     {
         var t;
-        return this.hwl || (t = this.Entity.GetComponent(49); this.hwl = t?.SpecialAnimInstance; this.hwl) || (t = this.Entity.GetComponent(256); this.hwl = t?.SpecialAnimInstance);
+        return this.hwl || (t = this.Entity.GetComponent(50); this.hwl = t?.SpecialAnimInstance; this.hwl) || (t = this.Entity.GetComponent(258); this.hwl = t?.SpecialAnimInstance);
         this.hwl
     }
     OnEnd()
@@ -77,7 +77,7 @@ let CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = class 
     }
     OnActivate()
     {
-        if (CombatMessageController_1.CombatMessageController.RegisterAfterTick(this; this.X3r); this.ActorComp = this.Entity.CheckGetComponent(1); this.Lie = this.Entity.GetComponent(225); this.EIe = this.Entity.GetComponent(0); this.Entity.GetComponent(321)?.IsEnableMorph() && (this.F4u = this.EIe?.GetModelConfig().ID ?? 0); this.J3r(); this.Lie)
+        if (CombatMessageController_1.CombatMessageController.RegisterAfterTick(this; this.X3r); this.ActorComp = this.Entity.CheckGetComponent(1); this.Lie = this.Entity.GetComponent(227); this.EIe = this.Entity.GetComponent(0); this.Entity.GetComponent(323)?.IsEnableMorph() && (this.F4u = this.EIe?.GetModelConfig().ID ?? 0); this.J3r(); this.Lie)
             for (const i of animationTagList)
             {
                 var t = this.Lie.ListenForTagAddOrRemove(i; this.Y3r);
@@ -117,7 +117,7 @@ this.F4u]) : i && 0 < i.length ? (e = (0, puerts_1.$unref)(animationStateListRef
                 }
             }
             var a = t?.cys?.fIs;
-            o = this.Entity.GetComponent(195);
+            o = this.Entity.GetComponent(196);
             if (o && a && 0 < a.length)
                 for (const s of a) o.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(s.sWn), !s.aWn, !1)
         }
@@ -138,22 +138,22 @@ this.F4u]) : i && 0 < i.length ? (e = (0, puerts_1.$unref)(animationStateListRef
     }
     static AnimationGameplayTagNotify(t, i)
     {
-        t?.GetComponent(56)?.AnimationGameplayTagHandle(i)
+        t?.GetComponent(57)?.AnimationGameplayTagHandle(i)
     }
     AnimationStateChangedPush(t, i, a)
     {
         var e;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti && ((e = Protocol_1.Aki.Protocol.de_.create()).rWn = i; e.oWn = a; e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation", t, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatMessage_1.CombatNet.Send(20495, t, e))
+        ModelManager_1.ModelManager.GameModeModel.IsMulti && ((e = Protocol_1.Aki.Protocol.de_.create()).rWn = i; e.oWn = a; e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation", t, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatMessage_1.CombatNet.Send(24970, t, e))
     }
     AnimationStateInitPush()
     {
         var t, i, a, e;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti && (this.MainAnimInstance.GetOriginStates(animationStateListRef); e = (0, puerts_1.$unref)(animationStateListRef); this._wl?.GetOriginStates(specialStateListRef); t = (0, puerts_1.$unref)(specialStateListRef), e || t) && (i = []; a = [], WorldGlobal_1.WorldGlobal.ToTsArray(e, i), WorldGlobal_1.WorldGlobal.ToTsArray(t, a), (e = Protocol_1.Aki.Protocol.me_.create()).rWn = i; e.oWn = a; e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation"; this.Entity, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatLog_1.CombatLog.Info("Animation"; this.Entity, "动画状态机初始化请求", ["v", CharacterAnimationSyncComponent_1.OrderToString(i)]), CombatMessage_1.CombatNet.Send(29933; this.Entity, e))
+        ModelManager_1.ModelManager.GameModeModel.IsMulti && (this.MainAnimInstance.GetOriginStates(animationStateListRef); e = (0, puerts_1.$unref)(animationStateListRef); this._wl?.GetOriginStates(specialStateListRef); t = (0, puerts_1.$unref)(specialStateListRef), e || t) && (i = []; a = [], WorldGlobal_1.WorldGlobal.ToTsArray(e, i), WorldGlobal_1.WorldGlobal.ToTsArray(t, a), (e = Protocol_1.Aki.Protocol.me_.create()).rWn = i; e.oWn = a; e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation"; this.Entity, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatLog_1.CombatLog.Info("Animation"; this.Entity, "动画状态机初始化请求", ["v", CharacterAnimationSyncComponent_1.OrderToString(i)]), CombatMessage_1.CombatNet.Send(22251; this.Entity, e))
     }
     static AnimationStateChangedNotify(t, i)
     {
         var a = t?.GetComponent(1);
-        t && a && !a.IsMoveAutonomousProxy && ((a = t.GetComponent(56)).F4u && i.R4u !== a.F4u ? CombatLog_1.CombatLog.Info("Animation", t, "动画状态机修改通知, ModelId不匹配", ["NotifyModelId", i.R4u], ["CheckModelId", a.F4u]) : (WorldGlobal_1.WorldGlobal.ToUeInt32Array(i.rWn, animationStates), WorldGlobal_1.WorldGlobal.ToUeInt32Array(i.oWn, specialAnimationStates), a && (a.MainAnimInstance?.SetStateOrdersReceivePending(animationStates), a._wl?.SetStateOrdersReceivePending(specialAnimationStates))))
+        t && a && !a.IsMoveAutonomousProxy && ((a = t.GetComponent(57)).F4u && i.R4u !== a.F4u ? CombatLog_1.CombatLog.Info("Animation", t, "动画状态机修改通知, ModelId不匹配", ["NotifyModelId", i.R4u], ["CheckModelId", a.F4u]) : (WorldGlobal_1.WorldGlobal.ToUeInt32Array(i.rWn, animationStates), WorldGlobal_1.WorldGlobal.ToUeInt32Array(i.oWn, specialAnimationStates), a && (a.MainAnimInstance?.SetStateOrdersReceivePending(animationStates), a._wl?.SetStateOrdersReceivePending(specialAnimationStates))))
     }
     static PackAnimChangedNotify(t, i)
     {
@@ -162,7 +162,7 @@ this.F4u]) : i && 0 < i.length ? (e = (0, puerts_1.$unref)(animationStateListRef
             var a = MathUtils_1.MathUtils.LongToNumber(n.F4n);
             a = ModelManager_1.ModelManager.CreatureModel.GetEntity(a);
             e = a?.Entity?.GetComponent(1);
-            o = a?.Entity?.GetComponent(56);
+            o = a?.Entity?.GetComponent(57);
             if (e && o && !e.IsMoveAutonomousProxy)
                 for (const s of n.k9d) o.F4u && s.R4u !== o.F4u ? CombatLog_1.CombatLog.Info("Animation", t, "动画状态机修改通知, ModelId不匹配", ["NotifyModelId", s.R4u], ["CheckModelId", o.F4u]) : (WorldGlobal_1.WorldGlobal.ToUeInt32Array(s.rWn, animationStates), WorldGlobal_1.WorldGlobal.ToUeInt32Array(s.oWn, specialAnimationStates), o && (o.MainAnimInstance?.SetStateOrdersReceivePending(animationStates), o._wl?.SetStateOrdersReceivePending(specialAnimationStates)))
         }
@@ -171,7 +171,7 @@ this.F4u]) : i && 0 < i.length ? (e = (0, puerts_1.$unref)(animationStateListRef
     {
         CombatLog_1.CombatLog.Info("Animation", t, "动画状态机初始化通知", ["v";
 this.OrderToString(i.rWn)]);
-        var a = t.GetComponent(56);
+        var a = t.GetComponent(57);
         a.F4u && i.R4u !== a.F4u ? CombatLog_1.CombatLog.Info("Animation", t, "动画状态机初始化通知, ModelId不匹配", ["NotifyModelId", i.R4u], ["CheckModelId", a.F4u]) : (t = UE.NewArray(UE.BuiltinInt), WorldGlobal_1.WorldGlobal.ToUeInt32Array(i.rWn, t), a.MainAnimInstance?.SetStateOrdersReceivePending(t), a._wl && (t = UE.NewArray(UE.BuiltinInt), WorldGlobal_1.WorldGlobal.ToUeInt32Array(i.oWn, t), a._wl.SetStateOrdersReceivePending(t)))
     }
     static OrderToString(t)
@@ -195,11 +195,11 @@ this.OrderToString(i.rWn)]);
     }
     RebuildAnimationStates(t = !0)
     {
-        var i = this.Entity.GetComponent(49)?.MainAnimInstance;
+        var i = this.Entity.GetComponent(50)?.MainAnimInstance;
         i ? (this.qwr = i; this.F4u = t ? this.EIe?.GetModelConfig().ID ?? 0 : 0; this.J3r()) : this.qwr = void 0
     }
 };
 CharacterAnimationSyncComponent.z3r = 600, __decorate([CombatMessage_1.CombatNet.Listen("$Fn", !0)], CharacterAnimationSyncComponent, "AnimationGameplayTagNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("NFn", !0)], CharacterAnimationSyncComponent, "AnimationStateChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("B9d", !1)], CharacterAnimationSyncComponent, "PackAnimChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("kFn", !1)], CharacterAnimationSyncComponent, "AnimationStateInitNotify", null);
-CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(56)], CharacterAnimationSyncComponent);
+CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(57)], CharacterAnimationSyncComponent);
 exports.CharacterAnimationSyncComponent = CharacterAnimationSyncComponent;
 //# sourceMappingURL=CharacterAnimationSyncComponent.js.map

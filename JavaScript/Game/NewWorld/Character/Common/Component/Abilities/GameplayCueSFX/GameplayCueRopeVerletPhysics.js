@@ -79,7 +79,7 @@ class GameplayCueRopeVerletPhysics extends GameplayCueBase_1.GameplayCueBase
         e = "";
         var i = this.EntityHandle.Entity?.GetComponent(36);
         s = this.EntityHandle.Entity?.GetComponent(3);
-        return i && s?.IsAutonomousProxy && (t = i.GetCurrentTarget(); e = i.GetCurrentTargetSocketName()), t?.Entity?.Valid || (s = this.EntityHandle.Entity?.GetComponent(45)) && (t = s.SkillTarget; e = s.SkillTargetSocket), t?.Entity?.Valid ?
+        return i && s?.IsAutonomousProxy && (t = i.GetCurrentTarget(); e = i.GetCurrentTargetSocketName()), t?.Entity?.Valid || (s = this.EntityHandle.Entity?.GetComponent(46)) && (t = s.SkillTarget; e = s.SkillTargetSocket), t?.Entity?.Valid ?
         {
             Target: t.Entity.GetComponent(3)?.Actor,
             Socket: e

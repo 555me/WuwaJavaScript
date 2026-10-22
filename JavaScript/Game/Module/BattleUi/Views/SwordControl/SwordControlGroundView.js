@@ -26,8 +26,8 @@ class SwordControlGroundView extends UiViewBase_1.UiViewBase
         this.T6v = void 0;
         this.kVv = void 0;
         this.R6v = void 0;
-        this.bny = -1;
-        this.Pny = -1;
+        this.way = -1;
+        this.Lay = -1;
         this.qVv = !1;
         this.lgu = () =>
         {
@@ -35,11 +35,11 @@ class SwordControlGroundView extends UiViewBase_1.UiViewBase
         };
         this.OVv = t =>
         {
-            this.FVv(t; this.Dny())
+            this.FVv(t; this.bay())
         };
         this.w6v = t =>
         {
-            this.FVv(this.Uny(), t);
+            this.FVv(this.Aay(), t);
             this.NVv(0 < t)
         };
         this.VVv = () => new GroundSwordStackItem_1.GroundSwordStackItem
@@ -78,8 +78,8 @@ class SwordControlGroundView extends UiViewBase_1.UiViewBase
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
         this.Wst !== t && (this.HVv(); this.L6v(); this.Wst = t; this.$Vv(); this.P6v());
-        this.FVv(this.Uny(); this.Dny(), !0);
-        this.NVv(0 < this.Dny(), !0)
+        this.FVv(this.Aay(); this.bay(), !0);
+        this.NVv(0 < this.bay(), !0)
     }
     $Vv()
     {
@@ -101,11 +101,11 @@ class SwordControlGroundView extends UiViewBase_1.UiViewBase
         this.T6v?.EndTask();
         this.T6v = void 0
     }
-    Uny()
+    Aay()
     {
         return this.Wst?.GameplayTagComponent?.GetTagCount(SWORD_UNLOCK_STACK_TAG_ID) ?? 0
     }
-    Dny()
+    bay()
     {
         return this.Wst?.GameplayTagComponent?.GetTagCount(SWORD_LOCKED_TARGET_COUNT_TAG_ID) ?? 0
     }
@@ -113,10 +113,10 @@ class SwordControlGroundView extends UiViewBase_1.UiViewBase
     {
         var s = Math.max(0, Math.min(SWORD_STACK_ICON_COUNT, t));
         r = Math.max(0, Math.min(s, e));
-        if (this.bny !== s || this.Pny !== r || i)
+        if (this.way !== s || this.Lay !== r || i)
         {
-            this.bny = s;
-            this.Pny = r;
+            this.way = s;
+            this.Lay = r;
             var o = [];
             for (let t = 0; t < SWORD_STACK_ICON_COUNT; t++) t < r ? o.push(0) : t < s ? o.push(1) : o.push(2);
             this.kVv?.RefreshByData(o)

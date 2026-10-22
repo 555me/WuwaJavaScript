@@ -13,75 +13,75 @@ class CodeSkill_Feixue_Burst02 extends CodeSkillBase_1.CodeSkillBase
     constructor()
     {
         super(...arguments);
-        this.fJv = !1;
+        this.IJv = !1;
         this.N7p = !1;
-        this.XCy = !1;
-        this.YCy = !1;
-        this.Czv = void 0;
-        this.zCy = void 0;
-        this.JCy = !1;
-        this.IJv = () =>
+        this.LSy = !1;
+        this.bSy = !1;
+        this.Tzv = void 0;
+        this.PSy = void 0;
+        this.DSy = !1;
+        this.AJv = () =>
         {
             this.N7p = !0;
-            this.fJv && this.ZCy()
+            this.IJv && this.ASy()
         };
-        this.MJv = () =>
+        this.PJv = () =>
         {
-            this.fJv = !0;
-            this.N7p ? this.ZCy() : this.Entity.GetComponent(225)?.HasTag(2100525778) || this.e0y()
+            this.IJv = !0;
+            this.N7p ? this.ASy() : this.Entity.GetComponent(227)?.HasTag(2100525778) || this.USy()
         }
     }
     OnBegin(i)
     {
-        this.fJv = !1;
+        this.IJv = !1;
         this.N7p = !1;
-        this.XCy = !1;
-        this.YCy = !1;
-        this.Czv = i;
+        this.LSy = !1;
+        this.bSy = !1;
+        this.Tzv = i;
         this.SkillComp.PlaySkillMontage(BURST_MONTAGE_INDEX, "", 0; t =>
         {
-            this.t0y(i, t)
+            this.xSy(i, t)
         }; t =>
         {
-            this.i0y(i, t)
-        }) ? this.DJv() : this.EndSelf(i)
+            this.BSy(i, t)
+        }) ? this.OJv() : this.EndSelf(i)
     }
     OnEnd(t)
     {
-        this.BJv();
-        this.Czv = void 0
+        this.HJv();
+        this.Tzv = void 0
     }
-    t0y(t, i)
+    xSy(t, i)
     {
-        i ? this.EndSelf(t) : this.r0y(t)
+        i ? this.EndSelf(t) : this.kSy(t)
     }
-    i0y(t, i)
+    BSy(t, i)
     {
-        i || this.r0y(t)
+        i || this.kSy(t)
     }
-    DJv()
+    OJv()
     {
         var t = this.Entity.GetComponent(19);
-        t && (this.zCy = t.AddGameplayEventListenerOnce(-2004002970; this.IJv), t.AddGameplayEventListener(-1777147137; this.MJv); this.JCy = !0)
+        t && (this.PSy = t.AddGameplayEventListenerOnce(-2004002970; this.AJv), t.AddGameplayEventListener(-1777147137; this.PJv); this.DSy = !0)
     }
-    BJv()
+    HJv()
     {
-        this.zCy?.EndTask();
-        this.zCy = void 0;
-        this.JCy && (this.JCy = !1; this.Entity.GetComponent(19)?.RemoveGameplayEventListener(-1777147137; this.MJv))
+        this.PSy?.EndTask();
+        this.PSy = void 0;
+        this.DSy && (this.DSy = !1; this.Entity.GetComponent(19)?.RemoveGameplayEventListener(-1777147137; this.PJv))
     }
-    ZCy()
+    ASy()
     {
-        this.YCy || (this.YCy = !0; this.e0y())
+        this.bSy || (this.bSy = !0; this.USy())
     }
-    e0y()
+    USy()
     {
-        var t = this.Czv;
-        t && (this.o0y(t); this.r0y(t))
+        var t = this.Tzv;
+        t && (this.GSy(t); this.kSy(t))
     }
-    o0y(t)
+    GSy(t)
     {
-        var i = this.Entity.GetComponent(192);
+        var i = this.Entity.GetComponent(193);
         s = this.Entity.GetComponent(0)?.GetCreatureDataId();
         i && s && i.AddBuff(CHARGE_BUFF_ID,
         {
@@ -91,9 +91,9 @@ class CodeSkill_Feixue_Burst02 extends CodeSkillBase_1.CodeSkillBase
             Reason: `技能${t.SkillId}GA${t.AbilityClass?.GetName()}的buff添加`
         })
     }
-    r0y(t)
+    kSy(t)
     {
-        this.XCy || (this.XCy = !0; this.SkillComp.BeginSkill(BURST_ATTACK_SKILL_ID,
+        this.LSy || (this.LSy = !0; this.SkillComp.BeginSkill(BURST_ATTACK_SKILL_ID,
         {
             Reason: "CodeSkill_Feixue_Burst02"
         })) || this.EndSelf(t)

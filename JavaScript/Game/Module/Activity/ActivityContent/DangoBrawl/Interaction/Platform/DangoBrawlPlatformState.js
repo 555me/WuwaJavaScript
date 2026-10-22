@@ -24,7 +24,7 @@ class DangoBrawlPlatformState
         this._7.set(DangoBrawlDefine_1.EInputPlatform.Pc, new PlatformTraits(new UE.Vector2D, !0));
         this._7.set(DangoBrawlDefine_1.EInputPlatform.Mobile, new PlatformTraits(new UE.Vector2D(0, DangoBrawlDefine_1.DangoBrawlConst.GridSize), !1));
         this._7.set(DangoBrawlDefine_1.EInputPlatform.Gamepad, new PlatformTraits(new UE.Vector2D, !0));
-        this.Current = DangoBrawlPlatformState.Eay()
+        this.Current = DangoBrawlPlatformState.Lly()
     }
     get Traits()
     {
@@ -44,11 +44,11 @@ class DangoBrawlPlatformState
     }
     UpdatePlatform()
     {
-        this.Switch(DangoBrawlPlatformState.Eay())
+        this.Switch(DangoBrawlPlatformState.Lly())
     }
-    static Eay()
+    static Lly()
     {
-        return Info_1.Info.IsGamepadPlatform() || Info_1.Info.IsInGamepad() ? DangoBrawlDefine_1.EInputPlatform.Gamepad : Info_1.Info.IsMobilePlatform() || Info_1.Info.IsMobileInputModel() ? DangoBrawlDefine_1.EInputPlatform.Mobile : DangoBrawlDefine_1.EInputPlatform.Pc
+        return Info_1.Info.IsMobilePlatform() || Info_1.Info.IsMobileInputModel() ? DangoBrawlDefine_1.EInputPlatform.Mobile : Info_1.Info.IsGamepadPlatform() || Info_1.Info.IsInGamepad() ? DangoBrawlDefine_1.EInputPlatform.Gamepad : DangoBrawlDefine_1.EInputPlatform.Pc
     }
 }
 exports.DangoBrawlPlatformState = DangoBrawlPlatformState;

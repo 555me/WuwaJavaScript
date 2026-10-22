@@ -22,7 +22,7 @@ class RoleLangCustomUpdateManager
         this.CIr = new Map;
         this.RNv = new Map;
         this.r6v = new Set;
-        this.HLy = new Set;
+        this.WBy = new Set;
         this.NoSpaceTime = 0;
         this.CheckAllDownloadComplete = t =>
         {
@@ -36,9 +36,9 @@ class RoleLangCustomUpdateManager
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Notice_VoiceDIY_Download_Success")
             }
         };
-        this.diy = void 0;
-        this.miy = void 0;
-        this.giy = !1
+        this.Dry = void 0;
+        this.Ary = void 0;
+        this.Ury = !1
     }
     Init()
     {}
@@ -47,7 +47,7 @@ class RoleLangCustomUpdateManager
         this.CIr.clear();
         this.RNv.clear();
         this.r6v.clear();
-        this.HLy.clear()
+        this.WBy.clear()
     }
     GetPackageName(t)
     {
@@ -76,9 +76,9 @@ class RoleLangCustomUpdateManager
             this.CIr.has(i) || (this.CIr.set(i, r), r.AddOnDownloadFinish(this.CheckAllDownloadComplete))
         }
         if (a) return !1;
-        if (this.HLy.has(i)) return !1;
+        if (this.WBy.has(i)) return !1;
         if (1 === r.UpdateStatus) return !1;
-        this.HLy.add(i);
+        this.WBy.add(i);
         try
         {
             await r.UpdateResourceProcedure().catch(() =>
@@ -86,7 +86,7 @@ class RoleLangCustomUpdateManager
         }
         finally
         {
-            this.HLy.delete(i)
+            this.WBy.delete(i)
         }
         return 4 === r.UpdateStatus
     }
@@ -150,9 +150,9 @@ class RoleLangCustomUpdateManager
     }
     IsListDownloading()
     {
-        return this.miy ? !this.giy : 1 === this.diy?.UpdateStatus
+        return this.Ary ? !this.Ury : 1 === this.Dry?.UpdateStatus
     }
-    fiy(t)
+    xry(t)
     {
         var e = [];
         for (const r of t)
@@ -164,35 +164,35 @@ class RoleLangCustomUpdateManager
     }
     async StartDownloadList(t)
     {
-        t = this.fiy(t);
+        t = this.xry(t);
         if (0 === t.length) return !1;
         let e = !1;
-        if (!this.diy)
+        if (!this.Dry)
         {
-            this.miy || (this.miy = ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateRoleVoiceUpdater("RoleVoiceList", t, 0));
+            this.Ary || (this.Ary = ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateRoleVoiceUpdater("RoleVoiceList", t, 0));
             try
             {
-                this.diy = await this.miy
+                this.Dry = await this.Ary
             }
             finally
             {
-                this.miy = void 0;
-                this.diy && this.giy && (this.diy.Stop(); this.giy = !1; e = !0)
+                this.Ary = void 0;
+                this.Dry && this.Ury && (this.Dry.Stop(); this.Ury = !1; e = !0)
             }
-            if (!this.diy) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "StartDownloadList CreateRoleVoiceUpdater 返回空"), !1
+            if (!this.Dry) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "StartDownloadList CreateRoleVoiceUpdater 返回空"), !1
         }
-        return !e && 1 !== this.diy.UpdateStatus && (await this.diy.UpdateResourceProcedure().catch(() =>
-        {}); 4 === this.diy.UpdateStatus)
+        return !e && 1 !== this.Dry.UpdateStatus && (await this.Dry.UpdateResourceProcedure().catch(() =>
+        {}); 4 === this.Dry.UpdateStatus)
     }
     PauseDownloadList()
     {
-        this.miy ? this.giy = !0 : this.diy ? this.diy.Stop() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "PauseDownloadList 未找到 ListUpdater")
+        this.Ary ? this.Ury = !0 : this.Dry ? this.Dry.Stop() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "PauseDownloadList 未找到 ListUpdater")
     }
     DeletePackageList(t)
     {
-        t = this.fiy(t);
-        this.diy && (1 === this.diy.UpdateStatus && this.diy.Stop(); this.diy = void 0);
-        this.giy = !1, 0 !== t.length && ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.Delete(t)
+        t = this.xry(t);
+        this.Dry && (1 === this.Dry.UpdateStatus && this.Dry.Stop(); this.Dry = void 0);
+        this.Ury = !1, 0 !== t.length && ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.Delete(t)
     }
 }
 exports.RoleLangCustomUpdateManager = RoleLangCustomUpdateManager;

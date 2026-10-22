@@ -119,7 +119,7 @@ this.TsInnerRadius], ["SearchRadius", s]);
                     this.FinishExecute(!1);
                     else
                     {
-                        var o = h.Entity.GetComponent(195);
+                        var o = h.Entity.GetComponent(196);
                         if (o?.Valid)
                         {
                             var _ = o.GetWorldSightDirect(this.TmpWorldSightDir);
@@ -140,12 +140,12 @@ this.TsInnerRadius], ["SearchRadius", s]);
                                 {
                                     if (E)
                                     {
-                                        if (!D.GetComponent(225)?.HasTag(n)) continue
+                                        if (!D.GetComponent(227)?.HasTag(n)) continue
                                     }
                                     else
                                     {
                                         var R = D.GetComponent(0);
-                                        if (D.GetComponent(225)?.HasTag(IGNORE_TAG)) continue;
+                                        if (D.GetComponent(227)?.HasTag(IGNORE_TAG)) continue;
                                         if (13 !== this.TsTargetCamp && R?.GetEntityCamp() !== this.TsTargetCamp) continue;
                                         if (!R?.IsMonster()) continue
                                     }

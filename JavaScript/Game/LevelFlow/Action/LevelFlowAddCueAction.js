@@ -31,7 +31,7 @@ class LevelFlowAddCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
             var o = e.Entity;
             if (o)
             {
-                var t = o.GetComponent(246);
+                var t = o.GetComponent(248);
                 if (t)
                 {
                     for (const i of this.CueIdList) t.AddCue(i);

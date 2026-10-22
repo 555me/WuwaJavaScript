@@ -31,7 +31,7 @@ class BabelTowerRankView extends UiViewBase_1.UiViewBase
         this.GAg = void 0;
         this.Q60 = !1;
         this.X60 = [];
-        this.bvy = new BabelTowerRankItemData_1.BabelTowerRankItemData;
+        this.VIy = new BabelTowerRankItemData_1.BabelTowerRankItemData;
         this.Y60 = void 0;
         this.z60 = TOTAL_RANK_LEVEL_ID;
         this.apv = void 0;
@@ -99,33 +99,33 @@ class BabelTowerRankView extends UiViewBase_1.UiViewBase
     }
     t80()
     {
-        this.Pvy();
-        this.Dvy();
+        this.HIy();
+        this.jIy();
         this.Esi()
     }
     ivv()
     {
-        this.Pvy();
+        this.HIy();
         this.Esi()
     }
-    Avy(e, t, i)
+    $Iy(e, t, i)
     {
         var s = new BabelTowerRankItemData_1.BabelTowerRankItemData;
         if (s.IsMyRank = i, BabelTowerController_1.BabelTowerController.ConvertProtoToRankData(t, s; this.z60)) return e.push(s), s
     }
-    Pvy()
+    HIy()
     {
         var t = this.X60;
         t.length = 0;
-        for (const i of this.K60?.GetRawFriendData() ?? []) this.Avy(t, i, !1);
+        for (const i of this.K60?.GetRawFriendData() ?? []) this.$Iy(t, i, !1);
         var e = this.K60?.GetRawSelfData();
-        e && this.Avy(t, e, !0), t.sort((e, t) => e.PassStar !== t.PassStar ? t.PassStar - e.PassStar : e.PassTime !== t.PassTime ? e.PassTime - t.PassTime : e.PlayerId - t.PlayerId);
+        e && this.$Iy(t, e, !0), t.sort((e, t) => e.PassStar !== t.PassStar ? t.PassStar - e.PassStar : e.PassTime !== t.PassTime ? e.PassTime - t.PassTime : e.PlayerId - t.PlayerId);
         for (let e = 0; e < t.length; e++) t[e].Ranking = e + 1
     }
-    Dvy()
+    jIy()
     {
         var e;
-        this.GAg && ((e = this.X60.findIndex(e => e.IsMyRank)) < 0 ? this.GAg.ShowLockState() : (this.bvy.CopyFrom(this.X60[e]); this.bvy.ShowName = !0; this.GAg.Refresh(this.bvy, !1, e)))
+        this.GAg && ((e = this.X60.findIndex(e => e.IsMyRank)) < 0 ? this.GAg.ShowLockState() : (this.VIy.CopyFrom(this.X60[e]); this.VIy.ShowName = !0; this.GAg.Refresh(this.VIy, !1, e)))
     }
     Esi()
     {

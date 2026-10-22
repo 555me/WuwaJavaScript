@@ -54,7 +54,7 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
                     {
                         i.push(s.EntityId);
                         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s.EntityId);
-                        s.BeforeHide && o?.Entity?.GetComponent(225)?.AddTag(447365096)
+                        s.BeforeHide && o?.Entity?.GetComponent(227)?.AddTag(447365096)
                     }
                     this.CreateWaitEntityTask(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 34, "LevelEventSetBattleState CreateWaitEntityTask", ["EntityIds", i])
                 }
@@ -114,13 +114,13 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
     URe(t, e, i)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 34, "LevelEventSetBattleState AddTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(225);
+        e = e.Entity.GetComponent(227);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 34, "LevelEventSetBattleState AddTagByName", ["EntityId", t], ["TagName", i]), e.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)); this.SRe += 1; this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     ARe(t, e, i)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 34, "LevelEventSetBattleState RemoveTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(225);
+        e = e.Entity.GetComponent(227);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 34, "LevelEventSetBattleState RemoveTagByName", ["EntityId", t], ["TagName", i]), e.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)); this.SRe += 1; this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     TRe(t)
@@ -131,7 +131,7 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
         {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
             if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 32, "被通知Entity不合法", ["ID", a]), void this.FinishExecute(!1);
-            o = o.Entity.GetComponent(53);
+            o = o.Entity.GetComponent(54);
             if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 32, "被通知Entity没有AIComponent", ["ID", a]), void this.FinishExecute(!1);
             e.push(o.AiController), i.push(a)
         }
@@ -170,20 +170,20 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
         if (1 === e.Type)
         {
             var i = EntitySystem_1.EntitySystem.Get(e.EntityId);
-            if (i && i.GetComponent(53)?.AiController?.AiPatrol)
+            if (i && i.GetComponent(54)?.AiController?.AiPatrol)
             {
                 const o = i.GetComponent(1);
-                e = i.GetComponent(54);
+                e = i.GetComponent(55);
                 if (e && -1 !== e.GetLastPointRawIndex())
                     if (t.StandbyConfigs?.length)
                     {
                         if (t.StandbyConfigs)
-                            for (const a of t.StandbyConfigs) a.EmotionId && i.GetComponent(353)?.PlayEmotionBubbleById(a.EmotionId, !0);
+                            for (const a of t.StandbyConfigs) a.EmotionId && i.GetComponent(355)?.PlayEmotionBubbleById(a.EmotionId, !0);
                         const s = Protocol_1.Aki.Protocol.Mgs.create();
                         s.F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId());
                         s.u5n = e.GetCurrentPatrolSplineId();
                         s.c5n = e.GetLastPointRawIndex();
-                        s.m5n = 0, Net_1.Net.Call(24527, s; t =>
+                        s.m5n = 0, Net_1.Net.Call(22474, s; t =>
                         {
                             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 51, "请求状态机切换生态表演失败", ["CreatureId", s.F4n], ["PbDataId", o.CreatureData.GetPbDataId()], ["SplineId", s.u5n], ["Index", s.c5n], ["Tag", s.m5n])
                         })

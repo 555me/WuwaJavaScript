@@ -43,11 +43,11 @@ class SpecialSkillLinnai extends SpecialSkillBase_1.SpecialSkillBase
     OnStart()
     {
         var i = this.SpecialSkillComponent.Entity;
-        this.Gce = i.GetComponent(196);
-        this.jsg = i.GetComponent(226);
+        this.Gce = i.GetComponent(197);
+        this.jsg = i.GetComponent(228);
         this.RWr = i.GetComponent(38);
-        this.Lie = i.GetComponent(225);
-        this.rJo = i.GetComponent(117);
+        this.Lie = i.GetComponent(227);
+        this.rJo = i.GetComponent(118);
         this.Hsg = this.jsg?.InitTagListenerConfig(SPECIAL_TAG_LISTENER_DA; this.$sg) ?? 0;
         this.NSg = this.Lie?.ListenForTagAddOrRemove(35512583; this.VSg)
     }

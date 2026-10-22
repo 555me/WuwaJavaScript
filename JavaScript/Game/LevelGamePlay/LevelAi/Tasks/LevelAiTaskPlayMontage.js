@@ -21,7 +21,7 @@ class LevelAiTaskPlayMontage extends LevelAiTask_1.LevelAiTask
         this.NTe = t.LoopDuration ?? 0;
         this.OTe = t.RepeatTimes ?? 0;
         const e = this.CreatureDataComponent.Entity;
-        var s = e.GetComponent(52);
+        var s = e.GetComponent(53);
         i = {
             IsAbp: t.IsAbpMontage,
             MontageId: t.MontageId
@@ -32,7 +32,7 @@ class LevelAiTaskPlayMontage extends LevelAiTask_1.LevelAiTask
         let a = !1;
         return this.ZV_ = s.VolatileMontagePlayByLoad(3, i, r; s =>
         {
-            s && t.FaceExpressionId && (e?.GetComponent(207))?.ExpressionController?.ChangeFaceForExpression(s, t.FaceExpressionId)
+            s && t.FaceExpressionId && (e?.GetComponent(209))?.ExpressionController?.ChangeFaceForExpression(s, t.FaceExpressionId)
         }; s =>
         {
             a ? this.FinishLatentTask(0) : a = !0
@@ -40,7 +40,7 @@ class LevelAiTaskPlayMontage extends LevelAiTask_1.LevelAiTask
     }
     AbortTask()
     {
-        return this.CreatureDataComponent.Entity.GetComponent(52).VolatileMontageStopByLoad(3; this.ZV_, 0), 2
+        return this.CreatureDataComponent.Entity.GetComponent(53).VolatileMontageStopByLoad(3; this.ZV_, 0), 2
     }
 }
 exports.LevelAiTaskPlayMontage = LevelAiTaskPlayMontage;

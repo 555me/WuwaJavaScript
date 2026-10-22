@@ -10,9 +10,9 @@ class ElementalFieldBlockReactionForFire
 {
     constructor()
     {
-        this.pRM = new Set
+        this.J9M = new Set
     }
-    USy(e, r)
+    iwy(e, r)
     {
         var t;
         return !!r.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t) === r.Entity)
@@ -20,12 +20,12 @@ class ElementalFieldBlockReactionForFire
     ExecuteEnter(e, r)
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel;
-        t && !this.pRM.has(r.Id) && this.USy(e, r) && (t.RequestFireFieldBlock(); this.pRM.add(r.Id))
+        t && !this.J9M.has(r.Id) && this.iwy(e, r) && (t.RequestFireFieldBlock(); this.J9M.add(r.Id))
     }
     ExecuteLeave(e, r)
     {
         var t = ModelManager_1.ModelManager.ElementalCasketModel;
-        t && this.pRM.has(r.Id) && (t.ReleaseFireFieldBlock(); this.pRM.delete(r.Id))
+        t && this.J9M.has(r.Id) && (t.ReleaseFireFieldBlock(); this.J9M.delete(r.Id))
     }
 }
 exports.ElementalFieldBlockReactionForFire = ElementalFieldBlockReactionForFire;

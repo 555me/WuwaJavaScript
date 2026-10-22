@@ -53,7 +53,7 @@ this.ya_]]
         {
             var r, o, i, a, s, n, d;
             t = l[t];
-            t ? (d = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t); r = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(t); o = (n = ModelManager_1.ModelManager.TowerModel).GetRoleRemainCost(t, n.CurrentSelectDifficulties); a = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(n.CurrentSelectFloor)?.Cost ?? 0; a = (i = n.GetFloorIncludeRole(t, n.CurrentSelectFloor)) ? o : o - a; s = 0 < (s = this.DtS(t)) ? s : void 0; n = n.IsRoleCostEnough(t); d = {
+            t ? (d = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t); r = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(t); o = (n = ModelManager_1.ModelManager.TowerModel).GetRoleRemainCost(t, n.CurrentSelectDifficulties); a = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(n.CurrentSelectFloor)?.Cost ?? 0; a = (i = n.GetFloorIncludeRole(t, n.CurrentSelectFloor)) ? o : o - a; s = 0 < (s = this.nuS(t)) ? s : void 0; n = n.IsRoleCostEnough(t); d = {
                 Type: 2,
                 ItemConfigId: t,
                 SkinId: h.GetRoleDataById(t)?.RoleSkinId ?? 0,
@@ -78,7 +78,7 @@ this.ya_]]
         });
         this.GetText(1).SetText(h.FormationId.toString())
     }
-    DtS(e)
+    nuS(e)
     {
         for (const t of ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap)
             if (t[1].GetDataId() === e) return t[0];

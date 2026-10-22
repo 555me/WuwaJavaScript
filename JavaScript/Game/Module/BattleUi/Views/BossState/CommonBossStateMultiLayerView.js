@@ -108,7 +108,7 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     OnActivate()
     {
         super.OnActivate();
-        this.pdy();
+        this.pfy();
         this.Ife()
     }
     OnDeactivate()
@@ -120,17 +120,17 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     {
         this.b$a && this.Destroy()
     }
-    vdy()
+    vfy()
     {
         var t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 116, "yjjdebug", ["worldLevel", t]);
         var t = (this.GetEntity()?.GetComponent(0))?.GetMonsterComponent();
         return t?.LifeMaxCustomizationId && (t = LifeMaxCustomizationById_1.configLifeMaxCustomizationById.GetConfig(t.LifeMaxCustomizationId)) && 0 < t.CustomColorSet.length ? t.CustomColorSet : CommonParamById_1.configCommonParamById.GetStringArrayConfig("BossHpBarMultiLayer_Colors")
     }
-    pdy()
+    pfy()
     {
         var t;
-        s = this.vdy();
+        s = this.vfy();
         i = CommonParamById_1.configCommonParamById.GetStringConfig("BossHpBarMultiLayer_WhiteBar");
         e = (this.iKC = s.length; this.tKC = 0 < s.length && !s[0].startsWith("/Game/"), UE.Color.FromHex("ffffffff"));
         for (let i = 0; i < s.length; i++) this.tKC ? this.rKC.push(UE.Color.FromHex(s[i])) : (this.uKC.SetColor(e); this.SetHpBarColor(e); t = ResourceSystem_1.ResourceSystem.LoadAsync(s[i], UE.LGUISpriteData_BaseObject; t =>

@@ -145,7 +145,7 @@ class BulletController extends ControllerBase_1.ControllerBase
                 {
                     if (1 === m && S.Base.DestroyOnSkillEnd)
                     {
-                        var v = h.GetComponent(44);
+                        var v = h.GetComponent(45);
                         if (!v?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "勾选了技能结束是否销毁子弹, 技能组件不存在", ["bulletRowName", e], ["SkillId", r]), void BulletController.U7c(e);
                         if (!v.GetSkill(r)?.Active) return void BulletController.U7c(e)
                     }
@@ -218,7 +218,7 @@ class BulletController extends ControllerBase_1.ControllerBase
         t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t);
         l = new Protocol_1.Aki.Protocol.Gzn;
         return l.VVn = 0;
-        l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(27797, Protocol_1.Aki.Protocol.Gzn.create(l), () =>
+        l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(28634, Protocol_1.Aki.Protocol.Gzn.create(l), () =>
         {}), 0
     }
     static Y9o(t, e, l, r, o, i)
@@ -270,7 +270,7 @@ class BulletController extends ControllerBase_1.ControllerBase
     static z9o(t, e)
     {
         var l;
-        t = t.GetComponent(44)?.SkillTarget;
+        t = t.GetComponent(45)?.SkillTarget;
         return BulletConstant_1.BulletConstant.OpenCreateLog && (l = t?.Entity?.GetComponent(1)?.Owner?.GetName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 21, "获取技能目标", ["BulletId", e], ["Target", l ?? StringUtils_1.NONE_STRING]), t?.Valid ? t.Id : 0
     }
     static hNn()

@@ -97,7 +97,7 @@ this.E0]); this.FinishExecute(!0))
                 Type: IAction_1.ETeleportType.FixedPos
             }
         }, (n = new LevelGameplayActionsDefine_1.CommonActionInfo).Name = "SetPlayerPos"; n.Params = i, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 32, "[LevelEventMoveWithSpline.SetMoveAction] SetPlayerPos已为服务端行为，无法执行", ["ActionInfo", n]);
-        this.YLe && (this.sDe.Entity.GetComponent(3).ClearInput(), (i = this.sDe.Entity.GetComponent(70)).ClearMoveVectorCache(); i.SetActive(!1); n = this.sDe.Entity.GetComponent(45)) && n.EndOwnerAndFollowSkills();
+        this.YLe && (this.sDe.Entity.GetComponent(3).ClearInput(), (i = this.sDe.Entity.GetComponent(71)).ClearMoveVectorCache(); i.SetActive(!1); n = this.sDe.Entity.GetComponent(46)) && n.EndOwnerAndFollowSkills();
         this.ODe(t, e)
     }
     ODe(e, t)
@@ -116,7 +116,7 @@ this.E0]); this.FinishExecute(!0))
     }
     SceneItemMoveAlongPath(e, t)
     {
-        var i = this.sDe?.Entity?.GetComponent(145);
+        var i = this.sDe?.Entity?.GetComponent(146);
         if (i) switch (t?.Type)
         {
             case IComponent_1.ESplineType.Patrol:
@@ -164,7 +164,7 @@ this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndE
     {
         var i = this.gLe?.SplineEntityId;
         n = this.sDe?.Entity;
-        i && (n = n && n.GetComponent(257)) ? (n.MoveAlongPath(
+        i && (n = n && n.GetComponent(259)) ? (n.MoveAlongPath(
         {
             SplineId: i,
             ForceToFirstPoint: !!this.gLe?.IsForceToFirstPoint,

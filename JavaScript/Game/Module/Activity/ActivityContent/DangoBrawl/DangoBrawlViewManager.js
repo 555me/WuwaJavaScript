@@ -12,32 +12,32 @@ class DangoBrawlViewManager
 {
     static TryBlockIfHolding(r)
     {
-        var o = ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController();
-        return !(!o || !o.GetInteractionFsm().IsBlocking() || void 0 !== r && r === o.FsmSourceUid || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips006"), 0))
+        var e = ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController();
+        return !(!e || !e.GetInteractionFsm().IsBlocking() || void 0 !== r && r === e.FsmSourceUid || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips006"), 0))
     }
     static TryBlockIfThreeChoose(r = !0)
     {
-        return !!ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.IsThreeChooseBlocking() && (r && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips001"), !0)
+        return !!(ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController())?.GetViewIsInThreeChoose() && (r && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips001"), !0)
     }
     static TryBlockIfLayerMode(r = !0)
     {
         return !!(ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController())?.IsLayerMode && (r && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips007"), !0)
     }
-    static TryBlockIfCombineUniqueWeapon(r; o = !0)
+    static TryBlockIfCombineUniqueWeapon(r; e = !0)
     {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
-        return !!e && ((e = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.IsBlockedByUniqueWeapon(e, r)) && o && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips008"), e)
+        var o = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
+        return !!o && ((o = DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.IsBlockedByUniqueWeapon(o, r)) && e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips008"), o)
     }
     static TryBlockIfOverWeight(r = !0)
     {
-        var o;
-        e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
-        return !!e && (o = ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.GetViewCost() ?? 0, (e = (e.FightersServerData.GetSelfFighter()?.Cost ?? 0) < o) && r && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips002"), e)
+        var e;
+        o = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
+        return !!o && (e = ModelManager_1.ModelManager.DangoBrawlModel?.GetDataController()?.GetViewCost() ?? 0, (o = (o.FightersServerData.GetSelfFighter()?.Cost ?? 0) < e) && r && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips002"), o)
     }
-    static TryBlockIfNoEnoughtCoin(r; o = !0)
+    static TryBlockIfNoEnoughtCoin(r; e = !0)
     {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
-        return !!e && ((r = r > e.ShopCoin) && o && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips003"), r)
+        var o = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
+        return !!o && ((r = r > o.ShopCoin) && e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DangoBrawlTips003"), r)
     }
     static TryBlockHoverEffect()
     {

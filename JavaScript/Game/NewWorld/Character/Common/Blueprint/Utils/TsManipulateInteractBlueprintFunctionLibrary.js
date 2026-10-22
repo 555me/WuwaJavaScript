@@ -17,7 +17,7 @@ class TsManipulateInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionL
     {}
     static GetManipulateInteractComp(t)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 75);
         return t?.Valid ? t : void 0
     }
     static GetMechascoutDragInteractType(t)
@@ -39,7 +39,7 @@ class TsManipulateInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionL
         if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[StartMechascoutDragInteract] 未找到有效触发点"), !1;
         const o = EntitySystem_1.EntitySystem.GetComponent(t, 32);
         if (!o?.Valid) return !1;
-        const i = EntitySystem_1.EntitySystem.GetComponent(t, 193);
+        const i = EntitySystem_1.EntitySystem.GetComponent(t, 194);
         if (!i?.Valid) return !1;
         e.StartMechascoutDragInteract();
         const u = a.Entity.GetComponent(1);
@@ -67,19 +67,19 @@ class TsManipulateInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionL
     static AttachMechascoutManipulateActorToSocket(t)
     {
         var e, a;
-        c = EntitySystem_1.EntitySystem.GetComponent(t, 73);
-        return c ? (a = c.GetHoldingEntity())?.Valid ? (e = a.GetComponent(174))?.Valid ? (t = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && t.Actor?.Mesh ? (a = a.GetComponent(1)?.Owner)?.IsValid() ? (a.K2_AttachToComponent(t.Actor.Mesh, TsManipulateInteractBlueprintFunctionLibrary.MechascoutManipulateAttachSocket, 2, 2, 2, !1); e.SetEnableTargetLocationCalculation(!1), e.ActorComp?.Valid && (e.ActorComp.PhysicsMode = 0), c.MarkCastOnDetach(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 目标Actor无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 角色Mesh无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 控物组件无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 无有效交互点"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 组件无效"), !1)
+        c = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        return c ? (a = c.GetHoldingEntity())?.Valid ? (e = a.GetComponent(175))?.Valid ? (t = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && t.Actor?.Mesh ? (a = a.GetComponent(1)?.Owner)?.IsValid() ? (a.K2_AttachToComponent(t.Actor.Mesh, TsManipulateInteractBlueprintFunctionLibrary.MechascoutManipulateAttachSocket, 2, 2, 2, !1); e.SetEnableTargetLocationCalculation(!1), e.ActorComp?.Valid && (e.ActorComp.PhysicsMode = 0), c.MarkCastOnDetach(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 目标Actor无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 角色Mesh无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 控物组件无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 无有效交互点"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 组件无效"), !1)
     }
     static DetachMechascoutManipulateActor(t)
     {
         var e, a;
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 73);
-        return t ? (a = t.GetHoldingEntity())?.Valid ? (e = a.GetComponent(174))?.Valid ? (a = a.GetComponent(1)?.Owner)?.IsValid() ? (a.K2_DetachFromActor(1, 1, 1); e.SetEnableTargetLocationCalculation(!0), t.TryCastOnDetach(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[DetachMechascoutInteractActor] 目标Actor无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[DetachMechascoutManipulateActor] 控物组件无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[DetachMechascoutInteractActor] 无有效交互点"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 组件无效"), !1)
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        return t ? (a = t.GetHoldingEntity())?.Valid ? (e = a.GetComponent(175))?.Valid ? (a = a.GetComponent(1)?.Owner)?.IsValid() ? (a.K2_DetachFromActor(1, 1, 1); e.SetEnableTargetLocationCalculation(!0), t.TryCastOnDetach(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[DetachMechascoutInteractActor] 目标Actor无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[DetachMechascoutManipulateActor] 控物组件无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[DetachMechascoutInteractActor] 无有效交互点"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[AttachMechascoutManipulateActorToSocket] 组件无效"), !1)
     }
     static TryBeginDragSkill(t, e)
     {
         e = TsManipulateInteractBlueprintFunctionLibrary.SkillIdMap.get(e);
-        void 0 === e || e <= 0 || (t = EntitySystem_1.EntitySystem.GetComponent(t, 44))?.Valid && t.BeginSkill(e,
+        void 0 === e || e <= 0 || (t = EntitySystem_1.EntitySystem.GetComponent(t, 45))?.Valid && t.BeginSkill(e,
         {
             Reason: "[StartMechascoutDragInteract]"
         })

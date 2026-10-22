@@ -25,7 +25,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         this.IdC = new KurotatoItemInfoTipPanel_1.KurotatoItemInfoTipPanel;
         this.Mcg = void 0;
         this.Scg = [];
-        this.SMy = t => this.f6m === t.Type && (0 === t.Type ? this.KO1 === t.IncId : this.KO1 === t.Id);
+        this.Fwy = t => this.f6m === t.Type && (0 === t.Type ? this.KO1 === t.IncId : this.KO1 === t.Id);
         this.ywf = (t, e) =>
         {
             if (e)
@@ -36,7 +36,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                     for (let t = 0; t < this.Scg.length; t++)
                     {
                         var i = this.Mcg?.GetProxyByGridIndex(t);
-                        if (i instanceof WeaponGridItem && this.SMy(i.Data))
+                        if (i instanceof WeaponGridItem && this.Fwy(i.Data))
                         {
                             i.SetSelected(!1);
                             break
@@ -115,7 +115,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                 PreWaveDealtDamage: d.PreWaveDealtDamage
             };
             o.OnClickCb = this.ywf;
-            o.IsSelectedCb = this.SMy;
+            o.IsSelectedCb = this.Fwy;
             this.Scg.push(o)
         }
         for (let t = e.length; t < a; t++)
@@ -128,7 +128,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                 Count: 0
             };
             n.OnClickCb = this.ywf;
-            n.IsSelectedCb = this.SMy;
+            n.IsSelectedCb = this.Fwy;
             this.Scg.push(n)
         }
         h = new GridTitleItemData;
@@ -146,7 +146,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                 Count: c.Count
             };
             l.OnClickCb = this.ywf;
-            l.IsSelectedCb = this.SMy;
+            l.IsSelectedCb = this.Fwy;
             this.Scg.push(l)
         }
         r.length <= 0 && this.Scg.push(new OverviewEmptyGridData)
@@ -163,7 +163,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         for (let t = 0; t < this.Scg.length; t++)
         {
             var i = this.Scg[t];
-            if (i instanceof OverviewGridItemData && (e = !0; this.SMy(i.Data)))
+            if (i instanceof OverviewGridItemData && (e = !0; this.Fwy(i.Data)))
             {
                 this.Xpt = this.Mcg?.GetProxyByGridIndex(t);
                 break

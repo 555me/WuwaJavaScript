@@ -11,7 +11,7 @@ class FlowActionOpenSystemBoard extends FlowActionLevelAsyncAction_1.FlowActionL
 {
     OnExecute()
     {
-        ModelManager_1.ModelManager.SequenceModel.IsPlaying && ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableSkipPlotByReason(!1, FlowActionOpenSystemBoard.LwM), super.OnExecute()
+        ModelManager_1.ModelManager.SequenceModel.IsPlaying && ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableSkipPlotByReason(!1, FlowActionOpenSystemBoard.r9M), super.OnExecute()
     }
     OnBackgroundExecute()
     {
@@ -19,8 +19,8 @@ class FlowActionOpenSystemBoard extends FlowActionLevelAsyncAction_1.FlowActionL
     }
     OnActionFinish(e)
     {
-        ModelManager_1.ModelManager.SequenceModel.IsPlaying && ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableSkipPlotByReason(!0, FlowActionOpenSystemBoard.LwM);
+        ModelManager_1.ModelManager.SequenceModel.IsPlaying && ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableSkipPlotByReason(!0, FlowActionOpenSystemBoard.r9M);
         this.FinishExecute(!0)
     }
-}(exports.FlowActionOpenSystemBoard = FlowActionOpenSystemBoard).LwM = "OpenSystemBoard";
+}(exports.FlowActionOpenSystemBoard = FlowActionOpenSystemBoard).r9M = "OpenSystemBoard";
 //# sourceMappingURL=FlowActionOpenSystemBoard.js.map

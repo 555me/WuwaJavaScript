@@ -57,7 +57,7 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase
         this.ldt = [];
         this.jgg = !1;
         this.$gg = void 0;
-        this.urM = !1;
+        this.kvM = !1;
         this.VKC = !1;
         this.zHu = (t, i) =>
         {
@@ -160,7 +160,7 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase
     Refresh(t)
     {
         var i = t?.Id ?? 0;
-        i !== this.E0 && (this.YLm(); this.crM(); this.E0 = i; this.$te = t?.CheckGetComponent(190); this.Xte = t?.CheckGetComponent(225); this.m1t = t?.CheckGetComponent(230); i = (t?.CheckGetComponent(0))?.GetBaseInfo()?.Category.MonsterMatchType ?? 3; this.Ymg = HeadStateWeaknessItem.zmg.get(i) ?? CD_BUFF_ID; this.jgg = !1), t && this.$te && this.Xte ? (this.zLm(); this.drM(); this.X7f = ModelManager_1.ModelManager.BattleUiModel.GetRoleSpecialState(4); this.Rjt = this.Xte.HasTag(lockTag); this.DP_ = this.Xte.HasTag(fullTag); this.eEc = this.Xte.HasTag(cdTag); this.Dxf = this.Xte.HasTag(deBuffTag); this.K7f = this.Xte.HasTag(forbidTag); this.zpm = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp); this.BY = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax); this.Gdl(); this.WLm(); this.GetItem(8).SetUIActive(this.eEc); this.xxf()) : (this.Rjt = !1; this.DP_ = !1; this.eEc = !1; this.Dxf = !1; this.K7f = !1; this.zpm = 0; this.BY = 0; this.OLm = void 0; this.WLm());
+        i !== this.E0 && (this.YLm(); this.GvM(); this.E0 = i; this.$te = t?.CheckGetComponent(191); this.Xte = t?.CheckGetComponent(227); this.m1t = t?.CheckGetComponent(232); i = (t?.CheckGetComponent(0))?.GetBaseInfo()?.Category.MonsterMatchType ?? 3; this.Ymg = HeadStateWeaknessItem.zmg.get(i) ?? CD_BUFF_ID; this.jgg = !1), t && this.$te && this.Xte ? (this.zLm(); this.OvM(); this.X7f = ModelManager_1.ModelManager.BattleUiModel.GetRoleSpecialState(4); this.Rjt = this.Xte.HasTag(lockTag); this.DP_ = this.Xte.HasTag(fullTag); this.eEc = this.Xte.HasTag(cdTag); this.Dxf = this.Xte.HasTag(deBuffTag); this.K7f = this.Xte.HasTag(forbidTag); this.zpm = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp); this.BY = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax); this.Gdl(); this.WLm(); this.GetItem(8).SetUIActive(this.eEc); this.xxf()) : (this.Rjt = !1; this.DP_ = !1; this.eEc = !1; this.Dxf = !1; this.K7f = !1; this.zpm = 0; this.BY = 0; this.OLm = void 0; this.WLm());
         this.Lri()
     }
     zLm()
@@ -179,13 +179,13 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase
         for (const t of this.ldt) t.EndTask();
         this.ldt.length = 0
     }
-    drM()
+    OvM()
     {
-        this.urM || (this.urM = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged; this.zHu))
+        this.kvM || (this.kvM = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged; this.zHu))
     }
-    crM()
+    GvM()
     {
-        this.urM && (this.urM = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged; this.zHu))
+        this.kvM && (this.kvM = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged; this.zHu))
     }
     mdt(t, i)
     {

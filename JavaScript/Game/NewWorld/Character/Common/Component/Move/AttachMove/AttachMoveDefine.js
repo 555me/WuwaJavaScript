@@ -29,71 +29,71 @@ class FollowerAttachHelper
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
-        this.gsy = void 0;
-        this.ZZv = void 0;
-        this.eey = 0;
-        this.fsy = !1;
-        this.OuS = void 0;
-        this.quS = 0
+        this.fhy = void 0;
+        this.fey = void 0;
+        this.Cey = 0;
+        this.Chy = !1;
+        this.sMS = void 0;
+        this.aMS = 0
     }
     Init(t)
     {
         this.Hte = t.GetComponent(3);
-        this.Gce = t.GetComponent(50);
-        this.oRe = t.GetComponent(195);
-        this.gsy = t.GetComponent(130)
+        this.Gce = t.GetComponent(51);
+        this.oRe = t.GetComponent(196);
+        this.fhy = t.GetComponent(131)
     }
     IsAttached()
     {
-        return this.fsy
+        return this.Chy
     }
     GetLeader()
     {
-        return this.ZZv
+        return this.fey
     }
     AttachToLeader(t, o, e)
     {
         return !this.Hte?.Actor?.IsValid() || !t?.Actor.Mesh?.IsValid() || o.length < 1 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove] AttachToLeader 失败：参数无效", ["PbDataId";
-this.Hte?.CreatureData.GetPbDataId()], ["AttachSocket", o]), !1) : (this.ZZv = t; this.Csy(!1, "[AttachMove] AttachToLeader"); this.Gce?.SetLockedRotation(!0); this.psy(t, o, e) ? this.fsy = !0 : (this.FuS("[AttachMove] AttachToLeader rollback"); this.Gce?.SetLockedRotation(!1); this.Csy(!0, "[AttachMove] AttachToLeader rollback"); this.ZZv = void 0, !1))
+this.Hte?.CreatureData.GetPbDataId()], ["AttachSocket", o]), !1) : (this.fey = t; this.phy(!1, "[AttachMove] AttachToLeader"); this.Gce?.SetLockedRotation(!0); this.vhy(t, o, e) ? this.Chy = !0 : (this.hMS("[AttachMove] AttachToLeader rollback"); this.Gce?.SetLockedRotation(!1); this.phy(!0, "[AttachMove] AttachToLeader rollback"); this.fey = void 0, !1))
     }
     DetachFromLeader()
     {
-        this.fsy && (this.vsy(); this.FuS("[AttachMove] DetachFromLeader"); this.Csy(!0, "[AttachMove] DetachFromLeader"); this.Gce?.SetLockedRotation(!1); this.fsy = !1; this.ZZv = void 0)
+        this.Chy && (this.yhy(); this.hMS("[AttachMove] DetachFromLeader"); this.phy(!0, "[AttachMove] DetachFromLeader"); this.Gce?.SetLockedRotation(!1); this.Chy = !1; this.fey = void 0)
     }
     Dispose()
     {
-        this.fsy && this.DetachFromLeader();
+        this.Chy && this.DetachFromLeader();
         this.Hte = void 0;
         this.Gce = void 0;
         this.oRe = void 0;
-        this.gsy = void 0
+        this.fhy = void 0
     }
-    psy(t, o, e)
+    vhy(t, o, e)
     {
         var h, i, s, r, a;
-        return !!t.Actor.Mesh && (h = new UE.FName(o); i = t.Actor.Mesh.D_GetSocketTransform(h, 1); s = t.ActorTransform; s = UE.KismetMathLibrary.D_ComposeTransforms(i, s); e = e.ToUeTransform(); s = UE.KismetMathLibrary.D_ComposeTransforms(e, s); r = this.Hte.ActorTransform.GetTranslation(), (a = this.Hte.Actor.CharacterMovement)?.IsValid() && (this.OuS = a.MovementMode; this.quS = a.CustomMovementMode; a.SetMovementMode(0, 0)); this.Hte.Actor.D_K2_SetActorTransformForce(s, !1, void 0, !0), !!AttachToActorController_1.AttachToActorController.AttachToComponent(this.Hte.Actor, t.Actor.Mesh, 2, "FollowerAttachHelper.DoSocketAttach", h, 0, 0, 0, !1)) && ((a = this.Hte.Actor.RootComponent)?.IsValid() && a.D_K2_SetRelativeTransform(e, !1, void 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove] DoSocketAttach", ["AttachSocket", o], ["AttachRule", "KeepRelative"], ["SocketRTSActor_Loc";
+        return !!t.Actor.Mesh && (h = new UE.FName(o); i = t.Actor.Mesh.D_GetSocketTransform(h, 1); s = t.ActorTransform; s = UE.KismetMathLibrary.D_ComposeTransforms(i, s); e = e.ToUeTransform(); s = UE.KismetMathLibrary.D_ComposeTransforms(e, s); r = this.Hte.ActorTransform.GetTranslation(), (a = this.Hte.Actor.CharacterMovement)?.IsValid() && (this.sMS = a.MovementMode; this.aMS = a.CustomMovementMode; a.SetMovementMode(0, 0)); this.Hte.Actor.D_K2_SetActorTransformForce(s, !1, void 0, !0), !!AttachToActorController_1.AttachToActorController.AttachToComponent(this.Hte.Actor, t.Actor.Mesh, 2, "FollowerAttachHelper.DoSocketAttach", h, 0, 0, 0, !1)) && ((a = this.Hte.Actor.RootComponent)?.IsValid() && a.D_K2_SetRelativeTransform(e, !1, void 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove] DoSocketAttach", ["AttachSocket", o], ["AttachRule", "KeepRelative"], ["SocketRTSActor_Loc";
 i.GetTranslation()], ["AttachLocal_Loc";
 e.GetTranslation()], ["RootRelative_Loc", a?.D_GetRelativeTransform().GetTranslation()], ["NpcLoc_Before", r], ["NpcLoc_Target";
 s.GetTranslation()], ["NpcLoc_After";
 this.Hte.ActorTransform.GetTranslation()]), !0)
     }
-    vsy()
+    yhy()
     {
         this.Hte?.Actor?.IsValid() && AttachToActorController_1.AttachToActorController.DetachActor(this.Hte.Actor, !1, "FollowerAttachHelper.DoDetach", 1, 1, 1)
     }
-    FuS(t)
+    hMS(t)
     {
-        var o = this.OuS;
+        var o = this.sMS;
         void 0 !== o && (this.Hte?.Actor.KuroSetMovementMode(
         {
             Mode: o,
-            CustomMode: this.quS,
+            CustomMode: this.aMS,
             Context: t
-        }); this.OuS = void 0; this.quS = 0)
+        }); this.sMS = void 0; this.aMS = 0)
     }
-    Csy(t, o)
+    phy(t, o)
     {
-        this.gsy && this.gsy.Valid && (t && this.eey ? (this.gsy.Enable(this.eey, o); this.eey = 0; this.oRe?.ConsumeRootMotion()) : t || this.eey || (this.eey = this.gsy.Disable(o)))
+        this.fhy && this.fhy.Valid && (t && this.Cey ? (this.fhy.Enable(this.Cey, o); this.Cey = 0; this.oRe?.ConsumeRootMotion()) : t || this.Cey || (this.Cey = this.fhy.Disable(o)))
     }
 }
 exports.FollowerAttachHelper = FollowerAttachHelper;

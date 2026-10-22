@@ -45,8 +45,8 @@ class TsTaskTurnToTargetContinuously extends TsTaskAbortImmediatelyBase_1.defaul
         if (s)
         {
             var i = s.CharActorComp;
-            let t = s.AiHateList.GetCurrentTarget()?.Entity?.GetComponent(3);
-            this.TsBlackboardKeyActor === CURRENT_PLAYER ? t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(3) : this.TsBlackboardKeyActor && (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(s.CharAiDesignComp.Entity.Id; this.TsBlackboardKeyActor)) && (t = EntitySystem_1.EntitySystem.GetComponent(s, 3)), t ? (AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(i, t.ActorLocationProxy; this.TsTurnSpeed); this.TsEndAfterTurnToTarget && GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(i) < TOLERANCE_ANGLE && this.FinishExecute(!0)) : this.FinishExecute(!1)
+            let t = s.AiHateList.GetCurrentTarget()?.Entity?.GetComponent(1);
+            this.TsBlackboardKeyActor === CURRENT_PLAYER ? t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(1) : this.TsBlackboardKeyActor && (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(s.CharAiDesignComp.Entity.Id; this.TsBlackboardKeyActor)) && (t = EntitySystem_1.EntitySystem.GetComponent(s, 1)), t ? (AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(i, t.ActorLocationProxy; this.TsTurnSpeed); this.TsEndAfterTurnToTarget && GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(i) < TOLERANCE_ANGLE && this.FinishExecute(!0)) : this.FinishExecute(!1)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]);

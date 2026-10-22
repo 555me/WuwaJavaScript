@@ -10,7 +10,7 @@ class LevelEventInteractGravityFlip extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, t)
     {
-        e && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 323)) && (e.ExecuteInteract(); this.FinishExecute(!0))
+        e && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 325)) && (e.ExecuteInteract(); this.FinishExecute(!0))
     }
 }
 exports.LevelEventInteractGravityFlip = LevelEventInteractGravityFlip;

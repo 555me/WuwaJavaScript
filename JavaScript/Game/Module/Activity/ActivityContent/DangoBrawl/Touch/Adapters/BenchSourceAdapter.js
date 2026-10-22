@@ -23,16 +23,16 @@ class BenchSourceAdapter
     {
         this.Pe = void 0;
         this.nx = void 0;
-        this.ZbS = void 0;
+        this.T7S = void 0;
         this.Pe = e;
         this.nx = r;
-        this.ZbS = a
+        this.T7S = a
     }
     get Kind()
     {
         return DangoBrawlDefine_1.EDragSourceKind.Bench
     }
-    static get abS()
+    static get U8S()
     {
         return ModelManager_1.ModelManager.DangoBrawlModel.GetRollbackController()
     }
@@ -52,7 +52,7 @@ class BenchSourceAdapter
         if (void 0 === o || !o.IsValid() || !t.IsValid()) return Promise.resolve(void 0);
         DangoBrawlUtil_1.DangoBrawlUtil.ReparentMoveKeepWorld(t, o);
         t = new RealVisual_1.RealVisual(DangoBrawlDefine_1.EDragSourceKind.Bench, e, r.MyConfigId, r.MyTemplateType, r.MyRotation, a, []);
-        return t.DragAnchorOffset = this.ZbS.DragAnchorOffset(r.MyTemplateType), Promise.resolve(new DangoBrawlInterface_1.BuildResult(t))
+        return t.DragAnchorOffset = this.T7S.DragAnchorOffset(r.MyTemplateType), Promise.resolve(new DangoBrawlInterface_1.BuildResult(t))
     }
     Cancel(e, r)
     {
@@ -70,25 +70,24 @@ class BenchSourceAdapter
         switch (r.Kind)
         {
             case DangoBrawlDefine_1.EDragTargetKind.Bench:
-                return this.Bay(e, r);
+                return this.qly(e, r);
             case DangoBrawlDefine_1.EDragTargetKind.Bag:
-                return this.vQv(l, e, r, i, o);
+                return this.XQv(l, e, r, i, o);
             case DangoBrawlDefine_1.EDragTargetKind.Shop:
-                return BenchSourceAdapter.kay(l, e);
+                return BenchSourceAdapter.Oly(l, e);
             default:
                 return !1
         }
     }
-    Bay(e, r)
+    qly(e, r)
     {
         return void 0 !== r.Bench && (this.Pe.BenchData.MoveItem(e.SourceUid, r.Bench.LguiPos, r.Bench.Rotate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBench, e.SourceUid), !0)
     }
-    async vQv(e, r, a, o, t)
+    async XQv(e, r, a, o, t)
     {
         var n = this.Pe.BagpackData;
         i = this.Pe.BenchData;
         if (void 0 === a.Bag) return !1;
-        if (e.IsBagOperatePending) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, `[协议闸门] 拦截落定 uid=${r.SourceUid} source=Bench target=Bag（上一发背包操作未回包）`), !1;
         var l = DangoBrawlServerData_1.DangoBrawlBackPackItemServerData.MakeData(o.MyUid, o.MyConfigId, a.Bag.LeftTopPos, a.Bag.Rotate);
         l = new DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData(l);
         _ = o.MyDropLguiPos;
@@ -104,9 +103,9 @@ class BenchSourceAdapter
         n.q6n = l;
         i = [], void 0 !== t && i.push(...t), i.push(n);
         o = await e.RequestBagOperate(i);
-        return o || (BenchSourceAdapter.abS.RestoreToServerAnchor([r.SourceUid]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BenchSourceAdapter] RPC 失败，已回滚至服务器锚点")), o
+        return o || (BenchSourceAdapter.U8S.RestoreToServerAnchor([r.SourceUid]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[BenchSourceAdapter] RPC 失败，已回滚至服务器锚点")), o
     }
-    static async kay(e, r)
+    static async Oly(e, r)
     {
         var a, o, t, n;
         return DangoBrawlUtil_1.DangoBrawlUtil.IsItemBlockSell(r.ConfigId) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(DangoBrawlDefine_1.EDangoBrawlTextKey.BackpackViewCantSellText), !1) : (o = void 0 !== (a = ModelManager_1.ModelManager.DangoBrawlModel?.GetViewRegistry()?.GetBackpackView()); t = 0 < DangoBrawlUtil_1.DangoBrawlUtil.GetSellPrice(r.ConfigId); n = a?.BeginSellCoinHold() ?? 0, await e.RequestShopSell(r.SourceUid, !0, void 0, o) ? (await DangoBrawlUtil_1.DangoBrawlUtil.FinishSellAsync(r.SourceUid, n, DangoBrawlDefine_1.DangoBrawlConst.SellFlyDurationDrag, DangoBrawlDefine_1.DangoBrawlSeqKey.BackpackShopSell, t), !0) : (a?.CancelSell(n), !1))
@@ -121,9 +120,9 @@ class BenchSourceAdapter
             if (void 0 !== n) switch (r.Kind)
             {
                 case DangoBrawlDefine_1.EDragTargetKind.Bench:
-                    return this.Gay(e, r);
+                    return this.Fly(e, r);
                 case DangoBrawlDefine_1.EDragTargetKind.Bag:
-                    return this.qay(e, r, n);
+                    return this.Nly(e, r, n);
                 default:
                     return
             }
@@ -134,11 +133,11 @@ class BenchSourceAdapter
         var a;
         return r.Kind !== DangoBrawlDefine_1.EDragTargetKind.Bag || void 0 === r.Bag ? [] : ((a = Protocol_1.Aki.Protocol.Sev.create()).gz0 = e.SourceUid, (e = Protocol_1.Aki.Protocol.Mev.create()).iPs = r.Bag.LeftTopPos.ColIndex; e.rPs = r.Bag.LeftTopPos.RowIndex; e.g8n = r.Bag.Rotate; a.nKn = Protocol_1.Aki.Protocol.Yz0.Proto_BenchToNormal; a.q6n = e, [a])
     }
-    Gay(e, r)
+    Fly(e, r)
     {
-        if (void 0 !== r.Bench) return this.Pe.BenchData.MoveItem(e.SourceUid, r.Bench.LguiPos, r.Bench.Rotate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBench, e.SourceUid), BenchSourceAdapter.abS.TakeSnapshot([])
+        if (void 0 !== r.Bench) return this.Pe.BenchData.MoveItem(e.SourceUid, r.Bench.LguiPos, r.Bench.Rotate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBench, e.SourceUid), BenchSourceAdapter.U8S.TakeSnapshot([])
     }
-    qay(e, r, a)
+    Nly(e, r, a)
     {
         if (void 0 !== r.Bag)
         {
@@ -147,7 +146,7 @@ class BenchSourceAdapter
             n = a.MyDropLguiPos;
             r = DangoBrawlServerData_1.DangoBrawlBackPackItemServerData.MakeData(a.MyUid, a.MyConfigId, r.Bag.LeftTopPos, r.Bag.Rotate);
             r = new DangoBrawlBackpackItemData_1.DangoBrawlBackpackItemData(r);
-            if (t.DelItemDataFromMap(e.SourceUid), o.AddItemData(r)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBag, e.SourceUid), BenchSourceAdapter.abS.TakeSnapshot([Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
+            if (t.DelItemDataFromMap(e.SourceUid), o.AddItemData(r)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDangoBrawlBagOperated, DangoBrawlDefine_1.EBagOpKind.BenchToBag, e.SourceUid), BenchSourceAdapter.U8S.TakeSnapshot([Object.assign(new DangoBrawlInterface_1.OpSnapshotItem,
             {
                 Item: r,
                 RestoreTo: DangoBrawlDefine_1.ERestoreZone.Bench,

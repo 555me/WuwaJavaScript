@@ -16,8 +16,8 @@ class DangoBrawlOperationDispatcher
 {
     constructor()
     {
-        this.AbS = new Map;
-        this.UbS = e =>
+        this.o7S = new Map;
+        this.n7S = e =>
         {
             this.Execute(DangoBrawlDefine_1.EDangoBrawlOptionType.Rotate, e)
         };
@@ -28,11 +28,11 @@ class DangoBrawlOperationDispatcher
     }
     pUr(e)
     {
-        this.AbS.set(e.Type, e)
+        this.o7S.set(e.Type, e)
     }
     Get(e)
     {
-        return this.AbS.get(e)
+        return this.o7S.get(e)
     }
     CanExecute(e; t = DangoBrawlDefine_1.DANGO_BRAWL_INVALID_ID)
     {
@@ -44,11 +44,11 @@ class DangoBrawlOperationDispatcher
     }
     Start()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRotateRequest; this.UbS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlRotateRequest; this.n7S)
     }
     Stop()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRotateRequest; this.UbS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlRotateRequest; this.n7S)
     }
 }
 exports.DangoBrawlOperationDispatcher = DangoBrawlOperationDispatcher;

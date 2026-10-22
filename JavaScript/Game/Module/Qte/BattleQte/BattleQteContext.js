@@ -57,7 +57,7 @@ this.BattleQteId]);
     {
         if (r)
         {
-            var s = a.GetComponent(225);
+            var s = a.GetComponent(227);
             let e = !0;
             o = void 0;
             if (s)
@@ -87,7 +87,7 @@ this.BattleQteId]);
                 let e = void 0;
                 var m = t.AddBuffs;
                 c = m.Num();
-                if (0 < c && (e = e ?? a.GetComponent(192)))
+                if (0 < c && (e = e ?? a.GetComponent(193)))
                     for (let t = 0; t < c; t++)
                     {
                         var C = Number(m.Get(t));
@@ -100,7 +100,7 @@ this.BattleQteId]);
                     }
                 var h = t.RemoveBuffs;
                 u = h.Num();
-                if (0 < u && (e = e ?? a.GetComponent(192)))
+                if (0 < u && (e = e ?? a.GetComponent(193)))
                     for (let t = 0; t < u; t++)
                     {
                         var f = Number(h.Get(t));
@@ -116,7 +116,7 @@ this.BattleQteId]);
                 }
                 var M;
                 B = t.UseSkillId;
-                T = (B && (M = a.GetComponent(45)) && (-1 !== t.ChangeMainSkillPriority && (T = M?.CurrentSkill) && !T.SkillGenres.includes(3) && M.SetSkillPriority(T.SkillId, t.ChangeMainSkillPriority), M.BeginSkill(B,
+                T = (B && (M = a.GetComponent(46)) && (-1 !== t.ChangeMainSkillPriority && (T = M?.CurrentSkill) && !T.SkillGenres.includes(3) && M.SetSkillPriority(T.SkillId, t.ChangeMainSkillPriority), M.BeginSkill(B,
                 {
                     Reason: "BattleQteContext.HandleActionInternal"
                 })), t.CustomAction);

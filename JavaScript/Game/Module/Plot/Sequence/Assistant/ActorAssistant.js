@@ -65,7 +65,7 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.mh0 = Vector_1.Vector.Create();
         this.gh0 = Rotator_1.Rotator.Create();
         this.fh0 = void 0;
-        this.$TS = !1
+        this.Z3S = !1
     }
     Load(e)
     {
@@ -80,7 +80,7 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     PreAllPlay(t)
     {
         var e;
-        if ((PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Stop("ActorAssistant.PreAllPlay"), !this.Model.DoNotHandlePlayerForControlEntityMode && this.Model.SequenceData.SaveFinalTransform && (r = (r = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && r.Entity?.GetComponent(250)?.IsOnVehicle && "Motorcycle" === r.Entity?.GetComponent(250)?.VehicleType; e = Global_1.Global.BaseCharacter, !r) && e && e.KuroSetMovementMode(
+        if ((PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Stop("ActorAssistant.PreAllPlay"), !this.Model.DoNotHandlePlayerForControlEntityMode && this.Model.SequenceData.SaveFinalTransform && (r = (r = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && r.Entity?.GetComponent(252)?.IsOnVehicle && "Motorcycle" === r.Entity?.GetComponent(252)?.VehicleType; e = Global_1.Global.BaseCharacter, !r) && e && e.KuroSetMovementMode(
             {
                 Mode: e.CharacterMovement.DefaultLandMovementMode,
                 Context: "[Plot Sequence: ActorAssistant.PreAllPlay]"
@@ -90,7 +90,7 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
                 var i = this.PreLoadNpcMap.get(n);
                 if (i && this.Model.BlendInCharacters)
                 {
-                    var o = this.kcM(this.Model.BlendInCharacters, i.Mesh?.SkeletalMesh);
+                    var o = this.vDM(this.Model.BlendInCharacters, i.Mesh?.SkeletalMesh);
                     if (i && o)
                     {
                         const a = o;
@@ -169,7 +169,7 @@ a.GetName()])
             {
                 var e;
                 i = this.PreLoadNpcMap.get(l);
-                i && this.Model.BlendOutCharacters && (e = this.kcM(this.Model.BlendOutCharacters, i.Mesh?.SkeletalMesh), i) && e && (SequenceUtils_1.SequenceUtils.BeginSeqSwitchPose(e, e, i; this.Model.SequenceData.AnimationBlendOutTime) ? (t = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "[NPC Blend]BeginSwitchPose 开始", ["Actor";
+                i && this.Model.BlendOutCharacters && (e = this.vDM(this.Model.BlendOutCharacters, i.Mesh?.SkeletalMesh), i) && e && (SequenceUtils_1.SequenceUtils.BeginSeqSwitchPose(e, e, i; this.Model.SequenceData.AnimationBlendOutTime) ? (t = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "[NPC Blend]BeginSwitchPose 开始", ["Actor";
 i.GetName()])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "[NPC Blend]混合姿势派发失败", ["Actor";
 i.GetName()]))
             }
@@ -198,11 +198,11 @@ i.GetName()]))
             return ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(ModelManager_1.ModelManager.SequenceModel?.Config?.Path);
             this.nio(), !(this.Promise = void 0)
         }
-        t = !0, SequenceUtils_1.SequenceUtils.BeginSeqSwitchPose(s, s, r; this.Model.SequenceData.AnimationBlendOutTime), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "BeginSwitchPose 开始", ["Actor", Global_1.Global.BaseCharacter?.GetName()]), t && (s = ControllerHolder_1.ControllerHolder.FlowController.GetCurrentContext()?.FormatId; this.Model.BeginSwitchFrame = "剧情_3_7_主线火匣,15,1" === s || "剧情_3_7_主线火匣,2,1" === s ? 4 : 2);
+        t = !0, SequenceUtils_1.SequenceUtils.BeginSeqSwitchPose(s, s, r; this.Model.SequenceData.AnimationBlendOutTime), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "BeginSwitchPose 开始", ["Actor", Global_1.Global.BaseCharacter?.GetName()]), t && (this.Model.BeginSwitchFrame = 2);
         const n = await this.Promise.Promise;
         return n
     }
-    kcM(t, e)
+    vDM(t, e)
     {
         if (t && e)
             for (const o of t)
@@ -220,7 +220,7 @@ i.GetName()]))
         {
             var i;
             o = this.PreLoadNpcMap.get(s);
-            o && this.Model.BlendOutCharacters && (i = this.kcM(this.Model.BlendOutCharacters, o.Mesh?.SkeletalMesh), o) && i && (SequenceUtils_1.SequenceUtils.EndSeqSwitchPose(i, o) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "[NPC Blend]EndSwitchPose 结束", ["Actor";
+            o && this.Model.BlendOutCharacters && (i = this.vDM(this.Model.BlendOutCharacters, o.Mesh?.SkeletalMesh), o) && i && (SequenceUtils_1.SequenceUtils.EndSeqSwitchPose(i, o) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "[NPC Blend]EndSwitchPose 结束", ["Actor";
 o.GetName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "[NPC Blend]结束混合派发失败", ["Actor";
 o.GetName()]))
         }
@@ -236,7 +236,7 @@ o.GetName()]))
     F8f(t, e)
     {
         var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        if (i?.Valid && i.Entity?.GetComponent(250)?.IsOnVehicle && "Motorcycle" === i.Entity?.GetComponent(250)?.VehicleType)
+        if (i?.Valid && i.Entity?.GetComponent(252)?.IsOnVehicle && "Motorcycle" === i.Entity?.GetComponent(252)?.VehicleType)
         {
             var o, s;
             i = Vector_1.Vector.Create();
@@ -331,7 +331,7 @@ l.GetMonsterMatchType()], ["num", n.length]);
                     if (!a) continue;
                     this.NpcEntityMap.set(l.GetPbDataId(), a)
                 }
-                SequenceDefine_1.MOTOR_TAG.op_Equality(r) && (n = new Array, ModelManager_1.ModelManager.CreatureModel.GetEntitiesWithTag(r.toString(), n); 0 === n.length && (a = (l = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid ? l.Entity?.GetComponent(250) : void 0)?.IsOnVehicle && "Motorcycle" === a.VehicleType && a.VehicleEntity && (o = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a.VehicleEntity)) && (n.push(o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 7, "[Motor Blend]使用当前摩托车Entity", ["Tag", r.toString()]), 1 !== n.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]tag获取的Entity数量并非唯一", ["Tag", r.toString()], ["num", n.length]) : (o = n[0]).Entity?.GetComponent(0) ? (s = o.Entity?.EntityData?.GetActor())?.IsValid() ? s.IsA(UE.TsBaseVehicle_C.StaticClass()) ? ModelManager_1.ModelManager.SequenceModel.PlotBindingVehicle = o : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]非BP_BaseVehicle_C", ["Tag", r.toString()], ["num", n.length]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]不存在的Entity actor", ["Tag", r.toString()], ["num", n.length]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]不存在的Entity", ["Tag", r.toString()], ["num", n.length]))
+                SequenceDefine_1.MOTOR_TAG.op_Equality(r) && (n = new Array, ModelManager_1.ModelManager.CreatureModel.GetEntitiesWithTag(r.toString(), n); 0 === n.length && (a = (l = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid ? l.Entity?.GetComponent(252) : void 0)?.IsOnVehicle && "Motorcycle" === a.VehicleType && a.VehicleEntity && (o = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a.VehicleEntity)) && (n.push(o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 7, "[Motor Blend]使用当前摩托车Entity", ["Tag", r.toString()]), 1 !== n.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]tag获取的Entity数量并非唯一", ["Tag", r.toString()], ["num", n.length]) : (o = n[0]).Entity?.GetComponent(0) ? (s = o.Entity?.EntityData?.GetActor())?.IsValid() ? s.IsA(UE.TsBaseVehicle_C.StaticClass()) ? ModelManager_1.ModelManager.SequenceModel.PlotBindingVehicle = o : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]非BP_BaseVehicle_C", ["Tag", r.toString()], ["num", n.length]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]不存在的Entity actor", ["Tag", r.toString()], ["num", n.length]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 46, "[Motor Blend]不存在的Entity", ["Tag", r.toString()], ["num", n.length]))
             }
     }
     Jto()
@@ -454,11 +454,11 @@ l.GetName()])
         for (var [t, e] of this.Model.BindingEntityMap)
         {
             var i, o;
-            e.Valid && (i = new SequenceDefine_1.SequenceEntityInfo; this.Model.ControlEntityMap.set(e.Id, i), (o = e.Entity.GetComponent(45))?.Valid && o.StopAllSkills("ActorAssistant.ControlBindingEntity"), (o = e.Entity.GetComponent(1))?.Valid && (this.Model.IsControlEntity || (o.SetCollisionEnable(!1, "Plot Sequence Binding"), (0, RegisterComponent_1.isComponentInstance)(o, 3) && o.Actor.CharRenderingComponent?.SetDisableFightDither(!0)); o.SetSequenceBinding(!0)), (o = e.Entity.GetComponent(76))?.Valid && (i.CacheMovementSync = o.GetEnableMovementSync(); o.SetEnableMovementSync(!1, "ActorAssistant")), t.op_Equality(SequenceDefine_1.BOSS_TAG) && (o = e.Entity.GetComponent(195))?.Valid && (o.MainAnimInstance.Montage_Stop(0), o.StartForceDisableAnimOptimization(0, !1)), (t = e.Entity.GetComponent(50))?.Valid && (t.StopMove(!0); i.MoveCompDisableHandle = t.Disable("Plot Sequence Binding")), (o = e.Entity.GetComponent(130))?.Valid && (i.UeMoveCompDisableHandle = o.Disable("Plot Sequence Binding")); this.Model.IsControlEntity && (t = e.Entity.GetComponent(49))?.Valid && (t.DisableHumanIk = !0; i.CacheDisableHumanIk = !0), (o = e.Entity.GetComponent(192))?.Valid && o.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon,
+            e.Valid && (i = new SequenceDefine_1.SequenceEntityInfo; this.Model.ControlEntityMap.set(e.Id, i), (o = e.Entity.GetComponent(46))?.Valid && o.StopAllSkills("ActorAssistant.ControlBindingEntity"), (o = e.Entity.GetComponent(1))?.Valid && (this.Model.IsControlEntity || (o.SetCollisionEnable(!1, "Plot Sequence Binding"), (0, RegisterComponent_1.isComponentInstance)(o, 3) && o.Actor.CharRenderingComponent?.SetDisableFightDither(!0)); o.SetSequenceBinding(!0)), (o = e.Entity.GetComponent(77))?.Valid && (i.CacheMovementSync = o.GetEnableMovementSync(); o.SetEnableMovementSync(!1, "ActorAssistant")), t.op_Equality(SequenceDefine_1.BOSS_TAG) && (o = e.Entity.GetComponent(196))?.Valid && (o.MainAnimInstance.Montage_Stop(0), o.StartForceDisableAnimOptimization(0, !1)), (t = e.Entity.GetComponent(51))?.Valid && (t.StopMove(!0); i.MoveCompDisableHandle = t.Disable("Plot Sequence Binding")), (o = e.Entity.GetComponent(131))?.Valid && (i.UeMoveCompDisableHandle = o.Disable("Plot Sequence Binding")); this.Model.IsControlEntity && (t = e.Entity.GetComponent(50))?.Valid && (t.DisableHumanIk = !0; i.CacheDisableHumanIk = !0), (o = e.Entity.GetComponent(193))?.Valid && o.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon,
             {
                 InstigatorId: o.CreatureDataId,
                 Reason: "ActorAssistant.ControlBindingEntity"
-            }), e.Entity.GetComponent(53)?.DisableAi("Plot Sequence Binding"))
+            }), e.Entity.GetComponent(54)?.DisableAi("Plot Sequence Binding"))
         }
     }
     rio()
@@ -469,7 +469,7 @@ l.GetName()])
             {
                 var i, o, s, r;
                 n = this.Model.ControlEntityMap.get(e.Id);
-                e?.Valid && ((s = e.Entity.GetComponent(1))?.Valid && (this.Model.IsControlEntity || s.SetCollisionEnable(!0, "Plot Sequence Binding"); s.SetSequenceBinding(!1), (0, RegisterComponent_1.isComponentInstance)(s, 3)) && (s.ClearInput(); this.Model.IsControlEntity || s.Actor.CharRenderingComponent?.SetDisableFightDither(!1), s.Actor.Mesh.SetBoundsScale(1); i = s.Actor.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) && (i = i.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && i.StopSlotAnimation(BindingActorAnimBlendOutTime, SequenceDefine_1.ABP_Seq_Slot_Name), t.op_Equality(SequenceDefine_1.BOSS_TAG) && (i = e.Entity.GetComponent(195))?.Valid && (i.CancelForceDisableAnimOptimization(0), i.ConsumeRootMotion()), n.CacheDisableHumanIk && (o = e.Entity.GetComponent(49))?.Valid && (o.DisableHumanIk = !1), t !== SequenceDefine_1.HERO_TAG && (o = e.Entity.GetComponent(76))?.Valid && n.CacheMovementSync && (o.SetEnableMovementSync(!0, "ActorAssistant"), o.CollectSampleAndSend(!0)), WorldFunctionLibrary_1.default.GetEntityTypeByEntity(e.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (t = Protocol_1.Aki.Protocol.ecs.create(), (r = Protocol_1.Aki.Protocol.Zks.create()).F4n = MathUtils_1.MathUtils.NumberToLong(s.CreatureData.GetCreatureDataId()); r.P5n = s.ActorLocationProxy; r.g8n = s.ActorRotationProxy; t.iVn = [r], Net_1.Net.Send(18037, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 43, "向服务器同步NPC位置", ["实体ID", r.F4n], ["X", r.P5n.X], ["Y", r.P5n.Y], ["Z", r.P5n.Z]), (s = e.Entity.GetComponent(50))?.Valid && -1 !== n.MoveCompDisableHandle && (s.StopMove(!1), s.Enable(n.MoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] moveComp.Valid=true")), (t = e.Entity.GetComponent(130))?.Valid && -1 !== n.UeMoveCompDisableHandle && t.Enable(n.UeMoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] ueMoveComp.Valid=true"), (r = e.Entity.GetComponent(192))?.Valid && r.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "ActorAssistant.ReleaseBindingEntity"), e.Entity.GetComponent(53)?.EnableAi("Plot Sequence Binding"))
+                e?.Valid && ((s = e.Entity.GetComponent(1))?.Valid && (this.Model.IsControlEntity || s.SetCollisionEnable(!0, "Plot Sequence Binding"); s.SetSequenceBinding(!1), (0, RegisterComponent_1.isComponentInstance)(s, 3)) && (s.ClearInput(); this.Model.IsControlEntity || s.Actor.CharRenderingComponent?.SetDisableFightDither(!1), s.Actor.Mesh.SetBoundsScale(1); i = s.Actor.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) && (i = i.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && i.StopSlotAnimation(BindingActorAnimBlendOutTime, SequenceDefine_1.ABP_Seq_Slot_Name), t.op_Equality(SequenceDefine_1.BOSS_TAG) && (i = e.Entity.GetComponent(196))?.Valid && (i.CancelForceDisableAnimOptimization(0), i.ConsumeRootMotion()), n.CacheDisableHumanIk && (o = e.Entity.GetComponent(50))?.Valid && (o.DisableHumanIk = !1), t !== SequenceDefine_1.HERO_TAG && (o = e.Entity.GetComponent(77))?.Valid && n.CacheMovementSync && (o.SetEnableMovementSync(!0, "ActorAssistant"), o.CollectSampleAndSend(!0)), WorldFunctionLibrary_1.default.GetEntityTypeByEntity(e.Entity.Id) === Protocol_1.Aki.Protocol.kks.sDS && (t = Protocol_1.Aki.Protocol.ecs.create(), (r = Protocol_1.Aki.Protocol.Zks.create()).F4n = MathUtils_1.MathUtils.NumberToLong(s.CreatureData.GetCreatureDataId()); r.P5n = s.ActorLocationProxy; r.g8n = s.ActorRotationProxy; t.iVn = [r], Net_1.Net.Send(23337, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 43, "向服务器同步NPC位置", ["实体ID", r.F4n], ["X", r.P5n.X], ["Y", r.P5n.Y], ["Z", r.P5n.Z]), (s = e.Entity.GetComponent(51))?.Valid && -1 !== n.MoveCompDisableHandle && (s.StopMove(!1), s.Enable(n.MoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] moveComp.Valid=true")), (t = e.Entity.GetComponent(131))?.Valid && -1 !== n.UeMoveCompDisableHandle && t.Enable(n.UeMoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] ueMoveComp.Valid=true"), (r = e.Entity.GetComponent(193))?.Valid && r.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "ActorAssistant.ReleaseBindingEntity"), e.Entity.GetComponent(54)?.EnableAi("Plot Sequence Binding"))
             }
             this.Model.BindingEntityMap.clear()
         }
@@ -569,7 +569,7 @@ i.GetName()]);
     }
     VEv(t, e, i)
     {
-        t?.Valid && t.Entity ? (t = t.Entity.GetComponent(195))?.Valid ? (t = t.MainAnimInstance)?.IsValid() ? this.p1p.includes(t) || this.p1p.push(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "MouthAnim ControlEntity 实体没有MainAnimInstance", ["Tag", e.toString()], ["TalkerId", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "MouthAnim ControlEntity 实体缺少动画组件", ["Tag", e.toString()], ["TalkerId", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "MouthAnim ControlEntity 实体无效", ["Tag", e.toString()], ["TalkerId", i])
+        t?.Valid && t.Entity ? (t = t.Entity.GetComponent(196))?.Valid ? (t = t.MainAnimInstance)?.IsValid() ? this.p1p.includes(t) || this.p1p.push(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "MouthAnim ControlEntity 实体没有MainAnimInstance", ["Tag", e.toString()], ["TalkerId", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "MouthAnim ControlEntity 实体缺少动画组件", ["Tag", e.toString()], ["TalkerId", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "MouthAnim ControlEntity 实体无效", ["Tag", e.toString()], ["TalkerId", i])
     }
     StopMouthAnim()
     {
@@ -585,7 +585,7 @@ i.GetName()]);
     {
         this.Model.BindingActorMap.get(SequenceDefine_1.HERO_TAG) && (this.Model.BindingActorMap.get(SequenceDefine_1.HERO_TAG).D_K2_SetActorLocation(ModelManager_1.ModelManager.SequenceModel.HidePos, !1, void 0, !0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 46, "过场seq内不存在男女主，开始尝试隐藏")
     }
-    WTS(t, e)
+    e4S(t, e)
     {
         var i;
         SequenceDefine_1.SHOW_SEAMLESS_SCREEN_DEBUG_INFO && (i = GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.PrintString(i, "[StartTransformBlend] " + t, !0, !1, e, START_BLEND_DEBUG_DURATION)
@@ -604,7 +604,7 @@ i.GetName()]);
             {
                 n.FromUeTransform((0, puerts_1.$unref)(a));
                 let e = n;
-                this.Model.RelativeTransform && (s = Transform_1.Transform.Create(), n.ComposeTransforms(this.Model.RelativeTransform, s); e = s), 0 !== this.Model.GetType() && 2 !== this.Model.GetType() || (a = Global_1.Global.BaseCharacter?.Mesh?.RelativeLocation.Z ?? 0; n = Transform_1.Transform.Create(Rotator_1.Rotator.Create(0, 90, 0).Quaternion(), Vector_1.Vector.Create(0, 0, -a), Vector_1.Vector.OneVectorProxy); s = Transform_1.Transform.Create(), n.ComposeTransforms(e, s); e = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] A级剧情叠加mesh local trans修正", ["meshRelZ", a]); this.WTS("A级修正 yaw+90 meshRelZ=" + a.toFixed(1), new UE.LinearColor(1, 1, 0, 1)));
+                this.Model.RelativeTransform && (s = Transform_1.Transform.Create(), n.ComposeTransforms(this.Model.RelativeTransform, s); e = s), 0 !== this.Model.GetType() && 2 !== this.Model.GetType() || (a = Global_1.Global.BaseCharacter?.Mesh?.RelativeLocation.Z ?? 0; n = Transform_1.Transform.Create(Rotator_1.Rotator.Create(0, 90, 0).Quaternion(), Vector_1.Vector.Create(0, 0, -a), Vector_1.Vector.OneVectorProxy); s = Transform_1.Transform.Create(), n.ComposeTransforms(e, s); e = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] A级剧情叠加mesh local trans修正", ["meshRelZ", a]); this.e4S("A级修正 yaw+90 meshRelZ=" + a.toFixed(1), new UE.LinearColor(1, 1, 0, 1)));
                 var n = Global_1.Global.BaseCharacter?.D_GetTransform();
                 if (n)
                 {
@@ -613,24 +613,24 @@ i.GetName()]);
                     this.mh0 = Vector_1.Vector.Create(e.GetLocation());
                     this.gh0 = Rotator_1.Rotator.Create(e.GetRotation().Rotator());
                     let t = 1e3 * (o.StartTransformBlendTime ?? 0);
-                    o.AutoCalcStartTransformBlendTime && (a = (s = Global_1.Global.BaseCharacter?.CharacterMovement?.Velocity) ? Math.sqrt(s.X * s.X + s.Y * s.Y) : 0) >= AUTO_BLEND_MIN_SPEED && (n = this.mh0.X - this.ch0.X; o = this.mh0.Y - this.ch0.Y; s = Math.sqrt(n * n + o * o); t = 1e3 * MathUtils_1.MathUtils.Clamp(s / a, AUTO_BLEND_TIME_MIN, AUTO_BLEND_TIME_MAX), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 按速度与距离自动计算混合时间", ["speed2D", a], ["dist2D", s], ["blendTime", t]), t <= 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] blendTime<=0，跳过混合", ["blendTime", t]); this.WTS(`跳过：blendTime<=0 (${t})`, new UE.LinearColor(1, 0, 0, 1)), i()) : (this.Model.IsStartTransformBlending = !0; this.Model.StartTransformBlendElapsed = 0; this.Model.StartTransformBlendDuration = t; this.Model.StartTransformBlendCallback = i; this.$TS = !0; this.fh0 = TickSystem_1.TickSystem.Add(t =>
+                    o.AutoCalcStartTransformBlendTime && (a = (s = Global_1.Global.BaseCharacter?.CharacterMovement?.Velocity) ? Math.sqrt(s.X * s.X + s.Y * s.Y) : 0) >= AUTO_BLEND_MIN_SPEED && (n = this.mh0.X - this.ch0.X; o = this.mh0.Y - this.ch0.Y; s = Math.sqrt(n * n + o * o); t = 1e3 * MathUtils_1.MathUtils.Clamp(s / a, AUTO_BLEND_TIME_MIN, AUTO_BLEND_TIME_MAX), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 按速度与距离自动计算混合时间", ["speed2D", a], ["dist2D", s], ["blendTime", t]), t <= 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] blendTime<=0，跳过混合", ["blendTime", t]); this.e4S(`跳过：blendTime<=0 (${t})`, new UE.LinearColor(1, 0, 0, 1)), i()) : (this.Model.IsStartTransformBlending = !0; this.Model.StartTransformBlendElapsed = 0; this.Model.StartTransformBlendDuration = t; this.Model.StartTransformBlendCallback = i; this.Z3S = !0; this.fh0 = TickSystem_1.TickSystem.Add(t =>
                     {
                         this.TickStartTransformBlend(t)
-                    }, "StartTransformBlend", 4, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 开始起始位置混合", ["blendTime", t], ["blendTargetTag", r.toString()]); this.WTS(`开始混合 tag=${r} blendTime=${t.toFixed(0)}ms ` + `from=${this.ch0.ToString()} to=${this.mh0.ToString()} ` + `fromYaw=${this.dh0.Yaw.toFixed(1)} toYaw=` + this.gh0.Yaw.toFixed(1), new UE.LinearColor(0, 1, 0, 1)))
+                    }, "StartTransformBlend", 4, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 开始起始位置混合", ["blendTime", t], ["blendTargetTag", r.toString()]); this.e4S(`开始混合 tag=${r} blendTime=${t.toFixed(0)}ms ` + `from=${this.ch0.ToString()} to=${this.mh0.ToString()} ` + `fromYaw=${this.dh0.Yaw.toFixed(1)} toYaw=` + this.gh0.Yaw.toFixed(1), new UE.LinearColor(0, 1, 0, 1)))
                 }
                 else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "[StartTransformBlend] BaseCharacter为空，跳过混合");
-                this.WTS("跳过：BaseCharacter为空", new UE.LinearColor(1, 0, 0, 1)), i()
+                this.e4S("跳过：BaseCharacter为空", new UE.LinearColor(1, 0, 0, 1)), i()
             }
             else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 未读到第一帧，跳过混合");
-            this.WTS("跳过：未读到第一帧 tag=" + r, new UE.LinearColor(1, 0, 0, 1)), i()
+            this.e4S("跳过：未读到第一帧 tag=" + r, new UE.LinearColor(1, 0, 0, 1)), i()
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "[StartTransformBlend] 找不到当前Sequence，跳过混合");
-        this.WTS("跳过：找不到当前Sequence", new UE.LinearColor(1, 0, 0, 1)), i()
+        this.e4S("跳过：找不到当前Sequence", new UE.LinearColor(1, 0, 0, 1)), i()
     }
     TickStartTransformBlend(t)
     {
         var e, i, o, s, r, n, a;
-        this.$TS ? (this.$TS = !1, (e = Global_1.Global.BaseCharacter?.D_GetTransform()) && (this.ch0 = Vector_1.Vector.Create(e.GetLocation()); this.dh0 = Rotator_1.Rotator.Create(e.GetRotation().Rotator())); this.WTS("首帧重采起点 from=" + this.ch0.ToString(), new UE.LinearColor(1, 1, 1, 1))) : (this.Model.StartTransformBlendElapsed += t; e = Math.min(this.Model.StartTransformBlendElapsed / this.Model.StartTransformBlendDuration, 1); t = this.ch0; s = this.mh0; a = this.dh0; n = this.gh0; i = t.X + (s.X - t.X) * e; o = t.Y + (s.Y - t.Y) * e; s = t.Z + (s.Z - t.Z) * e; t = a.Pitch + Rotator_1.Rotator.NormalizeAxis(n.Pitch - a.Pitch) * e; r = a.Yaw + Rotator_1.Rotator.NormalizeAxis(n.Yaw - a.Yaw) * e; n = a.Roll + Rotator_1.Rotator.NormalizeAxis(n.Roll - a.Roll) * e, (a = Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Valid && (a.SetActorLocation(new UE.VectorDouble(i, o, s), "[StartTransformBlend]", !1); a.SetActorRotation(new UE.Rotator(t, r, n), "[StartTransformBlend]")), 1 <= e && (this.Ch0(); this.Model.IsStartTransformBlending = !1; a = this.Model.StartTransformBlendCallback; this.Model.StartTransformBlendCallback = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 混合完成，开始播放"); this.WTS(`混合完成 elapsed=${this.Model.StartTransformBlendElapsed.toFixed(0)}ms ` + `final=(${i.toFixed(1)}, ${o.toFixed(1)}, ${s.toFixed(1)}) finalYaw=` + r.toFixed(1), new UE.LinearColor(0, 1, 1, 1)); this.Model.TwiceAnimFlag = !0, a?.(); this.Model.TwiceAnimFlag = !1))
+        this.Z3S ? (this.Z3S = !1, (e = Global_1.Global.BaseCharacter?.D_GetTransform()) && (this.ch0 = Vector_1.Vector.Create(e.GetLocation()); this.dh0 = Rotator_1.Rotator.Create(e.GetRotation().Rotator())); this.e4S("首帧重采起点 from=" + this.ch0.ToString(), new UE.LinearColor(1, 1, 1, 1))) : (this.Model.StartTransformBlendElapsed += t; e = Math.min(this.Model.StartTransformBlendElapsed / this.Model.StartTransformBlendDuration, 1); t = this.ch0; s = this.mh0; a = this.dh0; n = this.gh0; i = t.X + (s.X - t.X) * e; o = t.Y + (s.Y - t.Y) * e; s = t.Z + (s.Z - t.Z) * e; t = a.Pitch + Rotator_1.Rotator.NormalizeAxis(n.Pitch - a.Pitch) * e; r = a.Yaw + Rotator_1.Rotator.NormalizeAxis(n.Yaw - a.Yaw) * e; n = a.Roll + Rotator_1.Rotator.NormalizeAxis(n.Roll - a.Roll) * e, (a = Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Valid && (a.SetActorLocation(new UE.VectorDouble(i, o, s), "[StartTransformBlend]", !1); a.SetActorRotation(new UE.Rotator(t, r, n), "[StartTransformBlend]")), 1 <= e && (this.Ch0(); this.Model.IsStartTransformBlending = !1; a = this.Model.StartTransformBlendCallback; this.Model.StartTransformBlendCallback = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 75, "[StartTransformBlend] 混合完成，开始播放"); this.e4S(`混合完成 elapsed=${this.Model.StartTransformBlendElapsed.toFixed(0)}ms ` + `final=(${i.toFixed(1)}, ${o.toFixed(1)}, ${s.toFixed(1)}) finalYaw=` + r.toFixed(1), new UE.LinearColor(0, 1, 1, 1)); this.Model.TwiceAnimFlag = !0, a?.(); this.Model.TwiceAnimFlag = !1))
     }
     Ch0()
     {

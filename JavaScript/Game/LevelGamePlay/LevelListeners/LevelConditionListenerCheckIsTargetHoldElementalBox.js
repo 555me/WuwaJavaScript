@@ -12,18 +12,18 @@ class LevelConditionListenerCheckIsTargetHoldElementalBox extends LevelListenerB
     constructor()
     {
         super(...arguments);
-        this.EES = () =>
+        this.hGS = () =>
         {
             this.Callback?.()
         }
     }
     OnListen(e, t, n)
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.EES) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.EES)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.hGS) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.hGS)
     }
     OnUnListen()
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.EES) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.EES)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.hGS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.hGS)
     }
 }
 exports.LevelConditionListenerCheckIsTargetHoldElementalBox = LevelConditionListenerCheckIsTargetHoldElementalBox;

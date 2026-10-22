@@ -27,34 +27,34 @@ class RoverlikeShopView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.mMo = 0;
-        this.Ady = void 0;
+        this.Lfy = void 0;
         this.yvt = [];
-        this.xdy = void 0;
-        this.Bdy = 0;
-        this.kdy = void 0;
-        this.Gdy = () => new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel;
-        this.qdy = e =>
+        this.Dfy = void 0;
+        this.Afy = 0;
+        this.Ufy = void 0;
+        this.xfy = () => new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel;
+        this.Bfy = e =>
         {
             e = this.yvt[e];
             if (void 0 !== e) return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         };
-        this.Ody = e =>
+        this.kfy = e =>
         {
-            this.Fdy()
+            this.Gfy()
         };
         this.qI0 = () =>
         {
             var e = new RoverlikeShopSubTabItem_1.RoverlikeShopSubTabItem;
             return e.SetShopId(this.mMo);
-            e.SetOnToggle(this.Ndy), e
+            e.SetOnToggle(this.qfy), e
         };
-        this.Ndy = e =>
+        this.qfy = e =>
         {
-            this.Bdy && this.Bdy !== e && this.xdy.GetLayoutItemByKey(this.Bdy)?.SetToggleState(!1);
-            this.Bdy = e;
+            this.Afy && this.Afy !== e && this.Dfy.GetLayoutItemByKey(this.Afy)?.SetToggleState(!1);
+            this.Afy = e;
             this.KFi()
         };
-        this.Vdy = () => new ActivityShopGridItem_1.ActivityShopGridItem;
+        this.Ofy = () => new ActivityShopGridItem_1.ActivityShopGridItem;
         this.t3i = () =>
         {
             this.KFi();
@@ -71,18 +71,18 @@ class RoverlikeShopView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.mMo = this.Hdy();
-        var e = new CommonTabComponentData_1.CommonTabComponentData(this.Gdy; this.Ody; this.qdy);
+        this.mMo = this.Ffy();
+        var e = new CommonTabComponentData_1.CommonTabComponentData(this.xfy; this.kfy; this.Bfy);
         t = this.GetItem(0);
-        e = (this.Ady = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(t, e; this.I5t, !0); t.GetOwner());
+        e = (this.Lfy = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(t, e; this.I5t, !0); t.GetOwner());
         t = this.GetItem(4);
-        t = (this.xdy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.qI0; t.GetOwner(), !1); t.SetUIActive(!1); this.GetItem(2));
-        this.kdy = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); t.GetOwner(); this.Vdy), await Promise.all([this.Ady.CreateThenShowByActorAsync(e), 0 < this.mMo ? ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopUpdateAsync(this.mMo, !1) : Promise.resolve(void 0)]);
-        this.Ady.SetTabRootActive(!0), await this.ITt()
+        t = (this.Dfy = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.qI0; t.GetOwner(), !1); t.SetUIActive(!1); this.GetItem(2));
+        this.Ufy = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); t.GetOwner(); this.Ofy), await Promise.all([this.Lfy.CreateThenShowByActorAsync(e), 0 < this.mMo ? ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopUpdateAsync(this.mMo, !1) : Promise.resolve(void 0)]);
+        this.Lfy.SetTabRootActive(!0), await this.ITt()
     }
     OnBeforeShow()
     {
-        this.jdy()
+        this.Nfy()
     }
     OnAddEventListener()
     {
@@ -94,48 +94,48 @@ class RoverlikeShopView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-        this.Ady && (this.Ady.Destroy(); this.Ady = void 0);
-        this.xdy && (this.xdy.ClearChildren(); this.xdy = void 0);
-        this.kdy && (this.kdy.ClearGridProxies(); this.kdy = void 0);
+        this.Lfy && (this.Lfy.Destroy(); this.Lfy = void 0);
+        this.Dfy && (this.Dfy.ClearChildren(); this.Dfy = void 0);
+        this.Ufy && (this.Ufy.ClearGridProxies(); this.Ufy = void 0);
         this.yvt = []
     }
-    async jdy()
+    async Nfy()
     {
         this.yvt = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RoverlikeShopView");
-        var e = this.Ady.CreateTabItemDataByLength(this.yvt.length);
-        await this.Ady.RefreshTabItemAsync(e), 0 < this.yvt.length && this.Ady.SelectToggleByIndex(0, !0)
+        var e = this.Lfy.CreateTabItemDataByLength(this.yvt.length);
+        await this.Lfy.RefreshTabItemAsync(e), 0 < this.yvt.length && this.Lfy.SelectToggleByIndex(0, !0)
     }
-    Fdy()
+    Gfy()
     {
-        var e = this.Wdy();
-        this.Bdy = e[0] ?? 0;
-        this.xdy.RefreshByData(e);
-        this.Bdy && this.xdy.GetLayoutItemByKey(this.Bdy)?.SetToggleState(!0);
+        var e = this.Hfy();
+        this.Afy = e[0] ?? 0;
+        this.Dfy.RefreshByData(e);
+        this.Afy && this.Dfy.GetLayoutItemByKey(this.Afy)?.SetToggleState(!0);
         this.KFi()
     }
     KFi()
     {
         var e;
-        this.mMo <= 0 || this.Bdy <= 0 ? (this.kdy?.ClearGridProxies(); this.Kdy(!0)) : (e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this.mMo; this.Bdy); this.kdy.ClearGridProxies(); this.kdy.RefreshByDataAsync(e, !1, !0); this.Kdy(e.length <= 0))
+        this.mMo <= 0 || this.Afy <= 0 ? (this.Ufy?.ClearGridProxies(); this.jfy(!0)) : (e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this.mMo; this.Afy); this.Ufy.ClearGridProxies(); this.Ufy.RefreshByDataAsync(e, !1, !0); this.jfy(e.length <= 0))
     }
-    Kdy(e)
+    jfy(e)
     {
         this.GetItem(5)?.SetUIActive(e)
     }
     async ITt()
     {
         var e;
-        this.mMo <= 0 || !this.Ady || (e = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this.mMo), await this.Ady.SetCurrencyItemList(e); this.Ady.GetCurrencyItemList()?.forEach(e =>
+        this.mMo <= 0 || !this.Lfy || (e = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this.mMo), await this.Lfy.SetCurrencyItemList(e); this.Lfy.GetCurrencyItemList()?.forEach(e =>
         {
             e.RefreshAddButtonActive();
             e.SetToPayShopFunction()
         }))
     }
-    Hdy()
+    Ffy()
     {
         return (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.GetParamConfig().ShopId ?? 0
     }
-    Wdy()
+    Hfy()
     {
         return this.mMo <= 0 ? [] : ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.mMo)
     }

@@ -45,8 +45,8 @@ class NpcVehicleInfo
     }
     ReserveNpc(e)
     {
-        var t = this.AZv(e);
-        return t ? t.Seat : -1 !== (t = this.UZv()) ? (this.NpcSeatInfoList.push(new NpcSeatInfo(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleInfo] 注册NPC到载具成功", ["NpcEntityId", e], ["VehicleEntityId";
+        var t = this.XZv(e);
+        return t ? t.Seat : -1 !== (t = this.YZv()) ? (this.NpcSeatInfoList.push(new NpcSeatInfo(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleInfo] 注册NPC到载具成功", ["NpcEntityId", e], ["VehicleEntityId";
 this.VehicleEntityId], ["Seat", t]), t) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleInfo] 获取载具座位失败, 载具没有可用座位", ["VehicleEntityId";
 this.VehicleEntityId]))
     }
@@ -62,27 +62,27 @@ this.VehicleEntityId])
     }
     SetNpcRideState(e, t)
     {
-        var i = this.AZv(e);
+        var i = this.XZv(e);
         return i ? (i.RideState = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleInfo] 设置NPC载具状态失败, NPC不在队列中", ["NpcEntityId", e], ["VehicleEntityId";
 this.VehicleEntityId], ["State", t]), !1)
     }
     GetNpcRideState(e)
     {
-        return this.AZv(e)?.RideState ?? 0
+        return this.XZv(e)?.RideState ?? 0
     }
     SetNpcTargetSplinePbDataId(e, t)
     {
-        var i = this.AZv(e);
+        var i = this.XZv(e);
         return i ? (i.TargetSplinePbDataId = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleInfo] 设置NPC目标样条PbDataId失败, NPC不在队列中", ["NpcEntityId", e], ["VehicleEntityId";
 this.VehicleEntityId], ["SplinePbDataId", t]), !1)
     }
     GetNpcTargetSplinePbDataId(e)
     {
-        return this.AZv(e)?.TargetSplinePbDataId
+        return this.XZv(e)?.TargetSplinePbDataId
     }
     GetSeatByNpc(e)
     {
-        return this.AZv(e)?.Seat
+        return this.XZv(e)?.Seat
     }
     GetNpcEntityIdBySplinePbDataId(t)
     {
@@ -101,11 +101,11 @@ this.VehicleEntityId], ["SplinePbDataId", t]), !1)
         e.length = 0;
         for (const t of this.NpcSeatInfoList) e.push(t.NpcEntityId)
     }
-    AZv(t)
+    XZv(t)
     {
         return this.NpcSeatInfoList.find(e => e.NpcEntityId === t)
     }
-    UZv()
+    YZv()
     {
         if (this.HasAvailableSeat())
             for (let t = 0; t < this.SeatCount; t++)
@@ -119,14 +119,14 @@ class NpcVehicleRiderModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.xZv = new Set;
-        this.BZv = new Map;
-        this.kZv = []
+        this.zZv = new Set;
+        this.JZv = new Map;
+        this.ZZv = []
     }
     OnClear()
     {
-        return this.xZv.clear();
-        this.BZv.clear(), !(this.kZv.length = 0)
+        return this.zZv.clear();
+        this.JZv.clear(), !(this.ZZv.length = 0)
     }
     AddFreeVehicle(e, t)
     {
@@ -134,20 +134,20 @@ class NpcVehicleRiderModel extends ModelBase_1.ModelBase
     }
     RegisterVehicle(e, t)
     {
-        e && (this.GZv(e, t).SeatCount = t; this.qZv(e))
+        e && (this.eey(e, t).SeatCount = t; this.tey(e))
     }
     RemoveFreeVehicle(e)
     {
         this.RemoveVehicle(e)
     }
-    GZv(e, t)
+    eey(e, t)
     {
-        let i = this.BZv.get(e);
-        return i ? i.SeatCount = t : (i = new NpcVehicleInfo(e, t); this.BZv.set(e, i)), i
+        let i = this.JZv.get(e);
+        return i ? i.SeatCount = t : (i = new NpcVehicleInfo(e, t); this.JZv.set(e, i)), i
     }
-    OZv(e)
+    iey(e)
     {
-        this.xZv.has(e) || this.xZv.add(e)
+        this.zZv.has(e) || this.zZv.add(e)
     }
     TryReserveVehicleSeat(e, t)
     {
@@ -157,13 +157,13 @@ class NpcVehicleRiderModel extends ModelBase_1.ModelBase
             if (void 0 !== i && i !== t) Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderModel] NPC在已经预占或乘坐一个载具的情况下, 尝试预占另一个载具", ["NpcEntityId", e], ["OldVehicleEntityId", i], ["NewVehicleEntityId", t]);
             else
             {
-                i = this.BZv.get(t);
+                i = this.JZv.get(t);
                 if (i)
                 {
                     i = i.ReserveNpc(e);
-                    if (void 0 !== i) return this.qZv(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 预占NPC与载具座位成功", ["NpcEntityId", e], ["VehicleEntityId", t], ["Seat", i]), i;
+                    if (void 0 !== i) return this.tey(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 预占NPC与载具座位成功", ["NpcEntityId", e], ["VehicleEntityId", t], ["Seat", i]), i;
                     Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderModel] 预占载具失败, 载具没有可用座位但仍Free状态, 可能数据异常", ["NpcEntityId", e], ["VehicleEntityId", t]);
-                    this.qZv(t)
+                    this.tey(t)
                 }
                 else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderModel] 预占载具失败, 载具未注册", ["NpcEntityId", e], ["VehicleEntityId", t])
             }
@@ -175,54 +175,54 @@ class NpcVehicleRiderModel extends ModelBase_1.ModelBase
     }
     ReleaseVehicle(e, t)
     {
-        t = t ? this.BZv.get(t) : this.FZv(e);
+        t = t ? this.JZv.get(t) : this.rey(e);
         if (t)
         {
             var i = t.UnregisterNpc(e);
-            if (void 0 !== i) return this.qZv(t.VehicleEntityId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 解绑NPC与载具成功", ["NpcEntityId", e], ["VehicleEntityId", t.VehicleEntityId], ["Seat", i]), i
+            if (void 0 !== i) return this.tey(t.VehicleEntityId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 解绑NPC与载具成功", ["NpcEntityId", e], ["VehicleEntityId", t.VehicleEntityId], ["Seat", i]), i
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderModel] 释放载具失败, NPC没有预占或乘坐任何载具", ["NpcEntityId", e])
     }
     RemoveVehicle(e)
     {
         var t = [];
-        i = this.BZv.get(e);
+        i = this.JZv.get(e);
         if (i)
         {
-            i.GetAllNpcEntityIds(this.kZv);
-            for (const h of this.kZv) t.push(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 移除载具，自动解绑NPC", ["NpcEntityId", h], ["VehicleEntityId", e])
+            i.GetAllNpcEntityIds(this.ZZv);
+            for (const h of this.ZZv) t.push(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 移除载具，自动解绑NPC", ["NpcEntityId", h], ["VehicleEntityId", e])
         }
-        return this.BZv.delete(e);
-        this.NZv(e), t
+        return this.JZv.delete(e);
+        this.oey(e), t
     }
     GetRidingVehicle(e)
     {
-        return this.FZv(e)?.VehicleEntityId
+        return this.rey(e)?.VehicleEntityId
     }
     GetRideSeat(e, t)
     {
-        return (t ? this.BZv.get(t) : this.FZv(e))?.GetSeatByNpc(e)
+        return (t ? this.JZv.get(t) : this.rey(e))?.GetSeatByNpc(e)
     }
     SetNpcVehicleRideState(e, t)
     {
         var i;
-        return 0 === t ? void 0 !== this.ReleaseVehicle(e) : !!(i = this.FZv(e))?.SetNpcRideState(e, t) && (this.qZv(i.VehicleEntityId), !0)
+        return 0 === t ? void 0 !== this.ReleaseVehicle(e) : !!(i = this.rey(e))?.SetNpcRideState(e, t) && (this.tey(i.VehicleEntityId), !0)
     }
     GetNpcVehicleRideState(e)
     {
-        return this.FZv(e)?.GetNpcRideState(e) ?? 0
+        return this.rey(e)?.GetNpcRideState(e) ?? 0
     }
     SetNpcTargetSplinePbDataId(e, t)
     {
-        return this.FZv(e)?.SetNpcTargetSplinePbDataId(e, t) ?? !1
+        return this.rey(e)?.SetNpcTargetSplinePbDataId(e, t) ?? !1
     }
     GetNpcTargetSplinePbDataId(e)
     {
-        return this.FZv(e)?.GetNpcTargetSplinePbDataId(e)
+        return this.rey(e)?.GetNpcTargetSplinePbDataId(e)
     }
     GetVehicleIsWaitingNpc(e, t)
     {
-        for (const i of this.BZv.get(e)?.NpcSeatInfoList ?? [])
+        for (const i of this.JZv.get(e)?.NpcSeatInfoList ?? [])
         {
             if (1 === i.RideState && 0 === t) return !0;
             if (4 === i.RideState && 1 === t) return !0
@@ -231,59 +231,59 @@ class NpcVehicleRiderModel extends ModelBase_1.ModelBase
     }
     IsVehicleMovingToTarget(e)
     {
-        return this.BZv.get(e)?.IsMovingToTarget() ?? !1
+        return this.JZv.get(e)?.IsMovingToTarget() ?? !1
     }
     GetAvailableRouteNpc(e)
     {
-        return this.BZv.get(e)?.GetAvailableRouteNpcEntityId()
+        return this.JZv.get(e)?.GetAvailableRouteNpcEntityId()
     }
     ActivateNpcRouteBySpline(e, t)
     {
-        var i = this.BZv.get(e);
+        var i = this.JZv.get(e);
         if (i)
         {
             var h = i.GetNpcEntityIdBySplinePbDataId(t);
             if (void 0 === h) Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderModel] 激活样条路线失败, 该样条在载具上无对应乘客", ["VehicleEntityId", e], ["SplinePbDataId", t]);
-            else if (i.SetNpcRideState(h, 3)) return this.qZv(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 激活样条路线, NPC进入前往目标点状态", ["NpcEntityId", h], ["VehicleEntityId", e], ["SplinePbDataId", t]), h
+            else if (i.SetNpcRideState(h, 3)) return this.tey(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 激活样条路线, NPC进入前往目标点状态", ["NpcEntityId", h], ["VehicleEntityId", e], ["SplinePbDataId", t]), h
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 106, "[NpcVehicleRiderModel] 激活样条路线失败, 载具未注册", ["VehicleEntityId", e], ["SplinePbDataId", t])
     }
     RefreshVehicleRuntimeInfo(e)
     {
-        var t = this.BZv.get(e);
+        var t = this.JZv.get(e);
         if (t)
         {
             for (const i of t.RemoveInvalidNpcInfos()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 106, "[NpcVehicleRiderModel] 刷新载具时移除失效NPC占位", ["NpcEntityId", i], ["VehicleEntityId", e]);
-            this.qZv(e)
+            this.tey(e)
         }
-        else this.NZv(e)
+        else this.oey(e)
     }
     RefreshAllVehicleRuntimeInfo()
     {
-        for (const e of this.BZv.keys()) this.RefreshVehicleRuntimeInfo(e)
+        for (const e of this.JZv.keys()) this.RefreshVehicleRuntimeInfo(e)
     }
-    qZv(e)
+    tey(e)
     {
-        var t = this.BZv.get(e);
-        t && t.HasAvailableSeat() ? this.OZv(e) : this.NZv(e)
+        var t = this.JZv.get(e);
+        t && t.HasAvailableSeat() ? this.iey(e) : this.oey(e)
     }
-    NZv(e)
+    oey(e)
     {
-        this.xZv.delete(e)
+        this.zZv.delete(e)
     }
     GetCurrentFreeVehicleList(e)
     {
         e.length = 0;
-        for (const t of this.xZv) e.push(t)
+        for (const t of this.zZv) e.push(t)
     }
     CheckVehicleIsFree(e)
     {
-        e = this.BZv.get(e);
+        e = this.JZv.get(e);
         return !e || e.HasAvailableSeat()
     }
-    FZv(e)
+    rey(e)
     {
-        for (const t of this.BZv.values())
+        for (const t of this.JZv.values())
             if (void 0 !== t.GetSeatByNpc(e)) return t
     }
 }

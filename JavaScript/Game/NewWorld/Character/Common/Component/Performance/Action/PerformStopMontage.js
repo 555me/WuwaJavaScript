@@ -9,7 +9,7 @@ class PerformStopMontage extends PerformActionBase_1.PerformActionBase
 {
     OnExecute()
     {
-        var e = this.PerformComp.Entity.GetComponent(49);
+        var e = this.PerformComp.Entity.GetComponent(50);
         e && e.GetMontageManager(this.Group).StopMontage(this.Param);
         this.FinishExecute()
     }

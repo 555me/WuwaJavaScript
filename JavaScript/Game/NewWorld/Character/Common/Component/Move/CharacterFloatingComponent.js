@@ -536,7 +536,7 @@ this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/R
         this.I3r = t =>
         {
             var i;
-            t?.Valid && (i = t.GetComponent(193))?.Valid && (t = t.GetComponent(41))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+            t?.Valid && (i = t.GetComponent(194))?.Valid && (t = t.GetComponent(41))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]); this.StateComp.SetPositionState(i.PositionState)) : t.IsNearGround || this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode(
             {
                 Mode: 3,
@@ -584,7 +584,7 @@ this.Entity.Id], ["State", "None"], ["Reason", "切到其他人"]); this.eUg(); 
     }
     static get Dependencies()
     {
-        return [196]
+        return [197]
     }
     get IsFloating()
     {
@@ -618,13 +618,13 @@ this.Entity.Id], ["State", "None"], ["Reason", "切到其他人"]); this.eUg(); 
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(3);
-        this.MoveComp = this.Entity.GetComponent(196);
-        this.StateComp = this.Entity.GetComponent(193);
-        this.TagComp = this.Entity.GetComponent(225);
-        this.AnimComp = this.Entity.GetComponent(195);
-        this.TimeScaleComp = this.Entity.GetComponent(197);
+        this.MoveComp = this.Entity.GetComponent(197);
+        this.StateComp = this.Entity.GetComponent(194);
+        this.TagComp = this.Entity.GetComponent(227);
+        this.AnimComp = this.Entity.GetComponent(196);
+        this.TimeScaleComp = this.Entity.GetComponent(198);
         this.CreatureDataComp = this.Entity.GetComponent(0);
-        this.InputComp = this.Entity.GetComponent(70);
+        this.InputComp = this.Entity.GetComponent(71);
         this.CreatureDataComp?.Valid && ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataComp.GetPlayerId() && (this.QPf(); this.wng(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.P3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable; this.d8g));
         this.ysg = this.Disable("悬浮组件默认禁用"), !0
     }

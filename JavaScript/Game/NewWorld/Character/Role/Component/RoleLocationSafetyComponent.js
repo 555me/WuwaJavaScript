@@ -114,7 +114,7 @@ let RoleLocationSafetyComponent = class RoleLocationSafetyComponent extends Enti
         this.I3r = t =>
         {
             var e;
-            i = t.GetComponent(109);
+            i = t.GetComponent(110);
             i && (MathUtils_1.MathUtils.IsValidVector(i.Qia) ? this.Qia.DeepCopy(i.Qia) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Safety Inherit: Invalid Location", ["Char";
 t.GetComponent(3)?.Actor.GetName()], ["Location", i.Qia]), MathUtils_1.MathUtils.IsValidRotator(i.Kia) ? this.Kia.DeepCopy(i.Kia) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Safety Inherit: Invalid Rotator", ["Char";
 t.GetComponent(3)?.Actor.GetName()], ["Rotator", i.Kia]); this.Hte.IsRoleAndCtrlByMe) && (this.wya.SafetyLocationConfigMap.clear(), i.wya.SafetyLocationConfigMap.forEach((t, e) =>
@@ -151,14 +151,14 @@ this.Pya.SafetyLocation])
     }
     static get Dependencies()
     {
-        return [3, 193]
+        return [3, 194]
     }
     OnStart()
     {
         this.Hte = this.Entity.GetComponent(3);
-        this.rJo = this.Entity.GetComponent(193), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove; this.Vma), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged; this.mon);
+        this.rJo = this.Entity.GetComponent(194), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove; this.Vma), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged; this.mon);
         this.uJr.clear();
-        var t = this.Entity.GetComponent(225);
+        var t = this.Entity.GetComponent(227);
         if (t)
         {
             for (const e of disableTags) t.HasTag(e) && this.uJr.add(e);
@@ -220,7 +220,7 @@ this.Hte?.Actor.GetName()], ["Location";
 this.Hte?.ActorLocationProxy], ["HalfHeight";
 this.Hte?.DefaultHalfHeight], ["Radius";
 this.Hte?.DefaultRadius], ["Count";
-this.lon]), t ? this.Entity.GetComponent(192)?.GetBuffById(CharacterBuffIds_1.buffId.ElevatorBuff) || (this.rJo.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.Pya.IsSafety = !0; this.Pya.SafetyLocation.DeepCopy(this.Hte.ActorLocationProxy)); this.lon = 0) : ++this.lon >= this.Uya && (this.lon = 0; this.BackToSafetyPlace())) : WorldController_1.WorldController.RequestToNearestTeleport()
+this.lon]), t ? this.Entity.GetComponent(193)?.GetBuffById(CharacterBuffIds_1.buffId.ElevatorBuff) || (this.rJo.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.Pya.IsSafety = !0; this.Pya.SafetyLocation.DeepCopy(this.Hte.ActorLocationProxy)); this.lon = 0) : ++this.lon >= this.Uya && (this.lon = 0; this.BackToSafetyPlace())) : WorldController_1.WorldController.RequestToNearestTeleport()
     }
     OnAfterTick(t)
     {
@@ -281,6 +281,6 @@ this.Hya?.D_GetTransform()]);
 this.Lz]); this.Hte.SetActorLocation(this.Lz.ToUeVector(), "BackToSafetyPlace.Space", !1)) : (t = this.Pya.GetSafetyLocation()) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "BackToSafetyPlace Last", ["To", t]), Vector_1.Vector.DistSquared(this.Hte.ActorLocationProxy, t) > TELEPORT_THREHOLD_SQUARED ? TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.ToUeVector(), void 0, "BackToSafetyPlace.Last").finally(void 0) : this.Hte.SetActorLocation(t.ToUeVector(), "BackToSafetyPlace.Last", !1))
     }
 };
-RoleLocationSafetyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(109)], RoleLocationSafetyComponent);
+RoleLocationSafetyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(110)], RoleLocationSafetyComponent);
 exports.RoleLocationSafetyComponent = RoleLocationSafetyComponent;
 //# sourceMappingURL=RoleLocationSafetyComponent.js.map

@@ -12,7 +12,7 @@ class ReferenceTriggerVolumeLogic
     constructor(e)
     {
         this.Ksr = new Map;
-        this.dIM = new Map;
+        this.aVM = new Map;
         this.Qsr = new Set;
         this.yu1 = new Set;
         this.$sr = [];
@@ -52,7 +52,7 @@ class ReferenceTriggerVolumeLogic
         this.yu1.size && (this.yu1.clear(); this.Ysr(!1));
         this.Qsr.clear();
         this.Ksr.clear();
-        this.dIM.clear();
+        this.aVM.clear();
         this.$sr.length = 0
     }
     Destroy()
@@ -107,13 +107,13 @@ class ReferenceTriggerVolumeLogic
                     this.OnCollisionExitFunc(i, t)
                 }
             };
-            this.dIM.set(i, t), e.OnActorBeginOverlap.Add(t.Begin), e.OnActorEndOverlap.Add(t.End)
+            this.aVM.set(i, t), e.OnActorBeginOverlap.Add(t.Begin), e.OnActorEndOverlap.Add(t.End)
         }
     }
     kre(e, t)
     {
-        var i = this.dIM.get(e);
-        t?.IsValid() ? (this.yu1.has(e) && this.OnCollisionExitFunc(e, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()), i && (t.OnActorBeginOverlap.Remove(i.Begin), t.OnActorEndOverlap.Remove(i.End); this.dIM.delete(e))) : this.dIM.delete(e)
+        var i = this.aVM.get(e);
+        t?.IsValid() ? (this.yu1.has(e) && this.OnCollisionExitFunc(e, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()), i && (t.OnActorBeginOverlap.Remove(i.Begin), t.OnActorEndOverlap.Remove(i.End); this.aVM.delete(e))) : this.aVM.delete(e)
     }
     Ysr(t)
     {

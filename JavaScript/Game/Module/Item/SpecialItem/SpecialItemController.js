@@ -63,7 +63,7 @@ this.zoC]);
         if (!e) return !1;
         if (!e.UseInstance && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return !1;
         if (!e.UseInMultiMode && ModelManager_1.ModelManager.GameModeModel.IsMulti) return !1;
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(225);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(227);
         if (!t) return 0 === e.AllowTags.length;
         for (const o of e.AllowTags)
         {
@@ -84,7 +84,7 @@ this.zoC]);
             var r = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e);
             if (r)
             {
-                var l = t?.Entity?.GetComponent(225);
+                var l = t?.Entity?.GetComponent(227);
                 SpecialItemController.StopListenSpecialItemRelatedTags();
                 for (const a of r.AllowTags)
                 {
@@ -103,7 +103,7 @@ this.zoC]);
     }
     static StopListenSpecialItemRelatedTags()
     {
-        var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(225);
+        var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(227);
         if (e)
             for (const t of ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds) e.RemoveTagAddOrRemoveListener(t, SpecialItemController.egi);
         if (ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds.clear(), e)
@@ -132,7 +132,7 @@ this.zoC]);
     static tgi(e, t, r)
     {
         var l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity;
-        l?.Valid && (l = l.GetComponent(45)).Valid && l.BeginSkillAsync(r,
+        l?.Valid && (l = l.GetComponent(46)).Valid && l.BeginSkillAsync(r,
         {
             Reason: "Explore skill item: UseSkill"
         })

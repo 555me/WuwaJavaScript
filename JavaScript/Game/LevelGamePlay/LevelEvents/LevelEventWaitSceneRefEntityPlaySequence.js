@@ -31,7 +31,7 @@ class LevelEventWaitSceneRefEntityPlaySequence extends LevelGeneralBase_1.LevelE
     KJc(e, t)
     {
         var n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !n?.Entity?.Valid || !this.fEm || ((n = n.Entity.GetComponent(181)) ? n.IsPlayToMarkFinished(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "LevelEventWaitSceneRefEntityPlaySequence:找不到实体身上的SceneItemReferenceComponent组件", ["pbDataId", e]), !0))
+        return !n?.Entity?.Valid || !this.fEm || ((n = n.Entity.GetComponent(182)) ? n.IsPlayToMarkFinished(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "LevelEventWaitSceneRefEntityPlaySequence:找不到实体身上的SceneItemReferenceComponent组件", ["pbDataId", e]), !0))
     }
 }
 exports.LevelEventWaitSceneRefEntityPlaySequence = LevelEventWaitSceneRefEntityPlaySequence;

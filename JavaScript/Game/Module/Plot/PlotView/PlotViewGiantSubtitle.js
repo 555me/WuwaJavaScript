@@ -30,15 +30,16 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
     constructor()
     {
         super(...arguments);
-        this.X1S = void 0;
-        this.uyM = "Neutral";
-        this.z1S = () =>
+        this.syS = void 0;
+        this.WqM = "Neutral";
+        this.hyS = () =>
         {
             this.GetText(0)?.SetUIActive(!1);
             this.GetText(1)?.SetUIActive(!1);
             this.GetItem(3)?.SetUIActive(!1);
-            this.X1S?.StopPlayingSequence();
-            this.X1S?.PlayLevelSequenceByName(startSeqByStyle[this.J1S()])
+            this.GetText(14)?.SetUIActive(!1);
+            this.syS?.StopPlayingSequence();
+            this.syS?.PlayLevelSequenceByName(startSeqByStyle[this.lyS()])
         }
     }
     OnRegisterComponent()
@@ -49,41 +50,41 @@ class PlotViewGiantSubtitle extends PlotViewHud_1.PlotViewHud
     OnStart()
     {
         super.OnStart();
-        this.X1S = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(13));
+        this.syS = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(13));
         this.GetText(14)?.SetGameRichText(!0);
         this.GetText(14)?.SetUIActive(!1)
     }
     OnAddEventListener()
     {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotSubtitle; this.z1S)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotSubtitle; this.hyS)
     }
     OnRemoveEventListener()
     {
-        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle; this.z1S)
+        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle; this.hyS)
     }
     async OnPlayingCloseSequenceAsync()
     {
         var e = new CustomPromise_1.CustomPromise;
-        this.X1S?.StopPlayingSequence(), await this.X1S?.PlaySequenceAsync(closeSeqByStyle[this.J1S()], e), await super.OnPlayingCloseSequenceAsync()
+        this.syS?.StopPlayingSequence(), await this.syS?.PlaySequenceAsync(closeSeqByStyle[this.lyS()], e), await super.OnPlayingCloseSequenceAsync()
     }
-    J1S()
+    lyS()
     {
         var e = ModelManager_1.ModelManager.PlotModel?.PlotConfig.PlotModeUiStyle;
-        return "GiantSubtitle" === e?.UiStyle?.Type && (this.uyM = e.UiStyle.Style);
-        this.uyM
+        return "GiantSubtitle" === e?.UiStyle?.Type && (this.WqM = e.UiStyle.Style);
+        this.WqM
     }
-    WpM()
+    LkM()
     {
-        return "Angry" === this.J1S()
+        return "Angry" === this.lyS()
     }
     OnPlotContentUpdated(e)
     {
-        (this.WpM() ? (this.GetText(2)?.SetUIActive(!1); this.GetText(14)?.SetText(e); this.GetText(14)) : (this.GetText(14)?.SetUIActive(!1); this.GetText(2)))?.SetUIActive(!0)
+        this.LkM() && (this.GetText(2)?.SetUIActive(!1); this.GetText(14)?.SetText(e); this.GetText(14)?.SetUIActive(!0))
     }
     OnBeforeDestroy()
     {
-        this.X1S?.Clear();
-        this.X1S = void 0, super.OnBeforeDestroy()
+        this.syS?.Clear();
+        this.syS = void 0, super.OnBeforeDestroy()
     }
 }
 exports.PlotViewGiantSubtitle = PlotViewGiantSubtitle;

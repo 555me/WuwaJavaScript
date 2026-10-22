@@ -119,10 +119,10 @@ class ItemConfig
                 this.YXf(i);
                 break;
             case 24:
-                this.p1M(i);
+                this.XRM(i);
                 break;
             case 25:
-                this.v1M(i);
+                this.YRM(i);
                 break;
             case 26:
                 this.E1g(i);
@@ -613,7 +613,7 @@ class ItemConfig
         this.ObtainedShowDescription = "";
         this.ShowPreview = !0
     }
-    p1M(i)
+    XRM(i)
     {
         this.ItemDataType = 24;
         this.ItemType = 60020;
@@ -634,7 +634,7 @@ class ItemConfig
         this.ObtainedShowDescription = "";
         this.ShowPreview = !0
     }
-    v1M(i)
+    YRM(i)
     {
         this.ItemDataType = 25;
         this.ItemType = 60021;

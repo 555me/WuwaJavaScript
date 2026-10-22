@@ -86,7 +86,7 @@ class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     get SceneItemMoveComponent()
     {
-        return this.EntityHandle?.Entity?.GetComponent(145)
+        return this.EntityHandle?.Entity?.GetComponent(146)
     }
     get IsOccupied()
     {

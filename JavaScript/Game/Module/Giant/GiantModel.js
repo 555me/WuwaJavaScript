@@ -17,123 +17,120 @@ class GiantModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.$Dy = new Map;
-        this.WDy = new Map;
-        this.KDy = new Map;
-        this.JXy = new Set;
-        this.ZXy = new Set;
-        this.eYy = new Set;
-        this.bhS = new Map;
-        this.biS = new Map;
-        this.QDy = 0;
-        this.XDy = 0;
-        this.zDy = !0;
+        this.Cqy = new Map;
+        this.pqy = new Map;
+        this.vqy = new Map;
+        this.TsS = new Set;
+        this.RsS = new Set;
+        this.LsS = new Set;
+        this.F0S = new Map;
+        this.rcS = new Map;
+        this.yqy = 0;
+        this.Sqy = 0;
+        this.Eqy = !0;
         this.Ybc = !1;
-        this.JDy = "";
-        this.yPM = void 0;
-        this.oYy = void 0;
-        this.ZDy = 0;
-        this.eAy = !0;
+        this.Iqy = "";
+        this.AsS = void 0;
+        this.Tqy = 0;
+        this.Rqy = !0;
         this.LOe = 0
     }
     OnInit()
     {
-        return this.$Dy.set(Protocol_1.Aki.Protocol.VMy.Proto_Water, 0);
-        this.$Dy.set(Protocol_1.Aki.Protocol.VMy.Proto_Fire, 0);
-        this.$Dy.set(Protocol_1.Aki.Protocol.VMy.Proto_Wood, 0);
-        this.WDy.set(Protocol_1.Aki.Protocol.VMy.Proto_Water, 0);
-        this.WDy.set(Protocol_1.Aki.Protocol.VMy.Proto_Fire, 0);
-        this.WDy.set(Protocol_1.Aki.Protocol.VMy.Proto_Wood, 0);
-        this.KDy.set(Protocol_1.Aki.Protocol.VMy.Proto_Water, Protocol_1.Aki.Protocol.jMy.Z6n);
-        this.KDy.set(Protocol_1.Aki.Protocol.VMy.Proto_Fire, Protocol_1.Aki.Protocol.jMy.Z6n);
-        this.KDy.set(Protocol_1.Aki.Protocol.VMy.Proto_Wood, Protocol_1.Aki.Protocol.jMy.Z6n);
-        this.JXy.clear();
-        this.ZXy.clear();
-        this.eYy.clear();
-        this.bhS.clear();
-        this.biS.clear();
-        this.QDy = 0;
-        this.XDy = 0;
-        this.zDy = !0;
+        return this.Cqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Water, 0);
+        this.Cqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Fire, 0);
+        this.Cqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Wood, 0);
+        this.pqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Water, 0);
+        this.pqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Fire, 0);
+        this.pqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Wood, 0);
+        this.vqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Water, Protocol_1.Aki.Protocol.Tby.Z6n);
+        this.vqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Fire, Protocol_1.Aki.Protocol.Tby.Z6n);
+        this.vqy.set(Protocol_1.Aki.Protocol.Eby.Proto_Wood, Protocol_1.Aki.Protocol.Tby.Z6n);
+        this.TsS.clear();
+        this.RsS.clear();
+        this.LsS.clear();
+        this.F0S.clear();
+        this.rcS.clear();
+        this.yqy = 0;
+        this.Sqy = 0;
+        this.Eqy = !0;
         this.Ybc = !1;
-        this.JDy = ICommon_1.EGiantIdleType.Common;
-        this.yPM = void 0;
-        this.ZDy = 0;
-        this.eAy = !0
+        this.Iqy = ICommon_1.EGiantIdleType.Common;
+        this.Tqy = 0;
+        this.Rqy = !0
     }
     OnClear()
     {
-        return this.$Dy.clear();
-        this.WDy.clear();
-        this.KDy.clear();
-        this.JXy.clear();
-        this.ZXy.clear();
-        this.eYy.clear();
-        this.bhS.clear();
-        this.biS.clear();
-        this.QDy = 0;
-        this.XDy = 0;
-        this.zDy = !0;
+        return this.Cqy.clear();
+        this.pqy.clear();
+        this.vqy.clear();
+        this.TsS.clear();
+        this.RsS.clear();
+        this.LsS.clear();
+        this.F0S.clear();
+        this.rcS.clear();
+        this.yqy = 0;
+        this.Sqy = 0;
+        this.Eqy = !0;
         this.Ybc = !1;
-        this.JDy = "";
-        this.yPM = void 0;
-        this.ZDy = 0;
-        this.eAy = !0
+        this.Iqy = "";
+        this.Tqy = 0;
+        this.Rqy = !0
     }
     GetStableValue(t)
     {
-        return this.$Dy.get(t) ?? 0
+        return this.Cqy.get(t) ?? 0
     }
     SetStableValue(t, e)
     {
         var i = this.GetStableValue(t);
-        i !== e && (this.$Dy.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStableValueChange, t, i, e); this.NotifyContentRedDotDirty())
+        i !== e && (this.Cqy.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStableValueChange, t, i, e); this.NotifyContentRedDotDirty())
     }
     GetStage(t)
     {
-        return this.WDy.get(t) ?? 0
+        return this.pqy.get(t) ?? 0
     }
     SetStage(t, e)
     {
         var i = this.GetStage(t);
-        i !== e && (this.WDy.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStageCross, t, i, e))
+        i !== e && (this.pqy.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStageCross, t, i, e))
     }
     GetEcoStatus(t)
     {
-        return this.KDy.get(t) ?? Protocol_1.Aki.Protocol.jMy.Z6n
+        return this.vqy.get(t) ?? Protocol_1.Aki.Protocol.Tby.Z6n
     }
     SetEcoStatus(t, e)
     {
         var i = this.GetEcoStatus(t);
-        i !== e && (this.KDy.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantEcoStatusChange, t, i, e); this.NotifyContentRedDotDirty())
+        i !== e && (this.vqy.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantEcoStatusChange, t, i, e); this.NotifyContentRedDotDirty())
     }
     GetItemLocked(t)
     {
-        return !this.JXy.has(t)
+        return !this.TsS.has(t)
     }
     SetUnlockedDeliveryItems(t)
     {
-        this.JXy.clear();
-        for (const e of t) this.JXy.add(e);
+        this.TsS.clear();
+        for (const e of t) this.TsS.add(e);
         this.NotifyContentRedDotDirty()
     }
     AddUnlockedDeliveryItems(t)
     {
-        for (const e of t) this.JXy.add(e);
+        for (const e of t) this.TsS.add(e);
         this.NotifyContentRedDotDirty()
     }
     SetPendingPicEco(t)
     {
-        this.oYy = t
+        this.AsS = t
     }
     TakePendingPicEco()
     {
-        var t = this.oYy;
-        return this.oYy = void 0, t
+        var t = this.AsS;
+        return this.AsS = void 0, t
     }
     GetTotalStableValue()
     {
-        return this.QDy
+        return this.yqy
     }
     CanChangeMood()
     {
@@ -145,65 +142,65 @@ class GiantModel extends ModelBase_1.ModelBase
     SetTotalStableValue(t)
     {
         var e;
-        this.QDy !== t && (e = this.QDy; this.QDy = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStableValueChange, void 0, e, t); this.NotifyContentRedDotDirty())
+        this.yqy !== t && (e = this.yqy; this.yqy = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStableValueChange, void 0, e, t); this.NotifyContentRedDotDirty())
     }
     GetRewardGot(t)
     {
-        return this.ZXy.has(t)
+        return this.RsS.has(t)
     }
     SetGotRewardIds(t)
     {
-        this.ZXy.clear();
-        for (const e of t) this.ZXy.add(e);
+        this.RsS.clear();
+        for (const e of t) this.RsS.add(e);
         this.NotifyContentRedDotDirty()
     }
     IsNodeInteracted(t)
     {
-        return this.eYy.has(t)
+        return this.LsS.has(t)
     }
     SetInteractedNodeIds(t)
     {
-        this.eYy.clear();
-        for (const e of t) this.eYy.add(e);
+        this.LsS.clear();
+        for (const e of t) this.LsS.add(e);
         this.NotifyContentRedDotDirty(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantNodeInteractChange)
     }
     AddInteractedNodeIds(t)
     {
-        for (const e of t) this.eYy.add(e);
+        for (const e of t) this.LsS.add(e);
         this.NotifyContentRedDotDirty(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantNodeInteractChange)
     }
     IsInteractNodeRead(t)
     {
-        return this.jpM(t, 1)
+        return this.RkM(t, 1)
     }
     MarkActivatedNodesInteractRead()
     {
         let t = !1;
-        for (const e of this.eYy) this.$pM(e, 1) && (t = !0);
+        for (const e of this.LsS) this.wkM(e, 1) && (t = !0);
         return !!t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantNodeInteractChange); this.NotifyContentRedDotDirty(), !0)
     }
     GetAccessState(t)
     {
-        return this.bhS.get(t) ?? Protocol_1.Aki.Protocol.NaS.Proto_AccessLock
+        return this.F0S.get(t) ?? Protocol_1.Aki.Protocol.T0S.Proto_AccessLock
     }
     SetAccessState(t, e)
     {
-        this.bhS.set(t, e);
+        this.F0S.set(t, e);
         this.NotifyContentRedDotDirty()
     }
     GetAccessItemInfos(t)
     {
-        return this.biS.get(t)
+        return this.rcS.get(t)
     }
     SetAccessItemInfos(t, e)
     {
         var i = new Map;
         for (const s of Object.keys(e)) i.set(Number(s), e[s]);
-        this.biS.set(t, i)
+        this.rcS.set(t, i)
     }
     HasNewAccess(t)
     {
-        return this.GetAccessState(t) !== Protocol_1.Aki.Protocol.NaS.Proto_AccessLock && !this.jpM(t, 0)
+        return this.GetAccessState(t) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && !this.RkM(t, 0)
     }
     MarkAccessRead(t)
     {
@@ -211,44 +208,44 @@ class GiantModel extends ModelBase_1.ModelBase
     }
     MarkAccessReadSilently(t)
     {
-        return this.$pM(t, 0)
+        return this.wkM(t, 0)
     }
     MarkAccessReadBatch(t)
     {
-        for (const e of t) this.$pM(e, 0);
+        for (const e of t) this.wkM(e, 0);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantAccessProgressChange, 0, 0, 0);
         this.NotifyContentRedDotDirty()
     }
-    OEM(t, e)
+    w8M(t, e)
     {
         return e * GiantDefine_1.GiantDefine.ReadCacheKeyTypeOffset + t
     }
-    jpM(t, e)
+    RkM(t, e)
     {
         var i = ModelManager_1.ModelManager.ActivityModel;
-        return 0 !== this.LOe && void 0 !== i && i.GetActivityCacheDataByKey(this.LOe, 0; this.OEM(t, e)) === GiantDefine_1.GiantDefine.ReadFlagValue
+        return 0 !== this.LOe && void 0 !== i && i.GetActivityCacheDataByKey(this.LOe, 0; this.w8M(t, e)) === GiantDefine_1.GiantDefine.ReadFlagValue
     }
-    $pM(t, e)
+    wkM(t, e)
     {
         var i = ModelManager_1.ModelManager.ActivityModel;
-        return 0 !== this.LOe && void 0 !== i && (t = this.OEM(t, e); i.GetActivityCacheDataByKey(this.LOe, 0, t) !== GiantDefine_1.GiantDefine.ReadFlagValue) && (i.SaveActivityDataByKey(this.LOe, t, GiantDefine_1.GiantDefine.ReadFlagValue), !0)
+        return 0 !== this.LOe && void 0 !== i && (t = this.w8M(t, e); i.GetActivityCacheDataByKey(this.LOe, 0, t) !== GiantDefine_1.GiantDefine.ReadFlagValue) && (i.SaveActivityDataByKey(this.LOe, t, GiantDefine_1.GiantDefine.ReadFlagValue), !0)
     }
     GetTotalStage()
     {
-        return this.XDy
+        return this.Sqy
     }
     SetTotalStage(t)
     {
         var e;
-        this.XDy !== t && (e = this.XDy; this.XDy = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStageCross, void 0, e, t))
+        this.Sqy !== t && (e = this.Sqy; this.Sqy = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGiantStageCross, void 0, e, t))
     }
     GetIsBodyVisible()
     {
-        return this.zDy
+        return this.Eqy
     }
     SetIsBodyVisible(t)
     {
-        this.zDy = t
+        this.Eqy = t
     }
     GetIsUnlocked()
     {
@@ -260,37 +257,29 @@ class GiantModel extends ModelBase_1.ModelBase
     }
     GetCurrentIdleKey()
     {
-        return this.JDy
+        return this.Iqy
     }
     SetCurrentIdleKey(t)
     {
-        this.JDy = t
-    }
-    GetPendingRestoreIdleKey()
-    {
-        return this.yPM
-    }
-    SetPendingRestoreIdleKey(t)
-    {
-        this.yPM = t
+        this.Iqy = t
     }
     GetCurrentMontageId()
     {
-        return this.ZDy
+        return this.Tqy
     }
     GetCurrentMontageCanBeInterrupt()
     {
-        return this.eAy
+        return this.Rqy
     }
     SetCurrentMontage(t, e)
     {
-        this.ZDy = t;
-        this.eAy = e
+        this.Tqy = t;
+        this.Rqy = e
     }
     ClearCurrentMontage()
     {
-        this.ZDy = 0;
-        this.eAy = !0
+        this.Tqy = 0;
+        this.Rqy = !0
     }
     SetActivityId(t)
     {

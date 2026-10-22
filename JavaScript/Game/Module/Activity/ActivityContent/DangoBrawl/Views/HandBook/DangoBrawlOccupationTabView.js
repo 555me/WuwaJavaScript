@@ -53,35 +53,35 @@ class DangoBrawlOccupationTabView extends UiTabViewBase_1.UiTabViewBase
         super(...arguments);
         this.izg = void 0;
         this.ESc = void 0;
-        this.ZFS = void 0;
+        this.RJS = void 0;
         this.HXl = void 0;
         this.X8u = void 0;
-        this.eNS = 0;
-        this.tNS = e =>
+        this.wJS = 0;
+        this.LJS = e =>
         {
             this.izg?.PlayTurnAnimation();
-            this.iNS()
+            this.PJS()
         };
-        this.rNS = () =>
+        this.bJS = () =>
         {
             var e = new DangoBrawlOccupationTitleItem_1.DangoBrawlOccupationTitleItem;
-            return e.OnClickToggleBack = this.oNS;
-            e.IsCurrentOccupation = e => e === this.eNS, e
+            return e.OnClickToggleBack = this.DJS;
+            e.IsCurrentOccupation = e => e === this.wJS, e
         };
-        this.nNS = () => new DangoBrawlOccupationTagItem_1.DangoBrawlOccupationTagItem;
+        this.AJS = () => new DangoBrawlOccupationTagItem_1.DangoBrawlOccupationTagItem;
         this.Bfd = () =>
         {
             var e = new DangoBrawlOccupationWeaponItem_1.DangoBrawlOccupationWeaponItem;
             return e.OnClickToggleBack = this.VOp, e
         };
-        this.oNS = (e, i) =>
+        this.DJS = (e, i) =>
         {
-            i !== this.eNS && (this.Ckm(); this.UiViewSequence?.PlaySequence("Switch"); this.eNS = i; this.izg.SelectGridProxy(e); this.sNS(i))
+            i !== this.wJS && (this.Ckm(); this.UiViewSequence?.PlaySequence("Switch"); this.wJS = i; this.izg.SelectGridProxy(e); this.UJS(i))
         };
         this.VOp = (e, i) =>
         {
             this.HXl?.CloseSmallTips();
-            this.aNS(i.WeaponId, i.PanelPos);
+            this.BJS(i.WeaponId, i.PanelPos);
             this.HXl?.SetItemSelected(i.WeaponId, i.PanelPos), void 0 !== this.X8u && this.X8u.RefreshAndShow(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
             {
                 ItemId: i.WeaponId,
@@ -90,10 +90,10 @@ class DangoBrawlOccupationTabView extends UiTabViewBase_1.UiTabViewBase
                 OperationMode: DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Selected
             }))
         };
-        this.hNS = e =>
+        this.xJS = e =>
         {
             this.HXl?.CloseSmallTips();
-            this.aNS(e.MyConfigId, void 0), void 0 !== this.X8u && this.X8u.RefreshAndShow(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
+            this.BJS(e.MyConfigId, void 0), void 0 !== this.X8u && this.X8u.RefreshAndShow(Object.assign(new DangoBrawlInterface_1.DangoBrawlItemTipsData,
             {
                 ItemId: e.MyConfigId,
                 From: DangoBrawlDefine_1.EDangoBrawlItemTipsFrom.Fixed,
@@ -101,7 +101,7 @@ class DangoBrawlOccupationTabView extends UiTabViewBase_1.UiTabViewBase
                 OperationMode: DangoBrawlDefine_1.EDangoBrawlTipsOperationMode.Selected
             }))
         };
-        this.PxS = e =>
+        this.iWS = e =>
         {
             UiManager_1.UiManager.OpenView("DangoBrawlCombineView", Object.assign(new DangoBrawlInterface_1.DangoBrawlCombineViewOpenData,
             {
@@ -113,20 +113,20 @@ class DangoBrawlOccupationTabView extends UiTabViewBase_1.UiTabViewBase
                 ShowSelfIntoOther: !0
             }))
         };
-        this.RcM = () =>
+        this.aDM = () =>
         {
             this.X8u?.SetTipsVisible(!1);
             this.HXl?.ClearItemSelected();
-            this.ZFS.SelectGridProxy(-1)
+            this.RJS.SelectGridProxy(-1)
         };
         this.XTt = () =>
         {
             this.Ckm()
         };
-        this.mhM = () =>
+        this.xIM = () =>
         {
             var e;
-            this.IsUiActiveInHierarchy() && (void 0 !== (e = this.HXl?.TryGetFocusItem()) ? this.HXl.OnClickItem(e) : void 0 !== (e = this.c_M()) && this.VOp(e.GridIndex, e.ItemData))
+            this.IsUiActiveInHierarchy() && (void 0 !== (e = this.HXl?.TryGetFocusItem()) ? this.HXl.OnClickItem(e) : void 0 !== (e = this.$LM()) && this.VOp(e.GridIndex, e.ItemData))
         }
     }
     OnShowUiTabViewFromToggle()
@@ -145,42 +145,42 @@ this.XTt]]
     }
     async OnBeforeStartAsync()
     {
-        this.izg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(ETabViewComponent.TitleScroll); this.rNS);
-        this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(ETabViewComponent.TagLayout); this.nNS);
-        this.ZFS = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(ETabViewComponent.WeaponScroll); this.GetItem(ETabViewComponent.WeaponItem).GetOwner(); this.Bfd);
+        this.izg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(ETabViewComponent.TitleScroll); this.bJS);
+        this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(ETabViewComponent.TagLayout); this.AJS);
+        this.RJS = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(ETabViewComponent.WeaponScroll); this.GetItem(ETabViewComponent.WeaponItem).GetOwner(); this.Bfd);
         this.HXl = new DangoBrawlOccupationBackpackPanel_1.DangoBrawlOccupationBackpackPanel;
         this.X8u = new DangoBrawlItemTipsBase_1.DangoBrawlItemTipsBase;
         var e;
         i = this.GetButton(ETabViewComponent.BtnMask);
-        i = (this.X8u.SetMaskAttach(i); this.HXl.SetSmallTipsMask(i); this.HXl.OnSmallTipsLock = this.RcM; this.X8u.OnCombineInfoClick = this.PxS, i.RootUIComp?.SetUIActive(!1); this.HXl.OnItemClick = this.hNS; this.HXl.SetBagTemplate(this.GetItem(ETabViewComponent.BackpackBag)); this.HXl.SetBagItemTemplate(this.GetItem(ETabViewComponent.BackpackBagItem)); this.lNS());
+        i = (this.X8u.SetMaskAttach(i); this.HXl.SetSmallTipsMask(i); this.HXl.OnSmallTipsLock = this.aDM; this.X8u.OnCombineInfoClick = this.iWS, i.RootUIComp?.SetUIActive(!1); this.HXl.OnItemClick = this.xJS; this.HXl.SetBagTemplate(this.GetItem(ETabViewComponent.BackpackBag)); this.HXl.SetBagItemTemplate(this.GetItem(ETabViewComponent.BackpackBagItem)); this.kJS());
         await Promise.all([this.HXl.CreateThenShowByActorAsync(this.GetItem(ETabViewComponent.BackpackPanel).GetOwner());
 this.X8u.CreateThenShowByActorAsync(this.GetItem(ETabViewComponent.ItemTips).GetOwner());
 this.izg.RefreshByDataAsync(i)]);
-        this.X8u.SetTipsVisible(!1), 0 < i.length && (e = this._NS(i); this.eNS = i[e]; this.izg.SelectGridProxy(e, !0); this.sNS(this.eNS), void 0 !== (i = this.izg.GetItemByIndex(e))) && this.izg.LateScrollTo(i)
+        this.X8u.SetTipsVisible(!1), 0 < i.length && (e = this.GJS(i); this.wJS = i[e]; this.izg.SelectGridProxy(e, !0); this.UJS(this.wJS), void 0 !== (i = this.izg.GetItemByIndex(e))) && this.izg.LateScrollTo(i)
     }
     OnStart()
     {
         ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RegisterTermHyperlink(this.GetText(ETabViewComponent.TxtDesc));
-        this.UiViewSequence?.AddSequenceStartEvent("Start"; this.tNS)
+        this.UiViewSequence?.AddSequenceStartEvent("Start"; this.LJS)
     }
     AddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.mhM)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.xIM)
     }
     RemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.mhM)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangobrawlOpenItemTipsHotkeyNotify; this.xIM)
     }
     OnBeforeDestroy()
     {
         ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.UnRegisterTermHyperlink(this.GetText(ETabViewComponent.TxtDesc))
     }
-    iNS()
+    PJS()
     {
         var e = this.izg?.GetSelectedIndex() ?? -1;
         e < 0 || this.izg?.GetScrollItemByIndex(e)?.PlaySpine()
     }
-    sNS(i)
+    UJS(i)
     {
         var t = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(i);
         if (void 0 !== t)
@@ -190,33 +190,33 @@ this.izg.RefreshByDataAsync(i)]);
             var a = t.IconTitle[e];
             this.ESc.RefreshByData(t.TagIdList);
             this.SetSpriteByPath(a; this.GetSprite(ETabViewComponent.SprRole), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(ETabViewComponent.TxtRoleDesc), t.RoleDesc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(ETabViewComponent.TxtDesc), t.Desc);
-            this.Niy(i)
+            this.toy(i)
         }
     }
-    lNS()
+    kJS()
     {
         var e = [];
         for (const i of ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigList()) e.push(i.Id);
         return e
     }
-    _NS(e)
+    GJS(e)
     {
         var i = this.ExtraParams?.SelectedOccupationId ?? 0;
         e = e.indexOf(i);
         return 0 <= e ? e : 0
     }
-    Niy(e)
+    toy(e)
     {
         var i;
-        void 0 !== this.HXl && void 0 !== (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(e)) && (i = e.WobblePlateId; e = e.CoreItemAttr; this.HXl.SetGridSize(DangoBrawlDefine_1.DangoBrawlConst.GridSize); this.uNS(i, e))
+        void 0 !== this.HXl && void 0 !== (e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(e)) && (i = e.WobblePlateId; e = e.CoreItemAttr; this.HXl.SetGridSize(DangoBrawlDefine_1.DangoBrawlConst.GridSize); this.OJS(i, e))
     }
-    async uNS(e, i)
+    async OJS(e, i)
     {
         var t = this.HXl;
         await t.Refresh(e, i);
-        this.GetText(ETabViewComponent.TxtPrice)?.SetText(t.GetTotalPrice().toString()), await this.ZFS.RefreshByDataAsync(t.GetCoreItemDataList())
+        this.GetText(ETabViewComponent.TxtPrice)?.SetText(t.GetTotalPrice().toString()), await this.RJS.RefreshByDataAsync(t.GetCoreItemDataList())
     }
-    cNS(i, t)
+    qJS(i, t)
     {
         var a = this.HXl?.GetCoreItemDataList();
         if (void 0 !== a)
@@ -227,29 +227,29 @@ this.izg.RefreshByDataAsync(i)]);
             }
         return -1
     }
-    aNS(e, i)
+    BJS(e, i)
     {
-        e = this.cNS(e, i);
-        e < 0 ? this.ZFS.SelectGridProxy(-1) : (this.ZFS.IsGridDisplaying(e) || this.ZFS.ScrollToGridIndex(e, !1); this.ZFS.SelectGridProxy(e))
+        e = this.qJS(e, i);
+        e < 0 ? this.RJS.SelectGridProxy(-1) : (this.RJS.IsGridDisplaying(e) || this.RJS.ScrollToGridIndex(e, !1); this.RJS.SelectGridProxy(e))
     }
     Ckm()
     {
-        this.RcM();
+        this.aDM();
         this.HXl?.CloseSmallTips()
     }
-    c_M()
+    $LM()
     {
-        if (void 0 !== this.ZFS)
+        if (void 0 !== this.RJS)
         {
             var i = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener()?.RootUIComp;
             if (void 0 !== i)
             {
-                var t = this.ZFS.GetDisplayGridStartIndex();
-                a = this.ZFS.GetDisplayGridNum();
+                var t = this.RJS.GetDisplayGridStartIndex();
+                a = this.RJS.GetDisplayGridNum();
                 if (!(t < 0 || a <= 0))
                     for (let e = t; e < t + a; e++)
                     {
-                        var n = this.ZFS.UnsafeGetGridProxy(e);
+                        var n = this.RJS.UnsafeGetGridProxy(e);
                         if (n?.GetRootItem() === i) return n
                     }
             }
@@ -257,7 +257,7 @@ this.izg.RefreshByDataAsync(i)]);
     }
     GetWeaponItemRootItem(e)
     {
-        if (!(void 0 === this.ZFS || e < 1)) return this.ZFS.GetGrid(e - 1)
+        if (!(void 0 === this.RJS || e < 1)) return this.RJS.GetGrid(e - 1)
     }
     GetItemTipsCombineInfoItem()
     {

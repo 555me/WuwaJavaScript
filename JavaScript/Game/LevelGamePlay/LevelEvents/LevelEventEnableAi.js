@@ -17,7 +17,7 @@ class LevelEventEnableAi extends LevelGeneralBase_1.LevelEventBase
                 for (const o of n.EntityIds)
                 {
                     var a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o);
-                    a ? (a = a.Entity.GetComponent(50)) && a.Valid ? a.StopMove(!n.IsEnable, "LevelEventEnableAi.ExecuteNew") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "LevelEventEnableAi行为执行时,实体不存在CharacterMoveComponent", ["实体Id", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "LevelEventEnableAi行为执行时找不到实体", ["实体Id", o])
+                    a ? (a = a.Entity.GetComponent(51)) && a.Valid ? a.StopMove(!n.IsEnable, "LevelEventEnableAi.ExecuteNew") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "LevelEventEnableAi行为执行时,实体不存在CharacterMoveComponent", ["实体Id", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "LevelEventEnableAi行为执行时找不到实体", ["实体Id", o])
                 }
         else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "LevelEventEnableAi行为执行失败：配置的实体Id列表为空");
         this.FinishExecute(!1);

@@ -18,7 +18,7 @@ class LevelEventToggleAirWall extends LevelGeneralBase_1.LevelEventBase
             {
                 var r = EntitySystem_1.EntitySystem.Get(l.EntityId);
                 if (!r?.Valid) return e.ActorRefs?.length ? void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "状态控制entity不存在", ["EntityId", l.EntityId], ["ActorRef", e.ActorRefs[0]?.PathName])) : void 0;
-                r.GetComponent(222)?.Owner ? (l = r.GetComponent(181)) && l.HandleAirWall(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "状态控制actor不存在")
+                r.GetComponent(224)?.Owner ? (l = r.GetComponent(182)) && l.HandleAirWall(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "状态控制actor不存在")
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "此LevelEvent只能配置在SceneActorRefComponent中")
         }

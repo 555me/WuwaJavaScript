@@ -210,7 +210,7 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase
             }
             t && (this.Vlo = this.Pe.RoleList; this.Vlo.sort((i, t) => t.GetRoleConfig().Priority - i.GetRoleConfig().Priority); this.adi?.UpdateData(this.Pe.UseWay; this.Vlo))
         };
-        this.Siy = i =>
+        this.Msy = i =>
         {
             var t;
             this.Pe?.EditBattleRoleSlotDataList && ((t = ModelManager_1.ModelManager.BattleTeamModel.GetSlot(this.Pe.Position)) && t.RoleData?.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId() || (this.Pe?.BackCallBack?.(), UiManager_1.UiManager.CloseView(this.Info.Name)); this.Pe?.SetOtherTeamSlotData(ModelManager_1.ModelManager.BattleTeamModel.GetAllSlots()); this.RefreshTeamItem(this.Pe?.EditBattleRoleSlotDataList))
@@ -340,13 +340,13 @@ this.Acl]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBattleRoleSlot; this.Siy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBattleRoleSlot; this.Msy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f);
         var i = CommonParamById_1.configCommonParamById.GetFloatConfig("TermExplanationViewOffsetOnTeamView") ?? 0;
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(18), 1, 6, 1, void 0, void 0, [i, 0])
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBattleRoleSlot; this.Siy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(18))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBattleRoleSlot; this.Msy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshAttribute; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive; this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.f9f), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(18))
     }
     zlo()
     {

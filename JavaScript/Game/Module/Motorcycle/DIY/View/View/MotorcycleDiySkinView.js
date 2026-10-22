@@ -41,7 +41,7 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
         this.ob0 = void 0;
         this.ControlRotateComponent = void 0;
         this.mEg = 0;
-        this.vfy = 0;
+        this.mvy = 0;
         this.nb0 = [];
         this.sb0 = [];
         this.ab0 = .6;
@@ -57,7 +57,7 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
         this.MN0 = Vector_1.Vector.Create();
         this.EN0 = Vector_1.Vector.Create();
         this.IN0 = Vector_1.Vector.Create();
-        this.vgy = Vector_1.Vector.Create();
+        this.T0y = Vector_1.Vector.Create();
         this.TN0 = !1;
         this.RN0 = () =>
         {
@@ -97,7 +97,7 @@ class MotorcycleDiySkinView extends UiViewBase_1.UiViewBase
         };
         this.Yw0 = () =>
         {
-            this.vfy = this.mEg
+            this.mvy = this.mEg
         };
         this.Eb0 = t => t !== this.mEg;
         this.Ib0 = t =>
@@ -169,7 +169,7 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0);
         this.wb0(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(this.mEg; this.RN0);
-        this.yfy()
+        this.gvy()
     }
     OnAfterShow()
     {
@@ -221,7 +221,7 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     wN0()
     {
         var t;
-        this.TN0 && ((t = MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.GetMotorModel()?.CheckGetComponent(1))?.Actor?.D_K2_SetActorLocation(this.SN0.ToUeVector(), !1, void 0, !1), t?.MainMeshComponent?.K2_SetRelativeLocation(this.vgy.ToUeVectorOld(), !1, void 0, !1); this.TN0 = !1)
+        this.TN0 && ((t = MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.GetMotorModel()?.CheckGetComponent(1))?.Actor?.D_K2_SetActorLocation(this.SN0.ToUeVector(), !1, void 0, !1), t?.MainMeshComponent?.K2_SetRelativeLocation(this.T0y.ToUeVectorOld(), !1, void 0, !1); this.TN0 = !1)
     }
     Rb0(t)
     {
@@ -261,10 +261,10 @@ this.tb0];
             h.SetRedDotVisible(_), i && (this.mEg = o; h.SetToggleStateForce(n ? 1 : 0, !1))
         }
     }
-    yfy()
+    gvy()
     {
         var t = ModelManager_1.ModelManager.MotorcycleDiyModel;
-        this.vfy === this.mEg && t.HasSkin(this.mEg) && (t.CheckRedDotForAnyItem(this.mEg); this.vfy = 0);
+        this.mvy === this.mEg && t.HasSkin(this.mEg) && (t.CheckRedDotForAnyItem(this.mEg); this.mvy = 0);
         this.Sb0()
     }
     Lb0()

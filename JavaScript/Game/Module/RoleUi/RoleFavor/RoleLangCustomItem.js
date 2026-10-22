@@ -137,7 +137,7 @@ this.bl0]]
     IsInBattle()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel;
-        return !(e.IsPhantomTeam || !(e = e.GetCurrentEntity)?.Valid || !(e = e.Entity.GetComponent(225))?.Valid || !e.HasTag(1996802261))
+        return !(e.IsPhantomTeam || !(e = e.GetCurrentEntity)?.Valid || !(e = e.Entity.GetComponent(227))?.Valid || !e.HasTag(1996802261))
     }
     async MLt()
     {

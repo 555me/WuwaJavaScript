@@ -36,7 +36,7 @@ class QtaPromptPlayer
     }
     SetQtaContext(t)
     {
-        (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(246))
+        (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(248))
     }
     StartUiEffect(e)
     {

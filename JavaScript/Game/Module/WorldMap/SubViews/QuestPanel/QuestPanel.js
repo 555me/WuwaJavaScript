@@ -115,7 +115,7 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && (e = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(e.TreeId, t), (t = this.tFo.AddItemByKey(QUEST_CONDIGION_KEY)).SetHelpButtonVisible(!1); t.SetLeftText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("TowerProcess") ?? ""); t.SetRightText(e))
     }
-    u5y()
+    qKy()
     {
         return void 0 === this.u2o || this.u2o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall
     }
@@ -124,7 +124,7 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
         this.Wno.length = 0;
         var e = ModelManager_1.ModelManager.QuestNewModel;
         e = e.GetDisplayRewardCommonInfo(this.FRe) ?? e.GetDisplayRewardCommonInfoFromQuestConfig(this.FRe);
-        e && this.u5y() ? (this.Wno = e; this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0); this.eFo.RebuildRewardsByData(this.Wno)) : this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1)
+        e && this.qKy() ? (this.Wno = e; this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0); this.eFo.RebuildRewardsByData(this.Wno)) : this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1)
     }
     Zno()
     {

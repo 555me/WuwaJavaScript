@@ -25,7 +25,7 @@ class MatchThreeConfirmBoxView extends UiViewBase_1.UiViewBase
         this.m2e = () =>
         {
             this.hLt = -1;
-            this.bWS()
+            this.t_M()
         };
         this.N8e = t =>
         {
@@ -50,13 +50,13 @@ this.N8e]]
     }
     OnBeforeShow()
     {
-        var t = this.MoM();
+        var t = this.jyM();
         this.GetButton(1)?.RootUIComp.SetUIActive(t);
         this.ChildPopView?.SetBackBtnShowState(t);
         this.ChildPopView?.PopItem.SetMaskResponsibleState(this.Lo.NeedMaskClose);
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.m2e)
     }
-    MoM()
+    jyM()
     {
         return !(!this.Lo.NeedClose || !this.wbu) && 566 !== this.wbu.ConfigId && 565 !== this.wbu.ConfigId
     }
@@ -75,7 +75,7 @@ this.N8e]]
         this.wbu?.FunctionMap.get(this.hLt)?.();
         this.wbu?.DestroyFunction?.()
     }
-    bWS()
+    t_M()
     {
         var t = this.wbu?.CanExecuteCloseFunc;
         t && !t(this.hLt) ? this.wbu?.FunctionMap.get(this.hLt)?.() : this.CloseMe(this.wbu.GetCloseFunction())
@@ -96,7 +96,7 @@ this.N8e]]
                 s.push(this.i3e(e.RootUIComp, t, () =>
                 {
                     this.hLt = t + 1;
-                    this.bWS()
+                    this.t_M()
                 }))
             }
             this.Het = await Promise.all(s)

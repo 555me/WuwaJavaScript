@@ -119,7 +119,7 @@ this.NeedRecoverSpEn])
     OnStart()
     {
         var t = super.OnStart();
-        return t && (this.Lie = this.Entity.GetComponent(225); this.FIp(), !0)
+        return t && (this.Lie = this.Entity.GetComponent(227); this.FIp(), !0)
     }
     OnEnd()
     {
@@ -129,8 +129,8 @@ this.NeedRecoverSpEn])
     FIp()
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "MotorAttribute.AddMotorListen");
-        this.BeRidden = void 0 !== this.Entity.GetComponent(259)?.Driver, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm);
-        var t = this.Entity.GetComponent(274)?.MotorSubState;
+        this.BeRidden = void 0 !== this.Entity.GetComponent(261)?.Driver, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm);
+        var t = this.Entity.GetComponent(276)?.MotorSubState;
         this.TwoWheelOnGround = 1 === t || 0 === t, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.qIp);
         this.NeedRecoverSpEn = this.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1) < this.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1Max);
         this.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1; this.GIp);
@@ -148,6 +148,6 @@ this.NeedRecoverSpEn])
         this.BuffForRecoverSpEn = !this.Lie?.HasTag(353314508) && this.BeRidden && this.NeedRecoverSpEn && this.TwoWheelOnGround
     }
 };
-MotorcycleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(374)], MotorcycleAttributeComponent);
+MotorcycleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(376)], MotorcycleAttributeComponent);
 exports.MotorcycleAttributeComponent = MotorcycleAttributeComponent;
 //# sourceMappingURL=MotorcycleAttributeComponent.js.map

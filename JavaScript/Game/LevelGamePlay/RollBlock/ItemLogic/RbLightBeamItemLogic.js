@@ -61,7 +61,7 @@ this.Owner.Entity.Id]), t ? (this.u4g(); this._sg.Empty(); this.csg.Empty(); thi
     Start(t)
     {
         var e = this.Owner.ActorTransform;
-        e = (this.zln = e.GetLocation(); this.vtn = this.Owner.Entity.GetComponent(94), t);
+        e = (this.zln = e.GetLocation(); this.vtn = this.Owner.Entity.GetComponent(95), t);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[RbLightBeamItemLogic.Start] 激光机关初始化", ["CreatureDataId";
 this.Owner.CreatureDataId], ["selfEntity";
 this.Owner.Entity.Id], ["LaserPoints", e.oYf]);

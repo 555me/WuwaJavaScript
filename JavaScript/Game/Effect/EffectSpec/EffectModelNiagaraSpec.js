@@ -245,7 +245,7 @@ this.Handle.Path]), 1) : 0
     static IsNeedQualityBias(t)
     {
         var i;
-        return !!t && !(!(t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t))?.Valid || ((i = (t = t.Entity).GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || t.GetComponent(3).IsAutonomousProxy) && (i = ModelManager_1.ModelManager.CreatureModel.GetEntityId(i.GetSummonerId()), !(i = EntitySystem_1.EntitySystem.Get(i)?.GetComponent(0)) || i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || t.GetComponent(3).IsAutonomousProxy))
+        return !!t && !(!(t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t))?.Valid || ((i = (t = t.Entity).GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || t.GetComponent(3).IsAutonomousProxy) && (i = ModelManager_1.ModelManager.CreatureModel.GetEntityId(i.GetSummonerId()), !(i = EntitySystem_1.EntitySystem.Get(i)?.GetComponent(0)) || i.GetEntityType() !== Protocol_1.Aki.Protocol.kks.zAS || t.GetComponent(3).IsAutonomousProxy))
     }
     IsUseBoundsCalculateDistance()
     {

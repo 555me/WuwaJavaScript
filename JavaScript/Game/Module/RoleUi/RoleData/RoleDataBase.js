@@ -120,7 +120,7 @@ class RoleDataBase
                 ParamType: 0,
                 OnlyMyRole: !0
             });
-            r = t ? t.EntityHandle.Entity.GetComponent(190) : void 0;
+            r = t ? t.EntityHandle.Entity.GetComponent(191) : void 0;
             for (const i of e)
                 if (i.IsShow)
                 {
@@ -153,7 +153,7 @@ class RoleDataBase
             ParamType: 0,
             OnlyMyRole: !0
         });
-        a = a ? a.EntityHandle?.Entity?.GetComponent(190) : void 0;
+        a = a ? a.EntityHandle?.Entity?.GetComponent(191) : void 0;
         let r = 0;
         return a ? 0 === (r = a.GetCurrentValue(e)) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 44, "角色界面获取实体属性值为0", ["id", e]) : (t = (a = this.GetAttributeData()).GetRoleBaseAttr(e); a = a.GetRoleAddAttr(e); 0 === (r = t + a) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 44, "角色界面从服务器获取的属性值为0", ["id", e], ["baseAttr", t], ["addAttr", a])), r
     }
@@ -164,7 +164,7 @@ class RoleDataBase
             ParamType: 0,
             OnlyMyRole: !0
         });
-        t = t ? t.EntityHandle.Entity.GetComponent(190) : void 0;
+        t = t ? t.EntityHandle.Entity.GetComponent(191) : void 0;
         let a = 0;
         return a = t ? t.GetBaseValue(e) : this.GetAttributeData().GetRoleBaseAttr(e)
     }

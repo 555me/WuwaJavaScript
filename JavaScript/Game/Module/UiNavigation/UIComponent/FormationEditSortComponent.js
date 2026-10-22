@@ -64,15 +64,15 @@ class FormationEditSortMoveComponent extends FormationEditSortBaseComponent
     {
         super(...arguments);
         this.xsr = 0;
-        this.TgM = void 0;
-        this.wgM = () =>
+        this.PBM = void 0;
+        this.bBM = () =>
         {
-            this.TgM = void 0;
-            this.RgM() ? (this.LgM(); this.TgM = TimerSystem_1.GameplayTimerSystem.Forever(this.LgM, REPEAT_INTERVAL)) : this.jLg()
+            this.PBM = void 0;
+            this.DBM() ? (this.ABM(); this.PBM = TimerSystem_1.GameplayTimerSystem.Forever(this.ABM, REPEAT_INTERVAL)) : this.jLg()
         };
-        this.LgM = () =>
+        this.ABM = () =>
         {
-            this.RgM() ? ControllerHolder_1.ControllerHolder.FormationEditSortController.MoveSort(this.xsr) : this.jLg()
+            this.DBM() ? ControllerHolder_1.ControllerHolder.FormationEditSortController.MoveSort(this.xsr) : this.jLg()
         }
     }
     OnPress(t)
@@ -105,22 +105,22 @@ class FormationEditSortMoveComponent extends FormationEditSortBaseComponent
     }
     uuu(t)
     {
-        var o = FormationEditSortMoveComponent.PgM;
-        o && o !== this || this.xsr !== t && (this.xsr = t, (FormationEditSortMoveComponent.PgM = this).bgM(); this.LgM(); this.RgM()) && (this.TgM = TimerSystem_1.GameplayTimerSystem.Delay(this.wgM, FIRST_REPEAT_DELAY))
+        var o = FormationEditSortMoveComponent.UBM;
+        o && o !== this || this.xsr !== t && (this.xsr = t, (FormationEditSortMoveComponent.UBM = this).BBM(); this.ABM(); this.DBM()) && (this.PBM = TimerSystem_1.GameplayTimerSystem.Delay(this.bBM, FIRST_REPEAT_DELAY))
     }
-    RgM()
+    DBM()
     {
-        return FormationEditSortMoveComponent.PgM === this && 0 !== this.xsr && this.IsHotKeyActive() && ControllerHolder_1.ControllerHolder.FormationEditSortController.IsSortMode
+        return FormationEditSortMoveComponent.UBM === this && 0 !== this.xsr && this.IsHotKeyActive() && ControllerHolder_1.ControllerHolder.FormationEditSortController.IsSortMode
     }
     jLg()
     {
         this.xsr = 0;
-        this.bgM();
-        FormationEditSortMoveComponent.PgM === this && (FormationEditSortMoveComponent.PgM = void 0)
+        this.BBM();
+        FormationEditSortMoveComponent.UBM === this && (FormationEditSortMoveComponent.UBM = void 0)
     }
-    bgM()
+    BBM()
     {
-        this.TgM && (TimerSystem_1.GameplayTimerSystem.Remove(this.TgM); this.TgM = void 0)
+        this.PBM && (TimerSystem_1.GameplayTimerSystem.Remove(this.PBM); this.PBM = void 0)
     }
-}(exports.FormationEditSortMoveComponent = FormationEditSortMoveComponent).PgM = void 0;
+}(exports.FormationEditSortMoveComponent = FormationEditSortMoveComponent).UBM = void 0;
 //# sourceMappingURL=FormationEditSortComponent.js.map

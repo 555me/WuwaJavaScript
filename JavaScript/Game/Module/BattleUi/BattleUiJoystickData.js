@@ -6,13 +6,17 @@ Object.defineProperty(exports, "__esModule",
 exports.BattleUiJoystickData = void 0;
 const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
 GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
 GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine");
 GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager");
 ModelManager_1 = require("../../Manager/ModelManager");
+WALK_TO_RUN_RATE = .3;
 class BattleUiJoystickData
 {
     constructor()
     {
+        this.vCS = -1;
         this.kzC = [];
         this.bX0 = new Set;
         this.qzC = (e, t) =>
@@ -25,6 +29,7 @@ class BattleUiJoystickData
     {}
     Clear()
     {
+        this.vCS = -1;
         this.GzC()
     }
     OnLeaveLevel()
@@ -38,7 +43,7 @@ class BattleUiJoystickData
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.VehicleEntity?.Id ?? 0);
             if (e?.Valid)
             {
-                var t = e.Entity.GetComponent(225);
+                var t = e.Entity.GetComponent(227);
                 for (const a of CommonParamById_1.configCommonParamById.GetStringArrayConfig("VehicleRoundJoystickTriggerTags"))
                 {
                     var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
@@ -78,6 +83,14 @@ class BattleUiJoystickData
         for (const e of this.kzC) e.EndTask();
         this.kzC.length = 0;
         this.bX0.clear()
+    }
+    SetForceWalkRunRate(e = -1)
+    {
+        this.vCS = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnJoystickWalkRunRateChanged)
+    }
+    GetWalkRunRate()
+    {
+        return 0 <= this.vCS ? this.vCS : GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.WalkOrRunRate) ?? WALK_TO_RUN_RATE
     }
 }
 exports.BattleUiJoystickData = BattleUiJoystickData;

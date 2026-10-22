@@ -47,7 +47,7 @@ this.jCv]]
         this.$8i = e;
         var r;
         s = ConfigManager_1.ConfigManager.RoverlikeConfig.GetItemConfig(e.ConfigId);
-        s && (r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(s.Quality)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescParams), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoverRogue_ItemDurationOutGame", s.RoomPassedRequired); this.SetTextureShowUntilLoaded(s.Icon; this.GetTexture(2)); this.SetTextureByPath(r.ItemCard; this.GetTexture(1)), e.IsInGame ? this.Dry(e) : this.Ury())
+        s && (r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetQualityConfig(s.Quality)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescParams), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoverRogue_ItemDurationOutGame", s.RoomPassedRequired); this.SetTextureShowUntilLoaded(s.Icon; this.GetTexture(2)); this.SetTextureByPath(r.ItemCard; this.GetTexture(1)), e.IsInGame ? this.Zoy(e) : this.eny())
     }
     OnSelected(e)
     {
@@ -57,13 +57,13 @@ this.jCv]]
     {
         this.GetExtendToggle(0).SetToggleState(0, !1)
     }
-    Ury()
+    eny()
     {
         this.GetItem(7).SetUIActive(!0);
         this.GetItem(8).SetUIActive(!1);
         this.GetItem(9).SetUIActive(!1)
     }
-    Dry(e)
+    Zoy(e)
     {
         this.GetItem(7).SetUIActive(!1);
         var e = (ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetGainByIncId(e.IncId ?? 0))?.ItemRemainingRooms ?? 0;

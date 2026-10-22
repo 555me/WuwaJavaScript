@@ -56,9 +56,9 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase
         this.ai_ = void 0;
         this._E0 = void 0;
         this.Dwt = void 0;
-        this.ASS = 0;
-        this.DSS = void 0;
-        this.USS = void 0;
+        this.fkS = 0;
+        this.CkS = void 0;
+        this.pkS = void 0;
         this.uE0 = void 0;
         this.xut = 0;
         this.Gui = !1;
@@ -76,7 +76,7 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase
         this.dtp = void 0;
         this.He0 = [];
         this.je0 = 0;
-        this.xny = void 0;
+        this.Uay = void 0;
         this.Kui = !1;
         this.nla = !1;
         this.lqt = () =>
@@ -152,7 +152,7 @@ this.Pui?.length]);
         };
         this.bMe = (t, i) =>
         {
-            this.Bny(t) && (0 === i ? this._ci() : 1 === i && (this.Hui ? this.$ui() : this.jui = !0))
+            this.xay(t) && (0 === i ? this._ci() : 1 === i && (this.Hui ? this.$ui() : this.jui = !0))
         };
         this.Oit = () =>
         {
@@ -203,14 +203,14 @@ this.tci]]
     zla()
     {
         InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis; this.cci), void 0 !== ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity ? (this.Kui = !0, Info_1.Info.IsInGamepad() ? (this.nla = !0, InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.mci), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.dci)) : (InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向上; this.mci), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui方向下; this.dci)), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘F手柄A; this.bMe)) : (InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.通用交互; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.切换交互; this.uci));
-        this.xny || (this.xny = new InputLayerHelper_1.InputLayerHelper; this.xny.Init(5); this.xny.GetInputLayer()?.Init(() => this.kny(), () =>
+        this.Uay || (this.Uay = new InputLayerHelper_1.InputLayerHelper; this.Uay.Init(5); this.Uay.GetInputLayer()?.Init(() => this.Bay(), () =>
         {
-            this.Gny()
+            this.kay()
         }, () =>
         {
-            this.qny()
+            this.Gay()
         }));
-        this.xny.AddInputLayer(), InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2, InputMappingsDefine_1.touchIdMappings.Touch3, InputMappingsDefine_1.touchIdMappings.Touch4, InputMappingsDefine_1.touchIdMappings.Touch5, InputMappingsDefine_1.touchIdMappings.Touch6, InputMappingsDefine_1.touchIdMappings.Touch7, InputMappingsDefine_1.touchIdMappings.Touch8, InputMappingsDefine_1.touchIdMappings.Touch9, InputMappingsDefine_1.touchIdMappings.Touch10]; this.Eqt)
+        this.Uay.AddInputLayer(), InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2, InputMappingsDefine_1.touchIdMappings.Touch3, InputMappingsDefine_1.touchIdMappings.Touch4, InputMappingsDefine_1.touchIdMappings.Touch5, InputMappingsDefine_1.touchIdMappings.Touch6, InputMappingsDefine_1.touchIdMappings.Touch7, InputMappingsDefine_1.touchIdMappings.Touch8, InputMappingsDefine_1.touchIdMappings.Touch9, InputMappingsDefine_1.touchIdMappings.Touch10]; this.Eqt)
     }
     OnRemoveEventListener()
     {
@@ -220,7 +220,7 @@ this.tci]]
     {
         InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis; this.cci);
         this.Kui ? (this.Kui = !1; this.nla ? (this.nla = !1, InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.mci), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.dci)) : (InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向上; this.mci), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui方向下; this.dci)), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘F手柄A; this.bMe)) : (InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.通用交互; this.bMe), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.切换交互; this.uci));
-        this.xny?.RemoveInputLayer(), InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2, InputMappingsDefine_1.touchIdMappings.Touch3, InputMappingsDefine_1.touchIdMappings.Touch4, InputMappingsDefine_1.touchIdMappings.Touch5, InputMappingsDefine_1.touchIdMappings.Touch6, InputMappingsDefine_1.touchIdMappings.Touch7, InputMappingsDefine_1.touchIdMappings.Touch8, InputMappingsDefine_1.touchIdMappings.Touch9, InputMappingsDefine_1.touchIdMappings.Touch10]; this.Eqt)
+        this.Uay?.RemoveInputLayer(), InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2, InputMappingsDefine_1.touchIdMappings.Touch3, InputMappingsDefine_1.touchIdMappings.Touch4, InputMappingsDefine_1.touchIdMappings.Touch5, InputMappingsDefine_1.touchIdMappings.Touch6, InputMappingsDefine_1.touchIdMappings.Touch7, InputMappingsDefine_1.touchIdMappings.Touch8, InputMappingsDefine_1.touchIdMappings.Touch9, InputMappingsDefine_1.touchIdMappings.Touch10]; this.Eqt)
     }
     Lri()
     {
@@ -251,7 +251,7 @@ this.tci]]
     }
     OnAfterHide()
     {
-        this.xSS();
+        this.vkS();
         this.Hui = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !1);
         this.gtp();
         this._E0?.UnbindEntity()
@@ -263,7 +263,7 @@ this.tci]]
             var e = this.dtp[i];
             if (t)
             {
-                if (!this.AWv()) return;
+                if (!this.GWv()) return;
                 e.OnPress()
             }
             else e.OnRelease();
@@ -301,7 +301,7 @@ this.Pui.length]);
         if (this.YJs) return !1;
         var e = this.Pui[t];
         if (!e?.Valid) return !1;
-        e = e.GetComponent(135);
+        e = e.GetComponent(136);
         if (!e?.IsPawnInteractive()) return !1;
         if (this.Hui)
             if (i)
@@ -328,7 +328,7 @@ this.Pui.length]);
     }
     OnBeforeDestroy()
     {
-        this.xSS();
+        this.vkS();
         this.Sui && (this.Sui.ClearChildren(); this.Sui = void 0);
         this.ai_?.Destroy();
         this.ai_ = void 0;
@@ -338,10 +338,10 @@ this.Pui.length]);
         this._E0 = void 0;
         this.Dwt?.Destroy();
         this.Dwt = void 0;
-        this.DSS = void 0;
-        this.USS = void 0;
-        this.xny?.Clear();
-        this.xny = void 0;
+        this.CkS = void 0;
+        this.pkS = void 0;
+        this.Uay?.Clear();
+        this.Uay = void 0;
         this.Hui = void 0;
         this.Aui?.SetAnchorOffsetY(this.Vui);
         this.Aui = void 0;
@@ -410,7 +410,7 @@ this.Pui.length]);
         var i = Promise.all(s),
             [i] = await Promise.all([i;
 this.dE0();
-this.UWv(i)]);
+this.qWv(i)]);
         return i.every(t => t)
     }
     gtp()
@@ -457,41 +457,41 @@ this.UWv(i)]);
             for (let t = 0; t < this.dtp.length; t++)
             {
                 var i = this.dtp[t];
-                if (i instanceof InteractionProcessor_1.LongPressInteractionProcessor && i.ResolvePendingSuccessAfterEntityUpdate(), i.IsLongPressType && i.IsCompleted())
+                if (i.IsLongPressType && i.IsCompleted())
                 {
                     this.InteractPawn(t, !0), i.Reset();
                     break
                 }
             }
     }
-    PsS(t)
+    RfS(t)
     {
         return (0 <= t && t < this.Pui.length ? this.Pui[t] : void 0) && void 0 !== (t = ModelManager_1.ModelManager.InteractionModel.GetActiveOptionByIndex(t)?.LongPressInteractConfig?.LongPressButtonActionMapping?.ActionName) && "" !== t ? t : void 0
     }
-    Ony()
+    qay()
     {
-        return this.PsS(this.hLt)
+        return this.RfS(this.hLt)
     }
-    nuS(t)
+    LSS(t)
     {
-        t = this.PsS(t);
+        t = this.RfS(t);
         if (t) return ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.GetAction(t)
     }
-    kny()
+    Bay()
     {
-        return this.nuS(this.hLt)
+        return this.LSS(this.hLt)
     }
-    Gny()
+    kay()
     {
         this._ci()
     }
-    qny()
+    Gay()
     {
         this.Hui ? this.$ui() : this.jui = !0
     }
-    Bny(t)
+    xay(t)
     {
-        return void 0 === this.Ony() && (t === InputMappingsDefine_1.actionMappings.通用交互 || t === InputMappingsDefine_1.actionMappings.UI键盘F手柄A)
+        return void 0 === this.qay() && (t === InputMappingsDefine_1.actionMappings.通用交互 || t === InputMappingsDefine_1.actionMappings.UI键盘F手柄A)
     }
     _ci()
     {
@@ -502,7 +502,7 @@ this.UWv(i)]);
             if (this.dtp && 0 <= this.hLt && this.hLt < this.dtp.length)
             {
                 var i = this.dtp[this.hLt];
-                if (!this.AWv()) return;
+                if (!this.GWv()) return;
                 i.OnPress(), i.IsLongPressing && (t = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 80, "当前选中项正在长按交互, 不启动自动拾取定时器")
             }
             t && (this.Bui = TimerSystem_1.TimerSystem.Delay(this.Oit; this.xut), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 80, "开启自动拾取定时器")
@@ -556,11 +556,11 @@ this.dtp?.[0]?.IsLongPressType ?? !1]), t.UnbindEntity(); this.cE0())) : (this._
 this.dtp?.length ?? 0], ["IsLongPressType";
 this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
     }
-    xWv()
+    OWv()
     {
-        return void 0 !== this.BSS()
+        return void 0 !== this.ykS()
     }
-    kSS()
+    SkS()
     {
         if (this.dtp && 1 === this.dtp.length)
         {
@@ -568,36 +568,36 @@ this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
             if (t.IsLongPressType) return t.StyleType
         }
     }
-    BSS()
+    ykS()
     {
-        var t = this.kSS();
+        var t = this.SkS();
         return void 0 === t ? void 0 : InteractionLongPressButtonDefine_1.longPressButtonStyles.get(t)
     }
-    BWv()
+    FWv()
     {
-        return void 0 !== this.Dwt && void 0 !== this.USS && this.dtp?.[0] === this.USS
+        return void 0 !== this.Dwt && void 0 !== this.pkS && this.dtp?.[0] === this.pkS
     }
-    AWv()
+    GWv()
     {
-        return !(this.xWv() && !this.BWv())
+        return !(this.OWv() && !this.FWv())
     }
-    kWv()
+    NWv()
     {
         return !!this.dtp?.some(t =>
         {
             return !!t.IsLongPressType && void 0 !== (t = t.StyleType) && InteractionLongPressButtonDefine_1.longPressButtonStyles.has(t)
         })
     }
-    GWv(t)
+    VWv(t)
     {
         this.Aui?.SetUIActive(t)
     }
-    async qWv(t, i)
+    async HWv(t, i)
     {
-        return this.Dwt && this.DSS !== t && (this.Dwt.Destroy(); this.Dwt = void 0; this.DSS = void 0);
-        this.Dwt || (this.RootItem ? this.OWv(i) : void 0)
+        return this.Dwt && this.CkS !== t && (this.Dwt.Destroy(); this.Dwt = void 0; this.CkS = void 0);
+        this.Dwt || (this.RootItem ? this.jWv(i) : void 0)
     }
-    async OWv(t)
+    async jWv(t)
     {
         var i = this.RootItem;
         e = t.Create();
@@ -614,24 +614,24 @@ this.dtp?.[0]?.IsLongPressType ?? !1]); this._E0.UnbindEntity()); this.cE0())
             this.mtp(t, 0)
         }), e
     }
-    async UWv(t)
+    async qWv(t)
     {
-        this.xSS();
+        this.vkS();
         var i, e, s, n, h;
-        r = this.ASS;
-        this.xWv() ? (i = this.Pui[0]; e = this.dtp?.[0]; s = this.kSS(); n = this.BSS(), i?.Valid && e instanceof InteractionProcessor_1.LongPressInteractionProcessor && void 0 !== s && n && ([t, h] = await Promise.all([this.qWv(s, n), t]), t && h.every(t => t) && r === this.ASS && i.Valid ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressButton] 进入按钮模式, 绑定 entity", ["entityValid", i.Valid]); h = this.PsS(0); r = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.GetAction(h ?? InputMappingsDefine_1.actionMappings.通用交互); this.Dwt = t; this.DSS = s; this.USS = e, t.BindEntity(i, h); this.GWv(!1), e.ActivateRestriction(r, n.CreateRestriction()); this.fE0(i)) : this.GSS(t))) : this.kWv() && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[InteractionHintView] 按钮样式交互不满足单选项场景, 回退列表", ["ProcessorCount";
+        r = this.fkS;
+        this.OWv() ? (i = this.Pui[0]; e = this.dtp?.[0]; s = this.SkS(); n = this.ykS(), i?.Valid && e instanceof InteractionProcessor_1.LongPressInteractionProcessor && void 0 !== s && n && ([t, h] = await Promise.all([this.HWv(s, n), t]), t && h.every(t => t) && r === this.fkS && i.Valid ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 102, "[LongPressButton] 进入按钮模式, 绑定 entity", ["entityValid", i.Valid]); h = this.RfS(0); r = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()?.GetAction(h ?? InputMappingsDefine_1.actionMappings.通用交互); this.Dwt = t; this.CkS = s; this.pkS = e, t.BindEntity(i, h); this.VWv(!1), e.ActivateRestriction(r, n.CreateRestriction()); this.fE0(i)) : this.MkS(t))) : this.NWv() && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 102, "[InteractionHintView] 按钮样式交互不满足单选项场景, 回退列表", ["ProcessorCount";
 this.dtp?.length ?? 0])
     }
-    xSS()
+    vkS()
     {
-        this.ASS++;
-        this.USS?.ExitRestriction();
-        this.USS = void 0;
+        this.fkS++;
+        this.pkS?.ExitRestriction();
+        this.pkS = void 0;
         this.Dwt?.UnbindEntity();
         this.cE0();
-        this.GWv(!0)
+        this.VWv(!0)
     }
-    GSS(t)
+    MkS(t)
     {
         t && t !== this.Dwt && t.Destroy()
     }
@@ -648,7 +648,7 @@ this.dtp?.length ?? 0])
     }
     CE0(t, i)
     {
-        t.GetComponent(335)?.SetSuppressLongPressProgress(i)
+        t.GetComponent(337)?.SetSuppressLongPressProgress(i)
     }
     lci()
     {

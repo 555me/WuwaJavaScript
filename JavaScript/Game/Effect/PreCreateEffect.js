@@ -51,7 +51,7 @@ class PreCreateEffect
         this.Ype = !0;
         this.Jpe = (e, t) =>
         {
-            e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && (this.$pe.add(t.Id), EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.AiHateAddOrRemove)), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.zpe)
+            e.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS && (this.$pe.add(t.Id), EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.AiHateAddOrRemove; this.AiHateAddOrRemove)), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.zpe)
         };
         this.zpe = (e, t) =>
         {
@@ -120,7 +120,7 @@ class PreCreateEffect
     ove(e)
     {
         var t;
-        if (EntitySystem_1.EntitySystem.Get(e.EntityId)?.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player) return (t = this.Vk_.get(e.EntityId) ?? 0) >= PLAYER_CREATE_MAX ? void 0 : (this.Vk_.set(e.EntityId, t + 1), void this.Wpe.Push(e));
+        if (EntitySystem_1.EntitySystem.Get(e.EntityId)?.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS) return (t = this.Vk_.get(e.EntityId) ?? 0) >= PLAYER_CREATE_MAX ? void 0 : (this.Vk_.set(e.EntityId, t + 1), void this.Wpe.Push(e));
         this.jpe.has(e.EntityId) || this.jpe.set(e.EntityId, new Queue_1.Queue);
         this.jpe.get(e.EntityId).Push(e);
         this.Kpe.set(e.Path; this.Kpe.get(e.Path) + 1)

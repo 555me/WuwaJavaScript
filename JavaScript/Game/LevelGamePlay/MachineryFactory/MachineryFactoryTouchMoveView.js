@@ -19,8 +19,8 @@ class MachineryFactoryTouchMoveView extends UiViewBase_1.UiViewBase
         this.VOv = void 0;
         this.HOv = [];
         this.Dw1 = 0;
-        this.tfy = void 0;
-        this.ify = void 0;
+        this.Lpy = void 0;
+        this.bpy = void 0;
         this.Fr = () =>
         {
             this.Dw1++;
@@ -37,7 +37,7 @@ this.Fr]]
     {
         this.NOv = this.GetItem(0);
         this.VOv = this.GetText(1);
-        this.tfy = this.GetButton(2);
+        this.Lpy = this.GetButton(2);
         var e = LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHS || LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHT;
         this.NOv?.SetUIActive(e);
         this.HOv = this.OpenParam;
@@ -47,15 +47,15 @@ this.Fr]]
     mGe()
     {
         var e;
-        this.Dw1 < this.HOv.length ? (e = this.HOv[this.Dw1], LguiUtil_1.LguiUtil.SetLocalTextNew(this.VOv, e); this.tfy?.SetSelfInteractive(!1); this.ify = TimerSystem_1.TimerSystem.Delay(() =>
+        this.Dw1 < this.HOv.length ? (e = this.HOv[this.Dw1], LguiUtil_1.LguiUtil.SetLocalTextNew(this.VOv, e); this.Lpy?.SetSelfInteractive(!1); this.bpy = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.tfy?.SetSelfInteractive(!0);
-            this.ify = void 0
+            this.Lpy?.SetSelfInteractive(!0);
+            this.bpy = void 0
         }, 1e3)) : this.CloseMe()
     }
     OnBeforeDestroy()
     {
-        this.ify && (TimerSystem_1.TimerSystem.Remove(this.ify); this.ify = void 0)
+        this.bpy && (TimerSystem_1.TimerSystem.Remove(this.bpy); this.bpy = void 0)
     }
 }
 exports.MachineryFactoryTouchMoveView = MachineryFactoryTouchMoveView;

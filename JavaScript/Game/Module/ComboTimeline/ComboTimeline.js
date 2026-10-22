@@ -9,17 +9,17 @@ class ComboTimeline
 {
     constructor(t)
     {
-        this.yAy = t;
+        this.Wqy = t;
         this.iRl = new Map;
-        this.SAy = 0
+        this.Kqy = 0
     }
     get Id()
     {
-        return this.yAy
+        return this.Wqy
     }
     get MaxFrame()
     {
-        return this.SAy
+        return this.Kqy
     }
     get FrameCount()
     {
@@ -28,7 +28,7 @@ class ComboTimeline
     AddEntry(t, e)
     {
         let r = this.iRl.get(t);
-        r || (r = []; this.iRl.set(t, r)), r.push(e), t > this.SAy && (this.SAy = t)
+        r || (r = []; this.iRl.set(t, r)), r.push(e), t > this.Kqy && (this.Kqy = t)
     }
     GetEntriesAt(t)
     {
@@ -37,7 +37,7 @@ class ComboTimeline
     Clear()
     {
         this.iRl.clear();
-        this.SAy = 0
+        this.Kqy = 0
     }
     ToConfig()
     {
@@ -48,7 +48,7 @@ class ComboTimeline
             Entries: [...this.iRl.get(e)]
         });
         return {
-            Id: this.yAy,
+            Id: this.Wqy,
             Track:
             {
                 Frames: t

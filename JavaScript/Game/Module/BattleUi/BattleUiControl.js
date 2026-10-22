@@ -36,11 +36,15 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
 {
     static OnClear()
     {
-        return this.Pool.Clear(), !0
+        this.Pool.Clear();
+        for (const e of this.Bpy.values()) e.Clear();
+        return this.Bpy.clear(), !0
     }
     static OnLeaveLevel()
     {
-        return this.Pool.Clear(), !0
+        this.Pool.Clear();
+        for (const e of this.Bpy.values()) e.Clear();
+        return this.Bpy.clear(), !0
     }
     static OnAddEvents()
     {
@@ -58,11 +62,11 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26842; this.Omc), Net_1.Net.Register(15691; this.qmc), Net_1.Net.Register(27762; this.CV0)
+        Net_1.Net.Register(15984; this.Omc), Net_1.Net.Register(18978; this.qmc), Net_1.Net.Register(25553; this.CV0)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26842), Net_1.Net.UnRegister(15691), Net_1.Net.UnRegister(27762)
+        Net_1.Net.UnRegister(15984), Net_1.Net.UnRegister(18978), Net_1.Net.UnRegister(25553)
     }
     static RefreshWorldFormationInputType()
     {
@@ -194,6 +198,20 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiConcertoExtraEffectRefresh, e, t)
     }
+    static TryCreateBattleUiHandle(e)
+    {
+        var t;
+        this.Bpy.has(e) || (t = this.kpy.get(e)) && ((t = new t).Init(); this.Bpy.set(e, t))
+    }
+    static TryDestroyBattleUiHandle(e)
+    {
+        var t = this.Bpy.get(e);
+        t && (t.Clear(); this.Bpy.delete(e))
+    }
+    static GetBattleUiHandle(e)
+    {
+        return this.Bpy.get(e)
+    }
 }
 exports.BattleUiControl = BattleUiControl, (_a = BattleUiControl).kQe = Stats_1.Stat.Create("[ChangeRole]BattleUiControl");
 BattleUiControl.Model = BattleUiModel_1.BattleUiModel;
@@ -201,6 +219,8 @@ BattleUiControl.Pool = new BattleUiPool_1.BattleUiPool;
 BattleUiControl.OQe = 0;
 BattleUiControl.NQe = new Set;
 BattleUiControl.WVc = new Map([[35, "DangoMonopolyMainView"], [34, "MapRogueMainView"], [31, "RacingBetsMainView"], [36, "PhantomArenaBattleView"]]);
+BattleUiControl.kpy = new Map([]);
+BattleUiControl.Bpy = new Map;
 BattleUiControl.nye = () =>
 {
     ModelManager_1.ModelManager.BattleUiModel.OnWorldDone(), BattleUiControl.RefreshWorldFormationInputType()
@@ -242,8 +262,8 @@ BattleUiControl.RQe = (e, t) =>
 };
 BattleUiControl.AQe = (e, t, n) =>
 {
-    var a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-    a?.Valid && a.Id === e && (a = t.Id, n ? (e = BattleUiControl.AddFullScreenEffect(t.Path, BigInt(a))) && (n = UiLayer_1.UiLayer.UiRootItem; e.SetFloatParameter("Sprite_X", n.Width); e.SetFloatParameter("Sprite_Y", n.Height)) : BattleUiControl.RemoveFullScreenEffectByUniqueId(BigInt(a)))
+    var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+    i?.Valid && i.Id === e && (i = t.Id, n ? (e = BattleUiControl.AddFullScreenEffect(t.Path, BigInt(i))) && (n = UiLayer_1.UiLayer.UiRootItem; e.SetFloatParameter("Sprite_X", n.Width); e.SetFloatParameter("Sprite_Y", n.Height)) : BattleUiControl.RemoveFullScreenEffectByUniqueId(BigInt(i)))
 };
 BattleUiControl.mWe = () =>
 {

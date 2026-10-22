@@ -81,7 +81,7 @@ class GuessJokerDialogLogic
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s);
             if (e && e.Entity)
             {
-                const o = e.Entity.GetComponent(195)?.MainAnimInstance;
+                const o = e.Entity.GetComponent(196)?.MainAnimInstance;
                 if (o)
                 {
                     e = PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk);
@@ -92,7 +92,7 @@ class GuessJokerDialogLogic
                         this.blg = ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.AnimSequence; e =>
                         {
                             var i;
-                            this.blg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (o.StopSlotAnimation(0, SequenceDefine_1.ABP_Mouth_Slot_Name); e = o.PlaySlotAnimationAsDynamicMontage(e, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !1), (i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s))?.Entity && (i.Entity.GetComponent(207)?.ExpressionController)?.ChangeFaceForMouthMontage(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJoker播放嘴型动画", ["TidTalk", t.TidTalk], ["entityId", s], ["assetPath", r])
+                            this.blg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (o.StopSlotAnimation(0, SequenceDefine_1.ABP_Mouth_Slot_Name); e = o.PlaySlotAnimationAsDynamicMontage(e, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !1), (i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s))?.Entity && (i.Entity.GetComponent(209)?.ExpressionController)?.ChangeFaceForMouthMontage(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJoker播放嘴型动画", ["TidTalk", t.TidTalk], ["entityId", s], ["assetPath", r])
                         })
                     }
                 }

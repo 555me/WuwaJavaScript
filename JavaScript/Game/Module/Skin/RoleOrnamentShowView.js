@@ -38,7 +38,7 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase
         this.OpenParam = void 0;
         this.BIl = void 0;
         this.$XC = void 0;
-        this.oOy = void 0;
+        this.I8y = void 0;
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
         this.lqe = void 0;
         this.dmo = void 0;
@@ -117,7 +117,7 @@ this.zSl]]
     }
     async OnHandlePostLoadSceneAsync(i)
     {
-        this.dmo || (this.dmo = await ControllerHolder_1.ControllerHolder.RoleController.LoadUiSceneRoleActorByConfigIdAsync(12; this.oOy; this.BIl); this.IsDestroyOrDestroying) || ((this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), UiSceneManager_1.UiSceneManager.AddUiShowRoomShowActor(this.dmo, !0); this.g4C(); this.F3f())
+        this.dmo || (this.dmo = await ControllerHolder_1.ControllerHolder.RoleController.LoadUiSceneRoleActorByConfigIdAsync(12; this.I8y; this.BIl); this.IsDestroyOrDestroying) || ((this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), UiSceneManager_1.UiSceneManager.AddUiShowRoomShowActor(this.dmo, !0); this.g4C(); this.F3f())
     }
     async OnBeforeStartAsync()
     {
@@ -204,7 +204,7 @@ this.zSl]]
             this.BIl = i ?? t[0]
         }
         else this.BIl = i;
-        this.oOy = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl).GetRoleId(), void 0 === this.OpenParam.SkinId && UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()?.Model?.CheckGetComponent(13)) && t.RoleConfigId === this.oOy && (this.BIl = t.RoleSkinId)
+        this.I8y = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl).GetRoleId(), void 0 === this.OpenParam.SkinId && UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()?.Model?.CheckGetComponent(13)) && t.RoleConfigId === this.I8y && (this.BIl = t.RoleSkinId)
     }
     x11(i = !0)
     {
@@ -291,7 +291,7 @@ this.zSl]]
     }
     ZZC()
     {
-        ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(this.$XC).UiRoleState ? ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(13) : (ControllerHolder_1.ControllerHolder.RoleController.SetInstantAttributeBlend(RoleUtils_1.RoleUtils.NeedInstantAttributeBlend(this.oOy)), ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(3))
+        ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(this.$XC).UiRoleState ? ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(13) : (ControllerHolder_1.ControllerHolder.RoleController.SetInstantAttributeBlend(RoleUtils_1.RoleUtils.NeedInstantAttributeBlend(this.I8y)), ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(3))
     }
     OnTick(i)
     {

@@ -61,7 +61,7 @@ class AlterTipMark extends UiPanelBase_1.UiPanelBase
     }
     N$e()
     {
-        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(53).AiController.AiAlert.AlertValue;
+        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(54).AiController.AiAlert.AlertValue;
         if (0 < t)
         {
             if (0 < this.B$e) return;

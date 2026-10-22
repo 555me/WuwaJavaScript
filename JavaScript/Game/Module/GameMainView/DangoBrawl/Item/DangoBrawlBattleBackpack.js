@@ -56,12 +56,12 @@ class DangoBrawlBattleBackpack extends DangoBrawlItemViewBase_1.DangoBrawlItemVi
         super.OnStart();
         this.GetItem(DangoBrawlItemViewBase_1.EBaseComponents.PnlFrame)?.SetUIActive(!1);
         this.GetItem(DangoBrawlItemViewBase_1.EBaseComponents.Toggle)?.SetUIActive(!1);
-        this.m0y()
+        this.WSy()
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.g0y()
+        this.KSy()
     }
     OnItemEffectShow(t)
     {
@@ -69,12 +69,12 @@ class DangoBrawlBattleBackpack extends DangoBrawlItemViewBase_1.DangoBrawlItemVi
         var e = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlItemById(this.ItemData.MyConfigId)?.UIAnimSeqName;
         e && this.SequencePlayer?.PlayOrReplaySequenceByName(e)
     }
-    m0y()
+    WSy()
     {
         var t = this.GetDraggable(DangoBrawlItemViewBase_1.EBaseComponents.Dragable);
         void 0 !== t && (t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerCancelCallBack.Bind(this.GFo))
     }
-    g0y()
+    KSy()
     {
         var t = this.GetDraggable(DangoBrawlItemViewBase_1.EBaseComponents.Dragable);
         void 0 !== t && (t.OnPointerUpCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind())

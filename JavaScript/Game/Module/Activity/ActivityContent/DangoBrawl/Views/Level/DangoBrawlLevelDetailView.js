@@ -30,14 +30,14 @@ class DangoBrawlLevelDetailView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.yq = 0;
         this._7C = 0;
-        this.L3S = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
-        this.P3S = () => new DangoBrawlProgressItem_1.DangoBrawlProgressItem;
+        this.eeM = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
+        this.teM = () => new DangoBrawlProgressItem_1.DangoBrawlProgressItem;
         this.xli = () =>
         {
             this.CloseMe()
         }
     }
-    get nQv()
+    get oQv()
     {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.MyActivityData.GetOutGameData()
     }
@@ -52,8 +52,8 @@ this.xli]]
     {
         var e;
         "number" == typeof this.OpenParam ? this.yq = this.OpenParam : (e = this.OpenParam; this.yq = e.LevelId; this._7C = e.RetryCount; this.$xi = e.OnCloseCallback);
-        this.b3S = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.L3S);
-        this.D3S = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.P3S);
+        this.ieM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.eeM);
+        this.reM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.teM);
         this.Og()
     }
     OnBeforeDestroy()
@@ -62,10 +62,10 @@ this.xli]]
     }
     Og()
     {
-        var e = this.nQv.GetLevelData(this.yq);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), DangoBrawlDefine_1.EDangoBrawlTextKey.LevelDetailWinConditionTitle, e.WinCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), DangoBrawlDefine_1.EDangoBrawlTextKey.LevelDetailRetryCountTitle, e.MaxRetryCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e.EnvironmentDesc); this.b3S.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(e.MaxRetryCount; this._7C)); this.D3S?.RefreshByData(this.A3S(e.WinCount)))
+        var e = this.oQv.GetLevelData(this.yq);
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), DangoBrawlDefine_1.EDangoBrawlTextKey.LevelDetailWinConditionTitle, e.WinCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), DangoBrawlDefine_1.EDangoBrawlTextKey.LevelDetailRetryCountTitle, e.MaxRetryCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e.EnvironmentDesc); this.ieM.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(e.MaxRetryCount; this._7C)); this.reM?.RefreshByData(this.oeM(e.WinCount)))
     }
-    A3S(t)
+    oeM(t)
     {
         var i = [];
         for (let e = 0; e < t; e++)

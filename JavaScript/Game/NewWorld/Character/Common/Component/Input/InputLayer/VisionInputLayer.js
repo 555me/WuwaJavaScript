@@ -17,7 +17,7 @@ class VisionInputLayer extends InputLayer_1.InputLayer
     }
     Init(t)
     {
-        this.won = t.Entity?.GetComponent(48);
+        this.won = t.Entity?.GetComponent(49);
         this.pZo = t.Entity?.GetComponent(20)
     }
     Clear()

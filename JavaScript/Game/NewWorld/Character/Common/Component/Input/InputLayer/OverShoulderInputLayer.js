@@ -15,7 +15,7 @@ class OverShoulderInputLayer extends InputLayer_1.InputLayer
     }
     Init(e)
     {
-        this.InputComp = e.GetComponent(70)
+        this.InputComp = e.GetComponent(71)
     }
     Clear()
     {

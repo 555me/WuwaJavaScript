@@ -38,10 +38,10 @@ class RecallFunctionView extends UiViewBase_1.UiViewBase
         this.dHt = t =>
         {
             this.B7t.SetToggleSelectByIndex(t);
-            this.GRy(t);
+            this.lUy(t);
             this.mKu(t)
         };
-        this.qRy = () =>
+        this._Uy = () =>
         {
             this.S9i.SetUIActive(!1);
             this.E9i.SetUIActive(!1)
@@ -62,7 +62,7 @@ class RecallFunctionView extends UiViewBase_1.UiViewBase
             return t.SetNeedAnim(0 === i);
             this.H7t.set(i, t), t
         };
-        this.ORy = () =>
+        this.uUy = () =>
         {
             ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton()
         }
@@ -73,7 +73,7 @@ class RecallFunctionView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[8;
 this.rHt], [9;
 this.nHt], [12;
-this.ORy]]
+this.uUy]]
     }
     zDn()
     {
@@ -88,9 +88,9 @@ this.ORy]]
         this.B7t = new FunctionTabLayout_1.FunctionTabLayout(this.GetItem(10));
         this.ovt = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(6).GetOwner());
         var t = this.GetItem(7);
-        t = (t.SetUIActive(!1); this.j7t = this.THt(); this.mKu(0); this.ovt.CreateItems(t.GetOwner(), 0; this.CHt); this.ovt.SetDragBeginCallback(this.qRy); this.ovt.SetMoveMultiFactor(50); this.ovt.SetPageLimitState(!0); this.gHt(); this.ovt.GetCurrentSelectIndex());
+        t = (t.SetUIActive(!1); this.j7t = this.THt(); this.mKu(0); this.ovt.CreateItems(t.GetOwner(), 0; this.CHt); this.ovt.SetDragBeginCallback(this._Uy); this.ovt.SetMoveMultiFactor(50); this.ovt.SetPageLimitState(!0); this.gHt(); this.ovt.GetCurrentSelectIndex());
         this.B7t.SetToggleSelectByIndex(t);
-        this.GRy(t);
+        this.lUy(t);
         this.UR1()
     }
     OnAddEventListener()
@@ -101,7 +101,7 @@ this.ORy]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FunctionGridSelected; this.dHt)
     }
-    GRy(t)
+    lUy(t)
     {
         var i = this.ovt.GetDataLength();
         this.S9i.SetUIActive(0 < t);
@@ -109,10 +109,10 @@ this.ORy]]
     }
     mKu(t)
     {
-        var i = this.FRy() > DRAG_PANEL_HEIGHT_ITEM_THRESHOLD ? DRAG_PANEL_HEIGHT_LARGE : DRAG_PANEL_HEIGHT_SMALL;
+        var i = this.cUy() > DRAG_PANEL_HEIGHT_ITEM_THRESHOLD ? DRAG_PANEL_HEIGHT_LARGE : DRAG_PANEL_HEIGHT_SMALL;
         this.GetItem(7)?.SetHeight(i)
     }
-    FRy()
+    cUy()
     {
         return ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallFunctionIds().length
     }
@@ -170,7 +170,7 @@ this.ORy]]
     {
         var t = ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallQuestConfig();
         this.DNC(t);
-        this.NRy(t);
+        this.dUy(t);
         this.dDm(t)
     }
     OnBeforeDestroy()
@@ -182,7 +182,7 @@ this.ORy]]
     {
         void 0 !== t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.ChapterName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.SmallChapterName))
     }
-    NRy(t)
+    dUy(t)
     {
         void 0 !== t && (t = t.AreaTexture; this.SetTextureByPath(t; this.GetTexture(1)))
     }

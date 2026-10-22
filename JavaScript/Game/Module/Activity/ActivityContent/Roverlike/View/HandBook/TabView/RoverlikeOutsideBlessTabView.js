@@ -21,12 +21,12 @@ class RoverlikeOutsideBlessTabView extends RoverlikeOutsideTabViewBase_1.Roverli
     {
         super(...arguments);
         this.Layout = RoverlikeOutsideTabViewBase_1.OUTSIDE_LAYOUT_WITH_ROLE;
-        this.YQv = void 0;
-        this.IsRoleRedDotVisible = e => this.VPy(e.RoleId)
+        this.UQv = void 0;
+        this.IsRoleRedDotVisible = e => this.Q2y(e.RoleId)
     }
     async CreateDetailCardAsync()
     {
-        this.YQv = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem, await this.YQv.CreateThenShowByActorAsync(this.GetSlotItem(10).GetOwner())
+        this.UQv = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem, await this.UQv.CreateThenShowByActorAsync(this.GetSlotItem(10).GetOwner())
     }
     OnStart()
     {
@@ -52,7 +52,7 @@ class RoverlikeOutsideBlessTabView extends RoverlikeOutsideTabViewBase_1.Roverli
             BlessId: e.ConfigId,
             AllowToggleInteract: !1
         };
-        this.YQv?.Refresh(e, !1, 0)
+        this.UQv?.Refresh(e, !1, 0)
     }
     ShouldShowRoleList()
     {
@@ -64,7 +64,7 @@ class RoverlikeOutsideBlessTabView extends RoverlikeOutsideTabViewBase_1.Roverli
     }
     OnRefreshRoleLockedDesc(e)
     {
-        var i = this.PTy();
+        var i = this._Dy();
         i && (StringUtils_1.StringUtils.IsEmpty(e) ? i.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(i, e))
     }
     ShouldShowToggle()
@@ -81,11 +81,11 @@ class RoverlikeOutsideBlessTabView extends RoverlikeOutsideTabViewBase_1.Roverli
             IconPath: t.RoleIcon,
             Unlocked: this.ActivityData?.IsBlessRoleUnlocked(t.Id) ?? !1,
             UnlockDesc: t.UnlockDesc,
-            HasRedDot: this.VPy(t.Id)
+            HasRedDot: this.Q2y(t.Id)
         });
         return i
     }
-    VPy(e)
+    Q2y(e)
     {
         var i = this.ActivityData;
         if (i)
@@ -113,8 +113,8 @@ class RoverlikeOutsideBlessTabView extends RoverlikeOutsideTabViewBase_1.Roverli
         s = [];
         n = [];
         for (const h of ConfigManager_1.ConfigManager.RoverlikeConfig?.GetBlessConfigList() ?? []) 0 < i && h.BlessRoleId !== i || !t && 1 !== h.Level || (e = RoverlikeGainEntry_1.RoverlikeGainEntry.Create(Protocol_1.Aki.Protocol.mgv.Proto_RoverRogueGainBless, h.Id), (o.has(h.SlotId) ? s : n).push(e));
-        this.Bsy(s);
-        this.Bsy(n);
+        this.jhy(s);
+        this.jhy(n);
         let a = -1;
         if (0 < s.length)
         {
@@ -140,12 +140,12 @@ class RoverlikeOutsideBlessTabView extends RoverlikeOutsideTabViewBase_1.Roverli
     {
         return !this.ActivityData?.IsBlessUnlocked(e.ConfigId)
     }
-    PTy()
+    _Dy()
     {
         var e = this.GetSlotItem(3)?.GetOwner();
         return e && 0 < (e = UE.LGUIBPLibrary.GetComponentsInChildren(e, UE.UIText.StaticClass(), !0)).Num() ? e.Get(0) : void 0
     }
-    Bsy(e)
+    jhy(e)
     {
         e.sort((e, i) =>
         {

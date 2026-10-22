@@ -18,7 +18,7 @@ class DangoBrawlRoleUnlockView extends UiViewBase_1.UiViewBase
         super(i);
         this.dFe = 0;
         this.$xi = void 0;
-        this.gNS = "";
+        this.VJS = "";
         this.v$e = !1;
         this.U4C = void 0;
         this.D4C = void 0;
@@ -47,9 +47,9 @@ this.hJt]]
     }
     Og()
     {
-        this.dFe <= 0 || (this.O4S(); this.P3l(this.dFe))
+        this.dFe <= 0 || (this._tM(); this.P3l(this.dFe))
     }
-    O4S()
+    _tM()
     {
         var i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(this.dFe);
         void 0 !== i && void 0 !== (i = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetOccupationConfigById(i.OccupationId)) && (this.SetTextureByPath(i.Icon; this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name))
@@ -58,18 +58,18 @@ this.hJt]]
     {
         var e = new UiAsyncTask_1.UiAsyncTask("DangoBrawlRoleUnlockView", async () =>
         {
-            await this.Osy(i)
+            await this.Khy(i)
         });
         this.RunAsyncTask(e)
     }
-    async Osy(e)
+    async Khy(e)
     {
         if (!(e <= 0 || this.v$e))
         {
             var s = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(e);
             if (void 0 !== s)
             {
-                this.gNS = s.UnlockSpineAnim ?? "";
+                this.VJS = s.UnlockSpineAnim ?? "";
                 let i = !(this.v$e = !0);
                 try
                 {
@@ -79,7 +79,7 @@ this.hJt]]
                 {
                     this.v$e = !1
                 }
-                i && this.yNS(this.gNS)
+                i && this.KJS(this.VJS)
             }
         }
     }
@@ -106,7 +106,7 @@ this.D4C.Promise]);
         this.U4C = void 0;
         this.D4C = void 0
     }
-    yNS(i)
+    KJS(i)
     {
         var e;
         !this.v$e && i && void 0 !== (e = this.GetSpine(1)) && e.IsValid() && e.SetAnimation(0, i, !0)

@@ -9,7 +9,7 @@ class CodeFunctionAnimalFoxTrySwitchWalkRun extends CodeFunctionBase_1.CodeFunct
 {
     Execute(e)
     {
-        var t = this.SpecialSkill.GetOwnerEntity().GetComponent(193);
+        var t = this.SpecialSkill.GetOwnerEntity().GetComponent(194);
         return t ? (t.WalkPress(); this.DefaultSuccessResult()) : this.DefaultFailureResult("CharacterUnifiedStateComponent not found")
     }
 }(exports.CodeFunctionAnimalFoxTrySwitchWalkRun = CodeFunctionAnimalFoxTrySwitchWalkRun).FunctionName = "AnimalFox.TrySwitchWalkRun";

@@ -9,7 +9,7 @@ class GraphEulerStroke
 {
     static Judge(e)
     {
-        var r = GraphEulerStroke.n5y(e);
+        var r = GraphEulerStroke.AKy(e);
         let o = void 0;
         for (const d of r.NodeIds)
             if (0 < (r.Degree.get(d) ?? 0))
@@ -23,7 +23,7 @@ class GraphEulerStroke
             OddNodeIds: [],
             SuggestedStartId: void 0
         };
-        var e = GraphEulerStroke.s5y(o, r.Adj, r.Degree);
+        var e = GraphEulerStroke.UKy(o, r.Adj, r.Degree);
         t = [];
         for (const n of r.NodeIds)(r.Degree.get(n) ?? 0) % 2 == 1 && t.push(n);
         return e ? 0 === t.length ?
@@ -60,13 +60,13 @@ class GraphEulerStroke
     {
         var r;
         o = GraphEulerStroke.Judge(e);
-        if (o.CanDrawInOneStroke) return void 0 === o.SuggestedStartId ? [] : (r = GraphEulerStroke.n5y(e); e = e.EdgeCount, GraphEulerStroke.a5y(o.SuggestedStartId, r.Adj, e).map(e => e.Node))
+        if (o.CanDrawInOneStroke) return void 0 === o.SuggestedStartId ? [] : (r = GraphEulerStroke.AKy(e); e = e.EdgeCount, GraphEulerStroke.xKy(o.SuggestedStartId, r.Adj, e).map(e => e.Node))
     }
     static DecomposeToStrokes(e)
     {
         var r = [];
-        for (const o of GraphEulerStroke.h5y(e))
-            for (const t of GraphEulerStroke.l5y(o.Degree, o.Adj, o.EdgeCount)) 2 <= t.length && r.push(t);
+        for (const o of GraphEulerStroke.BKy(e))
+            for (const t of GraphEulerStroke.kKy(o.Degree, o.Adj, o.EdgeCount)) 2 <= t.length && r.push(t);
         return r
     }
     static SplitToEdges(e)
@@ -85,20 +85,20 @@ class GraphEulerStroke
         }
         return o
     }
-    static n5y(e)
+    static AKy(e)
     {
         var r = new Map;
         o = new Map;
         t = [];
         for (const d of e.GetAllNodes()) o.set(d.Id, []), r.set(d.Id, 0), t.push(d.Id);
-        for (const n of e.GetAllEdges()) GraphEulerStroke._5y(r, o, n);
+        for (const n of e.GetAllEdges()) GraphEulerStroke.GKy(r, o, n);
         return {
             Degree: r,
             Adj: o,
             NodeIds: t
         }
     }
-    static _5y(e, r, o)
+    static GKy(e, r, o)
     {
         o.From !== o.To && r.has(o.From) && r.has(o.To) && (r.get(o.From).push(
         {
@@ -110,7 +110,7 @@ class GraphEulerStroke
             EdgeId: o.Id
         }), e.set(o.From, (e.get(o.From) ?? 0) + 1), e.set(o.To, (e.get(o.To) ?? 0) + 1))
     }
-    static s5y(e, r, o)
+    static UKy(e, r, o)
     {
         var t, d;
         n = new Set;
@@ -124,9 +124,9 @@ class GraphEulerStroke
             if (0 < d && !n.has(t)) return !1;
         return !0
     }
-    static h5y(e)
+    static BKy(e)
     {
-        var r = GraphEulerStroke.n5y(e);
+        var r = GraphEulerStroke.AKy(e);
         o = new Set;
         t = [];
         for (const v of r.NodeIds)
@@ -157,7 +157,7 @@ class GraphEulerStroke
                 })
             } return t
     }
-    static l5y(e, r, o)
+    static kKy(e, r, o)
     {
         var t, d;
         n = new Map;
@@ -191,7 +191,7 @@ class GraphEulerStroke
                 break
             } if (void 0 === l) return [];
         var r = o + v.size;
-        I = GraphEulerStroke.a5y(l, n, r);
+        I = GraphEulerStroke.xKy(l, n, r);
         k = [];
         let E = 0 < I.length ? [I[0].Node] : [];
         for (let e = 1; e < I.length; e++)
@@ -201,7 +201,7 @@ class GraphEulerStroke
         }
         return 2 <= E.length && k.push(E), k
     }
-    static a5y(e, o, r)
+    static xKy(e, o, r)
     {
         var t = new Set;
         d = new Map;

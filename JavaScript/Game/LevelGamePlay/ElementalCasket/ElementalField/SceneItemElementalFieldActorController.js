@@ -17,102 +17,102 @@ class SceneItemElementalFieldActorController
 {
     constructor(e, t)
     {
-        this.xSy = "";
-        this.BSy = [];
-        this.kSy = void 0;
-        this.GSy = new Set;
-        this.UTM = !1;
-        this.qSy = e =>
+        this.rwy = "";
+        this.owy = [];
+        this.nwy = void 0;
+        this.swy = new Set;
+        this.p6M = !1;
+        this.awy = e =>
         {
-            this.BSy.includes(e) && this.TrySubscribeAll()
+            this.owy.includes(e) && this.TrySubscribeAll()
         };
-        this.OSy = e =>
+        this.hwy = e =>
         {
             this.bl()
         };
-        this.xSy = e;
-        this.BSy = t.slice(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemElementalFieldReady; this.qSy)
+        this.rwy = e;
+        this.owy = t.slice(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemElementalFieldReady; this.awy)
     }
     OnActorReady(e)
     {
         e = e.GetComponentByClass(UE.StaticMeshComponent.StaticClass());
-        e?.IsValid() ? (this.kSy = e; this.kSy.SetCollisionProfileName(FNameUtil_1.FNameUtil.GetDynamicFName("Custom")); this.BTM(); this.TrySubscribeAll()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Actor缺少StaticMeshComponent", ["actorKey";
-this.xSy])
+        e?.IsValid() ? (this.nwy = e; this.nwy.SetCollisionProfileName(FNameUtil_1.FNameUtil.GetDynamicFName("Custom")); this.v6M(); this.TrySubscribeAll()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Actor缺少StaticMeshComponent", ["actorKey";
+this.rwy])
     }
-    BTM()
+    v6M()
     {
-        this.UTM = !1;
-        this.xTM(!1), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.RegisterTarget(this)
+        this.p6M = !1;
+        this.y6M(!1), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.RegisterTarget(this)
     }
     ApplyCameraBlock(e)
     {
-        return this.UTM === e ? this.kSy?.IsValid() ?? !1 : !!this.xTM(e) && (this.UTM = e, !0)
+        return this.p6M === e ? this.nwy?.IsValid() ?? !1 : !!this.y6M(e) && (this.p6M = e, !0)
     }
-    xTM(e)
+    y6M(e)
     {
-        return !!this.kSy?.IsValid() && (this.kSy.SetCollisionResponseToChannel(ElementalCasketDefine_1.elementalFieldCameraBlockChannel, e ? 2 : 0), !0)
+        return !!this.nwy?.IsValid() && (this.nwy.SetCollisionResponseToChannel(ElementalCasketDefine_1.elementalFieldCameraBlockChannel, e ? 2 : 0), !0)
     }
     TrySubscribeAll()
     {
         ModelManager_1.ModelManager.ElementalCasketModel.ElementalFieldAllControllers.add(this);
-        for (const t of this.BSy)
+        for (const t of this.owy)
         {
             var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity;
-            e && ((e = e.CheckGetComponent(382)) ? this.GSy.has(e) || (this.GSy.add(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.OSy)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Entity缺少SceneItemElementalFieldComponent", ["pbDataId", t]))
+            e && ((e = e.CheckGetComponent(384)) ? this.swy.has(e) || (this.swy.add(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.hwy)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]Entity缺少SceneItemElementalFieldComponent", ["pbDataId", t]))
         }
         this.bl()
     }
-    FSy()
+    lwy()
     {
-        for (const e of this.GSy) EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.OSy);
-        this.GSy.clear()
+        for (const e of this.swy) EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemElementalFieldSnapshotChange; this.hwy);
+        this.swy.clear()
     }
     Destroy()
     {
-        ModelManager_1.ModelManager.ElementalCasketModel.ElementalFieldAllControllers.delete(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemElementalFieldReady; this.qSy);
-        this.FSy(), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.UnregisterTarget(this);
-        this.UTM = !1;
-        this.kSy = void 0
+        ModelManager_1.ModelManager.ElementalCasketModel.ElementalFieldAllControllers.delete(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemElementalFieldReady; this.awy);
+        this.lwy(), ControllerHolder_1.ControllerHolder.ElementalFieldCameraBlockController.UnregisterTarget(this);
+        this.p6M = !1;
+        this.nwy = void 0
     }
-    Vky(e, t)
+    H4y(e, t)
     {
-        return !!this.kSy?.IsValid() || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]MeshComponent无效", ["actorKey";
-this.xSy], ["paramName", e], ["value", t]), !1)
+        return !!this.nwy?.IsValid() || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SceneItemElementalFieldActorController]MeshComponent无效", ["actorKey";
+this.rwy], ["paramName", e], ["value", t]), !1)
     }
-    Hky(e, t)
+    j4y(e, t)
     {
-        this.Vky(e, t) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(e); this.kSy.SetScalarParameterValueOnMaterials(e, t))
+        this.H4y(e, t) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(e); this.nwy.SetScalarParameterValueOnMaterials(e, t))
     }
-    jky(e, t)
+    $4y(e, t)
     {
-        this.Vky(e, t) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(e); this.kSy.SetVectorParameterValueOnMaterials(e, t))
+        this.H4y(e, t) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(e); this.nwy.SetVectorParameterValueOnMaterials(e, t))
     }
     bl()
     {
-        if (this.kSy?.IsValid())
+        if (this.nwy?.IsValid())
         {
-            2 !== this.kSy.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer) && this.kSy.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 2);
-            this.kSy.GetCollisionObjectType() !== ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel && this.kSy.SetCollisionObjectType(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel);
-            2 === this.kSy.GetCollisionResponseToChannel(ElementalCasketDefine_1.coneTraceCollisionChannel) && this.kSy.SetCollisionResponseToChannel(ElementalCasketDefine_1.coneTraceCollisionChannel, 0), 1 !== this.kSy.GetCollisionEnabled() && this.kSy.SetCollisionEnabled(1);
-            this.kSy.GetGenerateOverlapEvents() || this.kSy.SetGenerateOverlapEvents(!0);
+            2 !== this.nwy.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer) && this.nwy.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 2);
+            this.nwy.GetCollisionObjectType() !== ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel && this.nwy.SetCollisionObjectType(ModelManager_1.ModelManager.ElementalCasketModel.FireElementalFieldBlockTarget.TargetChannel);
+            2 === this.nwy.GetCollisionResponseToChannel(ElementalCasketDefine_1.coneTraceCollisionChannel) && this.nwy.SetCollisionResponseToChannel(ElementalCasketDefine_1.coneTraceCollisionChannel, 0), 1 !== this.nwy.GetCollisionEnabled() && this.nwy.SetCollisionEnabled(1);
+            this.nwy.GetGenerateOverlapEvents() || this.nwy.SetGenerateOverlapEvents(!0);
             var t = [];
             let e = void 0;
-            for (const s of this.GSy)
+            for (const s of this.swy)
             {
                 var i = s.GetSnapshot();
                 i?.Enabled && (2 === i.ShapeType ? t.length < ElementalCasketDefine_1.MAX_SPHERE_COUNT && t.push(i) : 1 === i.ShapeType && (e = e || i))
             }
-            this.NSy(t, e)
+            this._wy(t, e)
         }
     }
-    NSy(t, e)
+    _wy(t, e)
     {
         for (let e = 0; e < ElementalCasketDefine_1.MAX_SPHERE_COUNT; e++)
         {
             var i = t[e];
-            i ? (this.Hky(ElementalCasketDefine_1.PARAM_SPHERE_ENABLE[e], 1); this.Hky(ElementalCasketDefine_1.PARAM_SPHERE_RADIUS[e], i.SphereRadius); this.jky(ElementalCasketDefine_1.PARAM_SPHERE_CENTER[e], i.Center.op_ToVector())) : this.Hky(ElementalCasketDefine_1.PARAM_SPHERE_ENABLE[e], 0)
+            i ? (this.j4y(ElementalCasketDefine_1.PARAM_SPHERE_ENABLE[e], 1); this.j4y(ElementalCasketDefine_1.PARAM_SPHERE_RADIUS[e], i.SphereRadius); this.$4y(ElementalCasketDefine_1.PARAM_SPHERE_CENTER[e], i.Center.op_ToVector())) : this.j4y(ElementalCasketDefine_1.PARAM_SPHERE_ENABLE[e], 0)
         }
-        e ? (this.Hky(ElementalCasketDefine_1.PARAM_CONE_ENABLE, 1); this.Hky(ElementalCasketDefine_1.PARAM_CONE_HALF_ANGLE, e.ConeHalfAngle); this.Hky(ElementalCasketDefine_1.PARAM_CONE_HEIGHT, e.ConeHeight); this.jky(ElementalCasketDefine_1.PARAM_CONE_APEX, e.Center.op_ToVector()); this.jky(ElementalCasketDefine_1.PARAM_CONE_AXIS, e.ConeAxis)) : this.Hky(ElementalCasketDefine_1.PARAM_CONE_ENABLE, 0)
+        e ? (this.j4y(ElementalCasketDefine_1.PARAM_CONE_ENABLE, 1); this.j4y(ElementalCasketDefine_1.PARAM_CONE_HALF_ANGLE, e.ConeHalfAngle); this.j4y(ElementalCasketDefine_1.PARAM_CONE_HEIGHT, e.ConeHeight); this.$4y(ElementalCasketDefine_1.PARAM_CONE_APEX, e.Center.op_ToVector()); this.$4y(ElementalCasketDefine_1.PARAM_CONE_AXIS, e.ConeAxis)) : this.j4y(ElementalCasketDefine_1.PARAM_CONE_ENABLE, 0)
     }
 }
 exports.SceneItemElementalFieldActorController = SceneItemElementalFieldActorController;

@@ -115,7 +115,7 @@ class PreDownloadModel extends ModelBase_1.ModelBase
         ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Add(this.cso), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectSuccess; this.DCc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectFail; this.DCc);
         HotFixManager_1.HotFixManager.MobilePreDownloadApplyTierChangeHandler = (e, r) =>
         {
-            this.NuM()
+            this.IbM()
         }
     }
     RemoveEvents()
@@ -123,7 +123,7 @@ class PreDownloadModel extends ModelBase_1.ModelBase
         ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Remove(this.cso), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectSuccess; this.DCc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectFail; this.DCc);
         HotFixManager_1.HotFixManager.MobilePreDownloadApplyTierChangeHandler = void 0
     }
-    NuM()
+    IbM()
     {
         this.PCc = !1;
         this.xCc = 0;

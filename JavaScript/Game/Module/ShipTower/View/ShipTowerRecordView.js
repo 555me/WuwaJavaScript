@@ -28,7 +28,7 @@ class ShipTowerRecordView extends UiViewBase_1.UiViewBase
         this.iJl = void 0;
         this.LD_ = void 0;
         this.Ns_ = void 0;
-        this.gfy = void 0;
+        this.Ypy = void 0;
         this.UA_ = () =>
         {
             var e = new ShipTowerAreaItem_1.ShipTowerAreaItem;
@@ -49,7 +49,7 @@ class ShipTowerRecordView extends UiViewBase_1.UiViewBase
             this.mKi(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "", ["SelectData";
 this.iJl])
         };
-        this.Spy = () =>
+        this.oEy = () =>
         {
             var e, i, t;
             r = this.iJl;
@@ -96,8 +96,8 @@ this.OpenParam])
         this.zJa.SetHelpBtnActive(!1);
         this.PA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(10).GetOwner(); this.UA_, !0);
         this.LD_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.VSi);
-        this.gfy = new ShareBtnItem_1.ShareBtnItem, await this.gfy.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
-        this.gfy.SetClickCallBack(this.Spy), await this.PA_.RefreshByDataAsync(this.uA_);
+        this.Ypy = new ShareBtnItem_1.ShareBtnItem, await this.Ypy.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
+        this.Ypy.SetClickCallBack(this.oEy), await this.PA_.RefreshByDataAsync(this.uA_);
         this.PA_.SelectGridProxy(this.kA_());
         this.uA_.length <= 0 && (this.U$l(!0); this.mKi())
     }
@@ -118,7 +118,7 @@ this.OpenParam])
     mKi()
     {
         var e = !!this.Ns_?.IsEndLess && 0 < this.uA_.length;
-        this.gfy?.SetUiActive(e), e && this.gfy?.SetShareActionId(13)
+        this.Ypy?.SetUiActive(e), e && this.Ypy?.SetShareActionId(13)
     }
 }
 exports.ShipTowerRecordView = ShipTowerRecordView;

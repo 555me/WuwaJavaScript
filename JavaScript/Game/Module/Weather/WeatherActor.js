@@ -41,7 +41,6 @@ class WeatherActor
         this.wta = 0;
         this.V5l = !1;
         this.j5l = 1;
-        this.wLM = 1;
         this.J_ = () =>
         {
             this.Uqe += Time_1.Time.DeltaTime;
@@ -57,11 +56,11 @@ class WeatherActor
         };
         this.Fko = t =>
         {
-            this.wko && (this.wko.BlendWeightNonScale = t; this.RLM(this.wko))
+            this.wko && (this.wko.BlendWeightNonScale = t; this.wko.Component.BlendWeight = t * this.j5l)
         };
         this.Vko = t =>
         {
-            this.Bko && (this.Bko.BlendWeightNonScale = t; this.RLM(this.Bko))
+            this.Bko && (this.Bko.BlendWeightNonScale = t; this.Bko.Component.BlendWeight = t * this.j5l)
         };
         this.v9e = () =>
         {
@@ -77,7 +76,7 @@ class WeatherActor
     }
     Hko()
     {
-        this.xko?.IsValid() || (this.xko = ActorSystem_1.ActorSystem.Get(UE.BP_Weather_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0); this.xko.OnDestroyed.Add(this.v9e); this.F5l.Component = this.xko.KuroPostProcess_1; this.F5l.BlendWeightNonScale = 1; this.N5l.Component = this.xko.KuroPostProcess_2; this.N5l.BlendWeightNonScale = 0; this.RLM(this.F5l); this.RLM(this.N5l))
+        this.xko?.IsValid() || (this.xko = ActorSystem_1.ActorSystem.Get(UE.BP_Weather_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0); this.xko.OnDestroyed.Add(this.v9e); this.F5l.Component = this.xko.KuroPostProcess_1; this.F5l.Component.BlendWeight = this.F5l.BlendWeightNonScale = 1; this.N5l.Component = this.xko.KuroPostProcess_2; this.N5l.Component.BlendWeight = this.N5l.BlendWeightNonScale = 0)
     }
     BanWeather()
     {
@@ -105,13 +104,6 @@ class WeatherActor
         this.V5l = t;
         this.Rqe === TickSystem_1.TickSystem.InvalidId && (this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "WeatherActor").Id)
     }
-    SetWeatherForbiddenImmediately(t)
-    {
-        this.V5l = t;
-        this.j5l = t ? 0 : 1;
-        this.RLM(this.wko);
-        this.RLM(this.Bko)
-    }
     jm()
     {
         this.Rqe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Rqe); this.Rqe = TickSystem_1.TickSystem.InvalidId)
@@ -121,24 +113,6 @@ class WeatherActor
         this.xko?.IsValid() && this.xko.K2_DestroyActor();
         this.G2e = !1;
         this.xko = void 0
-    }
-    SuppressPostProcessWeight()
-    {
-        this.LLM(0)
-    }
-    RestorePostProcessWeight()
-    {
-        this.LLM(1)
-    }
-    LLM(t)
-    {
-        this.wLM = t;
-        this.RLM(this.wko);
-        this.RLM(this.Bko), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 72, "世界天气后处理权重外部倍率变更", ["scale", t])
-    }
-    RLM(t)
-    {
-        t?.Component && (t.Component.BlendWeight = t.BlendWeightNonScale * this.j5l * this.wLM)
     }
 }
 exports.WeatherActor = WeatherActor;

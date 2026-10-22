@@ -35,7 +35,7 @@ class TsAnimNotifyStateGoThrough extends TsAnimNotifyStateBase_1.default
     {
         var e;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (this.IsEnd = !0, (e = t.CharacterMovement) && (e.GoThroughLower = !1; t.GetEntityNoBlueprint()?.GetComponent(50)?.ResetHitPriorityAndGoThrough()), !0)
+        return t instanceof TsBaseCharacter_1.default && (this.IsEnd = !0, (e = t.CharacterMovement) && (e.GoThroughLower = !1; t.GetEntityNoBlueprint()?.GetComponent(51)?.ResetHitPriorityAndGoThrough()), !0)
     }
     GetNotifyName()
     {

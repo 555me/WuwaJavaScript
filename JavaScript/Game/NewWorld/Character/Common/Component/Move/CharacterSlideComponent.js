@@ -257,7 +257,7 @@ this.Lz]);
     }
     static get Dependencies()
     {
-        return [3, 196, 193]
+        return [3, 197, 194]
     }
     s2n(t)
     {
@@ -282,7 +282,7 @@ this.Lz]);
         a = this.pJr.TurnSpeed;
         let o = -DEFAULT_SKI_MAX_TURN_ANGLE;
         _ = DEFAULT_SKI_MAX_TURN_ANGLE;
-        var n = this.Entity.GetComponent(124);
+        var n = this.Entity.GetComponent(125);
         n = (s.DeepCopy(this.Hte.ActorForwardProxy), n?.Active && (o = n.MinTurnAngle; _ = n.MaxTurnAngle, s.DeepCopy(n.SplineDirection)), Vector_1.Vector.DotProduct(s; this.SlideForward));
         l = (this.SlideForward.Multiply(n; this.vHo), s.SubtractionEqual(this.vHo), s.Normalize(); this.SlideForward.CrossProduct(s, e), e.Normalize() || e.DeepCopy(this.Hte.ActorRightProxy), h.DeepCopy(this.Hte.InputDirectProxy), h.Normalize() ? e.Multiply(e.DotProduct(h), h) : h.Reset(), h.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 51, "滑雪输入中有NaN", ["Input", h]), r.DeepCopy(this.Hte.ActorVelocityProxy), r.Normalize() || r.DeepCopy(this.Hte.ActorForwardProxy); n = Vector_1.Vector.DotProduct(r; this.SlideForward); this.SlideForward.Multiply(n; this.vHo), r.SubtractionEqual(this.vHo), r.Normalize(), Math.acos(MathUtils_1.MathUtils.Clamp(r.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg);
         r = this.a2n(Math.sign(r.DotProduct(e)) * l);
@@ -304,7 +304,7 @@ this.Lz]);
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(196); this.oRe = this.Entity.GetComponent(195); this.osn = this.Entity.GetComponent(190); this.Nce = this.Entity.GetComponent(70); this.I5r = this.Entity.GetComponent(193); this.cBe = this.Entity.GetComponent(45); this.Lie = this.Entity.GetComponent(225); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(197); this.oRe = this.Entity.GetComponent(196); this.osn = this.Entity.GetComponent(191); this.Nce = this.Entity.GetComponent(71); this.I5r = this.Entity.GetComponent(194); this.cBe = this.Entity.GetComponent(46); this.Lie = this.Entity.GetComponent(227); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i; t =>
             {
                 this.Sri(i, t)
@@ -429,7 +429,7 @@ this.Lz]);
         if (0 < this.fJr && (s = this.Hte.Owner.CustomTimeDilation; this.fJr -= i * MathUtils_1.MathUtils.MillisecondToSecond * s; this.fJr < 0) && (this.fJr = 0; this.gJr = void 0; this.Lie.RemoveTag(-1940399338)); this.SJr) this.SJr = !1;
         else
         {
-            i = this.Entity.GetComponent(87);
+            i = this.Entity.GetComponent(88);
             if (!(i?.IsActive && 2 !== i.WalkOnWaterStage || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Floating && this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ski))
                 if (0 < this.uJr.size || this.oRe?.Valid && this.oRe.HasKuroRootMotion) this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.Hte?.Actor.KuroSetMovementMode(
                 {
@@ -448,7 +448,7 @@ this.Lz]);
                         {
                             if (!this.E2u()) return;
                             i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
-                            s = this.Entity.GetComponent(195);
+                            s = this.Entity.GetComponent(196);
                             TraceElementCommon_1.TraceElementCommon.GetHitLocation(i.HitResult, 0; this.Lz), s?.SetLocationAndRotatorWithModelBuffer(this.Lz.ToUeVector(); this.Hte.ActorRotation, ENTER_SKI_BUFFER_TIME, "CharacterSlideComp.EnterSki");
                             this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
                             {
@@ -496,7 +496,7 @@ this.Lz]);
     {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None;
-        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(19509, t; t =>
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(23163, t; t =>
         {
             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 51, "请求切换滑雪模式失败"); this.ExitSkiMode(!1))
         })
@@ -505,7 +505,7 @@ this.Lz]);
     {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski;
-        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(19509, t, () =>
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(23163, t, () =>
         {})
     }
     LKa()

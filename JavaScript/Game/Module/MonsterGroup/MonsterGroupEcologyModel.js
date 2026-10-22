@@ -36,8 +36,8 @@ class MonsterEcologyInfo
         this.PbDataId = t;
         this.EntityId = o.Entity.Id;
         this.ActorComp = o;
-        this.MoveComp = this.ActorComp.Entity.GetComponent(50);
-        this.GroupAiComp = this.ActorComp.Entity.GetComponent(349);
+        this.MoveComp = this.ActorComp.Entity.GetComponent(51);
+        this.GroupAiComp = this.ActorComp.Entity.GetComponent(351);
         this.Group = e;
         this.IsCaptain = r
     }
@@ -215,7 +215,7 @@ this.GroupId], ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["TargetLocat
     bj0(t, o)
     {
         var e, r;
-        o.ActorComp && this.GroupInfo.has(o.EntityId) && ((e = this.GetMemberTargetRotation(o)) ? o.TargetRotator.DeepCopy(e) : o.TargetRotator.DeepCopy(o.ActorComp.ActorRotationProxy), 1 !== t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t]); r = (e = o.ActorComp.Entity.GetComponent(195))?.GetMeshTransform(), o.ActorComp?.SetActorLocationAndRotation(o.TargetLocation.ToUeVector(), o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback", !1), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)) : (r = (e = o.ActorComp.Entity.GetComponent(195))?.GetMeshTransform(), o.ActorComp?.SetActorRotation(o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback"), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)), MoveToLocationController_1.MoveToLocationController.DebugDraw && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearCyan, 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动到目标点，进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t], ["Loc", o.TargetLocation], ["Rot", o.TargetRotator]); o.GroupEcologyState = 2)
+        o.ActorComp && this.GroupInfo.has(o.EntityId) && ((e = this.GetMemberTargetRotation(o)) ? o.TargetRotator.DeepCopy(e) : o.TargetRotator.DeepCopy(o.ActorComp.ActorRotationProxy), 1 !== t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t]); r = (e = o.ActorComp.Entity.GetComponent(196))?.GetMeshTransform(), o.ActorComp?.SetActorLocationAndRotation(o.TargetLocation.ToUeVector(), o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback", !1), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)) : (r = (e = o.ActorComp.Entity.GetComponent(196))?.GetMeshTransform(), o.ActorComp?.SetActorRotation(o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback"), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)), MoveToLocationController_1.MoveToLocationController.DebugDraw && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearCyan, 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动到目标点，进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t], ["Loc", o.TargetLocation], ["Rot", o.TargetRotator]); o.GroupEcologyState = 2)
     }
     ShouldRemove()
     {
@@ -238,7 +238,7 @@ this.GroupId], ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["TargetLocat
         if (t)
         {
             o = t.GetComponent(3);
-            t = t.GetComponent(50);
+            t = t.GetComponent(51);
             if (o?.Active && t?.Active) return o
         }
     }

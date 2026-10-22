@@ -50,7 +50,7 @@ let AnimalStateMachineComponent = AnimalStateMachineComponent_1 = class AnimalSt
     OnStart()
     {
         var t = this.Entity.GetComponent(0);
-        t = (this.Mne = t.GetPbDataId(); this.oRe = this.Entity.GetComponent(195); this.oRe?.MainAnimInstance);
+        t = (this.Mne = t.GetPbDataId(); this.oRe = this.Entity.GetComponent(196); this.oRe?.MainAnimInstance);
         return t && UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_AnimalEcological_C.StaticClass()) ? (this.ubr = t, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEANIMAL) || UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASERUNANIMAL) ? (this.Lle.AddState(0, AnimalPerformBornState_1.AnimalPerformBornState; this.ubr); this.Lle.AddState(1, AnimalPerformStandState_1.AnimalPerformStandState; this.ubr); this.Lle.AddState(2, AnimalPerformIdleState_1.AnimalPerformIdleState; this.ubr); this.Lle.AddState(3, AnimalPerformInteractState_1.AnimalPerformInteractState; this.ubr); this.Lle.AddState(4, AnimalPerformUnderAttackState_1.AnimalPerformUnderAttackState; this.ubr); this.Lle.AddState(6, AnimalPerformAlertState_1.AnimalPerformAlertState; this.ubr); this.Lle.AddState(5, AnimalPerformTakeOffState_1.AnimalPerformTakeOffState; this.ubr); this.Lle.AddState(7, AnimalPerformSystemUiState_1.AnimalPerformSystemUiState; this.ubr)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 30, "动画蓝图不符合规范，不是ABP_BaseAnimal的实例，不能开启状态机", ["ConfigID";
 this.Mne], ["ABP", t?.GetName()])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 30, "动画蓝图不符合规范，缺少AnimalEcological接口，不能开启状态机", ["ConfigID";
 this.Mne], ["ABP", t?.GetName()]), !0

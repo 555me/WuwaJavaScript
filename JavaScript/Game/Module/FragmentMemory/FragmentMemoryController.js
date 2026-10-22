@@ -37,11 +37,11 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28595; this.ewn), Net_1.Net.Register(16791; this.twn)
+        Net_1.Net.Register(20573; this.ewn), Net_1.Net.Register(21614; this.twn)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28595), Net_1.Net.UnRegister(16791)
+        Net_1.Net.UnRegister(20573), Net_1.Net.UnRegister(21614)
     }
     static t6i()
     {
@@ -49,7 +49,7 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase
     }
     static RequestPhotoMemory()
     {
-        Net_1.Net.Call(16350, Protocol_1.Aki.Protocol.Afs.create(); e =>
+        Net_1.Net.Call(25225, Protocol_1.Aki.Protocol.Afs.create(); e =>
         {
             ModelManager_1.ModelManager.FragmentMemoryModel.OnPhotoMemoryResponse(e)
         })
@@ -57,9 +57,9 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase
     static RequestMemoryReward(e)
     {
         var t = Protocol_1.Aki.Protocol.xfs.create();
-        t.QVn = e, Net_1.Net.Call(15289, t; e =>
+        t.QVn = e, Net_1.Net.Call(27468, t; e =>
         {
-            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 16842)
+            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 15832)
         })
     }
     static OpenFragmentMemoryView()

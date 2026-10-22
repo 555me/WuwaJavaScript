@@ -9,15 +9,15 @@ class PhotoMainViewModel
 {
     constructor()
     {
-        this.$1y = 0;
+        this.$uy = 0;
         this.OnModeChanged = new Set;
         this.OnRequestPlaySwitchModeAnim = void 0;
         this.OnRequestWaitSwitchModeAnimEnd = void 0;
-        this.FIM = !1;
+        this.jVM = !1;
         this.OnSwitchingModeChanged = new Set;
-        this.zeM = 0;
+        this.M0M = 0;
         this.OnTabChanged = new Set;
-        this.QlM = 0;
+        this.pRM = 0;
         this.FovInputValue = 0;
         this.MoveForwardInputValue = 0;
         this.MoveRightInputValue = 0;
@@ -30,10 +30,10 @@ class PhotoMainViewModel
         this.OnRequestCreateSticker = new Set;
         this.OnRequestRemoveSticker = new Set;
         this.OnCameraReset = new Set;
-        this.JeM = 1;
+        this.E0M = 1;
         this.OnStickerSelectedChanged = new Set;
         this.OnStickerRemoved = new Set;
-        this.etM = PhotoMainViewModel.DEFAULT_FRAME_ID;
+        this.T0M = PhotoMainViewModel.DEFAULT_FRAME_ID;
         this.OnFrameSelected = new Set;
         this.CurrentWeatherId = 0;
         this.CurrentWindId = exports.DEFAULT_SELECT_ID;
@@ -48,7 +48,7 @@ class PhotoMainViewModel
     }
     get CurrentMode()
     {
-        return this.$1y
+        return this.$uy
     }
     async PlaySwitchModeAnimAsync(t)
     {
@@ -60,67 +60,67 @@ class PhotoMainViewModel
     }
     SetMode(t)
     {
-        if (this.$1y !== t)
+        if (this.$uy !== t)
         {
-            this.$1y = t;
+            this.$uy = t;
             for (const e of this.OnModeChanged) e(t)
         }
     }
     get IsSwitchingMode()
     {
-        return this.FIM
+        return this.jVM
     }
     SetSwitchingMode(t)
     {
-        if (this.FIM !== t)
+        if (this.jVM !== t)
         {
-            this.FIM = t;
+            this.jVM = t;
             for (const e of this.OnSwitchingModeChanged) e(t)
         }
     }
     get CurrentTabId()
     {
-        return this.zeM
+        return this.M0M
     }
     SetTabId(t)
     {
-        if (this.zeM !== t)
+        if (this.M0M !== t)
         {
-            this.zeM = t;
+            this.M0M = t;
             for (const e of this.OnTabChanged) e(t)
         }
     }
     get LastTabId()
     {
-        return this.QlM
+        return this.pRM
     }
     SetLastTabId(t)
     {
-        this.QlM = t
+        this.pRM = t
     }
     get CurrentStickerId()
     {
-        return this.JeM
+        return this.E0M
     }
     SetStickerId(t)
     {
-        this.JeM = t
+        this.E0M = t
     }
     get CurrentFrameId()
     {
-        return this.etM
+        return this.T0M
     }
     SetFrameId(t)
     {
-        if (this.etM !== t)
+        if (this.T0M !== t)
         {
-            this.etM = t;
+            this.T0M = t;
             for (const e of this.OnFrameSelected) e(t)
         }
     }
     ResetFrameId()
     {
-        this.etM = PhotoMainViewModel.DEFAULT_FRAME_ID
+        this.T0M = PhotoMainViewModel.DEFAULT_FRAME_ID
     }
 }(exports.PhotoMainViewModel = PhotoMainViewModel).DEFAULT_FRAME_ID = 1;
 //# sourceMappingURL=PhotoMainViewModel.js.map

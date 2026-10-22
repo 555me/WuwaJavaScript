@@ -15,12 +15,12 @@ class DangoBrawlItemBase
         this.rbv = 0;
         this.Snv = 0;
         this.qxa = void 0;
-        this.IPS = void 0;
+        this.z6S = void 0;
         this._A = t;
         this.Mne = e;
         this.qxa = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetItemConfigTypeById(this.Mne);
         this.rbv = DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateId(e);
-        this.IPS = DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateType(this.rbv);
+        this.z6S = DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateType(this.rbv);
         this.Snv = DangoBrawlUtil_1.DangoBrawlUtil.GetTemplateBoundSize(this.rbv)
     }
     get MyUid()
@@ -45,7 +45,7 @@ class DangoBrawlItemBase
     }
     get MyTemplateType()
     {
-        return this.IPS
+        return this.z6S
     }
 }
 exports.DangoBrawlItemBase = DangoBrawlItemBase;

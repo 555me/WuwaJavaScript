@@ -81,6 +81,6 @@ this.Entity.Active]); t = this.B4r.Pop(); this.q4r(t))
         }
     }
 };
-CharacterCombatMessageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(59)], CharacterCombatMessageComponent);
+CharacterCombatMessageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(60)], CharacterCombatMessageComponent);
 exports.CharacterCombatMessageComponent = CharacterCombatMessageComponent;
 //# sourceMappingURL=CharacterCombatMessageComponent.js.map

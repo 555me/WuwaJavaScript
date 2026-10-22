@@ -114,7 +114,7 @@ this.EntityHandle.PbDataId]); this.jG1.get(t).IsValid = o, !0)
     bl()
     {
         var o;
-        if (!this.CurrentAction?.IsAtomic && this.ph_.Entity.GetComponent(49)?.Active)
+        if (!this.CurrentAction?.IsAtomic && this.ph_.Entity.GetComponent(50)?.Active)
         {
             let t = !0;
             0 !== this.bj_ && this.Modes.get(this.bj_).CheckExit() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[PerformMachine] 状态切换-退出 [1-Plot 2-Action 3-Ecology]", ["Group", performGroupToSlotGroupName.get(this.Group)], ["mode";

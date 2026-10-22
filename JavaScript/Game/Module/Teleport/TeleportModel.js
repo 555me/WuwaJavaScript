@@ -40,7 +40,6 @@ class TeleportContext
         this.NeedWaitStreaming = !0;
         this.KeepCameraRelativeRotation = !1;
         this.KeepSpeedRelativeRotation = !1;
-        this.UseCameraCutForMotionBlur = !1;
         this.TeleportCore = void 0;
         this.TeleportTransitionHelper = void 0;
         this.TeleportStreamingHelper = void 0;
@@ -90,7 +89,7 @@ class TeleportContext
         this.TransitionConfig = void 0 !== this.TransitionConfigId && 0 < this.TransitionConfigId ? TeleportModel.ParseTransitionConfig(this.TransitionConfigId) : void 0;
         this.TeleportCfgId = e.TeleportCfgId;
         this.GameCtx = e.GameCtx, e.NeedRestoreCamera && (this.NeedRestoreCamera = e.NeedRestoreCamera);
-        this.TransitionConfig?.Type === IAction_1.ETeleportTransitionType.Seamless ? (this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext; this.SeamlessConfig.ParseParamsByConfig(this.TransitionConfig); this.ForceInGameLoadMode = this.TransitionConfig.IsNormalStreamingLoad ?? !1; this.Seamless = !0) : e.Option?.R$s && (this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext; this.SeamlessConfig.ParseParamsByProto(this.Option.R$s); this.ForceInGameLoadMode = this.Option.R$s.dRy ?? !1; this.Seamless = !0), void 0 !== e.NeedRequestToServer && (this.NeedRequestToServer = e.NeedRequestToServer), void 0 !== e.NeedWaitStreaming && (this.NeedWaitStreaming = e.NeedWaitStreaming), void 0 !== e.DisableAutoFade && (this.DisableAutoFade = e.DisableAutoFade), void 0 !== e.KeepCameraRelativeRotation && (this.KeepCameraRelativeRotation = e.KeepCameraRelativeRotation), void 0 !== e.KeepSpeedRelativeRotation && (this.KeepSpeedRelativeRotation = e.KeepSpeedRelativeRotation), void 0 !== e.UseCameraCutForMotionBlur && (this.UseCameraCutForMotionBlur = e.UseCameraCutForMotionBlur), void 0 !== e.ElevatorEntity && (this.ElevatorEntity = e.ElevatorEntity);
+        this.TransitionConfig?.Type === IAction_1.ETeleportTransitionType.Seamless ? (this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext; this.SeamlessConfig.ParseParamsByConfig(this.TransitionConfig); this.ForceInGameLoadMode = this.TransitionConfig.IsNormalStreamingLoad ?? !1; this.Seamless = !0) : e.Option?.R$s && (this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext; this.SeamlessConfig.ParseParamsByProto(this.Option.R$s); this.ForceInGameLoadMode = this.Option.R$s.kAy ?? !1; this.Seamless = !0), void 0 !== e.NeedRequestToServer && (this.NeedRequestToServer = e.NeedRequestToServer), void 0 !== e.NeedWaitStreaming && (this.NeedWaitStreaming = e.NeedWaitStreaming), void 0 !== e.DisableAutoFade && (this.DisableAutoFade = e.DisableAutoFade), void 0 !== e.KeepCameraRelativeRotation && (this.KeepCameraRelativeRotation = e.KeepCameraRelativeRotation), void 0 !== e.KeepSpeedRelativeRotation && (this.KeepSpeedRelativeRotation = e.KeepSpeedRelativeRotation), void 0 !== e.ElevatorEntity && (this.ElevatorEntity = e.ElevatorEntity);
         this.zIo = new GameModePromise_1.GameModePromise;
         this.x$s = new GameModePromise_1.GameModePromise;
         this.eTo = new GameModePromise_1.GameModePromise;

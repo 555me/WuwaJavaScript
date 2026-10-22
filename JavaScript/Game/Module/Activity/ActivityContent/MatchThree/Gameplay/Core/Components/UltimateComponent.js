@@ -24,13 +24,13 @@ class UltimateComponent
                 for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++) 1 !== t.Board.GetPiece(a, e)?.Type && t.RequestClear(new MatchThreeGameplayDefine_1.GridPosition(a, e), 0, 3)
         }
         else t.RequestClear(a, 0, 3);
-        this.S5S(t, r.Type, a)
+        this.KiM(t, r.Type, a)
     }
     OnCleared(e, a, t, r)
     {
-        void 0 !== r && this.S5S(e, r, t)
+        void 0 !== r && this.KiM(e, r, t)
     }
-    S5S(t, r, l)
+    KiM(t, r, l)
     {
         for (let a = 0; a < MatchThreeGameplayDefine_1.ROWS; a++)
             for (let e = 0; e < MatchThreeGameplayDefine_1.COLS; e++) t.Board.GetPiece(a, e)?.Type === r && t.RequestUltimateStrike(l, new MatchThreeGameplayDefine_1.GridPosition(a, e), 3)

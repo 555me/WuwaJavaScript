@@ -37,7 +37,7 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer
         this.C1i = 0;
         this.Upi = void 0;
         this.Api = void 0;
-        this.aAy = void 0;
+        this.Uqy = void 0;
         this.Mpf = void 0;
         this.RQ1 = 0;
         this.p1i = 0;
@@ -282,7 +282,7 @@ this.u1i])
     }
     IsInTrackRange()
     {
-        return void 0 === this.aAy && this.Api?.RangeEntity ? this.EqC() : this.IqC()
+        return void 0 === this.Uqy && this.Api?.RangeEntity ? this.EqC() : this.IqC()
     }
     IqC()
     {
@@ -308,7 +308,7 @@ this.u1i])
     }
     SetCustomTrackRadius(t)
     {
-        this.aAy = t;
+        this.Uqy = t;
         this.ChangeLevelPlayTrackRange(t)
     }
     GetNodeRewardId(t)

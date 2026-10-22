@@ -130,7 +130,7 @@ class DangoBrawlCombineUtil
         if (void 0 === n) return [];
         var o = ConfigManager_1.ConfigManager.DangoBrawlConfig.GetDangoBrawlAllCompose();
         if (void 0 === o) return [];
-        var a = DangoBrawlCombineUtil.qUS(r, n);
+        var a = DangoBrawlCombineUtil.cjS(r, n);
         if (a <= 0) return [];
         const t = void 0 === e || 0 === e.length;
         var f = o => t || e.includes(o);
@@ -205,7 +205,7 @@ class DangoBrawlCombineUtil
         }));
         return [..._]
     }
-    static qUS(o, e)
+    static cjS(o, e)
     {
         if (void 0 !== e.BagpackData)
             for (const r of e.BagpackData.GetItemList())
@@ -292,11 +292,11 @@ class DangoBrawlCombineUtil
         if (!0 === ConfigManager_1.ConfigManager.DangoBrawlConfig.GetRoleConfigById(r)?.NoSpeItemLimit) return !1;
         var n = new Set;
         for (const i of e.SourceItems) 0 < i.Uid && n.add(i.Uid);
-        r = DangoBrawlCombineUtil.FUS(o.BagpackData?.GetItemList(), n);
-        e = DangoBrawlCombineUtil.FUS(o.BenchData?.GetItemList(), n);
+        r = DangoBrawlCombineUtil.djS(o.BagpackData?.GetItemList(), n);
+        e = DangoBrawlCombineUtil.djS(o.BenchData?.GetItemList(), n);
         return r || e
     }
-    static FUS(o, e)
+    static djS(o, e)
     {
         if (void 0 !== o && 0 !== o.length)
             for (const r of o)

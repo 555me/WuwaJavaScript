@@ -48,7 +48,7 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
             {
                 for (const t of this.l2v) t.RefreshDisplay(t === this.s2v);
                 i = this.s2v?.Data;
-                i && this.cHy(i);
+                i && this.MZy(i);
                 this.h2v && this.Hqe()
             }
         };
@@ -60,7 +60,7 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(655)
         };
-        this.Z2y = () =>
+        this.iVy = () =>
         {
             var i;
             Info_1.Info.IsInGamepad() && (i = this.s2v) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i.GetRootItem(), !0, !0)
@@ -72,7 +72,7 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
             this.a2v = void 0;
             let s = 0;
             for (let i = 0; i < t.TaskList.length; i++) this._2v[i].SetToggleState(0, !0), 0 < t.TaskList[i].GetStatus() && (s = i);
-            this.cHy(t);
+            this.MZy(t);
             this._2v[s].SetToggleState(1, !0);
             this.UiViewSequence?.PlayOrReplaySequenceByName("Switch")
         };
@@ -110,9 +110,9 @@ class GuQinActivityMainView extends UiViewBase_1.UiViewBase
         };
         this.c2v = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.GuQinActivityController.RequestReward(this.h2v; this.b4y)
+            ActivityControllerHolder_1.ActivityControllerHolder.GuQinActivityController.RequestReward(this.h2v; this.F$y)
         };
-        this.b4y = () =>
+        this.F$y = () =>
         {
             this.Hqe();
             this.BNe()
@@ -149,7 +149,7 @@ this.c2v]]
         {
             var s = new GuQinActivityMainViewToggleItem;
             e = this.Pe.GetTabDataMap().get(i);
-            e && (s.Refresh(e); s.SelectCallback = this.XA1; s.FocusBackCallback = this.Z2y; this.l2v.push(s), t.push(s.CreateThenShowByActorAsync(this.GetItem(1 + i).GetOwner())))
+            e && (s.Refresh(e); s.SelectCallback = this.XA1; s.FocusBackCallback = this.iVy; this.l2v.push(s), t.push(s.CreateThenShowByActorAsync(this.GetItem(1 + i).GetOwner())))
         }
         for (let i = 0; i < SUB_TOGGLE_COUNT; i++)
         {
@@ -181,7 +181,7 @@ this.c2v]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.EzC)
     }
-    cHy(t)
+    MZy(t)
     {
         for (let i = 0; i < t.TaskList.length; i++) this._2v[i].Refresh(t.TaskList[i]);
         var i;

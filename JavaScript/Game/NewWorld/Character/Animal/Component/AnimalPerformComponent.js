@@ -103,7 +103,7 @@ let AnimalPerformComponent = AnimalPerformComponent_1 = class AnimalPerformCompo
     }
     HandlePendingDestroy()
     {
-        this.PendingDestroy || this.PlayDeathAnimOnDestroy ? (this.Entity.GetComponent(225).AddTag(-1000614969); this.PlayDeathAnimOnDestroy && this.Entity.GetComponent(188)?.PlayDieAnimation()) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
+        this.PendingDestroy || this.PlayDeathAnimOnDestroy ? (this.Entity.GetComponent(227).AddTag(-1000614969); this.PlayDeathAnimOnDestroy && this.Entity.GetComponent(189)?.PlayDieAnimation()) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
     }
     OnInitData(t)
     {
@@ -122,7 +122,7 @@ let AnimalPerformComponent = AnimalPerformComponent_1 = class AnimalPerformCompo
     OnStart()
     {
         if (super.OnStart(); this.Hte = this.Entity.GetComponent(3), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Actor Component Undefined"), !1;
-        if (this.AnimComp = this.Entity.GetComponent(195), !this.AnimComp) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Animation Component Undefined", ["CreatureDataId";
+        if (this.AnimComp = this.Entity.GetComponent(196), !this.AnimComp) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Animation Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
@@ -143,11 +143,11 @@ this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()])
             }
         }
-        if (this.jBr = this.Entity.GetComponent(136), !this.jBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Perception Component Undefined", ["CreatureDataId";
+        if (this.jBr = this.Entity.GetComponent(137), !this.jBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Perception Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
-        if (this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.WBr = this.Entity.GetComponent(225), !this.WBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", ["CreatureDataId";
+        if (this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.WBr = this.Entity.GetComponent(227), !this.WBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
@@ -254,6 +254,6 @@ this.Hte.CreatureData.GetPbDataId()], ["已开启系统UI", t]) : (i.GetState(7)
         this.Hte?.Actor?.Mesh?.IsValid() && t && this.Hte.Actor.Mesh.IsBoneHiddenByName(t) !== e && (e ? this.Hte.Actor.Mesh.HideBoneByName(t, 0) : this.Hte.Actor.Mesh.UnHideBoneByName(t))
     }
 };
-AnimalPerformComponent = AnimalPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(189)], AnimalPerformComponent);
+AnimalPerformComponent = AnimalPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(190)], AnimalPerformComponent);
 exports.AnimalPerformComponent = AnimalPerformComponent;
 //# sourceMappingURL=AnimalPerformComponent.js.map

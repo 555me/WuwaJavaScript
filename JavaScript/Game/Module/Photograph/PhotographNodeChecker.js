@@ -313,7 +313,7 @@ t => this.eJC(t)]
     }
     _JC(t, r)
     {
-        return !r?.MontagePath || !!(t = t.Entity?.GetComponent(49)) && t.MontageManager.GetCurrentMontagePath() === r.MontagePath
+        return !r?.MontagePath || !!(t = t.Entity?.GetComponent(50)) && t.MontageManager.GetCurrentMontagePath() === r.MontagePath
     }
     uJC(t, r)
     {

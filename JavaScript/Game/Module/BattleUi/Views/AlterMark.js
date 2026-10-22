@@ -166,7 +166,7 @@ class AlterMark extends UiPanelBase_1.UiPanelBase
     }
     N$e()
     {
-        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(53).AiController.AiAlert.AlertValue;
+        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(54).AiController.AiAlert.AlertValue;
         this.D$e.SetFillAmount(START_FILL_AMOUNT + t / MAX_ALERT / 2);
         this.L$e.SetFillAmount(START_FILL_AMOUNT + t / MAX_ALERT / 2), t < 50 ? 0 !== this.B$e && (this.B$e = 0; this.D$e.SetColor(UE.Color.FromHex(NORMAL_COLOR)); this.L$e.SetColor(UE.Color.FromHex(NORMAL_COLOR))) : t < 80 ? 50 !== this.B$e && (this.B$e = 50; this.D$e.SetColor(UE.Color.FromHex(WARNING_COLOR)); this.L$e.SetColor(UE.Color.FromHex(WARNING_COLOR))) : 80 !== this.B$e && (this.B$e = 80; this.D$e.SetColor(UE.Color.FromHex(ERROR_COLOR)); this.L$e.SetColor(UE.Color.FromHex(ERROR_COLOR)))
     }

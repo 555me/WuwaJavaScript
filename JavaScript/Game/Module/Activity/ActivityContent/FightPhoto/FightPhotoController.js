@@ -70,11 +70,11 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26116; this.MPd), Net_1.Net.Register(16757; this.EPd)
+        Net_1.Net.Register(17633; this.MPd), Net_1.Net.Register(18787; this.EPd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26116), Net_1.Net.UnRegister(16757)
+        Net_1.Net.UnRegister(17633), Net_1.Net.UnRegister(18787)
     }
     OnAddEvents()
     {
@@ -137,17 +137,17 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
         const t = this.GetActivityData();
         var o = new Protocol_1.Aki.Protocol.LLd;
         o.FLd = e;
-        o.w6n = t.Id, Net_1.Net.Call(21817, o; e =>
+        o.w6n = t.Id, Net_1.Net.Call(24443, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22692) : t.UpdateTaskRewardStatus(e.kLd))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20913) : t.UpdateTaskRewardStatus(e.kLd))
         })
     }
     RequestInstanceSettle()
     {
         var e = new Protocol_1.Aki.Protocol.ALd;
-        Net_1.Net.Call(27242, e; e =>
+        Net_1.Net.Call(15995, e; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20695)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26567)
         })
     }
     CheckInFightPhotoDungeon()

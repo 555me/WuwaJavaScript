@@ -57,8 +57,8 @@ class RoverlikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
             if (t)
                 for (var [i, s] of t.entries())
                 {
-                    var o = this.Cby(i);
-                    n = this.pby(i);
+                    var o = this.Eky(i);
+                    n = this.Iky(i);
                     o = (o?.SetUIActive(s), n?.SetUIActive(!s); this.e$c.GetDotNodeIndicesByLineId(i));
                     for (const v of o)
                     {
@@ -88,11 +88,11 @@ class RoverlikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
     {
         for (const e of this.e$c.GetAllDots()) e.SetUIActive(!1)
     }
-    Cby(e)
+    Eky(e)
     {
         return this.e$c.GetSolidLineByIndexInLineId(e) ?? this.XIt.GetSolidLineByIndexInLineId(e)
     }
-    pby(e)
+    Iky(e)
     {
         return this.e$c.GetDashedLineByIndexInLineId(e) ?? this.XIt.GetDashedLineByIndexInLineId(e)
     }

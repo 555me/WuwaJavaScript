@@ -28,8 +28,8 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
         this.OnSetSelectCallBack = void 0;
         this.b1f = void 0;
         this.Hea = void 0;
-        this.wyM = !1;
-        this.LyM = void 0;
+        this.sFM = !1;
+        this.aFM = void 0;
         this.Epf = (t, e, i) =>
         {
             this.b1f && this.b1f(e, i)
@@ -101,16 +101,16 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
         e = ModelManager_1.ModelManager.PhoneMsgModel.GetAllPhoneMsgShortMsgDataByChatPartnerId(t.ChatPartnerId);
         if (this.ySf = [], e)
             for (const h of e) ModelManager_1.ModelManager.PhoneMsgModel.IsThisMessageCanShow(h.ShortMsgId) && (s = new PhoneSystemDefine_1.ChatTalkTabItemData(h); this.ySf.push(s));
-        this.wyM = !1;
-        this.LyM = void 0
+        this.sFM = !1;
+        this.aFM = void 0
     }
     async EnsureChildBuiltAsync()
     {
-        this.wyM || (this.LyM || (this.LyM = (async () =>
+        this.sFM || (this.aFM || (this.aFM = (async () =>
         {
             this.T1f && this.ySf && await this.T1f.RefreshByDataAsync(this.ySf);
-            this.wyM = !0
-        })()), await this.LyM)
+            this.sFM = !0
+        })()), await this.aFM)
     }
     SetClickCallBack(t)
     {
@@ -119,9 +119,9 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
     ExpandChatTabItem()
     {
         this.c_u = !0;
-        this.PyM()
+        this.hFM()
     }
-    async PyM()
+    async hFM()
     {
         await this.EnsureChildBuiltAsync();
         this.RootItem && this.RootItem.IsValid() && (this.T1f?.SetActive(!0); this.Hea?.StopSequenceByKey("Switch_In"); this.Hea?.PlayLevelSequenceByName("Switch_In"))
@@ -153,9 +153,9 @@ class TogChatPartner extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.P1f = void 0;
         this.Tsg = 0;
-        this.byM = -1;
+        this.lFM = -1;
         this.Toggle = void 0;
-        this.gzS = () =>
+        this.FmM = () =>
         {
             this.RefreshByTheme(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId)
         };
@@ -180,11 +180,11 @@ this.A1f]]
     }
     OnStart()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSubItemSelected), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.gzS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSubItemSelected), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.FmM)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSubItemSelected), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.gzS), RedDotController_1.RedDotController.UnBindGivenUi("PhoneMsgChatPartnerRedDot"; this.GetItem(3); this.Tsg), RedDotController_1.RedDotController.UnBindGivenUi("PhoneMsgChatPartnerRedDotGiftIcon"; this.GetItem(5); this.Tsg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSubItemSelected), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.FmM), RedDotController_1.RedDotController.UnBindGivenUi("PhoneMsgChatPartnerRedDot"; this.GetItem(3); this.Tsg), RedDotController_1.RedDotController.UnBindGivenUi("PhoneMsgChatPartnerRedDotGiftIcon"; this.GetItem(5); this.Tsg)
     }
     GetTogglePartner()
     {
@@ -197,12 +197,12 @@ this.A1f]]
     }
     RefreshByTheme(t)
     {
-        if (this.byM !== t)
+        if (this.lFM !== t)
         {
             var e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(t);
             if (e)
             {
-                this.byM = t;
+                this.lFM = t;
                 var i = (this.GetTexture(6)?.GetOwner())?.GetComponentByClass(UE.UIExtendToggleTextureTransition.StaticClass());
                 if (i && e.TogChatItemANml && e.TogChatItemAHold && e.TogChatItemAPress && e.TogChatItemASel)
                 {
@@ -216,11 +216,11 @@ this.A1f]]
                 t = (t && this.SetSpriteByPath(e.BgSelected, t, !1), e.TogChatItemATextcol);
                 h = (this.GetText(2)?.GetOwner())?.GetComponentByClass(UE.UIExtendToggleTextTransition.StaticClass());
                 n = (this.GetText(8)?.GetOwner())?.GetComponentByClass(UE.UIExtendToggleTextTransition.StaticClass());
-                h && n && 4 <= t.length && ((s = h.TransitionState).UnCheckUnHoverState = this.yCy(s.UnCheckUnHoverState, t[0]); s.UnCheckHoverState = this.yCy(s.UnCheckHoverState, t[1]); s.UnCheckPressedState = this.yCy(s.UnCheckPressedState, t[2]); h.TransitionState = s, (h = n.TransitionState).CheckUnHoverState = this.yCy(h.CheckUnHoverState, t[3]); h.CheckHoverState = this.yCy(h.CheckHoverState, t[3]); h.CheckPressedState = this.yCy(h.CheckPressedState, t[3]); n.TransitionState = h)
+                h && n && 4 <= t.length && ((s = h.TransitionState).UnCheckUnHoverState = this.Jyy(s.UnCheckUnHoverState, t[0]); s.UnCheckHoverState = this.Jyy(s.UnCheckHoverState, t[1]); s.UnCheckPressedState = this.Jyy(s.UnCheckPressedState, t[2]); h.TransitionState = s, (h = n.TransitionState).CheckUnHoverState = this.Jyy(h.CheckUnHoverState, t[3]); h.CheckHoverState = this.Jyy(h.CheckHoverState, t[3]); h.CheckPressedState = this.Jyy(h.CheckPressedState, t[3]); n.TransitionState = h)
             }
         }
     }
-    yCy(t, e)
+    Jyy(t, e)
     {
         return t.bSetFontColor = !0;
         t.FontColor = UE.Color.FromHex(e), t
@@ -249,8 +249,8 @@ class TogChatTalkItem extends GridProxyAbstract_1.GridProxyAbstract
         this.D1f = void 0;
         this.x1_ = void 0;
         this.Hea = void 0;
-        this.byM = -1;
-        this.gzS = () =>
+        this.lFM = -1;
+        this.FmM = () =>
         {
             this.RefreshByTheme(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId)
         };
@@ -298,23 +298,23 @@ this.A1f]]
     {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.GetExtendToggle(0).CanExecuteChange.Bind(() => !this.x1_ || this.x1_(this.GridIndex));
-        this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSelected), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgSetAsRead; this.HandleSetAsRead), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgSetReceived; this.HandleSetAsRead), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.gzS);
+        this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSelected), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgSetAsRead; this.HandleSetAsRead), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgSetReceived; this.HandleSetAsRead), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.FmM);
         this.GetText(3).bGameRichText = !0
     }
     OnBeforeDestroy()
     {
         this.Hea?.Clear();
         this.Hea = void 0;
-        this.RootActor.OnSequencePlayEvent.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSelected), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgSetAsRead; this.HandleSetAsRead), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgSetReceived; this.HandleSetAsRead), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.gzS), RedDotController_1.RedDotController.UnBindGivenUi("PhoneMsgChatItemRedDot"; this.GetItem(4); this.ShortMsgId)
+        this.RootActor.OnSequencePlayEvent.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatTabClick; this.HandleSelected), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgSetAsRead; this.HandleSetAsRead), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgSetReceived; this.HandleSetAsRead), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.FmM), RedDotController_1.RedDotController.UnBindGivenUi("PhoneMsgChatItemRedDot"; this.GetItem(4); this.ShortMsgId)
     }
     RefreshByTheme(t)
     {
-        if (this.byM !== t)
+        if (this.lFM !== t)
         {
             var e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(t);
             if (e)
             {
-                this.byM = t;
+                this.lFM = t;
                 var i = (this.GetTexture(6)?.GetOwner())?.GetComponentByClass(UE.UIExtendToggleTextureTransition.StaticClass());
                 if (i && e.TogChatItemBNml && e.TogChatItemBHold && e.TogChatItemBPress && e.TogChatItemBSel)
                 {
@@ -326,11 +326,11 @@ this.A1f]]
                 var s;
                 t = e.TogChatItemBTextcol;
                 h = (this.GetText(3)?.GetOwner())?.GetComponentByClass(UE.UIExtendToggleTextTransition.StaticClass());
-                h && 4 <= t.length && ((s = h.TransitionState).UnCheckUnHoverState = this.yCy(s.UnCheckUnHoverState, t[0]); s.UnCheckHoverState = this.yCy(s.UnCheckHoverState, t[1]); s.UnCheckPressedState = this.yCy(s.UnCheckPressedState, t[2]); s.CheckUnHoverState = this.yCy(s.CheckUnHoverState, t[3]); s.CheckHoverState = this.yCy(s.CheckHoverState, t[3]); s.CheckPressedState = this.yCy(s.CheckPressedState, t[3]); h.TransitionState = s)
+                h && 4 <= t.length && ((s = h.TransitionState).UnCheckUnHoverState = this.Jyy(s.UnCheckUnHoverState, t[0]); s.UnCheckHoverState = this.Jyy(s.UnCheckHoverState, t[1]); s.UnCheckPressedState = this.Jyy(s.UnCheckPressedState, t[2]); s.CheckUnHoverState = this.Jyy(s.CheckUnHoverState, t[3]); s.CheckHoverState = this.Jyy(s.CheckHoverState, t[3]); s.CheckPressedState = this.Jyy(s.CheckPressedState, t[3]); h.TransitionState = s)
             }
         }
     }
-    yCy(t, e)
+    Jyy(t, e)
     {
         return t.bSetFontColor = !0;
         t.FontColor = UE.Color.FromHex(e), t

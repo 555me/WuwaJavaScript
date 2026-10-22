@@ -5,50 +5,42 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.DangoBrawlGamepadAdapter = void 0;
 const UE = require("ue");
-InputDistributeController_1 = require("../../../../../../Ui/InputDistribute/InputDistributeController");
-InputMappingsDefine_1 = require("../../../../../../Ui/InputDistribute/InputMappingsDefine");
+Global_1 = require("../../../../../../Global");
 LguiEventSystemManager_1 = require("../../../../../../Ui/LguiEventSystem/LguiEventSystemManager");
 DangoBrawlDefine_1 = require("../../DangoBrawlDefine");
 DangoBrawlViewManager_1 = require("../../DangoBrawlViewManager");
 class DangoBrawlGamepadAdapter
 {
-    constructor(t, e, i)
+    constructor(e, t, i)
     {
-        this.MbS = t;
-        this.EbS = e;
-        this.Iay = i;
+        this.Q8S = e;
+        this.X8S = t;
+        this.bly = i;
         this.Platform = DangoBrawlDefine_1.EInputPlatform.Gamepad;
-        this.KTe = 0;
-        this.TPM = (t, e, i) =>
-        {
-            0 === e ? this.KTe = this.MbS.IsDragging || this.Iay.IsBlocking() ? 2 : 1 : 2 === this.KTe && (this.KTe = 0; e = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)?.pointerPosition) && (e = new UE.Vector(e.X, e.Y, 0); this.MbS.IsDragging ? this.MbS.EndDrag(e) : this.Iay.IsSticky() ? this.EbS.Place(e) : this.Iay.IsHolding() && this.MbS.IsHoveringBlockingItem() && this.MbS.ResumeBlockingSession(e))
-        }
-    }
-    Start()
-    {
-        InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.UI键盘F手柄A; this.TPM)
-    }
-    Stop()
-    {
-        InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.UI键盘F手柄A; this.TPM);
+        this.Y8S = !1;
         this.KTe = 0
     }
-    OnTick(t)
+    Start()
+    {}
+    Stop()
+    {}
+    OnTick(e)
     {
-        var e = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)?.pointerPosition;
-        e && (e = new UE.Vector(e.X, e.Y, 0); this.MbS.IsDragging ? this.MbS.UpdateDrag(e) : this.Iay.IsSticky() && this.EbS.UpdateMove(e))
+        var t, i, a;
+        r = Global_1.Global.CharacterController;
+        r && (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)?.pointerPosition) && (t = new UE.Vector(t.X, t.Y, 0); i = (r = r.IsInputKeyDown(new UE.Key(new UE.FName("Gamepad_FaceButton_Bottom")))) && !this.Y8S; a = !r && this.Y8S; this.Y8S = r, i && (this.KTe = this.Q8S.IsDragging || this.bly.IsBlocking() ? 2 : 1); r = a && 2 === this.KTe; this.Q8S.IsDragging ? (this.Q8S.UpdateDrag(t), r && this.Q8S.EndDrag(t)) : this.bly.IsSticky() ? (this.X8S.UpdateMove(t), r && this.X8S.Place(t)) : this.bly.IsHolding() && r && this.Q8S.IsHoveringBlockingItem() && this.Q8S.ResumeBlockingSession(t))
     }
-    async OnPointerClick(t, e, i)
+    async OnPointerClick(e, t, i)
     {
-        return DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || 1 !== this.KTe || this.MbS.IsDragging || this.Iay.IsBlocking() ? Promise.resolve() : this.MbS.BeginDrag(t, e, i)
+        return DangoBrawlViewManager_1.DangoBrawlViewManager.TryBlockIfThreeChoose() || 1 !== this.KTe || this.Q8S.IsDragging || this.bly.IsBlocking() ? Promise.resolve() : this.Q8S.BeginDrag(e, t, i)
     }
-    async OnPointerBeginDrag(t, e, i)
+    async OnPointerBeginDrag(e, t, i)
     {
         return Promise.resolve()
     }
-    OnPointerDrag(t)
+    OnPointerDrag(e)
     {}
-    async OnPointerEndDrag(t)
+    async OnPointerEndDrag(e)
     {
         return Promise.resolve()
     }

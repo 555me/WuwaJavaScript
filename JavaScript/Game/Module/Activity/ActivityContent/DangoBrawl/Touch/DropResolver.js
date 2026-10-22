@@ -45,13 +45,13 @@ class DropResolver
     {
         var a = DangoBrawlUtil_1.DangoBrawlUtil.PointerToLgui(a);
         r = DangoBrawlUtil_1.DangoBrawlUtil.PointerToItemCenter(a, e.DragAnchorOffset);
-        for (const n of this.TGv.values())
-            if (DropResolver.IsPointInItem(n.HitItem, r)) switch (n.Kind)
+        for (const t of this.TGv.values())
+            if (DropResolver.IsPointInItem(t.HitItem, r)) switch (t.Kind)
             {
                 case DangoBrawlDefine_1.EDragTargetKind.Bag:
-                    return this.p9v(n, e, r);
+                    return this.p9v(t, e, r);
                 case DangoBrawlDefine_1.EDragTargetKind.Bench:
-                    return DropResolver.v9v(n, e, r);
+                    return DropResolver.v9v(t, e, r);
                 case DangoBrawlDefine_1.EDragTargetKind.Shop:
                     return Object.assign(new DangoBrawlInterface_1.DragTarget,
                     {
@@ -63,21 +63,21 @@ class DropResolver
     }
     p9v(e, a, r)
     {
-        e = DropResolver.GUS(e.BagExtra, a, r);
+        e = DropResolver._jS(e.BagExtra, a, r);
         if (void 0 !== e) return Object.assign(new DangoBrawlInterface_1.DragTarget,
         {
             Kind: DangoBrawlDefine_1.EDragTargetKind.Bag,
             Bag: Object.assign(new DangoBrawlInterface_1.DragTargetBag,
             {
                 LeftTopPos: e,
-                Rotate: DropResolver.OUS(a)
+                Rotate: DropResolver.ujS(a)
             })
         })
     }
     static v9v(e, a, r)
     {
-        var n = DangoBrawlUtil_1.DangoBrawlUtil.GetBenchDisplayRotate(a.ConfigId, a.Rotate);
-        t = a.DraggableItem.GetDraggableRootItem(),
+        var t = DangoBrawlUtil_1.DangoBrawlUtil.GetBenchDisplayRotate(a.ConfigId, a.Rotate);
+        n = a.DraggableItem.GetDraggableRootItem(),
         {
             RowSize: o,
             ColSize: i
@@ -85,40 +85,40 @@ class DropResolver
         {
             RowSize: a,
             ColSize: l
-        } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(a.ConfigId, n));
-        i = 0 < i ? t.GetWidth() / i : t.GetWidth();
-        o = 0 < o ? t.GetHeight() / o : t.GetHeight();
-        t = r.X - .5 * (l * i);
+        } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(a.ConfigId, t));
+        i = 0 < i ? n.GetWidth() / i : n.GetWidth();
+        o = 0 < o ? n.GetHeight() / o : n.GetHeight();
+        n = r.X - .5 * (l * i);
         l = r.Y + .5 * (a * o);
         return Object.assign(new DangoBrawlInterface_1.DragTarget,
         {
             Kind: DangoBrawlDefine_1.EDragTargetKind.Bench,
             Bench: Object.assign(new DangoBrawlInterface_1.DragTargetBench,
             {
-                LguiPos: new UE.Vector2D(t, l),
-                Rotate: n
+                LguiPos: new UE.Vector2D(n, l),
+                Rotate: t
             })
         })
     }
-    static GUS(e, a, r)
+    static _jS(e, a, r)
     {
         if (void 0 !== e)
         {
-            var n, t;
+            var t, n;
             e = e.GetGridContainer();
-            if (void 0 !== e && e.IsValid()) return n = DangoBrawlDefine_1.DangoBrawlConst.GridSize,
+            if (void 0 !== e && e.IsValid()) return t = DangoBrawlDefine_1.DangoBrawlConst.GridSize,
             {
                 RowSize: a,
-                ColSize: t
-            } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(a.ConfigId, DropResolver.OUS(a)));
-            t = r.X - .5 * (t * n);
-            r = r.Y + .5 * (a * n);
+                ColSize: n
+            } = DangoBrawlUtil_1.DangoBrawlUtil.GetBoundSize(DangoBrawlUtil_1.DangoBrawlUtil.RotatePanelPosList(a.ConfigId, DropResolver.ujS(a)));
+            n = r.X - .5 * (n * t);
+            r = r.Y + .5 * (a * t);
             a = e.GetLGUISpaceAbsolutePosition();
-            e = DangoBrawlUtil_1.DangoBrawlUtil.SnapGridIndex(t - a.X, n);
-            t = DangoBrawlUtil_1.DangoBrawlUtil.SnapGridIndex(a.Y - r, n), new DangoBrawlInterface_1.PanelPos(t, e)
+            e = Math.round((n - a.X) / t);
+            n = Math.round((a.Y - r) / t), new DangoBrawlInterface_1.PanelPos(n, e)
         }
     }
-    static OUS(e)
+    static ujS(e)
     {
         return e.TemplateType !== DangoBrawlDefine_1.EDangoBrawlTemplateType.Bag && e.TemplateType !== DangoBrawlDefine_1.EDangoBrawlTemplateType.Item ? DangoBrawlDefine_1.EDangoBrawlRotate.Direction0 : e.Rotate
     }

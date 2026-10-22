@@ -15,7 +15,7 @@ class ElementalFieldInputLayer extends InputLayer_1.InputLayer
     constructor()
     {
         super(...arguments);
-        this.IgM = new Set([InputEnums_1.EInputAction.幻象2, InputEnums_1.EInputAction.大招])
+        this.LBM = new Set([InputEnums_1.EInputAction.幻象2, InputEnums_1.EInputAction.大招])
     }
     GetLayerType()
     {
@@ -23,12 +23,12 @@ class ElementalFieldInputLayer extends InputLayer_1.InputLayer
     }
     HandlePress(e, n)
     {
-        if (this.IgM.has(e)) return ElementalFieldInputLayer.GetSwallowCommand();
+        if (this.LBM.has(e)) return ElementalFieldInputLayer.GetSwallowCommand();
         if (e === InputEnums_1.EInputAction.技能1)
         {
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
-            t = e?.GetComponent(45);
-            if (t) return e = e.GetComponent(225)?.HasTag(ElementalCasketDefine_1.bossCustomElementalFieldTag) ? ELEMENTAL_BURST_SKILL_ID : ELEMENTAL_FIELD_SKILL_ID, t.BeginSkillAsync(e,
+            t = e?.GetComponent(46);
+            if (t) return e = e.GetComponent(227)?.HasTag(ElementalCasketDefine_1.bossCustomElementalFieldTag) ? ELEMENTAL_BURST_SKILL_ID : ELEMENTAL_FIELD_SKILL_ID, t.BeginSkillAsync(e,
             {
                 Reason: "ElementalFieldInputLayer, Toggle Skill"
             });
@@ -37,11 +37,11 @@ class ElementalFieldInputLayer extends InputLayer_1.InputLayer
     }
     HandleRelease(e, n)
     {
-        if (this.IgM.has(e) || e === InputEnums_1.EInputAction.技能1) return ElementalFieldInputLayer.GetSwallowCommand()
+        if (this.LBM.has(e) || e === InputEnums_1.EInputAction.技能1) return ElementalFieldInputLayer.GetSwallowCommand()
     }
     HandleHold(e, n)
     {
-        if (this.IgM.has(e) || e === InputEnums_1.EInputAction.技能1) return ElementalFieldInputLayer.GetSwallowCommand()
+        if (this.LBM.has(e) || e === InputEnums_1.EInputAction.技能1) return ElementalFieldInputLayer.GetSwallowCommand()
     }
 }
 exports.ElementalFieldInputLayer = ElementalFieldInputLayer;

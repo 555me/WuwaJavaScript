@@ -26,7 +26,7 @@ class RoverlikeEntrySmallGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSm
             Type: 4,
             Data: e
         };
-        this.Vsy(o, e);
+        this.Yhy(o, e);
         this.Apply(o)
     }
     OnExtendToggleStateChanged(e)
@@ -42,7 +42,7 @@ class RoverlikeEntrySmallGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSm
     {
         this.SetSelected(!1, !0)
     }
-    Vsy(e, r)
+    Yhy(e, r)
     {
         switch (r.Type)
         {

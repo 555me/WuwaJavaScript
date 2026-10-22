@@ -17,45 +17,45 @@ class MechanismTimelineController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         var e = super.OnInit();
-        return UE.KuroMechanismTimelineSubsystem.GetSubSystem(GlobalData_1.GlobalData.GameInstance).BindMechanismEvent((0, puerts_1.toManualReleaseDelegate)(MechanismTimelineController.LNu)), e
+        return GlobalData_1.GlobalData.IsPlayInEditor && UE.KuroMechanismTimelineSubsystem.GetSubSystem(GlobalData_1.GlobalData.GameInstance).BindMechanismEvent((0, puerts_1.toManualReleaseDelegate)(MechanismTimelineController.LNu)), e
     }
     static OnClear()
     {
         var e = super.OnClear();
-        return (0, puerts_1.releaseManualReleaseDelegate)(MechanismTimelineController.LNu), e
+        return GlobalData_1.GlobalData.IsPlayInEditor && (0, puerts_1.releaseManualReleaseDelegate)(MechanismTimelineController.LNu), e
     }
-    static RequestSceneItemSequenceFrameStart(e, r, o, t)
+    static RequestSceneItemSequenceFrameStart(e, o, r, t)
     {
         e = Protocol_1.Aki.Protocol.UXc.create(
         {
             ORs: e,
-            F4n: r,
-            kXc: o,
+            F4n: o,
+            kXc: r,
             OXc: t
         });
-        Net_1.Net.Call(22424, e; e =>
+        Net_1.Net.Call(20858, e; e =>
         {
             e && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.RequestSceneItemSequenceFrameStart", ["ErrorCode", e.Cvs])
         })
     }
-    static RequestSceneItemSequenceFrameEnd(e, r, o, t)
+    static RequestSceneItemSequenceFrameEnd(e, o, r, t)
     {
         e = Protocol_1.Aki.Protocol.DXc.create(
         {
             ORs: e,
-            F4n: r,
-            kXc: o,
+            F4n: o,
+            kXc: r,
             OXc: t
         });
-        Net_1.Net.Call(15970, e; e =>
+        Net_1.Net.Call(24870, e; e =>
         {
             e && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.RequestSceneItemSequenceFrameEnd", ["ErrorCode", e.Cvs])
         })
     }
-}(exports.MechanismTimelineController = MechanismTimelineController).LNu = (e, r, o, t, n) =>
+}(exports.MechanismTimelineController = MechanismTimelineController).LNu = (e, o, r, t, n) =>
 {
     var a;
-    i = ModelManager_1.ModelManager.MechanismTimelineModel.GetContextByPlayer(t);
-    i ? 1 === i.ContextType ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.PbDataId))?.IsInit ? (a = a.Entity?.GetComponent(340)) ? a.ExecuteEvent(t, e.toString(), r.toString(), o, i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到SceneItemEventListenerComponent组件", ["eventName", r], ["executeType", o], ["sectionId", n], ["pbDataId", i.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:实体还未初始化", ["eventName", r], ["executeType", o], ["sectionId", n], ["pbDataId", i.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:暂未支持的上下文类型", ["eventName", r], ["executeType", o], ["sectionId", n]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到上下文", ["eventName", r], ["executeType", o], ["sectionId", n])
+    l = ModelManager_1.ModelManager.MechanismTimelineModel.GetContextByPlayer(t);
+    l ? 1 === l.ContextType ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l.PbDataId))?.IsInit ? (a = a.Entity?.GetComponent(342)) ? a.ExecuteEvent(t, e.toString(), o.toString(), r, l) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到SceneItemEventListenerComponent组件", ["eventName", o], ["executeType", r], ["sectionId", n], ["pbDataId", l.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "MechanismTimelineController.OnTriggerMechanismEvent:实体还未初始化", ["eventName", o], ["executeType", r], ["sectionId", n], ["pbDataId", l.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:暂未支持的上下文类型", ["eventName", o], ["executeType", r], ["sectionId", n]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到上下文", ["eventName", o], ["executeType", r], ["sectionId", n])
 };
 //# sourceMappingURL=MechanismTimelineController.js.map

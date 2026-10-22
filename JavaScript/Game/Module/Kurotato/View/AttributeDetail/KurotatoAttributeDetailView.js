@@ -22,12 +22,12 @@ class KurotatoAttributeDetailView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.R0m = void 0;
-        this.RIy = void 0;
+        this.Xby = void 0;
         this.oie = () =>
         {
             this.CdC()
         };
-        this.wIy = () =>
+        this.Yby = () =>
         {
             this.CdC()
         };
@@ -56,12 +56,12 @@ class KurotatoAttributeDetailView extends UiViewBase_1.UiViewBase
         });
         this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.OWe);
         this.CdC(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AttributeComponentEvent, !0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.oie);
-        this.RIy = (0, puerts_1.toManualReleaseDelegate)(this.wIy), ModelManager_1.ModelManager.KurotatoModel.BattleData.AssignAllPlayerAttrListen(this.RIy)
+        this.Xby = (0, puerts_1.toManualReleaseDelegate)(this.Yby), ModelManager_1.ModelManager.KurotatoModel.BattleData.AssignAllPlayerAttrListen(this.Xby)
     }
     OnBeforeDestroy()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.oie);
-        this.RIy && (ModelManager_1.ModelManager.KurotatoModel.BattleData.RemoveAllPlayerAttrListen(this.RIy), (0, puerts_1.releaseManualReleaseDelegate)(this.wIy); this.RIy = void 0);
+        this.Xby && (ModelManager_1.ModelManager.KurotatoModel.BattleData.RemoveAllPlayerAttrListen(this.Xby), (0, puerts_1.releaseManualReleaseDelegate)(this.Yby); this.Xby = void 0);
         this.lqe.Destroy();
         this.R0m && (this.R0m = void 0)
     }

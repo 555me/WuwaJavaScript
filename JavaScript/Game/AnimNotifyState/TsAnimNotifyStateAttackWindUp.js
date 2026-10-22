@@ -29,8 +29,8 @@ class TsAnimNotifyStateAttackWindUp extends TsAnimNotifyStateBase_1.default
         s = r?.CharacterActorComponent;
         if (!s?.Valid) return !1;
         var a = s.Entity;
-        n = a.GetComponent(69);
-        c = a.GetComponent(230);
+        n = a.GetComponent(70);
+        c = a.GetComponent(232);
         if (!n?.Valid) return !1;
         c = c?.CreateAnimNotifyContent(i.GetName(); this.exportIndex);
         n.SetWindupAttackInfo(this.Info, c ?? 0n);
@@ -62,8 +62,8 @@ class TsAnimNotifyStateAttackWindUp extends TsAnimNotifyStateBase_1.default
         t = t.GetOwner()?.CharacterActorComponent;
         if (!t?.Valid) return !1;
         var t = t.Entity;
-        i = t.GetComponent(69);
-        if (!t.GetComponent(45)?.Valid || !i?.Valid) return !1;
+        i = t.GetComponent(70);
+        if (!t.GetComponent(46)?.Valid || !i?.Valid) return !1;
         i.WindupAttackEnd();
         i = entityEffectMap.get(t.Id);
         return i && (EffectSystem_1.EffectSystem.StopEffectById(i, "[TsAnimNotifyStateAttackWindUp.K2_NotifyEnd]", !1), entityEffectMap.delete(t.Id)), !0

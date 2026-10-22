@@ -28,6 +28,14 @@ class TetrisSetting
     {
         return this.allclear()
     }
+    get BombScore()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.bombscoreLength(); this.bombscore, this)
+    }
+    get RotationLength()
+    {
+        return this.rotationlength()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -85,6 +93,30 @@ class TetrisSetting
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetBombscoreAt(t)
+    {
+        return this.bombscore(t)
+    }
+    bombscore(t)
+    {
+        var s = this.J7.__offset(this.z7, 12);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    bombscoreLength()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    bombscoreArray()
+    {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    rotationlength()
+    {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
 }
 exports.TetrisSetting = TetrisSetting;

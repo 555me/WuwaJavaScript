@@ -18,7 +18,7 @@ class RoverlikeLevelTipsItem extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.F9v = void 0;
         this.N9v = void 0;
-        this.dMy = -1;
+        this.Bwy = -1;
         this.ShowCurrentNode = !0;
         this.V9v = () => new RoverlikeRogueLevelLineItem_1.RoverlikeRogueLevelLineItem
     }
@@ -44,7 +44,7 @@ class RoverlikeLevelTipsItem extends UiPanelBase_1.UiPanelBase
     }
     PlayCurrentLevelSequence(e)
     {
-        this.mMy(this.dMy)?.PlayCurrentNodeSequence(e)
+        this.kwy(this.Bwy)?.PlayCurrentNodeSequence(e)
     }
     SetEffectPanelVisible(e)
     {
@@ -66,9 +66,9 @@ class RoverlikeLevelTipsItem extends UiPanelBase_1.UiPanelBase
     owd(e, i)
     {
         var t;
-        0 === e.length ? (this.dMy = -1, i?.()) : (t = e.length - 1; this.dMy = e.findIndex(e => e.IsCurrent); this.F9v?.RefreshByData(e.slice(0, t), i); this.N9v?.Refresh(e[t], !1, t); this.N9v?.SetActive(!0))
+        0 === e.length ? (this.Bwy = -1, i?.()) : (t = e.length - 1; this.Bwy = e.findIndex(e => e.IsCurrent); this.F9v?.RefreshByData(e.slice(0, t), i); this.N9v?.Refresh(e[t], !1, t); this.N9v?.SetActive(!0))
     }
-    mMy(e)
+    kwy(e)
     {
         var i;
         if (!(e < 0)) return (i = this.F9v?.GetDatas()) && e < i.length ? this.F9v?.GetLayoutItemByIndex(e) : this.N9v

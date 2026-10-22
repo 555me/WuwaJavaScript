@@ -69,12 +69,12 @@ class CameraRotationZone
     SetCharacter(t)
     {
         this.e1h = t;
-        this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(70); this.i1h = this.e1h.Entity.GetComponent(3); this.Whl = this.e1h.Entity.GetComponent(67); this.Qhl = this.e1h.Entity.GetComponent(195), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Character")
+        this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(71); this.i1h = this.e1h.Entity.GetComponent(3); this.Whl = this.e1h.Entity.GetComponent(68); this.Qhl = this.e1h.Entity.GetComponent(196), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Character")
     }
     SetVehicle(t)
     {
         this.Ogm = t;
-        this.Ogm?.Valid ? (this.Ggm = this.Ogm.Entity.GetComponent(255); this.Fgm = this.Ogm.Entity.GetComponent(263), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Vehicle")) : (this.Ggm = void 0; this.Fgm = void 0)
+        this.Ogm?.Valid ? (this.Ggm = this.Ogm.Entity.GetComponent(257); this.Fgm = this.Ogm.Entity.GetComponent(265), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Vehicle")) : (this.Ggm = void 0; this.Fgm = void 0)
     }
     UpdateInputState(t)
     {

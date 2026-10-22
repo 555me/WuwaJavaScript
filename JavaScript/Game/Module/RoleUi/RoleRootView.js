@@ -221,7 +221,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         };
         this.mmo = e =>
         {
-            this.Z0l(e.ViewName) && (e = UiCameraManager_1.UiCameraManager.Get(); this.A8i = e.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1); this.FmS())
+            this.Z0l(e.ViewName) && (e = UiCameraManager_1.UiCameraManager.Get(); this.A8i = e.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1); this.ETS())
         };
         this.Cmo = e =>
         {
@@ -296,7 +296,7 @@ this.wt0]]
     {
         this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem; this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(); this.d1o);
 this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner());
-this.zug()]); this.InitTabComponent(); this.mvy(), await this.N5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
+this.zug()]); this.InitTabComponent(); this.bIy(), await this.N5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
     }
     async N5p()
     {
@@ -426,7 +426,7 @@ this.zug()]); this.InitTabComponent(); this.mvy(), await this.N5p(); this.d1o.Ro
         {
             UiLayer_1.UiLayer.SetShowMaskLayer("SelectRoleByDataIdAsync", !1)
         });
-        this.FmS()
+        this.ETS()
     }
     async SelectRoleTabOutSide(t, e)
     {
@@ -464,7 +464,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomEquipHelpGroupId())
         }); this.TabComponent?.SetHelpButtonShowState(!0))
     }
-    mvy()
+    bIy()
     {
         var e = RoleDefine_1.roleViewSourceHideHomeInInstance[this.d1o.Source];
         this.TabComponent?.SetHomeBtnShowState(!e || !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
@@ -506,7 +506,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
             }
             if (2 === e.length && e[0] === GuideConfig_1.GuideConfig.TabTag)
             {
-                this.TabComponent || (t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe); this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(2), t; this.CloseClick); this.mvy());
+                this.TabComponent || (t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe); this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(2), t; this.CloseClick); this.bIy());
                 var t = this.TabComponent.GetTabComponent().GetLayout();
                 if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", ["configParams", e]));
                 const n = Number(e[1]);
@@ -565,7 +565,7 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 44,
         var e = this.GetDraggable(6);
         e.OnPointerBeginDragCallBack.Unbind(), e.OnPointerDragCallBack.Unbind(), e.OnPointerEndDragCallBack.Unbind(), e.OnPointerScrollCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleLookUp; this.q8i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleTurn; this.G8i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleZoom; this.PUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleReset; this._mo), InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt)
     }
-    FmS()
+    ETS()
     {
         var e, t, i;
         this.A8i && (e = (t = (i = this.dmo).Model?.CheckGetComponent(13))?.RoleSkinId ?? 0; e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfigBySkin("默认", e); this.A8i.InitDataByConfig(e); this.A8i.SetNeedFloorReflection(!0); this.U8i = this.P8i(); this.U8i ? (e = i.D_K2_GetActorLocation(); i = t.RoleConfigId; t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i).RoleBody; i = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(t); this.A8i.UpdateData(e, i.镜头浮动最大高度, i.镜头浮动最低高度, i.镜头浮动最长臂长, i.镜头浮动最短臂长); this.A8i.Activate(); this.A8i.ResumeTick()) : TimerSystem_1.TimerSystem.Next(() =>

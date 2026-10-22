@@ -30,7 +30,7 @@ let CharacterGameplayCueComponent = class CharacterGameplayCueComponent extends 
     OnStart()
     {
         return super.OnStart();
-        this.ybr = this.Entity.GetComponent(139), !0
+        this.ybr = this.Entity.GetComponent(140), !0
     }
     OnEnable()
     {

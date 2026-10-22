@@ -25,7 +25,7 @@ GiantDefine_1 = require("../GiantDefine");
 GiantCollectedCoinItem_1 = require("./GiantCollectedCoinItem");
 GiantDeliverBtnItem_1 = require("./GiantDeliverBtnItem");
 GiantQuestGuideItem_1 = require("./GiantQuestGuideItem");
-tabEcoList = [Protocol_1.Aki.Protocol.VMy.Proto_Wood, Protocol_1.Aki.Protocol.VMy.Proto_Fire, Protocol_1.Aki.Protocol.VMy.Proto_Water];
+tabEcoList = [Protocol_1.Aki.Protocol.Eby.Proto_Wood, Protocol_1.Aki.Protocol.Eby.Proto_Fire, Protocol_1.Aki.Protocol.Eby.Proto_Water];
 tabChildList = [1, 2, 3];
 TAB_NESTED_PNL_COMPLETE = 2;
 class GiantSystemQuestView extends UiViewBase_1.UiViewBase
@@ -33,49 +33,49 @@ class GiantSystemQuestView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.W3y = Protocol_1.Aki.Protocol.VMy.Proto_Fire;
-        this.R4y = !1;
-        this.czy = 1;
+        this.r$y = Protocol_1.Aki.Protocol.Eby.Proto_Fire;
+        this.G$y = !1;
+        this.OaS = 1;
         this.Qyi = void 0;
         this.H3e = void 0;
-        this.dzy = void 0;
-        this.ZcS = new Set;
+        this.FaS = void 0;
+        this.bES = new Set;
         this.E1u = [];
-        this.mzy = void 0;
-        this.sfS = void 0;
-        this.afS = void 0;
-        this.T4y = () =>
+        this.NaS = void 0;
+        this.$RS = void 0;
+        this.WRS = void 0;
+        this.k$y = () =>
         {
             this.bl()
         };
-        this.edS = () =>
+        this.PES = () =>
         {
             var t = new GiantQuestGuideItem_1.GiantQuestGuideItem;
-            return t.OnHoverCallBack = this.idS, t
+            return t.OnHoverCallBack = this.DES, t
         };
-        this.idS = t =>
+        this.DES = t =>
         {
-            this.odS(t)
+            this.xES(t)
         };
-        this.gzy = t =>
+        this.VaS = t =>
         {
             var i = ModelManager_1.ModelManager.GiantModel;
-            for (const e of t.GroupAccessIds) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.NaS.Proto_AccessLock && i.MarkAccessRead(e);
+            for (const e of t.GroupAccessIds) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && i.MarkAccessRead(e);
             0 < t.SkipConfigId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.SkipConfigId, t.AnchorItemId)
         };
-        this.fzy = () =>
+        this.HaS = () =>
         {
-            this.i4y(-1)
+            this.d$y(-1)
         };
-        this.Czy = () =>
+        this.jaS = () =>
         {
-            this.i4y(1)
+            this.d$y(1)
         };
-        this.pzy = () =>
+        this.$aS = () =>
         {
             var t;
-            this.Z3y() ? ControllerHolder_1.ControllerHolder.GiantController.OpenUnlockConditionView(this.W3y) : (t = {
-                MarkId: t = GiantConfig_1.GiantConfig.GetDeliveryReward(this.W3y)?.AltarMarkId ?? 0,
+            this._$y() ? ControllerHolder_1.ControllerHolder.GiantController.OpenUnlockConditionView(this.r$y) : (t = {
+                MarkId: t = GiantConfig_1.GiantConfig.GetDeliveryReward(this.r$y)?.AltarMarkId ?? 0,
                 MarkType: GiantConfig_1.GiantConfig.GetMarkTypeByMarkId(t)
             }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, t))
         }
@@ -84,20 +84,20 @@ class GiantSystemQuestView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UILoopScrollViewComponent], [5, UE.UIExtendToggle], [6, UE.UITexture], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UISprite], [10, UE.UISprite], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIText], [18, UE.UIItem], [19, UE.UIScrollViewWithScrollbarComponent], [20, UE.UIExtendToggle], [21, UE.UIItem], [22, UE.UIScrollViewWithScrollbarComponent], [23, UE.UIItem], [24, UE.UIButtonComponent], [25, UE.UIItem], [26, UE.UISprite], [27, UE.UISprite], [28, UE.UIText], [29, UE.UIText]];
         this.BtnBindInfo = [[7;
-this.fzy], [8;
-this.Czy], [24;
-this.pzy]]
+this.HaS], [8;
+this.jaS], [24;
+this.$aS]]
     }
     OnBeforeCreate()
     {
         var t = this.OpenParam;
-        this.W3y = t.EcoType;
-        this.R4y = t.GuideOnly ?? !1
+        this.r$y = t.EcoType;
+        this.G$y = t.GuideOnly ?? !1
     }
     async OnBeforeStartAsync()
     {
         var t = this.GetButton(24);
-        void 0 !== t && (this.sfS = new GiantDeliverBtnItem_1.GiantDeliverBtnItem, await this.sfS.Init(t))
+        void 0 !== t && (this.$RS = new GiantDeliverBtnItem_1.GiantDeliverBtnItem, await this.$RS.Init(t))
     }
     OnStart()
     {
@@ -105,126 +105,126 @@ this.pzy]]
         void 0 !== t && (this.H3e = new GenericLayout_1.GenericLayout(t, () =>
         {
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = () => this.hfS(), t
+            return t.ShowReceivedCallBack = () => this.KRS(), t
         }));
-        this.yzy();
-        this.Szy();
-        this.Mzy();
+        this.KaS();
+        this.QaS();
+        this.XaS();
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.Qyi.SetCloseCallBack(() =>
         {
             this.CloseMe()
         });
-        this.ZcS.add(this.W3y);
-        this.czy = this.a4y();
+        this.bES.add(this.r$y);
+        this.OaS = this.p$y();
         this.bl();
-        this.lfS()
+        this.QRS()
     }
     OnBeforeDestroy()
     {
-        var t = this.sfS?.GetRedDotItem();
-        void 0 !== t && void 0 !== this.afS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", t; this.afS);
-        this.afS = void 0;
-        this.sfS = void 0
+        var t = this.$RS?.GetRedDotItem();
+        void 0 !== t && void 0 !== this.WRS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", t; this.WRS);
+        this.WRS = void 0;
+        this.$RS = void 0
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantStableValueChange; this.T4y), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantStageCross; this.T4y), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantEcoStatusChange; this.T4y), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantAccessProgressChange; this.T4y)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantStableValueChange; this.k$y), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantStageCross; this.k$y), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantEcoStatusChange; this.k$y), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGiantAccessProgressChange; this.k$y)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantStableValueChange; this.T4y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantStageCross; this.T4y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantEcoStatusChange; this.T4y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantAccessProgressChange; this.T4y);
-        this.ndS()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantStableValueChange; this.k$y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantStageCross; this.k$y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantEcoStatusChange; this.k$y), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGiantAccessProgressChange; this.k$y);
+        this.BES()
     }
-    ndS()
+    BES()
     {
-        if (0 !== this.ZcS.size)
+        if (0 !== this.bES.size)
         {
             var t = ModelManager_1.ModelManager.GiantModel;
             i = [];
-            for (const e of this.ZcS)
+            for (const e of this.bES)
                 for (const s of GiantConfig_1.GiantConfig.GetEcoItemAccessList(e)) t.HasNewAccess(s.Id) && i.push(s.Id);
-            this.ZcS.clear(), t.MarkAccessReadBatch(i)
+            this.bES.clear(), t.MarkAccessReadBatch(i)
         }
     }
-    yzy()
+    KaS()
     {
         var t = this.GetLoopScrollViewComponent(4);
         i = this.GetExtendToggle(5)?.GetOwner();
-        void 0 !== t && void 0 !== i && (this.dzy = new LoopScrollView_1.LoopScrollView(t, i; this.edS))
+        void 0 !== t && void 0 !== i && (this.FaS = new LoopScrollView_1.LoopScrollView(t, i; this.PES))
     }
-    odS(t)
+    xES(t)
     {
         t = this.E1u[t]?.GroupAccessIds;
         if (void 0 !== t)
         {
             var i = ModelManager_1.ModelManager.GiantModel;
-            for (const e of t) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.NaS.Proto_AccessLock && i.MarkAccessRead(e)
+            for (const e of t) i.GetAccessState(e) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && i.MarkAccessRead(e)
         }
     }
-    Szy()
+    QaS()
     {
         var t = this.GetScrollViewWithScrollbar(22)?.GetContent()?.GetComponentByClass(UE.UILayoutBase.StaticClass());
         i = this.GetItem(23)?.GetOwner();
-        void 0 !== t && void 0 !== i && (this.mzy = new GenericLayout_1.GenericLayout(t, () => new GiantCollectedCoinItem_1.GiantCollectedCoinItem, i))
+        void 0 !== t && void 0 !== i && (this.NaS = new GenericLayout_1.GenericLayout(t, () => new GiantCollectedCoinItem_1.GiantCollectedCoinItem, i))
     }
-    Mzy()
+    XaS()
     {
         for (let t = 0; t < tabChildList.length; t++)
         {
             const i = tabEcoList[t];
             this.GetExtendToggle(tabChildList[t])?.OnStateChange.Add(t =>
             {
-                1 === t && this.Ezy(i)
+                1 === t && this.YaS(i)
             })
         }
     }
-    Ezy(t)
+    YaS(t)
     {
-        this.W3y !== t && (this.W3y = t; this.ZcS.add(t); this.czy = this.a4y(); this.PlayOrReplaySequence("Switch2"); this.bl(); this.dzy?.ScrollToGridIndex(0, !1); this.lfS())
+        this.r$y !== t && (this.r$y = t; this.bES.add(t); this.OaS = this.p$y(); this.PlayOrReplaySequence("Switch2"); this.bl(); this.FaS?.ScrollToGridIndex(0, !1); this.QRS())
     }
-    lfS()
+    QRS()
     {
-        this.dzy?.GetUiAnimController()?.Play()
+        this.FaS?.GetUiAnimController()?.Play()
     }
     bl()
     {
-        var t = GiantDefine_1.GiantDefine.EcoDisplayConfigs[this.W3y];
-        i = ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.W3y);
-        this.w4y();
-        this.Izy();
+        var t = GiantDefine_1.GiantDefine.EcoDisplayConfigs[this.r$y];
+        i = ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y);
+        this.q$y();
+        this.zaS();
         this.Kbe(t, i);
-        this.l4y(t, i);
+        this.y$y(t, i);
         this.Nqe();
-        this._4y();
+        this.S$y();
         this.KGt();
-        this.Tzy();
-        this.Rzy();
-        this.wzy(i);
-        this._fS()
+        this.JaS();
+        this.ZaS();
+        this.ehS(i);
+        this.XRS()
     }
-    _fS()
+    XRS()
     {
         var t;
-        i = this.sfS?.GetRedDotItem();
-        void 0 !== i && (t = this.R4y ? void 0 : this.W3y; this.afS !== t) && (void 0 !== this.afS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", i; this.afS), void 0 !== t && RedDotController_1.RedDotController.BindRedDot("GiantDeliverable", i, void 0, t); this.afS = t)
+        i = this.$RS?.GetRedDotItem();
+        void 0 !== i && (t = this.G$y ? void 0 : this.r$y; this.WRS !== t) && (void 0 !== this.WRS && RedDotController_1.RedDotController.UnBindGivenUi("GiantDeliverable", i; this.WRS), void 0 !== t && RedDotController_1.RedDotController.BindRedDot("GiantDeliverable", i, void 0, t); this.WRS = t)
     }
-    w4y()
+    q$y()
     {
-        var t = !this.R4y;
+        var t = !this.G$y;
         this.GetButton(24)?.RootUIComp.SetUIActive(t)
     }
-    Izy()
+    zaS()
     {
         for (let t = 0; t < tabChildList.length; t++)
         {
             var i = tabEcoList[t];
             e = this.GetExtendToggle(tabChildList[t]);
-            i = (e?.SetToggleState(i === this.W3y ? 1 : 0, !1), ModelManager_1.ModelManager.GiantModel.GetEcoStatus(i) === Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue);
-            this.Lzy(e)?.SetUIActive(i)
+            i = (e?.SetToggleState(i === this.r$y ? 1 : 0, !1), ModelManager_1.ModelManager.GiantModel.GetEcoStatus(i) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue);
+            this.thS(e)?.SetUIActive(i)
         }
     }
-    Lzy(t)
+    thS(t)
     {
         t = t?.GetOwner();
         if (t?.IsValid())
@@ -240,18 +240,18 @@ this.pzy]]
         e = (this.TrySetSpriteByPath(e; this.GetSprite(9), !1), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.PortraitTexture));
         this.TrySetTextureByPath(e; this.GetTexture(6))
     }
-    l4y(t, i)
+    y$y(t, i)
     {
         var e = UE.Color.FromHex(t.OutlineColorHex);
         this.GetText(11)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(t.MindsetNameKey));
-        this.c4y(11, e);
-        this.bzy();
-        this.d4y()
+        this.E$y(11, e);
+        this.ihS();
+        this.I$y()
     }
-    bzy()
+    ihS()
     {
-        var t = GiantConfig_1.GiantConfig.GetLevelUnlock(this.W3y; this.czy);
-        i = this.YsS();
+        var t = GiantConfig_1.GiantConfig.GetLevelUnlock(this.r$y; this.OaS);
+        i = this.WfS();
         e = (i ? t?.PostUnlockDesc1 : t?.PreUnlockDesc) ?? "";
         i = (i ? t?.PostUnlockDesc2 : "") ?? "";
         t = !StringUtils_1.StringUtils.IsNothing(e);
@@ -259,56 +259,56 @@ this.pzy]]
         this.GetText(17)?.SetUIActive(e);
         this.GetSprite(27)?.SetUIActive(e);
         this.GetItem(15)?.SetUIActive(e), e && this.GetText(17)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(i));
-        this.$sS()
+        this.NfS()
     }
-    $sS()
+    NfS()
     {
-        var t = this.czy >= this.f4y();
+        var t = this.OaS >= this.w$y();
         i = t ? GiantConfig_1.GiantConfig.GetTextKeyTraitTitleMax() : GiantConfig_1.GiantConfig.GetTextKeyTraitTitleUpgrade();
-        i = (this.GetText(28)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(i)), t ? GiantConfig_1.GiantConfig.GetRewardTitleOfferingText(this.W3y) : GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTextKeyRewardTitleUpgrade()));
+        i = (this.GetText(28)?.SetText(GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(i)), t ? GiantConfig_1.GiantConfig.GetRewardTitleOfferingText(this.r$y) : GiantConfig_1.GiantConfig.ResolveLocalTextOrKey(GiantConfig_1.GiantConfig.GetTextKeyRewardTitleUpgrade()));
         this.GetText(29)?.SetText(i)
     }
-    d4y()
+    I$y()
     {
-        var t = this.YsS();
+        var t = this.WfS();
         i = this.GetText(14);
         e = this.GetText(17);
         s = this.GetSprite(26);
         r = this.GetSprite(27);
         i?.SetChangeColor(t, i.changeColor), e?.SetChangeColor(t, e.changeColor), s?.SetChangeColor(t, s.changeColor), r?.SetChangeColor(t, r.changeColor)
     }
-    c4y(t, i)
+    E$y(t, i)
     {
         this.GetText(t)?.SetFontOutlineColor(i)
     }
     Nqe()
     {
-        this.GetText(12)?.SetText("Lv." + this.czy)
+        this.GetText(12)?.SetText("Lv." + this.OaS)
     }
-    YsS()
+    WfS()
     {
-        var t = this.a4y();
-        return this.czy < t || t >= this.f4y()
+        var t = this.p$y();
+        return this.OaS < t || t >= this.w$y()
     }
-    hfS()
+    KRS()
     {
-        return this.czy < this.f4y() ? this.YsS() : ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.W3y) === Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue
+        return this.OaS < this.w$y() ? this.WfS() : ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue
     }
     KGt()
     {
         var t, i;
-        void 0 !== this.H3e && (void 0 === (i = GiantConfig_1.GiantConfig.GetDeliveryReward(this.W3y)) ? this.H3e.RefreshByData([]) : (t = void 0 !== (t = i.DropIds[this.czy - 1]) ? [t] : [i.MaxLevelDropId]; i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(t); this.H3e.RefreshByData(i)))
+        void 0 !== this.H3e && (void 0 === (i = GiantConfig_1.GiantConfig.GetDeliveryReward(this.r$y)) ? this.H3e.RefreshByData([]) : (t = void 0 !== (t = i.DropIds[this.OaS - 1]) ? [t] : [i.MaxLevelDropId]; i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(t); this.H3e.RefreshByData(i)))
     }
-    Tzy()
+    JaS()
     {
-        void 0 !== this.dzy && (this.E1u = this.Pzy(); this.dzy.RefreshByData(this.E1u))
+        void 0 !== this.FaS && (this.E1u = this.rhS(); this.FaS.RefreshByData(this.E1u))
     }
-    Pzy()
+    rhS()
     {
         const i = ModelManager_1.ModelManager.GiantModel;
-        var t = i.GetEcoStatus(this.W3y) === Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue;
+        var t = i.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue;
         e = [];
-        for (const C of GiantConfig_1.GiantConfig.GetEcoItemAccessGroups(this.W3y))
+        for (const C of GiantConfig_1.GiantConfig.GetEcoItemAccessGroups(this.r$y))
         {
             var s = new Map;
             for (const E of C)
@@ -322,10 +322,10 @@ this.pzy]]
                 ItemId: t,
                 Count: i
             }));
-            h = (a.sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(t.ItemId) - GiantConfig_1.GiantConfig.GetItemQuality(i.ItemId)), C.some(t => i.GetAccessState(t.Id) === Protocol_1.Aki.Protocol.NaS.Proto_AccessLock));
+            h = (a.sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(t.ItemId) - GiantConfig_1.GiantConfig.GetItemQuality(i.ItemId)), C.some(t => i.GetAccessState(t.Id) === Protocol_1.Aki.Protocol.T0S.Proto_AccessLock));
             _ = a.reduce((t, i) => t + i.Count, 0);
             h = h ? 0 : _ <= 0 ? 2 : 1;
-            _ = C.find(t => i.GetAccessState(t.Id) !== Protocol_1.Aki.Protocol.NaS.Proto_AccessLock && 0 < this.UrM(t.Id));
+            _ = C.find(t => i.GetAccessState(t.Id) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && 0 < this.tyM(t.Id));
             v = !t && C.some(t => i.HasNewAccess(t.Id));
             l = void 0 !== _ && GiantConfig_1.GiantConfig.GetAccessHasSkip(_.AccessPathId);
             d = C.reduce((t, i) => i.Id < t.Id ? i : t, C[0]);
@@ -342,14 +342,14 @@ this.pzy]]
                     Items: a,
                     HasNew: v,
                     HasSkip: l,
-                    OnGoto: this.gzy
+                    OnGoto: this.VaS
                 }), v && !l)
-                for (const u of f) i.GetAccessState(u) !== Protocol_1.Aki.Protocol.NaS.Proto_AccessLock && i.MarkAccessReadSilently(u)
+                for (const u of f) i.GetAccessState(u) !== Protocol_1.Aki.Protocol.T0S.Proto_AccessLock && i.MarkAccessReadSilently(u)
         }
         const c = t => 1 === t ? 0 : 0 === t ? 1 : 2;
         return e.sort((t, i) => c(t.State) - c(i.State)), e
     }
-    UrM(t)
+    tyM(t)
     {
         var i;
         t = ModelManager_1.ModelManager.GiantModel.GetAccessItemInfos(t);
@@ -358,54 +358,54 @@ this.pzy]]
         for ([, i] of t) e += i;
         return e
     }
-    Rzy()
+    ZaS()
     {
-        if (void 0 !== this.mzy)
+        if (void 0 !== this.NaS)
         {
             const i = ModelManager_1.ModelManager.InventoryModel;
-            var t = GiantConfig_1.GiantConfig.GetEcoItemIds(this.W3y).sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(i) - GiantConfig_1.GiantConfig.GetItemQuality(t)).map(t => (
+            var t = GiantConfig_1.GiantConfig.GetEcoItemIds(this.r$y).sort((t, i) => GiantConfig_1.GiantConfig.GetItemQuality(i) - GiantConfig_1.GiantConfig.GetItemQuality(t)).map(t => (
             {
                 ItemId: t,
                 Count: i.GetItemCountByConfigId(t)
             }));
-            this.mzy.RefreshByData(t)
+            this.NaS.RefreshByData(t)
         }
     }
-    wzy(t)
+    ehS(t)
     {
-        t = t === Protocol_1.Aki.Protocol.jMy.Proto_MaxStableValue;
+        t = t === Protocol_1.Aki.Protocol.Tby.Proto_MaxStableValue;
         this.GetItem(25)?.SetUIActive(t);
         this.GetItem(18)?.SetUIActive(!t);
         this.GetItem(21)?.SetUIActive(!t);
-        this.GetButton(24)?.RootUIComp.SetUIActive(!this.R4y && !t)
+        this.GetButton(24)?.RootUIComp.SetUIActive(!this.G$y && !t)
     }
-    i4y(t)
+    d$y(t)
     {
-        t = this.czy + t;
-        t < 1 || t > this.I4y() || (this.czy = t; this.PlayOrReplaySequence("Switch"); this._4y(); this.Nqe(); this.bzy(); this.d4y(); this.KGt())
+        t = this.OaS + t;
+        t < 1 || t > this.B$y() || (this.OaS = t; this.PlayOrReplaySequence("Switch"); this.S$y(); this.Nqe(); this.ihS(); this.I$y(); this.KGt())
     }
-    I4y()
+    B$y()
     {
-        return this.f4y()
+        return this.w$y()
     }
-    _4y()
+    S$y()
     {
-        var t = this.I4y();
-        this.GetButton(7)?.RootUIComp.SetUIActive(1 < this.czy);
-        this.GetButton(8)?.RootUIComp.SetUIActive(this.czy < t)
+        var t = this.B$y();
+        this.GetButton(7)?.RootUIComp.SetUIActive(1 < this.OaS);
+        this.GetButton(8)?.RootUIComp.SetUIActive(this.OaS < t)
     }
-    Z3y()
+    _$y()
     {
-        return ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.W3y) === Protocol_1.Aki.Protocol.jMy.Z6n
+        return ModelManager_1.ModelManager.GiantModel.GetEcoStatus(this.r$y) === Protocol_1.Aki.Protocol.Tby.Z6n
     }
-    f4y()
+    w$y()
     {
-        var t = GiantConfig_1.GiantConfig.GetEcoGoals(this.W3y).length;
+        var t = GiantConfig_1.GiantConfig.GetEcoGoals(this.r$y).length;
         return 0 < t ? t + 1 : 1
     }
-    a4y()
+    p$y()
     {
-        return GiantConfig_1.GiantConfig.GetEcoLevelByValue(this.W3y, ModelManager_1.ModelManager.GiantModel.GetStableValue(this.W3y))
+        return GiantConfig_1.GiantConfig.GetEcoLevelByValue(this.r$y, ModelManager_1.ModelManager.GiantModel.GetStableValue(this.r$y))
     }
 }
 exports.GiantSystemQuestView = GiantSystemQuestView;

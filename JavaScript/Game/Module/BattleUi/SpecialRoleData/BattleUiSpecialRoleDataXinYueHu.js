@@ -10,26 +10,26 @@ class BattleUiSpecialRoleDataXinYueHu extends BattleUiSpecialRoleDataBase_1.Batt
     constructor()
     {
         super(...arguments);
-        this.dcM = !1;
-        this.mcM = !1;
-        this.gcM = (t, e) =>
+        this.WbM = !1;
+        this.KbM = !1;
+        this.QbM = (t, e) =>
         {
-            this.dcM = e;
+            this.WbM = e;
             this.GRv()
         };
-        this.fcM = (t, e) =>
+        this.XbM = (t, e) =>
         {
-            this.mcM = e;
+            this.KbM = e;
             this.GRv()
         }
     }
     OnInit()
     {
-        this.RoleData && (this.RoleData.CheckEnergyTag = !0; this.RoleData.ListenForTagSignificantChanged(9175856; this.gcM, !0); this.RoleData.ListenForTagSignificantChanged(1569250026; this.fcM, !0))
+        this.RoleData && (this.RoleData.CheckEnergyTag = !0; this.RoleData.ListenForTagSignificantChanged(9175856; this.QbM, !0); this.RoleData.ListenForTagSignificantChanged(1569250026; this.XbM, !0))
     }
     GRv()
     {
-        this.RoleData?.SetHasEnergyTag(this.dcM || this.mcM)
+        this.RoleData?.SetHasEnergyTag(this.WbM || this.KbM)
     }
 }
 exports.BattleUiSpecialRoleDataXinYueHu = BattleUiSpecialRoleDataXinYueHu;

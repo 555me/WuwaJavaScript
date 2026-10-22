@@ -29,7 +29,6 @@ class RemoteConfig
     constructor(t)
     {
         this.PackageVersion = "";
-        this.LauncherPackageVersion = "";
         this.LauncherVersion = "";
         this.ResourceVersion = "";
         this.ChangeList = "";
@@ -38,7 +37,6 @@ class RemoteConfig
         this.ResourceIndexSha1 = void 0;
         this.Versions = void 0;
         this.PackageVersion = t.PackageVersion;
-        this.LauncherPackageVersion = t.LauncherPackageVersion ?? "";
         this.LauncherVersion = t.LauncherVersion;
         this.ResourceVersion = t.ResourceVersion;
         this.UpdateTime = t.UpdateTime;
@@ -75,12 +73,10 @@ class RemoteVersionConfig
     constructor(t)
     {
         this.PackageVersion = "";
-        this.LauncherPackageVersion = "";
         this.ChangeList = "";
         this.UpdateTime = 0;
         this.ResVersions = void 0;
         this.PackageVersion = t.PackageVersion;
-        this.LauncherPackageVersion = t.LauncherPackageVersion ?? "";
         this.UpdateTime = t.UpdateTime;
         this.ChangeList = t.ChangeList;
         this.ResVersions = new Map, t.ResVersions && Object.entries(t.ResVersions).forEach(t =>
@@ -108,7 +104,7 @@ class RemoteInfo
 }(exports.RemoteInfo = RemoteInfo).Xgc = void 0;
 RemoteInfo.Config = void 0;
 RemoteInfo.PreVerConfig = void 0;
-RemoteInfo.EnableResourceQualityTier = !0;
+RemoteInfo.EnableResourceQualityTier = !1;
 RemoteInfo.NewTierConfig = new Map;
 RemoteInfo.ActiveTier = LauncherDeviceTierLib_1.ETier.None;
 //# sourceMappingURL=RemoteConfig.js.map

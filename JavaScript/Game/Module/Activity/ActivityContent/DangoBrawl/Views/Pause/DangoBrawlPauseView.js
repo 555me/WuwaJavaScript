@@ -31,26 +31,26 @@ class DangoBrawlPauseView extends UiViewBase_1.UiViewBase
     constructor(e)
     {
         super(e);
-        this.m4S = void 0;
-        this.g4S = void 0;
-        this.f4S = void 0;
-        this.C4S = void 0;
+        this.FeM = void 0;
+        this.NeM = void 0;
+        this.VeM = void 0;
+        this.HeM = void 0;
         this.Kda = void 0;
-        this.p4S = () => new DangoBrawlProgressItem_1.DangoBrawlProgressItem;
-        this.v4S = () => new DangoBrawlRoundAddProgressItem_1.DangoBrawlRoundAddProgressItem;
-        this.L3S = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
+        this.jeM = () => new DangoBrawlProgressItem_1.DangoBrawlProgressItem;
+        this.$eM = () => new DangoBrawlRoundAddProgressItem_1.DangoBrawlRoundAddProgressItem;
+        this.eeM = () => new DangoBrawlRetryCountItem_1.DangoBrawlRetryCountItem;
         this.yJu = () =>
         {
             (ModelManager_1.ModelManager.DangoBrawlModel?.GetBattleManager())?.SetIsLeavingBattle(!1);
             this.CloseMe()
         };
-        this.y4S = () =>
+        this.WeM = () =>
         {
-            var e;
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.TryLeaveIfActivityClosed() || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(551)).FunctionMap.set(2, () =>
+            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(551);
+            e.FunctionMap.set(2, () =>
             {
                 ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController.RestartInstanceDungeon(!0)
-            }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e))
+            }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
         this.h8f = () =>
         {
@@ -58,7 +58,7 @@ class DangoBrawlPauseView extends UiViewBase_1.UiViewBase
             e?.SetIsLeavingBattle(!0), e?.GetBattleFsm()?.ChangeState(DangoBrawlDefine_1.EDangoBrawlFsmState.FinalSettle).then(() =>
             {})
         };
-        this.S4S = () =>
+        this.KeM = () =>
         {
             var e = Object.assign(new DangoBrawlDefine_1.AfterLeaveInstanceDungeonOpenViewParam,
             {
@@ -72,16 +72,16 @@ class DangoBrawlPauseView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.yJu], [1;
-this.y4S], [0;
+this.WeM], [0;
 this.h8f], [3;
-this.S4S]]
+this.KeM]]
     }
     async OnBeforeStartAsync()
     {
-        this.m4S = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.p4S);
-        this.g4S = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.v4S);
-        this.f4S = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9); this.p4S);
-        this.C4S = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11); this.L3S);
+        this.FeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.jeM);
+        this.NeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.$eM);
+        this.VeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9); this.jeM);
+        this.HeM = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11); this.eeM);
         this.Kda = new DangoBrawlPauseViewCaptionPanel, await Promise.all([this.Kda.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
     }
     OnStart()
@@ -112,9 +112,9 @@ this.S4S]]
         o = r?.AdditionRound ?? 0;
         i = r?.HpCount ?? 0;
         r = r?.WinCount ?? 0;
-        i = (this.C4S?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(i, e)), 0 < o && r <= a);
+        i = (this.HeM?.RefreshByData(DangoBrawlUtil_1.DangoBrawlUtil.BuildRetryHeartList(i, e)), 0 < o && r <= a);
         this.GetHorizontalLayout(4).RootUIComp.SetUIActive(!i);
-        this.GetItem(6).SetUIActive(i), i ? (e = a - r; i = this.BuildBrawlProgressItemDataList(r, a); o = this.BuildBrawlProgressItemDataList(o, e, !0); this.f4S?.RefreshByData(i); this.g4S?.RefreshByData(o)) : (e = this.BuildBrawlProgressItemDataList(r, a); this.m4S?.RefreshByData(e))
+        this.GetItem(6).SetUIActive(i), i ? (e = a - r; i = this.BuildBrawlProgressItemDataList(r, a); o = this.BuildBrawlProgressItemDataList(o, e, !0); this.VeM?.RefreshByData(i); this.NeM?.RefreshByData(o)) : (e = this.BuildBrawlProgressItemDataList(r, a); this.FeM?.RefreshByData(e))
     }
     BuildBrawlProgressItemDataList(r, a; o = !1)
     {

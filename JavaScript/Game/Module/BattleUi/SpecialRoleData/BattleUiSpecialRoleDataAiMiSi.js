@@ -17,43 +17,43 @@ class BattleUiSpecialRoleDataAiMiSi extends BattleUiSpecialRoleDataBase_1.Battle
     {
         super(...arguments);
         this.bHa = !1;
-        this.tZy = !1;
-        this.iZy = !1;
-        this.Owy = () =>
+        this.blS = !1;
+        this.PlS = !1;
+        this.nxy = () =>
         {
-            this.rZy()
+            this.AlS()
         };
-        this.oZy = (e, t) =>
+        this.DlS = (e, t) =>
         {
-            this.bHa && (this.iZy = t; this.rZy())
+            this.bHa && (this.PlS = t; this.AlS())
         }
     }
     OnInit()
     {
         var e;
         this.bHa = this.RoleData?.ActorComp?.IsAutonomousProxy ?? !1;
-        this.bHa && (e = ModelManager_1.ModelManager.BattleUiModel.GetCount(0) + 1, ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(10); this.RoleData?.ListenForTagSignificantChanged(mechanicalTag; this.oZy, !0), ControllerHolder_1.ControllerHolder.HudUnitController.GetIsInitHud() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HudInited; this.Owy))
+        this.bHa && (e = ModelManager_1.ModelManager.BattleUiModel.GetCount(0) + 1, ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(10); this.RoleData?.ListenForTagSignificantChanged(mechanicalTag; this.DlS, !0), ControllerHolder_1.ControllerHolder.HudUnitController.GetIsInitHud() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HudInited; this.nxy))
     }
     OnClear()
     {
         var e;
-        this.bHa && (this.iZy = !1; this.rZy(); this.bHa = !1; e = Math.max(ModelManager_1.ModelManager.BattleUiModel.GetCount(0) - 1, 0), ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), e <= 0) && ControllerHolder_1.ControllerHolder.HudUnitController.TryDestroyHud(10)
+        this.bHa && (this.PlS = !1; this.AlS(); this.bHa = !1; e = Math.max(ModelManager_1.ModelManager.BattleUiModel.GetCount(0) - 1, 0), ModelManager_1.ModelManager.BattleUiModel.SetCount(0, e), e <= 0) && ControllerHolder_1.ControllerHolder.HudUnitController.TryDestroyHud(10)
     }
     OnChangeRole(e)
     {
-        this.bHa && this.rZy()
+        this.bHa && this.AlS()
     }
-    rZy()
+    AlS()
     {
-        HudUnitManager_1.HudUnitManager.GetIsInitHud() && (this.RoleData?.IsCurEntity && this.iZy ? this.nZy() : this.sZy())
+        HudUnitManager_1.HudUnitManager.GetIsInitHud() && (this.RoleData?.IsCurEntity && this.PlS ? this.UlS() : this.xlS())
     }
-    nZy()
+    UlS()
     {
-        this.tZy || (this.tZy = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddStrengthItem, 5))
+        this.blS || (this.blS = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddStrengthItem, 5))
     }
-    sZy()
+    xlS()
     {
-        this.tZy && (this.tZy = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveStrengthItem, 5))
+        this.blS && (this.blS = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveStrengthItem, 5))
     }
 }
 exports.BattleUiSpecialRoleDataAiMiSi = BattleUiSpecialRoleDataAiMiSi;

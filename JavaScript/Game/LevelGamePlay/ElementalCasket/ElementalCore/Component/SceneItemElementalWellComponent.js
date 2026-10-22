@@ -56,66 +56,57 @@ WELL_VIEW_DISTANCE_LOW = 3e3;
 WELL_CAPTURE_LOD_DISTANCE_FACTOR = 3;
 WELL_CAPTURE_DISABLED_SHOW_FLAGS = ["AntiAliasing", "BSP", "Decals", "Paper2DSprites", "TextRender", "Bloom", "EyeAdaptation", "AmbientOcclusion", "AmbientCubemap", "DistanceFieldAO", "SkeletalMeshes", "LightShafts", "InstancedFoliage"];
 WELL_ACTOR_REF_PATH_LENGTH = 3;
-WELL_SAFETY_LOCATION_Z_OFFSET = 100;
 let SceneItemElementalWellComponent = class SceneItemElementalWellComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
     {
         super(...arguments);
         this.Lo = void 0;
-        this.iES = !1;
-        this.rES = void 0;
+        this.N2S = !1;
+        this.V2S = void 0;
         this.Qju = void 0;
-        this.oES = void 0;
+        this.H2S = void 0;
         this.vrl = void 0;
-        this.nES = 0;
-        this.sES = !1;
-        this.aES = 0;
-        this.hES = 0;
-        this.lES = void 0;
-        this._ES = void 0;
-        this.ZpM = !1;
-        this.evM = !1;
-        this.H0M = void 0;
-        this.j0M = void 0;
-        this.$0M = INVALID_RENDER_CAPTURE_HANDLE;
-        this.W0M = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.j2S = 0;
+        this.$2S = !1;
+        this.W2S = 0;
+        this.K2S = 0;
+        this.Q2S = void 0;
+        this.X2S = void 0;
+        this.tOM = !1;
+        this.iOM = !1;
+        this.UkM = void 0;
+        this.BkM = void 0;
+        this.xkM = INVALID_RENDER_CAPTURE_HANDLE;
+        this.kkM = ResourceSystem_1.ResourceSystem.InvalidId;
         this.Tel = void 0;
-        this.VvM = new Set;
-        this.K0M = new Map;
-        this.Rya = !1;
-        this.SPM = void 0;
+        this.IqM = new Set;
+        this.GkM = new Map;
         this.wAm = () =>
         {
-            var t = this.Entity.GetComponent(94);
-            t && (this.XZy(t.IsOverlappingPlayer()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy))
+            var t = this.Entity.GetComponent(95);
+            t && (this.E1S(t.IsOverlappingPlayer()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1S))
         };
-        this.XZy = t =>
+        this.E1S = t =>
         {
-            this.Rya = t;
-            this.MPM();
-            var e = this.Entity.GetComponent(392);
-            e && (t ? (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M), void 0 !== e.GetConnectedTarget() && this.Bhi()) : (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M); this.cES()))
+            var e = this.Entity.GetComponent(394);
+            e && (t ? (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.BwM) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.BwM), void 0 !== e.GetConnectedTarget() && this.Bhi()) : (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.BwM) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.BwM); this.z2S()))
         };
-        this.xie = () =>
+        this.BwM = t =>
         {
-            this.MPM()
+            t ? this.Bhi() : this.z2S()
         };
-        this.E1M = t =>
-        {
-            t ? this.Bhi() : this.cES()
-        };
-        this.oTS = () =>
+        this.uqS = () =>
         {
             ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData || this.StopWellPerform()
         };
-        this.Q0M = t =>
+        this.OkM = t =>
         {
-            this.j0M?.IsValid() && (this.Entity.GetComponent(392)?.GetConnectedTarget()?.Entity?.GetComponent(222))?.GetSceneInteractionLevelHandleId() === t && this.X0M(this.j0M)
+            this.BkM?.IsValid() && (this.Entity.GetComponent(394)?.GetConnectedTarget()?.Entity?.GetComponent(224))?.GetSceneInteractionLevelHandleId() === t && this.qkM(this.BkM)
         };
-        this.HvM = t =>
+        this.TqM = t =>
         {
-            this.j0M?.IsValid() && (t = t?.toString()) && this.VvM.has(t) && this.jvM(this.j0M)
+            this.BkM?.IsValid() && (t = t?.toString()) && this.IqM.has(t) && this.RqM(this.BkM)
         }
     }
     OnInitData(t)
@@ -125,26 +116,24 @@ let SceneItemElementalWellComponent = class SceneItemElementalWellComponent exte
     }
     OnStart()
     {
-        return this.mES(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.wAm), !0
+        return this.Z2S(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.wAm), !0
     }
     OnTick(t)
     {
-        this.Y0M()
+        this.FkM()
     }
     OnEnd()
     {
-        return this.dES();
-        this.z0M();
-        this.J0M();
-        this.K0M.clear(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.XZy), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.E1M), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS);
-        this.Rya = !1;
-        this.MPM(), ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()?.OnLeaveMatchWell(this.Entity.Id), !0
+        return this.J2S();
+        this.NkM();
+        this.VkM();
+        this.GkM.clear(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1S) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1S), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.BwM) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnStreamingTriggerConnected; this.BwM), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.uqS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.uqS), ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()?.OnLeaveMatchWell(this.Entity.Id), !0
     }
     GetCoreBindActor()
     {
         if (this.Lo)
         {
-            var t = this.Entity.GetComponent(222);
+            var t = this.Entity.GetComponent(224);
             if (t)
             {
                 var e = this.Lo.PrefabBindPointKey;
@@ -152,82 +141,55 @@ let SceneItemElementalWellComponent = class SceneItemElementalWellComponent exte
             }
         }
     }
-    MPM()
+    z2S()
     {
-        this.EPM();
-        var t, e;
-        i = this.Rya ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : void 0;
-        this.SPM?.Id !== i?.Id && (this.SPM?.Entity?.GetComponent(109)?.RemoveSafetyLocationConfig(this.Entity); this.SPM = void 0, i) && (t = this.IPM()) && (e = i.Entity?.GetComponent(109)) && (e.AddSafetyLocationConfig(this.Entity, t); this.SPM = i)
-    }
-    EPM()
-    {
-        var t = EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie);
-        this.Rya ? t || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie) : t && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie)
-    }
-    IPM()
-    {
-        var t = this.Entity.GetComponent(222);
-        if (t?.Owner) return t = {
-            X: (t = t.ActorLocationProxy).X,
-            Y: t.Y,
-            Z: t.Z + WELL_SAFETY_LOCATION_Z_OFFSET
-        },
-        {
-            DetectionFrequency: IComponent_1.EDetectionFrequency.Low,
-            SafeLocation: t
-        };
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "心玥井Actor无效，无法注册安全位置", ["EntityId";
-this.Entity.Id])
-    }
-    cES()
-    {
-        this.iES && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井结束匹配", ["EntityId";
-this.Entity.Id]); this.iES = !1, "Exit" !== this.Lo?.WellType && (this.ZpM && (this.evM = !0), ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()?.OnLeaveMatchWell(this.Entity.Id), ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData) ? EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS) : this.StopWellPerform())
+        this.N2S && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井结束匹配", ["EntityId";
+this.Entity.Id]); this.N2S = !1, "Exit" !== this.Lo?.WellType && (this.tOM && (this.iOM = !0), ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()?.OnLeaveMatchWell(this.Entity.Id), ModelManager_1.ModelManager.ElementalCasketModel.PlayerElementalCoreData) ? EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.uqS) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.uqS) : this.StopWellPerform())
     }
     Bhi()
     {
         var t;
-        !this.iES && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井开始匹配", ["EntityId";
-this.Entity.Id]); this.iES = !0; t = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && ("Exit" === this.Lo?.WellType ? this.StartWellPerform(void 0) : (t.OnEnterMatchWell(this.Entity.Id); this.tvM()))
+        !this.N2S && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井开始匹配", ["EntityId";
+this.Entity.Id]); this.N2S = !0; t = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent()) && ("Exit" === this.Lo?.WellType ? this.StartWellPerform(void 0) : (t.OnEnterMatchWell(this.Entity.Id); this.rOM()))
     }
     StartWellPerform(t)
     {
-        this.dES();
-        this.ZpM = !1;
-        this.evM = !1;
-        this.rES = t;
-        this.mES(1);
-        this.gES()
+        this.J2S();
+        this.tOM = !1;
+        this.iOM = !1;
+        this.V2S = t;
+        this.Z2S(1);
+        this.eGS()
     }
     StopWellPerform()
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.oTS);
-        this.dES();
-        this.ZpM = !1;
-        this.evM = !1;
-        this.mES(0)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.uqS) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnElementalFoundationCoreChanged; this.uqS);
+        this.J2S();
+        this.tOM = !1;
+        this.iOM = !1;
+        this.Z2S(0)
     }
-    gES()
+    eGS()
     {
         var t, e;
-        this.vrl?.Valid() || (e = this.Entity.GetComponent(392); t = this.Lo?.StreamWaitConfig, e && t ? (this.aES = t.MinWaitStreamDuration * MathUtils_1.MathUtils.SecondToMillisecond; this.hES = t.MaxWaitStreamDuration * MathUtils_1.MathUtils.SecondToMillisecond; e = (t = ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition ? e.GetTargetStreamingSourceComponent() : void 0)?.IsValid() ? t.GetOwner() : void 0; this.lES = e?.IsValid() ? t : void 0; this._ES = e?.IsValid() ? this.Erl(e.D_K2_GetActorLocation()) : void 0; this.sES = !this.lES; this.nES = 0; this.vrl = TimerSystem_1.GameplayTimerSystem.Forever(t =>
+        this.vrl?.Valid() || (e = this.Entity.GetComponent(394); t = this.Lo?.StreamWaitConfig, e && t ? (this.W2S = t.MinWaitStreamDuration * MathUtils_1.MathUtils.SecondToMillisecond; this.K2S = t.MaxWaitStreamDuration * MathUtils_1.MathUtils.SecondToMillisecond; e = (t = ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition ? e.GetTargetStreamingSourceComponent() : void 0)?.IsValid() ? t.GetOwner() : void 0; this.Q2S = e?.IsValid() ? t : void 0; this.X2S = e?.IsValid() ? this.Erl(e.D_K2_GetActorLocation()) : void 0; this.$2S = !this.Q2S; this.j2S = 0; this.vrl = TimerSystem_1.GameplayTimerSystem.Forever(t =>
         {
-            this.nES += t;
-            t = this.lES;
-            t?.IsValid() && !this.sES && t.IsStreamingCompletedForLayers2(this._ES, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0) && (this.sES = !0);
-            this.nES >= this.hES ? (this.dES(); this.fES()) : this.sES && this.nES >= this.aES && (this.dES(); this.CES())
-        }, ResourceSystem_1.CHECK_STREAMING_INTERVAL)) : this.fES())
+            this.j2S += t;
+            t = this.Q2S;
+            t?.IsValid() && !this.$2S && t.IsStreamingCompletedForLayers2(this.X2S, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0) && (this.$2S = !0);
+            this.j2S >= this.K2S ? (this.J2S(); this.tGS()) : this.$2S && this.j2S >= this.W2S && (this.J2S(); this.iGS())
+        }, ResourceSystem_1.CHECK_STREAMING_INTERVAL)) : this.tGS())
     }
-    dES()
+    J2S()
     {
         this.vrl?.Valid() && TimerSystem_1.GameplayTimerSystem.Remove(this.vrl);
         this.vrl = void 0;
-        this.nES = 0;
-        this.sES = !1;
-        this.aES = 0;
-        this.hES = 0;
-        this.lES = void 0;
-        this._ES = void 0
+        this.j2S = 0;
+        this.$2S = !1;
+        this.W2S = 0;
+        this.K2S = 0;
+        this.Q2S = void 0;
+        this.X2S = void 0
     }
     Erl(t)
     {
@@ -255,97 +217,97 @@ this.Entity.Id]); this.iES = !0; t = ControllerHolder_1.ControllerHolder.Element
         else t && e.Add(t);
         return e
     }
-    CES()
+    iGS()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送等待条件已满足", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送成功", ["EntityId";
 this.Entity.Id]);
-        this.mES(2);
-        this.pES();
-        this.Z0M()
+        this.Z2S(2);
+        this.rGS();
+        this.HkM()
     }
-    fES()
+    tGS()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送等待失败或无需等待", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井流送失败", ["EntityId";
 this.Entity.Id]);
-        this.mES(3);
-        this.pES();
-        this.epM()
+        this.Z2S(3);
+        this.rGS();
+        this.jkM()
     }
-    pES()
+    rGS()
     {
-        this.ZpM = !0;
-        this.evM = !0;
-        this.tvM()
+        this.tOM = !0;
+        this.iOM = !0;
+        this.rOM()
     }
-    tvM()
+    rOM()
     {
-        var t = !0 === this.Entity.GetComponent(94)?.IsOverlappingPlayer();
-        if (this.evM && this.iES && t)
+        var t = !0 === this.Entity.GetComponent(95)?.IsOverlappingPlayer();
+        if (this.iOM && this.N2S && t)
         {
             if ("Exit" !== this.Lo?.WellType)
             {
                 var e = ControllerHolder_1.ControllerHolder.ElementalCasketController.GetPlayerElementalCasketComponent();
                 i = e?.ElementalCoreState;
-                if (!(e?.MatchWell?.Id === this.Entity.Id) || !(4 === i || 5 === i) || e?.PendingMismatch) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井等待流程结束，等待核心匹配状态稳定后上报", ["EntityId";
+                if (!(e?.MatchWell?.Id === this.Entity.Id) || !(4 === i || 5 === i) || e?.PendingMismatch) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井流送完成，等待核心匹配状态稳定后上报", ["EntityId";
 this.Entity.Id], ["CoreState", i]))
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井等待流程结束，开始上报");
-            this.evM = !1;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井流送完成，开始上报");
+            this.iOM = !1;
             e = this.Entity.GetComponent(0);
-            i = new Protocol_1.Aki.Protocol.w0S;
-            i.Ox0 = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), Net_1.Net.Call(25917, i; t =>
+            i = new Protocol_1.Aki.Protocol.EPS;
+            i.Ox0 = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), Net_1.Net.Call(20746, i; t =>
             {
-                t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "心玥井等待结束上报请求失败")
+                t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 49, "心玥井请求流送完成失败")
             })
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井等待流程结束，暂不满足上报条件", ["IsStreamingFinishPending";
-this.evM], ["IsMatch";
-this.iES], ["IsPlayerInRange", t])
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 49, "心玥井流送完成，不符合上报条件", ["IsStreamingFinishPending";
+this.iOM], ["IsMatch";
+this.N2S], ["IsPlayerInRange", t])
     }
-    mES(t)
+    Z2S(t)
     {
         if (t !== this.Qju)
         {
-            2 !== t && (this.z0M(); e = this.Lo?.StreamingRenderConfig.SelfConfig?.RtActorRefKey) && this.K0M.delete(e), 3 !== t && (this.J0M(); e = this.Lo?.StreamingRenderConfig.SelfConfig?.FallbackCubeMapKey) && this.K0M.delete(e);
+            2 !== t && (this.NkM(), (e = this.Lo?.StreamingRenderConfig.SelfConfig?.RtActorRefKey) ? this.GkM.delete(e) : this.GkM.clear()), 3 !== t && (this.VkM(); e = this.Lo?.StreamingRenderConfig.SelfConfig?.FallbackCubeMapKey) && this.GkM.delete(e);
             this.Qju = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井表现态切换", ["EntityId";
 this.Entity.Id], ["State", t]);
             var e;
-            i = this.Entity.GetComponent(225);
+            i = this.Entity.GetComponent(227);
             if (i)
             {
-                if (this.oES)
+                if (this.H2S)
                 {
-                    for (const r of this.oES) i.RemoveTag(r);
-                    this.oES.length = 0
+                    for (const r of this.H2S) i.RemoveTag(r);
+                    this.H2S.length = 0
                 }
-                else this.oES = [];
+                else this.H2S = [];
                 switch (t)
                 {
                     case 0:
-                        this.oES.push(2004542485);
+                        this.H2S.push(2004542485);
                         break;
                     case 1:
-                        this.oES.push(-513465958);
-                        var s = this.vES();
-                        void 0 !== s && this.oES.push(s);
+                        this.H2S.push(-513465958);
+                        var s = this.oGS();
+                        void 0 !== s && this.H2S.push(s);
                         break;
                     case 2:
-                        this.oES.push(1042349717);
-                        s = this.yES();
-                        void 0 !== s && this.oES.push(s);
+                        this.H2S.push(1042349717);
+                        s = this.nGS();
+                        void 0 !== s && this.H2S.push(s);
                         break;
                     case 3:
-                        this.oES.push(-1028606423);
-                        s = this.yES();
-                        void 0 !== s && this.oES.push(s)
+                        this.H2S.push(-1028606423);
+                        s = this.nGS();
+                        void 0 !== s && this.H2S.push(s)
                 }
-                for (const n of this.oES) i.AddTag(n)
+                for (const n of this.H2S) i.AddTag(n)
             }
         }
     }
-    vES()
+    oGS()
     {
-        if (void 0 !== this.rES) switch (this.rES)
+        if (void 0 !== this.V2S) switch (this.V2S)
         {
             case "关卡.Common.匣子元素.火":
                 return 1145459610;
@@ -357,9 +319,9 @@ this.Entity.Id], ["State", t]);
                 return
         }
     }
-    yES()
+    nGS()
     {
-        if (void 0 !== this.rES) switch (this.rES)
+        if (void 0 !== this.V2S) switch (this.V2S)
         {
             case "关卡.Common.匣子元素.火":
                 return -1593692011;
@@ -371,27 +333,26 @@ this.Entity.Id], ["State", t]);
                 return
         }
     }
-    tpM()
+    $kM()
     {
-        return ((this.Entity.GetComponent(392)?.GetConnectedTarget())?.Entity?.GetComponent(388)?.Lo)?.StreamingRenderConfig.AsStreamPointConfig
+        return ((this.Entity.GetComponent(394)?.GetConnectedTarget())?.Entity?.GetComponent(390)?.Lo)?.StreamingRenderConfig.AsStreamPointConfig
     }
-    Z0M()
+    HkM()
     {
         var t, e, i, s, r, n;
-        this.$0M === INVALID_RENDER_CAPTURE_HANDLE && (t = this.tpM(); e = this.Lo?.StreamingRenderConfig.SelfConfig; s = this.Lo?.StreamingRenderConfig.AsStreamPointConfig, t && s && e ? e.RtActorRefKey ? (r = this.t1n()?.GetActorByKey(e.RtActorRefKey))?.IsValid() && r.RootComponent ? (r = r.RootComponent.D_K2_GetComponentToWorld(), (n = this.ipM()) ? (i = this.rpM(r, t.TargetConfig)) ? (this.X0M(i), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M); this.$vM(i, t.TargetConfig); s = this.opM(s), (r = PortalRenderController_1.PortalRenderController.RegisterCapture(new PortalRenderController_1.PortalRenderCaptureParams(i, r, n, s); this.Entity.Id)) === INVALID_RENDER_CAPTURE_HANDLE ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井注册RT捕获失败，回落保底CubeMap", ["EntityId";
-this.Entity.Id]); this.npM(); this.epM()) : (this.$0M = r, PortalRenderController_1.PortalRenderController.SetCaptureMaxViewDistance(r; this.spM(t.TargetConfig)), PortalRenderController_1.PortalRenderController.SetCaptureEnabled(r, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井启用RT捕获", ["EntityId";
-this.Entity.Id], ["Handle", r]), (n = i.TextureTarget) && this.apM(e.RtActorRefKey, WELL_RENDER_TEXTURE_PARAM, n))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井创建捕获组件失败，回落保底CubeMap", ["EntityId";
-this.Entity.Id]); this.epM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到对端门世界变换，回落保底CubeMap", ["EntityId";
-this.Entity.Id]); this.epM())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到RT承载Actor，回落保底CubeMap", ["EntityId";
-this.Entity.Id], ["RtActorRefKey", e.RtActorRefKey]); this.epM()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井未配置RT表现，使用保底CubeMap", ["EntityId";
-this.Entity.Id]); this.epM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井缺少流送渲染配置，回落保底CubeMap", ["EntityId";
-this.Entity.Id]); this.epM()))
+        this.xkM === INVALID_RENDER_CAPTURE_HANDLE && (t = this.$kM(); e = this.Lo?.StreamingRenderConfig.SelfConfig; s = this.Lo?.StreamingRenderConfig.AsStreamPointConfig, t && s && e?.RtActorRefKey ? (r = this.t1n()?.GetActorByKey(e.RtActorRefKey))?.IsValid() && r.RootComponent ? (r = r.RootComponent.D_K2_GetComponentToWorld(), (n = this.WkM()) ? (i = this.KkM(r, t.TargetConfig)) ? (this.qkM(i), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.OkM) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.OkM); this.wqM(i, t.TargetConfig); s = this.QkM(s), (r = PortalRenderController_1.PortalRenderController.RegisterCapture(new PortalRenderController_1.PortalRenderCaptureParams(i, r, n, s); this.Entity.Id)) === INVALID_RENDER_CAPTURE_HANDLE ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井注册RT捕获失败，回落保底CubeMap", ["EntityId";
+this.Entity.Id]); this.XkM(); this.jkM()) : (this.xkM = r, PortalRenderController_1.PortalRenderController.SetCaptureMaxViewDistance(r; this.YkM(t.TargetConfig)), PortalRenderController_1.PortalRenderController.SetCaptureEnabled(r, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井启用RT捕获", ["EntityId";
+this.Entity.Id], ["Handle", r]), (n = i.TextureTarget) && this.zkM(e.RtActorRefKey, WELL_RENDER_TEXTURE_PARAM, n))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井创建捕获组件失败，回落保底CubeMap", ["EntityId";
+this.Entity.Id]); this.jkM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到对端门世界变换，回落保底CubeMap", ["EntityId";
+this.Entity.Id]); this.jkM())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到RT承载Actor，回落保底CubeMap", ["EntityId";
+this.Entity.Id], ["RtActorRefKey", e.RtActorRefKey]); this.jkM()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井缺少流送渲染配置，回落保底CubeMap", ["EntityId";
+this.Entity.Id]); this.jkM()))
     }
-    X0M(e)
+    qkM(e)
     {
-        if (e.HiddenActors.Empty(), !this.tpM()?.IsRenderStreamingPointEntity)
+        if (e.HiddenActors.Empty(), !this.$kM()?.IsRenderStreamingPointEntity)
         {
-            var i = this.Entity.GetComponent(392)?.GetConnectedTarget()?.Entity?.GetComponent(222)?.GetAllActorsInSceneInteractionLevel();
+            var i = this.Entity.GetComponent(394)?.GetConnectedTarget()?.Entity?.GetComponent(224)?.GetAllActorsInSceneInteractionLevel();
             if (i)
                 for (let t = 0; t < i.Num(); t++)
                 {
@@ -402,82 +363,82 @@ this.Entity.Id]); this.epM()))
 this.Entity.Id])
         }
     }
-    z0M()
+    NkM()
     {
-        this.$0M !== INVALID_RENDER_CAPTURE_HANDLE && (PortalRenderController_1.PortalRenderController.UnregisterCapture(this.$0M); this.$0M = INVALID_RENDER_CAPTURE_HANDLE; this.npM())
+        this.xkM !== INVALID_RENDER_CAPTURE_HANDLE && (PortalRenderController_1.PortalRenderController.UnregisterCapture(this.xkM); this.xkM = INVALID_RENDER_CAPTURE_HANDLE; this.XkM())
     }
-    epM()
+    jkM()
     {
-        this.mES(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井启用保底CubeMap", ["EntityId";
+        this.Z2S(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 49, "心玥井启用保底CubeMap", ["EntityId";
 this.Entity.Id]);
         const i = this.Lo?.StreamingRenderConfig.SelfConfig;
-        s = this.tpM()?.FallbackCubeMapTexturePath;
+        s = this.$kM()?.FallbackCubeMapTexturePath;
         if (i?.FallbackCubeMapKey && s)
         {
-            this.J0M();
+            this.VkM();
             let e = !1;
             var t = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.TextureCube; t =>
             {
                 e = !0;
-                this.W0M = ResourceSystem_1.ResourceSystem.InvalidId, t?.IsValid() ? this.apM(i.FallbackCubeMapKey, WELL_FALLBACK_CUBE_MAP_PARAM, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井保底CubeMap加载失败", ["EntityId";
+                this.kkM = ResourceSystem_1.ResourceSystem.InvalidId, t?.IsValid() ? this.zkM(i.FallbackCubeMapKey, WELL_FALLBACK_CUBE_MAP_PARAM, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井保底CubeMap加载失败", ["EntityId";
 this.Entity.Id], ["Path", s])
             });
-            e || t === ResourceSystem_1.ResourceSystem.InvalidId || (this.W0M = t)
+            e || t === ResourceSystem_1.ResourceSystem.InvalidId || (this.kkM = t)
         }
     }
-    J0M()
+    VkM()
     {
-        this.W0M !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.W0M); this.W0M = ResourceSystem_1.ResourceSystem.InvalidId)
+        this.kkM !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.kkM); this.kkM = ResourceSystem_1.ResourceSystem.InvalidId)
     }
-    apM(t, e, i)
+    zkM(t, e, i)
     {
         var s = this.t1n();
         r = s?.GetActorByKey(t);
-        s && r?.IsValid() && (r.IsA(UE.BP_EffectActor_C.StaticClass()) ? (r = r; this.K0M.set(t, new PendingEffectTexParam(r, e, i)); this.hpM(t) || Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "心玥井特效未播,贴图替换失败", ["EntityId";
+        s && r?.IsValid() && (r.IsA(UE.BP_EffectActor_C.StaticClass()) ? (r = r; this.GkM.set(t, new PendingEffectTexParam(r, e, i)); this.JkM(t) || Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "心玥井特效未播,贴图替换失败", ["EntityId";
 this.Entity.Id], ["ActorKey", t], ["ParamName", e])) : PortalRenderController_1.PortalRenderController.SwitchMeshMaterialTexture(s, t, e, i))
     }
-    hpM(t)
+    JkM(t)
     {
         var e, i, s, r;
-        n = this.K0M.get(t);
+        n = this.GkM.get(t);
         return !!n && (
         {
             effectActor: n,
             paramName: e,
             texture: i
-        } = n, !!(n.IsValid() && i.IsValid() && (r = (0, puerts_1.$ref)(void 0); n.GetHandle(r), 0 !== (n = (0, puerts_1.$unref)(r))) && EffectSystem_1.EffectSystem.IsValid(n) && (s = this.t1n()))) && ((r = PortalRenderController_1.PortalRenderController.SwitchEffectNiagaraTexture(s, t, e, i)) && (this.K0M.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 40, "心玥井特效替换Texture成功", ["EntityId";
+        } = n, !!(n.IsValid() && i.IsValid() && (r = (0, puerts_1.$ref)(void 0); n.GetHandle(r), 0 !== (n = (0, puerts_1.$unref)(r))) && EffectSystem_1.EffectSystem.IsValid(n) && (s = this.t1n()))) && ((r = PortalRenderController_1.PortalRenderController.SwitchEffectNiagaraTexture(s, t, e, i)) && (this.GkM.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 40, "心玥井特效替换Texture成功", ["EntityId";
 this.Entity.Id], ["ActorKey", t], ["ParamName", e]), r)
     }
-    Y0M()
+    FkM()
     {
-        if (0 !== this.K0M.size)
-            for (const t of this.K0M.keys()) this.hpM(t)
+        if (0 !== this.GkM.size)
+            for (const t of this.GkM.keys()) this.JkM(t)
     }
     t1n()
     {
-        var t = this.Entity.GetComponent(222)?.GetInteractionMainActor();
+        var t = this.Entity.GetComponent(224)?.GetInteractionMainActor();
         return t?.IsValid() ? t : void 0
     }
-    ipM()
+    WkM()
     {
-        var t = (this.Entity.GetComponent(392)?.GetConnectedTarget())?.Entity;
+        var t = (this.Entity.GetComponent(394)?.GetConnectedTarget())?.Entity;
         if (t)
         {
-            var e = t.GetComponent(388);
+            var e = t.GetComponent(390);
             i = e?.t1n();
             e = e?.Lo?.StreamingRenderConfig;
             s = e?.AsStreamPointConfig?.RtRenderRefPosActorKey;
-            r = this.lpM(i, s);
+            r = this.ZkM(i, s);
             if (r) return r;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到对端渲染点位Actor，回退对端RT承载Actor", ["EntityId";
 this.Entity.Id], ["TargetEntityId", t.Id], ["RtRenderRefPosActorKey", s]);
             r = e?.SelfConfig?.RtActorRefKey;
-            s = this.lpM(i, r);
+            s = this.ZkM(i, r);
             if (s) return s;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到对端RT承载Actor，回退对端保底CubeMapActor", ["EntityId";
 this.Entity.Id], ["TargetEntityId", t.Id], ["RtActorRefKey", r]);
             s = e?.SelfConfig?.FallbackCubeMapKey;
-            r = this.lpM(i, s);
+            r = this.ZkM(i, s);
             if (r) return r;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 49, "心玥井取不到对端保底CubeMapActor，回退对端实体根变换", ["EntityId";
 this.Entity.Id], ["TargetEntityId", t.Id], ["FallbackCubeMapKey", s]);
@@ -485,77 +446,77 @@ this.Entity.Id], ["TargetEntityId", t.Id], ["FallbackCubeMapKey", s]);
             return e?.Valid ? e.ActorTransform : void 0
         }
     }
-    lpM(t, e)
+    ZkM(t, e)
     {
         t = e ? t?.GetActorByKey(e) : void 0;
         if (t?.IsValid() && t.RootComponent) return t.RootComponent.D_K2_GetComponentToWorld()
     }
-    rpM(t, e)
+    KkM(t, e)
     {
-        if (this.j0M?.IsValid()) return this.j0M;
-        if (this.H0M = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), t); this.H0M)
+        if (this.BkM?.IsValid()) return this.BkM;
+        if (this.UkM = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), t); this.UkM)
         {
-            this.H0M.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && this.H0M.SetActorLabel("SceneItemElementalWell_RenderCapture_" + this.Entity.Id);
-            t = this.H0M.AddComponentByClass(UE.SceneCaptureComponent2D.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-            if (t) return (this.j0M = t).CaptureSource = 2;
+            this.UkM.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && this.UkM.SetActorLabel("SceneItemElementalWell_RenderCapture_" + this.Entity.Id);
+            t = this.UkM.AddComponentByClass(UE.SceneCaptureComponent2D.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
+            if (t) return (this.BkM = t).CaptureSource = 2;
             t.PrimitiveRenderMode = 1;
             t.bUseCustomAspectRatio = !0;
             t.bOverride_CustomNearClippingPlane = !0;
             t.bCaptureEveryFrame = !1;
             t.bCaptureOnMovement = !1;
             t.LODDistanceFactor = WELL_CAPTURE_LOD_DISTANCE_FACTOR;
-            this.WvM(t, e), t;
-            this.npM()
+            this.LqM(t, e), t;
+            this.XkM()
         }
     }
-    WvM(t, e)
+    LqM(t, e)
     {
         t.ShowFlagSettings.Empty();
         for (const i of WELL_CAPTURE_DISABLED_SHOW_FLAGS) t.ShowFlagSettings.Add(new UE.EngineShowFlagsSetting(i, !1));
         for (const s of e.SetRenderFlags ?? []) t.ShowFlagSettings.Add(new UE.EngineShowFlagsSetting(s.Type, s.Enable))
     }
-    $vM(t, e)
+    wqM(t, e)
     {
-        this.VvM.clear();
+        this.IqM.clear();
         for (const s of e.ForceRenderActors ?? [])
         {
             var i;
             s.Platform && !Platform_1.Platform.CheckAssetPlatformInclude(s.Platform.toString()) || ((i = s.PathName.split(".")).length < WELL_ACTOR_REF_PATH_LENGTH ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 49, "心玥井强制渲染Actor路径解析错误", ["EntityId";
-this.Entity.Id], ["PathName", s.PathName]) : this.VvM.add(i[1] + "." + i[2]))
+this.Entity.Id], ["PathName", s.PathName]) : this.IqM.add(i[1] + "." + i[2]))
         }
-        this.jvM(t);
-        e = this.KvM();
-        e?.OnAddToSubsystem.Remove(this.HvM), 0 < this.VvM.size && e?.OnAddToSubsystem.Add(this.HvM)
+        this.RqM(t);
+        e = this.PqM();
+        e?.OnAddToSubsystem.Remove(this.TqM), 0 < this.IqM.size && e?.OnAddToSubsystem.Add(this.TqM)
     }
-    jvM(t)
+    RqM(t)
     {
         t.ForceShowActors.Empty();
-        var e = this.KvM();
-        for (const s of this.VvM)
+        var e = this.PqM();
+        for (const s of this.IqM)
         {
             var i = e?.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(s));
             i?.IsValid() && t.ForceShowActors.Add(i)
         }
     }
-    KvM()
+    PqM()
     {
         return this.Tel?.IsValid() || (this.Tel = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()));
         this.Tel
     }
-    npM()
+    XkM()
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.Q0M);
-        this.KvM()?.OnAddToSubsystem.Remove(this.HvM);
-        this.VvM.clear();
-        this.j0M = void 0;
-        this.H0M?.IsValid() && ActorSystem_1.ActorSystem.Put("SceneItemElementalWellComponent.ClearRenderCapture"; this.H0M);
-        this.H0M = void 0
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.OkM) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying; this.OkM);
+        this.PqM()?.OnAddToSubsystem.Remove(this.TqM);
+        this.IqM.clear();
+        this.BkM = void 0;
+        this.UkM?.IsValid() && ActorSystem_1.ActorSystem.Put("SceneItemElementalWellComponent.ClearRenderCapture"; this.UkM);
+        this.UkM = void 0
     }
-    opM(t)
+    QkM(t)
     {
         return new UE.Vector(0, t.RtSize.Width / 2, t.RtSize.Length / 2)
     }
-    spM(t)
+    YkM(t)
     {
         switch (t?.ViewDistance.Type)
         {
@@ -571,6 +532,6 @@ this.Entity.Id], ["ViewDistance", t.ViewDistance.Distance]), t.ViewDistance.Dist
         }
     }
 };
-SceneItemElementalWellComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(388)], SceneItemElementalWellComponent);
+SceneItemElementalWellComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(390)], SceneItemElementalWellComponent);
 exports.SceneItemElementalWellComponent = SceneItemElementalWellComponent;
 //# sourceMappingURL=SceneItemElementalWellComponent.js.map

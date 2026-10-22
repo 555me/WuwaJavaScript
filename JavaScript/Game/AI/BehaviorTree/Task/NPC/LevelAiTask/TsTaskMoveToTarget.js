@@ -70,7 +70,7 @@ class TsTaskMoveToTarget extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var s;
         e = t.AiController;
-        e ? (s = (e = e.CharActorComp).Entity; this.MoveComp = s.GetComponent(50); this.GetMoveToTargetPosition(this.TargetLocation) ? this.TryFindPathToTarget(this.TargetLocation) ? (this.LastTime = Time_1.Time.WorldTime; this.LastLocation?.Reset(); this.LastLocation?.DeepCopy(e.ActorLocationProxy)) : this.Finish(!0) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        e ? (s = (e = e.CharActorComp).Entity; this.MoveComp = s.GetComponent(51); this.GetMoveToTargetPosition(this.TargetLocation) ? this.TryFindPathToTarget(this.TargetLocation) ? (this.LastTime = Time_1.Time.WorldTime; this.LastLocation?.Reset(); this.LastLocation?.DeepCopy(e.ActorLocationProxy)) : this.Finish(!0) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     ReceiveTickAI(t, i, s)

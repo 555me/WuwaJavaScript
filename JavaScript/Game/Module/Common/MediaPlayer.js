@@ -17,13 +17,13 @@ class MediaPlayer
         this.VideoName = void 0;
         this.MUe = ResourceSystem_1.ResourceSystem.InvalidId;
         this.Jja = void 0;
-        this.bXS = void 0;
-        this.DXS = void 0;
+        this.tdM = void 0;
+        this.idM = void 0;
         this.UVu = () =>
         {
-            this.DXS && (this.MediaPlayer?.Seek(this.DXS); this.DXS = void 0);
+            this.idM && (this.MediaPlayer?.Seek(this.idM); this.idM = void 0);
             this.MediaPlayer?.Play();
-            this.bXS?.(this.VideoName), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 38, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
+            this.tdM?.(this.VideoName), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 38, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
 this.VideoName])
         };
         this.KNo = () =>
@@ -94,7 +94,7 @@ this.VideoName])
     }
     BindCallbackOnVideoStart(i)
     {
-        this.bXS = i
+        this.tdM = i
     }
     GetVideoAspect(i = 0; e = 0)
     {
@@ -106,7 +106,7 @@ this.VideoName])
     }
     SetStartSeekTime(i)
     {
-        this.DXS = i
+        this.idM = i
     }
 }
 exports.MediaPlayer = MediaPlayer;

@@ -41,17 +41,17 @@ class FightDebugUtil
     static async LoadSkillFightDtNewPreload(e, t)
     {
         var o = e.Id;
-        if (this.KoS.has(o)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "【debug】跳过重复加载技能DT(进行中)", ["entityId", o], ["loadType", t]);
+        if (this.HmS.has(o)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "【debug】跳过重复加载技能DT(进行中)", ["entityId", o], ["loadType", t]);
         else
         {
-            this.KoS.add(o);
+            this.HmS.add(o);
             try
             {
                 var r = e.GetComponent(0);
-                a = e.GetComponent(44);
-                i = e.GetComponent(228);
-                n = e.GetComponent(229);
-                l = e.GetComponent(240);
+                a = e.GetComponent(45);
+                i = e.GetComponent(230);
+                n = e.GetComponent(231);
+                l = e.GetComponent(242);
                 s = e.GetComponent(1);
                 g = ModelManager_1.ModelManager.PreloadModelNew.GetEntityAssetElement(r.GetCreatureDataId());
                 if (g)
@@ -118,7 +118,7 @@ class FightDebugUtil
             }
             finally
             {
-                this.KoS.delete(o)
+                this.HmS.delete(o)
             }
         }
     }
@@ -156,9 +156,9 @@ class FightDebugUtil
             try
             {
                 var o = e.GetComponent(0);
-                r = e.GetComponent(44);
-                a = e.GetComponent(228);
-                i = e.GetComponent(229);
+                r = e.GetComponent(45);
+                a = e.GetComponent(230);
+                i = e.GetComponent(231);
                 n = e.GetComponent(1);
                 l = ModelManager_1.ModelManager.PreloadModelNew.GetEntityAssetElement(o.GetCreatureDataId());
                 if (l)
@@ -223,11 +223,11 @@ class FightDebugUtil
     static SetFightDtTypeForDebug(e = 0)
     {
         var t;
-        e !== this.DtSkillTypeForDebug && (this.DtSkillTypeForDebug = e, (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@ChangeInstFightInfoDtType " + e, Net_1.Net.Call(27797, Protocol_1.Aki.Protocol.Gzn.create(t), () =>
+        e !== this.DtSkillTypeForDebug && (this.DtSkillTypeForDebug = e, (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@ChangeInstFightInfoDtType " + e, Net_1.Net.Call(28634, Protocol_1.Aki.Protocol.Gzn.create(t), () =>
         {}), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetFightDtTypeForDebug))
     }
 }(exports.FightDebugUtil = FightDebugUtil).DtSkillTypeForDebug = 0;
 FightDebugUtil.B2p = new Set;
-FightDebugUtil.KoS = new Set;
+FightDebugUtil.HmS = new Set;
 FightDebugUtil.x2p = new Set;
 //# sourceMappingURL=FightDebugUtil.js.map

@@ -27,12 +27,11 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
         super(...arguments);
         this.Qtt = void 0;
         this.SPe = void 0;
-        this.GRS = void 0;
-        this.ORS = void 0;
+        this.sVS = void 0;
+        this.aVS = void 0;
         this.OZu = void 0;
-        this.hLM = void 0;
         this.glm = Vector_1.Vector.Create();
-        this.qRS = 0;
+        this.hVS = 0;
         this.PSm = 0;
         this.RSm = 0;
         this.fgt = 0;
@@ -47,8 +46,6 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
         };
         this.lqt = (t, i) =>
         {
-            this.hLM?.SetGameRichText(!1);
-            this.hLM?.SetGameRichText(!0);
             this.OZu = void 0;
             this.glm.Reset();
             this.Wad = !1;
@@ -69,42 +66,41 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
         };
         this.B8i = t =>
         {
-            this.IsValidInput() && this.HasBindAction && t && this.OZu && (1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() ? this.FRS() : (t = t.GetLocalPointInPlane(); this.glm.X = t.X - this.OZu.X; this.glm.Y = t.Y - this.OZu.Y))
+            this.IsValidInput() && this.HasBindAction && t && this.OZu && (1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() ? this.lVS() : (t = t.GetLocalPointInPlane(); this.glm.X = t.X - this.OZu.X; this.glm.Y = t.Y - this.OZu.Y))
         };
         this.b8i = t =>
         {
-            this.FRS()
+            this.lVS()
         }
     }
     OnRegisterComponent()
     {
         super.OnRegisterComponent();
-        this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIItem], [2, UE.UIText]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([3, UE.UIItem])
+        this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIItem]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([2, UE.UIItem])
     }
     async OnBeforeStartAsync()
     {
         var t;
-        !this.IsMobile && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(3)) && await this.Qtt.CreateByActorAsync(t.GetOwner())
+        !this.IsMobile && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(2)) && await this.Qtt.CreateByActorAsync(t.GetOwner())
     }
     OnStart()
     {
         super.OnStart();
         this.SetUiActive(!1);
-        this.GRS = this.GetDraggable(0);
-        this.ORS = this.GetItem(1);
-        this.hLM = this.GetText(2);
+        this.sVS = this.GetDraggable(0);
+        this.aVS = this.GetItem(1);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(this.$xt);
-        this.GRS.OnPointerBeginDragCallBack.Bind(this.w8i);
-        this.GRS.OnPointerDragCallBack.Bind(this.B8i);
-        this.GRS.OnPointerEndDragCallBack.Bind(this.b8i)
+        this.sVS.OnPointerBeginDragCallBack.Bind(this.w8i);
+        this.sVS.OnPointerDragCallBack.Bind(this.B8i);
+        this.sVS.OnPointerEndDragCallBack.Bind(this.b8i)
     }
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.GRS?.OnPointerBeginDragCallBack.Unbind();
-        this.GRS?.OnPointerDragCallBack.Unbind();
-        this.GRS?.OnPointerEndDragCallBack.Unbind();
+        this.sVS?.OnPointerBeginDragCallBack.Unbind();
+        this.sVS?.OnPointerDragCallBack.Unbind();
+        this.sVS?.OnPointerEndDragCallBack.Unbind();
         this.SPe?.Clear()
     }
     IsContextMatched(t)
@@ -121,7 +117,7 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
     }
     TryApplyQteUiConfig(t)
     {
-        t && (this.qRS = t.SlideLength; this.PSm = 0; this.RSm = 0; this.fgt = t.Direction * MathUtils_1.MathUtils.DegToRad; this.aXa = t.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.yOm = t.CheckByRealTimeInput; this.ORS?.SetAnchorOffset(t.DragCenterPivot); this.ORS?.SetUIRelativeRotation(new UE.Rotator(0, t.Direction - 90, 0)))
+        t && (this.hVS = t.SlideLength; this.PSm = 0; this.RSm = 0; this.fgt = t.Direction * MathUtils_1.MathUtils.DegToRad; this.aXa = t.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.yOm = t.CheckByRealTimeInput; this.aVS?.SetAnchorOffset(t.DragCenterPivot); this.aVS?.SetUIRelativeRotation(new UE.Rotator(0, t.Direction - 90, 0)))
     }
     OnPlayQteStart()
     {
@@ -147,7 +143,7 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
     {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit("UiScroll2"; this.BZu), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit("UiScroll1"; this.kZu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt)
     }
-    FRS()
+    lVS()
     {
         this.OZu = void 0;
         this.glm.Reset();
@@ -165,8 +161,8 @@ class CommonQteCenterDragItem extends CommonQteItemBase_1.CommonQteItemBase
             h = this.bzt ? this.glm.Size2D() : 0;
             h = (h > MathUtils_1.MathUtils.SmallNumber && (this.RSm = this.glm.HeadingAngle()), h * Math.cos(this.RSm - this.fgt));
             let t = 0;
-            Info_1.Info.IsInGamepad() && 0 < this.aXa ? (e = (s = h) > MathUtils_1.MathUtils.SmallNumber; this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, e ? this.qRS : 0, i, e ? this.aXa * s : this.aXa); t = this.PSm) : (t = Info_1.Info.IsInGamepad() ? h * this.qRS * GAMEPAD_ENHANCE_RATE : h; e = MathUtils_1.MathUtils.Clamp(t, 0; this.qRS); this.PSm = 0 < this.aXa ? MathUtils_1.MathUtils.InterpConstantTo(this.PSm, e, i; this.aXa) : e);
-            this.PSm = MathUtils_1.MathUtils.Clamp(this.PSm, 0; this.qRS);
+            Info_1.Info.IsInGamepad() && 0 < this.aXa ? (e = (s = h) > MathUtils_1.MathUtils.SmallNumber; this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, e ? this.hVS : 0, i, e ? this.aXa * s : this.aXa); t = this.PSm) : (t = Info_1.Info.IsInGamepad() ? h * this.hVS * GAMEPAD_ENHANCE_RATE : h; e = MathUtils_1.MathUtils.Clamp(t, 0; this.hVS); this.PSm = 0 < this.aXa ? MathUtils_1.MathUtils.InterpConstantTo(this.PSm, e, i; this.aXa) : e);
+            this.PSm = MathUtils_1.MathUtils.Clamp(this.PSm, 0; this.hVS);
             this.bzt && this.yOm && this.CommonQteContext.CheckDragComplete(t; this.RSm) && this.CommonQteContext.SetPreResult(!0);
             this.CommonQteContext.SetDraggingInfo(this.PSm; this.RSm)
         }

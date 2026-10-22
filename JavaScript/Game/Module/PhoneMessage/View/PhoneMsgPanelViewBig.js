@@ -41,19 +41,19 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
         this.yEf = [];
         this.Hea = void 0;
         this.MSr = void 0;
-        this.yyM = void 0;
-        this.SyM = "";
-        this.bYS = void 0;
-        this.DYS = void 0;
-        this.UYS = void 0;
-        this.BYS = "";
-        this.xYS = "";
-        this.GYS = "";
-        this.tSM = void 0;
-        this.iSM = void 0;
+        this.ZqM = void 0;
+        this.eFM = "";
+        this.tmM = void 0;
+        this.imM = void 0;
+        this.omM = void 0;
+        this.nmM = "";
+        this.smM = "";
+        this.hmM = "";
+        this.BFM = void 0;
+        this.xFM = void 0;
         this.u1f = () =>
         {
-            this.OYS(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId);
+            this.lmM(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatThemeId);
             this.SetSpineByCharmId(ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatCharmId)
         };
         this.n90 = () =>
@@ -65,7 +65,7 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
             for (const i of t) ModelManager_1.ModelManager.PhoneMsgModel.IsThisChatPartnerCanShow(i) && (e = new PhoneSystemDefine_1.ChatPartnerTabItemData(i); this.yEf.push(e));
             0 !== ModelManager_1.ModelManager.PhoneMsgModel.SelectedFilterIdSet.size && (this.Mlf?.SetUiActive(!1); this.GetItem(1).SetUIActive(!0); this.qNf = void 0; this.zdg = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatTabClick, 0, 0));
             this.Elf?.GetGenericLayout()?.DeselectCurrentGridProxy();
-            this.MyM()
+            this.tFM()
         };
         this.Etl = () =>
         {
@@ -145,41 +145,41 @@ this.fx0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]; this.Mlf.SetIs
     {
         var t;
         i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatCharmConfig(e);
-        i && (t = this.GetItem(21)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.SyM !== i ? (this.yyM?.Destroy(); this.yyM = new PhoneSystemCharm_1.PhoneSystemCharm; this.SyM = i; this.IyM(i, t, e)) : (this.yyM?.SetActive(!0); this.yyM?.Play(e))) : (t.SetUIActive(!1); this.yyM?.SetActive(!1)))
+        i && (t = this.GetItem(21)) && ((i = i.Spinepre) ? (t.SetUIActive(!0); this.eFM !== i ? (this.ZqM?.Destroy(); this.ZqM = new PhoneSystemCharm_1.PhoneSystemCharm; this.eFM = i; this.rFM(i, t, e)) : (this.ZqM?.SetActive(!0); this.ZqM?.Play(e))) : (t.SetUIActive(!1); this.ZqM?.SetActive(!1)))
     }
-    async IyM(e, t, i)
+    async rFM(e, t, i)
     {
-        await this.yyM.CreateThenShowByPathAsync(e, t);
-        this.yyM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.yyM.TriggerInteract())
+        await this.ZqM.CreateThenShowByPathAsync(e, t);
+        this.ZqM.Play(i), HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "PhonePetInteractCallback", () => this.ZqM.TriggerInteract())
     }
-    OYS(e)
+    lmM(e)
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatThemeConfig(e);
         i = this.GetTexture(13);
         s = this.GetItem(18);
-        s = (i && t.BgBlankChat ? (this.SetTextureByPath(t.BgBlankChat, i); this.UYS?.SetActive(!1)) : s && t.PrefabBlankChat && (this.GYS !== t.PrefabBlankChat && (this.UYS?.Destroy(); this.UYS = new UiPanelBase_1.UiPanelBase; this.rSM(t.PrefabBlankChat, s); this.GYS = t.PrefabBlankChat); this.UYS?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i); this.GetTexture(12));
+        s = (i && t.BgBlankChat ? (this.SetTextureByPath(t.BgBlankChat, i); this.omM?.SetActive(!1)) : s && t.PrefabBlankChat && (this.hmM !== t.PrefabBlankChat && (this.omM?.Destroy(); this.omM = new UiPanelBase_1.UiPanelBase; this.kFM(t.PrefabBlankChat, s); this.hmM = t.PrefabBlankChat); this.omM?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i); this.GetTexture(12));
         i = this.GetItem(17);
-        i = (t.BgTitle1 && s ? (this.SetTextureByPath(t.BgTitle1, s); this.bYS?.SetActive(!1)) : t.PrefabTitle1 && i && (this.BYS !== t.PrefabTitle1 && (this.bYS?.Destroy(); this.bYS = new UiPanelBase_1.UiPanelBase; this.oSM(t.PrefabTitle1, i); this.BYS = t.PrefabTitle1); this.bYS?.SetActive(!0), s) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), s), t.TxtTitle1 && this.GetText(15)?.SetColor(UE.Color.FromHex(t.TxtTitle1)); this.GetTexture(11));
+        i = (t.BgTitle1 && s ? (this.SetTextureByPath(t.BgTitle1, s); this.tmM?.SetActive(!1)) : t.PrefabTitle1 && i && (this.nmM !== t.PrefabTitle1 && (this.tmM?.Destroy(); this.tmM = new UiPanelBase_1.UiPanelBase; this.GFM(t.PrefabTitle1, i); this.nmM = t.PrefabTitle1); this.tmM?.SetActive(!0), s) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), s), t.TxtTitle1 && this.GetText(15)?.SetColor(UE.Color.FromHex(t.TxtTitle1)); this.GetTexture(11));
         s = this.GetItem(16);
-        t.BgLeftChat && i ? (this.SetTextureByPath(t.BgLeftChat, i); this.DYS?.SetActive(!1)) : t.PrefabLeftChat && s && (this.xYS !== t.PrefabLeftChat && (this.DYS?.Destroy(); this.DYS = new UiPanelBase_1.UiPanelBase; this.DYS.CreateThenShowByPathAsync(t.PrefabLeftChat, s); this.xYS = t.PrefabLeftChat); this.DYS?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i);
+        t.BgLeftChat && i ? (this.SetTextureByPath(t.BgLeftChat, i); this.imM?.SetActive(!1)) : t.PrefabLeftChat && s && (this.smM !== t.PrefabLeftChat && (this.imM?.Destroy(); this.imM = new UiPanelBase_1.UiPanelBase; this.imM.CreateThenShowByPathAsync(t.PrefabLeftChat, s); this.smM = t.PrefabLeftChat); this.imM?.SetActive(!0), i) && this.SetTextureByPath(ModelManager_1.ModelManager.PhoneMsgModel.GetEmptyTexturePath(), i);
         s = (this.GetSprite(14)?.GetOwner())?.GetComponentByClass(UE.UISpriteTransition.StaticClass()), s && t.BgFilterNml && t.BgFilterHold && t.BgFilterPress && (this.SetSpriteTransitionByPath(t.BgFilterNml, s, 0); this.SetSpriteTransitionByPath(t.BgFilterHold, s, 1); this.SetSpriteTransitionByPath(t.BgFilterPress, s, 2));
         i = ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultTheme(e);
         this.GetTexture(19)?.SetUIActive(i);
         this.GetTexture(20)?.SetUIActive(!i)
     }
-    async oSM(e, t)
+    async GFM(e, t)
     {
-        await this.bYS.CreateThenShowByPathAsync(e, t);
-        e = this.bYS.GetRootItem();
-        e?.IsValid() && (this.tSM?.Clear(); this.tSM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.tSM.PlayLevelSequenceByName("Idle"))
+        await this.tmM.CreateThenShowByPathAsync(e, t);
+        e = this.tmM.GetRootItem();
+        e?.IsValid() && (this.BFM?.Clear(); this.BFM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.BFM.PlayLevelSequenceByName("Idle"))
     }
-    async rSM(e, t)
+    async kFM(e, t)
     {
-        await this.UYS.CreateThenShowByPathAsync(e, t);
-        e = this.UYS.GetRootItem();
-        e?.IsValid() && (this.iSM?.Clear(); this.iSM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.iSM.PlayLevelSequenceByName("Idle"))
+        await this.omM.CreateThenShowByPathAsync(e, t);
+        e = this.omM.GetRootItem();
+        e?.IsValid() && (this.xFM?.Clear(); this.xFM = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.xFM.PlayLevelSequenceByName("Idle"))
     }
-    async MyM()
+    async tFM()
     {
         var e, t;
         await this.Elf?.RefreshByDataAsync(this.yEf);
@@ -187,14 +187,14 @@ this.fx0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())]; this.Mlf.SetIs
     }
     OnBeforeDestroy()
     {
-        this.yyM?.Destroy();
-        this.yyM = void 0;
+        this.ZqM?.Destroy();
+        this.ZqM = void 0;
         this.Hea?.Clear();
         this.Hea = void 0;
-        this.tSM?.Clear();
-        this.tSM = void 0;
-        this.iSM?.Clear();
-        this.iSM = void 0
+        this.BFM?.Clear();
+        this.BFM = void 0;
+        this.xFM?.Clear();
+        this.xFM = void 0
     }
     O5f()
     {

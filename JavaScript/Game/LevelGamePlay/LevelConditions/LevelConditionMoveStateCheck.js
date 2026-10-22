@@ -15,7 +15,7 @@ class LevelConditionMoveStateCheck extends LevelGeneralBase_1.LevelConditionBase
         if (!e.LimitParams || !r) return !1;
         r = Global_1.Global.BaseCharacter;
         if (!r) return !1;
-        r = r.CharacterActorComponent.Entity.GetComponent(193);
+        r = r.CharacterActorComponent.Entity.GetComponent(194);
         if (!r) return !1;
         switch (r.PositionState)
         {

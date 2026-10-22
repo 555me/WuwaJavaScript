@@ -30,14 +30,14 @@ let PhotoCameraDebugComponent = class PhotoCameraDebugComponent extends PhotoCam
     constructor()
     {
         super(...arguments);
-        this.c1y = new UE.VectorDouble;
-        this.d1y = new UE.VectorDouble;
-        this.m1y = new UE.VectorDouble
+        this.cuy = new UE.VectorDouble;
+        this.duy = new UE.VectorDouble;
+        this.muy = new UE.VectorDouble
     }
     OnTick(e)
     {
         var o, t, r, a, E;
-        this.Host.IsDebugEnable && (o = GlobalData_1.GlobalData.World) && (t = this.Host.VirtualCamera; r = this.c1y; a = this.d1y; E = this.m1y; r.X = t.CameraCenter.X; r.Y = t.CameraCenter.Y; r.Z = t.CameraCenter.Z; a.X = t.DesiredWorldLocation.X; a.Y = t.DesiredWorldLocation.Y; a.Z = t.DesiredWorldLocation.Z; E.X = t.WorldLocation.X; E.Y = t.WorldLocation.Y; E.Z = t.WorldLocation.Z, UE.KismetSystemLibrary.D_DrawDebugSphere(o, r, POINT_RADIUS, SPHERE_SEGMENTS, pivotColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugSphere(o, a, POINT_RADIUS, SPHERE_SEGMENTS, desiredColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugSphere(o, E, POINT_RADIUS, SPHERE_SEGMENTS, worldColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugLine(o, r, a, desiredColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugLine(o, r, E, worldColor, DRAW_DURATION, LINE_THICKNESS))
+        this.Host.IsDebugEnable && (o = GlobalData_1.GlobalData.World) && (t = this.Host.VirtualCamera; r = this.cuy; a = this.duy; E = this.muy; r.X = t.CameraCenter.X; r.Y = t.CameraCenter.Y; r.Z = t.CameraCenter.Z; a.X = t.DesiredWorldLocation.X; a.Y = t.DesiredWorldLocation.Y; a.Z = t.DesiredWorldLocation.Z; E.X = t.WorldLocation.X; E.Y = t.WorldLocation.Y; E.Z = t.WorldLocation.Z, UE.KismetSystemLibrary.D_DrawDebugSphere(o, r, POINT_RADIUS, SPHERE_SEGMENTS, pivotColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugSphere(o, a, POINT_RADIUS, SPHERE_SEGMENTS, desiredColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugSphere(o, E, POINT_RADIUS, SPHERE_SEGMENTS, worldColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugLine(o, r, a, desiredColor, DRAW_DURATION, LINE_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugLine(o, r, E, worldColor, DRAW_DURATION, LINE_THICKNESS))
     }
 };
 PhotoCameraDebugComponent = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(6)], PhotoCameraDebugComponent);

@@ -10,13 +10,13 @@ class CodeSkill_Feixue_ExitSkill extends CodeSkillBase_1.CodeSkillBase
 {
     OnBegin(e)
     {
-        this.Fzv(e);
+        this.Qzv(e);
         this.EndSelf(e)
     }
-    Fzv(e)
+    Qzv(e)
     {
         var i, s;
-        t = ((this.Entity.GetComponent(110)?.GoBattleActor)?.CharacterActorComponent?.Entity)?.GetComponent(192);
+        t = ((this.Entity.GetComponent(111)?.GoBattleActor)?.CharacterActorComponent?.Entity)?.GetComponent(193);
         t && (i = this.Entity.GetComponent(0)?.GetCreatureDataId()) && (s = e.SkillId.toString(), t.AddBuff(EXIT_SKILL_BUFF_ID,
         {
             InstigatorId: i,

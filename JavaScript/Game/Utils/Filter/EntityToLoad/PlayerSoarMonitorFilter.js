@@ -14,7 +14,7 @@ SOAR_LOADING_INTERVAL = 10;
 
 function playerSoarMonitorCriteria(e)
 {
-    return e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneEntity
+    return e.EntityType === Protocol_1.Aki.Protocol.kks.zAS || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneEntity
 }
 class PlayerSoarMonitorFilter extends EntityToLoadFilter_1.EntityToLoadFilter
 {

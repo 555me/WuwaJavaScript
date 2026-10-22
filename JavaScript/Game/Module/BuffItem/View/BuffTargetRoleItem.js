@@ -40,7 +40,7 @@ class BuffTargetRoleItem extends UiPanelBase_1.UiPanelBase
         this.uft = (t, i, e) =>
         {
             var s;
-            i !== e && this.z0t && (s = this.z0t.Entity.GetComponent(190).GetCurrentValue(EAttributeId.l5n); this.z0t.SetCurrentAttribute(i); this.cft(e, i, s))
+            i !== e && this.z0t && (s = this.z0t.Entity.GetComponent(191).GetCurrentValue(EAttributeId.l5n); this.z0t.SetCurrentAttribute(i); this.cft(e, i, s))
         }
     }
     Initialize(t)
@@ -113,11 +113,11 @@ this._ft]]
     }
     c$e()
     {
-        this.z0t && this.z0t.Entity.GetComponent(190).AddListener(EAttributeId.Proto_Life; this.uft, "Life.BuffTargetRoleItem")
+        this.z0t && this.z0t.Entity.GetComponent(191).AddListener(EAttributeId.Proto_Life; this.uft, "Life.BuffTargetRoleItem")
     }
     m$e()
     {
-        this.z0t && this.z0t.Entity.GetComponent(190).RemoveListener(EAttributeId.Proto_Life; this.uft)
+        this.z0t && this.z0t.Entity.GetComponent(191).RemoveListener(EAttributeId.Proto_Life; this.uft)
     }
     RefreshPreviewUseItem(t, i, e)
     {

@@ -31,7 +31,7 @@ class SpecialSkillRebecca extends SpecialSkillAimingBase_1.SpecialSkillAimingBas
     }
     OnStart()
     {
-        this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45);
+        this.cBe = this.SpecialSkillComponent.Entity.GetComponent(46);
         this.cZr = this.SpecialSkillComponent.Entity.GetComponent(35), super.OnStart()
     }
     OnAimingStart()

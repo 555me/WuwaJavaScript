@@ -31,7 +31,7 @@ class AiSearchProvider
 {
     constructor(e)
     {
-        this.vnS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance
+        this.ggS = e?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance
     }
     SearchObjects(e)
     {
@@ -51,7 +51,7 @@ class AiSearchProvider
         for ([l, s] of EditorObjectRelationManager_1.editorObjectRelationManager.EditorObjectRelationMap)
         {
             var h = s.Obj.ObjType;
-            i && !i.has(h) || !(h = this.BnS(l, s.Obj, a, r)) || (o += 1) <= c || n.length < d && n.push(h)
+            i && !i.has(h) || !(h = this.AgS(l, s.Obj, a, r)) || (o += 1) <= c || n.length < d && n.push(h)
         }
         return {
             Items: n,
@@ -77,7 +77,7 @@ class AiSearchProvider
         {
             var d, h;
             u = EditorObjectRelationManager_1.editorObjectRelationManager.EditorObjectRelationMap.get(_);
-            u && (d = u.Obj.ObjType, i && !i.has(d) || (h = this.knS(u.Obj, d, _); 0 === (h = r ? this.GnS(h.Data, d, a, "equals" === t, h.LevelId) : this.OnS(u.Obj, a, t)).length) || (l += 1) <= s || c <= o.length || o.push(
+            u && (d = u.Obj.ObjType, i && !i.has(d) || (h = this.DgS(u.Obj, d, _); 0 === (h = r ? this.UgS(h.Data, h.ScanType, a, "equals" === t, h.LevelId) : this.xgS(u.Obj, a, t)).length) || (l += 1) <= s || c <= o.length || o.push(
             {
                 Uid: _,
                 ObjectType: d,
@@ -90,19 +90,26 @@ class AiSearchProvider
             Total: l
         }
     }
-    knS(e, t, a)
+    DgS(e, t, a)
     {
         return "Entity" === t ?
         {
-            Data: this.vnS.DecompressEntityData(e),
-            LevelId: (0, Entity_1.getLevelIdByEntityUid)(a)
+            Data: this.ggS.DecompressEntityData(e),
+            LevelId: (0, Entity_1.getLevelIdByEntityUid)(a),
+            ScanType: "Entity"
+        } : "PrefabElement" === t ?
+        {
+            Data: e.EntityData,
+            LevelId: void 0,
+            ScanType: "Entity"
         } :
         {
             Data: e,
-            LevelId: void 0
+            LevelId: void 0,
+            ScanType: t
         }
     }
-    GnS(e, t, a, r, i)
+    UgS(e, t, a, r, i)
     {
         void 0 !== i && GlobalContext_1.globalContext.Push("LevelId", i);
         let n = [];
@@ -121,13 +128,13 @@ class AiSearchProvider
             MatchedValue: String(e.Value ?? "")
         }))
     }
-    OnS(e, r, i)
+    xgS(e, r, i)
     {
         const n = [];
-        return this.qnS(e, "", (e, t) =>
+        return this.BgS(e, "", (e, t) =>
         {
             var a;
-            this.FnS(t, r, i) && (a = (0, DataPathUtil_1.getLastKeyName)(e), n.push(
+            this.kgS(t, r, i) && (a = (0, DataPathUtil_1.getLastKeyName)(e), n.push(
             {
                 FieldPath: e,
                 FieldName: a || e,
@@ -135,13 +142,13 @@ class AiSearchProvider
             }))
         }), n
     }
-    qnS(e, a, r)
+    BgS(e, a, r)
     {
         if (Array.isArray(e)) e.forEach((e, t) =>
         {
             t = (0, DataPathUtil_1.appendIndex)(a, t);
             r(t, e);
-            this.qnS(e, t, r)
+            this.BgS(e, t, r)
         });
         else if (null == e || "object" != typeof e) a && r(a, e);
         else
@@ -149,23 +156,23 @@ class AiSearchProvider
             {
                 t = (0, DataPathUtil_1.appendKey)(a, t);
                 r(t, i);
-                this.qnS(i, t, r)
+                this.BgS(i, t, r)
             }
     }
-    BnS(e, t, a, r)
+    AgS(e, t, a, r)
     {
         var i = EditorObjectRelationManager_1.editorObjectRelationManager.GetEditorObjDisplayName(e);
         n = EditorObjectRelationManager_1.editorObjectRelationManager.GetEditorObjFilePath(e);
-        if (isMatch(e, a, r)) return this.NnS(e, t, i, n, "uid", void 0);
-        if (isMatch(i, a, r)) return this.NnS(e, t, i, n, "name", void 0);
-        if (n && isMatch(n, a, r)) return this.NnS(e, t, i, n, "path", void 0);
+        if (isMatch(e, a, r)) return this.GgS(e, t, i, n, "uid", void 0);
+        if (isMatch(i, a, r)) return this.GgS(e, t, i, n, "name", void 0);
+        if (n && isMatch(n, a, r)) return this.GgS(e, t, i, n, "path", void 0);
         if ("Quest" === t.ObjType || "LevelPlay" === t.ObjType || "BehaviorTreeFragment" === t.ObjType)
         {
-            a = this.VnS(t, a, r);
-            if (0 < a.length) return this.NnS(e, t, i, n, "bt_node", a)
+            a = this.OgS(t, a, r);
+            if (0 < a.length) return this.GgS(e, t, i, n, "bt_node", a)
         }
     }
-    FnS(e, t, a)
+    kgS(e, t, a)
     {
         switch (a)
         {
@@ -179,7 +186,7 @@ class AiSearchProvider
                 return e === t
         }
     }
-    NnS(e, t, a, r, i, n)
+    GgS(e, t, a, r, i, n)
     {
         return {
             Uid: e,
@@ -190,7 +197,7 @@ class AiSearchProvider
             SubMatches: n
         }
     }
-    VnS(e, a, r)
+    OgS(e, a, r)
     {
         if ("Quest" !== e.ObjType && "LevelPlay" !== e.ObjType && "BehaviorTreeFragment" !== e.ObjType) return [];
         e = e.Tree?.Root;

@@ -39,7 +39,7 @@ class LevelFlowEnterMovieMode extends LevelFlowActionBase_1.LevelFlowActionBase
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e; e =>
         {
             i.SetResult()
-        }), o && ("BorderAnimFinished" === o.Type ? await i.Promise : "FixedTime" === o.Type && o.Duration * TimeUtil_1.TimeUtil.InverseMillisecond >= TimerSystem_1.MIN_TIME && await TimerSystem_1.GameplayTimerSystem.Wait(o.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
+        }), o && ("BorderAnimFinished" === o.Type ? await i.Promise : "FixedTime" === o.Type && await TimerSystem_1.GameplayTimerSystem.Wait(o.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
         this.FinishExecute(!0)
     }
 }

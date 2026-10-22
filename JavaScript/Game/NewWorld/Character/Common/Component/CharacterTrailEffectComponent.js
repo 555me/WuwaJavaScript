@@ -75,6 +75,6 @@ this.ActorComp?.CreatureData.GetCreatureDataId()]))
         }
     }
 };
-CharacterTrailEffectComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(367)], CharacterTrailEffectComponent);
+CharacterTrailEffectComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(369)], CharacterTrailEffectComponent);
 exports.CharacterTrailEffectComponent = CharacterTrailEffectComponent;
 //# sourceMappingURL=CharacterTrailEffectComponent.js.map

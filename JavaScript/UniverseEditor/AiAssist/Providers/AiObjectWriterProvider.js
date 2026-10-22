@@ -17,12 +17,12 @@ class AiObjectWriterProvider
 {
     constructor(e)
     {
-        this.CnS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance
+        this.dgS = e?.FlowListMgr ?? FlowListManager_1.FlowListManager.Instance
     }
     SaveObject(e, t)
     {
         e = (0, Util_1.deepCopyData)(e);
-        this.AnS(e, t), EditorObjectRelationManager_1.editorObjectRelationManager.SaveEditorObject(e, t)
+        this.wgS(e, t), EditorObjectRelationManager_1.editorObjectRelationManager.SaveEditorObject(e, t)
     }
     CreateSnapshot(e, t)
     {
@@ -40,7 +40,7 @@ class AiObjectWriterProvider
     {
         this.SaveObject(e.Data, e.ObjectUid)
     }
-    AnS(e, t)
+    wgS(e, t)
     {
         switch (e.ObjType)
         {
@@ -55,15 +55,19 @@ class AiObjectWriterProvider
                 break;
             case "Flow":
             case "FlowState":
-                this.UnS(e, t)
+                this.bgS(e, t);
+                break;
+            case "PrefabElement":
+                var r = (0, EditorObject_1.getEntityBundleIdAndEntityIdByUid)(t)?.[0];
+                (0, EntityReferenceFixer_1.updateEntityBundleElementReferenceAndChildren)(e.EntityData, r)
         }
     }
-    UnS(t, e)
+    bgS(t, e)
     {
         var r = (0, EditorObject_1.getFlowListIdByUid)(e);
         if (void 0 !== r)
         {
-            r = this.CnS.GetById(r);
+            r = this.dgS.GetById(r);
             if (r)
             {
                 var i = (0, Util_1.deepCopyData)(r);

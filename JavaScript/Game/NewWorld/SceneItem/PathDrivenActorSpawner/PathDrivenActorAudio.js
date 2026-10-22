@@ -19,56 +19,56 @@ class PathDrivenActorAudio
         this.Rii = 0;
         this.Uii = 0;
         this.UCt = 0;
-        this.l0S = UE.NewArray(UE.Vector);
-        this._0S = new UE.Vector;
+        this.QbS = UE.NewArray(UE.Vector);
+        this.XbS = new UE.Vector;
         this.uj1 = void 0;
         this.zge = void 0;
-        this.u0S = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
-        this.v0y = !1;
+        this.YbS = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
+        this.ZSy = !1;
         this.cp = !1;
-        this.c0S = !1;
+        this.zbS = !1;
         this.sye = !1;
         this.qxa = t.Type;
-        t.Type === IComponent_1.EIntervalSplineSpawnAudioConfigType.AllActorAddAudio ? (i = t; this.dRC = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent); this.Rii = i.Offset?.X ?? 0; this.Uii = i.Offset?.Y ?? 0; this.UCt = i.Offset?.Z ?? 0; this.dRC || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorAudio] 音频事件路径无效", ["PbDataId", s], ["AkEvent", i.AkEvent]); this.v0y = !0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorAudio] 未支持的音效配置类型", ["PbDataId", s], ["ConfigType", t.Type]); this.v0y = !0)
+        t.Type === IComponent_1.EIntervalSplineSpawnAudioConfigType.AllActorAddAudio ? (i = t; this.dRC = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent); this.Rii = i.Offset?.X ?? 0; this.Uii = i.Offset?.Y ?? 0; this.UCt = i.Offset?.Z ?? 0; this.dRC || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorAudio] 音频事件路径无效", ["PbDataId", s], ["AkEvent", i.AkEvent]); this.ZSy = !0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorAudio] 未支持的音效配置类型", ["PbDataId", s], ["ConfigType", t.Type]); this.ZSy = !0)
     }
     UpdatePositions(t)
     {
-        this.v0y || this.qxa === IComponent_1.EIntervalSplineSpawnAudioConfigType.AllActorAddAudio && this.d0S(t)
+        this.ZSy || this.qxa === IComponent_1.EIntervalSplineSpawnAudioConfigType.AllActorAddAudio && this.JbS(t)
     }
     SetRunning(t)
     {
         this.cp = t;
-        this.m0S()
+        this.ZbS()
     }
     Stop()
     {
-        this.u0S !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.u0S, 0); this.u0S = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE);
-        this.l0S.Empty();
-        this.zge?.IsValid() && this.zge.SetLocationOffsets(this.l0S);
+        this.YbS !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.YbS, 0); this.YbS = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE);
+        this.QbS.Empty();
+        this.zge?.IsValid() && this.zge.SetLocationOffsets(this.QbS);
         this.uj1 = void 0;
         this.zge = void 0;
         this.sye = !1;
-        this.c0S = !1;
+        this.zbS = !1;
         this.cp = !1
     }
-    d0S(t)
+    JbS(t)
     {
-        if (this.g0S())
+        if (this.ePS())
         {
             var i;
             s = this.uj1.D_K2_GetActorLocation();
-            this.l0S.Empty();
-            for (const h of t) !h.Finished && h.Actor?.IsValid() && (i = h.Actor.D_K2_GetActorLocation(); this._0S.Set(i.X - s.X + this.Rii, i.Y - s.Y + this.Uii, i.Z - s.Z + this.UCt); this.l0S.Add(this._0S));
-            this.c0S = 0 < this.l0S.Num();
-            this.c0S && this.zge.SetLocationOffsets(this.l0S);
-            this.m0S()
+            this.QbS.Empty();
+            for (const h of t) !h.Finished && h.Actor?.IsValid() && (i = h.Actor.D_K2_GetActorLocation(); this.XbS.Set(i.X - s.X + this.Rii, i.Y - s.Y + this.Uii, i.Z - s.Z + this.UCt); this.QbS.Add(this.XbS));
+            this.zbS = 0 < this.QbS.Num();
+            this.zbS && this.zge.SetLocationOffsets(this.QbS);
+            this.ZbS()
         }
     }
-    m0S()
+    ZbS()
     {
-        var t = this.cp && this.c0S;
+        var t = this.cp && this.zbS;
         if (t !== this.sye)
-            if (this.u0S === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
+            if (this.YbS === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
             {
                 if (t)
                 {
@@ -77,21 +77,21 @@ class PathDrivenActorAudio
                         StopWhenOwnerDestroyed: !0
                     });
                     if (i === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE) return;
-                    this.u0S = i;
+                    this.YbS = i;
                     this.sye = !0
                 }
             }
-        else this.sye = t, AudioSystem_1.AudioSystem.ExecuteAction(this.u0S, t ? 2 : 1)
+        else this.sye = t, AudioSystem_1.AudioSystem.ExecuteAction(this.YbS, t ? 2 : 1)
     }
-    g0S()
+    ePS()
     {
         if (!this.zge?.IsValid() || !this.uj1?.IsValid())
         {
-            if (this.zge) return this.Stop(), !(this.v0y = !0);
+            if (this.zge) return this.Stop(), !(this.ZSy = !0);
             var t = this.vJa.GetComponent(1)?.Owner;
             i = t?.IsValid() ? AudioSystem_1.AudioSystem.GetAkComponent(t) : void 0;
             if (!i?.IsValid()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorAudio] 取不到spawner实体Actor的AkComponent", ["PbDataId";
-this.q8p]), !(this.v0y = !0);
+this.q8p]), !(this.ZSy = !0);
             this.uj1 = t;
             this.zge = i
         }

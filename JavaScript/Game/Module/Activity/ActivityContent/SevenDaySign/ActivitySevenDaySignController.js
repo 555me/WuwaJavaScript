@@ -29,11 +29,11 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23272; this.w3e)
+        Net_1.Net.Register(27234; this.w3e)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23272)
+        Net_1.Net.UnRegister(27234)
     }
     OnOpenView(e)
     {}
@@ -81,17 +81,17 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
     {
         var e = Protocol_1.Aki.Protocol.I$n.create();
         e.w6n = t;
-        e.c5n = i, Net_1.Net.Call(27564, e; e =>
+        e.c5n = i, Net_1.Net.Call(29384, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18069) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18799) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
         })
     }
     static GetActivityFreeDrop(t)
     {
         var e = Protocol_1.Aki.Protocol.GP0.create();
-        e.w6n = t, Net_1.Net.Call(29512, e; e =>
+        e.w6n = t, Net_1.Net.Call(27704, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27652) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetFreeRewardIsGet(!0)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15457) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetFreeRewardIsGet(!0)
         })
     }
 }

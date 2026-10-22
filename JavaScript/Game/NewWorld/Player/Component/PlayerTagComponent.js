@@ -30,7 +30,7 @@ let PlayerTagComponent = PlayerTagComponent_1 = class PlayerTagComponent extends
         this.OnAnyExactTagChanged = (e, t, o) =>
         {
             if (PlayerTagComponent_1.kc_.Start(), void 0 !== e && o !== t)
-                for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) n.EntityHandle?.Entity?.GetComponent(225)?.TagContainer.UpdateExactTag(5, e, t - o);
+                for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) n.EntityHandle?.Entity?.GetComponent(227)?.TagContainer.UpdateExactTag(5, e, t - o);
             PlayerTagComponent_1.kc_.Stop()
         }
     }
@@ -48,7 +48,7 @@ let PlayerTagComponent = PlayerTagComponent_1 = class PlayerTagComponent extends
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 20, "清理编队tag", ["PlayerId";
 this.PlayerId]);
         for (const e of this.TagContainer.GetAllExactTags())
-            for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) t.EntityHandle?.Entity?.GetComponent(225)?.TagContainer.RemoveExactTag(5, e);
+            for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) t.EntityHandle?.Entity?.GetComponent(227)?.TagContainer.RemoveExactTag(5, e);
         return !0
     }
     GetEntity()
@@ -61,7 +61,7 @@ this.PlayerId]);
     }
     GetCurrentTagComponent()
     {
-        return this.GetEntity()?.GetComponent(225)
+        return this.GetEntity()?.GetComponent(227)
     }
     HasTag(e)
     {
@@ -69,6 +69,6 @@ this.PlayerId]);
     }
 };
 PlayerTagComponent.kc_ = Stats_1.Stat.Create("PlayerTagComponent.OnAnyExactTagChanged");
-PlayerTagComponent = PlayerTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(220)], PlayerTagComponent);
+PlayerTagComponent = PlayerTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(222)], PlayerTagComponent);
 exports.PlayerTagComponent = PlayerTagComponent;
 //# sourceMappingURL=PlayerTagComponent.js.map

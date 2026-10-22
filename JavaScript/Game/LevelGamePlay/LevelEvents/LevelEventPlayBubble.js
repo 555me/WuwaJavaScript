@@ -37,6 +37,7 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
             EntityIds: [e],
             Flow: r.Flow,
             WaitTime: 0,
+            IsRangeFollowEntity: r.IsRangeFollowEntity,
             IsAudioOccludedByScene: r.IsAudioOccludedByScene
         };
         const t = new DynamicFlowController_1.DynamicFlowActorInfo;
@@ -56,6 +57,7 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
             EntityIds: [],
             Flow: r.Flow,
             WaitTime: 0,
+            IsRangeFollowEntity: r.IsRangeFollowEntity,
             IsAudioOccludedByScene: r.IsAudioOccludedByScene
         };
         const t = new DynamicFlowController_1.DynamicFlowActorInfo;

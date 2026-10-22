@@ -31,11 +31,11 @@ let UiModelLoadingIconComponent = class UiModelLoadingIconComponent extends UiMo
         this.UiModelActorComponent = void 0;
         this.UiModelDataComponent = void 0;
         this.LoadingItem = void 0;
-        this.n6y = void 0;
+        this.QQy = void 0;
         this.eBr = () =>
         {
             this.NeedTick = !0;
-            this.s6y();
+            this.XQy();
             this.LoadingItem.SetLoadingActive(!0)
         };
         this.Fwr = () =>
@@ -57,7 +57,7 @@ let UiModelLoadingIconComponent = class UiModelLoadingIconComponent extends UiMo
     }
     OnTick(e)
     {
-        this.s6y()
+        this.XQy()
     }
     OnEnd()
     {
@@ -74,12 +74,12 @@ let UiModelLoadingIconComponent = class UiModelLoadingIconComponent extends UiMo
     }
     SetFollowUiItem(e)
     {
-        this.n6y = e;
-        this.NeedTick && this.s6y()
+        this.QQy = e;
+        this.NeedTick && this.XQy()
     }
-    s6y()
+    XQy()
     {
-        var e = this.n6y;
+        var e = this.QQy;
         if (e)
         {
             if (e.IsValid())

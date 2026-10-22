@@ -2,13 +2,13 @@
 var BaseAnimationComponent_1;
 __decorate = this && this.__decorate || function (t, i, e, s)
 {
-    var a;
-    h = arguments.length;
-    n = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    var h;
+    a = arguments.length;
+    n = a < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, i, e, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(a = t[r]) && (n = (h < 3 ? a(n) : 3 < h ? a(i, e, n) : a(i, e)) || n);
-    return 3 < h && n && Object.defineProperty(i, e, n), n
+        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (n = (a < 3 ? h(n) : 3 < a ? h(i, e, n) : h(i, e)) || n);
+    return 3 < a && n && Object.defineProperty(i, e, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -18,6 +18,7 @@ exports.BaseAnimationComponent = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 Log_1 = require("../../../../../Core/Common/Log");
+Time_1 = require("../../../../../Core/Common/Time");
 Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 EntitySystem_1 = require("../../../../../Core/Entity/EntitySystem");
@@ -68,6 +69,8 @@ let BaseAnimationComponent = BaseAnimationComponent_1 = class BaseAnimationCompo
         this.SightDirect = Vector_1.Vector.Create();
         this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create();
         this.EnableBlendSpaceLookAtInner = !1;
+        this.b0a = -1;
+        this.f3r = !1;
         this.SightDirect2 = Vector_1.Vector.Create();
         this.SightDirectIsEqual = !0;
         this.ShellAnimInstanceInternal = void 0;
@@ -99,6 +102,10 @@ let BaseAnimationComponent = BaseAnimationComponent_1 = class BaseAnimationCompo
     get EnableBlendSpaceLookAt()
     {
         return this.EnableBlendSpaceLookAtInner
+    }
+    get HasKuroRootMotion()
+    {
+        return !!this.ShellAnimInstance && (this.b0a !== Time_1.Time.Frame && (this.f3r = this.ShellAnimInstance.HasKuroRootMotionAnim(); this.b0a = Time_1.Time.Frame); this.f3r)
     }
     get ShellAnimInstance()
     {
@@ -240,11 +247,11 @@ this.sh0[1] * MathUtils_1.MathUtils.RadToDeg]]
     }
     GetWorldSightDirect(t)
     {
-        return this.Mesh ? (BaseAnimationComponent_1.Cdy.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()), BaseAnimationComponent_1.Cdy.RotateVector(this.SightDirect, t)) : t.DeepCopy(this.SightDirect), t
+        return this.Mesh ? (BaseAnimationComponent_1.Cfy.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()), BaseAnimationComponent_1.Cfy.RotateVector(this.SightDirect, t)) : t.DeepCopy(this.SightDirect), t
     }
     GetWorldDefaultSightDirect(t)
     {
-        return this.Mesh ? (BaseAnimationComponent_1.Cdy.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()), BaseAnimationComponent_1.Cdy.RotateVector(Vector_1.Vector.RightVectorProxy, t)) : t.DeepCopy(Vector_1.Vector.RightVectorProxy), t
+        return this.Mesh ? (BaseAnimationComponent_1.Cfy.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()), BaseAnimationComponent_1.Cfy.RotateVector(Vector_1.Vector.RightVectorProxy, t)) : t.DeepCopy(Vector_1.Vector.RightVectorProxy), t
     }
     GetBoneWorldLocation(t, i)
     {
@@ -260,7 +267,7 @@ this.sh0[1] * MathUtils_1.MathUtils.RadToDeg]]
     }
     CheckNpcAnimationAssets()
     {
-        if (GlobalData_1.GlobalData.IsPlayInEditor && this.ActorComp?.Valid && 1 !== this.Mesh.AnimationMode && this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc)
+        if (GlobalData_1.GlobalData.IsPlayInEditor && this.ActorComp?.Valid && 1 !== this.Mesh.AnimationMode && this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.sDS)
         {
             var t = this.MainAnimInstance;
             if (t?.IsValid())
@@ -299,13 +306,13 @@ this.ActorComp.Actor.GetName()], ["AnimName", e])
         s = MathUtils_1.MathUtils.Clamp(Math.asin(e); this.U2r[0]; this.U2r[1]);
         e = Math.sin(s);
         s = Math.cos(s);
-        a = t.Y;
+        h = t.Y;
         t = -t.X;
-        h = Math.abs(a) > MathUtils_1.MathUtils.KindaSmallNumber || Math.abs(t) > MathUtils_1.MathUtils.KindaSmallNumber ? MathUtils_1.MathUtils.Clamp(Math.atan2(t, a); this.R2r[0]; this.R2r[1]) : 0;
-        a = Math.cos(h) * s;
-        t = Math.sin(h) * s;
+        a = Math.abs(h) > MathUtils_1.MathUtils.KindaSmallNumber || Math.abs(t) > MathUtils_1.MathUtils.KindaSmallNumber ? MathUtils_1.MathUtils.Clamp(Math.atan2(t, h); this.R2r[0]; this.R2r[1]) : 0;
+        h = Math.cos(a) * s;
+        t = Math.sin(a) * s;
         i.X = -t;
-        i.Y = a;
+        i.Y = h;
         i.Z = e
     }
     A2r()
@@ -325,36 +332,36 @@ this.ActorComp.Actor.GetName()], ["AnimName", e])
 this.ActorComp.Owner.GetName()], ["AnimInstance";
 this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
-    static LerpDirect2dByMaxAngle(t, i, e, s; a = !1)
+    static LerpDirect2dByMaxAngle(t, i, e, s; h = !1)
     {
-        let h = MathUtils_1.MathUtils.GetAngleByVector2D(t);
-        n = (h < SPLIT_LINE && (h += 360), MathUtils_1.MathUtils.GetAngleByVector2D(i));
+        let a = MathUtils_1.MathUtils.GetAngleByVector2D(t);
+        n = (a < SPLIT_LINE && (a += 360), MathUtils_1.MathUtils.GetAngleByVector2D(i));
         n < SPLIT_LINE && (n += 360);
         t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg;
         i = Math.asin(i.Z) * MathUtils_1.MathUtils.RadToDeg;
-        let r = n - h;
-        o = (a && (180 < r ? r -= 360 : r < -180 && (r += 360)), i - t);
-        a = Math.sqrt(r * r + o * o), e < a && (r *= e / a, o *= e / a);
-        i = h + r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "AngleOffset Final", ["resultAngle", i]);
+        let r = n - a;
+        o = (h && (180 < r ? r -= 360 : r < -180 && (r += 360)), i - t);
+        h = Math.sqrt(r * r + o * o), e < h && (r *= e / h, o *= e / h);
+        i = a + r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "AngleOffset Final", ["resultAngle", i]);
         e = t + o;
-        a = e * MathUtils_1.MathUtils.DegToRad;
-        s.Z = Math.sin(a);
-        t = Math.cos(a);
+        h = e * MathUtils_1.MathUtils.DegToRad;
+        s.Z = Math.sin(h);
+        t = Math.cos(h);
         s.X = Math.cos(i * MathUtils_1.MathUtils.DegToRad) * t;
         s.Y = Math.sin(i * MathUtils_1.MathUtils.DegToRad) * t
     }
-    static LerpVector2dByAlpha(t, i, e, s; a = !1)
+    static LerpVector2dByAlpha(t, i, e, s; h = !1)
     {
-        let h = MathUtils_1.MathUtils.GetAngleByVector2D(t);
-        n = (h < SPLIT_LINE && (h += 360), MathUtils_1.MathUtils.GetAngleByVector2D(i));
+        let a = MathUtils_1.MathUtils.GetAngleByVector2D(t);
+        n = (a < SPLIT_LINE && (a += 360), MathUtils_1.MathUtils.GetAngleByVector2D(i));
         n < SPLIT_LINE && (n += 360);
         t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg;
         i = Math.asin(i.Z) * MathUtils_1.MathUtils.RadToDeg;
-        let r = n - h;
-        a && (180 < r ? r -= 360 : r < -180 && (r += 360));
-        a = i - t, r *= e, a *= e;
-        i = h + r;
-        e = (t + a) * MathUtils_1.MathUtils.DegToRad;
+        let r = n - a;
+        h && (180 < r ? r -= 360 : r < -180 && (r += 360));
+        h = i - t, r *= e, h *= e;
+        i = a + r;
+        e = (t + h) * MathUtils_1.MathUtils.DegToRad;
         s.Z = Math.sin(e);
         t = Math.cos(e);
         s.X = Math.cos(i * MathUtils_1.MathUtils.DegToRad) * t;
@@ -385,16 +392,16 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     {
         if (this.Actor)
         {
-            var t = this.Entity.GetComponent(193)?.IsInFighting ?? !1;
+            var t = this.Entity.GetComponent(194)?.IsInFighting ?? !1;
             i = 0 < this.ForceDisableAnimOptimizationSet.size;
             e = i || t;
             s = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-            a = this.RefreshVisibilityBasedAnimTickOption(i, t);
+            h = this.RefreshVisibilityBasedAnimTickOption(i, t);
             for (let t = 0; t < s.Num(); t++)
             {
-                var h = s.Get(t);
-                h.bEnableUpdateRateOptimizations = !e;
-                this.NoUpdateMeshes?.has(h) ? h.VisibilityBasedAnimTickOption = 3 : h.VisibilityBasedAnimTickOption = a
+                var a = s.Get(t);
+                a.bEnableUpdateRateOptimizations = !e;
+                this.NoUpdateMeshes?.has(a) ? a.VisibilityBasedAnimTickOption = 3 : a.VisibilityBasedAnimTickOption = h
             }
         }
     }
@@ -422,13 +429,13 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
             e = !1;
             for (let t = 0; t < s.CompositeSections.Num(); t++)
             {
-                var a = s.CompositeSections.Get(t);
-                if (a.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION))
+                var h = s.CompositeSections.Get(t);
+                if (h.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION))
                 {
                     i = !0;
                     break
                 }
-                if (a.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME))
+                if (h.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME))
                 {
                     e = !0;
                     break
@@ -441,20 +448,20 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     {
         var e = t.CompositeSections;
         s = e.Num();
-        let a = !1;
+        let h = !1;
         for (let t = 0; t < s; t++)
             if (e.Get(t).SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION))
             {
-                a = !0;
+                h = !0;
                 break
-            } a ? this.MainAnimInstance.Montage_GetCurrentSection().op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || this.MainAnimInstance.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION, t) : i ? this.MainAnimInstance.Montage_Stop(.5, t) : this.UpdateLoopState(t, !1)
+            } h ? this.MainAnimInstance.Montage_GetCurrentSection().op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || this.MainAnimInstance.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION, t) : i ? this.MainAnimInstance.Montage_Stop(.5, t) : this.UpdateLoopState(t, !1)
     }
     OnTick(t)
     {
         for (var [, i] of this.DIv) i.OnTick(t)
     }
 };
-BaseAnimationComponent.Cdy = Quat_1.Quat.Create();
-BaseAnimationComponent = BaseAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(49)], BaseAnimationComponent);
+BaseAnimationComponent.Cfy = Quat_1.Quat.Create();
+BaseAnimationComponent = BaseAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(50)], BaseAnimationComponent);
 exports.BaseAnimationComponent = BaseAnimationComponent;
 //# sourceMappingURL=BaseAnimationComponent.js.map

@@ -130,9 +130,9 @@ this.nKi]]
         this.GetExtendToggle(1)?.SetToggleState(e);
         this.uKi();
         this.GetText(8)?.SetUIActive(ControllerHolder_1.ControllerHolder.PhotographController.IsSatisfyAllConditions());
-        this.qzy(), PhotographController_1.PhotographController.PrepareFightPhotoCapture(), await this.oIv(), PhotographController_1.PhotographController.OnFightPhotoCaptured()
+        this.dhS(), PhotographController_1.PhotographController.PrepareFightPhotoCapture(), await this.oIv(), PhotographController_1.PhotographController.OnFightPhotoCaptured()
     }
-    qzy()
+    dhS()
     {
         var e = Info_1.Info.IsXSXPlatform();
         this.GetButton(2)?.RootUIComp.SetUIActive(!e)

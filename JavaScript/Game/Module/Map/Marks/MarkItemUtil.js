@@ -13,6 +13,7 @@ CaveHoleMarkItem_1 = require("./MarkItem/CaveHoleMarkItem");
 ConfigMarkItem_1 = require("./MarkItem/ConfigMarkItem");
 CorniceMeetingMarkItem_1 = require("./MarkItem/CorniceMeetingMarkItem");
 CustomMarkItem_1 = require("./MarkItem/CustomMarkItem");
+DollGrabMachineMarkItem_1 = require("./MarkItem/DollGrabMachineMarkItem");
 DreamLinkRunMarkItem_1 = require("./MarkItem/DreamLinkRunMarkItem");
 DynamicEntityMarkItem_1 = require("./MarkItem/DynamicEntityMarkItem");
 EnrichmentAreaItem_1 = require("./MarkItem/EnrichmentAreaItem");
@@ -47,7 +48,6 @@ TreasureBoxDetectorMarkItem_1 = require("./MarkItem/TreasureBoxDetectorMarkItem"
 TreasureBoxMarkItem_1 = require("./MarkItem/TreasureBoxMarkItem");
 VillageInfrMarkItem_1 = require("./MarkItem/VillageInfrMarkItem");
 VillageInfrTreeMarkItem_1 = require("./MarkItem/VillageInfrTreeMarkItem");
-DollGrabMachineMarkItem_1 = require("./MarkItem/DollGrabMachineMarkItem");
 class MarkItemUtil
 {
     static Create(r, a, t, k)

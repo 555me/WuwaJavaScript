@@ -54,13 +54,13 @@ class WuWaGoGameModeBase
         this.GW0 = !1;
         this.Qsv = void 0;
         this.Xsv = !1;
-        this.Rdy = !1;
-        this.TvS = void 0;
+        this.$fy = !1;
+        this.UUS = void 0;
         this.OQe = 0;
         this.Giv = void 0;
         this.Kyv = !1;
-        this.jTy = new Map;
-        this.$Ty = void 0;
+        this.zDy = new Map;
+        this.JDy = void 0;
         this.Qyv = (t, e) =>
         {
             for (const i of this.AllRoleControllers.values())
@@ -69,11 +69,11 @@ class WuWaGoGameModeBase
         this.Jze = t =>
         {
             var e = this.AllRoleControllers.get(t);
-            if (e && (!this.Xsv || e.Role.IsMonster)) return e.Role.IsMonster ? this.DeactivatedDeadRoleControllers.has(e) ? void 0 : (this.bW0(e), void this.DeactivatedDeadRoleControllers.add(e)) : void(this.IsDamageBatchActive() ? this.$Ty = t : this.WTy(e.Role))
+            if (e && (!this.Xsv || e.Role.IsMonster)) return e.Role.IsMonster ? this.DeactivatedDeadRoleControllers.has(e) ? void 0 : (this.bW0(e), void this.DeactivatedDeadRoleControllers.add(e)) : void(this.IsDamageBatchActive() ? this.JDy = t : this.ZDy(e.Role))
         };
-        this.KTy = (t, e) =>
+        this.eAy = (t, e) =>
         {
-            t ? this.jTy.set(e, (this.jTy.get(e) ?? 0) + 1) : void 0 === (t = this.jTy.get(e)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "收到未开始的批处理伤害机关结束事件", ["reason", e]) : (t <= 1 ? this.jTy.delete(e) : this.jTy.set(e, t - 1); this.IsDamageBatchActive() || this.QTy())
+            t ? this.zDy.set(e, (this.zDy.get(e) ?? 0) + 1) : void 0 === (t = this.zDy.get(e)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "收到未开始的批处理伤害机关结束事件", ["reason", e]) : (t <= 1 ? this.zDy.delete(e) : this.zDy.set(e, t - 1); this.IsDamageBatchActive() || this.tAy())
         };
         this.jB0 = (t, e) =>
         {
@@ -109,7 +109,7 @@ class WuWaGoGameModeBase
         });
         this.LZs();
         this.is0(t);
-        this.tv0(t), t.UnlockAllEntities(), await this.RvS(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.L2v();
+        this.tv0(t), t.UnlockAllEntities(), await this.xUS(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.L2v();
         this.Ysv();
         this.zW0();
         this.OnStart()
@@ -120,12 +120,12 @@ class WuWaGoGameModeBase
         try
         {
             UiManager_1.UiManager.CloseView("WuWaGoView");
-            this.LvS();
+            this.BUS();
             this.DZs();
             this.Oiv();
             this.Kyv = !1;
-            this.jTy.clear();
-            this.$Ty = void 0;
+            this.zDy.clear();
+            this.JDy = void 0;
             this.PW0();
             for (var [, t] of this.AllRoleControllers) t.Destroy();
             this.AllRoleControllers.clear();
@@ -151,37 +151,37 @@ class WuWaGoGameModeBase
         this.RollbackManager?.TickYield();
         this.RollbackManager?.IsRestoring || (this.OnTick(t); this.TL0(t))
     }
-    async RvS()
+    async xUS()
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel;
         e = (t.IsTeamReady || (e = t.LoadTeamPromise?.Promise) && await Promise.race([e.catch(() =>
         {}), TimerSystem_1.TimerSystem.Wait(DISABLE_ENTITY_WAIT_TIMEOUT_MS)]); t.GetCurrentEntity?.Entity);
-        e && (this.TvS = e; this.OQe = e.Disable(WUWAGO))
+        e && (this.UUS = e; this.OQe = e.Disable(WUWAGO))
     }
-    LvS()
+    BUS()
     {
-        this.TvS && (this.TvS.Enable(this.OQe, WUWAGO); this.TvS = void 0; this.OQe = 0)
+        this.UUS && (this.UUS.Enable(this.OQe, WUWAGO); this.UUS = void 0; this.OQe = 0)
     }
     OnTick(t)
     {}
     LZs()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.KTy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Qyv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.eAy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Qyv)
     }
     DZs()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.KTy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Qyv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.eAy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.jB0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnimNotifyMaterialControllerHandleAdded; this.Qyv)
     }
     IsDamageBatchActive()
     {
-        return 0 < this.jTy.size
+        return 0 < this.zDy.size
     }
-    QTy()
+    tAy()
     {
-        var t = this.$Ty;
-        void 0 !== t && (this.$Ty = void 0; t = this.AllRoleControllers.get(t)) && !t.Role.IsMonster && t.Role.IsDead && this.WTy(t.Role)
+        var t = this.JDy;
+        void 0 !== t && (this.JDy = void 0; t = this.AllRoleControllers.get(t)) && !t.Role.IsMonster && t.Role.IsDead && this.ZDy(t.Role)
     }
-    WTy(t)
+    ZDy(t)
     {
         this.Kyv || (t.DeathCount++; this.zW0(); this.RollbackManager.FlushPendingPlayerActionTracking(); this.Kyv = !0; this.Xyv().finally(() =>
         {
@@ -253,7 +253,7 @@ class WuWaGoGameModeBase
                         let t = Promise.resolve();
                         const o = async (t, e) =>
                         {
-                            this.Rdy || (await t(); this.Rdy) || e && await this.RoundManager.RunResolutionPhaseAsync()
+                            this.$fy || (await t(); this.$fy) || e && await this.RoundManager.RunResolutionPhaseAsync()
                         };
                         for (const s of e)
                             if (s.Type === IComponent_1.EWuWaGoHintStepType.Move)
@@ -278,7 +278,7 @@ class WuWaGoGameModeBase
     }
     RequestInterruptPlayTipCinematic()
     {
-        this.Xsv && (this.Rdy = !0)
+        this.Xsv && (this.$fy = !0)
     }
     async RollbackToLastStepAsync()
     {
@@ -346,7 +346,7 @@ class WuWaGoGameModeBase
     }
     Jsv(t)
     {
-        this.Xsv !== t && ((this.Xsv = t) && (this.Rdy = !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged, t); this.zW0())
+        this.Xsv !== t && ((this.Xsv = t) && (this.$fy = !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged, t); this.zW0())
     }
     Ysv()
     {

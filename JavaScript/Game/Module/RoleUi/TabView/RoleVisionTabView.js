@@ -216,7 +216,7 @@ this.Ql_]]
     OnBeforeShow()
     {
         ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
-        this.TTy();
+        this.oDy();
         this.CCo ? (this.PlayMontageStart(!0); this.CCo = !1) : this.mCo ? (this.PlayMontageStart(!0); this.mCo = !1) : this.PlayMontageStart();
         this.b9i = 0;
         this.Og();
@@ -259,9 +259,9 @@ this.Ql_]]
     }
     OnBeforeHide()
     {
-        this.B$y(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
+        this.PiS(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
     }
-    B$y()
+    PiS()
     {
         this.T9i?.SetResult(!0);
         this.hCo = !1;
@@ -375,7 +375,7 @@ this.Ql_]]
         this.A9i = -1;
         this.P9i = -1
     }
-    TTy()
+    oDy()
     {
         var i = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         i && (i = i.Model, UiModelUtil_1.UiModelUtil.StopFade(i), UiModelUtil_1.UiModelUtil.SetDitherEffect(i, 1), UiModelUtil_1.UiModelUtil.SetVisible(i, !0))

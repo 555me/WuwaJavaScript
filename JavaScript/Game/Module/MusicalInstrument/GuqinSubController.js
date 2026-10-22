@@ -36,36 +36,36 @@ class GuqinSubController extends MusicalInstrumentSubController_1.MusicalInstrum
     constructor()
     {
         super(...arguments);
-        this.Lwy = void 0;
-        this.bwy = void 0;
-        this.jsy = void 0;
-        this.gpy = void 0;
+        this.QUy = void 0;
+        this.XUy = void 0;
+        this.Jhy = void 0;
+        this.JMy = void 0;
         this.X9e = void 0;
         this.hjs = void 0;
-        this.tiS = !1;
-        this.iiS = !1;
-        this.ufS = !1;
-        this.cfS = !1;
-        this.bdS = () =>
+        this.buS = !1;
+        this.PuS = !1;
+        this.YRS = !1;
+        this.zRS = !1;
+        this.hIS = () =>
         {
             ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
         };
-        this.zKy = () =>
+        this.IoS = () =>
         {
-            this.mcS() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:弹琴实体已被换下,触发退出", ["Old";
+            this.jMS() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:弹琴实体已被换下,触发退出", ["Old";
 this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id]), ControllerHolder_1.ControllerHolder.MusicalInstrumentController.Exit(
             {
                 Type: this.GetType()
             }))
         };
-        this.gcS = () =>
+        this.$MS = () =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:世界模式已切换,触发退出"), ControllerHolder_1.ControllerHolder.MusicalInstrumentController.Exit(
             {
                 Type: this.GetType()
             })
         };
-        this.fpy = () =>
+        this.ZMy = () =>
         {
             var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId;
             void 0 !== e && 0 < e && (e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e), ControllerHolder_1.ControllerHolder.MusicalInstrumentController.Exit(
@@ -89,39 +89,39 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
         };
         this.bJe = (e, t) =>
         {
-            e === this.X9e?.Id && t === SKILL_ID && (this.tiS = !0; this.Dwy())
+            e === this.X9e?.Id && t === SKILL_ID && (this.buS = !0; this.zUy())
         }
     }
     GetType()
     {
         return 0
     }
-    dfS()
+    JRS()
     {
         var e = ModelManager_1.ModelManager.GameModeModel;
-        return e.WorldDone ? e.IsTeleport ? "传送中" : e.ChangeModeState ? "切换世界模式中" : this.iiS ? "进入已被取消" : this.mcS() ? "弹琴实体已被换下" : this.ufS && !this.siS() ? "弹琴技能已被打断" : void 0 : "世界未就绪"
+        return e.WorldDone ? e.IsTeleport ? "传送中" : e.ChangeModeState ? "切换世界模式中" : this.PuS ? "进入已被取消" : this.jMS() ? "弹琴实体已被换下" : this.YRS && !this.xuS() ? "弹琴技能已被打断" : void 0 : "世界未就绪"
     }
-    mfS()
+    ZRS()
     {
-        var e = this.dfS();
+        var e = this.JRS();
         return void 0 !== e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入中止", ["Reason", e]), !0)
     }
     async OnEnter(e)
     {
         var t = this.GetSubModel()?.GetQteData();
-        if (this.mfS() || void 0 === t && this.oiS()) return !1;
+        if (this.ZRS() || void 0 === t && this.DuS()) return !1;
         this.eUe();
-        this.fcS(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(void 0 === t ? 26 : 0, 3, "GuqinSubController.Enter", BLACK_FADE_TIME), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-黑幕已打开");
+        this.WMS(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(void 0 === t ? 26 : 0, 3, "GuqinSubController.Enter", BLACK_FADE_TIME), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-黑幕已打开");
         var i = await this.isr(t);
-        return i || this.riS(t), i
+        return i || this.AuS(t), i
     }
     CancelEnter()
     {
-        this.iiS = !0;
+        this.PuS = !0;
         this.QKg();
-        this.Dwy()
+        this.zUy()
     }
-    oiS()
+    DuS()
     {
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId;
         if (void 0 === e || e <= 0) return !1;
@@ -130,7 +130,7 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
         e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e);
         return e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e), !0
     }
-    async pcS()
+    async QMS()
     {
         if (!UiManager_1.UiManager.IsViewOpen("BattleView"))
         {
@@ -141,71 +141,71 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
             }), await e.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-BattleView已重置")
         }
     }
-    async vcS()
+    async XMS()
     {
-        var e = await this.Omy(Protocol_1.Aki.Protocol.Tdy.Proto_OpEnter);
+        var e = await this.HCy(Protocol_1.Aki.Protocol.Tfy.Proto_OpEnter);
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-服务器应答", ["Success", e]), !e) return !1;
-        if (this.cfS = !0; this.mfS() || this.oiS()) return !1;
-        if (this.$sy(!1), !this.ycS()) return !1;
+        if (this.zRS = !0; this.ZRS() || this.DuS()) return !1;
+        if (this.Zhy(!1), !this.YMS()) return !1;
         if (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillEnd; this.bJe), !await this.HRr()) return !1;
-        this.ufS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-技能已释放");
+        this.YRS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-技能已释放");
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId;
-        return this.gpy = new LevelConditionRegistry_1.ConditionPassCallback(this.fpy), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(e; this.gpy), !0
+        return this.JMy = new LevelConditionRegistry_1.ConditionPassCallback(this.ZMy), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(e; this.JMy), !0
     }
-    ScS()
+    zMS()
     {
-        this.$sy(!1);
+        this.Zhy(!1);
         var e = ConfigManager_1.ConfigManager.GuQinActivityConfig.GetGuQinActivityParamById(ACTIVITYID).UiCameraId;
-        return this.jsy = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !1), !!this.ycS() && (this.Wsy(), !0)
+        return this.Jhy = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !1), !!this.YMS() && (this.ely(), !0)
     }
     async isr(e)
     {
         var t;
-        return !(this.mfS() || void 0 === e && this.oiS() || (await this.pcS(); this.mfS()) || (void 0 === e ? !await this.vcS() : !this.ScS()) || (await this.I2y(CharacterNameDefines_1.CharacterNameDefines.START_SECTION), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-已到Start段"); this.mfS()) || (0 < (t = this.T2y()) && await TimerSystem_1.TimerSystem.Wait(t * TimeUtil_1.TimeUtil.InverseMillisecond); this.mfS()) || (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(void 0 === e ? 26 : 0, "GuqinSubController.Enter", void 0, BLACK_FADE_TIME), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-黑幕已关闭"), await this.I2y(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-已到Loop段"); this.mfS()) || (t = await this.YDi(); this.mfS()) || (t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入完成"), 0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-打开界面失败"), 1)))
+        return !(this.ZRS() || void 0 === e && this.DuS() || (await this.QMS(); this.ZRS()) || (void 0 === e ? !await this.XMS() : !this.zMS()) || (await this.I5y(CharacterNameDefines_1.CharacterNameDefines.START_SECTION), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-已到Start段"); this.ZRS()) || (0 < (t = this.T5y()) && await TimerSystem_1.TimerSystem.Wait(t * TimeUtil_1.TimeUtil.InverseMillisecond); this.ZRS()) || (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(void 0 === e ? 26 : 0, "GuqinSubController.Enter", void 0, BLACK_FADE_TIME), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-黑幕已关闭"), await this.I5y(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-已到Loop段"); this.ZRS()) || (t = await this.YDi(); this.ZRS()) || (t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入完成"), 0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-打开界面失败"), 1)))
     }
-    riS(e)
+    AuS(e)
     {
         var t;
-        this.McS();
-        this.cfS && (this.Omy(Protocol_1.Aki.Protocol.Tdy.Proto_OpExit); this.cfS = !1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.bJe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.bJe);
+        this.JMS();
+        this.zRS && (this.HCy(Protocol_1.Aki.Protocol.Tfy.Proto_OpExit); this.zRS = !1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.bJe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.bJe);
         this.QKg();
-        this.Dwy();
-        this.Ksy(), void 0 === e ? this.gpy && (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId, LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(t; this.gpy)) : this.jsy && (this.w2y(), UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.jsy); this.jsy = void 0);
-        this.$sy(!0), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(void 0 === e ? 26 : 0, "GuqinSubController.Enter", void 0, BLACK_FADE_TIME);
-        this.eZy()
+        this.zUy();
+        this.tly(), void 0 === e ? this.JMy && (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId, LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(t; this.JMy)) : this.Jhy && (this.w5y(), UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.Jhy); this.Jhy = void 0);
+        this.Zhy(!0), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(void 0 === e ? 26 : 0, "GuqinSubController.Enter", void 0, BLACK_FADE_TIME);
+        this.wlS()
     }
     eUe()
     {
         InputManager_1.InputManager.RegisterLockShortcutKeyReason("MusicalInstrument.ChineseZither");
-        this.Uqy(!0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.bdS), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
+        this.j6y(!0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.hIS), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
-    eZy()
+    wlS()
     {
         InputManager_1.InputManager.RemoveLockShortcutKeyReason("MusicalInstrument.ChineseZither");
-        this.Uqy(!1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.bdS), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
+        this.j6y(!1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.hIS), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
-    Uqy(e)
+    j6y(e)
     {
         var t = this.GetSubModel();
         t ? t.IsInputRestricted = e : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到SubModel")
     }
-    fcS()
+    WMS()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.zKy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMode; this.gcS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.IoS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMode; this.$MS)
     }
-    McS()
+    JMS()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.zKy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMode; this.gcS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.IoS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMode; this.$MS)
     }
-    ycS()
+    YMS()
     {
         return this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, void 0 !== this.X9e || (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:进入-取不到弹琴实体"), !1)
     }
-    EcS()
+    ZMS()
     {
         return void 0 !== this.X9e && this.X9e === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity
     }
-    mcS()
+    jMS()
     {
         return void 0 !== this.X9e && this.X9e !== ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity
     }
@@ -213,38 +213,38 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
     {
         return this.hjs = await UiManager_1.UiManager.OpenViewAsync("ChineseZitherView"), void 0 !== this.hjs
     }
-    Ksy()
+    tly()
     {
         void 0 !== this.hjs && (UiManager_1.UiManager.CloseViewById(this.hjs); this.hjs = void 0)
     }
-    $sy(e)
+    Zhy(e)
     {
         e ? ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.ShowBattleView(10) : ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.HideBattleView(10, [27])
     }
     async OnExit(e)
     {
         var t = this.GetSubModel()?.GetQteData();
-        i = (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出开始", ["HasQte", void 0 !== t]); this.McS(); this.Dwy(); this.Ksy(), void 0 === t ? (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId, LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(i; this.gpy); this.EcS() && (this.QKg(), await this.I2y(CharacterNameDefines_1.CharacterNameDefines.END_SECTION), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-已到End段")) : (this.EcS() && (this.Qsy(), await this.R2y(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-QTE音频已结束"); this.EcS() && (this.w2y(), await this.I2y(CharacterNameDefines_1.CharacterNameDefines.END_SECTION), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-已到End段")); this.L2y(CharacterNameDefines_1.CharacterNameDefines.END_SECTION));
-        r = this.b2y();
-        return void 0 !== i && (await this.P2y(i - r - BLACK_FADE_TIME), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-已到淡出位置", ["EndTime", i], ["BlendOutTime", r]), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.bJe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.bJe), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(void 0 === t ? 26 : 0, 3, "GuqinSubController.Exit", BLACK_FADE_TIME), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-黑幕已打开"), void 0 !== t && UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.jsy);
-        this.$sy(!0);
-        this.eZy(), void 0 === t ? (await this.Omy(Protocol_1.Aki.Protocol.Tdy.Proto_OpExit), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-服务器已应答"), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(26, "GuqinSubController.Exit", void 0, BLACK_FADE_TIME)) : (this.EcS() ? ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_InstrumentQte, "" + t.QteId) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "GuqinSubController.Exit", void 0, BLACK_FADE_TIME); this.GetSubModel()?.ClearQteData()), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出完成"), !0
+        i = (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出开始", ["HasQte", void 0 !== t]); this.JMS(); this.zUy(); this.tly(), void 0 === t ? (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(MusicalInstrumentDefine_1.GUQIN_ITEM_ID).RestrictConditionGroupId, LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(i; this.JMy); this.ZMS() && (this.QKg(), await this.I5y(CharacterNameDefines_1.CharacterNameDefines.END_SECTION), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-已到End段")) : (this.ZMS() && (this.ily(), await this.R5y(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-QTE音频已结束"); this.ZMS() && (this.w5y(), await this.I5y(CharacterNameDefines_1.CharacterNameDefines.END_SECTION), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-已到End段")); this.L5y(CharacterNameDefines_1.CharacterNameDefines.END_SECTION));
+        r = this.b5y();
+        return void 0 !== i && (await this.P5y(i - r - BLACK_FADE_TIME), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-已到淡出位置", ["EndTime", i], ["BlendOutTime", r]), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.bJe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.bJe), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(void 0 === t ? 26 : 0, 3, "GuqinSubController.Exit", BLACK_FADE_TIME), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-黑幕已打开"), void 0 !== t && UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.Jhy);
+        this.Zhy(!0);
+        this.wlS(), void 0 === t ? (await this.HCy(Protocol_1.Aki.Protocol.Tfy.Proto_OpExit), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出-服务器已应答"), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(26, "GuqinSubController.Exit", void 0, BLACK_FADE_TIME)) : (this.ZMS() ? ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_InstrumentQte, "" + t.QteId) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "GuqinSubController.Exit", void 0, BLACK_FADE_TIME); this.GetSubModel()?.ClearQteData()), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:退出完成"), !0
     }
     async HRr()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return e?.Valid && e?.Entity ? ((e = await e.Entity.GetComponent(45)?.BeginSkillAsync(SKILL_ID) ?? !1) || Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:弹琴技能释放失败"), e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到当前实体"), !1)
+        return e?.Valid && e?.Entity ? ((e = await e.Entity.GetComponent(46)?.BeginSkillAsync(SKILL_ID) ?? !1) || Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:弹琴技能释放失败"), e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到当前实体"), !1)
     }
-    siS()
+    xuS()
     {
-        return (this.X9e?.Entity?.GetComponent(45))?.CurrentSkill?.SkillId === SKILL_ID
+        return (this.X9e?.Entity?.GetComponent(46))?.CurrentSkill?.SkillId === SKILL_ID
     }
     QKg()
     {
         var e, t;
-        (this.X9e?.Entity?.GetComponent(45))?.CurrentSkill?.SkillId === SKILL_ID && ((e = this.X9e?.Entity?.GetComponent(225)) ? (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(END_GUQIN_TAG_NAME), e.HasTag(t) || e.AddTag(t)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到Tag组件"))
+        (this.X9e?.Entity?.GetComponent(46))?.CurrentSkill?.SkillId === SKILL_ID && ((e = this.X9e?.Entity?.GetComponent(227)) ? (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(END_GUQIN_TAG_NAME), e.HasTag(t) || e.AddTag(t)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到Tag组件"))
     }
-    async R2y()
+    async R5y()
     {
         var e = this.GetSubModel()?.GetQteData()?.AudioEvent;
         if (e)
@@ -268,49 +268,49 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
             Type: this.GetType()
         })
     }
-    Wsy()
+    ely()
     {
         var e;
         t = ConfigManager_1.ConfigManager.GuQinActivityConfig?.GetGuQinActivityParamById(ACTIVITYID);
-        t ? (t = (1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.MaleMontagePaths : t.FemaleMontagePaths)[0], (e = this.X9e?.Entity?.GetComponent(195)) ? e.MontageManager.PlayMontage(
+        t ? (t = (1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.MaleMontagePaths : t.FemaleMontagePaths)[0], (e = this.X9e?.Entity?.GetComponent(196)) ? e.MontageManager.PlayMontage(
         {
             MontagePath: t,
             InSectionToStartMontageAt: CharacterNameDefines_1.CharacterNameDefines.START_SECTION
         }) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到动画组件")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到活动配置", ["ActivityId", ACTIVITYID])
     }
-    async I2y(i)
+    async I5y(i)
     {
-        if (!this.tiS && this.EcS())
+        if (!this.buS && this.ZMS())
         {
-            var e = this.X9e?.Entity?.GetComponent(195);
+            var e = this.X9e?.Entity?.GetComponent(196);
             if (e)
             {
-                this.Dwy();
+                this.zUy();
                 var r = new CustomPromise_1.CustomPromise;
-                this.Lwy = r;
+                this.QUy = r;
                 const n = e.MainAnimInstance;
                 let t = !1;
-                this.bwy = TimerSystem_1.TimerSystem.Forever(() =>
+                this.XUy = TimerSystem_1.TimerSystem.Forever(() =>
                 {
                     var e = n?.GetCurrentActiveMontage();
-                    e && n ? (t = !0, n.Montage_GetCurrentSection(e).op_Equality(i) && this.Dwy()) : t && this.Dwy()
+                    e && n ? (t = !0, n.Montage_GetCurrentSection(e).op_Equality(i) && this.zUy()) : t && this.zUy()
                 }, TimerSystem_1.MIN_TIME), await r.Promise
             }
             else Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到动画组件")
         }
     }
-    Dwy()
+    zUy()
     {
-        this.bwy?.Valid() && this.bwy.Remove();
-        this.bwy = void 0;
-        this.Lwy?.SetResult(void 0);
-        this.Lwy = void 0
+        this.XUy?.Valid() && this.XUy.Remove();
+        this.XUy = void 0;
+        this.QUy?.SetResult(void 0);
+        this.QUy = void 0
     }
-    L2y(t)
+    L5y(t)
     {
-        if (this.EcS())
+        if (this.ZMS())
         {
-            var i = (this.X9e?.Entity?.GetComponent(195))?.MainAnimInstance?.GetCurrentActiveMontage();
+            var i = (this.X9e?.Entity?.GetComponent(196))?.MainAnimInstance?.GetCurrentActiveMontage();
             if (i)
             {
                 var r = i.CompositeSections;
@@ -320,61 +320,61 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
             }
         }
     }
-    async P2y(i)
+    async P5y(i)
     {
-        if (!(i <= 0) && !this.tiS && this.EcS())
+        if (!(i <= 0) && !this.buS && this.ZMS())
         {
-            var e = this.X9e?.Entity?.GetComponent(195);
+            var e = this.X9e?.Entity?.GetComponent(196);
             if (e)
             {
-                this.Dwy();
+                this.zUy();
                 var r = new CustomPromise_1.CustomPromise;
-                this.Lwy = r;
+                this.QUy = r;
                 const n = e.MainAnimInstance;
                 let t = !1;
-                this.bwy = TimerSystem_1.TimerSystem.Forever(() =>
+                this.XUy = TimerSystem_1.TimerSystem.Forever(() =>
                 {
                     var e = n?.GetCurrentActiveMontage();
-                    e && n ? (t = !0, n.Montage_GetPosition(e) >= i && this.Dwy()) : t && this.Dwy()
+                    e && n ? (t = !0, n.Montage_GetPosition(e) >= i && this.zUy()) : t && this.zUy()
                 }, TimerSystem_1.MIN_TIME), await r.Promise
             }
             else Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到动画组件")
         }
     }
-    T2y()
+    T5y()
     {
-        return this.EcS() ? ((this.X9e?.Entity?.GetComponent(195))?.MainAnimInstance?.GetCurrentActiveMontage())?.BlendIn?.BlendTime ?? 0 : 0
+        return this.ZMS() ? ((this.X9e?.Entity?.GetComponent(196))?.MainAnimInstance?.GetCurrentActiveMontage())?.BlendIn?.BlendTime ?? 0 : 0
     }
-    Qsy()
+    ily()
     {
         var e;
         t = ConfigManager_1.ConfigManager.GuQinActivityConfig?.GetGuQinActivityParamById(ACTIVITYID);
-        t ? (t = (1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.MaleMontagePaths : t.FemaleMontagePaths)[1], (e = this.X9e?.Entity?.GetComponent(195)) ? e.MontageManager.PlayMontage(
+        t ? (t = (1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.MaleMontagePaths : t.FemaleMontagePaths)[1], (e = this.X9e?.Entity?.GetComponent(196)) ? e.MontageManager.PlayMontage(
         {
             MontagePath: t,
             InSectionToStartMontageAt: CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION
         }) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到动画组件")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到活动配置", ["ActivityId", ACTIVITYID])
     }
-    w2y()
+    w5y()
     {
-        var e = this.X9e?.Entity?.GetComponent(195);
+        var e = this.X9e?.Entity?.GetComponent(196);
         e ? e.MontageManager.StopMontage(
         {
             Method: 5
         }) : Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:获取不到动画组件")
     }
-    b2y()
+    b5y()
     {
-        return this.EcS() ? ((this.X9e?.Entity?.GetComponent(195))?.MainAnimInstance?.GetCurrentActiveMontage())?.BlendOut?.BlendTime ?? 0 : 0
+        return this.ZMS() ? ((this.X9e?.Entity?.GetComponent(196))?.MainAnimInstance?.GetCurrentActiveMontage())?.BlendOut?.BlendTime ?? 0 : 0
     }
-    async Omy(e)
+    async HCy(e)
     {
-        var t = Protocol_1.Aki.Protocol.ydy.create();
-        e = (t.Y4n = e, await Net_1.Net.CallAsync(17270, t));
+        var t = Protocol_1.Aki.Protocol.yfy.create();
+        e = (t.Y4n = e, await Net_1.Net.CallAsync(21137, t));
         return !!e && !(ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(
         {
             Q4n: e.G9n
-        }, 16415) || !1 === await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise.catch(() => !1) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:等待编队期间场景或模式已切换"), 1))
+        }, 25209) || !1 === await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise.catch(() => !1) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "古琴玩法:等待编队期间场景或模式已切换"), 1))
     }
     GetView()
     {
@@ -383,7 +383,7 @@ this.X9e?.Id], ["New", ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEnti
     OnGamepadCameraZoom(e, t)
     {
         var i;
-        Info_1.Info.IsInGamepad() && void 0 === this.GetSubModel()?.GetQteData() && !UiManager_1.UiManager.IsViewOpen("HelpView") && (i = this.X9e?.Entity?.GetComponent(70)) && (t = 80 * t, i.HandleInputAxis(InputEnums_1.EInputAxis.Zoom, t))
+        Info_1.Info.IsInGamepad() && void 0 === this.GetSubModel()?.GetQteData() && !UiManager_1.UiManager.IsViewOpen("HelpView") && (i = this.X9e?.Entity?.GetComponent(71)) && (t = 80 * t, i.HandleInputAxis(InputEnums_1.EInputAxis.Zoom, t))
     }
 }
 exports.GuqinSubController = GuqinSubController;

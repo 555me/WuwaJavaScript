@@ -32,6 +32,7 @@ LevelEffectModel_1 = require("../LevelGamePlay/LevelEffect/LevelEffectModel");
 LevelGamePlayModel_1 = require("../LevelGamePlay/LevelGamePlayModel");
 LevelGeneralModel_1 = require("../LevelGamePlay/LevelGeneralModel");
 LifePointModel_1 = require("../LevelGamePlay/LifePoint/LifePointModel");
+PianoGameplayModel_1 = require("../LevelGamePlay/PianoGameplay/PianoGameplayModel");
 ParkourModel_1 = require("../LevelGamePlay/Parkour/ParkourModel");
 ProjectorModel_1 = require("../LevelGamePlay/ProjectorPuzzle/ProjectorModel");
 ResetPlayerModel_1 = require("../LevelGamePlay/ResetPlayer/ResetPlayerModel");
@@ -730,7 +731,8 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.RoverlikeModel = new RoverlikeModel_1.RoverlikeModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RoverlikeModel);
         ModelManager_1.ModelManager.FightPhotoModel = new FightPhotoModel_1.FightPhotoModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FightPhotoModel);
         ModelManager_1.ModelManager.DangoBrawlModel = new DangoBrawlModel_1.DangoBrawlModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.DangoBrawlModel);
-        ModelManager_1.ModelManager.ElementalCasketModel = new ElementalCasketModel_1.ElementalCasketModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ElementalCasketModel), ModelManager_1.ModelManager.Init(), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e =>
+        ModelManager_1.ModelManager.ElementalCasketModel = new ElementalCasketModel_1.ElementalCasketModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ElementalCasketModel);
+        ModelManager_1.ModelManager.PianoGameplayModel = new PianoGameplayModel_1.PianoGameplayModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.PianoGameplayModel), ModelManager_1.ModelManager.Init(), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e =>
         {
             e && e.KuroDemoInteractModel && (ModelManager_1.ModelManager.KuroDemoInteractModel = new e.KuroDemoInteractModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.KuroDemoInteractModel), ModelManager_1.ModelManager.KuroDemoInteractModel.Init())
         }), !0

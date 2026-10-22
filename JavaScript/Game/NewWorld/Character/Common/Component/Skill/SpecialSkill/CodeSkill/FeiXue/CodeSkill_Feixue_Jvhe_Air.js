@@ -21,50 +21,50 @@ class CodeSkill_Feixue_Jvhe_Air extends CodeSkillBase_1.CodeSkillBase
     constructor()
     {
         super(...arguments);
-        this.Nzv = void 0;
-        this.Bzv = !1;
-        this.rzv = !1;
-        this.Jzv = !1;
-        this.Zzv = !1;
-        this.Vzv = (t, e) =>
+        this.Xzv = void 0;
+        this.Hzv = !1;
+        this.uzv = !1;
+        this.sJv = !1;
+        this.aJv = !1;
+        this.Yzv = (t, e) =>
         {
-            e && (this.Hzv(); this.jzv())
+            e && (this.zzv(); this.Jzv())
         };
-        this.Gzv = () =>
+        this.$zv = () =>
         {
-            this.Bzv = !0;
-            this.qzv()
+            this.Hzv = !0;
+            this.Wzv()
         }
     }
     OnBegin(t)
     {
-        this.Hzv();
-        this.qzv();
-        this.Bzv = !1;
-        this.rzv = !1;
-        this.Jzv = !1;
-        this.$zv(t);
-        0 === this.Wzv() ? this.Kzv(t, JVHE_MONTAGE_INDEX, 1) : this.Kzv(t, JVHE_SECOND_MONTAGE_INDEX, 0)
+        this.zzv();
+        this.Wzv();
+        this.Hzv = !1;
+        this.uzv = !1;
+        this.sJv = !1;
+        this.Zzv(t);
+        0 === this.eJv() ? this.tJv(t, JVHE_MONTAGE_INDEX, 1) : this.tJv(t, JVHE_SECOND_MONTAGE_INDEX, 0)
     }
     OnTick(t, e)
     {
         var i;
-        this.Jzv && this.Bzv && !this.rzv && (i = this.Entity.GetComponent(225)) && !i.HasAllTag([40422668, -1867662364]) && (this.rzv = !0, i.HasAnyTag([-1898186757])) && this.EndSelf(e)
+        this.sJv && this.Hzv && !this.uzv && (i = this.Entity.GetComponent(227)) && !i.HasAllTag([40422668, -1867662364]) && (this.uzv = !0, i.HasAnyTag([-1898186757])) && this.EndSelf(e)
     }
     OnEnd(t)
     {
-        this.Jzv = !1;
-        this.Hzv();
-        this.qzv()
+        this.sJv = !1;
+        this.zzv();
+        this.Wzv()
     }
-    $zv(t)
+    Zzv(t)
     {
-        var e = this.Entity.GetComponent(225);
-        e?.HasTag(-169524846) ? (e.HasTag(-1148449449) ? this.Qzv(t, [1108409e3, 1108101702]) : e.HasTag(599362821) ? this.Qzv(t, [1108201005, 1108401003, 1108409003, 1108101702]) : e.HasTag(-1782647705) ? this.Qzv(t, [1108201004, 1108401002, 1108409002, 1108101702]) : this.Qzv(t, [1108201003, 1108401001, 1108409001, 1108101702]); this.Xzv(t, JVHE_BULLET_ID)) : (this.Qzv(t, [1108409e3]); this.Xzv(t, JVHE_NO_STACK_BULLET_ID))
+        var e = this.Entity.GetComponent(227);
+        e?.HasTag(-169524846) ? (e.HasTag(-1148449449) ? this.iJv(t, [1108409e3, 1108101702]) : e.HasTag(599362821) ? this.iJv(t, [1108201005, 1108401003, 1108409003, 1108101702]) : e.HasTag(-1782647705) ? this.iJv(t, [1108201004, 1108401002, 1108409002, 1108101702]) : this.iJv(t, [1108201003, 1108401001, 1108409001, 1108101702]); this.rJv(t, JVHE_BULLET_ID)) : (this.iJv(t, [1108409e3]); this.rJv(t, JVHE_NO_STACK_BULLET_ID))
     }
-    Qzv(t, e)
+    iJv(t, e)
     {
-        var i = this.Entity.GetComponent(192);
+        var i = this.Entity.GetComponent(193);
         s = this.Entity.GetComponent(0)?.GetCreatureDataId();
         if (i && s)
             for (const _ of e) i.AddBuff(_,
@@ -75,7 +75,7 @@ class CodeSkill_Feixue_Jvhe_Air extends CodeSkillBase_1.CodeSkillBase
                 Reason: `技能${t.SkillId}GA${t.AbilityClass?.GetName()}的buff添加`
             })
     }
-    Xzv(t, e)
+    rJv(t, e)
     {
         var i = BulletUtil_1.BulletUtil.GetSkillContextId(this.Entity, t.SkillId);
         BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, e, void 0,
@@ -86,49 +86,49 @@ class CodeSkill_Feixue_Jvhe_Air extends CodeSkillBase_1.CodeSkillBase
             BattleContext: t.BattleContext
         }, i, 1)
     }
-    Wzv()
+    eJv()
     {
         return ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(this.Entity.Id, JVHE_STAGE_BLACKBOARD_KEY) ?? 0
     }
-    Yzv(t)
+    oJv(t)
     {
         ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, JVHE_STAGE_BLACKBOARD_KEY, t)
     }
-    Kzv(t, e, i)
+    tJv(t, e, i)
     {
-        this.Jzv = !0;
+        this.sJv = !0;
         this.SkillComp.PlaySkillMontage(e, "", 0, () =>
         {
             this.EndSelf(t)
         }, () =>
         {
             this.EndSelf(t)
-        }) ? (this.Yzv(i); this.zzv(); this.Ozv()) : this.EndSelf(t)
+        }) ? (this.oJv(i); this.nJv(); this.Kzv()) : this.EndSelf(t)
+    }
+    nJv()
+    {
+        this.zzv();
+        var t = this.Entity.GetComponent(227);
+        this.Xzv = t?.ListenForTagAddOrRemove(-1256279256; this.Yzv)
     }
     zzv()
     {
-        this.Hzv();
-        var t = this.Entity.GetComponent(225);
-        this.Nzv = t?.ListenForTagAddOrRemove(-1256279256; this.Vzv)
+        this.Xzv?.EndTask();
+        this.Xzv = void 0
     }
-    Hzv()
-    {
-        this.Nzv?.EndTask();
-        this.Nzv = void 0
-    }
-    jzv()
+    Jzv()
     {
         var t = this.Entity.Id;
         BulletController_1.BulletController.DestroySpecifiedBullet(t, new UE.FName(GP_BULLET_NAME), !1), BulletController_1.BulletController.DestroySpecifiedBullet(t, new UE.FName(GP_PARRY_BULLET_NAME), !1)
     }
-    Ozv()
+    Kzv()
     {
         var t = this.Entity.GetComponent(19);
-        t && !this.Zzv && (t.AddGameplayEventListener(1386273071; this.Gzv); this.Zzv = !0)
+        t && !this.aJv && (t.AddGameplayEventListener(1386273071; this.$zv); this.aJv = !0)
     }
-    qzv()
+    Wzv()
     {
-        this.Zzv && (this.Zzv = !1; this.Entity.GetComponent(19)?.RemoveGameplayEventListener(1386273071; this.Gzv))
+        this.aJv && (this.aJv = !1; this.Entity.GetComponent(19)?.RemoveGameplayEventListener(1386273071; this.$zv))
     }
 }
 exports.CodeSkill_Feixue_Jvhe_Air = CodeSkill_Feixue_Jvhe_Air;

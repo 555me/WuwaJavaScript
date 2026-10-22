@@ -60,12 +60,12 @@ this.Kng]); this.Ezo())
     }
     NDc()
     {
-        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(225);
+        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(227);
         t && !t.HasTag(this.Nlg) && t.AddTag(this.Nlg)
     }
     VDc()
     {
-        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(225);
+        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(227);
         t && t.HasTag(this.Nlg) && t.RemoveTag(this.Nlg)
     }
     Izo()

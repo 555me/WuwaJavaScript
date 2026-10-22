@@ -47,25 +47,25 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
 {
     static SetEntityRail(e, t)
     {
-        var a = CharacterRailSlideController.lEy.get(e);
-        void 0 !== a && a !== t && CharacterRailSlideController._Ey.get(a) === e && CharacterRailSlideController._Ey.delete(a), CharacterRailSlideController.lEy.set(e, t), CharacterRailSlideController._Ey.set(t, e), CharacterRailSlideController.uEy(t)
+        var a = CharacterRailSlideController.nLy.get(e);
+        void 0 !== a && a !== t && CharacterRailSlideController.sLy.get(a) === e && CharacterRailSlideController.sLy.delete(a), CharacterRailSlideController.nLy.set(e, t), CharacterRailSlideController.sLy.set(t, e), CharacterRailSlideController.aLy(t)
     }
     static RemoveEntityRail(e)
     {
-        var t = CharacterRailSlideController.lEy.get(e);
-        CharacterRailSlideController.lEy.delete(e), void 0 !== t && CharacterRailSlideController._Ey.get(t) === e && CharacterRailSlideController._Ey.delete(t)
+        var t = CharacterRailSlideController.nLy.get(e);
+        CharacterRailSlideController.nLy.delete(e), void 0 !== t && CharacterRailSlideController.sLy.get(t) === e && CharacterRailSlideController.sLy.delete(t)
     }
     static GetEntityRailId(e)
     {
-        return CharacterRailSlideController.lEy.get(e)
+        return CharacterRailSlideController.nLy.get(e)
     }
     static AddRailFollower(t, a, r, l)
     {
-        r = this.dEy(r, t);
+        r = this.lLy(r, t);
         if (r)
         {
-            let e = CharacterRailSlideController.cEy.get(a);
-            e || (e = [], CharacterRailSlideController.cEy.set(a, e));
+            let e = CharacterRailSlideController.hLy.get(a);
+            e || (e = [], CharacterRailSlideController.hLy.set(a, e));
             var i = e.find(e => e.PbDataId === t && e.RailId === a);
             i = (i ? i.Params = r : e.push(
             {
@@ -73,26 +73,26 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                 Params: r,
                 DaPath: l,
                 RailId: a
-            }), CharacterRailSlideController.mEy(a));
+            }), CharacterRailSlideController._Ly(a));
             0 !== i && (r.DelayStartFollow > TimerSystem_1.MIN_TIME ? TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
             {
-                CharacterRailSlideController.uEy(a)
-            }, MathUtils_1.MathUtils.Clamp(r.DelayStartFollow, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)) : CharacterRailSlideController.uEy(a))
+                CharacterRailSlideController.aLy(a)
+            }, MathUtils_1.MathUtils.Clamp(r.DelayStartFollow, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)) : CharacterRailSlideController.aLy(a))
         }
     }
-    static mEy(e)
+    static _Ly(e)
     {
-        return CharacterRailSlideController._Ey.get(e) ?? 0
+        return CharacterRailSlideController.sLy.get(e) ?? 0
     }
-    static uEy(t)
+    static aLy(t)
     {
-        var e = CharacterRailSlideController.cEy.get(t);
+        var e = CharacterRailSlideController.hLy.get(t);
         if (e && 0 !== e.length)
         {
             e = e.splice(0);
-            CharacterRailSlideController.cEy.delete(t);
+            CharacterRailSlideController.hLy.delete(t);
             for (const r of e)
-                if (!CharacterRailSlideController.gEy.has(r.PbDataId))
+                if (!CharacterRailSlideController.uLy.has(r.PbDataId))
                 {
                     const l = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(r.PbDataId)?.Entity;
                     if (l && !l.IsInit)
@@ -100,7 +100,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                         const i = () =>
                         {
                             var e;
-                            EventSystem_1.EventSystem.RemoveWithTarget(l, EventDefine_1.EEventName.CharBornFinished, i), CharacterRailSlideController.gEy.has(r.PbDataId) || (e = l.GetComponent(40), CharacterRailSlideController.gEy.set(r.PbDataId,
+                            EventSystem_1.EventSystem.RemoveWithTarget(l, EventDefine_1.EEventName.CharBornFinished, i), CharacterRailSlideController.uLy.has(r.PbDataId) || (e = l.GetComponent(40), CharacterRailSlideController.uLy.set(r.PbDataId,
                             {
                                 Params: r.Params,
                                 LastDist: e?.GetCurrentRailDistance() ?? 0,
@@ -114,7 +114,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                     else
                     {
                         var a = l?.GetComponent(40);
-                        CharacterRailSlideController.gEy.set(r.PbDataId,
+                        CharacterRailSlideController.uLy.set(r.PbDataId,
                         {
                             Params: r.Params,
                             LastDist: a?.GetCurrentRailDistance() ?? 0,
@@ -126,7 +126,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
                 }
         }
     }
-    static dEy(e, t)
+    static lLy(e, t)
     {
         var a = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_RailSlideFollowerConfig_C);
         if (a?.IsValid()) return new RailSlideFollowerParams(a);
@@ -135,15 +135,15 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     static GetRailSlideFollowerDist(e, t, a, r, l)
     {
         var i;
-        e = CharacterRailSlideController.gEy.get(e);
-        return e && 0 !== (t = CharacterRailSlideController.mEy(t)) && (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity)?.GetComponent(40)) ? (t = t.GetCurrentRailDistance(); r = (t = Math.min(t + e.Params.FrontDistance, r - 1)) - a; l = l * MS_TO_SECOUND; i = e.Params.FollowerLerpSpeed * l; l = r * (1 - Math.exp(-e.Params.FollowSpeedStepRate * l)); l = Math.sign(r) * Math.min(Math.abs(l), i); i = Math.abs(r) <= Math.max(Math.abs(l), FOLLOWER_TOLERANCE_DIST) ? t : a + l; e.LastDist = i) : a
+        e = CharacterRailSlideController.uLy.get(e);
+        return e && 0 !== (t = CharacterRailSlideController._Ly(t)) && (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity)?.GetComponent(40)) ? (t = t.GetCurrentRailDistance(); r = (t = Math.min(t + e.Params.FrontDistance, r - 1)) - a; l = l * MS_TO_SECOUND; i = e.Params.FollowerLerpSpeed * l; l = r * (1 - Math.exp(-e.Params.FollowSpeedStepRate * l)); l = Math.sign(r) * Math.min(Math.abs(l), i); i = Math.abs(r) <= Math.max(Math.abs(l), FOLLOWER_TOLERANCE_DIST) ? t : a + l; e.LastDist = i) : a
     }
     static GetFollowerTargetRad(e, t, a, r, l, i)
     {
-        e = CharacterRailSlideController.gEy.get(e);
+        e = CharacterRailSlideController.uLy.get(e);
         if (!e || r <= 0) return a;
         var o = e.Params;
-        t = CharacterRailSlideController.mEy(t);
+        t = CharacterRailSlideController._Ly(t);
         if (0 === t) return a;
         t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)?.Entity)?.GetComponent(40);
         if (!t) return a;
@@ -157,10 +157,10 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
         var n = Math.abs(e.LastDist - t.GetCurrentRailDistance());
         t = SAFE_DISTANCE;
         s = (n < t && (s = t / r, Math.abs(_ - e.SmoothedLeaderRad) < s) && (_ = e.SmoothedLeaderRad + (h ? s : -s)), i / r);
-        let c = CharacterRailSlideController.fEy(a, _, r, l, s, o.ToleranceDistance, e);
+        let c = CharacterRailSlideController.cLy(a, _, r, l, s, o.ToleranceDistance, e);
         return n < t && (i = t / r; a = c - C, Math.abs(a) < i) && (c = C + (h ? i : -i); e.RadVelocity = 0), c
     }
-    static fEy(e, t, a, r, l, i, o)
+    static cLy(e, t, a, r, l, i, o)
     {
         var C = t - e;
         a = Math.abs(C) * a;
@@ -172,7 +172,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     }
     static RemoveActiveFollower(e)
     {
-        CharacterRailSlideController.gEy.delete(e)
+        CharacterRailSlideController.uLy.delete(e)
     }
     static CalcParabolicHeight(e, t)
     {
@@ -199,7 +199,7 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     {
         C = Vector_1.Vector.PointPlaneDist(i, l, C);
         C = Math.max(C, h);
-        h = CharacterRailSlideController.CEy(e, t, C);
+        h = CharacterRailSlideController.dLy(e, t, C);
         let n = Math.max(MIN_ENTER_RAIL_DISTANCE, h) + a;
         return [n = (n = 0 === a && (e = Vector_1.Vector.PointPlaneDist(l, i, o)) < 0 ? Math.max(n + e, 1) : n) >= r ? r - 1 : n, h]
     }
@@ -212,16 +212,16 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     }
     static CalcJumpOffsetWithCorrection(e, t, a, r, l, i, o, C)
     {
-        var [t, a] = CharacterRailSlideController.pEy(e, t, a, o);
+        var [t, a] = CharacterRailSlideController.mLy(e, t, a, o);
         let h = t;
         return [h = (h = 0 === e && (o = Vector_1.Vector.PointPlaneDist(r, l, i)) < 0 ? Math.max(MIN_ENTER_RAIL_DISTANCE, h + o) : h) >= C ? C - 1 : h, a]
     }
-    static CEy(e, t, a)
+    static dLy(e, t, a)
     {
         a = Math.max(0, a), t *= GRAVITY_ACCELERATION_RECIPROCAL;
         return (Math.sqrt(t * t + 2 * a * GRAVITY_ACCELERATION_RECIPROCAL) - t) * e
     }
-    static pEy(e, t, a, r)
+    static mLy(e, t, a, r)
     {
         var l = a.JumpAcceleration;
         i = a.TargetSpeedForJump;
@@ -286,8 +286,8 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     {
         return
     }
-}(exports.CharacterRailSlideController = CharacterRailSlideController).lEy = new Map;
-CharacterRailSlideController._Ey = new Map;
-CharacterRailSlideController.gEy = new Map;
-CharacterRailSlideController.cEy = new Map;
+}(exports.CharacterRailSlideController = CharacterRailSlideController).nLy = new Map;
+CharacterRailSlideController.sLy = new Map;
+CharacterRailSlideController.uLy = new Map;
+CharacterRailSlideController.hLy = new Map;
 //# sourceMappingURL=CharacterRailSlideController.js.map

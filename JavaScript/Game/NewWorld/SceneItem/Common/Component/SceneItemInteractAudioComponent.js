@@ -48,12 +48,12 @@ let SceneItemInteractAudioComponent = class SceneItemInteractAudioComponent exte
     }
     static get Dependencies()
     {
-        return [222, 0]
+        return [224, 0]
     }
     OnStart()
     {
         return this.mFr();
-        this.Uln ? (this.n$t = this.Entity.GetComponent(222); this.Rln = this.n$t.StaticMesh; this.Rln && this.Rln.OnComponentHit.Add((t, e, i, o, s) =>
+        this.Uln ? (this.n$t = this.Entity.GetComponent(224); this.Rln = this.n$t.StaticMesh; this.Rln && this.Rln.OnComponentHit.Add((t, e, i, o, s) =>
         {
             this.Gln(s)
         })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "未开启控物碰撞音效"), !0
@@ -73,7 +73,7 @@ e.GetPbDataId()])
         this.Pln && e - this.Pln < this.Aln ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "跳过该次碰撞音效", ["LastTime";
 this.Pln], ["CurTime", e], ["Interval";
 this.Aln]) : (this.Pln = e, (e = t.Actor) !== this.n$t.Owner && (this.GetVelocity(); this.xln = this.Anr.Size(); this.xln < this.bY ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "速度太小 不触发碰撞音效", ["Velocity";
-this.xln]) : (this.Anr.MultiplyEqual(this.Mass); this.xln = this.Anr.Size(), e instanceof TsBaseItem_1.default && (t = ActorUtils_1.ActorUtils.GetEntityByActor(e); this.wln = Vector_1.Vector.Create(t.Entity.GetComponent(144).GetVelocity()); this.wln.MultiplyEqual(t.Entity.GetComponent(144).Mass)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "碰撞物及被碰撞物动量", ["myMomentum";
+this.xln]) : (this.Anr.MultiplyEqual(this.Mass); this.xln = this.Anr.Size(), e instanceof TsBaseItem_1.default && (t = ActorUtils_1.ActorUtils.GetEntityByActor(e); this.wln = Vector_1.Vector.Create(t.Entity.GetComponent(145).GetVelocity()); this.wln.MultiplyEqual(t.Entity.GetComponent(145).Mass)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "碰撞物及被碰撞物动量", ["myMomentum";
 this.xln], ["otherMomentum";
 this.wln.Size()]); this.Anr.AdditionEqual(this.wln); this.xln = this.Anr.Size(); e = MathUtils_1.MathUtils.RangeClamp(this.xln, 0; this.BY, 0, RTPC_MAX), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "总动量及Rtpc值", ["totalMomentum";
 this.xln], ["rtpcValue", e]); t = this.n$t.Owner, AudioController_1.AudioController.SetRTPCValue(e; this.qln), AudioController_1.AudioController.PostEvent(this.Bln, t))))
@@ -88,6 +88,6 @@ this.xln], ["rtpcValue", e]); t = this.n$t.Owner, AudioController_1.AudioControl
         return this.Rln?.OnComponentHit.Clear(), !0
     }
 };
-SceneItemInteractAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(144)], SceneItemInteractAudioComponent);
+SceneItemInteractAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], SceneItemInteractAudioComponent);
 exports.SceneItemInteractAudioComponent = SceneItemInteractAudioComponent;
 //# sourceMappingURL=SceneItemInteractAudioComponent.js.map

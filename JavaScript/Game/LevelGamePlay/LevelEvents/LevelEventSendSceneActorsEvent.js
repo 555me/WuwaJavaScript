@@ -30,7 +30,7 @@ class LevelEventSendSceneActorsEvent extends LevelGeneralBase_1.LevelEventBase
                 var n = EntitySystem_1.EntitySystem.Get(t.EntityId);
                 if (n?.Valid)
                 {
-                    n = n.GetComponent(181);
+                    n = n.GetComponent(182);
                     if (n)
                     {
                         var o = e.split(".");

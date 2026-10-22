@@ -53,7 +53,7 @@ class SpecialSkillJiabeilina extends SpecialSkillBase_1.SpecialSkillBase
     {
         var e = this.SpecialSkillComponent.Entity;
         this.Hte = e.GetComponent(3);
-        this.cBe = e.GetComponent(44);
+        this.cBe = e.GetComponent(45);
         this.Hte?.IsRoleAndCtrlByMe && SpecialSkillJiabeilina.nSm && (this.YIm = new Map; this.oSm(), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.tTu), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSkillEnd; this.bJe))
     }
     OnEnd()
@@ -65,7 +65,7 @@ class SpecialSkillJiabeilina extends SpecialSkillBase_1.SpecialSkillBase
     OnActivate()
     {
         var e = this.SpecialSkillComponent.Entity;
-        this.oRe = e.GetComponent(195);
+        this.oRe = e.GetComponent(196);
         this.rSm && this.oRe?.SetNoUpdateMeshes(this.rSm)
     }
     oSm()

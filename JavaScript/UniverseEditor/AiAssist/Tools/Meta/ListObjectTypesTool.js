@@ -8,7 +8,7 @@ class ListObjectTypesTool
 {
     constructor(e)
     {
-        this.ssS = e;
+        this.ifS = e;
         this.Definition = {
             Name: "list_object_types",
             Description: "列出当前编辑器支持的对象类型",
@@ -32,8 +32,8 @@ class ListObjectTypesTool
             Success: !0,
             Data:
             {
-                ObjectTypes: this.ssS,
-                TotalCount: this.ssS.length
+                ObjectTypes: this.ifS,
+                TotalCount: this.ifS.length
             }
         }
     }

@@ -39,7 +39,7 @@ class RoverlikeOutsideEntryGridItem extends MediumItemGrid_1.MediumItemGrid
             IsLockVisible: i,
             IsDisable: i
         };
-        i = (this.Vsy(i, e); this.Apply(i); this.IsGridSelected?.(e; this.GridIndex) ?? !1);
+        i = (this.Yhy(i, e); this.Apply(i); this.IsGridSelected?.(e; this.GridIndex) ?? !1);
         this.SetToggleStateInternal(i)
     }
     Clear()
@@ -51,7 +51,7 @@ class RoverlikeOutsideEntryGridItem extends MediumItemGrid_1.MediumItemGrid
         e = e ? 1 : 0;
         this.GetItemGridExtendToggle().SetToggleState(e, !1)
     }
-    Vsy(e, i)
+    Yhy(e, i)
     {
         switch (i.Type)
         {

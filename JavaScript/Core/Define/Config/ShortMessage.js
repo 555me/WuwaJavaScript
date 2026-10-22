@@ -44,14 +44,26 @@ class ShortMessage
     {
         return this.questid()
     }
-    __init(t, s)
+    get ActivityId()
+    {
+        return this.activityid()
+    }
+    get ActivityIcon()
+    {
+        return this.activityicon()
+    }
+    get ActivityPre()
+    {
+        return this.activitypre()
+    }
+    __init(t, i)
     {
         return this.z7 = t;
-        this.J7 = s, this
+        this.J7 = i, this
     }
-    static getRootAsShortMessage(t, s)
+    static getRootAsShortMessage(t, i)
     {
-        return (s || new ShortMessage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ShortMessage).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -67,11 +79,11 @@ class ShortMessage
     {
         return this.flowparam(t)
     }
-    flowparam(t, s)
+    flowparam(t, i)
     {
-        var i = this.J7.__offset(this.z7, 8);
-        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     flowparamLength()
     {
@@ -102,6 +114,23 @@ class ShortMessage
     {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    activityid()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    activityicon(t)
+    {
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    activitypre(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.ShortMessage = ShortMessage;

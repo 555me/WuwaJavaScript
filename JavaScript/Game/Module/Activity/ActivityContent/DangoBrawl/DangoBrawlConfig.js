@@ -47,12 +47,12 @@ class DangoBrawlConfig extends ConfigBase_1.ConfigBase
         super(...arguments);
         this.sTp = new Map;
         this.Kav = new Map;
-        this.oPS = void 0
+        this.D6S = void 0
     }
     OnClear()
     {
         return this.sTp.clear();
-        this.Kav.clear(), !(this.oPS = void 0)
+        this.Kav.clear(), !(this.D6S = void 0)
     }
     GetLevelConfig(e)
     {
@@ -60,7 +60,7 @@ class DangoBrawlConfig extends ConfigBase_1.ConfigBase
         return void 0 !== a ? a : void 0 !== (a = DangoBrawlLevelById_1.configDangoBrawlLevelById.GetConfig(e)) ? (a = {
             Id: a.Id,
             Type: "dangoBrawl",
-            ItemList: DangoBrawlConfig.nPS(a.ItemList)
+            ItemList: DangoBrawlConfig.A6S(a.ItemList)
         }; this.sTp.set(e, a), a) : void(Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, "[GetLevel] : DangoBrawlLevel数据无效", ["levelId", e]))
     }
     GetTemplateConfigById(e)
@@ -71,11 +71,11 @@ class DangoBrawlConfig extends ConfigBase_1.ConfigBase
             SubType: a.SubType || "Bag",
             DataId: a.DataId,
             LinkCenterOffset: a.LinkCenterOffset ? JSON.parse(a.LinkCenterOffset) : void 0,
-            ShapeCells: DangoBrawlConfig.nPS(a.ShapeCells),
-            StarCells: DangoBrawlConfig.nPS(a.StarCells)
+            ShapeCells: DangoBrawlConfig.A6S(a.ShapeCells),
+            StarCells: DangoBrawlConfig.A6S(a.StarCells)
         }; this.Kav.set(e, a), a) : void(Log_1.Log.CheckError() && Log_1.Log.Error("DangoBrawl", 109, "[GetTemplate] : DangoBrawlTemplate数据无效", ["templateId", e]))
     }
-    static nPS(e)
+    static A6S(e)
     {
         if (!e) return [];
         try
@@ -233,8 +233,8 @@ class DangoBrawlConfig extends ConfigBase_1.ConfigBase
     }
     GetHitDAInterval()
     {
-        return this.oPS ??= CommonParamById_1.configCommonParamById.GetIntConfig("DangoBrawlHitDAInterval") ?? 500;
-        this.oPS
+        return this.D6S ??= CommonParamById_1.configCommonParamById.GetIntConfig("DangoBrawlHitDAInterval") ?? 500;
+        this.D6S
     }
     GetRoundConfigById(e)
     {

@@ -65,13 +65,13 @@ class AbnormalIce extends ExtraEffectBase_1.BuffEffect
     {}
     ClearModifier()
     {
-        var t = this.ExactOwnerEntity?.GetComponent(190);
+        var t = this.ExactOwnerEntity?.GetComponent(191);
         this.OQo && (t?.RemoveModifier(CharacterAttributeTypes_1.EAttributeId.vVn; this.OQo); this.OQo = 0)
     }
     RefreshModifier(r)
     {
         this.ClearModifier();
-        var t = this.ExactOwnerEntity?.GetComponent(190);
+        var t = this.ExactOwnerEntity?.GetComponent(191);
         if (t)
         {
             let e = 0;

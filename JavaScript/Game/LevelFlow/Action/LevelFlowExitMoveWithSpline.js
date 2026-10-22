@@ -24,7 +24,7 @@ class LevelFlowExitMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionB
         var e;
         o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
         o && o.Entity ? (e = o.Entity.GetComponent(0)) ? e.GetEntityType() !== Protocol_1.Aki.Protocol.kks.HI_ ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowExitMoveWithSpline 实体类型错误", ["entityId";
-this.E0]); this.FinishExecute(!1)) : (e = o.Entity.GetComponent(257)) ? (e.StopMove(); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowExitMoveWithSpline 实体不存在VehicleMoveComponent", ["entityId";
+this.E0]); this.FinishExecute(!1)) : (e = o.Entity.GetComponent(259)) ? (e.StopMove(); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowExitMoveWithSpline 实体不存在VehicleMoveComponent", ["entityId";
 this.E0]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowExitMoveWithSpline 实体不存在CreatureDataComponent", ["entityId";
 this.E0]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowExitMoveWithSpline 实体不存在", ["entityId";
 this.E0]); this.FinishExecute(!1))

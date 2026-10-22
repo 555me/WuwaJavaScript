@@ -42,7 +42,7 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.yzg = void 0;
         this.Szg = void 0;
         this.Mzg = void 0;
-        this.gfy = void 0;
+        this.Ypy = void 0;
         this.Pe = void 0;
         this.FQc = void 0;
         this.Qma = void 0;
@@ -93,7 +93,7 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("WheelTower", 59, "WheelTowerSettlement Stop Current Skill");
-        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e.Entity?.GetComponent(44)?.StopAllSkills("WheelTowerSettlementStop");
+        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e.Entity?.GetComponent(45)?.StopAllSkills("WheelTowerSettlementStop");
         CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.GetIsInCinematic() && CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.StopSequence();
         this.Pe = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
@@ -105,7 +105,7 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.yzg = new ButtonItem_1.ButtonItem;
         this.Szg = new ButtonItem_1.ButtonItem;
         this.Mzg = new ButtonItem_1.ButtonItem;
-        this.gfy = new ShareBtnItem_1.ShareBtnItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.Ypy = new ShareBtnItem_1.ShareBtnItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.dzg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
 this.Czg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
 this.pzg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
@@ -113,14 +113,14 @@ this.vzg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
 this.yzg.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
 this.Szg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner());
 this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner());
-this.gfy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
+this.Ypy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
         this.yzg.SetFunction(this.Ezg);
         this.Szg.SetFunction(this.plo);
         this.Mzg.SetFunction(this.Izg);
         this.avc = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.Pe.RoleList[0].RoleId), await this.FQc.PreLoadLevelSequence(this.avc);
         this.JMC();
         this.Tzg();
-        this.ffy()
+        this.zpy()
     }
     OnHandleLoadScene()
     {
@@ -167,9 +167,9 @@ this.gfy.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())]);
         }
         return [t, i]
     }
-    ffy()
+    zpy()
     {
-        this.Pe && this.gfy && (this.gfy?.SetUiActive(this.Pe.EndlessMode); this.Pe.EndlessMode) && (this.gfy.SetShareActionId(12); this.gfy.SetClickCallBack(() =>
+        this.Pe && this.Ypy && (this.Ypy?.SetUiActive(this.Pe.EndlessMode); this.Pe.EndlessMode) && (this.Ypy.SetShareActionId(12); this.Ypy.SetClickCallBack(() =>
         {
             var e = {
                 ScreenShot: !1,

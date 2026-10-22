@@ -61,7 +61,7 @@ class SpecialSkillAimisi extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     OnStart()
     {
         super.OnStart();
-        this.AnimComp = this.SpecialSkillComponent.Entity.GetComponent(195);
+        this.AnimComp = this.SpecialSkillComponent.Entity.GetComponent(196);
         this.BuffComp?.SetDeferredCueCreationEnable(!0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie)
     }
     OnEnd()

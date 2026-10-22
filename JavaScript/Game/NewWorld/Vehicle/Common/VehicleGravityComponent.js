@@ -28,9 +28,9 @@ let VehicleGravityComponent = class VehicleGravityComponent extends BaseGravityC
     }
     OnStart()
     {
-        return this.Kbl = this.Entity.GetComponent(257);
+        return this.Kbl = this.Entity.GetComponent(259);
         this.Kbl || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 4, "[VehicleGravityComponent] VehicleMoveComponent not found");
-        this.ph_ = this.Entity.GetComponent(254);
+        this.ph_ = this.Entity.GetComponent(256);
         this.InitGravityDirect(), !0
     }
     OnEnd()
@@ -46,7 +46,7 @@ let VehicleGravityComponent = class VehicleGravityComponent extends BaseGravityC
     OnPassengerLeave(t)
     {
         var e;
-        this.NeedResetPassengerGravity && (t = t.GetComponent(51), void 0 !== (e = this.GetActivePriority())) && 0 < e && t?.StopGravityByPriority(e, !0, -1, !1)
+        this.NeedResetPassengerGravity && (t = t.GetComponent(52), void 0 !== (e = this.GetActivePriority())) && 0 < e && t?.StopGravityByPriority(e, !0, -1, !1)
     }
     SetGravityDirectForVehicle(t, e; o = !1; i = -1; r = !1)
     {
@@ -63,14 +63,14 @@ let VehicleGravityComponent = class VehicleGravityComponent extends BaseGravityC
     fcv(t, e)
     {
         if (this.ph_)
-            for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(51))?.SetGravityByPriority(e, t, !0, -1, !0)
+            for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(52))?.SetGravityByPriority(e, t, !0, -1, !0)
     }
     Ccv(t; e = -1)
     {
         if (this.ph_)
-            for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(51))?.StopGravityByPriority(t, !0, e, !0)
+            for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(52))?.StopGravityByPriority(t, !0, e, !0)
     }
 };
-VehicleGravityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(258)], VehicleGravityComponent);
+VehicleGravityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], VehicleGravityComponent);
 exports.VehicleGravityComponent = VehicleGravityComponent;
 //# sourceMappingURL=VehicleGravityComponent.js.map

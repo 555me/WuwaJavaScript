@@ -48,25 +48,25 @@ class SwordControlGroundController
 {
     static OpenTemporary(e = DEFAULT_TEMPORARY_DURATION)
     {
-        2 === this.OQt ? this.pqy("OpenTemporary", "GameplayOwner") : this.kQ_ ? this.pqy("OpenTemporary", "Closing") : (e = this.vqy(e); 1 === this.OQt ? (this.yqy = e; this.Sqy || this.Mqy(e)) : this.Sqy ? this.pqy("OpenTemporary", "OpeningWithoutTemporaryOwner") : UiManager_1.UiManager.IsViewOpen("SwordControlGroundView") ? this.pqy("OpenTemporary", "ViewAlreadyOpenWithoutOwner") : (this.OQt = 1; this.Sqy = !0; this.Eqy = !1; this.yqy = e, UiManager_1.UiManager.OpenView("SwordControlGroundView", void 0; this.Iqy)))
+        2 === this.OQt ? this.b6y("OpenTemporary", "GameplayOwner") : this.kQ_ ? this.b6y("OpenTemporary", "Closing") : (e = this.P6y(e); 1 === this.OQt ? (this.D6y = e; this.A6y || this.U6y(e)) : this.A6y ? this.b6y("OpenTemporary", "OpeningWithoutTemporaryOwner") : UiManager_1.UiManager.IsViewOpen("SwordControlGroundView") ? this.b6y("OpenTemporary", "ViewAlreadyOpenWithoutOwner") : (this.OQt = 1; this.A6y = !0; this.x6y = !1; this.D6y = e, UiManager_1.UiManager.OpenView("SwordControlGroundView", void 0; this.B6y)))
     }
     static OpenByGameplay()
     {
-        this.Tqy();
-        this.kQ_ ? (this.pqy("OpenByGameplay", "ClosingAndPendingOpen"); this.Rqy = !0) : this.Sqy ? (this.OQt = 2; this.Eqy = !1; this.pqy("OpenByGameplay", "OpeningAndPendingOpen")) : 2 === this.OQt ? this.pqy("OpenByGameplay", "GameplayOwner") : 1 === this.OQt ? (this.OQt = 2; this.Eqy = !1; this.pqy("OpenByGameplay", "TemporaryOwner")) : (this.OQt = 2; this.Sqy = !0; this.Eqy = !1, UiManager_1.UiManager.OpenView("SwordControlGroundView", void 0; this.Iqy))
+        this.k6y();
+        this.kQ_ ? (this.b6y("OpenByGameplay", "ClosingAndPendingOpen"); this.G6y = !0) : this.A6y ? (this.OQt = 2; this.x6y = !1; this.b6y("OpenByGameplay", "OpeningAndPendingOpen")) : 2 === this.OQt ? this.b6y("OpenByGameplay", "GameplayOwner") : 1 === this.OQt ? (this.OQt = 2; this.x6y = !1; this.b6y("OpenByGameplay", "TemporaryOwner")) : (this.OQt = 2; this.A6y = !0; this.x6y = !1, UiManager_1.UiManager.OpenView("SwordControlGroundView", void 0; this.B6y))
     }
     static CloseByGameplay()
     {
-        2 !== this.OQt ? this.pqy("CloseByGameplay", "NotGameplayOwner") : (this.Tqy(); this.Sqy && void 0 === this.hjs ? (this.pqy("CloseByGameplay", "OpeningWithoutViewId"); this.OQt = 0; this.Eqy = !0) : (this.OQt = 0; this.wqy()))
+        2 !== this.OQt ? this.b6y("CloseByGameplay", "NotGameplayOwner") : (this.k6y(); this.A6y && void 0 === this.hjs ? (this.b6y("CloseByGameplay", "OpeningWithoutViewId"); this.OQt = 0; this.x6y = !0) : (this.OQt = 0; this.q6y()))
     }
-    static Mqy(e)
+    static U6y(e)
     {
-        this.Tqy();
-        this.Lqy = TimerSystem_1.GameplayTimerSystem.Delay(this.bqy, e, void 0, "SwordControlGroundController.OpenTemporary")
+        this.k6y();
+        this.O6y = TimerSystem_1.GameplayTimerSystem.Delay(this.F6y, e, void 0, "SwordControlGroundController.OpenTemporary")
     }
-    static wqy()
+    static q6y()
     {
-        if (void 0 === this.hjs) this.pqy("CloseCurrentView", "ViewIdUndefined");
+        if (void 0 === this.hjs) this.b6y("CloseCurrentView", "ViewIdUndefined");
         this.Sbo();
         else
         {
@@ -77,50 +77,50 @@ class SwordControlGroundController
             })
         }
     }
-    static Pqy()
+    static N6y()
     {
-        this.Dqy || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge); this.Dqy = !0)
+        this.V6y || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge); this.V6y = !0)
     }
-    static Aqy()
+    static H6y()
     {
-        this.Dqy && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge); this.Dqy = !1)
+        this.V6y && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge); this.V6y = !1)
     }
     static Sbo()
     {
-        this.Tqy();
-        this.Aqy();
+        this.k6y();
+        this.H6y();
         this.OQt = 0;
         this.hjs = void 0;
-        this.Sqy = !1;
+        this.A6y = !1;
         this.kQ_ = !1;
-        this.Eqy = !1;
-        this.Rqy = !1;
-        this.yqy = DEFAULT_TEMPORARY_DURATION;
-        this.Uqy(!1)
+        this.x6y = !1;
+        this.G6y = !1;
+        this.D6y = DEFAULT_TEMPORARY_DURATION;
+        this.j6y(!1)
     }
-    static Tqy()
+    static k6y()
     {
-        this.Lqy?.Remove();
-        this.Lqy = void 0
+        this.O6y?.Remove();
+        this.O6y = void 0
     }
-    static vqy(e)
+    static P6y(e)
     {
         return 0 < e ? e : DEFAULT_TEMPORARY_DURATION
     }
-    static Uqy(e)
+    static j6y(e)
     {
-        this.xqy !== e && (this.xqy = e, OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(e ? restrictOperationOption : enableOperationOption))
+        this.$6y !== e && (this.$6y = e, OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(e ? restrictOperationOption : enableOperationOption))
     }
-    static pqy(e, t; i = this.hjs ?? 0)
+    static b6y(e, t; i = this.hjs ?? 0)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 107, "[SwordControlGroundController]接口调用提前返回", ["method", e], ["reason", t], ["owner";
-this.Bqy()], ["viewId", i], ["isOpening";
-this.Sqy], ["isClosing";
+this.W6y()], ["viewId", i], ["isOpening";
+this.A6y], ["isClosing";
 this.kQ_], ["closeAfterOpen";
-this.Eqy], ["pendingGameplayOpenAfterClose";
-this.Rqy])
+this.x6y], ["pendingGameplayOpenAfterClose";
+this.G6y])
     }
-    static Bqy()
+    static W6y()
     {
         switch (this.OQt)
         {
@@ -135,23 +135,22 @@ this.Rqy])
 }
 exports.SwordControlGroundController = SwordControlGroundController, (_a = SwordControlGroundController).OQt = 0;
 SwordControlGroundController.hjs = void 0;
-SwordControlGroundController.Lqy = void 0;
-SwordControlGroundController.Sqy = !1;
-SwordControlGroundController.kQ_ = !1;
-SwordControlGroundController.xqy = !1;
-SwordControlGroundController.Eqy = !1;
-SwordControlGroundController.Rqy = !1;
-SwordControlGroundController.yqy = DEFAULT_TEMPORARY_DURATION;
-SwordControlGroundController.Dqy = !1;
-SwordControlGroundController.Iqy = (e, t) =>
+SwordControlGroundController.O6y = void 0;
+SwordControlGroundController.A6y = !1;
+SwordControlGroundController.kQ_ = !1, SwordControlGroundController.$6y = !1;
+SwordControlGroundController.x6y = !1;
+SwordControlGroundController.G6y = !1;
+SwordControlGroundController.D6y = DEFAULT_TEMPORARY_DURATION;
+SwordControlGroundController.V6y = !1;
+SwordControlGroundController.B6y = (e, t) =>
 {
-    _a.Sqy = !1, e ? (_a.hjs = t, _a.Pqy(), _a.Uqy(!0), _a.Eqy || 0 === _a.OQt ? (_a.pqy("OnOpenViewFinished", "CloseAfterOpen", t); _a.Eqy = !1, _a.wqy()) : 1 === _a.OQt && _a.Mqy(_a.yqy)) : (_a.pqy("OnOpenViewFinished", "OpenFailed", t), _a.Sbo())
+    _a.A6y = !1, e ? (_a.hjs = t, _a.N6y(), _a.j6y(!0), _a.x6y || 0 === _a.OQt ? (_a.b6y("OnOpenViewFinished", "CloseAfterOpen", t); _a.x6y = !1, _a.q6y()) : 1 === _a.OQt && _a.U6y(_a.D6y)) : (_a.b6y("OnOpenViewFinished", "OpenFailed", t), _a.Sbo())
 };
-SwordControlGroundController.bqy = () =>
+SwordControlGroundController.F6y = () =>
 {
-    _a.Lqy = void 0, 1 !== _a.OQt ? _a.pqy("OnTemporaryTimerFinished", "NotTemporaryOwner") : (_a.OQt = 0, _a.wqy())
+    _a.O6y = void 0, 1 !== _a.OQt ? _a.b6y("OnTemporaryTimerFinished", "NotTemporaryOwner") : (_a.OQt = 0, _a.q6y())
 }, SwordControlGroundController.$Ge = (e, t) =>
 {
-    "SwordControlGroundView" === e && t === _a.hjs && (e = _a.Rqy, _a.Sbo(), e) && _a.OpenByGameplay()
+    "SwordControlGroundView" === e && t === _a.hjs && (e = _a.G6y, _a.Sbo(), e) && _a.OpenByGameplay()
 };
 //# sourceMappingURL=SwordControlGroundController.js.map

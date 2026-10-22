@@ -97,9 +97,13 @@ class WorldConfig extends ConfigBase_1.ConfigBase
     ClearCommonSkillData()
     {
         this.zsr = void 0;
+        this.Zsr = void 0;
         this.rar = void 0;
+        this.nar = void 0;
         this.ear = void 0;
+        this.tar = void 0;
         this.iar = void 0;
+        this.oar = void 0;
         this.sar = void 0;
         this.aar = void 0
     }

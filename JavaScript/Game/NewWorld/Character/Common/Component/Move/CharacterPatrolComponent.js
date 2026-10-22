@@ -120,7 +120,7 @@ let CharacterPatrolComponent = class CharacterPatrolComponent extends EntityComp
     {
         return this.CreatureData = this.Entity.GetComponent(0);
         this.ActorComp = this.Entity.GetComponent(1);
-        this.MoveComp = this.Entity.GetComponent(50);
+        this.MoveComp = this.Entity.GetComponent(51);
         this.RecordList = new Map;
         this.SplineInfoList = new Map;
         this.CacheVector = Vector_1.Vector.Create();
@@ -424,28 +424,28 @@ this.CurrentSplineInfo?.SplineId], ["StartIndex", t]); this.MoveComp.MoveAlongPa
     PatrolBeginRequest()
     {
         var t;
-        this.CreatureData.IsMonster() && !this.pKl && ((t = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); t.V4n = this.CurrentPatrol.LastPointIndex < this.CurrentSplineInfo.SplineComp.PathPoint.length - 1, Net_1.Net.Call(29907, t, () =>
+        this.CreatureData.IsMonster() && !this.pKl && ((t = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); t.V4n = this.CurrentPatrol.LastPointIndex < this.CurrentSplineInfo.SplineComp.PathPoint.length - 1, Net_1.Net.Call(26715, t, () =>
         {}))
     }
     PatrolEndRequest()
     {
         var t;
-        this.CreatureData.IsMonster() && !this.pKl && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()), Net_1.Net.Call(27475, t, () =>
+        this.CreatureData.IsMonster() && !this.pKl && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()), Net_1.Net.Call(24266, t, () =>
         {}))
     }
     DirectionChangeRequest(t)
     {
         var e;
         this.CreatureData.IsMonster() && !this.pKl && (0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 51, "往返式巡逻：回到起点", ["PbDataID";
-this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.V4n = !0, Net_1.Net.Call(26382, e, () =>
+this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.V4n = !0, Net_1.Net.Call(16389, e, () =>
         {})) : t === this.CurrentSplineInfo.SplineComp.PathPoint.length - 1 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 51, "往返式巡逻：走到终点", ["PbDataID";
-this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()); e.V4n = !1, Net_1.Net.Call(26382, e, () =>
+this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()); e.V4n = !1, Net_1.Net.Call(16389, e, () =>
         {})))
     }
     PatrolPointReachedRequest(t)
     {
         var e;
-        this.CreatureData.IsMonster() && !this.pKl && this.IsPatrolWithAiConfig() && this.CurrentSplineInfo?.VirtualSplinePoints && this.CurrentPatrol && (t < 0 || t >= this.CurrentSplineInfo.VirtualSplinePoints.length || this.CurrentSplineInfo.VirtualSplinePoints[t].IsMain && ((e = Protocol_1.Aki.Protocol.uMp.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.u5n = this.CurrentSplineInfo.SplineId; e.c5n = this.GetRawIndexInSpline(t), Net_1.Net.Call(27527, e, () =>
+        this.CreatureData.IsMonster() && !this.pKl && this.IsPatrolWithAiConfig() && this.CurrentSplineInfo?.VirtualSplinePoints && this.CurrentPatrol && (t < 0 || t >= this.CurrentSplineInfo.VirtualSplinePoints.length || this.CurrentSplineInfo.VirtualSplinePoints[t].IsMain && ((e = Protocol_1.Aki.Protocol.uMp.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.u5n = this.CurrentSplineInfo.SplineId; e.c5n = this.GetRawIndexInSpline(t), Net_1.Net.Call(27779, e, () =>
         {})))
     }
     GetSegmentInfo(i)
@@ -622,7 +622,7 @@ this.CurrentSplineInfo?.SplineId]), -1) : this.CurrentSplineInfo.SplineComp.GetL
     }
     TryInitSplineFromAiPatrol(e)
     {
-        var t = this.Entity.GetComponent(53)?.AiController.AiPatrol;
+        var t = this.Entity.GetComponent(54)?.AiController.AiPatrol;
         if (!t?.AllPatrolPoints || !t.AllPatrolPoints.length) return !1;
         if (!e.InitializeWithSubPoints(this.CreatureData.GetPbDataId())) return !1;
         e.PathPoint.length = 0;
@@ -633,10 +633,10 @@ this.CurrentSplineInfo?.SplineId]), -1) : this.CurrentSplineInfo.SplineComp.GetL
     }
     IsPatrolWithAiConfig()
     {
-        var t = this.Entity.GetComponent(53)?.AiController.AiPatrol;
+        var t = this.Entity.GetComponent(54)?.AiController.AiPatrol;
         return !(!t?.AllPatrolPoints || !t.AllPatrolPoints.length)
     }
 };
-CharacterPatrolComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(54)], CharacterPatrolComponent);
+CharacterPatrolComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(55)], CharacterPatrolComponent);
 exports.CharacterPatrolComponent = CharacterPatrolComponent;
 //# sourceMappingURL=CharacterPatrolComponent.js.map

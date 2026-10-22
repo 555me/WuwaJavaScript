@@ -268,11 +268,11 @@ class TierResourceVersionInfo extends ResourceVersionInfo
     constructor(e, r, t, s)
     {
         super(e, r, t);
-        this.UvS = s
+        this.NUS = s
     }
     GetResType()
     {
-        return "Resource_" + this.UvS
+        return "Resource_" + this.NUS
     }
 }
 exports.TierResourceVersionInfo = TierResourceVersionInfo;
@@ -281,11 +281,11 @@ class TierLanguageVersionInfo extends LanguageVersionInfo
     constructor(e, r, t, s, n)
     {
         super(e, r, t, s);
-        this.UvS = n
+        this.NUS = n
     }
     GetResType()
     {
-        return `Lang_${this.LanguageCode}_` + this.UvS
+        return `Lang_${this.LanguageCode}_` + this.NUS
     }
     ClearUseRecord()
     {
@@ -298,11 +298,11 @@ class TierOptionalDownloadVersionInfo extends OptionalDownloadVersionInfo
     constructor(e, r, t, s, n)
     {
         super(e, r, t, s);
-        this.UvS = n
+        this.NUS = n
     }
     GetResType()
     {
-        return `Option_${this.PackKey}_` + this.UvS
+        return `Option_${this.PackKey}_` + this.NUS
     }
 }
 exports.TierOptionalDownloadVersionInfo = TierOptionalDownloadVersionInfo;

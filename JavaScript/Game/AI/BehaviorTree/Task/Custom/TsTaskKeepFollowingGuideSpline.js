@@ -45,7 +45,7 @@ class TsTaskKeepFollowingGuideSpline extends TsTaskAbortImmediatelyBase_1.defaul
         this.InitTsVariables();
         var t, s;
         o = e.AiController;
-        o ? (t = this.TsDataAssetPath) ? (s = Global_1.Global.BaseCharacter?.CharacterActorComponent) ? (this.MoveComp = o?.CharActorComp?.Entity?.GetComponent(50), (o = this.MoveComp?.MoveController) ? this.HasStarted || (this.HasStarted = !0, o.StartSplineKeepFollowingWithDataAssetPath(s, t, new KeepFollowingMoveLogic_1.SplineDistanceParams(this.TsSplinePbdataId, 0, 0; this.TsWaitingRange; this.TsSingleLane), () =>
+        o ? (t = this.TsDataAssetPath) ? (s = Global_1.Global.BaseCharacter?.CharacterActorComponent) ? (this.MoveComp = o?.CharActorComp?.Entity?.GetComponent(51), (o = this.MoveComp?.MoveController) ? this.HasStarted || (this.HasStarted = !0, o.StartSplineKeepFollowingWithDataAssetPath(s, t, new KeepFollowingMoveLogic_1.SplineDistanceParams(this.TsSplinePbdataId, 0, 0; this.TsWaitingRange; this.TsSingleLane), () =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "样条移动完成");
             this.HasStarted && (this.HasStarted = !1; this.FinishExecute(!0))

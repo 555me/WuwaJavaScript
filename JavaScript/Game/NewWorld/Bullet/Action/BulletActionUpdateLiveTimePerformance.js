@@ -36,21 +36,21 @@ let BulletActionUpdateLiveTimePerformance = class BulletActionUpdateLiveTimePerf
     AfterTick(e)
     {
         super.AfterTick(e);
-        this.BulletInfo.NeedDestroy || this.C2y()
+        this.BulletInfo.NeedDestroy || this.D5y()
     }
-    C2y()
+    D5y()
     {
         var e = this.BulletInfo.BulletDataMain;
-        e.Logic.DestroyOnHitObstacle && BulletCollisionSystem_1.BulletCollisionSystem.CheckHitGround(this.BulletInfo, !1) ? this.p2y() : 0 < e.Execution.ReboundBitMask && this.v2y()
+        e.Logic.DestroyOnHitObstacle && BulletCollisionSystem_1.BulletCollisionSystem.CheckHitGround(this.BulletInfo, !1) ? this.A5y() : 0 < e.Execution.ReboundBitMask && this.U5y()
     }
-    p2y()
+    A5y()
     {
         var e = this.BulletInfo;
         t = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "[Performance] ProcessHitGround 触地销毁", ["BulletId", e.BulletRowName]), BulletPool_1.BulletPool.CreateBulletHitActorData());
         l = (t.Type = 4, BulletPool_1.BulletPool.CreateVector());
         l.FromUeVector(e.ActorComponent.ActorLocationProxy), BulletUtil_1.BulletUtil.SummonBullet(e, 2, void 0, !1), e.ActionLogicComponent?.ActionHitObstacles(t), BulletStaticFunction_1.BulletStaticFunction.BulletHitEffect(e, l.ToUeVector()), BulletPool_1.BulletPool.RecycleVector(l), BulletPool_1.BulletPool.RecycleBulletHitActorData(t), ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(e.BulletEntityId, !1)
     }
-    v2y()
+    U5y()
     {
         var e = this.BulletInfo;
         t = e.BulletDataMain;

@@ -131,22 +131,17 @@ class MenuView extends UiViewBase_1.UiViewBase
         };
         this.PCg = () =>
         {
-            var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
-            if (void 0 !== e)
+            const e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
+            var t;
+            void 0 !== e && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(436)).FunctionMap.set(2, () =>
             {
-                const t = GameSettingsManager_1.GameSettingsManager.ClampQualityByResourceTier(e);
-                e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(436);
-                e.FunctionMap.set(2, () =>
-                {
-                    ModelManager_1.ModelManager.MenuModel.HasApplyRecommendData = !0, ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(GameSettingsDefine_1.EFunction.IMAGEQUALITY), t);
-                    this.X6d()
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-            }
+                ModelManager_1.ModelManager.MenuModel.HasApplyRecommendData = !0, ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(GameSettingsDefine_1.EFunction.IMAGEQUALITY), e);
+                this.X6d()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         };
         this.X6d = () =>
         {
             var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
-            e = void 0 !== e ? GameSettingsManager_1.GameSettingsManager.ClampQualityByResourceTier(e) : void 0;
             void 0 === e || ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) !== e || ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom ? this.YUg(!0) : this.YUg(!1)
         };
         this.Rla = t =>
@@ -382,10 +377,24 @@ this.uWa]]
     Fwi()
     {
         var e = MenuController_1.MenuController.GetTargetBaseConfigData(this.Gwi.MenuViewDataCurMainType; this.a0p);
-        2 === this.Gwi.MenuViewDataCurMainType && (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) ? (this.GetItem(3)?.SetUIActive(!0); this.Vwi()) : this.GetItem(3)?.SetUIActive(!1);
+        2 === this.Gwi.MenuViewDataCurMainType && (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) ? (this.P9M(); this.GetItem(3)?.SetUIActive(!0); this.Vwi()) : this.GetItem(3)?.SetUIActive(!1);
         this.Gwi.MenuViewDataLastSubType = 0;
         this.Jwi();
         this.zwi(e)
+    }
+    P9M()
+    {
+        if (UE.KuroStaticLibrary.IsWithEditor() && Info_1.Info.IsPcPlatform() && !GameSettingsManager_1.GameSettingsManager.IsEditorImageQualityUnlocked())
+        {
+            var e = ModelManager_1.ModelManager.MenuModel;
+            for (const r of [GameSettingsDefine_1.EFunction.IMAGEQUALITY, GameSettingsDefine_1.EFunction.IMAGEDETAIL])
+            {
+                var t;
+                i = e.GetMenuDataByFunctionId(r);
+                n = e.GetDataCacheOrCurValue(r);
+                void 0 === i || void 0 === n || 0 === (t = i.OptionsValueList).length || t.includes(n) || (n = t.includes(i.OptionsDefault) ? i.OptionsDefault : t[0], MenuController_1.MenuController.HandleFireSaveMenuChange(i, n))
+            }
+        }
     }
     jwi(e)
     {
@@ -402,35 +411,35 @@ this.uWa]]
             n = i?.GetAttachUIChildren().Get(4);
             if (n)
             {
-                var s = n.Width;
-                o = [0, 0, 0, 0, 0];
+                var o = n.Width;
+                s = [0, 0, 0, 0, 0];
                 if (100 <= e)
-                    for (let e = 0; e < r.Num(); e++) o[e] = s;
+                    for (let e = 0; e < r.Num(); e++) s[e] = o;
                 else if (80 <= e)
                 {
-                    for (let e = 0; e < r.Num() - 1; e++) o[e] = s;
-                    o[4] = s * (5 * (e - 80) / 100)
+                    for (let e = 0; e < r.Num() - 1; e++) s[e] = o;
+                    s[4] = o * (5 * (e - 80) / 100)
                 }
                 else if (60 <= e)
                 {
-                    for (let e = 0; e < r.Num() - 2; e++) o[e] = s;
-                    o[3] = s * (5 * (e - 60) / 100)
+                    for (let e = 0; e < r.Num() - 2; e++) s[e] = o;
+                    s[3] = o * (5 * (e - 60) / 100)
                 }
                 else if (40 <= e)
                 {
-                    for (let e = 0; e < r.Num() - 3; e++) o[e] = s;
-                    o[2] = s * (5 * (e - 40) / 100)
+                    for (let e = 0; e < r.Num() - 3; e++) s[e] = o;
+                    s[2] = o * (5 * (e - 40) / 100)
                 }
                 else if (20 <= e)
                 {
-                    for (let e = 0; e < r.Num() - 4; e++) o[e] = s;
-                    o[1] = s * (5 * (e - 20) / 100)
+                    for (let e = 0; e < r.Num() - 4; e++) s[e] = o;
+                    s[1] = o * (5 * (e - 20) / 100)
                 }
-                else o[0] = s * (5 * e / 100);
+                else s[0] = o * (5 * e / 100);
                 for (let e = 0; e < r.Num(); e++)
                 {
                     var a = r.Get(e);
-                    a.SetWidth(o[e]);
+                    a.SetWidth(s[e]);
                     this.SetSpriteByPath(t, a, !1)
                 }
             }

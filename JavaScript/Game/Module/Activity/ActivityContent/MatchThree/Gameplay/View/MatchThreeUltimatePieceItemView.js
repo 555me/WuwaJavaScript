@@ -10,11 +10,11 @@ class MatchThreeUltimatePieceItemView extends MatchThreePieceItemView_1.MatchThr
     constructor()
     {
         super(...arguments);
-        this.FmM = void 0;
-        this.NmM = !1;
+        this.UUM = void 0;
+        this.BUM = !1;
         this.nJa = (e, t) =>
         {
-            "Full" !== e || "Up" !== t || this.NmM || (this.NmM = !0; this.VmM())
+            "Full" !== e || "Up" !== t || this.BUM || (this.BUM = !0; this.xUM())
         }
     }
     OnStart()
@@ -24,19 +24,19 @@ class MatchThreeUltimatePieceItemView extends MatchThreePieceItemView_1.MatchThr
     }
     async PlayFullAsync(e)
     {
-        this.VmM();
-        this.FmM = e;
-        this.NmM = !1, await this.PlayAnimAsync("Full");
-        this.VmM()
+        this.xUM();
+        this.UUM = e;
+        this.BUM = !1, await this.PlayAnimAsync("Full");
+        this.xUM()
     }
-    VmM()
+    xUM()
     {
-        var e = this.FmM;
-        this.FmM = void 0, e?.()
+        var e = this.UUM;
+        this.UUM = void 0, e?.()
     }
     OnBeforeDestroy()
     {
-        this.VmM();
+        this.xUM();
         this.RootActor?.OnSequencePlayEvent.Unbind(), super.OnBeforeDestroy()
     }
 }

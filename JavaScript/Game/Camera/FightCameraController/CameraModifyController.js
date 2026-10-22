@@ -893,7 +893,7 @@ this.Camera.CameraConfigController.GetCameraConfigTagsContent()]))), i.ModifyArm
     Gqn(t, i)
     {
         let s = void 0;
-        return (s = t ? t.GetEntityNoBlueprint() : (t = i?.GetEntityNoBlueprint()?.GetComponent(0))?.IsVision() || t?.IsMonster() ? i?.GetEntityNoBlueprint() : this.Camera.CharacterEntityHandle.Entity)?.GetComponent(195)?.MainAnimInstance
+        return (s = t ? t.GetEntityNoBlueprint() : (t = i?.GetEntityNoBlueprint()?.GetComponent(0))?.IsVision() || t?.IsMonster() ? i?.GetEntityNoBlueprint() : this.Camera.CharacterEntityHandle.Entity)?.GetComponent(196)?.MainAnimInstance
     }
     XdC()
     {

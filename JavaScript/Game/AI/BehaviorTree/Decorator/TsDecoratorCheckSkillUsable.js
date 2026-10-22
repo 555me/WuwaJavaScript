@@ -30,7 +30,7 @@ class TsDecoratorCheckSkillUsable extends UE.BTDecorator_BlueprintBase
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
         this.InitTsVariables();
-        e = r.CharAiDesignComp.Entity.GetComponent(45);
+        e = r.CharAiDesignComp.Entity.GetComponent(46);
         return !!e?.Valid && e.IsCanUseSkill(this.TsSkillId)
     }
 }

@@ -55,14 +55,14 @@ class TsTaskTurnToNpcVehicle extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var e, s, r;
         o = t.AiController;
-        o ? (e = (o = o.CharAiDesignComp.Entity).GetComponent(0), o?.Valid ? (this.Character = o.GetComponent(3), (s = o.GetComponent(50)?.CharacterMovement)?.IsValid() ? (this.OriginalMovementMode = s.MovementMode; s.MovementMode = this.TsMovementMode; o = o.Id, void 0 === (r = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(o)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 106, "[TsTaskTurnToNpcVehicle]NPC没有骑乘载具", ["NpcEntityId", o]); s.MovementMode = this.OriginalMovementMode; this.FinishExecute(!0)) : (MathUtils_1.MathUtils.CommonTempVector.Reset(), NpcVehicleRiderController_1.NpcVehicleRiderController.GetNpcRideFacingDirection(o, r, MathUtils_1.MathUtils.CommonTempVector) ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Character, MathUtils_1.MathUtils.CommonTempVector; this.TsTurnSpeed); this.TmpTargetDirection.DeepCopy(MathUtils_1.MathUtils.CommonTempVector)) : (s.MovementMode = this.OriginalMovementMode; this.FinishExecute(!0)))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 106, "[TsTaskTurnToNpcVehicle]无效的CharacterMovement", ["PbDataId";
+        o ? (e = (o = o.CharAiDesignComp.Entity).GetComponent(0), o?.Valid ? (this.Character = o.GetComponent(3), (s = o.GetComponent(51)?.CharacterMovement)?.IsValid() ? (this.OriginalMovementMode = s.MovementMode; s.MovementMode = this.TsMovementMode; o = o.Id, void 0 === (r = NpcVehicleRiderController_1.NpcVehicleRiderController.GetRidingVehicle(o)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 106, "[TsTaskTurnToNpcVehicle]NPC没有骑乘载具", ["NpcEntityId", o]); s.MovementMode = this.OriginalMovementMode; this.FinishExecute(!0)) : (MathUtils_1.MathUtils.CommonTempVector.Reset(), NpcVehicleRiderController_1.NpcVehicleRiderController.GetNpcRideFacingDirection(o, r, MathUtils_1.MathUtils.CommonTempVector) ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Character, MathUtils_1.MathUtils.CommonTempVector; this.TsTurnSpeed); this.TmpTargetDirection.DeepCopy(MathUtils_1.MathUtils.CommonTempVector)) : (s.MovementMode = this.OriginalMovementMode; this.FinishExecute(!0)))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 106, "[TsTaskTurnToNpcVehicle]无效的CharacterMovement", ["PbDataId";
 e.GetPbDataId()]); this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 106, "执行转向骑乘载具时实体不存在:", ["PbDataId";
 e.GetPbDataId()]); this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 106, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     ReceiveTickAI(t, i, e)
     {
-        this.EnableDebugDraw && this.DrawDebugRotation(), GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Character) < TOLERANCE && (this.Character.Entity.GetComponent(50).CharacterMovement.MovementMode = this.OriginalMovementMode; this.Finish(!0))
+        this.EnableDebugDraw && this.DrawDebugRotation(), GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Character) < TOLERANCE && (this.Character.Entity.GetComponent(51).CharacterMovement.MovementMode = this.OriginalMovementMode; this.Finish(!0))
     }
     DrawDebugRotation()
     {

@@ -66,7 +66,7 @@ class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     {
         super.OnStart();
         var e = this.SpecialSkillComponent.Entity;
-        this.yqu = e.GetComponent(104), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.G5u)
+        this.yqu = e.GetComponent(105), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.G5u)
     }
     OnEnd()
     {

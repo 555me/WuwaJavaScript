@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.DollGrabMachinePauseItem = exports.DollGrabMachinePauseView = void 0;
+exports.DollGrabMachinePauseCaptionPanel = exports.DollGrabMachinePauseItem = exports.DollGrabMachinePauseView = void 0;
 const UE = require("ue");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ConfirmBoxDefine_1 = require("../../../Module/ConfirmBox/ConfirmBoxDefine");
@@ -11,6 +11,7 @@ GenericLayout_1 = require("../../../Module/Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Module/Util/LguiUtil");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+UiManager_1 = require("../../../Ui/UiManager");
 class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -18,6 +19,7 @@ class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.A30 = void 0;
         this.CD0 = void 0;
+        this.Kda = void 0;
         this.pD0 = void 0;
         this.fEv = void 0;
         this.CEv = void 0;
@@ -40,10 +42,14 @@ class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UISprite], [11, UE.UIText]];
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UISprite], [11, UE.UIText], [12, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.D30], [5;
 this.x30]]
+    }
+    async OnBeforeStartAsync()
+    {
+        this.Kda = new DollGrabMachinePauseCaptionPanel, await this.Kda.CreateByActorAsync(this.GetItem(12).GetOwner())
     }
     OnStart()
     {
@@ -113,4 +119,26 @@ class DollGrabMachinePauseItem extends UiPanelBase_1.UiPanelBase
     }
 }
 exports.DollGrabMachinePauseItem = DollGrabMachinePauseItem;
+class DollGrabMachinePauseCaptionPanel extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.xpt = () =>
+        {
+            UiManager_1.UiManager.CloseView("DollGrabMachinePauseView"), ControllerHolder_1.ControllerHolder.DollGrabMachineController.ResumeDollGrabMachine()
+        }
+    }
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIHorizontalLayout], [7, UE.UIHorizontalLayout]];
+        this.BtnBindInfo = [[3;
+this.xpt]]
+    }
+    OnBeforeCreate()
+    {
+        this.RootItem?.SetUIActive(!0)
+    }
+}
+exports.DollGrabMachinePauseCaptionPanel = DollGrabMachinePauseCaptionPanel;
 //# sourceMappingURL=DollGrabMachinePauseView.js.map

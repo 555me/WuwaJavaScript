@@ -23,7 +23,7 @@ class SmallItemGridMultiPlayerComponent extends SmallItemGridComponent_1.SmallIt
     constructor()
     {
         super(...arguments);
-        this.Ofy = []
+        this.Cyy = []
     }
     GetResourceId()
     {
@@ -38,24 +38,24 @@ class SmallItemGridMultiPlayerComponent extends SmallItemGridComponent_1.SmallIt
         var t = e.Players;
         if (t && 0 !== t.length)
         {
-            this.Ffy(t.length);
-            for (let e = 0; e < this.Ofy.length; e++)
+            this.pyy(t.length);
+            for (let e = 0; e < this.Cyy.length; e++)
             {
                 var i;
-                o = this.Ofy[e];
+                o = this.Cyy[e];
                 e < t.length ? (i = ((i = t[e]).IsSelf ? selfResIdBySlot : normalResIdBySlot)[i.Seat]; i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(i) ?? ""; this.SetSpriteByPath(i, o, !1); o.SetUIActive(!0)) : o.SetUIActive(!1)
             }
             this.SetActive(!0)
         }
         else this.SetActive(!1)
     }
-    Ffy(e)
+    pyy(e)
     {
-        0 === this.Ofy.length && this.Ofy.push(this.GetSprite(0));
-        for (var t = this.Ofy[0]; i = this.GetRootItem(); this.Ofy.length < e;)
+        0 === this.Cyy.length && this.Cyy.push(this.GetSprite(0));
+        for (var t = this.Cyy[0]; i = this.GetRootItem(); this.Cyy.length < e;)
         {
             var o = LguiUtil_1.LguiUtil.CopyItem(t, i);
-            this.Ofy.push(o)
+            this.Cyy.push(o)
         }
     }
 }

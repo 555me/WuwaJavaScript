@@ -149,10 +149,11 @@ WorldPosition:${e.WorldPosition.ToString()}
             var r = t.Entity.GetComponent(0);
             s = r.GetPbEntityInitData();
             n = r.GetEntityConfigType();
-            n === Protocol_1.Aki.Protocol.rLs.Proto_OldEntity || n === Protocol_1.Aki.Protocol.rLs.Proto_Character || MapUtil_1.MapUtil.IsTemporaryTeleportEntity(s) || (n = r.GetBaseInfo())?.MapIcon && this.EUi(n.MapIcon, t.Id, i)
+            n === Protocol_1.Aki.Protocol.rLs.Proto_OldEntity || n === Protocol_1.Aki.Protocol.rLs.JAS || MapUtil_1.MapUtil.IsTemporaryTeleportEntity(s) || (n = r.GetBaseInfo())?.MapIcon && this.EUi(n.MapIcon, t.Id, i)
         };
         this.zpe = (e, t) =>
         {
+            this.ylh.RemoveNeedUpdateMark(7, t.Id);
             this.RemoveMarkItem(7, t.Id)?.Destroy()
         };
         this.MapType = e.MapType;

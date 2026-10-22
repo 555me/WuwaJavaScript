@@ -42,7 +42,7 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
         if (o?.IsInit)
         {
             var r, i, s, n, a;
-            h = o.Entity.GetComponent(52);
+            h = o.Entity.GetComponent(53);
             if (h)
             {
                 let e = void 0;
@@ -61,7 +61,7 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
                         v = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
                         v && (e = Vector_1.Vector.Create(v.ActorLocationProxy); t = v)
                 }
-                e ? (a = o.Entity.GetComponent(3); r = o.Entity.GetComponent(207), (r = !0 === this.pDe.UseLookAtForSmallAngle && !!a && !!r && NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.ShouldUseLookAtForSmallAngle(a, e)) || (a = o.Entity.GetComponent(1); s = Vector_1.Vector.Create(); i = Rotator_1.Rotator.Create(), e.Subtraction(a.ActorLocationProxy, s), s.ToOrientationRotator(i); i.Pitch = 0; i.Roll = 0; s = Protocol_1.Aki.Protocol.ecs.create(), (n = Protocol_1.Aki.Protocol.Zks.create()).F4n = o.CreatureDataId; n.P5n = a.ActorLocationProxy; n.g8n = i; s.iVn = [n], Net_1.Net.Send(18037, s)); a = {
+                e ? (a = o.Entity.GetComponent(3); r = o.Entity.GetComponent(209), (r = !0 === this.pDe.UseLookAtForSmallAngle && !!a && !!r && NpcTurnToLookAtUtils_1.NpcTurnToLookAtUtils.ShouldUseLookAtForSmallAngle(a, e)) || (a = o.Entity.GetComponent(1); s = Vector_1.Vector.Create(); i = Rotator_1.Rotator.Create(), e.Subtraction(a.ActorLocationProxy, s), s.ToOrientationRotator(i); i.Pitch = 0; i.Roll = 0; s = Protocol_1.Aki.Protocol.ecs.create(), (n = Protocol_1.Aki.Protocol.Zks.create()).F4n = o.CreatureDataId; n.P5n = a.ActorLocationProxy; n.g8n = i; s.iVn = [n], Net_1.Net.Send(23337, s)); a = {
                     TargetLocation: e,
                     UseLookAtForThisTurn: r,
                     SightTarget: t ?? e

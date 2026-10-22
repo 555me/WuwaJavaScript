@@ -156,7 +156,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     }
     Rro()
     {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(50);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(51);
         return t ? this.Pro(t.IsMoving) : (this.Pro(!1), !1)
     }
     Dro(t)

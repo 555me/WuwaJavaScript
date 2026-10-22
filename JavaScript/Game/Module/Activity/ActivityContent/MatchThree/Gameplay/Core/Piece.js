@@ -24,7 +24,7 @@ class Piece
     constructor()
     {
         this.Components = [];
-        this.M5S = [];
+        this.QiM = [];
         this.Caps = 0;
         this.Type = 1
     }
@@ -39,18 +39,18 @@ class Piece
     StateOf(t)
     {
         t = this.Components.indexOf(t);
-        return 0 <= t ? this.M5S[t] : (Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "StateOf: 组件不在本棋子上", ["Type";
+        return 0 <= t ? this.QiM[t] : (Log_1.Log.CheckError() && Log_1.Log.Error("MatchThree", 88, "StateOf: 组件不在本棋子上", ["Type";
 this.Type]), new PieceComponentState)
     }
     Assign(t, e)
     {
         this.Components.length = 0;
-        this.M5S.length = 0;
+        this.QiM.length = 0;
         for (const i of t)
         {
             this.Components.push(i);
             var s = new PieceComponentState;
-            this.M5S.push(s), i.OnAttach?.(s)
+            this.QiM.push(s), i.OnAttach?.(s)
         }
         this.Caps = e
     }
@@ -58,15 +58,15 @@ this.Type]), new PieceComponentState)
     {
         this.Components.push(t);
         var e = new PieceComponentState;
-        this.M5S.push(e), t.OnAttach?.(e);
+        this.QiM.push(e), t.OnAttach?.(e);
         this.Caps |= t.Caps
     }
     Remove(t)
     {
         t = this.Components.indexOf(t);
-        return !(t < 0 || (this.Components.splice(t, 1); this.M5S.splice(t, 1); this.E5S(), 0))
+        return !(t < 0 || (this.Components.splice(t, 1); this.QiM.splice(t, 1); this.XiM(), 0))
     }
-    E5S()
+    XiM()
     {
         this.Caps = 0;
         for (const t of this.Components) this.Caps |= t.Caps
@@ -74,12 +74,12 @@ this.Type]), new PieceComponentState)
     CopyFrom(e)
     {
         this.Components.length = 0;
-        for (let t = this.M5S.length = 0; t < e.Components.length; t++)
+        for (let t = this.QiM.length = 0; t < e.Components.length; t++)
         {
             this.Components.push(e.Components[t]);
             var s = new PieceComponentState;
-            s.CopyFrom(e.M5S[t]);
-            this.M5S.push(s)
+            s.CopyFrom(e.QiM[t]);
+            this.QiM.push(s)
         }
         this.Caps = e.Caps;
         this.Type = e.Type
@@ -87,7 +87,7 @@ this.Type]), new PieceComponentState)
     Reset()
     {
         this.Components.length = 0;
-        this.M5S.length = 0;
+        this.QiM.length = 0;
         this.Caps = 0
     }
 }

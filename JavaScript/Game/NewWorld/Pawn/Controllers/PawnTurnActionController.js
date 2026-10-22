@@ -43,14 +43,14 @@ this.Hte?.CreatureData.GetPbDataId()]);
         this.Yrr = () =>
         {
             var t;
-            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Gce.Entity.GetComponent(207)?.SightTarget(t, 4); this.WaitTurnEnd && (this.Jrr(!1); this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
+            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Gce.Entity.GetComponent(209)?.SightTarget(t, 4); this.WaitTurnEnd && (this.Jrr(!1); this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
         };
         this.zrr = () =>
         {
             this.OnTurnToDefaultForwardEndHandle && this.OnTurnToDefaultForwardEndHandle()
         };
         this.Jh = t;
-        this.Gce = t.GetComponent(50);
+        this.Gce = t.GetComponent(51);
         this.Hte = t.GetComponent(1);
         this.Gce?.Valid && this.vir.DeepCopy(this.Hte.ActorForwardProxy)
     }
@@ -70,7 +70,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
                 {
                     var t = Global_1.Global.BaseCharacter.CharacterActorComponent;
                     i = this.Gce.Entity;
-                    const o = i.GetComponent(207);
+                    const o = i.GetComponent(209);
                     i = i.GetComponent(3);
                     if (i)
                     {
@@ -86,7 +86,7 @@ this.Hte?.CreatureData.GetPbDataId()], ["Angle", s], ["TurnAngleMax", TURN_ANGLE
                             this.WaitTurnEnd ? this.Jrr(!0) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle();
                             e = Vector_1.Vector.Create(t.ActorLocationProxy);
                             e.AdditionEqual(this.PlayerOffset);
-                            const o = this.Jh.GetComponent(52);
+                            const o = this.Jh.GetComponent(53);
                             o.PerformTurn(2,
                             {
                                 TargetLocation: e
@@ -110,20 +110,20 @@ this.Hte?.CreatureData.GetPbDataId()]);
     {
         var i;
         e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
-        e && (i = e.GetComponent(70), t ? (e.GetComponent(3).SetInputDirect(Vector_1.Vector.ZeroVector), i.ClearMoveVectorCache(); i.SetActive(!1)) : i.SetActive(!0); this.IsPlayerInputLocked = t)
+        e && (i = e.GetComponent(71), t ? (e.GetComponent(3).SetInputDirect(Vector_1.Vector.ZeroVector), i.ClearMoveVectorCache(); i.SetActive(!1)) : i.SetActive(!0); this.IsPlayerInputLocked = t)
     }
     TurnToDefaultForward()
     {
         if (this.Gce?.Valid)
         {
             var t = this.Gce.Entity;
-            const i = t.GetComponent(207);
+            const i = t.GetComponent(209);
             if (i?.SightTarget(void 0, 4); this.NeedTurn && this.Krr)
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE)
                 {
                     if (t.GetComponent(3))
                     {
-                        const i = this.Jh.GetComponent(52);
+                        const i = this.Jh.GetComponent(53);
                         i.PerformTurn(2,
                         {
                             Direction: this.vir

@@ -63,6 +63,11 @@ class LaunchComponentsAction
         t = this.Vyr(t);
         if (t) return t.GetComponentByClass(UE.UIText.StaticClass())
     }
+    GetSprite(t)
+    {
+        t = this.Vyr(t);
+        if (t) return t.GetComponentByClass(UE.UISprite.StaticClass())
+    }
     GetButton(t)
     {
         t = this.Vyr(t);

@@ -45,17 +45,17 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
         this.G8f = void 0;
         this.XMf = !0;
         this.YMf = !0;
-        this.kBy = 0;
+        this.O3y = 0;
         this.zMf = !1;
         this.Ecu = (t, e, i) =>
         {
-            e && (this.GBy(e) ? this.qBy() : this.OBy(e) && this.FBy())
+            e && (this.F3y(e) ? this.N3y() : this.V3y(e) && this.H3y())
         };
-        this.YiS = () =>
+        this.OcS = () =>
         {
             this.O8f?.SetVisible(!1, CLOSE_LOCKED_ANIM_TIME)
         };
-        this.ziS = () =>
+        this.qcS = () =>
         {
             this.G8f?.SetVisible(!1, CLOSE_LOCKED_ANIM_TIME)
         };
@@ -112,17 +112,17 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     }
     JMf()
     {
-        var t = this.NBy();
-        return void 0 !== t ? t : this.VBy()
+        var t = this.j3y();
+        return void 0 !== t ? t : this.$3y()
     }
-    NBy()
+    j3y()
     {
         var t, e;
-        if (!(this.kBy <= 0)) return t = this.GetEntity();
-        e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.kBy)?.Entity, t && e || this.zMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu);
+        if (!(this.O3y <= 0)) return t = this.GetEntity();
+        e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.O3y)?.Entity, t && e || this.zMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu);
         this.YMf ? [t, e] : [e, t]
     }
-    VBy()
+    $3y()
     {
         let t = void 0;
         e = void 0;
@@ -151,41 +151,41 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
         return t && e || (this.zMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 98, "Boss双血条 不足两怪物", ["id", i?.Id]));
         this.XMf && this.YMf || !this.XMf && !this.YMf ? [t, e] : [e, t]
     }
-    qBy()
+    N3y()
     {
         var [t, e] = this.JMf();
         t && e && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu);
-        this.YMf && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ziS); this.Dst()) : !this.YMf && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.YiS); this.Dst())
+        this.YMf && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS); this.Dst()) : !this.YMf && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS); this.Dst())
     }
-    FBy()
+    H3y()
     {
         var [t, e] = this.JMf();
         i = (t && e && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu); this.XMf && this.YMf || !this.XMf && !this.YMf);
-        i && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ziS); this.Dst()) : !i && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.YiS); this.Dst())
+        i && e ? (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS); this.Dst()) : !i && t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS); this.Dst())
     }
-    GBy(t)
+    F3y(t)
     {
-        return !(this.kBy <= 0) && t.PbDataId === this.kBy
+        return !(this.O3y <= 0) && t.PbDataId === this.O3y
     }
-    OBy(t)
+    V3y(t)
     {
         var e = this.GetEntity()?.GetComponent(0);
         return !!e && (t.CreatureDataId === e.GetSummonerId() || e.CustomServerEntityIds.includes(t.CreatureDataId))
     }
     UpdateStyle(t)
     {
-        t ? (this.YMf = 0 === t.Slot; this.kBy = t.BindMonsterEntityId ?? 0) : (this.YMf = !0; this.kBy = 0)
+        t ? (this.YMf = 0 === t.Slot; this.O3y = t.BindMonsterEntityId ?? 0) : (this.YMf = !0; this.O3y = 0)
     }
     OnActivate()
     {
         var t, e;
-        this.CheckEntityValid() && (super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget; this.OnCharSetShowTarget)), [t, e] = this.JMf(), t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.YiS)), e && (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ziS)); this.Dst())
+        this.CheckEntityValid() && (super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget; this.OnCharSetShowTarget)), [t, e] = this.JMf(), t && (this.QMf?.Activate(t), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS)), e && (this.KMf?.Activate(e), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS)); this.Dst())
     }
     OnDeactivate()
     {
         this.zMf = !0, super.OnDeactivate(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu);
         var [t, e] = this.JMf();
-        t && (this.QMf?.Deactivate(t), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.YiS)), e && (this.KMf?.Deactivate(e), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.ziS));
+        t && (this.QMf?.Deactivate(t), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OcS)), e && (this.KMf?.Deactivate(e), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.qcS));
         this.Destroy();
         this.zMf = !1
     }

@@ -41,35 +41,35 @@ let AiCreateToolsProvider = class AiCreateToolsProvider
 {
     constructor(e, t, r, i, o)
     {
-        this.YnS = e;
-        this.znS = t;
-        this.JnS = r;
-        this.ZnS = i;
-        this.GetTools = () => [new CreateEntityTool_1.CreateEntityTool(this.YnS; this.znS; this.JnS; this.ZnS,
+        this.WgS = e;
+        this.KgS = t;
+        this.QgS = r;
+        this.XgS = i;
+        this.GetTools = () => [new CreateEntityTool_1.CreateEntityTool(this.WgS; this.KgS; this.QgS; this.XgS,
         {
-            LdmHub: this.pnS,
-            TemplateMgr: this.vnS,
-            EntityIdGenHub: this.MnS
-        }), new CreateQuestTool_1.CreateQuestTool(this.YnS; this.znS; this.JnS; this.esS; this.tsS; this.isS; this.eXn), new CreateLevelPlayTool_1.CreateLevelPlayTool(this.YnS; this.znS; this.JnS; this.esS; this.rsS; this.isS; this.eXn), new CreateFlowListTool_1.CreateFlowListTool(this.YnS; this.znS; this.JnS), new CreateFlowTool_1.CreateFlowTool(this.YnS; this.znS; this.JnS), new CreateFlowStateTool_1.CreateFlowStateTool(this.YnS; this.znS; this.JnS)];
-        this.esS = e =>
+            LdmHub: this.mgS,
+            TemplateMgr: this.ggS,
+            EntityIdGenHub: this.pgS
+        }), new CreateQuestTool_1.CreateQuestTool(this.WgS; this.KgS; this.QgS; this.YgS; this.zgS; this.JgS; this.eXn), new CreateLevelPlayTool_1.CreateLevelPlayTool(this.WgS; this.KgS; this.QgS; this.YgS; this.ZgS; this.JgS; this.eXn), new CreateFlowListTool_1.CreateFlowListTool(this.WgS; this.KgS; this.QgS), new CreateFlowTool_1.CreateFlowTool(this.WgS; this.KgS; this.QgS), new CreateFlowStateTool_1.CreateFlowStateTool(this.WgS; this.KgS; this.QgS)];
+        this.YgS = e =>
         {
             return "string" == typeof e && 0 < (e = e.trim()).length ? e : void 0
         };
-        this.tsS = e => this.gnS.QuestListItems.map(e => (
+        this.zgS = e => this.ugS.QuestListItems.map(e => (
         {
             Path: e.Path,
             Label: e.Path,
             Source: "QuestManager",
             Description: e.Path
         }));
-        this.rsS = e => this.fnS.LevelPlayLists.map(e => (
+        this.ZgS = e => this.cgS.LevelPlayLists.map(e => (
         {
             Path: e.Path,
             Label: e.Name || e.Path,
             Source: "LevelPlayManager",
             Description: e.Path
         }));
-        this.isS = (e, t, r, i) => (
+        this.JgS = (e, t, r, i) => (
         {
             Success: !1,
             Error:
@@ -85,11 +85,11 @@ let AiCreateToolsProvider = class AiCreateToolsProvider
             }
         });
         this.eXn = () => (0, Util_1.getWorkspaceBranch)();
-        this.gnS = o?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
-        this.fnS = o?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
-        this.pnS = o?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.vnS = o?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.MnS = o?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
+        this.ugS = o?.QuestMgr ?? QuestManager_1.QuestManager.Instance;
+        this.cgS = o?.LevelPlayMgr ?? LevelPlayManager_1.LevelPlayManager.Instance;
+        this.mgS = o?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.ggS = o?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.pgS = o?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
     }
 };
 AiCreateToolsProvider = __decorate([__param(0, IAiObjectCreatorService_1.IAiObjectCreatorService), __param(1, IAiObjectReaderService_1.IAiObjectReaderService), __param(2, IAiSchemeService_1.IAiSchemeService), __param(3, IAiEditorContextService_1.IAiEditorContextService)], AiCreateToolsProvider);

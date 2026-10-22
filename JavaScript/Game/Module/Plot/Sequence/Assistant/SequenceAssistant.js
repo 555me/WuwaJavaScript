@@ -53,7 +53,7 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.vio = void 0;
         this.aNp = 0;
         this.qua = new Set;
-        this.UsS = !1;
+        this.bfS = !1;
         this.hzl = new Map;
         this.E70 = void 0;
         this.I70 = void 0;
@@ -161,7 +161,7 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
         this.fio = !1;
         this.Aio();
         this.qua.clear();
-        this.UsS = !1;
+        this.bfS = !1;
         this.hzl.clear()
     }
     gR1()
@@ -503,10 +503,10 @@ this.Model.PauseFrame]), e && this.qua.add(e))
     }
     ResumeSequence(e, t)
     {
-        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (this.UsS ||= !0 === t, e && this.qua.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Resume", ["reason", e], ["reasonSet";
+        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (this.bfS ||= !0 === t, e && this.qua.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Resume", ["reason", e], ["reasonSet";
 this.qua], ["NeedJump";
 this.Model.NeedJumpWhenResume], ["goToNextFrame";
-this.UsS]), 0 < this.qua.size || (t = this.UsS; this.UsS = !1; this.Model.CurLevelSeqActor.SequencePlayer.IsPaused() && this.Model.CurLevelSeqActor.SequencePlayer.Play(); this.Model.IsPaused = !1; this.Model.NeedJumpWhenResume ? this.U70(!1) : (t && void 0 !== this.Model.PauseFrame && this.xio(this.Model.PauseFrame + 1, void 0, !1); this.A70()); this.Model.PauseFrame = void 0))
+this.bfS]), 0 < this.qua.size || (t = this.bfS; this.bfS = !1; this.Model.CurLevelSeqActor.SequencePlayer.IsPaused() && this.Model.CurLevelSeqActor.SequencePlayer.Play(); this.Model.IsPaused = !1; this.Model.NeedJumpWhenResume ? this.U70(!1) : (t && void 0 !== this.Model.PauseFrame && this.xio(this.Model.PauseFrame + 1, void 0, !1); this.A70()); this.Model.PauseFrame = void 0))
     }
     Rio()
     {

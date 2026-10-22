@@ -33,7 +33,7 @@ class WuWaGoWorldMoveDriver
         this.d20 = 0;
         this.LDe = void 0;
         this.u7C = void 0;
-        this.tgy = void 0;
+        this.n0y = void 0;
         this.ud0 = !1;
         this.J_ = () =>
         {
@@ -69,7 +69,7 @@ class WuWaGoWorldMoveDriver
     async Run()
     {
         return this.v20();
-        0 === this._20.length || (this.l20.ShouldAbort?.() ? (this.$ne(!1, !1), !1) : (this.c20.DeepCopy(this.N00); this.nJo <= this.p20 || this.H00.IsNearlyZero() ? (this.y20(1), !0) : (this.l20.Hooks?.OnStart?.(); this.LDe = TimerSystem_1.TimerSystem.Forever(this.J_; this.g20); this.u7C = TimerSystem_1.TimerSystem.Delay(this.md0; this.d7C); this.tgy = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this; this.l20.TimeStopPolicy); this.mCa.Promise)))
+        0 === this._20.length || (this.l20.ShouldAbort?.() ? (this.$ne(!1, !1), !1) : (this.c20.DeepCopy(this.N00); this.nJo <= this.p20 || this.H00.IsNearlyZero() ? (this.y20(1), !0) : (this.l20.Hooks?.OnStart?.(); this.LDe = TimerSystem_1.TimerSystem.Forever(this.J_; this.g20); this.u7C = TimerSystem_1.TimerSystem.Delay(this.md0; this.d7C); this.n0y = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this; this.l20.TimeStopPolicy); this.mCa.Promise)))
     }
     PauseByTimeStop()
     {
@@ -128,7 +128,7 @@ class WuWaGoWorldMoveDriver
     }
     $ne(t = !0; i = !0)
     {
-        this.ud0 || (this.ud0 = !0; this.tgy?.(); this.tgy = void 0; this.LDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.LDe); this.u7C?.Valid() && TimerSystem_1.TimerSystem.Remove(this.u7C); this.m20() && (t ? this.y20(1) : this.y20(0)); this.l20.Hooks?.OnFinish?.(); this.mCa.SetResult(i))
+        this.ud0 || (this.ud0 = !0; this.n0y?.(); this.n0y = void 0; this.LDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.LDe); this.u7C?.Valid() && TimerSystem_1.TimerSystem.Remove(this.u7C); this.m20() && (t ? this.y20(1) : this.y20(0)); this.l20.Hooks?.OnFinish?.(); this.mCa.SetResult(i))
     }
 }
 exports.WuWaGoWorldMoveDriver = WuWaGoWorldMoveDriver;

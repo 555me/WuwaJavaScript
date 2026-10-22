@@ -34,8 +34,8 @@ class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase
         this.XDd = void 0;
         this._U1 = void 0;
         this.rTm = !1;
-        this.ARy = void 0;
-        this.URy = void 0;
+        this.oUy = void 0;
+        this.nUy = void 0;
         this.YDd = () =>
         {
             ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.Pe, 3), ControllerHolder_1.ControllerHolder.QuestTreeController.CancelTrackNode(this.Pe)
@@ -46,13 +46,13 @@ class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase
             t = t ? ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(t) : 0;
             2 === this.Pe.DisplayState && 2 !== t ? (this.Pe.GetOnAcceptGoto()?.() && this.CloseMe(), ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.Pe, 1)) : (ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.Pe, 2), ControllerHolder_1.ControllerHolder.QuestTreeController.TrackOrGotoNode(this.Pe))
         };
-        this.xRy = () =>
+        this.sUy = () =>
         {
             var t;
             e = this.Pe.RecallId;
             0 !== e && (ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckAndDownLoadRecallResource(e) ? (ControllerHolder_1.ControllerHolder.RecallQuestController.LogReportRecallClick(e, 1); t = ModelManager_1.ModelManager.RecallQuestModel.IsRecallHasData(e), ControllerHolder_1.ControllerHolder.RecallQuestController.RequestStartRecall(e, t)) : ControllerHolder_1.ControllerHolder.RecallQuestController.LogReportRecallClick(e, 0))
         };
-        this.BRy = () =>
+        this.aUy = () =>
         {
             const t = this.Pe.RecallId;
             var e;
@@ -84,14 +84,14 @@ class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase
         this.K8u = new ButtonItem_1.ButtonItem;
         this.KDd = new ButtonItem_1.ButtonItem;
         this.XDd = new ButtonItem_1.ButtonItem;
-        this.ARy = new ButtonItem_1.ButtonItem;
-        this.URy = new ButtonItem_1.ButtonItem;
+        this.oUy = new ButtonItem_1.ButtonItem;
+        this.nUy = new ButtonItem_1.ButtonItem;
         this.K8u.SetFunction(this.YDd);
         this.KDd.SetFunction(this.zDd);
         this.XDd.SetFunction(this.zDd);
-        this.ARy.SetFunction(this.xRy);
-        this.URy.SetFunction(this.BRy);
-        this._U1 = new QuestTreeNodeDetailTipsItem_1.QuestTreeNodeDetailTipsItem(this.Pe), t.push(this.K8u.CreateThenShowByActorAsync(this.GetItem(16).GetOwner()); this.KDd.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()); this.XDd.CreateThenShowByActorAsync(this.GetItem(17).GetOwner()); this._U1.CreateThenShowByActorAsync(this.GetItem(21).GetOwner()); this.ARy.CreateThenShowByActorAsync(this.GetItem(27).GetOwner()); this.URy.CreateThenShowByActorAsync(this.GetItem(26).GetOwner()));
+        this.oUy.SetFunction(this.sUy);
+        this.nUy.SetFunction(this.aUy);
+        this._U1 = new QuestTreeNodeDetailTipsItem_1.QuestTreeNodeDetailTipsItem(this.Pe), t.push(this.K8u.CreateThenShowByActorAsync(this.GetItem(16).GetOwner()); this.KDd.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()); this.XDd.CreateThenShowByActorAsync(this.GetItem(17).GetOwner()); this._U1.CreateThenShowByActorAsync(this.GetItem(21).GetOwner()); this.oUy.CreateThenShowByActorAsync(this.GetItem(27).GetOwner()); this.nUy.CreateThenShowByActorAsync(this.GetItem(26).GetOwner()));
         this.Xom(), await Promise.all(t), await this.JDd()
     }
     OnStart()
@@ -163,10 +163,10 @@ class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase
         this.XDd.SetLocalTextNew("QuestTree_Status_Ongoing_Track");
         1 === this.Pe.DisplayState ? this._U1.SetLocalText("QuestTree_Status_Locked") : 4 === this.Pe.State && this._U1.SetLocalText("QuestTree_Status_Complete"), s ? this._U1.SetLocalText("QuestTree_OnlineRestriction") : this._U1.SetLocalText("QuestTree_Status_Occupied");
         this._U1.SetBtnActive(!s);
-        this.ARy.SetActive(0 < this.Pe.RecallId && 4 === this.Pe.State);
-        this.URy.SetActive(0 < this.Pe.RecallId && ModelManager_1.ModelManager.RecallQuestModel.IsRecallHasData(this.Pe.RecallId));
+        this.oUy.SetActive(0 < this.Pe.RecallId && 4 === this.Pe.State);
+        this.nUy.SetActive(0 < this.Pe.RecallId && ModelManager_1.ModelManager.RecallQuestModel.IsRecallHasData(this.Pe.RecallId));
         this.GetItem(28).SetUIActive(0 < this.Pe.RecallId && 4 === this.Pe.State);
-        this.ARy.SetLocalTextNew(ModelManager_1.ModelManager.RecallQuestModel.IsRecallHasData(this.Pe.RecallId) ? "ContinueRecall" : "StartRecall")
+        this.oUy.SetLocalTextNew(ModelManager_1.ModelManager.RecallQuestModel.IsRecallHasData(this.Pe.RecallId) ? "ContinueRecall" : "StartRecall")
     }
     Yom()
     {

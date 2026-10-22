@@ -11,13 +11,13 @@ class PhotoJoystickOwnerController
     constructor()
     {
         this.OnOwnerChanged = new Set;
-        this.CuM = 0;
-        this.puM = !1;
-        this.qdM = void 0
+        this.sbM = 0;
+        this.abM = !1;
+        this.AAM = void 0
     }
     get Current()
     {
-        return this.CuM
+        return this.sbM
     }
     static IsFocusInNavGroup()
     {
@@ -26,46 +26,46 @@ class PhotoJoystickOwnerController
     }
     Request(t; r = !1)
     {
-        if (this.CuM !== t)
+        if (this.sbM !== t)
         {
-            if (!this.vuM(t)) return !1;
-            var o = this.CuM;
-            this.CuM = t, r && 1 === o && (this.qdM = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SwitchNavigationFocus(void 0); this.puM = PhotoJoystickOwnerController.IsFocusInNavGroup());
-            this.yuM(o, t)
+            if (!this.hbM(t)) return !1;
+            var o = this.sbM;
+            this.sbM = t, r && 1 === o && (this.AAM = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SwitchNavigationFocus(void 0); this.abM = PhotoJoystickOwnerController.IsFocusInNavGroup());
+            this.lbM(o, t)
         }
         return !0
     }
     Release(t)
     {
-        this.CuM === t && (this.Request(0); this.FdM())
+        this.sbM === t && (this.Request(0); this.UAM())
     }
     OnNavigationFocusChanged()
     {
         var t = PhotoJoystickOwnerController.IsFocusInNavGroup();
-        t !== this.puM && ((this.puM = t) ? this.Request(1) : this.Release(1))
+        t !== this.abM && ((this.abM = t) ? this.Request(1) : this.Release(1))
     }
     InitNavigationFocusState()
     {
-        this.puM = PhotoJoystickOwnerController.IsFocusInNavGroup()
+        this.abM = PhotoJoystickOwnerController.IsFocusInNavGroup()
     }
-    FdM()
+    UAM()
     {
         var t;
-        void 0 !== this.qdM && (t = this.qdM; this.qdM = void 0, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SwitchNavigationFocus(t); this.puM = PhotoJoystickOwnerController.IsFocusInNavGroup())
+        void 0 !== this.AAM && (t = this.AAM; this.AAM = void 0, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SwitchNavigationFocus(t); this.abM = PhotoJoystickOwnerController.IsFocusInNavGroup())
     }
-    vuM(t)
+    hbM(t)
     {
         switch (t)
         {
             case 2:
-                return 3 !== this.CuM;
+                return 3 !== this.sbM;
             case 3:
-                return 1 !== this.CuM;
+                return 1 !== this.sbM;
             default:
                 return !0
         }
     }
-    yuM(t, r)
+    lbM(t, r)
     {
         for (const o of this.OnOwnerChanged) o(t, r)
     }

@@ -23,22 +23,43 @@ class InputLayerQueryHelper
         t = InputController_1.InputController.GetInputLayers(t);
         if (t) return this.FindLayerResult(t; t => t.GetBpInputComp(); t => !!t)?.Result
     }
-    static GetHoldConfig(t, e)
-    {
-        t = InputController_1.InputController.GetInputLayers(t);
-        if (t) return this.FindLayerResult(t; t =>
-        {
-            t = t.GetBpInputComp(e, 3);
-            if (t) return this.oHv(this.nHv, t, e; t => t.GetUnrealHoldConfig(e))
-        }; t => !!t)?.Result
-    }
-    static GetCacheConfig(t, e)
+    static GetHoldConfig(t, r)
     {
         t = InputController_1.InputController.GetInputLayers(t);
         if (t) return this.FindLayerResult(t; t =>
         {
             t = t.GetBpInputComp();
-            if (t) return this.oHv(this.sHv, t, e; t => t.GetUnrealCacheConfig(e))
+            if (t) return this.oHv(this.nHv, t, r; t =>
+            {
+                var t = t.GetUnrealHoldConfig(r);
+                e = t.触发时间;
+                return 0 !== e ?
+                {
+                    "连续触发": t.连续触发,
+                    "触发时间": e
+                } : void 0
+            })
+        }; t => !!t)?.Result
+    }
+    static GetCacheConfig(t, i)
+    {
+        t = InputController_1.InputController.GetInputLayers(t);
+        if (t) return this.FindLayerResult(t; t =>
+        {
+            t = t.GetBpInputComp();
+            if (t) return this.oHv(this.sHv, t, i; t =>
+            {
+                var t = t.GetUnrealCacheConfig(i);
+                e = t.按下;
+                r = t.抬起;
+                t = t.长按;
+                return 0 !== e || 0 !== r || 0 !== t ?
+                {
+                    "按下": e,
+                    "抬起": r,
+                    "长按": t
+                } : void 0
+            })
         }; t => !!t)?.Result
     }
     static GetMoveAxisToButtonConfig(t)

@@ -258,8 +258,7 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
     static ReactivateCameraHandle(a = !1; e = !1)
     {
         var i, t;
-        this.CurrentCameraHandle && !this.CurrentCameraHandle.GetIsPendingRevert() && (this.UiCameraSpringStructure?.IsValid() ? (i = this.CurrentCameraHandle.GetHandleData()) && (t = i.ViewName, StringUtils_1.StringUtils.IsEmpty(t) || (t = UiCameraAnimationManager.GetCameraMappingData(t)) && (t.GetTargetBodyKey() && (i.HandleName = t.GetSourceHandleName()), i.Refresh()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "重新激活镜头状态", ["handleData", i.ToString()]); this.CurrentCameraHandle.Activate(i, a, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 72, "Ui相机未处于工作状态，不重新激活镜头状态", ["ViewName";
-this.CurrentCameraHandle.GetViewName()]))
+        this.CurrentCameraHandle && !this.CurrentCameraHandle.GetIsPendingRevert() && (i = this.CurrentCameraHandle.GetHandleData()) && (t = i.ViewName, StringUtils_1.StringUtils.IsEmpty(t) || (t = UiCameraAnimationManager.GetCameraMappingData(t)) && (t.GetTargetBodyKey() && (i.HandleName = t.GetSourceHandleName()), i.Refresh()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "重新激活镜头状态", ["handleData", i.ToString()]); this.CurrentCameraHandle.Activate(i, a, e))
     }
     static DeactivateCurrentCameraHandle()
     {

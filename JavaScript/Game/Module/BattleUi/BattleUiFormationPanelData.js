@@ -49,7 +49,7 @@ class BattleUiFormationPanelData
             {
                 let e = 1;
                 var r = o.GetCurrentGroupType();
-                r = (!ModelManager_1.ModelManager.GameModeModel.IsMulti && 2 === r && this.pgM(o) && (e = 2); this.DataSource = e; o.GetGroup(e)?.GetRoleList());
+                r = (!ModelManager_1.ModelManager.GameModeModel.IsMulti && 2 === r && this.MBM(o) && (e = 2); this.DataSource = e; o.GetGroup(e)?.GetRoleList());
                 if (r)
                     if (a)
                         for (const f of r)
@@ -85,7 +85,7 @@ class BattleUiFormationPanelData
             }
         }
     }
-    pgM(e)
+    MBM(e)
     {
         var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("PhantomTeamShowRoleIds");
         if (t && 0 !== t.length)

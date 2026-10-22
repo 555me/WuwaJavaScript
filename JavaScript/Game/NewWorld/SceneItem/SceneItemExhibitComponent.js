@@ -75,9 +75,9 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
     }
     OnStart()
     {
-        return this.ActorComp = this.Entity.GetComponent(222);
+        return this.ActorComp = this.Entity.GetComponent(224);
         this.CreatureDataComp = this.Entity.GetComponent(0);
-        this.StateComponent = this.Entity.GetComponent(150), !0
+        this.StateComponent = this.Entity.GetComponent(151), !0
     }
     OnActivate()
     {
@@ -340,6 +340,6 @@ this.v2g]) : this.y2g()
         return this.CreatureDataComp.ExhibitionItemId
     }
 };
-SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(363)], SceneItemExhibitComponent);
+SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneItemExhibitComponent);
 exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
 //# sourceMappingURL=SceneItemExhibitComponent.js.map

@@ -17,23 +17,23 @@ class DangobrawlJumpQucikCombineComponent extends HotKeyComponent_1.HotKeyCompon
     constructor()
     {
         super(...arguments);
-        this.ihM = [DangoBrawlDefine_1.EDragSourceKind.Bag, DangoBrawlDefine_1.EDragSourceKind.Bench];
-        this.rhM = (e, t) =>
+        this.EIM = [DangoBrawlDefine_1.EDragSourceKind.Bag, DangoBrawlDefine_1.EDragSourceKind.Bench];
+        this.IIM = (e, t) =>
         {
-            this.ohM()
+            this.TIM()
         };
-        this.UUS = () =>
+        this.sjS = () =>
         {
-            this.ohM()
+            this.TIM()
         }
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.rhM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.rhM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.UUS)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.IIM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.IIM), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.sjS)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.rhM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.rhM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.UUS)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBackpackModified; this.IIM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBenchModified; this.IIM), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDangoBrawlBagUpdated; this.sjS)
     }
     OnRelease(e)
     {
@@ -42,12 +42,12 @@ class DangobrawlJumpQucikCombineComponent extends HotKeyComponent_1.HotKeyCompon
     }
     OnRefreshSelfHotKeyState(e)
     {
-        this.ohM()
+        this.TIM()
     }
-    ohM()
+    TIM()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
-        e = void 0 !== e && 0 < DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.GetCombineDataListAll(e; this.ihM).length;
+        e = void 0 !== e && 0 < DangoBrawlCombineUtil_1.DangoBrawlCombineUtil.GetCombineDataListAll(e; this.EIM).length;
         this.SetVisibleMode(2, e)
     }
 }

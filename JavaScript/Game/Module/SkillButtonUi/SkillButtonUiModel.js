@@ -38,6 +38,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
         this.Feh = void 0;
         this.GamepadDataMap = new Map;
         this.mIo = void 0;
+        this.ExtraSkillButtonActionList = [];
         this.gU = !1
     }
     get GamepadData()
@@ -123,7 +124,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     }
     ClearSkillButtonFollowerEntityData()
     {
-        this.Gxa && (this.Gxa.IsEnable && this.Gxa.SetEnable(!1); this.Gxa.Clear(); this.Gxa = void 0; this.uIo?.RefreshSkillButtonData(3))
+        this.Gxa && (this.Gxa.IsEnable && this.Gxa.SetEnable(!1); this.Gxa.Clear(); this.Gxa = void 0)
     }
     CreateSkillButtonVehicleEntityData(t, i)
     {
@@ -164,6 +165,10 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     {
         for (const i of this._Io.values()) i.RefreshSkillButtonExplorePhantomSkillId(t);
         this.m3_?.RefreshSkillButtonExplorePhantomSkillId(t)
+    }
+    RefreshSkillIdByButtonType(t)
+    {
+        for (const i of this._Io.values()) i.RefreshSkillIdByButtonType(t)
     }
     GetSkillButtonIndexByButton(t)
     {
@@ -242,7 +247,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     OnAimStateChanged()
     {
         this.xet();
-        this.GamepadData?.RefreshAimState() && this.uIo?.RefreshSkillButtonData(5)
+        this.GamepadData?.RefreshAimState() && this.uIo?.RefreshSkillButtonData(4)
     }
     xet()
     {
@@ -336,6 +341,19 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     OnInputControllerChange(t, i)
     {
         for (const e of this._Io.values()) e.OnInputControllerChange(t, i)
+    }
+    AddExtraSkillButtonAction(t)
+    {
+        this.ExtraSkillButtonActionList.push(t)
+    }
+    RemoveExtraSkillButtonAction(i)
+    {
+        for (let t = this.ExtraSkillButtonActionList.length - 1; 0 <= t; t--)
+            if (this.ExtraSkillButtonActionList[t] === i)
+            {
+                this.ExtraSkillButtonActionList.splice(t, 1);
+                break
+            }
     }
 }
 exports.SkillButtonUiModel = SkillButtonUiModel;

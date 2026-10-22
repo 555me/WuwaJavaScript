@@ -16,26 +16,26 @@ class SceneItemGraphController extends ControllerBase_1.ControllerBase
     static Register(e, r)
     {
         ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.set(e, r);
-        1 === ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.size && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.fky);
-        e = SceneItemGraphController.tNy();
+        1 === ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.size && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.C4y);
+        e = SceneItemGraphController.j9y();
         4 <= e && r.DebugDraw(e)
     }
     static Unregister(e)
     {
-        ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.delete(e) && (0 === ModelManager_1.ModelManager.GraphModel.SceneItemGraphs.size && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.fky); this.vNy())
+        ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.delete(e) && (0 === ModelManager_1.ModelManager.GraphModel.SceneItemGraphs.size && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeModuleDebugLevel; this.C4y); this.hHy())
     }
-    static tNy()
+    static j9y()
     {
         return ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(SceneItemGraphDefine_1.SCENE_ITEM_GRAPH_DEBUG_KEY) ?? 0
     }
-    static vNy()
+    static hHy()
     {
         var e = GlobalData_1.GlobalData.World;
-        r = (this.yNy && e && (UE.KismetSystemLibrary.FlushPersistentDebugLines(e), UE.KismetSystemLibrary.FlushDebugStrings(e)); this.yNy = !1; this.tNy());
+        r = (this.lHy && e && (UE.KismetSystemLibrary.FlushPersistentDebugLines(e), UE.KismetSystemLibrary.FlushDebugStrings(e)); this.lHy = !1; this.j9y());
         if (!(r < 4))
         {
             for (const t of ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.values() ?? []) t.DebugDraw(r);
-            this.yNy = 0 < (ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.size ?? 0)
+            this.lHy = 0 < (ModelManager_1.ModelManager.GraphModel.SceneItemGraphs?.size ?? 0)
         }
     }
     static GetGraphByEntityId(e)
@@ -58,9 +58,9 @@ class SceneItemGraphController extends ControllerBase_1.ControllerBase
         var t = e.GetNodeIdAtLocation(r, t);
         return void 0 !== t ? e.GetNeighborNodeIds(t) : (t = e.GetCurrentEdge(r)) ? [t[0], t[1]] : []
     }
-}(exports.SceneItemGraphController = SceneItemGraphController).yNy = !1;
-SceneItemGraphController.fky = (e, r) =>
+}(exports.SceneItemGraphController = SceneItemGraphController).lHy = !1;
+SceneItemGraphController.C4y = (e, r) =>
 {
-    e === SceneItemGraphDefine_1.SCENE_ITEM_GRAPH_DEBUG_KEY && SceneItemGraphController.vNy()
+    e === SceneItemGraphDefine_1.SCENE_ITEM_GRAPH_DEBUG_KEY && SceneItemGraphController.hHy()
 };
 //# sourceMappingURL=SceneItemGraphController.js.map

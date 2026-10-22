@@ -94,7 +94,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(1);
-        this.ExploreComponent = this.Entity.GetComponent(60), !0
+        this.ExploreComponent = this.Entity.GetComponent(61), !0
     }
     get CurrentInteractingTarget()
     {
@@ -130,7 +130,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId)
         {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(236);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(238);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
@@ -139,7 +139,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId)
         {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(236);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(238);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
@@ -206,7 +206,7 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
     GetCurrentTargetLocation()
     {
         let t = void 0;
-        return (t = this.ActorComp?.IsAutonomousProxy ? this.CurrentInteractingTarget?.Point.HookLocation : this.SimulateHookTargetEntity?.Entity?.GetComponent(93)?.HookLocation ?? this.SimulateHookTargetLocation) ?? this.ActorComp.ActorLocationProxy
+        return (t = this.ActorComp?.IsAutonomousProxy ? this.CurrentInteractingTarget?.Point.HookLocation : this.SimulateHookTargetEntity?.Entity?.GetComponent(94)?.HookLocation ?? this.SimulateHookTargetLocation) ?? this.ActorComp.ActorLocationProxy
     }
     GetCurrentPathwayEndLocation()
     {
@@ -250,6 +250,6 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
     }
 };
 BaseSceneInteractComponent.dth = new Map([["FixedPointHook", 0], ["SuiGuangHook", 1], ["KiteHook", 2], ["RagDollJumpingPoint", 3], ["RagDollClimbingPoint", 4], ["MovementPointHook", 5], ["SlashHook", 6], ["ChargeSlashHook", 8], ["CableWay", 9]]);
-BaseSceneInteractComponent = BaseSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(111)], BaseSceneInteractComponent);
+BaseSceneInteractComponent = BaseSceneInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(112)], BaseSceneInteractComponent);
 exports.BaseSceneInteractComponent = BaseSceneInteractComponent;
 //# sourceMappingURL=BaseSceneInteractComponent.js.map

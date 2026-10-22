@@ -42,19 +42,19 @@ let PathDrivenActorSpawnerComponent = PathDrivenActorSpawnerComponent_1 = class 
         this.$8p = void 0;
         this.v7p = void 0;
         this.j8p = void 0;
-        this.DJy = !1;
-        this.AJy = !1;
-        this.TJy = !1;
+        this.nlS = !1;
+        this.slS = !1;
+        this.ZhS = !1;
         this.y7p = ResourceSystem_1.ResourceSystem.InvalidId;
         this.S7p = 0;
         this.M7p = !1;
         this.ac = 0;
-        this.vMM = !1;
-        this.QOy = !1;
+        this.QNM = !1;
+        this.g7y = !1;
         this.I7p = void 0;
         this.T7p = new PathDrivenTrackRuntimeBuilder_1.PathDrivenTrackRuntimeBuilder;
         this.R7p = void 0;
-        this.XOy = void 0;
+        this.f7y = void 0;
         this.Uig = t =>
         {
             3 !== this.ac || (t = Math.max(t, 0) * MathUtils_1.MathUtils.MillisecondToSecond) <= 0 || this.R7p?.TickMoveComponents(t)
@@ -63,21 +63,21 @@ let PathDrivenActorSpawnerComponent = PathDrivenActorSpawnerComponent_1 = class 
         {
             this.mBe?.IsInState(2) ? this.L7p() : this.w7p("[PathDrivenActorSpawnerComponent] StateInactive")
         };
-        this.YOy = t =>
+        this.C7y = t =>
         {
-            this.XOy = t
+            this.f7y = t
         };
-        this.zOy = t =>
+        this.p7y = t =>
         {
             var i;
-            e = this.XOy;
-            t = (this.XOy = void 0, t.Actor);
+            e = this.f7y;
+            t = (this.f7y = void 0, t.Actor);
             e && t?.IsValid() && void 0 !== (i = Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()) && e.Attacker?.Id === i && this.R7p?.UnmarkActorStagnated(t, PathDrivenActorRuntimeContext_1.STAGNATION_SOURCE_ALL)
         }
     }
     static get Dependencies()
     {
-        return [0, 150]
+        return [0, 151]
     }
     OnInitData(t)
     {
@@ -87,29 +87,29 @@ let PathDrivenActorSpawnerComponent = PathDrivenActorSpawnerComponent_1 = class 
     }
     OnStart()
     {
-        return this.mBe = this.Entity.GetComponent(150);
+        return this.mBe = this.Entity.GetComponent(151);
         this.$8p?.Type !== IComponent_1.EPathDrivenActorSpawnType.IntervalSplineSpawn ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 不支持的生成规则类型", ["PbDataId";
 this.b7p()], ["SpawnType";
 this.$8p?.Type]), !1) : this.$8p.MoveMode.Type !== IComponent_1.EPathDrivenActorMoveType.Spline ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 当前仅支持样条运动模式", ["PbDataId";
 this.b7p()], ["MoveType";
-this.$8p.MoveMode.Type]), !1) : (this.TJy = !0 === this.$8p.MoveMode.IsChainedSpline; this.TJy && !0 === this.$8p.MoveMode.IsLoop ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 链式轨道暂不支持闭环循环", ["PbDataId";
+this.$8p.MoveMode.Type]), !1) : (this.ZhS = !0 === this.$8p.MoveMode.IsChainedSpline; this.ZhS && !0 === this.$8p.MoveMode.IsLoop ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 链式轨道暂不支持闭环循环", ["PbDataId";
 this.b7p()], ["TrackCount";
 this.$8p.MoveMode.SplineEntityIds.length]), !1) : (this.v7p = this.P7p(this.$8p.ActorBlueprintPath), !!this.v7p))
     }
     OnActivate()
     {
         EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe);
-        this.JOy();
+        this.v7y();
         this.mBe?.IsInState(0) || this.oFe()
     }
     OnEnable()
     {
-        this.ZOy()
+        this.y7y()
     }
-    JOy()
+    v7y()
     {
-        var t = !!this.Entity.GetComponent(385);
-        (this.eFy() || t) && (EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.YOy), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitByHitActorData; this.zOy); this.eFy()) && !this.Entity.GetComponent(172) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 配置了凝滞初始处理但实体未配置HitComponent，击打解冻不会生效", ["PbDataId";
+        var t = !!this.Entity.GetComponent(387);
+        (this.S7y() || t) && (EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.C7y), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitByHitActorData; this.p7y); this.S7y()) && !this.Entity.GetComponent(173) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 配置了凝滞初始处理但实体未配置HitComponent，击打解冻不会生效", ["PbDataId";
 this.b7p()])
     }
     OnTick(t)
@@ -118,33 +118,33 @@ this.b7p()])
     }
     OnDisable()
     {
-        this.tFy()
+        this.M7y()
     }
     OnEnd()
     {
         return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
-        this.tFy();
+        this.M7y();
         this.U7p("[PathDrivenActorSpawnerComponent] OnEnd");
         this.A7p(), !0
     }
     OnClear()
     {
-        return this.tFy();
+        return this.M7y();
         this.U7p("[PathDrivenActorSpawnerComponent] OnClear");
         this.A7p();
         this.Lo = void 0;
         this.$8p = void 0;
         this.v7p = void 0;
         this.j8p = void 0;
-        this.DJy = !1;
-        this.AJy = !1;
-        this.TJy = !1;
-        this.mBe = void 0, !(this.XOy = void 0)
+        this.nlS = !1;
+        this.slS = !1;
+        this.ZhS = !1;
+        this.mBe = void 0, !(this.f7y = void 0)
     }
     L7p()
     {
         this.M7p = !0;
-        3 === this.ac ? this.yMM() : this.x7p()
+        3 === this.ac ? this.XNM() : this.x7p()
     }
     x7p()
     {
@@ -160,7 +160,7 @@ this.b7p()])
         let r = void 0;
         try
         {
-            r = await this.T7p.BuildTrackSetAsync(this.Entity.Id, t, i, e, s; this.TJy)
+            r = await this.T7p.BuildTrackSetAsync(this.Entity.Id, t, i, e, s; this.ZhS)
         }
         catch
         {
@@ -183,7 +183,7 @@ this.b7p()])
     }
     ouu(t)
     {
-        3 === (this.ac = t) ? this.yMM() : this.SMM()
+        3 === (this.ac = t) ? this.XNM() : this.YNM()
     }
     G7p()
     {
@@ -192,7 +192,7 @@ this.b7p()])
     }
     B7p()
     {
-        !this.R7p && this.j8p && this.$8p && this.I7p?.TrackList.length && (this.R7p = new PathDrivenActorRuntimeController_1.PathDrivenActorRuntimeController(this.Entity; this.b7p(); this.j8p; this.$8p; this.I7p.TrackList; this.iFy(); this.TJy))
+        !this.R7p && this.j8p && this.$8p && this.I7p?.TrackList.length && (this.R7p = new PathDrivenActorRuntimeController_1.PathDrivenActorRuntimeController(this.Entity; this.b7p(); this.j8p; this.$8p; this.I7p.TrackList; this.E7y(); this.ZhS))
     }
     IsRunning()
     {
@@ -214,27 +214,27 @@ this.b7p()])
     {
         for (const i of t) this.R7p?.UnmarkActorStagnated(i, 2)
     }
-    yMM()
+    XNM()
     {
         var t, i;
-        !this.vMM && this.AJy && (t = this.Entity.GameBudgetConfig; i = this.Entity.GameBudgetManagedToken, t) && i && (cpp_1.FKuroGameBudgetAllocatorInterface.SetConstantTick(t.GroupName, i, !0, !1); this.vMM = !0)
+        !this.QNM && this.slS && (t = this.Entity.GameBudgetConfig; i = this.Entity.GameBudgetManagedToken, t) && i && (cpp_1.FKuroGameBudgetAllocatorInterface.SetConstantTick(t.GroupName, i, !0, !1); this.QNM = !0)
     }
-    SMM()
+    YNM()
     {
         var t, i;
-        this.vMM && (t = this.Entity.GameBudgetConfig; i = this.Entity.GameBudgetManagedToken, t && i && cpp_1.FKuroGameBudgetAllocatorInterface.SetConstantTick(t.GroupName, i, !1, !1); this.vMM = !1)
+        this.QNM && (t = this.Entity.GameBudgetConfig; i = this.Entity.GameBudgetManagedToken, t && i && cpp_1.FKuroGameBudgetAllocatorInterface.SetConstantTick(t.GroupName, i, !1, !1); this.QNM = !1)
     }
-    ZOy()
+    y7y()
     {
-        this.QOy || this.Active && this.iFy() && (ControllerHolder_1.ControllerHolder.ComponentForceTickController.RegisterPreMoveTick(this; this.Uig); this.QOy = !0)
+        this.g7y || this.Active && this.E7y() && (ControllerHolder_1.ControllerHolder.ComponentForceTickController.RegisterPreMoveTick(this; this.Uig); this.g7y = !0)
     }
-    tFy()
+    M7y()
     {
-        this.QOy && (ControllerHolder_1.ControllerHolder.ComponentForceTickController.UnregisterPreMoveTick(this); this.QOy = !1)
+        this.g7y && (ControllerHolder_1.ControllerHolder.ComponentForceTickController.UnregisterPreMoveTick(this); this.g7y = !1)
     }
-    iFy()
+    E7y()
     {
-        return this.DJy
+        return this.nlS
     }
     P7p(i)
     {
@@ -254,7 +254,7 @@ this.b7p()])
             var t = ResourceSystem_1.ResourceSystem.LoadAsync(this.v7p, UE.Class; t =>
             {
                 var i;
-                e === this.S7p && (this.y7p = ResourceSystem_1.ResourceSystem.InvalidId; this.Entity?.Valid) && (t?.IsValid() ? (i = UE.KuroStaticLibrary.GetDefaultObject(t))?.IsA(UE.Actor.StaticClass()) ? (this.j8p = t; this.DJy = (t = i).ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_WATER_BOX)); this.AJy = t.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_EXPLOSIVE_BARREL)); this.ZOy(); 3 === this.ac && this.yMM(); this.M7p && this.mBe?.IsInState(2) && this.x7p()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 异步加载结果不是Actor类", ["PbDataId";
+                e === this.S7p && (this.y7p = ResourceSystem_1.ResourceSystem.InvalidId; this.Entity?.Valid) && (t?.IsValid() ? (i = UE.KuroStaticLibrary.GetDefaultObject(t))?.IsA(UE.Actor.StaticClass()) ? (this.j8p = t; this.nlS = (t = i).ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_WATER_BOX)); this.slS = t.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(PathDrivenActorTypes_1.PATH_DRIVEN_BEHAVIOR_TAG_EXPLOSIVE_BARREL)); this.y7y(); 3 === this.ac && this.XNM(); this.M7p && this.mBe?.IsInState(2) && this.x7p()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] 异步加载结果不是Actor类", ["PbDataId";
 this.b7p()], ["ActorBlueprintPath";
 this.$8p?.ActorBlueprintPath]); this.M7p = !1; this.ouu(0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("PathDrivenActor", 102, "[PathDrivenActorSpawnerComponent] Actor类异步加载失败", ["PbDataId";
 this.b7p()], ["ActorBlueprintPath";
@@ -275,12 +275,12 @@ this.$8p?.ActorBlueprintPath]); this.M7p = !1; this.ouu(0)) : this.y7p = t
     {
         return this.Entity?.GetComponent(0)?.GetPbDataId()
     }
-    eFy()
+    S7y()
     {
         var t = this.$8p?.InitialSpawnConfig;
         return !(!t?.EnableInitialSpawn || !t.InitialSpawnHandles) && t.InitialSpawnHandles.some(t => t.HandleType === IComponent_1.EPathDrivenActorInitialSpawnHandleType.WaterBoxStagnation)
     }
 };
-PathDrivenActorSpawnerComponent = PathDrivenActorSpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(379)], PathDrivenActorSpawnerComponent);
+PathDrivenActorSpawnerComponent = PathDrivenActorSpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(381)], PathDrivenActorSpawnerComponent);
 exports.PathDrivenActorSpawnerComponent = PathDrivenActorSpawnerComponent;
 //# sourceMappingURL=PathDrivenActorSpawnerComponent.js.map

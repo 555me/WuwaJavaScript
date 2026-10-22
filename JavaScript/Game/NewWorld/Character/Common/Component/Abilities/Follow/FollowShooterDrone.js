@@ -44,7 +44,7 @@ class FollowShooterDrone
         var e = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1);
         if (e?.Valid && e.Entity?.Valid)
         {
-            var s = e.Entity.CheckGetComponent(225);
+            var s = e.Entity.CheckGetComponent(227);
             if (!s) return;
             for (let o = 0; e = a.AutoShootGameplayTagContainer.GameplayTags.Num(); o < e;
                 ++o)
@@ -57,13 +57,13 @@ class FollowShooterDrone
                 }
             }
         }
-        n && (e = o.GetComponent(44)) && (o = l.toString(), r.has(o) || r.set(o, -1), t <= i.AutoShootAngle) && Time_1.Time.Now - r.get(o) >= i.AutoShootGapTime && (r.set(o, Time_1.Time.Now), e.BeginSkillAsync(i.AutoShootSkillId))
+        n && (e = o.GetComponent(45)) && (o = l.toString(), r.has(o) || r.set(o, -1), t <= i.AutoShootAngle) && Time_1.Time.Now - r.get(o) >= i.AutoShootGapTime && (r.set(o, Time_1.Time.Now), e.BeginSkillAsync(i.AutoShootSkillId))
     }
     static ShouldUpdateRotationToAimAtLockOnTarget(e, o)
     {
         let t = void 0;
         "number" == typeof o ? t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o) : o?.IsA(UE.Actor.StaticClass()) && (t = ActorUtils_1.ActorUtils.GetEntityByActor(o, !1));
-        var r = t?.Entity?.CheckGetComponent(225);
+        var r = t?.Entity?.CheckGetComponent(227);
         if (!r) return !1;
         for (let o = 0; o < e.StopUpdateRotationWhileHasTags.GameplayTags.Num();
             ++o)
@@ -147,8 +147,8 @@ class FollowShooterDrone
     {
         var o = EntitySystem_1.EntitySystem.Get(o);
         i = o?.CheckGetComponent(1)?.Owner;
-        l = o?.CheckGetComponent(225);
-        const n = o?.CheckGetComponent(44);
+        l = o?.CheckGetComponent(227);
+        const n = o?.CheckGetComponent(45);
         if (i?.IsValid() && e?.IsValid() && 0 !== t.length && r?.IsValid() && l && n)
         {
             var s = UE.AIBlueprintHelperLibrary.GetAIController(i);

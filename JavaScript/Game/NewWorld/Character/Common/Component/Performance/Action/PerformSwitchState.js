@@ -23,7 +23,7 @@ class PerformSwitchState extends PerformActionBase_1.PerformActionBase
         this.qYm = () =>
         {
             this.Mj_ = void 0;
-            this.Jh.GetComponent(206)?.SwitchAnimState(this.Param)
+            this.Jh.GetComponent(208)?.SwitchAnimState(this.Param)
         };
         this.$rr = () =>
         {
@@ -38,7 +38,7 @@ class PerformSwitchState extends PerformActionBase_1.PerformActionBase
     OnExecute()
     {
         var t;
-        this.PerformComp.Entity.GetComponent(2) && this.PerformComp.Entity.GetComponent(206)?.CanSwitchAnimState(this.Param.TargetStateName) ? (this.Jh = this.PerformComp.Entity, (t = this.Jh.GetComponent(49)).GetMontageManager(this.Group).IsMontagePlaying() ? (t.GetMontageManager(this.Group).StopMontage(
+        this.PerformComp.Entity.GetComponent(2) && this.PerformComp.Entity.GetComponent(208)?.CanSwitchAnimState(this.Param.TargetStateName) ? (this.Jh = this.PerformComp.Entity, (t = this.Jh.GetComponent(50)).GetMontageManager(this.Group).IsMontagePlaying() ? (t.GetMontageManager(this.Group).StopMontage(
         {
             Method: 0,
             BlendOutTime: .5
@@ -46,9 +46,9 @@ class PerformSwitchState extends PerformActionBase_1.PerformActionBase
     }
     Lmu()
     {
-        (this.PerformComp?.Entity.GetComponent(199))?.IsTurning ? EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr) : this.ASp = TimerSystem_1.TimerSystem.Delay(() =>
+        (this.PerformComp?.Entity.GetComponent(201))?.IsTurning ? EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr) : this.ASp = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.ASp = void 0, (this.PerformComp?.Entity.GetComponent(206))?.SwitchAnimState(this.Param)
+            this.ASp = void 0, (this.PerformComp?.Entity.GetComponent(208))?.SwitchAnimState(this.Param)
         }, FORCE_DELAY_UPDATE_TIME)
     }
     OnReset()

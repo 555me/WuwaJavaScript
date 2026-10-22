@@ -28,7 +28,7 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
     }
     OnStart()
     {
-        this.inn = this.Entity.GetComponent(216);
+        this.inn = this.Entity.GetComponent(218);
         this.u1t = this.Entity.GetComponent(0);
         var t = this.u1t.GetEntityEnterComponentState();
         if (void 0 !== t) switch (t)
@@ -55,6 +55,6 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
         this.inn.ChangeLocalLevelTag(this.onn, e)
     }
 };
-LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], LockComponent);
+LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(121)], LockComponent);
 exports.LockComponent = LockComponent;
 //# sourceMappingURL=LockComponent.js.map

@@ -38,7 +38,7 @@ class SneakController extends ControllerBase_1.ControllerBase
     }
     static B$t(e)
     {
-        var t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(192);
+        var t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(193);
         t?.Valid && (e ? t.AddBuff(CharacterBuffIds_1.buffId.StealthIgnoreHateBuff,
         {
             InstigatorId: t.CreatureDataId,

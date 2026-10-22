@@ -17,17 +17,17 @@ class MusicalInstrumentController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(18156, MusicalInstrumentController.Nmy), !0
+        return Net_1.Net.Register(19034, MusicalInstrumentController.$Cy), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(18156);
+        return Net_1.Net.UnRegister(19034);
         this.DSd.clear();
-        this.dXy = !1, !(this.YKy = !1)
+        this.NnS = !1, !(this.EoS = !1)
     }
     static async Enter(e)
     {
-        if (this.DSd.has(e.Type) || this.dXy) Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法已存在", ["Type", e.Type]);
+        if (this.DSd.has(e.Type) || this.NnS) Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法已存在", ["Type", e.Type]);
         else
         {
             var t = MusicalInstrumentDefine_1.musicalInstrumentSubControllerCreators[e.Type];
@@ -43,15 +43,15 @@ class MusicalInstrumentController extends ControllerBase_1.ControllerBase
                 }
                 s = t();
                 this.DSd.set(e.Type, s);
-                this.dXy = !0;
-                this.MWy();
+                this.NnS = !0;
+                this.SiS();
                 try
                 {
-                    await s.OnEnter(e) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入完成", ["Type", e.Type]) : (this.EWy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入失败", ["Type", e.Type]); this.DSd.delete(e.Type), r?.ClearQteData())
+                    await s.OnEnter(e) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入完成", ["Type", e.Type]) : (this.MiS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入失败", ["Type", e.Type]); this.DSd.delete(e.Type), r?.ClearQteData())
                 }
                 finally
                 {
-                    this.dXy = !1
+                    this.NnS = !1
                 }
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("MusicalInstrument", 88, `未找到类型${e.Type}对应的SubController`)
@@ -59,21 +59,21 @@ class MusicalInstrumentController extends ControllerBase_1.ControllerBase
     }
     static async Exit(e)
     {
-        if (this.dXy) return Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入中，取消进入流程", ["Type", e.Type]);
+        if (this.NnS) return Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入中，取消进入流程", ["Type", e.Type]);
         this.DSd.get(e.Type)?.CancelEnter(), !1;
-        if (this.YKy) return !1;
+        if (this.EoS) return !1;
         var t = this.DSd.get(e.Type);
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("MusicalInstrument", 88, "乐器玩法不存在", ["Type", e.Type]), !1;
-        this.YKy = !0;
+        this.EoS = !0;
         try
         {
             await t.OnExit(e)
         }
         finally
         {
-            this.YKy = !1
+            this.EoS = !1
         }
-        return this.EWy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法退出完成", ["Type", e.Type]);
+        return this.MiS(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法退出完成", ["Type", e.Type]);
         this.DSd.delete(e.Type), !0
     }
     static GetSubController(e)
@@ -82,26 +82,26 @@ class MusicalInstrumentController extends ControllerBase_1.ControllerBase
     }
     static SyncServerRequest(e)
     {
-        var t = Protocol_1.Aki.Protocol.Mdy.create();
-        t.Idy = e, Net_1.Net.Send(27243, t)
+        var t = Protocol_1.Aki.Protocol.Mfy.create();
+        t.Ify = e, Net_1.Net.Send(16749, t)
     }
-    static MWy()
+    static SiS()
     {
         AudioSystem_1.AudioSystem.SetState("instrument_game_mode", "mute_other_bgm")
     }
-    static EWy()
+    static MiS()
     {
         AudioSystem_1.AudioSystem.SetState("instrument_game_mode", "none")
     }
-}(exports.MusicalInstrumentController = MusicalInstrumentController).Nmy = e =>
+}(exports.MusicalInstrumentController = MusicalInstrumentController).$Cy = e =>
 {
     var t, r;
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("MusicalInstrument", 88, "古琴玩法:收到弹奏通知", ["Notify", e]), e.Idy && (t = MathUtils_1.MathUtils.LongToNumber(e.F4n), (r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity?.GetComponent(1)?.Owner) ? AudioSystem_1.AudioSystem.PostEvent(e.Idy, r,
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("MusicalInstrument", 88, "古琴玩法:收到弹奏通知", ["Notify", e]), e.Ify && (t = MathUtils_1.MathUtils.LongToNumber(e.F4n), (r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity?.GetComponent(1)?.Owner) ? AudioSystem_1.AudioSystem.PostEvent(e.Ify, r,
     {
         StopWhenOwnerDestroyed: !0
     }) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("MusicalInstrument", 88, "古琴玩法:获取不到弹奏实体Actor", ["CreatureDataId", t]))
 };
 MusicalInstrumentController.DSd = new Map;
-MusicalInstrumentController.dXy = !1;
-MusicalInstrumentController.YKy = !1;
+MusicalInstrumentController.NnS = !1;
+MusicalInstrumentController.EoS = !1;
 //# sourceMappingURL=MusicalInstrumentController.js.map

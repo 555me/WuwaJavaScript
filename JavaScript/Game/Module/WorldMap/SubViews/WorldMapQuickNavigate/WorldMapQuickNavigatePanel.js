@@ -41,7 +41,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
         this.WNl = void 0;
         this.sma = void 0;
         this.xec = !1;
-        this.UiM = new MapDefine_1.WorldMapNavigateBundle;
+        this.ovM = new MapDefine_1.WorldMapNavigateBundle;
         this.cHe = () =>
         {
             return new QuickNavigateLoopScrollAreaGridItem_1.QuickNavigateLoopScrollAreaGridItem
@@ -138,11 +138,11 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
             ExpandCountry: !0,
             StateId: 0,
             AreaId: 0
-        }; e = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId(); e = this.UiM.AreaMap.get(e)) && (this.xYa.CountryId = e.CountryId; this.xYa.StateId = e.StateId ?? 0; this.xYa.AreaId = e.AreaId)
+        }; e = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId(); e = this.ovM.AreaMap.get(e)) && (this.xYa.CountryId = e.CountryId; this.xYa.StateId = e.StateId ?? 0; this.xYa.AreaId = e.AreaId)
     }
     OnShowWorldMapSecondaryUi()
     {
-        ModelManager_1.ModelManager.RecallQuestModel?.IsInRecallInstance() ? this.UiM = ConfigManager_1.ConfigManager.MapConfig.BuildRecallFilteredNavigateBundle(ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallDungeonIdSet()) : this.UiM = ConfigManager_1.ConfigManager.MapConfig.GetFullNavigateBundle();
+        ModelManager_1.ModelManager.RecallQuestModel?.IsInRecallInstance() ? this.ovM = ConfigManager_1.ConfigManager.MapConfig.BuildRecallFilteredNavigateBundle(ModelManager_1.ModelManager.RecallQuestModel.GetCurrentRecallDungeonIdSet()) : this.ovM = ConfigManager_1.ConfigManager.MapConfig.GetFullNavigateBundle();
         this.JJa();
         this.Cth(4)
     }
@@ -184,7 +184,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     }
     GYa(n)
     {
-        var e = this.UiM.CountryList;
+        var e = this.ovM.CountryList;
         const h = [];
         return e.forEach(e =>
         {
@@ -208,7 +208,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
         const s = [];
         var t = this.xYa.CountryId;
         i = this.xYa.StateId;
-        t = this.UiM.CountryMap.get(t);
+        t = this.ovM.CountryMap.get(t);
         if (t)
         {
             let e = t.AreaNavigateList;
@@ -224,7 +224,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     }
     Fp(e)
     {
-        var t = void 0 !== this.UiM.CountryMap.get(e.CountryId)?.StateMap;
+        var t = void 0 !== this.ovM.CountryMap.get(e.CountryId)?.StateMap;
         i = e.StateId !== this.xYa?.StateId;
         t = t && e.ExpandCountry !== this.xYa?.ExpandCountry;
         r = e.CountryId !== this.xYa?.CountryId;
@@ -235,7 +235,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     }
     BYa(e, t)
     {
-        var i = this.UiM.CountryMap.get(e);
+        var i = this.ovM.CountryMap.get(e);
         let r = !this.xYa.ExpandCountry;
         var s, a;
         n = e !== this.xYa.CountryId;
@@ -260,7 +260,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     lkn(e, t)
     {
         var i = e !== this.xYa.StateId;
-        r = this.UiM.CountryMap.get(this.xYa.CountryId).StateMap.get(e);
+        r = this.ovM.CountryMap.get(this.xYa.CountryId).StateMap.get(e);
         this.Fp(
         {
             FirstIndex: t,
@@ -286,7 +286,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     ZJa(e = !1)
     {
         e && this.Close();
-        e = this.UiM.AreaMap.get(this.xYa.AreaId);
+        e = this.ovM.AreaMap.get(this.xYa.AreaId);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
         {
             MarkId: e.MarkId,

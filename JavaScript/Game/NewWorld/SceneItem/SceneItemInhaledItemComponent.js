@@ -79,10 +79,10 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     }
     OnStart()
     {
-        this.Lie = this.Entity.GetComponent(225);
-        this.Hte = this.Entity.GetComponent(222);
+        this.Lie = this.Entity.GetComponent(227);
+        this.Hte = this.Entity.GetComponent(224);
         this.Rne = this.Disable("SceneItemInhaledItemComponent 默认关闭Tick");
-        this.Entity.GetComponent(138).SetLogicRange(SENSORY_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
+        this.Entity.GetComponent(139).SetLogicRange(SENSORY_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
         var t = this.Hte.CreatureData.GetBaseInfo();
         switch (t.Category.InhaledItemType)
         {
@@ -133,9 +133,9 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
                     this.wmo = 0;
                     this.t_l = 0;
                     break;
-                case Protocol_1.Aki.Protocol.kks.Proto_Player:
+                case Protocol_1.Aki.Protocol.kks.zAS:
                     this.e_l = 0;
-                    this.wmo = t.GetComponent(45)?.CurrentSkill?.SkillId ?? -1;
+                    this.wmo = t.GetComponent(46)?.CurrentSkill?.SkillId ?? -1;
                     this.t_l = 1
             }
         }
@@ -156,9 +156,9 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     rtl()
     {
         var t;
-        this.e_l < 0 || this.wmo < 0 || this.t_l < 0 || ((t = Protocol_1.Aki.Protocol.CC_.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t.h5n = this.t_l; t.i_l = MathUtils_1.MathUtils.NumberToLong(this.e_l); t.r5n = this.wmo; t.r_l = [MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId())], Net_1.Net.Call(23579, t; t =>
+        this.e_l < 0 || this.wmo < 0 || this.t_l < 0 || ((t = Protocol_1.Aki.Protocol.CC_.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t.h5n = this.t_l; t.i_l = MathUtils_1.MathUtils.NumberToLong(this.e_l); t.r5n = this.wmo; t.r_l = [MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId())], Net_1.Net.Call(22748, t; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27102)
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21630)
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "成功吸取污染物"))
     }
     OTl()
@@ -167,6 +167,6 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
         this.Lie?.HasTag(-1152559349) ? this.NTl = t ? 2 : 0 : this.Lie?.HasTag(-3775711) ? this.NTl = t ? 3 : 1 : this.Lie?.HasTag(-1278190765) && (this.NTl = 4)
     }
 };
-SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(302)], SceneItemInhaledItemComponent);
+SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(304)], SceneItemInhaledItemComponent);
 exports.SceneItemInhaledItemComponent = SceneItemInhaledItemComponent;
 //# sourceMappingURL=SceneItemInhaledItemComponent.js.map

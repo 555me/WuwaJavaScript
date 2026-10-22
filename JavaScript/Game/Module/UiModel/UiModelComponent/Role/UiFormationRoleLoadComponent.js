@@ -41,12 +41,12 @@ let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends Ui
     }
     LoadModelByRoleDataId(e, o; t = !1, a)
     {
-        e === this.pBr.RoleDataId && o === this.pBr?.RoleSkinId ? (this.lxy(), a?.()) : ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e) ? (this.pBr.SetRoleDataId(e, o); this.LoadFinishCallBack = a; this.LoadModel(t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 110, "LoadModelByRoleDataId 本机 RoleModel 查不到该角色,队友角色应走 LoadModelByRoleConfigId", ["roleDataId", e]), a?.())
+        e === this.pBr.RoleDataId && o === this.pBr?.RoleSkinId ? (this.GFy(), a?.()) : ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e) ? (this.pBr.SetRoleDataId(e, o); this.LoadFinishCallBack = a; this.LoadModel(t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 110, "LoadModelByRoleDataId 本机 RoleModel 查不到该角色,队友角色应走 LoadModelByRoleConfigId", ["roleDataId", e]), a?.())
     }
     LoadModelByRoleConfigId(e, o; t = !1, a)
     {
         o = 0 < o && !ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(o) ? 0 : o;
-        e === this.pBr.RoleConfigId && o === this.pBr?.RoleSkinId ? (this.lxy(), a?.()) : (this.pBr.SetRoleConfigId(e, o); this.LoadFinishCallBack = a; this.LoadModel(t))
+        e === this.pBr.RoleConfigId && o === this.pBr?.RoleSkinId ? (this.GFy(), a?.()) : (this.pBr.SetRoleConfigId(e, o); this.LoadFinishCallBack = a; this.LoadModel(t))
     }
     GetAnimClassPath()
     {
@@ -54,14 +54,14 @@ let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends Ui
     }
     FinishLoad()
     {
-        this.lxy(), super.FinishLoad()
+        this.GFy(), super.FinishLoad()
     }
-    lxy()
+    GFy()
     {
         var e = this.UiModelActorComponent?.MainMeshComponent;
-        e && (e = this._xy(e)) && e.SetPosition(this.VQC.Position)
+        e && (e = this.qFy(e)) && e.SetPosition(this.VQC.Position)
     }
-    _xy(e)
+    qFy(e)
     {
         var o = e.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE);
         return UE.KuroStaticLibrary.IsObjectClassByName(o, CharacterNameDefines_1.CharacterNameDefines.ABP_TEAM_ROLE_BASE) ? o : (e = e.GetAnimInstance(), UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.ABP_TEAM_ROLE_BASE) ? e : void((o = o ?? e) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 110, "编队角色动画蓝图不是ABP_TeamRole_Base_C或其子类", ["AnimInstance";

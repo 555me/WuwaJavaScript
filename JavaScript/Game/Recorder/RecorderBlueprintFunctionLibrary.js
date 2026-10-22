@@ -24,6 +24,7 @@ GameplayCueHookCommonItem_1 = require("../NewWorld/Character/Common/Component/Ab
 CharacterActorComponent_1 = require("../NewWorld/Character/Common/Component/CharacterActorComponent");
 VehicleActorComponent_1 = require("../NewWorld/Vehicle/Common/VehicleActorComponent");
 SceneInteractionManager_1 = require("../Render/Scene/Interaction/SceneInteractionManager");
+AudioRecorder_1 = require("./AudioRecorder");
 GameplayCueRecorder_1 = require("./GameplayCueRecorder");
 RecordCurveObject_1 = require("./RecordCurveObject");
 exports.RECORD_INTERVAL = .016667;
@@ -92,7 +93,7 @@ class CharacterRecorderObject
         {
             var r;
             e = this.Tae.GetEntityNoBlueprint();
-            t = e.GetComponent(139);
+            t = e.GetComponent(140);
             this.Recorder.TickRecorder(Time_1.Time.DeltaTimeSeconds * e.TimeDilation * (t ? t.CurrentTimeScale : 1));
             for ([r] of this.far) this.var(r)
         };
@@ -119,7 +120,7 @@ this.E0], ["Time", t]);
     }
     static get NotUseCloneType()
     {
-        return this.gAr || (this.gAr = new Set([Protocol_1.Aki.Protocol.kks.Proto_Player, Protocol_1.Aki.Protocol.kks.HI_]));
+        return this.gAr || (this.gAr = new Set([Protocol_1.Aki.Protocol.kks.zAS, Protocol_1.Aki.Protocol.kks.HI_]));
         this.gAr
     }
     TickRecorder(r)
@@ -265,7 +266,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {}
     static get CharacterTypes()
     {
-        return RecorderBlueprintFunctionLibrary.CharacterTypesInternal || (RecorderBlueprintFunctionLibrary.CharacterTypesInternal = new Set([Protocol_1.Aki.Protocol.kks.Proto_Animal, Protocol_1.Aki.Protocol.kks.Proto_Monster, Protocol_1.Aki.Protocol.kks.Proto_Npc, Protocol_1.Aki.Protocol.kks.Proto_Player, Protocol_1.Aki.Protocol.kks.Proto_Vision, Protocol_1.Aki.Protocol.kks.HI_])), RecorderBlueprintFunctionLibrary.CharacterTypesInternal
+        return RecorderBlueprintFunctionLibrary.CharacterTypesInternal || (RecorderBlueprintFunctionLibrary.CharacterTypesInternal = new Set([Protocol_1.Aki.Protocol.kks.Proto_Animal, Protocol_1.Aki.Protocol.kks.Proto_Monster, Protocol_1.Aki.Protocol.kks.sDS, Protocol_1.Aki.Protocol.kks.zAS, Protocol_1.Aki.Protocol.kks.Proto_Vision, Protocol_1.Aki.Protocol.kks.HI_])), RecorderBlueprintFunctionLibrary.CharacterTypesInternal
     }
     static get SceneItemTypes()
     {
@@ -329,7 +330,8 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         RecorderBlueprintFunctionLibrary.RecordDistSquared = e * e, RecorderBlueprintFunctionLibrary.CharacterRecorders.clear(), RecorderBlueprintFunctionLibrary.SceneItemRecorders.clear(), RecorderBlueprintFunctionLibrary.EffectRecorders.clear(), RecorderBlueprintFunctionLibrary.BpFxEffectRecorders.clear(), RecorderBlueprintFunctionLibrary.GameplayCueRecorders.clear(), RecorderBlueprintFunctionLibrary.CameraRecorders.clear(), RecorderBlueprintFunctionLibrary.OverrideAttached.Empty();
         n = (0, puerts_1.$ref)(void 0);
         RecorderBlueprintFunctionLibrary.OutPath = t, UE.KuroAnimEdLibrary.CreateNewLevelSequence(t + "RecordSequence", n, void 0, r ?? Global_1.Global.BaseCharacter);
-        RecorderBlueprintFunctionLibrary.OutputSequence = (0, puerts_1.$unref)(n), UE.KuroDataHelperLibrary.SaveObject(RecorderBlueprintFunctionLibrary.OutputSequence), u && (RecorderBlueprintFunctionLibrary.CameraRecorders.set(FNameUtil_1.FNameUtil.GetDynamicFName("FightCamera"), new CameraRecorderObject(CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.CameraActor, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval)), RecorderBlueprintFunctionLibrary.CameraRecorders.set(FNameUtil_1.FNameUtil.GetDynamicFName("WidgetCamera"), new CameraRecorderObject(CameraController_1.CameraController.MainModel.WidgetCamera.DisplayComponent.CineCamera, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval)); RecorderBlueprintFunctionLibrary.SequenceCameraRecorder = new CameraRecorderObject(CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.CameraRecorders.set(FNameUtil_1.FNameUtil.GetDynamicFName("SequenceCamera"), RecorderBlueprintFunctionLibrary.SequenceCameraRecorder), RecorderBlueprintFunctionLibrary.OverrideAttached.Set(new UE.FName("SequenceCamera"), RecorderBlueprintFunctionLibrary.SequenceCameraRecorder.Recorder.GetMainGuid())), RecorderBlueprintFunctionLibrary.StartRecordersWhenUpdate(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntity, RecorderBlueprintFunctionLibrary.OnCreateEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayCameraLevelSequence, RecorderBlueprintFunctionLibrary.OnPlayCameraLevelSequence), RecorderBlueprintFunctionLibrary.OutputSequence
+        RecorderBlueprintFunctionLibrary.OutputSequence = (0, puerts_1.$unref)(n), UE.KuroDataHelperLibrary.SaveObject(RecorderBlueprintFunctionLibrary.OutputSequence), u && (RecorderBlueprintFunctionLibrary.CameraRecorders.set(FNameUtil_1.FNameUtil.GetDynamicFName("FightCamera"), new CameraRecorderObject(CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.CameraActor, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval)), RecorderBlueprintFunctionLibrary.CameraRecorders.set(FNameUtil_1.FNameUtil.GetDynamicFName("WidgetCamera"), new CameraRecorderObject(CameraController_1.CameraController.MainModel.WidgetCamera.DisplayComponent.CineCamera, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval)); RecorderBlueprintFunctionLibrary.SequenceCameraRecorder = new CameraRecorderObject(CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.CameraRecorders.set(FNameUtil_1.FNameUtil.GetDynamicFName("SequenceCamera"), RecorderBlueprintFunctionLibrary.SequenceCameraRecorder), RecorderBlueprintFunctionLibrary.OverrideAttached.Set(new UE.FName("SequenceCamera"), RecorderBlueprintFunctionLibrary.SequenceCameraRecorder.Recorder.GetMainGuid())), RecorderBlueprintFunctionLibrary.StartRecordersWhenUpdate();
+        RecorderBlueprintFunctionLibrary.AudioRecorder = new AudioRecorder_1.AudioRecorderObject(RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal), RecorderBlueprintFunctionLibrary.AudioRecorder.Start() || (RecorderBlueprintFunctionLibrary.AudioRecorder = void 0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntity, RecorderBlueprintFunctionLibrary.OnCreateEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayCameraLevelSequence, RecorderBlueprintFunctionLibrary.OnPlayCameraLevelSequence), RecorderBlueprintFunctionLibrary.OutputSequence
     }
     static TickRecord(r)
     {
@@ -362,7 +364,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             for (var [, n] of RecorderBlueprintFunctionLibrary.BpFxEffectRecorders) n.StopRecorder(RecorderBlueprintFunctionLibrary.RecordingTimeInternal);
             RecorderBlueprintFunctionLibrary.BpFxEffectRecorders.clear();
             for (var [, o] of RecorderBlueprintFunctionLibrary.GameplayCueRecorders) o.StopRecorder(RecorderBlueprintFunctionLibrary.RecordingTimeInternal);
-            RecorderBlueprintFunctionLibrary.GameplayCueRecorders.clear();
+            RecorderBlueprintFunctionLibrary.GameplayCueRecorders.clear(), RecorderBlueprintFunctionLibrary.AudioRecorder && (RecorderBlueprintFunctionLibrary.AudioRecorder.StopRecorder(RecorderBlueprintFunctionLibrary.RecordingTimeInternal); RecorderBlueprintFunctionLibrary.AudioRecorder = void 0);
             RecorderBlueprintFunctionLibrary.Recording = !1;
             RecorderBlueprintFunctionLibrary.RecordingTimeInternal = 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntity, RecorderBlueprintFunctionLibrary.OnCreateEntity), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayCameraLevelSequence, RecorderBlueprintFunctionLibrary.OnPlayCameraLevelSequence)
         }
@@ -471,7 +473,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
                         }
                     }
                 } if (RecorderBlueprintFunctionLibrary.EnableSceneItemRecord)
-            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(222)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i); e = !0));
+            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(224)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i); e = !0));
         return e
     }
     static StartEffectRecorders(r)
@@ -529,6 +531,7 @@ RecorderBlueprintFunctionLibrary.CenterActor = void 0;
 RecorderBlueprintFunctionLibrary.RecordDist = 0;
 RecorderBlueprintFunctionLibrary.RecordDistSquared = 0;
 RecorderBlueprintFunctionLibrary.SequenceCameraRecorder = void 0;
+RecorderBlueprintFunctionLibrary.AudioRecorder = void 0;
 RecorderBlueprintFunctionLibrary.CharacterRecordersInternal = void 0;
 RecorderBlueprintFunctionLibrary.SceneItemRecordersInternal = void 0;
 RecorderBlueprintFunctionLibrary.EffectRecordersInternal = void 0;

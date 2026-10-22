@@ -29,7 +29,7 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
     constructor()
     {
         super(...arguments);
-        this.g1y = {
+        this.guy = {
             MoveForward: 0,
             MoveRight: 0,
             MoveUp: 0,
@@ -38,7 +38,7 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
             Roll: 0,
             Fov: 0
         };
-        this.f1y = {
+        this.fuy = {
             MoveForward: 0,
             MoveRight: 0,
             MoveUp: 0,
@@ -47,42 +47,42 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
             Roll: 0,
             Fov: 0
         };
-        this.C1y = new Map;
-        this.p1y = void 0;
+        this.Cuy = new Map;
+        this.puy = void 0;
         this.nx = void 0;
-        this._uM = (t, e) =>
+        this.$PM = (t, e) =>
         {
-            0 === t && this.P1y();
-            0 === e && this.uuM();
-            this.D1y(this.Host?.CurrentMode), ModelManager_1.ModelManager.InputDistributeModel?.RefreshInputDistributeTag()
+            0 === t && this.Puy();
+            0 === e && this.WPM();
+            this.Auy(this.Host?.CurrentMode), ModelManager_1.ModelManager.InputDistributeModel?.RefreshInputDistributeTag()
         };
-        this.v1y = (t, e) =>
+        this.vuy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsCameraMoveBlockedByUi() || (this.g1y.MoveForward = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsCameraMoveBlockedByUi() || (this.guy.MoveForward = e)
         };
-        this.y1y = (t, e) =>
+        this.yuy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.g1y.MoveRight = e)
+            PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.guy.MoveRight = e)
         };
-        this.S1y = (t, e) =>
+        this.Suy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.g1y.MoveUp = e)
+            PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked() || (this.guy.MoveUp = e)
         };
-        this.M1y = (t, e) =>
+        this.Muy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsInCursorMode() || (this.g1y.Pitch = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsInCursorMode() || (this.guy.Pitch = e)
         };
-        this.E1y = (t, e) =>
+        this.Euy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsInCursorMode() || (this.g1y.Yaw = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsInCursorMode() || (this.guy.Yaw = e)
         };
-        this.I1y = (t, e) =>
+        this.Iuy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsCameraMoveBlockedByUi() || (this.g1y.Roll = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsCameraMoveBlockedByUi() || (this.guy.Roll = e)
         };
-        this.T1y = (t, e) =>
+        this.Tuy = (t, e) =>
         {
-            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsInCursorMode() || (this.g1y.Fov = e)
+            0 === e || PhotoCameraUtil_1.PhotoCameraUtil.IsInCursorMode() || (this.guy.Fov = e)
         }
     }
     OnActivate()
@@ -91,22 +91,22 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
             Character: this.Host.Character,
             Logic: this.Host.GetComponent(0)
         };
-        this.R1y();
-        this.w1y();
+        this.Ruy();
+        this.wuy();
         var t = ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner;
-        t && t.OnOwnerChanged.add(this._uM)
+        t && t.OnOwnerChanged.add(this.$PM)
     }
     OnDeactivate()
     {
         var t = ControllerHolder_1.ControllerHolder.PhotographController.CurrentJoystickOwner;
-        t && t.OnOwnerChanged.delete(this._uM);
-        this.L1y();
-        this.uuM();
-        this.b1y();
-        this.p1y && this.nx && this.p1y.OnExit(this.nx);
-        this.p1y = void 0;
+        t && t.OnOwnerChanged.delete(this.$PM);
+        this.Luy();
+        this.WPM();
+        this.buy();
+        this.puy && this.nx && this.puy.OnExit(this.nx);
+        this.puy = void 0;
         this.nx = void 0;
-        this.P1y()
+        this.Puy()
     }
     OnCharacterChanged(t)
     {
@@ -114,76 +114,76 @@ let PhotoCameraInputComponent = class PhotoCameraInputComponent extends PhotoCam
     }
     OnTick(t)
     {
-        this.p1y && this.nx && this.p1y.Process(this.g1y; this.nx; this.f1y);
-        this.g1y.MoveForward = 0;
-        this.g1y.MoveRight = 0;
-        this.g1y.MoveUp = 0;
-        this.g1y.Pitch = 0;
-        this.g1y.Yaw = 0;
-        this.g1y.Roll = 0;
-        this.g1y.Fov = 0
+        this.puy && this.nx && this.puy.Process(this.guy; this.nx; this.fuy);
+        this.guy.MoveForward = 0;
+        this.guy.MoveRight = 0;
+        this.guy.MoveUp = 0;
+        this.guy.Pitch = 0;
+        this.guy.Yaw = 0;
+        this.guy.Roll = 0;
+        this.guy.Fov = 0
     }
     GetSnapshot()
     {
-        return this.f1y
+        return this.fuy
     }
     OnDestroy()
     {
-        this.C1y.clear();
-        this.p1y = void 0;
+        this.Cuy.clear();
+        this.puy = void 0;
         this.nx = void 0
     }
     OnModeChangeFinish(t, e)
     {
-        this.nx && (this.p1y && this.p1y.OnExit(this.nx); this.p1y = this.A1y(e); this.p1y.OnEnter(this.nx); this.D1y(e))
+        this.nx && (this.puy && this.puy.OnExit(this.nx); this.puy = this.Duy(e); this.puy.OnEnter(this.nx); this.Auy(e))
     }
-    D1y(t)
+    Auy(t)
     {
         t = PhotoCameraUtil_1.PhotoCameraUtil.IsModeAllowCharacterMove(t) && !PhotoCameraUtil_1.PhotoCameraUtil.IsMoveBlocked();
         ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(t, t, t, t)
     }
-    A1y(t)
+    Duy(t)
     {
-        let e = this.C1y.get(t);
+        let e = this.Cuy.get(t);
         var i;
-        return e || (i = PhotoInputProcessorDefine_1.photoInputProcessorMap.get(t) ?? PhotoInputProcessorBase_1.PhotoInputProcessorBase; e = new i; this.C1y.set(t, e)), e
+        return e || (i = PhotoInputProcessorDefine_1.photoInputProcessorMap.get(t) ?? PhotoInputProcessorBase_1.PhotoInputProcessorBase; e = new i; this.Cuy.set(t, e)), e
     }
-    R1y()
+    Ruy()
     {
         ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(8, 12, !1)
     }
-    b1y()
+    buy()
     {
         ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(!0, !0, !0, !0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(8, 12, !0)
     }
-    w1y()
+    wuy()
     {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.v1y), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.y1y), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.S1y), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoPitch; this.M1y), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoYaw; this.E1y), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoRoll; this.I1y), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoFov; this.T1y)
+        ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.vuy), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.yuy), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.Suy), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoPitch; this.Muy), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoYaw; this.Euy), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoRoll; this.Iuy), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoFov; this.Tuy)
     }
-    L1y()
+    Luy()
     {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.v1y), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.y1y), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.S1y), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoPitch; this.M1y), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoYaw; this.E1y), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoRoll; this.I1y), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoFov; this.T1y)
+        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveForward; this.vuy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveRight; this.yuy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoMoveUp; this.Suy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoPitch; this.Muy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoYaw; this.Euy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoRoll; this.Iuy), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxisIgnoreLimit(InputMappingsDefine_1.axisMappings.PhotoFov; this.Tuy)
     }
-    uuM()
+    WPM()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearAxisInputCache, InputMappingsDefine_1.axisMappings.MoveForward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearAxisInputCache, InputMappingsDefine_1.axisMappings.MoveRight)
     }
-    P1y()
+    Puy()
     {
-        this.g1y.MoveForward = 0;
-        this.g1y.MoveRight = 0;
-        this.g1y.MoveUp = 0;
-        this.g1y.Pitch = 0;
-        this.g1y.Yaw = 0;
-        this.g1y.Roll = 0;
-        this.g1y.Fov = 0;
-        this.f1y.MoveForward = 0;
-        this.f1y.MoveRight = 0;
-        this.f1y.MoveUp = 0;
-        this.f1y.Pitch = 0;
-        this.f1y.Yaw = 0;
-        this.f1y.Roll = 0;
-        this.f1y.Fov = 0
+        this.guy.MoveForward = 0;
+        this.guy.MoveRight = 0;
+        this.guy.MoveUp = 0;
+        this.guy.Pitch = 0;
+        this.guy.Yaw = 0;
+        this.guy.Roll = 0;
+        this.guy.Fov = 0;
+        this.fuy.MoveForward = 0;
+        this.fuy.MoveRight = 0;
+        this.fuy.MoveUp = 0;
+        this.fuy.Pitch = 0;
+        this.fuy.Yaw = 0;
+        this.fuy.Roll = 0;
+        this.fuy.Fov = 0
     }
 };
 PhotoCameraInputComponent = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(1)], PhotoCameraInputComponent);

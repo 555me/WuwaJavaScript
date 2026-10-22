@@ -18,8 +18,8 @@ class OpenSystemTransitionPopupView extends OpenSystemBase_1.OpenSystemBase
         n = void 0;
         if (t)
         {
-            if (!(r = this.KIy(t))) return !1;
-            n = this.QIy(r, t, i)
+            if (!(r = this.vPy(t))) return !1;
+            n = this.yPy(r, t, i)
         }
         else
         {
@@ -43,9 +43,9 @@ class OpenSystemTransitionPopupView extends OpenSystemBase_1.OpenSystemBase
     }
     GetViewName(e, i)
     {
-        if (e) return e.TransitionPopupConfig ? this.KIy(e.TransitionPopupConfig) : (e = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId)) ? this.ubC(e) : void 0
+        if (e) return e.TransitionPopupConfig ? this.vPy(e.TransitionPopupConfig) : (e = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId)) ? this.ubC(e) : void 0
     }
-    KIy(e)
+    vPy(e)
     {
         switch (e.PopupStyle.Type)
         {
@@ -59,7 +59,7 @@ class OpenSystemTransitionPopupView extends OpenSystemBase_1.OpenSystemBase
                 return
         }
     }
-    QIy(e, i, t)
+    yPy(e, i, t)
     {
         var r = i.PopupStyle;
         return "ArtText" === r.Type ?

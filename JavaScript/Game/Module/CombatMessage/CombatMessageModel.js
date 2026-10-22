@@ -49,7 +49,7 @@ class CombatMessageBuffer
     AddToQueue(e, t, i, s)
     {
         var r, o, a;
-        t ? (r = t?.GetComponent(59)) ? e ? (o = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(o; a.GetPbDataId()); a = o + this.TimelineOffset, r.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
+        t ? (r = t?.GetComponent(60)) ? e ? (o = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(o; a.GetPbDataId()); a = o + this.TimelineOffset, r.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e], ["messageTime", o]), CombatMessageController_1.CombatMessageController.Process(e, t, s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, id非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e]) : CombatMessageController_1.CombatMessageController.Process(e, t, s, i) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 20, "[CombatMessageModel.Push]失败, entity非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e])

@@ -41,7 +41,7 @@ class SwitchRoleActionHandler extends ActionEntryHandlerBase_1.ActionEntryHandle
         r = o?.CheckGetComponent(0)?.GetCreatureDataId();
         if (r !== e)
         {
-            r = o?.GetComponent(225)?.TagContainer;
+            r = o?.GetComponent(227)?.TagContainer;
             o = 2014048239;
             r?.UpdateExactTag(2, o, 1);
             try

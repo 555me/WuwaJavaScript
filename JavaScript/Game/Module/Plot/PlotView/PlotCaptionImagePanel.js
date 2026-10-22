@@ -13,26 +13,26 @@ class PlotCaptionImagePanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.XvM = []
+        this.DqM = []
     }
     OnRegisterComponent()
     {}
     OnStart()
     {
-        this.RootItem && this.XvM.push(new UiSequencePlayer_1.UiSequencePlayer(this.RootItem));
-        var e = this.YvM(this.RootActor) ?? this.YvM(this.GetOriginalActor());
-        e && this.XvM.push(new UiSequencePlayer_1.UiSequencePlayer(e))
+        this.RootItem && this.DqM.push(new UiSequencePlayer_1.UiSequencePlayer(this.RootItem));
+        var e = this.AqM(this.RootActor) ?? this.AqM(this.GetOriginalActor());
+        e && this.DqM.push(new UiSequencePlayer_1.UiSequencePlayer(e))
     }
     OnBeforeDestroy()
     {
-        for (const e of this.XvM) e.Clear();
-        this.XvM.length = 0
+        for (const e of this.DqM) e.Clear();
+        this.DqM.length = 0
     }
     async PlaySequenceAsync(s)
     {
-        s && 0 !== this.XvM.length && await Promise.all(this.XvM.map(async e => e.PlaySequenceAsyncNoStopRunning(s, new CustomPromise_1.CustomPromise)))
+        s && 0 !== this.DqM.length && await Promise.all(this.DqM.map(async e => e.PlaySequenceAsyncNoStopRunning(s, new CustomPromise_1.CustomPromise)))
     }
-    YvM(e)
+    AqM(e)
     {
         return (e?.GetComponentByClass(UE.UILangToPrefabComp.StaticClass()))?.GetRootItem()
     }

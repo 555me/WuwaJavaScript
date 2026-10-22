@@ -8,18 +8,18 @@ class ElementalFieldTimeStopReaction
 {
     constructor()
     {
-        this.DLy = new Map
+        this.xBy = new Map
     }
     ExecuteEnter(e, t)
     {
         var i = t.Id;
-        this.DLy.has(i) || (t = t.Entity).GetComponent(383)?.IsImmuneTimeStop() || void 0 !== (t = t.GetComponent(139)?.SetForeverTimeScale(18, 0)) && this.DLy.set(i, t)
+        this.xBy.has(i) || (t = t.Entity).GetComponent(385)?.IsImmuneTimeStop() || void 0 !== (t = t.GetComponent(140)?.SetForeverTimeScale(18, 0)) && this.xBy.set(i, t)
     }
     ExecuteLeave(e, t)
     {
         var i = t.Id;
-        s = this.DLy.get(i);
-        void 0 !== s && (t.Entity.GetComponent(139)?.RemoveForeverTimeScale(s); this.DLy.delete(i))
+        s = this.xBy.get(i);
+        void 0 !== s && (t.Entity.GetComponent(140)?.RemoveForeverTimeScale(s); this.xBy.delete(i))
     }
 }
 exports.ElementalFieldTimeStopReaction = ElementalFieldTimeStopReaction;

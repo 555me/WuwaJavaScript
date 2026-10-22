@@ -113,8 +113,8 @@ class SlotPresenter3D extends SlotPresenterBase
     constructor()
     {
         super(...arguments);
-        this.USM = void 0;
-        this.BSM = void 0
+        this.Z3M = void 0;
+        this.e4M = void 0
     }
     get RoleItems()
     {
@@ -131,40 +131,40 @@ class SlotPresenter3D extends SlotPresenterBase
     async InitializeDragRoleItemAsync(t, e)
     {
         const r = t.GetItem(t.DragRoleItemKey);
-        e.PrepareDragVisuals = async () => this.xSM(e, r)
+        e.PrepareDragVisuals = async () => this.t4M(e, r)
     }
-    async xSM(t, e)
+    async t4M(t, e)
     {
         if (!t.DragRoleItem && this.DragData === t && e.IsValid())
         {
-            this.BSM || (this.BSM = this.kSM(t, e));
-            t = this.BSM;
+            this.e4M || (this.e4M = this.i4M(t, e));
+            t = this.e4M;
             try
             {
                 await t
             }
             finally
             {
-                this.BSM === t && (this.BSM = void 0)
+                this.e4M === t && (this.e4M = void 0)
             }
         }
     }
-    async kSM(t, e)
+    async i4M(t, e)
     {
         var r = this.CreateDragRoleItem();
-        this.USM = r, await Promise.all([...this.Items.map(async t => t.CreateDragAvatarItemAsync()), r.CreateByPathAsync(FormationRoleDragAvatarItem_1.FORMATION_ROLE_DRAG_AVATAR_PREFAB_PATH, e)]);
-        this.DragData !== t || r.IsDestroyOrDestroying || r.IsPendingDestroy ? this.GSM(r) : (r.SetExchangeState(!1); r.SetBgVisible(!1); r.SetUiActive(!1); t.DragRoleItem = r)
+        this.Z3M = r, await Promise.all([...this.Items.map(async t => t.CreateDragAvatarItemAsync()), r.CreateByPathAsync(FormationRoleDragAvatarItem_1.FORMATION_ROLE_DRAG_AVATAR_PREFAB_PATH, e)]);
+        this.DragData !== t || r.IsDestroyOrDestroying || r.IsPendingDestroy ? this.r4M(r) : (r.SetExchangeState(!1); r.SetBgVisible(!1); r.SetUiActive(!1); t.DragRoleItem = r)
     }
-    GSM(t)
+    r4M(t)
     {
         t.IsDestroyOrDestroying || t.Destroy();
-        this.USM === t && (this.USM = void 0)
+        this.Z3M === t && (this.Z3M = void 0)
     }
     DestroyAll()
     {
-        this.USM?.Destroy();
-        this.USM = void 0;
-        this.BSM = void 0, super.DestroyAll()
+        this.Z3M?.Destroy();
+        this.Z3M = void 0;
+        this.e4M = void 0, super.DestroyAll()
     }
     DestroyItem(t)
     {

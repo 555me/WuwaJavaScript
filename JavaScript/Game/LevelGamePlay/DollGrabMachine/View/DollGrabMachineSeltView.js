@@ -32,7 +32,7 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase
         this.IEv = void 0;
         this.e5v = void 0;
         this.A30 = void 0;
-        this.mhS = !1;
+        this.E0S = !1;
         this.SD0 = () =>
         {
             var e = new DollGrabSmallItemGrid_1.DollGrabSmallItemGrid;
@@ -44,12 +44,12 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase
         };
         this.OW1 = () =>
         {
-            this.mhS = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.ExitDollGrabMachine()
+            this.E0S = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.ExitDollGrabMachine()
         };
         this.qW1 = () =>
         {
             var e, i;
-            this.mhS = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData?.IsFinalReward ? (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(529)).SetTextArgs(e?.CurrentAccumulatedScore.toString() ?? "0", e?.TargetAccumulatedScore.toString() ?? "0"), i.FunctionMap.set(2, () =>
+            this.E0S = !0, ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData?.IsFinalReward ? (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(529)).SetTextArgs(e?.CurrentAccumulatedScore.toString() ?? "0", e?.TargetAccumulatedScore.toString() ?? "0"), i.FunctionMap.set(2, () =>
             {
                 this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
@@ -82,11 +82,11 @@ this.qW1]]
     OnBeforeShow()
     {
         ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? this.RGd() : this.LGd();
-        this.mhS = !1
+        this.E0S = !1
     }
     OnBeforeHide()
     {
-        this.mhS || ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
+        this.E0S || ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
     }
     LGd()
     {

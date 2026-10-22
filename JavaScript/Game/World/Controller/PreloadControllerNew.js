@@ -113,7 +113,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase
         for (const f of t)
         {
             var n = f.Entity.GetComponent(0);
-            f.IsInit || n.GetLoading() || n.GetRemoveState() || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Custom || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || (n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player || (n = n.GetLocation(); a.X = n.X; a.Y = n.Y; a.Z = n.Z, Vector_1.Vector.DistSquared(r, a) <= NEED_PRELOAD_DISTANCE)) && (i.push(f), o.AddNeedWaitEntity(f.Id))
+            f.IsInit || n.GetLoading() || n.GetRemoveState() || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Custom || n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || (n.GetEntityType() === Protocol_1.Aki.Protocol.kks.zAS || (n = n.GetLocation(); a.X = n.X; a.Y = n.Y; a.Z = n.Z, Vector_1.Vector.DistSquared(r, a) <= NEED_PRELOAD_DISTANCE)) && (i.push(f), o.AddNeedWaitEntity(f.Id))
         }
         let l = i.length;
         if (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 批量预加载实体:开始", ["当前实体总数", t.length], ["需要预加载的实体个数", l]); 0 === l) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 需要预加载的实体数量为0"), !1;
@@ -173,7 +173,7 @@ C.GetPbDataId()], ["预加载结果", e], ["调用代码位置", "PreloadControl
         t = (this.LoadAssetAsync(c.MainAsset, c.LoadPriority, !1, o, void 0, u), await o.Promise);
         if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", c.CreatureDataComponent.GetCreatureDataId()]), c.DoCallback(2), l?.Stop(), n.Stop(), 2;
         if (!e?.Valid) return c.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        var C = e.Entity.GetComponent(240);
+        var C = e.Entity.GetComponent(242);
         m = (C && (C.InitPreload(c), await C.InitMorph()), new Array);
         switch (f?.Start(); i.GetEntityConfigType())
         {

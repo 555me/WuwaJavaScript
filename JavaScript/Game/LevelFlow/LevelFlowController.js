@@ -45,25 +45,25 @@ class LevelFlowController extends ControllerBase_1.ControllerBase
         r.d9n = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         r.C9n = MathUtils_1.MathUtils.BigIntToLong(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId);
         r.b5n = ModelManager_1.ModelManager.LevelFlowModel.TreeNodeId;
-        r.dTs = e, Net_1.Net.Call(26055, r; e =>
+        r.dTs = e, Net_1.Net.Call(24800, r; e =>
         {
-            e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27447), o(!1)) : o(!0) : o(!1)
+            e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27008), o(!1)) : o(!0) : o(!1)
         })
     }
     static LevelFlowAddBuffRequest(e)
     {
         var o;
-        ModelManager_1.ModelManager.LevelFlowModel.IsEnd || !(o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId)) || !(o = o.GetBlackBoard()) || o.ContainTag(6) || o.ContainTag(9) || o.ContainTag(10) || ((o = Protocol_1.Aki.Protocol.wxf.create()).d9n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); o.C9n = MathUtils_1.MathUtils.BigIntToLong(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId); o.b5n = ModelManager_1.ModelManager.LevelFlowModel.TreeNodeId, o.$As = e, Net_1.Net.Call(16727, o; e =>
+        ModelManager_1.ModelManager.LevelFlowModel.IsEnd || !(o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId)) || !(o = o.GetBlackBoard()) || o.ContainTag(6) || o.ContainTag(9) || o.ContainTag(10) || ((o = Protocol_1.Aki.Protocol.wxf.create()).d9n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); o.C9n = MathUtils_1.MathUtils.BigIntToLong(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId); o.b5n = ModelManager_1.ModelManager.LevelFlowModel.TreeNodeId, o.$As = e, Net_1.Net.Call(27678, o; e =>
         {
-            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19678)
+            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 15504)
         }))
     }
     static LevelFlowRemoveBuffRequest(e)
     {
         var o;
-        ModelManager_1.ModelManager.LevelFlowModel.IsEnd || !(o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId)) || !(o = o.GetBlackBoard()) || o.ContainTag(6) || o.ContainTag(9) || o.ContainTag(10) || ((o = Protocol_1.Aki.Protocol.hMg.create()).d9n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); o.C9n = MathUtils_1.MathUtils.BigIntToLong(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId); o.b5n = ModelManager_1.ModelManager.LevelFlowModel.TreeNodeId, o.$As = e, Net_1.Net.Call(27565, o; e =>
+        ModelManager_1.ModelManager.LevelFlowModel.IsEnd || !(o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId)) || !(o = o.GetBlackBoard()) || o.ContainTag(6) || o.ContainTag(9) || o.ContainTag(10) || ((o = Protocol_1.Aki.Protocol.hMg.create()).d9n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); o.C9n = MathUtils_1.MathUtils.BigIntToLong(ModelManager_1.ModelManager.LevelFlowModel.TreeIncId); o.b5n = ModelManager_1.ModelManager.LevelFlowModel.TreeNodeId, o.$As = e, Net_1.Net.Call(19269, o; e =>
         {
-            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 23095)
+            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24883)
         }))
     }
 }(exports.LevelFlowController = LevelFlowController).Mdm = () =>

@@ -22,7 +22,7 @@ class RoverlikeActionSubViewManager
         this.IsDisposed = !1;
         this.GCv = void 0;
         this.qCv = !1;
-        this.Muy = void 0;
+        this.vmy = void 0;
         this.OnAllSubViewsFinished = void 0
     }
     RegisterHost(i)
@@ -39,15 +39,15 @@ class RoverlikeActionSubViewManager
         this.OnAllSubViewsFinished = void 0;
         this.qCv = !1;
         this.GCv = void 0;
-        this.Muy = void 0
+        this.vmy = void 0
     }
     RegisterTopPanel(i)
     {
-        this.Muy = i
+        this.vmy = i
     }
     GetActionTopPanel()
     {
-        return this.Muy
+        return this.vmy
     }
     AddSubView(i, t)
     {
@@ -110,7 +110,7 @@ this.UCv.length])))
     }
     Dispose()
     {
-        this.IsDisposed || (this.IsDisposed = !0; this.DCv.CancelAllTask(); this.xCv.length = 0; this.BCv.clear(); this.UCv.length = 0; this._da.clear(); this.GCv = void 0; this.qCv = !1; this.Muy = void 0; this.OnAllSubViewsFinished = void 0)
+        this.IsDisposed || (this.IsDisposed = !0; this.DCv.CancelAllTask(); this.xCv.length = 0; this.BCv.clear(); this.UCv.length = 0; this._da.clear(); this.GCv = void 0; this.qCv = !1; this.vmy = void 0; this.OnAllSubViewsFinished = void 0)
     }
     FCv()
     {

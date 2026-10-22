@@ -35,7 +35,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         this.Lo = void 0;
         this.Hte = void 0;
         this.pUf = Vector_1.Vector.Create(1, 0, 0);
-        this.zSy = new Map
+        this.ywy = new Map
     }
     OnInitData(t)
     {
@@ -44,7 +44,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(222), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
+        return this.Hte = this.Entity.GetComponent(224), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
     }
     OnTick(t)
     {
@@ -55,7 +55,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                     this.shf(t, e);
                     break;
                 case IComponent_1.EProceduralVisualType.SearchlightRotate:
-                    this.JSy(t, e)
+                    this.Swy(t, e)
             }
     }
     b4C(t, e, o)
@@ -105,7 +105,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
             }
         }
     }
-    JSy(r, i)
+    Swy(r, i)
     {
         if (this.Hte && i && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition; this.Hte?.Owner))
         {
@@ -127,12 +127,12 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                         i.MaxAngleSpeed && 0 < i.MaxAngleSpeed && (t = i.MaxAngleSpeed / TimeUtil_1.TimeUtil.InverseMillisecond);
                         var _ = Rotator_1.Rotator.Create(n.K2_GetActorRotation());
                         l = a ? _.Yaw : _.Pitch;
-                        let e = this.zSy.get(i);
+                        let e = this.ywy.get(i);
                         e || (e = {
                             SnappedIndex: void 0,
                             AppliedAngle: l
-                        }; this.zSy.set(i, e));
-                        l = this.ZSy(i.SnapConfigs, s);
+                        }; this.ywy.set(i, e));
+                        l = this.Mwy(i.SnapConfigs, s);
                         let o = s;
                         void 0 !== l && (o = i.SnapConfigs[l].Angle);
                         e.SnappedIndex = l;
@@ -145,7 +145,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
             }
         }
     }
-    ZSy(e, o)
+    Mwy(e, o)
     {
         if (e && 0 !== e.length)
             for (let t = 0; t < e.length; t++)
@@ -156,6 +156,6 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
             }
     }
 };
-ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], ProceduralVisualComponent);
+ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(364)], ProceduralVisualComponent);
 exports.ProceduralVisualComponent = ProceduralVisualComponent;
 //# sourceMappingURL=ProceduralVisualComponent.js.map

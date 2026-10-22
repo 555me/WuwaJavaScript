@@ -30,7 +30,7 @@ class TsTaskAddBuffToSelf extends TsTaskAbortImmediatelyBase_1.default
         this.InitTsVariables();
         var t;
         o = s.AiController;
-        o ? this.TsBuffId ? (t = o.CharActorComp?.Entity.GetComponent(192))?.Valid ? (t.AddBuffFromAi(o.AiCombatMessageId, Number(this.TsBuffId),
+        o ? this.TsBuffId ? (t = o.CharActorComp?.Entity.GetComponent(193))?.Valid ? (t.AddBuffFromAi(o.AiCombatMessageId, Number(this.TsBuffId),
         {
             InstigatorId: t.CreatureDataId,
             Reason: "行为树TsTaskAddBuffToSelf节点"

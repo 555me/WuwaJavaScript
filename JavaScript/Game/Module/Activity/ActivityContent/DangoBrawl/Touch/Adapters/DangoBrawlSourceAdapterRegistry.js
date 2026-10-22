@@ -11,12 +11,12 @@ class DangoBrawlSourceAdapterRegistry
 {
     constructor(e, r, t)
     {
-        this.hQv = new Map;
-        for (const o of [new BagSourceAdapter_1.BagSourceAdapter(e, r, t), new BenchSourceAdapter_1.BenchSourceAdapter(e, r, t), new ShopSourceAdapter_1.ShopSourceAdapter(e, r, t)]) this.hQv.set(o.Kind, o)
+        this.qQv = new Map;
+        for (const o of [new BagSourceAdapter_1.BagSourceAdapter(e, r, t), new BenchSourceAdapter_1.BenchSourceAdapter(e, r, t), new ShopSourceAdapter_1.ShopSourceAdapter(e, r, t)]) this.qQv.set(o.Kind, o)
     }
     Get(e)
     {
-        return this.hQv.get(e)
+        return this.qQv.get(e)
     }
 }
 exports.DangoBrawlSourceAdapterRegistry = DangoBrawlSourceAdapterRegistry;

@@ -14,7 +14,9 @@ exports.ECharPositionSubState = exports.ECharDirectionState = exports.legalMoveS
         t[t.Ski = 4] = "Ski";
         t[t.Ride = 5] = "Ride";
         t[t.RailSlide = 6] = "RailSlide";
-        t[t.Floating = 7] = "Floating"
+        t[t.Floating = 7] = "Floating";
+        t[t.MechAllTerrain = 8] = "MechAllTerrain";
+        t[t.FlowerAllTerrain = 9] = "FlowerAllTerrain"
     }(ECharPositionState = exports.ECharPositionState || (exports.ECharPositionState = {})),
     function (t)
     {
@@ -56,9 +58,13 @@ exports.ECharPositionSubState = exports.ECharDirectionState = exports.legalMoveS
         t[t.Floating = 35] = "Floating";
         t[t.Rise = 36] = "Rise";
         t[t.Drop = 37] = "Drop";
-        t[t.FloatingGround = 38] = "FloatingGround"
+        t[t.FloatingGround = 38] = "FloatingGround";
+        t[t.MechHover = 39] = "MechHover";
+        t[t.MechJetFlight = 40] = "MechJetFlight";
+        t[t.Diving = 41] = "Diving";
+        t[t.FlowerFlying = 42] = "FlowerFlying"
     }(ECharMoveState = exports.ECharMoveState || (exports.ECharMoveState = {}));
-exports.legalMoveStates = new Map([[ECharPositionState.Ground, new Set([ECharMoveState.Other, ECharMoveState.Stand, ECharMoveState.Walk, ECharMoveState.WalkStop, ECharMoveState.Run, ECharMoveState.RunStop, ECharMoveState.Sprint, ECharMoveState.SprintStop, ECharMoveState.Dodge, ECharMoveState.LandRoll, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.NormalClimb, ECharMoveState.FastClimb, ECharMoveState.Glide, ECharMoveState.KnockUp, ECharMoveState.Captured, ECharMoveState.Flying, ECharMoveState.StandUp, ECharMoveState.BreakWeakness])], [ECharPositionState.Climb, new Set([ECharMoveState.Other, ECharMoveState.NormalClimb, ECharMoveState.FastClimb, ECharMoveState.ExitClimb, ECharMoveState.EnterClimb])], [ECharPositionState.Air, new Set([ECharMoveState.Other, ECharMoveState.Dodge, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.Glide, ECharMoveState.KnockUp, ECharMoveState.Swing, ECharMoveState.Captured, ECharMoveState.Slide, ECharMoveState.Flying, ECharMoveState.Soar, ECharMoveState.Roll, ECharMoveState.Kite, ECharMoveState.WalkOnAir, ECharMoveState.BreakWeakness])], [ECharPositionState.Water, new Set([ECharMoveState.Other, ECharMoveState.FastSwim, ECharMoveState.NormalSwim])], [ECharPositionState.Ski, new Set([ECharMoveState.Other, ECharMoveState.NormalSki])], [ECharPositionState.Ride, new Set([ECharMoveState.Other, ECharMoveState.Gongduola, ECharMoveState.NpcVehicle])], [ECharPositionState.RailSlide, new Set([ECharMoveState.Other, ECharMoveState.Stand, ECharMoveState.Walk, ECharMoveState.Run])], [ECharPositionState.Floating, new Set([ECharMoveState.Other, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.KnockUp, ECharMoveState.Captured, ECharMoveState.Floating, ECharMoveState.Rise, ECharMoveState.Drop, ECharMoveState.FloatingGround])]]),
+exports.legalMoveStates = new Map([[ECharPositionState.Ground, new Set([ECharMoveState.Other, ECharMoveState.Stand, ECharMoveState.Walk, ECharMoveState.WalkStop, ECharMoveState.Run, ECharMoveState.RunStop, ECharMoveState.Sprint, ECharMoveState.SprintStop, ECharMoveState.Dodge, ECharMoveState.LandRoll, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.NormalClimb, ECharMoveState.FastClimb, ECharMoveState.Glide, ECharMoveState.KnockUp, ECharMoveState.Captured, ECharMoveState.Flying, ECharMoveState.StandUp, ECharMoveState.BreakWeakness])], [ECharPositionState.Climb, new Set([ECharMoveState.Other, ECharMoveState.NormalClimb, ECharMoveState.FastClimb, ECharMoveState.ExitClimb, ECharMoveState.EnterClimb])], [ECharPositionState.Air, new Set([ECharMoveState.Other, ECharMoveState.Dodge, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.Glide, ECharMoveState.KnockUp, ECharMoveState.Swing, ECharMoveState.Captured, ECharMoveState.Slide, ECharMoveState.Flying, ECharMoveState.Soar, ECharMoveState.Roll, ECharMoveState.Kite, ECharMoveState.WalkOnAir, ECharMoveState.BreakWeakness])], [ECharPositionState.Water, new Set([ECharMoveState.Other, ECharMoveState.FastSwim, ECharMoveState.NormalSwim])], [ECharPositionState.Ski, new Set([ECharMoveState.Other, ECharMoveState.NormalSki])], [ECharPositionState.Ride, new Set([ECharMoveState.Other, ECharMoveState.Gongduola, ECharMoveState.NpcVehicle])], [ECharPositionState.RailSlide, new Set([ECharMoveState.Other, ECharMoveState.Stand, ECharMoveState.Walk, ECharMoveState.Run])], [ECharPositionState.Floating, new Set([ECharMoveState.Other, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.KnockUp, ECharMoveState.Captured, ECharMoveState.Floating, ECharMoveState.Rise, ECharMoveState.Drop, ECharMoveState.FloatingGround])], [ECharPositionState.FlowerAllTerrain, new Set([ECharMoveState.Other, ECharMoveState.FlowerFlying])]]),
     function (t)
     {
         t[t.LockDirection = 0] = "LockDirection";

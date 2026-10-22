@@ -84,8 +84,8 @@ EnvironmentalPerceptionController.Jvr = void 0;
 EnvironmentalPerceptionController.xie = (e, t) =>
 {
     _a.Lie && _a.Lie.RemoveTagAddOrRemoveListener(1996802261, _a.v7e);
-    _a.Gce = EntitySystem_1.EntitySystem.GetComponent(e.Id, 196);
-    _a.Lie = EntitySystem_1.EntitySystem.GetComponent(e.Id, 225), _a.Lie?.AddTagAddOrRemoveListener(1996802261, _a.v7e)
+    _a.Gce = EntitySystem_1.EntitySystem.GetComponent(e.Id, 197);
+    _a.Lie = EntitySystem_1.EntitySystem.GetComponent(e.Id, 227), _a.Lie?.AddTagAddOrRemoveListener(1996802261, _a.v7e)
 };
 EnvironmentalPerceptionController.Zvr = !1;
 EnvironmentalPerceptionController.v7e = (e, t) =>

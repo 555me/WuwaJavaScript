@@ -53,6 +53,7 @@ let VehicleActorComponent = VehicleActorComponent_1 = class VehicleActorComponen
         this.CompleteHideDistance = 0;
         this.StartDitherValue = 0;
         this.V2r = Vector_1.Vector.Create(0, 0, 0);
+        this.pZy = 0;
         this.H2r = Rotator_1.Rotator.Create(0, 0, 0);
         this.j2r = Vector_1.Vector.Create(1, 0, 0);
         this.NewestInputFacingType = 0;
@@ -92,6 +93,10 @@ this.CreatureDataInternal.GetPbDataId()])
     get InputDirect()
     {
         return this.V2r.ToUeVectorOld()
+    }
+    get InputDirectSpace()
+    {
+        return this.pZy
     }
     get InputRotatorProxy()
     {
@@ -154,7 +159,7 @@ this.CreatureData.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(262); this.VehicleMoveComp = this.Entity.GetComponent(257); this.DebugMovementComp = this.Entity.GetComponent(33), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(264); this.VehicleMoveComp = this.Entity.GetComponent(259); this.DebugMovementComp = this.Entity.GetComponent(33), !0)
     }
     OnActivate()
     {
@@ -195,14 +200,14 @@ e.GetCreatureDataId()], ["ModelId", t])
     }
     OnChangeTimeDilation(t)
     {
-        var e = this.Entity.GetComponent(139)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(140)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     SetMoveAutonomous(t; e = "")
     {
         CombatLog_1.CombatLog.Info("Control"; this.Entity, "设置移动主控", [e, t]);
         super.SetMoveAutonomous(t);
-        e = this.Entity.GetComponent(256);
+        e = this.Entity.GetComponent(258);
         e && (e.MainAnimInstance?.SetStateMachineNetMode(!t), e.SpecialAnimInstance?.SetStateMachineNetMode(!t))
     }
     cFr()
@@ -227,13 +232,13 @@ e.GetCreatureDataId()], ["ModelId", t])
         this.H2r.Roll = i;
         this.NewestInputFacingType = 1
     }
-    SetInputDirect(t; e = !1)
+    SetInputDirect(t; e = !1; i = 0)
     {
-        MathUtils_1.MathUtils.IsValidVector(t) ? e ? !this.VehicleMoveComp || this.VehicleMoveComp.IsStandardGravity ? (this.V2r.DeepCopy(t); this.V2r.Z = 0) : (VehicleActorComponent_1.TmpVector.DeepCopy(t), Vector_1.Vector.VectorPlaneProject(VehicleActorComponent_1.TmpVector; this.VehicleMoveComp.GravityDirect; this.V2r)) : this.V2r.DeepCopy(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t.X], ["y", t.Y], ["z", t.Z])
+        MathUtils_1.MathUtils.IsValidVector(t) ? (this.pZy = i, e ? !this.VehicleMoveComp || this.VehicleMoveComp.IsStandardGravity ? (this.V2r.DeepCopy(t); this.V2r.Z = 0) : (VehicleActorComponent_1.TmpVector.DeepCopy(t), Vector_1.Vector.VectorPlaneProject(VehicleActorComponent_1.TmpVector; this.VehicleMoveComp.GravityDirect; this.V2r)) : this.V2r.DeepCopy(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t.X], ["y", t.Y], ["z", t.Z])
     }
-    SetInputDirectByNumber(t, e, i)
+    SetInputDirectByNumber(t, e, i; o = 0)
     {
-        MathUtils_1.MathUtils.IsValidNumbers(t, e, i) ? (this.V2r.X = t; this.V2r.Y = e; this.V2r.Z = i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t], ["y", e], ["z", i])
+        MathUtils_1.MathUtils.IsValidNumbers(t, e, i) ? (this.pZy = o; this.V2r.X = t; this.V2r.Y = e; this.V2r.Z = i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "SetInputDirect has NaN", ["x", t], ["y", e], ["z", i])
     }
     SetInputFacing(t; e = !1)
     {
@@ -326,7 +331,7 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
     }
     FixBornLocation(t = void 0; e = "FixBornLocation")
     {
-        this.Entity.GetComponent(254)?.FixBornLocation(t, e)
+        this.Entity.GetComponent(256)?.FixBornLocation(t, e)
     }
     EnterFirstPersonMode()
     {}
@@ -335,6 +340,6 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
 };
 VehicleActorComponent.TmpVector = Vector_1.Vector.Create(0, 0, 0);
 VehicleActorComponent.TmpQuat = Quat_1.Quat.Create();
-VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(255)], VehicleActorComponent);
+VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleActorComponent);
 exports.VehicleActorComponent = VehicleActorComponent;
 //# sourceMappingURL=VehicleActorComponent.js.map

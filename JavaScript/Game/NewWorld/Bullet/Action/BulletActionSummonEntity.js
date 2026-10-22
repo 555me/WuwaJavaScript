@@ -19,7 +19,7 @@ class BulletActionSummonEntity extends BulletActionBase_1.BulletActionBase
         var r = o.GetEntityType();
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
-            if (!(r !== Protocol_1.Aki.Protocol.kks.Proto_Player && r !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.BulletInfo.AttackerActorComp.IsAutonomousProxy)) return;
+            if (!(r !== Protocol_1.Aki.Protocol.kks.zAS && r !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.BulletInfo.AttackerActorComp.IsAutonomousProxy)) return;
             r === Protocol_1.Aki.Protocol.kks.Proto_Monster && 0 === (t = o.GetSummonsVersion()) && (t = o.ComponentDataMap.get("Pys")?.Pys?.K7n ?? 1)
         }
         this.BulletInfo.SummonAttackerId = e.Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "子弹召唤", ["Version", t]);

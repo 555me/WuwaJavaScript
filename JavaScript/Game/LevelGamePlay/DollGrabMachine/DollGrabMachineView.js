@@ -128,7 +128,7 @@ class DollGrabMachineView extends UiTickViewBase_1.UiTickViewBase
             UiManager_1.UiManager.IsViewOpen("DollGrabFloatCountDownView") && UiManager_1.UiManager.CloseView("DollGrabFloatCountDownView");
             this.xNp?.SetUIActive(!1);
             this.KG0?.SetSelfInteractive(!1);
-            2 === this.yK0 && this.swv?.HideBattleVisibleChildView(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && this.Hiy()
+            2 === this.yK0 && this.swv?.HideBattleVisibleChildView(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && this.roy()
         };
         this.QG0 = () =>
         {
@@ -212,7 +212,7 @@ this.uD0]]
         this.M0v = this.GetTexture(18);
         this.lD0 = this.GetItem(3);
         this.R0v = this.M0v.GetOwner().GetComponentByClass(UE.UITextureTransitionComponent.StaticClass());
-        this.Xut?.RefreshPanel(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? (this.GetItem(9).SetUIActive(!0); this.oD0 = this.GetArtText(10); this.nD0 = this.GetArtText(11); this.uEv = this.nD0?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()); this.Hiy(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.rD0, "Btn_GrabDoll_Text"); this.rD0?.SetUIActive(!0); this.b0v(2); this.KG0?.SetSelfInteractive(!1); this.b0v(2); this.lD0?.SetUIActive(!1), UiManager_1.UiManager.OpenView("DollGrabEndlessStartView")) : (this.GetItem(9).SetUIActive(!1); this.hD0 = this.GetText(4); this.hD0?.SetText(ControllerHolder_1.ControllerHolder.DollGrabMachineController.PlayCost.toString()); this.lD0?.SetUIActive(!0); this.rD0?.SetUIActive(!1); this.b0v(0));
+        this.Xut?.RefreshPanel(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? (this.GetItem(9).SetUIActive(!0); this.oD0 = this.GetArtText(10); this.nD0 = this.GetArtText(11); this.uEv = this.nD0?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()); this.roy(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.rD0, "Btn_GrabDoll_Text"); this.rD0?.SetUIActive(!0); this.b0v(2); this.KG0?.SetSelfInteractive(!1); this.b0v(2); this.lD0?.SetUIActive(!1), UiManager_1.UiManager.OpenView("DollGrabEndlessStartView")) : (this.GetItem(9).SetUIActive(!1); this.hD0 = this.GetText(4); this.hD0?.SetText(ControllerHolder_1.ControllerHolder.DollGrabMachineController.PlayCost.toString()); this.lD0?.SetUIActive(!0); this.rD0?.SetUIActive(!1); this.b0v(0));
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.$pt?.BindSequenceCloseEvent(this.yct);
         this.p5v();
@@ -249,7 +249,7 @@ this.uD0]]
     {
         MathUtils_1.MathUtils.CommonTempVector.FromUeVector(ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.相机位置), MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.相机旋转);
         var e = new DollGrabDefine_1.DollGrabCameraConfig(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.淡入时间, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.淡出时间, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.关闭镜头碰撞, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.关闭镜头虚化, ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.Fov);
-        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDollGrabMachineComponent.Entity.GetComponent(222);
+        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDollGrabMachineComponent.Entity.GetComponent(224);
         ModelManager_1.ModelManager.DollGrabModel.ExecuteAdjustPlayerCamera(i, e, DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON; e =>
         {
             1 === e && t()
@@ -313,7 +313,7 @@ this.uD0]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineStartCoolDown; this._D0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRestart; this.QG0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineGrabbingActorChanged; this.YG0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.t70), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineDangerousCountdown; this.P0v), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange; this.awv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEndlessScoreChanged; this.cEv) : EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll; this.fD0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineClawStateStart; this.XG0) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineClawStateStart; this.XG0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.w30) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown; this.w30)
     }
-    Hiy()
+    roy()
     {
         this.oD0?.SetText("0");
         this.uEv?.SetUIActive(!1)

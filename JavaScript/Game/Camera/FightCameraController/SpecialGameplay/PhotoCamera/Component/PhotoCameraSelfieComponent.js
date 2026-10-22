@@ -26,75 +26,75 @@ let PhotoCameraSelfieComponent = class PhotoCameraSelfieComponent extends PhotoC
     constructor()
     {
         super(...arguments);
-        this.oQy = new SelfieLogic_1.SelfieLogic;
+        this.DoS = new SelfieLogic_1.SelfieLogic;
         this.ZHa = Quat_1.Quat.Create();
-        this.yZy = Rotator_1.Rotator.Create();
-        this.SZy = Quat_1.Quat.Create();
-        this.MZy = Quat_1.Quat.Create();
-        this.EZy = Vector_1.Vector.Create();
-        this.IZy = Vector_1.Vector.Create();
-        this.TZy = Vector_1.Vector.Create();
+        this.QlS = Rotator_1.Rotator.Create();
+        this.XlS = Quat_1.Quat.Create();
+        this.YlS = Quat_1.Quat.Create();
+        this.zlS = Vector_1.Vector.Create();
+        this.JlS = Vector_1.Vector.Create();
+        this.ZlS = Vector_1.Vector.Create();
         this.LYe = Vector_1.Vector.Create();
-        this.RZy = [0, 0];
-        this.wZy = [0, 0]
+        this.e1S = [0, 0];
+        this.t1S = [0, 0]
     }
     OnModeChangeFinish(t, e)
     {
-        1 === e ? (e = this.Host.CurrentConfig) && (this.C3y(e); this.dQy(e)) : 1 === t && this.mQy()
+        1 === e ? (e = this.Host.CurrentConfig) && (this.Mjy(e); this.NoS(e)) : 1 === t && this.VoS()
     }
     OnTick()
     {
         var t, e;
-        1 === this.Host.CurrentMode && this.oQy.IsInSelfie() && (t = this.Host.CurrentConfig) && (t.IsOpenDebugChangeConfigPreview && this.Fwi(t), (t = this.Host.VirtualCamera).DesiredWorldRotation.Quaternion(this.ZHa); this.ZHa.Multiply(this.SZy; this.MZy); this.ZHa.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.LYe); this.ZHa.RotateVector(this.EZy; this.IZy), t.DesiredWorldLocation.Subtraction(this.IZy; this.TZy); e = (e = this.Host.Character?.CharacterActorComponent?.ActorUpProxy) ? Math.asin(MathUtils_1.MathUtils.Clamp(this.LYe.DotProduct(e), -1, 1)) * MathUtils_1.MathUtils.RadToDeg : t.DesiredWorldRotation.Pitch; this.oQy.SetSightByCameraLocation(t.DesiredWorldLocation); this.oQy.SetLeftHandIkByCameraPose(this.TZy; this.MZy, e))
+        1 === this.Host.CurrentMode && this.DoS.IsInSelfie() && (t = this.Host.CurrentConfig) && (t.IsOpenDebugChangeConfigPreview && this.Fwi(t), (t = this.Host.VirtualCamera).DesiredWorldRotation.Quaternion(this.ZHa); this.ZHa.Multiply(this.XlS; this.YlS); this.ZHa.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.LYe); this.ZHa.RotateVector(this.zlS; this.JlS), t.DesiredWorldLocation.Subtraction(this.JlS; this.ZlS); e = (e = this.Host.Character?.CharacterActorComponent?.ActorUpProxy) ? Math.asin(MathUtils_1.MathUtils.Clamp(this.LYe.DotProduct(e), -1, 1)) * MathUtils_1.MathUtils.RadToDeg : t.DesiredWorldRotation.Pitch; this.DoS.SetSightByCameraLocation(t.DesiredWorldLocation); this.DoS.SetLeftHandIkByCameraPose(this.ZlS; this.YlS, e))
     }
     OnDeactivate()
     {
-        this.mQy()
+        this.VoS()
     }
     OnDestroy()
     {
-        this.mQy()
+        this.VoS()
     }
-    C3y(t)
+    Mjy(t)
     {
         t = t.SelfieIkConfig;
-        this.EZy.FromUeVector(t.IkPointToCameraOffset);
-        this.LZy(t);
-        this.bZy(t)
+        this.zlS.FromUeVector(t.IkPointToCameraOffset);
+        this.i1S(t);
+        this.r1S(t)
     }
-    LZy(t)
+    i1S(t)
     {
         t = t.IKCameraRotationOffsetFromHandSpace;
-        this.yZy.Set(t.X, t.Y, t.Z);
-        this.yZy.Quaternion(this.SZy);
-        this.SZy.Inverse(this.SZy)
+        this.QlS.Set(t.X, t.Y, t.Z);
+        this.QlS.Quaternion(this.XlS);
+        this.XlS.Inverse(this.XlS)
     }
-    bZy(t)
+    r1S(t)
     {
-        this.RZy[0] = t.HeadIKPitchLimitMin;
-        this.RZy[1] = t.HeadIKPitchLimitMax;
-        this.wZy[0] = t.HeadIKYawLimitMin;
-        this.wZy[1] = t.HeadIKYawLimitMax
+        this.e1S[0] = t.HeadIKPitchLimitMin;
+        this.e1S[1] = t.HeadIKPitchLimitMax;
+        this.t1S[0] = t.HeadIKYawLimitMin;
+        this.t1S[1] = t.HeadIKYawLimitMax
     }
     Fwi(t)
     {
         t = t.SelfieIkConfig;
-        this.EZy.FromUeVector(t.IkPointToCameraOffset);
-        this.LZy(t);
-        this.RZy[0] === t.HeadIKPitchLimitMin && this.RZy[1] === t.HeadIKPitchLimitMax && this.wZy[0] === t.HeadIKYawLimitMin && this.wZy[1] === t.HeadIKYawLimitMax || (this.bZy(t); this.oQy.UpdateSelfieSightLimit(this.RZy; this.wZy))
+        this.zlS.FromUeVector(t.IkPointToCameraOffset);
+        this.i1S(t);
+        this.e1S[0] === t.HeadIKPitchLimitMin && this.e1S[1] === t.HeadIKPitchLimitMax && this.t1S[0] === t.HeadIKYawLimitMin && this.t1S[1] === t.HeadIKYawLimitMax || (this.r1S(t); this.DoS.UpdateSelfieSightLimit(this.e1S; this.t1S))
     }
-    dQy(t)
+    NoS(t)
     {
         var e = this.Host.Character?.GetEntityNoBlueprint();
-        e && this.oQy.EnterSelfie(e; this.RZy; this.wZy, t.CharacterMoveSpeed)
+        e && this.DoS.EnterSelfie(e; this.e1S; this.t1S, t.SelfieIkConfig.CollisionRadiusOffset, t.CharacterMoveSpeed)
     }
-    mQy()
+    VoS()
     {
-        this.oQy.IsInSelfie() && this.oQy.LeaveSelfie()
+        this.DoS.IsInSelfie() && this.DoS.LeaveSelfie()
     }
     GetSelfieLogic()
     {
-        return this.oQy
+        return this.DoS
     }
 };
 PhotoCameraSelfieComponent = __decorate([(0, PhotoCameraDefine_1.RegisterPhotoCameraComponent)(7)], PhotoCameraSelfieComponent);

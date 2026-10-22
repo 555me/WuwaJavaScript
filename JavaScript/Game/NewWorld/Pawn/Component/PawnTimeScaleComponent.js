@@ -165,7 +165,7 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
     OnStart()
     {
         this.ActorComp = this.Entity.GetComponent(1);
-        this.Xln = this.Entity.GetComponent(69);
+        this.Xln = this.Entity.GetComponent(70);
         var e = this.ActorComp.CreatureData.GetEntityPropertyConfig();
         return this.Vhn = e.子弹受击顿帧时长比例 / 100, !0
     }
@@ -322,6 +322,6 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
 `)), e
     }
 };
-PawnTimeScaleComponent = PawnTimeScaleComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], PawnTimeScaleComponent);
+PawnTimeScaleComponent = PawnTimeScaleComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(140)], PawnTimeScaleComponent);
 exports.PawnTimeScaleComponent = PawnTimeScaleComponent;
 //# sourceMappingURL=PawnTimeScaleComponent.js.map

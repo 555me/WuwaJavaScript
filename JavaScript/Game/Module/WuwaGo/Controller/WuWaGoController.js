@@ -153,7 +153,7 @@ class WuWaGoController extends ControllerBase_1.ControllerBase
         WuWaGoController.zn0?.End();
         WuWaGoController.zn0 = void 0;
         WuWaGoController.D2d = void 0;
-        WuWaGoController.ogy = void 0, WuWaGoGlobal_1.WuWaGoGlobal.ClearSettingData(), ModelManager_1.ModelManager.WuWaGoModel.ResetGameData()
+        WuWaGoController.h0y = void 0, WuWaGoGlobal_1.WuWaGoGlobal.ClearSettingData(), ModelManager_1.ModelManager.WuWaGoModel.ResetGameData()
     }
     static b2v(o)
     {
@@ -174,10 +174,10 @@ class WuWaGoController extends ControllerBase_1.ControllerBase
 WuWaGoController.k3p = void 0;
 WuWaGoController.q3p = void 0;
 WuWaGoController.D2d = void 0;
-WuWaGoController.ogy = void 0;
+WuWaGoController.h0y = void 0;
 WuWaGoController.EndGameplay = o =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "EndGameplay", ["isWin", o]), void 0 === WuWaGoController.ogy && (WuWaGoController.ogy = WuWaGoTimeStop_1.WuWaGoTimeStop.Begin("EndGameplay"));
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "EndGameplay", ["isWin", o]), void 0 === WuWaGoController.h0y && (WuWaGoController.h0y = WuWaGoTimeStop_1.WuWaGoTimeStop.Begin("EndGameplay"));
     WuWaGoController.SetMainControlInputAccepting(!1);
     var e = ModelManager_1.ModelManager.WuWaGoModel.GameData;
     e = (e.IsWin = o, WuWaGoController.P2v(e, o), WuWaGoController.SwitchStage(4), WuWaGoController.D2d);

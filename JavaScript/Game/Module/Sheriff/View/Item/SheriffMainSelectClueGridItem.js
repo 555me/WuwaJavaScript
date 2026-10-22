@@ -89,7 +89,7 @@ class SheriffClueItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             this.Proxy.ClickClueDetail(this.GridIndex)
         };
-        this.sdy = () =>
+        this.gfy = () =>
         {
             Info_1.Info.IsInGamepad() && this.Proxy.OnHoverClue(this.GridIndex)
         }
@@ -104,7 +104,7 @@ this.JI0]]
     {
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
         this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke);
-        this.GetExtendToggle(0).OnPointEnterCallBack.Bind(this.sdy)
+        this.GetExtendToggle(0).OnPointEnterCallBack.Bind(this.gfy)
     }
     OnBeforeDestroy()
     {

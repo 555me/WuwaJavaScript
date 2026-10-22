@@ -51,7 +51,7 @@ class TreasureHuntController extends ControllerBase_1.ControllerBase
     {
         this.ClearNearbyTrack();
         var t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Entity;
-        r = t?.GetComponent(178);
+        r = t?.GetComponent(179);
         t && r && (t = {
             TrackSource: 3,
             Id: e,
@@ -73,12 +73,12 @@ TreasureHuntController.fHl = 0;
 TreasureHuntController.JD_ = e =>
 {
     var t;
-    e && e.Valid && (t = e.GetComponent(178))?.Valid && "Compass" === t.TrackConfigType && _a.AddCompassTrack(e.Id)
+    e && e.Valid && (t = e.GetComponent(179))?.Valid && "Compass" === t.TrackConfigType && _a.AddCompassTrack(e.Id)
 };
 TreasureHuntController.ZD_ = e =>
 {
     var t;
-    e && e.Valid && (t = e.GetComponent(178))?.Valid && "Compass" === t.TrackConfigType && _a.RemoveCompassTrack(e.Id)
+    e && e.Valid && (t = e.GetComponent(179))?.Valid && "Compass" === t.TrackConfigType && _a.RemoveCompassTrack(e.Id)
 };
 TreasureHuntController.M6l = e =>
 {

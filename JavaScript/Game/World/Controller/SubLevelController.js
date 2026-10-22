@@ -22,6 +22,7 @@ GlobalData_1 = require("../../GlobalData");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 ControllerWithAssistantBase_1 = require("../../Module/GeneralLogicTree/ControllerAssistant/ControllerWithAssistantBase");
+CharacterTeleportLockHelper_1 = require("../../Module/Teleport/CharacterTeleportLockHelper");
 TeleportMisc_1 = require("../../Module/Teleport/TeleportMisc");
 UiTimeDilation_1 = require("../../Ui/Base/UiTimeDilation");
 GameModePromise_1 = require("../Define/GameModePromise");
@@ -45,11 +46,11 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(23168, SubLevelController.b0r), Net_1.Net.Register(22380, SubLevelController.q0r)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(22107, SubLevelController.b0r), Net_1.Net.Register(21860, SubLevelController.q0r)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23168), Net_1.Net.UnRegister(22380), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(22107), Net_1.Net.UnRegister(21860), super.OnUnRegisterNetEvent()
     }
     static RegisterAssistant()
     {
@@ -138,22 +139,18 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
             }
         }
         let v = !1;
-        if (_ && !ModelManager_1.ModelManager.LevelLoadingModel.CheckLoadingPerformsEmpty() && (LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "ChangeSubLevel"); v = !0), l && Global_1.Global.BaseCharacter?.KuroSetMovementMode(
-            {
-                Mode: 0,
-                Context: "[SubLevelController.ChangeSubLevelInternal]"
-            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)"), e?.length)
+        if (_ && !ModelManager_1.ModelManager.LevelLoadingModel.CheckLoadingPerformsEmpty() && (LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "ChangeSubLevel"); v = !0), l && CharacterTeleportLockHelper_1.CharacterTeleportLockHelper.Lock(2), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)"), e?.length)
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:卸载子关卡列表(开始)");
             for (const u of e) ModelManager_1.ModelManager.SubLevelModel.RemoveSubLevel(u);
             UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("SubLevelController.ChangeSubLevelInternal.WaitSubLevelsUnLoad"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("SubLevelController.ChangeSubLevelInternal.WaitSubLevelsUnLoad"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:卸载子关卡列表(完成)")
         }
-        return o?.size && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:加载子关卡列表(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.LoadSubLevels(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubLevelAdded), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:加载子关卡列表(完成)"), await SubLevelController.Dfr(l, a, t), v && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("ChangeSubLevel"), 0 !== r && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(开始)"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(14, "SubLevelController_ChangeSubLevel", 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(完成)"), L.LoadSubLevelPromise.SetResult(!0);
+        return o?.size && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:加载子关卡列表(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.LoadSubLevels(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubLevelAdded), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:加载子关卡列表(完成)"), await SubLevelController.Dfr(l, a, t), l && CharacterTeleportLockHelper_1.CharacterTeleportLockHelper.Unlock(2), v && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("ChangeSubLevel"), 0 !== r && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(开始)"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(14, "SubLevelController_ChangeSubLevel", 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(完成)"), L.LoadSubLevelPromise.SetResult(!0);
         L.LoadSubLevelPromise = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:(完成)"), !0
     }
     static async Dfr(e, o, r)
     {
-        r?.(), Global_1.Global.BaseCharacter || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(开始)"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(完成)")), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(开始)", ["Location", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportStart, !0), EventSystem_1.EventSystem.EmitWithTarget(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, EventDefine_1.EEventName.TeleportStartEntity, !0), ControllerHolder_1.ControllerHolder.GameModeController.FixBornLocation(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportComplete), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(结束)", ["修正后的Location", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy]), o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(开始)", ["Rotator", o]), Global_1.Global.BaseCharacter.CharacterActorComponent.SetInputRotator(o), Global_1.Global.BaseCharacter.CharacterActorComponent.SetActorRotation(WorldGlobal_1.WorldGlobal.ToUeRotator(o), "SubLevelController.切换子关卡:设置玩家旋转", !1), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(结束)", ["Rotator", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy])
+        r?.(), Global_1.Global.BaseCharacter || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(开始)"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController:等待加载编队(完成)")), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(开始)", ["Location", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportStart, !0), EventSystem_1.EventSystem.EmitWithTarget(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, EventDefine_1.EEventName.TeleportStartEntity, !0), ControllerHolder_1.ControllerHolder.GameModeController.FixBornLocation(e, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TeleportComplete), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(结束)", ["修正后的Location", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy]), o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(开始)", ["Rotator", o]), Global_1.Global.BaseCharacter.CharacterActorComponent.SetInputRotator(o), Global_1.Global.BaseCharacter.CharacterActorComponent.SetActorRotation(WorldGlobal_1.WorldGlobal.ToUeRotator(o), "SubLevelController.切换子关卡:设置玩家旋转", !1), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:设置玩家旋转(结束)", ["Rotator", Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy])
     }
     static async PreloadSubLevel(e)
     {

@@ -18,7 +18,7 @@ class PhotoAtmosphereItem extends GridProxyAbstract_1.GridProxyAbstract
         this.gQl = !0;
         this.OnAtmosphereClick = t =>
         {};
-        this.zzS = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
+        this.MgM = new PhotoUnlockAnimPlayer_1.PhotoUnlockAnimPlayer;
         this.N8e = t =>
         {
             1 === t && (this.gQl ? this.OnAtmosphereClick(this.GridIndex) : (this.EUt(!1, !1), 0 !== this.Pe.RelativeItem && ItemController_1.ItemController.OpenItemTipsByItemId(this.Pe.RelativeItem)))
@@ -43,7 +43,7 @@ this.N8e]]
         this.GetItem(6)?.SetUIActive(!this.gQl);
         this.GetSprite(5)?.SetUIActive(!1);
         this.EUt(e, !1);
-        this.zzS.TryPlay(this.RootItem, t.RelativeItem)
+        this.MgM.TryPlay(this.RootItem, t.RelativeItem)
     }
     EUt(t, e)
     {
@@ -63,7 +63,7 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-        this.zzS.Clear()
+        this.MgM.Clear()
     }
 }
 exports.PhotoAtmosphereItem = PhotoAtmosphereItem;

@@ -73,7 +73,7 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
         this.K9t.set(10133, FunctionController.KPf);
         this.K9t.set(10156, FunctionController.CI0);
         this.K9t.set(10140, FunctionController.Flv);
-        this.K9t.set(10159, FunctionController.GLy), !0
+        this.K9t.set(10159, FunctionController.FBy), !0
     }
     static InitFunctionOpenViewLimit()
     {
@@ -112,8 +112,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     static async E7t(o)
     {
         var n = Protocol_1.Aki.Protocol.Krs.create();
-        n = (n.d6n = o, await Net_1.Net.CallAsync(15710, n));
-        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 21886), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
+        n = (n.d6n = o, await Net_1.Net.CallAsync(25127, n));
+        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 21232), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
     }
     static M7t()
     {
@@ -135,17 +135,17 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23390; o =>
+        Net_1.Net.Register(19093; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.SetFunctionOpenInfo(o)
-        }), Net_1.Net.Register(16322; o =>
+        }), Net_1.Net.Register(18542; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.UpdateFunctionOpenInfo(o), FunctionController.TryOpenFunctionOpenView()
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23390), Net_1.Net.UnRegister(16322)
+        Net_1.Net.UnRegister(19093), Net_1.Net.UnRegister(18542)
     }
     static async mXa()
     {
@@ -341,7 +341,7 @@ FunctionController.Flv = () =>
 {
     UiManager_1.UiManager.OpenView("FeedbackRewardMainView")
 };
-FunctionController.GLy = () =>
+FunctionController.FBy = () =>
 {
     var o = new MoonChasingMainViewModel_1.MoonChasingMainViewModel;
     ControllerHolder_1.ControllerHolder.MoonChasingController.OpenMainView(o)

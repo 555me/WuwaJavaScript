@@ -8,7 +8,7 @@ class ReadObjectListTool
 {
     constructor(e)
     {
-        this.znS = e;
+        this.KgS = e;
         this.Definition = {
             Name: "read_object_list",
             Description: "读取指定类型对象列表",
@@ -36,7 +36,7 @@ class ReadObjectListTool
     Execute(e)
     {
         var t = String(e.ObjectType ?? "");
-        t = this.znS.ListObjects(t, e.LevelId);
+        t = this.KgS.ListObjects(t, e.LevelId);
         return {
             Success: !0,
             Data:

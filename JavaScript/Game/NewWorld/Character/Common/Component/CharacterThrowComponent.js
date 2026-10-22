@@ -40,6 +40,6 @@ let CharacterThrowComponent = class CharacterThrowComponent extends EntityCompon
         this.ProjectilePathTracer?.SetVisible(t)
     }
 };
-CharacterThrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(86)], CharacterThrowComponent);
+CharacterThrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(87)], CharacterThrowComponent);
 exports.CharacterThrowComponent = CharacterThrowComponent;
 //# sourceMappingURL=CharacterThrowComponent.js.map

@@ -32,13 +32,13 @@ class TowerChallengeFormationView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.TDo = -1;
         this.gLt = void 0;
-        this.F$y = void 0;
+        this.AiS = void 0;
         this.Vs_ = void 0;
-        this.N$y = void 0;
+        this.DiS = void 0;
         this.UDo = void 0;
         this.ADo = void 0;
         this.H1i = void 0;
-        this.RtS = [];
+        this.euS = [];
         this.xDo = () =>
         {
             return new TowerBuffShowItem_1.TowerBuffShowItem
@@ -51,28 +51,28 @@ class TowerChallengeFormationView extends UiViewBase_1.UiViewBase
         {
             return new TowerMonsterItem_1.TowerMonsterItem
         };
-        this.V$y = () =>
+        this.UiS = () =>
         {
-            var e = this.H$y();
+            var e = this.xiS();
             t = this.Vs_?.GetRoleIdList() ?? [];
             if (0 !== t.length)
             {
                 const i = new Set(e);
                 e = [...e, ...t.filter(e => !i.has(e))];
-                ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Tower"), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.XpM), ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(
+                ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Tower"), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.DkM), ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(
                 {
                     AgentType: 0,
                     RoleIdList: e,
-                    SelectRoleId: this.wtS(),
+                    SelectRoleId: this.tuS(),
                     TeamPositionType: 1
                 })
             }
         };
-        this.XpM = e =>
+        this.DkM = e =>
         {
             if ("RoleRootView" === e)
             {
-                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.XpM);
+                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.DkM);
                 e = ModelManager_1.ModelManager.RoleModel.StopRecordRoleSkillBranchChangeRequest();
                 for (const t of e) this.f9f(t);
                 0 < e.length && this.Vs_?.RefreshPresetRoleState()
@@ -80,26 +80,26 @@ class TowerChallengeFormationView extends UiViewBase_1.UiViewBase
         };
         this.kDo = () =>
         {
-            var e = this.H$y();
+            var e = this.xiS();
             0 === e.length ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoRole") : TowerController_1.TowerController.TowerStartRequest(this.TDo, e)
         };
         this.aY0 = () =>
         {
             var e;
-            t = this.H$y();
+            t = this.xiS();
             0 !== t.length && ((e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams).Load([t]), UiManager_1.UiManager.OpenView("RoleSkillBranchPopView", e))
         };
         this.f9f = e =>
         {
             this.Vs_?.RefreshRole(e);
-            this.N$y?.Refresh()
+            this.DiS?.Refresh()
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIVerticalLayout], [6, UE.UIVerticalLayout], [7, UE.UIGridLayout], [8, UE.UIItem], [9, UE.UIText], [11, UE.UIButtonComponent], [10, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UITexture]];
         this.BtnBindInfo = [[11;
-this.V$y], [10;
+this.UiS], [10;
 this.kDo], [12;
 this.aY0]]
     }
@@ -113,7 +113,7 @@ this.aY0]]
     }
     OnBeforeShow()
     {
-        this.sTM()
+        this.S5M()
     }
     async OnBeforeStartAsync()
     {
@@ -124,20 +124,20 @@ this.aY0]]
         for (const i of t?.Formation ?? []) e.SetRoleSkillBranchGamePlayCache(i.Q6n, i.ajC, "Tower");
         t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.TDo);
         await this.SetTextureAsync(t.BgPath; this.GetTexture(13));
-        this.F$y = new TowerElementLayoutItem_1.TowerElementLayoutItem, await this.F$y.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
-        this.YIM();
+        this.AiS = new TowerElementLayoutItem_1.TowerElementLayoutItem, await this.AiS.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.l5M();
         this.Vs_ = new TowerFormationTeamPanel_1.TowerFormationTeamPanel, await this.Vs_.Init(this.GetItem(1));
-        this.N$y = new TowerCurrentTeamRolePanel_1.TowerCurrentTeamRolePanel, await this.N$y.Init(this.GetItem(8));
+        this.DiS = new TowerCurrentTeamRolePanel_1.TowerCurrentTeamRolePanel, await this.DiS.Init(this.GetItem(8));
         this.Vs_.RoleSelectCallBack = e =>
         {
             e = e.GetDataId();
-            ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(e) ? this.LtS(e) : this.btS(e);
-            this.N$y?.Refresh();
+            ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(e) ? this.iuS(e) : this.ruS(e);
+            this.DiS?.Refresh();
             this.JxC()
         };
         this.Vs_.TeamSelectCallBack = e =>
         {
-            this.j$y(e)
+            this.BiS(e)
         };
         this.Vs_.TabSwitchCallBack = () =>
         {
@@ -145,55 +145,55 @@ this.aY0]]
             this.UiViewSequence?.PlaySequence("Switch")
         }
     }
-    LtS(e)
+    iuS(e)
     {
-        var t = this.RtS.indexOf(e);
-        0 <= t && this.RtS.splice(t, 1);
-        this.RtS.push(e)
+        var t = this.euS.indexOf(e);
+        0 <= t && this.euS.splice(t, 1);
+        this.euS.push(e)
     }
-    btS(e)
+    ruS(e)
     {
-        e = this.RtS.indexOf(e);
-        0 <= e && this.RtS.splice(e, 1)
+        e = this.euS.indexOf(e);
+        0 <= e && this.euS.splice(e, 1)
     }
-    wtS()
+    tuS()
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
-        for (let e = this.RtS.length - 1; 0 <= e; e--)
+        for (let e = this.euS.length - 1; 0 <= e; e--)
         {
-            var i = this.RtS[e];
+            var i = this.euS[e];
             if (t.has(i)) return i
         }
         return 0
     }
-    j$y(e)
+    BiS(e)
     {
         var t;
         e = e.GetRoleIdListWithTrial(!1);
         i = ModelManager_1.ModelManager.RoleModel;
         for (const r of e) i.IsRoleHasBranch(r) && (t = i.GetRoleCurrentBranchId(r); i.SetRoleSkillBranchGamePlayCache(r, t, "Tower"));
-        this.OMM(e)
+        this.x3M(e)
     }
     ApplyRecommendFormation(e)
     {
-        this.OMM(e)
+        this.x3M(e)
     }
-    OMM(e)
+    x3M(e)
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
         ModelManager_1.ModelManager.RoleSelectModel.ClearData();
-        this.RtS.length = 0;
+        this.euS.length = 0;
         let r = 1;
         for (const a of e)
         {
             if (r > FormationDefine_1.FORMATION_MAX_SLOT_COUNT) break;
             var o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a);
-            o && (t.set(r, o), i.add(a); this.LtS(a), r++)
+            o && (t.set(r, o), i.add(a); this.iuS(a), r++)
         }
         this.Vs_?.RefreshRoleList();
         this.Vs_?.RefreshPresetRoleState();
-        this.N$y?.Refresh();
+        this.DiS?.Refresh();
         this.JxC()
     }
     OnStart()
@@ -219,24 +219,24 @@ this.aY0]]
             ModelManager_1.ModelManager.TowerModel.CheckInTower() && await TowerController_1.TowerController.LeaveTower()
         })
     }
-    YIM()
+    l5M()
     {
         var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
-        i = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(); this.RtS.length = 0, ModelManager_1.ModelManager.TowerModel.GetFloorFormation(this.TDo));
+        i = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(); this.euS.length = 0, ModelManager_1.ModelManager.TowerModel.GetFloorFormation(this.TDo));
         r = ModelManager_1.ModelManager.TowerModel.CurrentTowerFormation;
         let o = 1;
         for (const n of 0 < i.length ? i : ModelManager_1.ModelManager.TowerModel.CheckInTower() && r && 0 < r.length ? r : [])
         {
             if (o > FormationDefine_1.FORMATION_MAX_SLOT_COUNT) break;
             var a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n);
-            a && (e.set(o, a), t.add(n); this.LtS(n), o++)
+            a && (e.set(o, a), t.add(n); this.iuS(n), o++)
         }
     }
     Og()
     {
         var t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.TDo);
-        i = (this.UDo.RefreshByData(t.ShowBuffs); this.H1i.RefreshByData(t.ShowMonsters); this.F$y.Refresh(t.RecommendElement), []);
+        i = (this.UDo.RefreshByData(t.ShowBuffs); this.H1i.RefreshByData(t.ShowMonsters); this.AiS.Refresh(t.RecommendElement), []);
         r = ModelManager_1.ModelManager.TowerModel.GetFloorStarsIndex(this.TDo);
         for (let e = 0; e < TowerModel_1.FLOOR_STAR; e++)
         {
@@ -252,21 +252,21 @@ this.aY0]]
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.XpM), ModelManager_1.ModelManager.RoleSelectModel.ClearData();
-        this.RtS.length = 0;
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.DkM), ModelManager_1.ModelManager.RoleSelectModel.ClearData();
+        this.euS.length = 0;
         this.gLt?.Destroy();
         this.gLt = void 0;
-        this.F$y?.Destroy();
-        this.F$y = void 0;
+        this.AiS?.Destroy();
+        this.AiS = void 0;
         this.Vs_?.Destroy();
         this.Vs_ = void 0;
-        this.N$y?.Destroy();
-        this.N$y = void 0;
+        this.DiS?.Destroy();
+        this.DiS = void 0;
         this.UDo = void 0;
         this.ADo = void 0;
         this.H1i = void 0
     }
-    H$y()
+    xiS()
     {
         var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         t = [];
@@ -275,10 +275,10 @@ this.aY0]]
     }
     JxC()
     {
-        var e = this.H$y().some(e => 0 < e && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e));
+        var e = this.xiS().some(e => 0 < e && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e));
         this.GetButton(12)?.RootUIComp.SetUIActive(e)
     }
-    sTM()
+    S5M()
     {
         var e = new Set(ModelManager_1.ModelManager.RoleModel.GetRoleList().map(e => e.GetDataId()));
         t = [];
@@ -290,14 +290,14 @@ this.aY0]]
         var r = this.Vs_?.IsRoleListStale() ?? !1;
         if (0 !== t.length || r)
         {
-            for (const a of t) this.aTM(a);
+            for (const a of t) this.M5M(a);
             this.Vs_?.RebuildRoleList();
             this.Vs_?.RefreshPresetRoleState();
-            this.N$y?.Refresh();
+            this.DiS?.Refresh();
             this.JxC()
         }
     }
-    aTM(e)
+    M5M(e)
     {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
@@ -306,7 +306,7 @@ this.aY0]]
             {
                 t.delete(r[0]), i.delete(e);
                 break
-            } this.btS(e)
+            } this.ruS(e)
     }
 }
 exports.TowerChallengeFormationView = TowerChallengeFormationView;

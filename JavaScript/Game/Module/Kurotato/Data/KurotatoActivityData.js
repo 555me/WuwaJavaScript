@@ -185,7 +185,7 @@ this.sTp.size]
         {
             var r;
             o = this.GetKurotatoRoleData(a.Q6n);
-            o && (o.IsUnLock = a.K6n; o.HistoryWave = a.wEp; o.HistoryKillNum = a.ury; r = a.TEp ?? void 0; o.ArchivedData = r?.Q6n ? r : void 0)
+            o && (o.IsUnLock = a.K6n; o.HistoryWave = a.wEp; o.HistoryKillNum = a.tny; r = a.TEp ?? void 0; o.ArchivedData = r?.Q6n ? r : void 0)
         }
         e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshKurotatoRoleRedDot))
     }

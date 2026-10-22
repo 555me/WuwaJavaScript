@@ -15,10 +15,10 @@ class CreateEntityTool
 {
     constructor(e, t, i, r, o)
     {
-        this.YnS = e;
-        this.znS = t;
-        this.JnS = i;
-        this.ZnS = r;
+        this.WgS = e;
+        this.KgS = t;
+        this.QgS = i;
+        this.XgS = r;
         this.Definition = {
             Name: "create_entity",
             Description: ["根据实体模板在指定关卡中创建一个新实体。", "该实体始终带 EdTransientData 标记（不依赖 UE External Actor），WP 大世界关卡与普通关卡均可使用。", '默认放入大纲文件夹 "AiCreated"，用户可后续移动。', "LevelId / TemplateId / Position 三者均可缺省：", "  - 若工具上下文 primary 是某个 Entity，将自动推断 LevelId、TemplateId（取该实体同模板）和参考 Position（参考实体附近）；", "  - 若 primary 是 LevelPlay，仅推断 LevelId；", "  - 若 primary 是 EntityTemplate，仅推断 TemplateId；", "  - 若以上均推断不出 LevelId，则回退到当前 UE 编辑器正在打开的关卡；", "  - 若参考对象所在关卡与当前编辑器打开的关卡不一致（关卡归属冲突），不会盲选；Agent 必须调用 MCP 顶层工具 ue_ask_user 让用户选择；", "  - 若 LevelId 始终无法确定，Agent 必须通过 ue_ask_user 要求用户提供关卡；", "TemplateId / Position 推断不出时，工具会返回候选项（模板列表 / 视线焦点·参考位置·原点）；Agent 必须通过 ue_ask_user 让用户选择，也允许用户手动输入。取得结果后，应带上明确参数重试本工具。"].join(" "),
@@ -87,13 +87,13 @@ class CreateEntityTool
                 Description: "创建结果 { Uid, EntityId, LevelId, DisplayName, Validation, AppliedDefaults }"
             }
         };
-        this.pnS = o?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
-        this.vnS = o?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
-        this.MnS = o?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
+        this.mgS = o?.LdmHub ?? LevelDataManager_1.LevelDataManagerHub.Instance;
+        this.ggS = o?.TemplateMgr ?? EntityTemplateManager_1.EntityTemplateManager.Instance;
+        this.pgS = o?.EntityIdGenHub ?? EntityIdGeneratorHub_1.EntityIdGeneratorHub.Instance
     }
     Execute(e, t)
     {
-        var t = (0, AiToolUtils_1.inferToolContext)(t; this.znS; this.ZnS);
+        var t = (0, AiToolUtils_1.inferToolContext)(t; this.KgS; this.XgS);
         i = (0, AiToolUtils_1.parseOptionalNumber)(e.LevelId, "LevelId");
         if (i.Error) return i.Error;
         let r = i.Value;
@@ -112,9 +112,9 @@ class CreateEntityTool
                 X: (s.X ?? 0) + (o.X ?? 0),
                 Y: (s.Y ?? 0) + (o.Y ?? 0),
                 Z: (s.Z ?? 0) + (o.Z ?? 0)
-            }), void 0 === i) return (0, ResponseUtil_1.buildNeedTemplateDecisionResponse)(t; this.znS);
-        if (!a) return (0, ResponseUtil_1.buildNeedPositionDecisionResponse)(t; this.ZnS);
-        if (!this.pnS.GetLevelDataManagerById(r)) return {
+            }), void 0 === i) return (0, ResponseUtil_1.buildNeedTemplateDecisionResponse)(t; this.KgS);
+        if (!a) return (0, ResponseUtil_1.buildNeedPositionDecisionResponse)(t; this.XgS);
+        if (!this.mgS.GetLevelDataManagerById(r)) return {
             Success: !1,
             Error:
             {
@@ -122,7 +122,7 @@ class CreateEntityTool
                 Message: `关卡 ${r} 不存在`
             }
         };
-        s = this.vnS.GetTemplateById(i);
+        s = this.ggS.GetTemplateById(i);
         if (!s) return {
             Success: !1,
             Error:
@@ -131,7 +131,7 @@ class CreateEntityTool
                 Message: `实体模板 ${i} 不存在`
             }
         };
-        var n = this.vnS.GenTemplateComponentsDataOnAdded(s.BlueprintType, r);
+        var n = this.ggS.GenTemplateComponentsDataOnAdded(s.BlueprintType, r);
         if (!n) return {
             Success: !1,
             Error:
@@ -143,8 +143,8 @@ class CreateEntityTool
         o = (0, AiToolUtils_1.isObject)(e.InitialComponents) ? e.InitialComponents : void 0;
         if (o)
             for (var [l, d] of Object.entries(o)) n[l] = d;
-        var i = this.osS(s, r, e.Name);
-        o = this.MnS.GenOneByLevel(r);
+        var i = this.efS(s, r, e.Name);
+        o = this.pgS.GenOneByLevel(r);
         p = (0, AiToolUtils_1.buildTransform)(a, e.Rotation, e.Scale);
         c = "string" == typeof e.FolderPath && 0 < e.FolderPath.length ? e.FolderPath : ResponseUtil_1.AI_CREATED_FOLDER_PATH;
         T = {
@@ -168,7 +168,7 @@ class CreateEntityTool
         s = (0, LevelDataManager_1.getEntityPathByIdAndName)(r, o, i);
         try
         {
-            this.YnS.CreateEntity(r, m, s)
+            this.WgS.CreateEntity(r, m, s)
         }
         catch (e)
         {
@@ -182,7 +182,7 @@ class CreateEntityTool
             }
         }
         T = (0, EditorObject_1.genEntityUid)(r, o);
-        m = (0, AiToolUtils_1.validateObjectAfterChange)(T; this.znS; this.JnS);
+        m = (0, AiToolUtils_1.validateObjectAfterChange)(T; this.KgS; this.QgS);
         return {
             Success: !0,
             Data:
@@ -190,8 +190,8 @@ class CreateEntityTool
                 Uid: T,
                 EntityId: o,
                 LevelId: r,
-                DisplayName: this.znS.GetDisplayName(T),
-                FilePath: this.znS.GetFilePath(T),
+                DisplayName: this.KgS.GetDisplayName(T),
+                FilePath: this.KgS.GetFilePath(T),
                 Validation: m,
                 AppliedDefaults:
                 {
@@ -210,9 +210,9 @@ class CreateEntityTool
             }
         }
     }
-    osS(e, t, i)
+    efS(e, t, i)
     {
-        return "string" == typeof i && 0 < i.length ? i : (i = this.vnS.GetClassNameByBpType(e.BlueprintType); t = this.YnS.QueryEntityNameNumberInLevel(e.BlueprintType, t), i ? "" + i + t : "" + e.Name + t)
+        return "string" == typeof i && 0 < i.length ? i : (i = this.ggS.GetClassNameByBpType(e.BlueprintType); t = this.WgS.QueryEntityNameNumberInLevel(e.BlueprintType, t), i ? "" + i + t : "" + e.Name + t)
     }
 }
 exports.CreateEntityTool = CreateEntityTool;

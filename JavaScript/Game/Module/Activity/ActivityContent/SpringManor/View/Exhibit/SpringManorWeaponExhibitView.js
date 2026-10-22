@@ -256,7 +256,7 @@ this.Fmg()]);
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
         if (t)
         {
-            t = t.Entity.GetComponent(363);
+            t = t.Entity.GetComponent(365);
             if (t) return t;
             Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }

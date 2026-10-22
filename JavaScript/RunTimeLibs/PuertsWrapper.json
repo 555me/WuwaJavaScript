@@ -1913,12 +1913,6 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "CollisionEnabled",
-						"ObfuscationName": "CollisionEnabled",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "bLockXRotation",
 						"ObfuscationName": "bLockXRotation",
 						"IsWrapper": true,
@@ -3169,6 +3163,42 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/AkAudio.AkSegmentInfo",
+				"JsName": "AkSegmentInfo",
+				"ObfuscationName": "AkSegmentInfo",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "CurrentPosition",
+						"ObfuscationName": "CurrentPosition",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkMidiNoteOnOff",
+				"JsName": "AkMidiNoteOnOff",
+				"ObfuscationName": "AkMidiNoteOnOff",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "Note",
+						"ObfuscationName": "Note",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "Velocity",
+						"ObfuscationName": "Velocity",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroAnim.BoneFeedbackAnimHitInfo",
 				"JsName": "BoneFeedbackAnimHitInfo",
 				"ObfuscationName": "BoneFeedbackAnimHitInfo",
@@ -3348,6 +3378,39 @@
 					{
 						"PropertyName": "Right",
 						"ObfuscationName": "Right",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroAnim.KuroSeparateCameraData",
+				"JsName": "KuroSeparateCameraData",
+				"ObfuscationName": "KuroSeparateCameraData",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "bEnabled",
+						"ObfuscationName": "bEnabled",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "bEnableScissorOffset",
+						"ObfuscationName": "bEnableScissorOffset",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "Location",
+						"ObfuscationName": "Location",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "Size",
+						"ObfuscationName": "Size",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -3869,42 +3932,6 @@
 					{
 						"PropertyName": "FileID",
 						"ObfuscationName": "FileID",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkSegmentInfo",
-				"JsName": "AkSegmentInfo",
-				"ObfuscationName": "AkSegmentInfo",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "CurrentPosition",
-						"ObfuscationName": "CurrentPosition",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkMidiNoteOnOff",
-				"JsName": "AkMidiNoteOnOff",
-				"ObfuscationName": "AkMidiNoteOnOff",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "Note",
-						"ObfuscationName": "Note",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "Velocity",
-						"ObfuscationName": "Velocity",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -6469,6 +6496,12 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "SpawnCollisionHandlingMethod",
+						"ObfuscationName": "SpawnCollisionHandlingMethod",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "RootComponent",
 						"ObfuscationName": "RootComponent",
 						"IsWrapper": true,
@@ -8277,12 +8310,6 @@
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "CopyArrayOfMoveIgnoreActors",
-						"ObfuscationName": "CopyArrayOfMoveIgnoreActors",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
 						"FunctionName": "AddImpulse",
 						"ObfuscationName": "AddImpulse",
 						"IsWrapper": true,
@@ -9150,6 +9177,12 @@
 				"ObfuscationName": "Pawn",
 				"IsWrapper": true,
 				"Properties": [
+					{
+						"PropertyName": "bUseControllerRotationYaw",
+						"ObfuscationName": "bUseControllerRotationYaw",
+						"IsWrapper": true,
+						"IsCache": false
+					},
 					{
 						"PropertyName": "AutoPossessAI",
 						"ObfuscationName": "AutoPossessAI",
@@ -10105,18 +10138,6 @@
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "SetOverrideMaxlod",
-						"ObfuscationName": "SetOverrideMaxlod",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetMaxLOD",
-						"ObfuscationName": "SetMaxLOD",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
 						"FunctionName": "SetMasterPoseComponent",
 						"ObfuscationName": "SetMasterPoseComponent",
 						"IsWrapper": true,
@@ -10131,12 +10152,6 @@
 					{
 						"FunctionName": "SetForcedLOD",
 						"ObfuscationName": "SetForcedLOD",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetEnableMaxLod",
-						"ObfuscationName": "SetEnableMaxLod",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -13053,6 +13068,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "ProjectIntermediateDir",
+						"ObfuscationName": "ProjectIntermediateDir",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "ProjectDir",
 						"ObfuscationName": "ProjectDir",
 						"IsWrapper": true,
@@ -13552,6 +13573,12 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "bKuroCanWalkOffLedgesNav",
+						"ObfuscationName": "bKuroCanWalkOffLedgesNav",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "bKuroUsePerchEdgeDirection",
 						"ObfuscationName": "bKuroUsePerchEdgeDirection",
 						"IsWrapper": true,
@@ -13680,6 +13707,18 @@
 					{
 						"PropertyName": "AnimRootMotionVelocity",
 						"ObfuscationName": "AnimRootMotionVelocity",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AnimRootMotionRotateAxis",
+						"ObfuscationName": "AnimRootMotionRotateAxis",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AnimRootMotionRotateSpeed",
+						"ObfuscationName": "AnimRootMotionRotateSpeed",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -13884,6 +13923,28 @@
 					{
 						"FunctionName": "SetChildActorClass",
 						"ObfuscationName": "SetChildActorClass",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/Engine.ClientEntityWorldSubsystem",
+				"JsName": "ClientEntityWorldSubsystem",
+				"ObfuscationName": "ClientEntityWorldSubsystem",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "OnClientEntityStreamingStateChanged",
+						"ObfuscationName": "OnClientEntityStreamingStateChanged",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "SetValidPackIds",
+						"ObfuscationName": "SetValidPackIds",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -15618,12 +15679,6 @@
 				"Properties": [],
 				"Functions": [
 					{
-						"FunctionName": "ReleaseRenderTarget2D",
-						"ObfuscationName": "ReleaseRenderTarget2D",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
 						"FunctionName": "IsSupportedAFME",
 						"ObfuscationName": "IsSupportedAFME",
 						"IsWrapper": true,
@@ -15675,6 +15730,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "Conv_StringToName",
+						"ObfuscationName": "Conv_StringToName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "Conv_StringToInt64",
 						"ObfuscationName": "Conv_StringToInt64",
 						"IsWrapper": true,
@@ -15683,6 +15744,12 @@
 					{
 						"FunctionName": "Conv_StringToInt",
 						"ObfuscationName": "Conv_StringToInt",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Conv_NameToString",
+						"ObfuscationName": "Conv_NameToString",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -16712,12 +16779,6 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "ForceShowActors",
-						"ObfuscationName": "ForceShowActors",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "LODDistanceFactor",
 						"ObfuscationName": "LODDistanceFactor",
 						"IsWrapper": true,
@@ -16828,12 +16889,6 @@
 					{
 						"FunctionName": "StartCameraFade",
 						"ObfuscationName": "StartCameraFade",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetGameCameraCutThisFrame",
-						"ObfuscationName": "SetGameCameraCutThisFrame",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -17973,12 +18028,6 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "DisableBehavior",
-						"ObfuscationName": "DisableBehavior",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "TargetGrids",
 						"ObfuscationName": "TargetGrids",
 						"IsWrapper": true,
@@ -18775,6 +18824,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "SetNiagaraVariableInt",
+						"ObfuscationName": "SetNiagaraVariableInt",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "SetNiagaraVariableFloat",
 						"ObfuscationName": "SetNiagaraVariableFloat",
 						"IsWrapper": true,
@@ -18911,6 +18966,12 @@
 				"IsWrapper": true,
 				"Properties": [],
 				"Functions": [
+					{
+						"FunctionName": "OverrideSystemUserVariableStaticMesh",
+						"ObfuscationName": "OverrideSystemUserVariableStaticMesh",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
 					{
 						"FunctionName": "MarkNiagaraScalabilityNeedUpdate",
 						"ObfuscationName": "MarkNiagaraScalabilityNeedUpdate",
@@ -19859,6 +19920,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "GetAssetPath",
+						"ObfuscationName": "GetAssetPath",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "FnvHash",
 						"ObfuscationName": "FnvHash",
 						"IsWrapper": true,
@@ -19871,6 +19938,353 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/WwiseFileHandler.WwiseExternalSourceStatics",
+				"JsName": "WwiseExternalSourceStatics",
+				"ObfuscationName": "WwiseExternalSourceStatics",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetExternalSourceMediaByName",
+						"ObfuscationName": "SetExternalSourceMediaByName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "InitExternalSourceConfigs",
+						"ObfuscationName": "InitExternalSourceConfigs",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkAudioEvent",
+				"JsName": "AkAudioEvent",
+				"ObfuscationName": "AkAudioEvent",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "IsInfinite",
+						"ObfuscationName": "IsInfinite",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "MaximumDuration",
+						"ObfuscationName": "MaximumDuration",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "PostOnComponent",
+						"ObfuscationName": "PostOnComponent",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "PostOnActor",
+						"ObfuscationName": "PostOnActor",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "D_PostAtLocation",
+						"ObfuscationName": "D_PostAtLocation",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkGameObject",
+				"JsName": "AkGameObject",
+				"ObfuscationName": "AkGameObject",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetRTPCValue",
+						"ObfuscationName": "SetRTPCValue",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "PostAkEvent",
+						"ObfuscationName": "PostAkEvent",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkComponent",
+				"JsName": "AkComponent",
+				"ObfuscationName": "AkComponent",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "bEnableOcclusion",
+						"ObfuscationName": "bEnableOcclusion",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "SetSwitch",
+						"ObfuscationName": "SetSwitch",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetStopWhenOwnerDestroyed",
+						"ObfuscationName": "SetStopWhenOwnerDestroyed",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetLocationOffsets",
+						"ObfuscationName": "SetLocationOffsets",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkGameplayStatics",
+				"JsName": "AkGameplayStatics",
+				"ObfuscationName": "AkGameplayStatics",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "UnloadInitBank",
+						"ObfuscationName": "UnloadInitBank",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "StopActor",
+						"ObfuscationName": "StopActor",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetSwitch",
+						"ObfuscationName": "SetSwitch",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetRTPCValue",
+						"ObfuscationName": "SetRTPCValue",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetCurrentAudioCultureAsync",
+						"ObfuscationName": "SetCurrentAudioCultureAsync",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "RenderAudio",
+						"ObfuscationName": "RenderAudio",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ReloadAudioAssetData",
+						"ObfuscationName": "ReloadAudioAssetData",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "PostEvent",
+						"ObfuscationName": "PostEvent",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "LoadInitBank",
+						"ObfuscationName": "LoadInitBank",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsAudioEventActive",
+						"ObfuscationName": "IsAudioEventActive",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetRTPCValue",
+						"ObfuscationName": "GetRTPCValue",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ExecuteActionOnPlayingID",
+						"ObfuscationName": "ExecuteActionOnPlayingID",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ExecuteActionOnEvent",
+						"ObfuscationName": "ExecuteActionOnEvent",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "D_SetMultiplePositions",
+						"ObfuscationName": "D_SetMultiplePositions",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "D_PostEventAtLocation",
+						"ObfuscationName": "D_PostEventAtLocation",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ClearSoundBanksAndMedia",
+						"ObfuscationName": "ClearSoundBanksAndMedia",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkEventCallbackInfo",
+				"JsName": "AkEventCallbackInfo",
+				"ObfuscationName": "AkEventCallbackInfo",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "PlayingID",
+						"ObfuscationName": "PlayingID",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkMIDIEventCallbackInfo",
+				"JsName": "AkMIDIEventCallbackInfo",
+				"ObfuscationName": "AkMIDIEventCallbackInfo",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "GetType",
+						"ObfuscationName": "GetType",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetNoteOn",
+						"ObfuscationName": "GetNoteOn",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetNoteOff",
+						"ObfuscationName": "GetNoteOff",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkMarkerCallbackInfo",
+				"JsName": "AkMarkerCallbackInfo",
+				"ObfuscationName": "AkMarkerCallbackInfo",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "Label",
+						"ObfuscationName": "Label",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkDurationCallbackInfo",
+				"JsName": "AkDurationCallbackInfo",
+				"ObfuscationName": "AkDurationCallbackInfo",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "Duration",
+						"ObfuscationName": "Duration",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkMusicSyncCallbackInfo",
+				"JsName": "AkMusicSyncCallbackInfo",
+				"ObfuscationName": "AkMusicSyncCallbackInfo",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "SegmentInfo",
+						"ObfuscationName": "SegmentInfo",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkReverbVolume",
+				"JsName": "AkReverbVolume",
+				"ObfuscationName": "AkReverbVolume",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.AkRtpc",
+				"JsName": "AkRtpc",
+				"ObfuscationName": "AkRtpc",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.MovieSceneAkAudioEventSection",
+				"JsName": "MovieSceneAkAudioEventSection",
+				"ObfuscationName": "MovieSceneAkAudioEventSection",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "Event",
+						"ObfuscationName": "Event",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/AkAudio.MovieSceneAkAudioEventTrack",
+				"JsName": "MovieSceneAkAudioEventTrack",
+				"ObfuscationName": "MovieSceneAkAudioEventTrack",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroAnim.KuroAdjustableCapsuleComponent",
@@ -20285,6 +20699,12 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "bUpdateInputRotatorRef",
+						"ObfuscationName": "bUpdateInputRotatorRef",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "IsFallingIntoWaterRef",
 						"ObfuscationName": "IsFallingIntoWaterRef",
 						"IsWrapper": true,
@@ -20657,6 +21077,14 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/KuroAnim.KuroAudioRecorder",
+				"JsName": "KuroAudioRecorder",
+				"ObfuscationName": "KuroAudioRecorder",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroAnim.KuroTrackRecorder",
 				"JsName": "KuroTrackRecorder",
 				"ObfuscationName": "KuroTrackRecorder",
@@ -20778,6 +21206,33 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/KuroDataBag.KuroConfigHelper",
+				"JsName": "KuroConfigHelper",
+				"ObfuscationName": "KuroConfigHelper",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveSubConfig",
+						"ObfuscationName": "RemoveSubConfig",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "InitBase",
+						"ObfuscationName": "InitBase",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddSubConfigByNumber",
+						"ObfuscationName": "AddSubConfigByNumber",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroVehicle.KuroAnimInstanceVehicle",
 				"JsName": "KuroAnimInstanceVehicle",
 				"ObfuscationName": "KuroAnimInstanceVehicle",
@@ -20813,33 +21268,6 @@
 					}
 				],
 				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroVehicle.KuroConfigHelper",
-				"JsName": "KuroConfigHelper",
-				"ObfuscationName": "KuroConfigHelper",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveSubConfig",
-						"ObfuscationName": "RemoveSubConfig",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "InitBase",
-						"ObfuscationName": "InitBase",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddSubConfigByNumber",
-						"ObfuscationName": "AddSubConfigByNumber",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
 			},
 			{
 				"ClassPathName": "/Script/KuroVehicle.KuroVehicleMovementComponent",
@@ -21230,6 +21658,34 @@
 					{
 						"FunctionName": "EnableFixFlyMode",
 						"ObfuscationName": "EnableFixFlyMode",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroData.KuroDerivedDataTable",
+				"JsName": "KuroDerivedDataTable",
+				"ObfuscationName": "KuroDerivedDataTable",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "ParentDataTable",
+						"ObfuscationName": "ParentDataTable",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "IsChildOnlyRow",
+						"ObfuscationName": "IsChildOnlyRow",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "HasAnyOverrideInRow",
+						"ObfuscationName": "HasAnyOverrideInRow",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -22480,20 +22936,8 @@
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "UnbindCharacterShadowConfigChangedCallback",
-						"ObfuscationName": "UnbindCharacterShadowConfigChangedCallback",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
 						"FunctionName": "GetSureMaterialController",
 						"ObfuscationName": "GetSureMaterialController",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "BindCharacterShadowConfigChangedCallback",
-						"ObfuscationName": "BindCharacterShadowConfigChangedCallback",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -24341,6 +24785,234 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/KuroAudio.KuroAmbientSoundActor",
+				"JsName": "KuroAmbientSoundActor",
+				"ObfuscationName": "KuroAmbientSoundActor",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroAudio.KuroAmbientSoundComponent",
+				"JsName": "KuroAmbientSoundComponent",
+				"ObfuscationName": "KuroAmbientSoundComponent",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "StopSound",
+						"ObfuscationName": "StopSound",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "PlaySound",
+						"ObfuscationName": "PlaySound",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsPlaying",
+						"ObfuscationName": "IsPlaying",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAudio.KuroAudioDelegates",
+				"JsName": "KuroAudioDelegates",
+				"ObfuscationName": "KuroAudioDelegates",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "UnbindAudioResumeDelegate",
+						"ObfuscationName": "UnbindAudioResumeDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "UnbindAudioPauseDelegate",
+						"ObfuscationName": "UnbindAudioPauseDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetAudioResumeDelegate",
+						"ObfuscationName": "SetAudioResumeDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetAudioPauseDelegate",
+						"ObfuscationName": "SetAudioPauseDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAudio.KuroAudioEnvironmentSubsystem",
+				"JsName": "KuroAudioEnvironmentSubsystem",
+				"ObfuscationName": "KuroAudioEnvironmentSubsystem",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "EnvironmentUpdatedDelegate",
+						"ObfuscationName": "EnvironmentUpdatedDelegate",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "GetEnvironmentStates",
+						"ObfuscationName": "GetEnvironmentStates",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetEnvironmentInfo_MusicCompatible",
+						"ObfuscationName": "GetEnvironmentInfo_MusicCompatible",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetEnvironmentInfo",
+						"ObfuscationName": "GetEnvironmentInfo",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "DynamicReverbApply",
+						"ObfuscationName": "DynamicReverbApply",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "D_DynamicReverbTrace",
+						"ObfuscationName": "D_DynamicReverbTrace",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAudio.KuroAudioStatics",
+				"JsName": "KuroAudioStatics",
+				"ObfuscationName": "KuroAudioStatics",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "StopAll",
+						"ObfuscationName": "StopAll",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetSwitch",
+						"ObfuscationName": "SetSwitch",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetState",
+						"ObfuscationName": "SetState",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetRtpcValue",
+						"ObfuscationName": "SetRtpcValue",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetIosAuditPackage",
+						"ObfuscationName": "SetIosAuditPackage",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SeekOnEventName",
+						"ObfuscationName": "SeekOnEventName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsDolbyAtmosGameSupported",
+						"ObfuscationName": "IsDolbyAtmosGameSupported",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsAndroidApiUsingOpenSL",
+						"ObfuscationName": "IsAndroidApiUsingOpenSL",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetSourcePlayPosition",
+						"ObfuscationName": "GetSourcePlayPosition",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetAudioEnvironmentSubsystem",
+						"ObfuscationName": "GetAudioEnvironmentSubsystem",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetAkComponent",
+						"ObfuscationName": "GetAkComponent",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ExecuteActionOnPlayingId",
+						"ObfuscationName": "ExecuteActionOnPlayingId",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ExecuteActionOnEventName",
+						"ObfuscationName": "ExecuteActionOnEventName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ChangeIosAudioSessionProperties",
+						"ObfuscationName": "ChangeIosAudioSessionProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAudio.KuroBgPlayerStatic",
+				"JsName": "KuroBgPlayerStatic",
+				"ObfuscationName": "KuroBgPlayerStatic",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "Stop",
+						"ObfuscationName": "Stop",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Play",
+						"ObfuscationName": "Play",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroInput.BasePlayerController",
 				"JsName": "BasePlayerController",
 				"ObfuscationName": "BasePlayerController",
@@ -24738,353 +25410,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/WwiseFileHandler.WwiseExternalSourceStatics",
-				"JsName": "WwiseExternalSourceStatics",
-				"ObfuscationName": "WwiseExternalSourceStatics",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SetExternalSourceMediaByName",
-						"ObfuscationName": "SetExternalSourceMediaByName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "InitExternalSourceConfigs",
-						"ObfuscationName": "InitExternalSourceConfigs",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkAudioEvent",
-				"JsName": "AkAudioEvent",
-				"ObfuscationName": "AkAudioEvent",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "IsInfinite",
-						"ObfuscationName": "IsInfinite",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "MaximumDuration",
-						"ObfuscationName": "MaximumDuration",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": [
-					{
-						"FunctionName": "PostOnComponent",
-						"ObfuscationName": "PostOnComponent",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "PostOnActor",
-						"ObfuscationName": "PostOnActor",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "D_PostAtLocation",
-						"ObfuscationName": "D_PostAtLocation",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkGameObject",
-				"JsName": "AkGameObject",
-				"ObfuscationName": "AkGameObject",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SetRTPCValue",
-						"ObfuscationName": "SetRTPCValue",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "PostAkEvent",
-						"ObfuscationName": "PostAkEvent",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkComponent",
-				"JsName": "AkComponent",
-				"ObfuscationName": "AkComponent",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "bEnableOcclusion",
-						"ObfuscationName": "bEnableOcclusion",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": [
-					{
-						"FunctionName": "SetSwitch",
-						"ObfuscationName": "SetSwitch",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetStopWhenOwnerDestroyed",
-						"ObfuscationName": "SetStopWhenOwnerDestroyed",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetLocationOffsets",
-						"ObfuscationName": "SetLocationOffsets",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkGameplayStatics",
-				"JsName": "AkGameplayStatics",
-				"ObfuscationName": "AkGameplayStatics",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "UnloadInitBank",
-						"ObfuscationName": "UnloadInitBank",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "StopActor",
-						"ObfuscationName": "StopActor",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetSwitch",
-						"ObfuscationName": "SetSwitch",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetRTPCValue",
-						"ObfuscationName": "SetRTPCValue",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetCurrentAudioCultureAsync",
-						"ObfuscationName": "SetCurrentAudioCultureAsync",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "RenderAudio",
-						"ObfuscationName": "RenderAudio",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ReloadAudioAssetData",
-						"ObfuscationName": "ReloadAudioAssetData",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "PostEvent",
-						"ObfuscationName": "PostEvent",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "LoadInitBank",
-						"ObfuscationName": "LoadInitBank",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsAudioEventActive",
-						"ObfuscationName": "IsAudioEventActive",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetRTPCValue",
-						"ObfuscationName": "GetRTPCValue",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ExecuteActionOnPlayingID",
-						"ObfuscationName": "ExecuteActionOnPlayingID",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ExecuteActionOnEvent",
-						"ObfuscationName": "ExecuteActionOnEvent",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "D_SetMultiplePositions",
-						"ObfuscationName": "D_SetMultiplePositions",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "D_PostEventAtLocation",
-						"ObfuscationName": "D_PostEventAtLocation",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ClearSoundBanksAndMedia",
-						"ObfuscationName": "ClearSoundBanksAndMedia",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkEventCallbackInfo",
-				"JsName": "AkEventCallbackInfo",
-				"ObfuscationName": "AkEventCallbackInfo",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "PlayingID",
-						"ObfuscationName": "PlayingID",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkMIDIEventCallbackInfo",
-				"JsName": "AkMIDIEventCallbackInfo",
-				"ObfuscationName": "AkMIDIEventCallbackInfo",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "GetType",
-						"ObfuscationName": "GetType",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetNoteOn",
-						"ObfuscationName": "GetNoteOn",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetNoteOff",
-						"ObfuscationName": "GetNoteOff",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkMarkerCallbackInfo",
-				"JsName": "AkMarkerCallbackInfo",
-				"ObfuscationName": "AkMarkerCallbackInfo",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "Label",
-						"ObfuscationName": "Label",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkDurationCallbackInfo",
-				"JsName": "AkDurationCallbackInfo",
-				"ObfuscationName": "AkDurationCallbackInfo",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "Duration",
-						"ObfuscationName": "Duration",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkMusicSyncCallbackInfo",
-				"JsName": "AkMusicSyncCallbackInfo",
-				"ObfuscationName": "AkMusicSyncCallbackInfo",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "SegmentInfo",
-						"ObfuscationName": "SegmentInfo",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkReverbVolume",
-				"JsName": "AkReverbVolume",
-				"ObfuscationName": "AkReverbVolume",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.AkRtpc",
-				"JsName": "AkRtpc",
-				"ObfuscationName": "AkRtpc",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.MovieSceneAkAudioEventSection",
-				"JsName": "MovieSceneAkAudioEventSection",
-				"ObfuscationName": "MovieSceneAkAudioEventSection",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "Event",
-						"ObfuscationName": "Event",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/AkAudio.MovieSceneAkAudioEventTrack",
-				"JsName": "MovieSceneAkAudioEventTrack",
-				"ObfuscationName": "MovieSceneAkAudioEventTrack",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroCloudGame.KuroCloudGameWrapper",
@@ -27434,12 +27759,6 @@
 						"ObfuscationName": "FocusListenerDelegate",
 						"IsWrapper": true,
 						"IsCache": false
-					},
-					{
-						"PropertyName": "UnFocusListenerDelegate",
-						"ObfuscationName": "UnFocusListenerDelegate",
-						"IsWrapper": true,
-						"IsCache": false
 					}
 				],
 				"Functions": [
@@ -28002,6 +28321,12 @@
 					{
 						"FunctionName": "GetVelocity",
 						"ObfuscationName": "GetVelocity",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetHorizontal",
+						"ObfuscationName": "GetHorizontal",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -29132,6 +29457,12 @@
 					{
 						"FunctionName": "GetNavigationComponentByGridIndex",
 						"ObfuscationName": "GetNavigationComponentByGridIndex",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetLineWidthWhenHorizontal",
+						"ObfuscationName": "GetLineWidthWhenHorizontal",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -30378,6 +30709,30 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorAssetLibrary",
+				"JsName": "EditorAssetLibrary",
+				"ObfuscationName": "EditorAssetLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorDialogLibrary",
+				"JsName": "EditorDialogLibrary",
+				"ObfuscationName": "EditorDialogLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorLevelLibrary",
+				"JsName": "EditorLevelLibrary",
+				"ObfuscationName": "EditorLevelLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroAI.BTComposite_If",
 				"JsName": "BTComposite_If",
 				"ObfuscationName": "BTComposite_If",
@@ -30505,234 +30860,6 @@
 					{
 						"FunctionName": "GetCurrentRootNode",
 						"ObfuscationName": "GetCurrentRootNode",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAudio.KuroAmbientSoundActor",
-				"JsName": "KuroAmbientSoundActor",
-				"ObfuscationName": "KuroAmbientSoundActor",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroAudio.KuroAmbientSoundComponent",
-				"JsName": "KuroAmbientSoundComponent",
-				"ObfuscationName": "KuroAmbientSoundComponent",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "StopSound",
-						"ObfuscationName": "StopSound",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "PlaySound",
-						"ObfuscationName": "PlaySound",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsPlaying",
-						"ObfuscationName": "IsPlaying",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAudio.KuroAudioDelegates",
-				"JsName": "KuroAudioDelegates",
-				"ObfuscationName": "KuroAudioDelegates",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "UnbindAudioResumeDelegate",
-						"ObfuscationName": "UnbindAudioResumeDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "UnbindAudioPauseDelegate",
-						"ObfuscationName": "UnbindAudioPauseDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetAudioResumeDelegate",
-						"ObfuscationName": "SetAudioResumeDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetAudioPauseDelegate",
-						"ObfuscationName": "SetAudioPauseDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAudio.KuroAudioEnvironmentSubsystem",
-				"JsName": "KuroAudioEnvironmentSubsystem",
-				"ObfuscationName": "KuroAudioEnvironmentSubsystem",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "EnvironmentUpdatedDelegate",
-						"ObfuscationName": "EnvironmentUpdatedDelegate",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": [
-					{
-						"FunctionName": "GetEnvironmentStates",
-						"ObfuscationName": "GetEnvironmentStates",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetEnvironmentInfo_MusicCompatible",
-						"ObfuscationName": "GetEnvironmentInfo_MusicCompatible",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetEnvironmentInfo",
-						"ObfuscationName": "GetEnvironmentInfo",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "DynamicReverbApply",
-						"ObfuscationName": "DynamicReverbApply",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "D_DynamicReverbTrace",
-						"ObfuscationName": "D_DynamicReverbTrace",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAudio.KuroAudioStatics",
-				"JsName": "KuroAudioStatics",
-				"ObfuscationName": "KuroAudioStatics",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "StopAll",
-						"ObfuscationName": "StopAll",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetSwitch",
-						"ObfuscationName": "SetSwitch",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetState",
-						"ObfuscationName": "SetState",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetRtpcValue",
-						"ObfuscationName": "SetRtpcValue",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetIosAuditPackage",
-						"ObfuscationName": "SetIosAuditPackage",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SeekOnEventName",
-						"ObfuscationName": "SeekOnEventName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsDolbyAtmosGameSupported",
-						"ObfuscationName": "IsDolbyAtmosGameSupported",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsAndroidApiUsingOpenSL",
-						"ObfuscationName": "IsAndroidApiUsingOpenSL",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetSourcePlayPosition",
-						"ObfuscationName": "GetSourcePlayPosition",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetAudioEnvironmentSubsystem",
-						"ObfuscationName": "GetAudioEnvironmentSubsystem",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetAkComponent",
-						"ObfuscationName": "GetAkComponent",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ExecuteActionOnPlayingId",
-						"ObfuscationName": "ExecuteActionOnPlayingId",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ExecuteActionOnEventName",
-						"ObfuscationName": "ExecuteActionOnEventName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ChangeIosAudioSessionProperties",
-						"ObfuscationName": "ChangeIosAudioSessionProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAudio.KuroBgPlayerStatic",
-				"JsName": "KuroBgPlayerStatic",
-				"ObfuscationName": "KuroBgPlayerStatic",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "Stop",
-						"ObfuscationName": "Stop",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Play",
-						"ObfuscationName": "Play",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -32590,6 +32717,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "HasBlueprintOverrideFunction",
+						"ObfuscationName": "HasBlueprintOverrideFunction",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "GetViewPortMousePosition",
 						"ObfuscationName": "GetViewPortMousePosition",
 						"IsWrapper": true,
@@ -33549,6 +33682,12 @@
 					{
 						"FunctionName": "GetSendedFileNum",
 						"ObfuscationName": "GetSendedFileNum",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetEngineIniPath",
+						"ObfuscationName": "GetEngineIniPath",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -36438,30 +36577,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorAssetLibrary",
-				"JsName": "EditorAssetLibrary",
-				"ObfuscationName": "EditorAssetLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorDialogLibrary",
-				"JsName": "EditorDialogLibrary",
-				"ObfuscationName": "EditorDialogLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorLevelLibrary",
-				"JsName": "EditorLevelLibrary",
-				"ObfuscationName": "EditorLevelLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
 				"ClassPathName": "/Script/FunctionalTesting.AutomationBlueprintFunctionLibrary",
 				"JsName": "AutomationBlueprintFunctionLibrary",
 				"ObfuscationName": "AutomationBlueprintFunctionLibrary",
@@ -36631,6 +36746,18 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "NotifyDataTableRowChanged",
+						"ObfuscationName": "NotifyDataTableRowChanged",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "FindAllObjectByFolderPath",
+						"ObfuscationName": "FindAllObjectByFolderPath",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "ExportDataTableToDTExcelCSV",
 						"ObfuscationName": "ExportDataTableToDTExcelCSV",
 						"IsWrapper": true,
@@ -36639,6 +36766,12 @@
 					{
 						"FunctionName": "DuplicateDataTableRow",
 						"ObfuscationName": "DuplicateDataTableRow",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CreateDataTableFile",
+						"ObfuscationName": "CreateDataTableFile",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -38047,6 +38180,14 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/KuroResourceCheckTool.KuroResourceCheckToolHandlers",
+				"JsName": "KuroResourceCheckToolHandlers",
+				"ObfuscationName": "KuroResourceCheckToolHandlers",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroAnimEd.KuroAnimEdLibrary",
 				"JsName": "KuroAnimEdLibrary",
 				"ObfuscationName": "KuroAnimEdLibrary",
@@ -38074,6 +38215,18 @@
 					{
 						"FunctionName": "CreateNewBlueprint",
 						"ObfuscationName": "CreateNewBlueprint",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CompileBlueprint",
+						"ObfuscationName": "CompileBlueprint",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ChangeSkeleton",
+						"ObfuscationName": "ChangeSkeleton",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -42133,7 +42286,26 @@
 						"IsCache": false
 					}
 				],
-				"Functions": []
+				"Functions": [
+					{
+						"FunctionName": "OpenWithMap",
+						"ObfuscationName": "OpenWithMap",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "DestroyUi",
+						"ObfuscationName": "DestroyUi",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CloseUi",
+						"ObfuscationName": "CloseUi",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Script/KuroSceneUI.SceneUiAnchorSubsystem",
@@ -42173,6 +42345,33 @@
 					}
 				],
 				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
+				"JsName": "KuroDataTableFunctionLibrary",
+				"ObfuscationName": "KuroDataTableFunctionLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveOnDataTableChangedDelegate",
+						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetDataTableRowFromName",
+						"ObfuscationName": "GetDataTableRowFromName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddOnDataTableChangedDelegate",
+						"ObfuscationName": "AddOnDataTableChangedDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
@@ -42421,54 +42620,12 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
-				"JsName": "KuroDataTableFunctionLibrary",
-				"ObfuscationName": "KuroDataTableFunctionLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveOnDataTableChangedDelegate",
-						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetDataTableRowFromName",
-						"ObfuscationName": "GetDataTableRowFromName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddOnDataTableChangedDelegate",
-						"ObfuscationName": "AddOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
 				"JsName": "FileSystemOperation",
 				"ObfuscationName": "FileSystemOperation",
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/StreamlineReflexBlueprint.StreamlineLibraryReflex",
-				"JsName": "StreamlineLibraryReflex",
-				"ObfuscationName": "StreamlineLibraryReflex",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SetReflexMode",
-						"ObfuscationName": "SetReflexMode",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
 			},
 			{
 				"ClassPathName": "/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG",
@@ -42486,6 +42643,21 @@
 					{
 						"FunctionName": "QueryDLSSGSupport",
 						"ObfuscationName": "QueryDLSSGSupport",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/StreamlineReflexBlueprint.StreamlineLibraryReflex",
+				"JsName": "StreamlineLibraryReflex",
+				"ObfuscationName": "StreamlineLibraryReflex",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetReflexMode",
+						"ObfuscationName": "SetReflexMode",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -46382,6 +46554,177 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Game/Aki/Character/BaseCharacter/SInputBehavior.SInputBehavior",
+				"JsName": "SInputBehavior",
+				"ObfuscationName": "SInputBehavior",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "BehaviorConditionArray",
+						"ObfuscationName": "BehaviorConditionArray",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "ConditionFormula",
+						"ObfuscationName": "ConditionFormula",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "BehaviorActionTiming",
+						"ObfuscationName": "BehaviorActionTiming",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "BehaviorActionArray",
+						"ObfuscationName": "BehaviorActionArray",
+						"IsWrapper": true,
+						"IsCache": true
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Game/Aki/Character/BaseCharacter/SInputBehaviorAction.SInputBehaviorAction",
+				"JsName": "SInputBehaviorAction",
+				"ObfuscationName": "SInputBehaviorAction",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "ActionType",
+						"ObfuscationName": "ActionType",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "MontageIndex",
+						"ObfuscationName": "MontageIndex",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "StartSection",
+						"ObfuscationName": "StartSection",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "StartTime",
+						"ObfuscationName": "StartTime",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "Tags",
+						"ObfuscationName": "Tags",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "bAdd",
+						"ObfuscationName": "bAdd",
+						"IsWrapper": true,
+						"IsCache": true
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Game/Aki/Character/BaseCharacter/SInputBehaviorCondition.SInputBehaviorCondition",
+				"JsName": "SInputBehaviorCondition",
+				"ObfuscationName": "SInputBehaviorCondition",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "ConditionType",
+						"ObfuscationName": "ConditionType",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "InputType",
+						"ObfuscationName": "InputType",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "MinReleaseTime",
+						"ObfuscationName": "MinReleaseTime",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "MaxReleaseTime",
+						"ObfuscationName": "MaxReleaseTime",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "bRequirePressInNotify",
+						"ObfuscationName": "bRequirePressInNotify",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "HoldDuration",
+						"ObfuscationName": "HoldDuration",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "TagsToCheck",
+						"ObfuscationName": "TagsToCheck",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "bAnyTag",
+						"ObfuscationName": "bAnyTag",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "ComparisonLogic",
+						"ObfuscationName": "ComparisonLogic",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "ComparisonValue",
+						"ObfuscationName": "ComparisonValue",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "AttributeId1",
+						"ObfuscationName": "AttributeId1",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "AttributeId2",
+						"ObfuscationName": "AttributeId2",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "AttributeRate",
+						"ObfuscationName": "AttributeRate",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "bReverse",
+						"ObfuscationName": "bReverse",
+						"IsWrapper": true,
+						"IsCache": true
+					}
+				],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Game/Aki/Character/BaseCharacter/SMeshDitherDetectConfig.SMeshDitherDetectConfig",
 				"JsName": "SMeshDitherDetectConfig",
 				"ObfuscationName": "SMeshDitherDetectConfig",
@@ -48207,8 +48550,8 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "BodyTypeDeltaConfig",
-						"ObfuscationName": "BodyTypeDeltaConfig",
+						"PropertyName": "MorphDeltaConfig",
+						"ObfuscationName": "MorphDeltaConfig",
 						"IsWrapper": true,
 						"IsCache": false
 					},
@@ -48237,14 +48580,14 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "NeedLeaveSitDownBeforeEnter",
-						"ObfuscationName": "NeedLeaveSitDownBeforeEnter",
+						"PropertyName": "Tag",
+						"ObfuscationName": "Tag",
 						"IsWrapper": true,
 						"IsCache": false
 					},
 					{
-						"PropertyName": "Tags",
-						"ObfuscationName": "Tags",
+						"PropertyName": "NeedLeaveSitDownBeforeEnter",
+						"ObfuscationName": "NeedLeaveSitDownBeforeEnter",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -48572,6 +48915,12 @@
 					{
 						"PropertyName": "HeadIKYawLimitMax",
 						"ObfuscationName": "HeadIKYawLimitMax",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "CollisionRadiusOffset",
+						"ObfuscationName": "CollisionRadiusOffset",
 						"IsWrapper": true,
 						"IsCache": true
 					},
@@ -50135,6 +50484,12 @@
 					{
 						"PropertyName": "激活移动输入映射按键事件",
 						"ObfuscationName": "激活移动输入映射按键事件",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "输入蓝图覆盖模式",
+						"ObfuscationName": "输入蓝图覆盖模式",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -60741,24 +61096,12 @@
 						"ObfuscationName": "UINeedLerpData",
 						"IsWrapper": true,
 						"IsCache": false
-					},
-					{
-						"PropertyName": "bEnableUpdateTimeTick",
-						"ObfuscationName": "bEnableUpdateTimeTick",
-						"IsWrapper": true,
-						"IsCache": false
 					}
 				],
 				"Functions": [
 					{
 						"FunctionName": "夜晚",
 						"ObfuscationName": "夜晚",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "UpdateTimeOnce",
-						"ObfuscationName": "UpdateTimeOnce",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -61002,18 +61345,6 @@
 					}
 				],
 				"Functions": [
-					{
-						"FunctionName": "SetPPVWeatherDA",
-						"ObfuscationName": "SetPPVWeatherDA",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetPPVPriority",
-						"ObfuscationName": "SetPPVPriority",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
 					{
 						"FunctionName": "SetNiagaraEffect",
 						"ObfuscationName": "SetNiagaraEffect",
@@ -62720,6 +63051,45 @@
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
+			},
+			{
+				"ClassPathName": "/Game/Aki/Render/RuntimeBP/UI/UISceneView/BP_UISceneView.BP_UISceneView_C",
+				"JsName": "BP_UISceneView",
+				"ObfuscationName": "BP_UISceneView",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetFov",
+						"ObfuscationName": "SetFov",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetSceneViewMaterailSingleParameter",
+						"ObfuscationName": "SetSceneViewMaterailSingleParameter",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetSceneViewMaterialParameters",
+						"ObfuscationName": "SetSceneViewMaterialParameters",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AppendSceneView",
+						"ObfuscationName": "AppendSceneView",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "StopSceneView",
+						"ObfuscationName": "StopSceneView",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Game/Aki/Scene/Gacha/Blueprint/BP_GachaArt.BP_GachaArt_C",
@@ -64755,14 +65125,14 @@
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "StopAndDestroyEffect",
-						"ObfuscationName": "StopAndDestroyEffect",
+						"FunctionName": "EffectHandleIsValid",
+						"ObfuscationName": "EffectHandleIsValid",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
 					{
-						"FunctionName": "EffectHandleIsValid",
-						"ObfuscationName": "EffectHandleIsValid",
+						"FunctionName": "StopEffect",
+						"ObfuscationName": "StopEffect",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -65173,18 +65543,6 @@
 					{
 						"FunctionName": "RestartLocalServer",
 						"ObfuscationName": "RestartLocalServer",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CheckoutFiles",
-						"ObfuscationName": "CheckoutFiles",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SyncFiles",
-						"ObfuscationName": "SyncFiles",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -66059,12 +66417,6 @@
 						"ObfuscationName": "CheckTime",
 						"IsWrapper": true,
 						"IsCache": false
-					},
-					{
-						"PropertyName": "ShouldIgnoreNoMoveTimeWhenSitting",
-						"ObfuscationName": "ShouldIgnoreNoMoveTimeWhenSitting",
-						"IsWrapper": true,
-						"IsCache": false
 					}
 				],
 				"Functions": []
@@ -66577,6 +66929,12 @@
 					{
 						"PropertyName": "CheckType",
 						"ObfuscationName": "CheckType",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "TsCheckType",
+						"ObfuscationName": "TsCheckType",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -67815,12 +68173,6 @@
 					{
 						"PropertyName": "DebugDraw",
 						"ObfuscationName": "DebugDraw",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "CanStandFarther",
-						"ObfuscationName": "CanStandFarther",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -70591,27 +70943,6 @@
 					{
 						"PropertyName": "MaxAngle",
 						"ObfuscationName": "MaxAngle",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/NPC/LevelAiTask/TsTaskNpcMoveToChair.TsTaskNpcMoveToChair_C",
-				"JsName": "TsTaskNpcMoveToChair",
-				"ObfuscationName": "TsTaskNpcMoveToChair",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "ChairEntityId",
-						"ObfuscationName": "ChairEntityId",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "QuickFinish",
-						"ObfuscationName": "QuickFinish",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -74265,6 +74596,214 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateGrabMove.TsAnimNotifyStateGrabMove_C",
+				"JsName": "TsAnimNotifyStateGrabMove",
+				"ObfuscationName": "TsAnimNotifyStateGrabMove",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "可抓取Tag",
+						"ObfuscationName": "可抓取Tag",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "监听子弹Id列表",
+						"ObfuscationName": "监听子弹Id列表",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "命中后状态确认时间",
+						"ObfuscationName": "命中后状态确认时间",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "目标停留距离",
+						"ObfuscationName": "目标停留距离",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "抓取忽略双方半径",
+						"ObfuscationName": "抓取忽略双方半径",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "目标拉取最长时间",
+						"ObfuscationName": "目标拉取最长时间",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "群体抓取",
+						"ObfuscationName": "群体抓取",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "群体搜索半径",
+						"ObfuscationName": "群体搜索半径",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "群体最大抓取数量",
+						"ObfuscationName": "群体最大抓取数量",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "群体补抓窗口时间",
+						"ObfuscationName": "群体补抓窗口时间",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "群体保持相对布局",
+						"ObfuscationName": "群体保持相对布局",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "群体最大散布半径",
+						"ObfuscationName": "群体最大散布半径",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "锁点前保留距离",
+						"ObfuscationName": "锁点前保留距离",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "自身靠近忽略双方半径",
+						"ObfuscationName": "自身靠近忽略双方半径",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "自身靠近最长时间",
+						"ObfuscationName": "自身靠近最长时间",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "自身高度偏移",
+						"ObfuscationName": "自身高度偏移",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "自身最低落点高度",
+						"ObfuscationName": "自身最低落点高度",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "启用自身靠近",
+						"ObfuscationName": "启用自身靠近",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "运动曲线",
+						"ObfuscationName": "运动曲线",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "目标拉取期望时间",
+						"ObfuscationName": "目标拉取期望时间",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "自身靠近期望时间",
+						"ObfuscationName": "自身靠近期望时间",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "启用空中运动曲线",
+						"ObfuscationName": "启用空中运动曲线",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "空中运动曲线",
+						"ObfuscationName": "空中运动曲线",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "空中运动高度",
+						"ObfuscationName": "空中运动高度",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "GetSelfAirMoveRate",
+						"ObfuscationName": "GetSelfAirMoveRate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsSelfAirMoveEnabled",
+						"ObfuscationName": "IsSelfAirMoveEnabled",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetHitConfirmTime",
+						"ObfuscationName": "GetHitConfirmTime",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetCurveRate",
+						"ObfuscationName": "GetCurveRate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetTimeRate",
+						"ObfuscationName": "GetTimeRate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetValidSelfAimSocket",
+						"ObfuscationName": "GetValidSelfAimSocket",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetGroupSupplementCollectTime",
+						"ObfuscationName": "GetGroupSupplementCollectTime",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetGroupMaxCount",
+						"ObfuscationName": "GetGroupMaxCount",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsGroupSearchEnabled",
+						"ObfuscationName": "IsGroupSearchEnabled",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateHideBattleUi.TsAnimNotifyStateHideBattleUi_C",
 				"JsName": "TsAnimNotifyStateHideBattleUi",
 				"ObfuscationName": "TsAnimNotifyStateHideBattleUi",
@@ -74366,6 +74905,21 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateInputBehavior.TsAnimNotifyStateInputBehavior_C",
+				"JsName": "TsAnimNotifyStateInputBehavior",
+				"ObfuscationName": "TsAnimNotifyStateInputBehavior",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "输入行为",
+						"ObfuscationName": "输入行为",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateInteractionRotateToLocation.TsAnimNotifyStateInteractionRotateToLocation_C",
@@ -76804,6 +77358,12 @@
 						"ObfuscationName": "CheckTag",
 						"IsWrapper": true,
 						"IsCache": false
+					},
+					{
+						"PropertyName": "EventRegistered",
+						"ObfuscationName": "EventRegistered",
+						"IsWrapper": true,
+						"IsCache": false
 					}
 				],
 				"Functions": [
@@ -76932,6 +77492,18 @@
 				],
 				"Functions": [
 					{
+						"FunctionName": "GetCharacterDither",
+						"ObfuscationName": "GetCharacterDither",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "RefreshTeamDither",
+						"ObfuscationName": "RefreshTeamDither",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "GetNpcDitherValue",
 						"ObfuscationName": "GetNpcDitherValue",
 						"IsWrapper": true,
@@ -76976,18 +77548,6 @@
 					{
 						"FunctionName": "SetCameraLUT",
 						"ObfuscationName": "SetCameraLUT",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "MoveForward",
-						"ObfuscationName": "MoveForward",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "MoveRight",
-						"ObfuscationName": "MoveRight",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -78499,6 +79059,39 @@
 					{
 						"PropertyName": "MinSpeed",
 						"ObfuscationName": "MinSpeed",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Game/Aki/TypeScript/Game/NewWorld/Bullet/LogicDataClass/LogicDataSpherePull.LogicDataSpherePull_C",
+				"JsName": "LogicDataSpherePull",
+				"ObfuscationName": "LogicDataSpherePull",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "MoveTime",
+						"ObfuscationName": "MoveTime",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "SphereRadius",
+						"ObfuscationName": "SphereRadius",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "GroundHeightOffset",
+						"ObfuscationName": "GroundHeightOffset",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "VelocityCurve",
+						"ObfuscationName": "VelocityCurve",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -80266,18 +80859,6 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "EntityId",
-						"ObfuscationName": "EntityId",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "CurrentStateAkEventHandle",
-						"ObfuscationName": "CurrentStateAkEventHandle",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "EndEffects",
 						"ObfuscationName": "EndEffects",
 						"IsWrapper": true,
@@ -80350,6 +80931,12 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "CurrentStateAkEventHandle",
+						"ObfuscationName": "CurrentStateAkEventHandle",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "需要过渡状态",
 						"ObfuscationName": "需要过渡状态",
 						"IsWrapper": true,
@@ -80394,6 +80981,12 @@
 					{
 						"PropertyName": "RangeOtherActorVelocitySource",
 						"ObfuscationName": "RangeOtherActorVelocitySource",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "EntityId",
+						"ObfuscationName": "EntityId",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -88405,12 +88998,6 @@
 				"IsWrapper": true,
 				"Properties": [
 					{
-						"PropertyName": "Trigger",
-						"ObfuscationName": "Trigger",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "TrailEffectAsset",
 						"ObfuscationName": "TrailEffectAsset",
 						"IsWrapper": true,
@@ -88425,6 +89012,129 @@
 					{
 						"PropertyName": "TrailEffectRelativeTransform",
 						"ObfuscationName": "TrailEffectRelativeTransform",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Game/Aki/Data/Gameplay/PianoGameplay/BP_PianoGameplaySetting.BP_PianoGameplaySetting_C",
+				"JsName": "BP_PianoGameplaySetting",
+				"ObfuscationName": "BP_PianoGameplaySetting",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "SplitScreenView",
+						"ObfuscationName": "SplitScreenView",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "SplitScreenUIMaterial",
+						"ObfuscationName": "SplitScreenUIMaterial",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "CaptureOffsetLocation",
+						"ObfuscationName": "CaptureOffsetLocation",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "CaptureOffsetRotation",
+						"ObfuscationName": "CaptureOffsetRotation",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "FlowMaskAlphaExp",
+						"ObfuscationName": "FlowMaskAlphaExp",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "FlowMaskCenterOffsetX",
+						"ObfuscationName": "FlowMaskCenterOffsetX",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "FlowMaskCenterOffsetY",
+						"ObfuscationName": "FlowMaskCenterOffsetY",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "FlowMaskFlowSpeed",
+						"ObfuscationName": "FlowMaskFlowSpeed",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "FlowMaskNoiseScale",
+						"ObfuscationName": "FlowMaskNoiseScale",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "Fov",
+						"ObfuscationName": "Fov",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "KeyDelay",
+						"ObfuscationName": "KeyDelay",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AutoPlayDelay",
+						"ObfuscationName": "AutoPlayDelay",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "JudgeTime",
+						"ObfuscationName": "JudgeTime",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "FlowMaskAlphaPositionCurve",
+						"ObfuscationName": "FlowMaskAlphaPositionCurve",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "EnableFlowMaskRealtimeTuning",
+						"ObfuscationName": "EnableFlowMaskRealtimeTuning",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "MusicFadeOutTime",
+						"ObfuscationName": "MusicFadeOutTime",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "MusicStartRecoverTime",
+						"ObfuscationName": "MusicStartRecoverTime",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "MusicRecoverTime",
+						"ObfuscationName": "MusicRecoverTime",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "HelpID",
+						"ObfuscationName": "HelpID",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -88486,110 +89196,8 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "ReSummonBlockDistance",
-						"ObfuscationName": "ReSummonBlockDistance",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "MinDistanceToOtherChair",
-						"ObfuscationName": "MinDistanceToOtherChair",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "MaxWaterDepth",
-						"ObfuscationName": "MaxWaterDepth",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EnableBlockTraceCheck",
-						"ObfuscationName": "EnableBlockTraceCheck",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "BlockCheckTraceType",
-						"ObfuscationName": "BlockCheckTraceType",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EnableBlockObjectCheck",
-						"ObfuscationName": "EnableBlockObjectCheck",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "BlockCheckObjectTypes",
-						"ObfuscationName": "BlockCheckObjectTypes",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EnableBlockProfileCheck",
-						"ObfuscationName": "EnableBlockProfileCheck",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "BlockCheckProfileName",
-						"ObfuscationName": "BlockCheckProfileName",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EnableOverlapCheck",
-						"ObfuscationName": "EnableOverlapCheck",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "OverlapProfileName",
-						"ObfuscationName": "OverlapProfileName",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EnableTickGroundCheck",
-						"ObfuscationName": "EnableTickGroundCheck",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "TickGroundCheckIntervalMs",
-						"ObfuscationName": "TickGroundCheckIntervalMs",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "OverlapDuration",
-						"ObfuscationName": "OverlapDuration",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "CheckGroundMobility",
-						"ObfuscationName": "CheckGroundMobility",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "EnableTickCheckPlayerMovement",
-						"ObfuscationName": "EnableTickCheckPlayerMovement",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "TickCheckPlayerMovementLength",
-						"ObfuscationName": "TickCheckPlayerMovementLength",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "TickPlayerMoveCheckIntervalMs",
-						"ObfuscationName": "TickPlayerMoveCheckIntervalMs",
+						"PropertyName": "SummonBlockRange",
+						"ObfuscationName": "SummonBlockRange",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -88711,24 +89319,11 @@
 				]
 			},
 			{
-				"ClassPathName": "/Game/Aki/UI/Framework/BP_3DTextAdaptSize.BP_3DTextAdaptSize_C",
-				"JsName": "BP_3DTextAdaptSize",
-				"ObfuscationName": "BP_3DTextAdaptSize",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "AdaptEnabled",
-						"ObfuscationName": "AdaptEnabled",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "Vertical",
-						"ObfuscationName": "Vertical",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
+				"ClassPathName": "/Game/Aki/Sequence/Seq_BP/BP_SceneUiAnchor.BP_SceneUiAnchor_C",
+				"JsName": "BP_SceneUiAnchor",
+				"ObfuscationName": "BP_SceneUiAnchor",
+				"IsWrapper": false,
+				"Properties": [],
 				"Functions": []
 			}
 		]

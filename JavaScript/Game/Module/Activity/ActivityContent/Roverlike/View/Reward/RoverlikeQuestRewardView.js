@@ -23,11 +23,11 @@ class RoverlikeQuestRewardView extends UiViewBase_1.UiViewBase
         this.Qyi = void 0;
         this.OOe = void 0;
         this.VOe = () => new RoverlikeQuestRewardItem_1.RoverlikeQuestRewardItem;
-        this.vny = () =>
+        this.fay = () =>
         {
             this.Og()
         };
-        this.M2y = () =>
+        this.y5y = () =>
         {
             var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
             !e || (e = (ConfigManager_1.ConfigManager.RoverlikeConfig?.GetActivityParamConfig(e.Id))?.TaskCoreReward ?? 0) <= 0 || ControllerHolder_1.ControllerHolder.ItemController.OpenTitleTipsByItemId(e)
@@ -37,7 +37,7 @@ class RoverlikeQuestRewardView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIText], [4, UE.UIText], [5, UE.UIButtonComponent]];
         this.BtnBindInfo = [[5;
-this.M2y]]
+this.y5y]]
     }
     OnStart()
     {
@@ -50,11 +50,11 @@ this.M2y]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeQuestTaskUpdate; this.vny)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeQuestTaskUpdate; this.fay)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeQuestTaskUpdate; this.vny)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeQuestTaskUpdate; this.fay)
     }
     OnBeforeShow()
     {
@@ -63,9 +63,9 @@ this.M2y]]
     Og()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData();
-        e && (e = e.QuestData.GetSortedTaskIdList(); this.OOe.RefreshByData(e); this.OOe.PlayTurnAnimation(); this.X0y(); this.Nqe())
+        e && (e = e.QuestData.GetSortedTaskIdList(); this.OOe.RefreshByData(e); this.OOe.PlayTurnAnimation(); this.bMy(); this.Nqe())
     }
-    X0y()
+    bMy()
     {
         var e;
         r = this.GetText(3);

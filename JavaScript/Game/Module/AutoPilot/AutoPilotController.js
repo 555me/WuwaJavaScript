@@ -81,7 +81,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     }
     static async jgf(t, e)
     {
-        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(127);
+        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(128);
         if (!o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "进入自动巡航失败,获取不到MotorcycleSplineMoveComponent"), !1;
         ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp = o;
         var i = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
@@ -144,7 +144,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     static r6d(t)
     {
         var e = ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity;
-        this.Prg ? t ? this.NhC?.ShowHighlightExploreSkill() : this.NhC?.HideHighlightExploreSkill() : (e = e?.GetComponent(61), t ? e?.ShowHighlightExploreSkill(6006, ModelManager_1.ModelManager.AutoPilotModel?.GetSkillHighLightTime() ?? -1, !0, AutoPilotDefine_1.HIGHLIGHT_TAG_NAME) : 6006 === e?.GetHighlightExploreToolId() && e?.HideHighlightExploreSkill())
+        this.Prg ? t ? this.NhC?.ShowHighlightExploreSkill() : this.NhC?.HideHighlightExploreSkill() : (e = e?.GetComponent(62), t ? e?.ShowHighlightExploreSkill(6006, ModelManager_1.ModelManager.AutoPilotModel?.GetSkillHighLightTime() ?? -1, !0, AutoPilotDefine_1.HIGHLIGHT_TAG_NAME) : 6006 === e?.GetHighlightExploreToolId() && e?.HideHighlightExploreSkill())
     }
     static Gqg()
     {
@@ -162,7 +162,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     }
     static async lgg()
     {
-        await ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(45))?.BeginSkillAsync(AutoPilotDefine_1.SUMMONMOTOR_SKILLID) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "释放召唤摩托技能失败"); ModelManager_1.ModelManager.AutoPilotModel.IsSummonWaitingEnterVehicle = !1)
+        await ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(46))?.BeginSkillAsync(AutoPilotDefine_1.SUMMONMOTOR_SKILLID) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "释放召唤摩托技能失败"); ModelManager_1.ModelManager.AutoPilotModel.IsSummonWaitingEnterVehicle = !1)
     }
     static get AutoPilotViewInstance()
     {
@@ -175,7 +175,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     static vuC(t)
     {
         var e = new Protocol_1.Aki.Protocol.PnC;
-        e.g9n = t, Net_1.Net.Send(28153, e)
+        e.g9n = t, Net_1.Net.Send(28534, e)
     }
     static async elv()
     {
@@ -240,7 +240,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     }
     static tlv(t, e)
     {
-        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(255);
+        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(257);
         i = o.MoveComp?.GravityDirect ?? Vector_1.Vector.DownVectorProxy;
         t = (MathUtils_1.MathUtils.CommonTempVector.FromUeVector(t), GravityUtils_1.GravityUtils.AddZnInGravity(i, MathUtils_1.MathUtils.CommonTempVector, BLOCK_DETECT_HEIGHT), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Ljo(), MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector2.FromUeVector(e), GravityUtils_1.GravityUtils.AddZnInGravity(i, MathUtils_1.MathUtils.CommonTempVector2, BLOCK_DETECT_HEIGHT), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Ljo(), MathUtils_1.MathUtils.CommonTempVector2), o.VehicleOwner.CapsuleComponent);
         return TraceElementCommon_1.TraceElementCommon.ShapeTrace(t; this.mWi, PROFILE_KEY, PROFILE_KEY)
@@ -248,7 +248,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase
     static Ljo()
     {
         var t;
-        return !this.mWi?.IsValid() && (this.mWi = new UE.TraceSphereElement; this.mWi.bIgnoreSelf = !1; this.mWi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1); this.mWi.WorldContextObject = t.Owner; this.mWi.Radius = BLOCK_DETECT_RADIUS; this.mWi.ActorsToIgnore.Empty(); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(277)?.Driver?.GetComponent(1)?.Owner) && this.mWi.ActorsToIgnore.Add(t);
+        return !this.mWi?.IsValid() && (this.mWi = new UE.TraceSphereElement; this.mWi.bIgnoreSelf = !1; this.mWi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(1); this.mWi.WorldContextObject = t.Owner; this.mWi.Radius = BLOCK_DETECT_RADIUS; this.mWi.ActorsToIgnore.Empty(); t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(279)?.Driver?.GetComponent(1)?.Owner) && this.mWi.ActorsToIgnore.Add(t);
         this.mWi
     }
 }
@@ -308,7 +308,7 @@ AutoPilotController.E6l = t =>
 AutoPilotController.vvg = () =>
 {
     var t, e, o, i;
-    ModelManager_1.ModelManager.AutoPilotModel.GetIsInAutoPilot() && !(ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(368))?.GetIsOnNearestRoadway() && (t = ModelManager_1.ModelManager.AutoPilotModel.ActorComp) && (e = ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp) && e.CurrentSplineMoveParams && (t.ActorLocationProxy.Subtraction(e.SplineLocation, _a.Aae), e.SplineDirection.Multiply(_a.Aae.DotProduct(e.SplineDirection), _a.kSg), _a.Aae.Subtraction(_a.kSg, _a.qSg); t = _a.qSg.SizeSquared(); e = Math.abs(_a.Aae.Z); o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitHorizontalDistThreshold; i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitVerticalDistThreshold, o < t || i < e) && _a.ExitAutoPilot("UnValidDistance")
+    ModelManager_1.ModelManager.AutoPilotModel.GetIsInAutoPilot() && !(ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(370))?.GetIsOnNearestRoadway() && (t = ModelManager_1.ModelManager.AutoPilotModel.ActorComp) && (e = ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp) && e.CurrentSplineMoveParams && (t.ActorLocationProxy.Subtraction(e.SplineLocation, _a.Aae), e.SplineDirection.Multiply(_a.Aae.DotProduct(e.SplineDirection), _a.kSg), _a.Aae.Subtraction(_a.kSg, _a.qSg); t = _a.qSg.SizeSquared(); e = Math.abs(_a.Aae.Z); o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitHorizontalDistThreshold; i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitVerticalDistThreshold, o < t || i < e) && _a.ExitAutoPilot("UnValidDistance")
 };
 AutoPilotController.iRf = () =>
 {

@@ -13,15 +13,15 @@ class ElementalFieldCollision
         this.w_e = t;
         this.$or = e;
         this.X4g = void 0;
-        this.hmy = new Map;
-        this.lmy = new Map;
-        this._my = new Map;
-        this.umy = new Map;
-        this.cmy = (t, e) =>
+        this.iCy = new Map;
+        this.rCy = new Map;
+        this.oCy = new Map;
+        this.nCy = new Map;
+        this.sCy = (t, e) =>
         {
             if (t && e)
             {
-                var i = this.lmy.get(t);
+                var i = this.rCy.get(t);
                 if (i)
                 {
                     t = i.Owner;
@@ -33,7 +33,7 @@ class ElementalFieldCollision
                             ++t)
                         {
                             var o = e.Get(t);
-                            h = this.umy.get(o);
+                            h = this.nCy.get(o);
                             if (h && h.Valid)
                             {
                                 var l = h.Id;
@@ -50,11 +50,11 @@ class ElementalFieldCollision
                 }
             }
         };
-        this.dmy = (t, e) =>
+        this.aCy = (t, e) =>
         {
             if (t && e)
             {
-                var i = this.lmy.get(t);
+                var i = this.rCy.get(t);
                 if (i)
                 {
                     var t = i.Owner;
@@ -64,7 +64,7 @@ class ElementalFieldCollision
                         ++t)
                     {
                         var o = e.Get(t);
-                        h = this.umy.get(o);
+                        h = this.nCy.get(o);
                         if (h)
                         {
                             var l = h.Id;
@@ -88,11 +88,11 @@ class ElementalFieldCollision
     RegisterDetector(t, e)
     {
         var i;
-        this.hmy.has(t.Id) || this.mmy() && (this.X4g.Add(e); i = {
+        this.iCy.has(t.Id) || this.hCy() && (this.X4g.Add(e); i = {
             Owner: t,
             Shape: e,
             Overlaps: new Map
-        }; this.hmy.set(t.Id, i); this.lmy.set(e, i), e.OnKFCBeginOverlap.Add(this.cmy), e.OnKFCEndOverlap.Add(this.dmy), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.RegisterShape(t.Id,
+        }; this.iCy.set(t.Id, i); this.rCy.set(e, i), e.OnKFCBeginOverlap.Add(this.sCy), e.OnKFCEndOverlap.Add(this.aCy), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.RegisterShape(t.Id,
         {
             Shape: e,
             Role: 0
@@ -100,23 +100,23 @@ class ElementalFieldCollision
     }
     UnregisterDetector(t)
     {
-        var e = this.hmy.get(t);
-        e && (ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, e.Shape); this.gmy(e.Shape), e.Overlaps.clear(); this.X4g?.Remove(e.Shape); this.lmy.delete(e.Shape); this.hmy.delete(t); this.fmy())
+        var e = this.iCy.get(t);
+        e && (ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, e.Shape); this.lCy(e.Shape), e.Overlaps.clear(); this.X4g?.Remove(e.Shape); this.rCy.delete(e.Shape); this.iCy.delete(t); this._Cy())
     }
     RegisterDetectable(t, e)
     {
         if (0 !== e.length)
         {
             var i = t.Id;
-            if (this._my.has(i) && this.UnregisterDetectable(i); this.mmy())
+            if (this.oCy.has(i) && this.UnregisterDetectable(i); this.hCy())
             {
                 for (const s of e) this.X4g.Add(s);
-                this.umy.set(s, t), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.RegisterShape(i,
+                this.nCy.set(s, t), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.RegisterShape(i,
                 {
                     Shape: s,
                     Role: 1
                 });
-                this._my.set(t.Id,
+                this.oCy.set(t.Id,
                 {
                     Owner: t,
                     Shapes: e
@@ -126,13 +126,13 @@ class ElementalFieldCollision
     }
     UnregisterDetectable(t)
     {
-        var e = this._my.get(t);
+        var e = this.oCy.get(t);
         if (e)
         {
             for (const s of e.Shapes) this.X4g?.Remove(s);
-            this.umy.delete(s), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, s);
-            this._my.delete(t);
-            for (const r of this.hmy.values())
+            this.nCy.delete(s), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, s);
+            this.oCy.delete(t);
+            for (const r of this.iCy.values())
             {
                 var i = r.Overlaps.get(e.Owner);
                 i && (r.Overlaps.delete(e.Owner), r.Owner.Valid) && this.$or(r.Owner, [
@@ -141,18 +141,18 @@ class ElementalFieldCollision
                     Shapes: [...i]
                 }])
             }
-            this.fmy()
+            this._Cy()
         }
     }
     AddDetectableShape(e, i)
     {
-        if (this.mmy())
+        if (this.hCy())
         {
-            let t = this._my.get(e.Id);
+            let t = this.oCy.get(e.Id);
             t || (t = {
                 Owner: e,
                 Shapes: []
-            }; this._my.set(e.Id, t)), t.Shapes.includes(i) || (this.X4g.Add(i); this.umy.set(i, e), t.Shapes.push(i), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.RegisterShape(e.Id,
+            }; this.oCy.set(e.Id, t)), t.Shapes.includes(i) || (this.X4g.Add(i); this.nCy.set(i, e), t.Shapes.push(i), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.RegisterShape(e.Id,
             {
                 Shape: i,
                 Role: 1
@@ -161,7 +161,7 @@ class ElementalFieldCollision
     }
     RemoveDetectableShape(t, e)
     {
-        var i = this._my.get(t);
+        var i = this.oCy.get(t);
         if (i)
         {
             var s = i.Shapes.indexOf(e);
@@ -169,8 +169,8 @@ class ElementalFieldCollision
             {
                 i.Shapes.splice(s, 1);
                 this.X4g?.Remove(e);
-                this.umy.delete(e), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, e);
-                for (const o of this.hmy.values())
+                this.nCy.delete(e), ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, e);
+                for (const o of this.iCy.values())
                 {
                     var r = o.Overlaps.get(i.Owner);
                     r && r.delete(e) && (0 === r.size && o.Overlaps.delete(i.Owner), o.Owner.Valid) && this.$or(o.Owner, [
@@ -179,12 +179,12 @@ class ElementalFieldCollision
                         Shapes: [e]
                     }])
                 }
-                0 === i.Shapes.length && (this._my.delete(t); this.fmy())
+                0 === i.Shapes.length && (this.oCy.delete(t); this._Cy())
             }
         }
     }* GetOverlappingTargetList(t)
     {
-        t = this.hmy.get(t);
+        t = this.iCy.get(t);
         if (void 0 !== t)
             for (var [e, i] of t.Overlaps) e.Valid && (yield
             {
@@ -193,7 +193,7 @@ class ElementalFieldCollision
             })
     }* GetOverlappingFieldList(t)
     {
-        for (const s of this.hmy.values())
+        for (const s of this.iCy.values())
             if (s.Owner.Valid)
                 for (var [e, i] of s.Overlaps) e.Id === t && e.Valid && (yield
                 {
@@ -207,7 +207,7 @@ class ElementalFieldCollision
     }
     GetDetectable(t)
     {
-        t = this._my.get(t);
+        t = this.oCy.get(t);
         return void 0 !== t ?
         {
             Detectable: t.Owner,
@@ -216,29 +216,29 @@ class ElementalFieldCollision
     }
     Clear()
     {
-        for (var [t, e] of this.hmy) ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, e.Shape);
-        this.gmy(e.Shape), e.Overlaps.clear();
-        for (var [i, s] of this._my)
+        for (var [t, e] of this.iCy) ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(t, e.Shape);
+        this.lCy(e.Shape), e.Overlaps.clear();
+        for (var [i, s] of this.oCy)
             for (const r of s.Shapes) ControllerHolder_1.ControllerHolder.ElementalFieldDebugDrawController?.UnregisterShape(i, r);
-        this.hmy.clear();
-        this.lmy.clear();
-        this._my.clear();
-        this.umy.clear();
-        this.Cmy()
+        this.iCy.clear();
+        this.rCy.clear();
+        this.oCy.clear();
+        this.nCy.clear();
+        this.uCy()
     }
-    gmy(t)
+    lCy(t)
     {
-        t.IsValid() && (t.OnKFCBeginOverlap.Remove(this.cmy), t.OnKFCEndOverlap.Remove(this.dmy))
+        t.IsValid() && (t.OnKFCBeginOverlap.Remove(this.sCy), t.OnKFCEndOverlap.Remove(this.aCy))
     }
-    mmy()
+    hCy()
     {
         return !!this.X4g || (this.X4g = ControllerHolder_1.ControllerHolder.KuroFastCollisionController.CreateAlgorithm(UE.KuroFastCollisionAlgorithm_Grid.StaticClass(), !0), void 0 !== this.X4g)
     }
-    fmy()
+    _Cy()
     {
-        !this.X4g || 0 < this.hmy.size || 0 < this._my.size || this.Cmy()
+        !this.X4g || 0 < this.iCy.size || 0 < this.oCy.size || this.uCy()
     }
-    Cmy()
+    uCy()
     {
         this.X4g && (ControllerHolder_1.ControllerHolder.KuroFastCollisionController.DestroyAlgorithm(this.X4g); this.X4g = void 0)
     }

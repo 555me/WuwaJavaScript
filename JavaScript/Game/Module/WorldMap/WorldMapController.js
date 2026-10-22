@@ -46,16 +46,16 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
     static TryTeleport(e, r)
     {
         var o;
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? this.U1M(e, r) || (ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) ? this.TryEntityTeleport(e, r) : void 0 === (o = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e)) ? MapLogger_1.MapLogger.Error(64, "[地图系统]传送失败,找不到传送配置", ["teleportId", e]) : (o = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(o.TeleportEntityConfigId, o.MapId), QuestController_1.QuestNewController.IsTrackPositionOutFailRange(o) ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(220)).FunctionMap.set(2, () =>
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? this.jwM(e, r) || (ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) ? this.TryEntityTeleport(e, r) : void 0 === (o = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e)) ? MapLogger_1.MapLogger.Error(64, "[地图系统]传送失败,找不到传送配置", ["teleportId", e]) : (o = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(o.TeleportEntityConfigId, o.MapId), QuestController_1.QuestNewController.IsTrackPositionOutFailRange(o) ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(220)).FunctionMap.set(2, () =>
         {
             TeleportMisc_1.TeleportMisc.SendTeleportTransferRequest(e), r?.()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequest(e), r?.()))) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
     }
     static TryEntityTeleport(e, r)
     {
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? this.U1M(e, r) || ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) && (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? this.jwM(e, r) || ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) && (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
     }
-    static U1M(e, r)
+    static jwM(e, r)
     {
         return 1 === ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e)?.MarkFuncType && (ControllerHolder_1.ControllerHolder.RecallQuestController.RequestRecallTeleportToMarkId(e), r?.(), !0)
     }
@@ -66,7 +66,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
     static MapOpenPush(e)
     {
         var r = new Protocol_1.Aki.Protocol.fas;
-        r.vjn = e, Net_1.Net.Send(21465, r)
+        r.vjn = e, Net_1.Net.Send(19992, r)
     }
     static OpenView(o, e, r, t)
     {
@@ -140,9 +140,9 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
     static Mdl(r)
     {
         var e = Protocol_1.Aki.Protocol.wg_.create();
-        Net_1.Net.Call(16921, e; e =>
+        Net_1.Net.Call(28705, e; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23770);
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20403);
             e = {
                 InstanceDungeonId: r,
                 Position: Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n)
@@ -175,9 +175,9 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
             Y: r.Y,
             Z: r.Z
         };
-        t.w7n = o, Net_1.Net.Call(24357, t; e =>
+        t.w7n = o, Net_1.Net.Call(27225, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25627)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27703)
         })
     }
     static EnableWorldNavigationDebug(e)

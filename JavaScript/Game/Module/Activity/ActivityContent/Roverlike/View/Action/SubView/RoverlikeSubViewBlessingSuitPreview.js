@@ -30,7 +30,7 @@ class RoverlikeSubViewBlessingSuitPreview extends RoverlikeActionSubViewBase_1.R
                 SelectedIndex: 0 <= e ? e : 0
             }, ControllerHolder_1.ControllerHolder.RoverlikeController.OpenActionSubView(2, i), ControllerHolder_1.ControllerHolder.RoverlikeController.FinishActionSubView(this.IncId))
         };
-        this.UZy = () =>
+        this.s1S = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RoverlikeBlessingSuitPreview")
         }
@@ -53,7 +53,7 @@ class RoverlikeSubViewBlessingSuitPreview extends RoverlikeActionSubViewBase_1.R
     }
     IUv(e)
     {
-        this.MUv.RefreshByData(e; this.UZy, !0)
+        this.MUv.RefreshByData(e; this.s1S, !0)
     }
     OnRefreshSubView()
     {

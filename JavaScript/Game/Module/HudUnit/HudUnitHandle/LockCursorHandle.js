@@ -41,24 +41,24 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.boi = (t, i) =>
         {
             Info_1.Info.IsInGamepad() && (0 === i ? this.woi = void 0 !== this.Poi : this.xoi = !0);
-            this.Poi && !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(225))?.HasTag(-2140742267) && (0 === i ? this.qoi() : this.Goi())
+            this.Poi && !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(227))?.HasTag(-2140742267) && (0 === i ? this.qoi() : this.Goi())
         };
         this.Noi = (t, i) =>
         {
             102 === i && (t ? this.qoi() : this.Goi())
         };
-        this.sTy = (t, i) =>
+        this.OPy = (t, i) =>
         {
             this.Boi = t ? i : 0
         }
     }
     OnAddEvents()
     {
-        InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange; this.sTy)
+        InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange; this.OPy)
     }
     OnRemoveEvents()
     {
-        InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange; this.sTy)
+        InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange; this.OPy)
     }
     OnDestroyed()
     {
@@ -68,7 +68,7 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     qoi()
     {
         var t;
-        this.Poi?.IsForceLockState() && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(70).GetBpInputComp().UnlockLongPressTime * TimeUtil_1.TimeUtil.InverseMillisecond; this.Poi.ActivateUnlockTimeDown(t))
+        this.Poi?.IsForceLockState() && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(71).GetBpInputComp().UnlockLongPressTime * TimeUtil_1.TimeUtil.InverseMillisecond; this.Poi.ActivateUnlockTimeDown(t))
     }
     Goi()
     {
@@ -82,7 +82,7 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     Ooi()
     {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!t?.Valid && t.Entity.GetComponent(193)?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection
+        return !!t?.Valid && t.Entity.GetComponent(194)?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection
     }
     Activate()
     {
@@ -110,13 +110,13 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             this.MG_ = !0;
             else
             {
-                var i = t.Entity.GetComponent(251)?.VehicleEntity?.GetComponent(35);
+                var i = t.Entity.GetComponent(253)?.VehicleEntity?.GetComponent(35);
                 if (i)
                 {
                     const e = i.GetTargetInfo();
                     if (e.ShowTarget?.Valid) return this.vG_ = e.ShowTarget, void(this.yG_ = e.SocketName)
                 }
-                t.Entity.GetComponent(225)?.HasTag(-2100129479) && (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision))?.Valid && (t = i.Entity.CheckGetComponent(36)) && (t = t.GetTargetInfo()).ShowTarget?.Valid && (this.vG_ = t.ShowTarget; this.yG_ = t.SocketName; this.SG_ = i)
+                t.Entity.GetComponent(227)?.HasTag(-2100129479) && (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision))?.Valid && (t = i.Entity.CheckGetComponent(36)) && (t = t.GetTargetInfo()).ShowTarget?.Valid && (this.vG_ = t.ShowTarget; this.yG_ = t.SocketName; this.SG_ = i)
             }
         }
     }

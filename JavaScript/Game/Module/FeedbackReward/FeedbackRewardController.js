@@ -19,11 +19,11 @@ class FeedbackRewardController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20857; this.a0g)
+        Net_1.Net.Register(27995; this.a0g)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20857)
+        Net_1.Net.UnRegister(27995)
     }
     static OnAddEvents()
     {
@@ -36,14 +36,14 @@ class FeedbackRewardController extends UiControllerBase_1.UiControllerBase
     static async GivebackInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.ACg;
-        e = await Net_1.Net.CallAsync(15161, e);
+        e = await Net_1.Net.CallAsync(15189, e);
         this.h0g(e)
     }
     static async GivebackRewardRequest()
     {
         var e;
         r = ModelManager_1.ModelManager.FeedbackRewardModel.GetCanClaimRewardIds();
-        r.length <= 0 || ((e = new Protocol_1.Aki.Protocol.UCg).RBg = r; r = await Net_1.Net.CallAsync(23177, e); this.l0g(r))
+        r.length <= 0 || ((e = new Protocol_1.Aki.Protocol.UCg).RBg = r; r = await Net_1.Net.CallAsync(23197, e); this.l0g(r))
     }
 }
 exports.FeedbackRewardController = FeedbackRewardController, (_a = FeedbackRewardController).xkt = () =>

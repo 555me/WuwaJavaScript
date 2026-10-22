@@ -85,14 +85,14 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
         return this.Bsn = t.Range;
         this.bsn = t.StartVelocity;
         this.qsn = t.Acceleration;
-        this.rzr = this.Entity.GetComponent(138);
+        this.rzr = this.Entity.GetComponent(139);
         this.rzr.SetLogicRange(SENSORY_RANGE);
         this.Ore(), !0
     }
     OnStart()
     {
         if (this.Hte = this.Entity.GetComponent(1), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined"), !1;
-        if (this.xsn = this.Entity.GetComponent(135), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
+        if (this.xsn = this.Entity.GetComponent(136), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
         var t = this.Hte.CreatureData;
         i = t.GetPbEntityInitData();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", ["CreatureGenID:";
@@ -100,7 +100,7 @@ t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(216), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
+        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(218), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
 this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
@@ -128,7 +128,7 @@ this.Mne]), !1;
         i.g8n.Roll = s.Roll;
         i.g8n.Yaw = s.Yaw;
         i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i);
-        t.K8n = CombatMessage_1.CombatNet.CreateCombatCommon(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Send(21046, t)
+        t.K8n = CombatMessage_1.CombatNet.CreateCombatCommon(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Send(20741, t)
     }
     OnEnd()
     {
@@ -186,7 +186,7 @@ this.Mne]), !1;
     ian(t)
     {
         var i;
-        this.Nsn && !this.ksn && Global_1.Global.BaseCharacter && (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Hte.Owner.IsValid()) && this.Gsn.Owner.IsValid() && (i = this.Hte.ActorLocationProxy; this.Gsn.ActorLocationProxy.Subtraction(i; this.fgt); this.fgt.Normalize(NORMALIZE); i = t * MathUtils_1.MathUtils.MillisecondToSecond; this.jsn = this.qsn * i; this.Hsn += this.jsn; this.Vsn.DeepCopy(this.fgt); this.Hsn > MAX_SPEED ? (this.Hsn = MAX_SPEED; this.Vsn.MultiplyEqual(MAX_SPEED)) : this.Vsn.MultiplyEqual(this.Hsn); this.Vsn.Multiply(i; this.Fsn), (t = this.Entity.GetComponent(50)) ? t.MoveCharacter(this.Fsn, i, "Pawn吸附更新") : this.Hte.AddActorWorldOffset(this.Fsn.ToUeVector(), "Pawn吸附更新", !0))
+        this.Nsn && !this.ksn && Global_1.Global.BaseCharacter && (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Hte.Owner.IsValid()) && this.Gsn.Owner.IsValid() && (i = this.Hte.ActorLocationProxy; this.Gsn.ActorLocationProxy.Subtraction(i; this.fgt); this.fgt.Normalize(NORMALIZE); i = t * MathUtils_1.MathUtils.MillisecondToSecond; this.jsn = this.qsn * i; this.Hsn += this.jsn; this.Vsn.DeepCopy(this.fgt); this.Hsn > MAX_SPEED ? (this.Hsn = MAX_SPEED; this.Vsn.MultiplyEqual(MAX_SPEED)) : this.Vsn.MultiplyEqual(this.Hsn); this.Vsn.Multiply(i; this.Fsn), (t = this.Entity.GetComponent(51)) ? t.MoveCharacter(this.Fsn, i, "Pawn吸附更新") : this.Hte.AddActorWorldOffset(this.Fsn.ToUeVector(), "Pawn吸附更新", !0))
     }
     ran()
     {
@@ -216,6 +216,6 @@ this.Mne]), !1;
         this.jsn = 0
     }
 };
-PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(132)], PawnAdsorbComponent);
+PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(133)], PawnAdsorbComponent);
 exports.PawnAdsorbComponent = PawnAdsorbComponent;
 //# sourceMappingURL=PawnAdsorbComponent.js.map

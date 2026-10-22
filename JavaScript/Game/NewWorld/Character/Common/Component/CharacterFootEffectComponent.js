@@ -150,7 +150,7 @@ this.uae]);
     }
     static get Dependencies()
     {
-        return [3, 57, 195, 193, 0]
+        return [3, 58, 196, 194, 0]
     }
     OnInit(t)
     {
@@ -161,10 +161,10 @@ this.uae]);
         super.OnStart();
         var t = this.Entity.GetComponent(3);
         if (!t?.Valid) return !1;
-        if (!this.Entity.GetComponent(195)?.Valid) return !1;
-        if (!this.Entity.GetComponent(57)?.Valid) return !1;
+        if (!this.Entity.GetComponent(196)?.Valid) return !1;
+        if (!this.Entity.GetComponent(58)?.Valid) return !1;
         if (!this.Entity.GetComponent(0)?.Valid) return !1;
-        var e = this.Entity.GetComponent(193);
+        var e = this.Entity.GetComponent(194);
         if (!e?.Valid) return !1;
         this.Hte = t;
         this.I5r = e;
@@ -271,7 +271,7 @@ this.uae]);
     }
     Mzd()
     {
-        var i = this.Entity?.GetComponent(225);
+        var i = this.Entity?.GetComponent(227);
         if (i)
         {
             let t = void 0;
@@ -335,7 +335,7 @@ this.uae]);
         var t = this.n0u();
         this.Xrg.Stop();
         this.Yrg.Start();
-        this.Entity.GetComponent(209)?.PostFootstepAudio(t);
+        this.Entity.GetComponent(211)?.PostFootstepAudio(t);
         this.Yrg.Stop()
     }
     k5r()
@@ -359,6 +359,6 @@ this.uae]);
 };
 CharacterFootEffectComponent.LeftFootSocketName = new UE.FName("Bip001LFoot");
 CharacterFootEffectComponent.RightFootSocketName = new UE.FName("Bip001RFoot");
-CharacterFootEffectComponent = CharacterFootEffectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(65)], CharacterFootEffectComponent);
+CharacterFootEffectComponent = CharacterFootEffectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(66)], CharacterFootEffectComponent);
 exports.CharacterFootEffectComponent = CharacterFootEffectComponent;
 //# sourceMappingURL=CharacterFootEffectComponent.js.map

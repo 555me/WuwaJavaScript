@@ -130,7 +130,7 @@ this.ConfigId]);
     }
     OnActivate()
     {
-        this.bjr && this.Entity.GetComponent(52)?.InLevelAiControl() && this.StartLevelAi()
+        this.bjr && this.Entity.GetComponent(53)?.InLevelAiControl() && this.StartLevelAi()
     }
     OnTick(e)
     {
@@ -240,6 +240,6 @@ this.ConfigId], ["Key", e]), 1)))
         return !1
     }
 };
-CharacterPlanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(81)], CharacterPlanComponent);
+CharacterPlanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(82)], CharacterPlanComponent);
 exports.CharacterPlanComponent = CharacterPlanComponent;
 //# sourceMappingURL=CharacterPlanComponent.js.map

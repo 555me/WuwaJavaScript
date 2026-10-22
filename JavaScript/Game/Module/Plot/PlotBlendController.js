@@ -100,7 +100,7 @@ class PlotBlendController extends ControllerBase_1.ControllerBase
         if (t)
         {
             var n, l;
-            i = e.GetComponent(196);
+            i = e.GetComponent(197);
             switch (o)
             {
                 case "CombatIdle":
@@ -119,7 +119,7 @@ class PlotBlendController extends ControllerBase_1.ControllerBase
                         Mode: 6,
                         CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE,
                         Context: "[PlotBlendController.ExecuteStateMachineBlend.Slide]"
-                    }); e.GetComponent(193)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Slide)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 执行动画状态机Blend为Slide");
+                    }); e.GetComponent(194)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Slide)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 执行动画状态机Blend为Slide");
                     break;
                 case "Run":
                     i?.MoveController && i.ActorComp && (l = i.ActorComp.ActorLocationProxy; n = i.ActorComp.ActorForwardProxy; l = {
@@ -132,7 +132,7 @@ class PlotBlendController extends ControllerBase_1.ControllerBase
                     }, i.MoveController.NavigateMoveToLocation(l)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 执行动画状态机Blend为Run");
                     break;
                 case "Walk":
-                    i?.MoveController && i.ActorComp && (n = i.ActorComp.ActorLocationProxy; l = i.ActorComp.ActorForwardProxy; n = Vector_1.Vector.Create(n.X + 100 * l.X, n.Y + 100 * l.Y, n.Z + 100 * l.Z); e.GetComponent(193)?.MarkWalkOrRun(!0, !1); l = {
+                    i?.MoveController && i.ActorComp && (n = i.ActorComp.ActorLocationProxy; l = i.ActorComp.ActorForwardProxy; n = Vector_1.Vector.Create(n.X + 100 * l.X, n.Y + 100 * l.Y, n.Z + 100 * l.Z); e.GetComponent(194)?.MarkWalkOrRun(!0, !1); l = {
                         Position: n,
                         MoveState: CharacterUnifiedStateTypes_1.ECharMoveState.Walk,
                         CallbackList: [() =>
@@ -170,7 +170,7 @@ this.iZg], ["currentSourceId", e]);
         this._Vg = !0;
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
         if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] TryExecuteBlend: 当前角色不存在"), !1;
-        var o = t.GetComponent(195);
+        var o = t.GetComponent(196);
         n = o?.MainAnimInstance;
         if (!n) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] TryExecuteBlend: animInstance不存在"), !1;
         ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !0;
@@ -210,7 +210,7 @@ this.iZg], ["currentSourceId", e]);
     static EndBlendOutSwitchPose()
     {
         var e;
-        ModelManager_1.ModelManager.PlotModel.IsBlendProcessing ? (this.UnBindInputActions(); this.UnBindInputAxes(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 结束BlendOut姿势切换"), (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (e = e.GetComponent(195)?.MainAnimInstance) ? (e.StopSlotAnimation(BLEND_OUT, SequenceDefine_1.DEFAULT_SEQ_SLOT); this._2g(); this.gZg(); ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: animInstance不存在") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: 当前角色不存在")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] 没有正在进行的BlendOut操作")
+        ModelManager_1.ModelManager.PlotModel.IsBlendProcessing ? (this.UnBindInputActions(); this.UnBindInputAxes(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 结束BlendOut姿势切换"), (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (e = e.GetComponent(196)?.MainAnimInstance) ? (e.StopSlotAnimation(BLEND_OUT, SequenceDefine_1.DEFAULT_SEQ_SLOT); this._2g(); this.gZg(); ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: animInstance不存在") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: 当前角色不存在")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] 没有正在进行的BlendOut操作")
     }
     static _2g()
     {

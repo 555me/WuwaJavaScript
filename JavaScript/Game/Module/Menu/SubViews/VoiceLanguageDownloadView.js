@@ -210,7 +210,7 @@ class VoiceLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase
         super(...arguments);
         this.IRn = void 0;
         this.Updater = void 0;
-        this.Imy = StringUtils_1.EMPTY_STRING;
+        this.ICy = StringUtils_1.EMPTY_STRING;
         this.FBi = void 0
     }
     async ShowNotEnoughSpaceConfirmation(a)
@@ -241,7 +241,7 @@ this.IRn])
     {
         var i = this.GetText(2);
         if (this.Updater)
-            if (i.SetUIActive(!0); this.Updater.IsDownloading) this.Imy === StringUtils_1.EMPTY_STRING ? this.VBi(this.Updater.LocalDiskSize; this.Updater.TotalDiskSize, 0n) : i.SetText(this.Imy);
+            if (i.SetUIActive(!0); this.Updater.IsDownloading) this.ICy === StringUtils_1.EMPTY_STRING ? this.VBi(this.Updater.LocalDiskSize; this.Updater.TotalDiskSize, 0n) : i.SetText(this.ICy);
             else
             {
                 let e = StringUtils_1.EMPTY_STRING;
@@ -283,8 +283,8 @@ this.Index])
         t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(t);
         this.ProgressBuilder.Clear();
         this.ProgressBuilder.Append(e, StringUtils_1.SLASH_STRING, t);
-        this.Imy = this.ProgressBuilder.ToString();
-        this.GetText(2).SetText(this.Imy)
+        this.ICy = this.ProgressBuilder.ToString();
+        this.GetText(2).SetText(this.ICy)
     }
     OnBeforeDestroy()
     {

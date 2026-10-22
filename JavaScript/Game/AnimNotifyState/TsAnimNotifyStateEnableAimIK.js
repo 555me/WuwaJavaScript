@@ -41,7 +41,7 @@ class TsAnimNotifyStateEnableAimIK extends TsAnimNotifyStateBase_1.default
             var s = t.CharacterActorComponent?.Entity;
             if (s)
             {
-                var s = s.GetComponent(195).MainAnimInstance;
+                var s = s.GetComponent(196).MainAnimInstance;
                 if (UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_MONSTERCOMMON)) return this.OldSightBoneName = (s = s)["Sight Bone Name"];
                 this.OldBeginBoneName = s["Begin Bone Name"];
                 this.OldEndBoneName = s["End Bone Name"];
@@ -67,7 +67,7 @@ t.GetName()], ["location", t.D_K2_GetActorLocation()])
             var i = t.CharacterActorComponent?.Entity;
             if (i)
             {
-                var i = i.GetComponent(195).MainAnimInstance;
+                var i = i.GetComponent(196).MainAnimInstance;
                 if (UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_MONSTERCOMMON)) return (i = i)["Sight Bone Name"] = this.OldSightBoneName;
                 i["Begin Bone Name"] = this.OldBeginBoneName;
                 i["End Bone Name"] = this.OldEndBoneName;

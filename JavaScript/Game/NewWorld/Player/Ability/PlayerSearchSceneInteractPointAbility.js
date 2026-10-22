@@ -14,22 +14,22 @@ class PlayerSearchSceneInteractPointAbility extends LevelEntityAbilityBase_1.Lev
     constructor()
     {
         super(...arguments);
-        this.FWy = void 0;
+        this.drS = void 0;
         this.nlt = 0;
-        this.NWy = void 0;
-        this.feS = void 0;
+        this.mrS = void 0;
+        this.j1S = void 0;
         this.Kxr = Vector_1.Vector.Create();
         this.LYe = Vector_1.Vector.Create();
-        this.CeS = Vector_1.Vector.Create();
-        this.Azy = new Map;
-        this.Uzy = void 0;
-        this.xzy = t => this.Uzy?.IsInteractingPoint(t) ?? !1;
-        this.Bzy = {
+        this.$1S = Vector_1.Vector.Create();
+        this.nhS = new Map;
+        this.shS = void 0;
+        this.ahS = t => this.shS?.IsInteractingPoint(t) ?? !1;
+        this.hhS = {
             CameraLocation: this.Kxr,
             CameraForward: this.LYe,
-            CurrentRoleLocation: this.CeS,
+            CurrentRoleLocation: this.$1S,
             CurrentRoleEntityHandle: void 0,
-            IsInteractingPoint: this.xzy
+            IsInteractingPoint: this.ahS
         }
     }
     ShouldActivate(t)
@@ -42,65 +42,65 @@ class PlayerSearchSceneInteractPointAbility extends LevelEntityAbilityBase_1.Lev
     }
     OnActivated(t)
     {
-        t.GetComponent(113)?.SetBestInteractPoint(void 0)
+        t.GetComponent(114)?.SetBestInteractPoint(void 0)
     }
     OnTick(t, e)
     {
-        var i = t.GetComponent(113);
-        this.HWy() ? i?.SetBestInteractPoint(this.jWy(t)) : i?.SetBestInteractPoint(void 0)
+        var i = t.GetComponent(114);
+        this.frS() ? i?.SetBestInteractPoint(this.CrS(t)) : i?.SetBestInteractPoint(void 0)
     }
     OnDeactivated(t)
     {
-        t.GetComponent(113)?.SetBestInteractPoint(void 0);
-        this.$Wy();
-        this.Azy.clear()
+        t.GetComponent(114)?.SetBestInteractPoint(void 0);
+        this.prS();
+        this.nhS.clear()
     }
-    jWy(i)
+    CrS(i)
     {
-        var r = this.NWy;
+        var r = this.mrS;
         a = ModelManager_1.ModelManager.CameraModel?.MainModel.CurrentCameraActor;
-        if (r?.Owner && a?.IsValid() && this.FWy)
+        if (r?.Owner && a?.IsValid() && this.drS)
         {
             this.Kxr.FromUeVector(a.D_K2_GetActorLocation());
             this.LYe.FromUeVector(a.GetActorForwardVector());
-            this.CeS.DeepCopy(r.ActorLocationProxy);
-            this.Uzy = i.GetComponent(113);
-            this.kzy();
-            this.Bzy.CurrentRoleEntityHandle = this.feS;
+            this.$1S.DeepCopy(r.ActorLocationProxy);
+            this.shS = i.GetComponent(114);
+            this.lhS();
+            this.hhS.CurrentRoleEntityHandle = this.j1S;
             let t = void 0;
             e = Number.NEGATIVE_INFINITY;
-            for (var [n, s] of this.Azy) 0 === s.length || (n = SceneInteractSearchStrategyRegistry_1.SceneInteractSearchStrategyRegistry.GetStrategyByType(n)).Priority < e || (s = n.SelectBest(s; this.Bzy)) && n.Priority > e && (e = n.Priority; t = s);
+            for (var [n, s] of this.nhS) 0 === s.length || (n = SceneInteractSearchStrategyRegistry_1.SceneInteractSearchStrategyRegistry.GetStrategyByType(n)).Priority < e || (s = n.SelectBest(s; this.hhS)) && n.Priority > e && (e = n.Priority; t = s);
             return t
         }
     }
-    kzy()
+    lhS()
     {
-        for (const t of this.Azy.values()) t.length = 0;
+        for (const t of this.nhS.values()) t.length = 0;
         for (const i of SceneInteractPointManager_1.SceneInteractPointManager.GetSources())
             for (const r of i.GetInteractPoints())
             {
                 var e = r.GetPointStrategyType();
                 if (void 0 !== e)
                 {
-                    let t = this.Azy.get(e);
-                    t || (t = []; this.Azy.set(e, t)), t.push(r)
+                    let t = this.nhS.get(e);
+                    t || (t = []; this.nhS.set(e, t)), t.push(r)
                 }
             }
     }
-    HWy()
+    frS()
     {
         var t;
         e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
         i = e?.Entity;
-        return e && i ? this.nlt === i.Id ? void 0 !== this.NWy && void 0 !== this.FWy : (t = i.GetComponent(3))?.Owner && t.Actor.CapsuleComponent ? (this.NWy = t; this.FWy = t.Actor.CapsuleComponent; this.feS = e; this.nlt = i.Id, !0) : (this.$Wy(), !1) : (this.$Wy(), !1)
+        return e && i ? this.nlt === i.Id ? void 0 !== this.mrS && void 0 !== this.drS : (t = i.GetComponent(3))?.Owner && t.Actor.CapsuleComponent ? (this.mrS = t; this.drS = t.Actor.CapsuleComponent; this.j1S = e; this.nlt = i.Id, !0) : (this.prS(), !1) : (this.prS(), !1)
     }
-    $Wy()
+    prS()
     {
         this.nlt = 0;
-        this.NWy = void 0;
-        this.FWy = void 0;
-        this.feS = void 0;
-        this.Uzy = void 0
+        this.mrS = void 0;
+        this.drS = void 0;
+        this.j1S = void 0;
+        this.shS = void 0
     }
 }
 exports.PlayerSearchSceneInteractPointAbility = PlayerSearchSceneInteractPointAbility;

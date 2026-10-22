@@ -38,10 +38,10 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
         this.j3 = void 0;
         this.uqf = !1;
         this.wK = !1;
-        this.dAy = void 0;
+        this.Oqy = void 0;
         this.tGf = e =>
         {
-            this.lqf || !this.Entity.Active || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id !== e || this.mAy() || (FormationDataController_1.FormationDataController.GlobalIsInFight && (this.wK = !0); this.tWr(); this.lqf = !0)
+            this.lqf || !this.Entity.Active || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id !== e || this.Fqy() || (FormationDataController_1.FormationDataController.GlobalIsInFight && (this.wK = !0); this.tWr(); this.lqf = !0)
         };
         this.Dca = () =>
         {
@@ -65,9 +65,9 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MonsterDebug; this.tGf), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         this.BCe(), !0
     }
-    mAy()
+    Fqy()
     {
-        if (void 0 === this.dAy)
+        if (void 0 === this.Oqy)
         {
             var e = this.Entity.GetComponent(0);
             if (!e) return !1;
@@ -75,11 +75,11 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
             {
                 var t = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
                 if (void 0 === t) return !1;
-                this.dAy = e.GetSummonerPlayerId() === t
+                this.Oqy = e.GetSummonerPlayerId() === t
             }
-            else this.dAy = !1
+            else this.Oqy = !1
         }
-        return this.dAy
+        return this.Oqy
     }
     tWr()
     {
@@ -102,6 +102,6 @@ this.Entity?.GetComponent(1)?.ActorLocationProxy], ["centerRoleLocation", GameBu
         TimerSystem_1.FlowTimeTimerSystem.Has(this.j3) && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.j3); this.j3 = void 0)
     }
 };
-MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], MonsterDebugComponent);
+MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], MonsterDebugComponent);
 exports.MonsterDebugComponent = MonsterDebugComponent;
 //# sourceMappingURL=MonsterDebugComponent.js.map

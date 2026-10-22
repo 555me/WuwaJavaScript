@@ -30,11 +30,11 @@ class FormationEditSortController extends UiControllerBase_1.UiControllerBase
     }
     static AddCustomShieldHotKeyComponentSetData(t)
     {
-        this.pdS.add(t)
+        this.zES.add(t)
     }
     static ReleaseInputBlock()
     {
-        this.vdS(!1)
+        this.JES(!1)
     }
     static CanEnterSortMode()
     {
@@ -44,17 +44,17 @@ class FormationEditSortController extends UiControllerBase_1.UiControllerBase
     static EnterSortMode()
     {
         var t;
-        this.CanEnterSortMode() && (t = this.ya0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "FormationEditSort-Enter"), t.BeginGamePadSort(); this.vdS(t.IsGamePadSort))
+        this.CanEnterSortMode() && (t = this.ya0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "FormationEditSort-Enter"), t.BeginGamePadSort(); this.JES(t.IsGamePadSort))
     }
     static Confirm()
     {
         var t = this.ya0();
-        t?.IsGamePadSort && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "FormationEditSort-Confirm"); this.vdS(!1), t.EndGamePadSort(!1))
+        t?.IsGamePadSort && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "FormationEditSort-Confirm"); this.JES(!1), t.EndGamePadSort(!1))
     }
     static Cancel()
     {
         var t = this.ya0();
-        t?.IsGamePadSort && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "FormationEditSort-Cancel"); this.vdS(!1), t.EndGamePadSort(!0))
+        t?.IsGamePadSort && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 110, "FormationEditSort-Cancel"); this.JES(!1), t.EndGamePadSort(!0))
     }
     static MoveSort(t)
     {
@@ -64,13 +64,13 @@ class FormationEditSortController extends UiControllerBase_1.UiControllerBase
     {
         return UiManager_1.UiManager.GetViewByName("FormationEditView")
     }
-    static vdS(t)
+    static JES(t)
     {
-        this.ydS !== t && (this.ydS = t, ModelManager_1.ModelManager.UiNavigationModel.CustomShieldHotKeyComponent(this.pdS, !t), t ? UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag(BLOCK_FOCUS_TAG) : UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag(BLOCK_FOCUS_TAG))
+        this.ZES !== t && (this.ZES = t, ModelManager_1.ModelManager.UiNavigationModel.CustomShieldHotKeyComponent(this.zES, !t), t ? UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag(BLOCK_FOCUS_TAG) : UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag(BLOCK_FOCUS_TAG))
     }
 }
-exports.FormationEditSortController = FormationEditSortController, (_a = FormationEditSortController).pdS = new Set;
-FormationEditSortController.ydS = !1;
+exports.FormationEditSortController = FormationEditSortController, (_a = FormationEditSortController).zES = new Set;
+FormationEditSortController.ZES = !1;
 FormationEditSortController.XBo = () =>
 {
     Info_1.Info.IsInGamepad() || _a.Cancel()

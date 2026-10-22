@@ -313,8 +313,7 @@ this.Vgt]]
         h = this.GetItem(14);
         o = (i.SetUIActive(!0); e.SetUIActive(!0); s.SetUIActive(!0); h.SetUIActive(!0), []);
         r = 8 === Info_1.Info.PlatformType;
-        a = 9 === Info_1.Info.PlatformType;
-        for (const n of t) 2 === n.ValueType && 0 !== this.Tfm || r && !n.IsShowInPS5 || a && !n.IsShowInXbox || o.push(this.gQi(n.Id, n.ValueType, n.Type));
+        for (const a of t) 2 === a.ValueType && 0 !== this.Tfm || r && !a.IsShowInPS5 || o.push(this.gQi(a.Id, a.ValueType, a.Type));
         await Promise.all(o);
         i.SetUIActive(!1);
         e.SetUIActive(!1);

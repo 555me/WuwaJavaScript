@@ -9,23 +9,23 @@ class ElementalFieldTagReaction
 {
     constructor()
     {
-        this.bLy = new Map
+        this.ABy = new Map
     }
     ExecuteEnter(e, t)
     {
         var a = t.Id;
-        this.bLy.has(a) || (t = t.Entity.GetComponent(225)) && void 0 !== (e = this.PLy(e)) && void 0 !== (e = ElementalCasketHelper_1.ElementalCasketHelper.GetElementalTag(e)) && (t.AddTag(e); this.bLy.set(a, e))
+        this.ABy.has(a) || (t = t.Entity.GetComponent(227)) && void 0 !== (e = this.UBy(e)) && void 0 !== (e = ElementalCasketHelper_1.ElementalCasketHelper.GetElementalTag(e)) && (t.AddTag(e); this.ABy.set(a, e))
     }
     ExecuteLeave(e, t)
     {
         var a = t.Id;
-        l = this.bLy.get(a);
-        void 0 !== l && (t = t.Entity.GetComponent(225)) && (t.RemoveTag(l); this.bLy.delete(a))
+        l = this.ABy.get(a);
+        void 0 !== l && (t = t.Entity.GetComponent(227)) && (t.RemoveTag(l); this.ABy.delete(a))
     }
-    PLy(e)
+    UBy(e)
     {
-        var t = e.Entity.GetComponent(381);
-        return t ? t.FieldElementType : (t = e.Entity.GetComponent(382)) ? t.GetElementalType() : void 0
+        var t = e.Entity.GetComponent(383);
+        return t ? t.FieldElementType : (t = e.Entity.GetComponent(384)) ? t.GetElementalType() : void 0
     }
 }
 exports.ElementalFieldTagReaction = ElementalFieldTagReaction;

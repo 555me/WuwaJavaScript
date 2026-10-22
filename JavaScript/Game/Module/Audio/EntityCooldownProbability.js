@@ -43,7 +43,7 @@ this.ModelId], ["AudioEvent", t[0]], ["IntervalTime", Time_1.Time.Now - t[1].Tim
     {
         if (o.TagProbability && 0 < o.TagProbability.Num())
         {
-            this.TagComp || (this.TagComp = EntitySystem_1.EntitySystem.GetComponent(this.EntityId, 225));
+            this.TagComp || (this.TagComp = EntitySystem_1.EntitySystem.GetComponent(this.EntityId, 227));
             for (let i = 0; i < o.TagProbability.Num() && this.TagComp; i++)
             {
                 var n;

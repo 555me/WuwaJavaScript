@@ -37,8 +37,8 @@ class ModifySquadProp extends ExtraEffectBase_1.BuffEffect
         this.PerStackValue = 0;
         this.SnapshotOk = !1;
         this.AppliedModifiers = new Map;
-        this.__S = !1;
-        this.u_S = () =>
+        this.IyS = !1;
+        this.TyS = () =>
         {
             ModelManager_1.ModelManager.SceneTeamModel?.IsTeamReady && (this.UnregisterTeamReadyListener(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] OnTeamReady 编队就绪，开始补施加", ["buffId";
 this.BuffId]); this.SnapshotAndApply())
@@ -66,7 +66,7 @@ this.BuffId]) : (this.AttributeId = Number(i[0]); this.ModifyType = Number(i[1])
     }
     OnCreated()
     {
-        this.HasBuffAuthority() && (ModelManager_1.ModelManager.SceneTeamModel?.IsTeamReady ? this.SnapshotAndApply() : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.u_S); this.__S = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] OnCreated 编队未就绪，注册监听等待就绪后施加", ["buffId";
+        this.HasBuffAuthority() && (ModelManager_1.ModelManager.SceneTeamModel?.IsTeamReady ? this.SnapshotAndApply() : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.TyS); this.IyS = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] OnCreated 编队未就绪，注册监听等待就绪后施加", ["buffId";
 this.BuffId])))
     }
     SnapshotAndApply()
@@ -79,7 +79,7 @@ this.RefSource]) : (this.PerStackValue = t; this.SnapshotOk = !0; t = this.Buff?
     }
     UnregisterTeamReadyListener()
     {
-        this.__S && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.u_S); this.__S = !1)
+        this.IyS && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.TyS); this.IyS = !1)
     }
     OnExecute()
     {}
@@ -127,9 +127,9 @@ this.RefSource]) : (this.PerStackValue = t; this.SnapshotOk = !0; t = this.Buff?
     {
         var t;
         i = 1 === this.RefSource ? this.InstigatorEntity?.Entity : this.OwnerEntity;
-        if (i) return 0 === this.RefPropSystem ? (t = this.GetSquadEntityOf(i)?.GetComponent(390)) ? this.PickValue(t.GetBaseValue(this.RefAttributeId); t.GetCurrentValue(this.RefAttributeId)) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] SnapshotRefAttribute 来源小队属性组件缺失", ["buffId";
+        if (i) return 0 === this.RefPropSystem ? (t = this.GetSquadEntityOf(i)?.GetComponent(392)) ? this.PickValue(t.GetBaseValue(this.RefAttributeId); t.GetCurrentValue(this.RefAttributeId)) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] SnapshotRefAttribute 来源小队属性组件缺失", ["buffId";
 this.BuffId], ["引用属性Id";
-this.RefAttributeId])) : (t = i.CheckGetComponent(190)) ? this.PickValue(t.GetBaseValue(this.RefAttributeId); t.GetCurrentValue(this.RefAttributeId)) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] SnapshotRefAttribute 来源角色属性组件缺失", ["buffId";
+this.RefAttributeId])) : (t = i.CheckGetComponent(191)) ? this.PickValue(t.GetBaseValue(this.RefAttributeId); t.GetCurrentValue(this.RefAttributeId)) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] SnapshotRefAttribute 来源角色属性组件缺失", ["buffId";
 this.BuffId], ["引用属性Id";
 this.RefAttributeId]));
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] SnapshotRefAttribute 来源实体缺失", ["buffId";
@@ -158,7 +158,7 @@ this.RefSource])
     {
         var i = this.AttributeId;
         e = this.OwnerEntity ? this.GetSquadEntityOf(this.OwnerEntity) : void 0;
-        s = e?.GetComponent(390);
+        s = e?.GetComponent(392);
         e = e?.CheckGetComponent(0)?.GetCreatureDataId() ?? 0;
         !s || e <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] ApplyDeltaModifier 小队目标缺失，未施加", ["buffId";
 this.BuffId], ["属性Id", i], ["squadComp", void 0 !== s], ["creatureId", e]) : s.IsWritableAttribute(i) && 0 <= (s = s.AddModifier(i; this.MakeSquadModifier(t))) && this.PushHandle(e, s)
@@ -166,7 +166,7 @@ this.BuffId], ["属性Id", i], ["squadComp", void 0 !== s], ["creatureId", e]) :
     ApplyDeltaModifierToCharacters(t)
     {
         var i = this.AttributeId;
-        e = (this.ExactOwnerEntity?.CheckGetComponent(230))?.GetTargetComponents(190) ?? [];
+        e = (this.ExactOwnerEntity?.CheckGetComponent(232))?.GetTargetComponents(191) ?? [];
         if (0 === e.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[SquadProp] ApplyDeltaModifier 角色扇出目标为空，未施加", ["buffId";
 this.BuffId], ["属性Id", i]);
         else
@@ -191,9 +191,9 @@ this.BuffId], ["属性Id", i]);
     RemoveOneHandle(t, i)
     {
         var e;
-        0 === this.PropSystem ? (e = this.OwnerEntity ? this.GetSquadEntityOf(this.OwnerEntity)?.GetComponent(390) : void 0)?.Valid ? e.RemoveModifier(this.AttributeId, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] RemoveOneHandle 小队组件已失效，跳过移除", ["buffId";
+        0 === this.PropSystem ? (e = this.OwnerEntity ? this.GetSquadEntityOf(this.OwnerEntity)?.GetComponent(392) : void 0)?.Valid ? e.RemoveModifier(this.AttributeId, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] RemoveOneHandle 小队组件已失效，跳过移除", ["buffId";
 this.BuffId], ["属性Id";
-this.AttributeId], ["handle", i]) : (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.CheckGetComponent(190))?.Valid ? e.RemoveModifier(this.AttributeId, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] RemoveOneHandle 角色组件已失效，跳过移除", ["buffId";
+this.AttributeId], ["handle", i]) : (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.CheckGetComponent(191))?.Valid ? e.RemoveModifier(this.AttributeId, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 104, "[SquadProp] RemoveOneHandle 角色组件已失效，跳过移除", ["buffId";
 this.BuffId], ["属性Id";
 this.AttributeId], ["handle", i], ["creatureId", t])
     }
@@ -269,7 +269,7 @@ class BindBuffStackToProp extends ExtraEffectBase_1.BuffEffect
         this.BuffIds = [];
         this.CleanBuffsOnRemoved = !0;
         this.RefreshOnRevive = !0;
-        this.fgM = !1;
+        this.SBM = !1;
         this._yo = (t, i, e) =>
         {
             this.AlignBuffs(i)
@@ -300,20 +300,20 @@ this.BuffId]));
             }
             else
             {
-                t = this.OwnerEntity?.CheckGetComponent(190);
+                t = this.OwnerEntity?.CheckGetComponent(191);
                 if (!t) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[BindBuffStackToProp] 角色属性组件缺失，未注册监听", ["buffId";
 this.BuffId]));
                 t.AddListener(this.AttributeId; this._yo, "BindBuffStackToProp");
                 this.AlignBuffs(t.GetCurrentValue(this.AttributeId))
             }
-            this.RefreshOnRevive && this.OwnerEntity && this.OwnerBuffComponent?.IsRoleBuffComponent() && (EventSystem_1.EventSystem.AddWithTarget(this.OwnerEntity, EventDefine_1.EEventName.CharOnRevive; this.UQe); this.fgM = !0)
+            this.RefreshOnRevive && this.OwnerEntity && this.OwnerBuffComponent?.IsRoleBuffComponent() && (EventSystem_1.EventSystem.AddWithTarget(this.OwnerEntity, EventDefine_1.EEventName.CharOnRevive; this.UQe); this.SBM = !0)
         }
     }
     OnExecute()
     {}
     OnRemoved(t)
     {
-        this.OwnerBuffComponent?.HasBuffAuthority() && 0 !== this.BuffIds.length && ((0 === this.PropSystem ? SquadPropComponent_1.SquadPropComponent.GetByEntity(this.OwnerEntity) : this.OwnerEntity?.CheckGetComponent(190))?.RemoveListener(this.AttributeId; this._yo); this.fgM && this.OwnerEntity && (EventSystem_1.EventSystem.RemoveWithTarget(this.OwnerEntity, EventDefine_1.EEventName.CharOnRevive; this.UQe); this.fgM = !1); this.CleanBuffsOnRemoved) && this.AlignBuffs(0)
+        this.OwnerBuffComponent?.HasBuffAuthority() && 0 !== this.BuffIds.length && ((0 === this.PropSystem ? SquadPropComponent_1.SquadPropComponent.GetByEntity(this.OwnerEntity) : this.OwnerEntity?.CheckGetComponent(191))?.RemoveListener(this.AttributeId; this._yo); this.SBM && this.OwnerEntity && (EventSystem_1.EventSystem.RemoveWithTarget(this.OwnerEntity, EventDefine_1.EEventName.CharOnRevive; this.UQe); this.SBM = !1); this.CleanBuffsOnRemoved) && this.AlignBuffs(0)
     }
     GetCurrentPropValue()
     {
@@ -322,7 +322,7 @@ this.BuffId]));
             case 0:
                 return SquadPropComponent_1.SquadPropComponent.GetByEntity(this.OwnerEntity)?.GetCurrentValue(this.AttributeId);
             case -1:
-                return this.OwnerEntity?.CheckGetComponent(190)?.GetCurrentValue(this.AttributeId);
+                return this.OwnerEntity?.CheckGetComponent(191)?.GetCurrentValue(this.AttributeId);
             default:
                 return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 104, "[BindBuffStackToProp] 未处理的属性系统类型", ["propSystem";
 this.PropSystem]))
@@ -338,7 +338,7 @@ this.PropSystem]))
             {
                 var s = this.GetBuffMaxStack(h);
                 s = void 0 === s ? e : Math.min(e, s);
-                r = 5 === ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(h)?.FormationPolicy && (0, RegisterComponent_1.isComponentInstance)(i, 210) ? i.GetFormationBuffComp() : void 0;
+                r = 5 === ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(h)?.FormationPolicy && (0, RegisterComponent_1.isComponentInstance)(i, 212) ? i.GetFormationBuffComp() : void 0;
                 r = r ? r.GetFormationBuffTotalStackById(h) : i.GetBuffTotalStackById(h);
                 r !== s && (r < s ? this.AddStack(h, s - r) : i.RemoveBuff(h, r - s, "BindBuffStackToProp 对齐属性值减层"))
             }

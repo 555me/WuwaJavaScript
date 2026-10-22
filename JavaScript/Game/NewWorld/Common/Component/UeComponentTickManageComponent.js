@@ -70,6 +70,6 @@ let UeComponentTickManageComponent = UeComponentTickManageComponent_1 = class Ue
         for (const o of this.LFr) o.KuroTickComponentOutside(n)
     }
 };
-UeComponentTickManageComponent = UeComponentTickManageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(129)], UeComponentTickManageComponent);
+UeComponentTickManageComponent = UeComponentTickManageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], UeComponentTickManageComponent);
 exports.UeComponentTickManageComponent = UeComponentTickManageComponent;
 //# sourceMappingURL=UeComponentTickManageComponent.js.map

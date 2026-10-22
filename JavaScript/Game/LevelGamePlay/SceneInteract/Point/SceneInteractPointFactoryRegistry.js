@@ -10,7 +10,7 @@ class SceneInteractPointFactoryRegistry
 {
     static Create(e)
     {
-        return this.bWy.get(e.GetInteractPointType()).Create(e)
+        return this.irS.get(e.GetInteractPointType()).Create(e)
     }
-}(exports.SceneInteractPointFactoryRegistry = SceneInteractPointFactoryRegistry).bWy = new Map([[0, new ExploreInteractPointFactory_1.ExploreInteractPointFactory], [1, new PlacedExploreInteractPointFactory_1.PlacedExploreInteractPointFactory]]);
+}(exports.SceneInteractPointFactoryRegistry = SceneInteractPointFactoryRegistry).irS = new Map([[0, new ExploreInteractPointFactory_1.ExploreInteractPointFactory], [1, new PlacedExploreInteractPointFactory_1.PlacedExploreInteractPointFactory]]);
 //# sourceMappingURL=SceneInteractPointFactoryRegistry.js.map

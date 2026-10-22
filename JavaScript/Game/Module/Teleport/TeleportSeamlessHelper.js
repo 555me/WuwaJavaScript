@@ -36,7 +36,7 @@ class TeleportSeamlessHelper extends TeleportContextHolder_1.TeleportContextHold
         this.TeleportContext.UseKeepMovementMode = !1;
         let s = void 0;
         r = void 0;
-        o?.Valid && (this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures?.KeepKite && (e = o.GetComponent(112))?.GetIsHooking() && "KiteHook" === e.GetCurrentTarget()?.GetHookInteractType() && (this.TeleportContext.UseKeepKite = !0); this.TeleportContext.UseKeepKite ? (this.TeleportContext.UseKeepMovementMode = !0; s = 6; r = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures && (e = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(this.TeleportContext.SeamlessConfig)) && (this.TeleportContext.UseKeepMovementMode = !0; s = e[0]; r = e[1]); this.TeleportContext.SeamlessConfig?.LeastTime) && (this.TeleportContext.UseKeepMovementMode ? this.TeleportContext.UseTreadmill = !1 : this.TeleportContext.UseTreadmill = !0);
+        o?.Valid && (this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures?.KeepKite && (e = o.GetComponent(113))?.GetIsHooking() && "KiteHook" === e.GetCurrentTarget()?.GetHookInteractType() && (this.TeleportContext.UseKeepKite = !0); this.TeleportContext.UseKeepKite ? (this.TeleportContext.UseKeepMovementMode = !0; s = 6; r = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures && (e = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(this.TeleportContext.SeamlessConfig)) && (this.TeleportContext.UseKeepMovementMode = !0; s = e[0]; r = e[1]); this.TeleportContext.SeamlessConfig?.LeastTime) && (this.TeleportContext.UseKeepMovementMode ? this.TeleportContext.UseTreadmill = !1 : this.TeleportContext.UseTreadmill = !0);
         this.TeleportContext.UseTreadmill && (this.TeleportContext.Treadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "传送:地板资产加载(开始)"); this.TeleportContext.Treadmill.Init(this.TeleportContext.SeamlessConfig; e =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "传送:地板资产加载(完成)");
@@ -50,7 +50,7 @@ class TeleportSeamlessHelper extends TeleportContextHolder_1.TeleportContextHold
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 51, "传送:保持运动模式开始");
             this.TeleportContext.KeepMovementMode?.AppearEffect()
         }));
-        this.TeleportContext.UseKeepKite && (e = (o?.GetComponent(112))?.GetCurrentTargetEntity()?.Entity; this.TeleportContext.KeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, e && o ? (this.TeleportContext.KeepKite.SetInitData(e, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 40, "传送:风筝资产加载(开始)"); this.TeleportContext.KeepKite.Init(this.TeleportContext.SeamlessConfig; t =>
+        this.TeleportContext.UseKeepKite && (e = (o?.GetComponent(113))?.GetCurrentTargetEntity()?.Entity; this.TeleportContext.KeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, e && o ? (this.TeleportContext.KeepKite.SetInitData(e, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 40, "传送:风筝资产加载(开始)"); this.TeleportContext.KeepKite.Init(this.TeleportContext.SeamlessConfig; t =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 40, "传送:风筝资产加载(完成)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 51, "传送:伪风筝显形(开始)");
             this.TeleportContext.KeepKite?.AppearEffect(e =>
@@ -109,7 +109,7 @@ class TeleportSeamlessHelper extends TeleportContextHolder_1.TeleportContextHold
                 this.TeleportContext.TreadmillAppeared?.SetResult(!0), o()
             });
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3);
-            t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(195)?.StopModelBuffer(), Vector_1.Vector.Create());
+            t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(196)?.StopModelBuffer(), Vector_1.Vector.Create());
             this.TeleportContext.Treadmill.GetLockOnLocation(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "无缝传送:计算中间场景信息", ["角色中间位置", t], ["角色当前旋转", e.ActorRotationProxy], ["相机当前旋转", CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.CameraRotation]), e.TeleportAndFindStandLocation(t), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0)
         })) : o()
     }

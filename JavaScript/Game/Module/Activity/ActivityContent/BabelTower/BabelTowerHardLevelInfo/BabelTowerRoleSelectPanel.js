@@ -191,7 +191,7 @@ class RoleListItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         super(...arguments);
         this.Data = void 0;
         this.pAd = new MediumItemGrid_1.MediumItemGrid;
-        this.Kmy = (e, t, i) =>
+        this.zCy = (e, t, i) =>
         {
             if (0 !== i) return !0;
             var r;
@@ -213,7 +213,7 @@ class RoleListItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     {
         this.pAd.Initialize(this.RootActor);
         this.pAd.SetToggleInteractive(!0);
-        this.pAd.BindOnCanExecuteChange(this.Kmy);
+        this.pAd.BindOnCanExecuteChange(this.zCy);
         this.pAd.BindOnExtendToggleStateChanged(this.Qnv);
         this.pAd.SetUseFixedAsync(!0)
     }

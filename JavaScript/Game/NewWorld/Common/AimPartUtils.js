@@ -41,7 +41,7 @@ class AimPart
     }
     InitSceneItem(t)
     {
-        this.SceneItemHit = this.OwnerBase.Entity.GetComponent(172);
+        this.SceneItemHit = this.OwnerBase.Entity.GetComponent(173);
         this.BoneNameString = t.BoneName ?? "";
         this.Offset.X = t.Offset.X ?? 0;
         this.Offset.Y = t.Offset.Y ?? 0;

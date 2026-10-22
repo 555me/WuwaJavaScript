@@ -152,11 +152,11 @@ this.IFc]]
     {
         var i = new UiAsyncTask_1.UiAsyncTask("PhoneMsgSelfChatItem.TryLoadDynamicDialogNode", async () =>
         {
-            await this.Ohy(t)
+            await this.j1y(t)
         });
         this.RunAsyncTask(i)
     }
-    async Ohy(t)
+    async j1y(t)
     {
         var i = this.GetItem(21);
         t ? (i.SetUIActive(!0); this.h$p !== t && (this.h$p = t; this.l$p(); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp) && this.tbp.IsValid() && (t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (t = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(t); this.ibp.PlayLevelSequenceByName("Idle"))) : (this.h$p = ""; i.SetUIActive(!1))

@@ -34,17 +34,17 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.vCS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.yCS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.SCS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.MCS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUnpossessed; this.ECS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetActorHidden; this.ICS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.TCS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill; this.RCS), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.owS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.nwS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.swS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead; this.awS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUnpossessed; this.hwS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetActorHidden; this.lwS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this._wS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill; this.uwS), !0
     }
     static OnClear()
     {
-        return this.StopPlayerGroupPatrol("MonsterGroupPatrolController.OnClear"), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole; this.vCS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.yCS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle; this.SCS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.MCS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUnpossessed; this.ECS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetActorHidden; this.ICS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.TCS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.RCS);
+        return this.StopPlayerGroupPatrol("MonsterGroupPatrolController.OnClear"), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole; this.owS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.nwS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle; this.swS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead; this.awS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUnpossessed; this.hwS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetActorHidden; this.lwS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this._wS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.uwS);
         this.Ozp.clear();
         this.eq0.clear(), !0
     }
     static OnTick(e)
     {
-        if (this.LCS(e); this.wCS(e); this.mie += e, !(this.mie < INTERVAL_TIME))
+        if (this.cwS(e); this.dwS(e); this.mie += e, !(this.mie < INTERVAL_TIME))
         {
             this.mie = 0;
             this.Gzp();
@@ -60,11 +60,11 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
                     2 === o.GetAllMonsterInState() && o.CheckMonsterMoveSpeed(), o.TickWatchdog(r), o.ShouldRemove() && (t = t || []).push(i[0])
                 }
                 if (t)
-                    for (const a of t) this.bCS?.GroupEntityId === a && this.StopPlayerGroupPatrol("参与的群组巡逻结束"), ModelManager_1.ModelManager.MonsterGroupPatrolModel?.RemoveMonsterGroup(a)
+                    for (const a of t) this.mwS?.GroupEntityId === a && this.StopPlayerGroupPatrol("参与的群组巡逻结束"), ModelManager_1.ModelManager.MonsterGroupPatrolModel?.RemoveMonsterGroup(a)
             }
         }
     }
-    static wCS(t)
+    static dwS(t)
     {
         var e = t * MathUtils_1.MathUtils.MillisecondToSecond * Time_1.Time.TimeDilation * Time_1.Time.FlowTimeDilation;
         if (!(e <= MathUtils_1.MathUtils.SmallNumber))
@@ -79,7 +79,7 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
         var i = ModelManager_1.ModelManager.MonsterGroupPatrolModel;
         if (i)
             if (o.Entities.includes(r))
-                if (this.eq0.set(e.Id, t); e.GetComponent(349)?.OnGroupPatrolRegistered(); i.GetMonsterGroup(t))
+                if (this.eq0.set(e.Id, t); e.GetComponent(351)?.OnGroupPatrolRegistered(); i.GetMonsterGroup(t))
                 {
                     e = i.TryAddMonsterToGroup(t, r);
                     if (e)
@@ -88,17 +88,17 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
                         a?.RegisteredPbDataIds.delete(r);
                         0 === a?.RegisteredPbDataIds.size && this.Ozp.delete(t)
                     }
-                    else this.PCS(t, r, o);
+                    else this.gwS(t, r, o);
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 已有群组，尝试补充新成员", ["GroupEntityId", t], ["PbDataId", r], ["Success", e])
                 }
         else
         {
-            const a = this.ACS(t, o);
+            const a = this.fwS(t, o);
             a.RegisteredPbDataIds.has(r) || (a.RegisteredPbDataIds.add(r); this.mie = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 注册群组巡逻成员", ["GroupEntityId", t], ["PbDataId", r], ["CurrentCount", a.RegisteredPbDataIds.size], ["ExpectedCount", o.Entities.length]))
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 注册的PbDataId不在群组配置中", ["GroupEntityId", t], ["PbDataId", r])
     }
-    static ACS(t, e)
+    static fwS(t, e)
     {
         let r = this.Ozp.get(t);
         return r || (r = {
@@ -106,9 +106,9 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
             RegisteredPbDataIds: new Set
         }; this.Ozp.set(t, r)), r
     }
-    static PCS(t, e, r)
+    static gwS(t, e, r)
     {
-        this.ACS(t, r).RegisteredPbDataIds.add(e);
+        this.fwS(t, r).RegisteredPbDataIds.add(e);
         this.mie = 0
     }
     static RemoveEntityFromMonsterGroup(t, e)
@@ -147,16 +147,16 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
         var r = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterGroup(t);
         o = r?.HasValidPlayerPlaceholder() ?? !1;
         if (!r || !o) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol.Player] 加入失败，群组或玩家占位无效", ["GroupEntityId", t], ["HasGroup", !!r], ["HasPlayerPlaceholder", o]), !1;
-        o = this.bCS;
+        o = this.mwS;
         if (o?.GroupEntityId !== t || o.PlayerEntityId !== e.Id)
         {
             var o = e.GetComponent(3);
-            i = e.GetComponent(50);
+            i = e.GetComponent(51);
             a = e.GetComponent(32);
             _ = i?.CharacterMovement;
             if (!(e.Active && o?.Valid && o.Active && i?.Valid && i.Active && a?.Valid && a.Active && _)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol.Player] 加入失败，玩家巡逻组件无效", ["GroupEntityId", t], ["PlayerEntityId", e.Id], ["HasActorComp", !!o], ["HasMoveComp", !!i], ["HasCustomActionComp", !!a]), !1;
             this.StopPlayerGroupPatrol("切换参与的群组巡逻");
-            var n = e.GetComponent(193);
+            var n = e.GetComponent(194);
             s = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t)?.Id ?? 0;
             l = Vector_1.Vector.Create();
             s = (l.DeepCopy(o.ActorLocationProxy),
@@ -167,8 +167,8 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
                 ActorComp: o,
                 MoveComp: i,
                 CustomActionComp: a,
-                AnimComp: e.GetComponent(195),
-                TagComp: e.GetComponent(225),
+                AnimComp: e.GetComponent(196),
+                TagComp: e.GetComponent(227),
                 UnifiedComp: n,
                 EcologyGameplayType: r.EnableEcologyAnimBlueprint ? r.EcologyAnimBlueprint : void 0,
                 InitialPlacementPending: !1,
@@ -193,45 +193,45 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
                 State: 0
             });
             if (!r.TryGetPlayerPlaceholderWorldLocation(s.TargetLocation)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol.Player] 加入失败，无法计算玩家实时占位", ["GroupEntityId", t], ["PlayerEntityId", e.Id]), !1;
-            if (s.LastTargetLocation.DeepCopy(s.TargetLocation); this.bCS = s; this.DCS(!0, s), !this.UCS(s, r)) return this.StopPlayerGroupPatrol("首次移动到玩家占位失败"), !1;
-            this.xCS(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol.Player] 玩家开始参与群组巡逻", ["GroupEntityId", t], ["PlayerEntityId", e.Id], ["TargetLocation", s.TargetLocation])
+            if (s.LastTargetLocation.DeepCopy(s.TargetLocation); this.mwS = s; this.CwS(!0, s), !this.pwS(s, r)) return this.StopPlayerGroupPatrol("首次移动到玩家占位失败"), !1;
+            this.vwS(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol.Player] 玩家开始参与群组巡逻", ["GroupEntityId", t], ["PlayerEntityId", e.Id], ["TargetLocation", s.TargetLocation])
         }
         return !0
     }
     static StopPlayerGroupPatrol(t)
     {
-        var e = this.bCS;
-        e && (this.bCS = void 0; this.kCS(e); this.OCS(e); this.qCS(e); this.FCS(e); this.NCS(e), e.MoveComp.Valid && e.MoveComp.Active && e.MoveComp.MoveController.IsMoving() && e.MoveComp.MoveController.StopMove("MonsterGroupPatrolController.StopPlayerGroupPatrol:" + t), e.MoveComp.Valid && e.MoveComp.Active && e.MoveComp.SetMaxSpeed(e.OriginalMaxSpeed), e.UnifiedComp?.Valid && e.UnifiedComp.Active && e.UnifiedComp.MarkWalkOrRun(e.OriginalIsWalkMode, !1); this.DCS(!1, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol.Player] 玩家结束参与群组巡逻", ["GroupEntityId", e.GroupEntityId], ["PlayerEntityId", e.PlayerEntityId], ["Reason", t])
+        var e = this.mwS;
+        e && (this.mwS = void 0; this.SwS(e); this.EwS(e); this.IwS(e); this.TwS(e); this.RwS(e), e.MoveComp.Valid && e.MoveComp.Active && e.MoveComp.MoveController.IsMoving() && e.MoveComp.MoveController.StopMove("MonsterGroupPatrolController.StopPlayerGroupPatrol:" + t), e.MoveComp.Valid && e.MoveComp.Active && e.MoveComp.SetMaxSpeed(e.OriginalMaxSpeed), e.UnifiedComp?.Valid && e.UnifiedComp.Active && e.UnifiedComp.MarkWalkOrRun(e.OriginalIsWalkMode, !1); this.CwS(!1, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol.Player] 玩家结束参与群组巡逻", ["GroupEntityId", e.GroupEntityId], ["PlayerEntityId", e.PlayerEntityId], ["Reason", t])
     }
-    static VCS(t)
+    static LwS(t)
     {
         t.EcologyTagApplied || t.EcologyGameplayType === IComponent_1.EGroupAiEcologyGameplayType.FloatParade && t.TagComp && (t.TagComp.TagContainer.UpdateExactTag(1, 1804539258, 1); t.EcologyTagApplied = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol.Player] 玩家添加巡逻生态Tag", ["GroupEntityId", t.GroupEntityId], ["PlayerEntityId", t.PlayerEntityId], ["EcologyGameplayType", t.EcologyGameplayType], ["State", t.State], ["MoveControllerMoving", t.MoveComp.MoveController.IsMoving()], ["PlayerLocation", t.ActorComp.ActorLocationProxy], ["TargetLocation", t.TargetLocation], ["Distance", Vector_1.Vector.DistXY(t.ActorComp.ActorLocationProxy, t.TargetLocation)])
     }
-    static qCS(t)
+    static IwS(t)
     {
         t.EcologyTagApplied && (t.EcologyTagApplied = !1; t.EcologyGameplayType === IComponent_1.EGroupAiEcologyGameplayType.FloatParade) && t.TagComp?.TagContainer.UpdateExactTag(1, 1804539258, -1)
     }
-    static xCS(t)
+    static vwS(t)
     {
         if (!(t.GroupSyncTagListenerActive || t.GroupOwnerPbDataId <= 0) && t.TagComp)
         {
-            t.GroupSyncTagListenerActive = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.HCS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.JpS);
-            for (const e of ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetGroupSyncTagIds(t.GroupOwnerPbDataId) ?? []) this.HCS(t.GroupOwnerPbDataId, e)
+            t.GroupSyncTagListenerActive = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.wwS), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.GbS);
+            for (const e of ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetGroupSyncTagIds(t.GroupOwnerPbDataId) ?? []) this.wwS(t.GroupOwnerPbDataId, e)
         }
     }
-    static kCS(t)
+    static SwS(t)
     {
-        if (t.GroupSyncTagListenerActive && (t.GroupSyncTagListenerActive = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.HCS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.JpS)), t.TagComp)
+        if (t.GroupSyncTagListenerActive && (t.GroupSyncTagListenerActive = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagAdded; this.wwS), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGroupAiSyncTagRemoved; this.GbS)), t.TagComp)
             for (const e of t.GroupSyncedTagIds) t.TagComp.RemoveTag(e);
         t.GroupSyncedTagIds.clear()
     }
-    static LCS(t)
+    static cwS(t)
     {
         var e, r, o, i;
-        a = this.bCS;
-        a && (e = this.$CS(a)) && (r = this.WCS(a); o = Vector_1.Vector.DistXY(a.ActorComp.ActorLocationProxy, a.TargetLocation); i = e.GetCaptainMoveState(); this.KCS(a, i); this.QCS(a, t); this.XCS(a, e, o, r, i) || (e.UsePrecisePlayerFollow() ? this.YCS(a, e, o, r, t) : this.zCS(a, e, o, r, i)))
+        a = this.mwS;
+        a && (e = this.PwS(a)) && (r = this.AwS(a); o = Vector_1.Vector.DistXY(a.ActorComp.ActorLocationProxy, a.TargetLocation); i = e.GetCaptainMoveState(); this.DwS(a, i); this.UwS(a, t); this.xwS(a, e, o, r, i) || (e.UsePrecisePlayerFollow() ? this.BwS(a, e, o, r, t) : this.kwS(a, e, o, r, i)))
     }
-    static $CS(t)
+    static PwS(t)
     {
         var e = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterGroup(t.GroupEntityId);
         if (e && !e.ShouldRemove() && t.ActorComp.Valid && t.ActorComp.Active && t.ActorComp.Entity.Active && t.MoveComp.Valid && t.MoveComp.Active && t.CustomActionComp.Valid && t.CustomActionComp.Active)
@@ -241,49 +241,49 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
         }
         else this.StopPlayerGroupPatrol("群组或玩家运行态失效")
     }
-    static XCS(t, e, r, o, i)
+    static xwS(t, e, r, o, i)
     {
         var a;
-        return !t.InitialPlacementCompleted && (t.InitialTurnStarted || (this.JCS(t, e, r, o), (a = t.MoveComp.MoveController).IsMoving() ? a.GetMoveToLocationLogic()?.UpdateConfigMoveState(i) : t.InitialPlacementPending && r <= o ? this.ZCS(t, e) : o < r && this.epS(t, e)), !0)
+        return !t.InitialPlacementCompleted && (t.InitialTurnStarted || (this.GwS(t, e, r, o), (a = t.MoveComp.MoveController).IsMoving() ? a.GetMoveToLocationLogic()?.UpdateConfigMoveState(i) : t.InitialPlacementPending && r <= o ? this.OwS(t, e) : o < r && this.qwS(t, e)), !0)
     }
-    static ZCS(t, e)
+    static OwS(t, e)
     {
         e = e.CaptainInfo?.ActorComp;
         e?.Valid && e.Active ? (t.InitialPlacementPending = !1; t.InitialTurnStarted = !0; t.InitialTurnAction = t.CustomActionComp.AddCustomSetTurnToTarget(e, 0, 1, () =>
         {
-            this.tpS(t)
+            this.FwS(t)
         }), t.InitialTurnAction || (t.InitialTurnStarted = !1; this.StopPlayerGroupPatrol("首次就位转向动作创建失败"))) : this.StopPlayerGroupPatrol("首次就位转向目标失效")
     }
-    static tpS(t)
+    static FwS(t)
     {
         var e;
-        this.bCS === t && t.InitialTurnStarted && (t.InitialTurnStarted = !1; t.InitialTurnAction = void 0, !(e = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterGroup(t.GroupEntityId)) || e.ShouldRemove() ? this.StopPlayerGroupPatrol("首次就位转向完成时群组失效") : this.ipS(t))
+        this.mwS === t && t.InitialTurnStarted && (t.InitialTurnStarted = !1; t.InitialTurnAction = void 0, !(e = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterGroup(t.GroupEntityId)) || e.ShouldRemove() ? this.StopPlayerGroupPatrol("首次就位转向完成时群组失效") : this.NwS(t))
     }
-    static OCS(t)
+    static EwS(t)
     {
         var e;
         t.InitialTurnStarted && (t.InitialTurnStarted = !1; e = t.InitialTurnAction; t.InitialTurnAction = void 0, e?.Abort(!1))
     }
-    static zCS(t, e, r, o, i)
+    static kwS(t, e, r, o, i)
     {
-        this.FCS(t);
-        this.rpS(t, e, r, o);
+        this.TwS(t);
+        this.VwS(t, e, r, o);
         var a = t.MoveComp.MoveController;
-        a.IsMoving() ? a.GetMoveToLocationLogic()?.UpdateConfigMoveState(i) : o < r && this.epS(t, e)
+        a.IsMoving() ? a.GetMoveToLocationLogic()?.UpdateConfigMoveState(i) : o < r && this.qwS(t, e)
     }
-    static ipS(t)
+    static NwS(t)
     {
         t.InitialPlacementPending = !1;
         t.InitialPlacementCompleted = !0;
-        this.VCS(t)
+        this.LwS(t)
     }
-    static epS(t, e)
+    static qwS(t, e)
     {
-        this.UCS(t, e) || (t.MoveFailureCount++, t.MoveFailureCount >= PLAYER_PATROL_MAX_MOVE_FAILURES && this.StopPlayerGroupPatrol("移动到玩家占位连续失败"))
+        this.pwS(t, e) || (t.MoveFailureCount++, t.MoveFailureCount >= PLAYER_PATROL_MAX_MOVE_FAILURES && this.StopPlayerGroupPatrol("移动到玩家占位连续失败"))
     }
-    static UCS(e, t)
+    static pwS(e, t)
     {
-        if (this.bCS !== e) return !1;
+        if (this.mwS !== e) return !1;
         e.MovePosition.DeepCopy(e.TargetLocation);
         var t = t.GetCaptainMoveState();
         r = {
@@ -294,80 +294,80 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
             },
             CallbackList: [t =>
             {
-                this.opS(e, t)
+                this.HwS(e, t)
             }],
-            Distance: this.WCS(e),
+            Distance: this.AwS(e),
             MoveState: t,
             ReturnTimeoutFailed: PLAYER_PATROL_RETURN_TIMEOUT,
             ForceResetOnLargeDelta: !0,
             LargeDeltaResetMinMove: PLAYER_PATROL_LARGE_DELTA_RESET_MIN_MOVE
         };
-        return 0 === e.State && this.npS(e, 1);
-        this.KCS(e, t), e.MoveComp.MoveController.NavigateMoveToLocation(r, !0, !0, "MonsterGroupPatrolController.StartPlayerMoveToPlaceholder")
+        return 0 === e.State && this.jwS(e, 1);
+        this.DwS(e, t), e.MoveComp.MoveController.NavigateMoveToLocation(r, !0, !0, "MonsterGroupPatrolController.StartPlayerMoveToPlaceholder")
     }
-    static opS(t, e)
+    static HwS(t, e)
     {
-        this.bCS === t && 0 !== e && (1 === e ? (t.MoveFailureCount = 0, t.InitialPlacementCompleted || (t.InitialPlacementPending = !0)) : (t.MoveFailureCount++, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol.Player] 玩家移动到实时占位失败", ["GroupEntityId", t.GroupEntityId], ["PlayerEntityId", t.PlayerEntityId], ["Result", e], ["FailureCount", t.MoveFailureCount]), t.MoveFailureCount >= PLAYER_PATROL_MAX_MOVE_FAILURES && this.StopPlayerGroupPatrol("移动到玩家占位连续失败")))
+        this.mwS === t && 0 !== e && (1 === e ? (t.MoveFailureCount = 0, t.InitialPlacementCompleted || (t.InitialPlacementPending = !0)) : (t.MoveFailureCount++, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol.Player] 玩家移动到实时占位失败", ["GroupEntityId", t.GroupEntityId], ["PlayerEntityId", t.PlayerEntityId], ["Result", e], ["FailureCount", t.MoveFailureCount]), t.MoveFailureCount >= PLAYER_PATROL_MAX_MOVE_FAILURES && this.StopPlayerGroupPatrol("移动到玩家占位连续失败")))
     }
-    static JCS(t, e, r, o)
+    static GwS(t, e, r, o)
     {
         e = e.GetCaptainMaxSpeed();
         e <= 0 || (r = MathUtils_1.MathUtils.Clamp(r / o, PLAYER_PATROL_MIN_SPEED_RATE, PLAYER_PATROL_MAX_SPEED_RATE), t.MoveComp.SetMaxSpeed(e * r))
     }
-    static rpS(t, e, r, o)
+    static VwS(t, e, r, o)
     {
         e = e.GetCaptainMaxSpeed();
-        e <= 0 || (r = MathUtils_1.MathUtils.Clamp(r / o, PLAYER_PATROL_MIN_SPEED_RATE, PLAYER_PATROL_MAX_SPEED_RATE), t.AnimComp?.HasKuroRootMotion && (t.MoveComp.SetMaxSpeed(t.OriginalMaxSpeed); this.spS(t, 1, r))) || (this.NCS(t), t.MoveComp.SetMaxSpeed(e * r))
+        e <= 0 || (r = MathUtils_1.MathUtils.Clamp(r / o, PLAYER_PATROL_MIN_SPEED_RATE, PLAYER_PATROL_MAX_SPEED_RATE), t.AnimComp?.HasKuroRootMotion && (t.MoveComp.SetMaxSpeed(t.OriginalMaxSpeed); this.$wS(t, 1, r))) || (this.RwS(t), t.MoveComp.SetMaxSpeed(e * r))
     }
-    static apS(t)
+    static WwS(t)
     {
         t.PreciseFollowActive || (t.PreciseFollowActive = !0, t.MoveComp.AddInputMovementLock(PLAYER_PRECISE_PATROL_INPUT_MOVEMENT_LOCK), t.MoveComp.SetMaxSpeed(t.OriginalMaxSpeed))
     }
-    static FCS(t)
+    static TwS(t)
     {
-        t.PreciseFollowActive && (t.PreciseFollowActive = !1, t.MoveComp.RemoveInputMovementLock(PLAYER_PRECISE_PATROL_INPUT_MOVEMENT_LOCK), t.ActorComp.ClearInput(!0); 2 === t.RootMotionScaleMode) && this.NCS(t)
+        t.PreciseFollowActive && (t.PreciseFollowActive = !1, t.MoveComp.RemoveInputMovementLock(PLAYER_PRECISE_PATROL_INPUT_MOVEMENT_LOCK), t.ActorComp.ClearInput(!0); 2 === t.RootMotionScaleMode) && this.RwS(t)
     }
-    static YCS(t, e, r, o, i)
+    static BwS(t, e, r, o, i)
     {
         var a, _;
         n = t.MoveComp;
-        !n.CanMove() || n.MoveController.IsMoving() || 1 !== (a = n.CharacterMovement?.MovementMode) && 2 !== a ? this.FCS(t) : (this.apS(t), t.AnimComp?.HasKuroRootMotion ? this.spS(t, 2, 0) : 2 === t.RootMotionScaleMode && this.NCS(t), (a = Math.min(i * MathUtils_1.MathUtils.MillisecondToSecond * Time_1.Time.TimeDilation * Time_1.Time.FlowTimeDilation, PLAYER_PATROL_MAX_DELTA_SECONDS)) <= MathUtils_1.MathUtils.SmallNumber || r <= MathUtils_1.MathUtils.KindaSmallNumber ? t.ActorComp.SetInputDirect(Vector_1.Vector.ZeroVectorProxy) : (i = t.ActorComp.ActorLocationProxy; _ = t.TargetLocation.X - i.X; i = t.TargetLocation.Y - i.Y, t.PreciseMoveOffset.Set(_, i, 0), t.ActorComp.SetInputFacing(t.PreciseMoveOffset), t.ActorComp.SetInputDirect(t.ActorComp.ActorForwardProxy); e = 0 < (e = e.GetCaptainMaxSpeed()) ? e : t.OriginalMaxSpeed; o = MathUtils_1.MathUtils.Clamp(r / o, PLAYER_PATROL_MIN_SPEED_RATE, PLAYER_PATROL_MAX_SPEED_RATE); e = Math.min(e * o * a, r), t.PreciseMoveOffset.Set(_ / r * e, i / r * e, 0), n.MoveCharacter(t.PreciseMoveOffset, a, "MonsterGroupPatrol.PlayerPreciseFollow")))
+        !n.CanMove() || n.MoveController.IsMoving() || 1 !== (a = n.CharacterMovement?.MovementMode) && 2 !== a ? this.TwS(t) : (this.WwS(t), t.AnimComp?.HasKuroRootMotion ? this.$wS(t, 2, 0) : 2 === t.RootMotionScaleMode && this.RwS(t), (a = Math.min(i * MathUtils_1.MathUtils.MillisecondToSecond * Time_1.Time.TimeDilation * Time_1.Time.FlowTimeDilation, PLAYER_PATROL_MAX_DELTA_SECONDS)) <= MathUtils_1.MathUtils.SmallNumber || r <= MathUtils_1.MathUtils.KindaSmallNumber ? t.ActorComp.SetInputDirect(Vector_1.Vector.ZeroVectorProxy) : (i = t.ActorComp.ActorLocationProxy; _ = t.TargetLocation.X - i.X; i = t.TargetLocation.Y - i.Y, t.PreciseMoveOffset.Set(_, i, 0), t.ActorComp.SetInputFacing(t.PreciseMoveOffset), t.ActorComp.SetInputDirect(t.ActorComp.ActorForwardProxy); e = 0 < (e = e.GetCaptainMaxSpeed()) ? e : t.OriginalMaxSpeed; o = MathUtils_1.MathUtils.Clamp(r / o, PLAYER_PATROL_MIN_SPEED_RATE, PLAYER_PATROL_MAX_SPEED_RATE); e = Math.min(e * o * a, r), t.PreciseMoveOffset.Set(_ / r * e, i / r * e, 0), n.MoveCharacter(t.PreciseMoveOffset, a, "MonsterGroupPatrol.PlayerPreciseFollow")))
     }
-    static spS(t, e, r)
+    static $wS(t, e, r)
     {
         var o = t.ActorComp.Owner;
-        return o instanceof UE.Character && (t.RootMotionScaleMode !== e && (this.NCS(t); t.SavedRootMotionScale = o.GetAnimRootMotionTranslationScale(); t.RootMotionScaleMode = e); o.SetAnimRootMotionTranslationScale(r), !0)
+        return o instanceof UE.Character && (t.RootMotionScaleMode !== e && (this.RwS(t); t.SavedRootMotionScale = o.GetAnimRootMotionTranslationScale(); t.RootMotionScaleMode = e); o.SetAnimRootMotionTranslationScale(r), !0)
     }
-    static NCS(t)
+    static RwS(t)
     {
         var e;
         0 !== t.RootMotionScaleMode && ((e = t.ActorComp.Owner) instanceof UE.Character && 0 <= t.SavedRootMotionScale && e.SetAnimRootMotionTranslationScale(t.SavedRootMotionScale); t.SavedRootMotionScale = -1; t.RootMotionScaleMode = 0)
     }
-    static WCS(t)
+    static AwS(t)
     {
         return PLAYER_PATROL_END_DISTANCE + Math.max(PLAYER_PATROL_END_DISTANCE, t.ActorComp.Radius)
     }
-    static QCS(t, e)
+    static UwS(t, e)
     {
         var r = t.ActorComp.ActorLocationProxy;
         o = Vector_1.Vector.DistXY(r, t.LastPlayerLocation);
         i = Vector_1.Vector.DistXY(t.TargetLocation, t.LastTargetLocation);
         r = (t.LastPlayerLocation.DeepCopy(r), t.LastTargetLocation.DeepCopy(t.TargetLocation), Math.min(e * MathUtils_1.MathUtils.MillisecondToSecond * Time_1.Time.TimeDilation * Time_1.Time.FlowTimeDilation, PLAYER_PATROL_MAX_DELTA_SECONDS));
-        r <= MathUtils_1.MathUtils.SmallNumber || (e = i / r, o / r > PLAYER_PATROL_STAND_MAX_SPEED || e > PLAYER_PATROL_STAND_MAX_SPEED ? (t.StationaryTimeSeconds = 0; this.npS(t, 1)) : t.MoveComp.MoveController.IsMoving() ? t.StationaryTimeSeconds = 0 : (t.StationaryTimeSeconds += r, t.StationaryTimeSeconds >= PLAYER_PATROL_STAND_DELAY_SECONDS && this.npS(t, 2)))
+        r <= MathUtils_1.MathUtils.SmallNumber || (e = i / r, o / r > PLAYER_PATROL_STAND_MAX_SPEED || e > PLAYER_PATROL_STAND_MAX_SPEED ? (t.StationaryTimeSeconds = 0; this.jwS(t, 1)) : t.MoveComp.MoveController.IsMoving() ? t.StationaryTimeSeconds = 0 : (t.StationaryTimeSeconds += r, t.StationaryTimeSeconds >= PLAYER_PATROL_STAND_DELAY_SECONDS && this.jwS(t, 2)))
     }
-    static KCS(t, e)
+    static DwS(t, e)
     {
         t.UnifiedComp?.Valid && t.UnifiedComp.Active && t.UnifiedComp.MarkWalkOrRun(e === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1)
     }
-    static npS(t, e)
+    static jwS(t, e)
     {
-        t.State !== e && (t.State = e; this.hpS(t))
+        t.State !== e && (t.State = e; this.KwS(t))
     }
-    static hpS(t)
+    static KwS(t)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol.Player] 玩家巡逻状态变化", ["GroupEntityId", t.GroupEntityId], ["PlayerEntityId", t.PlayerEntityId], ["State", t.State])
     }
-    static DCS(t, e)
+    static CwS(t, e)
     {
         e.CustomActionComp.SetPlayerControlImmediately(t)
     }
@@ -375,51 +375,51 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
 exports.MonsterGroupPatrolController = MonsterGroupPatrolController, (_a = MonsterGroupPatrolController).mie = -0;
 MonsterGroupPatrolController.Ozp = new Map;
 MonsterGroupPatrolController.eq0 = new Map;
-MonsterGroupPatrolController.bCS = void 0;
-MonsterGroupPatrolController.HCS = (t, e) =>
+MonsterGroupPatrolController.mwS = void 0;
+MonsterGroupPatrolController.wwS = (t, e) =>
 {
-    var r = _a.bCS;
+    var r = _a.mwS;
     r && t === r.GroupOwnerPbDataId && r.TagComp && (r.GroupSyncedTagIds.add(e), r.TagComp.HasTag(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol.Player] 玩家已持有群组同步Tag，跳过重复添加", ["GroupEntityId", r.GroupEntityId], ["PlayerEntityId", r.PlayerEntityId], ["TagId", e]) : r.TagComp.AddTag(e))
 };
-MonsterGroupPatrolController.JpS = (t, e) =>
+MonsterGroupPatrolController.GbS = (t, e) =>
 {
-    var r = _a.bCS;
+    var r = _a.mwS;
     if (r && t === r.GroupOwnerPbDataId)
     {
         r.TagComp?.RemoveTag(e);
         for (const o of r.GroupSyncedTagIds) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(o, e) && r.GroupSyncedTagIds.delete(o)
     }
 };
-MonsterGroupPatrolController.vCS = () =>
+MonsterGroupPatrolController.owS = () =>
 {
     _a.StopPlayerGroupPatrol("玩家状态切换")
 };
-MonsterGroupPatrolController.yCS = () =>
+MonsterGroupPatrolController.nwS = () =>
 {
     _a.StopPlayerGroupPatrol("玩家传送")
 };
-MonsterGroupPatrolController.SCS = t =>
+MonsterGroupPatrolController.swS = t =>
 {
-    _a.bCS?.PlayerEntityId === t.PassengerEntity?.Id && _a.StopPlayerGroupPatrol("玩家进入载具")
+    _a.mwS?.PlayerEntityId === t.PassengerEntity?.Id && _a.StopPlayerGroupPatrol("玩家进入载具")
 };
-MonsterGroupPatrolController.MCS = t =>
+MonsterGroupPatrolController.awS = t =>
 {
-    _a.bCS?.PlayerEntityId === t && _a.StopPlayerGroupPatrol("玩家死亡")
+    _a.mwS?.PlayerEntityId === t && _a.StopPlayerGroupPatrol("玩家死亡")
 };
-MonsterGroupPatrolController.ECS = t =>
+MonsterGroupPatrolController.hwS = t =>
 {
-    _a.bCS?.PlayerEntityId === t.Id && _a.StopPlayerGroupPatrol("玩家失去控制权")
+    _a.mwS?.PlayerEntityId === t.Id && _a.StopPlayerGroupPatrol("玩家失去控制权")
 };
-MonsterGroupPatrolController.ICS = (t, e) =>
+MonsterGroupPatrolController.lwS = (t, e) =>
 {
-    e || _a.bCS?.PlayerEntityId !== t || _a.StopPlayerGroupPatrol("玩家实体隐藏")
+    e || _a.mwS?.PlayerEntityId !== t || _a.StopPlayerGroupPatrol("玩家实体隐藏")
 };
-MonsterGroupPatrolController.TCS = (t, e) =>
+MonsterGroupPatrolController._wS = (t, e) =>
 {
-    _a.bCS?.PlayerEntityId === e.Id && _a.StopPlayerGroupPatrol("玩家实体销毁:" + t)
+    _a.mwS?.PlayerEntityId === e.Id && _a.StopPlayerGroupPatrol("玩家实体销毁:" + t)
 };
-MonsterGroupPatrolController.RCS = (t, e) =>
+MonsterGroupPatrolController.uwS = (t, e) =>
 {
-    _a.bCS?.PlayerEntityId === t && _a.StopPlayerGroupPatrol("玩家使用技能:" + e)
+    _a.mwS?.PlayerEntityId === t && _a.StopPlayerGroupPatrol("玩家使用技能:" + e)
 };
 //# sourceMappingURL=MonsterGroupPatrolController.js.map

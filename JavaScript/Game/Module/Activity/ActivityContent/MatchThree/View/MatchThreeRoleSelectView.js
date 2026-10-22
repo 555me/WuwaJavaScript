@@ -31,9 +31,9 @@ class MatchThreeRoleSelectView extends UiViewBase_1.UiViewBase
         this.m0o = [];
         this.Wlo = [];
         this.NOe = -1;
-        this.IKS = !1;
-        this.VWS = 0;
-        this.TKS = () =>
+        this.X_M = !1;
+        this.d_M = 0;
+        this.Y_M = () =>
         {
             var t = new MatchThreeRoleToggleItem_1.MatchThreeRoleToggleItem;
             return t.SetClickCallback((t, e) =>
@@ -49,14 +49,14 @@ class MatchThreeRoleSelectView extends UiViewBase_1.UiViewBase
         {
             this.slo(this.NOe + 1, !0)
         };
-        this.RKS = () =>
+        this.z_M = () =>
         {
             this.CloseMe()
         };
         this.p5t = () =>
         {
             var t;
-            this.A$v && this.CNe && this.OPt.ViewModel && (t = this.m0o[this.NOe])?.IsUnlocked && (this.OPt.ViewModel.SelectedRoleId = t.RoleId; this.CNe.SaveSelectedRoleId(this.OPt.ViewModel.ChapterData.Chapter, t.RoleId); this.OPt.OnRoleSelected?.(); this.IKS = !0; this.CloseMe())
+            this.A$v && this.CNe && this.OPt.ViewModel && (t = this.m0o[this.NOe])?.IsUnlocked && (this.OPt.ViewModel.SelectedRoleId = t.RoleId; this.CNe.SaveSelectedRoleId(this.OPt.ViewModel.ChapterData.Chapter, t.RoleId); this.OPt.OnRoleSelected?.(); this.X_M = !0; this.CloseMe())
         }
     }
     get GTr()
@@ -73,7 +73,7 @@ class MatchThreeRoleSelectView extends UiViewBase_1.UiViewBase
         this.BtnBindInfo = [[9;
 this.KOe], [10;
 this.QOe], [14;
-this.RKS]]
+this.z_M]]
     }
     async OnBeforeStartAsync()
     {
@@ -81,15 +81,15 @@ this.RKS]]
         this.CNe = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMatchThreeController?.GetMatchThreeData();
         this.A$v && (this.m8t = new ButtonItem_1.ButtonItem(this.GetButton(11).RootUIComp); this.m8t.SetFunction(this.p5t); this.aTd());
         this.qXC = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new MatchThreeSkillItem_1.MatchThreeSkillItem; this.GetItem(7).GetOwner());
-        this.wKS();
-        this.LKS(), Promise.resolve()
+        this.J_M();
+        this.Z_M(), Promise.resolve()
     }
     OnBeforeShow()
     {
         if (0 !== this.m0o.length)
         {
             this.NOe = -1;
-            const t = this.PKS();
+            const t = this.euM();
             this.A$v ? this.tFe?.RefreshByData(this.m0o, () =>
             {
                 this.slo(t, !1)
@@ -99,7 +99,7 @@ this.RKS]]
     OnBeforeDestroy()
     {
         this.GetSpine(0)?.AnimationComplete.Clear();
-        this.IKS || this.OPt.OnClosed?.()
+        this.X_M || this.OPt.OnClosed?.()
     }
     OnAfterDestroy()
     {
@@ -109,9 +109,9 @@ this.RKS]]
     {
         var t = (this.GetItem(3) ?? this.GetItem(2))?.GetOwner();
         t = t?.GetComponentByClass(UE.UIHorizontalLayout.StaticClass()) ?? t?.GetComponentByClass(UE.UIVerticalLayout.StaticClass()) ?? t?.GetComponentByClass(UE.UIGridLayout.StaticClass());
-        t && (this.tFe = new GenericLayout_1.GenericLayout(t; this.TKS; this.GetItem(4).GetOwner()))
+        t && (this.tFe = new GenericLayout_1.GenericLayout(t; this.Y_M; this.GetItem(4).GetOwner()))
     }
-    LKS()
+    Z_M()
     {
         var t = this.A$v;
         this.GetItem(2)?.SetUIActive(t);
@@ -122,12 +122,12 @@ this.RKS]]
         this.GetText(13)?.SetUIActive(!1);
         this.GetButton(14)?.RootUIComp.SetUIActive(!0)
     }
-    wKS()
+    J_M()
     {
         if (this.m0o.length = 0; this.CNe)
-            for (const t of this.A$v ? ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetAllRoleConfigs() : [ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetRoleConfig(this.OPt.FocusRoleId)].filter(t => !!t)) this.m0o.push(this.bKS(t))
+            for (const t of this.A$v ? ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetAllRoleConfigs() : [ActivityMatchThreeConfig_1.ActivityMatchThreeConfig.GetRoleConfig(this.OPt.FocusRoleId)].filter(t => !!t)) this.m0o.push(this.tuM(t))
     }
-    bKS(t)
+    tuM(t)
     {
         var e = new MatchThreeRoleToggleItem_1.MatchThreeRoleToggleData;
         return e.RoleId = t.Id;
@@ -135,7 +135,7 @@ this.RKS]]
         e.PreLevel = t.PreLevel;
         e.ShowRedDot = this.CNe.HasNewRoleRedDot(t.Id), e
     }
-    PKS()
+    euM()
     {
         const e = this.A$v ? this.OPt.ViewModel?.SelectedRoleId ?? 0 : this.OPt.FocusRoleId;
         var t = this.m0o.findIndex(t => t.RoleId === e);
@@ -143,9 +143,9 @@ this.RKS]]
     }
     slo(t, e)
     {
-        t < 0 || t >= this.m0o.length || (t === this.NOe ? this.DKS(this.m0o[t]) : (this.NOe = t, e && this.PlayOrReplaySequence(MatchThreeDefine_1.ROLE_SELECT_SWITCH_SEQUENCE); this.A$v && this.tFe?.SelectGridProxy(t); this.DKS(this.m0o[t]); this.kIi()))
+        t < 0 || t >= this.m0o.length || (t === this.NOe ? this.iuM(this.m0o[t]) : (this.NOe = t, e && this.PlayOrReplaySequence(MatchThreeDefine_1.ROLE_SELECT_SWITCH_SEQUENCE); this.A$v && this.tFe?.SelectGridProxy(t); this.iuM(this.m0o[t]); this.kIi()))
     }
-    DKS(t)
+    iuM(t)
     {
         this.CNe && t.ShowRedDot && t.IsUnlocked && (this.CNe.MarkNewRoleRedDotClicked(t.RoleId); t.ShowRedDot = !1; this.A$v) && this.tFe?.GetLayoutItemByIndex(this.NOe)?.Refresh(t, !0; this.NOe)
     }
@@ -158,7 +158,7 @@ this.RKS]]
     {
         var e;
         i = this.GetSpine(0);
-        i && t.SpineAtlasPath && t.SpineSkeletonDataPath && (e = ++this.VWS, await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath, i); e === this.VWS) && i.IsValid() && (i.AnimationComplete.Clear(); i.SetTimeScale(1); i.SetAnimation(0; 1 === this.GTr ? MatchThreeDefine_1.ROLE_SPINE_POSE_ANIM : MatchThreeDefine_1.ROLE_SPINE_IDLE_ANIM, !0))
+        i && t.SpineAtlasPath && t.SpineSkeletonDataPath && (e = ++this.d_M, await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath, i); e === this.d_M) && i.IsValid() && (i.AnimationComplete.Clear(); i.SetTimeScale(1); i.SetAnimation(0; 1 === this.GTr ? MatchThreeDefine_1.ROLE_SPINE_POSE_ANIM : MatchThreeDefine_1.ROLE_SPINE_IDLE_ANIM, !0))
     }
     J_p(t)
     {

@@ -15,7 +15,7 @@ class VideoResourceDiffUpdater extends ResourceDiffUpdater_1.ResourceDiffUpdater
         super(e, s, []);
         this.VideoIds = [];
         this.Gender = -1;
-        this.ogM = [];
+        this.hBM = [];
         this.VideoResType = t
     }
     SetDownloadVideos(e, s)
@@ -23,14 +23,14 @@ class VideoResourceDiffUpdater extends ResourceDiffUpdater_1.ResourceDiffUpdater
         this.VideoIds = e, -1 !== s && (this.Gender = s);
         let t;
         t = 6 === this.VideoResType ? (t = VideoResUpdate_1.VideoResUpdate.GetVideoResPakByVideoIds(e), ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.FilterVideoPacksByGender(t, s)) : VideoResUpdate_1.VideoResUpdate.GetVideoResPak(this.VideoResType);
-        this.ogM = t.filter(e => VideoResUpdate_1.VideoResUpdate.VideoMap.has(e));
-        e = this.ogM.map(e => VideoResUpdate_1.VideoResUpdate.VideoMap.get(e));
+        this.hBM = t.filter(e => VideoResUpdate_1.VideoResUpdate.VideoMap.has(e));
+        e = this.hBM.map(e => VideoResUpdate_1.VideoResUpdate.VideoMap.get(e));
         this.ResPackageInfos = [new VideoResPackageInfo_1.VideoResPackageInfo(e)]
     }
     async UpdateResourceProcedure()
     {
         await super.UpdateResourceProcedure();
-        4 === this.UpdateStatus && VideoResUpdate_1.VideoResUpdate.MountPaksByName(this.ogM)
+        4 === this.UpdateStatus && VideoResUpdate_1.VideoResUpdate.MountPaksByName(this.hBM)
     }
     async AnalysisManifests()
     {

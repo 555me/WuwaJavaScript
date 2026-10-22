@@ -98,7 +98,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         for (let e = 0; e < this.s3m.length; e++) this.s3m[e] && t ? this.ShowWeaponByIndex(e) : this.HideWeaponByIndex(e)
     }
-    SLy(t)
+    PBy(t)
     {
         for (let e = this.IBr.length - 1; e >= t; e--) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(this.IBr[e]);
         this.IBr.length = e;
@@ -109,7 +109,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         var t = this.yBr.GetModels(this.nxl);
         this.TBr = t.length;
-        this.SLy(this.TBr);
+        this.PBy(this.TBr);
         for (let e = this.IBr.length; e < this.TBr; e++)
         {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
@@ -130,7 +130,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     Apm(e)
     {
         var t;
-        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "显示武器索引错误", ["weaponIndex", e]) : (t = this.DBr[e]; e = this.IBr[e].Model; this.oVy(e), UiModelUtil_1.UiModelUtil.SetVisible(e; 2 === t))
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "显示武器索引错误", ["weaponIndex", e]) : (t = this.DBr[e]; e = this.IBr[e].Model; this.PWy(e), UiModelUtil_1.UiModelUtil.SetVisible(e; 2 === t))
     }
     ShowAllWeapon(t = !1)
     {
@@ -199,7 +199,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     ReplaceWeaponModel(t, e)
     {
         this.TBr = t.length;
-        this.SLy(this.TBr);
+        this.PBy(this.TBr);
         for (let e = this.IBr.length; e < this.TBr; e++)
         {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
@@ -219,7 +219,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
             const h = this.IBr[e].Model;
             h.CheckGetComponent(0)?.ModelConfigId !== t[e] && (UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(h, n), h.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, () =>
             {
-                this.oVy(h), o()
+                this.PWy(h), o()
             }))
         }
     }
@@ -239,7 +239,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         for (const i of this.IBr)(i.Model?.CheckGetComponent(0))?.SetPlanarReflectionRenderOffset(e, t)
     }
-    oVy(e)
+    PWy(e)
     {
         var t = this.ywr?.GetPlanarReflectionRenderOffsetEnabled();
         void 0 !== t && (e?.CheckGetComponent(0))?.SetPlanarReflectionRenderOffset(t; this.ywr?.GetPlanarReflectionRenderOffset())

@@ -23,72 +23,71 @@ class SpecialSkillXinyuehu extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     {
         super(...arguments);
         this.Nce = void 0;
-        this.TwM = !0;
+        this.J7M = !0;
         this.mBe = void 0;
-        this.UMS = void 0;
-        this.xMS = !1;
-        this.StS = 1;
-        this.mTM = !1;
-        this.BMS = void 0;
-        this.VJy = void 0;
-        this.TcM = t =>
+        this.p2S = void 0;
+        this.v2S = !1;
+        this.X_S = 1;
+        this.i6M = !1;
+        this.y2S = void 0;
+        this.mlS = void 0;
+        this.nDM = t =>
         {
             2 === this.MorphComp?.GetMorphType() && this.ResetMorph()
         };
-        this.kMS = (t, e) =>
+        this.S2S = (t, e) =>
         {
-            e ? this.GMS() : this.OMS()
+            e ? this.M2S() : this.E2S()
         };
-        this.koS = () =>
+        this.DmS = () =>
         {
-            this.GoS()
+            this.UmS()
         };
-        this.EtS = () =>
+        this.z_S = () =>
         {
-            this.GoS()
+            this.UmS()
         }
     }
     OnStart()
     {
         super.OnStart();
         var t = this.GetOwnerEntity();
-        this.Nce = t.GetComponent(70);
-        this.mBe = t.GetComponent(193);
-        this.UMS = t.GetComponent(195);
-        t.GetComponent(17)?.SetFixGetAnimInstance(!0);
-        this.BMS = this.TagComp?.ListenForTagAddOrRemove(903316220; this.kMS);
+        this.Nce = t.GetComponent(71);
+        this.mBe = t.GetComponent(194);
+        this.p2S = t.GetComponent(196);
+        this.y2S = this.TagComp?.ListenForTagAddOrRemove(903316220; this.S2S);
         this.RegisterCodeFunction(CodeFunctionAnimalFoxGetInputForwardAngle_1.CodeFunctionAnimalFoxGetInputForwardAngle.FunctionName, new CodeFunctionAnimalFoxGetInputForwardAngle_1.CodeFunctionAnimalFoxGetInputForwardAngle(this));
-        this.TagComp?.HasTag(903316220) && this.GMS();
-        this.ActorComp?.IsRoleAndCtrlByMe && EventSystem_1.EventSystem.AddWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.OnBeforeBeCaughtWithTarget; this.TcM)
+        this.TagComp?.HasTag(903316220) && this.M2S();
+        this.ActorComp?.IsRoleAndCtrlByMe && EventSystem_1.EventSystem.AddWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.OnBeforeBeCaughtWithTarget; this.nDM)
     }
     OnActivate()
     {
         super.OnActivate();
-        this.xMS && this.GoS()
+        this.v2S && this.UmS()
     }
     OnEnable()
     {
         super.OnEnable();
-        this.TwM = !0;
-        this.xMS && this.GoS()
+        this.J7M = !0;
+        this.v2S && this.UmS()
     }
     OnDisable()
     {
-        this.TwM = !1;
-        this.xMS && this.Nce?.SetInputAngleRanges(void 0), super.OnDisable()
+        this.J7M = !1;
+        this.v2S && this.Nce?.SetInputAngleRanges(void 0), super.OnDisable()
     }
     OnEnd()
     {
-        this.TwM = !1;
-        this.OMS();
-        this.TagComp?.RemoveTagAddOrRemoveListener(903316220; this.kMS);
-        this.BMS?.EndTask();
-        this.BMS = void 0, EventSystem_1.EventSystem.HasWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.OnBeforeBeCaughtWithTarget; this.TcM) && EventSystem_1.EventSystem.RemoveWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.OnBeforeBeCaughtWithTarget; this.TcM), super.OnEnd()
+        this.J7M = !1;
+        this.E2S();
+        this.TagComp?.RemoveTagAddOrRemoveListener(903316220; this.S2S);
+        this.y2S?.EndTask();
+        this.y2S = void 0, EventSystem_1.EventSystem.HasWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.OnBeforeBeCaughtWithTarget; this.nDM) && EventSystem_1.EventSystem.RemoveWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.OnBeforeBeCaughtWithTarget; this.nDM), super.OnEnd()
     }
     OnTick(t)
     {
         super.OnTick(t);
-        this.xMS && this.ItS()
+        this.v2S && this.J_S()
     }
     OnBeforeResetMorph()
     {
@@ -127,38 +126,38 @@ class SpecialSkillXinyuehu extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
                 return ""
         }
     }
-    GMS()
+    M2S()
     {
-        this.xMS || (this.xMS = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeWalkOrRun; this.EtS); this.qMS(); this.GoS())
+        this.v2S || (this.v2S = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeWalkOrRun; this.z_S); this.I2S(); this.UmS())
     }
-    OMS()
+    E2S()
     {
-        this.xMS && (this.xMS = !1; this.Nce?.SetInputAngleRanges(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun; this.EtS); this.FMS(); this.TagComp?.RemoveTag(-1940792318); this.TagComp?.RemoveTag(1204758503); this.gTM())
+        this.v2S && (this.v2S = !1; this.Nce?.SetInputAngleRanges(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun; this.z_S); this.T2S(); this.TagComp?.RemoveTag(-1940792318); this.TagComp?.RemoveTag(1204758503); this.r6M())
     }
-    ItS()
+    J_S()
     {
         if (this.ActorComp?.MoveComp)
         {
             var e = this.Nce ? this.Nce.GetWorldMoveDirectionCache() : this.ActorComp.InputDirectProxy;
-            if (e.IsNearlyZero() || this.UMS?.MainAnimInstance?.HasKuroRootMotionAnim()) this.gTM();
+            if (e.IsNearlyZero() || this.p2S?.MainAnimInstance?.HasKuroRootMotionAnim()) this.r6M();
             else
             {
                 var i = this.ActorComp.ActorForwardProxy;
                 s = this.ActorComp.MoveComp.GravityUp ?? Vector_1.Vector.UpVectorProxy;
                 i = Math.abs(MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(i, e, s));
                 let t = 0;
-                (t = i <= SPEED_REDUCE_ANGLE_THRESHOLD ? 1 : (e = (i - SPEED_REDUCE_ANGLE_THRESHOLD) / (180 - SPEED_REDUCE_ANGLE_THRESHOLD), 1 - (1 - SPEED_REDUCE_MIN_RATIO) * MathUtils_1.MathUtils.Clamp(e, 0, 1))) < this.StS ? this.StS = t : this.StS = MathUtils_1.MathUtils.InterpTo(this.StS, t, Time_1.Time.DeltaTimeSeconds, SPEED_REDUCE_INTERP_SPEED), 1 <= this.StS || void 0 === (s = this.TtS()) ? this.gTM() : (this.mTM = !0; this.ActorComp.MoveComp.SetOverrideMaxSpeed(s * this.StS), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxSetMaxSpeed]", ["BaseMaxSpeed", s], ["SpeedRatioByAngle";
-this.StS], ["angleDeg", i]))
+                (t = i <= SPEED_REDUCE_ANGLE_THRESHOLD ? 1 : (e = (i - SPEED_REDUCE_ANGLE_THRESHOLD) / (180 - SPEED_REDUCE_ANGLE_THRESHOLD), 1 - (1 - SPEED_REDUCE_MIN_RATIO) * MathUtils_1.MathUtils.Clamp(e, 0, 1))) < this.X_S ? this.X_S = t : this.X_S = MathUtils_1.MathUtils.InterpTo(this.X_S, t, Time_1.Time.DeltaTimeSeconds, SPEED_REDUCE_INTERP_SPEED), 1 <= this.X_S || void 0 === (s = this.Z_S()) ? this.r6M() : (this.i6M = !0; this.ActorComp.MoveComp.SetOverrideMaxSpeed(s * this.X_S), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[FoxSetMaxSpeed]", ["BaseMaxSpeed", s], ["SpeedRatioByAngle";
+this.X_S], ["angleDeg", i]))
             }
         }
     }
-    gTM()
+    r6M()
     {
-        this.StS = 1;
+        this.X_S = 1;
         var t = this.ActorComp?.MoveComp;
-        t && this.mTM ? (this.mTM = !1, t.ResetOverrideMaxSpeed(), t.ResetMaxSpeed(this.mBe?.MoveState)) : this.mTM = !1
+        t && this.i6M ? (this.i6M = !1, t.ResetOverrideMaxSpeed(), t.ResetMaxSpeed(this.mBe?.MoveState)) : this.i6M = !1
     }
-    TtS()
+    Z_S()
     {
         var t = this.ActorComp?.MoveComp?.CurrentMovementSettings;
         if (t && this.mBe) switch (this.mBe.MoveState)
@@ -171,10 +170,10 @@ this.StS], ["angleDeg", i]))
                 return t.RunSpeed
         }
     }
-    GoS()
+    UmS()
     {
         var t;
-        this.xMS && ((t = !!this.mBe?.IsWalkMode) ? (this.TagComp?.RemoveTag(1204758503); this.TagComp?.HasTag(-1940792318) || this.TagComp?.AddTag(-1940792318)) : (this.TagComp?.RemoveTag(-1940792318); this.TagComp?.HasTag(1204758503) || this.TagComp?.AddTag(1204758503)); this.TwM) && this.Nce && this.ActorComp?.MoveComp && (!!this.TagComp?.HasTag(500869503) ? this.Nce.SetInputAngleRanges(void 0) : t ? this.Nce.SetInputAngleRanges([
+        this.v2S && ((t = !!this.mBe?.IsWalkMode) ? (this.TagComp?.RemoveTag(1204758503); this.TagComp?.HasTag(-1940792318) || this.TagComp?.AddTag(-1940792318)) : (this.TagComp?.RemoveTag(-1940792318); this.TagComp?.HasTag(1204758503) || this.TagComp?.AddTag(1204758503)); this.J7M) && this.Nce && this.ActorComp?.MoveComp && (!!this.TagComp?.HasTag(500869503) ? this.Nce.SetInputAngleRanges(void 0) : t ? this.Nce.SetInputAngleRanges([
         {
             PassRange: [0, 360],
             ClampRange: [285, 75]
@@ -188,15 +187,15 @@ this.StS], ["angleDeg", i]))
             ClampRange: [160, 200]
         }])))
     }
-    qMS()
+    I2S()
     {
-        this.VJy = this.TagComp?.ListenForTagAddOrRemove(500869503; this.koS)
+        this.mlS = this.TagComp?.ListenForTagAddOrRemove(500869503; this.DmS)
     }
-    FMS()
+    T2S()
     {
-        this.TagComp?.RemoveTagAddOrRemoveListener(500869503; this.koS);
-        this.VJy?.EndTask();
-        this.VJy = void 0
+        this.TagComp?.RemoveTagAddOrRemoveListener(500869503; this.DmS);
+        this.mlS?.EndTask();
+        this.mlS = void 0
     }
 }
 exports.SpecialSkillXinyuehu = SpecialSkillXinyuehu;

@@ -17,7 +17,7 @@ class GenerateSpecialPieceMechanic extends(exports.LevelMechanic = LevelMechanic
         this.MountRound = e;
         this.GenerateCount = s;
         this.TargetType = h;
-        this.j9S = c;
+        this.faM = c;
         this.WOi = o;
         this.FireRound = e + i;
         this.Period = Math.max(1, i)
@@ -35,7 +35,7 @@ class GenerateSpecialPieceMechanic extends(exports.LevelMechanic = LevelMechanic
         var i = this.CreateMountTip(t);
         if (void 0 !== i && e.ShowTip(i.TextId, i.RemainingRounds, i.GenerateCount), !(t < this.FireRound || (t - this.FireRound) % this.Period != 0))
         {
-            i = e.PickGenerateCells(this.GenerateCount; this.j9S);
+            i = e.PickGenerateCells(this.GenerateCount; this.faM);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 88, "[GenerateSpecialPieceMechanic] 机制发动", ["Round", t], ["挂载回合";
 this.MountRound], ["首次发动回合";
 this.FireRound], ["间隔";
@@ -55,7 +55,7 @@ class RecycleSpecialPieceMechanic extends LevelMechanic
         this.EnvId = t;
         this.MountRound = e;
         this.TargetType = i;
-        this.j9S = s;
+        this.faM = s;
         this.WOi = h
     }
     CreateMountTip(t)
@@ -70,7 +70,7 @@ class RecycleSpecialPieceMechanic extends LevelMechanic
             i = e.GetRecycleClearCount(this.TargetType);
             if (!(i <= 0))
             {
-                var s = e.PickGenerateCells(i; this.j9S);
+                var s = e.PickGenerateCells(i; this.faM);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("MatchThree", 97, "[RecycleSpecialPieceMechanic.OnRound] 持续天气补充特殊棋子", ["EnvId";
 this.EnvId], ["Round", t], ["MountRound";
 this.MountRound], ["TargetType";

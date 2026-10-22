@@ -8,7 +8,6 @@ const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
-ObjectUtils_1 = require("../../../../Core/Utils/ObjectUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
@@ -44,15 +43,15 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         this.Iwm = new UE.Vector2D(0, 0);
         this.Twm = new UE.Vector(0, 0, 0);
         this.eXg = !1;
-        this.lvy = void 0;
-        this._vy = new UE.Vector2D(0, 0);
-        this.uvy = !1;
+        this.IIy = void 0;
+        this.TIy = new UE.Vector2D(0, 0);
+        this.RIy = !1;
         this.Fr = () =>
         {
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
             var e = this.Nzt;
             if (this.kzt(); this.eXg) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "引导框连点，不重复执行点击回调");
-            else if (this.eXg = !0, e?.IsValid() && e?.IsInteractable() && this.xzt.bIsUIActive)
+            else if (this.eXg = !0, e?.IsInteractable() && this.xzt.bIsUIActive)
             {
                 if (e.IsA(UE.UIExtendButtonComponent.StaticClass()))
                 {
@@ -117,10 +116,9 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         };
         this.OnTouch = (e, t) =>
         {
-            var i;
-            e = Number(e);
-            o = this.GetButton(0);
-            ObjectUtils_1.ObjectUtils.IsValid(o) && ObjectUtils_1.ObjectUtils.IsValid(this.xzt) && (i = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(e)?.GetPointerEventData()?.pressComponent) && i.GetOwner() === o.GetOwner() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideTouchIdInject, e; this.xzt.GetOwner())
+            var e = Number(e);
+            i = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(e)?.GetPointerEventData()?.pressComponent;
+            i && i.GetOwner() === this.GetButton(0).GetOwner() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideTouchIdInject, e; this.xzt.GetOwner())
         };
         this.Owner = i;
         this.Config = this.Owner.GetGuideStepInfo().ViewData.ViewConf;
@@ -180,16 +178,16 @@ this.Fr]]
     }
     OnBeforeShow()
     {
-        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.lvy = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.lvy = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : ObjectUtils_1.ObjectUtils.IsValid(this.Nzt) && this.Nzt?.FocusListenerDelegate.Bind(() =>
+        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.IIy = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.IIy = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : this.Nzt?.FocusListenerDelegate.Bind(() =>
         {
             this.kzt()
         })
     }
     OnAfterHide()
     {
-        this.lvy = void 0;
-        this.uvy = !1;
-        this.Owner?.Config?.UseMask ? (UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("GuideFocus"), UiNavigationNewController_1.UiNavigationNewController.ResetNavigationFocusForGuide()) : ObjectUtils_1.ObjectUtils.IsValid(this.Nzt) && this.Nzt.FocusListenerDelegate.Unbind()
+        this.IIy = void 0;
+        this.RIy = !1;
+        this.Owner?.Config?.UseMask ? (UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("GuideFocus"), UiNavigationNewController_1.UiNavigationNewController.ResetNavigationFocusForGuide()) : this.Nzt?.FocusListenerDelegate.Unbind()
     }
     OnAfterShow()
     {
@@ -214,25 +212,25 @@ this.Fr]]
     }
     OnTick(e)
     {
-        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.cvy(); this.Pzt?.OnTick(e))
+        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.wIy(); this.Pzt?.OnTick(e))
     }
-    cvy()
+    wIy()
     {
         if (Info_1.Info.IsInGamepad())
         {
-            var e = this.lvy;
+            var e = this.IIy;
             if (e?.IsValid())
             {
                 var t = e.GetPositionInViewportWithPivot(!0, new UE.Vector2D(.5, .5));
-                if (this.uvy)
+                if (this.RIy)
                 {
-                    var i = Math.abs(t.X - this._vy.X);
-                    o = Math.abs(t.Y - this._vy.Y);
+                    var i = Math.abs(t.X - this.TIy.X);
+                    o = Math.abs(t.Y - this.TIy.Y);
                     if (i < GUIDE_CURSOR_FOLLOW_THRESHOLD && o < GUIDE_CURSOR_FOLLOW_THRESHOLD) return
                 }
-                this._vy.X = t.X;
-                this._vy.Y = t.Y;
-                this.uvy = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
+                this.TIy.X = t.X;
+                this.TIy.Y = t.Y;
+                this.RIy = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
             }
         }
     }
@@ -250,8 +248,8 @@ this.Fr]]
             o = [0, 0];
             for (const g of this.Owner.GetGuideStepInfo().ViewData.GetMultiAttachItems() ?? [])
             {
-                var [n, s, u, r] = this.bwm(g);
-                i[0] = Math.min(i[0], n), i[1] = Math.min(i[1], s), o[0] = Math.max(o[0], u), o[1] = Math.max(o[1], r)
+                var [n, s, u, a] = this.bwm(g);
+                i[0] = Math.min(i[0], n), i[1] = Math.min(i[1], s), o[0] = Math.max(o[0], u), o[1] = Math.max(o[1], a)
             }
             this.RootItem.SetPivot(this.Iwm);
             this.Twm.X = i[1];
@@ -265,8 +263,8 @@ this.Fr]]
         this.RootItem.SetHeight(e.Height * t.Y);
         this.RootItem.SetWidth(e.Width * t.X);
         var t = this.xzt;
-        a = this.GetButton(0).RootUIComp;
-        this.Config.ClickAnywhere ? (a.D_K2_SetWorldLocation(UiLayer_1.UiLayer.UiRootItem.D_K2_GetComponentLocation(), !1, void 0, !1); a.SetPivot(UiLayer_1.UiLayer.UiRootItem.GetPivot()); a.SetHeight(UiLayer_1.UiLayer.UiRootItem.Height); a.SetWidth(UiLayer_1.UiLayer.UiRootItem.Width)) : this.Config.ExpandClickArea ? (a.SetPivot(e.GetPivot()); a.SetHeight(e.Height); a.SetWidth(e.Width), a.D_SetRelativeScale3D(e.D_K2_GetComponentScale()), a.D_K2_SetWorldLocation(e.D_K2_GetComponentLocation(), !1, void 0, !1)) : (a.SetPivot(t.GetPivot()); a.SetHeight(t.Height); a.SetWidth(t.Width), a.D_SetRelativeScale3D(t.D_K2_GetComponentScale()), a.D_K2_SetWorldLocation(t.D_K2_GetComponentLocation(), !1, void 0, !1))
+        r = this.GetButton(0).RootUIComp;
+        this.Config.ClickAnywhere ? (r.D_K2_SetWorldLocation(UiLayer_1.UiLayer.UiRootItem.D_K2_GetComponentLocation(), !1, void 0, !1); r.SetPivot(UiLayer_1.UiLayer.UiRootItem.GetPivot()); r.SetHeight(UiLayer_1.UiLayer.UiRootItem.Height); r.SetWidth(UiLayer_1.UiLayer.UiRootItem.Width)) : this.Config.ExpandClickArea ? (r.SetPivot(e.GetPivot()); r.SetHeight(e.Height); r.SetWidth(e.Width), r.D_SetRelativeScale3D(e.D_K2_GetComponentScale()), r.D_K2_SetWorldLocation(e.D_K2_GetComponentLocation(), !1, void 0, !1)) : (r.SetPivot(t.GetPivot()); r.SetHeight(t.Height); r.SetWidth(t.Width), r.D_SetRelativeScale3D(t.D_K2_GetComponentScale()), r.D_K2_SetWorldLocation(t.D_K2_GetComponentLocation(), !1, void 0, !1))
     }
     ApplyBgFollow()
     {

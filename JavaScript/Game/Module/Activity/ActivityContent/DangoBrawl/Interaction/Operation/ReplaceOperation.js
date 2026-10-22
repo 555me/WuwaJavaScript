@@ -37,7 +37,7 @@ class ReplaceOperation
     {
         return ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController()?.GetContext()
     }
-    static get Iay()
+    static get bly()
     {
         return ModelManager_1.ModelManager.DangoBrawlModel?.GetTouchController()?.GetInteractionFsm()
     }
@@ -47,29 +47,29 @@ class ReplaceOperation
     }
     async Execute(e)
     {
-        return ReplaceOperation.BbS()
+        return ReplaceOperation.s7S()
     }
     CanExecute(e)
     {
         var a;
         r = ReplaceOperation.nx;
-        o = ReplaceOperation.Iay;
-        return void 0 !== r && void 0 !== o && !(void 0 === (r = o.GetPayLoad()) || !ReplaceOperation.Oay(r)) && (o = ReplaceOperation.wTv?.Data.BagpackData; a = ReplaceOperation.wTv?.Data.BenchData, void 0 !== o) && void 0 !== a && (a = r.LastTarget.Bag, DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(o, r.Visual, a.LeftTopPos, a.Rotate) !== DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Cannot)
+        o = ReplaceOperation.bly;
+        return void 0 !== r && void 0 !== o && !(void 0 === (r = o.GetPayLoad()) || !ReplaceOperation.Vly(r)) && (o = ReplaceOperation.wTv?.Data.BagpackData; a = ReplaceOperation.wTv?.Data.BenchData, void 0 !== o) && void 0 !== a && (a = r.LastTarget.Bag, DangoBrawlPlaceUtil_1.DangoBrawlPlaceUtil.EvaluatePrimaryMode(o, r.Visual, a.LeftTopPos, a.Rotate) !== DangoBrawlPlaceUtil_1.EDangoBrawlPlaceMode.Cannot)
     }
-    static async BbS()
+    static async s7S()
     {
         var e, a, r;
         o = ReplaceOperation.wTv;
         t = ReplaceOperation.nx;
-        i = ReplaceOperation.Iay;
-        return void 0 !== o && void 0 !== t && void 0 !== i && (void 0 === (t = i.GetPayLoad()) || !ReplaceOperation.Oay(t) || (e = o.Data.BagpackData; a = o.Data.BenchData, void 0 === e) || void 0 === a || void 0 === (a = ReplaceOperation.xbS(t, e, a, !0)) ? (o.CancelBlockingInAny(), !1) : o.IsLayerMode ? ((r = await ReplaceOperation.kbS(i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-layered-failed"), r) : ((r = await ReplaceOperation.Vay(o, i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-failed"), r))
+        i = ReplaceOperation.bly;
+        return void 0 !== o && void 0 !== t && void 0 !== i && (void 0 === (t = i.GetPayLoad()) || !ReplaceOperation.Vly(t) || (e = o.Data.BagpackData; a = o.Data.BenchData, void 0 === e) || void 0 === a || void 0 === (a = ReplaceOperation.a7S(t, e, a, !0)) ? (o.CancelBlockingInAny(), !1) : o.IsLayerMode ? ((r = await ReplaceOperation.h7S(i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-layered-failed"), r) : ((r = await ReplaceOperation.$ly(o, i, t, e, a)) || ReplaceOperation.CVa?.Audit("replace-failed"), r))
     }
-    static Oay(e)
+    static Vly(e)
     {
         e = e.LastTarget;
         return void 0 !== e && e.Kind === DangoBrawlDefine_1.EDragTargetKind.Bag && void 0 !== e.Bag
     }
-    static xbS(e, a, r, o)
+    static a7S(e, a, r, o)
     {
         var t = e.LastTarget.Bag;
         e = e.Visual;
@@ -89,7 +89,7 @@ class ReplaceOperation
         }
         o && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText("越界，无法替换")
     }
-    static async kbS(e, a, r, o)
+    static async h7S(e, a, r, o)
     {
         if (void 0 === ReplaceOperation.wTv) return !1;
         var t = ReplaceOperation.wTv?.Data.BenchData;
@@ -132,7 +132,7 @@ class ReplaceOperation
         for ([v, s] of l) ReplaceOperation.wTv.EnqueueLayerBagToBench(v.MyUid);
         return DangoBrawlMigrateUtil_1.DangoBrawlMigrateUtil.EmitBagToBenchForItems(o.AllItemsToMove), ReplaceOperation.nx.ClearSelection(), ReplaceOperation.wTv.ReleaseHoldingSourceView(a.SourceView), ReplaceOperation.wTv.TryEnterReplaceSticky(void 0, o.AllItemsToMove), !0
     }
-    static async Vay(e, a, r, o, t)
+    static async $ly(e, a, r, o, t)
     {
         var i = r.Adapter;
         l = r.Visual;
@@ -170,7 +170,7 @@ class ReplaceOperation
         s = v.TakeSnapshot([...p]);
         if (DangoBrawlMigrateUtil_1.DangoBrawlMigrateUtil.MoveItemsToBenchDataOnly(t.AllItemsToMove), !o.CanPlaceItem(t.LeftTopPos, t.DraggingPos, l.TemplateType, t.PrimaryExclude)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[Replace] CanPlaceItem 二次校验失败，还原快照"), v.RestoreSnapshot(s), e.CancelBlockingInAny(), !1;
         a.ExitBlocking();
-        var a = ReplaceOperation.jay(t.AllItemsToMove);
+        var a = ReplaceOperation.Kly(t.AllItemsToMove);
         f = [l.SourceUid];
         for (const O of l.Followers)
         {
@@ -189,7 +189,7 @@ class ReplaceOperation
         else D = await i.Commit(l, c, n, a);
         return D ? (DangoBrawlMigrateUtil_1.DangoBrawlMigrateUtil.EmitBagToBenchForItems(t.AllItemsToMove), g.ClearSelection(), e.ReleaseHoldingSourceView(r.SourceView), e.TryEnterReplaceSticky(d, t.AllItemsToMove), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("DangoBrawl", 109, "[Replace] Commit 失败，涉事道具还原至服务器锚点"), v.RestoreToServerAnchorWithVisualCancel(f, r), g.ClearSelection(), !1)
     }
-    static jay(e)
+    static Kly(e)
     {
         var a = [];
         for (const o of e)

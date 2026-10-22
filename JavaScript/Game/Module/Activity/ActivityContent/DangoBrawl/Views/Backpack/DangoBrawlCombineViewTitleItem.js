@@ -14,10 +14,10 @@ class DangoBrawlCombineViewTitleItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.vCM = void 0;
-        this.yCM = 0;
-        this.SCM = !1;
-        this.eGS = () =>
+        this.T2M = void 0;
+        this.R2M = 0;
+        this.w2M = !1;
+        this.wQS = () =>
         {
             var i = new DangoBrawlCombineViewListItem_1.DangoBrawlCombineViewListItem;
             return i.OnCombineClick = this.OnCombineClick;
@@ -31,33 +31,33 @@ class DangoBrawlCombineViewTitleItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.vCM = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.eGS, !0)
+        this.T2M = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.wQS, !0)
     }
     async RefreshAsync(i)
     {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Title);
-        this.MCM(i), await this.vCM.RefreshByDataAsync(i.RowDataList)
+        this.L2M(i), await this.T2M.RefreshByDataAsync(i.RowDataList)
     }
     GetFirstNavigationItem()
     {
-        if (void 0 !== this.vCM) return this.vCM.ScrollToGridIndex(0, !1);
-        this.vCM.UnsafeGetGridProxy(0)?.GetRootItem()
+        if (void 0 !== this.T2M) return this.T2M.ScrollToGridIndex(0, !1);
+        this.T2M.UnsafeGetGridProxy(0)?.GetRootItem()
     }
     RefreshGridSelection()
     {
-        if (void 0 !== this.vCM)
+        if (void 0 !== this.T2M)
         {
-            var e = this.vCM.GetDisplayGridStartIndex();
-            t = this.vCM.GetDisplayGridNum();
+            var e = this.T2M.GetDisplayGridStartIndex();
+            t = this.T2M.GetDisplayGridNum();
             if (!(e < 0 || t <= 0))
-                for (let i = e; i < e + t; i++) this.vCM.UnsafeGetGridProxy(i)?.RefreshGridSelection()
+                for (let i = e; i < e + t; i++) this.T2M.UnsafeGetGridProxy(i)?.RefreshGridSelection()
         }
     }
-    MCM(i)
+    L2M(i)
     {
         var e, t, s;
         r = this.GetLoopScrollViewComponent(1)?.RootUIComp;
-        void 0 !== r && (this.SCM || (this.yCM = r.GetHeight(); this.SCM = !0); e = i.RowDataList.length; s = i.LoopItemInterval; t = i.LoopLimitNum; s = this.yCM * e + (e - 1) * s; r.SetHeight(0 < t && t < e ? i.LoopMaxHeight : s))
+        void 0 !== r && (this.w2M || (this.R2M = r.GetHeight(); this.w2M = !0); e = i.RowDataList.length; s = i.LoopItemInterval; t = i.LoopLimitNum; s = this.R2M * e + (e - 1) * s; r.SetHeight(0 < t && t < e ? i.LoopMaxHeight : s))
     }
 }
 exports.DangoBrawlCombineViewTitleItem = DangoBrawlCombineViewTitleItem;

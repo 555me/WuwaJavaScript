@@ -25,31 +25,46 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
     {
         super(...arguments);
         this.IsDeadInternal = !1;
+        this.IsDyingInternal = !1;
         this.MontageComponent = void 0;
         this.TimeScaleComponent = void 0;
         this.c2c = new Map;
         this.AOr = 0;
         this.u2c = new Map;
         this.VCC = new Map;
-        this.HCC = 0;
-        this.BPM = !1
+        this.HCC = 0
     }
     OnStart()
     {
         return this.MontageComponent = this.Entity.GetComponent(26);
-        this.TimeScaleComponent = this.Entity.GetComponent(139);
+        this.TimeScaleComponent = this.Entity.GetComponent(140);
         this.d2c(), !0
     }
     IsDead()
     {
         return this.IsDeadInternal
     }
+    IsDying()
+    {
+        return this.IsDyingInternal
+    }
+    IsDeadOrDying()
+    {
+        return this.IsDeadInternal || this.IsDyingInternal
+    }
     ExecuteDeath(t)
     {
         return this.IsDeadInternal ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "实体重复死亡", ["entityId";
 this.Entity.Id]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "[DeathComponent]执行角色死亡逻辑", ["Entity";
 this.Entity.toString()], ["PbDataId";
-this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.TimeScaleComponent?.RemoveAllTimeScale(), !0)
+this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.IsDyingInternal = !1; this.TimeScaleComponent?.RemoveAllTimeScale(), !0)
+    }
+    ExecuteDying(t)
+    {
+        return this.IsDyingInternal ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 68, "实体重复濒死", ["entityId";
+this.Entity.Id]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 68, "[DeathComponent]执行角色濒死逻辑", ["Entity";
+this.Entity.toString()], ["PbDataId";
+this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDyingInternal = !0; this.TimeScaleComponent?.RemoveAllTimeScale(), !0)
     }
     HasDeathMontage(t)
     {
@@ -78,19 +93,19 @@ this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.Ti
             var h = this.GetDeathMontage(t);
             h && (o = this.MontageComponent?.CreateTaskWithMontage(h, void 0, e))
         }
-        void 0 === o ? (h = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation"; this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", h]), e?.(!0)) : (i && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1); h = this.BPM && 1 === t; this.MontageComponent?.PlayMontageTaskWhenReady(o, 0, a, -1, h))
+        void 0 === o ? (h = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation"; this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", h]), e?.(!0)) : (i && this.Entity.GetComponent(50)?.StartForceDisableAnimOptimization(6, !1); this.MontageComponent?.PlayMontageTaskWhenReady(o, 0, a))
     }
     TryPlayDeathMontageWithTag(t, e, a)
     {
         let i = void 0;
-        var o = this.Entity.GetComponent(225);
+        var o = this.Entity.GetComponent(227);
         if (o && 0 < this.VCC.size)
             for (const h of this.VCC.values())
                 if (o.HasTag(h.TagId))
                 {
                     i = this.MontageComponent?.CreateTaskWithName(h.MontageName, void 0, t);
                     break
-                } return void 0 !== i && (a && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1); this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, e), !0)
+                } return void 0 !== i && (a && this.Entity.GetComponent(50)?.StartForceDisableAnimOptimization(6, !1); this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, e), !0)
     }
     ReplaceDeathMontage(t, e)
     {
@@ -139,10 +154,6 @@ this.VCC.size.toString()]);
             e = this.MontageComponent?.GetMontageByName(e);
             e && this.c2c.set(t, e)
         }
-    }
-    SetFixGetAnimInstance(t)
-    {
-        this.BPM = t
     }
 };
 BaseDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(17)], BaseDeathComponent);

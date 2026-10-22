@@ -18,6 +18,7 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
         this.FlowId = 0;
         this.StateId = 0;
         this.PbDataIds = void 0;
+        this.IsRangeFollowEntity = !1;
         this.EnterRadius = 0;
         this.LeaveRadius = 0;
         this.EnterHeight = 0;
@@ -27,6 +28,7 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
         this.TsFlowId = 0;
         this.TsStateId = 0;
         this.TsPbDataIds = new Array;
+        this.TsIsRangeFollowEntity = !1;
         this.TsEnterRadius = 0;
         this.TsLeaveRadius = 0;
         this.TsEnterHeight = 0;
@@ -40,6 +42,7 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
         this.TsFlowId = 0;
         this.TsStateId = 0;
         this.TsPbDataIds = new Array;
+        this.TsIsRangeFollowEntity = !1;
         this.TsEnterRadius = 0;
         this.TsLeaveRadius = 0;
         this.TsEnterHeight = 0;
@@ -53,6 +56,7 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
             this.TsFlowListName = this.FlowListName;
             this.TsFlowId = this.FlowId;
             this.TsStateId = this.StateId;
+            this.TsIsRangeFollowEntity = this.IsRangeFollowEntity;
             this.TsEnterRadius = this.EnterRadius;
             this.TsLeaveRadius = this.LeaveRadius;
             this.TsEnterHeight = this.EnterHeight;
@@ -116,6 +120,7 @@ t.GetClass().GetName()]);
             EntityIds: t,
             EnterRadius: this.TsEnterRadius || void 0,
             LeaveRadius: this.TsLeaveRadius || void 0,
+            IsRangeFollowEntity: this.TsIsRangeFollowEntity,
             TriggerCylinderConfig: this.TsLeaveHeight ?
             {
                 InnerConfig: e,

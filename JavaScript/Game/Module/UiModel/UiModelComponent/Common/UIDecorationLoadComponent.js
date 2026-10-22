@@ -42,7 +42,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         this.MeshArray = UE.NewArray(UE.SkeletalMesh);
         this.MeshStreamTaskId = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID;
         this.PartIndex = 0;
-        this.NhS = 0;
+        this.J0S = 0;
         this.LoadFinishCallBack = void 0;
         this.SkipAttachOnLoadComplete = !1;
         this.OnPostLoadAnimClass = (s, e, o, t; r = 0) =>
@@ -76,7 +76,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     {
         this.CancelLoad();
         this.DestroyLoadMesh();
-        this.NhS = 0
+        this.J0S = 0
     }
     GetDecorationConfig(e)
     {
@@ -108,13 +108,13 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     }
     SetAttachSkinId(e)
     {
-        this.NhS = e
+        this.J0S = e
     }
-    VhS(e)
+    Z0S(e)
     {
         let t = this.PartIndex;
         var i;
-        return t = 0 < this.NhS && e.SkinAttachTrans && void 0 !== (i = e.SkinAttachTrans.Get(this.NhS)) && 0 <= i && i < e.AttachTrans.Num() ? i : t
+        return t = 0 < this.J0S && e.SkinAttachTrans && void 0 !== (i = e.SkinAttachTrans.Get(this.J0S)) && 0 <= i && i < e.AttachTrans.Num() ? i : t
     }
     GetSubMeshName()
     {
@@ -149,7 +149,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
             this.OnPostLoadAnimClass(e, t, i, s, o)
         }, 100, "Ui.UiSceneModel")
     }
-    EuS(e)
+    KSS(e)
     {
         var t = (this.UiModelActorComponent?.MainMeshComponent?.GetAnimInstance())?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE);
         t?.IsA(UE.ABP_BaseDecoration_C.StaticClass()) && (e = e.GetAnimInstance()) && t.SetExtraFollowOwner(e)
@@ -168,7 +168,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         var e, t, i, s, o;
         r = this.UiModelDataComponent.ModelConfigId;
         h = this.UiAttachActorComponent?.MainMeshComponent;
-        h ? (this.EuS(h); e = this.UiModelActorComponent?.MainMeshComponent; this.IsSetMasterFollow() ? (i = h.IsValid(); s = h.SkeletalMesh; o = e?.IsValid() ?? !1; t = e?.SkeletalMesh, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget SetMasterPose", ["modelId", r], ["parentValid", i], ["parentSkelMesh", s?.GetName()], ["childValid", o], ["childSkelMesh", t?.GetName()]), e?.SetMasterPoseComponent(h, !0); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)) : (i = this.GetAttachSocketName(this.PartIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget Socket", ["modelId", r], ["socket", i.toString()]); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, i, 2, 2, 2, !1); s = this.GetDecorationConfig(r); o = this.VhS(s); this.UiModelActorComponent.Actor.K2_SetActorRelativeTransform(s.AttachTrans.Get(o), !1, void 0, !1))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget 父Mesh为空", ["modelId", r])
+        h ? (this.KSS(h); e = this.UiModelActorComponent?.MainMeshComponent; this.IsSetMasterFollow() ? (i = h.IsValid(); s = h.SkeletalMesh; o = e?.IsValid() ?? !1; t = e?.SkeletalMesh, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget SetMasterPose", ["modelId", r], ["parentValid", i], ["parentSkelMesh", s?.GetName()], ["childValid", o], ["childSkelMesh", t?.GetName()]), e?.SetMasterPoseComponent(h, !0); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)) : (i = this.GetAttachSocketName(this.PartIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget Socket", ["modelId", r], ["socket", i.toString()]); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, i, 2, 2, 2, !1); s = this.GetDecorationConfig(r); o = this.Z0S(s); this.UiModelActorComponent.Actor.K2_SetActorRelativeTransform(s.AttachTrans.Get(o), !1, void 0, !1))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 99, "DecorationLoad AttachToTarget 父Mesh为空", ["modelId", r])
     }
     CancelLoad()
     {

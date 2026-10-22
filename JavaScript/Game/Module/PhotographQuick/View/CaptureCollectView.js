@@ -248,7 +248,7 @@ this.jQi]]
     tzp(t)
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        e?.Valid && e.GetComponent(131)?.SetLodBias(t)
+        e?.Valid && e.GetComponent(132)?.SetLodBias(t)
     }
     OnAddEventListener()
     {

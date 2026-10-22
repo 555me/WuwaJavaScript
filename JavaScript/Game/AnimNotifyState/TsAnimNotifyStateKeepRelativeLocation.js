@@ -40,7 +40,7 @@ class TsAnimNotifyStateKeepRelativeLocation extends TsAnimNotifyStateBase_1.defa
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var a = t.CharacterActorComponent;
         if (!a?.Valid || !a?.IsAutonomousProxy) return !1;
-        var a = a.Entity.GetComponent(349)?.GetEcologyAttachTarget();
+        var a = a.Entity.GetComponent(351)?.GetEcologyAttachTarget();
         o = a?.Entity;
         if (!a?.Valid || !o?.Valid) return !1;
         if (!o.GetComponent(3)?.Valid) return !1;
@@ -53,7 +53,7 @@ class TsAnimNotifyStateKeepRelativeLocation extends TsAnimNotifyStateBase_1.defa
     {
         var a, o, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || void 0 === (t = TsAnimNotifyStateKeepRelativeLocation.CacheMap?.get(t)) || (o = (s = a.Entity.GetComponent(349)?.GetEcologyAttachTarget())?.Entity, !s?.Valid) || !o?.Valid || !(s = o.GetComponent(3))?.Valid || (this.KeepRelativeLocation(a, s, t, i), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || void 0 === (t = TsAnimNotifyStateKeepRelativeLocation.CacheMap?.get(t)) || (o = (s = a.Entity.GetComponent(351)?.GetEcologyAttachTarget())?.Entity, !s?.Valid) || !o?.Valid || !(s = o.GetComponent(3))?.Valid || (this.KeepRelativeLocation(a, s, t, i), 0))
     }
     K2_NotifyEnd(t, e)
     {
@@ -68,7 +68,7 @@ class TsAnimNotifyStateKeepRelativeLocation extends TsAnimNotifyStateBase_1.defa
     {
         var e = this.GetTargetLocation(e);
         e = this.ComputeSmoothLocation(t, e, i, a);
-        i = t.Entity.GetComponent(195);
+        i = t.Entity.GetComponent(196);
         o = i?.Valid && a > MODEL_BUFFER_INTERVAL;
         s = o ? i.GetMeshTransform() : void 0;
         t.SetActorLocation(e.ToUeVector(), "TsAnimNotifyStateKeepRelativeLocation", !1), o && s && i.SetModelBuffer(s, a * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)

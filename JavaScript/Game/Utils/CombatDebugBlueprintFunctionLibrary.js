@@ -102,8 +102,8 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetBuffComponent(t, e)
     {
-        t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(230);
-        return t?.GetBuffByHandle(e) ? t : t && (0, RegisterComponent_1.isComponentInstance)(t, 210) && t.GetFormationBuffComp()?.GetBuffByHandle(e) ? t.GetFormationBuffComp() : void 0
+        t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(232);
+        return t?.GetBuffByHandle(e) ? t : t && (0, RegisterComponent_1.isComponentInstance)(t, 212) && t.GetFormationBuffComp()?.GetBuffByHandle(e) ? t.GetFormationBuffComp() : void 0
     }
     static GetServerBuffRemainDuration(t, e)
     {
@@ -115,9 +115,9 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetDebugBuff(t, e)
     {
-        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(230);
+        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(232);
         r = t?.GetBuffByHandle(e);
-        return r || (!r && (0, RegisterComponent_1.isComponentInstance)(t, 210) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
+        return r || (!r && (0, RegisterComponent_1.isComponentInstance)(t, 212) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
     }
     static GetBuffRemainDuration(t, e)
     {
@@ -130,13 +130,13 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static HasServerBuff(t, e)
     {
         var r = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(24);
-        return !!r && (t = (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(210))?.GetFormationBuffComp()?.Entity.GetComponent(24), r.HasServerBuff(e) || t?.HasServerBuff(e) || !(r.HasBuffRequest(e) || t?.HasBuffRequest(e)))
+        return !!r && (t = (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(212))?.GetFormationBuffComp()?.Entity.GetComponent(24), r.HasServerBuff(e) || t?.HasServerBuff(e) || !(r.HasBuffRequest(e) || t?.HasBuffRequest(e)))
     }
     static GetAttributeDebugString(t; e = "")
     {
         var r = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0)));
         e = EntitySystem_1.EntitySystem.GetComponent(t, 24);
-        a = EntitySystem_1.EntitySystem.GetComponent(t, 190);
+        a = EntitySystem_1.EntitySystem.GetComponent(t, 191);
         if (!e || !a) return "";
         var n = new Set(CharacterAttributeTypes_1.attributeIdsWithMax.values());
         i = new Set(CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.values());
@@ -165,7 +165,7 @@ a.GetCurrentValue(t)];
     {
         var r = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0)));
         e = EntitySystem_1.EntitySystem.GetComponent(t, 24);
-        a = EntitySystem_1.EntitySystem.GetComponent(t, 190);
+        a = EntitySystem_1.EntitySystem.GetComponent(t, 191);
         if (!e || !a) return "";
         let n = "";
         const i = e.ServerDebugInfo?.GSs;
@@ -203,7 +203,7 @@ a.GetCurrentValue(t)];
     {
         var r = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0)));
         e = EntitySystem_1.EntitySystem.GetComponent(t, 0)?.GetPlayerId() ?? 0;
-        a = FormationDataController_1.FormationDataController.GetPlayerEntity(e)?.GetComponent(390);
+        a = FormationDataController_1.FormationDataController.GetPlayerEntity(e)?.GetComponent(392);
         if (!a) return "";
         var n, i, o, u;
         s = new Set(SquadAttributeTypes_1.squadAttrIdsWithMax.values());
@@ -217,7 +217,7 @@ a.GetCurrentValue(t)];
         var r, a, n;
         i = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0)));
         e = EntitySystem_1.EntitySystem.GetComponent(t, 0)?.GetPlayerId() ?? 0;
-        o = FormationDataController_1.FormationDataController.GetPlayerEntity(e)?.GetComponent(390);
+        o = FormationDataController_1.FormationDataController.GetPlayerEntity(e)?.GetComponent(392);
         if (!o) return "";
         let u = "";
         for (let t = 1; t < SquadAttributeTypes_1.SQUAD_ATTRIBUTE_ID_MAX; t++) !SquadAttributeTypes_1.squadStateAttributeIds.has(t) || 0 < i.size && !i.has(t) || (r = SquadAttributeTypes_1.ESquadAttributeType[t] ?? "#" + t; a = o.GetCurrentValue(t).toFixed(0); n = void 0 !== (n = SquadAttributeTypes_1.squadAttrIdsWithMax.get(t)) ? o.GetCurrentValue(n).toFixed(0) : "???", u += `#${t} ${r} C:${a}/${n} | S:
@@ -280,7 +280,7 @@ a.GetCurrentValue(t)];
         let n = "";
         if (0 < e.GetAllPassiveSkills().length)
         {
-            var i = EntitySystem_1.EntitySystem.GetComponent(t, 227);
+            var i = EntitySystem_1.EntitySystem.GetComponent(t, 229);
             n += "----- 客户端被动技能 -----\n";
             for (const l of e.GetAllPassiveSkills())
                 if (!(0 < r.length) || r.some(t => String(l.SkillId).startsWith(t)))
@@ -353,7 +353,7 @@ a.GetCurrentValue(t)];
     static GetTagsDebugString(t; e = "")
     {
         const u = e.split(/[,，]/).map(t => t.trim());
-        const o = EntitySystem_1.EntitySystem.GetComponent(t, 225)?.TagContainer;
+        const o = EntitySystem_1.EntitySystem.GetComponent(t, 227)?.TagContainer;
         e = EntitySystem_1.EntitySystem.GetComponent(t, 24);
         if (!e || !o) return "";
         var t = e?.ServerDebugInfo?.bAs;
@@ -398,7 +398,7 @@ a.GetCurrentValue(t)];
     }
     static GetCueDebugString(e; t = "")
     {
-        var r = EntitySystem_1.EntitySystem.GetComponent(e, 246);
+        var r = EntitySystem_1.EntitySystem.GetComponent(e, 248);
         if (!r) return "";
         let a = "实体Cue:\n";
         var n = [...t.matchAll(/[0-9]+/g)].map(t => t[0] ?? "");
@@ -407,7 +407,7 @@ a.GetCurrentValue(t)];
         if (ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities().some(t => t.Id === e))
         {
             a += "\n编队Cue:\n";
-            t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(247);
+            t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(249);
             if (t)
                 for (const o of t.GetAllCurrentCueRef()) 0 < n.length && !n.some(t => String(o.CueConfig.Id).includes(t)) || (a += `CueId: ${o.CueConfig.Id} CueHandleId: ${[...o.CueHandleIds]} CueType: ${o.CueConfig.CueType} BuffId: ${o.BuffId}
 `)
@@ -421,7 +421,7 @@ a.GetCurrentValue(t)];
     static GetDebugStateMachine(t, e)
     {
         var r = (0, puerts_1.$unref)(e);
-        e = EntitySystem_1.EntitySystem.GetComponent(t, 84)?.StateMachineGroup;
+        e = EntitySystem_1.EntitySystem.GetComponent(t, 85)?.StateMachineGroup;
         if (e)
         {
             e.RequestServerDebugInfo();
@@ -434,17 +434,17 @@ a.GetCurrentValue(t)];
     static GetSkillDebugString(e)
     {
         let r = "";
-        var a = EntitySystem_1.EntitySystem.GetComponent(e, 44);
+        var a = EntitySystem_1.EntitySystem.GetComponent(e, 45);
         if (a)
         {
             var n = EntitySystem_1.EntitySystem.GetComponent(e, 0)?.IsVehicle() ?? !1;
-            i = n ? void 0 : EntitySystem_1.EntitySystem.GetComponent(e, 228);
+            i = n ? void 0 : EntitySystem_1.EntitySystem.GetComponent(e, 230);
             let t = !1;
             for (const C of a.GetAllActivatedSkill()) t = !0, r += `#${C.SkillId} ${C.SkillName} | 技能组: ${C.SkillInfo.GroupId} | 打断等级: ${C.InterruptLevel} | CD: ${i?.GetGroupSkillCdInfo(C.SkillId)?.CurRemainingCd?.toFixed(2)??0}s
 `;
             t && (r += "\n");
             var o, u, s;
-            a = (n ? EntitySystem_1.EntitySystem.GetComponent(e, 256) : EntitySystem_1.EntitySystem.GetComponent(e, 195))?.MainAnimInstance;
+            a = (n ? EntitySystem_1.EntitySystem.GetComponent(e, 258) : EntitySystem_1.EntitySystem.GetComponent(e, 196))?.MainAnimInstance;
             n = a?.GetCurrentActiveMontage();
             l = (a?.IsAnyMontagePlaying() && n ? (e = n.GetName(); o = a.Montage_GetCurrentSection(n).toString(); u = a.Montage_GetPosition(n); s = n.GetPlayLength(); n = a.Montage_GetPlayRate(n), r += `Montage: ${e} | Section: ${o} | Time: ${u.toFixed(2)}/${s.toFixed(2)} | Rate: ` + n.toFixed(2)) : (e = a?.GetMainAnimsDebugText(), r += "" + e), a?.ActiveAnimNotifyState);
             if (l && 0 < l.Num())

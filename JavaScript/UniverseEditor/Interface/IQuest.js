@@ -109,7 +109,11 @@ exports.getTipsByNodeType = getTipsByNodeType,
     function (e)
     {
         e.Batch = "Batch";
-        e.MaxBatch = "MaxBatch"
+        e.MaxBatch = "MaxBatch";
+        e.IsLastFloor = "IsLastFloor";
+        e.CurrentFloorId = "CurrentFloorId";
+        e.IsMainRoleDead = "IsMainRoleDead";
+        e.IsChallengeTimeExhausted = "IsChallengeTimeExhausted"
     }(ERoleTowerSystemVarType = exports.ERoleTowerSystemVarType || (exports.ERoleTowerSystemVarType = {})),
     function (e)
     {
@@ -580,6 +584,10 @@ exports.questFailedConfigs = {
     TidGiveUpText:
     {},
     EdTidGiveUpText:
+    {},
+    TidGiveUpConfirmText:
+    {},
+    EdTidGiveUpConfirmText:
     {},
     IsTransferFailure:
     {},

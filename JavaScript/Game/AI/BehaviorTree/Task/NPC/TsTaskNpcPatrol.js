@@ -126,10 +126,10 @@ t.GetClass().GetName()]); this.Finish(!1))
     InitBaseInfo()
     {
         this.CacheVector || (this.CacheCrossVector = Vector_1.Vector.Create(); this.CacheVector = Vector_1.Vector.Create(); this.SingleMoveForward = Vector_1.Vector.Create());
-        this.MoveComp = this.Entity.GetComponent(50);
-        this.StateComp = this.Entity.GetComponent(193);
-        this.AnimComp = this.Entity.GetComponent(195);
-        this.AiComp = this.Entity.GetComponent(53);
+        this.MoveComp = this.Entity.GetComponent(51);
+        this.StateComp = this.Entity.GetComponent(194);
+        this.AnimComp = this.Entity.GetComponent(196);
+        this.AiComp = this.Entity.GetComponent(54);
         this.CurTime = 0;
         this.IsInit = !1;
         this.IsPause = !1;

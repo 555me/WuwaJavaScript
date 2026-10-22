@@ -16,7 +16,7 @@ class PhotoFilterStrengthSliderItem extends UiPanelBase_1.UiPanelBase
         this.$tu = e =>
         {
             var t = this.Wtu;
-            t && !t.IsPropertyDirty(FilterSettingViewModel_1.FilterSettingViewModel.Flags.IntensityNormalized) && (t.IntensityNormalized = e, t.OnSliderChanged?.(); this.GetText(0)?.SetText(t.IntensityString); this.oZS())
+            t && !t.IsPropertyDirty(FilterSettingViewModel_1.FilterSettingViewModel.Flags.IntensityNormalized) && (t.IntensityNormalized = e, t.OnSliderChanged?.(); this.GetText(0)?.SetText(t.IntensityString); this.PfM())
         };
         this.jtu = () =>
         {
@@ -45,9 +45,9 @@ this.jtu]]
     RefreshByViewModel()
     {
         var e = this.Wtu;
-        e && (this.GetSlider(1)?.SetValue(e.IntensityNormalized, !1); this.GetText(0)?.SetText(e.IntensityString); this.oZS())
+        e && (this.GetSlider(1)?.SetValue(e.IntensityNormalized, !1); this.GetText(0)?.SetText(e.IntensityString); this.PfM())
     }
-    oZS()
+    PfM()
     {
         this.GetButton(8)?.SetSelfInteractive(FilterSettingController_1.FilterSettingController.IsFilterParamChanged(2))
     }

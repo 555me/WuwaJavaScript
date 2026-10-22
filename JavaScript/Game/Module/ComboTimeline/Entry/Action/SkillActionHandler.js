@@ -17,7 +17,7 @@ class SkillActionHandler extends ActionEntryHandlerBase_1.ActionEntryHandlerBase
         this.BJe = (e, n) =>
         {
             var i = this.Context;
-            i && this.IsMainControl(e) && (i.GetMainControlEntity()?.GetComponent(110)?.IsInQte ?? !1 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("ComboTimeline", 96, "[ComboTimeline][Recording] 跳过 QTE 衍生技能(随换人复现)", ["SkillId", n]) : (e = i.Emit(
+            i && this.IsMainControl(e) && (i.GetMainControlEntity()?.GetComponent(111)?.IsInQte ?? !1 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("ComboTimeline", 96, "[ComboTimeline][Recording] 跳过 QTE 衍生技能(随换人复现)", ["SkillId", n]) : (e = i.Emit(
             {
                 Type: "Action",
                 ActionType: "Skill",
@@ -36,7 +36,7 @@ class SkillActionHandler extends ActionEntryHandlerBase_1.ActionEntryHandlerBase
     Apply(e, n)
     {
         var e = e.ActionParam;
-        i = n.GetMainControlEntity()?.CheckGetComponent(45);
+        i = n.GetMainControlEntity()?.CheckGetComponent(46);
         return !!i && ((i = i.BeginSkill(e,
         {
             Reason: "ComboTimeline.Replay"

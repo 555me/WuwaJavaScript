@@ -20,7 +20,7 @@ class MatchThreeConfig
 {
     constructor()
     {
-        this.M7S = void 0
+        this.QnM = void 0
     }
     static GetPieceConfig(e)
     {
@@ -68,7 +68,7 @@ class MatchThreeConfig
     }
     static GetCommentConfigWithGrade(r)
     {
-        var t = this.Me.E7S();
+        var t = this.Me.XnM();
         if (0 === t.length) return [void 0, 0];
         for (let e = t.length - 1; 0 <= e; e--)
             if (t[e].Count <= r) return [t[e], e + 1];
@@ -76,21 +76,21 @@ class MatchThreeConfig
     }
     static get ScoreGradeCount()
     {
-        return this.Me.E7S().length
+        return this.Me.XnM().length
     }
     static ClearCache()
     {
-        this.Me.M7S = void 0
+        this.Me.QnM = void 0
     }
-    E7S()
+    XnM()
     {
-        if (!this.M7S)
+        if (!this.QnM)
         {
             var e = MatchThreeCommentAll_1.configMatchThreeCommentAll.GetConfigList();
             if (!e) return [];
-            this.M7S = e.map(e => new MatchThreeGameplayDefine_1.ScoreComment(e.Count, e.Color1, e.Color2, e.Icon))
+            this.QnM = e.map(e => new MatchThreeGameplayDefine_1.ScoreComment(e.Count, e.Color1, e.Color2, e.Icon))
         }
-        return this.M7S
+        return this.QnM
     }
 }(exports.MatchThreeConfig = MatchThreeConfig).Me = new MatchThreeConfig;
 //# sourceMappingURL=MatchThreeConfig.js.map

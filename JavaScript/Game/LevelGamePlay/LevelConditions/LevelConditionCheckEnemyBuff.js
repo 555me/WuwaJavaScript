@@ -20,7 +20,7 @@ class LevelConditionCheckEnemyBuff extends LevelGeneralBase_1.LevelConditionBase
                 if (i)
                 {
                     for (const r of o[0])
-                        if (0 < (EntitySystem_1.EntitySystem.Get(r)?.GetComponent(192)?.GetBuffTotalStackById(i) ?? 0)) return !0
+                        if (0 < (EntitySystem_1.EntitySystem.Get(r)?.GetComponent(193)?.GetBuffTotalStackById(i) ?? 0)) return !0
                 }
                 else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的BuffId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.CheckEnemyBuff}的定义`)
             } return !1

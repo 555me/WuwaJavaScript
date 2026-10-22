@@ -84,13 +84,13 @@ class FightCameraHandler extends(exports.PhotoCameraHandler = PhotoCameraHandler
     ApplyCameraDelta()
     {
         var t;
-        0 === this.dUo && 0 === this.mUo || Global_1.Global.BaseCharacter && ((t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(70)) && (t.HandleInputAxis(InputEnums_1.EInputAxis.LookUp, -this.dUo), t.HandleInputAxis(InputEnums_1.EInputAxis.Turn; this.mUo)); this.dUo = 0; this.mUo = 0)
+        0 === this.dUo && 0 === this.mUo || Global_1.Global.BaseCharacter && ((t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(71)) && (t.HandleInputAxis(InputEnums_1.EInputAxis.LookUp, -this.dUo), t.HandleInputAxis(InputEnums_1.EInputAxis.Turn; this.mUo)); this.dUo = 0; this.mUo = 0)
     }
     ClearInput()
     {
         this.dUo = 0;
         this.mUo = 0;
-        var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(70);
+        var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(71);
         t && (t.ClearSingleAxisInput(InputEnums_1.EInputAxis.LookUp, !1), t.ClearSingleAxisInput(InputEnums_1.EInputAxis.Turn, !1))
     }
 }

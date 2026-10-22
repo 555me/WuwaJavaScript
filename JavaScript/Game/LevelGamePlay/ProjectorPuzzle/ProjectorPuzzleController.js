@@ -48,7 +48,7 @@ class ProjectorPuzzleController
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, t, ...e), o(!1)
         };
         t = EntitySystem_1.EntitySystem.Get(t);
-        return t ? (t = t.GetComponent(370)) ? (e = t.ProjectorConfig) ? t.Pattern ? !(r = t.TargetRotators) || r.length <= 0 ? _("ProjectorPuzzle启动失败，RotationTargetAngles为空") : t.MeshPath ? (r = t.BackgroundEntityId; a = t.BackgroundDecalPath, r && a ? t : _("ProjectorPuzzle启动失败，背景板配置缺失", ["BackgroundEntityId", r], ["BackgroundDecalPath", a])) : _("ProjectorPuzzle启动失败，被投影物mesh为空") : _("ProjectorPuzzle启动失败，找不到投影仪玩法配置", ["ProjectorPatternId", e.ProjectorPatternId]) : _("ProjectorPuzzle启动失败，缺少ProjectorComponent配置") : _("ProjectorPuzzle启动失败，缺少ProjectorComponent组件") : _("ProjectorPuzzle启动失败，实体不存在")
+        return t ? (t = t.GetComponent(372)) ? (e = t.ProjectorConfig) ? t.Pattern ? !(r = t.TargetRotators) || r.length <= 0 ? _("ProjectorPuzzle启动失败，RotationTargetAngles为空") : t.MeshPath ? (r = t.BackgroundEntityId; a = t.BackgroundDecalPath, r && a ? t : _("ProjectorPuzzle启动失败，背景板配置缺失", ["BackgroundEntityId", r], ["BackgroundDecalPath", a])) : _("ProjectorPuzzle启动失败，被投影物mesh为空") : _("ProjectorPuzzle启动失败，找不到投影仪玩法配置", ["ProjectorPatternId", e.ProjectorPatternId]) : _("ProjectorPuzzle启动失败，缺少ProjectorComponent配置") : _("ProjectorPuzzle启动失败，缺少ProjectorComponent组件") : _("ProjectorPuzzle启动失败，实体不存在")
     }
     static CloseGameplay(t = !1; e = !0; o = !1)
     {
@@ -93,7 +93,7 @@ class ProjectorPuzzleController
     {
         var o, r, a;
         _ = ModelManager_1.ModelManager.ProjectorModel;
-        return !(!_?.IsActive || ((r = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t))?.Entity) && r.IsInit ? (o = (r = r.GetComponent(222))?.Owner)?.IsValid() ? (r = r?.GetActorInSceneInteraction(BACKGROUND_DECAL_ATTACH_ACTOR_KEY))?.IsValid() ? ((a = new UE.TransformDouble).SetLocation(r.D_K2_GetActorLocation()); a.SetRotation(r.K2_GetActorQuaternion()); a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, a, e, "[ProjectorPuzzleController] SpawnBackgroundDecal"), EffectSystem_1.EffectSystem.IsValid(a) ? (EffectSystem_1.EffectSystem.GetEffectActor(a)?.K2_AttachToActor(r, void 0, 2, 2, 2, !1); _.BackgroundDecalEffectId = a; _.BackgroundActor = o, 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景贴花加载失败", ["decalPath", e], ["BackgroundEntityId", t], ["EffectcID", a]), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景贴花挂点Actor无效", ["BackgroundEntityId", t], ["AttachActorKey", BACKGROUND_DECAL_ATTACH_ACTOR_KEY]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景板Actor无效", ["BackgroundEntityId", t]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景板实体无效", ["BackgroundEntityId", t]), 1)))
+        return !(!_?.IsActive || ((r = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t))?.Entity) && r.IsInit ? (o = (r = r.GetComponent(224))?.Owner)?.IsValid() ? (r = r?.GetActorInSceneInteraction(BACKGROUND_DECAL_ATTACH_ACTOR_KEY))?.IsValid() ? ((a = new UE.TransformDouble).SetLocation(r.D_K2_GetActorLocation()); a.SetRotation(r.K2_GetActorQuaternion()); a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, a, e, "[ProjectorPuzzleController] SpawnBackgroundDecal"), EffectSystem_1.EffectSystem.IsValid(a) ? (EffectSystem_1.EffectSystem.GetEffectActor(a)?.K2_AttachToActor(r, void 0, 2, 2, 2, !1); _.BackgroundDecalEffectId = a; _.BackgroundActor = o, 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景贴花加载失败", ["decalPath", e], ["BackgroundEntityId", t], ["EffectcID", a]), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景贴花挂点Actor无效", ["BackgroundEntityId", t], ["AttachActorKey", BACKGROUND_DECAL_ATTACH_ACTOR_KEY]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景板Actor无效", ["BackgroundEntityId", t]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 102, "ProjectorPuzzle背景板实体无效", ["BackgroundEntityId", t]), 1)))
     }
     static C0C()
     {
@@ -201,7 +201,7 @@ class ProjectorPuzzleController
                     if (t?.IsValid())
                         if (a.Valid)
                         {
-                            var o = a.Entity.GetComponent(222);
+                            var o = a.Entity.GetComponent(224);
                             if (o)
                             {
                                 o = o.GetActorInSceneInteraction(SPOT_LIGHT_KEY);

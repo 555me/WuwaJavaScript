@@ -12,7 +12,7 @@ class LevelConditionCompareNpcPerformState extends LevelGeneralBase_1.LevelCondi
     {
         if (e)
         {
-            var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId))?.Entity?.GetComponent(207);
+            var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId))?.Entity?.GetComponent(209);
             if (a?.PerformGroupController)
             {
                 var t = a.PerformGroupController.IsPerformStateEnabled(e.State);

@@ -15,7 +15,7 @@ class VisionNewRecommendVisionView extends GridProxyAbstract_1.GridProxyAbstract
         this.Iep = void 0;
         this.$8i = void 0;
         this.OnSelectedCallback = void 0;
-        this.Yty = () =>
+        this.mry = () =>
         {
             this.OnSelectedCallback?.(this.GridIndex; this.$8i)
         }
@@ -27,17 +27,17 @@ class VisionNewRecommendVisionView extends GridProxyAbstract_1.GridProxyAbstract
     async OnBeforeStartAsync()
     {
         this.Iep = new VisionNewRecommendVisionItem_1.VisionNewRecommendVisionItem;
-        this.Iep.OnSelectedCallback = this.Yty, await this.Iep.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.Iep.OnSelectedCallback = this.mry, await this.Iep.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     Refresh(e, i, t)
     {
         this.$8i = e;
         this.Iep?.SetData(e);
-        this.zty(e.Usage);
+        this.gry(e.Usage);
         this.N1d(e.Obtained);
         this.Iep?.SetToggleState(i ? 1 : 0, !1)
     }
-    zty(e)
+    gry(e)
     {
         this.GetItem(2)?.SetUIActive(0 < e), 0 < e && (e = (e - e % 10) / 100; this.GetText(3)?.SetText(e.toFixed(1) + "%"))
     }

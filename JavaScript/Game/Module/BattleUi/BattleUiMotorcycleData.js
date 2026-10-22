@@ -136,13 +136,13 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     $5v()
     {
         var t;
-        !this.j5v?.Valid || !(t = this.j5v.Entity.GetComponent(250)) || "Motorcycle" !== t.VehicleType || 0 === (t = t.VehicleEntity?.Id ?? 0) ? this.E6l() : this.M6l(t)
+        !this.j5v?.Valid || !(t = this.j5v.Entity.GetComponent(252)) || "Motorcycle" !== t.VehicleType || 0 === (t = t.VehicleEntity?.Id ?? 0) ? this.E6l() : this.M6l(t)
     }
     M6l(t)
     {
         if (this.MotorcycleEntityId !== t)
         {
-            if (this.E6l(); this.MotorcycleEntityId = t; this.MotorcycleEntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MotorcycleEntityId); this.MotorcycleEntityHandle?.Valid && (this.MotorcycleTagComponent = this.MotorcycleEntityHandle.Entity.GetComponent(225)); this.H6f = ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController?.CheckInMotorParkourDungeon() ?? !1; this.MotorcycleTagComponent)
+            if (this.E6l(); this.MotorcycleEntityId = t; this.MotorcycleEntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MotorcycleEntityId); this.MotorcycleEntityHandle?.Valid && (this.MotorcycleTagComponent = this.MotorcycleEntityHandle.Entity.GetComponent(227)); this.H6f = ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController?.CheckInMotorParkourDungeon() ?? !1; this.MotorcycleTagComponent)
             {
                 for (const i of nitrogenTagIds) this.mdt(this.MotorcycleTagComponent, i; this.$6f);
                 this.H6f && this.mdt(this.MotorcycleTagComponent, parkourTagId; this.Q6f);
@@ -269,7 +269,7 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     OzC()
     {
         var t = this.MotorcycleEntityHandle;
-        t?.Valid && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf); t = t.Entity.GetComponent(274).MotorSubState; this.IsMotorSoaring = 5 === t)
+        t?.Valid && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf); t = t.Entity.GetComponent(276).MotorSubState; this.IsMotorSoaring = 5 === t)
     }
     FzC()
     {

@@ -68,11 +68,11 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24111; this.sNf), Net_1.Net.Register(25759; this.mU0)
+        Net_1.Net.Register(15348; this.sNf), Net_1.Net.Register(20716; this.mU0)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24111), Net_1.Net.UnRegister(25759)
+        Net_1.Net.UnRegister(15348), Net_1.Net.UnRegister(20716)
     }
     OnOpenView(e)
     {}
@@ -98,9 +98,9 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
         e = {
             _pf: e
         };
-        Net_1.Net.Call(24861, e; e =>
+        Net_1.Net.Call(17058, e; e =>
         {
-            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18194) : this.ActivityData?.UpdateActivatedTrialRole(e.Q6n, e.l_g))
+            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25380) : this.ActivityData?.UpdateActivatedTrialRole(e.Q6n, e.l_g))
         })
     }
     RequestSetCurUseTrialRole(e, t)
@@ -108,9 +108,9 @@ class ActivityNewPlayerSupportActivityV2Controller extends ActivityControllerBas
         e = {
             _pf: e
         };
-        Net_1.Net.Call(25773, e; e =>
+        Net_1.Net.Call(19403, e; e =>
         {
-            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28224) : (this.ActivityData?.UpdateCurUseTrialRole(e.Q6n, e.l_g), t(e.Q6n)))
+            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 19230) : (this.ActivityData?.UpdateCurUseTrialRole(e.Q6n, e.l_g), t(e.Q6n)))
         })
     }
     OpenAdventureV2View()

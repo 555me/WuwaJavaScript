@@ -24,12 +24,12 @@ class TowerDefenseRewardView extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.Pe = void 0;
         this.Qyi = void 0;
-        this.ECy = void 0;
+        this.tSy = void 0;
         this.H3e = void 0;
         this.fVl = 0;
-        this.ICy = 0;
-        this.TCy = !1;
-        this.RCy = () =>
+        this.iSy = 0;
+        this.rSy = !1;
+        this.oSy = () =>
         {
             var t = new TowerDefenseRewardMenuItem;
             return t.OnClick = t =>
@@ -38,9 +38,9 @@ class TowerDefenseRewardView extends UiTickViewBase_1.UiTickViewBase
             }, t
         };
         this.jWt = () => new TowerDefenseRewardItem;
-        this.wCy = t =>
+        this.nSy = t =>
         {
-            this.Pe && t.Source !== this.Pe.Source || (this.Pe = t; this.LCy(); this.bCy(this.fVl))
+            this.Pe && t.Source !== this.Pe.Source || (this.Pe = t; this.sSy(); this.aSy(this.fVl))
         }
     }
     OnRegisterComponent()
@@ -60,20 +60,20 @@ class TowerDefenseRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-        this.ECy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.RCy);
-        this.H3e = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetLoopScrollViewComponent(5).TemplateGrid; this.jWt, !0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.wCy)
+        this.tSy = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.oSy);
+        this.H3e = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetLoopScrollViewComponent(5).TemplateGrid; this.jWt, !0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.nSy)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.wCy)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.nSy)
     }
     OnBeforeShow()
     {
-        this.Pe && (this.bl(); this.TCy = this.fZf(); this.ICy = 0)
+        this.Pe && (this.bl(); this.rSy = this.fZf(); this.iSy = 0)
     }
     OnTick(t)
     {
-        this.TCy && (this.ICy += t; this.ICy < 1 || (this.ICy = 0; this.TCy = this.fZf()))
+        this.rSy && (this.iSy += t; this.iSy < 1 || (this.iSy = 0; this.rSy = this.fZf()))
     }
     bl()
     {
@@ -84,27 +84,27 @@ class TowerDefenseRewardView extends UiTickViewBase_1.UiTickViewBase
             Page: e[t],
             Index: t,
             IsSelected: t === this.fVl,
-            HasRedDot: this.PCy(e[t])
+            HasRedDot: this.hSy(e[t])
         });
-        this.ECy?.RefreshByData(i);
-        this.bCy(this.fVl)
+        this.tSy?.RefreshByData(i);
+        this.aSy(this.fVl)
     }
-    LCy()
+    sSy()
     {
         var e = this.Pe.DataPageList;
-        for (let t = 0; t < e.length; t++)(this.ECy?.GetScrollItemByIndex(t))?.SetRedDot(this.PCy(e[t]))
+        for (let t = 0; t < e.length; t++)(this.tSy?.GetScrollItemByIndex(t))?.SetRedDot(this.hSy(e[t]))
     }
     XN(t)
     {
         var e;
-        t !== this.fVl && (e = this.fVl; this.fVl = t; this.ECy?.GetScrollItemByIndex(e)?.SetSelected(!1); this.ECy?.GetScrollItemByIndex(t)?.SetSelected(!0); this.bCy(t))
+        t !== this.fVl && (e = this.fVl; this.fVl = t; this.tSy?.GetScrollItemByIndex(e)?.SetSelected(!1); this.tSy?.GetScrollItemByIndex(t)?.SetSelected(!0); this.aSy(t))
     }
-    bCy(t)
+    aSy(t)
     {
         t = this.Pe.DataPageList[t];
         t ? this.H3e?.RefreshByData(t.DataList, !1, void 0, !0) : this.H3e?.RefreshByData([])
     }
-    PCy(t)
+    hSy(t)
     {
         for (const e of t.DataList)
             if (1 === e.RewardState) return !0;

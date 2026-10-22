@@ -20,7 +20,7 @@ let MonsterGroupAiComponent = class MonsterGroupAiComponent extends BaseGroupAiC
 {
     OnGroupPatrolRegistered()
     {
-        this.Entity.GetComponent(225)?.AddTag(-1250067672)
+        this.Entity.GetComponent(227)?.AddTag(-1250067672)
     }
     ShouldForceResetPatrolOnLargeDelta()
     {
@@ -31,6 +31,6 @@ let MonsterGroupAiComponent = class MonsterGroupAiComponent extends BaseGroupAiC
         1 !== e && super.PushPatrolMoveInfo(e)
     }
 };
-MonsterGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(350)], MonsterGroupAiComponent);
+MonsterGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(352)], MonsterGroupAiComponent);
 exports.MonsterGroupAiComponent = MonsterGroupAiComponent;
 //# sourceMappingURL=MonsterGroupAiComponent.js.map

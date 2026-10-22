@@ -141,7 +141,7 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
         this.uEn = Vector_1.Vector.Create();
         this.MEn = Vector_1.Vector.Create();
         this.CEn = 0;
-        this.rzr = this.Entity.GetComponent(138);
+        this.rzr = this.Entity.GetComponent(139);
         this.rzr.SetLogicRange(i.Range);
         this.Ore(), !0
     }
@@ -156,10 +156,10 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
     OnStart()
     {
         var t, i;
-        return this.Hte = this.Entity.GetComponent(222);
+        return this.Hte = this.Entity.GetComponent(224);
         this.Hte ? (i = (t = this.Hte.CreatureData).GetBaseInfo()) ? (this.w0n = i.OnlineInteractType ?? 2; 1 === this.w0n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
-t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(121); this.Oln = this.Entity.GetComponent(147); this.Nln = this.Entity.GetComponent(176); this.Gce = this.Entity.GetComponent(145), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";
+t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(122); this.Oln = this.Entity.GetComponent(148); this.Nln = this.Entity.GetComponent(177); this.Gce = this.Entity.GetComponent(146), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemTrackGuideComponent] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1)
     }
@@ -294,7 +294,7 @@ this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)
         this.LEn || ((t = new ButterflyTriggerData).event_id = "10"; t.i_inst_id = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); t.i_config_id = this.Hte.CreatureData.GetPbDataId().toString(); t.f_player_pos_x = this.Hte.ActorLocationProxy.X.toString(); t.f_player_pos_y = this.Hte.ActorLocationProxy.Y.toString(); t.f_player_pos_z = this.Hte.ActorLocationProxy.Z.toString(); t.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId.toString(); t.s_tag = this.Hte.CreatureData.GetPlayerId().toString() + "|" + this.Hte.CreatureData.GetCreatureDataId().toString(), LogReportController_1.LogReportController.LogReport(t); this.LEn = !0)
     }
 };
-SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(186)], SceneItemTrackGuideComponent);
+SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(187)], SceneItemTrackGuideComponent);
 exports.SceneItemTrackGuideComponent = SceneItemTrackGuideComponent;
 class ButterflyTriggerData extends LogReportDefine_1.PlayerCommonLogData
 {

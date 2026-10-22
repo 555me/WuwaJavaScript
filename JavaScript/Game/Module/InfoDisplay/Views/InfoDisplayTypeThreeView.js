@@ -22,13 +22,13 @@ class InfoDisplayTypeThreeView extends UiTickViewBase_1.UiTickViewBase
         {
             this.CloseMe()
         };
-        this.i2y = () =>
+        this.r5y = () =>
         {
-            this.r2y(-1)
+            this.o5y(-1)
         };
-        this.o2y = () =>
+        this.n5y = () =>
         {
-            this.r2y(1)
+            this.o5y(1)
         }
     }
     OnRegisterComponent()
@@ -36,8 +36,8 @@ class InfoDisplayTypeThreeView extends UiTickViewBase_1.UiTickViewBase
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIText]];
         this.BtnBindInfo = [[4;
 this.Jvt], [11;
-this.i2y], [12;
-this.o2y]]
+this.r5y], [12;
+this.n5y]]
     }
     OnStart()
     {
@@ -46,7 +46,7 @@ this.o2y]]
         e = (this.sai.Initialize(e.GetOwner()); this.sai.SetShowTextComponent(this.GetText(3)), ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
         this.Hxt(e);
         this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e));
-        this.n2y()
+        this.s5y()
     }
     OnBeforeShow()
     {
@@ -91,14 +91,14 @@ this.o2y]]
         }
         else this.GetItem(9).SetUIActive(!1)
     }
-    r2y(e)
+    o5y(e)
     {
         var i = ModelManager_1.ModelManager.InfoDisplayModel;
         e = i.GetGroupPageIndex() + e;
         r = i.CurrentInformationId();
-        i.SetGroupPageIndex(e) && (InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(r); e = i.CurrentInformationId(); this.Hxt(e); this.sai?.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e)); this.n2y())
+        i.SetGroupPageIndex(e) && (InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(r); e = i.CurrentInformationId(); this.Hxt(e); this.sai?.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e)); this.s5y())
     }
-    n2y()
+    s5y()
     {
         var e = ModelManager_1.ModelManager.InfoDisplayModel;
         i = e.IsInGroupMode();

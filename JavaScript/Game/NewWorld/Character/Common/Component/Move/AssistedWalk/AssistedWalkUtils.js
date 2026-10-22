@@ -41,7 +41,7 @@ class AssistedWalkUtils
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[AttachMove][AssistedWalk] RequestStart", ["Key", t], ["Leader", e.Entity?.Id], ["Follower", s.Entity?.Id], ["Reason", l]);
         var l = e.Entity?.Id ?? 0;
         c = s.Entity?.Id ?? 0;
-        AttachMoveUtils_1.AttachMoveUtils.DeduplicateRelations(t, l, c, "[AttachMove][AssistedWalk]"), AssistedWalkUtils.SendHoldHandRequest(e, s, r, !0), AssistedWalkUtils.csy(e, s, a, i, o, () =>
+        AttachMoveUtils_1.AttachMoveUtils.DeduplicateRelations(t, l, c, "[AttachMove][AssistedWalk]"), AssistedWalkUtils.SendHoldHandRequest(e, s, r, !0), AssistedWalkUtils.dhy(e, s, a, i, o, () =>
         {
             AttachMoveUtils_1.AttachMoveUtils.DeleteRelation(t, "底层 endCallback 自然结束")
         }), AttachMoveUtils_1.AttachMoveUtils.AddRelation(t, e, s, a, () =>
@@ -70,10 +70,10 @@ class AssistedWalkUtils
         i.TVn = e.CreatureData.GetCreatureDataId();
         i.i7u = s;
         i.r7u = a;
-        i.n3s = 1, Net_1.Net.Call(26904, i, () =>
+        i.n3s = 1, Net_1.Net.Call(15637, i, () =>
         {})
     }
-    static csy(s, a, i, t, o, l)
+    static dhy(s, a, i, t, o, l)
     {
         const e = s.Entity?.GetComponent(32);
         if (s.MoveComp?.MoveController && e)
@@ -89,7 +89,7 @@ class AssistedWalkUtils
                     const A = r.TurnAngle;
                     e.AddCustomSetPlayerControl(!0), e.AddCustomSetCollision(a, !0), e.AddCustomMoveToLocation(AssistedWalkUtils.Lz, () =>
                     {
-                        var t = AssistedWalkUtils.Vxy(n.StartTransform.GetLocation());
+                        var t = AssistedWalkUtils.INy(n.StartTransform.GetLocation());
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[AttachMove][AssistedWalk] PrePositionTurn", ["PreviewTurnAngle", A], ["FinalTurnAngle", t], ["LocalOffset", n.StartTransform.GetLocation()], ["RotationType", "FaceToTarget"]), e.AddCustomSetTurnToTarget(a, t, 0, () =>
                         {
                             let e = !1;
@@ -114,7 +114,7 @@ class AssistedWalkUtils
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[AttachMove][AssistedWalk] 前置编排缺少 Leader Move/Action 组件", ["DaPath", t])
     }
-    static Vxy(t)
+    static INy(t)
     {
         return t.X || t.Y ? MathUtils_1.MathUtils.WrapAngle(Math.atan2(t.Y, -t.X) * MathUtils_1.MathUtils.RadToDeg) : 0
     }

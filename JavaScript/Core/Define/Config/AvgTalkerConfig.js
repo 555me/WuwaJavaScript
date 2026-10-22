@@ -24,6 +24,10 @@ class AvgTalkerConfig
     {
         return this.isgroup()
     }
+    get Interjections()
+    {
+        return this.interjections()
+    }
     get SpineAtlas()
     {
         return this.spineatlas()
@@ -31,6 +35,30 @@ class AvgTalkerConfig
     get SpineSkeletonData()
     {
         return this.spineskeletondata()
+    }
+    get SolarSchoolSpineAtlas()
+    {
+        return this.solarschoolspineatlas()
+    }
+    get SolarSchoolSpineSkeletonData()
+    {
+        return this.solarschoolspineskeletondata()
+    }
+    get SolarSchoolDefaultExpressionId()
+    {
+        return this.solarschooldefaultexpressionid()
+    }
+    get SolarSchoolPortraitTexture()
+    {
+        return this.solarschoolportraittexture()
+    }
+    get SolarSchoolPortraitTransform()
+    {
+        return this.solarschoolportraittransform()
+    }
+    get SolarSchoolHeadIconTransform()
+    {
+        return this.solarschoolheadicontransform()
     }
     __init(t, s)
     {
@@ -57,15 +85,56 @@ class AvgTalkerConfig
         var t = this.J7.__offset(this.z7, 8);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    spineatlas(t)
+    interjections(t)
     {
         var s = this.J7.__offset(this.z7, 10);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    spineskeletondata(t)
+    spineatlas(t)
     {
         var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    spineskeletondata(t)
+    {
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    solarschoolspineatlas(t)
+    {
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    solarschoolspineskeletondata(t)
+    {
+        var s = this.J7.__offset(this.z7, 18);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    solarschooldefaultexpressionid()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    solarschoolportraittexture(t)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    solarschoolportraittransform(t)
+    {
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    solarschoolheadicontransform(t)
+    {
+        var s = this.J7.__offset(this.z7, 26);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

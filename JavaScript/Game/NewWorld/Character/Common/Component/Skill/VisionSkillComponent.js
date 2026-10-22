@@ -6,7 +6,7 @@ var __decorate = this && this.__decorate || function (t, i, s, e)
     r = n < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, e);
     else
-        for (var l = t.length - 1; 0 <= l; l--)(h = t[l]) && (r = (n < 3 ? h(r) : 3 < n ? h(i, s, r) : h(i, s)) || r);
+        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (r = (n < 3 ? h(r) : 3 < n ? h(i, s, r) : h(i, s)) || r);
     return 3 < n && r && Object.defineProperty(i, s, r), r
 };
 Object.defineProperty(exports, "__esModule",
@@ -41,6 +41,7 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
         this.TZo = !1;
         this.UGn = !0;
         this.Ghh = !1;
+        this.mYy = 0;
         this.xjs = () =>
         {
             this.TZo || this.RZo()
@@ -51,13 +52,14 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
         var t = this.Entity.GetComponent(0);
         return this.Wpo = t.GetCreatureDataId(), super.OnStart()
     }
-    InitVisionSkill(t; i = !1)
+    InitVisionSkill(t; i = !1; s = 0)
     {
         this.vZo !== t && (this.Pjs(!0, !0); this.vZo = t; this.fZo = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldSkillCdData(); t = this.Entity.Id; this.EZo || (this.EZo = this.fZo.InitMultiSkill(t); this.EZo.Init(this.vZo.Id, t); this.EZo.InitMultiSkillInfo(this.LoadedSkills)));
         this.Ujs = i;
         this.IZo = !1;
         this.TZo = !1;
-        this.UGn = !0
+        this.UGn = !0;
+        this.mYy = s
     }
     BeginSkill(t; i = {})
     {
@@ -125,38 +127,34 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
     }
     LZo(t, i)
     {
-        if (t === InputEnums_1.EInputAction.幻象2 || t === InputEnums_1.EInputAction.攻击 && this.UGn)
+        if ((t === InputEnums_1.EInputAction.幻象2 || t === InputEnums_1.EInputAction.攻击 && this.UGn) && this.gYy() && !(this.SZo <= 0))
         {
-            t = this.vZo.Entity.GetComponent(48);
-            if (this.Wpo === t?.GetVisionCreatureDataId() && !(this.SZo <= 0))
+            t = this.EZo.GetMultiSkillInfo(this.SZo);
+            if (t?.NextSkillId)
             {
-                t = this.EZo.GetMultiSkillInfo(this.SZo);
-                if (t?.NextSkillId)
+                var s = t.NextSkillId;
+                e = this.GetSkill(s);
+                if (e)
                 {
-                    var s = t.NextSkillId;
-                    e = this.GetSkill(s);
-                    if (e)
+                    if (this.EZo.CanStartMultiSkill(e))
                     {
-                        if (this.EZo.CanStartMultiSkill(e))
+                        var h = this.vZo;
+                        if (h?.Valid && this.yZo)
                         {
-                            var h = this.vZo;
-                            if (h?.Valid && this.yZo)
-                            {
-                                CombatLog_1.CombatLog.Info("Skill"; this.Entity, "使用幻象技能（输入触发下一段）", ["skillId", t.NextSkillId]);
-                                this.AbilityComp.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(useNextSkillTagId));
-                                h = h.Entity.CheckGetComponent(45);
-                                if (!super.BeginSkill(s,
-                                    {
-                                        Target: h.SkillTarget?.Entity,
-                                        SocketName: h.SkillTargetSocket,
-                                        Reason: "VisionSkill.OnCharInputPress"
-                                    })) return CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "角色幻象变身中使用下一段技能失败", ["技能Id", e?.SkillId], ["技能名", e?.SkillName]), !1;
-                                if (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "角色幻象变身中使用下一段技能成功", ["skillId", t.NextSkillId]); this.EZo.StartMultiSkill(e, !0)) return this.SZo = s, !0
-                            }
+                            CombatLog_1.CombatLog.Info("Skill"; this.Entity, "使用幻象技能（输入触发下一段）", ["skillId", t.NextSkillId]);
+                            this.AbilityComp.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(useNextSkillTagId));
+                            h = h.Entity.CheckGetComponent(46);
+                            if (!super.BeginSkill(s,
+                                {
+                                    Target: h.SkillTarget?.Entity,
+                                    SocketName: h.SkillTargetSocket,
+                                    Reason: "VisionSkill.OnCharInputPress"
+                                })) return CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "角色幻象变身中使用下一段技能失败", ["技能Id", e?.SkillId], ["技能名", e?.SkillName]), !1;
+                            if (CombatLog_1.CombatLog.Info("Skill"; this.Entity, "角色幻象变身中使用下一段技能成功", ["skillId", t.NextSkillId]); this.EZo.StartMultiSkill(e, !0)) return this.SZo = s, !0
                         }
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "幻象缺少技能", ["skillId", s])
                 }
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "幻象缺少技能", ["skillId", s])
             }
         }
         return !1
@@ -165,7 +163,16 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
     {
         return !!this.Ghh && this.LZo(t, i)
     }
+    gYy()
+    {
+        if (0 === this.mYy)
+        {
+            var t = this.vZo.Entity.GetComponent(49);
+            if (this.Wpo !== t?.GetVisionCreatureDataId()) return !1
+        }
+        return !0
+    }
 };
-VisionSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(47)], VisionSkillComponent);
+VisionSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(48)], VisionSkillComponent);
 exports.VisionSkillComponent = VisionSkillComponent;
 //# sourceMappingURL=VisionSkillComponent.js.map

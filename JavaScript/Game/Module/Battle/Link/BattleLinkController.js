@@ -48,11 +48,11 @@ class BattleLinkController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(28844; this.JAl), Net_1.Net.Register(26223; this.ZAl), !0
+        return Net_1.Net.Register(27470; this.JAl), Net_1.Net.Register(16547; this.ZAl), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(28844), Net_1.Net.UnRegister(26223);
+        return Net_1.Net.UnRegister(27470), Net_1.Net.UnRegister(16547);
         this.Nmt(), !0
     }
     static OnPreload()
@@ -133,7 +133,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase
     {
         var t, i;
         e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]触发队友大招成功", ["MessageId";
-this.Zqi], ["entityId", e.Id]); e = e.GetComponent(192); t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i,
+this.Zqi], ["entityId", e.Id]); e = e.GetComponent(193); t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "触发Link大招",
@@ -199,7 +199,7 @@ this.Zqi]))
             var i;
             a = MathUtils_1.MathUtils.LongToBigInt(this.Zqi);
             o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity;
-            n = o.GetComponent(192);
+            n = o.GetComponent(193);
             let e = void 0;
             t = void 0;
             if (ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (e = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBuffs"); t = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBullets")) : (i = ModelManager_1.ModelManager.BattleLinkModel?.GetLinkConfig()) && (e = i.BuffIdsInBrust; t = i.BulletIdsInBrust), e)
@@ -224,7 +224,7 @@ this.Zqi]))
     {
         if (this.vBu && 0 !== this.vBu.length)
         {
-            var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(192);
+            var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(193);
             if (e)
             {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]离开Link爆发状态, 开始移除Link爆发Buff");
@@ -235,7 +235,7 @@ this.Zqi]))
     }
     static SetPlayerUltraSkillEnable(e)
     {
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(225);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(227);
         t && (e ? t.RemoveTag(-732810197) : t.AddTag(-732810197))
     }
     static ShowLinkButton(e, t)
@@ -282,7 +282,7 @@ this.Zqi]))
     static RequestNewLinkBurst()
     {
         var e, t;
-        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(22970, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link爆发请求", ["msgId", t]); this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(); this.TryPlaySplitScreen())
+        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(28450, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link爆发请求", ["msgId", t]); this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(); this.TryPlaySplitScreen())
     }
     static async NewLinkBurstTest()
     {
@@ -316,7 +316,7 @@ BattleLinkController.BJe = (e, t, i) =>
 {
     _a.Dsh && !_a.Ash.has(e) && _a.Rsh(e);
     var a = _a.Ash.get(e);
-    a ? (a.Entity?.GetComponent(45))?.HasSkillGenre(t, 3) && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(e) && (ModelManager_1.ModelManager.BattleLinkModel.AddLinkEntityId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 3)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]EntityCache中找不到entity", ["entityId", e])
+    a ? (a.Entity?.GetComponent(46))?.HasSkillGenre(t, 3) && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(e) && (ModelManager_1.ModelManager.BattleLinkModel.AddLinkEntityId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 3)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]EntityCache中找不到entity", ["entityId", e])
 };
 BattleLinkController.dLe = () =>
 {

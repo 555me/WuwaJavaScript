@@ -48,7 +48,7 @@ this.Hte?.CreatureData.GetPbDataId()]); this.DisableByKey(6, !1); this.l_l = !0)
     StartPerformance(t)
     {
         var e, o, r;
-        this.nb1 ? (r = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()) ? (r = r.GetComponent(190)) ? (e = r.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_SpecialEnergy2Max); o = r.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_SpecialEnergy1Max) / e * STEP_TIME; r = r.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_SpecialEnergy3Max) / e * STEP_TIME - o; this.nb1.SetAllTime((o - t) * MathUtils_1.MathUtils.SecondToMillisecond, r * MathUtils_1.MathUtils.SecondToMillisecond, 2.5 * MathUtils_1.MathUtils.SecondToMillisecond); this.nb1.Start(); this.EnableByKey(6)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "attrComp is null") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "curCharEntity is null") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "[CurveControl] StartPerformance Failed", ["PbDataId";
+        this.nb1 ? (r = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()) ? (r = r.GetComponent(191)) ? (e = r.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_SpecialEnergy2Max); o = r.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_SpecialEnergy1Max) / e * STEP_TIME; r = r.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_SpecialEnergy3Max) / e * STEP_TIME - o; this.nb1.SetAllTime((o - t) * MathUtils_1.MathUtils.SecondToMillisecond, r * MathUtils_1.MathUtils.SecondToMillisecond, 2.5 * MathUtils_1.MathUtils.SecondToMillisecond); this.nb1.Start(); this.EnableByKey(6)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "attrComp is null") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "curCharEntity is null") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "[CurveControl] StartPerformance Failed", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
     StopPerformance()
@@ -56,6 +56,6 @@ this.Hte?.CreatureData.GetPbDataId()])
         this.nb1 && !this.nb1.IsStop() && this.nb1.Stop()
     }
 };
-SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], SceneItemCurveControlComponent);
+SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(335)], SceneItemCurveControlComponent);
 exports.SceneItemCurveControlComponent = SceneItemCurveControlComponent;
 //# sourceMappingURL=SceneItemCurveControlComponent.js.map

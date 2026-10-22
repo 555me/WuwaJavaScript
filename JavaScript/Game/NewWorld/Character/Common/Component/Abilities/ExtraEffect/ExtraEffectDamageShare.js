@@ -58,7 +58,7 @@ this.ShareRate] : void 0 : [void 0, 0]
     static GetShareRateMap(t, e)
     {
         var r, i;
-        s = t.GetComponent(230);
+        s = t.GetComponent(232);
         t = s.BuffEffectManager.FilterById(18);
         a = new Map;
         for (const n of t) n.Check(

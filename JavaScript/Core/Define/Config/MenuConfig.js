@@ -226,6 +226,10 @@ class MenuConfig
     {
         return this.wingdkhide()
     }
+    get SpecifyHideConsoles()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specifyhideconsolesLength(); this.specifyhideconsoles, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -614,6 +618,21 @@ class MenuConfig
     {
         var t = this.J7.__offset(this.z7, 92);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetSpecifyhideconsolesAt(t)
+    {
+        return this.specifyhideconsoles(t)
+    }
+    specifyhideconsoles(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 94);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    specifyhideconsolesLength()
+    {
+        var t = this.J7.__offset(this.z7, 94);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.MenuConfig = MenuConfig;

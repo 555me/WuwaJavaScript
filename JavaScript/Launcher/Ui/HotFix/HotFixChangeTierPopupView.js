@@ -16,29 +16,29 @@ class HotFixChangeTierPopupView extends HotFixPopupUiView_1.HotFixPopupUiView
     {
         super(...arguments);
         this.SetDownLoadActiveCallBack = void 0;
-        this.OvS = !1
+        this.WUS = !1
     }
     ShowChangeTier(e, i, t)
     {
-        if (!this.OvS)
+        if (!this.WUS)
         {
-            this.OvS = !0;
+            this.WUS = !0;
             try
             {
-                this.qvS(e, i, t)
+                this.KUS(e, i, t)
             }
             catch (e)
             {
                 e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("切档弹窗计算/刷新异常，返回下载界面", e) : LauncherLog_1.LauncherLog.Error("切档弹窗计算/刷新异常，返回下载界面", ["error", String(e)]);
-                this.tHy()
+                this.lZy()
             }
             finally
             {
-                this.OvS = !1
+                this.WUS = !1
             }
         }
     }
-    qvS(e, i, t)
+    KUS(e, i, t)
     {
         var r = HotFixManager_1.HotFixManager.GetResourceQualityTierName(i);
         a = HotFixManager_1.HotFixManager.GetResourceQualityTierName(t);
@@ -49,13 +49,13 @@ class HotFixChangeTierPopupView extends HotFixPopupUiView_1.HotFixPopupUiView
         this.SetConfirmationCloseButtonActive(!0);
         this.SetConfirmationCloseButtonCallBack(() =>
         {
-            this.tHy()
+            this.lZy()
         }), h < s ? (h = HotFixManager_1.HotFixManager.ByteToGbNumber(s - o); this.SetConfirmationContent("ResourceQualityTier_ChangeTierSpaceTips", r, a, h); this.SetConfirmationLeftButtonActive(!1); this.SetConfirmationRightButtonActive(!1); this.SetConfirmationMiddleButtonActive(!0); this.SetConfirmationMiddleButtonText("ConfirmText"); this.SetConfirmationMiddleButtonCallBack(() =>
         {
-            this.tHy()
+            this.lZy()
         })) : (h = HotFixManager_1.HotFixManager.ByteToGbNumber(o); o = HotFixManager_1.HotFixManager.ByteToGbNumber(s); this.SetConfirmationContent("ResourceQualityTier_ChangeTierSpaceTips2", r, a, h, o); this.SetConfirmationMiddleButtonActive(!1); this.SetConfirmationLeftButtonActive(!0); this.SetConfirmationRightButtonActive(!0); this.SetConfirmationLeftButtonText("HotFixCancel"); this.SetConfirmationRightButtonText("ConfirmText"); this.SetConfirmationLeftButtonCallBack(() =>
         {
-            this.tHy()
+            this.lZy()
         }); this.SetConfirmationRightButtonCallBack(() =>
         {
             LauncherLog_1.LauncherLog.Info("HotFixChangeTierPopupView-确定切换档位", ["oldTier", i], ["newTier", t]), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, e), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.ResourceQualityTier, t);
@@ -63,7 +63,7 @@ class HotFixChangeTierPopupView extends HotFixPopupUiView_1.HotFixPopupUiView
         }));
         this.SetActive(!0)
     }
-    tHy()
+    lZy()
     {
         this.SetActive(!1);
         this.SetDownLoadActiveCallBack?.(!0)

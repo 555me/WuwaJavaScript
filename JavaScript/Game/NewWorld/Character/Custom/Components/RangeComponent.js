@@ -316,7 +316,7 @@ this.P7a.Front?.Type])) : this.g$v = 0
     {
         this.EIe = this.Entity.GetComponent(0);
         this.Hte = this.Entity.GetComponent(1);
-        this.Men = this.Entity.GetComponent(181);
+        this.Men = this.Entity.GetComponent(182);
         var t = this.EIe?.GetPbEntityInitData();
         return !!t && (this.XKs(t) ? (this.YKs(t); this.b7a(t); this.ooh(t); this.WKl(t), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RangeComponent] 初始化网络节省配置完成", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
@@ -541,19 +541,19 @@ this.EIe.GetPlayerId()]); this.aln.OnAddToSubsystem.Add(this.Rhl));
                 this.Ken(!1)
         }
     }
-    ZKy()
+    ToS()
     {
         return UE.ObjectPool.D_SpawnActor(Info_1.Info.World, UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, 1)
     }
     cP1(t)
     {
-        this.Ien = this.ZKy();
+        this.Ien = this.ToS();
         this.Den = !0;
         var e = this.fP1(t);
         if (!e) return !1;
         if (this._P1.push(e); this.Uen)
         {
-            this.F0a = this.ZKy();
+            this.F0a = this.ToS();
             e = this.gP1(t);
             if (!e) return !1;
             this.uP1 = [e]
@@ -562,7 +562,7 @@ this.EIe.GetPlayerId()]); this.aln.OnAddToSubsystem.Add(this.Rhl));
     }
     dP1(t)
     {
-        this.Ien = this.ZKy();
+        this.Ien = this.ToS();
         this.Ien?.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
         this.Den = !0;
         this._P1 = [];
@@ -575,7 +575,7 @@ this.EIe.GetPlayerId()]); this.aln.OnAddToSubsystem.Add(this.Rhl));
         }
         if (this.Uen)
         {
-            this.F0a = this.ZKy();
+            this.F0a = this.ToS();
             this.F0a?.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.uP1 = [];
             for (const h of t.CombinationShapes)
@@ -613,13 +613,13 @@ this.EIe.GetPlayerId()])
     }
     Jua(t, e)
     {
-        if (this.Ien = this.ZKy(); this.Den = !0; this.yen = this.Ien?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("MeshComp")), !this.yen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp创建失败", ["CreatureDataId";
+        if (this.Ien = this.ToS(); this.Den = !0; this.yen = this.Ien?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("MeshComp")), !this.yen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()], ["PlayerId";
 this.EIe.GetPlayerId()]), !1;
         if (this.yen.SetCollisionEnabled(0); this.yen.SetStaticMesh(e); this.yen.SetHiddenInGame(!0); this.yen.SetVisibility(!1); this.Uen)
         {
-            if (this.F0a = this.ZKy(); this.Pen = this.F0a?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("ExpandedExitMeshComp")), !this.Pen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp(ExpandedExit)创建失败", ["CreatureDataId";
+            if (this.F0a = this.ToS(); this.Pen = this.F0a?.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, new UE.FName("ExpandedExitMeshComp")), !this.Pen?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[RangeComponent] MeshComp(ExpandedExit)创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()], ["PlayerId";
 this.EIe.GetPlayerId()]), !1;
@@ -873,7 +873,7 @@ this.Ven], ["RangeActor世界坐标", Vector_1.Vector.Create(this.Ien?.D_K2_GetA
             if (s?.Valid)
             {
                 if (this.DP1(s)) return;
-                var h = s.Entity?.GetComponent(222);
+                var h = s.Entity?.GetComponent(224);
                 if (h && !h.IsReadyForOverlap && (t === h?.Owner || t === h.GetMainCollisionActor())) return
             }
             switch (this.bjo?.Type)
@@ -1168,7 +1168,7 @@ this.x7a], ["NeverPendingEmit", i], ["IsEnter", t], ["OtherEntityId", e.Id], ["O
             if (s)
             {
                 (e.Entity?.GetComponent(3))?.ResetLocationCachedTime();
-                var h = e.Entity?.GetComponent(76);
+                var h = e.Entity?.GetComponent(77);
                 if (h?.GetEnableMovementSync() && h.CollectSampleAndSend(!0), ENABLE_PLAYER_ACCESS_RANGE_LOG || ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY))
                 {
                     var h = e.Entity?.GetComponent(1);
@@ -1184,7 +1184,7 @@ this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["RangeCompTransformList", n], [
                 }
                 i = Protocol_1.Aki.Protocol.Ugs.create();
                 i.zWn = this.EIe.GetCreatureDataId();
-                i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(26712, i; t =>
+                i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(20505, i; t =>
                 {
                     if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                     {
@@ -1214,12 +1214,12 @@ this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["RangeCompTransformList", n], [
                 o = h?.GetCreatureDataId();
                 o && (i.push(o), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && (s = n.Entity?.GetComponent(1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 40, "[RangeComp] 实体进出:(加入EntityAccessRange队列)", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CreatureDataId";
-this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId()], ["OtherCreatureId", o], ["OtherPos", s?.ActorLocationProxy]), (n.Entity?.GetComponent(1))?.ResetLocationCachedTime(), (h = n.Entity?.GetComponent(75))?.GetEnableMovementSync()) && h.CollectSampleAndSend(!0)
+this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId()], ["OtherCreatureId", o], ["OtherPos", s?.ActorLocationProxy]), (n.Entity?.GetComponent(1))?.ResetLocationCachedTime(), (h = n.Entity?.GetComponent(76))?.GetEnableMovementSync()) && h.CollectSampleAndSend(!0)
             }
             e = Protocol_1.Aki.Protocol.Ags.create();
             e.zWn = this.EIe.GetCreatureDataId();
             e.HKs = i;
-            e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(23148, e; t =>
+            e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(22475, e; t =>
             {
                 if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
                 {
@@ -1247,7 +1247,7 @@ this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId
         var s = Protocol_1.Aki.Protocol.v$s.create();
         s.zWn = this.EIe.GetCreatureDataId();
         s.JKs = t;
-        s.zKs = e, Net_1.Net.Call(29050, s, i)
+        s.zKs = e, Net_1.Net.Call(16207, s, i)
     }
     IsOverlappingPlayer()
     {
@@ -1326,6 +1326,6 @@ this.EIe.GetPbDataId()]); this.Uen) && (this.F0a?.D_K2_SetActorRelativeLocation(
         return e && !this.eoh?.has(t) ? (this.eoh?.add(t), !0) : !(e || !this.eoh?.has(t) || (this.eoh?.delete(t), 0))
     }
 };
-RangeComponent = RangeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(94)], RangeComponent);
+RangeComponent = RangeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(95)], RangeComponent);
 exports.RangeComponent = RangeComponent;
 //# sourceMappingURL=RangeComponent.js.map

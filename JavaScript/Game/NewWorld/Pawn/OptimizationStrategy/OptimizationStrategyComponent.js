@@ -50,7 +50,7 @@ let OptimizationStrategyComponent = OptimizationStrategyComponent_1 = class Opti
     }
     OnStart()
     {
-        return this.vtn = this.Entity.GetComponent(94);
+        return this.vtn = this.Entity.GetComponent(95);
         this.vtn ? (this.d5u = new Array; this.p5u(); this.v5u(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n); this.Rnn(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 58, "[OptimizationStrategyComponent] OnStart"), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Optimization", 58, "[OptimizationStrategyComponent] 组件缺失", ["RangeComponent", !!this.vtn]), !1)
     }
     p5u()
@@ -88,6 +88,6 @@ let OptimizationStrategyComponent = OptimizationStrategyComponent_1 = class Opti
         this.Uai = !1, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u) || EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 58, "[OptimizationStrategyComponent] OnEnd"), !0
     }
 };
-OptimizationStrategyComponent = OptimizationStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(239)], OptimizationStrategyComponent);
+OptimizationStrategyComponent = OptimizationStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], OptimizationStrategyComponent);
 exports.OptimizationStrategyComponent = OptimizationStrategyComponent;
 //# sourceMappingURL=OptimizationStrategyComponent.js.map

@@ -50,7 +50,7 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
             {
                 ParamType: 2,
                 IsControl: !0
-            })?.EntityHandle?.Entity)?.GetComponent(196))?.TrySetGlide())
+            })?.EntityHandle?.Entity)?.GetComponent(197))?.TrySetGlide())
         };
         this.GuaranteeBounceSkillEnd = () =>
         {
@@ -79,7 +79,7 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         };
         this.OnBanMotorTag = (t, e) =>
         {
-            this.VehicleEntity && e && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.VehicleEntity, !1, "禁用摩托", !0); e = this.VehicleEntity.GetComponent(254)) && e.TryLeaveAllAtOnce(0, "OnBanMotorTag")
+            this.VehicleEntity && e && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.VehicleEntity, !1, "禁用摩托", !0); e = this.VehicleEntity.GetComponent(256)) && e.TryLeaveAllAtOnce(0, "OnBanMotorTag")
         };
         this.OnForbidVehicleInUnopenedArea = t =>
         {
@@ -134,7 +134,7 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     LeaveVehiclePerformStandUp(t)
     {
         "Motorcycle" === t.VehicleType ? (super.LeaveVehiclePerform(t); this.LeaveVehiclePerformStandUpMotorcycle(t)) : super.LeaveVehiclePerform(t), Quat_1.Quat.FindBetween(this.ActorComp.ActorUpProxy; this.MoveComp.GravityUp; this.TmpQuat);
-        var t = this.Entity.GetComponent(195);
+        var t = this.Entity.GetComponent(196);
         e = Quat_1.Quat.Create();
         i = (this.TmpQuat.Multiply(this.ActorComp.ActorQuatProxy, e), Rotator_1.Rotator.Create());
         e.Rotator(i), t ? t.SetLocationAndRotatorWithModelBuffer(this.ActorComp.ActorLocation, i.ToUeRotator(), 300, "LeaveVehicle.StandUp") : this.ActorComp.SetActorRotation(i.ToUeRotator(), "LeaveVehicle.StandUp")
@@ -142,8 +142,8 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     LeaveVehiclePerformStandUpMotorcycle(t)
     {
         var e, i;
-        s = t.VehicleEntity?.GetComponent(255);
-        t = t.VehicleEntity?.GetComponent(277);
+        s = t.VehicleEntity?.GetComponent(257);
+        t = t.VehicleEntity?.GetComponent(279);
         s && t && (e = t.LaunchSpeedFadeTime; i = t.LaunchSpeedFadeCurve; t = t.LaunchVehicleSpeedAddRatio; this.TmpVector1.FromUeVector(s.ActorVelocityProxy); this.TmpVector1.MultiplyEqual(t), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.TmpVector1) < 0 && GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.TmpVector1); this.TmpVector1.IsNearlyZero() || (this.AddMoveHandle = this.MoveComp.SetAddMoveWorld(this.TmpVector1.ToUeVector(), e, i; this.AddMoveHandle, void 0, void 0 === i ? 3 : 0)))
     }
     async JumpToAirAndParagliding(t)
@@ -154,7 +154,7 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         {
             Mode: 3,
             Context: "[RoleDriveVehicleComponent.JumpToAirAndParagliding]"
-        }); o = t.VehicleEntity?.GetComponent(254)) && (h = (o.Config?.BounceTime ?? VehicleConfig_1.DEFAULT_BOUNCE_TIME) * MathUtils_1.MathUtils.MillisecondToSecond; s = o.Config?.BounceHeight ?? VehicleConfig_1.DEFAULT_BOUNCE_HEIGHT; e = o.Config?.BounceCurve ?? VehicleConfig_1.DEFAULT_BOUNCE_CURVE; i = this.Entity.GetComponent(31), o?.GetVehicleVelocity(this.TmpVector1); this.TmpVector1.MultiplyEqual(.5 * h), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.TmpVector1), await i?.StartBounceWithHorizontalOffset(s; this.TmpVector1, h, e)) && this.Entity?.Valid && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd), "NpcVehicle" === o.VehicleType ? (i = t.VehicleEntity?.GetComponent(3); this.PlatformActorToIgnore = i?.Actor) : (s = t.VehicleEntity?.GetComponent(255); this.PlatformActorToIgnore = s?.Actor.PlatformActor); this.PlatformActorToIgnore?.IsValid() && this.ActorComp?.Actor.IgnoreActorWhenMoving(this.PlatformActorToIgnore, !0, !0); h = o.Config?.ParaglidingDelayTime ?? VehicleConfig_1.PARAGLIDING_DELAY_MILISECONDS; this.TagComp?.AddTag(-1747001544); this.ParaglidingDelayHandle = TimerSystem_1.TimerSystem.Delay(this.OnParaglidingDelayFinish, h); this.GuaranteeBounceSkillEndHandle = TimerSystem_1.TimerSystem.Delay(this.GuaranteeBounceSkillEnd, h))
+        }); o = t.VehicleEntity?.GetComponent(256)) && (h = (o.Config?.BounceTime ?? VehicleConfig_1.DEFAULT_BOUNCE_TIME) * MathUtils_1.MathUtils.MillisecondToSecond; s = o.Config?.BounceHeight ?? VehicleConfig_1.DEFAULT_BOUNCE_HEIGHT; e = o.Config?.BounceCurve ?? VehicleConfig_1.DEFAULT_BOUNCE_CURVE; i = this.Entity.GetComponent(31), o?.GetVehicleVelocity(this.TmpVector1); this.TmpVector1.MultiplyEqual(.5 * h), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.TmpVector1), await i?.StartBounceWithHorizontalOffset(s; this.TmpVector1, h, e)) && this.Entity?.Valid && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd), "NpcVehicle" === o.VehicleType ? (i = t.VehicleEntity?.GetComponent(3); this.PlatformActorToIgnore = i?.Actor) : (s = t.VehicleEntity?.GetComponent(257); this.PlatformActorToIgnore = s?.Actor.PlatformActor); this.PlatformActorToIgnore?.IsValid() && this.ActorComp?.Actor.IgnoreActorWhenMoving(this.PlatformActorToIgnore, !0, !0); h = o.Config?.ParaglidingDelayTime ?? VehicleConfig_1.PARAGLIDING_DELAY_MILISECONDS; this.TagComp?.AddTag(-1747001544); this.ParaglidingDelayHandle = TimerSystem_1.TimerSystem.Delay(this.OnParaglidingDelayFinish, h); this.GuaranteeBounceSkillEndHandle = TimerSystem_1.TimerSystem.Delay(this.GuaranteeBounceSkillEnd, h))
     }
     RestoreSwimAndCollision()
     {
@@ -162,7 +162,7 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     }
     ChangeCurrentState()
     {
-        var t = this.Entity.GetComponent(45);
+        var t = this.Entity.GetComponent(46);
         800001 !== t.GetSkillIdWithGroupId(2) && t?.EndOwnerAndFollowSkills();
         this.ForceStopAddMove(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 2);
         this.TagComp?.RemoveTag(-1523054094);
@@ -203,7 +203,7 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     TryLeaveAndDisableVehicle(t; e = !1)
     {
         var i, s;
-        this.VehicleInfo && "Motorcycle" === this.VehicleInfo.VehicleType && ((i = this.VehicleInfo.VehicleEntity) ? (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, t + ":请求离开载具"); s = i.GetComponent(254), e ? s?.TryLeaveAtOnce(this.Entity, 1, t) : s?.TryLeave(this.Entity, 1), FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), "Motorcycle")?.Entity?.Id === i.Id && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, t, !0)) : CombatLog_1.CombatLog.Error("Vehicle"; this.Entity, t + ":请求离开载具失败"))
+        this.VehicleInfo && "Motorcycle" === this.VehicleInfo.VehicleType && ((i = this.VehicleInfo.VehicleEntity) ? (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, t + ":请求离开载具"); s = i.GetComponent(256), e ? s?.TryLeaveAtOnce(this.Entity, 1, t) : s?.TryLeave(this.Entity, 1), FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), "Motorcycle")?.Entity?.Id === i.Id && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, t, !0)) : CombatLog_1.CombatLog.Error("Vehicle"; this.Entity, t + ":请求离开载具失败"))
     }
     ForceStopAddMove()
     {
@@ -211,6 +211,6 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         this.AddMoveHandle = 0
     }
 };
-RoleDriveVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(251)], RoleDriveVehicleComponent);
+RoleDriveVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(253)], RoleDriveVehicleComponent);
 exports.RoleDriveVehicleComponent = RoleDriveVehicleComponent;
 //# sourceMappingURL=RoleDriveVehicleComponent.js.map

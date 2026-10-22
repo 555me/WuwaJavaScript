@@ -22,24 +22,24 @@ class DangoBrawlModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.TPS = void 0;
-        this.RPS = void 0;
-        this.wPS = void 0;
-        this.LPS = void 0;
-        this.PPS = void 0;
+        this.J6S = void 0;
+        this.Z6S = void 0;
+        this.e8S = void 0;
+        this.t8S = void 0;
+        this.i8S = void 0;
         this.BattleManager = void 0;
-        this.bPS = 0
+        this.r8S = 0
     }
     SetPlayRate()
     {
-        this.bPS++;
-        this.bPS >= DangoBrawlDefine_1.DangoBrawlConst.DangoBrawlPlayRateList.length && (this.bPS = 0);
+        this.r8S++;
+        this.r8S >= DangoBrawlDefine_1.DangoBrawlConst.DangoBrawlPlayRateList.length && (this.r8S = 0);
         var e = this.GetPlayRate();
         AudioSystem_1.AudioSystem.SetRtpcValue(DANGO_BRAWL_TIME_SCALE_RTPC; 1 === e ? 1 : 2), UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.World, e)
     }
     GetPlayRate()
     {
-        return DangoBrawlDefine_1.DangoBrawlConst.DangoBrawlPlayRateList[this.bPS]
+        return DangoBrawlDefine_1.DangoBrawlConst.DangoBrawlPlayRateList[this.r8S]
     }
     ApplyPlayRate()
     {
@@ -53,49 +53,49 @@ class DangoBrawlModel extends ModelBase_1.ModelBase
     CreateViewData(e)
     {
         this.CleanViewData();
-        this.TPS = new DangoBrawlRollbackController_1.DangoBrawlRollbackController(e);
-        this.RPS = new DangoBrawlTouchController_1.DangoBrawlTouchController(e);
-        this.wPS = new DangoBrawlDataController_1.DangoBrawlDataController(e);
-        this.LPS = new DangoBrawlOperationDispatcher_1.DangoBrawlOperationDispatcher;
-        this.PPS = new DangoBrawlItemViewRegistry_1.DangoBrawlItemViewRegistry;
-        this.TPS.Start();
-        this.RPS.Start();
-        this.wPS.Start();
-        this.LPS.Start();
-        this.PPS.Start()
+        this.J6S = new DangoBrawlRollbackController_1.DangoBrawlRollbackController(e);
+        this.Z6S = new DangoBrawlTouchController_1.DangoBrawlTouchController(e);
+        this.e8S = new DangoBrawlDataController_1.DangoBrawlDataController(e);
+        this.t8S = new DangoBrawlOperationDispatcher_1.DangoBrawlOperationDispatcher;
+        this.i8S = new DangoBrawlItemViewRegistry_1.DangoBrawlItemViewRegistry;
+        this.J6S.Start();
+        this.Z6S.Start();
+        this.e8S.Start();
+        this.t8S.Start();
+        this.i8S.Start()
     }
     CleanViewData()
     {
-        this.TPS?.Stop();
-        this.RPS?.Stop();
-        this.wPS?.Stop();
-        this.LPS?.Stop();
-        this.PPS?.Stop();
-        this.RPS = void 0;
-        this.wPS = void 0;
-        this.LPS = void 0;
-        this.PPS = void 0;
-        this.TPS = void 0
+        this.J6S?.Stop();
+        this.Z6S?.Stop();
+        this.e8S?.Stop();
+        this.t8S?.Stop();
+        this.i8S?.Stop();
+        this.Z6S = void 0;
+        this.e8S = void 0;
+        this.t8S = void 0;
+        this.i8S = void 0;
+        this.J6S = void 0
     }
     GetTouchController()
     {
-        return this.RPS
+        return this.Z6S
     }
     GetDataController()
     {
-        return this.wPS
+        return this.e8S
     }
     GetOperationDispatcher()
     {
-        return this.LPS
+        return this.t8S
     }
     GetViewRegistry()
     {
-        return this.PPS
+        return this.i8S
     }
     GetRollbackController()
     {
-        return this.TPS
+        return this.J6S
     }
     InitBattleManager()
     {

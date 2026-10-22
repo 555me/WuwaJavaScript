@@ -42,7 +42,7 @@ class TsServiceSimpleSense extends UE.BTService_BlueprintBase
                     if (r)
                     {
                         var r = r.Entity;
-                        s = r.GetComponent(138);
+                        s = r.GetComponent(139);
                         if (s)
                         {
                             this.IsInit || (this.IsInit = !0; o = this.SenseRadius.LowerBound.Value; l = this.SenseRadius.UpperBound.Value; this.MinRangeSquared = o * o; this.MaxRangeSquared = l * l; s.SetLogicRange(l));

@@ -138,11 +138,6 @@ class DangoBrawlUtil
     {
         if (e.IsValid()) return e = DangoBrawlUtil.GetUiBounds(e), new UE.Vector2D(e.Left, e.Top)
     }
-    static SnapGridIndex(e, a)
-    {
-        e /= a;
-        return Math.sign(e) * Math.round(Math.abs(e))
-    }
     static PanelPosToLguiTopLeft(e, a, t)
     {
         e = e.GetLGUISpaceAbsolutePosition();
@@ -155,16 +150,16 @@ class DangoBrawlUtil
         if (a === DangoBrawlDefine_1.EDangoBrawlRotate.Direction0) return t;
         let r = 0;
         n = 0;
-        for (const w of DangoBrawlUtil.GetTemplatePanelPosList(e)) w.RowIndex > r && (r = w.RowIndex), w.ColIndex > n && (n = w.ColIndex);
+        for (const g of DangoBrawlUtil.GetTemplatePanelPosList(e)) g.RowIndex > r && (r = g.RowIndex), g.ColIndex > n && (n = g.ColIndex);
         const i = r + 1;
         o = n + 1;
         var l;
         D = [];
         for (let e = 0; e < t.length; e++)
         {
-            const g = t[e].RowIndex;
+            const w = t[e].RowIndex;
             f = t[e].ColIndex;
-            D[e] = (l = void 0, (l = a) === DangoBrawlDefine_1.EDangoBrawlRotate.Direction90 ? new DangoBrawlInterface_1.PanelPos(f, i - 1 - g) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction180 ? new DangoBrawlInterface_1.PanelPos(i - 1 - g, o - 1 - f) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction270 ? new DangoBrawlInterface_1.PanelPos(o - 1 - f, g) : new DangoBrawlInterface_1.PanelPos(g, f))
+            D[e] = (l = void 0, (l = a) === DangoBrawlDefine_1.EDangoBrawlRotate.Direction90 ? new DangoBrawlInterface_1.PanelPos(f, i - 1 - w) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction180 ? new DangoBrawlInterface_1.PanelPos(i - 1 - w, o - 1 - f) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction270 ? new DangoBrawlInterface_1.PanelPos(o - 1 - f, w) : new DangoBrawlInterface_1.PanelPos(w, f))
         }
         return D
     }
@@ -175,16 +170,16 @@ class DangoBrawlUtil
         if (a === DangoBrawlDefine_1.EDangoBrawlRotate.Direction0) return t;
         let r = 0;
         n = 0;
-        for (const w of t) w.RowIndex > r && (r = w.RowIndex), w.ColIndex > n && (n = w.ColIndex);
+        for (const g of t) g.RowIndex > r && (r = g.RowIndex), g.ColIndex > n && (n = g.ColIndex);
         const i = r + 1;
         o = n + 1;
         var l;
         D = [];
         for (let e = 0; e < t.length; e++)
         {
-            const g = t[e].RowIndex;
+            const w = t[e].RowIndex;
             f = t[e].ColIndex;
-            D[e] = (l = void 0, (l = a) === DangoBrawlDefine_1.EDangoBrawlRotate.Direction90 ? new DangoBrawlInterface_1.PanelPos(f, i - 1 - g) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction180 ? new DangoBrawlInterface_1.PanelPos(i - 1 - g, o - 1 - f) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction270 ? new DangoBrawlInterface_1.PanelPos(o - 1 - f, g) : new DangoBrawlInterface_1.PanelPos(g, f))
+            D[e] = (l = void 0, (l = a) === DangoBrawlDefine_1.EDangoBrawlRotate.Direction90 ? new DangoBrawlInterface_1.PanelPos(f, i - 1 - w) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction180 ? new DangoBrawlInterface_1.PanelPos(i - 1 - w, o - 1 - f) : l === DangoBrawlDefine_1.EDangoBrawlRotate.Direction270 ? new DangoBrawlInterface_1.PanelPos(o - 1 - f, w) : new DangoBrawlInterface_1.PanelPos(w, f))
         }
         return D
     }
@@ -247,22 +242,6 @@ class DangoBrawlUtil
     {
         return new UE.Vector2D(e.X - a.X, e.Y + a.Y)
     }
-    static CalcGridSnapByPointer(e, a, t, r)
-    {
-        var n = DangoBrawlUtil.GetBoundSize(DangoBrawlUtil.RotatePanelPosList(a.ConfigId, a.Rotate));
-        a = DangoBrawlUtil.PointerToItemCenter(t, a.DragAnchorOffset);
-        a = new UE.Vector2D(a.X - n.ColSize * r / 2, a.Y + n.RowSize * r / 2);
-        n = e.GetLGUISpaceAbsolutePosition();
-        e = DangoBrawlUtil.SnapGridIndex(a.X - n.X, r);
-        i = DangoBrawlUtil.SnapGridIndex(n.Y - a.Y, r);
-        o = n.X + e * r - a.X;
-        n = n.Y - i * r - a.Y;
-        return {
-            Pos: new DangoBrawlInterface_1.PanelPos(i, e),
-            PointerTopLeft: a,
-            CorrectedPointer: new UE.Vector2D(t.X + o, t.Y + n)
-        }
-    }
     static GetRotatedLeftTopPos(e, a, t, r)
     {
         var n, i;
@@ -273,17 +252,17 @@ class DangoBrawlUtil
         var l = (o - i + 4) % 4;
         if (0 == l) return new DangoBrawlInterface_1.PanelPos(e.RowIndex, e.ColIndex);
         var D = DangoBrawlUtil.GetBoundSize(DangoBrawlUtil.RotatePanelPosList(n, i));
-        w = D.RowSize;
+        g = D.RowSize;
         D = D.ColSize;
         a = DangoBrawlUtil.GetBoundSize(DangoBrawlUtil.RotatePanelPosList(a, t));
         t = a.RowSize;
         a = a.ColSize;
-        g = e.RowIndex - r.RowIndex;
+        w = e.RowIndex - r.RowIndex;
         e = e.ColIndex - r.ColIndex;
-        let f, B;
-        B = 1 == l ? (f = e, w - g - t) : 2 == l ? (f = w - g - t, D - e - a) : (f = D - e - a, g);
+        let f, s;
+        s = 1 == l ? (f = e, g - w - t) : 2 == l ? (f = g - w - t, D - e - a) : (f = D - e - a, w);
         l = DangoBrawlUtil.GetRotatedLeftTopPos(r, i, o, n);
-        return new DangoBrawlInterface_1.PanelPos(l.RowIndex + f, l.ColIndex + B)
+        return new DangoBrawlInterface_1.PanelPos(l.RowIndex + f, l.ColIndex + s)
     }
     static NextRotate(e)
     {

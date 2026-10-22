@@ -58,12 +58,12 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
         this.rtn = (t, e) =>
         {
             var i;
-            this.MMn || (e = this.ftn(e))?.Valid && (!(i = e.Entity.GetComponent(222)) || i.IsReadyForOverlap && i.Active) && this.wS && (i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(i)) && !this.vMn.includes(i) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
+            this.MMn || (e = this.ftn(e))?.Valid && (!(i = e.Entity.GetComponent(224)) || i.IsReadyForOverlap && i.Active) && this.wS && (i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(i)) && !this.vMn.includes(i) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
         };
         this.itn = (t, e, i, s) =>
         {
             var o;
-            this.MMn || (e = this.ftn(e))?.Valid && (!(o = e.Entity.GetComponent(222)) || o.IsReadyForOverlap && o.Active) && this.wS && (o = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(o)) && !this.vMn.includes(o) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
+            this.MMn || (e = this.ftn(e))?.Valid && (!(o = e.Entity.GetComponent(224)) || o.IsReadyForOverlap && o.Active) && this.wS && (o = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(o)) && !this.vMn.includes(o) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
         }
     }
     OnInitData(t)
@@ -157,6 +157,6 @@ this.EIe.GetPbDataId()]), !1;
         if (UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass())) return ActorUtils_1.ActorUtils.GetEntityByActor(t)
     }
 };
-SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(183)], SceneItemResetPositionComponent);
+SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(184)], SceneItemResetPositionComponent);
 exports.SceneItemResetPositionComponent = SceneItemResetPositionComponent;
 //# sourceMappingURL=SceneItemResetPositionComponent.js.map

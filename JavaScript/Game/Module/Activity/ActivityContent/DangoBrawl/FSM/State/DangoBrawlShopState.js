@@ -18,25 +18,25 @@ class DangoBrawlShopState extends ActivityGameplayTurnStateBase_1.ActivityGamepl
     constructor()
     {
         super(...arguments);
-        this.JMM = !1;
+        this.n4M = !1;
         this.nye = () =>
         {
-            this.ZMM();
+            this.s4M();
             this.fNv();
-            this.nbS()
+            this.D8S()
         }
     }
     Enter(e)
     {}
     async EnterAsync(e)
     {
-        ModelManager_1.ModelManager.LoadingModel?.IsLoading ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye); this.JMM = !0) : await this.sbS()
+        ModelManager_1.ModelManager.LoadingModel?.IsLoading ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye); this.n4M = !0) : await this.A8S()
     }
-    async nbS()
+    async D8S()
     {
-        await this.sbS()
+        await this.A8S()
     }
-    async sbS()
+    async A8S()
     {
         var e;
         a = ActivityControllerHolder_1.ActivityControllerHolder.ActivityDangoBrawlController?.MyActivityData;
@@ -54,12 +54,12 @@ class DangoBrawlShopState extends ActivityGameplayTurnStateBase_1.ActivityGamepl
     {}
     async ExitAsync(e)
     {
-        this.ZMM(), ModelManager_1.ModelManager.DangoBrawlModel.GetTouchController()?.CancelInteractionIfAny();
+        this.s4M(), ModelManager_1.ModelManager.DangoBrawlModel.GetTouchController()?.CancelInteractionIfAny();
         e === DangoBrawlDefine_1.EDangoBrawlFsmState.TrashTalkState ? await UiManager_1.UiManager.CloseAndOpenViewAsync("DangoBrawlBackpackView", "DangoBrawlLoadingView", void 0) : e !== DangoBrawlDefine_1.EDangoBrawlFsmState.FinalSettle && UiManager_1.UiManager.CloseView("DangoBrawlBackpackView"), ModelManager_1.ModelManager.DangoBrawlModel.CleanViewData()
     }
-    ZMM()
+    s4M()
     {
-        this.JMM && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye); this.JMM = !1)
+        this.n4M && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye); this.n4M = !1)
     }
     fNv()
     {

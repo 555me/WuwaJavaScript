@@ -43,11 +43,11 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25758; this.tHp)
+        Net_1.Net.Register(24470; this.tHp)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25758)
+        Net_1.Net.UnRegister(24470)
     }
     static OnAddEvents()
     {

@@ -98,7 +98,7 @@ class MoveTickDriver
         this._d0 = 0;
         this.LDe = void 0;
         this.u7C = void 0;
-        this.tgy = void 0;
+        this.n0y = void 0;
         this.ud0 = !1;
         this.J_ = () =>
         {
@@ -126,7 +126,7 @@ this.BB_.GetActorName()]);
         return this.gd0(4);
         this.LDe = TimerSystem_1.TimerSystem.Forever(this.J_, TICK_INTERVAL_MS, 1, void 0, TIMER_NAME_TICK);
         this.u7C = TimerSystem_1.TimerSystem.Delay(this.md0; this.d7C, void 0, TIMER_NAME_TIMEOUT);
-        this.tgy = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this);
+        this.n0y = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this);
         this.mCa.Promise
     }
     PauseByTimeStop()
@@ -164,7 +164,7 @@ this.BB_.GetActorName()]);
     }
     $ne(t = !0)
     {
-        this.ud0 || (this.ud0 = !0; this.tgy?.(); this.tgy = void 0; this.LDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.LDe); this.u7C?.Valid() && TimerSystem_1.TimerSystem.Remove(this.u7C); this.BB_.IsActorValid() && (this.Cd0(Vector_1.Vector.ZeroVector); this.gd0(1)); this.mCa.SetResult(t))
+        this.ud0 || (this.ud0 = !0; this.n0y?.(); this.n0y = void 0; this.LDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.LDe); this.u7C?.Valid() && TimerSystem_1.TimerSystem.Remove(this.u7C); this.BB_.IsActorValid() && (this.Cd0(Vector_1.Vector.ZeroVector); this.gd0(1)); this.mCa.SetResult(t))
     }
     pd0()
     {

@@ -45,6 +45,7 @@ UiLayerType_1 = require("../Ui/Define/UiLayerType");
 UiLayer_1 = require("../Ui/UiLayer");
 ColorUtils_1 = require("../Utils/ColorUtils");
 CameraModel_1 = require("./CameraModel");
+CameraParams_1 = require("./CameraParams");
 CameraUtility_1 = require("./CameraUtility");
 PROFILE_KEY1 = "SequenceCameraPlayerComponent_CheckCameraLocation";
 PROFILE_KEY2 = "SequenceCameraPlayerComponent_ProcessHideShelterCharacter";
@@ -94,6 +95,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         this.Fxr = !1;
         this.Vxr = 0;
         this.hQa = !0;
+        this.wwM = !1;
         this.qKd = !1;
         this.Hxr = !0;
         this.CWg = !1;
@@ -139,6 +141,10 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     SetPlayCameraSequenceEnabled(t)
     {
         this.Hxr = t
+    }
+    SetSeparateSequencePlayerLogicEnabled(t)
+    {
+        this.wwM = t
     }
     SetPawn(t)
     {
@@ -250,7 +256,9 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     {
         if (this.Gr0(); this.ZPr = void 0; this.GPe.Empty(); this.exr)
         {
+            this.LwM(this.exr);
             this.exr.SequencePlayer?.OnStop.Clear();
+            this.exr.SequencePlayer?.Stop();
             const t = this.exr;
             TimerSystem_1.TimerSystem.Next(() =>
             {
@@ -278,15 +286,39 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
             if (!i || !EntitySystem_1.EntitySystem.Get(i)) return void this.StopSequence()
         }
         i = t * MathUtils_1.MathUtils.MillisecondToSecond;
-        this.Ixr && this.rRe && this.Txr ? (this.twr(); this.iwr(); this.vxr += i * this.Mxr; this.exr.SequencePlayer.PlayToSeconds(this.vxr); this.kIm(); this.owr(); this.IWg(); this.CheckCollision(!1); this.qIm(); this.vxr >= this.uAo ? this.Zxr() : this.Rxr && 0 < this.Uxr && this.vxr >= this.Uxr && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Guide, !0, "SeqCamera"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible, !0; this.CameraModel.CameraName); this.Rxr = !1)) : this.yxr && (this.yxr = Math.max(0; this.yxr - i); this.kIm(); this.CheckCollision(!0))
+        this.Ixr && this.rRe && this.Txr ? (this.twr(); this.iwr(); this.vxr += i * this.Mxr; this.exr.SequencePlayer.PlayToSeconds(this.vxr); this.kIm(); this.owr(); this.IWg(); this.CheckCollision(!1); this.qIm(); this.PwM(); this.vxr >= this.uAo ? this.Zxr() : this.Rxr && 0 < this.Uxr && this.vxr >= this.Uxr && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Guide, !0, "SeqCamera"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible, !0; this.CameraModel.CameraName); this.Rxr = !1)) : this.yxr && (this.yxr = Math.max(0; this.yxr - i); this.kIm(); this.CheckCollision(!0))
     }
     iwr()
     {
-        this.Mxr = this.Tae?.GetEntityNoBlueprint()?.GetComponent(139)?.CurrentTimeScale ?? 1
+        this.Mxr = this.Tae?.GetEntityNoBlueprint()?.GetComponent(140)?.CurrentTimeScale ?? 1
     }
     nwr()
     {
         return this.sor ?? ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()
+    }
+    PwM()
+    {
+        var t = this.Tae;
+        t?.IsValid() && this.bwM(t; this.Nxr; this.hQa)
+    }
+    bwM(i, e, s)
+    {
+        this.CameraModel?.CameraName === CameraParams_1.MAIN_CAMERA && ModelManager_1.ModelManager.CameraModel?.ModelIterator(t =>
+        {
+            t.CameraName !== CameraParams_1.MAIN_CAMERA && (t.SequenceCamera?.PlayerComponent)?.UpdateFromMainSequence(i, e, s)
+        })
+    }
+    UpdateFromMainSequence(t, i, e)
+    {
+        this.wwM && this.CameraModel?.CameraName !== CameraParams_1.MAIN_CAMERA && t.IsValid() && this.ZPr?.CineCamera?.IsValid() && (this.Tae = t; this.Nxr = i; this.hQa = e; this.kIm(); this.CheckCollision(!1))
+    }
+    DwM(t)
+    {
+        this.CameraModel?.CameraName === CameraParams_1.MAIN_CAMERA && this.CameraModel.SequenceCamera?.RegisterLevelSequenceActor(t)
+    }
+    LwM(t)
+    {
+        this.CameraModel?.CameraName === CameraParams_1.MAIN_CAMERA && this.CameraModel.SequenceCamera?.UnregisterLevelSequenceActor(t)
     }
     zxr(t; i = !0; e = !0; s = void 0)
     {
@@ -296,7 +328,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         this.Sxr = t.BlendOutTime;
         this.qKd = t.NeedWaitInPlot;
         this.nZo = t.CameraSequence;
-        this.nZo && (this.ResetCameraRatioSetting(); this.ZPr?.CineCamera?.ResetSeqCineCamSetting(), (h = new UE.MovieSceneSequencePlaybackSettings).bDisableMovementInput = i; h.bDisableLookAtInput = e; this.exr = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1); this.exr.PlaybackSettings = h; this.exr.SetSequence(this.nZo); i = this.exr.SequencePlayer.GetStartTime(); this.vxr = (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator; e = this.exr.SequencePlayer.GetEndTime(); this.uAo = (e.Time.FrameNumber.Value + e.Time.SubFrame) * e.Rate.Denominator / e.Rate.Numerator, t.EnableSpecificSequenceTime && (this.uAo = Math.min(this.uAo, t.SpecificSequenceTime)); this.Sth = !1, s && (this.uAo = Math.min(this.uAo, s.OverrideSequenceTime); this.Sxr = s.OverrideBlendOutTime, s.IsRecoverRotation) && (this.Sth = !0; this.Mth || (this.Mth = new UE.Rotator); h = this.CameraModel.CameraRotator; this.Mth.Pitch = h.Pitch; this.Mth.Yaw = h.Yaw; this.Mth.Roll = h.Roll); this.qxr.WorldContextObject = GlobalData_1.GlobalData.World; this.Gxr.WorldContextObject = GlobalData_1.GlobalData.World; this.swr())
+        this.nZo && (this.ResetCameraRatioSetting(); this.ZPr?.CineCamera?.ResetSeqCineCamSetting(), (h = new UE.MovieSceneSequencePlaybackSettings).bDisableMovementInput = i; h.bDisableLookAtInput = e; this.exr = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1); this.exr.PlaybackSettings = h; this.exr.SetSequence(this.nZo); this.DwM(this.exr); i = this.exr.SequencePlayer.GetStartTime(); this.vxr = (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator; e = this.exr.SequencePlayer.GetEndTime(); this.uAo = (e.Time.FrameNumber.Value + e.Time.SubFrame) * e.Rate.Denominator / e.Rate.Numerator, t.EnableSpecificSequenceTime && (this.uAo = Math.min(this.uAo, t.SpecificSequenceTime)); this.Sth = !1, s && (this.uAo = Math.min(this.uAo, s.OverrideSequenceTime); this.Sxr = s.OverrideBlendOutTime, s.IsRecoverRotation) && (this.Sth = !0; this.Mth || (this.Mth = new UE.Rotator); h = this.CameraModel.CameraRotator; this.Mth.Pitch = h.Pitch; this.Mth.Yaw = h.Yaw; this.Mth.Roll = h.Roll); this.qxr.WorldContextObject = GlobalData_1.GlobalData.World; this.Gxr.WorldContextObject = GlobalData_1.GlobalData.World; this.swr())
     }
     GQe(t)
     {
@@ -342,12 +374,12 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         var t = this.nwr();
         if (!t) return !1;
         if (!this.exr) return !1;
-        var i = t.CharacterActorComponent.Entity.GetComponent(195);
+        var i = t.CharacterActorComponent.Entity.GetComponent(196);
         e = (i.Valid && i.StopModelBuffer(); this.exr.bOverrideInstanceData = !0; this.exr.DefaultInstanceData);
         if (!e) return !1;
         this.Ixr = e;
         this.Txr = CameraUtility_1.CameraUtility.GetRootTransform(t);
-        this.Lxr = t?.CharacterActorComponent?.Entity?.GetComponent(50), i.Valid ? (e = i.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.ANIM_INSTANCE_ROLE) && (this.rRe = e)) : this.rRe = void 0;
+        this.Lxr = t?.CharacterActorComponent?.Entity?.GetComponent(51), i.Valid ? (e = i.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.ANIM_INSTANCE_ROLE) && (this.rRe = e)) : this.rRe = void 0;
         this.gWg = i.Actor.Mesh.D_GetRelativeTransform();
         this.owr();
         t = this.exr.SequencePlayer;
@@ -357,13 +389,14 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     Zxr()
     {
         this.Gr0();
-        this.CWg && this.gWg && (t = this.Tae?.CharacterActorComponent?.Entity.GetComponent(195))?.Valid && t.Actor.Mesh?.D_K2_SetRelativeTransform(this.gWg, !1, void 0, !0);
+        this.CWg && this.gWg && (t = this.Tae?.CharacterActorComponent?.Entity.GetComponent(196))?.Valid && t.Actor.Mesh?.D_K2_SetRelativeTransform(this.gWg, !1, void 0, !0);
         this.Bxr ? (this.CameraModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(this.wxr); this.Sth && (this.CameraModel.FightCamera.LogicComponent.SetRotation(this.Mth); this.Sth = !1)) : this.CameraModel.FightCamera.LogicComponent.SetRotation(this.CameraModel.SequenceCamera.DisplayComponent.CineCamera.K2_GetActorRotation());
         this.CameraModel.FightCamera?.LogicComponent?.CameraCollision && this.CameraModel.FightCamera.LogicComponent.UnlockCameraNpcDither(0);
         var t = ModelManager_1.ModelManager.PlotModel.SeamlessLockState;
         if (this.Fxr = !1; this.Dxr = !1; this.Rxr && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Guide, !0, "SeqCamera"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible, !0; this.CameraModel.CameraName); this.Rxr = !1); this.Sxr = this.Wxr ? 0 : this.Sxr, t ? (ControllerHolder_1.ControllerHolder.CameraController.GetPlayerCameraManager()?.ResetViewTarget(void 0, ControllerHolder_1.ControllerHolder.CameraController.GetDefaultViewTargetTransitionParams()), ControllerHolder_1.ControllerHolder.CameraController.ResetViewTarget(0, 0, 0; this.CameraModel.CameraName)) : ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(1; this.Sxr, 0, 0, () =>
             {}; this.CameraModel.CameraName); this.CameraModel.FightCamera.LogicComponent.ForceTickOutSide(); this.yxr = this.Sxr; this.exr)
         {
+            this.LwM(this.exr);
             this.exr.SequencePlayer.Stop();
             this.exr.PlaybackSettings.bDisableMovementInput = !1;
             this.exr.PlaybackSettings.bDisableLookAtInput = !1;
@@ -409,7 +442,7 @@ this.Wse])
                 if (SequenceCameraPlayerComponent_1.TWg.Stop(), !i) return;
                 this.SWg = i.Inverse()
             }
-            this.SWg && (i = this.Tae.GetEntityNoBlueprint().GetComponent(195))?.Valid && (t = this.SWg.op_Multiply(this.ZPr.CineCamera.D_GetTransform()), i.Actor?.Mesh?.D_K2_SetWorldTransform(t, !1, void 0, !0), Macro_1.NOT_SHIPPING_ENVIRONMENT) && this.MWg && (UE.KismetSystemLibrary.PrintString(GlobalData_1.GlobalData.World.GetWorld(), UE.KismetSystemLibrary.GetFrameCount().toString(), !0, !0, new UE.LinearColor(1, 0, 0, 1.1), 20), UE.KismetSystemLibrary.D_DrawDebugPoint(GlobalData_1.GlobalData.World; t.GetLocation(), 20, ColorUtils_1.ColorUtils.LinearGreen, 0), UE.KismetSystemLibrary.D_DrawDebugCoordinateSystem(GlobalData_1.GlobalData.World; t.GetLocation(), t.Rotator(), 64, 0, 4))
+            this.SWg && (i = this.Tae.GetEntityNoBlueprint().GetComponent(196))?.Valid && (t = this.SWg.op_Multiply(this.ZPr.CineCamera.D_GetTransform()), i.Actor?.Mesh?.D_K2_SetWorldTransform(t, !1, void 0, !0), Macro_1.NOT_SHIPPING_ENVIRONMENT) && this.MWg && (UE.KismetSystemLibrary.PrintString(GlobalData_1.GlobalData.World.GetWorld(), UE.KismetSystemLibrary.GetFrameCount().toString(), !0, !0, new UE.LinearColor(1, 0, 0, 1.1), 20), UE.KismetSystemLibrary.D_DrawDebugPoint(GlobalData_1.GlobalData.World; t.GetLocation(), 20, ColorUtils_1.ColorUtils.LinearGreen, 0), UE.KismetSystemLibrary.D_DrawDebugCoordinateSystem(GlobalData_1.GlobalData.World; t.GetLocation(), t.Rotator(), 64, 0, 4))
         }
     }
     qIm()
@@ -455,7 +488,7 @@ this.Wse])
     kIm()
     {
         var t;
-        this.Tae?.IsValid() && (FNameUtil_1.FNameUtil.IsEmpty(this.Nxr) ? (t = this.Tae.GetEntityNoBlueprint().GetComponent(195); this.Qxr = t.GetCameraTransform()) : this.Qxr = this.GetBoneTransform(this.Nxr))
+        this.Tae?.IsValid() && (FNameUtil_1.FNameUtil.IsEmpty(this.Nxr) ? (t = this.Tae.GetEntityNoBlueprint().GetComponent(196); this.Qxr = t.GetCameraTransform()) : this.Qxr = this.GetBoneTransform(this.Nxr))
     }
     CheckCollision(t)
     {
@@ -463,7 +496,7 @@ this.Wse])
     }
     CheckSphereCollision()
     {
-        return 0 !== this.Vxr && (this.jxr.WorldContextObject = GlobalData_1.GlobalData.World; this.Tae.GetEntityNoBlueprint().GetComponent(195).GetCameraPosition(this.Xxr); this.$xr.DeepCopy(this.Tae.CharacterActorComponent.ActorForwardProxy); this.$xr.Multiply(this.kxr.X; this.$xr); this.Yxr.DeepCopy(Vector_1.Vector.OneVectorProxy); this.Yxr.Multiply(this.kxr.Y; this.Yxr); this.I7.DeepCopy(Vector_1.Vector.UpVectorProxy); this.I7.Multiply(this.kxr.Z; this.I7); this.Xxr.Addition(this.$xr; this.Xxr); this.Xxr.Addition(this.Yxr; this.Xxr); this.Xxr.Addition(this.I7; this.Xxr); this._sr.Empty(); this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()); this.jxr.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jxr; this.Xxr), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jxr; this.Xxr); this.jxr.Radius = this.Vxr, TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jxr, PROFILE_KEY2))
+        return 0 !== this.Vxr && (this.jxr.WorldContextObject = GlobalData_1.GlobalData.World; this.Tae.GetEntityNoBlueprint().GetComponent(196).GetCameraPosition(this.Xxr); this.$xr.DeepCopy(this.Tae.CharacterActorComponent.ActorForwardProxy); this.$xr.Multiply(this.kxr.X; this.$xr); this.Yxr.DeepCopy(Vector_1.Vector.OneVectorProxy); this.Yxr.Multiply(this.kxr.Y; this.Yxr); this.I7.DeepCopy(Vector_1.Vector.UpVectorProxy); this.I7.Multiply(this.kxr.Z; this.I7); this.Xxr.Addition(this.$xr; this.Xxr); this.Xxr.Addition(this.Yxr; this.Xxr); this.Xxr.Addition(this.I7; this.Xxr); this._sr.Empty(); this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()); this.jxr.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jxr; this.Xxr), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jxr; this.Xxr); this.jxr.Radius = this.Vxr, TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jxr, PROFILE_KEY2))
     }
     GetBoneTransform(t)
     {

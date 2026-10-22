@@ -34,12 +34,12 @@ let UeSceneItemMoveTickManagerComponent = class UeSceneItemMoveTickManagerCompon
         this.H7u = !1;
         this.O4u = (e, t) =>
         {
-            t ? this.k4u.add(e) : (e?.GetComponent(250))?.VehicleEntity !== this.Entity && this.k4u.delete(e)
+            t ? this.k4u.add(e) : (e?.GetComponent(252))?.VehicleEntity !== this.Entity && this.k4u.delete(e)
         }
     }
     OnStart()
     {
-        return this.Hte = this.Entity.GetComponent(222);
+        return this.Hte = this.Entity.GetComponent(224);
         this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0);
         this.o4o = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass());
         this.o4o?.IsValid() || (this.o4o = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1); this.o4o.Kuro_SetGravityDirect(this.Hte.ActorGravityDirectProxy.ToUeVectorOld()); this.o4o.SetTickingMoveEnable(!1); this.H7u && this.o4o.SetKuroOnlyTickOutside(!0)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform; this.O4u), !0
@@ -63,6 +63,6 @@ let UeSceneItemMoveTickManagerComponent = class UeSceneItemMoveTickManagerCompon
         }
     }
 };
-UeSceneItemMoveTickManagerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], UeSceneItemMoveTickManagerComponent);
+UeSceneItemMoveTickManagerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], UeSceneItemMoveTickManagerComponent);
 exports.UeSceneItemMoveTickManagerComponent = UeSceneItemMoveTickManagerComponent;
 //# sourceMappingURL=UeSceneItemMoveTickManagerComponent.js.map
