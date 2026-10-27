@@ -633,7 +633,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
                     DownloadState: e.DownloadState,
                     HttpCode: e.HttpCode
                 }
-            }, async (e = "") => (this.wgc = void 0) !== this.Rgc && this.Rgc.ShowDialog(!0, "HotFixTipsTitle", "EvaluateDownloadResourcePatchFailed", "HotFixQuit", "HotFixRetry", void 0, e)); this.wgc = void 0, !a) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), !1;
+            }, async (e = "") => (this.wgc = void 0) !== this.Rgc && (this.sOc === EUpdateType.PreDownload ? this.Rgc.ShowDialog(!1, "HotFixTipsTitle", "EvaluateDownloadResourcePatchFailed", void 0, void 0, "ConfirmText", e) : this.Rgc.ShowDialog(!0, "HotFixTipsTitle", "EvaluateDownloadResourcePatchFailed", "HotFixQuit", "HotFixRetry", void 0, e))); this.wgc = void 0, !a) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), !1;
         e = new HotPatchLogReport_1.HotPatchLog;
         if (e.s_step_id = t; this.Agc?.End(e), w) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), !0;
         var v;
@@ -678,7 +678,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
                 DownloadState: e,
                 HttpCode: t
             }
-        }, async (e = "") => void 0 !== this.Rgc && this.Rgc.ShowDialog(!0, "HotFixTipsTitle", "DownloadResourcePatchFailed", "HotFixQuit", "HotFixRetry", void 0, e));
+        }, async (e = "") => void 0 !== this.Rgc && (this.sOc === EUpdateType.PreDownload ? this.Rgc.ShowDialog(!1, "HotFixTipsTitle", "DownloadResourcePatchFailed", void 0, void 0, "ConfirmText", e) : this.Rgc.ShowDialog(!0, "HotFixTipsTitle", "DownloadResourcePatchFailed", "HotFixQuit", "HotFixRetry", void 0, e)));
         this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr);
         e = new HotPatchLogReport_1.HotPatchLog;
         return e.s_step_id = t;
@@ -742,10 +742,18 @@ this.ZSr], ["downloadState", DownloadDefine_1.EDownloadState[i]]);
             {
                 LauncherLog_1.LauncherLog.ErrorWithStack("弹窗提示失败异常", e)
             });
-            return o ? (n = !0, t()) : (s = !1; this.sOc === EUpdateType.NormalUpdate && AppUtil_1.AppUtil.QuitGame("Download failed"), await this.Rgc?.WaitFrame(),
+            if (this.sOc === EUpdateType.PreDownload) LauncherLog_1.LauncherLog.Info("预下载弹窗玩家点击后直接结束，是否继续交由玩家点击预下载UI");
+            s = !1;
+            else
+            {
+                if (o) return n = !0, t();
+                s = !1;
+                this.sOc === EUpdateType.NormalUpdate && AppUtil_1.AppUtil.QuitGame("Download failed")
+            }
+            return await this.Rgc?.WaitFrame(),
             {
                 Success: !0
-            })
+            }
         }; this.sOc !== EUpdateType.NormalUpdate), s
     }
     async nyr(e, t, a, o; r = !1)
