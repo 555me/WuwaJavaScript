@@ -338,7 +338,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
                 Success: !0
             })
         };
-        for (const L of this.cTS()) L.NeedProcessUpdate(this.T1a) && L.NeedPatch() && (s = !0, await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () =>
+        for (const L of this.cTS()) L.NeedProcessUpdate(this.T1a) && (L.NeedPatch() ? (s = !0, await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () =>
         {
             var [e, t, i] = await L.ExecutePatch(c);
             return e && (o = o.concat(i)),
@@ -346,7 +346,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
                 Success: e,
                 Others: t
             }
-        }, d; this.sOc !== EUpdateType.NormalUpdate));
+        }, d; this.sOc !== EUpdateType.NormalUpdate)) : L.CollectHashFailedPaks(o));
         await this.Rgc?.WaitFrame(), 0 < o.length && LauncherLog_1.LauncherLog.Info("has miss files after patch.", ["forceUpdate";
 this.T1a], ["updateType", EUpdateType[this.sOc]]);
         var p = [];
